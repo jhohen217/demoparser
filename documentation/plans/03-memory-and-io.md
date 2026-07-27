@@ -101,8 +101,9 @@ default (`master_writer.rs:55` — *"We default to DuckDB only now."*).
 - [x] No master CSV rewrite occurs on the buffered batch path.
 - [ ] `max_concurrent_files` either demonstrably bounds concurrency or no longer exists.
 - [ ] Peak RSS for a batch scales with concurrent demos, not with total demos processed —
-      **not measured.** The two copy/leak sources are gone by construction, but no
-      before/after RSS measurement over a real batch has been taken.
+      **still not measured.** The two copy/leak sources are gone by construction, and a full
+      pipeline run over the 405 MB test demo completes successfully, but no before/after RSS
+      comparison over a multi-demo batch has been taken.
 
 ## Open decision for 3.3
 

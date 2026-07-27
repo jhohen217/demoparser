@@ -66,10 +66,21 @@ which ones are worth the expensive tick-by-tick work. Any optimisation whose pay
 with collections-per-demo is therefore worth far less than a naive count of *generated*
 collections suggests. This is what demoted plan 02.
 
-**No end-to-end profile exists.** Every performance number in these docs is a parse-stage
-microbenchmark. Nobody has measured where batch wall-clock actually goes — decompression,
-the overview parse, tick-by-tick parses, DuckDB writes, NPZ/S2R serialisation. Do that
-before investing in any further speed work.
+**End-to-end profile (2026-07-27).** Measured with a real pipeline run against the 405 MB
+test demo, release build, isolated output directory:
+
+| filter config | collections reaching stage 2 | wall clock |
+|---|---|---|
+| Quads + Triples also enabled | 15 | 91.4s |
+| production filters (Aces/Multi/Doubles) | 2 — one ACE, one MULTI | **12.95s** |
+
+The two-stage design is already the dominant optimisation: 15 collections were found, 2 were
+worth processing, a 7× saving that costs nothing. The 12.95s covers roughly five full-demo
+parses (one overview + two per selected collection), which lines up with the ~2.6s per-parse
+microbenchmarks.
+
+Plan 02 would take those five parses to three, so ~38% on a two-collection demo and nothing
+on a one-collection demo — a real but modest win, not the headline it was originally sized as.
 
 ## Repository state at time of writing
 

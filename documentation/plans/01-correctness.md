@@ -144,11 +144,33 @@ Test coverage went from an unrunnable suite to 58 passing tests, 33 of them in `
 - [x] With both formats enabled, deleting only the S2R causes the S2R to be regenerated.
 - [x] A DuckDB write failure fails the run — it never reports success.
 
-### Not yet verified end-to-end
+### Verified end-to-end (2026-07-27)
 
-The above are established by unit tests and by reading the changed code paths. A full
-pipeline run over a real demo directory — confirming `GrenadeTraj` is non-zero in a freshly
-written database and that NPZ/S2R counts now match the number of rows marked complete — has
-not been done. Worth doing before trusting the numbers in
-[04-duckdb-schema.md](04-duckdb-schema.md), which were measured against databases written by
-the pre-fix code.
+A full pipeline run against the 405 MB test demo, release build, isolated output directory,
+confirms all of the above in a freshly written database:
+
+```
+schema_version: 2
+
+-- kill_collections --
+  #9   QUAD    TickData=1 GrenadeTraj=1 hits=8  misses=24 util=[flashbang;hegrenade;...]
+  #10  QUAD    TickData=1 GrenadeTraj=1 hits=13 misses=35 util=[molotov]
+  #11  QUAD    TickData=1 GrenadeTraj=1 hits=10 misses=22 util=[smokegrenade;...]
+  #14  QUAD    TickData=1 GrenadeTraj=1 hits=16 misses=19 util=[]
+
+-- tick_assets --
+  #9   NPZ v1  1685434 bytes  complete  traj=1  disk=1685434 [OK]
+  #9   S2R v5   929151 bytes  complete  traj=1  disk=929151  [OK]
+  ... 8 rows, every size matching disk exactly
+
+find_missing_or_changed(): 0 stale
+```
+
+- `GrenadeTraj = 1` on every row — previously a hardcoded zero that could never change.
+- Both formats present for every collection; recorded sizes match disk byte for byte.
+- Deleting one NPZ and truncating one S2R made `find_missing_or_changed()` report exactly
+  those two, which is the failure mode the original audit found (55 rows claiming complete
+  against 3 NPZ files) and could not previously detect.
+
+The size figures in [04-duckdb-schema.md](04-duckdb-schema.md) still predate these fixes and
+should be re-measured before the normalisation work is scoped against them.
