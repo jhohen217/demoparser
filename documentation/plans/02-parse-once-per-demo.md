@@ -1,8 +1,29 @@
 # Plan 02 — Parse once per demo
 
-**The largest speedup available.** Currently every collection triggers two complete parser
-passes over the entire demo. Sharing those passes across a demo's collections is a ~15×
-reduction in parser passes with no loss of data.
+> **STATUS: DEMOTED — do not start without re-checking the premise below.**
+>
+> This plan was sized against 15 collections per demo. That figure was the number of
+> collections *generated*, not the number that survive the type filters in `config.ini`
+> and actually reach stage 2. In practice **1–2 collections per demo are worth processing**
+> (project owner, 2026-07-27), which collapses the payoff:
+>
+> | collections reaching stage 2 | parses today | with this plan | saving |
+> |---|---|---|---|
+> | 1 | 1 overview + 2 | 1 + 2 | **none** |
+> | 2 | 1 overview + 4 | 1 + 2 | ~40% of stage 2 |
+> | 15 | 1 + 30 | 1 + 2 | ~12× |
+>
+> Average benefit at the real rate is roughly 20%, and zero for single-frag demos. The
+> memory risk also shrinks to nothing (a 2-window union is ~6,000 ticks), so this is now a
+> low-risk, low-reward item rather than the headline optimisation.
+>
+> **Before implementing, profile an actual batch run.** All numbers here are parse-stage
+> microbenchmarks; nobody has measured where end-to-end wall-clock actually goes
+> (decompression, DuckDB writes, NPZ/S2R serialisation).
+
+Currently every collection triggers two complete parser passes over the entire demo.
+Sharing those passes across a demo's collections removes the redundancy — the size of the
+win depends entirely on how many collections reach stage 2.
 
 ---
 

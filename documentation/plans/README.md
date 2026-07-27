@@ -23,10 +23,10 @@ that is provably wrong, so fixing that comes before making the pipeline faster.
 |---|------|--------|-------------------|
 | 0 | [05-backlog.md](05-backlog.md) § 5.1 — test suite | **done** | `cargo test --workspace` compiles and passes (58 tests). Everything below is now regression-testable. |
 | 1 | [01-correctness.md](01-correctness.md) | **done** | The DB reported incomplete/incorrect asset status. Everything downstream inherited that. |
-| 2 | [03-memory-and-io.md](03-memory-and-io.md) | next | Leaks and full-buffer clones bound how much concurrency is safe; fixing them de-risks the parse refactor. |
-| 3 | [02-parse-once-per-demo.md](02-parse-once-per-demo.md) | pending | Largest available speedup (~15× fewer parser passes). Wants the memory work done first. |
-| 4 | [04-duckdb-schema.md](04-duckdb-schema.md) | pending | Normalized schema + versioned `tick_assets`. Large, and easier once #1 defines what truthful status looks like. |
-| 5 | [05-backlog.md](05-backlog.md) | partial | 5.1 done. Remaining items are smaller and independent. |
+| 2 | [03-memory-and-io.md](03-memory-and-io.md) | **mostly done** | Leaks and full-buffer clones removed. 3.3 (`max_concurrent_files`) awaits a wire-or-remove decision. |
+| 3 | [04-duckdb-schema.md](04-duckdb-schema.md) | **next** | Normalized schema + versioned `tick_assets`. Value does not depend on collection count, unlike the parse work. |
+| 4 | [05-backlog.md](05-backlog.md) | partial | 5.1 done. Remaining items are smaller and independent. |
+| 5 | [02-parse-once-per-demo.md](02-parse-once-per-demo.md) | **demoted** | Re-sized against the real rate of 1–2 collections per demo: ~20% average, zero for single-frag demos. See the plan header. |
 
 This preserves the audit's own ordering (correctness → memory → parse refactor → assets →
 schema). Two changes to it:
@@ -53,6 +53,23 @@ both when `wanted_events` is non-empty and when `parse_projectiles` is set, so a
 pass produces *either* the player dataframe *or* events+projectiles, never both. This is
 upstream behaviour, not a local design choice. See
 [02-parse-once-per-demo.md](02-parse-once-per-demo.md).
+
+**Parse cost is flat only up to a point.** Measured on a 405 MB demo: 3k ticks 2.28s,
+11k 2.01s, 38k 2.51s — then 178k ticks 9.47s. Decode dominates until the collected
+dataframe gets large, so "the requested tick range is free" holds for round-sized windows
+and breaks at match scale. An earlier version of these docs over-generalised from two
+narrow samples; do not reuse that claim without checking the width involved.
+
+**Only 1–2 collections per demo reach stage 2.** The pipeline is deliberately two-stage: a
+cheap overview parse finds and types the frags, then `should_process_collection_type` gates
+which ones are worth the expensive tick-by-tick work. Any optimisation whose payoff scales
+with collections-per-demo is therefore worth far less than a naive count of *generated*
+collections suggests. This is what demoted plan 02.
+
+**No end-to-end profile exists.** Every performance number in these docs is a parse-stage
+microbenchmark. Nobody has measured where batch wall-clock actually goes — decompression,
+the overview parse, tick-by-tick parses, DuckDB writes, NPZ/S2R serialisation. Do that
+before investing in any further speed work.
 
 ## Repository state at time of writing
 
