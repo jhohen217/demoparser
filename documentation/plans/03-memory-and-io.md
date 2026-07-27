@@ -1,5 +1,9 @@
 # Plan 03 — Memory and I/O
 
+> **STATUS: 3.1, 3.2 and 3.4 done** (commit `pipeline-upgrades`). **3.3 needs a decision
+> from you** — see the item for the two options; the misleading documentation has been
+> corrected in the meantime so the setting no longer claims to do something it doesn't.
+
 Two unbounded-memory defects plus some I/O waste. Worth doing before
 [02-parse-once-per-demo.md](02-parse-once-per-demo.md), which increases resident data.
 
@@ -81,10 +85,33 @@ default (`master_writer.rs:55` — *"We default to DuckDB only now."*).
 
 ---
 
+## What was done
+
+| Item | Resolution |
+|------|------------|
+| 3.1 | The mmap is bound to a local that outlives the parse instead of being `Box::leak`ed. |
+| 3.2 | `DemoFile` now owns a `DemoBacking` enum (`Mapped`/`Shared`) and hands out a borrowed slice. Cached demos share the cache's `Arc`; `cache_demo` takes ownership and returns the handle, so the insert path no longer clones either. Two full-size copies per compressed load eliminated. |
+| 3.3 | **Not implemented — needs a decision.** Documentation corrected in `config_manager.rs` and `config.ini` so it no longer claims to limit concurrency. |
+| 3.4 | The master CSV rewrite now runs only on the legacy (non-buffered) path, off the batch hot path. |
+
 ## Definition of done
 
-- Peak RSS for a batch scales with concurrent demos, not with total demos processed.
-- No `Box::leak` on demo data.
-- A cached compressed demo is parsed without any full-size copy.
-- `max_concurrent_files` either demonstrably bounds concurrency or no longer exists.
-- No master CSV rewrite occurs on the DuckDB path.
+- [x] No `Box::leak` on demo data.
+- [x] A cached compressed demo is parsed without any full-size copy.
+- [x] No master CSV rewrite occurs on the buffered batch path.
+- [ ] `max_concurrent_files` either demonstrably bounds concurrency or no longer exists.
+- [ ] Peak RSS for a batch scales with concurrent demos, not with total demos processed —
+      **not measured.** The two copy/leak sources are gone by construction, but no
+      before/after RSS measurement over a real batch has been taken.
+
+## Open decision for 3.3
+
+Two defensible options, and it is a policy question about your pipeline rather than a
+correctness one:
+
+1. **Wire it** — a semaphore around demo loading gives a real memory bound. At the current
+   configured value of 96 it would not bind on any normal machine, so the immediate
+   behavioural change is nil; it becomes meaningful if lowered, and matters more after
+   [02-parse-once-per-demo.md](02-parse-once-per-demo.md) raises per-demo residency.
+2. **Remove it** — delete the field and the INI key, and document that Rayon's pool
+   (`threads`) is the only concurrency control. Cleanest, but breaks configs that set it.

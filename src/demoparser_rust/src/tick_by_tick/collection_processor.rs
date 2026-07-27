@@ -347,9 +347,6 @@ impl CollectionProcessor {
             }
         }
 
-        // Update the master file with all grenade stats
-        self.update_master_file(collection, &grenade_stats)?;
-
         // Update buffer or queue DuckDB update based on whether buffer is provided
         if let Some(buffer) = buffer {
             // Update the collection in RAM buffer
@@ -390,6 +387,13 @@ impl CollectionProcessor {
         } else {
             // Queue DuckDB update for batched processing (legacy path)
             self.queue_duckdb_update(collection, &util_thrown, &grenade_stats, duckdb_updates)?;
+
+            // The legacy master CSV is only maintained on this path. It reads and rewrites
+            // the entire file per collection, so running it in the buffered batch pipeline
+            // made every collection pay an O(file) round trip for an artefact nothing in
+            // this repository reads - DuckDB has been the system of record since
+            // master_writer switched to "DuckDB only".
+            self.update_master_file(collection, &grenade_stats)?;
         }
 
         Ok(ProcessResult {

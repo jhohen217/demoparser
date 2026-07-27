@@ -13,6 +13,11 @@ pub struct AppConfig {
     pub track_all_players: bool,
     pub collection_types: ConfigCollectionTypes,
     pub batch_threads: u32,
+    /// Parsed and stored, but currently INERT: no code path uses it to gate concurrency.
+    /// Actual parallelism comes from the Rayon thread pool (see `batch_threads`).
+    /// Either wire this into a real memory/concurrency budget - a semaphore around demo
+    /// loading is the natural place, and matters more once a demo is parsed once rather
+    /// than once per collection - or remove it. See documentation/plans/03-memory-and-io.md.
     pub max_concurrent_files: u32,
     pub max_retries: u32,
     pub retry_delay: f64,

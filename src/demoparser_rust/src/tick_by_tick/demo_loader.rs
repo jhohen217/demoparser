@@ -9,6 +9,7 @@ use memmap2::{Mmap, MmapOptions};
 use std::fs::File;
 use std::io;
 use std::path::{Path, PathBuf};
+use std::sync::Arc;
 
 /// Error types for demo loading operations
 #[derive(Debug)]
@@ -34,15 +35,38 @@ impl From<io::Error> for DemoLoadError {
     }
 }
 
-/// Demo file handle with memory mapping or in-memory buffer
+/// Where a loaded demo's bytes actually live.
 ///
-/// This struct encapsulates both the file handle and the memory map
-/// for a CS2 demo file, ensuring proper resource management.
-/// Supports both file-based (mmap) and pure in-memory (buffer) modes.
+/// Replaces a set of four parallel `Option` fields whose valid combinations were implicit.
+/// `Shared` in particular matters: decompressed demos are held in the global cache behind
+/// an `Arc`, and the previous code cloned that `Arc` back into a fresh `Vec` on every load
+/// (and cloned the buffer a second time when inserting it), costing two full copies of a
+/// ~400 MB demo per load. Holding the `Arc` shares the one allocation instead.
+enum DemoBacking {
+    /// Memory-mapped file. The `File` is retained so the handle outlives the mapping.
+    Mapped {
+        _file: File,
+        mmap: Mmap,
+    },
+    /// Bytes shared with the decompressed-demo cache.
+    Shared(Arc<Vec<u8>>),
+}
+
+impl DemoBacking {
+    fn as_slice(&self) -> &[u8] {
+        match self {
+            DemoBacking::Mapped { mmap, .. } => mmap,
+            DemoBacking::Shared(buffer) => buffer,
+        }
+    }
+}
+
+/// Demo file handle backed by a memory map or by shared in-memory bytes.
+///
+/// This struct owns whatever keeps the demo's bytes alive and hands out a borrowed slice,
+/// so nothing needs to be leaked or copied to satisfy a lifetime.
 pub struct DemoFile {
-    _file: Option<File>,     // Keep file handle alive (None for in-memory mode)
-    mmap: Option<Mmap>,      // Memory map for file-based mode
-    buffer: Option<Vec<u8>>, // In-memory buffer for RAM mode
+    backing: DemoBacking,
     pub temp_path: Option<PathBuf>, // Track temporary files for cleanup
 }
 
@@ -65,21 +89,21 @@ impl Drop for DemoFile {
 impl DemoFile {
     /// Get the underlying data as a byte slice, regardless of storage mode
     pub fn data(&self) -> &[u8] {
-        if let Some(ref mmap) = self.mmap {
-            mmap
-        } else if let Some(ref buffer) = self.buffer {
-            buffer
-        } else {
-            &[]
-        }
+        self.backing.as_slice()
     }
 
     /// Create a DemoFile from an in-memory buffer (RAM mode)
     pub fn from_buffer(buffer: Vec<u8>) -> Self {
         DemoFile {
-            _file: None,
-            mmap: None,
-            buffer: Some(buffer),
+            backing: DemoBacking::Shared(Arc::new(buffer)),
+            temp_path: None,
+        }
+    }
+
+    /// Create a DemoFile from bytes already held by the demo cache, without copying them.
+    pub fn from_shared(buffer: Arc<Vec<u8>>) -> Self {
+        DemoFile {
+            backing: DemoBacking::Shared(buffer),
             temp_path: None,
         }
     }
@@ -116,29 +140,19 @@ impl DemoFile {
                 // Try to get from cache first
                 let path_str = path.to_string_lossy().to_string();
                 if let Some(cached) = interface::demo_cache::get_cached_demo(&path_str) {
-                    // Convert Arc<Vec<u8>> to Vec<u8> by cloning the data
-                    let buffer = (*cached).clone();
-                    return Ok(DemoFile {
-                        _file: None,
-                        mmap: None,
-                        buffer: Some(buffer),
-                        temp_path: None,
-                    });
+                    // Share the cache's allocation rather than copying it.
+                    return Ok(DemoFile::from_shared(cached));
                 }
 
                 let buffer = extract_to_memory(path).map_err(|e| {
                     DemoLoadError::FileError(io::Error::new(io::ErrorKind::Other, e))
                 })?;
 
-                // Cache the decompressed data
-                interface::demo_cache::cache_demo(path_str, buffer.clone());
+                // cache_demo takes ownership and hands back the shared handle, so the
+                // buffer moves in and is never duplicated.
+                let shared = interface::demo_cache::cache_demo(path_str, buffer);
 
-                return Ok(DemoFile {
-                    _file: None,
-                    mmap: None,
-                    buffer: Some(buffer),
-                    temp_path: None,
-                });
+                return Ok(DemoFile::from_shared(shared));
             } else {
                 // Disk mode: decompress to temp file
                 println!("Detected compressed file, extracting...");
@@ -155,9 +169,7 @@ impl DemoFile {
                 };
 
                 return Ok(DemoFile {
-                    _file: Some(file),
-                    mmap: Some(mmap),
-                    buffer: None,
+                    backing: DemoBacking::Mapped { _file: file, mmap },
                     temp_path: Some(extracted_path),
                 });
             }
@@ -173,9 +185,7 @@ impl DemoFile {
         };
 
         Ok(DemoFile {
-            _file: Some(file),
-            mmap: Some(mmap),
-            buffer: None,
+            backing: DemoBacking::Mapped { _file: file, mmap },
             temp_path: None,
         })
     }

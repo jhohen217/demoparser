@@ -43,16 +43,19 @@ impl DemoProcessor {
             ));
         }
 
-        // Check if file is compressed and needs RAM decompression
+        // The demo's bytes only need to outlive the parse below, so both backings are bound
+        // to locals here. This previously leaked the mmap to conjure a &'static, justified
+        // by "we process one demo at a time" - which is not true of the batch pipeline,
+        // where Rayon runs demos concurrently and every mapping stayed resident until exit.
         let cached_demo: Arc<Vec<u8>>;
-        let demo_bytes: Vec<u8>;
+        let mapped_demo: memmap2::Mmap;
         let demo_data: &[u8] = if Self::is_compressed(demo_path) {
             // Try to get from cache first
             if let Some(cached) = crate::demo_cache::get_cached_demo(demo_path) {
                 cached_demo = cached;
                 &cached_demo
             } else {
-                demo_bytes = Self::decompress_to_memory(demo_path)?;
+                let demo_bytes = Self::decompress_to_memory(demo_path)?;
 
                 // Cache the decompressed data
                 cached_demo = crate::demo_cache::cache_demo(demo_path.to_string(), demo_bytes);
@@ -60,15 +63,14 @@ impl DemoProcessor {
             }
         } else {
             // Create a memory map of the demo file
-            let mmap = create_mmap(demo_path.to_string()).map_err(|e| {
+            mapped_demo = create_mmap(demo_path.to_string()).map_err(|e| {
                 io::Error::new(
                     io::ErrorKind::Other,
                     format!("Failed to create memory map: {}", e),
                 )
             })?;
 
-            // Leak the mmap to get a static reference - this is safe because we process one demo at a time
-            Box::leak(Box::new(mmap))
+            &mapped_demo
         };
 
         // Create a huffman lookup table for the parser
