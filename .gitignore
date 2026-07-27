@@ -7,3 +7,35 @@ perf.data
 perf.data.old
 junk.txt
 voxels.txt
+
+# --- local working tree (not source) ---
+
+# Demo files. These are hundreds of MB each and must never enter git history.
+*.dem
+*.dem.gz
+*.dem.zst
+
+# Vendored Windows virtualenv and downloaded toolchains
+Lib/
+Scripts/
+protoc/
+
+# Compiled artifacts
+*.exe
+*.pyd
+*.node
+*.dll
+src/demoparser_rust/release/
+examples/demoparse_full/build/
+examples/demoparse_full/dist/
+
+# Generated pipeline outputs and local databases
+*.duckdb
+*.duckdb.wal
+*.npz
+*.s2r
+
+# Python bytecode and run logs
+__pycache__/
+*.pyc
+*.log
