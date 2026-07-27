@@ -6,7 +6,11 @@ use crate::models::kill::Kill;
 use serde::{Deserialize, Serialize};
 
 /// KillCollection struct representing a collection of kills in a CS:GO demo
-#[derive(Debug, Clone, Serialize, Deserialize)]
+///
+/// `Default` exists so tests and buffer code can build a collection from a handful of
+/// relevant fields with `..Default::default()`; every field is a plain owned value, so the
+/// derived zero/empty default is meaningful rather than a placeholder.
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct KillCollection {
     /// Collection type (e.g., "1K", "2K", "3K", "4K", "5K", "ACE")
     pub collection_type: String,

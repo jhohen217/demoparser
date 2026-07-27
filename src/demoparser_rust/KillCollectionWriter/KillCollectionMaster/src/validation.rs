@@ -677,6 +677,7 @@ mod tests {
         let mut collection = KillCollection {
             collection_type: "ACE".to_string(),
             collection_num: 1,
+            col_total: 1,
             tick_duration: 1000,
             map_name: "de_dust2".to_string(),
             killer_index: 5,
@@ -725,6 +726,7 @@ mod tests {
         let collection = KillCollection {
             collection_type: "".to_string(), // Missing required field
             collection_num: 1,
+            col_total: 1,
             tick_duration: 1000,
             map_name: "de_dust2".to_string(),
             killer_index: 5,
@@ -773,6 +775,7 @@ mod tests {
         let mut collection = KillCollection {
             collection_type: "ACE".to_string(),
             collection_num: 1,
+            col_total: 1,
             tick_duration: 1000,
             map_name: "de_dust2".to_string(),
             killer_index: 5,

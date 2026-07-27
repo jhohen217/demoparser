@@ -429,13 +429,15 @@ impl TickDataProcessor {
 mod tests {
     use super::*;
 
+    // ProcessingConfig no longer carries a target_steamid: the processor handles every
+    // tracked player in one pass (process_demo_output_multi_player), so a single target
+    // is meaningless. The constructor still accepts and ignores the argument.
     #[test]
     fn test_processing_config_creation() {
         let config = ProcessingConfig::new(12345)
             .with_debug(true)
             .with_data_offset(2);
 
-        assert_eq!(config.target_steamid, 12345);
         assert_eq!(config.debug_output, true);
         assert_eq!(config.data_offset, 2);
     }
@@ -445,6 +447,7 @@ mod tests {
         let config = ProcessingConfig::new(12345);
         let processor = TickDataProcessor::new(config);
 
-        assert_eq!(processor.config.target_steamid, 12345);
+        assert_eq!(processor.config.debug_output, false);
+        assert_eq!(processor.config.data_offset, 0);
     }
 }

@@ -100,10 +100,10 @@ impl DemoFile {
     /// * `Err(DemoLoadError)` if the file cannot be opened or mapped
     ///
     /// # Example
-    /// ```
-    /// use demo_loader::DemoFile;
+    /// ```no_run
+    /// use demoparser::tick_by_tick::demo_loader::DemoFile;
     ///
-    /// let demo = DemoFile::load("path/to/demo.dem", None)?;
+    /// let demo = DemoFile::load("path/to/demo.dem", None).unwrap();
     /// // Use demo.data() for parsing
     /// ```
     pub fn load(demo_path: &str, unzip_dir: Option<&Path>) -> Result<Self, DemoLoadError> {
@@ -465,12 +465,18 @@ mod tests {
         assert!(matches!(result.err().unwrap(), DemoLoadError::FileError(_)));
     }
 
+    /// 2 KB starting with the Source 2 magic, which is what a real demo begins with.
+    fn source2_demo_bytes() -> Vec<u8> {
+        let mut data = Vec::with_capacity(2048);
+        data.extend_from_slice(b"PBDEMS2\0");
+        data.resize(2048, 0u8);
+        data
+    }
+
     #[test]
     fn test_load_valid_file() {
-        // Create a temporary file with some content
         let mut temp_file = NamedTempFile::new().unwrap();
-        let test_data = vec![0u8; 2048]; // 2KB of data
-        temp_file.write_all(&test_data).unwrap();
+        temp_file.write_all(&source2_demo_bytes()).unwrap();
 
         let result = DemoFile::load(temp_file.path().to_str().unwrap(), None);
         assert!(result.is_ok());
@@ -478,6 +484,18 @@ mod tests {
         let demo = result.unwrap();
         assert_eq!(demo.data().len(), 2048);
         assert!(demo.validate());
+    }
+
+    /// Large enough to pass the size check, but not a demo. `validate` gates on the magic,
+    /// not just the length - this is what the previous version of this test asserted the
+    /// opposite of, and it never ran because the crate's tests did not compile.
+    #[test]
+    fn test_validate_rejects_unknown_header() {
+        let mut temp_file = NamedTempFile::new().unwrap();
+        temp_file.write_all(&vec![0u8; 2048]).unwrap();
+
+        let demo = DemoFile::load(temp_file.path().to_str().unwrap(), None).unwrap();
+        assert!(!demo.validate());
     }
 
     #[test]

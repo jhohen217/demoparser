@@ -166,7 +166,7 @@ impl Default for CollectionBuffer {
 mod tests {
     use super::*;
 
-    fn create_test_collection(demo_name: &str, round: u32, collection_num: u32) -> KillCollection {
+    fn create_test_collection(demo_name: &str, round: i32, collection_num: i32) -> KillCollection {
         KillCollection {
             collection_type: "ACE".to_string(),
             folder: "test".to_string(),
