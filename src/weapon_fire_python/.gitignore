@@ -1,0 +1,23 @@
+# Configuration file (use config_example.py as template)
+config.py
+
+# Output files
+weapon_fire.txt
+*.txt
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Virtual environments
+venv/
+env/
+ENV/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo

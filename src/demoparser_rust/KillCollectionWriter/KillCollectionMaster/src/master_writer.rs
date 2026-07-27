@@ -1,0 +1,177 @@
+//! Master writer module for the KillCollectionMaster crate
+//!
+//! This module contains functionality for writing kill collections to a master CSV file
+//! that matches the Python implementation structure.
+
+use crate::duckdb::DuckDBWriter;
+use crate::validation::CollectionValidator;
+use interface::models::collection::KillCollection;
+use std::io;
+use std::path::{Path, PathBuf};
+use std::sync::{Arc, Mutex};
+
+#[derive(Debug, Clone)]
+pub struct ManifestInfo {
+    pub collection_type: String,
+    pub folder: String,
+    pub total_demos: usize,
+    pub total_collections: usize,
+    pub unique_steam_ids: usize,
+}
+
+/// Master writer for writing kill collections to a master CSV file with Python-compatible structure
+pub struct MasterWriter {
+    /// Master CSV file path
+    master_path: PathBuf,
+    /// Collection type (ACE, TRIPLE, etc.)
+    collection_type: String,
+    /// Folder name
+    folder: String,
+}
+
+impl MasterWriter {
+    /// Create a new master writer
+    pub fn new(master_path: &str, collection_type: &str, folder: &str) -> io::Result<Self> {
+        // Create the parent directory if it doesn't exist
+        if let Some(parent) = Path::new(master_path).parent() {
+            if !parent.exists() {
+                std::fs::create_dir_all(parent)?;
+            }
+        }
+
+        Ok(MasterWriter {
+            master_path: PathBuf::from(master_path),
+            collection_type: collection_type.to_string(),
+            folder: folder.to_string(),
+        })
+    }
+
+    /// Write the complete master file (DuckDB only)
+    pub fn write_master_csv(
+        &self,
+        collections: &[KillCollection],
+        lock: Option<&Arc<Mutex<()>>>,
+    ) -> io::Result<()> {
+        // We default to DuckDB only now.
+
+        // Create validator
+        let validator = CollectionValidator::new();
+
+        // Validate and sanitize new collections
+        let mut validated_collections = Vec::new();
+        let mut validation_errors = Vec::new();
+
+        for (index, collection) in collections.iter().enumerate() {
+            let mut collection_copy = collection.clone();
+
+            // First check if collection is obviously corrupted
+            if validator.is_collection_corrupted(&collection_copy) {
+                eprintln!(
+                    "Warning: Skipping corrupted NEW collection at index {}: {:?}",
+                    index, collection_copy.killer_name
+                );
+                continue;
+            }
+
+            // Try to sanitize and validate
+            match validator.validate_and_sanitize_collection(&mut collection_copy) {
+                Ok(()) => validated_collections.push(collection_copy),
+                Err(e) => {
+                    validation_errors.push(format!("Collection {}: {}", index, e));
+                    eprintln!(
+                        "Warning: Skipping invalid NEW collection at index {}: {}",
+                        index, e
+                    );
+                }
+            }
+        }
+
+        // Print validation errors if any
+        if !validation_errors.is_empty() {
+            eprintln!("Validation errors found in new collections:");
+            for error in &validation_errors {
+                eprintln!("  - {}", error);
+            }
+        }
+
+        // Write DuckDB file
+        // Acquire lock before writing DuckDB to prevent race conditions
+        let _lock_guard = lock.map(|l| l.lock().unwrap());
+        // Only pass NEW validated collections - DuckDB will recalculate metadata
+        match self.write_duckdb_file(&validated_collections) {
+            Ok(()) => {}
+            Err(e) => {
+                eprintln!("Warning: Failed to write DuckDB file: {}", e);
+            }
+        }
+
+        Ok(())
+    }
+
+    /// Write DuckDB file by appending only new collections
+    /// This is much more efficient than rewriting all collections
+    /// Note: Metadata recalculation is skipped here and should be done at batch end
+    fn write_duckdb_file(&self, new_collections: &[KillCollection]) -> io::Result<()> {
+        // Generate DuckDB file path based on CSV path
+        // Use uppercase for collection type to match expected format (ACE_test3.duckdb, not ace_test3.duckdb)
+        let duckdb_path = self.master_path.with_file_name(format!(
+            "{}_{}.duckdb",
+            self.collection_type.to_uppercase(),
+            self.folder
+        ));
+
+        // Create DuckDB writer
+        let duckdb_writer = DuckDBWriter::new(
+            duckdb_path.to_str().unwrap(),
+            &self.collection_type,
+            &self.folder,
+        );
+
+        // Append new collections only - skip metadata for fast writes
+        // Metadata will be recalculated at the end of batch processing
+        duckdb_writer
+            .append_collections(new_collections, true)
+            .map_err(|e| {
+                io::Error::new(io::ErrorKind::Other, format!("DuckDB write error: {}", e))
+            })?;
+
+        Ok(())
+    }
+
+    /// Process a kill collection CSV file (Legacy support removed or redirected)
+    /// Now assumed memory-only flow. This function might be unused.
+    pub fn process_collection_csv(
+        &mut self,
+        _csv_path: &str,
+        _lock: Option<&Arc<Mutex<()>>>,
+    ) -> io::Result<usize> {
+        // Deprecated/Removed functionality
+        Ok(0)
+    }
+
+    /// Get the master path
+    pub fn get_master_path(&self) -> &Path {
+        &self.master_path
+    }
+}
+
+/// Process a collection CSV file and update all relevant master files (Deprecated)
+pub fn process_kill_collection_csv(
+    _csv_path: &str,
+    _folder: &str,
+    _lock: &Arc<Mutex<()>>,
+) -> io::Result<()> {
+    // Deprecated implementation stub - code removed
+    Ok(())
+}
+
+/// Process a collection CSV file and update all relevant master files with custom output directory (Deprecated)
+pub fn process_kill_collection_csv_with_output_dir(
+    _csv_path: &str,
+    _output_dir: &str,
+    _folder: &str,
+    _lock: &Arc<Mutex<()>>,
+) -> io::Result<Vec<PathBuf>> {
+    // Deprecated implementation stub
+    Ok(Vec::new())
+}

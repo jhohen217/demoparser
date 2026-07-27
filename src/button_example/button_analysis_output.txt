@@ -1,0 +1,386 @@
+=== CS2 Button Analysis - Tick Range 74970 to 74980 ===
+Generated: 2025-06-19 07:47:10 UTC
+Total ticks analyzed: 11
+
+Button Bit Mapping:
+  FIRE         bit  0 (value            1)
+  FORWARD      bit  3 (value            8)
+  BACK         bit  4 (value           16)
+  USE          bit  5 (value           32)
+  LEFT         bit  9 (value          512)
+  RIGHT        bit 10 (value         1024)
+  RIGHTCLICK   bit 11 (value         2048)
+  RELOAD       bit 13 (value         8192)
+  SCOREBOARD   bit 16 (value        65536)
+  WALK         bit 18 (value       262144)
+  ZOOM         bit 24 (value     16777216)
+  INSPECT      bit 35 (value  34359738368)
+
+====================================================================================================
+DETAILED TICK-BY-TICK BUTTON ANALYSIS (64-BIT MASKS)
+====================================================================================================
+
+Tick 74970: 32-bit Mask = 0x00000208, 64-bit Mask = 0x0000000000000208
+--------------------------------------------------------------------------------
+64-bit Binary: 0b0000000000000000000000000000000000000000000000000000001000001000
+32-bit Binary: 0b00000000000000000000001000001000
+
+FIRE         bit  0: ✗ not pressed (64-bit mask & 0x1 = 0x0)
+FORWARD      bit  3: ✓ PRESSED   (64-bit mask & 0x8 = 0x8)
+BACK         bit  4: ✗ not pressed (64-bit mask & 0x10 = 0x0)
+USE          bit  5: ✗ not pressed (64-bit mask & 0x20 = 0x0)
+LEFT         bit  9: ✓ PRESSED   (64-bit mask & 0x200 = 0x200)
+RIGHT        bit 10: ✗ not pressed (64-bit mask & 0x400 = 0x0)
+RIGHTCLICK   bit 11: ✗ not pressed (64-bit mask & 0x800 = 0x0)
+RELOAD       bit 13: ✗ not pressed (64-bit mask & 0x2000 = 0x0)
+SCOREBOARD   bit 16: ✗ not pressed (64-bit mask & 0x10000 = 0x0)
+WALK         bit 18: ✗ not pressed (64-bit mask & 0x40000 = 0x0)
+ZOOM         bit 24: ✗ not pressed (64-bit mask & 0x1000000 = 0x0)
+INSPECT      bit 35: ✗ not pressed (64-bit mask & 0x800000000 = 0x0)
+
+>>> ACTIVE BUTTONS: FORWARD, LEFT <<<
+
+Detailed Bitwise Operations (64-bit):
+  FORWARD (bit 3):
+    64-bit mask: 0b0000000000000000000000000000000000000000000000000000001000001000
+    FORWARD flag:     0b0000000000000000000000000000000000000000000000000000000000001000
+    AND result:  0b0000000000000000000000000000000000000000000000000000000000001000 = 8 (true)
+
+  LEFT (bit 9):
+    64-bit mask: 0b0000000000000000000000000000000000000000000000000000001000001000
+    LEFT flag:     0b0000000000000000000000000000000000000000000000000000001000000000
+    AND result:  0b0000000000000000000000000000000000000000000000000000001000000000 = 512 (true)
+
+
+Tick 74971: 32-bit Mask = 0x00000208, 64-bit Mask = 0x0000000000000208
+--------------------------------------------------------------------------------
+64-bit Binary: 0b0000000000000000000000000000000000000000000000000000001000001000
+32-bit Binary: 0b00000000000000000000001000001000
+
+FIRE         bit  0: ✗ not pressed (64-bit mask & 0x1 = 0x0)
+FORWARD      bit  3: ✓ PRESSED   (64-bit mask & 0x8 = 0x8)
+BACK         bit  4: ✗ not pressed (64-bit mask & 0x10 = 0x0)
+USE          bit  5: ✗ not pressed (64-bit mask & 0x20 = 0x0)
+LEFT         bit  9: ✓ PRESSED   (64-bit mask & 0x200 = 0x200)
+RIGHT        bit 10: ✗ not pressed (64-bit mask & 0x400 = 0x0)
+RIGHTCLICK   bit 11: ✗ not pressed (64-bit mask & 0x800 = 0x0)
+RELOAD       bit 13: ✗ not pressed (64-bit mask & 0x2000 = 0x0)
+SCOREBOARD   bit 16: ✗ not pressed (64-bit mask & 0x10000 = 0x0)
+WALK         bit 18: ✗ not pressed (64-bit mask & 0x40000 = 0x0)
+ZOOM         bit 24: ✗ not pressed (64-bit mask & 0x1000000 = 0x0)
+INSPECT      bit 35: ✗ not pressed (64-bit mask & 0x800000000 = 0x0)
+
+>>> ACTIVE BUTTONS: FORWARD, LEFT <<<
+
+Detailed Bitwise Operations (64-bit):
+  FORWARD (bit 3):
+    64-bit mask: 0b0000000000000000000000000000000000000000000000000000001000001000
+    FORWARD flag:     0b0000000000000000000000000000000000000000000000000000000000001000
+    AND result:  0b0000000000000000000000000000000000000000000000000000000000001000 = 8 (true)
+
+  LEFT (bit 9):
+    64-bit mask: 0b0000000000000000000000000000000000000000000000000000001000001000
+    LEFT flag:     0b0000000000000000000000000000000000000000000000000000001000000000
+    AND result:  0b0000000000000000000000000000000000000000000000000000001000000000 = 512 (true)
+
+
+Tick 74972: 32-bit Mask = 0x00000208, 64-bit Mask = 0x0000000000000208
+--------------------------------------------------------------------------------
+64-bit Binary: 0b0000000000000000000000000000000000000000000000000000001000001000
+32-bit Binary: 0b00000000000000000000001000001000
+
+FIRE         bit  0: ✗ not pressed (64-bit mask & 0x1 = 0x0)
+FORWARD      bit  3: ✓ PRESSED   (64-bit mask & 0x8 = 0x8)
+BACK         bit  4: ✗ not pressed (64-bit mask & 0x10 = 0x0)
+USE          bit  5: ✗ not pressed (64-bit mask & 0x20 = 0x0)
+LEFT         bit  9: ✓ PRESSED   (64-bit mask & 0x200 = 0x200)
+RIGHT        bit 10: ✗ not pressed (64-bit mask & 0x400 = 0x0)
+RIGHTCLICK   bit 11: ✗ not pressed (64-bit mask & 0x800 = 0x0)
+RELOAD       bit 13: ✗ not pressed (64-bit mask & 0x2000 = 0x0)
+SCOREBOARD   bit 16: ✗ not pressed (64-bit mask & 0x10000 = 0x0)
+WALK         bit 18: ✗ not pressed (64-bit mask & 0x40000 = 0x0)
+ZOOM         bit 24: ✗ not pressed (64-bit mask & 0x1000000 = 0x0)
+INSPECT      bit 35: ✗ not pressed (64-bit mask & 0x800000000 = 0x0)
+
+>>> ACTIVE BUTTONS: FORWARD, LEFT <<<
+
+Detailed Bitwise Operations (64-bit):
+  FORWARD (bit 3):
+    64-bit mask: 0b0000000000000000000000000000000000000000000000000000001000001000
+    FORWARD flag:     0b0000000000000000000000000000000000000000000000000000000000001000
+    AND result:  0b0000000000000000000000000000000000000000000000000000000000001000 = 8 (true)
+
+  LEFT (bit 9):
+    64-bit mask: 0b0000000000000000000000000000000000000000000000000000001000001000
+    LEFT flag:     0b0000000000000000000000000000000000000000000000000000001000000000
+    AND result:  0b0000000000000000000000000000000000000000000000000000001000000000 = 512 (true)
+
+
+Tick 74973: 32-bit Mask = 0x00000008, 64-bit Mask = 0x0000000000000008
+--------------------------------------------------------------------------------
+64-bit Binary: 0b0000000000000000000000000000000000000000000000000000000000001000
+32-bit Binary: 0b00000000000000000000000000001000
+
+FIRE         bit  0: ✗ not pressed (64-bit mask & 0x1 = 0x0)
+FORWARD      bit  3: ✓ PRESSED   (64-bit mask & 0x8 = 0x8)
+BACK         bit  4: ✗ not pressed (64-bit mask & 0x10 = 0x0)
+USE          bit  5: ✗ not pressed (64-bit mask & 0x20 = 0x0)
+LEFT         bit  9: ✗ not pressed (64-bit mask & 0x200 = 0x0)
+RIGHT        bit 10: ✗ not pressed (64-bit mask & 0x400 = 0x0)
+RIGHTCLICK   bit 11: ✗ not pressed (64-bit mask & 0x800 = 0x0)
+RELOAD       bit 13: ✗ not pressed (64-bit mask & 0x2000 = 0x0)
+SCOREBOARD   bit 16: ✗ not pressed (64-bit mask & 0x10000 = 0x0)
+WALK         bit 18: ✗ not pressed (64-bit mask & 0x40000 = 0x0)
+ZOOM         bit 24: ✗ not pressed (64-bit mask & 0x1000000 = 0x0)
+INSPECT      bit 35: ✗ not pressed (64-bit mask & 0x800000000 = 0x0)
+
+>>> ACTIVE BUTTONS: FORWARD <<<
+
+Detailed Bitwise Operations (64-bit):
+  FORWARD (bit 3):
+    64-bit mask: 0b0000000000000000000000000000000000000000000000000000000000001000
+    FORWARD flag:     0b0000000000000000000000000000000000000000000000000000000000001000
+    AND result:  0b0000000000000000000000000000000000000000000000000000000000001000 = 8 (true)
+
+
+Tick 74974: 32-bit Mask = 0x00000008, 64-bit Mask = 0x0000000800000008
+--------------------------------------------------------------------------------
+64-bit Binary: 0b0000000000000000000000000000100000000000000000000000000000001000
+32-bit Binary: 0b00000000000000000000000000001000
+
+FIRE         bit  0: ✗ not pressed (64-bit mask & 0x1 = 0x0)
+FORWARD      bit  3: ✓ PRESSED   (64-bit mask & 0x8 = 0x8)
+BACK         bit  4: ✗ not pressed (64-bit mask & 0x10 = 0x0)
+USE          bit  5: ✗ not pressed (64-bit mask & 0x20 = 0x0)
+LEFT         bit  9: ✗ not pressed (64-bit mask & 0x200 = 0x0)
+RIGHT        bit 10: ✗ not pressed (64-bit mask & 0x400 = 0x0)
+RIGHTCLICK   bit 11: ✗ not pressed (64-bit mask & 0x800 = 0x0)
+RELOAD       bit 13: ✗ not pressed (64-bit mask & 0x2000 = 0x0)
+SCOREBOARD   bit 16: ✗ not pressed (64-bit mask & 0x10000 = 0x0)
+WALK         bit 18: ✗ not pressed (64-bit mask & 0x40000 = 0x0)
+ZOOM         bit 24: ✗ not pressed (64-bit mask & 0x1000000 = 0x0)
+INSPECT      bit 35: ✓ PRESSED   (64-bit mask & 0x800000000 = 0x800000000)
+
+>>> ACTIVE BUTTONS: FORWARD, INSPECT <<<
+
+Detailed Bitwise Operations (64-bit):
+  FORWARD (bit 3):
+    64-bit mask: 0b0000000000000000000000000000100000000000000000000000000000001000
+    FORWARD flag:     0b0000000000000000000000000000000000000000000000000000000000001000
+    AND result:  0b0000000000000000000000000000000000000000000000000000000000001000 = 8 (true)
+
+  INSPECT (bit 35):
+    64-bit mask: 0b0000000000000000000000000000100000000000000000000000000000001000
+    INSPECT flag:     0b0000000000000000000000000000100000000000000000000000000000000000
+    AND result:  0b0000000000000000000000000000100000000000000000000000000000000000 = 34359738368 (true)
+
+
+Tick 74975: 32-bit Mask = 0x00000008, 64-bit Mask = 0x0000000800000008
+--------------------------------------------------------------------------------
+64-bit Binary: 0b0000000000000000000000000000100000000000000000000000000000001000
+32-bit Binary: 0b00000000000000000000000000001000
+
+FIRE         bit  0: ✗ not pressed (64-bit mask & 0x1 = 0x0)
+FORWARD      bit  3: ✓ PRESSED   (64-bit mask & 0x8 = 0x8)
+BACK         bit  4: ✗ not pressed (64-bit mask & 0x10 = 0x0)
+USE          bit  5: ✗ not pressed (64-bit mask & 0x20 = 0x0)
+LEFT         bit  9: ✗ not pressed (64-bit mask & 0x200 = 0x0)
+RIGHT        bit 10: ✗ not pressed (64-bit mask & 0x400 = 0x0)
+RIGHTCLICK   bit 11: ✗ not pressed (64-bit mask & 0x800 = 0x0)
+RELOAD       bit 13: ✗ not pressed (64-bit mask & 0x2000 = 0x0)
+SCOREBOARD   bit 16: ✗ not pressed (64-bit mask & 0x10000 = 0x0)
+WALK         bit 18: ✗ not pressed (64-bit mask & 0x40000 = 0x0)
+ZOOM         bit 24: ✗ not pressed (64-bit mask & 0x1000000 = 0x0)
+INSPECT      bit 35: ✓ PRESSED   (64-bit mask & 0x800000000 = 0x800000000)
+
+>>> ACTIVE BUTTONS: FORWARD, INSPECT <<<
+
+Detailed Bitwise Operations (64-bit):
+  FORWARD (bit 3):
+    64-bit mask: 0b0000000000000000000000000000100000000000000000000000000000001000
+    FORWARD flag:     0b0000000000000000000000000000000000000000000000000000000000001000
+    AND result:  0b0000000000000000000000000000000000000000000000000000000000001000 = 8 (true)
+
+  INSPECT (bit 35):
+    64-bit mask: 0b0000000000000000000000000000100000000000000000000000000000001000
+    INSPECT flag:     0b0000000000000000000000000000100000000000000000000000000000000000
+    AND result:  0b0000000000000000000000000000100000000000000000000000000000000000 = 34359738368 (true)
+
+
+Tick 74976: 32-bit Mask = 0x00000008, 64-bit Mask = 0x0000000800000008
+--------------------------------------------------------------------------------
+64-bit Binary: 0b0000000000000000000000000000100000000000000000000000000000001000
+32-bit Binary: 0b00000000000000000000000000001000
+
+FIRE         bit  0: ✗ not pressed (64-bit mask & 0x1 = 0x0)
+FORWARD      bit  3: ✓ PRESSED   (64-bit mask & 0x8 = 0x8)
+BACK         bit  4: ✗ not pressed (64-bit mask & 0x10 = 0x0)
+USE          bit  5: ✗ not pressed (64-bit mask & 0x20 = 0x0)
+LEFT         bit  9: ✗ not pressed (64-bit mask & 0x200 = 0x0)
+RIGHT        bit 10: ✗ not pressed (64-bit mask & 0x400 = 0x0)
+RIGHTCLICK   bit 11: ✗ not pressed (64-bit mask & 0x800 = 0x0)
+RELOAD       bit 13: ✗ not pressed (64-bit mask & 0x2000 = 0x0)
+SCOREBOARD   bit 16: ✗ not pressed (64-bit mask & 0x10000 = 0x0)
+WALK         bit 18: ✗ not pressed (64-bit mask & 0x40000 = 0x0)
+ZOOM         bit 24: ✗ not pressed (64-bit mask & 0x1000000 = 0x0)
+INSPECT      bit 35: ✓ PRESSED   (64-bit mask & 0x800000000 = 0x800000000)
+
+>>> ACTIVE BUTTONS: FORWARD, INSPECT <<<
+
+Detailed Bitwise Operations (64-bit):
+  FORWARD (bit 3):
+    64-bit mask: 0b0000000000000000000000000000100000000000000000000000000000001000
+    FORWARD flag:     0b0000000000000000000000000000000000000000000000000000000000001000
+    AND result:  0b0000000000000000000000000000000000000000000000000000000000001000 = 8 (true)
+
+  INSPECT (bit 35):
+    64-bit mask: 0b0000000000000000000000000000100000000000000000000000000000001000
+    INSPECT flag:     0b0000000000000000000000000000100000000000000000000000000000000000
+    AND result:  0b0000000000000000000000000000100000000000000000000000000000000000 = 34359738368 (true)
+
+
+Tick 74977: 32-bit Mask = 0x00000008, 64-bit Mask = 0x0000000800000008
+--------------------------------------------------------------------------------
+64-bit Binary: 0b0000000000000000000000000000100000000000000000000000000000001000
+32-bit Binary: 0b00000000000000000000000000001000
+
+FIRE         bit  0: ✗ not pressed (64-bit mask & 0x1 = 0x0)
+FORWARD      bit  3: ✓ PRESSED   (64-bit mask & 0x8 = 0x8)
+BACK         bit  4: ✗ not pressed (64-bit mask & 0x10 = 0x0)
+USE          bit  5: ✗ not pressed (64-bit mask & 0x20 = 0x0)
+LEFT         bit  9: ✗ not pressed (64-bit mask & 0x200 = 0x0)
+RIGHT        bit 10: ✗ not pressed (64-bit mask & 0x400 = 0x0)
+RIGHTCLICK   bit 11: ✗ not pressed (64-bit mask & 0x800 = 0x0)
+RELOAD       bit 13: ✗ not pressed (64-bit mask & 0x2000 = 0x0)
+SCOREBOARD   bit 16: ✗ not pressed (64-bit mask & 0x10000 = 0x0)
+WALK         bit 18: ✗ not pressed (64-bit mask & 0x40000 = 0x0)
+ZOOM         bit 24: ✗ not pressed (64-bit mask & 0x1000000 = 0x0)
+INSPECT      bit 35: ✓ PRESSED   (64-bit mask & 0x800000000 = 0x800000000)
+
+>>> ACTIVE BUTTONS: FORWARD, INSPECT <<<
+
+Detailed Bitwise Operations (64-bit):
+  FORWARD (bit 3):
+    64-bit mask: 0b0000000000000000000000000000100000000000000000000000000000001000
+    FORWARD flag:     0b0000000000000000000000000000000000000000000000000000000000001000
+    AND result:  0b0000000000000000000000000000000000000000000000000000000000001000 = 8 (true)
+
+  INSPECT (bit 35):
+    64-bit mask: 0b0000000000000000000000000000100000000000000000000000000000001000
+    INSPECT flag:     0b0000000000000000000000000000100000000000000000000000000000000000
+    AND result:  0b0000000000000000000000000000100000000000000000000000000000000000 = 34359738368 (true)
+
+
+Tick 74978: 32-bit Mask = 0x00000008, 64-bit Mask = 0x0000000800000008
+--------------------------------------------------------------------------------
+64-bit Binary: 0b0000000000000000000000000000100000000000000000000000000000001000
+32-bit Binary: 0b00000000000000000000000000001000
+
+FIRE         bit  0: ✗ not pressed (64-bit mask & 0x1 = 0x0)
+FORWARD      bit  3: ✓ PRESSED   (64-bit mask & 0x8 = 0x8)
+BACK         bit  4: ✗ not pressed (64-bit mask & 0x10 = 0x0)
+USE          bit  5: ✗ not pressed (64-bit mask & 0x20 = 0x0)
+LEFT         bit  9: ✗ not pressed (64-bit mask & 0x200 = 0x0)
+RIGHT        bit 10: ✗ not pressed (64-bit mask & 0x400 = 0x0)
+RIGHTCLICK   bit 11: ✗ not pressed (64-bit mask & 0x800 = 0x0)
+RELOAD       bit 13: ✗ not pressed (64-bit mask & 0x2000 = 0x0)
+SCOREBOARD   bit 16: ✗ not pressed (64-bit mask & 0x10000 = 0x0)
+WALK         bit 18: ✗ not pressed (64-bit mask & 0x40000 = 0x0)
+ZOOM         bit 24: ✗ not pressed (64-bit mask & 0x1000000 = 0x0)
+INSPECT      bit 35: ✓ PRESSED   (64-bit mask & 0x800000000 = 0x800000000)
+
+>>> ACTIVE BUTTONS: FORWARD, INSPECT <<<
+
+Detailed Bitwise Operations (64-bit):
+  FORWARD (bit 3):
+    64-bit mask: 0b0000000000000000000000000000100000000000000000000000000000001000
+    FORWARD flag:     0b0000000000000000000000000000000000000000000000000000000000001000
+    AND result:  0b0000000000000000000000000000000000000000000000000000000000001000 = 8 (true)
+
+  INSPECT (bit 35):
+    64-bit mask: 0b0000000000000000000000000000100000000000000000000000000000001000
+    INSPECT flag:     0b0000000000000000000000000000100000000000000000000000000000000000
+    AND result:  0b0000000000000000000000000000100000000000000000000000000000000000 = 34359738368 (true)
+
+
+Tick 74979: 32-bit Mask = 0x00000008, 64-bit Mask = 0x0000000800000008
+--------------------------------------------------------------------------------
+64-bit Binary: 0b0000000000000000000000000000100000000000000000000000000000001000
+32-bit Binary: 0b00000000000000000000000000001000
+
+FIRE         bit  0: ✗ not pressed (64-bit mask & 0x1 = 0x0)
+FORWARD      bit  3: ✓ PRESSED   (64-bit mask & 0x8 = 0x8)
+BACK         bit  4: ✗ not pressed (64-bit mask & 0x10 = 0x0)
+USE          bit  5: ✗ not pressed (64-bit mask & 0x20 = 0x0)
+LEFT         bit  9: ✗ not pressed (64-bit mask & 0x200 = 0x0)
+RIGHT        bit 10: ✗ not pressed (64-bit mask & 0x400 = 0x0)
+RIGHTCLICK   bit 11: ✗ not pressed (64-bit mask & 0x800 = 0x0)
+RELOAD       bit 13: ✗ not pressed (64-bit mask & 0x2000 = 0x0)
+SCOREBOARD   bit 16: ✗ not pressed (64-bit mask & 0x10000 = 0x0)
+WALK         bit 18: ✗ not pressed (64-bit mask & 0x40000 = 0x0)
+ZOOM         bit 24: ✗ not pressed (64-bit mask & 0x1000000 = 0x0)
+INSPECT      bit 35: ✓ PRESSED   (64-bit mask & 0x800000000 = 0x800000000)
+
+>>> ACTIVE BUTTONS: FORWARD, INSPECT <<<
+
+Detailed Bitwise Operations (64-bit):
+  FORWARD (bit 3):
+    64-bit mask: 0b0000000000000000000000000000100000000000000000000000000000001000
+    FORWARD flag:     0b0000000000000000000000000000000000000000000000000000000000001000
+    AND result:  0b0000000000000000000000000000000000000000000000000000000000001000 = 8 (true)
+
+  INSPECT (bit 35):
+    64-bit mask: 0b0000000000000000000000000000100000000000000000000000000000001000
+    INSPECT flag:     0b0000000000000000000000000000100000000000000000000000000000000000
+    AND result:  0b0000000000000000000000000000100000000000000000000000000000000000 = 34359738368 (true)
+
+
+Tick 74980: 32-bit Mask = 0x00000008, 64-bit Mask = 0x0000000800000008
+--------------------------------------------------------------------------------
+64-bit Binary: 0b0000000000000000000000000000100000000000000000000000000000001000
+32-bit Binary: 0b00000000000000000000000000001000
+
+FIRE         bit  0: ✗ not pressed (64-bit mask & 0x1 = 0x0)
+FORWARD      bit  3: ✓ PRESSED   (64-bit mask & 0x8 = 0x8)
+BACK         bit  4: ✗ not pressed (64-bit mask & 0x10 = 0x0)
+USE          bit  5: ✗ not pressed (64-bit mask & 0x20 = 0x0)
+LEFT         bit  9: ✗ not pressed (64-bit mask & 0x200 = 0x0)
+RIGHT        bit 10: ✗ not pressed (64-bit mask & 0x400 = 0x0)
+RIGHTCLICK   bit 11: ✗ not pressed (64-bit mask & 0x800 = 0x0)
+RELOAD       bit 13: ✗ not pressed (64-bit mask & 0x2000 = 0x0)
+SCOREBOARD   bit 16: ✗ not pressed (64-bit mask & 0x10000 = 0x0)
+WALK         bit 18: ✗ not pressed (64-bit mask & 0x40000 = 0x0)
+ZOOM         bit 24: ✗ not pressed (64-bit mask & 0x1000000 = 0x0)
+INSPECT      bit 35: ✓ PRESSED   (64-bit mask & 0x800000000 = 0x800000000)
+
+>>> ACTIVE BUTTONS: FORWARD, INSPECT <<<
+
+Detailed Bitwise Operations (64-bit):
+  FORWARD (bit 3):
+    64-bit mask: 0b0000000000000000000000000000100000000000000000000000000000001000
+    FORWARD flag:     0b0000000000000000000000000000000000000000000000000000000000001000
+    AND result:  0b0000000000000000000000000000000000000000000000000000000000001000 = 8 (true)
+
+  INSPECT (bit 35):
+    64-bit mask: 0b0000000000000000000000000000100000000000000000000000000000001000
+    INSPECT flag:     0b0000000000000000000000000000100000000000000000000000000000000000
+    AND result:  0b0000000000000000000000000000100000000000000000000000000000000000 = 34359738368 (true)
+
+====================================================================================================
+SUMMARY
+====================================================================================================
+Button press counts across 11 ticks (using 64-bit masks):
+  FIRE        : 0 times
+  FORWARD     : 11 times
+  BACK        : 0 times
+  USE         : 0 times
+  LEFT        : 3 times
+  RIGHT       : 0 times
+  RIGHTCLICK  : 0 times
+  RELOAD      : 0 times
+  SCOREBOARD  : 0 times
+  WALK        : 0 times
+  ZOOM        : 0 times
+  INSPECT     : 7 times
+
+Analysis complete!

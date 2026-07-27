@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo Parser Flow Graph</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+        mermaid.initialize({ startOnLoad: true });
+    </script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f4f4f4;
+        }
+        .container {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        .description {
+            margin-top: 20px;
+            line-height: 1.6;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Demo Parser Flow Graph</h1>
+        <div class="mermaid">
+flowchart TD
+    A([Start Parsing]) --> B["Input: .dem bytes"]
+    B --> C[FirstPassParser::new]
+    
+    subgraph First_Pass [Pass 1: Lightweight Scan]
+        direction TB
+        C --> D[Parse Header]
+        D --> E{Iterate Frames}
+        E -->|FullPacket| F[Store Offset & Parse StringTables]
+        E -->|SendTables| G[Parse Class Definitions]
+        E -->|ClassInfo| H[Map Classes to Serializers]
+        E -->|Other| I[Skip/Light Parse]
+        F --> J[Next Frame]
+        G --> J
+        H --> J
+        I --> J
+        J --> E
+        E -->|End of File| K[Create FirstPassOutput]
+    end
+
+    K --> L{Multithreaded?}
+    
+    subgraph Second_Pass_Parallel [Pass 2: Parallel Extraction]
+        direction TB
+        L -- Yes --> M[Split by FullPacket Offsets]
+        M --> N[Worker 1]
+        M --> O[Worker 2]
+        M --> P[Worker N]
+        
+        subgraph Worker_Logic [Worker Logic]
+            WL1[Jump to Offset] --> WL2[Parse FullPacket Context]
+            WL2 --> WL3{Iterate Frames}
+            WL3 -->|Packet| WL4[Update Entities & Events]
+            WL3 -->|Other| WL5[Process messages]
+            WL4 --> WL6{Next FullPacket?}
+            WL5 --> WL6
+            WL6 -- No --> WL3
+            WL6 -- Yes --> WL7[Stop Worker]
+        end
+        
+        N --> Worker_Logic
+        O --> Worker_Logic
+        P --> Worker_Logic
+    end
+    
+    subgraph Second_Pass_Single [Pass 2: Single Threaded]
+        L -- No --> S1[SecondPassParser::new]
+        S1 --> S2[Parse Entire File Linearly]
+    end
+
+    Worker_Logic --> Q[Combine Outputs]
+    S2 --> Q
+    
+    Q --> R[Post-Process Item Buys/Sells]
+    R --> T([Final DemoOutput])
+        </div>
+        
+        <div class="description">
+            <h2>Description</h2>
+            <ol>
+                <li><strong>First Pass</strong>: Scans for <code>FullPacket</code> synchronization points and metadata (SendTables, StringTables) without parsing full entity data.</li>
+                <li><strong>Multithreading Decision</strong>: Decides whether to split the processing based on configuration and file suitability.</li>
+                <li><strong>Second Pass</strong>: 
+                    <ul>
+                        <li><strong>Parallel</strong>: Workers sync state from a <code>FullPacket</code> and process a chunk of the file.</li>
+                        <li><strong>Single</strong>: Processes the file linearly.</li>
+                    </ul>
+                </li>
+                <li><strong>Combination</strong>: Merges outputs from all workers into the final result.</li>
+            </ol>
+        </div>
+    </div>
+</body>
+</html>

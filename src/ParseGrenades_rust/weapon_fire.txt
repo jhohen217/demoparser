@@ -1,0 +1,53 @@
+=== CS2 Weapon Fire Events with Hit Detection ===
+Generated: 2025-10-23 08:13:04 UTC
+Note: Hit detection based on player_hurt events within 2 ticks of weapon_fire
+Total weapon fire events: 26
+
+Note: UserID and ItemID fields not available in weapon_fire events
+
+============================================================================================================================================
+Tick       Weapon                    User                 Hit Player                     Victim SteamID       Damage     Kill      
+============================================================================================================================================
+23914      weapon_m4a1               Knothsa              MISS                           -                    -          NO        
+23920      weapon_m4a1               Knothsa              ThatRealNeat                   76561198045078926    126        YES       
+23926      weapon_m4a1               Knothsa              MISS                           -                    -          NO        
+23932      weapon_m4a1               Knothsa              MISS                           -                    -          NO        
+23937      weapon_m4a1               Knothsa              MISS                           -                    -          NO        
+23943      weapon_m4a1               Knothsa              MISS                           -                    -          NO        
+23992      weapon_m4a1               Knothsa              7Newt7                         76561198119453567    31         NO        
+23998      weapon_m4a1               Knothsa              7Newt7                         76561198119453567    31         NO        
+24003      weapon_m4a1               Knothsa              MISS                           -                    -          NO        
+24009      weapon_m4a1               Knothsa              MISS                           -                    -          NO        
+24015      weapon_m4a1               Knothsa              MISS                           -                    -          NO        
+24036      weapon_m4a1               Knothsa              MISS                           -                    -          NO        
+24042      weapon_m4a1               Knothsa              MISS                           -                    -          NO        
+24048      weapon_m4a1               Knothsa              MISS                           -                    -          NO        
+24053      weapon_m4a1               Knothsa              7Newt7                         76561198119453567    31         YES       
+24059      weapon_m4a1               Knothsa              MISS                           -                    -          NO        
+24065      weapon_m4a1               Knothsa              Ho41                           76561198987094392    32         NO        
+24071      weapon_m4a1               Knothsa              MISS                           -                    -          NO        
+24076      weapon_m4a1               Knothsa              -_-Turboo-_-                   76561198142067639    129        YES       
+24082      weapon_m4a1               Knothsa              MISS                           -                    -          NO        
+24088      weapon_m4a1               Knothsa              Ho41                           76561198987094392    32         NO        
+24094      weapon_m4a1               Knothsa              Ho41                           76561198987094392    32         NO        
+24100      weapon_m4a1               Knothsa              MISS                           -                    -          NO        
+24105      weapon_m4a1               Knothsa              Ho41                           76561198987094392    32         YES       
+24111      weapon_m4a1               Knothsa              MISS                           -                    -          NO        
+24117      weapon_m4a1               Knothsa              MISS                           -                    -          NO        
+========================================================================================================================
+
+ACCURACY STATISTICS:
+------------------------------------------------------------
+Total Shots:  26
+Hits:         9
+Kills:        4
+Misses:       17
+Hit Rate:     34.6%
+Kill Rate:    15.4%
+Total Damage: 476
+------------------------------------------------------------
+
+WEAPON USAGE STATISTICS:
+------------------------------------------------------------
+weapon_m4a1                                 26 shots
+------------------------------------------------------------

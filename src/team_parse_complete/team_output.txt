@@ -1,0 +1,126 @@
+=== Enhanced Team Parser - Multi-Tick Comparison ===
+Demo: D:/test4/1-1b284e17-e8de-4644-bf3d-19c705f5a08b.dem
+Testing team changes between tick 14268 (first half) and tick 112760 (second half)
+
+
+=== Parsing Tick: 14268 ===
+=== Debug: Parser Output Info ===
+Player metadata count: 10
+Df columns count: 9
+Target tick: 14268
+
+=== Available Properties ===
+Property ID 100000001: Unknown (len: 10)
+Property ID 100000013: Unknown (len: 10)
+Property ID 3168: CCSPlayerController.m_iszPlayerName (len: 10)
+Property ID 100000014: Unknown (len: 10) - Sample U64: 76561198086466977
+Property ID 100000003: Unknown (len: 10)
+Property ID 3164: CCSPlayerController.m_iTeamNum (len: 10)
+Property ID 3471: CCSPlayerPawn.m_iTeamNum (len: 10)
+Property ID 100000015: Unknown (len: 10)
+Property ID 3169: CCSPlayerController.m_steamID (len: 10)
+
+Attempting to extract tick-specific team data...
+Property 100000001 has no name mapping
+Property 100000013 has no name mapping
+Examining property 3168: 'CCSPlayerController.m_iszPlayerName'
+✓ Found mapped player name property: CCSPlayerController.m_iszPlayerName
+Property 100000014 has no name mapping
+Property 100000003 has no name mapping
+Examining property 3164: 'CCSPlayerController.m_iTeamNum'
+✓ Found tick-specific team property: CCSPlayerController.m_iTeamNum
+Examining property 3471: 'CCSPlayerPawn.m_iTeamNum'
+✓ Found tick-specific team property: CCSPlayerPawn.m_iTeamNum
+Property 100000015 has no name mapping
+Examining property 3169: 'CCSPlayerController.m_steamID'
+✓ Found mapped steamid property: CCSPlayerController.m_steamID
+Found property IDs - steamid: Some(3169), team: Some(3471), name: Some(3168)
+Processing 10 data points (steamid: 10, team: 10)
+Successfully extracted 10 players from tick-specific data
+=== Team Information (Tick: 14268) ===
+Counter-Terrorist Team:
+  SteamID: 76561198086466977 | Nickname: Fresh_Aqua | Team: CT
+  SteamID: 76561198095824982 | Nickname: Betty_Whap | Team: CT
+  SteamID: 76561198172393142 | Nickname: Cade_A | Team: CT
+  SteamID: 76561198120760902 | Nickname: LethalxWow | Team: CT
+  SteamID: 76561198289443045 | Nickname: StevieOnCon | Team: CT
+
+Terrorist Team:
+  SteamID: 76561198280387009 | Nickname: --_Logan_-- | Team: T
+  SteamID: 76561198365288295 | Nickname: speedfreak0 | Team: T
+  SteamID: 76561198152820357 | Nickname: snofmj | Team: T
+  SteamID: 76561198206333360 | Nickname: Dino-1 | Team: T
+  SteamID: 76561198860144309 | Nickname: Shh | Team: T
+
+Total players found: 10
+
+=== Parsing Tick: 112760 ===
+=== Debug: Parser Output Info ===
+Player metadata count: 10
+Df columns count: 9
+Target tick: 112760
+
+=== Available Properties ===
+Property ID 100000003: Unknown (len: 10)
+Property ID 3169: CCSPlayerController.m_steamID (len: 10)
+Property ID 100000001: Unknown (len: 10)
+Property ID 100000014: Unknown (len: 10) - Sample U64: 76561198086466977
+Property ID 3164: CCSPlayerController.m_iTeamNum (len: 10)
+Property ID 3471: CCSPlayerPawn.m_iTeamNum (len: 10)
+Property ID 100000015: Unknown (len: 10)
+Property ID 100000013: Unknown (len: 10)
+Property ID 3168: CCSPlayerController.m_iszPlayerName (len: 10)
+
+Attempting to extract tick-specific team data...
+Property 100000003 has no name mapping
+Examining property 3169: 'CCSPlayerController.m_steamID'
+✓ Found mapped steamid property: CCSPlayerController.m_steamID
+Property 100000001 has no name mapping
+Property 100000014 has no name mapping
+Examining property 3164: 'CCSPlayerController.m_iTeamNum'
+✓ Found tick-specific team property: CCSPlayerController.m_iTeamNum
+Examining property 3471: 'CCSPlayerPawn.m_iTeamNum'
+✓ Found tick-specific team property: CCSPlayerPawn.m_iTeamNum
+Property 100000015 has no name mapping
+Property 100000013 has no name mapping
+Examining property 3168: 'CCSPlayerController.m_iszPlayerName'
+✓ Found mapped player name property: CCSPlayerController.m_iszPlayerName
+Found property IDs - steamid: Some(3169), team: Some(3471), name: Some(3168)
+Processing 10 data points (steamid: 10, team: 10)
+Successfully extracted 10 players from tick-specific data
+=== Team Information (Tick: 112760) ===
+Counter-Terrorist Team:
+  SteamID: 76561198280387009 | Nickname: --_Logan_-- | Team: CT
+  SteamID: 76561198365288295 | Nickname: speedfreak0 | Team: CT
+  SteamID: 76561198152820357 | Nickname: snofmj | Team: CT
+  SteamID: 76561198206333360 | Nickname: Dino-1 | Team: CT
+  SteamID: 76561198860144309 | Nickname: Shh | Team: CT
+
+Terrorist Team:
+  SteamID: 76561198086466977 | Nickname: Fresh_Aqua | Team: T
+  SteamID: 76561198095824982 | Nickname: Betty_Whap | Team: T
+  SteamID: 76561198172393142 | Nickname: Cade_A | Team: T
+  SteamID: 76561198120760902 | Nickname: LethalxWow | Team: T
+  SteamID: 76561198289443045 | Nickname: StevieOnCon | Team: T
+
+Total players found: 10
+
+=== TEAM COMPARISON ===
+Comparing teams between tick 14268 and tick 112760
+
+🔄 TEAM CHANGES DETECTED!
+The following players changed teams:
+  Fresh_Aqua (SteamID: 76561198086466977) changed from CT to T
+  --_Logan_-- (SteamID: 76561198280387009) changed from T to CT
+  speedfreak0 (SteamID: 76561198365288295) changed from T to CT
+  Betty_Whap (SteamID: 76561198095824982) changed from CT to T
+  Cade_A (SteamID: 76561198172393142) changed from CT to T
+  snofmj (SteamID: 76561198152820357) changed from T to CT
+  LethalxWow (SteamID: 76561198120760902) changed from CT to T
+  Dino-1 (SteamID: 76561198206333360) changed from T to CT
+  Shh (SteamID: 76561198860144309) changed from T to CT
+  StevieOnCon (SteamID: 76561198289443045) changed from CT to T
+
+Players who stayed on the same team: 0
+Players who changed teams: 10
+

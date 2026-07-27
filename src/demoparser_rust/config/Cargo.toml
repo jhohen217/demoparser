@@ -1,0 +1,11 @@
+[package]
+name = "config"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+# No external dependencies - uses only std library for INI parsing
+
+[lib]
+name = "config"
+path = "mod.rs"

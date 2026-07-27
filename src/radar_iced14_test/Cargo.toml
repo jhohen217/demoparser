@@ -1,0 +1,26 @@
+[package]
+name = "radar_iced14_test"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "radar_test"
+path = "src/main.rs"
+
+[dependencies]
+# Iced 0.14
+iced = { version = "0.14", features = ["canvas", "image", "advanced"] }
+
+# Data loading
+ndarray = "0.15"
+ndarray-npy = "0.8"
+
+# Image handling
+image = "0.24"
+
+# Error handling
+anyhow = "1.0"
+
+# Serialization (for NPZ metadata)
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"

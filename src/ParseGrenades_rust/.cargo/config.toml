@@ -1,0 +1,2 @@
+[env]
+PROTOC = "C:\\demoparser\\protoc\\bin\\protoc.exe"

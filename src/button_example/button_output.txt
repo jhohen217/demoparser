@@ -1,0 +1,91 @@
+=== CS2 Button Parsing Demonstration ===
+This example shows how button states are extracted from a single bitmask value.
+
+Demo: D:\test4\1-1b284e17-e8de-4644-bf3d-19c705f5a08b.dem
+Target SteamID: 76561198289443045
+Target Tick: 11849
+============================================================
+Demo parsed successfully!
+============================================================
+BUTTON PARSING ANALYSIS
+============================================================
+Found 1 data points
+Found target data at index: 0
+------------------------------------------------------------
+STEP 1: RAW BUTTON MASK EXTRACTION
+------------------------------------------------------------
+Available button-related properties:
+  CCSPlayerPawn.CCSPlayer_MovementServices.m_nButtonDownMaskPrev (ID: 3578): "Some(521)"
+
+Primary button mask: 0x00000209 (521)
+------------------------------------------------------------
+STEP 2: BUTTON BIT MAPPING
+------------------------------------------------------------
+CS2 Button Bit Mapping (from parser/src/maps.rs):
+  FORWARD      bit  3 (value     8): ✓ PRESSED
+  BACK         bit  4 (value    16): ✗ NOT PRESSED
+  USE          bit  5 (value    32): ✗ NOT PRESSED
+  LEFT         bit  9 (value   512): ✓ PRESSED
+  RIGHT        bit 10 (value  1024): ✗ NOT PRESSED
+  RIGHTCLICK   bit 11 (value  2048): ✗ NOT PRESSED
+  RELOAD       bit 13 (value  8192): ✗ NOT PRESSED
+  FIRE         bit  0 (value     1): ✓ PRESSED
+  SCOREBOARD   bit 16 (value 65536): ✗ NOT PRESSED
+  WALK         bit 18 (value 262144): ✗ NOT PRESSED
+  ZOOM         bit 24 (value 16777216): ✗ NOT PRESSED
+  INSPECT      bit 35 (value 34359738368): ✗ NOT PRESSED
+------------------------------------------------------------
+STEP 3: BITWISE OPERATION DEMONSTRATION
+------------------------------------------------------------
+Raw button mask: 0b0000000000000000000000000000000000000000000000000000001000001001
+                 521 (binary representation)
+
+Detailed bitwise AND operations for active buttons:
+FORWARD:
+  Button mask:    0b0000000000000000000000000000000000000000000000000000001000001001
+  FORWARD flag:       0b0000000000000000000000000000000000000000000000000000000000001000 (bit 3)
+  AND result:     0b0000000000000000000000000000000000000000000000000000000000001000 = 8 (true)
+
+LEFT:
+  Button mask:    0b0000000000000000000000000000000000000000000000000000001000001001
+  LEFT flag:       0b0000000000000000000000000000000000000000000000000000001000000000 (bit 9)
+  AND result:     0b0000000000000000000000000000000000000000000000000000001000000000 = 512 (true)
+
+FIRE:
+  Button mask:    0b0000000000000000000000000000000000000000000000000000001000001001
+  FIRE flag:       0b0000000000000000000000000000000000000000000000000000000000000001 (bit 0)
+  AND result:     0b0000000000000000000000000000000000000000000000000000000000000001 = 1 (true)
+
+------------------------------------------------------------
+STEP 4: COMPARISON WITH INDIVIDUAL BUTTON PROPERTIES
+------------------------------------------------------------
+Individual button properties from parser:
+  FORWARD      Mask: true  Property: N/A   - No property
+  BACK         Mask: false Property: N/A   - No property
+  USE          Mask: false Property: N/A   - No property
+  LEFT         Mask: true  Property: N/A   - No property
+  RIGHT        Mask: false Property: N/A   - No property
+  RIGHTCLICK   Mask: false Property: N/A   - No property
+  RELOAD       Mask: false Property: N/A   - No property
+  FIRE         Mask: true  Property: N/A   - No property
+  SCOREBOARD   Mask: false Property: N/A   - No property
+  WALK         Mask: false Property: N/A   - No property
+  ZOOM         Mask: false Property: N/A   - No property
+  INSPECT      Mask: false Property: N/A   - No property
+============================================================
+KEY INSIGHTS
+============================================================
+1. All button states come from a SINGLE property:
+   'CCSPlayerPawn.CCSPlayer_MovementServices.m_nButtonDownMaskPrev'
+
+2. This is why your image shows all buttons with the same 'real name' -
+   they're all derived from this one bitmask value!
+
+3. The parser uses bitwise AND operations to extract individual buttons:
+   button_pressed = (button_mask & button_flag) != 0
+
+4. This approach is highly efficient:
+   - Storage: All buttons in 64 bits
+   - Network: Only one value transmitted
+   - Performance: Fast bitwise operations
+============================================================
