@@ -6,6 +6,7 @@
 pub mod formatting;
 pub mod metadata;
 pub mod schema;
+pub mod tick_assets;
 
 use duckdb::{params, Connection, Result as DuckResult};
 use interface::models::collection::KillCollection;

@@ -11,6 +11,7 @@ use super::data_types::TickRecord;
 use super::weapon_inspect;
 use crate::collection_buffer::CollectionBuffer;
 use anyhow::{anyhow, Result};
+use interface::models::tick_asset::{AssetFormat, AssetStatus, TickAsset};
 use parser::parse_demo::Parser;
 use std::collections::HashMap;
 use std::path::PathBuf;
@@ -305,6 +306,10 @@ impl CollectionProcessor {
 
         // Both outputs go through a temp file and an atomic rename, so an interrupted run
         // can never leave a truncated file that the skip check above would later accept.
+        // Each write is described into `assets` so the database records what is actually on
+        // disk, per format, rather than a single opaque TickData flag.
+        let mut assets: Vec<TickAsset> = Vec::new();
+
         if need_npz {
             super::atomic_write::write_atomically(&npz_path, |temp| {
                 super::npz_output::write_collection_npz(
@@ -321,6 +326,12 @@ impl CollectionProcessor {
                     self.config.pad_ticks,
                 )
             })?;
+            assets.push(self.describe_asset(
+                collection,
+                &npz_path,
+                AssetFormat::Npz,
+                super::npz_output::NPZ_FORMAT_VERSION as i32,
+            ));
         }
 
         // S2R is the flat binary format for the S2DVRMod s&box editor, written alongside
@@ -344,6 +355,28 @@ impl CollectionProcessor {
                     "Warning: Failed to write S2R for collection {}: {}",
                     collection.collection_num, e
                 );
+                // Record the failure rather than leaving a silent gap: a missing row and a
+                // failed row mean different things when reconciling the database to disk.
+                assets.push(TickAsset {
+                    demo_name: collection.demo_name.trim_end_matches(".dem").to_string(),
+                    collection_num: collection.collection_num as i32,
+                    collection_type: collection.collection_type.clone(),
+                    folder: collection.folder.clone(),
+                    format: AssetFormat::S2r,
+                    format_version: super::s2r_output::S2R_VERSION as i32,
+                    path: s2r_path.to_string_lossy().to_string(),
+                    size_bytes: 0,
+                    checksum: String::new(),
+                    status: AssetStatus::Failed,
+                    grenade_traj: self.config.grenade_trajectory_mode as i32,
+                });
+            } else {
+                assets.push(self.describe_asset(
+                    collection,
+                    &s2r_path,
+                    AssetFormat::S2r,
+                    super::s2r_output::S2R_VERSION as i32,
+                ));
             }
         }
 
@@ -384,6 +417,8 @@ impl CollectionProcessor {
                     collection.collection_num
                 );
             }
+
+            buffer.record_assets(assets);
         } else {
             // Queue DuckDB update for batched processing (legacy path)
             self.queue_duckdb_update(collection, &util_thrown, &grenade_stats, duckdb_updates)?;
@@ -402,6 +437,46 @@ impl CollectionProcessor {
             output_path: npz_path,
             records_count: grouped_records.values().map(|v| v.len()).sum(),
         })
+    }
+
+    /// Describe a freshly written output file for the `tick_assets` table.
+    ///
+    /// Size and checksum are read back from the file that actually landed, so the recorded
+    /// row describes disk rather than intent. If the file cannot be read the asset is
+    /// marked failed rather than recorded as complete with unknown contents.
+    fn describe_asset(
+        &self,
+        collection: &Collection,
+        path: &std::path::Path,
+        format: AssetFormat,
+        format_version: i32,
+    ) -> TickAsset {
+        let (size_bytes, checksum, status) =
+            match interface::models::tick_asset::checksum_file(path) {
+                Ok((size, sum)) => (size, sum, AssetStatus::Complete),
+                Err(e) => {
+                    eprintln!(
+                        "Warning: wrote {} but could not read it back: {}",
+                        path.display(),
+                        e
+                    );
+                    (0, String::new(), AssetStatus::Failed)
+                }
+            };
+
+        TickAsset {
+            demo_name: collection.demo_name.trim_end_matches(".dem").to_string(),
+            collection_num: collection.collection_num as i32,
+            collection_type: collection.collection_type.clone(),
+            folder: collection.folder.clone(),
+            format,
+            format_version,
+            path: path.to_string_lossy().to_string(),
+            size_bytes,
+            checksum,
+            status,
+            grenade_traj: self.config.grenade_trajectory_mode as i32,
+        }
     }
 
     /// Determine if a collection should be processed based on type filters

@@ -3,7 +3,10 @@ use std::collections::HashSet;
 
 /// Schema revision this build expects. Bump when adding a migration, and extend
 /// `initialize_tables` to apply it only when `current_schema_version` is lower.
-pub const SCHEMA_VERSION: i64 = 1;
+///
+/// v1 — additive columns previously applied by an unconditional ALTER loop
+/// v2 — `tick_assets`: one row per (collection, output format)
+pub const SCHEMA_VERSION: i64 = 2;
 
 /// Configure DuckDB for optimal write performance
 pub fn configure_performance(conn: &Connection) -> DuckResult<()> {
@@ -142,12 +145,48 @@ pub fn initialize_tables(conn: &Connection) -> DuckResult<()> {
         [],
     )?;
 
-    // Additive column migrations, only when this database has not already had them.
-    if current_schema_version(conn)? < SCHEMA_VERSION {
+    let applied = current_schema_version(conn)?;
+
+    // v1 — additive columns previously handled by an unconditional ALTER loop
+    if applied < 1 {
         ensure_columns_exist(conn)?;
-        record_schema_version(conn, SCHEMA_VERSION, "additive columns through v1")?;
+        record_schema_version(conn, 1, "additive columns through v1")?;
     }
 
+    // v2 — per-format tick asset records
+    if applied < 2 {
+        create_tick_assets_table(conn)?;
+        record_schema_version(conn, 2, "tick_assets table")?;
+    }
+
+    Ok(())
+}
+
+/// One row per (collection, output format).
+///
+/// The collection row's single `TickData` flag cannot say which formats exist, what
+/// version they were written at, or whether the file on disk is still the one recorded.
+/// Keyed on `collection_num` rather than `round`, because two players can each produce a
+/// collection in the same round.
+pub fn create_tick_assets_table(conn: &Connection) -> DuckResult<()> {
+    conn.execute(
+        "CREATE TABLE IF NOT EXISTS tick_assets (
+            demo_name TEXT NOT NULL,
+            collection_num INTEGER NOT NULL,
+            collection_type TEXT,
+            folder TEXT,
+            format TEXT NOT NULL,
+            format_version INTEGER,
+            path TEXT,
+            size_bytes BIGINT,
+            checksum TEXT,
+            status TEXT,
+            grenade_traj INTEGER,
+            written_at TIMESTAMP,
+            PRIMARY KEY (demo_name, collection_num, format)
+        )",
+        [],
+    )?;
     Ok(())
 }
 
@@ -267,13 +306,58 @@ mod tests {
     fn initialising_twice_is_idempotent() {
         let conn = fresh();
         initialize_tables(&conn).unwrap();
-        initialize_tables(&conn).unwrap();
-
-        assert_eq!(current_schema_version(&conn).unwrap(), SCHEMA_VERSION);
-        let recorded: i64 = conn
+        let after_first: i64 = conn
             .query_row("SELECT COUNT(*) FROM schema_migrations", [], |r| r.get(0))
             .unwrap();
-        assert_eq!(recorded, 1, "the migration must be recorded exactly once");
+
+        initialize_tables(&conn).unwrap();
+        let after_second: i64 = conn
+            .query_row("SELECT COUNT(*) FROM schema_migrations", [], |r| r.get(0))
+            .unwrap();
+
+        assert_eq!(current_schema_version(&conn).unwrap(), SCHEMA_VERSION);
+        assert_eq!(
+            after_first, after_second,
+            "a second run must not record migrations again"
+        );
+        assert_eq!(
+            after_first, SCHEMA_VERSION,
+            "every migration up to SCHEMA_VERSION should be recorded once"
+        );
+    }
+
+    #[test]
+    fn tick_assets_is_created_and_recorded_as_v2() {
+        let conn = fresh();
+        initialize_tables(&conn).unwrap();
+
+        assert!(existing_columns(&conn, "tick_assets")
+            .unwrap()
+            .contains("checksum"));
+        let has_v2: i64 = conn
+            .query_row(
+                "SELECT COUNT(*) FROM schema_migrations WHERE version = 2",
+                [],
+                |r| r.get(0),
+            )
+            .unwrap();
+        assert_eq!(has_v2, 1);
+    }
+
+    /// A database already at v1 must gain only v2, not re-run the column migration.
+    #[test]
+    fn a_v1_database_is_upgraded_to_v2_only() {
+        let conn = fresh();
+        initialize_tables(&conn).unwrap();
+        conn.execute("DELETE FROM schema_migrations WHERE version = 2", [])
+            .unwrap();
+        conn.execute("DROP TABLE tick_assets", []).unwrap();
+        assert_eq!(current_schema_version(&conn).unwrap(), 1);
+
+        initialize_tables(&conn).unwrap();
+
+        assert_eq!(current_schema_version(&conn).unwrap(), 2);
+        assert!(existing_columns(&conn, "tick_assets").unwrap().contains("path"));
     }
 
     /// A database written by an older build lacks some columns; adoption must add exactly

@@ -97,7 +97,9 @@ use std::path::Path;
 // ─── Format constants ─────────────────────────────────────────────────────────
 
 const S2R_MAGIC: &[u8; 4] = b"S2RF";
-const S2R_VERSION: u16 = 5;
+/// Format revision written into the header. Recorded per asset in `tick_assets` so a stale
+/// output is detectable in SQL rather than only by reading the file back.
+pub const S2R_VERSION: u16 = 5;
 
 const HEADER_SIZE: u32 = 64;
 const PLAYER_ENTRY_SIZE: u32 = 46; // 8 + 32 + 1 + 2 + 3 (added frame_count: u16)

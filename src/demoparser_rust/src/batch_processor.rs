@@ -244,6 +244,7 @@ pub fn write_buffered_collections_to_duckdb(
 
     // Get grouped collections from buffer
     let grouped_collections = buffer.get_grouped_collections();
+    let mut grouped_assets = buffer.get_grouped_assets();
 
     // Load the kill_collection_master config (for potential future use)
     let _master_config = kill_collection_master::config::AppConfig::load()
@@ -277,6 +278,13 @@ pub fn write_buffered_collections_to_duckdb(
             folder
         );
         master_writer.write_master_csv(&collections, Some(&lock))?;
+
+        // Record which tick-data files were written for this group, into the same database
+        // and under the same lock.
+        if let Some(assets) = grouped_assets.remove(&(collection_type.clone(), folder.clone())) {
+            println!("  Recording {} tick assets...", assets.len());
+            master_writer.write_tick_assets(&assets, Some(&lock))?;
+        }
 
         // Track the updated DuckDB file
         let duckdb_path = output_dir.join(format!(

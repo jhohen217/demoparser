@@ -17,6 +17,10 @@ use std::collections::HashMap;
 use std::fs::File;
 use std::path::Path;
 
+/// Major revision of the NPZ schema (the leading component of `SchemaInfo::version`).
+/// Recorded per asset in `tick_assets` so a stale output is detectable in SQL.
+pub const NPZ_FORMAT_VERSION: u16 = 1;
+
 /// Schema version information for NPZ format
 #[derive(Debug, Serialize)]
 pub struct SchemaInfo {

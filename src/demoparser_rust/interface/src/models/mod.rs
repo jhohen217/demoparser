@@ -4,4 +4,5 @@
 
 pub mod collection;
 pub mod kill;
+pub mod tick_asset;
 pub mod tick_data;

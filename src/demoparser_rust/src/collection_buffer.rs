@@ -6,6 +6,7 @@
 
 use dashmap::DashMap;
 use interface::models::collection::KillCollection;
+use interface::models::tick_asset::TickAsset;
 use std::collections::HashMap;
 
 /// Type alias for collection key: (collection_type, folder, demo_name, collection_num)
@@ -33,6 +34,9 @@ pub struct CollectionBuffer {
     /// Key: (collection_type, folder, demo_name, collection_num)
     /// Value: BufferedCollection with tickbytick completion status
     collections: DashMap<CollectionKey, BufferedCollection>,
+    /// Tick-data assets written during this batch, keyed the same way as collections so a
+    /// re-run of one collection replaces its own rows and nothing else.
+    assets: DashMap<CollectionKey, Vec<TickAsset>>,
 }
 
 /// A buffered collection with metadata about tickbytick processing
@@ -49,7 +53,37 @@ impl CollectionBuffer {
     pub fn new() -> Self {
         Self {
             collections: DashMap::new(),
+            assets: DashMap::new(),
         }
+    }
+
+    /// Record the tick-data assets written for one collection, replacing any previously
+    /// recorded for it.
+    pub fn record_assets(&self, assets: Vec<TickAsset>) {
+        let Some(first) = assets.first() else {
+            return;
+        };
+        let key = (
+            first.collection_type.clone(),
+            first.folder.clone(),
+            normalize_demo_name(&first.demo_name),
+            first.collection_num as u32,
+        );
+        self.assets.insert(key, assets);
+    }
+
+    /// All recorded assets grouped by (collection_type, folder), matching the grouping used
+    /// to write collections so both can be flushed to the same database file.
+    pub fn get_grouped_assets(&self) -> HashMap<(String, String), Vec<TickAsset>> {
+        let mut grouped: HashMap<(String, String), Vec<TickAsset>> = HashMap::new();
+        for entry in self.assets.iter() {
+            let (collection_type, folder, _demo, _num) = entry.key();
+            grouped
+                .entry((collection_type.clone(), folder.clone()))
+                .or_default()
+                .extend(entry.value().iter().cloned());
+        }
+        grouped
     }
 
     /// Add a collection to the buffer
@@ -142,6 +176,7 @@ impl CollectionBuffer {
     /// Clear all collections from the buffer
     pub fn clear(&self) {
         self.collections.clear();
+        self.assets.clear();
     }
 
     /// Get statistics about tickbytick completion
@@ -175,6 +210,7 @@ impl Default for CollectionBuffer {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use interface::models::tick_asset::AssetFormat;
 
     fn create_test_collection(demo_name: &str, round: i32, collection_num: i32) -> KillCollection {
         KillCollection {
@@ -291,6 +327,69 @@ mod tests {
         assert!(buffer.update_with_tickbytick(
             "ACE", "test", "demo1.dem", 1, "", 0, 0, 0, 0.0, "",
         ));
+    }
+
+    fn test_asset(collection_num: i32, format: AssetFormat) -> TickAsset {
+        TickAsset {
+            demo_name: "demo1.dem".to_string(),
+            collection_num,
+            collection_type: "ACE".to_string(),
+            folder: "test".to_string(),
+            format,
+            format_version: 5,
+            path: "out.s2r".to_string(),
+            size_bytes: 128,
+            checksum: "0123456789abcdef".to_string(),
+            status: interface::models::tick_asset::AssetStatus::Complete,
+            grenade_traj: 1,
+        }
+    }
+
+    #[test]
+    fn assets_group_alongside_their_collections() {
+        let buffer = CollectionBuffer::new();
+        buffer.record_assets(vec![
+            test_asset(1, AssetFormat::Npz),
+            test_asset(1, AssetFormat::S2r),
+        ]);
+        buffer.record_assets(vec![test_asset(2, AssetFormat::S2r)]);
+
+        let grouped = buffer.get_grouped_assets();
+        let group = grouped
+            .get(&("ACE".to_string(), "test".to_string()))
+            .expect("assets group by type and folder like collections do");
+        assert_eq!(group.len(), 3);
+    }
+
+    /// Re-running one collection replaces its own asset rows and leaves others alone.
+    #[test]
+    fn re_recording_a_collection_replaces_only_its_own_assets() {
+        let buffer = CollectionBuffer::new();
+        buffer.record_assets(vec![
+            test_asset(1, AssetFormat::Npz),
+            test_asset(1, AssetFormat::S2r),
+        ]);
+        buffer.record_assets(vec![test_asset(2, AssetFormat::S2r)]);
+
+        // collection 1 re-run, this time producing only S2R
+        buffer.record_assets(vec![test_asset(1, AssetFormat::S2r)]);
+
+        let grouped = buffer.get_grouped_assets();
+        let group = &grouped[&("ACE".to_string(), "test".to_string())];
+        assert_eq!(group.len(), 2, "1's stale NPZ row must be gone, 2 untouched");
+        assert!(group.iter().all(|a| a.format == AssetFormat::S2r));
+    }
+
+    #[test]
+    fn clearing_the_buffer_also_clears_assets() {
+        let buffer = CollectionBuffer::new();
+        buffer.add_collection(create_test_collection("demo1.dem", 5, 1));
+        buffer.record_assets(vec![test_asset(1, AssetFormat::S2r)]);
+
+        buffer.clear();
+
+        assert_eq!(buffer.len(), 0);
+        assert!(buffer.get_grouped_assets().is_empty());
     }
 
     #[test]

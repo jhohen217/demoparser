@@ -2506,6 +2506,7 @@ dependencies = [
  "parser",
  "serde",
  "serde_json",
+ "tempfile",
  "zstd",
 ]
 

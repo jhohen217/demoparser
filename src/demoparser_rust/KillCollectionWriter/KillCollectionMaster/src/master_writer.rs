@@ -106,17 +106,53 @@ impl MasterWriter {
         Ok(())
     }
 
+    /// Path of the DuckDB file this writer maintains.
+    ///
+    /// Uppercase collection type to match the expected format
+    /// (ACE_test3.duckdb, not ace_test3.duckdb).
+    fn duckdb_path(&self) -> PathBuf {
+        self.master_path.with_file_name(format!(
+            "{}_{}.duckdb",
+            self.collection_type.to_uppercase(),
+            self.folder
+        ))
+    }
+
+    /// Record tick-data assets for this type/folder.
+    ///
+    /// Separate from `write_master_csv` because assets describe files on disk rather than
+    /// collection contents, and a collection can have zero, one or two of them.
+    pub fn write_tick_assets(
+        &self,
+        assets: &[interface::models::tick_asset::TickAsset],
+        lock: Option<&Arc<Mutex<()>>>,
+    ) -> io::Result<()> {
+        if assets.is_empty() {
+            return Ok(());
+        }
+
+        let _lock_guard = lock.map(|l| l.lock().unwrap());
+        let conn = duckdb::Connection::open(self.duckdb_path()).map_err(|e| {
+            io::Error::new(io::ErrorKind::Other, format!("DuckDB open error: {}", e))
+        })?;
+        crate::duckdb::schema::initialize_tables(&conn).map_err(|e| {
+            io::Error::new(io::ErrorKind::Other, format!("DuckDB schema error: {}", e))
+        })?;
+        crate::duckdb::tick_assets::record_tick_assets(&conn, assets).map_err(|e| {
+            io::Error::new(
+                io::ErrorKind::Other,
+                format!("DuckDB tick_assets write error: {}", e),
+            )
+        })?;
+
+        Ok(())
+    }
+
     /// Write DuckDB file by appending only new collections
     /// This is much more efficient than rewriting all collections
     /// Note: Metadata recalculation is skipped here and should be done at batch end
     fn write_duckdb_file(&self, new_collections: &[KillCollection]) -> io::Result<()> {
-        // Generate DuckDB file path based on CSV path
-        // Use uppercase for collection type to match expected format (ACE_test3.duckdb, not ace_test3.duckdb)
-        let duckdb_path = self.master_path.with_file_name(format!(
-            "{}_{}.duckdb",
-            self.collection_type.to_uppercase(),
-            self.folder
-        ));
+        let duckdb_path = self.duckdb_path();
 
         // Create DuckDB writer
         let duckdb_writer = DuckDBWriter::new(
