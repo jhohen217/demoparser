@@ -1,4 +1,9 @@
 use duckdb::{Connection, Result as DuckResult};
+use std::collections::HashSet;
+
+/// Schema revision this build expects. Bump when adding a migration, and extend
+/// `initialize_tables` to apply it only when `current_schema_version` is lower.
+pub const SCHEMA_VERSION: i64 = 1;
 
 /// Configure DuckDB for optimal write performance
 pub fn configure_performance(conn: &Connection) -> DuckResult<()> {
@@ -127,13 +132,66 @@ pub fn initialize_tables(conn: &Connection) -> DuckResult<()> {
         [],
     )?;
 
-    // Check if columns exist and add them if not (migration)
-    ensure_columns_exist(conn)?;
+    // Track which schema changes have been applied so they are not retried per connection
+    conn.execute(
+        "CREATE TABLE IF NOT EXISTS schema_migrations (
+            version INTEGER PRIMARY KEY,
+            description TEXT,
+            applied_at TIMESTAMP
+        )",
+        [],
+    )?;
+
+    // Additive column migrations, only when this database has not already had them.
+    if current_schema_version(conn)? < SCHEMA_VERSION {
+        ensure_columns_exist(conn)?;
+        record_schema_version(conn, SCHEMA_VERSION, "additive columns through v1")?;
+    }
 
     Ok(())
 }
 
-/// Ensure new columns exist in the table (for existing DBs)
+/// Highest migration version recorded against this database, or 0 if none.
+pub fn current_schema_version(conn: &Connection) -> DuckResult<i64> {
+    conn.query_row(
+        "SELECT COALESCE(MAX(version), 0) FROM schema_migrations",
+        [],
+        |row| row.get(0),
+    )
+}
+
+fn record_schema_version(conn: &Connection, version: i64, description: &str) -> DuckResult<()> {
+    conn.execute(
+        "INSERT INTO schema_migrations (version, description, applied_at)
+         VALUES (?, ?, CURRENT_TIMESTAMP)
+         ON CONFLICT (version) DO NOTHING",
+        duckdb::params![version, description],
+    )?;
+    Ok(())
+}
+
+/// Column names already present on `table`, read from the catalogue.
+fn existing_columns(conn: &Connection, table: &str) -> DuckResult<HashSet<String>> {
+    let mut stmt = conn
+        .prepare("SELECT column_name FROM information_schema.columns WHERE table_name = ?")?;
+    let rows = stmt.query_map(duckdb::params![table], |row| row.get::<_, String>(0))?;
+
+    let mut names = HashSet::new();
+    for row in rows {
+        names.insert(row?);
+    }
+    Ok(names)
+}
+
+/// Add any columns this build expects that the database does not already have.
+///
+/// Previously this fired ~24 unconditional `ALTER TABLE ... ADD COLUMN` statements and
+/// discarded every error with `let _ =`, on every single connection. That silently
+/// swallowed real failures (a genuinely broken ALTER was indistinguishable from the
+/// expected "column already exists"), and repeated the whole exercise forever because
+/// nothing recorded that it had been done. Columns are now diffed against the catalogue,
+/// only genuinely missing ones are added, errors propagate, and the result is recorded in
+/// `schema_migrations` so subsequent connections skip it entirely.
 pub fn ensure_columns_exist(conn: &Connection) -> DuckResult<()> {
     // List of new columns to check and add if missing
     let columns = vec![
@@ -162,20 +220,115 @@ pub fn ensure_columns_exist(conn: &Connection) -> DuckResult<()> {
         ("victims_names", "TEXT"),
     ];
 
+    let present = existing_columns(conn, "kill_collections")?;
     for (col_name, col_type) in columns {
-        // This is a bit hacky but effective: try to add column, ignore error if exists
-        let sql = format!(
-            "ALTER TABLE kill_collections ADD COLUMN {} {}",
-            col_name, col_type
-        );
-        let _ = conn.execute(&sql, []);
+        if present.contains(col_name) {
+            continue;
+        }
+        conn.execute(
+            &format!(
+                "ALTER TABLE kill_collections ADD COLUMN {} {}",
+                col_name, col_type
+            ),
+            [],
+        )?;
     }
 
     // Check manifest_info for demo_base_path
-    let _ = conn.execute(
-        "ALTER TABLE manifest_info ADD COLUMN demo_base_path TEXT",
-        [],
-    );
+    if !existing_columns(conn, "manifest_info")?.contains("demo_base_path") {
+        conn.execute(
+            "ALTER TABLE manifest_info ADD COLUMN demo_base_path TEXT",
+            [],
+        )?;
+    }
 
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn fresh() -> Connection {
+        Connection::open_in_memory().unwrap()
+    }
+
+    #[test]
+    fn initialising_a_new_database_records_the_schema_version() {
+        let conn = fresh();
+        initialize_tables(&conn).unwrap();
+
+        assert_eq!(current_schema_version(&conn).unwrap(), SCHEMA_VERSION);
+    }
+
+    /// Every connection used to re-run ~24 ALTER statements. Running twice must be a no-op
+    /// the second time, and must not error either way.
+    #[test]
+    fn initialising_twice_is_idempotent() {
+        let conn = fresh();
+        initialize_tables(&conn).unwrap();
+        initialize_tables(&conn).unwrap();
+
+        assert_eq!(current_schema_version(&conn).unwrap(), SCHEMA_VERSION);
+        let recorded: i64 = conn
+            .query_row("SELECT COUNT(*) FROM schema_migrations", [], |r| r.get(0))
+            .unwrap();
+        assert_eq!(recorded, 1, "the migration must be recorded exactly once");
+    }
+
+    /// A database written by an older build lacks some columns; adoption must add exactly
+    /// the missing ones and leave the existing data alone.
+    #[test]
+    fn a_legacy_database_gains_only_the_missing_columns() {
+        let conn = fresh();
+        conn.execute(
+            "CREATE TABLE kill_collections (
+                steam_id TEXT, demo_name TEXT, round INTEGER, type TEXT, collection_num INTEGER
+            )",
+            [],
+        )
+        .unwrap();
+        conn.execute(
+            "INSERT INTO kill_collections VALUES ('7656', 'demo1', 5, 'ACE', 1)",
+            [],
+        )
+        .unwrap();
+
+        initialize_tables(&conn).unwrap();
+
+        let cols = existing_columns(&conn, "kill_collections").unwrap();
+        assert!(cols.contains("GrenadeTraj"), "missing column must be added");
+        assert!(cols.contains("col_total"));
+        assert!(cols.contains("steam_id"), "pre-existing column must survive");
+
+        let surviving: i64 = conn
+            .query_row("SELECT COUNT(*) FROM kill_collections", [], |r| r.get(0))
+            .unwrap();
+        assert_eq!(surviving, 1, "existing rows must be preserved");
+        assert_eq!(current_schema_version(&conn).unwrap(), SCHEMA_VERSION);
+    }
+
+    /// The old code could not distinguish "column already exists" from a genuinely broken
+    /// statement, because it discarded every error. A real failure must now surface.
+    #[test]
+    fn a_broken_alter_now_surfaces_instead_of_being_swallowed() {
+        let conn = fresh();
+        // No kill_collections table at all, so the ALTERs cannot succeed.
+        let result = ensure_columns_exist(&conn);
+
+        assert!(
+            result.is_err(),
+            "a failing schema change must not be reported as success"
+        );
+    }
+
+    #[test]
+    fn existing_columns_reads_the_catalogue() {
+        let conn = fresh();
+        conn.execute("CREATE TABLE t (a INTEGER, b TEXT)", []).unwrap();
+
+        let cols = existing_columns(&conn, "t").unwrap();
+        assert!(cols.contains("a") && cols.contains("b"));
+        assert!(!cols.contains("c"));
+    }
 }
