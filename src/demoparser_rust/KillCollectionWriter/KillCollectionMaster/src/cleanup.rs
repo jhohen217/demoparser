@@ -182,6 +182,7 @@ impl CleanupManager {
             kills: Vec::new(),
             game_version: 0,
             parsed: 0,
+            grenade_traj: 0,
             tag: String::new(),
             util_thrown: String::new(),
             hits: 0,

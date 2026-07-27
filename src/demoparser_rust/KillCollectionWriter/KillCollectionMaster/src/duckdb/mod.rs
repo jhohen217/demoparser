@@ -201,7 +201,7 @@ impl DuckDBWriter {
                 all_params.push(Box::new(collection.map_name.clone())); // 8. map_name
                 all_params.push(Box::new(collection.game_version as i64)); // 9. game_version
                 all_params.push(Box::new(collection.parsed as i64)); // 10. TickData
-                all_params.push(Box::new(0i64)); // 11. GrenadeTraj
+                all_params.push(Box::new(collection.grenade_traj as i64)); // 11. GrenadeTraj
                 all_params.push(Box::new(collection.tag.clone())); // 12. tag
                 all_params.push(Box::new(now.to_string())); // 13. created_at
                 all_params.push(Box::new(relative_path)); // 14. demo_relative_path
@@ -353,7 +353,7 @@ impl DuckDBWriter {
                 all_params.push(Box::new(collection.map_name.clone()));
                 all_params.push(Box::new(collection.game_version as i64));
                 all_params.push(Box::new(collection.parsed as i64));
-                all_params.push(Box::new(0i64)); // GrenadeTraj
+                all_params.push(Box::new(collection.grenade_traj as i64)); // GrenadeTraj
                 all_params.push(Box::new(collection.tag.clone()));
                 all_params.push(Box::new(now.to_string()));
                 all_params.push(Box::new(relative_path));

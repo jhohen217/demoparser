@@ -74,6 +74,9 @@ pub struct KillCollection {
     pub util_thrown: String,
     /// Parsed flag (0 = not parsed, 1 = tick-by-tick CSV exists)
     pub parsed: u32,
+    /// Grenade trajectory mode this collection's tick data was produced with
+    /// (0 = none, 1 = killer only, 2 = all players). Mirrors `grenade_trajectory_mode`.
+    pub grenade_traj: u32,
     /// Total hits (bullets that connected)
     pub hits: u32,
     /// Total misses (bullets that didn't connect)
@@ -156,6 +159,7 @@ impl KillCollection {
             tag: String::new(), // Initialize as empty string
             util_thrown: String::new(),
             parsed: 0, // Default to not parsed
+            grenade_traj: 0,
             hits: 0,
             misses: 0,
             hit_rate: 0.0,

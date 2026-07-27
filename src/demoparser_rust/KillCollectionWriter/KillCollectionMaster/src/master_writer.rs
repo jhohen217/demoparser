@@ -98,12 +98,10 @@ impl MasterWriter {
         // Acquire lock before writing DuckDB to prevent race conditions
         let _lock_guard = lock.map(|l| l.lock().unwrap());
         // Only pass NEW validated collections - DuckDB will recalculate metadata
-        match self.write_duckdb_file(&validated_collections) {
-            Ok(()) => {}
-            Err(e) => {
-                eprintln!("Warning: Failed to write DuckDB file: {}", e);
-            }
-        }
+        // Propagate rather than warn. DuckDB is the system of record; swallowing a write
+        // failure here reported success to the caller, which then marked collections
+        // complete for data that was never persisted.
+        self.write_duckdb_file(&validated_collections)?;
 
         Ok(())
     }

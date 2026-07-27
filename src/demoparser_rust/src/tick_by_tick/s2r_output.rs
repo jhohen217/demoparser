@@ -20,7 +20,7 @@
 //!
 //! ```text
 //! magic:           [u8; 4]  (offset  0)  "S2RF"
-//! version:         u16      (offset  4)  = 4
+//! version:         u16      (offset  4)  = 5  (see S2R_VERSION)
 //! player_count:    u8       (offset  6)
 //! _pad:            u8       (offset  7)
 //! tick_count:      u32      (offset  8)  total ticks in range (for reference)
@@ -30,7 +30,7 @@
 //! frames_offset:   u32      (offset 24)
 //! kills_offset:    u32      (offset 28)
 //! util_offset:     u32      (offset 32)
-//! frame_stride:    u16      (offset 36)  = 35 bytes (4 tick + 31 data)
+//! frame_stride:    u16      (offset 36)  = 39 bytes (4 tick + 35 data)
 //! traj_offset:     u32      (offset 38)  trajectory block offset
 //! wf_offset:       u32      (offset 42)  weapon fire block offset
 //! _reserved:       [u8; 18] (offset 46)
@@ -777,4 +777,22 @@ pub fn write_collection_s2r(
 
     w.flush()?;
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// The module docblock is the reference any consumer of this format reads, and it had
+    /// drifted two revisions (documenting version 4 and a 35-byte stride while the writer
+    /// emitted version 5 and 39). Pin the constants so the next change to them fails here
+    /// and prompts updating the docs above.
+    #[test]
+    fn documented_header_values_match_the_constants() {
+        assert_eq!(S2R_VERSION, 5, "docblock documents version 5");
+        assert_eq!(FRAME_STRIDE, 39, "docblock documents a 39-byte frame stride");
+        assert_eq!(TICK_PREFIX_SIZE, 4, "docblock documents a 4-byte tick prefix");
+        assert_eq!(FRAME_DATA_SIZE, 35, "docblock documents 35 bytes of frame data");
+        assert_eq!(FRAME_STRIDE, TICK_PREFIX_SIZE + FRAME_DATA_SIZE);
+    }
 }

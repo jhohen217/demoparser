@@ -3,7 +3,7 @@
 //! Handles the core demo parsing logic, collection CSV generation, and
 //! interfacing with master file writers.
 
-use anyhow::Result;
+use anyhow::{anyhow, Result};
 use dashmap::DashMap;
 use std::path::PathBuf;
 use std::sync::{Arc, Mutex};
@@ -165,9 +165,18 @@ pub fn process_single_demo_file(
         let master_writer =
             MasterWriter::new(master_path.to_str().unwrap(), &col_type, &folder_name)?;
 
-        if let Err(e) = master_writer.write_master_csv(&cols, Some(file_lock.value())) {
-            eprintln!("Error writing master file for type {}: {}", col_type, e);
-        }
+        // Propagate: a failed master write means these collections were never persisted,
+        // so reporting the demo as processed would be a lie.
+        master_writer
+            .write_master_csv(&cols, Some(file_lock.value()))
+            .map_err(|e| {
+                anyhow!(
+                    "Failed to write master file for type {} ({}): {}",
+                    col_type,
+                    master_path.display(),
+                    e
+                )
+            })?;
     }
 
     // 3. Tick-By-Tick Moving (if enabled)
