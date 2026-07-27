@@ -1,3 +1,4 @@
+pub mod atomic_write;
 pub mod button_press;
 pub mod cache;
 pub mod cli;

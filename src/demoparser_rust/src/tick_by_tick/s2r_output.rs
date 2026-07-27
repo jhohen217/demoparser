@@ -779,6 +779,26 @@ pub fn write_collection_s2r(
     Ok(())
 }
 
+/// Read the format version from an existing S2R file.
+///
+/// Returns `None` if the file is missing, too short to hold a header, or does not carry the
+/// S2RF magic - all of which mean "not a usable S2R output" for skip-check purposes.
+pub fn read_s2r_version(path: &Path) -> Option<u16> {
+    let bytes = std::fs::read(path).ok()?;
+    if bytes.len() < HEADER_SIZE as usize || &bytes[0..4] != S2R_MAGIC {
+        return None;
+    }
+    Some(u16::from_le_bytes([bytes[4], bytes[5]]))
+}
+
+/// Whether `path` is an S2R file this build considers current.
+///
+/// A file written by an older revision of the format is not a valid reason to skip
+/// regeneration, which the previous existence-only check could not express.
+pub fn is_current_s2r(path: &Path) -> bool {
+    read_s2r_version(path) == Some(S2R_VERSION)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -794,5 +814,49 @@ mod tests {
         assert_eq!(TICK_PREFIX_SIZE, 4, "docblock documents a 4-byte tick prefix");
         assert_eq!(FRAME_DATA_SIZE, 35, "docblock documents 35 bytes of frame data");
         assert_eq!(FRAME_STRIDE, TICK_PREFIX_SIZE + FRAME_DATA_SIZE);
+    }
+
+    fn header_with_version(version: u16) -> Vec<u8> {
+        let mut bytes = vec![0u8; HEADER_SIZE as usize];
+        bytes[0..4].copy_from_slice(S2R_MAGIC);
+        bytes[4..6].copy_from_slice(&version.to_le_bytes());
+        bytes
+    }
+
+    #[test]
+    fn current_version_file_is_accepted() {
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("c.s2r");
+        std::fs::write(&path, header_with_version(S2R_VERSION)).unwrap();
+
+        assert_eq!(read_s2r_version(&path), Some(S2R_VERSION));
+        assert!(is_current_s2r(&path));
+    }
+
+    /// An output written by an older revision must not suppress regeneration.
+    #[test]
+    fn older_version_file_is_not_current() {
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("c.s2r");
+        std::fs::write(&path, header_with_version(S2R_VERSION - 1)).unwrap();
+
+        assert!(!is_current_s2r(&path));
+    }
+
+    #[test]
+    fn missing_truncated_and_foreign_files_are_not_current() {
+        let dir = tempfile::tempdir().unwrap();
+
+        let missing = dir.path().join("absent.s2r");
+        assert!(!is_current_s2r(&missing));
+
+        // Survivor of an interrupted write: correct magic, too short to be a header.
+        let truncated = dir.path().join("truncated.s2r");
+        std::fs::write(&truncated, b"S2RF\x05\x00").unwrap();
+        assert!(!is_current_s2r(&truncated));
+
+        let foreign = dir.path().join("foreign.s2r");
+        std::fs::write(&foreign, vec![0u8; HEADER_SIZE as usize]).unwrap();
+        assert!(!is_current_s2r(&foreign));
     }
 }

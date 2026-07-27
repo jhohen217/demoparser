@@ -161,30 +161,19 @@ impl CollectionProcessor {
         // We still use generate_npz_output_path as a unique identifier/output path logic
         let npz_path = self.generate_npz_output_path(collection, collection_data)?;
 
-        // Check if output already exists (skip logic).
-        // Prefer the NPZ path when NPZ is enabled; fall back to the S2R path when only S2R is on.
-        let output_exists = if self.config.output_npz {
-            npz_path.exists()
-        } else if self.config.output_s2r {
-            npz_path.with_extension("s2r").exists()
-        } else {
-            false
-        };
+        let s2r_path = npz_path.with_extension("s2r");
 
-        if !self.config.overwrite && output_exists {
-            let existing_path = if self.config.output_npz {
-                npz_path.clone()
-            } else {
-                npz_path.with_extension("s2r")
-            };
+        // Decide per format. The old check consulted only the NPZ path whenever NPZ was
+        // enabled, so an existing NPZ suppressed generation of a *missing* S2R. It also
+        // could not tell a current S2R from one written by an older revision of the format.
+        let need_npz = self.config.output_npz && (self.config.overwrite || !npz_path.exists());
+        let need_s2r = self.config.output_s2r
+            && (self.config.overwrite || !super::s2r_output::is_current_s2r(&s2r_path));
+
+        if !need_npz && !need_s2r {
             println!(
-                "Skipping TickByTick collection {} (already exists): {}",
-                collection.collection_num,
-                existing_path
-                    .file_name()
-                    .unwrap_or_default()
-                    .to_str()
-                    .unwrap_or("")
+                "Skipping TickByTick collection {} (outputs already current)",
+                collection.collection_num
             );
 
             // Return dummy result for skipped collection
@@ -314,40 +303,43 @@ impl CollectionProcessor {
 
         // CSV writing logic removed entirely as per request
 
-        // Write NPZ (only if output_npz is enabled in config)
-        if self.config.output_npz {
-            super::npz_output::write_collection_npz(
-                &npz_path,
-                &grouped_records,
-                collection,
-                collection_data,
-                &weapon_fire_events,
-                &utility_thrown,
-                &grenade_trajectories,
-                &grenade_stats,
-                &weapon_inspect_sequences,
-                &weapon_switch_ticks,
-                self.config.pad_ticks,
-            )?;
+        // Both outputs go through a temp file and an atomic rename, so an interrupted run
+        // can never leave a truncated file that the skip check above would later accept.
+        if need_npz {
+            super::atomic_write::write_atomically(&npz_path, |temp| {
+                super::npz_output::write_collection_npz(
+                    temp,
+                    &grouped_records,
+                    collection,
+                    collection_data,
+                    &weapon_fire_events,
+                    &utility_thrown,
+                    &grenade_trajectories,
+                    &grenade_stats,
+                    &weapon_inspect_sequences,
+                    &weapon_switch_ticks,
+                    self.config.pad_ticks,
+                )
+            })?;
         }
 
-        // Write S2R (flat binary format for the S2DVRMod s&box editor)
-        // Output alongside the NPZ with the same stem, different extension.
-        // Skipped if output_s2r is false (via config.ini or --no-s2r CLI flag).
-        if self.config.output_s2r {
-            let s2r_path = npz_path.with_extension("s2r");
-            if let Err(e) = super::s2r_output::write_collection_s2r(
-                &s2r_path,
-                &grouped_records,
-                collection,
-                collection_data,
-                &utility_thrown,
-                &grenade_trajectories,
-                &weapon_fire_events,
-                &grenade_stats,
-                &weapon_switch_ticks,
-                self.config.pad_ticks,
-            ) {
+        // S2R is the flat binary format for the S2DVRMod s&box editor, written alongside
+        // the NPZ with the same stem.
+        if need_s2r {
+            if let Err(e) = super::atomic_write::write_atomically(&s2r_path, |temp| {
+                super::s2r_output::write_collection_s2r(
+                    temp,
+                    &grouped_records,
+                    collection,
+                    collection_data,
+                    &utility_thrown,
+                    &grenade_trajectories,
+                    &weapon_fire_events,
+                    &grenade_stats,
+                    &weapon_switch_ticks,
+                    self.config.pad_ticks,
+                )
+            }) {
                 eprintln!(
                     "Warning: Failed to write S2R for collection {}: {}",
                     collection.collection_num, e
