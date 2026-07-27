@@ -4,10 +4,15 @@ Independent items, roughly in value order. None block the other plans.
 
 ---
 
-## 5.1 Repair the workspace test suite
+## 5.1 Repair the workspace test suite — **DONE** (commit `896a7fc`)
 
-**[verified]** `cargo test --workspace` does not merely fail — it fails to *compile* in
-three crates, so the suite has been unrunnable.
+**[verified]** `cargo test --workspace` did not merely fail — it failed to *compile* in
+three crates, so the suite had been unrunnable.
+
+Resolved: all five compilation breakages fixed as listed below. Two tests turned out to be
+wrong once actually running — `test_load_valid_file` asserted that 2 KB of zeros is a valid
+demo, when `validate()` gates on the Source 2 magic; and the `DemoFile::load` doctest
+imported a crate path that does not exist. Suite now passes at 58 tests, exit 0.
 
 This session found three kill flags (`attackerblind`, `thrusmoke`, `noscope`) that had been
 silently `false` because the parser matched separated spellings that CS2 never emits. They
@@ -26,8 +31,8 @@ Scope (all mechanical, ~30 minutes):
 - `src/tick_by_tick/data_processing.rs:438,448` reference `ProcessingConfig.target_steamid`,
   now `debug_output` / `data_offset`
 
-**Recommendation: do this first, before any plan.** It is small, and every other plan is
-safer with a runnable suite.
+~~**Recommendation: do this first, before any plan.**~~ Done first, as recommended. Every
+subsequent plan is now regression-testable.
 
 ## 5.2 `m_bDucked` forces every parse single-threaded
 

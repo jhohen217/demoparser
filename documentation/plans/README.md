@@ -19,13 +19,14 @@ code and what is still a report:
 The order is driven by trust before speed: the database currently reports asset status
 that is provably wrong, so fixing that comes before making the pipeline faster.
 
-| # | Plan | Why this position |
-|---|------|-------------------|
-| 1 | [01-correctness.md](01-correctness.md) | The DB reports incomplete/incorrect asset status. Everything downstream inherits that. |
-| 2 | [03-memory-and-io.md](03-memory-and-io.md) | Leaks and full-buffer clones bound how much concurrency is safe; fixing them de-risks the parse refactor. |
-| 3 | [02-parse-once-per-demo.md](02-parse-once-per-demo.md) | Largest available speedup (~15× fewer parser passes). Wants the memory work done first. |
-| 4 | [04-duckdb-schema.md](04-duckdb-schema.md) | Normalized schema + versioned `tick_assets`. Large, and easier once #1 defines what truthful status looks like. |
-| 5 | [05-backlog.md](05-backlog.md) | Smaller independent items, including repairing the workspace test suite. |
+| # | Plan | Status | Why this position |
+|---|------|--------|-------------------|
+| 0 | [05-backlog.md](05-backlog.md) § 5.1 — test suite | **done** | `cargo test --workspace` compiles and passes (58 tests). Everything below is now regression-testable. |
+| 1 | [01-correctness.md](01-correctness.md) | **done** | The DB reported incomplete/incorrect asset status. Everything downstream inherited that. |
+| 2 | [03-memory-and-io.md](03-memory-and-io.md) | next | Leaks and full-buffer clones bound how much concurrency is safe; fixing them de-risks the parse refactor. |
+| 3 | [02-parse-once-per-demo.md](02-parse-once-per-demo.md) | pending | Largest available speedup (~15× fewer parser passes). Wants the memory work done first. |
+| 4 | [04-duckdb-schema.md](04-duckdb-schema.md) | pending | Normalized schema + versioned `tick_assets`. Large, and easier once #1 defines what truthful status looks like. |
+| 5 | [05-backlog.md](05-backlog.md) | partial | 5.1 done. Remaining items are smaller and independent. |
 
 This preserves the audit's own ordering (correctness → memory → parse refactor → assets →
 schema). Two changes to it:

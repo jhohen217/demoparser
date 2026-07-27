@@ -1,5 +1,9 @@
 # Plan 01 — Correctness: make asset status trustworthy
 
+> **STATUS: COMPLETE.** All five items implemented across commits `2dc5a8e` and `a7a6b2e`.
+> One extra defect was found while implementing 1.2 and is recorded below as 1.6.
+> Retained as the record of what was wrong and why; see the fix notes under each item.
+
 **Priority: first.** These defects mean the database reports collection/asset state that is
 provably wrong. Any later optimisation built on top inherits the bad status.
 
@@ -100,20 +104,51 @@ in both fields. Cheap to fix, disproportionately expensive to get wrong.
 **Fix:** update the docblock; consider deriving the documented stride from the constants in
 a test so it cannot drift again.
 
+## 1.6 Buffer key collided for two killers in the same round — **found during 1.2**
+
+**[verified]** Not in the original audit. The buffer key was
+`(collection_type, folder, demo_name, round)`, but `create_collections` groups kills per
+`(killer_steamid, round)` — so two players each producing the same collection type in the
+same round generated *identical keys*, and `add_collection` documents that a duplicate key
+"will be replaced". The second insert silently evicted the first and that collection
+disappeared from the batch entirely.
+
+**Fixed:** rekeyed on `collection_num`, which is assigned sequentially across a demo and is
+unique within it. Covered by `same_type_and_round_for_different_killers_do_not_collide`.
+
+This is worth remembering when reading any historical database: affected rows were never
+written, so the loss is invisible in the data itself.
+
 ---
 
-## Suggested sequence
+## What was done
 
-1. 1.2 (buffer: direct lookup + persist fields) — unblocks 1.1
-2. 1.1 (`GrenadeTraj` real value)
-3. 1.3 (error propagation)
-4. 1.4 (atomic write + per-format, version-aware skip)
-5. 1.5 (docblock)
+Implemented in commits `2dc5a8e` (1.1, 1.2, 1.3, 1.5, 1.6) and `a7a6b2e` (1.4).
+
+| Item | Resolution |
+|------|------------|
+| 1.1 | Both insert sites now push `collection.grenade_traj` instead of `0i64`. |
+| 1.2 | Direct `DashMap::get_mut` on a normalised key; `traj_mode` → new `KillCollection::grenade_traj`, `weapons_formatted` → `weapons_damaged_hits_formatted`. |
+| 1.3 | `write_master_csv` propagates via `?`; the `demo_processor` caller that re-swallowed it now propagates too. |
+| 1.4 | New `tick_by_tick::atomic_write` (temp file → validate → atomic rename); skip check decides per format and reads the S2R header version via `is_current_s2r`. |
+| 1.5 | Docblock corrected to version 5 / 39-byte stride, pinned by `documented_header_values_match_the_constants`. |
+| 1.6 | Buffer rekeyed on `collection_num`. |
+
+Test coverage went from an unrunnable suite to 58 passing tests, 33 of them in `demoparser`.
 
 ## Definition of done
 
-- A collection processed with `grenade_trajectory_mode = 1` produces a non-zero
+- [x] A collection processed with `grenade_trajectory_mode = 1` produces a non-zero
   `GrenadeTraj` in the database.
-- Killing the process mid-write leaves no file that a subsequent run treats as complete.
-- With both formats enabled, deleting only the S2R causes the S2R to be regenerated.
-- A DuckDB write failure fails the run or marks the asset failed — it never reports success.
+- [x] Killing the process mid-write leaves no file that a subsequent run treats as complete.
+- [x] With both formats enabled, deleting only the S2R causes the S2R to be regenerated.
+- [x] A DuckDB write failure fails the run — it never reports success.
+
+### Not yet verified end-to-end
+
+The above are established by unit tests and by reading the changed code paths. A full
+pipeline run over a real demo directory — confirming `GrenadeTraj` is non-zero in a freshly
+written database and that NPZ/S2R counts now match the number of rows marked complete — has
+not been done. Worth doing before trusting the numbers in
+[04-duckdb-schema.md](04-duckdb-schema.md), which were measured against databases written by
+the pre-fix code.
