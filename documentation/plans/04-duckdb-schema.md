@@ -1,5 +1,19 @@
 # Plan 04 — DuckDB schema
 
+> **STATUS: steps 1 and 2 done.**
+>
+> - **Step 1 — versioned migrations** (`1fb0b53`). `schema_migrations` table,
+>   `SCHEMA_VERSION`, columns diffed against `information_schema` instead of ~24 blind
+>   `ALTER`s with discarded errors on every connection.
+> - **Step 2 — `tick_assets`** (migration v2), wired end to end: written by
+>   `collection_processor`, carried through `CollectionBuffer`, flushed by
+>   `batch_processor` into the same database under the same lock. Includes
+>   `find_missing_or_changed()` for reconciling the database against disk.
+>
+> Steps 3–6 (normalised `demos`/`rounds`/`collections`/`kills`, compatibility view,
+> collapsing the per-type files) remain. Note this plan's size figures were measured
+> against databases written by the pre-fix code and should be re-measured.
+
 Largest change here, and the least urgent. Depends on
 [01-correctness.md](01-correctness.md) having established what truthful asset status means.
 
