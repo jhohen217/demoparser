@@ -17,6 +17,7 @@ pub mod batch_processor;
 pub mod collection_buffer;
 pub mod collection_converter;
 pub mod crash_logger;
+pub mod batch_sizing;
 pub mod decompression;
 pub mod demo_processor;
 pub mod tick_by_tick;
@@ -445,9 +446,20 @@ async fn process_demo_batches<F>(
 where
     F: Fn(ProgressEvent) + Send + Sync + 'static,
 {
-    // Use the parsing pool size as the batch size to ensure efficient processing
-    // and avoid "over-batching" where items sit in the queue.
-    let batch_size = parsing_pool.current_num_threads().max(1);
+    // One demo per parsing thread, unless memory says otherwise. Sizing purely by thread
+    // count puts one decompressed demo per core in RAM simultaneously, which thrashes on
+    // machines with many cores relative to memory. `max_concurrent_files = 0` (or absent)
+    // auto-detects; a positive value pins it.
+    let cpu_threads = parsing_pool.current_num_threads().max(1);
+    let sizing = batch_sizing::choose_batch_size(
+        cpu_threads,
+        Some(config.batch.max_concurrent_files),
+        topology::available_memory_bytes(),
+        batch_sizing::estimate_per_demo_bytes(&entries),
+    );
+    println!("Batching: {}", sizing.describe());
+    crash_logger::log_info(&format!("Batching: {}", sizing.describe()));
+    let batch_size = sizing.chosen();
     let collection_filter = Arc::new(collection_filter);
 
     let batches: Vec<Vec<PathBuf>> = entries

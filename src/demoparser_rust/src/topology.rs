@@ -130,3 +130,43 @@ pub fn bind_thread_to_core(mask: usize) {
         let _ = SetThreadAffinityMask(GetCurrentThread(), mask);
     }
 }
+
+/// Physical memory currently available to this process, in bytes.
+///
+/// Returns `None` when it cannot be determined, in which case callers must fall back to a
+/// CPU-only decision rather than guessing a number.
+#[cfg(windows)]
+pub fn available_memory_bytes() -> Option<u64> {
+    use windows::Win32::System::SystemInformation::{GlobalMemoryStatusEx, MEMORYSTATUSEX};
+
+    let mut status = MEMORYSTATUSEX {
+        dwLength: std::mem::size_of::<MEMORYSTATUSEX>() as u32,
+        ..Default::default()
+    };
+    unsafe { GlobalMemoryStatusEx(&mut status).ok()? };
+    Some(status.ullAvailPhys)
+}
+
+#[cfg(not(windows))]
+pub fn available_memory_bytes() -> Option<u64> {
+    // Linux/macOS detection not implemented; callers fall back to a CPU-only decision.
+    None
+}
+
+/// Total physical memory, in bytes. `None` when it cannot be determined.
+#[cfg(windows)]
+pub fn total_memory_bytes() -> Option<u64> {
+    use windows::Win32::System::SystemInformation::{GlobalMemoryStatusEx, MEMORYSTATUSEX};
+
+    let mut status = MEMORYSTATUSEX {
+        dwLength: std::mem::size_of::<MEMORYSTATUSEX>() as u32,
+        ..Default::default()
+    };
+    unsafe { GlobalMemoryStatusEx(&mut status).ok()? };
+    Some(status.ullTotalPhys)
+}
+
+#[cfg(not(windows))]
+pub fn total_memory_bytes() -> Option<u64> {
+    None
+}

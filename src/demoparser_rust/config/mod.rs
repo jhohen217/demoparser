@@ -219,7 +219,8 @@ impl AppConfig {
             BatchConfig {
                 threads: Self::parse_optional_usize(batch_section, "threads")?,
                 prefetch_depth: Self::parse_usize(batch_section, "prefetch_depth", 1)?,
-                max_concurrent_files: Self::parse_usize(batch_section, "max_concurrent_files", 16)?,
+                // 0 = auto: size the batch from available memory and the parsing pool.
+                max_concurrent_files: Self::parse_usize(batch_section, "max_concurrent_files", 0)?,
                 max_retries: Self::parse_usize(batch_section, "max_retries", 3)?,
                 retry_delay: Self::parse_f64(batch_section, "retry_delay", 1.0)?,
                 show_progress: Self::parse_bool(batch_section, "show_progress", true)?,
@@ -230,7 +231,7 @@ impl AppConfig {
             BatchConfig {
                 threads: None,     // Auto-detect
                 prefetch_depth: 1, // Default: decompress N+1 while processing N
-                max_concurrent_files: 16,
+                max_concurrent_files: 0, // Auto-detect from memory + parsing pool size
                 max_retries: 3,
                 retry_delay: 1.0,
                 show_progress: true,

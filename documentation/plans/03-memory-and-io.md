@@ -105,14 +105,37 @@ default (`master_writer.rs:55` — *"We default to DuckDB only now."*).
       pipeline run over the 405 MB test demo completes successfully, but no before/after RSS
       comparison over a multi-demo batch has been taken.
 
-## Open decision for 3.3
+## 3.3 resolved — memory-aware auto batch sizing
 
-Two defensible options, and it is a policy question about your pipeline rather than a
-correctness one:
+Neither wiring a semaphore nor deleting the setting. The batch size was already the real
+concurrency control:
 
-1. **Wire it** — a semaphore around demo loading gives a real memory bound. At the current
-   configured value of 96 it would not bind on any normal machine, so the immediate
-   behavioural change is nil; it becomes meaningful if lowered, and matters more after
-   [02-parse-once-per-demo.md](02-parse-once-per-demo.md) raises per-demo residency.
-2. **Remove it** — delete the field and the INI key, and document that Rayon's pool
-   (`threads`) is the only concurrency control. Cleanest, but breaks configs that set it.
+```rust
+let batch_size = parsing_pool.current_num_threads().max(1);
+```
+
+Demos are processed one per parsing thread, so on a 24-core machine 24 decompressed demos
+sit in RAM at once. That is a CPU-shaped answer to a question that is partly about memory:
+a many-core, modest-RAM machine would swap, which is slower than using fewer threads.
+
+`max_concurrent_files` now means *"how many demos in flight"*, with **0 = auto** (the new
+default). `batch_sizing::choose_batch_size` takes the smaller of:
+
+- the parsing pool size (P-core threads on hybrid CPUs), and
+- `available_RAM × 0.6 / estimated_per_demo_bytes`
+
+where the estimate uses the **largest** demo in the batch (a batch must fit even in the
+worst case), assumes compressed demos expand ~4×, and adds 50% for parse working set.
+Memory detection is `GlobalMemoryStatusEx`; where it is unavailable the CPU count stands.
+
+Every run logs the decision and which constraint bound, so a surprising batch size is
+diagnosable rather than mysterious. Verified on a 28-logical-processor / 63.8 GB machine:
+
+```
+auto           -> 16 demos in flight (one per parsing thread; memory is ample)
+pinned to 3    -> 3 demos in flight (pinned by max_concurrent_files)
+pinned to 500  -> 16 demos in flight (requested 500, reduced to the 16 parsing threads available)
+```
+
+Note 16, not 28: the parsing pool is built from P-core logical threads only, which is also
+why a configured 96 previously appeared to be ignored.
