@@ -190,6 +190,14 @@ where
 
     let parsing_pool = Arc::new(parsing_pool);
     let decompression_pool = Arc::new(decompression_pool);
+    // Trimming is deliberately isolated from parsing: this bounded pool is created once per run
+    // and then reused by every batch, so it cannot nest into or oversubscribe the parsing pool.
+    let trim_pool = Arc::new(
+        rayon::ThreadPoolBuilder::new()
+            .num_threads(trim_pipeline::DEFAULT_TRIM_CONCURRENCY)
+            .thread_name(|index| format!("demoparser-trim-{index}"))
+            .build()?,
+    );
 
     // Find all demo files
     let entries = utils::find_demo_files_with_catalog(&input_paths, &config.paths.parser_output)?;
@@ -263,6 +271,7 @@ where
         progress_callback.clone(),
         parsing_pool.clone(),
         decompression_pool.clone(),
+        trim_pool,
         collection_filter,
         asset_refresh_only,
         cancel_flag,
@@ -654,6 +663,7 @@ async fn process_demo_batches<F>(
     progress_callback: Arc<F>,
     parsing_pool: Arc<rayon::ThreadPool>,
     decompression_pool: Arc<rayon::ThreadPool>,
+    trim_pool: Arc<rayon::ThreadPool>,
     collection_filter: Option<HashMap<PathBuf, Vec<u32>>>,
     asset_refresh_only: bool,
     cancel_flag: Option<Arc<AtomicBool>>,
@@ -664,41 +674,38 @@ async fn process_demo_batches<F>(
 where
     F: Fn(ProgressEvent) + Send + Sync + 'static,
 {
-    // One demo per parsing thread, unless memory says otherwise. Sizing purely by thread
-    // count puts one decompressed demo per core in RAM simultaneously, which thrashes on
-    // machines with many cores relative to memory. `max_concurrent_files = 0` (or absent)
-    // auto-detects; a positive value pins it.
+    // Auto mode builds contiguous batches from individual estimates. This prevents a rare
+    // giant demo from throttling the whole run, while still keeping every auto batch inside
+    // the summed memory budget and parsing-pool limit. `max_concurrent_files = 0` (or absent)
+    // auto-detects; a positive value preserves the fixed-count manual override.
     let cpu_threads = parsing_pool.current_num_threads().max(1);
-    let sizing = batch_sizing::choose_batch_size(
+    let total_files = entries.len();
+    let batch_plan = batch_sizing::build_batch_plan(
+        entries,
         cpu_threads,
         Some(config.batch.max_concurrent_files),
         topology::available_memory_bytes(),
-        batch_sizing::estimate_per_demo_bytes(&entries),
     );
-    println!("Batching: {}", sizing.describe());
-    crash_logger::log_info(&format!("Batching: {}", sizing.describe()));
-    let batch_size = sizing.chosen();
-    let collection_filter = Arc::new(collection_filter);
 
-    let batches: Vec<Vec<PathBuf>> = entries
-        .chunks(batch_size)
-        .map(|chunk| chunk.to_vec())
-        .collect();
-    let total_batches = batches.len();
-
-    // Initialize crash logger
+    // Initialize before recording the durable batching decision below.
     if let Err(e) = crash_logger::CrashLogger::initialize() {
         eprintln!("Warning: Failed to initialize crash logger: {}", e);
     }
 
+    println!("Batching: {}", batch_plan.reason.describe());
+    crash_logger::log_info(&format!("Batching: {}", batch_plan.reason.describe()));
+    let collection_filter = Arc::new(collection_filter);
+
+    let batches = batch_plan.batches;
+    let total_batches = batches.len();
+
     crash_logger::log_info(&format!(
         "Starting batch processing: {} files in {} batches",
-        entries.len(),
-        total_batches
+        total_files, total_batches
     ));
 
     progress_callback(ProgressEvent::Started {
-        total_files: entries.len(),
+        total_files,
         total_batches,
     });
 
@@ -914,6 +921,7 @@ where
         let master_file_lock_clone = master_file_lock.clone();
         let progress_callback_clone = progress_callback.clone();
         let parsing_pool_clone = parsing_pool.clone();
+        let trim_pool_clone = trim_pool.clone();
         let collection_filter_clone = collection_filter.clone();
         let touched_duckdb_clone = touched_duckdb_files.clone();
 
@@ -1194,6 +1202,7 @@ where
                                 &trim_plans,
                                 &config_clone.paths.parser_output,
                                 &master_file_lock_clone,
+                                trim_pool_clone.as_ref(),
                                 config_clone.parser.delete_source_after_trim,
                             )?;
                             crash_logger::log_info("Verified DEM trim phase completed");

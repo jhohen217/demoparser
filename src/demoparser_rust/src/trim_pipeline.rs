@@ -10,10 +10,15 @@ use interface::models::collection::KillCollection;
 use interface::models::demo_source::DemoSource;
 use interface::models::tick_asset::{AssetFormat, AssetStatus, TickAsset};
 use kill_collection_master::master_writer::MasterWriter;
+use rayon::prelude::*;
 use std::collections::{BTreeMap, HashMap, HashSet};
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex};
 use std::time::UNIX_EPOCH;
+
+/// Trimming is I/O- and CPU-heavy, so keep it off the parsing pool and avoid saturating the
+/// source/output drives. The pool is constructed once for the parser run and reused by batches.
+pub const DEFAULT_TRIM_CONCURRENCY: usize = 3;
 
 #[derive(Debug, Clone)]
 pub struct TrimTarget {
@@ -287,6 +292,103 @@ where
     Ok(())
 }
 
+fn trim_source_plan(plan: &SourceTrimPlan) -> Result<Vec<VerifiedRoundTrimOutcome>> {
+    let requests = plan
+        .rounds
+        .keys()
+        .map(|round| {
+            Ok(VerifiedRoundTrimRequest {
+                round: *round,
+                destination: output_for(plan, *round)?,
+            })
+        })
+        .collect::<Result<Vec<_>>>()?;
+    trim_rounds_verified(
+        &plan.materialized_path,
+        &requests,
+        VerifiedTrimOptions {
+            force: true,
+            // Keep this explicit: verified output is the trim pipeline's contract, rather than
+            // an accidental consequence of the current DemoWriter default.
+            parse_check: true,
+            ..Default::default()
+        },
+    )
+    .with_context(|| format!("could not trim {}", plan.original_path.display()))
+}
+
+fn preflight_trim_destinations(plans: &[SourceTrimPlan]) -> Result<()> {
+    let mut destinations = HashMap::<String, (PathBuf, i32, PathBuf)>::new();
+    for plan in plans {
+        for round in plan.rounds.keys() {
+            let destination = output_for(plan, *round)?;
+            let key = path_key(&destination);
+            if let Some((previous_source, previous_round, previous_destination)) = destinations
+                .insert(
+                    key,
+                    (plan.original_path.clone(), *round, destination.clone()),
+                )
+            {
+                anyhow::bail!(
+                    "trim output collision at {}: {} round {} and {} round {} both target {}",
+                    destination.display(),
+                    previous_source.display(),
+                    previous_round,
+                    plan.original_path.display(),
+                    round,
+                    previous_destination.display(),
+                );
+            }
+        }
+    }
+    Ok(())
+}
+
+fn trim_all_plans<F>(
+    plans: &[SourceTrimPlan],
+    trim_pool: &rayon::ThreadPool,
+    trim: F,
+) -> Result<Vec<Vec<VerifiedRoundTrimOutcome>>>
+where
+    F: Fn(&SourceTrimPlan) -> Result<Vec<VerifiedRoundTrimOutcome>> + Send + Sync,
+{
+    // `collect` on this indexed parallel iterator preserves the input order. That lets the
+    // sequential fan-out below preserve catalog/source ordering while all physical clip work
+    // happens on the dedicated pool.
+    trim_pool.install(|| plans.par_iter().map(trim).collect())
+}
+
+fn preflight_and_trim_all<F>(
+    plans: &[SourceTrimPlan],
+    trim_pool: &rayon::ThreadPool,
+    trim: F,
+) -> Result<Vec<Vec<VerifiedRoundTrimOutcome>>>
+where
+    F: Fn(&SourceTrimPlan) -> Result<Vec<VerifiedRoundTrimOutcome>> + Send + Sync,
+{
+    // Detect output collisions before scheduling any worker. We must never let two source
+    // variants race to overwrite the same clip, even when the later catalog barrier holds.
+    preflight_trim_destinations(plans)?;
+    trim_all_plans(plans, trim_pool, trim)
+}
+
+fn merge_trim_outcomes(
+    plans: &[SourceTrimPlan],
+    outcomes_by_plan: Vec<Vec<VerifiedRoundTrimOutcome>>,
+) -> Result<GroupedAssets> {
+    if plans.len() != outcomes_by_plan.len() {
+        anyhow::bail!("trim result count did not match source plan count");
+    }
+
+    let mut grouped_assets = GroupedAssets::new();
+    for (plan, outcomes) in plans.iter().zip(outcomes_by_plan) {
+        for outcome in outcomes {
+            fan_out_outcome(plan, &outcome, &mut grouped_assets)?;
+        }
+    }
+    Ok(grouped_assets)
+}
+
 /// Generate every clip first, register all fan-out rows second, and delete no sources until every
 /// registration succeeds. This makes deletion a batch-level commit consequence, not a subprocess
 /// exit-code consequence.
@@ -294,38 +396,18 @@ pub fn execute_trim_plans(
     plans: &[SourceTrimPlan],
     parser_output: &Path,
     master_file_lock: &Arc<DashMap<PathBuf, Arc<Mutex<()>>>>,
+    trim_pool: &rayon::ThreadPool,
     delete_sources: bool,
 ) -> Result<()> {
     if plans.is_empty() {
         return Ok(());
     }
 
-    let mut grouped_assets = GroupedAssets::new();
-    for plan in plans {
-        let requests = plan
-            .rounds
-            .keys()
-            .map(|round| {
-                Ok(VerifiedRoundTrimRequest {
-                    round: *round,
-                    destination: output_for(plan, *round)?,
-                })
-            })
-            .collect::<Result<Vec<_>>>()?;
-        let outcomes = trim_rounds_verified(
-            &plan.materialized_path,
-            &requests,
-            VerifiedTrimOptions {
-                force: true,
-                ..Default::default()
-            },
-        )
-        .with_context(|| format!("could not trim {}", plan.original_path.display()))?;
-
-        for outcome in outcomes {
-            fan_out_outcome(plan, &outcome, &mut grouped_assets)?;
-        }
-    }
+    // Do not merge, register, or delete until every source plan has succeeded. Individual
+    // workers may have published clips before a peer fails; those remain retryable artifacts,
+    // but the catalog and source-cleanup commit barrier is preserved.
+    let outcomes_by_plan = preflight_and_trim_all(plans, trim_pool, trim_source_plan)?;
+    let grouped_assets = merge_trim_outcomes(plans, outcomes_by_plan)?;
 
     register_assets_then_cleanup(
         plans,
@@ -349,6 +431,8 @@ pub fn execute_trim_plans(
 #[cfg(test)]
 mod tests {
     use super::*;
+    use std::sync::atomic::{AtomicUsize, Ordering};
+    use std::time::Duration;
 
     fn target(collection_type: &str, collection_num: i32) -> TrimTarget {
         TrimTarget {
@@ -592,5 +676,84 @@ mod tests {
         register_assets_then_cleanup(&[plan], assets, true, |_, _, _| Ok(())).unwrap();
 
         assert!(archive.exists());
+    }
+
+    #[test]
+    fn dedicated_pool_runs_source_plans_concurrently_and_keeps_source_order() {
+        let plans = (0..4)
+            .map(|index| plan(PathBuf::from(format!("source-{index}.dem"))))
+            .collect::<Vec<_>>();
+        let pool = rayon::ThreadPoolBuilder::new()
+            .num_threads(2)
+            .build()
+            .unwrap();
+        let active = AtomicUsize::new(0);
+        let peak = AtomicUsize::new(0);
+
+        let outcomes = trim_all_plans(&plans, &pool, |source_plan| {
+            let current = active.fetch_add(1, Ordering::SeqCst) + 1;
+            peak.fetch_max(current, Ordering::SeqCst);
+            std::thread::sleep(Duration::from_millis(20));
+            active.fetch_sub(1, Ordering::SeqCst);
+            Ok(vec![outcome(&source_plan.original_path)])
+        })
+        .unwrap();
+
+        assert_eq!(peak.load(Ordering::SeqCst), 2);
+        assert_eq!(outcomes.len(), plans.len());
+        for (plan, outcomes) in plans.iter().zip(outcomes) {
+            assert_eq!(outcomes[0].destination, plan.original_path);
+        }
+    }
+
+    #[test]
+    fn a_trim_failure_returns_before_assets_can_be_merged_or_registered() {
+        let plans = vec![
+            plan(PathBuf::from("good.dem")),
+            plan(PathBuf::from("bad.dem")),
+        ];
+        let pool = rayon::ThreadPoolBuilder::new()
+            .num_threads(2)
+            .build()
+            .unwrap();
+
+        let result = trim_all_plans(&plans, &pool, |source_plan| {
+            if source_plan.original_path == Path::new("bad.dem") {
+                anyhow::bail!("induced trim failure");
+            }
+            Ok(vec![outcome(&source_plan.original_path)])
+        });
+
+        assert!(result.is_err());
+        // `execute_trim_plans` calls merge/register only after this `Result` is unwrapped, so a
+        // failed worker leaves the catalog and source-cleanup barrier untouched.
+    }
+
+    #[test]
+    fn colliding_compressed_source_stems_fail_before_any_trim_worker_can_write() {
+        let directory = tempfile::tempdir().unwrap();
+        let plans = vec![
+            plan(directory.path().join("match.dem.gz")),
+            plan(directory.path().join("match.dem.zst")),
+        ];
+        let pool = rayon::ThreadPoolBuilder::new()
+            .num_threads(2)
+            .build()
+            .unwrap();
+        let worker_runs = AtomicUsize::new(0);
+        let destination = directory.path().join("match_r4.dem");
+
+        let error = preflight_and_trim_all(&plans, &pool, |source_plan| {
+            worker_runs.fetch_add(1, Ordering::SeqCst);
+            std::fs::write(output_for(source_plan, 4)?, b"worker output")?;
+            Ok(vec![outcome(&source_plan.original_path)])
+        })
+        .unwrap_err();
+
+        assert!(error.to_string().contains("trim output collision"));
+        assert!(error.to_string().contains("match.dem.gz"));
+        assert!(error.to_string().contains("match.dem.zst"));
+        assert_eq!(worker_runs.load(Ordering::SeqCst), 0);
+        assert!(!destination.exists());
     }
 }

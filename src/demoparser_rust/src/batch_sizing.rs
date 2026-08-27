@@ -1,15 +1,11 @@
-//! Choosing how many demos to hold in flight at once.
+//! Building bounded, order-preserving demo batches.
 //!
-//! Demos are processed one per parsing thread, so the batch size was previously just the
-//! thread count. That is a CPU-shaped answer to a question that is partly about memory: a
-//! machine with many cores and modest RAM would put one decompressed demo per core into
-//! memory simultaneously. A 24-core box with 16 GB and 400 MB demos would try to hold
-//! ~9.6 GB of demo bytes and start swapping, which is slower than using fewer threads.
-//!
-//! This picks the smaller of what the CPU can use and what memory can hold, and explains
-//! the choice so a surprising batch size is diagnosable rather than mysterious.
+//! The parser processes one demo per parsing thread, but demo memory costs vary a great deal.
+//! A single global worst-case size makes every batch as small as the largest source in the run.
+//! Instead, auto-sized batches below are contiguous and budget the *sum* of their individual
+//! estimates. A giant demo therefore constrains only its own singleton batch.
 
-use std::path::Path;
+use std::path::{Path, PathBuf};
 
 /// Fraction of currently-available RAM we are willing to fill with in-flight demos.
 /// The rest is left for the OS page cache, DuckDB, and the parse working set.
@@ -23,73 +19,83 @@ const COMPRESSED_EXPANSION: f64 = 4.0;
 /// Expressed as a multiple of the decompressed demo size.
 const PARSE_OVERHEAD: f64 = 0.5;
 
-/// How the batch size was arrived at, for logging.
+/// A contiguous batch plan plus the decision used to construct it.
 #[derive(Debug, Clone, PartialEq)]
-pub enum BatchSizeReason {
-    /// Operator pinned it in config. `clamped` is true when the requested value exceeded
-    /// the parsing pool size and was reduced - worth saying out loud, since otherwise a
-    /// configured 96 silently becoming 16 looks like the setting being ignored.
+pub struct BatchPlan {
+    pub batches: Vec<Vec<PathBuf>>,
+    pub reason: BatchPlanReason,
+}
+
+/// How the batch plan was arrived at, for logging.
+#[derive(Debug, Clone, PartialEq)]
+pub enum BatchPlanReason {
+    /// A positive `max_concurrent_files` is an operator override. It retains the historical
+    /// fixed-count behavior (capped at the parsing pool); the operator owns the memory risk.
     Manual {
-        chosen: usize,
+        batch_size: usize,
         requested: usize,
         clamped: bool,
     },
-    /// Memory was the binding constraint.
-    MemoryLimited {
-        chosen: usize,
+    /// Auto mode used a summed per-demo memory budget.
+    MemoryBudgeted {
         cpu_threads: usize,
         available_bytes: u64,
-        per_demo_bytes: u64,
+        budget_bytes: u64,
+        oversized_files: usize,
+        metadata_failures: usize,
     },
-    /// CPU was the binding constraint, which is the healthy case.
-    CpuLimited { chosen: usize },
-    /// Memory could not be measured, so the CPU count stands unmodified.
-    MemoryUnknown { chosen: usize },
+    /// Available memory could not be measured, so auto mode falls back to CPU-sized chunks.
+    MemoryUnknown { cpu_threads: usize },
 }
 
-impl BatchSizeReason {
-    pub fn chosen(&self) -> usize {
-        match self {
-            BatchSizeReason::Manual { chosen, .. } => *chosen,
-            BatchSizeReason::MemoryLimited { chosen, .. } => *chosen,
-            BatchSizeReason::CpuLimited { chosen } => *chosen,
-            BatchSizeReason::MemoryUnknown { chosen } => *chosen,
-        }
-    }
-
+impl BatchPlanReason {
     pub fn describe(&self) -> String {
         match self {
-            BatchSizeReason::Manual {
-                chosen,
+            BatchPlanReason::Manual {
+                batch_size,
                 requested,
                 clamped,
             } => {
                 if *clamped {
                     format!(
-                        "{chosen} demos in flight (max_concurrent_files requested {requested}, \
-                         reduced to the {chosen} parsing threads available)"
+                        "fixed batches of {batch_size} demos (max_concurrent_files requested \
+                         {requested}, reduced to the {batch_size} parsing threads available; \
+                         manual mode bypasses auto memory sizing)"
                     )
                 } else {
-                    format!("{chosen} demos in flight (pinned by max_concurrent_files)")
+                    format!(
+                        "fixed batches of {batch_size} demos (pinned by max_concurrent_files; \
+                         manual mode bypasses auto memory sizing)"
+                    )
                 }
             }
-            BatchSizeReason::MemoryLimited {
-                chosen,
+            BatchPlanReason::MemoryBudgeted {
                 cpu_threads,
                 available_bytes,
-                per_demo_bytes,
-            } => format!(
-                "{chosen} demos in flight (memory-limited: {} available, ~{} per demo; \
-                 {cpu_threads} parsing threads would need more than the headroom allows)",
-                human_bytes(*available_bytes),
-                human_bytes(*per_demo_bytes),
-            ),
-            BatchSizeReason::CpuLimited { chosen } => {
-                format!("{chosen} demos in flight (one per parsing thread; memory is ample)")
+                budget_bytes,
+                oversized_files,
+                metadata_failures,
+            } => {
+                let mut detail = format!(
+                    "contiguous batches of at most {cpu_threads} demos and ~{} summed estimate \
+                     ({} available × {:.0}% headroom)",
+                    human_bytes(*budget_bytes),
+                    human_bytes(*available_bytes),
+                    MEMORY_HEADROOM * 100.0,
+                );
+                if *oversized_files > 0 {
+                    detail.push_str(&format!("; {oversized_files} oversized source(s) isolated"));
+                }
+                if *metadata_failures > 0 {
+                    detail.push_str(&format!(
+                        "; {metadata_failures} source(s) with unreadable metadata isolated"
+                    ));
+                }
+                detail
             }
-            BatchSizeReason::MemoryUnknown { chosen } => format!(
-                "{chosen} demos in flight (one per parsing thread; \
-                 available memory could not be determined)"
+            BatchPlanReason::MemoryUnknown { cpu_threads } => format!(
+                "contiguous batches of at most {cpu_threads} demos (available memory could not \
+                 be determined)"
             ),
         }
     }
@@ -113,77 +119,125 @@ fn is_compressed(path: &Path) -> bool {
 }
 
 /// Estimated peak memory for one in-flight demo, from its on-disk size.
-///
-/// Uses the largest demo rather than the average: the batch is sized so that even a batch
-/// of worst-case demos fits, because getting this wrong means swapping, not just slowness.
-pub fn estimate_per_demo_bytes(demo_paths: &[impl AsRef<Path>]) -> Option<u64> {
-    let mut worst: u64 = 0;
-    for path in demo_paths {
-        let path = path.as_ref();
-        let Ok(meta) = std::fs::metadata(path) else {
-            continue;
-        };
-        let on_disk = meta.len() as f64;
-        let decompressed = if is_compressed(path) {
-            on_disk * COMPRESSED_EXPANSION
-        } else {
-            on_disk
-        };
-        let total = decompressed * (1.0 + PARSE_OVERHEAD);
-        worst = worst.max(total as u64);
-    }
-    (worst > 0).then_some(worst)
+pub fn estimate_demo_bytes(path: impl AsRef<Path>) -> Option<u64> {
+    let path = path.as_ref();
+    let meta = std::fs::metadata(path).ok()?;
+    let on_disk = meta.len() as f64;
+    let decompressed = if is_compressed(path) {
+        on_disk * COMPRESSED_EXPANSION
+    } else {
+        on_disk
+    };
+    Some((decompressed * (1.0 + PARSE_OVERHEAD)) as u64)
 }
 
-/// Decide how many demos to process concurrently.
+/// Build contiguous batches without changing discovery order.
 ///
-/// `manual` is the operator override: `None` or `Some(0)` means auto-detect.
-pub fn choose_batch_size(
+/// `manual` is the operator override: `None` or `Some(0)` enables auto sizing. In auto
+/// mode every batch contains at most `cpu_threads` files and no more than the memory budget
+/// in summed estimates. A demo larger than the whole budget is still processed, but alone.
+/// A path whose metadata cannot be read is also isolated rather than guessed small.
+pub fn build_batch_plan(
+    entries: Vec<PathBuf>,
     cpu_threads: usize,
     manual: Option<usize>,
     available_memory: Option<u64>,
-    per_demo_bytes: Option<u64>,
-) -> BatchSizeReason {
+) -> BatchPlan {
     let cpu_threads = cpu_threads.max(1);
 
-    if let Some(n) = manual {
-        if n > 0 {
-            // More demos in flight than parsing threads buys nothing and costs memory.
-            let chosen = n.min(cpu_threads).max(1);
-            return BatchSizeReason::Manual {
-                chosen,
-                requested: n,
-                clamped: chosen != n,
-            };
-        }
+    if let Some(requested) = manual.filter(|n| *n > 0) {
+        let batch_size = requested.min(cpu_threads).max(1);
+        return BatchPlan {
+            batches: entries
+                .chunks(batch_size)
+                .map(|chunk| chunk.to_vec())
+                .collect(),
+            reason: BatchPlanReason::Manual {
+                batch_size,
+                requested,
+                clamped: batch_size != requested,
+            },
+        };
     }
 
-    let (Some(available), Some(per_demo)) = (available_memory, per_demo_bytes) else {
-        return BatchSizeReason::MemoryUnknown {
-            chosen: cpu_threads,
+    let Some(available_bytes) = available_memory else {
+        return BatchPlan {
+            batches: entries
+                .chunks(cpu_threads)
+                .map(|chunk| chunk.to_vec())
+                .collect(),
+            reason: BatchPlanReason::MemoryUnknown { cpu_threads },
         };
     };
-    if per_demo == 0 {
-        return BatchSizeReason::MemoryUnknown {
-            chosen: cpu_threads,
+
+    let estimates: Vec<_> = entries.iter().map(estimate_demo_bytes).collect();
+    build_auto_batch_plan(entries, cpu_threads, available_bytes, estimates)
+}
+
+fn build_auto_batch_plan<I>(
+    entries: Vec<PathBuf>,
+    cpu_threads: usize,
+    available_bytes: u64,
+    estimates: I,
+) -> BatchPlan
+where
+    I: IntoIterator<Item = Option<u64>>,
+{
+    let budget_bytes = (available_bytes as f64 * MEMORY_HEADROOM) as u64;
+    let mut batches = Vec::new();
+    let mut current = Vec::with_capacity(cpu_threads);
+    let mut current_bytes = 0_u64;
+    let mut oversized_files = 0;
+    let mut metadata_failures = 0;
+
+    let mut estimates = estimates.into_iter();
+    for entry in entries {
+        // Keep every discovered entry in the plan even if a future estimator accidentally
+        // yields fewer values than paths; treating the missing value as unreadable is safe.
+        let estimate = estimates.next().unwrap_or(None);
+        let Some(estimate) = estimate else {
+            metadata_failures += 1;
+            if !current.is_empty() {
+                batches.push(std::mem::take(&mut current));
+                current_bytes = 0;
+            }
+            batches.push(vec![entry]);
+            continue;
         };
+
+        if estimate > budget_bytes {
+            oversized_files += 1;
+            if !current.is_empty() {
+                batches.push(std::mem::take(&mut current));
+                current_bytes = 0;
+            }
+            batches.push(vec![entry]);
+            continue;
+        }
+
+        let reaches_file_cap = current.len() == cpu_threads;
+        let exceeds_budget = current_bytes.saturating_add(estimate) > budget_bytes;
+        if !current.is_empty() && (reaches_file_cap || exceeds_budget) {
+            batches.push(std::mem::take(&mut current));
+            current_bytes = 0;
+        }
+
+        current_bytes = current_bytes.saturating_add(estimate);
+        current.push(entry);
+    }
+    if !current.is_empty() {
+        batches.push(current);
     }
 
-    let budget = (available as f64 * MEMORY_HEADROOM) as u64;
-    // Always allow at least one demo: refusing to work is worse than swapping a little.
-    let memory_cap = (budget / per_demo).max(1) as usize;
-
-    if memory_cap >= cpu_threads {
-        BatchSizeReason::CpuLimited {
-            chosen: cpu_threads,
-        }
-    } else {
-        BatchSizeReason::MemoryLimited {
-            chosen: memory_cap,
+    BatchPlan {
+        batches,
+        reason: BatchPlanReason::MemoryBudgeted {
             cpu_threads,
-            available_bytes: available,
-            per_demo_bytes: per_demo,
-        }
+            available_bytes,
+            budget_bytes,
+            oversized_files,
+            metadata_failures,
+        },
     }
 }
 
@@ -194,78 +248,170 @@ mod tests {
     const GB: u64 = 1024 * 1024 * 1024;
     const MB: u64 = 1024 * 1024;
 
-    #[test]
-    fn plenty_of_memory_leaves_the_cpu_in_charge() {
-        // 64 GB, 400 MB demos, 24 threads -> memory is not the constraint
-        let r = choose_batch_size(24, None, Some(64 * GB), Some(600 * MB));
-        assert_eq!(r.chosen(), 24);
-        assert!(matches!(r, BatchSizeReason::CpuLimited { .. }));
+    fn paths(names: &[&str]) -> Vec<PathBuf> {
+        names.iter().map(PathBuf::from).collect()
+    }
+
+    fn auto_plan(
+        names: &[&str],
+        cpu_threads: usize,
+        available: u64,
+        estimates: &[Option<u64>],
+    ) -> BatchPlan {
+        build_auto_batch_plan(
+            paths(names),
+            cpu_threads,
+            available,
+            estimates.iter().copied(),
+        )
+    }
+
+    fn batch_names(plan: &BatchPlan) -> Vec<Vec<String>> {
+        plan.batches
+            .iter()
+            .map(|batch| {
+                batch
+                    .iter()
+                    .map(|path| path.to_string_lossy().into_owned())
+                    .collect()
+            })
+            .collect()
     }
 
     #[test]
-    fn many_cores_and_little_memory_is_capped() {
-        // 16 GB available, 600 MB per demo, 24 threads.
-        // budget = 9.6 GB -> 16 demos, below the 24 threads.
-        let r = choose_batch_size(24, None, Some(16 * GB), Some(600 * MB));
-        assert!(r.chosen() < 24, "must not run one demo per core here");
-        assert!(matches!(r, BatchSizeReason::MemoryLimited { .. }));
-    }
+    fn auto_batches_are_contiguous_and_budgeted_by_sum() {
+        // 1 GiB available gives a 0.6 GiB budget. A global 500 MiB worst case would make
+        // every batch singleton, but only the final pair needs to be split here.
+        let plan = auto_plan(
+            &["small-a", "small-b", "medium", "small-c"],
+            4,
+            GB,
+            &[
+                Some(100 * MB),
+                Some(100 * MB),
+                Some(500 * MB),
+                Some(100 * MB),
+            ],
+        );
 
-    /// Refusing to work is worse than being tight on memory.
-    #[test]
-    fn always_allows_at_least_one_demo() {
-        let r = choose_batch_size(8, None, Some(256 * MB), Some(4 * GB));
-        assert_eq!(r.chosen(), 1);
-    }
-
-    #[test]
-    fn a_manual_setting_wins_but_cannot_exceed_the_thread_count() {
-        let exact = choose_batch_size(8, Some(4), Some(64 * GB), Some(MB));
-        assert_eq!(exact.chosen(), 4);
-        assert!(matches!(
-            exact,
-            BatchSizeReason::Manual { clamped: false, .. }
-        ));
-
-        let over = choose_batch_size(8, Some(999), Some(64 * GB), Some(MB));
         assert_eq!(
-            over.chosen(),
-            8,
-            "more demos than threads buys nothing and costs memory"
-        );
-        assert!(
-            matches!(
-                over,
-                BatchSizeReason::Manual {
-                    clamped: true,
-                    requested: 999,
-                    ..
-                }
-            ),
-            "clamping must be reported, not silent"
-        );
-        assert!(
-            over.describe().contains("999"),
-            "the message should name the requested value"
+            batch_names(&plan),
+            vec![vec!["small-a", "small-b"], vec!["medium", "small-c"]]
         );
     }
 
     #[test]
-    fn zero_or_absent_means_auto() {
-        let auto = choose_batch_size(24, None, Some(16 * GB), Some(600 * MB));
-        let zero = choose_batch_size(24, Some(0), Some(16 * GB), Some(600 * MB));
-        assert_eq!(auto.chosen(), zero.chosen());
-        assert!(matches!(zero, BatchSizeReason::MemoryLimited { .. }));
+    fn giant_demo_is_a_singleton_and_does_not_throttle_neighbors() {
+        let plan = auto_plan(
+            &["small-a", "giant", "small-b", "small-c", "small-d"],
+            3,
+            GB,
+            &[
+                Some(100 * MB),
+                Some(700 * MB),
+                Some(100 * MB),
+                Some(100 * MB),
+                Some(100 * MB),
+            ],
+        );
+
+        assert_eq!(
+            batch_names(&plan),
+            vec![
+                vec!["small-a"],
+                vec!["giant"],
+                vec!["small-b", "small-c", "small-d"],
+            ]
+        );
+        assert!(matches!(
+            plan.reason,
+            BatchPlanReason::MemoryBudgeted {
+                oversized_files: 1,
+                ..
+            }
+        ));
     }
 
     #[test]
-    fn unmeasurable_memory_falls_back_to_the_cpu_count() {
-        let r = choose_batch_size(12, None, None, Some(600 * MB));
-        assert_eq!(r.chosen(), 12);
-        assert!(matches!(r, BatchSizeReason::MemoryUnknown { .. }));
+    fn cpu_limit_still_caps_auto_batches() {
+        let plan = auto_plan(&["a", "b", "c", "d", "e"], 2, 64 * GB, &[Some(MB); 5]);
+        assert_eq!(
+            batch_names(&plan),
+            vec![vec!["a", "b"], vec!["c", "d"], vec!["e"]]
+        );
+    }
 
-        let r = choose_batch_size(12, None, Some(16 * GB), None);
-        assert_eq!(r.chosen(), 12);
+    #[test]
+    fn unreadable_metadata_is_safely_isolated() {
+        let plan = auto_plan(
+            &["before", "unreadable", "after"],
+            4,
+            GB,
+            &[Some(MB), None, Some(MB)],
+        );
+        assert_eq!(
+            batch_names(&plan),
+            vec![vec!["before"], vec!["unreadable"], vec!["after"]]
+        );
+        assert!(matches!(
+            plan.reason,
+            BatchPlanReason::MemoryBudgeted {
+                metadata_failures: 1,
+                ..
+            }
+        ));
+    }
+
+    #[test]
+    fn manual_setting_keeps_fixed_count_behavior() {
+        let plan = build_batch_plan(paths(&["a", "b", "c", "d", "e"]), 4, Some(3), Some(GB));
+        assert_eq!(
+            batch_names(&plan),
+            vec![vec!["a", "b", "c"], vec!["d", "e"]]
+        );
+        assert!(matches!(
+            plan.reason,
+            BatchPlanReason::Manual {
+                batch_size: 3,
+                clamped: false,
+                ..
+            }
+        ));
+    }
+
+    #[test]
+    fn manual_setting_is_still_capped_at_parsing_threads() {
+        let plan = build_batch_plan(paths(&["a", "b", "c"]), 2, Some(99), Some(GB));
+        assert_eq!(batch_names(&plan), vec![vec!["a", "b"], vec!["c"]]);
+        assert!(matches!(
+            plan.reason,
+            BatchPlanReason::Manual {
+                requested: 99,
+                clamped: true,
+                ..
+            }
+        ));
+    }
+
+    #[test]
+    fn zero_or_absent_manual_setting_enables_auto() {
+        let zero = build_batch_plan(paths(&["missing"]), 2, Some(0), Some(GB));
+        let absent = build_batch_plan(paths(&["missing"]), 2, None, Some(GB));
+        assert!(matches!(
+            zero.reason,
+            BatchPlanReason::MemoryBudgeted { .. }
+        ));
+        assert!(matches!(
+            absent.reason,
+            BatchPlanReason::MemoryBudgeted { .. }
+        ));
+    }
+
+    #[test]
+    fn unknown_memory_falls_back_to_cpu_sized_chunks() {
+        let plan = build_batch_plan(paths(&["a", "b", "c"]), 2, None, None);
+        assert_eq!(batch_names(&plan), vec![vec!["a", "b"], vec!["c"]]);
+        assert!(matches!(plan.reason, BatchPlanReason::MemoryUnknown { .. }));
     }
 
     #[test]
@@ -276,8 +422,8 @@ mod tests {
         let packed = dir.path().join("b.dem.gz");
         std::fs::write(&packed, vec![0u8; 1024]).unwrap();
 
-        let plain_est = estimate_per_demo_bytes(&[plain]).unwrap();
-        let packed_est = estimate_per_demo_bytes(&[packed]).unwrap();
+        let plain_est = estimate_demo_bytes(&plain).unwrap();
+        let packed_est = estimate_demo_bytes(&packed).unwrap();
 
         assert!(
             packed_est > plain_est,
@@ -285,23 +431,8 @@ mod tests {
         );
     }
 
-    /// The batch must fit even if the largest demo lands in it, so sizing follows the
-    /// worst case rather than the average.
     #[test]
-    fn estimation_follows_the_largest_demo() {
-        let dir = tempfile::tempdir().unwrap();
-        let small = dir.path().join("small.dem");
-        std::fs::write(&small, vec![0u8; 1024]).unwrap();
-        let big = dir.path().join("big.dem");
-        std::fs::write(&big, vec![0u8; 8192]).unwrap();
-
-        let est = estimate_per_demo_bytes(&[small, big]).unwrap();
-        assert_eq!(est, (8192.0 * 1.5) as u64);
-    }
-
-    #[test]
-    fn no_readable_demos_yields_no_estimate() {
-        let missing = std::path::PathBuf::from("does-not-exist.dem");
-        assert!(estimate_per_demo_bytes(&[missing]).is_none());
+    fn missing_demo_has_no_estimate() {
+        assert!(estimate_demo_bytes("does-not-exist.dem").is_none());
     }
 }
