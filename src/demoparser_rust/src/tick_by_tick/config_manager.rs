@@ -8,7 +8,6 @@ pub struct AppConfig {
     pub parser_output: Option<PathBuf>,
     pub unzip_dir: Option<PathBuf>,
     pub ram_unzip: bool,
-    pub csv_mode: u8,
     pub pad_ticks: i32,
     pub track_all_players: bool,
     pub collection_types: ConfigCollectionTypes,
@@ -26,9 +25,6 @@ pub struct AppConfig {
     pub overwrite: bool,
     // Grenade trajectory parsing mode
     pub grenade_trajectory_mode: u8,
-    // Output format control
-    pub output_npz: bool,
-    pub output_s2r: bool,
 }
 
 #[derive(Debug, Clone)]
@@ -47,7 +43,6 @@ impl Default for AppConfig {
             parser_output: None,
             unzip_dir: None,
             ram_unzip: false,
-            csv_mode: 1,
             pad_ticks: 0,
             track_all_players: true,
             collection_types: ConfigCollectionTypes {
@@ -67,9 +62,6 @@ impl Default for AppConfig {
             overwrite: false,
             // Grenade trajectory parsing mode default
             grenade_trajectory_mode: 1,
-            // NPZ and S2R output are enabled by default
-            output_npz: true,
-            output_s2r: true,
         }
     }
 }
@@ -131,10 +123,6 @@ pub fn load_config(config_path: Option<&Path>) -> Result<AppConfig> {
     }
 
     // Parse [Parser] section
-    if let Some(csv_mode) = ini.get("Parser", "csv_mode") {
-        config.csv_mode = csv_mode.parse().unwrap_or(1);
-    }
-
     if let Some(pad_ticks) = ini.get("Parser", "PadTicks") {
         config.pad_ticks = pad_ticks.parse().unwrap_or(0);
     }
@@ -143,23 +131,42 @@ pub fn load_config(config_path: Option<&Path>) -> Result<AppConfig> {
         config.track_all_players = track_all == "1";
     }
 
-    // Parse collection type filters
-    if let Some(aces) = ini.get("Parser", "Aces") {
+    // Replay* is the explicit S2R filter. Fall back to the legacy short keys so
+    // existing standalone parser configs retain their behavior.
+    if let Some(aces) = ini
+        .get("Parser", "ReplayAces")
+        .or_else(|| ini.get("Parser", "Aces"))
+    {
         config.collection_types.aces = aces.to_lowercase() == "true";
     }
-    if let Some(quads) = ini.get("Parser", "Quads") {
+    if let Some(quads) = ini
+        .get("Parser", "ReplayQuads")
+        .or_else(|| ini.get("Parser", "Quads"))
+    {
         config.collection_types.quads = quads.to_lowercase() == "true";
     }
-    if let Some(triples) = ini.get("Parser", "Triples") {
+    if let Some(triples) = ini
+        .get("Parser", "ReplayTriples")
+        .or_else(|| ini.get("Parser", "Triples"))
+    {
         config.collection_types.triples = triples.to_lowercase() == "true";
     }
-    if let Some(multi) = ini.get("Parser", "Multi") {
+    if let Some(multi) = ini
+        .get("Parser", "ReplayMulti")
+        .or_else(|| ini.get("Parser", "Multi"))
+    {
         config.collection_types.multi = multi.to_lowercase() == "true";
     }
-    if let Some(singles) = ini.get("Parser", "Singles") {
+    if let Some(singles) = ini
+        .get("Parser", "ReplaySingles")
+        .or_else(|| ini.get("Parser", "Singles"))
+    {
         config.collection_types.singles = singles.to_lowercase() == "true";
     }
-    if let Some(doubles) = ini.get("Parser", "Doubles") {
+    if let Some(doubles) = ini
+        .get("Parser", "ReplayDoubles")
+        .or_else(|| ini.get("Parser", "Doubles"))
+    {
         config.collection_types.doubles = doubles.to_lowercase() == "true";
     }
 
@@ -171,16 +178,6 @@ pub fn load_config(config_path: Option<&Path>) -> Result<AppConfig> {
     // Parse grenade trajectory mode
     if let Some(mode) = ini.get("Parser", "grenade_trajectory_mode") {
         config.grenade_trajectory_mode = mode.parse().unwrap_or(1);
-    }
-
-    // Parse NPZ output setting
-    if let Some(npz) = ini.get("Parser", "output_npz") {
-        config.output_npz = npz.trim().to_lowercase() != "false" && npz.trim() != "0";
-    }
-
-    // Parse S2R output setting
-    if let Some(s2r) = ini.get("Parser", "output_s2r") {
-        config.output_s2r = s2r.trim().to_lowercase() != "false" && s2r.trim() != "0";
     }
 
     // Parse [Batch] section
@@ -204,11 +201,6 @@ pub fn load_config(config_path: Option<&Path>) -> Result<AppConfig> {
 }
 
 pub fn merge_cli_overrides(mut config: AppConfig, cli_args: &CliArgs) -> AppConfig {
-    // Override output_s2r if provided
-    if let Some(s2r) = cli_args.output_s2r {
-        config.output_s2r = s2r;
-    }
-
     // Override track_all_players if provided
     if let Some(track_all) = cli_args.track_all_players {
         config.track_all_players = track_all;

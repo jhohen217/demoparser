@@ -7,9 +7,6 @@ pub struct CliArgs {
     pub collection_nums: Option<Vec<u32>>,
     pub collection_types: CollectionTypeFilter,
     pub output_dir: Option<PathBuf>,
-    /// When `Some(false)`, skip writing the `.s2r` file alongside the NPZ.
-    /// When `None`, falls back to the config.ini `output_s2r` setting (default: true).
-    pub output_s2r: Option<bool>,
 }
 
 #[derive(Debug, Clone)]

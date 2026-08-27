@@ -32,6 +32,31 @@ pub struct DemoProcessor {
     game_start_offset: f32,
 }
 
+/// The friendly `team_num` mapping resolves to an unqualified legacy property
+/// name on some CS2 builds.  Request the live pawn/controller paths explicitly
+/// as well, otherwise the parser sees the sendtable definition but never emits
+/// a dataframe column for the team timeline.
+fn wanted_player_properties() -> Vec<String> {
+    vec![
+        "X".to_string(),
+        "Y".to_string(),
+        "Z".to_string(),
+        "pitch".to_string(),
+        "yaw".to_string(),
+        "team_num".to_string(),
+        "CCSPlayerPawn.m_iTeamNum".to_string(),
+        "CCSPlayerController.m_iTeamNum".to_string(),
+        // Required to populate the synthetic `STEAMID_ID` dataframe column
+        // used to join a live pawn-side sample back to a player.
+        "player_steamid".to_string(),
+        "CCSPlayerController.m_steamID".to_string(),
+        "active_weapon".to_string(),
+        "item_def_idx".to_string(),
+        "team_name".to_string(),
+        "is_controlling_bot".to_string(),
+    ]
+}
+
 impl DemoProcessor {
     /// Create a new demo processor
     pub fn new(demo_path: &str) -> io::Result<Self> {
@@ -78,18 +103,7 @@ impl DemoProcessor {
 
         // The core parser expects raw property names. Keep the friendly names in the
         // output so the event parsers below can continue using their existing schema.
-        let wanted_player_props = vec![
-            "X".to_string(),
-            "Y".to_string(),
-            "Z".to_string(),
-            "pitch".to_string(),
-            "yaw".to_string(),
-            "team_num".to_string(),
-            "active_weapon".to_string(),
-            "item_def_idx".to_string(),
-            "team_name".to_string(),
-            "is_controlling_bot".to_string(),
-        ];
+        let wanted_player_props = wanted_player_properties();
         let wanted_other_props = vec![
             "total_rounds_played".to_string(),
             "is_warmup_period".to_string(),
@@ -357,5 +371,19 @@ impl DemoProcessor {
                 format!("Unsupported compressed format: {}", path),
             ))
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::wanted_player_properties;
+    use parser::first_pass::parser_settings::rm_user_friendly_names;
+
+    #[test]
+    fn requests_canonical_live_team_properties_for_event_time_attribution() {
+        let requested = rm_user_friendly_names(&wanted_player_properties()).unwrap();
+        assert!(requested.contains(&"CCSPlayerPawn.m_iTeamNum".to_string()));
+        assert!(requested.contains(&"CCSPlayerController.m_iTeamNum".to_string()));
+        assert!(requested.contains(&"CCSPlayerController.m_steamID".to_string()));
     }
 }

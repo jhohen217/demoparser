@@ -16,6 +16,14 @@ use serde::{Deserialize, Serialize};
 pub enum AssetFormat {
     Npz,
     S2r,
+    /// A round-sized `.dem` trimmed out of the source demo.
+    ///
+    /// Unlike NPZ and S2R, this file is inherently per *round* rather than per collection, so
+    /// several collections from one round all point at a single physical clip and each still
+    /// gets its own row. The duplication is deliberate: the databases are split one per
+    /// collection type, so no table reachable from a collection row can hold one shared
+    /// record. `path` is what identifies the physical file.
+    Dem,
 }
 
 impl AssetFormat {
@@ -23,6 +31,7 @@ impl AssetFormat {
         match self {
             AssetFormat::Npz => "NPZ",
             AssetFormat::S2r => "S2R",
+            AssetFormat::Dem => "DEM",
         }
     }
 }
@@ -65,6 +74,31 @@ pub struct TickAsset {
     /// Grenade trajectory mode the asset was produced with, so assets generated before a
     /// config change are distinguishable.
     pub grenade_traj: i32,
+    /// Size of the additive S2EX authority block. Zero for NPZ and pre-v9 S2R assets.
+    #[serde(default)]
+    pub authority_bytes: i64,
+    #[serde(default)]
+    pub agent_life_count: i32,
+    #[serde(default)]
+    pub weapon_lifetime_count: i32,
+    #[serde(default)]
+    pub inventory_delta_count: i32,
+    #[serde(default)]
+    pub world_weapon_delta_count: i32,
+    /// Original source-timeline checkpoint copied into a rebased DEM clip. DEM-only.
+    #[serde(default)]
+    pub checkpoint_tick: Option<i32>,
+    /// Requested logical window on the original source timeline. DEM-only.
+    #[serde(default)]
+    pub logical_start_tick: Option<i32>,
+    #[serde(default)]
+    pub logical_end_tick: Option<i32>,
+    /// Physical source container used to create the clip. Its transport suffix is provenance,
+    /// not part of `demo_name` identity. DEM-only and allowed to point at a retained/missing file.
+    #[serde(default)]
+    pub source_path: Option<String>,
+    #[serde(default)]
+    pub source_bytes: Option<i64>,
 }
 
 /// FNV-1a 64-bit over a byte slice.
@@ -118,6 +152,7 @@ mod tests {
     fn format_and_status_render_as_stable_strings() {
         assert_eq!(AssetFormat::Npz.as_str(), "NPZ");
         assert_eq!(AssetFormat::S2r.as_str(), "S2R");
+        assert_eq!(AssetFormat::Dem.as_str(), "DEM");
         assert_eq!(AssetStatus::Complete.as_str(), "complete");
         assert_eq!(AssetStatus::Failed.as_str(), "failed");
     }

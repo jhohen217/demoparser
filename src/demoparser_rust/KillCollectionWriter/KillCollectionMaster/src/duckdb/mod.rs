@@ -3,6 +3,7 @@
 //! This module contains functionality for writing kill collections to DuckDB database files
 //! using truly incremental updates - only inserting NEW collections.
 
+pub mod demo_sources;
 pub mod formatting;
 pub mod metadata;
 pub mod schema;
@@ -10,6 +11,7 @@ pub mod tick_assets;
 
 use duckdb::{params, Connection, Result as DuckResult};
 use interface::models::collection::KillCollection;
+use interface::models::demo_source::DemoSource;
 use std::path::Path;
 
 /// DuckDB writer for writing kill collections to database files
@@ -41,6 +43,16 @@ impl DuckDBWriter {
     pub fn append_collections(
         &self,
         new_collections: &[KillCollection],
+        skip_metadata_update: bool,
+    ) -> Result<(), Box<dyn std::error::Error>> {
+        self.append_collections_with_sources(new_collections, &[], skip_metadata_update)
+    }
+
+    /// Append collections and their original source provenance in the same transaction.
+    pub fn append_collections_with_sources(
+        &self,
+        new_collections: &[KillCollection],
+        demo_sources: &[DemoSource],
         skip_metadata_update: bool,
     ) -> Result<(), Box<dyn std::error::Error>> {
         if new_collections.is_empty() {
@@ -111,22 +123,33 @@ impl DuckDBWriter {
         conn.execute("BEGIN TRANSACTION", [])?;
         println!("DEBUG: Transaction BEGIN");
 
-        // Use staging table for maximum performance (Phase 3 optimization)
-        self.staging_table_insert_collections(&conn, new_collections, &base_path_str, &now)?;
-        println!("DEBUG: Staging table insert completed");
+        let transaction_result: Result<(), Box<dyn std::error::Error>> = (|| {
+            // Use staging table for maximum performance (Phase 3 optimization)
+            self.staging_table_insert_collections(&conn, new_collections, &base_path_str, &now)?;
+            println!("DEBUG: Staging table insert completed");
+            demo_sources::upsert_demo_sources(&conn, demo_sources)?;
 
-        // Only recalculate metadata if requested (expensive operation)
-        if !skip_metadata_update {
-            println!("DEBUG: Updating metadata...");
-            metadata::update_manifest_info(&conn, &self.collection_type, &self.folder)?;
-            metadata::update_map_totals(&conn, &self.collection_type)?;
-            metadata::update_weapon_totals(&conn, &self.collection_type)?;
-            println!("DEBUG: Metadata updated");
-        } else {
-            println!("DEBUG: Skipping metadata update");
+            // Only recalculate metadata if requested (expensive operation)
+            if !skip_metadata_update {
+                println!("DEBUG: Updating metadata...");
+                metadata::update_manifest_info(&conn, &self.collection_type, &self.folder)?;
+                metadata::update_map_totals(&conn, &self.collection_type)?;
+                metadata::update_weapon_totals(&conn, &self.collection_type)?;
+                println!("DEBUG: Metadata updated");
+            } else {
+                println!("DEBUG: Skipping metadata update");
+            }
+            Ok(())
+        })();
+
+        if let Err(error) = transaction_result {
+            let _ = conn.execute("ROLLBACK", []);
+            return Err(error);
         }
-
-        conn.execute("COMMIT", [])?;
+        if let Err(error) = conn.execute("COMMIT", []) {
+            let _ = conn.execute("ROLLBACK", []);
+            return Err(Box::new(error));
+        }
         println!("DEBUG: Transaction COMMITTED successfully");
 
         // Verify data was written

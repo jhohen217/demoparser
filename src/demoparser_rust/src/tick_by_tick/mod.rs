@@ -10,7 +10,6 @@ pub mod data_types;
 pub mod demo_loader;
 pub mod grenade_processor;
 pub mod kill_collection_parser;
-pub mod npz_output;
 pub mod parser_config;
 pub mod s2r_output;
 pub mod team_parser;

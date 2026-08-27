@@ -83,7 +83,6 @@ E_MyDemos_database/
 ├── ACE/
 │   └── MyDemos/
 │       ├── ACE_match001_1.s2r      ← S2R tick-by-tick replay
-│       ├── ACE_match001_1.npz      ← (optional, if output_npz=true)
 │       └── ACE_match002_3.s2r
 │
 └── 3k/

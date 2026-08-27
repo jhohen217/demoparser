@@ -29,7 +29,11 @@ pub enum BatchSizeReason {
     /// Operator pinned it in config. `clamped` is true when the requested value exceeded
     /// the parsing pool size and was reduced - worth saying out loud, since otherwise a
     /// configured 96 silently becoming 16 looks like the setting being ignored.
-    Manual { chosen: usize, requested: usize, clamped: bool },
+    Manual {
+        chosen: usize,
+        requested: usize,
+        clamped: bool,
+    },
     /// Memory was the binding constraint.
     MemoryLimited {
         chosen: usize,
@@ -155,10 +159,14 @@ pub fn choose_batch_size(
     }
 
     let (Some(available), Some(per_demo)) = (available_memory, per_demo_bytes) else {
-        return BatchSizeReason::MemoryUnknown { chosen: cpu_threads };
+        return BatchSizeReason::MemoryUnknown {
+            chosen: cpu_threads,
+        };
     };
     if per_demo == 0 {
-        return BatchSizeReason::MemoryUnknown { chosen: cpu_threads };
+        return BatchSizeReason::MemoryUnknown {
+            chosen: cpu_threads,
+        };
     }
 
     let budget = (available as f64 * MEMORY_HEADROOM) as u64;
@@ -214,7 +222,10 @@ mod tests {
     fn a_manual_setting_wins_but_cannot_exceed_the_thread_count() {
         let exact = choose_batch_size(8, Some(4), Some(64 * GB), Some(MB));
         assert_eq!(exact.chosen(), 4);
-        assert!(matches!(exact, BatchSizeReason::Manual { clamped: false, .. }));
+        assert!(matches!(
+            exact,
+            BatchSizeReason::Manual { clamped: false, .. }
+        ));
 
         let over = choose_batch_size(8, Some(999), Some(64 * GB), Some(MB));
         assert_eq!(
@@ -223,10 +234,20 @@ mod tests {
             "more demos than threads buys nothing and costs memory"
         );
         assert!(
-            matches!(over, BatchSizeReason::Manual { clamped: true, requested: 999, .. }),
+            matches!(
+                over,
+                BatchSizeReason::Manual {
+                    clamped: true,
+                    requested: 999,
+                    ..
+                }
+            ),
             "clamping must be reported, not silent"
         );
-        assert!(over.describe().contains("999"), "the message should name the requested value");
+        assert!(
+            over.describe().contains("999"),
+            "the message should name the requested value"
+        );
     }
 
     #[test]

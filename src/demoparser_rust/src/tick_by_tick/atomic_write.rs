@@ -33,9 +33,8 @@ where
     F: FnOnce(&Path) -> Result<()>,
 {
     if let Some(parent) = final_path.parent() {
-        std::fs::create_dir_all(parent).with_context(|| {
-            format!("Failed to create output directory {}", parent.display())
-        })?;
+        std::fs::create_dir_all(parent)
+            .with_context(|| format!("Failed to create output directory {}", parent.display()))?;
     }
 
     let temp_path = temp_path_for(final_path);
@@ -45,7 +44,10 @@ where
     let result = write(&temp_path).and_then(|()| {
         let len = std::fs::metadata(&temp_path)
             .with_context(|| {
-                format!("Writer reported success but {} is missing", temp_path.display())
+                format!(
+                    "Writer reported success but {} is missing",
+                    temp_path.display()
+                )
             })?
             .len();
         if len == 0 {
@@ -110,7 +112,10 @@ mod tests {
         });
 
         assert!(err.is_err());
-        assert!(!target.exists(), "partial output must not appear under the real name");
+        assert!(
+            !target.exists(),
+            "partial output must not appear under the real name"
+        );
         let leftovers: Vec<_> = std::fs::read_dir(dir.path())
             .unwrap()
             .map(|e| e.unwrap().file_name())

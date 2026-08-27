@@ -6,6 +6,7 @@
 use crate::duckdb::DuckDBWriter;
 use crate::validation::CollectionValidator;
 use interface::models::collection::KillCollection;
+use interface::models::demo_source::DemoSource;
 use std::io;
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex};
@@ -50,6 +51,16 @@ impl MasterWriter {
     pub fn write_master_csv(
         &self,
         collections: &[KillCollection],
+        lock: Option<&Arc<Mutex<()>>>,
+    ) -> io::Result<()> {
+        self.write_master_csv_with_sources(collections, &[], lock)
+    }
+
+    /// Write collection rows and source provenance atomically to DuckDB.
+    pub fn write_master_csv_with_sources(
+        &self,
+        collections: &[KillCollection],
+        demo_sources: &[DemoSource],
         lock: Option<&Arc<Mutex<()>>>,
     ) -> io::Result<()> {
         // We default to DuckDB only now.
@@ -101,7 +112,7 @@ impl MasterWriter {
         // Propagate rather than warn. DuckDB is the system of record; swallowing a write
         // failure here reported success to the caller, which then marked collections
         // complete for data that was never persisted.
-        self.write_duckdb_file(&validated_collections)?;
+        self.write_duckdb_file(&validated_collections, demo_sources)?;
 
         Ok(())
     }
@@ -148,10 +159,55 @@ impl MasterWriter {
         Ok(())
     }
 
+    /// Eagerly migrate a catalogue partition and atomically backfill source provenance and
+    /// already-verified asset rows without touching `kill_collections`.
+    pub fn repair_catalog_assets(
+        &self,
+        demo_sources: &[DemoSource],
+        assets: &[interface::models::tick_asset::TickAsset],
+        lock: Option<&Arc<Mutex<()>>>,
+    ) -> io::Result<()> {
+        let _lock_guard = lock.map(|l| l.lock().unwrap());
+        let conn = duckdb::Connection::open(self.duckdb_path()).map_err(|e| {
+            io::Error::new(io::ErrorKind::Other, format!("DuckDB open error: {}", e))
+        })?;
+        crate::duckdb::schema::initialize_tables(&conn).map_err(|e| {
+            io::Error::new(io::ErrorKind::Other, format!("DuckDB schema error: {}", e))
+        })?;
+        conn.execute("BEGIN TRANSACTION", []).map_err(|e| {
+            io::Error::new(io::ErrorKind::Other, format!("DuckDB begin error: {}", e))
+        })?;
+
+        let result = (|| -> duckdb::Result<()> {
+            crate::duckdb::demo_sources::upsert_demo_sources(&conn, demo_sources)?;
+            crate::duckdb::tick_assets::repair_tick_assets_in_transaction(&conn, assets)?;
+            Ok(())
+        })();
+        if let Err(error) = result {
+            let _ = conn.execute("ROLLBACK", []);
+            return Err(io::Error::new(
+                io::ErrorKind::Other,
+                format!("DuckDB catalogue repair error: {}", error),
+            ));
+        }
+        if let Err(error) = conn.execute("COMMIT", []) {
+            let _ = conn.execute("ROLLBACK", []);
+            return Err(io::Error::new(
+                io::ErrorKind::Other,
+                format!("DuckDB commit error: {}", error),
+            ));
+        }
+        Ok(())
+    }
+
     /// Write DuckDB file by appending only new collections
     /// This is much more efficient than rewriting all collections
     /// Note: Metadata recalculation is skipped here and should be done at batch end
-    fn write_duckdb_file(&self, new_collections: &[KillCollection]) -> io::Result<()> {
+    fn write_duckdb_file(
+        &self,
+        new_collections: &[KillCollection],
+        demo_sources: &[DemoSource],
+    ) -> io::Result<()> {
         let duckdb_path = self.duckdb_path();
 
         // Create DuckDB writer
@@ -164,7 +220,7 @@ impl MasterWriter {
         // Append new collections only - skip metadata for fast writes
         // Metadata will be recalculated at the end of batch processing
         duckdb_writer
-            .append_collections(new_collections, true)
+            .append_collections_with_sources(new_collections, demo_sources, true)
             .map_err(|e| {
                 io::Error::new(io::ErrorKind::Other, format!("DuckDB write error: {}", e))
             })?;

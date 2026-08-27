@@ -2,8 +2,12 @@ use crate::first_pass::frameparser::{StartEndOffset, StartEndType};
 use crate::first_pass::parser::FirstPassOutput;
 use crate::first_pass::parser_settings::check_multithreadability;
 use crate::first_pass::parser_settings::{FirstPassParser, ParserInputs};
-use crate::first_pass::prop_controller::{PropController, NAME_ID, STEAMID_ID, TICK_ID};
+use crate::first_pass::prop_controller::{
+    PropController, NAME_ID, PLAYER_X_ID, PLAYER_Y_ID, PLAYER_Z_ID, STEAMID_ID, TICK_ID, VELOCITY_ID, VELOCITY_X_ID, VELOCITY_Y_ID, VELOCITY_Z_ID,
+};
 use crate::first_pass::read_bits::DemoParserError;
+use crate::second_pass::audio::AudioEvent;
+use crate::second_pass::smoke_voxels::SmokeVoxelTrack;
 use crate::second_pass::collect_data::ProjectileRecord;
 use crate::second_pass::game_events::{EventField, GameEvent};
 use crate::second_pass::parser::SecondPassOutput;
@@ -23,12 +27,110 @@ use std::time::Duration;
 
 pub const HEADER_ENDS_AT_BYTE: usize = 16;
 
+/// Velocity is derived from the two most recent positions for a SteamID. Each
+/// multithreaded second-pass chunk starts with an empty output, so its first
+/// two lagged samples cannot see the preceding chunk's position history.
+/// Rebuild the derived columns after merging to give the multithreaded path the
+/// same history as the single-threaded path.
+fn rebuild_velocity_columns(df: &mut AHashMap<u32, PropColumn>) {
+    let wants_speed = df.contains_key(&VELOCITY_ID);
+    let wants_x = df.contains_key(&VELOCITY_X_ID);
+    let wants_y = df.contains_key(&VELOCITY_Y_ID);
+    let wants_z = df.contains_key(&VELOCITY_Z_ID);
+    if !(wants_speed || wants_x || wants_y || wants_z) {
+        return;
+    }
+
+    let steamids = match df.get(&STEAMID_ID).and_then(|column| column.data.as_ref()) {
+        Some(VarVec::U64(values)) => values,
+        _ => return,
+    };
+    let xs = df.get(&PLAYER_X_ID).and_then(|column| match column.data.as_ref() {
+        Some(VarVec::F32(values)) => Some(values),
+        _ => None,
+    });
+    let ys = df.get(&PLAYER_Y_ID).and_then(|column| match column.data.as_ref() {
+        Some(VarVec::F32(values)) => Some(values),
+        _ => None,
+    });
+    let zs = df.get(&PLAYER_Z_ID).and_then(|column| match column.data.as_ref() {
+        Some(VarVec::F32(values)) => Some(values),
+        _ => None,
+    });
+
+    let row_count = steamids.len();
+    let mut speed = vec![None; row_count];
+    let mut velocity_x = vec![None; row_count];
+    let mut velocity_y = vec![None; row_count];
+    let mut velocity_z = vec![None; row_count];
+    let mut previous_by_steamid: AHashMap<u64, usize> = AHashMap::default();
+    let mut penultimate_by_steamid: AHashMap<u64, usize> = AHashMap::default();
+
+    let delta = |values: Option<&Vec<Option<f32>>>, current: usize, previous: usize| {
+        let current_value = values?.get(current).copied().flatten()?;
+        let previous_value = values?.get(previous).copied().flatten()?;
+        Some((current_value * 64.0) - (previous_value * 64.0))
+    };
+
+    for row in 0..row_count {
+        let Some(steamid) = steamids[row] else {
+            continue;
+        };
+        let Some(previous) = previous_by_steamid.insert(steamid, row) else {
+            continue;
+        };
+        // The collector evaluates velocity before this row's coordinate props
+        // are appended, so an output row carries the preceding position delta.
+        // Preserve that established (and S2R-observable) one-sample lag.
+        let Some(penultimate) = penultimate_by_steamid.insert(steamid, previous) else {
+            continue;
+        };
+
+        velocity_x[row] = delta(xs, previous, penultimate);
+        velocity_y[row] = delta(ys, previous, penultimate);
+        velocity_z[row] = delta(zs, previous, penultimate);
+        if let (Some(x), Some(y)) = (velocity_x[row], velocity_y[row]) {
+            speed[row] = Some((f32::powi(x, 2) + f32::powi(y, 2)).sqrt());
+        }
+    }
+
+    let mut replace = |id, values: Vec<Option<f32>>| {
+        let num_nones = values.iter().filter(|value| value.is_none()).count();
+        df.insert(
+            id,
+            PropColumn {
+                data: Some(VarVec::F32(values)),
+                num_nones,
+            },
+        );
+    };
+    if wants_speed {
+        replace(VELOCITY_ID, speed);
+    }
+    if wants_x {
+        replace(VELOCITY_X_ID, velocity_x);
+    }
+    if wants_y {
+        replace(VELOCITY_Y_ID, velocity_y);
+    }
+    if wants_z {
+        replace(VELOCITY_Z_ID, velocity_z);
+    }
+}
+
 #[derive(Debug)]
 pub struct DemoOutput {
+    /// Raw Source 2 audio transport records. Only populated by the
+    /// projectile/event parser lane, then globally sorted by source position.
+    pub audio_events: Vec<AudioEvent>,
+    /// Tick-ordered network payloads for every smoke entity lifetime.
+    pub smoke_voxels: Vec<SmokeVoxelTrack>,
     pub df: AHashMap<u32, PropColumn>,
     pub game_events: Vec<GameEvent>,
     pub skins: Vec<EconItem>,
     pub item_drops: Vec<EconItem>,
+    /// Opt-in full weapon-entity lane. Rows are tick-local and sorted at merge.
+    pub weapon_entity_snapshots: Vec<WeaponEntitySnapshot>,
     pub chat_messages: Vec<ChatMessageRecord>,
     pub convars: AHashMap<String, String>,
     pub header: Option<AHashMap<String, String>>,
@@ -101,6 +203,9 @@ impl<'a> Parser<'a> {
             };
         }
         let mut outputs = self.combine_outputs(&mut ok, first_pass_output);
+        if !self.input.parse_projectiles {
+            rebuild_velocity_columns(&mut outputs.df);
+        }
         if let Some(new_df) = self.rm_unwanted_ticks(&mut outputs.df) {
             outputs.df = new_df;
         }
@@ -207,6 +312,9 @@ impl<'a> Parser<'a> {
                 };
             }
             let mut outputs = self.combine_outputs(&mut ok, first_pass_output);
+            if !self.input.parse_projectiles {
+                rebuild_velocity_columns(&mut outputs.df);
+            }
             if let Some(new_df) = self.rm_unwanted_ticks(&mut outputs.df) {
                 outputs.df = new_df;
             }
@@ -235,6 +343,9 @@ impl<'a> Parser<'a> {
             };
         }
         let mut outputs = self.combine_outputs(&mut ok, first_pass_output);
+        if !self.input.parse_projectiles {
+            rebuild_velocity_columns(&mut outputs.df);
+        }
         if let Some(new_df) = self.rm_unwanted_ticks(&mut outputs.df) {
             outputs.df = new_df;
         }
@@ -290,12 +401,13 @@ impl<'a> Parser<'a> {
         if self.input.wanted_ticks.is_empty() {
             return None;
         }
+        let wanted_ticks: AHashSet<i32> = self.input.wanted_ticks.iter().copied().collect();
         let mut wanted_indicies = vec![];
         if let Some(ticks) = hm.get(&TICK_ID) {
             if let Some(VarVec::I32(t)) = &ticks.data {
                 for (idx, val) in t.iter().enumerate() {
                     if let Some(tick) = val {
-                        if self.input.wanted_ticks.contains(tick) {
+                        if wanted_ticks.contains(tick) {
                             wanted_indicies.push(idx);
                         }
                     }
@@ -317,7 +429,21 @@ impl<'a> Parser<'a> {
         outputs.sort_by_key(|x| x.ptr);
 
         if outputs.len() == 1 {
-            let output = outputs.pop().unwrap();
+            let mut output = outputs.pop().unwrap();
+            output
+                .weapon_entity_snapshots
+                .sort_by_key(|row| {
+                    (
+                        row.tick,
+                        row.source_order,
+                        row.entity_id,
+                        row.entity_serial,
+                        !row.present,
+                    )
+                });
+            output.weapon_entity_snapshots.dedup();
+            output.audio_events.sort_by_key(AudioEvent::sort_key);
+            output.audio_events.dedup_by_key(|event| event.sort_key());
             let mut prop_controller = first_pass_output.prop_controller.clone();
             for prop in first_pass_output.added_temp_props {
                 prop_controller.wanted_player_props.retain(|x| x != &prop);
@@ -348,9 +474,12 @@ impl<'a> Parser<'a> {
             };
 
             return DemoOutput {
+                audio_events: output.audio_events,
+                smoke_voxels: output.smoke_voxels,
                 prop_controller,
                 chat_messages: output.chat_messages,
                 item_drops: output.item_drops,
+                weapon_entity_snapshots: output.weapon_entity_snapshots,
                 player_md: output.player_md,
                 roster,
                 game_events: output.game_events,
@@ -372,6 +501,7 @@ impl<'a> Parser<'a> {
         let mut all_prop_names = Vec::new();
         let mut chat_messages = Vec::new();
         let mut item_drops = Vec::new();
+        let mut weapon_entity_snapshots = Vec::new();
         let mut player_md = Vec::new();
         let mut roster_by_sid: std::collections::BTreeMap<u64, PlayerEndMetaData> = std::collections::BTreeMap::new();
         let mut game_events = Vec::new();
@@ -379,6 +509,8 @@ impl<'a> Parser<'a> {
         let mut convars = AHashMap::default();
         let mut projectiles = Vec::new();
         let mut voice_data = Vec::new();
+        let mut audio_events = Vec::new();
+        let mut smoke_voxels = Vec::new();
 
         for output in outputs {
             dfs.push(output.df);
@@ -391,6 +523,7 @@ impl<'a> Parser<'a> {
             }
             chat_messages.extend(output.chat_messages);
             item_drops.extend(output.item_drops);
+            weapon_entity_snapshots.extend(output.weapon_entity_snapshots);
             player_md.extend(output.player_md);
             for p in output.roster {
                 if let Some(sid) = p.steamid {
@@ -404,9 +537,28 @@ impl<'a> Parser<'a> {
             convars.extend(output.convars);
             projectiles.extend(output.projectiles);
             voice_data.extend(output.voice_data);
+            audio_events.extend(output.audio_events);
+            smoke_voxels.extend(output.smoke_voxels);
         }
 
+        audio_events.sort_by_key(AudioEvent::sort_key);
+        audio_events.dedup_by_key(|event| event.sort_key());
+        smoke_voxels.sort_by_key(|track| (track.start_tick, track.entity_id, track.life_index));
+        smoke_voxels.dedup();
+
         let all_dfs_combined = self.combine_dfs(dfs, false);
+        // Chunk starts can overlap at full packets. A stable sort and exact
+        // dedupe makes the opt-in entity lane deterministic across Rayon runs.
+        weapon_entity_snapshots.sort_by_key(|row| {
+            (
+                row.tick,
+                row.source_order,
+                row.entity_id,
+                row.entity_serial,
+                !row.present,
+            )
+        });
+        weapon_entity_snapshots.dedup();
         all_prop_names.sort();
         all_prop_names.dedup();
         // Remove temp props
@@ -422,9 +574,12 @@ impl<'a> Parser<'a> {
         }
 
         DemoOutput {
+            audio_events,
+            smoke_voxels,
             prop_controller: prop_controller,
             chat_messages,
             item_drops,
+            weapon_entity_snapshots,
             player_md,
             // Second-pass segments are sorted by ascending tick. Each captures a player's state
             // at its last tick; dedup by steamid keeping the LAST entry -> final name/team.
@@ -513,5 +668,64 @@ impl SellBackHelper {
             }
         }
         None
+    }
+}
+
+#[cfg(test)]
+mod velocity_rebuild_tests {
+    use super::*;
+
+    fn column(data: VarVec) -> PropColumn {
+        PropColumn {
+            data: Some(data),
+            num_nones: 0,
+        }
+    }
+
+    #[test]
+    fn rebuilds_interleaved_player_velocity_across_a_merged_boundary() {
+        let mut df = AHashMap::default();
+        df.insert(STEAMID_ID, column(VarVec::U64(vec![Some(1), Some(2), Some(1), Some(2), Some(1), Some(2)])));
+        df.insert(
+            PLAYER_X_ID,
+            column(VarVec::F32(vec![Some(0.0), Some(10.0), Some(1.0), Some(12.0), Some(4.0), Some(15.0)])),
+        );
+        df.insert(
+            PLAYER_Y_ID,
+            column(VarVec::F32(vec![Some(0.0), Some(5.0), Some(2.0), Some(4.0), Some(7.0), Some(1.0)])),
+        );
+        df.insert(
+            PLAYER_Z_ID,
+            column(VarVec::F32(vec![Some(1.0), Some(2.0), Some(4.0), Some(6.0), Some(9.0), Some(12.0)])),
+        );
+        for id in [VELOCITY_ID, VELOCITY_X_ID, VELOCITY_Y_ID, VELOCITY_Z_ID] {
+            df.insert(id, column(VarVec::F32(vec![None; 6])));
+        }
+
+        rebuild_velocity_columns(&mut df);
+
+        assert_eq!(
+            df[&VELOCITY_X_ID].data,
+            Some(VarVec::F32(vec![None, None, None, None, Some(64.0), Some(128.0)]))
+        );
+        assert_eq!(
+            df[&VELOCITY_Y_ID].data,
+            Some(VarVec::F32(vec![None, None, None, None, Some(128.0), Some(-64.0)]))
+        );
+        assert_eq!(
+            df[&VELOCITY_Z_ID].data,
+            Some(VarVec::F32(vec![None, None, None, None, Some(192.0), Some(256.0)]))
+        );
+        assert_eq!(
+            df[&VELOCITY_ID].data,
+            Some(VarVec::F32(vec![
+                None,
+                None,
+                None,
+                None,
+                Some((64.0_f32.powi(2) + 128.0_f32.powi(2)).sqrt()),
+                Some((128.0_f32.powi(2) + (-64.0_f32).powi(2)).sqrt()),
+            ]))
+        );
     }
 }

@@ -25,6 +25,110 @@ pub struct TickProcessor {
     collections: Vec<KillCollection>,
 }
 
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn demo_info() -> DemoInfo {
+        DemoInfo {
+            demo_name: "halftime.dem".into(),
+            demo_path: "C:/demos/halftime.dem".into(),
+            map_name: "de_anubis".into(),
+            game_version: "14082".into(),
+            tick_rate: 64.0,
+            playback_ticks: 300,
+            playback_time: 5.0,
+            demo_protocol: 1,
+            network_protocol: 1,
+            server_name: String::new(),
+            client_name: String::new(),
+            game_directory: "csgo".into(),
+        }
+    }
+
+    #[test]
+    fn collection_keeps_the_kills_event_time_side_not_the_terminal_roster() {
+        // This is the hand-off contract from death_parser: an early-half kill
+        // says T/CT even though the final roster is CT/T after halftime.
+        let kill = Kill {
+            tick: 100,
+            killer_name: "killer".into(),
+            killer_steamid: "1".into(),
+            killer_team: "T".into(),
+            killer_pos_x: 0.0,
+            killer_pos_y: 0.0,
+            killer_pos_z: 0.0,
+            killer_view_pitch: 0.0,
+            killer_view_yaw: 0.0,
+            victim_name: "victim".into(),
+            victim_steamid: "2".into(),
+            victim_team: "CT".into(),
+            victim_pos_x: 1.0,
+            victim_pos_y: 0.0,
+            victim_pos_z: 0.0,
+            weapon: "ak47".into(),
+            weapon_id: "7".into(),
+            distance_to_enemy: 1.0,
+            headshot: false,
+            penetrated: false,
+            attacker_blind: false,
+            thru_smoke: false,
+            no_scope: false,
+            round: 1,
+            round_start_tick: 0,
+            round_end_tick: 200,
+            round_freeze_end: 10,
+            ticks_since_last_kill: 0,
+            distance_moved_since_last_kill: 0.0,
+            killer_index: 4,
+            victim_index: 5,
+            killer_is_controlling_bot: false,
+        };
+        let terminal_roster = vec![
+            PlayerInfo {
+                index: 4,
+                name: "killer".into(),
+                steamid: "1".into(),
+                team: "CT".into(),
+            },
+            PlayerInfo {
+                index: 5,
+                name: "victim".into(),
+                steamid: "2".into(),
+                team: "T".into(),
+            },
+        ];
+        let rounds = vec![RoundInfo {
+            round: 1,
+            start_tick: 0,
+            end_tick: 200,
+            freeze_end: 10,
+            winner: "T".into(),
+            win_reason: String::new(),
+        }];
+        let mut second_kill = kill.clone();
+        second_kill.tick = 100;
+        second_kill.victim_name = "victim_two".into();
+        second_kill.victim_steamid = "3".into();
+        let mut processor = TickProcessor::new(
+            demo_info(),
+            terminal_roster,
+            rounds,
+            vec![GameEvent::Kill(kill), GameEvent::Kill(second_kill)],
+        );
+
+        processor.process_events();
+        assert_eq!(processor.get_processed_kills().len(), 2);
+        let kill_refs: Vec<&Kill> = processor.get_processed_kills().iter().collect();
+        assert!(processor.is_double_kill_sequence(&kill_refs));
+        processor.create_collections();
+
+        let collection = &processor.get_collections()[0];
+        assert_eq!(collection.killer_team, "T");
+        assert_eq!(collection.victim_team, "CT");
+    }
+}
+
 impl TickProcessor {
     /// Create a new tick processor
     pub fn new(

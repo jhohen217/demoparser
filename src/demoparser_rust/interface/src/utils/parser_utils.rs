@@ -4,17 +4,35 @@
 
 use std::path::Path;
 
+/// Stable catalogue identity for one demo, independent of its transport container.
+///
+/// Only the known transport suffixes are removed. Dots inside the match name remain part of the
+/// identity, and ASCII case is folded so moving the same source between `.dem`, `.dem.gz`, and
+/// `.dem.zst` cannot create parallel catalogue rows.
+pub fn canonical_demo_name(value: &str) -> String {
+    let file_name = Path::new(value)
+        .file_name()
+        .and_then(|name| name.to_str())
+        .unwrap_or(value);
+    let lower = file_name.to_ascii_lowercase();
+    let without_archive = [".zst", ".gz"]
+        .iter()
+        .find_map(|suffix| lower.strip_suffix(*suffix))
+        .unwrap_or(&lower);
+    without_archive
+        .strip_suffix(".dem")
+        .unwrap_or(without_archive)
+        .to_string()
+}
+
 /// Get the demo name from a demo path
 pub fn get_demo_name(demo_path: &str) -> String {
-    let path = Path::new(demo_path);
-
-    if let Some(file_name) = path.file_name() {
-        if let Some(file_name_str) = file_name.to_str() {
-            return file_name_str.to_string();
-        }
+    let identity = canonical_demo_name(demo_path);
+    if identity.is_empty() {
+        "unknown".to_string()
+    } else {
+        identity
     }
-
-    "unknown".to_string()
 }
 
 /// Get the output path for a demo file
@@ -79,3 +97,17 @@ pub fn is_demo_file(file_path: &str) -> bool {
 //
 // These functions should be implemented with real demo parsing logic when needed.
 // Any code relying on these functions will need to be updated to handle the missing implementations.
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn demo_identity_is_transport_independent() {
+        let expected = "match.one";
+        assert_eq!(canonical_demo_name(r"D:\demos\Match.One.dem"), expected);
+        assert_eq!(canonical_demo_name(r"D:\demos\Match.One.dem.gz"), expected);
+        assert_eq!(canonical_demo_name(r"D:\demos\Match.One.dem.zst"), expected);
+        assert_eq!(canonical_demo_name("match.one"), expected);
+    }
+}

@@ -426,6 +426,7 @@ impl Application for BrowserApp {
                                     }
                                 },
                                 filter_clone,
+                                false,
                                 cancel_token_clone,
                             )
                             .await;

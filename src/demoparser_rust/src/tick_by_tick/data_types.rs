@@ -5,6 +5,46 @@
 
 use serde::Serialize;
 
+/// A single sticker as observed on an econ item.  `None` means the demo did
+/// not provide that part of the sticker state; it is deliberately distinct
+/// from a zero value (which is meaningful for several sticker fields).
+#[derive(Debug, Serialize, Clone, Default, PartialEq)]
+pub struct StickerObservation {
+    pub sticker_id: u32,
+    pub wear: Option<f32>,
+    pub x: Option<f32>,
+    pub y: Option<f32>,
+}
+
+/// Cosmetic identity of the active weapon at one player tick.
+///
+/// The parser must only populate this when it has an explicit econ item
+/// observation.  In particular, a missing paint kit is not represented as
+/// paint kit zero: S2R v6 reserves frame cosmetic index zero for unknown.
+#[derive(Debug, Serialize, Clone, Default, PartialEq)]
+pub struct WeaponCosmeticObservation {
+    pub item_definition_index: Option<u16>,
+    pub item_id: Option<u64>,
+    pub paint_kit_id: Option<u32>,
+    pub paint_seed: Option<u32>,
+    pub wear: Option<f32>,
+    pub quality: Option<u16>,
+    pub stattrak: Option<i32>,
+    pub custom_name: Option<String>,
+    pub stickers: Vec<StickerObservation>,
+}
+
+/// Cosmetic identity of the gloves worn by a player at one tick.
+#[derive(Debug, Serialize, Clone, Default, PartialEq)]
+pub struct GloveCosmeticObservation {
+    pub item_definition_index: Option<u16>,
+    pub item_id: Option<u64>,
+    pub paint_kit_id: Option<u32>,
+    pub paint_seed: Option<u32>,
+    pub wear: Option<f32>,
+    pub quality: Option<u16>,
+}
+
 /// Represents a weapon fire sequence (burst/spray)
 #[allow(dead_code)]
 #[derive(Debug, Clone)]
@@ -27,6 +67,15 @@ pub struct WeaponFireSequence {
 pub struct TickRecord {
     #[serde(rename = "Tick")]
     pub tick: i32,
+
+    /// Pawn entity index observed for this player tick. Auxiliary S2R authority
+    /// sections use it to distinguish respawns; it is not part of legacy CSV.
+    #[serde(skip)]
+    pub pawn_entity_id: Option<u32>,
+
+    /// Authoritative CCSPlayerController pawn-character definition index.
+    #[serde(skip)]
+    pub agent_definition_index: Option<u32>,
 
     #[serde(rename = "Weapon")]
     pub weapon: String,
@@ -114,6 +163,10 @@ pub struct TickRecord {
     #[serde(rename = "FIRE")]
     pub fire: u32,
 
+    /// Secondary attack is retained for replay presentation but omitted from the legacy CSV.
+    #[serde(skip_serializing)]
+    pub right_click: u32,
+
     // Player state (kept internal for death detection, not serialized to CSV)
     #[serde(skip_serializing)]
     pub alive: u32,
@@ -128,12 +181,31 @@ pub struct TickRecord {
     // Crouch state
     #[serde(rename = "Crouching")]
     pub crouching: u32,
+
+    /// Optional active-weapon cosmetic state.  Kept out of the legacy CSV
+    /// representation; S2R v6 normalizes it into a compact signature table.
+    #[serde(skip)]
+    pub weapon_cosmetic: Option<WeaponCosmeticObservation>,
+
+    /// Optional glove cosmetic state.  See `weapon_cosmetic` above.
+    #[serde(skip)]
+    pub glove_cosmetic: Option<GloveCosmeticObservation>,
+
+    /// Fatal-hit state sampled on the first dead row for this pawn life.
+    #[serde(skip)]
+    pub ragdoll_damage_bone: Option<i32>,
+    #[serde(skip)]
+    pub ragdoll_damage_position: Option<[f32; 3]>,
+    #[serde(skip)]
+    pub ragdoll_damage_force: Option<[f32; 3]>,
 }
 
 impl Default for TickRecord {
     fn default() -> Self {
         Self {
             tick: 0,
+            pawn_entity_id: None,
+            agent_definition_index: None,
             weapon: String::new(),
             weapon_id: "0".to_string(),
             pos_x: 0.0,
@@ -160,10 +232,16 @@ impl Default for TickRecord {
             rt: 0,
             bk: 0,
             fire: 0,
+            right_click: 0,
             alive: 0,
             health: 0,
             armor: 0,
             crouching: 0,
+            weapon_cosmetic: None,
+            glove_cosmetic: None,
+            ragdoll_damage_bone: None,
+            ragdoll_damage_position: None,
+            ragdoll_damage_force: None,
         }
     }
 }

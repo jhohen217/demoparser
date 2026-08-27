@@ -66,6 +66,7 @@ fn get_data_length(data: &Option<VarVec>) -> usize {
         Some(VarVec::XYZVec(vec)) => vec.len(),
         Some(VarVec::Stickers(vec)) => vec.len(),
         Some(VarVec::InputHistory(vec)) => vec.len(),
+        Some(VarVec::UserCmdSubtickMoves(vec)) => vec.len(),
         None => 0,
     }
 }
@@ -77,6 +78,33 @@ pub fn team_number_to_name(team_num: i32) -> String {
         3 => "CT".to_string(),
         _ => format!("Team{}", team_num),
     }
+}
+
+/// Read the live side recorded for one dataframe row.
+///
+/// A match-level lookup is incorrect after halftime: the same SteamID is expected
+/// to have two valid values during one demo. Callers should retain the last live
+/// value for a player only when this particular row is sparse.
+pub fn team_at_row(
+    df: &AHashMap<u32, PropColumn>,
+    name_to_id: &HashMap<String, u32>,
+    index: usize,
+) -> Option<String> {
+    const TEAM_PROPERTIES: &[&str] = &[
+        "CCSPlayerPawn.m_iTeamNum",
+        "CCSPlayerController.m_iTeamNum",
+        "team_num",
+        "m_iTeamNum",
+        "team_number",
+        "team",
+    ];
+
+    TEAM_PROPERTIES.iter().find_map(|property| {
+        let column = df.get(name_to_id.get(*property)?)?;
+        let team_number = get_i32_from_varvec(&column.data, index)
+            .or_else(|| get_u32_from_varvec(&column.data, index).map(|value| value as i32))?;
+        matches!(team_number, 2 | 3).then(|| team_number_to_name(team_number))
+    })
 }
 
 /// Extract team information for a specific steamid
@@ -300,4 +328,26 @@ pub fn get_team_properties() -> Vec<String> {
         "player_name".to_string(),
         "CCSPlayerController.m_iszPlayerName".to_string(),
     ]
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn reads_the_side_from_the_current_dataframe_row() {
+        let mut df = AHashMap::new();
+        df.insert(
+            42,
+            PropColumn {
+                data: Some(VarVec::I32(vec![Some(2), Some(3)])),
+                num_nones: 0,
+            },
+        );
+        let mut names = HashMap::new();
+        names.insert("CCSPlayerPawn.m_iTeamNum".to_string(), 42);
+
+        assert_eq!(team_at_row(&df, &names, 0).as_deref(), Some("T"));
+        assert_eq!(team_at_row(&df, &names, 1).as_deref(), Some("CT"));
+    }
 }

@@ -1,0 +1,26 @@
+[package]
+name = "demo-writer"
+version = "0.1.0"
+edition = "2021"
+description = "Cut a single round or a contiguous range of rounds out of a CS2 demo"
+
+[[bin]]
+name = "demo-writer"
+path = "src/main.rs"
+
+[dependencies]
+parser = { path = "../src/parser" }
+csgoproto = { path = "../src/csgoproto" }
+prost = "0.13.3"
+snap = "1.1.0"
+memmap2 = "0.9.4"
+flate2 = "1.0"
+zstd = "0.13"
+ahash = "0.8.3"
+clap = { version = "4.5", features = ["derive"] }
+anyhow = "1.0"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+[profile.release]
+debug = true

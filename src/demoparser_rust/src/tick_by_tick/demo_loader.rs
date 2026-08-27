@@ -44,10 +44,7 @@ impl From<io::Error> for DemoLoadError {
 /// ~400 MB demo per load. Holding the `Arc` shares the one allocation instead.
 enum DemoBacking {
     /// Memory-mapped file. The `File` is retained so the handle outlives the mapping.
-    Mapped {
-        _file: File,
-        mmap: Mmap,
-    },
+    Mapped { _file: File, mmap: Mmap },
     /// Bytes shared with the decompressed-demo cache.
     Shared(Arc<Vec<u8>>),
 }

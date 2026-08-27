@@ -57,6 +57,13 @@ pub fn get_u32_value(df: &AHashMap<u32, PropColumn>, prop_id: &u32, index: usize
                         return Some(*value as u32);
                     }
                 }
+                VarVec::I32(values) => {
+                    if let Some(Some(value)) = values.get(index) {
+                        if *value >= 0 {
+                            return Some(*value as u32);
+                        }
+                    }
+                }
                 _ => {}
             }
         }
@@ -96,6 +103,22 @@ pub fn get_f32_value(df: &AHashMap<u32, PropColumn>, prop_id: &u32, index: usize
                     }
                 }
                 _ => {}
+            }
+        }
+    }
+    None
+}
+
+/// Extract a Source vector value without decomposing or re-axing it.
+pub fn get_xyz_value(
+    df: &AHashMap<u32, PropColumn>,
+    prop_id: &u32,
+    index: usize,
+) -> Option<[f32; 3]> {
+    if let Some(column) = df.get(prop_id) {
+        if let Some(VarVec::XYZVec(values)) = &column.data {
+            if let Some(Some(value)) = values.get(index) {
+                return Some(*value);
             }
         }
     }
@@ -192,7 +215,6 @@ pub fn extract_weapon_id(
     let weapon_id_properties = [
         "unItemDefIdx",
         "CCSPlayerController.CCSPlayerController_InventoryServices.ServerAuthoritativeWeaponSlot_t.unItemDefIdx",
-        "CCSPlayerPawn.m_iItemDefinitionIndex", 
         "m_iItemDefinitionIndex",
     ];
 
@@ -202,8 +224,14 @@ pub fn extract_weapon_id(
                 if debug_first_tick {
                     debug!("Found weapon ID {} from property {}", id, prop_name);
                 }
-                raw_weapon_id = Some(id);
-                break;
+                // The active-weapon aliases above identify a weapon entity.
+                // Do not consult CCSPlayerPawn.m_iItemDefinitionIndex here:
+                // that belongs to the player's wearable glove and can be a
+                // valid non-zero value (for example 5030), not a weapon.
+                if id > 0 {
+                    raw_weapon_id = Some(id);
+                    break;
+                }
             }
         }
     }
@@ -253,5 +281,43 @@ pub fn calculate_mouse_velocity(
         normalized_diff.abs()
     } else {
         0.0
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::tick_by_tick::weapon_mapper::weapon_ids;
+
+    fn column(data: VarVec) -> PropColumn {
+        PropColumn {
+            data: Some(data),
+            num_nones: 0,
+        }
+    }
+
+    #[test]
+    fn weapon_id_never_treats_the_pawn_glove_definition_as_the_active_weapon() {
+        let pawn_glove_item_id = 1;
+        let active_weapon_item_id = 2;
+        let mut name_to_id = HashMap::new();
+        name_to_id.insert(
+            "CCSPlayerPawn.m_iItemDefinitionIndex".to_string(),
+            pawn_glove_item_id,
+        );
+        name_to_id.insert("m_iItemDefinitionIndex".to_string(), active_weapon_item_id);
+
+        let mut df = AHashMap::new();
+        df.insert(pawn_glove_item_id, column(VarVec::U32(vec![Some(5030)])));
+        df.insert(
+            active_weapon_item_id,
+            column(VarVec::U32(vec![Some(weapon_ids::MP9)])),
+        );
+        df.insert(
+            WEAPON_NAME_ID,
+            column(VarVec::String(vec![Some("MP9".to_string())])),
+        );
+
+        assert_eq!(extract_weapon_id(&df, &name_to_id, 0, false), "34");
     }
 }

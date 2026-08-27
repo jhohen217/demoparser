@@ -1,0 +1,4 @@
+# csgoproto's build script needs protoc. The repository ships one under protoc/bin, so
+# point at that rather than requiring a system-wide install.
+[env]
+PROTOC = { value = "../protoc/bin/protoc.exe", relative = true }

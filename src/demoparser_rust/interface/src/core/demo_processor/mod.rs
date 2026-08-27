@@ -8,6 +8,7 @@ pub mod game_parser;
 pub mod parser;
 pub mod player_parser;
 pub mod round_parser;
+mod team_timeline;
 pub mod types;
 
 // Re-export the main types and struct for convenience

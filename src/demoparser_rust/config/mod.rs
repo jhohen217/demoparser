@@ -34,10 +34,24 @@ pub struct ParserConfig {
     pub multi: bool,
     pub singles: bool,
     pub doubles: bool,
+    pub catalog_aces: bool,
+    pub catalog_quads: bool,
+    pub catalog_triples: bool,
+    pub catalog_multi: bool,
+    pub catalog_singles: bool,
+    pub catalog_doubles: bool,
+    pub trim_aces: bool,
+    pub trim_quads: bool,
+    pub trim_triples: bool,
+    pub trim_multi: bool,
+    pub trim_singles: bool,
+    pub trim_doubles: bool,
     pub overwrite: bool,
-    // Output format control
-    pub output_npz: bool,
-    pub output_s2r: bool,
+    /// Emit one verified playable DEM per trim-enabled round during import.
+    pub trim_collection_rounds: bool,
+    /// Remove a redundant raw .dem only after every requested clip and DuckDB asset row commits;
+    /// a .dem.gz or .dem.zst archive sibling is mandatory and is never deleted.
+    pub delete_source_after_trim: bool,
 }
 
 #[derive(Debug, Clone)]
@@ -190,19 +204,51 @@ impl AppConfig {
             .get("Parser")
             .ok_or_else(|| ConfigError::ParseError("[Parser] section not found".to_string()))?;
 
+        // Replay filters control expensive S2R generation.  Legacy configs used the short
+        // names (Aces, Quads, ...), so Replay* falls back to those keys.  Catalog filters are
+        // deliberately independent and default on: the GUI can show every discovered
+        // collection without paying to build a replay for every one.
+        let legacy_aces = Self::parse_bool(parser_section, "Aces", true)?;
+        let legacy_quads = Self::parse_bool(parser_section, "Quads", false)?;
+        let legacy_triples = Self::parse_bool(parser_section, "Triples", false)?;
+        let legacy_multi = Self::parse_bool(parser_section, "Multi", true)?;
+        let legacy_singles = Self::parse_bool(parser_section, "Singles", true)?;
+        let legacy_doubles = Self::parse_bool(parser_section, "Doubles", true)?;
         let parser = ParserConfig {
             process_tick_data: Self::parse_bool(parser_section, "process_tick_data", true)?,
             pad_ticks: Self::parse_i32(parser_section, "PadTicks", 0)?,
             track_all_players: Self::parse_bool(parser_section, "TrackAllPlayers", true)?,
-            aces: Self::parse_bool(parser_section, "Aces", true)?,
-            quads: Self::parse_bool(parser_section, "Quads", false)?,
-            triples: Self::parse_bool(parser_section, "Triples", false)?,
-            multi: Self::parse_bool(parser_section, "Multi", true)?,
-            singles: Self::parse_bool(parser_section, "Singles", true)?,
-            doubles: Self::parse_bool(parser_section, "Doubles", true)?,
+            aces: Self::parse_bool(parser_section, "ReplayAces", legacy_aces)?,
+            quads: Self::parse_bool(parser_section, "ReplayQuads", legacy_quads)?,
+            triples: Self::parse_bool(parser_section, "ReplayTriples", legacy_triples)?,
+            multi: Self::parse_bool(parser_section, "ReplayMulti", legacy_multi)?,
+            singles: Self::parse_bool(parser_section, "ReplaySingles", legacy_singles)?,
+            doubles: Self::parse_bool(parser_section, "ReplayDoubles", legacy_doubles)?,
+            catalog_aces: Self::parse_bool(parser_section, "CatalogAces", true)?,
+            catalog_quads: Self::parse_bool(parser_section, "CatalogQuads", true)?,
+            catalog_triples: Self::parse_bool(parser_section, "CatalogTriples", true)?,
+            catalog_multi: Self::parse_bool(parser_section, "CatalogMulti", true)?,
+            catalog_singles: Self::parse_bool(parser_section, "CatalogSingles", true)?,
+            catalog_doubles: Self::parse_bool(parser_section, "CatalogDoubles", true)?,
+            // Trim filters are independent from both catalog and replay filters. Preserve the
+            // integrated trimmer's historical all-types behavior unless a config opts out.
+            trim_aces: Self::parse_bool(parser_section, "TrimAces", true)?,
+            trim_quads: Self::parse_bool(parser_section, "TrimQuads", true)?,
+            trim_triples: Self::parse_bool(parser_section, "TrimTriples", true)?,
+            trim_multi: Self::parse_bool(parser_section, "TrimMulti", true)?,
+            trim_singles: Self::parse_bool(parser_section, "TrimSingles", true)?,
+            trim_doubles: Self::parse_bool(parser_section, "TrimDoubles", true)?,
             overwrite: Self::parse_bool(parser_section, "overwrite", false)?,
-            output_npz: Self::parse_bool(parser_section, "output_npz", true)?,
-            output_s2r: Self::parse_bool(parser_section, "output_s2r", true)?,
+            trim_collection_rounds: Self::parse_bool(
+                parser_section,
+                "TrimCollectionRounds",
+                false,
+            )?,
+            delete_source_after_trim: Self::parse_bool(
+                parser_section,
+                "DeleteSourceAfterTrim",
+                false,
+            )?,
         };
 
         // Parse [Downloader] section
@@ -229,8 +275,8 @@ impl AppConfig {
         } else {
             // Default batch configuration
             BatchConfig {
-                threads: None,     // Auto-detect
-                prefetch_depth: 1, // Default: decompress N+1 while processing N
+                threads: None,           // Auto-detect
+                prefetch_depth: 1,       // Default: decompress N+1 while processing N
                 max_concurrent_files: 0, // Auto-detect from memory + parsing pool size
                 max_retries: 3,
                 retry_delay: 1.0,
@@ -351,6 +397,34 @@ impl AppConfig {
         }
     }
 
+    /// Check whether a discovered collection belongs in the DuckDB catalog.
+    pub fn is_catalog_collection_type_enabled(&self, collection_type: &str) -> bool {
+        match collection_type.to_uppercase().as_str() {
+            "ACE" => self.parser.catalog_aces,
+            "QUAD" => self.parser.catalog_quads,
+            "TRIPLE" => self.parser.catalog_triples,
+            "MULTI" => self.parser.catalog_multi,
+            "SINGLE" => self.parser.catalog_singles,
+            "DOUBLE" => self.parser.catalog_doubles,
+            _ => false,
+        }
+    }
+
+    /// Check whether a catalogued round should produce a verified DEM clip. A round is selected
+    /// when any collection in it has a trim-enabled type; every collection in a selected round
+    /// still receives the shared DEM asset row.
+    pub fn is_trim_collection_type_enabled(&self, collection_type: &str) -> bool {
+        match collection_type.to_uppercase().as_str() {
+            "ACE" => self.parser.trim_aces,
+            "QUAD" => self.parser.trim_quads,
+            "TRIPLE" => self.parser.trim_triples,
+            "MULTI" => self.parser.trim_multi,
+            "SINGLE" => self.parser.trim_singles,
+            "DOUBLE" => self.parser.trim_doubles,
+            _ => false,
+        }
+    }
+
     /// Get the master CSV output directory
     pub fn get_master_output_dir(&self) -> PathBuf {
         self.paths.parser_output.join("KillCollectionMaster")
@@ -416,5 +490,35 @@ batch_size = 32
         assert!(config.is_collection_type_enabled("ACE"));
         assert!(!config.is_collection_type_enabled("QUAD"));
         assert!(config.is_collection_type_enabled("TRIPLE"));
+    }
+
+    #[test]
+    fn catalog_and_replay_filters_are_independent_with_legacy_fallback() {
+        let content = r#"
+[Paths]
+ParserOutput = /tmp
+
+[Parser]
+Aces = false
+ReplayAces = true
+ReplayTriples = false
+CatalogAces = true
+CatalogTriples = true
+TrimAces = true
+TrimTriples = false
+
+[Downloader]
+batch_size = 32
+"#;
+
+        let config = AppConfig::parse_ini_content(content).unwrap();
+        assert!(config.is_collection_type_enabled("ACE"));
+        assert!(!config.is_collection_type_enabled("TRIPLE"));
+        assert!(config.is_catalog_collection_type_enabled("ACE"));
+        assert!(config.is_catalog_collection_type_enabled("TRIPLE"));
+        assert!(config.is_catalog_collection_type_enabled("DOUBLE"));
+        assert!(config.is_trim_collection_type_enabled("ACE"));
+        assert!(!config.is_trim_collection_type_enabled("TRIPLE"));
+        assert!(config.is_trim_collection_type_enabled("DOUBLE"));
     }
 }

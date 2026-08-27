@@ -1,5 +1,5 @@
-use crate::first_pass::prop_controller::ITEM_PURCHASE_DEF_IDX;
 use crate::first_pass::prop_controller::is_grenade_or_weapon;
+use crate::first_pass::prop_controller::ITEM_PURCHASE_DEF_IDX;
 use crate::first_pass::read_bits::Bitreader;
 use crate::first_pass::read_bits::DemoParserError;
 use crate::first_pass::sendtables::find_field;
@@ -24,8 +24,12 @@ const HUFFMAN_CODE_MAXLEN: u32 = 17;
 pub struct Entity {
     pub cls_id: u32,
     pub entity_id: i32,
+    /// Source entity serial paired with the index to distinguish reused slots.
+    pub serial: u32,
     pub props: AHashMap<u32, Variant>,
     pub entity_type: EntityType,
+    /// Raw two-bit PVS transition code when the packet supplied one.
+    pub pvs_state: Option<u8>,
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -78,6 +82,19 @@ impl<'a> SecondPassParser<'a> {
             match cmd {
                 EntityCmd::Delete => {
                     self.projectiles.remove(&entity_id);
+                    self.smoke_voxels.finish_entity(entity_id, self.tick);
+                    if self.prop_controller.capture_weapon_entities {
+                        let deleted = self
+                            .entities
+                            .get(entity_id as usize)
+                            .and_then(|entry| entry.as_ref())
+                            .cloned()
+                            .and_then(|entity| self.snapshot_weapon_entity(&entity));
+                        if let Some(mut snapshot) = deleted {
+                            snapshot.present = false;
+                            self.weapon_entity_snapshots.push(snapshot);
+                        }
+                    }
                     if let Some(entry) = self.entities.get_mut(entity_id as usize) {
                         *entry = None;
                     }
@@ -85,15 +102,79 @@ impl<'a> SecondPassParser<'a> {
                 EntityCmd::CreateAndUpdate => {
                     self.create_new_entity(&mut bitreader, &entity_id, &mut events_to_emit)?;
                     self.update_entity(&mut bitreader, entity_id, false, &mut events_to_emit, is_fullpacket)?;
-                }
-                EntityCmd::Update => {
-                    if msg.has_pvs_vis_bits_deprecated() != 0 {
-                        // Most entities pass trough here. Seems like entities that are not updated.
-                        if bitreader.read_nbits(2)? & 0x01 == 1 {
-                            continue;
+                    // Do not wait for the periodic collection callback: short-lived
+                    // dropped weapons can otherwise be deleted before their create is seen.
+                    if self.prop_controller.capture_weapon_entities {
+                        let created = self
+                            .entities
+                            .get(entity_id as usize)
+                            .and_then(|entry| entry.as_ref())
+                            .and_then(|entity| self.snapshot_weapon_entity(entity));
+                        if let Some(snapshot) = created {
+                            self.weapon_entity_snapshots.push(snapshot);
                         }
                     }
+                }
+                EntityCmd::Update => {
+                    let active_weapon_before = if self.prop_controller.capture_weapon_entities {
+                        self.active_weapon_entity(entity_id)
+                    } else {
+                        None
+                    };
+                    if msg.has_pvs_vis_bits_deprecated() != 0 {
+                        // Most entities pass trough here. Seems like entities that are not updated.
+                        let pvs_state = bitreader.read_nbits(2)? as u8;
+                        if let Some(Some(entity)) = self.entities.get_mut(entity_id as usize) {
+                            entity.pvs_state = Some(pvs_state);
+                        }
+                        if pvs_state & 0x01 == 1 {
+                            // Odd PVS codes leave visibility/dormancy. Emit immediately: waiting
+                            // for the periodic weapon snapshot can miss a short leave/enter cycle.
+                            if self.prop_controller.capture_weapon_entities {
+                                let snapshot = self.entities.get(entity_id as usize)
+                                    .and_then(|entry| entry.as_ref())
+                                    .and_then(|entity| self.snapshot_weapon_entity(entity));
+                                if let Some(snapshot) = snapshot {
+                                    self.weapon_entity_snapshots.push(snapshot);
+                                }
+                            }
+                            continue;
+                        }
+                    } else if let Some(Some(entity)) = self.entities.get_mut(entity_id as usize) {
+                        // An ordinary entity update is authoritative evidence that it is back in
+                        // the visible PVS; do not retain a preceding leave code indefinitely.
+                        entity.pvs_state = Some(0);
+                    }
                     self.update_entity(&mut bitreader, entity_id, false, &mut events_to_emit, is_fullpacket)?;
+                    let active_weapon_after = if self.prop_controller.capture_weapon_entities {
+                        self.active_weapon_entity(entity_id)
+                    } else {
+                        None
+                    };
+                    if active_weapon_before != active_weapon_after {
+                        for weapon_id in [active_weapon_before, active_weapon_after]
+                            .into_iter()
+                            .flatten()
+                        {
+                            let snapshot = self.entities.get(weapon_id as usize)
+                                .and_then(|entry| entry.as_ref())
+                                .and_then(|weapon| self.snapshot_weapon_entity(weapon));
+                            if let Some(snapshot) = snapshot {
+                                self.weapon_entity_snapshots.push(snapshot);
+                            }
+                        }
+                    }
+                    // Every authoritative weapon update can change ownership, inventory state,
+                    // ammo, cosmetics, or transform. Emit it immediately; the periodic full
+                    // inventory walk is now needed only once to seed the requested range.
+                    if self.prop_controller.capture_weapon_entities {
+                        let snapshot = self.entities.get(entity_id as usize)
+                            .and_then(|entry| entry.as_ref())
+                            .and_then(|entity| self.snapshot_weapon_entity(entity));
+                        if let Some(snapshot) = snapshot {
+                            self.weapon_entity_snapshots.push(snapshot);
+                        }
+                    }
                 }
             }
         }
@@ -234,11 +315,11 @@ impl<'a> SecondPassParser<'a> {
         is_baseline: bool,
         events_to_emit: &mut Vec<GameEventInfo>,
     ) -> Result<usize, DemoParserError> {
-        let entity = match self.entities.get_mut(entity_id as usize) {
-            Some(Some(entity)) => entity,
+        let cls_id = match self.entities.get(entity_id as usize) {
+            Some(Some(entity)) => entity.cls_id,
             _ => return Err(DemoParserError::EntityNotFound),
         };
-        let class = match self.cls_by_id.get(entity.cls_id as usize) {
+        let class = match self.cls_by_id.get(cls_id as usize) {
             Some(cls) => cls,
             None => return Err(DemoParserError::ClassNotFound),
         };
@@ -248,6 +329,13 @@ impl<'a> SecondPassParser<'a> {
             let field_info = get_propinfo(&field, path);
             let decoder = get_decoder_from_field(field)?;
             let result = bitreader.decode(&decoder, self.qf_mapper)?;
+
+            self.smoke_voxels.observe(entity_id, &class.name, field, path, &result);
+
+            let entity = match self.entities.get_mut(entity_id as usize) {
+                Some(Some(entity)) => entity,
+                _ => return Err(DemoParserError::EntityNotFound),
+            };
 
             // listen_to_props()
             if self.list_props {
@@ -259,7 +347,16 @@ impl<'a> SecondPassParser<'a> {
             }
             // Custom events
             if !is_baseline {
-                SecondPassParser::listen_for_events(entity, &result, field, field_info, &self.prop_controller, &self.prop_controller.special_ids, is_fullpacket, events_to_emit);
+                SecondPassParser::listen_for_events(
+                    entity,
+                    &result,
+                    field,
+                    field_info,
+                    &self.prop_controller,
+                    &self.prop_controller.special_ids,
+                    is_fullpacket,
+                    events_to_emit,
+                );
             }
             // Debug
             if self.is_debug_mode {
@@ -272,7 +369,7 @@ impl<'a> SecondPassParser<'a> {
                     is_fullpacket,
                     is_baseline,
                     class,
-                    &entity.cls_id,
+                    &cls_id,
                     &entity_id,
                 );
             }
@@ -333,9 +430,17 @@ impl<'a> SecondPassParser<'a> {
         let cls_bits = (self.cls_by_id.len() as f32).log2().ceil() as u32;
         let cls_id: u32 = bitreader.read_nbits(cls_bits)?;
         // Both of these are not used. Don't think they are interesting for the parser
-        let _serial = bitreader.read_nbits(NSERIALBITS)?;
+        let serial = bitreader.read_nbits(NSERIALBITS)?;
         let _unknown = bitreader.read_varint();
         let entity_type = self.check_entity_type(&cls_id)?;
+        let is_smoke = self
+            .cls_by_id
+            .get(cls_id as usize)
+            .map(|class| class.name.contains("SmokeGrenadeProjectile"))
+            .unwrap_or(false);
+        if is_smoke {
+            self.smoke_voxels.begin(*entity_id, self.tick);
+        }
         match entity_type {
             EntityType::Projectile => {
                 self.projectiles.insert(*entity_id);
@@ -347,8 +452,12 @@ impl<'a> SecondPassParser<'a> {
         let entity = Entity {
             entity_id: *entity_id,
             cls_id,
+            serial,
             props: AHashMap::with_capacity(0),
             entity_type,
+            // Creation makes the entity visible; subsequent odd transition codes mark it as
+            // outside PVS/dormant until an enter or ordinary update resets this to an even code.
+            pvs_state: Some(0),
         };
         if self.entities.len() as i32 <= *entity_id {
             // if corrupt, this can cause oom allocations

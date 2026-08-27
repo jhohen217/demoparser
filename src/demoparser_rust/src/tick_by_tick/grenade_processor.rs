@@ -530,6 +530,7 @@ pub fn process_grenade_trajectories(
                     pos_z: *z,
                 })
                 .collect();
+            trajectory_points.sort_by_key(|point| point.tick);
 
             // Prune duplicate resting positions (when grenade has settled)
             prune_resting_positions(&mut trajectory_points);
@@ -545,6 +546,16 @@ pub fn process_grenade_trajectories(
             }
         }
     }
+
+    trajectories.sort_by(|left, right| {
+        left.trajectory_points
+            .first()
+            .map(|point| point.tick)
+            .cmp(&right.trajectory_points.first().map(|point| point.tick))
+            .then_with(|| left.entity_id.cmp(&right.entity_id))
+            .then_with(|| left.steamid.cmp(&right.steamid))
+            .then_with(|| left.grenade_type.cmp(&right.grenade_type))
+    });
 
     Ok(trajectories)
 }
@@ -588,6 +599,8 @@ pub fn calculate_grenade_stats(
         }
     }
 
+    let mut weapon_hits: Vec<_> = weapon_hits.into_iter().collect();
+    weapon_hits.sort_by(|left, right| left.0.cmp(&right.0));
     for (weapon, hits) in weapon_hits {
         stats.weapons_damaged.push(weapon);
         stats.weapons_damaged_num_hits.push(hits);

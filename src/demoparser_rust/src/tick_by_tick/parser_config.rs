@@ -22,11 +22,29 @@ pub fn create_wanted_properties() -> Vec<String> {
         "tick".to_string(),
         "steamid".to_string(),
         "entity_id".to_string(),
+        "CCSPlayerController.m_nPawnCharacterDefIndex".to_string(),
+        // Opt in to the parser's authoritative all-weapon entity lane. This is
+        // a capture marker rather than a dataframe column.
+        "weapon_entity_snapshots".to_string(),
         // Weapon information
         "weapon_name".to_string(),
         "weapon_itemid".to_string(),          // WeaponID
         "item_def_idx".to_string(),           // Alternative WeaponID
         "m_iItemDefinitionIndex".to_string(), // Another WeaponID option
+        // Explicit econ cosmetics; the parser pairs CEconItemAttribute slots
+        // by definition index instead of assuming their order.
+        "weapon_skin_id".to_string(),
+        "weapon_paint_seed".to_string(),
+        "weapon_float".to_string(),
+        "weapon_stickers".to_string(),
+        "item_id_high".to_string(),
+        "item_id_low".to_string(),
+        "weapon_quality".to_string(),
+        "custom_name".to_string(),
+        "glove_item_idx".to_string(),
+        "glove_paint_id".to_string(),
+        "glove_paint_seed".to_string(),
+        "glove_paint_float".to_string(),
         // Position and orientation
         "X".to_string(),
         "Y".to_string(),
@@ -52,6 +70,12 @@ pub fn create_wanted_properties() -> Vec<String> {
         // Vitals
         "CCSPlayerPawn.m_iHealth".to_string(),
         "CCSPlayerPawn.m_ArmorValue".to_string(),
+        // Fatal bullet impact authority used to seed the replay ragdoll on its
+        // authored PHYS body. These are Source world-space values plus a model
+        // skeleton bone index, not inferred hitgroup markers.
+        "CCSPlayerPawn.m_nRagdollDamageBone".to_string(),
+        "CCSPlayerPawn.m_vRagdollDamagePosition".to_string(),
+        "CCSPlayerPawn.m_vRagdollDamageForce".to_string(),
         // Crouch state (full path required)
         "CCSPlayerPawn.CCSPlayer_MovementServices.m_bDucked".to_string(),
     ];
@@ -87,8 +111,22 @@ pub fn create_multi_player_parser_settings<'a>(
     // ParserInputs is a core API and expects raw sendtable property names.
     // Keep the output names raw here because the tick processor's cache already
     // looks up those canonical names.
-    let wanted_props = rm_user_friendly_names(&create_wanted_properties())
+    let mut wanted_props = rm_user_friendly_names(&create_wanted_properties())
         .expect("the parser's friendly-name mapping is infallible");
+    if parse_projectiles {
+        wanted_props.extend(
+            [
+                "m_VoxelFrameData",
+                "m_nVoxelFrameDataSize",
+                "m_nVoxelUpdate",
+                "m_nSmokeEffectTickBegin",
+                "m_vSmokeColor",
+                "m_vSmokeDetonationPos",
+            ]
+            .into_iter()
+            .map(str::to_owned),
+        );
+    }
     let tick_range: Vec<i32> = (tick_start..=tick_end).collect();
 
     ParserInputs {
@@ -100,6 +138,13 @@ pub fn create_multi_player_parser_settings<'a>(
                 "weapon_fire".to_string(),
                 "player_hurt".to_string(),
                 "player_death".to_string(),
+                "bullet_impact".to_string(),
+                "fire_bullets".to_string(),
+                "hegrenade_detonate".to_string(),
+                "flashbang_detonate".to_string(),
+                "smokegrenade_detonate".to_string(),
+                "decoy_started".to_string(),
+                "inferno_startburn".to_string(),
             ]
         } else {
             vec![] // Empty when not parsing grenades to avoid interfering with entity parsing
@@ -119,12 +164,66 @@ pub fn create_multi_player_parser_settings<'a>(
     }
 }
 
+/// Event/projectile/weapon authority does not need the hot player-frame dataframe.  Keep the
+/// velocity marker because it enables per-tick projectile collection, plus the raw smoke fields
+/// and the weapon-entity capture marker. Entity decoding still retains the authoritative state
+/// needed by those lanes, while avoiding dozens of unused output columns.
+pub fn create_event_authority_parser_settings<'a>(
+    tick_start: i32,
+    tick_end: i32,
+    huffman_table: &'a Vec<(u8, u8)>,
+) -> ParserInputs<'a> {
+    let event_props = vec![
+        "velocity".to_string(),
+        "weapon_entity_snapshots".to_string(),
+        "m_VoxelFrameData".to_string(),
+        "m_nVoxelFrameDataSize".to_string(),
+        "m_nVoxelUpdate".to_string(),
+        "m_nSmokeEffectTickBegin".to_string(),
+        "m_vSmokeColor".to_string(),
+        "m_vSmokeDetonationPos".to_string(),
+    ];
+    let wanted_props = rm_user_friendly_names(&event_props)
+        .expect("the parser's friendly-name mapping is infallible");
+
+    ParserInputs {
+        wanted_players: vec![],
+        real_name_to_og_name: AHashMap::default(),
+        wanted_player_props: wanted_props,
+        wanted_events: vec![
+            "weapon_fire".to_string(),
+            "player_hurt".to_string(),
+            "player_death".to_string(),
+            "bullet_impact".to_string(),
+            "fire_bullets".to_string(),
+            "hegrenade_detonate".to_string(),
+            "flashbang_detonate".to_string(),
+            "smokegrenade_detonate".to_string(),
+            "decoy_started".to_string(),
+            "inferno_startburn".to_string(),
+        ],
+        wanted_other_props: vec![],
+        parse_ents: true,
+        wanted_ticks: (tick_start..=tick_end).collect(),
+        parse_projectiles: true,
+        parse_grenades: true,
+        only_header: false,
+        list_props: false,
+        only_convars: false,
+        huffman_lookup_table: huffman_table,
+        fallback_bytes: None,
+        wanted_prop_states: AHashMap::default(),
+        order_by_steamid: false,
+    }
+}
+
 /// Initialize the huffman lookup table
 ///
 /// Creates and returns the huffman lookup table required for demo parsing.
 ///
 /// # Returns
 /// * The huffman lookup table for efficient parsing
-pub fn initialize_huffman_table() -> Vec<(u8, u8)> {
-    create_huffman_lookup_table()
+pub fn initialize_huffman_table() -> &'static Vec<(u8, u8)> {
+    static TABLE: std::sync::OnceLock<Vec<(u8, u8)>> = std::sync::OnceLock::new();
+    TABLE.get_or_init(create_huffman_lookup_table)
 }

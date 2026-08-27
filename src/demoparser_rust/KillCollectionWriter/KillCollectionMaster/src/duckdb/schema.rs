@@ -1,12 +1,16 @@
 use duckdb::{Connection, Result as DuckResult};
-use std::collections::HashSet;
+use std::collections::{HashMap, HashSet};
 
 /// Schema revision this build expects. Bump when adding a migration, and extend
 /// `initialize_tables` to apply it only when `current_schema_version` is lower.
 ///
 /// v1 — additive columns previously applied by an unconditional ALTER loop
 /// v2 — `tick_assets`: one row per (collection, output format)
-pub const SCHEMA_VERSION: i64 = 2;
+/// v3 — compact S2R replay-authority summaries on tick_assets
+/// v4 — `demo_sources`: original source provenance, independent of JSON sidecars
+/// v5 — transport-independent canonical `demo_name` across all catalogue tables
+/// v6 — self-describing DEM clip timeline and source provenance on `tick_assets`
+pub const SCHEMA_VERSION: i64 = 6;
 
 /// Configure DuckDB for optimal write performance
 pub fn configure_performance(conn: &Connection) -> DuckResult<()> {
@@ -159,6 +163,206 @@ pub fn initialize_tables(conn: &Connection) -> DuckResult<()> {
         record_schema_version(conn, 2, "tick_assets table")?;
     }
 
+    if applied < 3 {
+        ensure_tick_asset_authority_columns(conn)?;
+        record_schema_version(conn, 3, "S2R authority summaries")?;
+    }
+
+    if applied < 4 {
+        create_demo_sources_table(conn)?;
+        record_schema_version(conn, 4, "demo_sources table")?;
+    }
+
+    if applied < 5 {
+        migrate_canonical_demo_names(conn)?;
+    }
+
+    if applied < 6 {
+        migrate_dem_timeline_columns(conn)?;
+    }
+
+    Ok(())
+}
+
+fn migration_error(message: impl Into<String>) -> duckdb::Error {
+    duckdb::Error::ToSqlConversionFailure(Box::new(std::io::Error::other(message.into())))
+}
+
+fn canonical_demo_sql(column: &str) -> String {
+    format!(
+        "lower(CASE
+            WHEN lower({column}) LIKE '%.dem.zst' THEN left({column}, length({column}) - 8)
+            WHEN lower({column}) LIKE '%.dem.gz'  THEN left({column}, length({column}) - 7)
+            WHEN lower({column}) LIKE '%.zst'     THEN left({column}, length({column}) - 4)
+            WHEN lower({column}) LIKE '%.gz'      THEN left({column}, length({column}) - 3)
+            WHEN lower({column}) LIKE '%.dem'     THEN left({column}, length({column}) - 4)
+            ELSE {column}
+         END)"
+    )
+}
+
+/// Canonicalize the shared demo identity transactionally.
+///
+/// A collision is refused before any write. Provenance is the one exception only when every
+/// physical fact is identical; those rows differ solely because an older writer included a
+/// transport suffix, so keeping the lexicographically first spelling loses no provenance.
+fn migrate_canonical_demo_names(conn: &Connection) -> DuckResult<()> {
+    let mut collection_keys = HashSet::new();
+    let mut statement = conn.prepare("SELECT steam_id, demo_name, round FROM kill_collections")?;
+    let rows = statement.query_map([], |row| {
+        Ok((
+            row.get::<_, String>(0)?,
+            row.get::<_, String>(1)?,
+            row.get::<_, i64>(2)?,
+        ))
+    })?;
+    for row in rows {
+        let (steam_id, demo_name, round) = row?;
+        let key = (
+            steam_id,
+            interface::utils::parser_utils::canonical_demo_name(&demo_name),
+            round,
+        );
+        if !collection_keys.insert(key.clone()) {
+            return Err(migration_error(format!(
+                "schema v5 demo identity collision in kill_collections: {:?}",
+                key
+            )));
+        }
+    }
+    drop(statement);
+
+    let mut asset_keys = HashSet::new();
+    if existing_columns(conn, "tick_assets")?.contains("demo_name") {
+        let mut statement =
+            conn.prepare("SELECT demo_name, collection_num, format FROM tick_assets")?;
+        let rows = statement.query_map([], |row| {
+            Ok((
+                row.get::<_, String>(0)?,
+                row.get::<_, i64>(1)?,
+                row.get::<_, String>(2)?,
+            ))
+        })?;
+        for row in rows {
+            let (demo_name, collection_num, format) = row?;
+            let key = (
+                interface::utils::parser_utils::canonical_demo_name(&demo_name),
+                collection_num,
+                format,
+            );
+            if !asset_keys.insert(key.clone()) {
+                return Err(migration_error(format!(
+                    "schema v5 demo identity collision in tick_assets: {:?}",
+                    key
+                )));
+            }
+        }
+    }
+
+    let mut provenance: HashMap<String, (String, i64, i64, Vec<String>)> = HashMap::new();
+    if existing_columns(conn, "demo_sources")?.contains("demo_name") {
+        let mut statement = conn
+            .prepare("SELECT demo_name, source_path, size_bytes, modified_ns FROM demo_sources")?;
+        let rows = statement.query_map([], |row| {
+            Ok((
+                row.get::<_, String>(0)?,
+                row.get::<_, String>(1)?,
+                row.get::<_, i64>(2)?,
+                row.get::<_, i64>(3)?,
+            ))
+        })?;
+        for row in rows {
+            let (demo_name, source_path, size_bytes, modified_ns) = row?;
+            let identity = interface::utils::parser_utils::canonical_demo_name(&demo_name);
+            match provenance.get_mut(&identity) {
+                None => {
+                    provenance.insert(
+                        identity,
+                        (source_path, size_bytes, modified_ns, vec![demo_name]),
+                    );
+                }
+                Some((stored_path, stored_size, stored_modified, names)) => {
+                    if stored_path != &source_path
+                        || *stored_size != size_bytes
+                        || *stored_modified != modified_ns
+                    {
+                        return Err(migration_error(format!(
+                            "schema v5 conflicting provenance for demo identity {}",
+                            identity
+                        )));
+                    }
+                    names.push(demo_name);
+                }
+            }
+        }
+    }
+
+    conn.execute("BEGIN TRANSACTION", [])?;
+    let result = (|| -> DuckResult<()> {
+        // Remove redundant spellings before updating the primary key. The payload equality check
+        // above proves that only `demo_name`/`written_at` differ.
+        for (_identity, (_path, _size, _modified, names)) in &provenance {
+            if names.len() <= 1 {
+                continue;
+            }
+            let mut names = names.clone();
+            names.sort();
+            for redundant in names.iter().skip(1) {
+                conn.execute(
+                    "DELETE FROM demo_sources WHERE demo_name = ?",
+                    duckdb::params![redundant],
+                )?;
+            }
+        }
+
+        conn.execute(
+            &format!(
+                "UPDATE kill_collections SET demo_name = {}",
+                canonical_demo_sql("demo_name")
+            ),
+            [],
+        )?;
+        conn.execute(
+            &format!(
+                "UPDATE tick_assets SET demo_name = {}",
+                canonical_demo_sql("demo_name")
+            ),
+            [],
+        )?;
+        conn.execute(
+            &format!(
+                "UPDATE demo_sources SET demo_name = {}",
+                canonical_demo_sql("demo_name")
+            ),
+            [],
+        )?;
+        record_schema_version(conn, 5, "transport-independent canonical demo identity")?;
+        Ok(())
+    })();
+    if let Err(error) = result {
+        let _ = conn.execute("ROLLBACK", []);
+        return Err(error);
+    }
+    if let Err(error) = conn.execute("COMMIT", []) {
+        let _ = conn.execute("ROLLBACK", []);
+        return Err(error);
+    }
+    Ok(())
+}
+
+pub fn create_demo_sources_table(conn: &Connection) -> DuckResult<()> {
+    // `demo_name` is the canonical transport-independent identity shared by kill_collections and
+    // tick_assets. The physical container and its suffix live in source_path instead.
+    conn.execute(
+        "CREATE TABLE IF NOT EXISTS demo_sources (
+            demo_name TEXT PRIMARY KEY,
+            source_path TEXT NOT NULL,
+            size_bytes BIGINT NOT NULL,
+            modified_ns BIGINT NOT NULL,
+            written_at TIMESTAMP
+        )",
+        [],
+    )?;
     Ok(())
 }
 
@@ -182,11 +386,72 @@ pub fn create_tick_assets_table(conn: &Connection) -> DuckResult<()> {
             checksum TEXT,
             status TEXT,
             grenade_traj INTEGER,
+            authority_bytes BIGINT DEFAULT 0,
+            agent_life_count INTEGER DEFAULT 0,
+            weapon_lifetime_count INTEGER DEFAULT 0,
+            inventory_delta_count INTEGER DEFAULT 0,
+            world_weapon_delta_count INTEGER DEFAULT 0,
+            checkpoint_tick INTEGER,
+            logical_start_tick INTEGER,
+            logical_end_tick INTEGER,
+            source_path TEXT,
+            source_bytes BIGINT,
             written_at TIMESTAMP,
             PRIMARY KEY (demo_name, collection_num, format)
         )",
         [],
     )?;
+    Ok(())
+}
+
+fn migrate_dem_timeline_columns(conn: &Connection) -> DuckResult<()> {
+    let existing = existing_columns(conn, "tick_assets")?;
+    conn.execute("BEGIN TRANSACTION", [])?;
+    let result = (|| -> DuckResult<()> {
+        for (name, definition) in [
+            ("checkpoint_tick", "INTEGER"),
+            ("logical_start_tick", "INTEGER"),
+            ("logical_end_tick", "INTEGER"),
+            ("source_path", "TEXT"),
+            ("source_bytes", "BIGINT"),
+        ] {
+            if !existing.contains(name) {
+                conn.execute(
+                    &format!("ALTER TABLE tick_assets ADD COLUMN {name} {definition}"),
+                    [],
+                )?;
+            }
+        }
+        record_schema_version(conn, 6, "self-describing DEM clip timeline and source")?;
+        Ok(())
+    })();
+    if let Err(error) = result {
+        let _ = conn.execute("ROLLBACK", []);
+        return Err(error);
+    }
+    if let Err(error) = conn.execute("COMMIT", []) {
+        let _ = conn.execute("ROLLBACK", []);
+        return Err(error);
+    }
+    Ok(())
+}
+
+fn ensure_tick_asset_authority_columns(conn: &Connection) -> DuckResult<()> {
+    let existing = existing_columns(conn, "tick_assets")?;
+    for (name, definition) in [
+        ("authority_bytes", "BIGINT DEFAULT 0"),
+        ("agent_life_count", "INTEGER DEFAULT 0"),
+        ("weapon_lifetime_count", "INTEGER DEFAULT 0"),
+        ("inventory_delta_count", "INTEGER DEFAULT 0"),
+        ("world_weapon_delta_count", "INTEGER DEFAULT 0"),
+    ] {
+        if !existing.contains(name) {
+            conn.execute(
+                &format!("ALTER TABLE tick_assets ADD COLUMN {name} {definition}"),
+                [],
+            )?;
+        }
+    }
     Ok(())
 }
 
@@ -211,8 +476,8 @@ fn record_schema_version(conn: &Connection, version: i64, description: &str) -> 
 
 /// Column names already present on `table`, read from the catalogue.
 fn existing_columns(conn: &Connection, table: &str) -> DuckResult<HashSet<String>> {
-    let mut stmt = conn
-        .prepare("SELECT column_name FROM information_schema.columns WHERE table_name = ?")?;
+    let mut stmt =
+        conn.prepare("SELECT column_name FROM information_schema.columns WHERE table_name = ?")?;
     let rows = stmt.query_map(duckdb::params![table], |row| row.get::<_, String>(0))?;
 
     let mut names = HashSet::new();
@@ -344,20 +609,65 @@ mod tests {
         assert_eq!(has_v2, 1);
     }
 
-    /// A database already at v1 must gain only v2, not re-run the column migration.
     #[test]
-    fn a_v1_database_is_upgraded_to_v2_only() {
+    fn v6_adds_dem_identity_card_columns_without_changing_asset_rows() {
         let conn = fresh();
         initialize_tables(&conn).unwrap();
-        conn.execute("DELETE FROM schema_migrations WHERE version = 2", [])
+        conn.execute(
+            "INSERT INTO tick_assets (
+                demo_name, collection_num, format, path, size_bytes, status
+             ) VALUES ('match', 7, 'DEM', 'match_r4.dem', 123, 'complete')",
+            [],
+        )
+        .unwrap();
+        conn.execute("DELETE FROM schema_migrations WHERE version = 6", [])
+            .unwrap();
+        for column in [
+            "checkpoint_tick",
+            "logical_start_tick",
+            "logical_end_tick",
+            "source_path",
+            "source_bytes",
+        ] {
+            conn.execute(&format!("ALTER TABLE tick_assets DROP COLUMN {column}"), [])
+                .unwrap();
+        }
+
+        initialize_tables(&conn).unwrap();
+
+        let columns = existing_columns(&conn, "tick_assets").unwrap();
+        for column in [
+            "checkpoint_tick",
+            "logical_start_tick",
+            "logical_end_tick",
+            "source_path",
+            "source_bytes",
+        ] {
+            assert!(columns.contains(column), "missing v6 column {column}");
+        }
+        let surviving: i64 = conn
+            .query_row("SELECT COUNT(*) FROM tick_assets", [], |row| row.get(0))
+            .unwrap();
+        assert_eq!(surviving, 1);
+        assert_eq!(current_schema_version(&conn).unwrap(), 6);
+    }
+
+    /// A database already at v1 must gain the later migrations without re-running v1.
+    #[test]
+    fn a_v1_database_is_upgraded_through_v3() {
+        let conn = fresh();
+        initialize_tables(&conn).unwrap();
+        conn.execute("DELETE FROM schema_migrations WHERE version >= 2", [])
             .unwrap();
         conn.execute("DROP TABLE tick_assets", []).unwrap();
         assert_eq!(current_schema_version(&conn).unwrap(), 1);
 
         initialize_tables(&conn).unwrap();
 
-        assert_eq!(current_schema_version(&conn).unwrap(), 2);
-        assert!(existing_columns(&conn, "tick_assets").unwrap().contains("path"));
+        assert_eq!(current_schema_version(&conn).unwrap(), SCHEMA_VERSION);
+        let columns = existing_columns(&conn, "tick_assets").unwrap();
+        assert!(columns.contains("path"));
+        assert!(columns.contains("inventory_delta_count"));
     }
 
     /// A database written by an older build lacks some columns; adoption must add exactly
@@ -383,7 +693,10 @@ mod tests {
         let cols = existing_columns(&conn, "kill_collections").unwrap();
         assert!(cols.contains("GrenadeTraj"), "missing column must be added");
         assert!(cols.contains("col_total"));
-        assert!(cols.contains("steam_id"), "pre-existing column must survive");
+        assert!(
+            cols.contains("steam_id"),
+            "pre-existing column must survive"
+        );
 
         let surviving: i64 = conn
             .query_row("SELECT COUNT(*) FROM kill_collections", [], |r| r.get(0))
@@ -409,10 +722,90 @@ mod tests {
     #[test]
     fn existing_columns_reads_the_catalogue() {
         let conn = fresh();
-        conn.execute("CREATE TABLE t (a INTEGER, b TEXT)", []).unwrap();
+        conn.execute("CREATE TABLE t (a INTEGER, b TEXT)", [])
+            .unwrap();
 
         let cols = existing_columns(&conn, "t").unwrap();
         assert!(cols.contains("a") && cols.contains("b"));
         assert!(!cols.contains("c"));
+    }
+
+    #[test]
+    fn v5_canonicalizes_all_three_tables_and_consolidates_identical_provenance() {
+        let conn = fresh();
+        initialize_tables(&conn).unwrap();
+        conn.execute("DELETE FROM schema_migrations WHERE version >= 5", [])
+            .unwrap();
+        conn.execute(
+            "INSERT INTO kill_collections (steam_id, demo_name, round, type, collection_num)
+             VALUES ('1', 'Match.One.dem.gz', 4, 'ACE', 7)",
+            [],
+        )
+        .unwrap();
+        conn.execute(
+            "INSERT INTO tick_assets (demo_name, collection_num, format)
+             VALUES ('Match.One.dem.gz', 7, 'DEM'), ('match.one', 7, 'S2R')",
+            [],
+        )
+        .unwrap();
+        conn.execute(
+            "INSERT INTO demo_sources (demo_name, source_path, size_bytes, modified_ns)
+             VALUES
+             ('Match.One.dem.gz', 'D:/Match.One.dem.gz', 10, 20),
+             ('match.one', 'D:/Match.One.dem.gz', 10, 20)",
+            [],
+        )
+        .unwrap();
+
+        initialize_tables(&conn).unwrap();
+
+        let collection_name: String = conn
+            .query_row("SELECT demo_name FROM kill_collections", [], |row| {
+                row.get(0)
+            })
+            .unwrap();
+        assert_eq!(collection_name, "match.one");
+        let asset_names: Vec<String> = conn
+            .prepare("SELECT demo_name FROM tick_assets ORDER BY format")
+            .unwrap()
+            .query_map([], |row| row.get(0))
+            .unwrap()
+            .map(Result::unwrap)
+            .collect();
+        assert_eq!(asset_names, vec!["match.one", "match.one"]);
+        let sources: (i64, String) = conn
+            .query_row(
+                "SELECT COUNT(*), MIN(demo_name) FROM demo_sources",
+                [],
+                |row| Ok((row.get(0)?, row.get(1)?)),
+            )
+            .unwrap();
+        assert_eq!(sources, (1, "match.one".into()));
+        assert_eq!(current_schema_version(&conn).unwrap(), SCHEMA_VERSION);
+    }
+
+    #[test]
+    fn v5_refuses_asset_key_collisions_without_partial_changes() {
+        let conn = fresh();
+        initialize_tables(&conn).unwrap();
+        conn.execute("DELETE FROM schema_migrations WHERE version >= 5", [])
+            .unwrap();
+        conn.execute(
+            "INSERT INTO tick_assets (demo_name, collection_num, format)
+             VALUES ('match.dem.gz', 1, 'S2R'), ('match.dem.zst', 1, 'S2R')",
+            [],
+        )
+        .unwrap();
+
+        assert!(initialize_tables(&conn).is_err());
+        assert_eq!(current_schema_version(&conn).unwrap(), 4);
+        let names: Vec<String> = conn
+            .prepare("SELECT demo_name FROM tick_assets ORDER BY demo_name")
+            .unwrap()
+            .query_map([], |row| row.get(0))
+            .unwrap()
+            .map(Result::unwrap)
+            .collect();
+        assert_eq!(names, vec!["match.dem.gz", "match.dem.zst"]);
     }
 }

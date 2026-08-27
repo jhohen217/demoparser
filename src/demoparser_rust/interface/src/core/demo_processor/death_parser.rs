@@ -2,6 +2,7 @@
 //!
 //! This module handles parsing death events from demo output.
 
+use crate::core::demo_processor::team_timeline::{team_name, TeamTimeline};
 use crate::core::demo_processor::types::{PlayerInfo, RoundInfo};
 use crate::models::kill::Kill;
 use parser::parse_demo::DemoOutput;
@@ -13,15 +14,6 @@ use std::collections::HashMap;
 /// active-weapon def index describes something unrelated, so it must not be used as a
 /// weapon id.
 const NON_WEAPON_DAMAGE_SOURCES: &[&str] = &["world", "worldent", "planted_c4", "trigger_hurt"];
-
-/// Convert Source 2's canonical team number to the public team label.
-fn team_name(team_num: i32) -> String {
-    match team_num {
-        2 => "T".to_string(),
-        3 => "CT".to_string(),
-        _ => team_num.to_string(),
-    }
-}
 
 /// Helper function to look up player team by steamid or name
 fn lookup_player_team(steamid: &str, name: &str, player_info: &[PlayerInfo]) -> String {
@@ -48,7 +40,13 @@ pub fn parse_death_events_from_output(
     rounds: &[RoundInfo],
     player_info: &[PlayerInfo],
 ) -> Result<Vec<Kill>, String> {
-    parse_death_events(&output.game_events, rounds, player_info)
+    let team_timeline = TeamTimeline::from_output(output);
+    parse_death_events_with_timeline(
+        &output.game_events,
+        rounds,
+        player_info,
+        Some(&team_timeline),
+    )
 }
 
 /// Parse death events from the raw game-event stream.
@@ -56,6 +54,15 @@ pub fn parse_death_events(
     game_events: &[ParserGameEvent],
     rounds: &[RoundInfo],
     player_info: &[PlayerInfo],
+) -> Result<Vec<Kill>, String> {
+    parse_death_events_with_timeline(game_events, rounds, player_info, None)
+}
+
+fn parse_death_events_with_timeline(
+    game_events: &[ParserGameEvent],
+    rounds: &[RoundInfo],
+    player_info: &[PlayerInfo],
+    team_timeline: Option<&TeamTimeline>,
 ) -> Result<Vec<Kill>, String> {
     let mut death_events = Vec::new();
     let mut _total_player_death_events = 0;
@@ -297,15 +304,19 @@ pub fn parse_death_events(
                 continue;
             };
 
-            let attacker_team = match attacker_team_num {
-                Some(team_num) => team_name(team_num),
-                None => lookup_player_team(&attacker_steamid, &attacker_name, player_info),
-            };
+            // A player can switch sides at halftime. Prefer a tick-indexed direct
+            // observation, then the event field, and only then the final roster.
+            let attacker_team = team_timeline
+                .and_then(|timeline| timeline.team_at(&attacker_steamid, tick))
+                .or_else(|| attacker_team_num.map(team_name))
+                .unwrap_or_else(|| {
+                    lookup_player_team(&attacker_steamid, &attacker_name, player_info)
+                });
 
-            let victim_team = match user_team_num {
-                Some(team_num) => team_name(team_num),
-                None => lookup_player_team(&user_steamid, &user_name, player_info),
-            };
+            let victim_team = team_timeline
+                .and_then(|timeline| timeline.team_at(&user_steamid, tick))
+                .or_else(|| user_team_num.map(team_name))
+                .unwrap_or_else(|| lookup_player_team(&user_steamid, &user_name, player_info));
 
             // Find the round for this kill
             let mut round_num = None;
@@ -523,5 +534,112 @@ mod tests {
             ("attacker_item_def_idx", Variant::U32(7)),
         ]);
         assert_eq!(kill.weapon_id, "0");
+    }
+
+    #[test]
+    fn resolves_missing_death_team_fields_from_the_tick_indexed_side_timeline() {
+        // `player_md` is terminal: this roster is deliberately the inverse of
+        // the early-half samples below. A parser must not label the first kill
+        // with this terminal state merely because player_death omitted sides.
+        let terminal_roster = vec![
+            PlayerInfo {
+                index: 4,
+                name: "killer".into(),
+                steamid: "1".into(),
+                team: "CT".into(),
+            },
+            PlayerInfo {
+                index: 5,
+                name: "victim".into(),
+                steamid: "2".into(),
+                team: "T".into(),
+            },
+        ];
+
+        let mut early = death_event(vec![("weapon", Variant::String("ak47".into()))]);
+        early.tick = 100;
+        for field in &mut early.fields {
+            if field.name == "tick" {
+                field.data = Some(Variant::I32(100));
+            }
+        }
+        early
+            .fields
+            .retain(|field| field.name != "attacker_team_num" && field.name != "user_team_num");
+
+        let mut late = early.clone();
+        late.tick = 200;
+        for field in &mut late.fields {
+            if field.name == "tick" {
+                field.data = Some(Variant::I32(200));
+            }
+        }
+
+        // This production-shaped stream has no first-half dataframe samples.
+        // Halftime's `oldteam` is direct evidence for the early side, while
+        // `team` resolves the late side after the transition.
+        let changes = vec![
+            ParserGameEvent {
+                name: "player_team".into(),
+                tick: 150,
+                fields: vec![
+                    EventField {
+                        name: "tick".into(),
+                        data: Some(Variant::I32(150)),
+                    },
+                    EventField {
+                        name: "user_steamid".into(),
+                        data: Some(Variant::U64(1)),
+                    },
+                    EventField {
+                        name: "team".into(),
+                        data: Some(Variant::I32(3)),
+                    },
+                    EventField {
+                        name: "oldteam".into(),
+                        data: Some(Variant::I32(2)),
+                    },
+                ],
+            },
+            ParserGameEvent {
+                name: "player_team".into(),
+                tick: 150,
+                fields: vec![
+                    EventField {
+                        name: "tick".into(),
+                        data: Some(Variant::I32(150)),
+                    },
+                    EventField {
+                        name: "user_steamid".into(),
+                        data: Some(Variant::U64(2)),
+                    },
+                    EventField {
+                        name: "team".into(),
+                        data: Some(Variant::I32(2)),
+                    },
+                    EventField {
+                        name: "oldteam".into(),
+                        data: Some(Variant::I32(3)),
+                    },
+                ],
+            },
+        ];
+        let timeline = TeamTimeline::from_samples(&[], &changes);
+        let kills = parse_death_events_with_timeline(
+            &[early, late],
+            &[],
+            &terminal_roster,
+            Some(&timeline),
+        )
+        .unwrap();
+
+        assert_eq!(
+            (kills[0].killer_team.as_str(), kills[0].victim_team.as_str()),
+            ("T", "CT")
+        );
+        assert_eq!(
+            (kills[1].killer_team.as_str(), kills[1].victim_team.as_str()),
+            ("CT", "T")
+        );
     }
 }

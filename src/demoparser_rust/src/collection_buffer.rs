@@ -294,7 +294,10 @@ mod tests {
             .remove(0);
 
         assert_eq!(stored.grenade_traj, 2);
-        assert_eq!(stored.weapons_damaged_hits_formatted, "[ak47(5) - glock(2)]");
+        assert_eq!(
+            stored.weapons_damaged_hits_formatted,
+            "[ak47(5) - glock(2)]"
+        );
         assert_eq!(stored.util_thrown, "[util]");
         assert_eq!(stored.parsed, 1);
     }
@@ -324,9 +327,7 @@ mod tests {
         let buffer = CollectionBuffer::new();
         buffer.add_collection(create_test_collection("demo1.dem", 5, 1));
 
-        assert!(buffer.update_with_tickbytick(
-            "ACE", "test", "demo1.dem", 1, "", 0, 0, 0, 0.0, "",
-        ));
+        assert!(buffer.update_with_tickbytick("ACE", "test", "demo1.dem", 1, "", 0, 0, 0, 0.0, "",));
     }
 
     fn test_asset(collection_num: i32, format: AssetFormat) -> TickAsset {
@@ -342,6 +343,16 @@ mod tests {
             checksum: "0123456789abcdef".to_string(),
             status: interface::models::tick_asset::AssetStatus::Complete,
             grenade_traj: 1,
+            authority_bytes: 0,
+            agent_life_count: 0,
+            weapon_lifetime_count: 0,
+            inventory_delta_count: 0,
+            world_weapon_delta_count: 0,
+            checkpoint_tick: None,
+            logical_start_tick: None,
+            logical_end_tick: None,
+            source_path: None,
+            source_bytes: None,
         }
     }
 
@@ -376,7 +387,11 @@ mod tests {
 
         let grouped = buffer.get_grouped_assets();
         let group = &grouped[&("ACE".to_string(), "test".to_string())];
-        assert_eq!(group.len(), 2, "1's stale NPZ row must be gone, 2 untouched");
+        assert_eq!(
+            group.len(),
+            2,
+            "1's stale NPZ row must be gone, 2 untouched"
+        );
         assert!(group.iter().all(|a| a.format == AssetFormat::S2r));
     }
 

@@ -232,13 +232,10 @@ pub fn process_tick_by_tick_with_buffer(
             all_types: false,
         },
         output_dir: Some(config.paths.parser_output.clone()),
-        output_s2r: Some(config.parser.output_s2r),
     };
 
     let mut tbt_config = tbt_config_manager::load_config(None)?;
     tbt_config.overwrite = config.parser.overwrite;
-    tbt_config.output_npz = config.parser.output_npz;
-    tbt_config.output_s2r = config.parser.output_s2r;
 
     let final_config = tbt_config_manager::merge_cli_overrides(tbt_config, &cli_args);
 

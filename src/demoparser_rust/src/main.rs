@@ -14,12 +14,37 @@ use indicatif::{ProgressBar, ProgressStyle};
 use config::AppConfig;
 use demoparser::{run_parsing, utils, ProgressEvent};
 
+mod catalog_repair;
+mod progress_json;
+
 #[tokio::main]
 async fn main() -> Result<()> {
     let args: Vec<String> = env::args().collect();
 
+    // Demo rewriting is exposed by this executable but implemented in the focused DemoWriter
+    // crate. Dispatch before the legacy permissive argument reader, which would otherwise treat
+    // `trim` and its output path as ordinary parser inputs.
+    if args.get(1).is_some_and(|command| command == "trim") {
+        return demo_writer::run_from(std::env::args_os().collect());
+    }
+    if args
+        .get(1)
+        .is_some_and(|command| command == "repair-catalog")
+    {
+        return catalog_repair::run_from(&args[2..]);
+    }
+
     // Parse command line arguments
     let (arg_map, input_paths) = utils::parse_arguments(&args);
+
+    // Answered before anything else, including the input-path check: a host application asks what
+    // this build supports before it has decided what to run. The generic argument reader accepts
+    // unknown switches silently, so without something to ask, a host cannot tell a parser that
+    // honours --select from an older one that ignores it and parses everything.
+    if arg_map.contains_key("capabilities") {
+        println!("{}", progress_json::capabilities());
+        return Ok(());
+    }
 
     // Check for required input paths
     if input_paths.is_empty() {
@@ -46,9 +71,48 @@ async fn main() -> Result<()> {
         config.parser.overwrite = true;
         println!("Overwrite mode enabled from command line.");
     }
-    if arg_map.contains_key("no-s2r") {
-        config.parser.output_s2r = false;
-        println!("S2R output disabled from command line (--no-s2r).");
+    if arg_map.contains_key("trim-collections") {
+        config.parser.trim_collection_rounds = true;
+        println!("Verified round trimming enabled from command line.");
+    }
+    if arg_map.contains_key("delete-source-after-trim") {
+        if !config.parser.trim_collection_rounds {
+            anyhow::bail!("--delete-source-after-trim requires --trim-collections");
+        }
+        config.parser.delete_source_after_trim = true;
+        println!(
+            "Redundant raw .dem files will be deleted after clips and DuckDB rows commit; archives are kept."
+        );
+    }
+    let asset_refresh_only = arg_map.contains_key("asset-refresh-only");
+    if asset_refresh_only {
+        config.parser.trim_collection_rounds = false;
+        config.parser.delete_source_after_trim = false;
+        println!("Selected replay-asset refresh enabled; collection rows and clips are read-only.");
+    }
+    // Machine-readable progress, for a host application driving this as a child process. Off by
+    // default: the prose below is what a person at a console wants, and nothing that runs this
+    // today should change behaviour.
+    let ndjson = arg_map.contains_key("ndjson");
+
+    // Re-parsing a chosen set of collections rather than everything in the demos. Passed as a file
+    // rather than on the command line because a selection is routinely hundreds of entries, which
+    // is past what a command line will carry.
+    let collection_filter = match arg_map.get("select") {
+        Some(path) => Some(load_collection_selection(path)?),
+        None => None,
+    };
+
+    if asset_refresh_only && collection_filter.is_none() {
+        anyhow::bail!("--asset-refresh-only requires --select <selection.json>");
+    }
+
+    if let Some(filter) = &collection_filter {
+        println!(
+            "Parsing a selection: {} collections across {} demos",
+            filter.values().map(|v| v.len()).sum::<usize>(),
+            filter.len()
+        );
     }
 
     let thread_count = config.get_optimal_threads();
@@ -70,6 +134,24 @@ async fn main() -> Result<()> {
         input_paths,
         config.clone(),
         move |event| {
+            if ndjson {
+                progress_json::emit(&event);
+
+                // The summary printed after parsing reads these, so they are still recorded.
+                if let ProgressEvent::Finished {
+                    total_successful,
+                    total_failed,
+                    ..
+                } = &event
+                {
+                    let mut s = stats_clone.lock().unwrap();
+                    s.insert("successful", *total_successful);
+                    s.insert("failed", *total_failed);
+                }
+
+                return;
+            }
+
             match event {
                 ProgressEvent::Started { total_files, total_batches: _ } => {
                     println!("Found {} demo files to process", total_files);
@@ -134,7 +216,8 @@ async fn main() -> Result<()> {
                 ProgressEvent::TickWritingProgress { .. } => {}
             }
         },
-        None, // No collection filter for CLI full processing
+        collection_filter,
+        asset_refresh_only,
         None  // No cancellation token for CLI
     ).await?;
 
@@ -187,4 +270,24 @@ async fn main() -> Result<()> {
     }
 
     Ok(())
+}
+
+/// Reads a collection selection: a JSON object mapping each demo path to the collection numbers
+/// wanted from it, as `{"C:/demos/a.dem": [1, 4, 7]}`.
+///
+/// A file rather than command-line arguments because a selection made in a table is routinely
+/// hundreds of entries, which is well past what a command line will carry on Windows. Failing
+/// loudly here is deliberate: silently parsing everything because a selection could not be read
+/// would be a far longer job than the caller asked for.
+fn load_collection_selection(path: &str) -> Result<HashMap<std::path::PathBuf, Vec<u32>>> {
+    let text = std::fs::read_to_string(path)
+        .map_err(|e| anyhow::anyhow!("Could not read the selection file {}: {}", path, e))?;
+
+    let raw: HashMap<String, Vec<u32>> = serde_json::from_str(&text)
+        .map_err(|e| anyhow::anyhow!("The selection file {} is not valid JSON: {}", path, e))?;
+
+    Ok(raw
+        .into_iter()
+        .map(|(demo, collections)| (std::path::PathBuf::from(demo), collections))
+        .collect())
 }

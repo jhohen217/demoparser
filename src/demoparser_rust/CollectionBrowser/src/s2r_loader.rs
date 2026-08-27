@@ -94,6 +94,39 @@ impl NpzData {
             None
         };
 
+        // v7 uses reserved header bytes 46..49 for an append-only audio
+        // section. CollectionBrowser does not schedule audio yet, but it must
+        // accept current producer output and validate that it can skip this
+        // length-delimited section without disturbing legacy replay bytes.
+        if version >= 7 {
+            let audio_offset = u32::from_le_bytes(data[46..50].try_into()?) as usize;
+            let audio_end = if version >= 8 {
+                u32::from_le_bytes(data[50..54].try_into()?) as usize
+            } else {
+                data.len()
+            };
+            if audio_end < audio_offset || audio_end > data.len() {
+                return Err(anyhow!("S2R audio/smoke boundary is outside the file"));
+            }
+            validate_skippable_audio_block(&data[..audio_end], audio_offset)?;
+        }
+
+        // v9's S2EX tail is deliberately opaque to this radar-only reader, but
+        // its bounded range must be valid so corrupt offsets are not silently accepted.
+        if version >= 9 {
+            let extension_offset = u32::from_le_bytes(data[54..58].try_into()?) as usize;
+            let extension_length = u32::from_le_bytes(data[58..62].try_into()?) as usize;
+            let extension_end = extension_offset
+                .checked_add(extension_length)
+                .ok_or_else(|| anyhow!("S2R v9 extension range overflow"))?;
+            if extension_offset < HEADER_SIZE || extension_end != data.len() {
+                return Err(anyhow!("S2R v9 extension range is invalid"));
+            }
+            if extension_length < 8 || &data[extension_offset..extension_offset + 4] != b"S2EX" {
+                return Err(anyhow!("S2R v9 extension signature is invalid"));
+            }
+        }
+
         // ── Players block (v3: 46 bytes, v2: 44 bytes) ───────────────────────
         let raw_players = parse_players_block(&data, players_offset, player_count, version)?;
 
@@ -169,6 +202,42 @@ impl NpzData {
             weapon_fire,
         })
     }
+}
+
+/// Validate the v7 audio envelope sufficiently for this legacy reader to skip
+/// it. Known payloads intentionally remain opaque here; every record has a
+/// length prefix so a future tag never changes the frame/weapon-fire reader.
+fn validate_skippable_audio_block(data: &[u8], audio_offset: usize) -> Result<()> {
+    let count_end = audio_offset
+        .checked_add(4)
+        .ok_or_else(|| anyhow!("S2R v7 audio offset overflow"))?;
+    if audio_offset < HEADER_SIZE || count_end > data.len() {
+        return Err(anyhow!("S2R v7 audio offset is outside the file"));
+    }
+    let count = u32::from_le_bytes(data[audio_offset..count_end].try_into()?) as usize;
+    let mut cursor = count_end;
+    for _ in 0..count {
+        let header_end = cursor
+            .checked_add(8)
+            .ok_or_else(|| anyhow!("S2R v7 audio record header overflow"))?;
+        if header_end > data.len() {
+            return Err(anyhow!("S2R v7 audio record header is truncated"));
+        }
+        if data[cursor + 1] != 0 || data[cursor + 2..cursor + 4] != [0, 0] {
+            return Err(anyhow!("S2R v7 audio record has nonzero reserved bytes"));
+        }
+        let payload_len = u32::from_le_bytes(data[cursor + 4..cursor + 8].try_into()?) as usize;
+        cursor = header_end
+            .checked_add(payload_len)
+            .ok_or_else(|| anyhow!("S2R v7 audio record length overflow"))?;
+        if cursor > data.len() {
+            return Err(anyhow!("S2R v7 audio record payload is truncated"));
+        }
+    }
+    if cursor != data.len() {
+        return Err(anyhow!("S2R v7 audio block has trailing bytes"));
+    }
+    Ok(())
 }
 
 // ─── Internal types ──────────────────────────────────────────────────────────
@@ -294,7 +363,8 @@ fn build_player_meta(raw_players: &[RawPlayer], meta_json: &serde_json::Value) -
 /// Parse v3+ format frames (variable-length per player with tick prefix).
 ///
 /// v3/v4: angles stored as i16 scaled by ANGLE_SCALE — frame = 4+31 = 35 bytes  
-/// v5+:   angles stored as f32 directly            — frame = 4+35 = 39 bytes
+/// v5:    angles stored as f32 directly            — frame = 4+35 = 39 bytes
+/// v6:    v5 layout plus two cosmetic u32 indexes  — frame = 4+43 = 47 bytes
 fn parse_frames_v3(
     data: &[u8],
     frames_offset: usize,
@@ -306,7 +376,13 @@ fn parse_frames_v3(
 ) -> Result<(Vec<i32>, ndarray::Array3<f32>, ndarray::Array3<f32>)> {
     let use_f32_angles = version >= 5;
     // Total bytes per frame: tick(4) + pos(12) + angles(4 or 8) + rest(15)
-    let frame_total: usize = if use_f32_angles { 39 } else { 35 };
+    let frame_total: usize = if version >= 6 {
+        47
+    } else if use_f32_angles {
+        39
+    } else {
+        35
+    };
     // Data bytes after reading tick, when tick_idx is out of range (skip the rest)
     let data_bytes: usize = frame_total - 4;
 
@@ -357,8 +433,9 @@ fn parse_frames_v3(
                 (yaw_raw as f32 / ANGLE_SCALE, pitch_raw as f32 / ANGLE_SCALE)
             };
 
-            // Skip remaining frame data: weapon_id(2)+flags(2)+ammo+health+armor(3)+vel×4(8) = 15 bytes
-            cursor += 15;
+            // Skip remaining base data: weapon_id(2)+flags(2)+ammo+health+armor(3)+vel×4(8) = 15 bytes.
+            // v6 then appends `weapon_cosmetic_index` and `glove_cosmetic_index` (u32 each).
+            cursor += 15 + if version >= 6 { 8 } else { 0 };
 
             // Store in arrays
             let bp = (tick_idx * player_count + player_idx) * 3;
@@ -602,5 +679,120 @@ fn normalize_team(raw: &str) -> &str {
         "2" | "Terrorist" => "T",
         "3" | "Counter-Terrorist" => "CT",
         other => other,
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// Minimal deterministic S2R byte builder used to certify the two frame
+    /// layouts.  It deliberately contains no optional trailing sections.
+    fn one_frame_fixture(version: u16) -> Vec<u8> {
+        let metadata = serde_json::json!({
+            "version": 1,
+            "collection_type": "fixture",
+            "collection_num": 1,
+            "map_name": "de_fixture",
+            "killer_index": 0,
+            "killer_steamid": "76561198000000000",
+            "start_tick": 100,
+            "end_tick": 100,
+            "kill_ticks": "[]",
+            "players": [{
+                "steamid": "76561198000000000",
+                "name": "fixture",
+                "index": 0,
+                "team": "CT"
+            }],
+            "cosmetics": {
+                "schema_version": 1,
+                "unknown_index": 0,
+                "weapon_signatures": [null, {"index": 1, "item_definition_index": 7, "paint_kit_id": 180}],
+                "glove_signatures": [null, {"index": 1, "item_definition_index": 5030, "paint_kit_id": 10018}]
+            }
+        });
+        let meta = serde_json::to_vec(&metadata).unwrap();
+        let stride = if version >= 6 { 47usize } else { 39usize };
+        let players_offset = HEADER_SIZE;
+        let meta_offset = players_offset + 46;
+        let frames_offset = meta_offset + 4 + meta.len();
+        let kills_offset = frames_offset + stride;
+        let util_offset = kills_offset + 2;
+        let mut bytes = vec![0u8; util_offset];
+        bytes[0..4].copy_from_slice(b"S2RF");
+        bytes[4..6].copy_from_slice(&version.to_le_bytes());
+        bytes[6] = 1;
+        bytes[8..12].copy_from_slice(&1u32.to_le_bytes());
+        bytes[12..16].copy_from_slice(&100i32.to_le_bytes());
+        bytes[16..20].copy_from_slice(&(players_offset as u32).to_le_bytes());
+        bytes[20..24].copy_from_slice(&(meta_offset as u32).to_le_bytes());
+        bytes[24..28].copy_from_slice(&(frames_offset as u32).to_le_bytes());
+        bytes[28..32].copy_from_slice(&(kills_offset as u32).to_le_bytes());
+        bytes[32..36].copy_from_slice(&(util_offset as u32).to_le_bytes());
+        bytes[36..38].copy_from_slice(&(stride as u16).to_le_bytes());
+
+        let player = players_offset;
+        bytes[player..player + 8].copy_from_slice(&76561198000000000u64.to_le_bytes());
+        bytes[player + 8..player + 15].copy_from_slice(b"fixture");
+        bytes[player + 40] = 3;
+        bytes[player + 41..player + 43].copy_from_slice(&1u16.to_le_bytes());
+
+        bytes[meta_offset..meta_offset + 4].copy_from_slice(&(meta.len() as u32).to_le_bytes());
+        bytes[meta_offset + 4..frames_offset].copy_from_slice(&meta);
+
+        let frame = frames_offset;
+        bytes[frame..frame + 4].copy_from_slice(&100i32.to_le_bytes());
+        bytes[frame + 4..frame + 8].copy_from_slice(&1.0f32.to_le_bytes());
+        bytes[frame + 8..frame + 12].copy_from_slice(&2.0f32.to_le_bytes());
+        bytes[frame + 12..frame + 16].copy_from_slice(&3.0f32.to_le_bytes());
+        bytes[frame + 16..frame + 20].copy_from_slice(&90.0f32.to_le_bytes());
+        bytes[frame + 20..frame + 24].copy_from_slice(&45.0f32.to_le_bytes());
+        bytes[frame + 24..frame + 26].copy_from_slice(&7u16.to_le_bytes());
+        bytes[frame + 28] = 30;
+        bytes[frame + 29] = 100;
+        bytes[frame + 30] = 100;
+        if version >= 6 {
+            bytes[frame + 39..frame + 43].copy_from_slice(&1u32.to_le_bytes());
+            bytes[frame + 43..frame + 47].copy_from_slice(&1u32.to_le_bytes());
+        }
+        if version >= 7 {
+            let audio_offset = bytes.len() as u32;
+            bytes[46..50].copy_from_slice(&audio_offset.to_le_bytes());
+            bytes.extend_from_slice(&0u32.to_le_bytes());
+        }
+        bytes
+    }
+
+    #[test]
+    fn loader_keeps_v5_fixture_readable() {
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("legacy-v5.s2r");
+        std::fs::write(&path, one_frame_fixture(5)).unwrap();
+        let replay = NpzData::load_from_s2r_file(&path).unwrap();
+        assert_eq!(replay.frames, vec![100]);
+        assert_eq!(replay.pos[[0, 0, 0]], 1.0);
+        assert_eq!(replay.angles[[0, 0, 0]], 45.0);
+        assert_eq!(replay.angles[[0, 0, 1]], 90.0);
+    }
+
+    #[test]
+    fn loader_skips_v6_cosmetic_extension_without_desynchronizing() {
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("cosmetics-v6.s2r");
+        std::fs::write(&path, one_frame_fixture(6)).unwrap();
+        let replay = NpzData::load_from_s2r_file(&path).unwrap();
+        assert_eq!(replay.frames, vec![100]);
+        assert_eq!(replay.pos[[0, 0, 2]], 3.0);
+        assert_eq!(replay.angles[[0, 0, 0]], 45.0);
+    }
+
+    #[test]
+    fn loader_accepts_v7_and_skips_an_empty_audio_section() {
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("audio-v7.s2r");
+        std::fs::write(&path, one_frame_fixture(7)).unwrap();
+        let replay = NpzData::load_from_s2r_file(&path).unwrap();
+        assert_eq!(replay.frames, vec![100]);
     }
 }

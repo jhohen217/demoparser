@@ -8,6 +8,8 @@ use crate::first_pass::read_bits::Bitreader;
 use crate::first_pass::read_bits::DemoParserError;
 use crate::first_pass::stringtables::parse_userinfo;
 use crate::maps::demo_cmd_type_from_int;
+use crate::second_pass::audio::AudioEvent;
+use crate::second_pass::smoke_voxels::SmokeVoxelTrack;
 use crate::second_pass::collect_data::ProjectileRecord;
 use crate::second_pass::entities::Entity;
 use crate::second_pass::game_events::GameEvent;
@@ -30,7 +32,8 @@ use prost::Message;
 use snap::raw::decompress_len;
 use snap::raw::Decoder as SnapDecoder;
 
-use super::variants::InputHistory;
+use super::usercmd_delta::apply_delta;
+use super::variants::{InputHistory, UserCmdSubtickMove};
 
 const OUTER_BUF_DEFAULT_LEN: usize = 400_000;
 const INNER_BUF_DEFAULT_LEN: usize = 8192 * 15;
@@ -50,10 +53,13 @@ thread_local! {
 
 #[derive(Debug)]
 pub struct SecondPassOutput {
+    pub audio_events: Vec<AudioEvent>,
+    pub smoke_voxels: Vec<SmokeVoxelTrack>,
     pub df: AHashMap<u32, PropColumn>,
     pub game_events: Vec<GameEvent>,
     pub skins: Vec<EconItem>,
     pub item_drops: Vec<EconItem>,
+    pub weapon_entity_snapshots: Vec<WeaponEntitySnapshot>,
     pub chat_messages: Vec<ChatMessageRecord>,
     pub convars: AHashMap<String, String>,
     pub header: Option<AHashMap<String, String>>,
@@ -95,6 +101,7 @@ impl<'a> SecondPassParser<'a> {
                 Err(DemoParserError::OutOfBytesError) => break,
                 Err(e) => return Err(e),
             };
+            self.current_demo_frame_offset = frame.frame_starts_at as u64;
             if frame.demo_cmd == DemAnimationData || frame.demo_cmd == DemSendTables || frame.demo_cmd == DemStringTables {
                 self.ptr += frame.size as usize;
                 continue;
@@ -111,7 +118,10 @@ impl<'a> SecondPassParser<'a> {
 
             let ok = match frame.demo_cmd {
                 DemSignonPacket => self.parse_packet(&bytes, &mut buf2),
-                DemPacket => self.parse_packet(&bytes, &mut buf2),
+                DemPacket => {
+                    self.last_packet_tick = frame.tick;
+                    self.parse_packet(&bytes, &mut buf2)
+                }
                 DemStop => break,
                 DemUserCmd => Ok(()),
                 DemFullPacket => {
@@ -129,11 +139,7 @@ impl<'a> SecondPassParser<'a> {
             let coll = PROF_COLLECT_NS.with(|c| c.get());
             let paths = PROF_PATHS_NS.with(|c| c.get());
             let dec = PROF_DECODE_NS.with(|c| c.get());
-            eprintln!(
-                "[prof] parse_packet_ents: {:.3}s | collect_*: {:.3}s",
-                ents as f64 / 1e9,
-                coll as f64 / 1e9
-            );
+            eprintln!("[prof] parse_packet_ents: {:.3}s | collect_*: {:.3}s", ents as f64 / 1e9, coll as f64 / 1e9);
             eprintln!(
                 "[prof]   within ents: parse_paths {:.3}s | decode_entity_update {:.3}s",
                 paths as f64 / 1e9,
@@ -153,7 +159,21 @@ impl<'a> SecondPassParser<'a> {
         }
         match self.parse_all_packets {
             true => {
-                self.parse_full_packet(&bytes, false, buf)?;
+                // Establish entity state from the first full packet, then leave later ones
+                // to the deltas as before.
+                //
+                // This path skips the snapshot on the assumption that the deltas have
+                // already produced the same state. That holds for a demo read from its
+                // first tick, but not for one spliced to start at a mid-match checkpoint:
+                // there the deltas have nothing to apply to and parsing fails with
+                // EntityNotFound. Taking the first snapshot costs one decode and changes
+                // nothing for ordinary demos, where it lands at the opening tick and
+                // agrees with the delta that precedes it. Applying *every* snapshot is not
+                // equivalent — it overwrites accumulated values such as m_flSimulationTime
+                // and reserve ammo, and fails the e2e suite.
+                let establish = self.fullpackets_parsed == 0;
+                self.parse_full_packet(&bytes, establish, buf)?;
+                self.fullpackets_parsed += 1;
             }
             false => {
                 if self.fullpackets_parsed == 0 && started_at != HEADER_ENDS_AT_BYTE {
@@ -171,7 +191,11 @@ impl<'a> SecondPassParser<'a> {
         let cmd = read_varint(demo_bytes, &mut self.ptr)?;
         let tick = read_varint(demo_bytes, &mut self.ptr)?;
         let size = read_varint(demo_bytes, &mut self.ptr)?;
-        self.tick = tick as i32;
+        let tick = tick as i32;
+        if tick != self.tick {
+            self.smoke_voxels.flush_tick(self.tick);
+        }
+        self.tick = tick;
 
         let msg_type = cmd & !64;
         let is_compressed = (cmd & 64) == 64;
@@ -234,6 +258,7 @@ impl<'a> SecondPassParser<'a> {
     ) -> Result<(), DemoParserError> {
         let mut wrong_order_events = vec![];
 
+        let mut network_message_index = 0_u32;
         while bitreader.bits_remaining().unwrap_or(0) > 8 {
             let msg_type = bitreader.read_u_bit_var()?;
             let size = bitreader.read_varint()?;
@@ -242,16 +267,24 @@ impl<'a> SecondPassParser<'a> {
             }
             bitreader.read_n_bytes_mut(size as usize, buf)?;
             let msg_bytes = &buf[..size as usize];
+            self.current_network_message_index = network_message_index;
+            if self.parse_projectiles {
+                self.capture_audio_message(msg_type, msg_bytes)?;
+            }
             let ok = match NetMessageType::from(msg_type as i32) {
                 svc_PacketEntities => {
                     if should_parse_entities {
                         let _pt = prof_on().then(std::time::Instant::now);
                         self.parse_packet_ents(msg_bytes, is_fullpacket)?;
-                        if let Some(t) = _pt { PROF_ENTS_NS.with(|c| c.set(c.get() + t.elapsed().as_nanos() as u64)); }
+                        if let Some(t) = _pt {
+                            PROF_ENTS_NS.with(|c| c.set(c.get() + t.elapsed().as_nanos() as u64));
+                        }
                         if !is_fullpacket {
                             let _ct = prof_on().then(std::time::Instant::now);
                             self.collect_entities();
-                            if let Some(t) = _ct { PROF_COLLECT_NS.with(|c| c.set(c.get() + t.elapsed().as_nanos() as u64)); }
+                            if let Some(t) = _ct {
+                                PROF_COLLECT_NS.with(|c| c.set(c.get() + t.elapsed().as_nanos() as u64));
+                            }
                         }
                     }
                     Ok(())
@@ -275,7 +308,8 @@ impl<'a> SecondPassParser<'a> {
                 GE_PlayerBulletHitId => self.create_custom_event_player_bullet_hit(msg_bytes),
                 _ => Ok(()),
             };
-            ok?
+            ok?;
+            network_message_index = network_message_index.saturating_add(1);
         }
         if !wrong_order_events.is_empty() {
             self.resolve_wrong_order_event(&mut wrong_order_events)?;
@@ -295,52 +329,95 @@ impl<'a> SecondPassParser<'a> {
             _ => return Ok(()),
         };
         for cmd in msg.commands {
-            let user_cmd = match CsgoUserCmdPb::decode(cmd.data()) {
-                Ok(m) => m,
-                _ => return Ok(()),
+            let player_slot = cmd.player_slot();
+            if player_slot < 0 {
+                continue;
+            }
+            let data = cmd.data.as_ref().filter(|data| !data.is_empty());
+            let delta_data = cmd.delta_data.as_ref().filter(|data| !data.is_empty());
+            let mut next = if let Some(data) = data {
+                match CsgoUserCmdPb::decode(data.as_ref()) {
+                    Ok(command) => Some(command),
+                    Err(_) => continue,
+                }
+            } else if delta_data.is_some() {
+                self.usercmd_baselines.get(&player_slot).cloned()
+            } else {
+                continue;
             };
 
-            if let Some(base) = user_cmd.base {
-                let entity_id = base.pawn_entity_handle() & 0x7FF;
-                if let Some(Some(ent)) = self.entities.get_mut(entity_id as usize) {
-                    let mut history = vec![];
-                    for input in user_cmd.input_history {
-                        // view_angles may be absent on some entries; default the angle to (0, 0, 0)
-                        // rather than panicking, matching prost's default accessor behaviour.
-                        let view_angles = input.view_angles.clone().unwrap_or_default();
-                        let ih = InputHistory {
-                            player_tick_count: input.player_tick_count(),
-                            player_tick_fraction: input.player_tick_fraction(),
-                            render_tick_count: input.render_tick_count(),
-                            render_tick_fraction: input.render_tick_fraction(),
-                            x: view_angles.x(),
-                            y: view_angles.y(),
-                            z: view_angles.z(),
-                        };
-                        history.push(ih);
-                    }
-                    ent.props.insert(USERCMD_INPUT_HISTORY_BASEID, Variant::InputHistory(history));
-                    ent.props.insert(USERCMD_LEFTMOVE, Variant::F32(base.leftmove()));
-                    ent.props.insert(USERCMD_FORWARDMOVE, Variant::F32(base.forwardmove()));
-                    ent.props.insert(USERCMD_IMPULSE, Variant::I32(base.impulse()));
-                    ent.props.insert(USERCMD_MOUSE_DX, Variant::I32(base.mousedx()));
-                    ent.props.insert(USERCMD_MOUSE_DY, Variant::I32(base.mousedy()));
-                    if let Some(viewangles) = base.viewangles {
-                        ent.props.insert(USERCMD_VIEWANGLE_X, Variant::F32(viewangles.x()));
-                        ent.props.insert(USERCMD_VIEWANGLE_Y, Variant::F32(viewangles.y()));
-                        ent.props.insert(USERCMD_VIEWANGLE_Z, Variant::F32(viewangles.z()));
-                    }
-                    if let Some(buttons_pb) = base.buttons_pb {
-                        ent.props.insert(USERCMD_BUTTONSTATE_1, Variant::U64(buttons_pb.buttonstate1()));
-                        ent.props.insert(USERCMD_BUTTONSTATE_2, Variant::U64(buttons_pb.buttonstate2()));
-                        ent.props.insert(USERCMD_BUTTONSTATE_3, Variant::U64(buttons_pb.buttonstate3()));
-                    }
-                    ent.props
-                        .insert(USERCMD_CONSUMED_SERVER_ANGLE_CHANGES, Variant::U32(base.consumed_server_angle_changes()));
-                }
+            if let Some(delta_data) = delta_data {
+                next = next.as_ref().and_then(|baseline| apply_delta(baseline, delta_data.as_ref()));
             }
+            let Some(next) = next else {
+                continue;
+            };
+            self.usercmd_baselines.insert(player_slot, next.clone());
+            self.apply_user_cmd(&next);
         }
         Ok(())
+    }
+
+    fn apply_user_cmd(&mut self, user_cmd: &CsgoUserCmdPb) {
+        let Some(base) = user_cmd.base.as_ref() else {
+            return;
+        };
+        let entity_id = base.pawn_entity_handle() & 0x7ff;
+        let Some(Some(ent)) = self.entities.get_mut(entity_id as usize) else {
+            return;
+        };
+
+        let history = user_cmd
+            .input_history
+            .iter()
+            .map(|input| {
+                let view_angles = input.view_angles.clone().unwrap_or_default();
+                InputHistory {
+                    player_tick_count: input.player_tick_count(),
+                    player_tick_fraction: input.player_tick_fraction(),
+                    render_tick_count: input.render_tick_count(),
+                    render_tick_fraction: input.render_tick_fraction(),
+                    x: view_angles.x(),
+                    y: view_angles.y(),
+                    z: view_angles.z(),
+                }
+            })
+            .collect();
+        ent.props.insert(USERCMD_INPUT_HISTORY_BASEID, Variant::InputHistory(history));
+        let subtick_moves = base
+            .subtick_moves
+            .iter()
+            .map(|subtick| UserCmdSubtickMove {
+                when: subtick.when(),
+                button: subtick.button(),
+                pressed: subtick.pressed(),
+                analog_forward: subtick.analog_forward_delta(),
+                analog_left: subtick.analog_left_delta(),
+                pitch_delta: subtick.pitch_delta(),
+                yaw_delta: subtick.yaw_delta(),
+            })
+            .collect();
+        ent.props
+            .insert(USERCMD_SUBTICK_MOVES_BASEID, Variant::UserCmdSubtickMoves(subtick_moves));
+        ent.props.insert(USERCMD_LEFTMOVE, Variant::F32(base.leftmove()));
+        ent.props.insert(USERCMD_FORWARDMOVE, Variant::F32(base.forwardmove()));
+        ent.props.insert(USERCMD_IMPULSE, Variant::I32(base.impulse()));
+        ent.props.insert(USERCMD_MOUSE_DX, Variant::I32(base.mousedx()));
+        ent.props.insert(USERCMD_MOUSE_DY, Variant::I32(base.mousedy()));
+        ent.props.insert(USERCMD_WEAPON_SELECT, Variant::I32(base.weaponselect()));
+        ent.props.insert(USERCMD_SUBTICK_LEFT_HAND_DESIRED, Variant::Bool(user_cmd.left_hand_desired()));
+        if let Some(viewangles) = base.viewangles.as_ref() {
+            ent.props.insert(USERCMD_VIEWANGLE_X, Variant::F32(viewangles.x()));
+            ent.props.insert(USERCMD_VIEWANGLE_Y, Variant::F32(viewangles.y()));
+            ent.props.insert(USERCMD_VIEWANGLE_Z, Variant::F32(viewangles.z()));
+        }
+        if let Some(buttons_pb) = base.buttons_pb.as_ref() {
+            ent.props.insert(USERCMD_BUTTONSTATE_1, Variant::U64(buttons_pb.buttonstate1()));
+            ent.props.insert(USERCMD_BUTTONSTATE_2, Variant::U64(buttons_pb.buttonstate2()));
+            ent.props.insert(USERCMD_BUTTONSTATE_3, Variant::U64(buttons_pb.buttonstate3()));
+        }
+        ent.props
+            .insert(USERCMD_CONSUMED_SERVER_ANGLE_CHANGES, Variant::U32(base.consumed_server_angle_changes()));
     }
 
     pub fn parse_voice_data(&mut self, bytes: &[u8]) -> Result<(), DemoParserError> {

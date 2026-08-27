@@ -994,6 +994,7 @@ dependencies = [
  "rfd",
  "serde",
  "serde_json",
+ "tempfile",
  "tokio",
 ]
 
@@ -1348,6 +1349,24 @@ dependencies = [
 ]
 
 [[package]]
+name = "demo-writer"
+version = "0.1.0"
+dependencies = [
+ "ahash 0.8.12",
+ "anyhow",
+ "clap",
+ "csgoproto",
+ "flate2",
+ "memmap2 0.9.5",
+ "parser",
+ "prost",
+ "serde",
+ "serde_json",
+ "snap",
+ "zstd",
+]
+
+[[package]]
 name = "demoparser"
 version = "1.0.0"
 dependencies = [
@@ -1358,6 +1377,7 @@ dependencies = [
  "config",
  "configparser 3.1.0",
  "dashmap",
+ "demo-writer",
  "duckdb",
  "flate2",
  "indicatif",
@@ -1365,8 +1385,6 @@ dependencies = [
  "kill_collection_master",
  "log",
  "memmap2 0.9.5",
- "ndarray",
- "ndarray-npy",
  "once_cell",
  "parser",
  "rayon",

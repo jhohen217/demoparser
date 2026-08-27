@@ -463,9 +463,8 @@ impl CollectionValidator {
             .collect();
 
         // Remove .dem extension from demo name if present
-        if collection.demo_name.ends_with(".dem") {
-            collection.demo_name = collection.demo_name.trim_end_matches(".dem").to_string();
-        }
+        collection.demo_name =
+            interface::utils::parser_utils::canonical_demo_name(&collection.demo_name);
 
         // Normalize team values
         collection.killer_team = self.normalize_team_value(&collection.killer_team);

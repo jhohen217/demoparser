@@ -53,6 +53,11 @@ pub const GLOVE_PAINT_ID: u32 = 20000000;
 pub const GLOVE_PAINT_SEED: u32 = 20000001;
 pub const GLOVE_PAINT_FLOAT: u32 = 20000002;
 pub const GLOVE_SKIN: u32 = 20000003;
+// Keep each CEconItemAttribute array slot addressable.  The old skin helpers
+// assumed slot order; these ids let the second pass pair a raw value with its
+// m_iAttributeDefinitionIndex before interpreting it.
+pub const ECON_ATTRIBUTE_DEF_INDEX_BASE: u32 = 21000000;
+pub const ECON_ATTRIBUTE_RAW_VALUE_BASE: u32 = 22000000;
 
 pub const USERCMD_VIEWANGLE_X: u32 = 100000022;
 pub const USERCMD_VIEWANGLE_Y: u32 = 100000023;
@@ -78,6 +83,7 @@ pub const USERCMD_ATTACK_START_HISTORY_INDEX_2: u32 = 100000041;
 pub const USERCMD_ATTACK_START_HISTORY_INDEX_3: u32 = 100000042;
 
 pub const USERCMD_INPUT_HISTORY_BASEID: u32 = 100001000;
+pub const USERCMD_SUBTICK_MOVES_BASEID: u32 = 100001001;
 pub const INPUT_HISTORY_X_OFFSET: u32 = 0;
 pub const INPUT_HISTORY_Y_OFFSET: u32 = 1;
 pub const INPUT_HISTORY_Z_OFFSET: u32 = 2;
@@ -112,6 +118,9 @@ pub struct PropController {
     pub wanted_prop_states: AHashMap<String, Variant>,
     pub wanted_prop_state_infos: Vec<WantedPropStateInfo>,
     pub parse_projectiles: bool,
+    /// Opt-in all-weapon entity snapshots. Kept opt-in because retaining every
+    /// entity at every packet is deliberately more expensive than player rows.
+    pub capture_weapon_entities: bool,
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -145,6 +154,7 @@ impl PropController {
         wanted_events: &[String],
         parse_projectiles: bool,
     ) -> Self {
+        let capture_weapon_entities = wanted_player_props.iter().any(|name| name == "weapon_entity_snapshots");
         PropController {
             id: NORMAL_PROP_BASEID,
             wanted_player_props,
@@ -162,6 +172,7 @@ impl PropController {
             wanted_prop_states,
             wanted_prop_state_infos: vec![],
             parse_projectiles: parse_projectiles,
+            capture_weapon_entities,
         }
     }
 
@@ -480,13 +491,13 @@ impl PropController {
         if full_name == "CCSPlayerPawn.CCSPlayer_BuyServices.SellbackPurchaseEntry_t.m_hItem" {
             f.prop_id = ITEM_PURCHASE_HANDLE as u32;
         }
-        if !full_name.starts_with("CCSPlayerPawn") && prop_name.contains("CEconItemAttribute.m_iRawValue32") {
-            f.prop_id = WEAPON_SKIN_ID as u32;
+        if prop_name.contains("CEconItemAttribute.m_iAttributeDefinitionIndex") {
+            f.prop_id = ECON_ATTRIBUTE_DEF_INDEX_BASE;
         }
-        if full_name.starts_with("CCSPlayerPawn") && prop_name.contains("CEconItemAttribute.m_iRawValue32") {
-            f.prop_id = GLOVE_PAINT_ID as u32;
+        if prop_name.contains("CEconItemAttribute.m_iRawValue32") {
+            f.prop_id = ECON_ATTRIBUTE_RAW_VALUE_BASE;
         }
-        if full_name == "CCSPlayerPawn.CCSPlayer_WeaponServices.m_iAmmo"{
+        if full_name == "CCSPlayerPawn.CCSPlayer_WeaponServices.m_iAmmo" {
             f.prop_id = GRENADE_AMMO_ID;
         }
         self.id += 1;

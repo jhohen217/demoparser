@@ -103,7 +103,70 @@ pub fn create_weapon_name_to_id_map() -> HashMap<String, u32> {
     map.insert("healthshot".to_string(), 57);
     map.insert("c4".to_string(), 49);
 
+    // Display names emitted by csgoproto::maps::WEAPINDICIES. The parser's
+    // weapon_name column uses these human-readable labels while most of the
+    // map above uses internal entity names.
+    for (name, id) in [
+        ("desert eagle", 1),
+        ("dual berettas", 2),
+        ("five-seven", 3),
+        ("glock-18", 4),
+        ("ak-47", 7),
+        ("galil ar", 13),
+        ("mac-10", 17),
+        ("mp5-sd", 23),
+        ("ump-45", 24),
+        ("pp-bizon", 26),
+        ("mag-7", 27),
+        ("sawed-off", 29),
+        ("tec-9", 30),
+        ("zeus x27", 31),
+        ("p2000", 32),
+        ("scar-20", 38),
+        ("sg 553", 39),
+        ("ssg 08", 40),
+        ("high explosive grenade", 44),
+        ("smoke grenade", 45),
+        ("decoy grenade", 47),
+        ("incendiary grenade", 48),
+        ("c4 explosive", 49),
+        ("medi-shot", 57),
+        ("m4a1-s", 60),
+        ("usp-s", 61),
+        ("cz75-auto", 63),
+        ("r8 revolver", 64),
+        ("classic knife", 503),
+        ("flip knife", 505),
+        ("gut knife", 506),
+        ("karambit", 507),
+        ("m9 bayonet", 508),
+        ("huntsman knife", 509),
+        ("falchion knife", 512),
+        ("bowie knife", 514),
+        ("butterfly knife", 515),
+        ("shadow daggers", 516),
+        ("paracord knife", 517),
+        ("survival knife", 518),
+        ("ursus knife", 519),
+        ("navaja knife", 520),
+        ("nomad knife", 521),
+        ("stiletto knife", 522),
+        ("talon knife", 523),
+        ("skeleton knife", 525),
+        ("kukri knife", 526),
+    ] {
+        map.insert(name.to_string(), id);
+    }
+
     map
+}
+
+fn normalize_weapon_name(weapon_name: &str) -> String {
+    let normalized = weapon_name.trim().to_ascii_lowercase();
+    normalized
+        .strip_prefix("weapon_")
+        .unwrap_or(&normalized)
+        .to_string()
 }
 
 /// Map weapon name to its corresponding numeric ID
@@ -115,7 +178,7 @@ pub fn create_weapon_name_to_id_map() -> HashMap<String, u32> {
 /// * The numeric weapon ID, or 0 if weapon not recognized
 fn map_weapon_name_to_id(weapon_name: &str) -> u32 {
     let map = create_weapon_name_to_id_map();
-    map.get(weapon_name)
+    map.get(&normalize_weapon_name(weapon_name))
         .copied()
         .unwrap_or(weapon_ids::DEFAULT_WEAPON)
 }
@@ -125,10 +188,8 @@ fn map_weapon_name_to_id(weapon_name: &str) -> u32 {
 /// Otherwise, return the expected ID from the mapping.
 #[allow(dead_code)]
 pub fn get_correct_weapon_id(weapon_name: &str, current_id_str: &str) -> String {
-    let weapon_name_lower = weapon_name.to_lowercase();
-    let map = create_weapon_name_to_id_map();
-
-    if let Some(&expected_id) = map.get(&weapon_name_lower) {
+    let expected_id = map_weapon_name_to_id(weapon_name);
+    if expected_id > 0 {
         let expected_id_str = expected_id.to_string();
         if current_id_str == expected_id_str {
             current_id_str.to_string()
@@ -191,6 +252,11 @@ mod tests {
     fn test_weapon_name_mapping() {
         assert_eq!(map_weapon_name_to_id("ak47"), 7);
         assert_eq!(map_weapon_name_to_id("mp9"), weapon_ids::MP9);
+        assert_eq!(map_weapon_name_to_id("MP9"), weapon_ids::MP9);
+        assert_eq!(map_weapon_name_to_id("weapon_mp9"), weapon_ids::MP9);
+        assert_eq!(map_weapon_name_to_id("AK-47"), 7);
+        assert_eq!(map_weapon_name_to_id("M4A1-S"), 60);
+        assert_eq!(map_weapon_name_to_id("USP-S"), 61);
         assert_eq!(
             map_weapon_name_to_id("unknown_weapon"),
             weapon_ids::DEFAULT_WEAPON
@@ -212,6 +278,10 @@ mod tests {
             weapon_ids::MP5SD
         );
         assert_eq!(get_weapon_id_with_fallback(None, Some("ak47")), 7);
+        assert_eq!(
+            get_weapon_id_with_fallback(Some(0), Some("MP9")),
+            weapon_ids::MP9
+        );
         assert_eq!(
             get_weapon_id_with_fallback(None, None),
             weapon_ids::DEFAULT_WEAPON

@@ -19,6 +19,7 @@ impl ButtonBits {
     pub const BACK: u64 = 16; // Bit 4 (value 16)
     pub const LEFT: u64 = 512; // Bit 9 (value 512)
     pub const RIGHT: u64 = 1024; // Bit 10 (value 1024)
+    pub const RIGHT_CLICK: u64 = 2048; // Bit 11 (value 2048)
     pub const JUMP: u64 = 2; // Bit 1 (value 2)
     pub const DUCK: u64 = 4; // Bit 2 (value 4)
     pub const RELOAD: u64 = 8192; // Bit 13 (value 8192)
@@ -36,6 +37,7 @@ pub struct ButtonStates {
     pub left: u32,
     pub right: u32,
     pub fire: u32,
+    pub right_click: u32,
     pub jump: u32,
     pub duck: u32,
     pub reload: u32,
@@ -140,6 +142,11 @@ impl ButtonParser {
             } else {
                 0
             },
+            right_click: if (button_mask & ButtonBits::RIGHT_CLICK) != 0 {
+                1
+            } else {
+                0
+            },
             jump: if (button_mask & ButtonBits::JUMP) != 0 {
                 1
             } else {
@@ -182,6 +189,7 @@ impl ButtonParser {
         println!("  LEFT (bit 9): {}", states.left);
         println!("  RIGHT (bit 10): {}", states.right);
         println!("  FIRE (bit 0): {}", states.fire);
+        println!("  RIGHT CLICK (bit 11): {}", states.right_click);
         println!("  JUMP (bit 1): {}", states.jump);
         println!("  DUCK (bit 2): {}", states.duck);
         println!("  RELOAD (bit 13): {}", states.reload);
@@ -289,12 +297,13 @@ mod tests {
     #[test]
     fn test_button_extraction() {
         // Test with a known button mask
-        let button_mask = 8 | 512 | 1; // FORWARD + LEFT + FIRE
+        let button_mask = 8 | 512 | 1 | 2048; // FORWARD + LEFT + FIRE + RIGHT CLICK
         let states = ButtonParser::extract_button_states(button_mask);
 
         assert_eq!(states.forward, 1);
         assert_eq!(states.left, 1);
         assert_eq!(states.fire, 1);
+        assert_eq!(states.right_click, 1);
         assert_eq!(states.back, 0);
         assert_eq!(states.right, 0);
     }
@@ -309,5 +318,6 @@ mod tests {
         assert_eq!(states.left, 0);
         assert_eq!(states.right, 0);
         assert_eq!(states.fire, 0);
+        assert_eq!(states.right_click, 0);
     }
 }
