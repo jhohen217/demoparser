@@ -1,0 +1,39 @@
+{
+  "schema": "generated-body-batch-bounded-positioning-independent-cpu-review.v3",
+  "created_utc": "2026-10-02T07:32:15.519332+00:00",
+  "CPU_review_pass": true,
+  "native_execution": false,
+  "native_zero_qualification": false,
+  "acceptance": false,
+  "pins": {
+    "C:\\demoparser\\DemoWriter\\tools\\weapon_zoo\\run_awp_generated_body_batch_14188_v3.py": "33B83C22DDE99F89238211A120F07A3EB29B5FA82AF06794F8540D9508C32D8E",
+    "C:\\demoparser\\DemoWriter\\tools\\weapon_zoo\\test_awp_generated_body_batch_14188_v3.py": "FFCC813E02D9FAB8897122752D8C08FA5B5A47C48C01E32E296A8ABAE1BECB8A",
+    "C:\\demoparser\\DemoWriter\\reports\\build-transition-14188-20261001\\two-tick-geometry-cpu-checkpoint-v1\\generated-body-batch-198f-v6-plan.json": "9878F33478DA160BEDA238CE61CC949A2B217EA86EB37E33CC40A7790277620D"
+  },
+  "plan_input_count": 146,
+  "source_review": {
+    "typed_scalar_admission_AST_unchanged": true,
+    "whole_run_case_finally_AST_unchanged": true,
+    "reader_and_qualifier_self_pins_bound_to_plan": true,
+    "recovery_scope": "Only exact known2548 seek timeout plus stable typed2502; one predicted46 argument; observed endpoint hard-required",
+    "advance_evidence": "five monotonic bounded actual2548 marks plus original exact external dictionaries before/after scalar capture",
+    "overshoot_backward_stale_boolean_unknown_timeout": "fatal; no retry/correction or scalar read",
+    "original_engine_pointer_identity_model_owner_two_pass_contract": "unchanged"
+  },
+  "independent_tests": {
+    "count": 4,
+    "elapsed_seconds": 0.464,
+    "chunk": "b96161",
+    "cases": [
+      "actual2502\u2192one46\u2192fiveobserved2548",
+      "wrong/boolean current cursor refuses before step",
+      "overshoot rejects with no retry",
+      "actual run_case recovery reaches typed scalar admission/archive/exact brackets/normal cleanup with external I/O mocks"
+    ]
+  },
+  "limits": [
+    "No step advance is inferred from numeric command argument",
+    "No complete native20-row qualification exists yet",
+    "Full146-pin rehash/preparation remains author/root qualification; this light independent review checks new producer/reader/qualifier joins and source scope"
+  ]
+}

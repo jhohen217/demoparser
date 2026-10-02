@@ -1,0 +1,1406 @@
+{
+  "schema": "paired-awp-retained-state-independent-review.14188.v1",
+  "created_utc": "2026-10-02T10:47:35.263897+00:00",
+  "cpu_only": true,
+  "sources": {
+    "reference_failure": {
+      "path": "C:\\demoparser\\DemoWriter\\.scratch\\paired-evaluated-pose-cache-v4\\reference-b3fe\\full-five-cache.json.failure.json",
+      "sha256": "E83B3FB43B8F343EF01F74B28ACD048A4E4F837BA22354ED70376AF1B5662387"
+    },
+    "candidate_full": {
+      "path": "C:\\demoparser\\DemoWriter\\.scratch\\paired-evaluated-pose-cache-v4\\candidate-6b61\\full-five-cache.json",
+      "sha256": "6C2F189CAC8DB2ED9C61EDABE0747BFA37FAE4DEB827211DDA07CE89648C373D"
+    },
+    "reference_world": {
+      "path": "C:\\demoparser\\DemoWriter\\.scratch\\paired-evaluated-pose-cache-v4\\reference-b3fe\\world8-binding.json",
+      "sha256": "FAE6CF00C9F74A7682B84A5F8A6195593A999C6EBA150A391239EEAA57F11CC5"
+    },
+    "candidate_world": {
+      "path": "C:\\demoparser\\DemoWriter\\.scratch\\paired-evaluated-pose-cache-v4\\candidate-6b61\\world8-binding.json",
+      "sha256": "EA4D447597AD3D62C43B8269452F221E8423C728887A788AC124DFC0DD820A04"
+    },
+    "donor_resident": {
+      "path": "C:\\demoparser\\DemoWriter\\.scratch\\wb326-recorded-proof-inspect-v1\\weapon-raw-6987-6989.json",
+      "sha256": "CD68E750C7E3E7DDC8B1CBB3A52DBDDE1B8ED2A268E758384152257A0704432C"
+    },
+    "target_resident": {
+      "path": "C:\\demoparser\\DemoWriter\\.scratch\\cumulative-new-wb326-resident-proof-v1\\candidate-weapon-rows.json",
+      "sha256": "A57A08FDE0827D7BA3491538E50CB7EE484FB2D919E3AB825489372037FD0C44"
+    },
+    "cache_static": {
+      "path": "C:\\demoparser\\DemoWriter\\reports\\build-transition-14188-20261001\\current14188-awp-holster-static-root-v1.json",
+      "sha256": "64AC9DF0331B881C3C0F0D3EBAE6DE0BFAA07DEF8C92C4643E9BB71E252C9CB0"
+    },
+    "body_comparison": {
+      "path": "C:\\demoparser\\DemoWriter\\.scratch\\paired-evaluated-pose-cache-v4\\world-body-and-roots-comparison-v2.json",
+      "sha256": "E264AD7253DB2CD4F6E603EE1926728D4697572CB97B2D54E32F4B8289969B05"
+    }
+  },
+  "reference_root_scope": {
+    "measurement_unadmitted": true,
+    "error": {
+      "type": "ValueError",
+      "message": "Cache pointer/count/mask changed"
+    },
+    "chain_before_only": true,
+    "cache_initial_only": true,
+    "two_pass_weapon_state_complete": false,
+    "initial_root": {
+      "scene": "0x4c5586ef080",
+      "count": 7,
+      "buffer": "0x4c5883aa000",
+      "valid_mask_pointer": "0x4c597ffd3a0",
+      "valid_mask_raw_hex": "3f000000",
+      "raw_entries": {
+        "0": "149b1d45e5b8fec388d493c30300803ff9def0bed805293f97d0903e5a39033f"
+      },
+      "required_indices": [
+        0
+      ],
+      "all_bones_valid": false,
+      "unused_invalid_indices": [
+        6
+      ],
+      "transforms": {
+        "0": [
+          -0.03184653774214151,
+          -0.9111923015538592,
+          0.41074951418946754,
+          2521.6923828125,
+          -0.3312609989335089,
+          0.3973530789495349,
+          0.8557905450628459,
+          -509.4444885253906,
+          -0.9430019747611754,
+          -0.10881128628212196,
+          -0.31449666986824826,
+          -295.660400390625
+        ]
+      }
+    },
+    "interpretation": "Initial retained operands are a lead, not admitted same-phase AWP parity. Same schema phase name does not establish callback or stable cache phase."
+  },
+  "candidate_root_scope": {
+    "two_pass_equal": true,
+    "cache": {
+      "scene": "0x229aa3d2c80",
+      "count": 7,
+      "buffer": "0x229a5b81200",
+      "valid_mask_pointer": "0x22a10f2d1e0",
+      "valid_mask_raw_hex": "3f000000",
+      "raw_entries": {
+        "0": "02631d45ae7dffc345f394c30300803f0000000000000000000000000000803f"
+      },
+      "required_indices": [
+        0
+      ],
+      "all_bones_valid": false,
+      "unused_invalid_indices": [
+        6
+      ],
+      "transforms": {
+        "0": [
+          1.0000003576278687,
+          0.0,
+          0.0,
+          2518.18798828125,
+          0.0,
+          1.0000003576278687,
+          0.0,
+          -510.98187255859375,
+          0.0,
+          0.0,
+          1.0000003576278687,
+          -297.9005432128906
+        ]
+      }
+    },
+    "required_root_valid": true,
+    "unused_invalid_bone_indices": [
+      6
+    ],
+    "all_weapon_bones_valid": false
+  },
+  "chain_comparison": {
+    "equal_fixed_fields": {
+      "model": "weapons/models/awp/weapon_snip_awp.vmdl",
+      "item_definition_index": 9,
+      "subclass_id": 2473296462
+    },
+    "rtti": ".?AVC_WeaponAWP@@",
+    "body_rtti": ".?AVCBodyComponentBaseAnimGraph@@",
+    "scene_rtti": ".?AVNetworkVar_m_skeletonInstance@CBodyComponentSkeletonInstance@@",
+    "parent_roles": "Each weapon scene parent equals its own compared pawn primary skeleton scene. Each owner handle equals its own compared pawn full generation. Case-local pointers/indices/full handles are preserved in originals and are not numerically equated.",
+    "reference_exact_before_only": {
+      "identity": {
+        "valid": true,
+        "handle": 3801581,
+        "entity": "0x4c578b58000",
+        "identity": "0x4c53acdd7b8",
+        "rtti": {
+          "name": ".?AVC_WeaponAWP@@",
+          "vtable": "0x7ffece23cbb8",
+          "locator": "0x7ffece553e50",
+          "object_suboffset": 0
+        }
+      },
+      "owner_full_handle": 2850981,
+      "body": "0x4c5586ef000",
+      "body_rtti": {
+        "name": ".?AVCBodyComponentBaseAnimGraph@@",
+        "vtable": "0x7ffece176ce0",
+        "locator": "0x7ffece5261e0",
+        "object_suboffset": 0
+      },
+      "scene": "0x4c5586ef080",
+      "scene_rtti": {
+        "name": ".?AVNetworkVar_m_skeletonInstance@CBodyComponentSkeletonInstance@@",
+        "vtable": "0x7ffece12ae48",
+        "locator": "0x7ffece518f60",
+        "object_suboffset": 0
+      },
+      "parent": "0x4c5854db480",
+      "model": "weapons/models/awp/weapon_snip_awp.vmdl",
+      "model_name_pointer": "0x4c59755a5fc",
+      "item_definition_index": 9,
+      "subclass_id": 2473296462
+    },
+    "candidate_equal_before_after": {
+      "identity": {
+        "valid": true,
+        "handle": 15827518,
+        "entity": "0x22a0cdf4000",
+        "identity": "0x229d34d1b28",
+        "rtti": {
+          "name": ".?AVC_WeaponAWP@@",
+          "vtable": "0x7ffece23cbb8",
+          "locator": "0x7ffece553e50",
+          "object_suboffset": 0
+        }
+      },
+      "owner_full_handle": 22577478,
+      "body": "0x229aa3d2c00",
+      "body_rtti": {
+        "name": ".?AVCBodyComponentBaseAnimGraph@@",
+        "vtable": "0x7ffece176ce0",
+        "locator": "0x7ffece5261e0",
+        "object_suboffset": 0
+      },
+      "scene": "0x229aa3d2c80",
+      "scene_rtti": {
+        "name": ".?AVNetworkVar_m_skeletonInstance@CBodyComponentSkeletonInstance@@",
+        "vtable": "0x7ffece12ae48",
+        "locator": "0x7ffece518f60",
+        "object_suboffset": 0
+      },
+      "parent": "0x22a10e2e080",
+      "model": "weapons/models/awp/weapon_snip_awp.vmdl",
+      "model_name_pointer": "0x22a1127d74b",
+      "item_definition_index": 9,
+      "subclass_id": 2473296462
+    }
+  },
+  "world_presentation": [
+    {
+      "artifact": "reference_world",
+      "projection": {
+        "render_enabled": 1,
+        "scene_object_override_flags": 1,
+        "render_with_viewmodels": 0,
+        "render_mode": 0,
+        "render_fx": 0,
+        "render_color": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "entity_effects_raw_u32": 32,
+        "entity_eflags_raw_u32": 33837058,
+        "entity_client_flags_raw_u16": 0,
+        "scene_model_name": "weapons/models/awp/weapon_snip_awp.vmdl",
+        "mesh_group_mask": 1,
+        "scene_parent_name_raw_u32": 0,
+        "scene_parent_first_word_legacy_u32": 3458774440,
+        "scene_parent_read_contract": "CGameSceneNode.m_hParent contains CGameSceneNodeHandle.m_hOwner; first word is raw legacy diagnostic only",
+        "m_hierarchyAttachName": 973653956,
+        "m_nParentAttachmentOrBone": 17
+      },
+      "weapon_fields": {
+        "m_iWeaponGameplayAnimState": 10,
+        "m_nDeployTick": 18081
+      },
+      "econ": {
+        "subclass_id": 2473296462,
+        "item_definition_index": 9,
+        "field_provenance": "Current14188 direct PE schema records: 51A4EC671E0221CE2F3357B4945A37CFA78FF58ABF0ACDAA7176CB9EA7A0ED8B"
+      }
+    },
+    {
+      "artifact": "candidate_world",
+      "projection": {
+        "render_enabled": 1,
+        "scene_object_override_flags": 1,
+        "render_with_viewmodels": 0,
+        "render_mode": 0,
+        "render_fx": 0,
+        "render_color": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "entity_effects_raw_u32": 32,
+        "entity_eflags_raw_u32": 33837058,
+        "entity_client_flags_raw_u16": 0,
+        "scene_model_name": "weapons/models/awp/weapon_snip_awp.vmdl",
+        "mesh_group_mask": 1,
+        "scene_parent_name_raw_u32": 0,
+        "scene_parent_first_word_legacy_u32": 3458774440,
+        "scene_parent_read_contract": "CGameSceneNode.m_hParent contains CGameSceneNodeHandle.m_hOwner; first word is raw legacy diagnostic only",
+        "m_hierarchyAttachName": 973653956,
+        "m_nParentAttachmentOrBone": 17
+      },
+      "weapon_fields": {
+        "m_iWeaponGameplayAnimState": 10,
+        "m_nDeployTick": 113661
+      },
+      "econ": {
+        "subclass_id": 2473296462,
+        "item_definition_index": 9,
+        "field_provenance": "Current14188 direct PE schema records: 51A4EC671E0221CE2F3357B4945A37CFA78FF58ABF0ACDAA7176CB9EA7A0ED8B"
+      }
+    }
+  ],
+  "semantic_presentation_exact_equal_after_role_mapping": true,
+  "awp_raw_render_components": [
+    {
+      "artifact": "reference_world",
+      "observation": {
+        "component": 5246462101440,
+        "cap": 8,
+        "excluded_from_stable_admission": true,
+        "gpu_visibility": "unproven",
+        "owner": 5246180229120,
+        "plus58": 1,
+        "plusa8": 1,
+        "object_count": 2,
+        "object_list": 5246374851936,
+        "combined_nonzero": true,
+        "owner_matches_entity": true,
+        "object_pointers": [
+          5246452208168,
+          5246452226184
+        ],
+        "list_truncated": false,
+        "missing": []
+      }
+    },
+    {
+      "artifact": "candidate_world",
+      "observation": {
+        "component": 2379582321536,
+        "cap": 8,
+        "excluded_from_stable_admission": true,
+        "gpu_visibility": "unproven",
+        "owner": 2379627839488,
+        "plus58": 1,
+        "plusa8": 1,
+        "object_count": 2,
+        "object_list": 2378471656448,
+        "combined_nonzero": true,
+        "owner_matches_entity": true,
+        "object_pointers": [
+          2379622946136,
+          2379154199896
+        ],
+        "list_truncated": false,
+        "missing": []
+      }
+    }
+  ],
+  "holster_cache": [
+    {
+      "artifact": "reference_world",
+      "sampled_state_equal": true,
+      "strict_client_cursor_equal": true,
+      "raw65_before": "0080b578c504000001000000a5802b000000000001000000000000000000000011ff42c0ea2330bef9d8fd3e0000803f0000008000000080000000800000803f0c",
+      "raw65_after": "0080b578c504000001000000a5802b000000000001000000000000000000000011ff42c0ea2330bef9d8fd3e0000803f0000008000000080000000800000803f0c",
+      "projection": {
+        "enabled_byte_raw": 1,
+        "weapon_bone_index_raw": 0,
+        "attachment_index_raw": 1,
+        "transform_32bytes_hex": "11ff42c0ea2330bef9d8fd3e0000803f0000008000000080000000800000803f",
+        "attachment_byte_raw": 12
+      },
+      "interpretation_limit": "32-byte native cache; not interpreted as a matrix or attachment ordinal"
+    },
+    {
+      "artifact": "candidate_world",
+      "sampled_state_equal": true,
+      "strict_client_cursor_equal": true,
+      "raw65_before": "0040df0c2a02000001000000468158010000000001000000000000000000000011ff42c0ea2330bef9d8fd3e0000803f0000008000000080000000800000803f0c",
+      "raw65_after": "0040df0c2a02000001000000468158010000000001000000000000000000000011ff42c0ea2330bef9d8fd3e0000803f0000008000000080000000800000803f0c",
+      "projection": {
+        "enabled_byte_raw": 1,
+        "weapon_bone_index_raw": 0,
+        "attachment_index_raw": 1,
+        "transform_32bytes_hex": "11ff42c0ea2330bef9d8fd3e0000803f0000008000000080000000800000803f",
+        "attachment_byte_raw": 12
+      },
+      "interpretation_limit": "32-byte native cache; not interpreted as a matrix or attachment ordinal"
+    }
+  ],
+  "holster_projection_equal": true,
+  "network_resident_comparison": [
+    {
+      "leaf": "m_angRotation",
+      "reference": [
+        {
+          "tick": 6988,
+          "entity_id": 493,
+          "class_id": 189,
+          "serial": 116,
+          "field_path": [
+            4,
+            7
+          ],
+          "field_name": "CWeaponAWP.CBodyComponentBaseAnimGraph.m_angRotation",
+          "value": "VecXYZ([0.0, 0.0, 0.0])"
+        }
+      ],
+      "target": [
+        {
+          "tick": 1549,
+          "entity_id": 574,
+          "class_id": 184,
+          "serial": 483,
+          "field_path": [
+            4,
+            7
+          ],
+          "field_name": "CWeaponAWP.CBodyComponentBaseAnimGraph.m_angRotation",
+          "value": "VecXYZ([0.0, 0.0, 0.0])"
+        }
+      ],
+      "same_observed_value": true
+    },
+    {
+      "leaf": "m_cellX",
+      "reference": [
+        {
+          "tick": 6988,
+          "entity_id": 493,
+          "class_id": 189,
+          "serial": 116,
+          "field_path": [
+            4,
+            0
+          ],
+          "field_name": "CWeaponAWP.CBodyComponentBaseAnimGraph.m_cellX",
+          "value": "U32(32)"
+        }
+      ],
+      "target": [
+        {
+          "tick": 1549,
+          "entity_id": 574,
+          "class_id": 184,
+          "serial": 483,
+          "field_path": [
+            4,
+            0
+          ],
+          "field_name": "CWeaponAWP.CBodyComponentBaseAnimGraph.m_cellX",
+          "value": "U32(32)"
+        }
+      ],
+      "same_observed_value": true
+    },
+    {
+      "leaf": "m_cellY",
+      "reference": [
+        {
+          "tick": 6988,
+          "entity_id": 493,
+          "class_id": 189,
+          "serial": 116,
+          "field_path": [
+            4,
+            1
+          ],
+          "field_name": "CWeaponAWP.CBodyComponentBaseAnimGraph.m_cellY",
+          "value": "U32(32)"
+        }
+      ],
+      "target": [
+        {
+          "tick": 1549,
+          "entity_id": 574,
+          "class_id": 184,
+          "serial": 483,
+          "field_path": [
+            4,
+            1
+          ],
+          "field_name": "CWeaponAWP.CBodyComponentBaseAnimGraph.m_cellY",
+          "value": "U32(32)"
+        }
+      ],
+      "same_observed_value": true
+    },
+    {
+      "leaf": "m_cellZ",
+      "reference": [
+        {
+          "tick": 6988,
+          "entity_id": 493,
+          "class_id": 189,
+          "serial": 116,
+          "field_path": [
+            4,
+            2
+          ],
+          "field_name": "CWeaponAWP.CBodyComponentBaseAnimGraph.m_cellZ",
+          "value": "U32(32)"
+        }
+      ],
+      "target": [
+        {
+          "tick": 1549,
+          "entity_id": 574,
+          "class_id": 184,
+          "serial": 483,
+          "field_path": [
+            4,
+            2
+          ],
+          "field_name": "CWeaponAWP.CBodyComponentBaseAnimGraph.m_cellZ",
+          "value": "U32(32)"
+        }
+      ],
+      "same_observed_value": true
+    },
+    {
+      "leaf": "m_vecX",
+      "reference": [
+        {
+          "tick": 6988,
+          "entity_id": 493,
+          "class_id": 189,
+          "serial": 116,
+          "field_path": [
+            4,
+            3
+          ],
+          "field_name": "CWeaponAWP.CBodyComponentBaseAnimGraph.m_vecX",
+          "value": "F32(0.0)"
+        }
+      ],
+      "target": [
+        {
+          "tick": 1549,
+          "entity_id": 574,
+          "class_id": 184,
+          "serial": 483,
+          "field_path": [
+            4,
+            3
+          ],
+          "field_name": "CWeaponAWP.CBodyComponentBaseAnimGraph.m_vecX",
+          "value": "F32(0.0)"
+        }
+      ],
+      "same_observed_value": true
+    },
+    {
+      "leaf": "m_vecY",
+      "reference": [
+        {
+          "tick": 6988,
+          "entity_id": 493,
+          "class_id": 189,
+          "serial": 116,
+          "field_path": [
+            4,
+            4
+          ],
+          "field_name": "CWeaponAWP.CBodyComponentBaseAnimGraph.m_vecY",
+          "value": "F32(0.0)"
+        }
+      ],
+      "target": [
+        {
+          "tick": 1549,
+          "entity_id": 574,
+          "class_id": 184,
+          "serial": 483,
+          "field_path": [
+            4,
+            4
+          ],
+          "field_name": "CWeaponAWP.CBodyComponentBaseAnimGraph.m_vecY",
+          "value": "F32(0.0)"
+        }
+      ],
+      "same_observed_value": true
+    },
+    {
+      "leaf": "m_vecZ",
+      "reference": [
+        {
+          "tick": 6988,
+          "entity_id": 493,
+          "class_id": 189,
+          "serial": 116,
+          "field_path": [
+            4,
+            5
+          ],
+          "field_name": "CWeaponAWP.CBodyComponentBaseAnimGraph.m_vecZ",
+          "value": "F32(0.0)"
+        }
+      ],
+      "target": [
+        {
+          "tick": 1549,
+          "entity_id": 574,
+          "class_id": 184,
+          "serial": 483,
+          "field_path": [
+            4,
+            5
+          ],
+          "field_name": "CWeaponAWP.CBodyComponentBaseAnimGraph.m_vecZ",
+          "value": "F32(0.0)"
+        }
+      ],
+      "same_observed_value": true
+    },
+    {
+      "leaf": "m_hSequence",
+      "reference": [
+        {
+          "tick": 6988,
+          "entity_id": 493,
+          "class_id": 189,
+          "serial": 116,
+          "field_path": [
+            4,
+            9
+          ],
+          "field_name": "CWeaponAWP.CBodyComponentBaseAnimGraph.m_hSequence",
+          "value": "U64(1)"
+        }
+      ],
+      "target": [
+        {
+          "tick": 1549,
+          "entity_id": 574,
+          "class_id": 184,
+          "serial": 483,
+          "field_path": [
+            4,
+            9
+          ],
+          "field_name": "CWeaponAWP.CBodyComponentBaseAnimGraph.m_hSequence",
+          "value": "U64(5)"
+        }
+      ],
+      "same_observed_value": false
+    },
+    {
+      "leaf": "m_flSeqStartTime",
+      "reference": [
+        {
+          "tick": 6988,
+          "entity_id": 493,
+          "class_id": 189,
+          "serial": 116,
+          "field_path": [
+            4,
+            10
+          ],
+          "field_name": "CWeaponAWP.CBodyComponentBaseAnimGraph.m_flSeqStartTime",
+          "value": "F32(364.9375)"
+        }
+      ],
+      "target": [
+        {
+          "tick": 1549,
+          "entity_id": 574,
+          "class_id": 184,
+          "serial": 483,
+          "field_path": [
+            4,
+            10
+          ],
+          "field_name": "CWeaponAWP.CBodyComponentBaseAnimGraph.m_flSeqStartTime",
+          "value": "F32(1776.0938)"
+        }
+      ],
+      "same_observed_value": false
+    },
+    {
+      "leaf": "m_flSeqFixedCycle",
+      "reference": [
+        {
+          "tick": 6988,
+          "entity_id": 493,
+          "class_id": 189,
+          "serial": 116,
+          "field_path": [
+            4,
+            11
+          ],
+          "field_name": "CWeaponAWP.CBodyComponentBaseAnimGraph.m_flSeqFixedCycle",
+          "value": "F32(0.0)"
+        }
+      ],
+      "target": [
+        {
+          "tick": 1549,
+          "entity_id": 574,
+          "class_id": 184,
+          "serial": 483,
+          "field_path": [
+            4,
+            11
+          ],
+          "field_name": "CWeaponAWP.CBodyComponentBaseAnimGraph.m_flSeqFixedCycle",
+          "value": "F32(0.0)"
+        }
+      ],
+      "same_observed_value": true
+    },
+    {
+      "leaf": "m_nAnimLoopMode",
+      "reference": [
+        {
+          "tick": 6988,
+          "entity_id": 493,
+          "class_id": 189,
+          "serial": 116,
+          "field_path": [
+            4,
+            12
+          ],
+          "field_name": "CWeaponAWP.CBodyComponentBaseAnimGraph.m_nAnimLoopMode",
+          "value": "U32(0)"
+        }
+      ],
+      "target": [
+        {
+          "tick": 1549,
+          "entity_id": 574,
+          "class_id": 184,
+          "serial": 483,
+          "field_path": [
+            4,
+            12
+          ],
+          "field_name": "CWeaponAWP.CBodyComponentBaseAnimGraph.m_nAnimLoopMode",
+          "value": "U32(0)"
+        }
+      ],
+      "same_observed_value": true
+    },
+    {
+      "leaf": "m_flPlaybackRate",
+      "reference": [
+        {
+          "tick": 6988,
+          "entity_id": 493,
+          "class_id": 189,
+          "serial": 116,
+          "field_path": [
+            4,
+            13
+          ],
+          "field_name": "CWeaponAWP.CBodyComponentBaseAnimGraph.m_flPlaybackRate",
+          "value": "F32(1.0000005)"
+        }
+      ],
+      "target": [
+        {
+          "tick": 1549,
+          "entity_id": 574,
+          "class_id": 184,
+          "serial": 483,
+          "field_path": [
+            4,
+            13
+          ],
+          "field_name": "CWeaponAWP.CBodyComponentBaseAnimGraph.m_flPlaybackRate",
+          "value": "F32(1.0000005)"
+        }
+      ],
+      "same_observed_value": true
+    },
+    {
+      "leaf": "m_flAnimTime",
+      "reference": [
+        {
+          "tick": 6988,
+          "entity_id": 493,
+          "class_id": 189,
+          "serial": 116,
+          "field_path": [
+            0
+          ],
+          "field_name": "CWeaponAWP.m_flAnimTime",
+          "value": "F32(778.5334)"
+        }
+      ],
+      "target": [],
+      "same_observed_value": false
+    },
+    {
+      "leaf": "m_nAnimationAlgorithm",
+      "reference": [
+        {
+          "tick": 6988,
+          "entity_id": 493,
+          "class_id": 189,
+          "serial": 116,
+          "field_path": [
+            4,
+            29
+          ],
+          "field_name": "CWeaponAWP.CBodyComponentBaseAnimGraph.m_nAnimationAlgorithm",
+          "value": "U32(2)"
+        }
+      ],
+      "target": [
+        {
+          "tick": 1549,
+          "entity_id": 574,
+          "class_id": 184,
+          "serial": 483,
+          "field_path": [
+            4,
+            49
+          ],
+          "field_name": "CWeaponAWP.CBodyComponentBaseAnimGraph.m_nAnimationAlgorithm",
+          "value": "U32(2)"
+        }
+      ],
+      "same_observed_value": true
+    },
+    {
+      "leaf": "m_nSecondarySkeletonMasterCount",
+      "reference": [
+        {
+          "tick": 6988,
+          "entity_id": 493,
+          "class_id": 189,
+          "serial": 116,
+          "field_path": [
+            4,
+            31
+          ],
+          "field_name": "CWeaponAWP.CBodyComponentBaseAnimGraph.m_nSecondarySkeletonMasterCount",
+          "value": "I32(0)"
+        }
+      ],
+      "target": [
+        {
+          "tick": 1549,
+          "entity_id": 574,
+          "class_id": 184,
+          "serial": 483,
+          "field_path": [
+            4,
+            50
+          ],
+          "field_name": "CWeaponAWP.CBodyComponentBaseAnimGraph.m_nSecondarySkeletonMasterCount",
+          "value": "I32(0)"
+        }
+      ],
+      "same_observed_value": true
+    },
+    {
+      "leaf": "m_iState",
+      "reference": [],
+      "target": [
+        {
+          "tick": 1549,
+          "entity_id": 574,
+          "class_id": 184,
+          "serial": 483,
+          "field_path": [
+            101
+          ],
+          "field_name": "CWeaponAWP.m_iState",
+          "value": "U32(1)"
+        }
+      ],
+      "same_observed_value": false
+    },
+    {
+      "leaf": "m_iWeaponGameplayAnimState",
+      "reference": [
+        {
+          "tick": 6988,
+          "entity_id": 493,
+          "class_id": 189,
+          "serial": 116,
+          "field_path": [
+            100
+          ],
+          "field_name": "CWeaponAWP.m_iWeaponGameplayAnimState",
+          "value": "U32(10)"
+        }
+      ],
+      "target": [
+        {
+          "tick": 1549,
+          "entity_id": 574,
+          "class_id": 184,
+          "serial": 483,
+          "field_path": [
+            137
+          ],
+          "field_name": "CWeaponAWP.m_iWeaponGameplayAnimState",
+          "value": "U32(10)"
+        }
+      ],
+      "same_observed_value": true
+    },
+    {
+      "leaf": "m_nDeployTick",
+      "reference": [
+        {
+          "tick": 6988,
+          "entity_id": 493,
+          "class_id": 189,
+          "serial": 116,
+          "field_path": [
+            113
+          ],
+          "field_name": "CWeaponAWP.m_nDeployTick",
+          "value": "U32(36162)"
+        }
+      ],
+      "target": [
+        {
+          "tick": 1549,
+          "entity_id": 574,
+          "class_id": 184,
+          "serial": 483,
+          "field_path": [
+            139
+          ],
+          "field_name": "CWeaponAWP.m_nDeployTick",
+          "value": "U32(227322)"
+        }
+      ],
+      "same_observed_value": false
+    },
+    {
+      "leaf": "m_flWeaponGameplayAnimStateTimestamp",
+      "reference": [
+        {
+          "tick": 6988,
+          "entity_id": 493,
+          "class_id": 189,
+          "serial": 116,
+          "field_path": [
+            101
+          ],
+          "field_name": "CWeaponAWP.m_flWeaponGameplayAnimStateTimestamp",
+          "value": "F32(364.9375)"
+        }
+      ],
+      "target": [
+        {
+          "tick": 1549,
+          "entity_id": 574,
+          "class_id": 184,
+          "serial": 483,
+          "field_path": [
+            138
+          ],
+          "field_name": "CWeaponAWP.m_flWeaponGameplayAnimStateTimestamp",
+          "value": "F32(1776.0938)"
+        }
+      ],
+      "same_observed_value": false
+    },
+    {
+      "leaf": "m_MeshGroupMask",
+      "reference": [
+        {
+          "tick": 6988,
+          "entity_id": 493,
+          "class_id": 189,
+          "serial": 116,
+          "field_path": [
+            4,
+            23
+          ],
+          "field_name": "CWeaponAWP.CBodyComponentBaseAnimGraph.m_MeshGroupMask",
+          "value": "U64(1)"
+        }
+      ],
+      "target": [
+        {
+          "tick": 1549,
+          "entity_id": 574,
+          "class_id": 184,
+          "serial": 483,
+          "field_path": [
+            4,
+            18
+          ],
+          "field_name": "CWeaponAWP.CBodyComponentBaseAnimGraph.m_MeshGroupMask",
+          "value": "U64(1)"
+        }
+      ],
+      "same_observed_value": true
+    },
+    {
+      "leaf": "m_nBodyGroupChoices",
+      "reference": [
+        {
+          "tick": 6988,
+          "entity_id": 493,
+          "class_id": 189,
+          "serial": 116,
+          "field_path": [
+            4,
+            24,
+            0
+          ],
+          "field_name": "CWeaponAWP.CBodyComponentBaseAnimGraph.m_nBodyGroupChoices",
+          "value": "I32(0)"
+        }
+      ],
+      "target": [
+        {
+          "tick": 1549,
+          "entity_id": 574,
+          "class_id": 184,
+          "serial": 483,
+          "field_path": [
+            4,
+            51,
+            0
+          ],
+          "field_name": "CWeaponAWP.CBodyComponentBaseAnimGraph.m_nBodyGroupChoices",
+          "value": "I32(0)"
+        }
+      ],
+      "same_observed_value": true
+    },
+    {
+      "leaf": "m_bUseParentRenderBounds",
+      "reference": [
+        {
+          "tick": 6988,
+          "entity_id": 493,
+          "class_id": 189,
+          "serial": 116,
+          "field_path": [
+            4,
+            26
+          ],
+          "field_name": "CWeaponAWP.CBodyComponentBaseAnimGraph.m_bUseParentRenderBounds",
+          "value": "Bool(false)"
+        }
+      ],
+      "target": [
+        {
+          "tick": 1549,
+          "entity_id": 574,
+          "class_id": 184,
+          "serial": 483,
+          "field_path": [
+            4,
+            21
+          ],
+          "field_name": "CWeaponAWP.CBodyComponentBaseAnimGraph.m_bUseParentRenderBounds",
+          "value": "Bool(false)"
+        }
+      ],
+      "same_observed_value": true
+    },
+    {
+      "leaf": "m_fEffects",
+      "reference": [
+        {
+          "tick": 6988,
+          "entity_id": 493,
+          "class_id": 189,
+          "serial": 116,
+          "field_path": [
+            15
+          ],
+          "field_name": "CWeaponAWP.m_fEffects",
+          "value": "U32(32)"
+        }
+      ],
+      "target": [
+        {
+          "tick": 1549,
+          "entity_id": 574,
+          "class_id": 184,
+          "serial": 483,
+          "field_path": [
+            16
+          ],
+          "field_name": "CWeaponAWP.m_fEffects",
+          "value": "U32(32)"
+        }
+      ],
+      "same_observed_value": true
+    },
+    {
+      "leaf": "m_nRenderMode",
+      "reference": [
+        {
+          "tick": 6988,
+          "entity_id": 493,
+          "class_id": 189,
+          "serial": 116,
+          "field_path": [
+            24
+          ],
+          "field_name": "CWeaponAWP.m_nRenderMode",
+          "value": "U64(0)"
+        }
+      ],
+      "target": [
+        {
+          "tick": 1549,
+          "entity_id": 574,
+          "class_id": 184,
+          "serial": 483,
+          "field_path": [
+            21
+          ],
+          "field_name": "CWeaponAWP.m_nRenderMode",
+          "value": "U64(0)"
+        }
+      ],
+      "same_observed_value": true
+    },
+    {
+      "leaf": "m_nRenderFX",
+      "reference": [
+        {
+          "tick": 6988,
+          "entity_id": 493,
+          "class_id": 189,
+          "serial": 116,
+          "field_path": [
+            25
+          ],
+          "field_name": "CWeaponAWP.m_nRenderFX",
+          "value": "U64(0)"
+        }
+      ],
+      "target": [
+        {
+          "tick": 1549,
+          "entity_id": 574,
+          "class_id": 184,
+          "serial": 483,
+          "field_path": [
+            22
+          ],
+          "field_name": "CWeaponAWP.m_nRenderFX",
+          "value": "U64(0)"
+        }
+      ],
+      "same_observed_value": true
+    },
+    {
+      "leaf": "m_clrRender",
+      "reference": [
+        {
+          "tick": 6988,
+          "entity_id": 493,
+          "class_id": 189,
+          "serial": 116,
+          "field_path": [
+            26
+          ],
+          "field_name": "CWeaponAWP.m_clrRender",
+          "value": "U32(4294967295)"
+        }
+      ],
+      "target": [
+        {
+          "tick": 1549,
+          "entity_id": 574,
+          "class_id": 184,
+          "serial": 483,
+          "field_path": [
+            23
+          ],
+          "field_name": "CWeaponAWP.m_clrRender",
+          "value": "U32(4294967295)"
+        }
+      ],
+      "same_observed_value": true
+    },
+    {
+      "leaf": "m_bClientClothCreationSuppressed",
+      "reference": [
+        {
+          "tick": 6988,
+          "entity_id": 493,
+          "class_id": 189,
+          "serial": 116,
+          "field_path": [
+            4,
+            21
+          ],
+          "field_name": "CWeaponAWP.CBodyComponentBaseAnimGraph.m_bClientClothCreationSuppressed",
+          "value": "Bool(false)"
+        }
+      ],
+      "target": [
+        {
+          "tick": 1549,
+          "entity_id": 574,
+          "class_id": 184,
+          "serial": 483,
+          "field_path": [
+            4,
+            17
+          ],
+          "field_name": "CWeaponAWP.CBodyComponentBaseAnimGraph.m_bClientClothCreationSuppressed",
+          "value": "Bool(false)"
+        }
+      ],
+      "same_observed_value": true
+    },
+    {
+      "leaf": "m_nAnimStateNoInterpSerialNumber",
+      "reference": [
+        {
+          "tick": 6988,
+          "entity_id": 493,
+          "class_id": 189,
+          "serial": 116,
+          "field_path": [
+            4,
+            22
+          ],
+          "field_name": "CWeaponAWP.CBodyComponentBaseAnimGraph.m_nAnimStateNoInterpSerialNumber",
+          "value": "U32(0)"
+        }
+      ],
+      "target": [],
+      "same_observed_value": false
+    },
+    {
+      "leaf": "m_bIsAnimationEnabled",
+      "reference": [],
+      "target": [
+        {
+          "tick": 1549,
+          "entity_id": 574,
+          "class_id": 184,
+          "serial": 483,
+          "field_path": [
+            4,
+            20
+          ],
+          "field_name": "CWeaponAWP.CBodyComponentBaseAnimGraph.m_bIsAnimationEnabled",
+          "value": "Bool(true)"
+        }
+      ],
+      "same_observed_value": false
+    },
+    {
+      "leaf": "m_bVisibleinPVS",
+      "reference": [],
+      "target": [
+        {
+          "tick": 1549,
+          "entity_id": 574,
+          "class_id": 184,
+          "serial": 483,
+          "field_path": [
+            6
+          ],
+          "field_name": "CWeaponAWP.m_bVisibleinPVS",
+          "value": "Bool(true)"
+        }
+      ],
+      "same_observed_value": false
+    },
+    {
+      "leaf": "m_nSurroundType",
+      "reference": [
+        {
+          "tick": 6988,
+          "entity_id": 493,
+          "class_id": 189,
+          "serial": 116,
+          "field_path": [
+            47
+          ],
+          "field_name": "CWeaponAWP.m_nSurroundType",
+          "value": "U64(0)"
+        }
+      ],
+      "target": [
+        {
+          "tick": 1549,
+          "entity_id": 574,
+          "class_id": 184,
+          "serial": 483,
+          "field_path": [
+            40
+          ],
+          "field_name": "CWeaponAWP.m_nSurroundType",
+          "value": "U64(8)"
+        }
+      ],
+      "same_observed_value": false
+    },
+    {
+      "leaf": "m_ubInterpolationFrame",
+      "reference": [
+        {
+          "tick": 6988,
+          "entity_id": 493,
+          "class_id": 189,
+          "serial": 116,
+          "field_path": [
+            12
+          ],
+          "field_name": "CWeaponAWP.m_ubInterpolationFrame",
+          "value": "U32(0)"
+        }
+      ],
+      "target": [
+        {
+          "tick": 1549,
+          "entity_id": 574,
+          "class_id": 184,
+          "serial": 483,
+          "field_path": [
+            13
+          ],
+          "field_name": "CWeaponAWP.m_ubInterpolationFrame",
+          "value": "U32(1)"
+        }
+      ],
+      "same_observed_value": false
+    },
+    {
+      "leaf": "m_nDropTick",
+      "reference": [
+        {
+          "tick": 6988,
+          "entity_id": 493,
+          "class_id": 189,
+          "serial": 116,
+          "field_path": [
+            129
+          ],
+          "field_name": "CWeaponAWP.m_nDropTick",
+          "value": "U32(0)"
+        }
+      ],
+      "target": [
+        {
+          "tick": 1549,
+          "entity_id": 574,
+          "class_id": 184,
+          "serial": 483,
+          "field_path": [
+            120
+          ],
+          "field_name": "CWeaponAWP.m_nDropTick",
+          "value": "U32(213654)"
+        }
+      ],
+      "same_observed_value": false
+    },
+    {
+      "leaf": "m_flDroppedAtTime",
+      "reference": [
+        {
+          "tick": 6988,
+          "entity_id": 493,
+          "class_id": 189,
+          "serial": 116,
+          "field_path": [
+            115
+          ],
+          "field_name": "CWeaponAWP.m_flDroppedAtTime",
+          "value": "F32(0.0)"
+        }
+      ],
+      "target": [
+        {
+          "tick": 1549,
+          "entity_id": 574,
+          "class_id": 184,
+          "serial": 483,
+          "field_path": [
+            111
+          ],
+          "field_name": "CWeaponAWP.m_flDroppedAtTime",
+          "value": "F32(1669.1766)"
+        }
+      ],
+      "same_observed_value": false
+    },
+    {
+      "leaf": "m_nextPrevOwnerUseTime",
+      "reference": [
+        {
+          "tick": 6988,
+          "entity_id": 493,
+          "class_id": 189,
+          "serial": 116,
+          "field_path": [
+            127
+          ],
+          "field_name": "CWeaponAWP.m_nextPrevOwnerUseTime",
+          "value": "F32(0.0)"
+        }
+      ],
+      "target": [
+        {
+          "tick": 1549,
+          "entity_id": 574,
+          "class_id": 184,
+          "serial": 483,
+          "field_path": [
+            118
+          ],
+          "field_name": "CWeaponAWP.m_nextPrevOwnerUseTime",
+          "value": "F32(1670.6766)"
+        }
+      ],
+      "same_observed_value": false
+    }
+  ],
+  "network_scope": "Target resident export is198F ancestor. Systemic6B61 transfer changes only four declared pawn fields, so these unchanged weapon-field rows retain the relevant target baseline. Absent resident value is unavailable, not zero/default.",
+  "facts": [
+    "Typed item/model/subclass/RTTI/body/scene and owner-primary-parent roles agree. Candidate before/after chain stable; failed reference only has before chain.",
+    "Presentation flags/parent attachment17/hash973653956 and mesh1 all equal after case-local owner/scene mapping. Both AWP render components have58=1/A8=1.",
+    "Native holster cache32B transform, enabled byte1, bone index0, attachment index1 and tailbyte12 are exactly equal. No guessed matrix interpretation used.",
+    "Retained serialized sequence/start/gameplay timestamp/deploy history are different. Donor sequence U64(1) versus target U64(5), matching start/timestamp364.9375 versus1776.0938; these are not repaired by body-only graft.",
+    "World read gives native DeployTick18081 versus113661; aligned donor using exact clock offset90815 gives108896, leaving4765 ticks difference. Parser U32 deploy rows36162/227322 are twice those native values: do not treat parser values directly as native tick numbers without decoder qualification.",
+    "Donor m_flAnimTime has retained parser FloatSimulationTime value778.5334 and target lacks a resident write in this export; /30 parser interpretation is not native time. Previous absent-write-is-zero premise was disproven by separate native observations and is not reintroduced.",
+    "Additional exact serialized differences include surroundType0 vs8, interpolationFrame0 vs1 and drop/history timestamps. Their current native consumer role is not established here; no corrective writes proposed."
+  ],
+  "omission_classification": {
+    "body_only_transfer": "Sequence/time/state differences survive because completed systemic overlay writes only pawn angle/root offsets; recipe graft did not transfer all donor weapon scalar history.",
+    "client_only": "Render component+A8/58 and object48 are client readiness/output state; no direct corresponding serialized readiness field proved.",
+    "unknown": "Old-only m_iState, pointer placeholder, PVS and differences in schema versions must not be interpreted as zero or equivalent fields without exact decoder/current consumer proof."
+  },
+  "smallest_next_probe": "Already queued fresh same-phase paired read: qualify reference AWP root pointer/count/validmask before+after and retain raw32B root plus scene32B and controller sequence/start/AnimTime from exact source and target. This tests whether the orientation difference exists in stable evaluated cache while identical attachment/holster state is held; do not apply more timestamp/mask guesses. If renderer absence persists, independently sample readiness3BD/3BF and bounding/surround operands with current schema proof.",
+  "acceptance": false,
+  "physical_acceptance": false,
+  "weapon_parity_qualified": false
+}

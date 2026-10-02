@@ -1,0 +1,42 @@
+{
+  "schema": "generated-body-batch-calibrated-positioning-independent-review.14188.v1",
+  "created_utc": "2026-10-02T08:27:17.018146+00:00",
+  "cpu_review_pass": true,
+  "qualification_scope": "bounded diagnostic positioning only; no native qualification, body application or physical acceptance",
+  "source": {
+    "path": "C:\\demoparser\\DemoWriter\\tools\\weapon_zoo\\run_awp_generated_body_batch_14188_v5.py",
+    "sha256": "9804A98EC7E98549888B605E1D3A70F510AFE94ACF1663F92EB882D5FDBDDB2F"
+  },
+  "test": {
+    "path": "C:\\demoparser\\DemoWriter\\tools\\weapon_zoo\\test_awp_generated_body_batch_14188_v5.py",
+    "sha256": "5FF3A726B04982CDA87C286B987823A2E8A17C891EE29DDAD4247E615FD3F1C7"
+  },
+  "plan": {
+    "path": "C:\\demoparser\\DemoWriter\\reports\\build-transition-14188-20261001\\two-tick-geometry-cpu-checkpoint-v1\\generated-body-batch-198f-v8-plan.json",
+    "sha256": "01924AFB951EFED02779120D58376074C4280420DBC7ED4ED53A2295EF7A5239"
+  },
+  "input_pins_verified": 153,
+  "tests": {
+    "selected_actual_production_tests": 5,
+    "pass": true,
+    "exec_chunk": "4a988b"
+  },
+  "checks": {
+    "validate_body_ast_unchanged": true,
+    "entire_run_case_finally_ast_unchanged": true,
+    "known_seek_timeout_only": true,
+    "typed_exact_start_cursor_2502": true,
+    "one_calibrated_request_45": true,
+    "argument_not_observed_endpoint": true,
+    "five_observed_exact_2548_before_original_endpoint_bracket": true,
+    "no_overshoot_retry_or_correction": true,
+    "closed_20_row_qualifier_unchanged": true
+  },
+  "calibration_inputs": {
+    "C:\\demoparser\\DemoWriter\\.scratch\\awp-generated-body-batch-198f-v6\\generated-body-198f-t2548\\partial-evidence.json": "B0226A832E8016A90FCF3A4F175261730FC51EE8BB1F9D149F6CC14C7C75A937",
+    "C:\\demoparser\\DemoWriter\\.scratch\\awp-generated-body-batch-198f-v6\\generated-body-198f-t2548\\console-command-00081.json": "58AEE62CCCFBFA35A7DCC0C2B97B2574AB7A6C14D9F16C0F0224EEABC58C97D9",
+    "C:\\demoparser\\DemoWriter\\.scratch\\awp-generated-body-batch-198f-v6\\generated-body-198f-t2548\\console-command-00082.json": "9768E8275E3A29E650792D33FDDC87F902FADCEC2588B6CB3C4FE6B97EA18E35"
+  },
+  "native_execution": "Root independently started exec57408; this review neither launches nor claims results",
+  "acceptance": false
+}

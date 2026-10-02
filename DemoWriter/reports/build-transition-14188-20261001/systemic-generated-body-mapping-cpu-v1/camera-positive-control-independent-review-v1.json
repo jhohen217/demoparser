@@ -1,0 +1,29 @@
+{
+  "schema": "camera-positive-control-independent-cpu-review.14188.v1",
+  "review_pass": true,
+  "sources": {
+    "C:\\demoparser\\DemoWriter\\tools\\weapon_zoo\\camera_positive_control_14188_v1.py": "27DF4501BA76EFD0EADCB8829145D215914B217E9AC990F5EC907555EF641D35",
+    "C:\\demoparser\\DemoWriter\\tools\\weapon_zoo\\test_camera_positive_control_14188_v1.py": "D39864BCC84456AE9B1F551D33CA576B83FEC98BFCBF6692C5E3DBDAD968F406"
+  },
+  "tests": {
+    "cases": 7,
+    "pass": true,
+    "chunk": "c3ef8b",
+    "seconds": 0.462
+  },
+  "actual_scope": [
+    "Frozen V2 loader retains V3 root-only qualifier and strict full94 body path.",
+    "Camera wrapper calls original reciprocal selector first.",
+    "Maintained CLI side preset, port31402, timeout8; private fresh JS stage; no tick/fixed argument.",
+    "Typed paused1549/pawn326 READY tracking acknowledgement and finite view.",
+    "Post-camera original exact tick guards and fresh engine-qualified reciprocal full-generation controller/pawn/name census.",
+    "Original snapshot dispatch and original owned cleanup remain unmodified."
+  ],
+  "limits": [
+    "CPU mock entry tests are not actual camera or HLAE availability proof.",
+    "READY camera callback does not prove mesh visibility or pose acceptance."
+  ],
+  "native_execution": false,
+  "physical_acceptance": false,
+  "acceptance": false
+}

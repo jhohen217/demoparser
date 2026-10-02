@@ -1,0 +1,163 @@
+"""Fresh-owned passive named-attachment diagnostic. Prepare only by default.
+
+Same-build genuine control runs first. No frames, recipe writes, new hooks,
+nearest-anchor rules, arbitrary tolerances or GPU visibility claims.
+"""
+import argparse,ctypes as C,hashlib,json,subprocess,sys,time,traceback,uuid
+from ctypes import wintypes as W
+from pathlib import Path
+sys.dont_write_bytecode=True
+HERE=Path(__file__).resolve().parent
+sys.path.insert(0,str(HERE))
+def load(p,name):
+    import importlib.util
+    s=importlib.util.spec_from_file_location(name,p);m=importlib.util.module_from_spec(s);sys.modules[name]=m;s.loader.exec_module(m);return m
+parent=load(HERE/'run_corrected_combined_exact_pose_14188_v8.py','attachment_frozen_pose_api')
+simple=parent.simple;pose=parent.pose;audit=parent.audit
+metric=load(HERE/'audit_named_weapon_attachment_14188_v1.py','attachment_metric_api')
+require=simple.require;sha=simple.sha;write=simple.write
+OWNED=Path(pose.__file__);READER=HERE/'read_owned_world_14188_v3.py';PORT=31402
+MODEL=HERE/'attachment-model-orders-14188-v2.json'
+STATIC=HERE/'hlae-named-attachment-static-v1.json'
+def validate_schedule(contract):
+    require(contract.get('schema')=='named-weapon-attachment-schedule.14188.v1','Wrong explicit scheduling contract')
+    rows=contract.get('samples');require(type(rows) is list and 1<=len(rows)<=8,'Samples bounded1..8')
+    require(type(contract.get('observer_control_index')) is int and 0<contract['observer_control_index']<32768,'Explicit current observer control pawn index required')
+    require(type(contract.get('mapping_proof')) is dict and set(contract['mapping_proof'])=={'path','sha256'},'Public/source/native clock and roster mapping proof required')
+    require(sha(contract['mapping_proof']['path'])==contract['mapping_proof']['sha256'],'Clock/roster mapping proof changed')
+    for r in rows:
+        require(set(r)=={'label','seek','steps','tick','target_index','pawn_model','active_rtti','item_definition_index','subclass_id'},'Sample fields differ')
+        require(type(r['label']) is str and r['label'].isalnum() and len(r['label'])<=40,'Unsafe sample label')
+        require(all(type(r[k]) is int and r[k]>=0 for k in ['seek','tick','target_index','item_definition_index','subclass_id']) and 0<r['target_index']<32768,'Invalid sample integers')
+        require(type(r['steps']) is list and len(r['steps'])<=3 and all(type(x) is int for x in r['steps']),'Ordinary steps bounded0..3')
+        require(r['steps']==list(range(r['seek']+1,r['tick']+1)) and (r['steps'] or r['seek']==r['tick']),'Only exact ordinary1 stepping/direct paused seek')
+        require(type(r['pawn_model']) is str and type(r['active_rtti']) is str and r['active_rtti'].startswith('.?AV'),'Exact model/current RTTI required')
+    require(len({r['label'] for r in rows})==len(rows),'Duplicate sample label')
+    return rows
+def prepare(out,demo,pin,schedule,kind,proof,proof_sha):
+    require(not out.exists() and out.resolve()==out and out.parent==simple.ROOT/'.scratch','Fresh direct-child C scratch output required')
+    require(sha(Path(parent.__file__))=='74D3D8002ADE6C984D5890E79E6DE5AB8FE2B83CF883CFF4B378A045007EC81B' and sha(Path(simple.__file__))=='307EE5C79FE6734293606944C6B9672B4DC0C21780AD281CE15489DC312AB0D4','Frozen pose/noimage parent source changed')
+    original=HERE/'run_named_weapon_attachment_14188_v1.py';require(sha(original)=='5AF747AF869E9160C6950CE4CA4B947E7F131646D9E40F20745988D2662B8D28','Frozen attachmentV1 changed')
+    pose.verify_static();pose.admit_candidate(demo,pin);metric.models();contract=json.loads(schedule.read_text());samples=validate_schedule(contract)
+    if kind=='genuine':
+        require(sha(proof)==proof_sha.upper(),'Control qualification addendum pin differs');q=json.loads(proof.read_text())
+        require(q.get('schema')=='wf2-offline-lifecycle-qualification-addendum.v1' and q.get('pass') is True and q['cleanup']['pass'] is True,'Current genuine control needs actual closed raw-bound WF2 qualification')
+        d=q['checks']['whole_replay']['demo'];require(Path(d['path'])==demo and d['sha256'].upper()==pin.upper(),'Control SourceTV demo differs from closed qualification')
+        for v in q['raw_inputs'].values():require(sha(v['path'])==v['sha256'],'Actual control qualification input changed')
+    else:
+        require(kind=='candidate','Unknown stage');parent.admit_binding(proof,proof_sha,demo,pin)
+        c=contract.get('genuine_control_receipt');require(type(c) is dict and sha(c['path'])==c['sha256'],'Closed genuine attachment control receipt required')
+        r=json.loads(Path(c['path']).read_text());require(r.get('schema')=='named-weapon-attachment-run.14188.v2' and r.get('kind')=='genuine' and r.get('closed') is True and r.get('post_host_clear') is True and r.get('measurement_complete') is True and 'failure' not in r,'Genuine attachment control not qualified/closed')
+        for p,h in r['pins'].items():require(sha(p)==h,'Control stage source changed')
+    static=json.loads(STATIC.read_text());require(static['client_sha256']=='9DDF30D68B8EF66607783D418C4F74A6004CF2104572E6C630625E52C1C1202D' and sha(static['client']['snapshot'])==static['client_sha256'],'Current HLAE anchor client differs')
+    reader=load(READER,'attachment_current_reader_sources')
+    reader_sources=[Path(reader.build.__file__),Path(reader.owned.__file__),Path(reader.census.__file__),Path(sys.modules[reader.census.identity.__module__].__file__),reader.SCHEMA,reader.SCHEMA_PROOF,reader.READINESS,reader.HISTORY,reader.RENDER_OBJECTS,Path(audit.__file__),simple.CENSUS]
+    pins={str(p):sha(p) for p in [Path(__file__),Path(parent.__file__),Path(metric.__file__),OWNED,READER,MODEL,STATIC,schedule,proof,demo,Path(simple.__file__),pose.INPUTS,*reader_sources]}
+    pins[str(original)]=sha(original)
+    pins.update(reader.build.verify_inputs());reader.owned.observer.verify_inputs()
+    pins.update(json.loads(MODEL.read_text())['pins']);pins.update(pose.verify_static()['files'])
+    for r in static['hlae_source_files']:require(sha(r['path'])==r['sha256'],'Named API source changed');pins[r['path']]=r['sha256']
+    for p in [Path('B:/advancedfx-capture-timing/misc/mirv-script/src/types/math.d.ts'),Path('B:/advancedfx-capture-timing/AfxHookSource2/AfxHookSource2Rs.cpp')]:pins[str(p)]=sha(p)
+    pins[str(Path(contract['mapping_proof']['path']))]=contract['mapping_proof']['sha256']
+    if kind=='candidate':pins[str(Path(contract['genuine_control_receipt']['path']))]=contract['genuine_control_receipt']['sha256']
+    return {'schema':'named-weapon-attachment-plan.14188.v2','output':str(out),'candidate':str(demo),'candidate_sha256':pin.upper(),'schedule':str(schedule),'kind':kind,'proof':str(proof),'proof_sha256':proof_sha.upper(),'pins':pins,'samples':samples,'observer_control_index':contract['observer_control_index'],'genuine_control_receipt':contract.get('genuine_control_receipt'),'weapon_capture_cap':16,'repeats_per_sample':2,'routine_timeout_seconds':900,'images_requested':False,'acceptance':False}
+def exact_bracket(before,after):
+    require(before['comparison']['verified'] and after['comparison']['verified'],'Typed two-pass census failed')
+    require(before['target']==after['target'] and before['observer_camera']==after['observer_camera'],'Target/owner/model/econ/observer changed across matrix group')
+    cs=before['raw_clock_bracket']+after['raw_clock_bracket'];cursor=lambda c:{k:v for k,v in c.items() if k!='client_frame'}
+    require(all(cursor(c)==cursor(cs[0]) for c in cs),'Held native cursor changed across group')
+    return cs[0]
+def sample_actor(r,sample):
+    require(r['observer_target_is_census_target'] and r['observer_camera']['local_current_pawn']['observer']['mode_u8']==3,'Exact selected chase pawn required')
+    require(r['target']['HUD_match_measured'],'Selected exact active HUD proxy unavailable')
+    a=[x for x in r['after']['player_pawns'] if x['pawn']['index']==sample['target_index']];require(len(a)==1,'Target actor absent/duplicate');a=a[0]
+    w=r['target']['active'];require(a['presentation']['scene_model_name']==sample['pawn_model'],'Pawn model differs')
+    require(w['identity']['rtti']['name']==sample['active_rtti'] and w['econ_identity']['item_definition_index']==sample['item_definition_index'] and w['econ_identity']['subclass_id']==sample['subclass_id'],'Exact source-qualified active class/item/subclass differs')
+    owned=[w,*r['target']['inactive_same_owner']];require(1<=len(owned)<=16 and len({x['identity']['handle'] for x in owned})==len(owned),'Owned weapon list invalid/too large')
+    for x in owned:require(x['presentation']['owner']['handle']==a['pawn']['handle'] and x['presentation']['scene_owner']==x['identity']['entity'],'Full weapon owner/scene backlink differs')
+    return a,owned
+def execute(path,pin):
+    require(sha(path)==pin.upper(),'Explicit plan hash differs');plan=json.loads(path.read_text());demo=Path(plan['candidate']);out=Path(plan['output'])
+    require(prepare(out,demo,plan['candidate_sha256'],Path(plan['schedule']),plan['kind'],Path(plan['proof']),plan['proof_sha256'])==plan,'Reviewed plan/input changed')
+    out.mkdir();helper=pose.load_helper(demo,plan['candidate_sha256']);base=[sys.executable,str(OWNED),'--out',str(out),'--demo',str(demo),'--demo-sha256',plan['candidate_sha256'],'--port',str(PORT)]
+    receipt={'schema':'named-weapon-attachment-run.14188.v2','kind':plan['kind'],'plan_sha256':pin,'pins':plan['pins'],'candidate':str(demo),'candidate_sha256':plan['candidate_sha256'],'images':0,'acceptance':False,'closed':False,'measurements':[]}
+    deadline=time.monotonic()+900;attempted=False;handle=None;failure=None
+    def remaining():require(time.monotonic()<deadline,'Attachment routine deadline')
+    def call(argv,label):
+        remaining();r=subprocess.run(argv,capture_output=True,text=True);write(out/(label+'-invocation.json'),{'argv':argv,'returncode':r.returncode,'stdout':r.stdout,'stderr':r.stderr});require(r.returncode==0,label+' failed');return r
+    def read(label,sample,observer_only=False):
+        p=out/(label+'.json');args=[sys.executable,str(READER),'--pid',str(sess.data['cs2_pid']),'--expected-process-start-utc-ticks',str(sess.data['expected_process_start_utc_ticks']),'--owner-token',sess.data['owner_token'],'--target-index',str(sample['target_index']),'--observer-control-index',str(plan['observer_control_index']),'--output',str(p)]
+        if observer_only:args.append('--observer-only')
+        call(args,label);return json.loads(p.read_text())
+    def capture(label,tick,row,clock):
+        ident=row.get('pawn',row.get('identity'));h=ident['handle'];remaining();sess.assert_owned();simple.exact_tick(nc,tick)
+        r=call(base+['--target-handle',str(h),'snapshot','--tick',str(tick),'--already-paused'],label);summary=json.loads(r.stdout)
+        require(summary['demo_tick']==tick and summary['target_full_handle']==h,'Capture public tick/full handle differs')
+        raw=helper.HOOK_OUTPUT.read_bytes();p=out/(label+'.jsonl');p.write_bytes(raw)
+        measured=audit.admit_stream(raw,summary['capture_id'],{'pawn':ident,'presentation':row['presentation']},clock)
+        require(measured['all_bones_valid'],'Incomplete exact-target pose');return measured
+    def named(label,sample,actor,active):
+        token=uuid.uuid4().hex;file=out/(label+'.js');file.write_text(metric.script(sample['target_index'],actor['pawn']['handle'],active,token));sess.assert_owned();simple.exact_tick(nc,sample['tick'])
+        reply=nc.command(['mirv_script_load "'+str(file).replace('\\','/')+'"'],timeout=3);write(out/(label+'-raw.json'),{'script':str(file),'script_sha256':sha(file),'reply':reply})
+        return metric.parse_named_reply(reply,token,actor['pawn']['handle'],active)
+    try:
+        call([str(simple.PW),'-NoProfile','-File',str(simple.CENSUS),'-Output',str(out/'before-host.json')],'before-host');call(base+['preflight'],'preflight')
+        attempted=True;call(base+['launch','--fps-max','60'],'launch');sess=helper.Session(out,PORT);sess.assert_owned();receipt['owner']=dict(sess.data)
+        kernel=C.WinDLL('kernel32',use_last_error=True);kernel.OpenProcess.argtypes=[W.DWORD,W.BOOL,W.DWORD];kernel.OpenProcess.restype=W.HANDLE;kernel.GetExitCodeProcess.argtypes=[W.HANDLE,C.POINTER(W.DWORD)];kernel.CloseHandle.argtypes=[W.HANDLE]
+        handle=kernel.OpenProcess(0x1000|0x100000,False,sess.data['cs2_pid']);require(bool(handle),'Owned process exit handle unavailable')
+        nc=helper.NetCon(sess);nc.connect();simple.record_console_commands(nc,out,sess.assert_owned)
+        try:
+            injected=False;manifest=metric.models()
+            for sample in plan['samples']:
+                label=sample['label'];helper.seek_paused_tick(nc,sample['seek']);receipt.setdefault('selectors',[]).append(simple.select_chase(nc,sample['seek'],sample['target_index'],sess.assert_owned,lambda l:read(label+'-selector-'+l,sample,True)))
+                for tick in sample['steps']:receipt.setdefault('steps',[]).append(simple.ordinary_step(nc,tick,sess.assert_owned))
+                before=read(label+'-admission',sample);actor,weapons=sample_actor(before,sample)
+                if not injected:call(base+['inject'],'inject');injected=True;sess.assert_owned()
+                for repeat in range(2):
+                    tag=label+'-r'+str(repeat);before=read(tag+'-before',sample);actor,weapons=sample_actor(before,sample);clock=before['raw_clock_bracket'][0]
+                    named0=named(tag+'-named-before',sample,actor,before['target']['active']['identity']['handle']);body0=capture(tag+'-body-before',sample['tick'],actor,clock);wp=[]
+                    for i,w in enumerate(weapons):wp.append({'pose':capture(tag+'-weapon-'+str(i),sample['tick'],w,clock),'model':w['presentation']['scene_model_name'],'identity':w['identity'],'econ_identity':w['econ_identity']})
+                    body1=capture(tag+'-body-after',sample['tick'],actor,clock);named1=named(tag+'-named-after',sample,actor,before['target']['active']['identity']['handle']);after=read(tag+'-after',sample);exact_bracket(before,after)
+                    result=metric.audit_group(body0,body1,sample['pawn_model'],wp,named0,named1,manifest);result.update(label=label,public_tick=sample['tick'],target_index=sample['target_index'],repeat=repeat,body_render_object_observations=after['render_object_observations'],raw_component_observations=after['raw_components'])
+                    # Preserve typed resource ownership and named asset group selection. Object+48 is raw consumer output; no object/resource class is invented.
+                    bm=next(x for x in manifest if x['model']==sample['pawn_model']);mask=actor['presentation']['mesh_group_mask'];result['named_body_mesh_group_selection']={n:bool(mask&(1<<i)) for i,n in enumerate(bm['mesh_groups'])};result['render_object_resource_classification']='unproven; raw owner/list/visibility bytes retained'
+                    if plan['kind']=='candidate':
+                        control=json.loads(Path(plan['genuine_control_receipt']['path']).read_text());refs=[r for r in control['measurements'] if r['label']==label];require(refs,'No explicitly corresponding genuine sample label');result['genuine_control_matrix_deltas']=[metric.compare_control(r,result) for r in refs]
+                    write(out/(tag+'-measurements.json'),result);receipt['measurements'].append(result)
+            receipt['measurement_complete']=len(receipt['measurements'])==2*len(plan['samples']);receipt['limits']=['Different callback frames within held-cursor groups; raw body/API bracket deltas retained.','Exact model/bone-order names; no arbitrary numeric attachment index.','Inactive holsters may render; no closest-anchor classifier.','Current control residuals are measurements, no invented tolerance or pixel visibility proof.']
+        finally:nc.close()
+    except BaseException as ex:failure=ex;receipt['failure']={'type':type(ex).__name__,'message':str(ex),'traceback':traceback.format_exc()}
+    finally:
+        if attempted and (out/'session.json').exists():
+            try:
+                # Original current source uses gentle NetCon quit, exact owner
+                # polling, and restoration only after owner absence; no kill.
+                r=subprocess.run(base+['finish'],capture_output=True,text=True);write(out/'finish-invocation.json',{'returncode':r.returncode,'stdout':r.stdout,'stderr':r.stderr});receipt['finish_first_returncode']=r.returncode
+                code=W.DWORD();require(handle is not None and kernel.GetExitCodeProcess(handle,C.byref(code)),'Owned exit status unavailable');receipt['owned_exit_code']=code.value;require(r.returncode==0,'Original graceful passive helper finish failed; retained exit status preserved, separate exact-absence finish required');require(code.value==0,'Owned abnormal exit')
+                final=helper.Session(out,PORT);require(final.data.get('lookat_restored') is True and final.data.get('cs2_pid') is None and not helper.base.game_processes(),'Graceful absence/config restoration failed')
+                receipt['closed']=True
+                for raw in [helper.HOOK_LOG,helper.HOOK_OUTPUT,helper.RECIPE_IMPORT_OUTPUT]:
+                    if raw.exists():
+                        require(raw.is_file() and not raw.is_symlink() and not raw.stat().st_file_attributes&0x400 and not raw.parent.stat().st_file_attributes&0x400,'Private capture reparse path blocked')
+                        dest=out/('archived-'+raw.name);require(not dest.exists(),'Capture archive exists');before_hash=sha(raw);raw.rename(dest);require(sha(dest)==before_hash,'Archived capture hash differs');receipt.setdefault('archived_protocol',[]).append({'path':str(dest),'sha256':before_hash})
+            except BaseException as ex:receipt['cleanup_failure']={'type':type(ex).__name__,'message':str(ex)}
+        if handle:kernel.CloseHandle(handle)
+        if receipt['closed']:
+            end=time.monotonic()+180;samples=[]
+            try:
+                while True:
+                    path=out/('post-host-'+str(len(samples))+'.json');r=subprocess.run([str(simple.PW),'-NoProfile','-File',str(simple.CENSUS),'-Output',str(path)],capture_output=True,text=True);write(out/(path.stem+'-invocation.json'),{'returncode':r.returncode,'stdout':r.stdout,'stderr':r.stderr});require(path.exists(),'Census query failed');state=json.loads(path.read_text(encoding='utf-8-sig'));samples.append({'path':str(path),'sha256':sha(path),'report':state});receipt['post_host_census_samples']=samples
+                    if r.returncode==0 and state.get('occupancy_and_known_baselines_clear') is True:receipt['post_host_clear']=True;break
+                    require(not state['apps'] and all(x['matches'] for x in state['baselines']) and state['latest_all_nvidia_provider_event']['id']==153 and state['latest_all_nvidia_provider_event']['record_id']==76139,'Host baseline/app/NV mismatch')
+                    require(state['ports'] and all(type(x['OwningProcess']) is int and x['OwningProcess']==0 and (type(x['State']) is int and x['State']==11 or x['State']=='TimeWait') for x in state['ports']) and time.monotonic()<end,'Only inert TIME_WAIT may drain within180seconds');time.sleep(5)
+            except BaseException as ex:receipt['post_host_failure']={'type':type(ex).__name__,'message':str(ex)}
+        write(out/'attachment-validation-receipt.json',receipt)
+    if failure:raise failure
+    require(receipt['closed'] and receipt.get('post_host_clear') is True and receipt.get('measurement_complete') is True,'Attachment measurement/normal closure/full fence incomplete')
+    return receipt
+def main():
+    p=argparse.ArgumentParser();p.add_argument('--plan',type=Path,required=True);p.add_argument('--out',type=Path);p.add_argument('--demo',type=Path);p.add_argument('--demo-sha256');p.add_argument('--schedule',type=Path);p.add_argument('--kind',choices=['genuine','candidate']);p.add_argument('--proof',type=Path);p.add_argument('--proof-sha256');p.add_argument('--execute',action='store_true');p.add_argument('--plan-sha256');a=p.parse_args()
+    if a.execute:require(a.plan_sha256,'Reviewed plan pin required');execute(a.plan,a.plan_sha256)
+    else:
+        require(all([a.out,a.demo,a.demo_sha256,a.schedule,a.kind,a.proof,a.proof_sha256]),'Explicit prepare inputs required');r=prepare(a.out,a.demo,a.demo_sha256,a.schedule,a.kind,a.proof,a.proof_sha256);write(a.plan,r);print(json.dumps({'plan':str(a.plan),'sha256':sha(a.plan),'native_execution':False}))
+if __name__=='__main__':main()

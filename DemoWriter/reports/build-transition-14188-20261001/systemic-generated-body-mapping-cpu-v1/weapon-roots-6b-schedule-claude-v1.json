@@ -1,0 +1,24 @@
+{
+  "schema": "named-weapon-attachment-schedule.14188.v3",
+  "observer_control_index": 298,
+  "backward_anchor_tick": 7750,
+  "mapping_proof": {
+    "path": "C:\\demoparser\\DemoWriter\\.scratch\\systemic-body-candidate-admission-v1\\admission.json",
+    "sha256": "C3E383D106D0C0D60C5C5FE234AE99424F688FC99BFBBB3DF2E83708BF57316B"
+  },
+  "samples": [
+    {
+      "label": "Awp326Direct1549",
+      "seek": 1549,
+      "steps": [],
+      "tick": 1549,
+      "target_index": 326,
+      "pawn_model": "agents/models/ctm_sas/ctm_sas.vmdl",
+      "active_rtti": ".?AVC_Knife@@",
+      "item_definition_index": 42,
+      "subclass_id": 294910436,
+      "geometry_key": "defaultCT",
+      "weapon_model": "weapons/models/knife/knife_default_ct/weapon_knife_default_ct.vmdl"
+    }
+  ]
+}

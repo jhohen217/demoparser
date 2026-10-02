@@ -1,0 +1,351 @@
+{
+  "schema": "systemic-generated-body-mapping-cpu-review.14188.v1",
+  "created_utc": "2026-10-02T06:23:25.953873+00:00",
+  "scope": "Read-only source mapping and resident field coverage proposal. No executable application schedule, DEM rewrite, native restore qualification or physical acceptance.",
+  "CPU_mapping_pass": true,
+  "native_restore_qualified": false,
+  "DEM_written": false,
+  "native_calls": 0,
+  "acceptance_passed": false,
+  "proposal": {
+    "path": "C:\\demoparser\\DemoWriter\\.scratch\\systemic-generated-body-mapping-cpu-v2\\proposal.json",
+    "sha256": "C9A4D8D9CE6A38AA1076EAEEB328379942A06569ABFA1D87500866FDA61AAA23"
+  },
+  "pins": [
+    {
+      "path": "C:\\demoparser\\DemoWriter\\.scratch\\systemic-generated-body-mapping-cpu-v2\\proposal.json",
+      "sha256": "C9A4D8D9CE6A38AA1076EAEEB328379942A06569ABFA1D87500866FDA61AAA23"
+    },
+    {
+      "path": "C:\\demoparser\\DemoWriter\\.scratch\\systemic-generated-body-mapping-cpu-v2\\target-boundary-queries.json",
+      "sha256": "F612225C0D1B46231318616B7DE46CD9D92C12957839A2EBDE1A230FBC7A25C0"
+    },
+    {
+      "path": "C:\\demoparser\\DemoWriter\\.scratch\\systemic-generated-body-mapping-cpu-v2\\target-boundary-resident.json",
+      "sha256": "3C33BF6335E2B60DCF6975E8BFFF9F046936611D487F1D3843E8D99B7E18E06B"
+    },
+    {
+      "path": "C:\\demoparser\\DemoWriter\\.scratch\\systemic-generated-body-mapping-cpu-v2\\target-boundary-resident.stderr.txt",
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "C:\\demoparser\\DemoWriter\\.scratch\\systemic-generated-body-mapping-cpu-v2\\target-events.json",
+      "sha256": "A90D3DC373B6AEF1606E5F60A4F3F68B36C14662D241366B9D3C99A4C34D7E90"
+    },
+    {
+      "path": "C:\\demoparser\\DemoWriter\\.scratch\\systemic-generated-body-mapping-cpu-v2\\target-events.stderr.txt",
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "C:\\demoparser\\DemoWriter\\.scratch\\systemic-generated-body-mapping-cpu-v2\\wB-donor-events.json",
+      "sha256": "2A623F10DF3B4CA3845473D42A689AE62B2777BB7922B06E56AB8B8255B50508"
+    },
+    {
+      "path": "C:\\demoparser\\DemoWriter\\.scratch\\systemic-generated-body-mapping-cpu-v2\\wB-donor-events.stderr.txt",
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "C:\\demoparser\\DemoWriter\\.scratch\\systemic-generated-body-mapping-cpu-v2\\wB-donor-queries.json",
+      "sha256": "5A69DD20C11FA9D73267B5B0523968608F9EF5C735DF95370CC010696B66649F"
+    },
+    {
+      "path": "C:\\demoparser\\DemoWriter\\.scratch\\systemic-generated-body-mapping-cpu-v2\\wB-donor-resident.json",
+      "sha256": "A648247A6C5517E496684687922F09E403D6AA825496A997E2B09B9ED32642B3"
+    },
+    {
+      "path": "C:\\demoparser\\DemoWriter\\.scratch\\systemic-generated-body-mapping-cpu-v2\\wB-donor-resident.stderr.txt",
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "C:\\demoparser\\DemoWriter\\.scratch\\systemic-generated-body-mapping-cpu-v2\\wC-donor-events.json",
+      "sha256": "014BE991F5BB666B08B1F3A4FC3E78FD7F7DC7D48DAD6373DD5CB0B747A5E927"
+    },
+    {
+      "path": "C:\\demoparser\\DemoWriter\\.scratch\\systemic-generated-body-mapping-cpu-v2\\wC-donor-events.stderr.txt",
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "C:\\demoparser\\DemoWriter\\.scratch\\systemic-generated-body-mapping-cpu-v2\\wC-donor-queries.json",
+      "sha256": "596166E76B7B4EBAEAAF3EB425049CC44DEF683369B69117B5DBD8D86B2BFE93"
+    },
+    {
+      "path": "C:\\demoparser\\DemoWriter\\.scratch\\systemic-generated-body-mapping-cpu-v2\\wC-donor-resident.json",
+      "sha256": "1DAB18EA4882D4EEBADCC57C9259A0FFEE8322C2B9C68DEA08268D6492CB9662"
+    },
+    {
+      "path": "C:\\demoparser\\DemoWriter\\.scratch\\systemic-generated-body-mapping-cpu-v2\\wC-donor-resident.stderr.txt",
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "C:\\demoparser\\DemoWriter\\.scratch\\systemic-generated-body-mapping-cpu-v2\\wD-donor-events.json",
+      "sha256": "A60039138074F186F2D1DF3E8A82453A7344C8C53B97E991660C5220E5890392"
+    },
+    {
+      "path": "C:\\demoparser\\DemoWriter\\.scratch\\systemic-generated-body-mapping-cpu-v2\\wD-donor-events.stderr.txt",
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "C:\\demoparser\\DemoWriter\\.scratch\\systemic-generated-body-mapping-cpu-v2\\wD-donor-queries.json",
+      "sha256": "9920F1997B44D045EEE2B5ECCCEA700CD9FF1672754D19536DE2773F870FC391"
+    },
+    {
+      "path": "C:\\demoparser\\DemoWriter\\.scratch\\systemic-generated-body-mapping-cpu-v2\\wD-donor-resident.json",
+      "sha256": "8AB1F200B7DCA94E0206D72118E143B632B9E6372666D6BBC5BD38587CB7FFA8"
+    },
+    {
+      "path": "C:\\demoparser\\DemoWriter\\.scratch\\systemic-generated-body-mapping-cpu-v2\\wD-donor-resident.stderr.txt",
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "C:\\demoparser\\DemoWriter\\.scratch\\systemic-generated-body-mapping-cpu-v2\\wE-donor-events.json",
+      "sha256": "EE65A670CA273EB268A2C17518E43FDD73F17F0007A8FF2C229D31D4670D7958"
+    },
+    {
+      "path": "C:\\demoparser\\DemoWriter\\.scratch\\systemic-generated-body-mapping-cpu-v2\\wE-donor-events.stderr.txt",
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "C:\\demoparser\\DemoWriter\\.scratch\\systemic-generated-body-mapping-cpu-v2\\wE-donor-queries.json",
+      "sha256": "0BEDCC2BC1A67A6C8525D7E25BAA662243D81880FC12F11CF747864069AAFFB9"
+    },
+    {
+      "path": "C:\\demoparser\\DemoWriter\\.scratch\\systemic-generated-body-mapping-cpu-v2\\wE-donor-resident.json",
+      "sha256": "DCE000D8079BE768CB229F2B18AB95575782EA5EB5F30B493484A5F0BE6E87C5"
+    },
+    {
+      "path": "C:\\demoparser\\DemoWriter\\.scratch\\systemic-generated-body-mapping-cpu-v2\\wE-donor-resident.stderr.txt",
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "C:\\demoparser\\DemoWriter\\.scratch\\systemic-generated-body-mapping-cpu-v2\\wF1-donor-events.json",
+      "sha256": "FF39D28D216EC9E98AFC6F1BFD46817C7629351A2B4037966CB2BA016485977D"
+    },
+    {
+      "path": "C:\\demoparser\\DemoWriter\\.scratch\\systemic-generated-body-mapping-cpu-v2\\wF1-donor-events.stderr.txt",
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "C:\\demoparser\\DemoWriter\\.scratch\\systemic-generated-body-mapping-cpu-v2\\wF1-donor-queries.json",
+      "sha256": "67BEC42B71B513A1668925692CB37F600997B7C7FB0E2279AC81B9A7CF3A4F10"
+    },
+    {
+      "path": "C:\\demoparser\\DemoWriter\\.scratch\\systemic-generated-body-mapping-cpu-v2\\wF1-donor-resident.json",
+      "sha256": "B668F210EEF0DE5414CBCE368C52E3EC705B836FE95C8B8BD545F00B45FFA604"
+    },
+    {
+      "path": "C:\\demoparser\\DemoWriter\\.scratch\\systemic-generated-body-mapping-cpu-v2\\wF1-donor-resident.stderr.txt",
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "C:\\demoparser\\DemoWriter\\.scratch\\systemic-generated-body-mapping-cpu-v2\\wF2-donor-events.json",
+      "sha256": "1FDBDBB7F5C1174074D57358F829CD22073EDD684D6ECEF8F339BF1B24FBD86D"
+    },
+    {
+      "path": "C:\\demoparser\\DemoWriter\\.scratch\\systemic-generated-body-mapping-cpu-v2\\wF2-donor-events.stderr.txt",
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "C:\\demoparser\\DemoWriter\\.scratch\\systemic-generated-body-mapping-cpu-v2\\wF2-donor-queries.json",
+      "sha256": "9FC38E2801A877C29EA27DAE98965A31341E48FC0D7164E217FD9C2CA824FC09"
+    },
+    {
+      "path": "C:\\demoparser\\DemoWriter\\.scratch\\systemic-generated-body-mapping-cpu-v2\\wF2-donor-resident.json",
+      "sha256": "814F1BD617CA78921C054BCCD5F87F70D012D2EE7F4BFA4774B91F96A95D8DE0"
+    },
+    {
+      "path": "C:\\demoparser\\DemoWriter\\.scratch\\systemic-generated-body-mapping-cpu-v2\\wF2-donor-resident.stderr.txt",
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "C:\\demoparser\\DemoWriter\\tools\\weapon_zoo\\prepare_systemic_generated_body_mapping_14188_v1.py",
+      "sha256": "9238550C8F074EAEFF2BB332AA07200AE23FB2110B6B4A2A6665763BC5B4247F"
+    },
+    {
+      "path": "C:\\demoparser\\DemoWriter\\tools\\weapon_zoo\\test_prepare_systemic_generated_body_mapping_14188_v1.py",
+      "sha256": "AAD544DED39D81C3AA7C85D157ABB7ECDE2F3479B47707ABAE741B0A1CF74E34"
+    },
+    {
+      "path": "C:\\demoparser\\DemoWriter\\tools\\weapon_zoo\\prepare_pawn_body_state_transfer_14188_v1.py",
+      "sha256": "B976C8DD4DBF20181710B6168544056EC8643FE215A9443BD93C668E2405F1C3"
+    },
+    {
+      "path": "C:\\demoparser\\DemoWriter\\tools\\augment_ag2_schema.py",
+      "sha256": "2957B4D812171DF5351592206B7B78CD1C6C95338B320CD7B01316B37D47A8DA"
+    },
+    {
+      "path": "C:\\demoparser\\DemoWriter\\reports\\build-transition-14188-20261001\\pawn-generated-body-state-cpu-v2\\review-v3.json",
+      "sha256": "46FBFD813510088AB5F9226523506AFA4B68C755E39864EA8821DC97255D8B40"
+    },
+    {
+      "path": "C:\\demoparser\\DemoWriter\\.scratch\\pawn326-body-state-transfer-cpu-v1\\recipient-baseline-fields.json",
+      "sha256": "AFF00D4C7369238C7234BB877A7126DF811D1A892210DF5447E1AB7DFD5C08AB"
+    },
+    {
+      "path": "C:\\demoparser\\DemoWriter\\.scratch\\pawn326-body-state-transfer-cpu-v1\\recipient-baseline.bin",
+      "sha256": "750F1702D426B88897157B528A5B57C424AA8DC366DC304F133BB7BB70D1C007"
+    },
+    {
+      "path": "C:\\demoparser\\DemoWriter\\.scratch\\pawn326-body-state-transfer-cpu-v1\\baseline-extraction.json",
+      "sha256": "95F8DBE63CC87E7DBFA415B19D905DA95E78E2177F19971D99FE04A7306CB070"
+    }
+  ],
+  "input_pin_rejoin": {
+    "count": 78,
+    "mismatches": []
+  },
+  "tests": {
+    "command": "python -m unittest tools.weapon_zoo.test_prepare_systemic_generated_body_mapping_14188_v1 -v",
+    "passed": 5,
+    "exit_code": 0,
+    "chunk": "55c94a"
+  },
+  "actual_mapping": {
+    "actor_count": 10,
+    "windows": [
+      {
+        "window": "wB",
+        "first_tick": 1549,
+        "last_tick": 1701,
+        "pawn_ticks": 1530,
+        "desired_field_writes": 6120,
+        "donor_missing_fields": 0
+      },
+      {
+        "window": "wC",
+        "first_tick": 1702,
+        "last_tick": 1748,
+        "pawn_ticks": 470,
+        "desired_field_writes": 1880,
+        "donor_missing_fields": 0
+      },
+      {
+        "window": "wD",
+        "first_tick": 1749,
+        "last_tick": 1927,
+        "pawn_ticks": 1790,
+        "desired_field_writes": 7160,
+        "donor_missing_fields": 0
+      },
+      {
+        "window": "wE",
+        "first_tick": 1928,
+        "last_tick": 1981,
+        "pawn_ticks": 540,
+        "desired_field_writes": 2160,
+        "donor_missing_fields": 0
+      },
+      {
+        "window": "wF1",
+        "first_tick": 1982,
+        "last_tick": 2177,
+        "pawn_ticks": 1960,
+        "desired_field_writes": 7840,
+        "donor_missing_fields": 0
+      },
+      {
+        "window": "wF2",
+        "first_tick": 2178,
+        "last_tick": 2547,
+        "pawn_ticks": 3700,
+        "desired_field_writes": 14800,
+        "donor_missing_fields": 0
+      }
+    ],
+    "lifetime_joins": 60,
+    "donor_pawn_ticks": 9990,
+    "donor_resident_field_rows": 39960,
+    "missing_donor_fields": 0,
+    "target_class": 41,
+    "donor_class": 45,
+    "target_body_path": 12,
+    "donor_body_path": 9,
+    "exact_flattened_descriptor_comparison": true,
+    "target_paths": [
+      [
+        12,
+        7
+      ],
+      [
+        12,
+        48
+      ],
+      [
+        12,
+        49
+      ],
+      [
+        12,
+        50
+      ]
+    ],
+    "donor_paths": [
+      [
+        9,
+        7
+      ],
+      [
+        9,
+        16
+      ],
+      [
+        9,
+        17
+      ],
+      [
+        9,
+        18
+      ]
+    ],
+    "donor_rows_include_baseline_aware_resident_values": true,
+    "wire_Bits_copied_by_proposal": false
+  },
+  "boundaries": {
+    "coverage": [
+      1549,
+      2547
+    ],
+    "gaps": [],
+    "overlaps": [],
+    "internal_handoffs": [
+      1702,
+      1749,
+      1928,
+      1982,
+      2178
+    ],
+    "internal_recipient_resets": 0,
+    "handoff_contract": "Next donor four-field state replaces previous donor state at each contiguous boundary, within exact recipient class/serial lifetime. No intermediate reset guessed from omitted fields.",
+    "final_exit": 2548,
+    "final_restore_rows_required": 40,
+    "final_resident_angles": 10,
+    "final_absent_XYZ": 30,
+    "all_target_boundary_queries": 120,
+    "all_target_boundary_field_rows": 480,
+    "observed_angles": 120,
+    "absent_XYZ": 360
+  },
+  "historical_recipient_class41_baseline": {
+    "raw_rows": [
+      {
+        "bit_length": 3,
+        "bits": "00",
+        "name": "CCSPlayerPawn.CBodyComponentBaseAnimGraph.m_angRotation",
+        "path": [
+          12,
+          7
+        ],
+        "value": "VecXYZ([0.0, 0.0, 0.0])"
+      }
+    ],
+    "XYZ_rows_present": false,
+    "scope": "Existing sealed class41 baseline export, retained separately from actual new six-window resident export. Missing fields do not prove native zero."
+  },
+  "restoration_blockers": [
+    "No successful native-zero qualification is admitted by this proposal. existing_WB326_boundaries_only denotes the narrow qualification contract, not a passed measurement.",
+    "Measurements for only pawn326 at1548/1702 do not qualify any other recipient or the final2548 restore.",
+    "Every absent final XYZ restore needs explicit closed native recipient generation/model-qualified raw positive-zero evidence, or another separately qualified reset rule. Resident final yaw must remain its exact wire Bits; no native angle reencoding.",
+    "The current narrow SAS94 reader is not automatically qualified for Phoenix/Balkan models. All ten actor model/RTTI/bone-count contexts need supported typed admission.",
+    "Application must use frozen descriptor-compatible encoded-Bits borrower and table lifecycle handling, then audit exact field writes, checkpoints, creates/deletes, nonentity bytes and all other fields. This report only proposes the timeline."
+  ],
+  "frozen_Rust_V2_unchanged": true
+}

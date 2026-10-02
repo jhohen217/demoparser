@@ -1,0 +1,42 @@
+{
+  "schema": "clean-recovery-diagnostic-manifest.14188.v1",
+  "admission_status": "current_closed_recovery",
+  "qualification_scope": "diagnostic_context_only",
+  "native_acceptance": false,
+  "gpu_health_or_visibility_qualified": false,
+  "execution_allowed": true,
+  "execution_scope_note": "Closed owned 30fps/windowed 1280x720 playback-control recovery, current event76277 census clear. Permits only the bounded diagnostic caller. The historical nvlddmkm Error153 event is retained as a known observation; this does not qualify GPU health, rendering, or native acceptance.",
+  "expected_nvidia_event_record_id": 76277,
+  "required_runtime_settings": {
+    "fps_max": 30,
+    "windowed": true,
+    "width": 1280,
+    "height": 720
+  },
+  "artifacts": {
+    "recovery_result": {
+      "path": "C:\\demoparser\\DemoWriter\\.scratch\\clean-cs2-recovery-control-v3-root\\result.json",
+      "sha256": "19D5CE761DD4E67C8B6DE3AA14F5017F97D80B6CDD954DF650BFBA11680FF227"
+    },
+    "postflight_census": {
+      "path": "C:\\demoparser\\DemoWriter\\.scratch\\clean-cs2-recovery-d35d97cf8d74523d-postflight-00.json",
+      "sha256": "38746E93EBF699188B736A88F7B2159ED279FB261E63D921881AF7F3F74BA01E"
+    },
+    "external_process_before": {
+      "path": "C:\\demoparser\\DemoWriter\\.scratch\\clean-recovery-external-process-census-root-v3-before.json",
+      "sha256": "52487C1C76740A583AC7B7721E1AA7753BE9B120087A984681CC44E5B78557B2"
+    },
+    "external_process_after": {
+      "path": "C:\\demoparser\\DemoWriter\\.scratch\\clean-recovery-external-process-census-root-v3-after.json",
+      "sha256": "1387AC1309F95FC80E3553D416E3E9617CCD92503270AE82633FE1622428942B"
+    },
+    "census_collector": {
+      "path": "H:\\ag2-parity\\native-finalization-20260930\\clean-cs2-recovery-control-v3\\collect_conversion_lane_census_14188_v4_event76277.ps1",
+      "sha256": "32ACACB923CFB94DCA0FFA483A1ACA464C5134023701E55C8153B9A11D7B9B28"
+    },
+    "nvidia_event": {
+      "path": "C:\\demoparser\\DemoWriter\\reports\\build-transition-14188-20261001\\two-tick-geometry-cpu-checkpoint-v1\\material-driver-event-76277-root.json",
+      "sha256": "9BEB4E9B15103936811FCEEA337D9348FA8A58783A7B1803FD59B759E1E8C763"
+    }
+  }
+}

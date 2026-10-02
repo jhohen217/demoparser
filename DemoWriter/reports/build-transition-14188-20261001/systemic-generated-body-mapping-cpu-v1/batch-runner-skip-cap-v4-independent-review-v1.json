@@ -1,0 +1,48 @@
+{
+  "schema": "generated-body-batch-skip-cap-independent-cpu-review.v4",
+  "created_utc": "2026-10-02T07:49:17.682319+00:00",
+  "CPU_review_pass": true,
+  "native_execution": false,
+  "native_zero_qualification": false,
+  "acceptance": false,
+  "pins": {
+    "C:\\demoparser\\DemoWriter\\tools\\weapon_zoo\\run_awp_generated_body_batch_14188_v4.py": "12EA04EFDB0B3F669EC8151FE6221FA51A2F1EFA8FCEDDC3CDBB026DD9FEF64D",
+    "C:\\demoparser\\DemoWriter\\tools\\weapon_zoo\\test_awp_generated_body_batch_14188_v4.py": "26D66D7C2DF7558DC35369410D14CDCD21F16005927DE224952DB7968353DBBC",
+    "C:\\demoparser\\DemoWriter\\tools\\weapon_zoo\\demo_skip_packet_cap_14188_v1.py": "4EAF02B5CAEC2D00C0FEC3F1AD62BAC639764996B4075B102164826181C775BC",
+    "C:\\demoparser\\DemoWriter\\tools\\weapon_zoo\\test_demo_skip_packet_cap_14188_v1.py": "61FD47084B8B77F9F994FAD4B46A830AD25C3424865E6CB45A40841A8E751BB1",
+    "C:\\demoparser\\DemoWriter\\reports\\build-transition-14188-20261001\\two-tick-geometry-cpu-checkpoint-v1\\generated-body-batch-198f-v7-plan.json": "1014F7358D113009DF34856AEEEAA5CB19BD369BAC5B78665CE6EEF185724720"
+  },
+  "evidence_pins": {
+    "C:\\demoparser\\DemoWriter\\reports\\build-transition-14188-20261001\\systemic-generated-body-mapping-cpu-v1\\current-seek-cap-identity-v1.json": "A8A6C1EAB0292691E3CE4BC4DBC76747E62694343E9C1E0E686B14099DD8E522",
+    "H:\\ag2-parity\\native-finalization-20260930\\demo-skip-cap-current-static-v1\\report.json": "D6FD89B54F25518F06427E4693AD1B570174E8C11543AE23AC807794D8D7F901"
+  },
+  "actual_plan_input_count": 154,
+  "author_count144_corrected_to_actual154": true,
+  "review": {
+    "typed_body_admission_AST_unchanged": true,
+    "no_46_step_or_other_step_fallback": true,
+    "cap_only2548_after_original_owned_startup": true,
+    "cap_baseline_readback": 2500,
+    "temporary_bounded_cap": 10000,
+    "lease_installed_before_mutation": true,
+    "before_after_original_owned_checks": true,
+    "setter_followed_by_exact_named_integer_readback": true,
+    "restore_before_NetCon_close_and_owned_finish": true,
+    "foreign_change_restore_refuses": true,
+    "setter_ack_failure_retains_lease_and_restores": true,
+    "original_exit_config_fence_failure_semantics_retained": true,
+    "actual_original_reader_and_qualifier_unchanged": true
+  },
+  "independent_tests": {
+    "count": 8,
+    "chunk": "283f36",
+    "seconds": 0.513,
+    "actual_run_case_success_and_after_set_ack_failure": true,
+    "launch_OS_NetCon_reader_I_O_mocked": true
+  },
+  "limits": [
+    "Current registration/installed profile and actual skip2500 log establish cvar identity; actual setter/readback effects not claimed from CPU tests",
+    "All20 actual closed scalar rows remain required before native-zero admission",
+    "Full154-pin rehash/prepare is author/root admission; this bounded review checks changed source/helper and plan joins"
+  ]
+}

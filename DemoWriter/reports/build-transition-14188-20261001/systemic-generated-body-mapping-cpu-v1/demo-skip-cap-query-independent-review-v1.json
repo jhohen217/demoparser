@@ -1,0 +1,43 @@
+{
+  "schema": "demo-skip-cap-query-independent-cpu-review.v1",
+  "created_utc": "2026-10-02T08:08:13.653521+00:00",
+  "CPU_review_pass": true,
+  "native_execution": false,
+  "acceptance": false,
+  "pins": {
+    "C:\\demoparser\\DemoWriter\\tools\\weapon_zoo\\run_demo_skip_packet_cap_query_probe_14188_v1.py": "DABD20A46FEEF1E942D876E3A0050DE87A56148A4B7B851438583D01C801372A",
+    "C:\\demoparser\\DemoWriter\\tools\\weapon_zoo\\test_demo_skip_packet_cap_query_probe_14188_v1.py": "DA8ADC1D27B37EE74EAEA615D4C965AC3D30324717094EB002A6DA82346C7999",
+    "C:\\demoparser\\DemoWriter\\reports\\build-transition-14188-20261001\\systemic-generated-body-mapping-cpu-v1\\demo-skip-packet-cap-query-v2-plan.json": "E0286734C7B40EE71918C8646D7626BBD3310EDF9E4120973426C40AF2C2DF8C"
+  },
+  "plan_input_count": 156,
+  "checked": {
+    "only_four_query_commands": [
+      "find demo_max_consecutive_skip_packets",
+      "cvarlist demo_max_consecutive_skip_packets",
+      "help demo_max_consecutive_skip_packets",
+      "fps_max"
+    ],
+    "case1548_cannot_acquire2548_cap_lease": true,
+    "no_scalar_or_bone_reader_dispatch": true,
+    "durable_raw_reply_per_command": true,
+    "owner_before_after_every_query": true,
+    "exact_NetCon_tick_brackets_before_after": true,
+    "NetCon_close_before_finish": true,
+    "original_owned_exit0_and_config_restoration": true,
+    "original_query_error_retained": true
+  },
+  "tests": {
+    "count": 2,
+    "seconds": 0.491,
+    "chunk": "ef26c9",
+    "real_run_case_with_external_I_O_mocked": true,
+    "cases": [
+      "durable_raw_queries_no_setter_or_memoryreader",
+      "query_error_retained_and_owner_normal_cleanup"
+    ]
+  },
+  "limits": [
+    "No nativequery response or cap setter success established from CPU fixtures",
+    "No nativezero/body/pose/physical acceptance claim"
+  ]
+}

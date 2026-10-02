@@ -1,0 +1,33 @@
+{
+  "schema": "current-demo-seek-cap-identity.14188.v1",
+  "current_engine_name": "demo_max_consecutive_skip_packets",
+  "current_engine_help": "Don't skip more than N messages in a row when skipping in a demo file.",
+  "name_file_offset": "0x5317d8",
+  "help_file_offset": "0x531790",
+  "profile_lines": [
+    {
+      "line": 98,
+      "text": "\t\t\"demo_max_consecutive_skip_packets\" \"2500\""
+    }
+  ],
+  "observed_cap": 2500,
+  "observed_cursor": 2502,
+  "requested_cursor": 2548,
+  "native_reply": "Demo Skipping: skipping to demo tick 2548 (game tick 116175) from full packet 1 (113628).  Current playback is 7750 (121377)\r\nAG2MARK_96ed60888b8448eaadcb7d976ed87eb3\r\nDemo Skipping paused after 2500 messages, tick 2502 start 1 goal 2548\r\nCSVCMsg_UserCommands_t: full command 112242 for slot 3 replaces newer baseline 119995\r\nCSVCMsg_UserCommands_t: command 112242 for slot 3 follows command 119995\r\nCSVCMsg_UserCommands_t: full command 110993 for slot 4 replaces newer baseline 118744\r\nCSVCMsg_UserCommands_t: full command 112598 for slot 5 replaces newer baseline 120204\r\nCSVCMsg_UserCommands_t: full command 112184 for slot 6 replaces newer baseline 119936\r\nCSVCMsg_UserCommands_t: full command 110986 for slot 7 replaces newer baseline 118738\r\nCSVCMsg_UserCommands_t: full command 110869 for slot 8 replaces newer baseline 118619\r\nCSVCMsg_UserCommands_t: full command 109996 for slot 9 replaces newer baseline 117748\r\nCSVCMsg_UserCommands_t: full command 109830 for slot 10 replaces newer baseline 117580\r\nCSVCMsg_UserCommands_t: full command 108912 for slot 11 replaces newer baseline 116664\r\nCSVCMsg_UserCommands_t: full command 104640 for slot 12 replaces newer baseline 112155\r\nCL: CNetworkGameClient::ProcessTick server tick 113628 went backward from previous of 121377, resetting previous\r\nCNetworkGameClientBase::OnReceivedUncompressedPacket(), received full update\r\nResetting prediction state because we received a full update\r\nReceiving 89.7K non-incremental update from server\r\nCNetworkGameClientBase::OnReceivedUncompressedPacket(), received full update\r\n",
+  "inputs": [
+    {
+      "path": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Counter-Strike Global Offensive\\game\\bin\\win64\\engine2.dll",
+      "sha256": "D51F38D013ADC2E97448116E0FE3BDDB31CF2340A18C353D3CE46AABA520D712"
+    },
+    {
+      "path": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\gameinfo.gi",
+      "sha256": "8835DD99A78AF3064018388E09CEBE384D48B6B1F1C21B848E47C4FAEEADD621"
+    },
+    {
+      "path": "C:\\demoparser\\DemoWriter\\.scratch\\awp-generated-body-batch-198f-v4\\generated-body-198f-t2548\\console-command-00033.json",
+      "sha256": "272276E32BC9498E988CA227C949D8DD13F66FD19F63A629F38745378B038747"
+    }
+  ],
+  "scope": "Current binary string identity, installed profile override and actual native skip-cap log; registration pointer and setter/readback semantics remain unmeasured. Runtime query/readback required before any temporary lease.",
+  "acceptance": false
+}

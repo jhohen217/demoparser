@@ -1,0 +1,31 @@
+{
+  "schema": "systemic-generated-body-apply-wrapper-independent-cpu-review.v1",
+  "created_utc": "2026-10-02T07:14:02.078640+00:00",
+  "CPU_source_contract_review_pass": true,
+  "application_executed": false,
+  "native_execution": false,
+  "acceptance": false,
+  "pins": {
+    "C:\\demoparser\\DemoWriter\\tools\\weapon_zoo\\apply_generated_body_state_14188_v2.py": "CE166AC8B5474F51DCE0EEB59C564CB778B0A1ED822A1EDACB31D579FCB0D241",
+    "C:\\demoparser\\DemoWriter\\tools\\weapon_zoo\\apply_generated_body_state_14188_v1.py": "144F74FFE2B568D457A7C5DB2514EF5BBBE08EB3C536745842149E1CB220887C",
+    "C:\\demoparser\\DemoWriter\\reports\\build-transition-14188-20261001\\systemic-generated-body-mapping-cpu-v1\\six-donor-mapping-v1.json": "8FDD099854D65BA83C1D65BC0EB22B2499A7103E8D4FE7A1A7D6E2406D2B876F",
+    "C:\\demoparser\\DemoWriter\\reports\\build-transition-14188-20261001\\systemic-generated-body-mapping-cpu-v1\\ten-actor-native-contract-v1.json": "178196F253ACBC6171D39ADD437C322C0C15DAC39A2AA31A91BBEA076945F94D"
+  },
+  "checked": {
+    "actual_package_import": true,
+    "six_group_mapping_schema": "systemic-generated-body-mapping.14188.v1",
+    "expected_fields": 40000,
+    "exact_Rust_argv": "mode,target,mapping,mappingSHA,result,resultSHA,plan,planSHA,contract,contractSHA,new-output",
+    "argument_count": 11,
+    "prepare_report_schema": "systemic-generated-body-state-preparation.v3",
+    "original_input_post_hash_checks": true,
+    "create_new_C_scratch_and_reparse_refusal": true,
+    "stdout_contract": "applied 40000 lifetime/checkpoint scoped body writes;",
+    "application_receipt": "generated-body-state-application.v2, native_execution false, acceptance false"
+  },
+  "pending": [
+    "Actual compiled prepare+apply fixture held until current native acquisitions close",
+    "Full numerical/structural preservation audit must follow real application",
+    "Common invoke240s budget is inherited; compiled fixture will establish actual duration"
+  ]
+}

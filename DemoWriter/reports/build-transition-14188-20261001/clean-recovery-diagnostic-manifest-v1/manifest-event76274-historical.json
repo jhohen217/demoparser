@@ -1,0 +1,42 @@
+{
+  "schema": "clean-recovery-diagnostic-manifest.14188.v1",
+  "qualification_scope": "diagnostic_context_only",
+  "native_acceptance": false,
+  "gpu_health_or_visibility_qualified": false,
+  "execution_allowed": false,
+  "execution_scope_note": "Historical recovery proof for event 76274. Retained for audit only; not current execution admission after later event 76277. Replace by creating a new manifest with the next closed recovery proof and current census; do not edit this manifest.",
+  "expected_nvidia_event_record_id": 76274,
+  "required_runtime_settings": {
+    "fps_max": 30,
+    "windowed": true,
+    "width": 1280,
+    "height": 720
+  },
+  "artifacts": {
+    "recovery_result": {
+      "path": "C:\\demoparser\\DemoWriter\\.scratch\\clean-cs2-recovery-control-v2-root\\result.json",
+      "sha256": "9DD13BD6AB0F6702206A52FA36DEA55B1E81758EF055EC22AEA0E02D044F3B0F"
+    },
+    "postflight_census": {
+      "path": "C:\\demoparser\\DemoWriter\\.scratch\\clean-cs2-recovery-e05477b1b0b981b9-postflight-00.json",
+      "sha256": "04F4BEC0837F7ABBE6CBD24BB0219A92430B9B252F7BAC09C5A8BE09A29DE824"
+    },
+    "external_process_before": {
+      "path": "C:\\demoparser\\DemoWriter\\.scratch\\clean-recovery-external-process-census-root-v1-before.json",
+      "sha256": "1640232BFC2B7809EE60AAB11A513A5A195B784364D2BA8D68949EC90DF11F4E"
+    },
+    "external_process_after": {
+      "path": "C:\\demoparser\\DemoWriter\\.scratch\\clean-recovery-external-process-census-root-v1-after.json",
+      "sha256": "BD0415DF9D71A9E09B02413B6D794E9DA08B3A196F2BCFCDAD42A4D034CAC527"
+    },
+    "census_collector": {
+      "path": "H:\\ag2-parity\\native-finalization-20260930\\clean-cs2-recovery-control-v2\\collect_conversion_lane_census_14188_v3_event76274.ps1",
+      "sha256": "5BAEF2C268B1C79C1761D626DE990E558AD4F36E920248E28B9D9525F5F98489"
+    },
+    "nvidia_event": {
+      "path": "C:\\demoparser\\DemoWriter\\reports\\build-transition-14188-20261001\\two-tick-geometry-cpu-checkpoint-v1\\material-new-driver-event-76274-root.json",
+      "sha256": "AA271EE6A1BF888D831CCD861FA9F04C77EAF9A5E41B6C4857128C0E513D1B5C"
+    }
+  },
+  "admission_status": "historical_only"
+}

@@ -1,0 +1,16 @@
+from pathlib import Path
+import hashlib,json
+D=Path(__file__).resolve().parent
+def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest().upper()
+def pin(p):return {'path':str(p),'sha256':sha(p)}
+report=D/'cpu-review-v4.json';assert not report.exists()
+old=D/'run_corrected_combined_noimage_14188_v3.py'
+assert sha(old)=='1B4555229805B96E742B2CC4330C1905A265A876165299AAB85DB96750ECE24F'
+failure=D.parents[2]/'.scratch/corrected-ABC-noimage-diagnostic-14188-v1/validation-receipt.json'
+assert sha(failure)=='B28E1F52F922D1ABDE813253F26BF6A3D27424C26024C2FA3B14BCF7B46F3119'
+files=[D/'run_corrected_combined_noimage_14188_v4.py',D/'prepare_noimage_v4.py',D/'test_noimage_async_ack_14188_v4.py',D/'test_noimage_control_14188_v4.py',D/'test_noimage_flow_14188_v4.py',D/'test_read_owned_world_14188_v1.py',D/'read_owned_world_14188_v1.py',D/'owned_noimage_helper_14188_v1.py',Path(__file__)]
+source=Path('H:/ag2-parity/native-finalization-20260930/ag2-current-native-pose-capture-hlae-side-v1.py')
+assert sha(source)=='F4F4CE7354D9E65C644A8B5CE65A8366C1D79941AE8018194698158AED9F8AD0'
+data={'schema':'corrected-combined-noimage-validator-cpu-review.v4','native_launch':False,'native_validation_passed':False,'acceptance':False,'inputs':[pin(p) for p in files],'preserved_v3':pin(old),'actual_failed_v3_receipt':pin(failure),'primary_launch_and_demo_loaded':pin(source),'cpu_tests_passed':31,'commands':['python -m unittest discover -s '+str(D)+' -p "*noimage*14188_v4.py" -v','python -m unittest discover -s '+str(D)+' -p test_read_owned_world_14188_v1.py -v'],'delta':['New V4 source and schema; V3 failed source/receipt remain unchanged.','Every command result is written create-new before parsing or post-command owner assertion, including frozen seek/stable-tick internal command calls. Exceptions retain the actual API exception text; inaccessible receive buffers are not invented.','Each explicit full-play and post-EOF restart dispatches once; only absent exact basename acknowledgement permits one two-second drain, matching the frozen launch implementation. Initial, drain and combined acknowledgement reports precede gates.','Actual primary demo_loaded function is compiled from the pinned AST in tests. Wrong basename or absent acknowledgement rejects; no regex relaxation.','Fresh early progress, EOF/sample coverage, five seeks, exact public ticks, all10 direct paused1549 and ordinary1548..1550, ownership, no-images and normal closure/host drain gates are unchanged.'],'test_scope':'21 V4 tests including actual execute async mock and actual frozen seek failure logging; 10 unchanged typed-world tests. No native or installed writes.','remaining_limits':['Current binary/source guards still required at actual prepare/launch. No new candidate plan prepared here.','No hook callbacks or native bone capture in this stage; CPU component/readiness observations do not establish GPU draw or physical attachment multiplicity.','Inherited HLAE birth-query natural-exit race remains an explicit failure and requires separate exact-absence recovery when encountered.']}
+report.write_text(json.dumps(data,indent=2)+'\n',encoding='utf8')
+print(json.dumps({'report':pin(report),'runner':pin(files[0]),'tests_passed':31},indent=2))

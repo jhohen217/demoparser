@@ -1,0 +1,107 @@
+{
+  "schema": "generated-body-ten-actor-contract.14188.v1",
+  "candidate": "C:\\demoparser\\DemoWriter\\.scratch\\final-graft-cumulative-v6-wb326-v10\\wF2\\old-demo-engine-recipes.dem",
+  "candidate_sha256": "198F381A900A9A14AFE2822AB746A4F6462434D15960EC080D5406CC78A820B6",
+  "boundary_ticks": [
+    1548,
+    2548
+  ],
+  "actors": [
+    {
+      "entity": 95,
+      "class_id": 41,
+      "serial": 327,
+      "full_handle": 10715231,
+      "model": "agents/models/ctm_sas/ctm_sas.vmdl",
+      "manifest_bone_count": 94
+    },
+    {
+      "entity": 143,
+      "class_id": 41,
+      "serial": 847,
+      "full_handle": 27754639,
+      "model": "agents/models/tm_phoenix/tm_phoenix.vmdl",
+      "manifest_bone_count": 86
+    },
+    {
+      "entity": 152,
+      "class_id": 41,
+      "serial": 101,
+      "full_handle": 3309720,
+      "model": "agents/models/tm_phoenix/tm_phoenix.vmdl",
+      "manifest_bone_count": 86
+    },
+    {
+      "entity": 177,
+      "class_id": 41,
+      "serial": 136,
+      "full_handle": 4456625,
+      "model": "agents/models/ctm_sas/ctm_sas.vmdl",
+      "manifest_bone_count": 94
+    },
+    {
+      "entity": 211,
+      "class_id": 41,
+      "serial": 830,
+      "full_handle": 27197651,
+      "model": "agents/models/ctm_sas/ctm_sas.vmdl",
+      "manifest_bone_count": 94
+    },
+    {
+      "entity": 213,
+      "class_id": 41,
+      "serial": 914,
+      "full_handle": 29950165,
+      "model": "agents/models/tm_balkan/tm_balkan_variantg.vmdl",
+      "manifest_bone_count": 86
+    },
+    {
+      "entity": 298,
+      "class_id": 41,
+      "serial": 973,
+      "full_handle": 31883562,
+      "model": "agents/models/tm_phoenix/tm_phoenix.vmdl",
+      "manifest_bone_count": 86
+    },
+    {
+      "entity": 302,
+      "class_id": 41,
+      "serial": 21,
+      "full_handle": 688430,
+      "model": "agents/models/tm_phoenix/tm_phoenix.vmdl",
+      "manifest_bone_count": 86
+    },
+    {
+      "entity": 326,
+      "class_id": 41,
+      "serial": 689,
+      "full_handle": 22577478,
+      "model": "agents/models/ctm_sas/ctm_sas.vmdl",
+      "manifest_bone_count": 94
+    },
+    {
+      "entity": 381,
+      "class_id": 41,
+      "serial": 579,
+      "full_handle": 18973053,
+      "model": "agents/models/ctm_sas/ctm_sas.vmdl",
+      "manifest_bone_count": 94
+    }
+  ],
+  "mapping_proposal": {
+    "path": "C:\\demoparser\\DemoWriter\\.scratch\\systemic-generated-body-mapping-cpu-v2\\proposal.json",
+    "sha256": "C9A4D8D9CE6A38AA1076EAEEB328379942A06569ABFA1D87500866FDA61AAA23"
+  },
+  "historical_model_reference": {
+    "path": "C:\\demoparser\\DemoWriter\\.scratch\\cumulative-wb326-candidate-attachment-root\\Awp326Direct1549-r0-before.json",
+    "sha256": "A8EF1D788369AC04275725C8EC0A900DC44C485128DE4678656D99A0509CB097"
+  },
+  "pins": {
+    "C:\\demoparser\\DemoWriter\\.scratch\\systemic-generated-body-mapping-cpu-v2\\proposal.json": "C9A4D8D9CE6A38AA1076EAEEB328379942A06569ABFA1D87500866FDA61AAA23",
+    "C:\\demoparser\\DemoWriter\\.scratch\\cumulative-wb326-candidate-attachment-root\\Awp326Direct1549-r0-before.json": "A8EF1D788369AC04275725C8EC0A900DC44C485128DE4678656D99A0509CB097",
+    "C:\\demoparser\\DemoWriter\\reports\\build-transition-14188-20261001\\corrected-wa-native-noimage-v1\\attachment-model-orders-14188-v4.json": "54E75743EB37BC695DFCD1ABB1B259F071EA203153C17B39D952B0AFFD0E9864"
+  },
+  "scope": "Expected source classes/generations and previously observed exact models only; not a passed new boundary measurement",
+  "native_restore_qualified": false,
+  "acceptance": false
+}

@@ -1,0 +1,732 @@
+{
+  "schema": "paired-body-mask-readiness-independent-cpu-review.14188.v1",
+  "created_utc": "2026-10-02T10:36:39.032248+00:00",
+  "cpu_only": true,
+  "native_reads": 0,
+  "game_control_calls": 0,
+  "files": {
+    "comparison": {
+      "path": "C:\\demoparser\\DemoWriter\\.scratch\\paired-evaluated-pose-cache-v4\\world-body-and-roots-comparison-v2.json",
+      "sha256": "E264AD7253DB2CD4F6E603EE1926728D4697572CB97B2D54E32F4B8289969B05"
+    },
+    "comparator": {
+      "path": "C:\\demoparser\\DemoWriter\\tools\\weapon_zoo\\compare_paired_evaluated_pose_cache_v4.py",
+      "sha256": "5E8A501186C0E8DD0C342A9ACAFC637AB425EC09721A349A51312AD058DEA48A"
+    },
+    "result": {
+      "path": "C:\\demoparser\\DemoWriter\\.scratch\\paired-evaluated-pose-cache-v4\\result.json",
+      "sha256": "73AD969183885721DC652A0291A88618E402642927BE12962FC5DE72847724E3"
+    },
+    "reference_world": {
+      "path": "C:\\demoparser\\DemoWriter\\.scratch\\paired-evaluated-pose-cache-v4\\reference-b3fe\\world8-binding.json",
+      "sha256": "FAE6CF00C9F74A7682B84A5F8A6195593A999C6EBA150A391239EEAA57F11CC5"
+    },
+    "candidate_world": {
+      "path": "C:\\demoparser\\DemoWriter\\.scratch\\paired-evaluated-pose-cache-v4\\candidate-6b61\\world8-binding.json",
+      "sha256": "EA4D447597AD3D62C43B8269452F221E8423C728887A788AC124DFC0DD820A04"
+    },
+    "failed_renderer_world": {
+      "path": "C:\\demoparser\\DemoWriter\\.scratch\\systemic-body-native-gate-v1\\Awp326Direct1549-r0-before.json",
+      "sha256": "A28EBD89188837AAB6E0CCB701AD4CE2712B158B5EAA1CEE215FE80E371C1427"
+    },
+    "reference_body": {
+      "path": "C:\\demoparser\\DemoWriter\\.scratch\\paired-evaluated-pose-cache-v4\\reference-b3fe\\body-only-cache.json",
+      "sha256": "1CB027574C4A5C3961190252D250EC267CD2EBF31D51A59C66FA8B75437D6E91"
+    },
+    "reference_full_failure": {
+      "path": "C:\\demoparser\\DemoWriter\\.scratch\\paired-evaluated-pose-cache-v4\\reference-b3fe\\full-five-cache.json.failure.json",
+      "sha256": "E83B3FB43B8F343EF01F74B28ACD048A4E4F837BA22354ED70376AF1B5662387"
+    },
+    "candidate_full": {
+      "path": "C:\\demoparser\\DemoWriter\\.scratch\\paired-evaluated-pose-cache-v4\\candidate-6b61\\full-five-cache.json",
+      "sha256": "6C2F189CAC8DB2ED9C61EDABE0747BFA37FAE4DEB827211DDA07CE89648C373D"
+    },
+    "assets": {
+      "path": "C:\\demoparser\\DemoWriter\\reports\\build-transition-14188-20261001\\corrected-wa-native-noimage-v1\\current14188-presentation-assets-v2.json",
+      "sha256": "C71C812223C6D666EE50CA2D7990E0545C0DD99EEC0265A37217BB8EA8E500FC"
+    },
+    "sas_data": {
+      "path": "C:\\demoparser\\DemoWriter\\.scratch\\current14188-presentation-assets-v1\\sas-DATA.txt",
+      "sha256": "2EAEAE35028BA770A584548252EBCFE4CE84969A5A1919E4E4D2719653320ECF"
+    },
+    "static_findings": {
+      "path": "C:\\demoparser\\DemoWriter\\reports\\build-transition-14188-20261001\\body-downstream-static-v1\\findings.json",
+      "sha256": "8CC7F85C122E2B17482BCD82190E8C17F95D9AEDE85863B7F25AA182EA0C4C67"
+    },
+    "static_assembly": {
+      "path": "C:\\demoparser\\DemoWriter\\reports\\build-transition-14188-20261001\\body-downstream-static-v1\\direct-pe-proof.json",
+      "sha256": "FD70A48185426BE174C4CD76D3DB82CB8FB3B2132C269351F3FD33C29ACFC5B4"
+    },
+    "schema": {
+      "path": "C:\\demoparser\\DemoWriter\\reports\\build-transition-14188-20261001\\corrected-wa-native-noimage-v1\\current14188-world-schema-v1.json",
+      "sha256": "4BB55EDBADD211C198F00ECBEFA8DF4CD465C73F086C7DC004CE332A49D0052C"
+    },
+    "donor_resident": {
+      "path": "C:\\demoparser\\DemoWriter\\.scratch\\wb326-recorded-proof-inspect-v1\\actor-raw-6987-6989.json",
+      "sha256": "6661D6633CA85FBA0D8C02921CF70854235181D5C9127A79A2502F48829C8055"
+    },
+    "target_resident": {
+      "path": "C:\\demoparser\\DemoWriter\\.scratch\\cumulative-new-wb326-resident-proof-v1\\candidate-actor-rows.json",
+      "sha256": "8489D725B827174CB3167D552826050CCEC85D06444B492319D6341CE4FEBB2F"
+    }
+  },
+  "actual_body_comparison": {
+    "independent_recomputation": "Both canonical before/after passes equal; independently recomputed all94 using frozen compare_native_world_body_v1 and exact named order; exactly equals saved report body_comparison.",
+    "same_phase": "evaluated-cache-pre-render-correction",
+    "reference_mode": "strict-body-only-fallback",
+    "candidate_mode": "full-five-cache",
+    "bone_count": 94,
+    "summary": {
+      "translation": {
+        "rms": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "linear_frobenius": {
+        "rms": 1.3919731363828805e-07,
+        "p95": 4.327051894222487e-07,
+        "max": 5.71830467688978e-07
+      },
+      "max_component": {
+        "rms": 8.251668004043673e-08,
+        "p95": 2.538959791853479e-07,
+        "max": 3.708213043296382e-07
+      }
+    },
+    "fitted_alignment": false,
+    "root_normalization": false,
+    "body_scalars": [
+      {
+        "label": "reference-b3fe",
+        "entity": 165,
+        "class_id": 45,
+        "serial": 87,
+        "native_full_handle": 2850981,
+        "model": "agents/models/ctm_sas/ctm_sas.vmdl",
+        "m_angRotation_f32": [
+          0.0,
+          147.61572265625,
+          0.0
+        ],
+        "model_state_root_offsets_f32": [
+          0.0,
+          0.0,
+          -5.976927280426025
+        ],
+        "root_offset_reset_serial_u32": 0,
+        "reader_mode": "strict-body-only-fallback"
+      },
+      {
+        "label": "candidate-6b61",
+        "entity": 326,
+        "class_id": 41,
+        "serial": 689,
+        "native_full_handle": 22577478,
+        "model": "agents/models/ctm_sas/ctm_sas.vmdl",
+        "m_angRotation_f32": [
+          0.0,
+          147.61572265625,
+          0.0
+        ],
+        "model_state_root_offsets_f32": [
+          0.0,
+          0.0,
+          -5.976927280426025
+        ],
+        "root_offset_reset_serial_u32": 0,
+        "reader_mode": "full-five-cache"
+      }
+    ],
+    "qualified_scope": "One matched public6988/reference versus1549/candidate pair, full94 pre-render cache transforms. No renderer callback/output or weapon-root comparison qualification.",
+    "weapon_roots": null,
+    "weapon_roots_qualified": false,
+    "reference_full_error": {
+      "type": "ValueError",
+      "message": "Cache pointer/count/mask changed"
+    }
+  },
+  "render_observations": [
+    {
+      "artifact": "reference_world",
+      "identity": {
+        "index": 165,
+        "valid": true,
+        "handle": 2850981,
+        "entity": "0x4c566587800",
+        "identity": "0x4c53acd4838",
+        "class_name": "c_cs_player_for_precache",
+        "rtti": {
+          "vtable": "0x7ffece2e7328",
+          "col": "0x7ffece57c260",
+          "name": ".?AVC_CSPlayerPawn@@",
+          "object_suboffset": 0,
+          "hierarchy_rva": "0x1f1c288"
+        }
+      },
+      "raw_render_component": {
+        "component": 5246160116960,
+        "cap": 8,
+        "excluded_from_stable_admission": true,
+        "gpu_visibility": "unproven",
+        "owner": 5245872142336,
+        "plus58": 1,
+        "plusa8": 1,
+        "object_count": 2,
+        "object_list": 5246701074944,
+        "combined_nonzero": true,
+        "owner_matches_entity": true,
+        "object_pointers": [
+          5245868056000,
+          5246452211744
+        ],
+        "list_truncated": false,
+        "missing": []
+      },
+      "typed_render_projection": null,
+      "typed_samples": null
+    },
+    {
+      "artifact": "candidate_world",
+      "identity": {
+        "index": 326,
+        "valid": true,
+        "handle": 22577478,
+        "entity": "0x22a0a49b800",
+        "identity": "0x22982be8ea8",
+        "class_name": "c_cs_player_for_precache",
+        "rtti": {
+          "vtable": "0x7ffece2e7328",
+          "col": "0x7ffece57c260",
+          "name": ".?AVC_CSPlayerPawn@@",
+          "object_suboffset": 0,
+          "hierarchy_rva": "0x1f1c288"
+        }
+      },
+      "raw_render_component": {
+        "component": 2379582307200,
+        "cap": 8,
+        "excluded_from_stable_admission": true,
+        "gpu_visibility": "unproven",
+        "owner": 2379584485376,
+        "plus58": 1,
+        "plusa8": 1,
+        "object_count": 2,
+        "object_list": 2379600621088,
+        "combined_nonzero": true,
+        "owner_matches_entity": true,
+        "object_pointers": [
+          2377870559992,
+          2377897149280
+        ],
+        "list_truncated": false,
+        "missing": []
+      },
+      "typed_render_projection": {
+        "structure_equal": true,
+        "mutable_bytes_equal": true
+      },
+      "typed_samples": [
+        {
+          "plus58_u8": 1,
+          "plusa8_u8": 1,
+          "combined_nonzero": true,
+          "object_count": 2,
+          "objects": [
+            {
+              "pointer": 2377870559992,
+              "flags_plus48_u8": 3,
+              "combined_visibility_bit1": true
+            },
+            {
+              "pointer": 2377897149280,
+              "flags_plus48_u8": 243,
+              "combined_visibility_bit1": true
+            }
+          ],
+          "scene_dormant_u8": 0,
+          "mesh_group_mask": 13
+        },
+        {
+          "plus58_u8": 1,
+          "plusa8_u8": 1,
+          "combined_nonzero": true,
+          "object_count": 2,
+          "objects": [
+            {
+              "pointer": 2377870559992,
+              "flags_plus48_u8": 3,
+              "combined_visibility_bit1": true
+            },
+            {
+              "pointer": 2377897149280,
+              "flags_plus48_u8": 243,
+              "combined_visibility_bit1": true
+            }
+          ],
+          "scene_dormant_u8": 0,
+          "mesh_group_mask": 13
+        }
+      ]
+    },
+    {
+      "artifact": "failed_renderer_world",
+      "identity": {
+        "index": 326,
+        "valid": true,
+        "handle": 22577478,
+        "entity": "0x3de784e6000",
+        "identity": "0x3ddeace8ea8",
+        "class_name": "c_cs_player_for_precache",
+        "rtti": {
+          "vtable": "0x7ffece2e7328",
+          "col": "0x7ffece57c260",
+          "name": ".?AVC_CSPlayerPawn@@",
+          "object_suboffset": 0,
+          "hierarchy_rva": "0x1f1c288"
+        }
+      },
+      "raw_render_component": {
+        "component": 4252871173600,
+        "cap": 8,
+        "excluded_from_stable_admission": true,
+        "gpu_visibility": "unproven",
+        "owner": 4254036025344,
+        "plus58": 1,
+        "plusa8": 0,
+        "object_count": 2,
+        "object_list": 4254033331552,
+        "combined_nonzero": false,
+        "owner_matches_entity": true,
+        "object_pointers": [
+          4254056337960,
+          4254033448592
+        ],
+        "list_truncated": false,
+        "missing": []
+      },
+      "typed_render_projection": {
+        "structure_equal": true,
+        "mutable_bytes_equal": true
+      },
+      "typed_samples": [
+        {
+          "plus58_u8": 1,
+          "plusa8_u8": 0,
+          "combined_nonzero": false,
+          "object_count": 2,
+          "objects": [
+            {
+              "pointer": 4254056337960,
+              "flags_plus48_u8": 1,
+              "combined_visibility_bit1": false
+            },
+            {
+              "pointer": 4254033448592,
+              "flags_plus48_u8": 241,
+              "combined_visibility_bit1": false
+            }
+          ],
+          "scene_dormant_u8": 0,
+          "mesh_group_mask": 13
+        },
+        {
+          "plus58_u8": 1,
+          "plusa8_u8": 0,
+          "combined_nonzero": false,
+          "object_count": 2,
+          "objects": [
+            {
+              "pointer": 4254056337960,
+              "flags_plus48_u8": 1,
+              "combined_visibility_bit1": false
+            },
+            {
+              "pointer": 4254033448592,
+              "flags_plus48_u8": 241,
+              "combined_visibility_bit1": false
+            }
+          ],
+          "scene_dormant_u8": 0,
+          "mesh_group_mask": 13
+        }
+      ]
+    }
+  ],
+  "sas_resource": {
+    "model": "agents/models/ctm_sas/ctm_sas.vmdl",
+    "mesh_groups": [
+      "defusekit_@0_#&defusekit_hidden",
+      "defusekit_@1_#&defusekit_visible",
+      "first_or_third_person_@0_#&thirdperson_default",
+      "first_or_third_person_@1_#&thirdperson_hide_default_gloves",
+      "first_or_third_person_@2_#&firstperson_default",
+      "first_or_third_person_@3_#&firstperson_hide_default_gloves"
+    ],
+    "ref_mesh_group_masks": [
+      12,
+      4,
+      16,
+      48,
+      2
+    ],
+    "compiled_default_mask": 5,
+    "observed_reference_mask": 5,
+    "observed_candidate_mask": 13,
+    "difference_bit": 3,
+    "difference_bit_name": "first_or_third_person_@1_#&thirdperson_hide_default_gloves",
+    "both_retain_thirdperson_default_bit2": true,
+    "neither_enables_firstperson_bits4_5": true,
+    "inference_limit": "Names/ref-group membership do not prove pixels, renderer callback participation or that changing mask would repair either."
+  },
+  "resident_network_fields": [
+    {
+      "artifact": "donor_resident",
+      "scope": "Resident parser evidence; target input is cumulative198F ancestor, whose mesh/render fields are unchanged by the four-path systemic body transfer",
+      "rows": [
+        {
+          "tick": 6988,
+          "entity_id": 165,
+          "class_id": 45,
+          "serial": 87,
+          "field_path": [
+            9,
+            22
+          ],
+          "field_name": "CCSPlayerPawn.CBodyComponentBaseAnimGraph.m_MeshGroupMask",
+          "value": "U64(5)"
+        },
+        {
+          "tick": 6988,
+          "entity_id": 165,
+          "class_id": 45,
+          "serial": 87,
+          "field_path": [
+            9,
+            23,
+            0
+          ],
+          "field_name": "CCSPlayerPawn.CBodyComponentBaseAnimGraph.m_nBodyGroupChoices",
+          "value": "I32(0)"
+        },
+        {
+          "tick": 6988,
+          "entity_id": 165,
+          "class_id": 45,
+          "serial": 87,
+          "field_path": [
+            9,
+            23,
+            1
+          ],
+          "field_name": "CCSPlayerPawn.CBodyComponentBaseAnimGraph.m_nBodyGroupChoices",
+          "value": "I32(0)"
+        },
+        {
+          "tick": 6988,
+          "entity_id": 165,
+          "class_id": 45,
+          "serial": 87,
+          "field_path": [
+            9,
+            25
+          ],
+          "field_name": "CCSPlayerPawn.CBodyComponentBaseAnimGraph.m_bUseParentRenderBounds",
+          "value": "Bool(false)"
+        },
+        {
+          "tick": 6988,
+          "entity_id": 165,
+          "class_id": 45,
+          "serial": 87,
+          "field_path": [
+            9,
+            26
+          ],
+          "field_name": "CCSPlayerPawn.CBodyComponentBaseAnimGraph.m_materialGroup",
+          "value": "U32(0)"
+        },
+        {
+          "tick": 6988,
+          "entity_id": 165,
+          "class_id": 45,
+          "serial": 87,
+          "field_path": [
+            21
+          ],
+          "field_name": "CCSPlayerPawn.m_fEffects",
+          "value": "U32(0)"
+        },
+        {
+          "tick": 6988,
+          "entity_id": 165,
+          "class_id": 45,
+          "serial": 87,
+          "field_path": [
+            30
+          ],
+          "field_name": "CCSPlayerPawn.m_nRenderMode",
+          "value": "U64(0)"
+        },
+        {
+          "tick": 6988,
+          "entity_id": 165,
+          "class_id": 45,
+          "serial": 87,
+          "field_path": [
+            31
+          ],
+          "field_name": "CCSPlayerPawn.m_nRenderFX",
+          "value": "U64(0)"
+        },
+        {
+          "tick": 6988,
+          "entity_id": 165,
+          "class_id": 45,
+          "serial": 87,
+          "field_path": [
+            32
+          ],
+          "field_name": "CCSPlayerPawn.m_clrRender",
+          "value": "U32(4294967295)"
+        },
+        {
+          "tick": 6988,
+          "entity_id": 165,
+          "class_id": 45,
+          "serial": 87,
+          "field_path": [
+            34
+          ],
+          "field_name": "CCSPlayerPawn.m_bRenderToCubemaps",
+          "value": "Bool(false)"
+        }
+      ]
+    },
+    {
+      "artifact": "target_resident",
+      "scope": "Resident parser evidence; target input is cumulative198F ancestor, whose mesh/render fields are unchanged by the four-path systemic body transfer",
+      "rows": [
+        {
+          "tick": 1549,
+          "entity_id": 326,
+          "class_id": 41,
+          "serial": 689,
+          "field_path": [
+            12,
+            17
+          ],
+          "field_name": "CCSPlayerPawn.CBodyComponentBaseAnimGraph.m_MeshGroupMask",
+          "value": "U64(13)"
+        },
+        {
+          "tick": 1549,
+          "entity_id": 326,
+          "class_id": 41,
+          "serial": 689,
+          "field_path": [
+            12,
+            20
+          ],
+          "field_name": "CCSPlayerPawn.CBodyComponentBaseAnimGraph.m_bUseParentRenderBounds",
+          "value": "Bool(false)"
+        },
+        {
+          "tick": 1549,
+          "entity_id": 326,
+          "class_id": 41,
+          "serial": 689,
+          "field_path": [
+            12,
+            21
+          ],
+          "field_name": "CCSPlayerPawn.CBodyComponentBaseAnimGraph.m_materialGroup",
+          "value": "U32(0)"
+        },
+        {
+          "tick": 1549,
+          "entity_id": 326,
+          "class_id": 41,
+          "serial": 689,
+          "field_path": [
+            12,
+            53,
+            0
+          ],
+          "field_name": "CCSPlayerPawn.CBodyComponentBaseAnimGraph.m_nBodyGroupChoices",
+          "value": "I32(0)"
+        },
+        {
+          "tick": 1549,
+          "entity_id": 326,
+          "class_id": 41,
+          "serial": 689,
+          "field_path": [
+            12,
+            53,
+            1
+          ],
+          "field_name": "CCSPlayerPawn.CBodyComponentBaseAnimGraph.m_nBodyGroupChoices",
+          "value": "I32(0)"
+        },
+        {
+          "tick": 1549,
+          "entity_id": 326,
+          "class_id": 41,
+          "serial": 689,
+          "field_path": [
+            25
+          ],
+          "field_name": "CCSPlayerPawn.m_fEffects",
+          "value": "U32(0)"
+        },
+        {
+          "tick": 1549,
+          "entity_id": 326,
+          "class_id": 41,
+          "serial": 689,
+          "field_path": [
+            30
+          ],
+          "field_name": "CCSPlayerPawn.m_nRenderMode",
+          "value": "U64(0)"
+        },
+        {
+          "tick": 1549,
+          "entity_id": 326,
+          "class_id": 41,
+          "serial": 689,
+          "field_path": [
+            31
+          ],
+          "field_name": "CCSPlayerPawn.m_nRenderFX",
+          "value": "U64(0)"
+        },
+        {
+          "tick": 1549,
+          "entity_id": 326,
+          "class_id": 41,
+          "serial": 689,
+          "field_path": [
+            32
+          ],
+          "field_name": "CCSPlayerPawn.m_clrRender",
+          "value": "U32(4294967295)"
+        },
+        {
+          "tick": 1549,
+          "entity_id": 326,
+          "class_id": 41,
+          "serial": 689,
+          "field_path": [
+            34
+          ],
+          "field_name": "CCSPlayerPawn.m_bRenderToCubemaps",
+          "value": "Bool(false)"
+        }
+      ]
+    }
+  ],
+  "actual_flattened_sendtables": [
+    {
+      "demo": {
+        "path": "C:\\demoparser\\DemoWriter\\.scratch\\wb326-inventory-v10-run-root\\run-0d616164a9\\ag2replay_0d616164a9.dem",
+        "sha256": "B3FE51667E28B0747EE302D577C9EF8EC4B2537CFFBE26489F62D654DDAAB5EA"
+      },
+      "sendtable_tick": 4294967295,
+      "flattened_fields": 1629,
+      "flattened_serializers": 278,
+      "mesh_group_field_path": [
+        9,
+        22
+      ],
+      "mesh_group_descriptor_index": 30,
+      "mesh_group_descriptor_raw_hex": "08c80210c90248c002",
+      "mesh_group_descriptor_resolved": [
+        {
+          "tag": 1,
+          "wire_type": 0,
+          "value": "uint64"
+        },
+        {
+          "tag": 2,
+          "wire_type": 0,
+          "value": "m_MeshGroupMask"
+        },
+        {
+          "tag": 9,
+          "wire_type": 0,
+          "value": "m_skeletonInstance.m_modelState"
+        }
+      ],
+      "absent_from_entire_flattened_descriptor_names": [
+        "m_bHasSuccessfullyInterpolated",
+        "m_bRenderEvenWhenNotSuccessfullyInterpolated",
+        "m_bRenderEnabled",
+        "m_bRenderWithViewModels",
+        "m_bDormant"
+      ]
+    },
+    {
+      "demo": {
+        "path": "C:\\demoparser\\DemoWriter\\.scratch\\systemic-body-state-198f-v1\\generated-body-state.dem",
+        "sha256": "6B61DAD8D2337336FF632B541A90F12114E81D4F2D0D0755863EB7A086FDC03B"
+      },
+      "sendtable_tick": 4294967295,
+      "flattened_fields": 1721,
+      "flattened_serializers": 275,
+      "mesh_group_field_path": [
+        12,
+        17
+      ],
+      "mesh_group_descriptor_index": 24,
+      "mesh_group_descriptor_raw_hex": "08ba0210bb0248b802",
+      "mesh_group_descriptor_resolved": [
+        {
+          "tag": 1,
+          "wire_type": 0,
+          "value": "uint64"
+        },
+        {
+          "tag": 2,
+          "wire_type": 0,
+          "value": "m_MeshGroupMask"
+        },
+        {
+          "tag": 9,
+          "wire_type": 0,
+          "value": "m_skeletonInstance.m_modelState"
+        }
+      ],
+      "absent_from_entire_flattened_descriptor_names": [
+        "m_bHasSuccessfullyInterpolated",
+        "m_bRenderEvenWhenNotSuccessfullyInterpolated",
+        "m_bRenderEnabled",
+        "m_bRenderWithViewModels",
+        "m_bDormant"
+      ]
+    }
+  ],
+  "static_readiness_route": {
+    "current_client_sha256": "9DDF30D68B8EF66607783D418C4F74A6004CF2104572E6C630625E52C1C1202D",
+    "component_type": "CRenderComponent vtable RVA1ACB2C8/COL1EB92B8",
+    "conjunction": "1E01D0 and1DFD40 compute component+58 nonzero AND+A8 nonzero, propagate scene-object+48 bit1 through3E6A70",
+    "ready_to_draw": "B11610 ProcessInterpolatedList queues pawn virtualslot3C8 (AFDF00) versus component+A8 and applies1DFD40 atB12B3E",
+    "pawn_fields": "AFDF00 phase0 supplies pawn+3BD m_bHasSuccessfullyInterpolated toAFD800; returns0 only when3BD==0 and3BF m_bRenderEvenWhenNotSuccessfullyInterpolated==0",
+    "network_limit": "These exact interpolation/readiness names do not occur in either actual flattened sendtable; no direct serialized A8 assignment proven."
+  },
+  "conclusions": [
+    "Mesh direction is reference5 versus candidate13, not the reverse. Both retain the third-person body group.",
+    "Same6B61 candidate, full326 generation and mesh13 had old+A8=0/objectflags1,241, but latest+A8=1/objectflags3,243. Old callback absence correlates with readiness suppression, not a stable mesh13 effect; this is not a causal proof.",
+    "Resident effects/renderMode/renderFX/color/materialGroup/parent-bounds values match donor. Only mesh group/bodyglove choice is a concrete mapped render-field difference in the inspected projection.",
+    "Ordinary A9E7/eye pose evaluation and complete cached body bones are distinct from the renderer recorder scene callback. Latest complete cache evidence does not prove that callback now arrives or body pixels are visible."
+  ],
+  "minimal_next_probe": {
+    "primary": "Obtain fresh matched-reference inactive AWP root cache pointer/count/validmask/root32B under the same strict two-pass phase; previous reference full-five rejected Cache pointer/count/mask changed. Compare to candidate already-qualified root cache only after a genuine source root is admitted.",
+    "renderer_if_needed": "In one future owned paused observation, record qualified pawn3BD/3BF, component58/A8 and exact listed object48 bytes together with existing full identity/scene+currentclock; retain original phase. This distinguishes ReadyToDraw state from mesh-group selection without writes.",
+    "not_requested": "No mask patch, forced flags, HLAE bootstrap, GPU visibility assertion or timing tolerance change."
+  },
+  "provenance_limit": "Original failed comparator source bytes were not archived before in-place correction. First failure note survives; current corrected source and final report are independently pinned here. Earlier A881 and actual failure8E996 hashes must not be represented as identical bytes.",
+  "acceptance": false,
+  "physical_acceptance": false,
+  "renderer_qualified": false
+}

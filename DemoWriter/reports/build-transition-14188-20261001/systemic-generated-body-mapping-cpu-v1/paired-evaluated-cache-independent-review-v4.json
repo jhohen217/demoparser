@@ -1,0 +1,38 @@
+{
+  "schema": "paired-evaluated-cache-independent-cpu-review.14188.v4",
+  "review_pass": true,
+  "scope": "Diagnostic runner readiness only; no actual cache or physical acceptance",
+  "sources": {
+    "C:\\demoparser\\DemoWriter\\tools\\weapon_zoo\\run_paired_evaluated_pose_cache_14188_v1.py": "E1077621C72569D452D83BAE3EF8AACF66A2CC0A30186808C6FB2306F6B41443",
+    "C:\\demoparser\\DemoWriter\\tools\\weapon_zoo\\test_run_paired_evaluated_pose_cache_14188_v1.py": "987B1123FA55B192EBA511530FC12D900F8D8F98B1370D05B5589AE0A8C964F0",
+    "C:\\demoparser\\DemoWriter\\tools\\weapon_zoo\\read_owned_evaluated_cache_cli_14188_v1.py": "A5DDF3D3AB9A90BBAA64F4B360249250508F74C86FD72EBF650E1499E6251CE4",
+    "C:\\demoparser\\DemoWriter\\tools\\weapon_zoo\\read_owned_evaluated_body_cache_14188_v1.py": "21EC189053BEFB908B8A50F645BE37F7AC8F94A6B966D3049CD32B3F859E0037",
+    "C:\\demoparser\\DemoWriter\\tools\\weapon_zoo\\test_read_owned_evaluated_body_cache_14188_v1.py": "FF0431CDFBACF2C21B018DE7C67DBC0083BB87D1A8F98EAC7FF5CF5AD8A801D3",
+    "C:\\demoparser\\DemoWriter\\reports\\build-transition-14188-20261001\\two-tick-geometry-cpu-checkpoint-v1\\paired-evaluated-pose-cache-v4-plan.json": "0632D6867E379A1A66995364466E90EA0E85F40C9AD3DFB342F1125CE511916F"
+  },
+  "actual_plan_inputs_rehashed": 60,
+  "tests": {
+    "actual_cases": 13,
+    "pass": true,
+    "chunk": "e9c78b",
+    "seconds": 2.433,
+    "actual_json_reprepare_equal": true
+  },
+  "reviewed": [
+    "Real V7 helper API + life.exact_tick bridge and pinned prior seek receipts",
+    "Fresh names/World8/econ/generation joins; DEM14/native15 namespaces kept distinct",
+    "Full94 buffer + validmask + finite matrices; typed chain rechecked before/after",
+    "Distinct body-only two-pass fallback preserves failed full result; weapons remain unqualified",
+    "CLI failure original_output envelope and exact .json.failure.json consumer",
+    "Socket before gentle finish; absence-only second finish; exit0/config restoration; private raw files retained",
+    "Success between/final census plus renamed Material paths"
+  ],
+  "limitations": [
+    "Focused runner tests cover prepare/cursor/sidecar joins, not a complete game-backed run_case. Source API compatibility was inspected directly.",
+    "If run_case raises, its owned finally and partial evidence run, but execute does not reach full post-host census; root must retain/drain a separate full fence before handback.",
+    "Comparisons must use same evaluated-cache-pre-render-correction phase on both sides; no renderer output or GPU visibility claim."
+  ],
+  "native_execution": false,
+  "acceptance": false,
+  "physical_acceptance": false
+}

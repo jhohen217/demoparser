@@ -1,0 +1,96 @@
+"""Bounded CPU tests for the prepare/admission path; never launches a game."""
+import importlib.util,json,sys,unittest,uuid
+from types import SimpleNamespace
+from pathlib import Path
+
+ROOT=Path(__file__).resolve().parents[2]
+RUNNER=Path(__file__).with_name('run_controller_words_diagnostic_14188_v1.py')
+spec=importlib.util.spec_from_file_location('controller_words_runner_test',RUNNER)
+runner=importlib.util.module_from_spec(spec);sys.modules[spec.name]=runner;spec.loader.exec_module(runner)
+
+class DiagnosticPlanTests(unittest.TestCase):
+    def setUp(self):
+        tag=uuid.uuid4().hex
+        self.plan_path=runner.SCRATCH/f'controller-words-test-{tag}.json'
+        self.output=runner.SCRATCH/f'controller-words-output-test-{tag}'
+    def tearDown(self):
+        for p in (self.plan_path,self.plan_path.with_name(self.plan_path.stem+'-tampered.json')):
+            if p.exists():p.unlink()
+    def test_exact_inputs_and_both_candidate_contracts_rejoin(self):
+        plan=runner.make_plan(self.plan_path,self.output)
+        runner.write_new(self.plan_path,plan)
+        self.assertEqual(runner.verify_plan(self.plan_path,runner.sha(self.plan_path)),plan)
+        self.assertEqual([c['public_tick'] for c in plan['cases']],[6988,1549])
+        self.assertEqual([c['source_pawn_index'] for c in plan['cases']],[165,326])
+        self.assertEqual(len(plan['inputs']),len(set(plan['inputs'])))
+        self.assertFalse(plan['capture_contract']['acceptance'])
+        self.assertFalse(plan['capture_contract']['hook_injection'])
+        self.assertFalse(plan['capture_contract']['bone_capture'])
+    def test_rehashed_semantic_mutation_is_rejected(self):
+        plan=runner.make_plan(self.plan_path,self.output)
+        plan['cases'][1]['public_tick']=1550
+        altered=self.plan_path.with_name(self.plan_path.stem+'-tampered.json')
+        plan['plan_path']=str(altered.resolve());runner.write_new(altered,plan)
+        with self.assertRaisesRegex(ValueError,'Prepared contract/source pins changed'):
+            runner.verify_plan(altered,runner.sha(altered))
+    def test_candidate_digest_change_is_rejected_before_output(self):
+        saved=runner.CASES[0]['candidate_sha256']
+        try:
+            runner.CASES[0]['candidate_sha256']='0'*64
+            with self.assertRaisesRegex(ValueError,'Pinned candidate changed'):
+                runner.make_plan(self.plan_path,self.output)
+        finally:runner.CASES[0]['candidate_sha256']=saved
+        self.assertFalse(self.output.exists())
+    def test_output_must_be_new_direct_scratch_child(self):
+        with self.assertRaisesRegex(ValueError,'direct C:.scratch child'):
+            runner.output_path(runner.SCRATCH/'nested'/'bad')
+        self.output.mkdir()
+        with self.assertRaisesRegex(ValueError,'Output already exists'):
+            runner.output_path(self.output)
+        self.output.rmdir()
+    def test_words_contract_is_raw_and_nonaccepting(self):
+        plan=runner.make_plan(self.plan_path,self.output)
+        contract=plan['capture_contract']
+        self.assertEqual(contract['controller_bytes'],'B0..C3 (20 bytes)')
+        self.assertEqual(contract['entity_clock_bytes'],'3B4..3BB (8 bytes)')
+        self.assertTrue(contract['world_binding_fresh_per_capture'])
+        self.assertEqual(contract['sequence_semantics'],'unproven')
+    def test_world7_cli_binds_each_target_and_observer_to_exact_recorded_actor(self):
+        sess=SimpleNamespace(data={'cs2_pid':234,'expected_process_start_utc_ticks':12345,'owner_token':'owner'})
+        for actor in (165,326):
+            case={'source_pawn_index':actor}
+            args=runner.world_cli_args(case,sess,observer_only=True)
+            self.assertEqual(args[args.index('--target-index')+1],str(actor))
+            self.assertEqual(args[args.index('--observer-control-index')+1],str(actor))
+            self.assertIn('--observer-only',args)
+            bound=runner.world_cli_args(case,sess,expected_handle=0x10000+actor)
+            self.assertEqual(bound[bound.index('--expected-handle')+1],hex(0x10000+actor))
+            self.assertNotIn('--observer-only',bound)
+    def test_selector_adapter_calls_v3_shape_and_persists_callback_outputs(self):
+        out=runner.SCRATCH/f'controller-words-selector-test-{uuid.uuid4().hex}';out.mkdir()
+        class Spy:
+            def select(self,nc,tick,target,sess,directory,names,observe,exact_tick,write):
+                self.assertions=(tick,target,names(),observe('selector-observer'),exact_tick(nc,tick),write is runner.write_new)
+                write(directory/'selector-adapter-call.json',{'diagnostic':True})
+                return {'pawn_full_handle':0x10000+target,'controller_full_handle':0x20000+target}
+        class Helper:
+            pass
+        class NC:
+            def stable_tick(self,reads,timeout):return 6988
+        spy=Spy();names={'schema':'fixture'};obs=lambda label:{'label':label}
+        result=runner.select_named_target(spy,NC(),6988,165,object(),out,names,obs,Helper())
+        self.assertEqual(result['pawn_full_handle'],0x10000+165)
+        self.assertEqual(spy.assertions,(6988,165,names,{'label':'selector-observer'},{'stable_reads':[6988,6988],'tick':6988},True))
+        self.assertTrue((out/'selector-adapter-call.json').is_file())
+        (out/'selector-adapter-call.json').unlink();out.rmdir()
+    def test_actual_word_admission_uses_before_after_raw_bytes(self):
+        sample={'controller_b0_c3_raw_hex':'00'*20,'entity_3b4_3bb_raw_hex':'00'*8,
+                'pointer_acquisition':{'stable_two_pass':True}}
+        raw={'schema':'owned-native-animation-controller-raw-words.14188.v1','acceptance':False,
+             'observation':{'sampled_state_equal':True,'observations':[{}, {}, {}],'before':sample,'after':dict(sample)}}
+        self.assertEqual(runner.admit_word_result(raw)['before'],sample)
+        bad=json.loads(json.dumps(raw));bad['observation']['after']['controller_b0_c3_raw_hex']='01'*20
+        with self.assertRaisesRegex(ValueError,'Raw words changed'):
+            runner.admit_word_result(bad)
+
+if __name__=='__main__':unittest.main(verbosity=2)

@@ -1,0 +1,104 @@
+{
+  "schema": "generated-body-ten-actor-reader-cpu-review.14188.v1",
+  "created_utc": "2026-10-02T06:37:02.319993+00:00",
+  "scope": "Scalar-only read-only batch, awaiting two actual fresh owned198F sessions1548/2548; no native samples/zero proof/DEM application/physical acceptance.",
+  "pins": [
+    {
+      "path": "C:\\demoparser\\DemoWriter\\tools\\weapon_zoo\\read_owned_generated_body_state_14188_v1.py",
+      "sha256": "2D19A5042A3E4AFA5ACC31979359E54DEFB60B75ACF64A92AC0181B62AC50EA8"
+    },
+    {
+      "path": "C:\\demoparser\\DemoWriter\\tools\\weapon_zoo\\qualify_generated_body_zero_restore_14188_v1.py",
+      "sha256": "CC6F3975EACBD2FA43E1B4189C00B15ABF801564FAAB1D5BFE1F26A6F996D93B"
+    },
+    {
+      "path": "C:\\demoparser\\DemoWriter\\tools\\weapon_zoo\\test_generated_body_batch_restore_14188_v1.py",
+      "sha256": "ADB0BB44B33DC9C654E6096306C15B218197682F094361BAA811E2F6AA956B48"
+    },
+    {
+      "path": "C:\\demoparser\\DemoWriter\\reports\\build-transition-14188-20261001\\systemic-generated-body-mapping-cpu-v1\\ten-actor-native-contract-v1.json",
+      "sha256": "178196F253ACBC6171D39ADD437C322C0C15DAC39A2AA31A91BBEA076945F94D"
+    }
+  ],
+  "reader_dependencies": {
+    "C:\\demoparser\\DemoWriter\\tools\\weapon_zoo\\read_owned_awp_phase_operands_14188_v2.py": "5EFFE8D6137EF4363A6C5A1F2A79D3C76859CBCD0A31EFBF57DFC960415731D7",
+    "C:\\demoparser\\DemoWriter\\reports\\build-transition-14188-20261001\\two-tick-geometry-cpu-checkpoint-v1\\current14188-awp-root-operand-layout-v1.json": "330568390CAF0210A83AE6470C25C6CDE1B83D53EDD64A476203FA9FF8E17C6E",
+    "C:\\demoparser\\DemoWriter\\reports\\build-transition-14188-20261001\\two-tick-geometry-cpu-checkpoint-v1\\current14188-awp-root-static-trace-v1.json": "91CD56025798E6D095F74DDCE9F07A594C43D230B9D8373443CE1800549059D9",
+    "C:\\demoparser\\DemoWriter\\reports\\build-transition-14188-20261001\\corrected-wa-native-noimage-v1\\attachment-model-orders-14188-awp-v2.json": "1FB905E7555A310D291C79B8289EBA1B80948B2CCE1F97A7BDFF5F396CD36EDB",
+    "C:\\demoparser\\DemoWriter\\tools\\weapon_zoo\\read_owned_awp_phase_operands_14188_v4.py": "CC4CB96B97DCFD000A1CC2F43218B505ECD63E99EDBA0BB79AA3EBCDE2730898",
+    "C:\\demoparser\\DemoWriter\\reports\\build-transition-14188-20261001\\corrected-wa-native-noimage-v1\\current14188-world-schema-v1.json": "4BB55EDBADD211C198F00ECBEFA8DF4CD465C73F086C7DC004CE332A49D0052C",
+    "C:\\demoparser\\DemoWriter\\reports\\build-transition-14188-20261001\\scene-rtti-ancestry-v1.json": "6737E0CD3E551A3B32836852AF92D49F0811629D80FDA93D0F9A061628CA4586",
+    "C:\\demoparser\\DemoWriter\\reports\\build-transition-14188-20261001\\corrected-wa-native-noimage-v1\\attachment-model-orders-14188-v4.json": "54E75743EB37BC695DFCD1ABB1B259F071EA203153C17B39D952B0AFFD0E9864",
+    "C:\\demoparser\\DemoWriter\\tools\\weapon_zoo\\read_owned_awp_phase_operands_14188_v5.py": "F06D1976B4A591EC152891031841335C03BBA270BE7B5141FB6868E3BD856273",
+    "C:\\demoparser\\DemoWriter\\reports\\build-transition-14188-20261001\\corrected-wa-native-noimage-v1\\read_owned_world_14188_v2.py": "6F23C05BF18E1D60CA8453377613AB2B71A2D6216E713373C53AE767F4E41D84",
+    "H:\\ag2-parity\\native-finalization-20260930\\owned-native-import-run-14188-cpu-v10-selector-capture-v1\\inputs\\pause-reader\\pause_state_reader_v3-14188.py": "F28CD2F8A35E7BED72AF2AA9FA6575DCFAFD222946D1E4530D6358E5337E7FB8",
+    "H:\\ag2-parity\\native-finalization-20260930\\owned-native-import-run-14188-cpu-v10-selector-capture-v1\\inputs\\pause-reader\\engine-demo-pause-state-static-proof-v3-14188.json": "B613D34D3AABDC053CFFD1E8C435F2026F88041172FFB406823D1FCB7C6E405D",
+    "C:\\demoparser\\DemoWriter\\tools\\native_build_14188.py": "C8574621B90B25A7FF45554BEB951A589FACE00B1CD1B2A90C4A59FEA4FB96E9",
+    "C:\\demoparser\\DemoWriter\\tools\\read_owned_body_context_14188_v7.py": "DAF0DF742106A3CFD194AC501B9C9D07088EE5ED96E4C6D6EF376643EDBFBE24",
+    "C:\\demoparser\\DemoWriter\\reports\\build-transition-14188-20261001\\corrected-wa-native-noimage-v1\\read_world_failure_evidence_14188_v1.py": "3C602934AF17DF80140506A9E0AEA262D0DB1F08EF5376BE658F1C35C859F4C9",
+    "C:\\demoparser\\DemoWriter\\reports\\build-transition-14188-20261001\\reader-static-anchors-v1.json": "F4F9E65EBDEC45FDF7A0E17F43688A78E6C322E5C71F48FCE96468E6F2729B6C",
+    "C:\\demoparser\\DemoWriter\\reports\\presentation-debug-20260930\\client-9ddf-body-static-compatibility-20261001\\cfg-clock-comparison.json": "A6B0BCF5583DDEC8EA1980DF3642A87A136D414FEB903D3B3D9C56B16CF4C69F",
+    "C:\\demoparser\\DemoWriter\\tools\\native-inspect-probe.py": "EF306D20BA779DC4B47F3FED2B682B713D15910BC48BB38E20199C9BA2484B6D",
+    "C:\\demoparser\\DemoWriter\\reports\\presentation-debug-20260930\\body-predicate-diagnostic-14188-v1-20261001\\static-dependencies-14188.json": "4FDE212DB16D99BB4F9E64AC8374653E18A7199EECAECB8BFC34BE288D1A3E5E",
+    "C:\\demoparser\\DemoWriter\\tools\\weapon_zoo\\read_owned_pause_client_clock_14188_v1.py": "7301A5E23B897C111A6493E090671013C3A637A2578C968DF8EA1D50E1E5D736",
+    "H:\\ag2-parity\\native-finalization-20260930\\profile\\current-demo-public-tick-and-pause-accessor-static-audit-v3.json": "95FA4DA8F50CB7995B9616A4CBDDEE65BC8B12832CF0520012389DA2479A9C78",
+    "H:\\ag2-parity\\native-finalization-20260930\\profile\\current-demo-goto-step-boundary-static-audit-v6-correction.md": "E2A712DFE7B823D035996BCE96D186A34B0DD7B126C1C51240D1BF7DE07DBF3D",
+    "H:\\ag2-parity\\native-finalization-20260930\\current14188-observer-boundaries-v1\\engine-pause-direct-cfg-comparison.json": "9DFA882A81B8C0CB0C04F484317BCBD9D0AA657B26532D506A557F824F83A1A4",
+    "C:\\demoparser\\DemoWriter\\reports\\build-transition-14188-20261001\\two-tick-geometry-cpu-checkpoint-v1\\client-tick44-transient-write-independent-audit-v1.json": "BD48E90FE53432473373144CD510878AD88DE7DF9F0AA2A028AC477E20A2EED6",
+    "C:\\demoparser\\DemoWriter\\reports\\build-transition-14188-20261001\\two-tick-geometry-cpu-checkpoint-v1\\client-tick44-save-restore-ghidra-v1.json": "FA61017D5933E2466EF8343F197655AC6A5D328F6E786E5C577628AE26BB694D",
+    "C:\\demoparser\\DemoWriter\\reports\\build-transition-14188-20261001\\inputs\\client_9ddf30d68b8ef666.dll": "9DDF30D68B8EF66607783D418C4F74A6004CF2104572E6C630625E52C1C1202D",
+    "C:\\demoparser\\DemoWriter\\tools\\weapon_zoo\\engine_pause_two_pass_14188_v2.py": "49BD823E51A9E3C93DEC435E51E194F84DC29B3533CB7B29D1F024B40FFD12B9",
+    "C:\\demoparser\\DemoWriter\\tools\\weapon_zoo\\read_owned_generated_body_state_14188_v1.py": "2D19A5042A3E4AFA5ACC31979359E54DEFB60B75ACF64A92AC0181B62AC50EA8"
+  },
+  "tests": {
+    "command": "python -m unittest tools.weapon_zoo.test_generated_body_batch_restore_14188_v1 -v",
+    "passed": 9,
+    "exit_code": 0,
+    "chunk": "08ea1f",
+    "positive_fixture": "Synthetic process-memory and clock/context I/O; actual sample_pawn/acquire/RTTI/identity/engine proof validator executed. Not native zero evidence."
+  },
+  "reader_output_schema": "owned-generated-body-state-batch.14188.v1",
+  "expected_scope": {
+    "boundary_ticks": [
+      1548,
+      2548
+    ],
+    "pawns": [
+      95,
+      143,
+      152,
+      177,
+      211,
+      213,
+      298,
+      302,
+      326,
+      381
+    ],
+    "rows_per_session": 10,
+    "total_rows": 20
+  },
+  "operations": {
+    "memory_read_only": true,
+    "native_function_calls": 0,
+    "process_memory_writes": 0,
+    "console_commands": 0,
+    "images": 0,
+    "skeleton_buffer_or_mask_reads": 0,
+    "AWP_required": false,
+    "named_selector_required": false
+  },
+  "guards": [
+    "Initial/final original owned PID/birth/token + exact executable/module paths/hashes",
+    "Entity-system join initial/final",
+    "Three qualified pause/context/pointer/finite raw clock brackets, two exactly equal ten-pawn passes",
+    "Current pawn/full generation, body primary RTTI, exact scene VT/COL pair/primary ancestry, scene owner/parent0, exact shipped per-actor model",
+    "Fresh identity/body/scene/RTTI/model-pointer rereads inside each pawn sample",
+    "Finite exact angle and XYZ byte decoding"
+  ],
+  "zero_qualifier": "Separate pure Python admission requires original closed two-case receipts/raw archive pins and exact typed external tick dictionary brackets; raw12B positive-zero only. Native angle bytes remain diagnostic, not a wire restore encoder.",
+  "future_private_BorrowedBodyValue_chain": "Requires additive RustV3 proof admission and six donor group application. Frozen RustV2 unchanged. No application authorized by this CPU review.",
+  "native_restore_qualified": false,
+  "DEM_written": false,
+  "acceptance": false
+}

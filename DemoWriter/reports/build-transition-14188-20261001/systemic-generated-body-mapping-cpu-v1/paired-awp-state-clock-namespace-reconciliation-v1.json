@@ -1,0 +1,263 @@
+{
+  "schema": "paired-awp-state-clock-namespace-reconciliation.14188.v1",
+  "created_utc": "2026-10-02T10:49:29.668710+00:00",
+  "parent_retained_state_review": {
+    "path": "C:\\demoparser\\DemoWriter\\reports\\build-transition-14188-20261001\\systemic-generated-body-mapping-cpu-v1\\paired-awp-retained-state-independent-review-v1.json",
+    "sha256": "DE36EED6CD8BFA4E93212847B0E9E28E727F108EE78415D2E963F0091F6D5B7E"
+  },
+  "closed_prior_phase_result": {
+    "path": "C:\\demoparser\\DemoWriter\\.scratch\\awp-phase-root-diagnostic-v2-root\\result.json",
+    "sha256": "F311252C93BEB6C95B7861349C2168731771EB53DF63D257370AD9ECF28E3DCF"
+  },
+  "closed_prior_cases": [
+    {
+      "case": {
+        "label": "reference-b3fe",
+        "candidate": "C:\\demoparser\\DemoWriter\\.scratch\\wb326-inventory-v10-run-root\\run-0d616164a9\\ag2replay_0d616164a9.dem",
+        "candidate_sha256": "B3FE51667E28B0747EE302D577C9EF8EC4B2537CFFBE26489F62D654DDAAB5EA",
+        "source_pawn_index": 165,
+        "public_tick": 6988,
+        "backward_anchor_tick": 7600,
+        "source_actor": "Stone",
+        "recorded_name": "Stone",
+        "expected_model": "agents/models/ctm_sas/ctm_sas.vmdl",
+        "purpose": "fresh matched current reference operand diagnostic"
+      },
+      "words_archive": {
+        "path": "C:\\demoparser\\DemoWriter\\.scratch\\awp-phase-root-diagnostic-v2-root\\reference-b3fe\\reference-b3fe-controller-words.json",
+        "sha256": "9E6277BCA63F8FB269D00CDED09A8776862FD075F6C6F3CE74A5598F10789FEF"
+      },
+      "external_public_tick_bracket": [
+        {
+          "stable_reads": [
+            6988,
+            6988
+          ],
+          "tick": 6988
+        },
+        {
+          "stable_reads": [
+            6988,
+            6988
+          ],
+          "tick": 6988
+        }
+      ],
+      "controller_b0_c3_raw_hex": "000000000078b64300000000000000000000803f",
+      "native_sequence_u32": 0,
+      "float_words": {
+        "m_flSeqStartTime": {
+          "raw_hex": "0078b643",
+          "u32": 1136031744,
+          "f32": 364.9375,
+          "finite": true
+        },
+        "m_flSeqFixedCycle": {
+          "raw_hex": "00000000",
+          "u32": 0,
+          "f32": 0.0,
+          "finite": true
+        },
+        "m_flPlaybackRate": {
+          "raw_hex": "0000803f",
+          "u32": 1065353216,
+          "f32": 1.0,
+          "finite": true
+        },
+        "m_flAnimTime": {
+          "raw_hex": "0078b643",
+          "u32": 1136031744,
+          "f32": 364.9375,
+          "finite": true
+        },
+        "m_flSimulationTime": {
+          "raw_hex": "0052be43",
+          "u32": 1136546304,
+          "f32": 380.640625,
+          "finite": true
+        }
+      },
+      "native_simulation_minus_start_seconds": 15.703125,
+      "native_simulation_minus_animtime_seconds": 15.703125,
+      "normal_owned_exit_code": 0,
+      "cleanup": {
+        "session_path": "C:\\demoparser\\DemoWriter\\.scratch\\awp-phase-root-diagnostic-v2-root\\reference-b3fe\\session.json",
+        "session_sha256": "1F3DD93FDD35A857213D49F3B5F802355ADE5E6442EB42C058DD1A1B42B039C0",
+        "owned_pid_released": 96128,
+        "normal_finish": true,
+        "config_restored": true
+      }
+    },
+    {
+      "case": {
+        "label": "candidate-b337",
+        "candidate": "C:\\demoparser\\DemoWriter\\.scratch\\awp-animtime-native-premise-schedule-v2\\awp-animtime-diagnostic.dem",
+        "candidate_sha256": "B3376CFAF57282C53BA0C6859B8EAD751AC23C8A4E137D9B6BAFBF0A55DD38D4",
+        "source_pawn_index": 326,
+        "public_tick": 1549,
+        "backward_anchor_tick": 7750,
+        "source_actor": "Stone",
+        "recorded_name": "Srb-011",
+        "expected_model": "agents/models/ctm_sas/ctm_sas.vmdl",
+        "purpose": "fresh failed B337 diagnostic operands; no promotion"
+      },
+      "words_archive": {
+        "path": "C:\\demoparser\\DemoWriter\\.scratch\\awp-phase-root-diagnostic-v2-root\\candidate-b337\\candidate-b337-controller-words.json",
+        "sha256": "3D7BE31A771059207D92BBD76CD73FF9C6CFC5BF7EC119DA9CAD772DA095FE69"
+      },
+      "external_public_tick_bracket": [
+        {
+          "stable_reads": [
+            1549,
+            1549
+          ],
+          "tick": 1549
+        },
+        {
+          "stable_reads": [
+            1549,
+            1549
+          ],
+          "tick": 1549
+        }
+      ],
+      "controller_b0_c3_raw_hex": "0000000080fdde4400000000000000000000803f",
+      "native_sequence_u32": 0,
+      "float_words": {
+        "m_flSeqStartTime": {
+          "raw_hex": "80fdde44",
+          "u32": 1155464576,
+          "f32": 1783.921875,
+          "finite": true
+        },
+        "m_flSeqFixedCycle": {
+          "raw_hex": "00000000",
+          "u32": 0,
+          "f32": 0.0,
+          "finite": true
+        },
+        "m_flPlaybackRate": {
+          "raw_hex": "0000803f",
+          "u32": 1065353216,
+          "f32": 1.0,
+          "finite": true
+        },
+        "m_flAnimTime": {
+          "raw_hex": "80fdde44",
+          "u32": 1155464576,
+          "f32": 1783.921875,
+          "finite": true
+        },
+        "m_flSimulationTime": {
+          "raw_hex": "00f4e044",
+          "u32": 1155593216,
+          "f32": 1799.625,
+          "finite": true
+        }
+      },
+      "native_simulation_minus_start_seconds": 15.703125,
+      "native_simulation_minus_animtime_seconds": 15.703125,
+      "normal_owned_exit_code": 0,
+      "cleanup": {
+        "session_path": "C:\\demoparser\\DemoWriter\\.scratch\\awp-phase-root-diagnostic-v2-root\\candidate-b337\\session.json",
+        "session_sha256": "EDAC8605785B95518B68273789DB6034DEB45F31B093087E84E2A4D67FFFFD7D",
+        "owned_pid_released": 257612,
+        "normal_finish": true,
+        "config_restored": true
+      }
+    }
+  ],
+  "exact_network_clock_offset": {
+    "tick_offset": 90815,
+    "observed_native_interval": 0.015625,
+    "seconds": 1418.984375,
+    "verified_native_start_animtime_simtime_offset_matches": true
+  },
+  "current_pair_is_different_candidate": {
+    "reference": "B3FE51667E28B0747EE302D577C9EF8EC4B2537CFFBE26489F62D654DDAAB5EA",
+    "candidate": "6B61DAD8D2337336FF632B541A90F12114E81D4F2D0D0755863EB7A086FDC03B",
+    "native_sequence_start_animtime_words_for_6b61": "not sampled by current paired cache producer; unknown",
+    "wire_resident_namespace": "B3FE493/class189/serial116 public6988 versus198F574/class184/serial483 public1549; weapon rows unchanged in systemic6B61 transfer",
+    "sequence_resident_values": {
+      "donor": {
+        "path": [
+          4,
+          9
+        ],
+        "parser_variant": "U64(1)"
+      },
+      "target": {
+        "path": [
+          4,
+          9
+        ],
+        "parser_variant": "U64(5)"
+      }
+    },
+    "start_resident_values": {
+      "donor": {
+        "path": [
+          4,
+          10
+        ],
+        "parser_variant": "F32(364.9375)"
+      },
+      "target": {
+        "path": [
+          4,
+          10
+        ],
+        "parser_variant": "F32(1776.0938)"
+      }
+    },
+    "gameplay_timestamp_resident_values": {
+      "donor": {
+        "path": [
+          101
+        ],
+        "parser_variant": "F32(364.9375)"
+      },
+      "target": {
+        "path": [
+          138
+        ],
+        "parser_variant": "F32(1776.0938)"
+      }
+    },
+    "raw_packet_bits_limit": "These parser resident exports provide decoded Variant displays and exact field paths, not the original packet encoded bit bytes. No raw varint bytes or native sequence number are fabricated from them.",
+    "target_time_comparison_limit": "Absolute sequence/timestamp values cannot be compared across case clocks. Donor start mapped by qualified offset is1783.921875; target parser display1776.0938 remains distinct, but current6B61 native start/AnimTime must be read before native age inference."
+  },
+  "deploy_namespaces": {
+    "native_saved_world8": {
+      "donor": 18081,
+      "target": 113661,
+      "donor_plus_tick_offset": 108896,
+      "remaining_difference": 4765
+    },
+    "resident_parser_variants": {
+      "donor": {
+        "path": [
+          113
+        ],
+        "value": "U32(36162)"
+      },
+      "target": {
+        "path": [
+          139
+        ],
+        "value": "U32(227322)"
+      }
+    },
+    "interpretation": "Native versus parser quantities differ exactly by2 in these saved rows. This addendum does not equate their encodings or reinterpret decoder behavior without proof."
+  },
+  "scope": {
+    "prior_f311": "Two closed native B3FE/B337 phase operand cases, controller words/relative ages agree after exactclock offset; this does not prove weapon-root pose parity.",
+    "current_source_cache": "Failed reference first chain/root retained as unadmitted; pointer/count/mask changed, no complete two-pass root or callback phase.",
+    "current_target_cache": "6B61 two-pass evaluated-cache body94/five required roots stable; unused weapon invalid bits retained.",
+    "comparison": "Cross-case strict weapon-root parity remains unqualified; no sequence/time patch justified."
+  },
+  "acceptance": false,
+  "physical_acceptance": false,
+  "native_reads_performed": 0,
+  "DEM_writes": 0
+}

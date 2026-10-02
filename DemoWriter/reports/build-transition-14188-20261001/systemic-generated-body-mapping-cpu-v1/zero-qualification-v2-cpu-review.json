@@ -1,0 +1,36 @@
+{
+  "schema": "generated-body-zero-closed-session-cpu-review.14188.v2",
+  "created_utc": "2026-10-02T06:47:42.788323+00:00",
+  "scope": "Additional stored loaded-candidate/closed-session joins only; original V1 raw20rows/pause proof remains mandatory. No native zero results currently admitted.",
+  "pins": [
+    {
+      "path": "C:\\demoparser\\DemoWriter\\tools\\weapon_zoo\\qualify_generated_body_zero_restore_14188_v2.py",
+      "sha256": "9778B6E49CF80CDB31B055B92F7C958BB378AC3956EFDCF8ED92C821E580BF53"
+    },
+    {
+      "path": "C:\\demoparser\\DemoWriter\\tools\\weapon_zoo\\test_generated_body_closed_session_14188_v2.py",
+      "sha256": "F8A674D23B79C91DAC2DE1141D7AF04745D810E45EF9B64E0923956311299D49"
+    },
+    {
+      "path": "C:\\demoparser\\DemoWriter\\tools\\weapon_zoo\\qualify_generated_body_zero_restore_14188_v1.py",
+      "sha256": "CC6F3975EACBD2FA43E1B4189C00B15ABF801564FAAB1D5BFE1F26A6F996D93B"
+    }
+  ],
+  "tests": {
+    "command": "python -m unittest tools.weapon_zoo.test_generated_body_closed_session_14188_v2 -v",
+    "passed": 3,
+    "exit_code": 0,
+    "chunk": "0fca0d",
+    "fixture": "Actual archived session/owner shape with explicitly synthetic198F candidate alias, not native evidence."
+  },
+  "joins": [
+    "Actual original plan path/hash and exact planned case rows",
+    "Original owner demo SHA/birth/token verification",
+    "Closed session loaded demo SHA, PIDreleased, lookat_restored, birth/token",
+    "No case diagnostic_error",
+    "Unchanged V1 actual source/raw archive pins, owner/process/context and20 exact positive-zero rows"
+  ],
+  "native_restore_qualified": false,
+  "acceptance": false,
+  "DEM_written": false
+}

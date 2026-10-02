@@ -1,0 +1,30 @@
+{
+  "schema": "generated-body-batch-startup-cpu-independent-review.v1",
+  "created_utc": "2026-10-02T07:03:52.106678+00:00",
+  "CPU_review_pass": true,
+  "native_launched_by_reviewer": false,
+  "acceptance": false,
+  "pins": {
+    "C:\\demoparser\\DemoWriter\\tools\\weapon_zoo\\run_awp_generated_body_batch_14188_v2.py": "5A160E3383ABF33EB30BB5C8EE56543501032ECCF87FCC69B8854F516565016E",
+    "C:\\demoparser\\DemoWriter\\tools\\weapon_zoo\\test_awp_generated_body_batch_14188_v2.py": "39641FA490889D3CB8133A4FF92D2775CD423282AFF7BB168E83AFA1B67116E9",
+    "C:\\demoparser\\DemoWriter\\reports\\build-transition-14188-20261001\\two-tick-geometry-cpu-checkpoint-v1\\generated-body-batch-198f-v4-plan.json": "6BC50FBA5F33AC076F7BD14517ACCDECF962E2F5001180C9955B4E2F26534173"
+  },
+  "source_review": {
+    "runtime_delta": "v9.POSE17 replaced by actual base.POSE17; original run_case scalar archive/brackets/cleanup preserved",
+    "additive_ancestry": "V1 source/plan/failed partial preserved and pinned",
+    "reader_scope": "10 scalar-only body rows; no AWP/names/pose buffer reads",
+    "canonical_result": "original owned-controller-words-diagnostic-run.14188.v3 and case.words archive with two original exact_tick dictionaries"
+  },
+  "actual_regression": {
+    "command": "python -m unittest tools.weapon_zoo.test_awp_generated_body_batch_14188_v2.GeneratedBodyBatchTests.test_actual_run_case_resolves_base_pose17_and_startup_before_cursor -v",
+    "passed": 1,
+    "chunk": "c783a9",
+    "elapsed_seconds": 0.218,
+    "external_OS_and_lifecycle_I_O_mocked": true,
+    "real_pinned_pose17_and_startup_modules_imported": true
+  },
+  "limits": [
+    "No native-zero qualification or DEM application established by this review",
+    "Full compiled 40000 preparation fixture held until native acquisitions close"
+  ]
+}

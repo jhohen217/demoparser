@@ -1,0 +1,3505 @@
+{
+  "schema": "corrected-combined-noimage-native-plan.14188.v18-maintained",
+  "output": "C:\\demoparser\\DemoWriter\\.scratch\\noimage-v19-6b61-claude-v11",
+  "candidate": "C:\\demoparser\\DemoWriter\\.scratch\\systemic-body-state-198f-v1\\generated-body-state.dem",
+  "candidate_sha256": "6B61DAD8D2337336FF632B541A90F12114E81D4F2D0D0755863EB7A086FDC03B",
+  "pins": {
+    "C:\\demoparser\\DemoWriter\\reports\\build-transition-14188-20261001\\corrected-wa-native-noimage-v1\\run_corrected_combined_noimage_14188_v18_maintained.py": "4ED5AEDCC0432107E22A7055316CB85E7D92CCC1B788D20EFDDBDB0081061704",
+    "C:\\demoparser\\DemoWriter\\reports\\build-transition-14188-20261001\\corrected-wa-native-noimage-v1\\owned_passive_pose_helper_14188_v2.py": "699B8238C64646487B9E33A8898A90B20FCC57AC2410678479E960D6AA816BF6",
+    "C:\\demoparser\\DemoWriter\\reports\\build-transition-14188-20261001\\corrected-wa-native-noimage-v1\\passive-recorder-inputs-v3.json": "A4145E495AD1E8CF3C00F8FDE2838082A544841E6E19493FBEFDBDEEAA8DA27E",
+    "C:\\demoparser\\DemoWriter\\reports\\build-transition-14188-20261001\\clean-recovery-diagnostic-manifest-v1\\manifest-event76277-current.json": "1B5B2967B3BBA2293E5E86690ADEF05681400206432EC7754238CEB87578218B",
+    "H:\\ag2-parity\\native-finalization-20260930\\clean-cs2-recovery-control-v3\\collect_conversion_lane_census_14188_v4_event76277.ps1": "32ACACB923CFB94DCA0FFA483A1ACA464C5134023701E55C8153B9A11D7B9B28",
+    "C:\\temp\\ag2-native-finalization-20260930\\lookat.txt": "8113F3E307FCDF61AD7B7A1E6B6A5C6B6140C60EDBC3332D139BEEDE9A4472F7",
+    "C:\\demoparser\\DemoWriter\\reports\\build-transition-14188-20261001\\corrected-wa-native-noimage-v1\\read_owned_world_14188_v11_volatile_eflags_comparison.py": "5BF5CE79AA8733B06362D2CF8E0A96AC8E05177D3C2EA1F9C3B1DEE854693E6A",
+    "C:\\demoparser\\DemoWriter\\reports\\build-transition-14188-20261001\\corrected-wa-native-noimage-v1\\read_body_render_objects_14188_v1.py": "DCD92EA32DC2540C55801A137EBFCD65B728774F37A36CFA247BFC70A70D278B",
+    "C:\\demoparser\\DemoWriter\\reports\\build-transition-14188-20261001\\corrected-wa-native-noimage-v1\\audit_native_presentation_14188_v3_source_alive.py": "73D1A0389F4678D90068FE6A987CC52458EAE486CAFC1FA326DBA3F68AF3E77D",
+    "C:\\demoparser\\DemoWriter\\reports\\build-transition-14188-20261001\\corrected-wa-native-noimage-v1\\current14188-presentation-assets-v2.json": "C71C812223C6D666EE50CA2D7990E0545C0DD99EEC0265A37217BB8EA8E500FC",
+    "C:\\demoparser\\DemoWriter\\.scratch\\current14188-presentation-assets-v1\\item-schema\\scripts\\items\\items_game.txt": "1EDEA31EF2AF0A46D1B38B4E4A6337DE534BB61629F4B527137617EF03879FED",
+    "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_dir.vpk": "FAC8FF988AB9A20C3175C33FD4C5196DA3798A0DDCEA9FE0A5565AB33CFFB5A9",
+    "C:\\demoparser\\DemoWriter\\reports\\build-transition-14188-20261001\\corrected-wa-native-noimage-v1\\current14188-world-schema-v1.json": "4BB55EDBADD211C198F00ECBEFA8DF4CD465C73F086C7DC004CE332A49D0052C",
+    "C:\\demoparser\\DemoWriter\\reports\\build-transition-14188-20261001\\corrected-wa-native-noimage-v1\\world-census-schema-static-v1.json": "51A4EC671E0221CE2F3357B4945A37CFA78FF58ABF0ACDAA7176CB9EA7A0ED8B",
+    "C:\\demoparser\\DemoWriter\\reports\\build-transition-14188-20261001\\body-readiness-static-v1\\readiness_snapshot_14188_v2.py": "776783E13FC31A16FC6E3AB307E1B5666191363929F34DA99637F0D01F5D9FCC",
+    "C:\\demoparser\\DemoWriter\\reports\\build-transition-14188-20261001\\body-phase0-history-v2\\phase0_history_snapshot_14188_v2.py": "595D04E85CF0A36CFDEE556BDC4344D46440A8511FBCD483D52298FE3162ABE8",
+    "C:\\demoparser\\DemoWriter\\reports\\build-transition-14188-20261001\\corrected-wa-native-noimage-v1\\select_reciprocal_named_chase_14188_v3.py": "9645E3CFE2C81A55E24F8BADF7D40D8B4B944B3CD24F5CF420550567697CD024",
+    "C:\\demoparser\\DemoWriter\\tools\\weapon_zoo\\read_owned_controller_names_14188_v3.py": "9A5EF9540ED66E75E7F4DF3CB25018259FBDA6F7F7AF32DEDF06F70E4D58E6B5",
+    "C:\\demoparser\\DemoWriter\\reports\\build-transition-14188-20261001\\wb326-opening-inventory-v10\\final-graft-wB-replacement-manifest-v1.json": "2C4B56C1DD279D3A3D3CC1CF5741D269D2E8541F2D203D0814ED015F6BC783D6",
+    "C:\\demoparser\\DemoWriter\\.scratch\\final-graft-cumulative-v6-wb326-v10\\_executor\\execution-receipt.json": "7314FCD9BB140FC29329B3333895998E097D9E3101AFF050EC489E8E0450C6AF",
+    "C:\\demoparser\\DemoWriter\\.scratch\\final-graft-cumulative-v6-wb326-v10\\wF2\\graft-report.json": "AD9FE98BACDB68BB9F8BB244CDEFEE0EE74BD1BE1E83064166E9139A175BDF74",
+    "C:\\demoparser\\DemoWriter\\.scratch\\wb326-preservation-audit-v1\\report.json": "03F205A0284795CBF53F8CA62FAFAE039E893ECE372B890F5F55EE8849A804A0",
+    "C:\\demoparser\\DemoWriter\\.scratch\\wb326-preservation-audit-v1\\events\\report.json": "C52A06DF8FA8148C28B306B36A6620786768AB0959B5F3B7084287587F7E4786",
+    "C:\\demoparser\\DemoWriter\\.scratch\\wb326-preservation-audit-v1\\motion.json": "96E65BB9E625BB4B09C767C178E7765A0B3EFBC198482EFE17DDC36F371E5ABB",
+    "C:\\demoparser\\DemoWriter\\.scratch\\wb326-preservation-audit-v1\\inventory.json": "6804F482304659473A3AE9FC059843A3140BF92F328282B46B7819264498B8C0",
+    "C:\\demoparser\\DemoWriter\\.scratch\\wb326-preservation-audit-v1\\vectors.json": "3EF346F916C5D82E2467AA592330B136F34643C9A86554010CBD420FAE7057F8",
+    "C:\\demoparser\\DemoWriter\\.scratch\\wb326-preservation-audit-v1\\outside-recipe-fields.json": "E961795EE0EF4DBF5CBE26D8794D4B018D3383FDF8426D971BFFA6ADEA134AEF",
+    "C:\\demoparser\\DemoWriter\\tools\\native_build_14188.py": "C8574621B90B25A7FF45554BEB951A589FACE00B1CD1B2A90C4A59FEA4FB96E9",
+    "C:\\demoparser\\DemoWriter\\tools\\read_owned_body_context_14188_v7.py": "DAF0DF742106A3CFD194AC501B9C9D07088EE5ED96E4C6D6EF376643EDBFBE24",
+    "C:\\demoparser\\DemoWriter\\tools\\read_observer_camera_state_14188.py": "1F6DD770CF0A6138D9EB68A202036C2A74C26EEF1A1B2D8B2082C4D1E5367796",
+    "C:\\demoparser\\DemoWriter\\tools\\probe_native_hud_14186.py": "569E8FFFAE2D5AF9650E52EFA81B2A7EF2B4F687EE9970633F4499D25C981AD4",
+    "C:\\demoparser\\DemoWriter\\reports\\build-transition-14188-20261001\\corrected-wa-native-noimage-v1\\run_corrected_combined_noimage_14188_v14.py": "04C357817386934595B192DD436E001D6560A79BCDDFC0885C34B0A348412841",
+    "C:\\demoparser\\DemoWriter\\tools\\probe_native_viewmodel_14183.py": "4216942544D06CC3703545F3F7A1C23D754EBB98D2684F1202ACAAF412A290C2",
+    "C:\\demoparser\\DemoWriter\\.scratch\\systemic-body-state-198f-v1\\generated-body-state.dem": "6B61DAD8D2337336FF632B541A90F12114E81D4F2D0D0755863EB7A086FDC03B",
+    "C:\\demoparser\\DemoWriter\\.scratch\\wA-v28-lookahead0-graft-20261001\\graft\\weapon-gate-source.csv": "071B2AFE1D19563AF31EDBB3F58CB64BD8C1B67EA4498F8CC79317029E1BF693",
+    "H:\\ag2-parity\\native-finalization-20260930\\owned-native-import-run-14188-cpu-v9-v8-producer-bound\\inputs\\helper\\ag2-current-native-pose-capture.py": "418EDF782E75615FE3391D7AD2F67B50FF9B956B65898BFB5D5E006D3995B251",
+    "H:\\ag2-parity\\native-finalization-20260930\\owned-native-import-run-14188-cpu-v9-v8-producer-bound\\candidate-manifest.json": "4A8D9961F8C11626CE9E9EB91FE53CBC1C4DA06D80A0F60A4DBE939C4BEB0910",
+    "C:\\demoparser\\DemoWriter\\reports\\build-transition-14188-20261001\\installed-build-manifest.json": "91917793E96FEC8C0B138AF7FE69EB2EEF440E8820E467E80A3430EF6A0F64F6",
+    "H:\\ag2-parity\\native-finalization-20260930\\owned-native-import-run-14188-cpu-v9-v8-producer-bound\\inputs\\v7-profile\\current14188-port-profile-v1.json": "0DE0EC4ED06F4526BB1F12F9FC5DEA49E631CC852106EEA588C24993A0C00F20",
+    "H:\\ag2-parity\\native-finalization-20260930\\owned-native-import-run-14188-cpu-v9-v8-producer-bound\\inputs\\resident-reader\\reader-v5b-pins.json": "A597BD6EBF96E0CA4AAF8732BA34793BD3D723DDAEF09D975AAC5A7F0A0A281F",
+    "H:\\ag2-parity\\native-finalization-20260930\\owned-native-import-run-14188-cpu-v9-v8-producer-bound\\inputs\\v7-profile\\seal.json": "83C60D2B85A1A0877AA317CB163F77839E6F5E8724A52C09E48B7AD5E29BEF3C",
+    "H:\\ag2-parity\\native-finalization-20260930\\owned-native-import-run-14188-cpu-v9-v8-producer-bound\\inputs\\v7-profile\\render_pose.rs": "9E328D8C0A727327D00F57F2CA328DC3C6AEB47195FC11A6EFB441ECE6444BFB",
+    "H:\\ag2-parity\\native-finalization-20260930\\owned-native-import-run-14188-cpu-v9-v8-producer-bound\\inputs\\v8-producer\\src\\recipe_import_trace.rs": "370BCE1F3C838525892F4EF3EC12EA1C6B26F9B05228582237D4AF622BB8A91D",
+    "H:\\ag2-parity\\native-finalization-20260930\\owned-native-import-run-14188-cpu-v9-v8-producer-bound\\inputs\\resident-reader\\dependencies.json": "CF3A24EB6717C2B3537E194CC1AD51733C0632B7A62E4DFB62054EA90978DD14",
+    "H:\\ag2-parity\\native-finalization-20260930\\owned-native-import-run-14188-cpu-v9-v8-producer-bound\\inputs\\v7-profile\\root-review-v1.json": "E900A71EA6A9B05F2B91D8B5A07512BF8944A313C55510C6B658DB78100B3C3F",
+    "H:\\ag2-parity\\native-finalization-20260930\\owned-native-import-run-14188-cpu-v9-v8-producer-bound\\inputs\\v8-producer\\producer-seal-v8.json": "D3E924AE9CDCDC33A8EF00E2B6E15F7C473986D00A0706DA1461C00173FD54C2",
+    "H:\\ag2-parity\\native-finalization-20260930\\owned-native-import-run-14188-cpu-v9-v8-producer-bound\\inputs\\v30-reference\\capture_step.py": "A001B4BFE45199BE368C4EE7FA124DB979410782D2ABCD71E6B02A8D7F0D1AA9",
+    "H:\\ag2-parity\\native-finalization-20260930\\owned-native-import-run-14188-cpu-v9-v8-producer-bound\\inputs\\v8-producer\\profile\\current14188-port-profile-v1.json": "0DE0EC4ED06F4526BB1F12F9FC5DEA49E631CC852106EEA588C24993A0C00F20",
+    "H:\\ag2-parity\\native-finalization-20260930\\owned-native-import-run-14188-cpu-v9-v8-producer-bound\\tests\\test_run_owned_import_capture.py": "15CD66D7ED68689FAD57FCB3B78A678932598A68A26C22276B95A2800A2CAC4A",
+    "H:\\ag2-parity\\native-finalization-20260930\\owned-native-import-run-14188-cpu-v9-v8-producer-bound\\inputs\\resident-reader\\resident_recipe_14188.py": "8659341205919291D4C0198FA580C016E9375C9E6C5632E162EE8002385A7B00",
+    "H:\\ag2-parity\\native-finalization-20260930\\owned-native-import-run-14188-cpu-v9-v8-producer-bound\\inputs\\v8-producer\\Cargo.lock": "86E40D24F80F6EAB9E2582AA05F98BDD912A39EA5B92B3FB5D339B0E213F61A6",
+    "H:\\ag2-parity\\native-finalization-20260930\\owned-native-import-run-14188-cpu-v9-v8-producer-bound\\inputs\\resident-reader\\scene-raw-pe-review.json": "66C9A72FD070DFC758762E31250A2E8EFC149620A6C57E705FFE107BFC2CA795",
+    "H:\\ag2-parity\\native-finalization-20260930\\owned-native-import-run-14188-cpu-v9-v8-producer-bound\\inputs\\v8-producer\\build-seal-v8.json": "69DAE258251F515A60E94281A8F5EC6F20C519968A0AC35B56060AA8AC153DF1",
+    "H:\\ag2-parity\\native-finalization-20260930\\owned-native-import-run-14188-cpu-v9-v8-producer-bound\\inputs\\pause-reader\\engine-demo-pause-state-static-proof-v3-14188.json": "B613D34D3AABDC053CFFD1E8C435F2026F88041172FFB406823D1FCB7C6E405D",
+    "H:\\ag2-parity\\native-finalization-20260930\\owned-native-import-run-14188-cpu-v9-v8-producer-bound\\inputs\\v30-reference\\run_owned_capture.py": "C422ABCCC68020CB5876AB073C4DF36ABD6F47AD109C57EDDACA2562F837399D",
+    "H:\\ag2-parity\\native-finalization-20260930\\owned-native-import-run-14188-cpu-v9-v8-producer-bound\\inputs\\resident-reader\\vector-layout-static-proof-v1.json": "5D810C300724DB90776782B1924D42055BE5638FB578A077F105FD3239F6414E",
+    "H:\\ag2-parity\\native-finalization-20260930\\owned-native-import-run-14188-cpu-v9-v8-producer-bound\\inputs\\v8-producer\\v8-json-serialization.patch": "30B5BDCE2DD565D81E1FB7F2096B4062FCAE409DD9E29B66DEDA5681CA3FFA4E",
+    "H:\\ag2-parity\\native-finalization-20260930\\owned-native-import-run-14188-cpu-v9-v8-producer-bound\\README.md": "FBD2448EDEA0450D2E9EBAF84B846D0615F0064D4014437C7473312FE040CBFC",
+    "H:\\ag2-parity\\native-finalization-20260930\\owned-native-import-run-14188-cpu-v9-v8-producer-bound\\native_backend.py": "AD5A16CEB40AC3B9600CCC880C25C018909C7D515AEF2FDAA10882788B9228E7",
+    "H:\\ag2-parity\\native-finalization-20260930\\owned-native-import-run-14188-cpu-v9-v8-producer-bound\\inputs\\v8-producer\\Cargo.toml": "7804AD9665336FC27249A05330B31EB6C8D4EF41FE145D66288CFB5EE86D8F3B",
+    "H:\\ag2-parity\\native-finalization-20260930\\owned-native-import-run-14188-cpu-v9-v8-producer-bound\\inputs\\helper\\owner_finish_adapter.py": "E62D8403E2934400AF4F4EBED743748D2E9A6D648403F1D7D249D028DD3B0C75",
+    "H:\\ag2-parity\\native-finalization-20260930\\owned-native-import-run-14188-cpu-v9-v8-producer-bound\\inputs\\pause-reader\\pause_state_reader_v3-14188.py": "F28CD2F8A35E7BED72AF2AA9FA6575DCFAFD222946D1E4530D6358E5337E7FB8",
+    "H:\\ag2-parity\\native-finalization-20260930\\owned-native-import-run-14188-cpu-v9-v8-producer-bound\\inputs\\v8-producer\\target\\release\\inject.exe": "7FE11EBE1D2B094B879D43794AD1F56DCFB6D3FE43F6AC68BE5EEAAFD8C96412",
+    "H:\\ag2-parity\\native-finalization-20260930\\owned-native-import-run-14188-cpu-v9-v8-producer-bound\\inputs\\v8-producer\\README.md": "D1E08F3E61F9BB5BFCCB34E11E1E87E879DBF7B3F86C1F015611C7C6487EFA0D",
+    "H:\\ag2-parity\\native-finalization-20260930\\owned-native-import-run-14188-cpu-v9-v8-producer-bound\\run_owned_import_capture.py": "13CD1BEFD3A4E385CDB307AEBCC7C3CB70E7FB910810E089A2C5FA44183117E4",
+    "H:\\ag2-parity\\native-finalization-20260930\\owned-native-import-run-14188-cpu-v9-v8-producer-bound\\inputs\\helper\\ag2-native-pose-capture.py": "2942A78B16223F49276002C2201F56294A1C84C0C46CE0EB87E7AEAEE34DE532",
+    "H:\\ag2-parity\\native-finalization-20260930\\owned-native-import-run-14188-cpu-v9-v8-producer-bound\\inputs\\v8-producer\\src\\render_pose.rs": "9E328D8C0A727327D00F57F2CA328DC3C6AEB47195FC11A6EFB441ECE6444BFB",
+    "H:\\ag2-parity\\native-finalization-20260930\\owned-native-import-run-14188-cpu-v9-v8-producer-bound\\inputs\\v8-producer\\target\\release\\bonehook.dll": "842CFA37C9D448CFBA0BBAF4FA8FD68B11ED4A539140AE7CE9B3E4B8EC42C62A",
+    "H:\\ag2-parity\\native-finalization-20260930\\ag2-actual-import-v8-json-serialization-candidate\\src\\lib.rs": "22CF203B333C6CF72243A08D9FF51AC143FE6248F693FAC0B9CD750D995B2B64",
+    "H:\\ag2-parity\\native-finalization-20260930\\ag2-actual-import-v8-json-serialization-candidate\\src\\entities.rs": "B5216CC22A0CF3C91E78EED663771FD93DCEF37C581EC393E76A0FD1301388C0",
+    "H:\\ag2-parity\\native-finalization-20260930\\ag2-actual-import-v8-json-serialization-candidate\\src\\pose_recorder.rs": "7D7BBC0F4E6B3A38F5E6E4C82CF3F229739F6E1D77E1C82B938E5BDC93BB7D65",
+    "H:\\ag2-parity\\native-finalization-20260930\\run-v28-paired-renderer-side-camera-v2.py": "B656F6E1D9AC7C81A1EE191598E7F1ECDC9D19AACC0CC5E73E95E9B0E03319D9",
+    "C:\\demoparser\\DemoWriter\\tools\\ag2_reenact_pilot\\fast_owned_guard_14188_v3.py": "A254804B76E8617A9CA2D7601BCDF7D61F2C38CD5C0E8A37997D56E7639879CF",
+    "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe": "8BB6FA8C283B4D92120B1EF249A9B311B0F804D4CABBE9981159976C8BE76A5E",
+    "C:\\demoparser\\DemoWriter\\.scratch\\current14188-presentation-assets-v1\\sas-DATA.txt": "2EAEAE35028BA770A584548252EBCFE4CE84969A5A1919E4E4D2719653320ECF",
+    "C:\\demoparser\\DemoWriter\\.scratch\\current14188-presentation-assets-v1\\phoenix-DATA.txt": "8314177A60A982376C69BB13543DF28479017661C21FF4A043802070A752F1A2",
+    "C:\\demoparser\\DemoWriter\\.scratch\\current14188-balkan-asset-cpu-v1\\DATA.txt": "477D91D249A83148B368B7A1E67A6D9510A2253C8F02423B59F05BCE1DB0B5A8",
+    "C:\\demoparser\\DemoWriter\\.scratch\\current14188-presentation-assets-v1\\push-DATA.txt": "2189293BD20BE1E10145C1FD40BE10148765061323033A96E6A4CBFF8EA8AAA1",
+    "C:\\demoparser\\DemoWriter\\.scratch\\current14188-presentation-assets-v1\\ursus-DATA.txt": "45745D0F20641A07CAD6057C5896971DFEE242C43E04CC5E4B9D34F7428BB212",
+    "C:\\demoparser\\DemoWriter\\.scratch\\current14188-presentation-assets-v1\\m4s-DATA.txt": "2CF46EF6140E035ED8868B25C5270C0E14EB33DB88807AB2A1CE40F6CC51660A",
+    "C:\\demoparser\\DemoWriter\\reports\\build-transition-14188-20261001\\corrected-wa-native-noimage-v1\\run_corrected_combined_noimage_14188_v16.py": "674C93E772D63B64FE9ADBBC5F8C238BB5BD0F94FD1EABA1D760DD873D12CC77",
+    "C:\\demoparser\\DemoWriter\\reports\\build-transition-14188-20261001\\corrected-wa-native-noimage-v1\\passive_owned_query_console_14188_v1.py": "BCD77161BF03433DA05A38815489D49616514024C3BD99D5808034C84B10E4B2",
+    "C:\\demoparser\\DemoWriter\\tools\\weapon_zoo\\engine_pause_two_pass_14188_v3.py": "E7EEE88CEAA4F1B070AE788FBEFD52AE6076B6677B9971C86F68B393442A755D",
+    "C:\\demoparser\\DemoWriter\\tools\\weapon_zoo\\read_owned_pause_client_clock_14188_v1.py": "7301A5E23B897C111A6493E090671013C3A637A2578C968DF8EA1D50E1E5D736",
+    "C:\\demoparser\\DemoWriter\\reports\\build-transition-14188-20261001\\corrected-wa-native-noimage-v1\\read_owned_world_14188_v3.py": "A436A039805A63E4A4857CF8153E54C5644A0C7D507F19041C04BBC41084DA91",
+    "C:\\demoparser\\DemoWriter\\reports\\build-transition-14188-20261001\\corrected-wa-native-noimage-v1\\read_owned_world_14188_v4.py": "573572F1E2C83294A97AFAB081F8E18CB45038C2BF47EDA0CC5499EBB56CEE40",
+    "C:\\demoparser\\DemoWriter\\reports\\build-transition-14188-20261001\\corrected-wa-native-noimage-v1\\read_owned_world_14188_v5.py": "40DD7C1B43F0AD721BDADD7C88295EFF23A79F1F1CB7ADA86ED7B5FE101C01D9",
+    "C:\\demoparser\\DemoWriter\\tools\\weapon_zoo\\read_legacy_viewmodel_slots_14188_v1.py": "4FB82F4E7B37A8B43026A01F80970597EDCA239411B3AA3C9F9A0DAA9DACE1F5",
+    "C:\\demoparser\\DemoWriter\\reports\\build-transition-14188-20261001\\corrected-wa-native-noimage-v1\\read_world_failure_evidence_14188_v1.py": "3C602934AF17DF80140506A9E0AEA262D0DB1F08EF5376BE658F1C35C859F4C9",
+    "C:\\demoparser\\DemoWriter\\tools\\read_observer_camera_state_14188_v2.py": "D16651C420B462D91BB04BD88FD63F87CC3520C006735E275AB8A3DF49694E6E",
+    "C:\\demoparser\\DemoWriter\\reports\\build-transition-14188-20261001\\corrected-wa-native-noimage-v1\\read_weapon_holster_cache_14188_v3.py": "9BAC6E873EDC5582F79866266109CDDFB59946BE3D0C8FA25618A15DB40A5505",
+    "C:\\demoparser\\DemoWriter\\reports\\build-transition-14188-20261001\\corrected-wa-native-noimage-v1\\run_corrected_combined_noimage_14188_v5.py": "AA6D3A80F1236C03AFD1F9A717DFE4F3F8E439390F1B9E87537EAABCD4796CC8",
+    "C:\\demoparser\\DemoWriter\\reports\\build-transition-14188-20261001\\inputs\\client_9ddf30d68b8ef666.dll": "9DDF30D68B8EF66607783D418C4F74A6004CF2104572E6C630625E52C1C1202D",
+    "C:/Program Files (x86)/Steam/steamapps/common/Counter-Strike Global Offensive/game/csgo/pak01_dir.vpk": "FAC8FF988AB9A20C3175C33FD4C5196DA3798A0DDCEA9FE0A5565AB33CFFB5A9",
+    "B:/kajiya-main/docs/ValveResourceFormat/CLI/bin/Debug/Source2Viewer-CLI.exe": "B251613984061163A905E736C0D8C1FBF97454FA64B703FFFB1920A45BCC9CF3",
+    "C:\\demoparser\\DemoWriter\\.scratch\\current14188-presentation-assets-v1\\extraction.json": "EA196ACC2E6336F02A65163A0823C96C1074AB13B622C85879C3EFC36B676080",
+    "C:\\demoparser\\DemoWriter\\reports\\build-transition-14188-20261001\\corrected-wa-native-noimage-v1\\current14188-presentation-assets-v1.json": "3FC543E1CB95AD2E11FAAFED23FDA1420867C74AE768C5030248FA20AD126E0C",
+    "C:\\demoparser\\DemoWriter\\.scratch\\current14188-balkan-asset-cpu-v1\\extraction.json": "032E38F60EBAFD11FDBEC9EA397DF9DA7C8B46A8F4D3D2A185672E9027753CDD",
+    "C:\\demoparser\\DemoWriter\\.scratch\\current14188-balkan-asset-cpu-v1\\DATA.stderr.txt": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+    "C:\\demoparser\\DemoWriter\\.scratch\\current14188-balkan-asset-cpu-v1\\RERL.txt": "C25429AF59D98B649FA115F6338264233B718E40D2439DB9301E7EA555B65FC9",
+    "C:\\demoparser\\DemoWriter\\.scratch\\current14188-balkan-asset-cpu-v1\\RERL.stderr.txt": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+    "C:\\demoparser\\DemoWriter\\reports\\build-transition-14188-20261001\\reader-static-anchors-v1.json": "F4F9E65EBDEC45FDF7A0E17F43688A78E6C322E5C71F48FCE96468E6F2729B6C",
+    "C:\\demoparser\\DemoWriter\\reports\\presentation-debug-20260930\\client-9ddf-body-static-compatibility-20261001\\cfg-clock-comparison.json": "A6B0BCF5583DDEC8EA1980DF3642A87A136D414FEB903D3B3D9C56B16CF4C69F",
+    "C:\\demoparser\\DemoWriter\\tools\\native-inspect-probe.py": "EF306D20BA779DC4B47F3FED2B682B713D15910BC48BB38E20199C9BA2484B6D",
+    "C:\\demoparser\\DemoWriter\\reports\\presentation-debug-20260930\\body-predicate-diagnostic-14188-v1-20261001\\static-dependencies-14188.json": "4FDE212DB16D99BB4F9E64AC8374653E18A7199EECAECB8BFC34BE288D1A3E5E",
+    "C:\\demoparser\\DemoWriter\\reports\\build-transition-14188-20261001\\corrected-wa-native-noimage-v1\\run_corrected_combined_noimage_14188_v4.py": "12A93D149F19B95A1CC7577FED0A356990C6F005B13059C160012917EAB9F04B",
+    "C:\\demoparser\\DemoWriter\\reports\\build-transition-14188-20261001\\corrected-wa-native-noimage-v1\\run_corrected_combined_noimage_14188_v6.py": "B59B19AA43DD31C12FB3C1CF5B006007564D9EA007B360768EFD3B0213F9CC75",
+    "C:\\demoparser\\DemoWriter\\reports\\build-transition-14188-20261001\\corrected-wa-native-noimage-v1\\run_corrected_combined_noimage_14188_v7.py": "7E911EA847C547BF612BD442D6F9C079F28AAAF5E9975942D595C981A77BE400",
+    "C:\\demoparser\\DemoWriter\\reports\\build-transition-14188-20261001\\corrected-wa-native-noimage-v1\\run_corrected_combined_noimage_14188_v8.py": "307EE5C79FE6734293606944C6B9672B4DC0C21780AD281CE15489DC312AB0D4",
+    "C:\\demoparser\\DemoWriter\\reports\\build-transition-14188-20261001\\corrected-wa-native-noimage-v1\\run_corrected_combined_noimage_14188_v9.py": "9C98DC3BC3D4547DAF4142773AEC457176A167F2E7BD44AED0AEC23452363DDF",
+    "C:\\demoparser\\DemoWriter\\reports\\build-transition-14188-20261001\\corrected-wa-native-noimage-v1\\run_corrected_combined_noimage_14188_v10.py": "A79E8EE0A995F651B0A91FFEA8F105F74C0141EBC8C1244A1720C01C464D1BC5",
+    "C:\\demoparser\\DemoWriter\\reports\\build-transition-14188-20261001\\corrected-wa-native-noimage-v1\\run_corrected_combined_noimage_14188_v11.py": "1BB2718F0B0CCB1179C86E64E2FAFA6D8DBBC9CFA80BE855845079AA201B2C27",
+    "C:\\demoparser\\DemoWriter\\reports\\build-transition-14188-20261001\\corrected-wa-native-noimage-v1\\run_corrected_combined_noimage_14188_v12.py": "413FE065A145CC3914DCF0A842665ECB26FD81E71B6DEA40BCABFB3AB8268E29",
+    "C:\\demoparser\\DemoWriter\\reports\\build-transition-14188-20261001\\corrected-wa-native-noimage-v1\\run_corrected_combined_noimage_14188_v13.py": "2BF340E33C533D4DA81BC3EE71D6688EA17809E47433A1A13BF13A7CBE4AAC97",
+    "C:\\demoparser\\DemoWriter\\reports\\build-transition-14188-20261001\\corrected-wa-native-noimage-v1\\read_owned_world_14188_v2.py": "6F23C05BF18E1D60CA8453377613AB2B71A2D6216E713373C53AE767F4E41D84",
+    "H:\\ag2-parity\\native-finalization-20260930\\owned-native-import-run-14188-cpu-v10-selector-capture-v1\\inputs\\pause-reader\\pause_state_reader_v3-14188.py": "F28CD2F8A35E7BED72AF2AA9FA6575DCFAFD222946D1E4530D6358E5337E7FB8",
+    "H:\\ag2-parity\\native-finalization-20260930\\owned-native-import-run-14188-cpu-v10-selector-capture-v1\\inputs\\pause-reader\\engine-demo-pause-state-static-proof-v3-14188.json": "B613D34D3AABDC053CFFD1E8C435F2026F88041172FFB406823D1FCB7C6E405D",
+    "H:\\ag2-parity\\native-finalization-20260930\\profile\\current-demo-public-tick-and-pause-accessor-static-audit-v3.json": "95FA4DA8F50CB7995B9616A4CBDDEE65BC8B12832CF0520012389DA2479A9C78",
+    "H:\\ag2-parity\\native-finalization-20260930\\profile\\current-demo-goto-step-boundary-static-audit-v6-correction.md": "E2A712DFE7B823D035996BCE96D186A34B0DD7B126C1C51240D1BF7DE07DBF3D",
+    "H:\\ag2-parity\\native-finalization-20260930\\current14188-observer-boundaries-v1\\engine-pause-direct-cfg-comparison.json": "9DFA882A81B8C0CB0C04F484317BCBD9D0AA657B26532D506A557F824F83A1A4",
+    "C:\\demoparser\\DemoWriter\\reports\\build-transition-14188-20261001\\two-tick-geometry-cpu-checkpoint-v1\\client-tick44-transient-write-independent-audit-v1.json": "BD48E90FE53432473373144CD510878AD88DE7DF9F0AA2A028AC477E20A2EED6",
+    "C:\\demoparser\\DemoWriter\\reports\\build-transition-14188-20261001\\two-tick-geometry-cpu-checkpoint-v1\\client-tick44-save-restore-ghidra-v1.json": "FA61017D5933E2466EF8343F197655AC6A5D328F6E786E5C577628AE26BB694D",
+    "C:\\demoparser\\DemoWriter\\reports\\build-transition-14188-20261001\\current14188-awp-holster-static-root-v1.json": "64AC9DF0331B881C3C0F0D3EBAE6DE0BFAA07DEF8C92C4643E9BB71E252C9CB0",
+    "C:\\demoparser\\DemoWriter\\tools\\weapon_zoo\\engine_pause_two_pass_14188_v2.py": "49BD823E51A9E3C93DEC435E51E194F84DC29B3533CB7B29D1F024B40FFD12B9",
+    "C:\\demoparser\\DemoWriter\\tools\\weapon_zoo\\run_noimage_validation_systemic_14188_v19.py": "754435F876EF14159B1821D0D5ACB0EBDD021F87D1A441ED59071A50AC2E13D7",
+    "H:\\demo-restore-20260924\\replay-pack-weapon-enforced\\v2\\plan-prev7.json": "DC0C8B66F635AB1F3F72BD805DB49515808DB0A37FD4D22F0035D22D7971CDCD",
+    "C:\\demoparser\\DemoWriter\\tools\\weapon_zoo\\admit_systemic_generated_body_candidate_14188_v1.py": "63FCB0E6D23B985B2DC293FCB46EC99D51A155024ED28A9073647158C99BCDA2",
+    "C:\\demoparser\\DemoWriter\\.scratch\\systemic-body-candidate-admission-v1\\admission.json": "C3E383D106D0C0D60C5C5FE234AE99424F688FC99BFBBB3DF2E83708BF57316B",
+    "C:\\demoparser\\DemoWriter\\.scratch\\systemic-body-state-198f-v1\\application-receipt.json": "C8DCAC557F8399D083A31E89B34390C0C9395FFB398427E8AF6A9948AB1399F9",
+    "C:\\demoparser\\DemoWriter\\.scratch\\systemic-body-preservation-v1\\report.json": "0C7CDFC229ACB994F78DD6B168636AEDE3863F709421361ED38DDC52D1D4C49A",
+    "C:\\demoparser\\DemoWriter\\.scratch\\systemic-body-structure-v1\\report.json": "70219270061235D1B25CDB85AF8CE9F16D5B160DCC4C31DDC4657D85D599EC36",
+    "C:\\demoparser\\DemoWriter\\.scratch\\final-graft-cumulative-v6-wb326-v10\\wF2\\old-demo-engine-recipes.dem": "198F381A900A9A14AFE2822AB746A4F6462434D15960EC080D5406CC78A820B6"
+  },
+  "private_artifact_admission": {
+    "lookat_path": "C:\\temp\\ag2-native-finalization-20260930\\lookat.txt",
+    "lookat_sha256": "8113F3E307FCDF61AD7B7A1E6B6A5C6B6140C60EDBC3332D139BEEDE9A4472F7",
+    "lookat_preserved": true,
+    "hook_log_path": "C:\\temp\\ag2-native-finalization-20260930\\bonehook.log",
+    "hook_output_path": "C:\\temp\\ag2-native-finalization-20260930\\corpse_pose_capture.jsonl",
+    "hook_log_absent": true,
+    "hook_output_absent": true
+  },
+  "groups": [
+    {
+      "seek": 2546,
+      "steps": [
+        2548
+      ],
+      "target": 143
+    },
+    {
+      "seek": 2545,
+      "steps": [
+        2547
+      ],
+      "target": 143
+    },
+    {
+      "seek": 2278,
+      "steps": [
+        2280
+      ],
+      "target": 95
+    },
+    {
+      "seek": 2277,
+      "steps": [
+        2279
+      ],
+      "target": 95
+    },
+    {
+      "seek": 2276,
+      "steps": [
+        2278
+      ],
+      "target": 95
+    },
+    {
+      "seek": 2178,
+      "steps": [
+        2180
+      ],
+      "target": 95
+    },
+    {
+      "seek": 2177,
+      "steps": [
+        2179
+      ],
+      "target": 95
+    },
+    {
+      "seek": 2176,
+      "steps": [
+        2178
+      ],
+      "target": 95
+    },
+    {
+      "seek": 2172,
+      "steps": [
+        2174
+      ],
+      "target": 326
+    },
+    {
+      "seek": 2171,
+      "steps": [
+        2173
+      ],
+      "target": 326
+    },
+    {
+      "seek": 2170,
+      "steps": [
+        2172
+      ],
+      "target": 326
+    },
+    {
+      "seek": 2169,
+      "steps": [
+        2171
+      ],
+      "target": 326
+    },
+    {
+      "seek": 2043,
+      "steps": [
+        2045
+      ],
+      "target": 326
+    },
+    {
+      "seek": 2042,
+      "steps": [
+        2044
+      ],
+      "target": 326
+    },
+    {
+      "seek": 2041,
+      "steps": [
+        2043
+      ],
+      "target": 326
+    },
+    {
+      "seek": 2040,
+      "steps": [
+        2042
+      ],
+      "target": 326
+    },
+    {
+      "seek": 1548,
+      "steps": [
+        1550
+      ],
+      "target": 298
+    },
+    {
+      "seek": 1547,
+      "steps": [
+        1549
+      ],
+      "target": 298,
+      "direct_control": true
+    },
+    {
+      "seek": 1546,
+      "steps": [
+        1548
+      ],
+      "target": 298
+    },
+    {
+      "seek": 1315,
+      "steps": [
+        1317
+      ],
+      "target": 143
+    },
+    {
+      "seek": 1314,
+      "steps": [
+        1316
+      ],
+      "target": 143
+    },
+    {
+      "seek": 1313,
+      "steps": [
+        1315
+      ],
+      "target": 143
+    },
+    {
+      "seek": 144,
+      "steps": [
+        146
+      ],
+      "target": 298
+    },
+    {
+      "seek": 143,
+      "steps": [
+        145
+      ],
+      "target": 298
+    }
+  ],
+  "source_expected": {
+    "145": {
+      "95": {
+        "tick": "0",
+        "pawn_entity": "95",
+        "handle": "10650056",
+        "weapon_entity": "456",
+        "weapon_class": "CKnife",
+        "subclass_id": "294910436",
+        "item_def_index": "42",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "143": {
+        "tick": "113",
+        "pawn_entity": "143",
+        "handle": "8323869",
+        "weapon_entity": "797",
+        "weapon_class": "CWeaponSSG08",
+        "subclass_id": "3902792221",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "152": {
+        "tick": "1",
+        "pawn_entity": "152",
+        "handle": "2294568",
+        "weapon_entity": "808",
+        "weapon_class": "CAK47",
+        "subclass_id": "2242710103",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "177": {
+        "tick": "0",
+        "pawn_entity": "177",
+        "handle": "16253246",
+        "weapon_entity": "318",
+        "weapon_class": "CKnife",
+        "subclass_id": "294910436",
+        "item_def_index": "42",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "211": {
+        "tick": "0",
+        "pawn_entity": "211",
+        "handle": "3490108",
+        "weapon_entity": "316",
+        "weapon_class": "CKnife",
+        "subclass_id": "294910436",
+        "item_def_index": "42",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "213": {
+        "tick": "1",
+        "pawn_entity": "213",
+        "handle": "4850474",
+        "weapon_entity": "810",
+        "weapon_class": "CAK47",
+        "subclass_id": "2242710103",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "298": {
+        "tick": "122",
+        "pawn_entity": "298",
+        "handle": "14025480",
+        "weapon_entity": "776",
+        "weapon_class": "CKnife",
+        "subclass_id": "4269888884",
+        "item_def_index": "516",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "302": {
+        "tick": "100",
+        "pawn_entity": "302",
+        "handle": "2851594",
+        "weapon_entity": "778",
+        "weapon_class": "CKnife",
+        "subclass_id": "1058568214",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "326": {
+        "tick": "43",
+        "pawn_entity": "326",
+        "handle": "5981075",
+        "weapon_entity": "915",
+        "weapon_class": "CKnife",
+        "subclass_id": "294910436",
+        "item_def_index": "42",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "381": {
+        "tick": "1",
+        "pawn_entity": "381",
+        "handle": "5079752",
+        "weapon_entity": "712",
+        "weapon_class": "CKnife",
+        "subclass_id": "1338637359",
+        "item_def_index": "519",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      }
+    },
+    "146": {
+      "95": {
+        "tick": "0",
+        "pawn_entity": "95",
+        "handle": "10650056",
+        "weapon_entity": "456",
+        "weapon_class": "CKnife",
+        "subclass_id": "294910436",
+        "item_def_index": "42",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "143": {
+        "tick": "113",
+        "pawn_entity": "143",
+        "handle": "8323869",
+        "weapon_entity": "797",
+        "weapon_class": "CWeaponSSG08",
+        "subclass_id": "3902792221",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "152": {
+        "tick": "1",
+        "pawn_entity": "152",
+        "handle": "2294568",
+        "weapon_entity": "808",
+        "weapon_class": "CAK47",
+        "subclass_id": "2242710103",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "177": {
+        "tick": "0",
+        "pawn_entity": "177",
+        "handle": "16253246",
+        "weapon_entity": "318",
+        "weapon_class": "CKnife",
+        "subclass_id": "294910436",
+        "item_def_index": "42",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "211": {
+        "tick": "0",
+        "pawn_entity": "211",
+        "handle": "3490108",
+        "weapon_entity": "316",
+        "weapon_class": "CKnife",
+        "subclass_id": "294910436",
+        "item_def_index": "42",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "213": {
+        "tick": "1",
+        "pawn_entity": "213",
+        "handle": "4850474",
+        "weapon_entity": "810",
+        "weapon_class": "CAK47",
+        "subclass_id": "2242710103",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "298": {
+        "tick": "146",
+        "pawn_entity": "298",
+        "handle": "10470197",
+        "weapon_entity": "821",
+        "weapon_class": "CDEagle",
+        "subclass_id": "628863847",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "302": {
+        "tick": "100",
+        "pawn_entity": "302",
+        "handle": "2851594",
+        "weapon_entity": "778",
+        "weapon_class": "CKnife",
+        "subclass_id": "1058568214",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "326": {
+        "tick": "43",
+        "pawn_entity": "326",
+        "handle": "5981075",
+        "weapon_entity": "915",
+        "weapon_class": "CKnife",
+        "subclass_id": "294910436",
+        "item_def_index": "42",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "381": {
+        "tick": "1",
+        "pawn_entity": "381",
+        "handle": "5079752",
+        "weapon_entity": "712",
+        "weapon_class": "CKnife",
+        "subclass_id": "1338637359",
+        "item_def_index": "519",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      }
+    },
+    "1315": {
+      "95": {
+        "tick": "1267",
+        "pawn_entity": "95",
+        "handle": "999960",
+        "weapon_entity": "536",
+        "weapon_class": "CWeaponHKP2000",
+        "subclass_id": "2343690088",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "143": {
+        "tick": "998",
+        "pawn_entity": "143",
+        "handle": "8323869",
+        "weapon_entity": "797",
+        "weapon_class": "CWeaponSSG08",
+        "subclass_id": "3902792221",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "152": {
+        "tick": "705",
+        "pawn_entity": "152",
+        "handle": "13943570",
+        "weapon_entity": "786",
+        "weapon_class": "CKnife",
+        "subclass_id": "1058568214",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "177": {
+        "tick": "1267",
+        "pawn_entity": "177",
+        "handle": "6275207",
+        "weapon_entity": "135",
+        "weapon_class": "CWeaponHKP2000",
+        "subclass_id": "2343690088",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "211": {
+        "tick": "1267",
+        "pawn_entity": "211",
+        "handle": "2687489",
+        "weapon_entity": "513",
+        "weapon_class": "CWeaponHKP2000",
+        "subclass_id": "2343690088",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "213": {
+        "tick": "1082",
+        "pawn_entity": "213",
+        "handle": "4850474",
+        "weapon_entity": "810",
+        "weapon_class": "CAK47",
+        "subclass_id": "2242710103",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "298": {
+        "tick": "1267",
+        "pawn_entity": "298",
+        "handle": "2064512",
+        "weapon_entity": "128",
+        "weapon_class": "CC4",
+        "subclass_id": "3748345010",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "302": {
+        "tick": "1267",
+        "pawn_entity": "302",
+        "handle": "14123542",
+        "weapon_entity": "534",
+        "weapon_class": "CWeaponGlock",
+        "subclass_id": "3742522097",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "326": {
+        "tick": "43",
+        "pawn_entity": "326",
+        "handle": "5981075",
+        "weapon_entity": "915",
+        "weapon_class": "CKnife",
+        "subclass_id": "294910436",
+        "item_def_index": "42",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "381": {
+        "tick": "1079",
+        "pawn_entity": "381",
+        "handle": "15729220",
+        "weapon_entity": "580",
+        "weapon_class": "CAK47",
+        "subclass_id": "2242710103",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      }
+    },
+    "1316": {
+      "95": {
+        "tick": "1267",
+        "pawn_entity": "95",
+        "handle": "999960",
+        "weapon_entity": "536",
+        "weapon_class": "CWeaponHKP2000",
+        "subclass_id": "2343690088",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "143": {
+        "tick": "998",
+        "pawn_entity": "143",
+        "handle": "8323869",
+        "weapon_entity": "797",
+        "weapon_class": "CWeaponSSG08",
+        "subclass_id": "3902792221",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "152": {
+        "tick": "705",
+        "pawn_entity": "152",
+        "handle": "13943570",
+        "weapon_entity": "786",
+        "weapon_class": "CKnife",
+        "subclass_id": "1058568214",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "177": {
+        "tick": "1267",
+        "pawn_entity": "177",
+        "handle": "6275207",
+        "weapon_entity": "135",
+        "weapon_class": "CWeaponHKP2000",
+        "subclass_id": "2343690088",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "211": {
+        "tick": "1267",
+        "pawn_entity": "211",
+        "handle": "2687489",
+        "weapon_entity": "513",
+        "weapon_class": "CWeaponHKP2000",
+        "subclass_id": "2343690088",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "213": {
+        "tick": "1082",
+        "pawn_entity": "213",
+        "handle": "4850474",
+        "weapon_entity": "810",
+        "weapon_class": "CAK47",
+        "subclass_id": "2242710103",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "298": {
+        "tick": "1267",
+        "pawn_entity": "298",
+        "handle": "2064512",
+        "weapon_entity": "128",
+        "weapon_class": "CC4",
+        "subclass_id": "3748345010",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "302": {
+        "tick": "1267",
+        "pawn_entity": "302",
+        "handle": "14123542",
+        "weapon_entity": "534",
+        "weapon_class": "CWeaponGlock",
+        "subclass_id": "3742522097",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "326": {
+        "tick": "43",
+        "pawn_entity": "326",
+        "handle": "5981075",
+        "weapon_entity": "915",
+        "weapon_class": "CKnife",
+        "subclass_id": "294910436",
+        "item_def_index": "42",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "381": {
+        "tick": "1079",
+        "pawn_entity": "381",
+        "handle": "15729220",
+        "weapon_entity": "580",
+        "weapon_class": "CAK47",
+        "subclass_id": "2242710103",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      }
+    },
+    "1317": {
+      "95": {
+        "tick": "1267",
+        "pawn_entity": "95",
+        "handle": "999960",
+        "weapon_entity": "536",
+        "weapon_class": "CWeaponHKP2000",
+        "subclass_id": "2343690088",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "143": {
+        "tick": "1317",
+        "pawn_entity": "143",
+        "handle": "1327886",
+        "weapon_entity": "782",
+        "weapon_class": "CKnife",
+        "subclass_id": "1058568214",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "152": {
+        "tick": "705",
+        "pawn_entity": "152",
+        "handle": "13943570",
+        "weapon_entity": "786",
+        "weapon_class": "CKnife",
+        "subclass_id": "1058568214",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "177": {
+        "tick": "1267",
+        "pawn_entity": "177",
+        "handle": "6275207",
+        "weapon_entity": "135",
+        "weapon_class": "CWeaponHKP2000",
+        "subclass_id": "2343690088",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "211": {
+        "tick": "1267",
+        "pawn_entity": "211",
+        "handle": "2687489",
+        "weapon_entity": "513",
+        "weapon_class": "CWeaponHKP2000",
+        "subclass_id": "2343690088",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "213": {
+        "tick": "1082",
+        "pawn_entity": "213",
+        "handle": "4850474",
+        "weapon_entity": "810",
+        "weapon_class": "CAK47",
+        "subclass_id": "2242710103",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "298": {
+        "tick": "1267",
+        "pawn_entity": "298",
+        "handle": "2064512",
+        "weapon_entity": "128",
+        "weapon_class": "CC4",
+        "subclass_id": "3748345010",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "302": {
+        "tick": "1267",
+        "pawn_entity": "302",
+        "handle": "14123542",
+        "weapon_entity": "534",
+        "weapon_class": "CWeaponGlock",
+        "subclass_id": "3742522097",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "326": {
+        "tick": "43",
+        "pawn_entity": "326",
+        "handle": "5981075",
+        "weapon_entity": "915",
+        "weapon_class": "CKnife",
+        "subclass_id": "294910436",
+        "item_def_index": "42",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "381": {
+        "tick": "1317",
+        "pawn_entity": "381",
+        "handle": "8438470",
+        "weapon_entity": "710",
+        "weapon_class": "CWeaponHKP2000",
+        "subclass_id": "2343690088",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      }
+    },
+    "1548": {
+      "95": {
+        "tick": "1267",
+        "pawn_entity": "95",
+        "handle": "999960",
+        "weapon_entity": "536",
+        "weapon_class": "CWeaponHKP2000",
+        "subclass_id": "2343690088",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "143": {
+        "tick": "1493",
+        "pawn_entity": "143",
+        "handle": "8323869",
+        "weapon_entity": "797",
+        "weapon_class": "CWeaponSSG08",
+        "subclass_id": "3902792221",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "152": {
+        "tick": "705",
+        "pawn_entity": "152",
+        "handle": "13943570",
+        "weapon_entity": "786",
+        "weapon_class": "CKnife",
+        "subclass_id": "1058568214",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "177": {
+        "tick": "1267",
+        "pawn_entity": "177",
+        "handle": "6275207",
+        "weapon_entity": "135",
+        "weapon_class": "CWeaponHKP2000",
+        "subclass_id": "2343690088",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "211": {
+        "tick": "1467",
+        "pawn_entity": "211",
+        "handle": "6832670",
+        "weapon_entity": "542",
+        "weapon_class": "CWeaponM4A1",
+        "subclass_id": "4152478990",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "213": {
+        "tick": "1082",
+        "pawn_entity": "213",
+        "handle": "4850474",
+        "weapon_entity": "810",
+        "weapon_class": "CAK47",
+        "subclass_id": "2242710103",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "298": {
+        "tick": "1267",
+        "pawn_entity": "298",
+        "handle": "2064512",
+        "weapon_entity": "128",
+        "weapon_class": "CC4",
+        "subclass_id": "3748345010",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "302": {
+        "tick": "1391",
+        "pawn_entity": "302",
+        "handle": "147793",
+        "weapon_entity": "337",
+        "weapon_class": "CAK47",
+        "subclass_id": "2242710103",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "326": {
+        "tick": "43",
+        "pawn_entity": "326",
+        "handle": "5981075",
+        "weapon_entity": "915",
+        "weapon_class": "CKnife",
+        "subclass_id": "294910436",
+        "item_def_index": "42",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "381": {
+        "tick": "1404",
+        "pawn_entity": "381",
+        "handle": "5079752",
+        "weapon_entity": "712",
+        "weapon_class": "CKnife",
+        "subclass_id": "1338637359",
+        "item_def_index": "519",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      }
+    },
+    "1549": {
+      "95": {
+        "tick": "1267",
+        "pawn_entity": "95",
+        "handle": "999960",
+        "weapon_entity": "536",
+        "weapon_class": "CWeaponHKP2000",
+        "subclass_id": "2343690088",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "143": {
+        "tick": "1493",
+        "pawn_entity": "143",
+        "handle": "8323869",
+        "weapon_entity": "797",
+        "weapon_class": "CWeaponSSG08",
+        "subclass_id": "3902792221",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "152": {
+        "tick": "705",
+        "pawn_entity": "152",
+        "handle": "13943570",
+        "weapon_entity": "786",
+        "weapon_class": "CKnife",
+        "subclass_id": "1058568214",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "177": {
+        "tick": "1267",
+        "pawn_entity": "177",
+        "handle": "6275207",
+        "weapon_entity": "135",
+        "weapon_class": "CWeaponHKP2000",
+        "subclass_id": "2343690088",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "211": {
+        "tick": "1467",
+        "pawn_entity": "211",
+        "handle": "6832670",
+        "weapon_entity": "542",
+        "weapon_class": "CWeaponM4A1",
+        "subclass_id": "4152478990",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "213": {
+        "tick": "1082",
+        "pawn_entity": "213",
+        "handle": "4850474",
+        "weapon_entity": "810",
+        "weapon_class": "CAK47",
+        "subclass_id": "2242710103",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "298": {
+        "tick": "1267",
+        "pawn_entity": "298",
+        "handle": "2064512",
+        "weapon_entity": "128",
+        "weapon_class": "CC4",
+        "subclass_id": "3748345010",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "302": {
+        "tick": "1391",
+        "pawn_entity": "302",
+        "handle": "147793",
+        "weapon_entity": "337",
+        "weapon_class": "CAK47",
+        "subclass_id": "2242710103",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "326": {
+        "tick": "43",
+        "pawn_entity": "326",
+        "handle": "5981075",
+        "weapon_entity": "915",
+        "weapon_class": "CKnife",
+        "subclass_id": "294910436",
+        "item_def_index": "42",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "381": {
+        "tick": "1404",
+        "pawn_entity": "381",
+        "handle": "5079752",
+        "weapon_entity": "712",
+        "weapon_class": "CKnife",
+        "subclass_id": "1338637359",
+        "item_def_index": "519",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      }
+    },
+    "1550": {
+      "95": {
+        "tick": "1550",
+        "pawn_entity": "95",
+        "handle": "10355029",
+        "weapon_entity": "341",
+        "weapon_class": "CWeaponM4A1",
+        "subclass_id": "4152478990",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "143": {
+        "tick": "1493",
+        "pawn_entity": "143",
+        "handle": "8323869",
+        "weapon_entity": "797",
+        "weapon_class": "CWeaponSSG08",
+        "subclass_id": "3902792221",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "152": {
+        "tick": "705",
+        "pawn_entity": "152",
+        "handle": "13943570",
+        "weapon_entity": "786",
+        "weapon_class": "CKnife",
+        "subclass_id": "1058568214",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "177": {
+        "tick": "1267",
+        "pawn_entity": "177",
+        "handle": "6275207",
+        "weapon_entity": "135",
+        "weapon_class": "CWeaponHKP2000",
+        "subclass_id": "2343690088",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "211": {
+        "tick": "1467",
+        "pawn_entity": "211",
+        "handle": "6832670",
+        "weapon_entity": "542",
+        "weapon_class": "CWeaponM4A1",
+        "subclass_id": "4152478990",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "213": {
+        "tick": "1082",
+        "pawn_entity": "213",
+        "handle": "4850474",
+        "weapon_entity": "810",
+        "weapon_class": "CAK47",
+        "subclass_id": "2242710103",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "298": {
+        "tick": "1267",
+        "pawn_entity": "298",
+        "handle": "2064512",
+        "weapon_entity": "128",
+        "weapon_class": "CC4",
+        "subclass_id": "3748345010",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "302": {
+        "tick": "1391",
+        "pawn_entity": "302",
+        "handle": "147793",
+        "weapon_entity": "337",
+        "weapon_class": "CAK47",
+        "subclass_id": "2242710103",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "326": {
+        "tick": "43",
+        "pawn_entity": "326",
+        "handle": "5981075",
+        "weapon_entity": "915",
+        "weapon_class": "CKnife",
+        "subclass_id": "294910436",
+        "item_def_index": "42",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "381": {
+        "tick": "1404",
+        "pawn_entity": "381",
+        "handle": "5079752",
+        "weapon_entity": "712",
+        "weapon_class": "CKnife",
+        "subclass_id": "1338637359",
+        "item_def_index": "519",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      }
+    },
+    "2178": {
+      "95": {
+        "tick": "1929",
+        "pawn_entity": "95",
+        "handle": "15876429",
+        "weapon_entity": "333",
+        "weapon_class": "CWeaponM4A1",
+        "subclass_id": "4152478990",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "143": {
+        "tick": "2164",
+        "pawn_entity": "143",
+        "handle": "1327886",
+        "weapon_entity": "782",
+        "weapon_class": "CKnife",
+        "subclass_id": "1058568214",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "152": {
+        "tick": "1703",
+        "pawn_entity": "152",
+        "handle": "12517473",
+        "weapon_entity": "97",
+        "weapon_class": "CSmokeGrenade",
+        "subclass_id": "3901722307",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "177": {
+        "tick": "2125",
+        "pawn_entity": "177",
+        "handle": "2326907",
+        "weapon_entity": "379",
+        "weapon_class": "CWeaponM4A1",
+        "subclass_id": "4152478990",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "211": {
+        "tick": "1674",
+        "pawn_entity": "211",
+        "handle": "8520205",
+        "weapon_entity": "525",
+        "weapon_class": "CKnife",
+        "subclass_id": "294910436",
+        "item_def_index": "42",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "213": {
+        "tick": "1892",
+        "pawn_entity": "213",
+        "handle": "852506",
+        "weapon_entity": "538",
+        "weapon_class": "CHEGrenade",
+        "subclass_id": "275615371",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "298": {
+        "tick": "1818",
+        "pawn_entity": "298",
+        "handle": "8913427",
+        "weapon_entity": "531",
+        "weapon_class": "CKnife",
+        "subclass_id": "4269888884",
+        "item_def_index": "516",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "302": {
+        "tick": "1391",
+        "pawn_entity": "302",
+        "handle": "147793",
+        "weapon_entity": "337",
+        "weapon_class": "CAK47",
+        "subclass_id": "2242710103",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "326": {
+        "tick": "2176",
+        "pawn_entity": "326",
+        "handle": "5981075",
+        "weapon_entity": "915",
+        "weapon_class": "CKnife",
+        "subclass_id": "294910436",
+        "item_def_index": "42",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "381": {
+        "tick": "1929",
+        "pawn_entity": "381",
+        "handle": "6602854",
+        "weapon_entity": "102",
+        "weapon_class": "CIncendiaryGrenade",
+        "subclass_id": "219738985",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      }
+    },
+    "2179": {
+      "95": {
+        "tick": "2179",
+        "pawn_entity": "95",
+        "handle": "999960",
+        "weapon_entity": "536",
+        "weapon_class": "CWeaponHKP2000",
+        "subclass_id": "2343690088",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "143": {
+        "tick": "2164",
+        "pawn_entity": "143",
+        "handle": "1327886",
+        "weapon_entity": "782",
+        "weapon_class": "CKnife",
+        "subclass_id": "1058568214",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "152": {
+        "tick": "1703",
+        "pawn_entity": "152",
+        "handle": "12517473",
+        "weapon_entity": "97",
+        "weapon_class": "CSmokeGrenade",
+        "subclass_id": "3901722307",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "177": {
+        "tick": "2125",
+        "pawn_entity": "177",
+        "handle": "2326907",
+        "weapon_entity": "379",
+        "weapon_class": "CWeaponM4A1",
+        "subclass_id": "4152478990",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "211": {
+        "tick": "1674",
+        "pawn_entity": "211",
+        "handle": "8520205",
+        "weapon_entity": "525",
+        "weapon_class": "CKnife",
+        "subclass_id": "294910436",
+        "item_def_index": "42",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "213": {
+        "tick": "1892",
+        "pawn_entity": "213",
+        "handle": "852506",
+        "weapon_entity": "538",
+        "weapon_class": "CHEGrenade",
+        "subclass_id": "275615371",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "298": {
+        "tick": "1818",
+        "pawn_entity": "298",
+        "handle": "8913427",
+        "weapon_entity": "531",
+        "weapon_class": "CKnife",
+        "subclass_id": "4269888884",
+        "item_def_index": "516",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "302": {
+        "tick": "1391",
+        "pawn_entity": "302",
+        "handle": "147793",
+        "weapon_entity": "337",
+        "weapon_class": "CAK47",
+        "subclass_id": "2242710103",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "326": {
+        "tick": "2179",
+        "pawn_entity": "326",
+        "handle": "7914046",
+        "weapon_entity": "574",
+        "weapon_class": "CWeaponAWP",
+        "subclass_id": "2473296462",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "381": {
+        "tick": "1929",
+        "pawn_entity": "381",
+        "handle": "6602854",
+        "weapon_entity": "102",
+        "weapon_class": "CIncendiaryGrenade",
+        "subclass_id": "219738985",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      }
+    },
+    "2180": {
+      "95": {
+        "tick": "2179",
+        "pawn_entity": "95",
+        "handle": "999960",
+        "weapon_entity": "536",
+        "weapon_class": "CWeaponHKP2000",
+        "subclass_id": "2343690088",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "143": {
+        "tick": "2164",
+        "pawn_entity": "143",
+        "handle": "1327886",
+        "weapon_entity": "782",
+        "weapon_class": "CKnife",
+        "subclass_id": "1058568214",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "152": {
+        "tick": "1703",
+        "pawn_entity": "152",
+        "handle": "12517473",
+        "weapon_entity": "97",
+        "weapon_class": "CSmokeGrenade",
+        "subclass_id": "3901722307",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "177": {
+        "tick": "2125",
+        "pawn_entity": "177",
+        "handle": "2326907",
+        "weapon_entity": "379",
+        "weapon_class": "CWeaponM4A1",
+        "subclass_id": "4152478990",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "211": {
+        "tick": "1674",
+        "pawn_entity": "211",
+        "handle": "8520205",
+        "weapon_entity": "525",
+        "weapon_class": "CKnife",
+        "subclass_id": "294910436",
+        "item_def_index": "42",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "213": {
+        "tick": "1892",
+        "pawn_entity": "213",
+        "handle": "852506",
+        "weapon_entity": "538",
+        "weapon_class": "CHEGrenade",
+        "subclass_id": "275615371",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "298": {
+        "tick": "1818",
+        "pawn_entity": "298",
+        "handle": "8913427",
+        "weapon_entity": "531",
+        "weapon_class": "CKnife",
+        "subclass_id": "4269888884",
+        "item_def_index": "516",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "302": {
+        "tick": "1391",
+        "pawn_entity": "302",
+        "handle": "147793",
+        "weapon_entity": "337",
+        "weapon_class": "CAK47",
+        "subclass_id": "2242710103",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "326": {
+        "tick": "2179",
+        "pawn_entity": "326",
+        "handle": "7914046",
+        "weapon_entity": "574",
+        "weapon_class": "CWeaponAWP",
+        "subclass_id": "2473296462",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "381": {
+        "tick": "1929",
+        "pawn_entity": "381",
+        "handle": "6602854",
+        "weapon_entity": "102",
+        "weapon_class": "CIncendiaryGrenade",
+        "subclass_id": "219738985",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      }
+    },
+    "2278": {
+      "95": {
+        "tick": "2179",
+        "pawn_entity": "95",
+        "handle": "999960",
+        "weapon_entity": "536",
+        "weapon_class": "CWeaponHKP2000",
+        "subclass_id": "2343690088",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "143": {
+        "tick": "2164",
+        "pawn_entity": "143",
+        "handle": "1327886",
+        "weapon_entity": "782",
+        "weapon_class": "CKnife",
+        "subclass_id": "1058568214",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "152": {
+        "tick": "2275",
+        "pawn_entity": "152",
+        "handle": "15483409",
+        "weapon_entity": "529",
+        "weapon_class": "CHEGrenade",
+        "subclass_id": "275615371",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "177": {
+        "tick": "2125",
+        "pawn_entity": "177",
+        "handle": "2326907",
+        "weapon_entity": "379",
+        "weapon_class": "CWeaponM4A1",
+        "subclass_id": "4152478990",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "211": {
+        "tick": "1674",
+        "pawn_entity": "211",
+        "handle": "8520205",
+        "weapon_entity": "525",
+        "weapon_class": "CKnife",
+        "subclass_id": "294910436",
+        "item_def_index": "42",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "213": {
+        "tick": "1892",
+        "pawn_entity": "213",
+        "handle": "852506",
+        "weapon_entity": "538",
+        "weapon_class": "CHEGrenade",
+        "subclass_id": "275615371",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "298": {
+        "tick": "1818",
+        "pawn_entity": "298",
+        "handle": "8913427",
+        "weapon_entity": "531",
+        "weapon_class": "CKnife",
+        "subclass_id": "4269888884",
+        "item_def_index": "516",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "302": {
+        "tick": "1391",
+        "pawn_entity": "302",
+        "handle": "147793",
+        "weapon_entity": "337",
+        "weapon_class": "CAK47",
+        "subclass_id": "2242710103",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "326": {
+        "tick": "2186",
+        "pawn_entity": "326",
+        "handle": "5981075",
+        "weapon_entity": "915",
+        "weapon_class": "CKnife",
+        "subclass_id": "294910436",
+        "item_def_index": "42",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "381": {
+        "tick": "1929",
+        "pawn_entity": "381",
+        "handle": "6602854",
+        "weapon_entity": "102",
+        "weapon_class": "CIncendiaryGrenade",
+        "subclass_id": "219738985",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      }
+    },
+    "2279": {
+      "95": {
+        "tick": "2279",
+        "pawn_entity": "95",
+        "handle": "7831806",
+        "weapon_entity": "254",
+        "weapon_class": "CWeaponM4A1",
+        "subclass_id": "2746029779",
+        "item_def_index": "16",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "143": {
+        "tick": "2164",
+        "pawn_entity": "143",
+        "handle": "1327886",
+        "weapon_entity": "782",
+        "weapon_class": "CKnife",
+        "subclass_id": "1058568214",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "152": {
+        "tick": "2275",
+        "pawn_entity": "152",
+        "handle": "15483409",
+        "weapon_entity": "529",
+        "weapon_class": "CHEGrenade",
+        "subclass_id": "275615371",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "177": {
+        "tick": "2125",
+        "pawn_entity": "177",
+        "handle": "2326907",
+        "weapon_entity": "379",
+        "weapon_class": "CWeaponM4A1",
+        "subclass_id": "4152478990",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "211": {
+        "tick": "1674",
+        "pawn_entity": "211",
+        "handle": "8520205",
+        "weapon_entity": "525",
+        "weapon_class": "CKnife",
+        "subclass_id": "294910436",
+        "item_def_index": "42",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "213": {
+        "tick": "1892",
+        "pawn_entity": "213",
+        "handle": "852506",
+        "weapon_entity": "538",
+        "weapon_class": "CHEGrenade",
+        "subclass_id": "275615371",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "298": {
+        "tick": "1818",
+        "pawn_entity": "298",
+        "handle": "8913427",
+        "weapon_entity": "531",
+        "weapon_class": "CKnife",
+        "subclass_id": "4269888884",
+        "item_def_index": "516",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "302": {
+        "tick": "1391",
+        "pawn_entity": "302",
+        "handle": "147793",
+        "weapon_entity": "337",
+        "weapon_class": "CAK47",
+        "subclass_id": "2242710103",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "326": {
+        "tick": "2186",
+        "pawn_entity": "326",
+        "handle": "5981075",
+        "weapon_entity": "915",
+        "weapon_class": "CKnife",
+        "subclass_id": "294910436",
+        "item_def_index": "42",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "381": {
+        "tick": "1929",
+        "pawn_entity": "381",
+        "handle": "6602854",
+        "weapon_entity": "102",
+        "weapon_class": "CIncendiaryGrenade",
+        "subclass_id": "219738985",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      }
+    },
+    "2280": {
+      "95": {
+        "tick": "2279",
+        "pawn_entity": "95",
+        "handle": "7831806",
+        "weapon_entity": "254",
+        "weapon_class": "CWeaponM4A1",
+        "subclass_id": "2746029779",
+        "item_def_index": "16",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "143": {
+        "tick": "2164",
+        "pawn_entity": "143",
+        "handle": "1327886",
+        "weapon_entity": "782",
+        "weapon_class": "CKnife",
+        "subclass_id": "1058568214",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "152": {
+        "tick": "2275",
+        "pawn_entity": "152",
+        "handle": "15483409",
+        "weapon_entity": "529",
+        "weapon_class": "CHEGrenade",
+        "subclass_id": "275615371",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "177": {
+        "tick": "2125",
+        "pawn_entity": "177",
+        "handle": "2326907",
+        "weapon_entity": "379",
+        "weapon_class": "CWeaponM4A1",
+        "subclass_id": "4152478990",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "211": {
+        "tick": "1674",
+        "pawn_entity": "211",
+        "handle": "8520205",
+        "weapon_entity": "525",
+        "weapon_class": "CKnife",
+        "subclass_id": "294910436",
+        "item_def_index": "42",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "213": {
+        "tick": "1892",
+        "pawn_entity": "213",
+        "handle": "852506",
+        "weapon_entity": "538",
+        "weapon_class": "CHEGrenade",
+        "subclass_id": "275615371",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "298": {
+        "tick": "1818",
+        "pawn_entity": "298",
+        "handle": "8913427",
+        "weapon_entity": "531",
+        "weapon_class": "CKnife",
+        "subclass_id": "4269888884",
+        "item_def_index": "516",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "302": {
+        "tick": "1391",
+        "pawn_entity": "302",
+        "handle": "147793",
+        "weapon_entity": "337",
+        "weapon_class": "CAK47",
+        "subclass_id": "2242710103",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "326": {
+        "tick": "2186",
+        "pawn_entity": "326",
+        "handle": "5981075",
+        "weapon_entity": "915",
+        "weapon_class": "CKnife",
+        "subclass_id": "294910436",
+        "item_def_index": "42",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "381": {
+        "tick": "1929",
+        "pawn_entity": "381",
+        "handle": "6602854",
+        "weapon_entity": "102",
+        "weapon_class": "CIncendiaryGrenade",
+        "subclass_id": "219738985",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      }
+    },
+    "2547": {
+      "95": {
+        "tick": "2508",
+        "pawn_entity": "95",
+        "handle": "11731328",
+        "weapon_entity": "384",
+        "weapon_class": "CIncendiaryGrenade",
+        "subclass_id": "219738985",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "143": {
+        "tick": "2164",
+        "pawn_entity": "143",
+        "handle": "1327886",
+        "weapon_entity": "782",
+        "weapon_class": "CKnife",
+        "subclass_id": "1058568214",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "152": {
+        "tick": "2275",
+        "pawn_entity": "152",
+        "handle": "15483409",
+        "weapon_entity": "529",
+        "weapon_class": "CHEGrenade",
+        "subclass_id": "275615371",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "177": {
+        "tick": "2407",
+        "pawn_entity": "177",
+        "handle": "3064195",
+        "weapon_entity": "387",
+        "weapon_class": "CKnife",
+        "subclass_id": "294910436",
+        "item_def_index": "42",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "211": {
+        "tick": "1674",
+        "pawn_entity": "211",
+        "handle": "8520205",
+        "weapon_entity": "525",
+        "weapon_class": "CKnife",
+        "subclass_id": "294910436",
+        "item_def_index": "42",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "213": {
+        "tick": "1892",
+        "pawn_entity": "213",
+        "handle": "852506",
+        "weapon_entity": "538",
+        "weapon_class": "CHEGrenade",
+        "subclass_id": "275615371",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "298": {
+        "tick": "2463",
+        "pawn_entity": "298",
+        "handle": "8913427",
+        "weapon_entity": "531",
+        "weapon_class": "CKnife",
+        "subclass_id": "4269888884",
+        "item_def_index": "516",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "302": {
+        "tick": "2501",
+        "pawn_entity": "302",
+        "handle": "10486292",
+        "weapon_entity": "532",
+        "weapon_class": "CKnife",
+        "subclass_id": "1058568214",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "326": {
+        "tick": "2377",
+        "pawn_entity": "326",
+        "handle": "5981075",
+        "weapon_entity": "915",
+        "weapon_class": "CKnife",
+        "subclass_id": "294910436",
+        "item_def_index": "42",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "381": {
+        "tick": "2515",
+        "pawn_entity": "381",
+        "handle": "9683417",
+        "weapon_entity": "473",
+        "weapon_class": "CHEGrenade",
+        "subclass_id": "275615371",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      }
+    },
+    "2548": {
+      "95": {
+        "tick": "2508",
+        "pawn_entity": "95",
+        "handle": "11731328",
+        "weapon_entity": "384",
+        "weapon_class": "CIncendiaryGrenade",
+        "subclass_id": "219738985",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "143": {
+        "tick": "2164",
+        "pawn_entity": "143",
+        "handle": "1327886",
+        "weapon_entity": "782",
+        "weapon_class": "CKnife",
+        "subclass_id": "1058568214",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "152": {
+        "tick": "2275",
+        "pawn_entity": "152",
+        "handle": "15483409",
+        "weapon_entity": "529",
+        "weapon_class": "CHEGrenade",
+        "subclass_id": "275615371",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "177": {
+        "tick": "2407",
+        "pawn_entity": "177",
+        "handle": "3064195",
+        "weapon_entity": "387",
+        "weapon_class": "CKnife",
+        "subclass_id": "294910436",
+        "item_def_index": "42",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "211": {
+        "tick": "1674",
+        "pawn_entity": "211",
+        "handle": "8520205",
+        "weapon_entity": "525",
+        "weapon_class": "CKnife",
+        "subclass_id": "294910436",
+        "item_def_index": "42",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "213": {
+        "tick": "1892",
+        "pawn_entity": "213",
+        "handle": "852506",
+        "weapon_entity": "538",
+        "weapon_class": "CHEGrenade",
+        "subclass_id": "275615371",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "298": {
+        "tick": "2463",
+        "pawn_entity": "298",
+        "handle": "8913427",
+        "weapon_entity": "531",
+        "weapon_class": "CKnife",
+        "subclass_id": "4269888884",
+        "item_def_index": "516",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "302": {
+        "tick": "2501",
+        "pawn_entity": "302",
+        "handle": "10486292",
+        "weapon_entity": "532",
+        "weapon_class": "CKnife",
+        "subclass_id": "1058568214",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "326": {
+        "tick": "2377",
+        "pawn_entity": "326",
+        "handle": "5981075",
+        "weapon_entity": "915",
+        "weapon_class": "CKnife",
+        "subclass_id": "294910436",
+        "item_def_index": "42",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "381": {
+        "tick": "2515",
+        "pawn_entity": "381",
+        "handle": "9683417",
+        "weapon_entity": "473",
+        "weapon_class": "CHEGrenade",
+        "subclass_id": "275615371",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      }
+    },
+    "2042": {
+      "95": {
+        "tick": "1929",
+        "pawn_entity": "95",
+        "handle": "15876429",
+        "weapon_entity": "333",
+        "weapon_class": "CWeaponM4A1",
+        "subclass_id": "4152478990",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "143": {
+        "tick": "1996",
+        "pawn_entity": "143",
+        "handle": "8323869",
+        "weapon_entity": "797",
+        "weapon_class": "CWeaponSSG08",
+        "subclass_id": "3902792221",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "152": {
+        "tick": "1703",
+        "pawn_entity": "152",
+        "handle": "12517473",
+        "weapon_entity": "97",
+        "weapon_class": "CSmokeGrenade",
+        "subclass_id": "3901722307",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "177": {
+        "tick": "1267",
+        "pawn_entity": "177",
+        "handle": "6275207",
+        "weapon_entity": "135",
+        "weapon_class": "CWeaponHKP2000",
+        "subclass_id": "2343690088",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "211": {
+        "tick": "1674",
+        "pawn_entity": "211",
+        "handle": "8520205",
+        "weapon_entity": "525",
+        "weapon_class": "CKnife",
+        "subclass_id": "294910436",
+        "item_def_index": "42",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "213": {
+        "tick": "1892",
+        "pawn_entity": "213",
+        "handle": "852506",
+        "weapon_entity": "538",
+        "weapon_class": "CHEGrenade",
+        "subclass_id": "275615371",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "298": {
+        "tick": "1818",
+        "pawn_entity": "298",
+        "handle": "8913427",
+        "weapon_entity": "531",
+        "weapon_class": "CKnife",
+        "subclass_id": "4269888884",
+        "item_def_index": "516",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "302": {
+        "tick": "1391",
+        "pawn_entity": "302",
+        "handle": "147793",
+        "weapon_entity": "337",
+        "weapon_class": "CAK47",
+        "subclass_id": "2242710103",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "326": {
+        "tick": "2018",
+        "pawn_entity": "326",
+        "handle": "5981075",
+        "weapon_entity": "915",
+        "weapon_class": "CKnife",
+        "subclass_id": "294910436",
+        "item_def_index": "42",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "381": {
+        "tick": "1929",
+        "pawn_entity": "381",
+        "handle": "6602854",
+        "weapon_entity": "102",
+        "weapon_class": "CIncendiaryGrenade",
+        "subclass_id": "219738985",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      }
+    },
+    "2043": {
+      "95": {
+        "tick": "1929",
+        "pawn_entity": "95",
+        "handle": "15876429",
+        "weapon_entity": "333",
+        "weapon_class": "CWeaponM4A1",
+        "subclass_id": "4152478990",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "143": {
+        "tick": "1996",
+        "pawn_entity": "143",
+        "handle": "8323869",
+        "weapon_entity": "797",
+        "weapon_class": "CWeaponSSG08",
+        "subclass_id": "3902792221",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "152": {
+        "tick": "1703",
+        "pawn_entity": "152",
+        "handle": "12517473",
+        "weapon_entity": "97",
+        "weapon_class": "CSmokeGrenade",
+        "subclass_id": "3901722307",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "177": {
+        "tick": "1267",
+        "pawn_entity": "177",
+        "handle": "6275207",
+        "weapon_entity": "135",
+        "weapon_class": "CWeaponHKP2000",
+        "subclass_id": "2343690088",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "211": {
+        "tick": "1674",
+        "pawn_entity": "211",
+        "handle": "8520205",
+        "weapon_entity": "525",
+        "weapon_class": "CKnife",
+        "subclass_id": "294910436",
+        "item_def_index": "42",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "213": {
+        "tick": "1892",
+        "pawn_entity": "213",
+        "handle": "852506",
+        "weapon_entity": "538",
+        "weapon_class": "CHEGrenade",
+        "subclass_id": "275615371",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "298": {
+        "tick": "1818",
+        "pawn_entity": "298",
+        "handle": "8913427",
+        "weapon_entity": "531",
+        "weapon_class": "CKnife",
+        "subclass_id": "4269888884",
+        "item_def_index": "516",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "302": {
+        "tick": "1391",
+        "pawn_entity": "302",
+        "handle": "147793",
+        "weapon_entity": "337",
+        "weapon_class": "CAK47",
+        "subclass_id": "2242710103",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "326": {
+        "tick": "2043",
+        "pawn_entity": "326",
+        "handle": "10781227",
+        "weapon_entity": "555",
+        "weapon_class": "CHEGrenade",
+        "subclass_id": "275615371",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "381": {
+        "tick": "1929",
+        "pawn_entity": "381",
+        "handle": "6602854",
+        "weapon_entity": "102",
+        "weapon_class": "CIncendiaryGrenade",
+        "subclass_id": "219738985",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      }
+    },
+    "2044": {
+      "95": {
+        "tick": "1929",
+        "pawn_entity": "95",
+        "handle": "15876429",
+        "weapon_entity": "333",
+        "weapon_class": "CWeaponM4A1",
+        "subclass_id": "4152478990",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "143": {
+        "tick": "1996",
+        "pawn_entity": "143",
+        "handle": "8323869",
+        "weapon_entity": "797",
+        "weapon_class": "CWeaponSSG08",
+        "subclass_id": "3902792221",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "152": {
+        "tick": "1703",
+        "pawn_entity": "152",
+        "handle": "12517473",
+        "weapon_entity": "97",
+        "weapon_class": "CSmokeGrenade",
+        "subclass_id": "3901722307",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "177": {
+        "tick": "1267",
+        "pawn_entity": "177",
+        "handle": "6275207",
+        "weapon_entity": "135",
+        "weapon_class": "CWeaponHKP2000",
+        "subclass_id": "2343690088",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "211": {
+        "tick": "1674",
+        "pawn_entity": "211",
+        "handle": "8520205",
+        "weapon_entity": "525",
+        "weapon_class": "CKnife",
+        "subclass_id": "294910436",
+        "item_def_index": "42",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "213": {
+        "tick": "1892",
+        "pawn_entity": "213",
+        "handle": "852506",
+        "weapon_entity": "538",
+        "weapon_class": "CHEGrenade",
+        "subclass_id": "275615371",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "298": {
+        "tick": "1818",
+        "pawn_entity": "298",
+        "handle": "8913427",
+        "weapon_entity": "531",
+        "weapon_class": "CKnife",
+        "subclass_id": "4269888884",
+        "item_def_index": "516",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "302": {
+        "tick": "1391",
+        "pawn_entity": "302",
+        "handle": "147793",
+        "weapon_entity": "337",
+        "weapon_class": "CAK47",
+        "subclass_id": "2242710103",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "326": {
+        "tick": "2044",
+        "pawn_entity": "326",
+        "handle": "6881648",
+        "weapon_entity": "368",
+        "weapon_class": "CFlashbang",
+        "subclass_id": "1977124450",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "381": {
+        "tick": "1929",
+        "pawn_entity": "381",
+        "handle": "6602854",
+        "weapon_entity": "102",
+        "weapon_class": "CIncendiaryGrenade",
+        "subclass_id": "219738985",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      }
+    },
+    "2045": {
+      "95": {
+        "tick": "1929",
+        "pawn_entity": "95",
+        "handle": "15876429",
+        "weapon_entity": "333",
+        "weapon_class": "CWeaponM4A1",
+        "subclass_id": "4152478990",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "143": {
+        "tick": "1996",
+        "pawn_entity": "143",
+        "handle": "8323869",
+        "weapon_entity": "797",
+        "weapon_class": "CWeaponSSG08",
+        "subclass_id": "3902792221",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "152": {
+        "tick": "1703",
+        "pawn_entity": "152",
+        "handle": "12517473",
+        "weapon_entity": "97",
+        "weapon_class": "CSmokeGrenade",
+        "subclass_id": "3901722307",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "177": {
+        "tick": "1267",
+        "pawn_entity": "177",
+        "handle": "6275207",
+        "weapon_entity": "135",
+        "weapon_class": "CWeaponHKP2000",
+        "subclass_id": "2343690088",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "211": {
+        "tick": "1674",
+        "pawn_entity": "211",
+        "handle": "8520205",
+        "weapon_entity": "525",
+        "weapon_class": "CKnife",
+        "subclass_id": "294910436",
+        "item_def_index": "42",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "213": {
+        "tick": "1892",
+        "pawn_entity": "213",
+        "handle": "852506",
+        "weapon_entity": "538",
+        "weapon_class": "CHEGrenade",
+        "subclass_id": "275615371",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "298": {
+        "tick": "1818",
+        "pawn_entity": "298",
+        "handle": "8913427",
+        "weapon_entity": "531",
+        "weapon_class": "CKnife",
+        "subclass_id": "4269888884",
+        "item_def_index": "516",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "302": {
+        "tick": "1391",
+        "pawn_entity": "302",
+        "handle": "147793",
+        "weapon_entity": "337",
+        "weapon_class": "CAK47",
+        "subclass_id": "2242710103",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "326": {
+        "tick": "2045",
+        "pawn_entity": "326",
+        "handle": "15991576",
+        "weapon_entity": "792",
+        "weapon_class": "CSmokeGrenade",
+        "subclass_id": "3901722307",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "381": {
+        "tick": "1929",
+        "pawn_entity": "381",
+        "handle": "6602854",
+        "weapon_entity": "102",
+        "weapon_class": "CIncendiaryGrenade",
+        "subclass_id": "219738985",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      }
+    },
+    "2171": {
+      "95": {
+        "tick": "1929",
+        "pawn_entity": "95",
+        "handle": "15876429",
+        "weapon_entity": "333",
+        "weapon_class": "CWeaponM4A1",
+        "subclass_id": "4152478990",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "143": {
+        "tick": "2164",
+        "pawn_entity": "143",
+        "handle": "1327886",
+        "weapon_entity": "782",
+        "weapon_class": "CKnife",
+        "subclass_id": "1058568214",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "152": {
+        "tick": "1703",
+        "pawn_entity": "152",
+        "handle": "12517473",
+        "weapon_entity": "97",
+        "weapon_class": "CSmokeGrenade",
+        "subclass_id": "3901722307",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "177": {
+        "tick": "2125",
+        "pawn_entity": "177",
+        "handle": "2326907",
+        "weapon_entity": "379",
+        "weapon_class": "CWeaponM4A1",
+        "subclass_id": "4152478990",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "211": {
+        "tick": "1674",
+        "pawn_entity": "211",
+        "handle": "8520205",
+        "weapon_entity": "525",
+        "weapon_class": "CKnife",
+        "subclass_id": "294910436",
+        "item_def_index": "42",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "213": {
+        "tick": "1892",
+        "pawn_entity": "213",
+        "handle": "852506",
+        "weapon_entity": "538",
+        "weapon_class": "CHEGrenade",
+        "subclass_id": "275615371",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "298": {
+        "tick": "1818",
+        "pawn_entity": "298",
+        "handle": "8913427",
+        "weapon_entity": "531",
+        "weapon_class": "CKnife",
+        "subclass_id": "4269888884",
+        "item_def_index": "516",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "302": {
+        "tick": "1391",
+        "pawn_entity": "302",
+        "handle": "147793",
+        "weapon_entity": "337",
+        "weapon_class": "CAK47",
+        "subclass_id": "2242710103",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "326": {
+        "tick": "2079",
+        "pawn_entity": "326",
+        "handle": "5981075",
+        "weapon_entity": "915",
+        "weapon_class": "CKnife",
+        "subclass_id": "294910436",
+        "item_def_index": "42",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "381": {
+        "tick": "1929",
+        "pawn_entity": "381",
+        "handle": "6602854",
+        "weapon_entity": "102",
+        "weapon_class": "CIncendiaryGrenade",
+        "subclass_id": "219738985",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      }
+    },
+    "2172": {
+      "95": {
+        "tick": "1929",
+        "pawn_entity": "95",
+        "handle": "15876429",
+        "weapon_entity": "333",
+        "weapon_class": "CWeaponM4A1",
+        "subclass_id": "4152478990",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "143": {
+        "tick": "2164",
+        "pawn_entity": "143",
+        "handle": "1327886",
+        "weapon_entity": "782",
+        "weapon_class": "CKnife",
+        "subclass_id": "1058568214",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "152": {
+        "tick": "1703",
+        "pawn_entity": "152",
+        "handle": "12517473",
+        "weapon_entity": "97",
+        "weapon_class": "CSmokeGrenade",
+        "subclass_id": "3901722307",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "177": {
+        "tick": "2125",
+        "pawn_entity": "177",
+        "handle": "2326907",
+        "weapon_entity": "379",
+        "weapon_class": "CWeaponM4A1",
+        "subclass_id": "4152478990",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "211": {
+        "tick": "1674",
+        "pawn_entity": "211",
+        "handle": "8520205",
+        "weapon_entity": "525",
+        "weapon_class": "CKnife",
+        "subclass_id": "294910436",
+        "item_def_index": "42",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "213": {
+        "tick": "1892",
+        "pawn_entity": "213",
+        "handle": "852506",
+        "weapon_entity": "538",
+        "weapon_class": "CHEGrenade",
+        "subclass_id": "275615371",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "298": {
+        "tick": "1818",
+        "pawn_entity": "298",
+        "handle": "8913427",
+        "weapon_entity": "531",
+        "weapon_class": "CKnife",
+        "subclass_id": "4269888884",
+        "item_def_index": "516",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "302": {
+        "tick": "1391",
+        "pawn_entity": "302",
+        "handle": "147793",
+        "weapon_entity": "337",
+        "weapon_class": "CAK47",
+        "subclass_id": "2242710103",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "326": {
+        "tick": "2172",
+        "pawn_entity": "326",
+        "handle": "10781227",
+        "weapon_entity": "555",
+        "weapon_class": "CHEGrenade",
+        "subclass_id": "275615371",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "381": {
+        "tick": "1929",
+        "pawn_entity": "381",
+        "handle": "6602854",
+        "weapon_entity": "102",
+        "weapon_class": "CIncendiaryGrenade",
+        "subclass_id": "219738985",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      }
+    },
+    "2173": {
+      "95": {
+        "tick": "1929",
+        "pawn_entity": "95",
+        "handle": "15876429",
+        "weapon_entity": "333",
+        "weapon_class": "CWeaponM4A1",
+        "subclass_id": "4152478990",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "143": {
+        "tick": "2164",
+        "pawn_entity": "143",
+        "handle": "1327886",
+        "weapon_entity": "782",
+        "weapon_class": "CKnife",
+        "subclass_id": "1058568214",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "152": {
+        "tick": "1703",
+        "pawn_entity": "152",
+        "handle": "12517473",
+        "weapon_entity": "97",
+        "weapon_class": "CSmokeGrenade",
+        "subclass_id": "3901722307",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "177": {
+        "tick": "2125",
+        "pawn_entity": "177",
+        "handle": "2326907",
+        "weapon_entity": "379",
+        "weapon_class": "CWeaponM4A1",
+        "subclass_id": "4152478990",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "211": {
+        "tick": "1674",
+        "pawn_entity": "211",
+        "handle": "8520205",
+        "weapon_entity": "525",
+        "weapon_class": "CKnife",
+        "subclass_id": "294910436",
+        "item_def_index": "42",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "213": {
+        "tick": "1892",
+        "pawn_entity": "213",
+        "handle": "852506",
+        "weapon_entity": "538",
+        "weapon_class": "CHEGrenade",
+        "subclass_id": "275615371",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "298": {
+        "tick": "1818",
+        "pawn_entity": "298",
+        "handle": "8913427",
+        "weapon_entity": "531",
+        "weapon_class": "CKnife",
+        "subclass_id": "4269888884",
+        "item_def_index": "516",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "302": {
+        "tick": "1391",
+        "pawn_entity": "302",
+        "handle": "147793",
+        "weapon_entity": "337",
+        "weapon_class": "CAK47",
+        "subclass_id": "2242710103",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "326": {
+        "tick": "2173",
+        "pawn_entity": "326",
+        "handle": "6881648",
+        "weapon_entity": "368",
+        "weapon_class": "CFlashbang",
+        "subclass_id": "1977124450",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "381": {
+        "tick": "1929",
+        "pawn_entity": "381",
+        "handle": "6602854",
+        "weapon_entity": "102",
+        "weapon_class": "CIncendiaryGrenade",
+        "subclass_id": "219738985",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      }
+    },
+    "2174": {
+      "95": {
+        "tick": "1929",
+        "pawn_entity": "95",
+        "handle": "15876429",
+        "weapon_entity": "333",
+        "weapon_class": "CWeaponM4A1",
+        "subclass_id": "4152478990",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "143": {
+        "tick": "2164",
+        "pawn_entity": "143",
+        "handle": "1327886",
+        "weapon_entity": "782",
+        "weapon_class": "CKnife",
+        "subclass_id": "1058568214",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "152": {
+        "tick": "1703",
+        "pawn_entity": "152",
+        "handle": "12517473",
+        "weapon_entity": "97",
+        "weapon_class": "CSmokeGrenade",
+        "subclass_id": "3901722307",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "177": {
+        "tick": "2125",
+        "pawn_entity": "177",
+        "handle": "2326907",
+        "weapon_entity": "379",
+        "weapon_class": "CWeaponM4A1",
+        "subclass_id": "4152478990",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "211": {
+        "tick": "1674",
+        "pawn_entity": "211",
+        "handle": "8520205",
+        "weapon_entity": "525",
+        "weapon_class": "CKnife",
+        "subclass_id": "294910436",
+        "item_def_index": "42",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "213": {
+        "tick": "1892",
+        "pawn_entity": "213",
+        "handle": "852506",
+        "weapon_entity": "538",
+        "weapon_class": "CHEGrenade",
+        "subclass_id": "275615371",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "298": {
+        "tick": "1818",
+        "pawn_entity": "298",
+        "handle": "8913427",
+        "weapon_entity": "531",
+        "weapon_class": "CKnife",
+        "subclass_id": "4269888884",
+        "item_def_index": "516",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "302": {
+        "tick": "1391",
+        "pawn_entity": "302",
+        "handle": "147793",
+        "weapon_entity": "337",
+        "weapon_class": "CAK47",
+        "subclass_id": "2242710103",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "326": {
+        "tick": "2174",
+        "pawn_entity": "326",
+        "handle": "15991576",
+        "weapon_entity": "792",
+        "weapon_class": "CSmokeGrenade",
+        "subclass_id": "3901722307",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      },
+      "381": {
+        "tick": "1929",
+        "pawn_entity": "381",
+        "handle": "6602854",
+        "weapon_entity": "102",
+        "weapon_class": "CIncendiaryGrenade",
+        "subclass_id": "219738985",
+        "item_def_index": "",
+        "resolution": "exact_handle",
+        "handle_proof": "m_hOuter"
+      }
+    }
+  },
+  "checkpoint_seeks": [
+    600,
+    2000,
+    5200,
+    3900,
+    7750
+  ],
+  "full_playback_last_tick": 7859,
+  "full_playback_timeout_seconds": 300,
+  "routine_timeout_seconds": 3600,
+  "selector_timeout_seconds": 240,
+  "fast_exact_ownership_query_backend": true,
+  "decorated_guard_factory_supported": false,
+  "direct_passive_composition": {
+    "schema": "direct-passive-query-composition.14188.v1",
+    "source_pins": {
+      "H:\\ag2-parity\\native-finalization-20260930\\owned-native-import-run-14188-cpu-v9-v8-producer-bound\\inputs\\helper\\ag2-current-native-pose-capture.py": "418EDF782E75615FE3391D7AD2F67B50FF9B956B65898BFB5D5E006D3995B251",
+      "H:\\ag2-parity\\native-finalization-20260930\\owned-native-import-run-14188-cpu-v9-v8-producer-bound\\inputs\\helper\\ag2-native-pose-capture.py": "2942A78B16223F49276002C2201F56294A1C84C0C46CE0EB87E7AEAEE34DE532",
+      "C:\\demoparser\\DemoWriter\\reports\\build-transition-14188-20261001\\corrected-wa-native-noimage-v1\\run_corrected_combined_noimage_14188_v14.py": "04C357817386934595B192DD436E001D6560A79BCDDFC0885C34B0A348412841",
+      "C:\\demoparser\\DemoWriter\\tools\\ag2_reenact_pilot\\fast_owned_guard_14188_v3.py": "A254804B76E8617A9CA2D7601BCDF7D61F2C38CD5C0E8A37997D56E7639879CF",
+      "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe": "8BB6FA8C283B4D92120B1EF249A9B311B0F804D4CABBE9981159976C8BE76A5E",
+      "C:\\demoparser\\DemoWriter\\reports\\build-transition-14188-20261001\\corrected-wa-native-noimage-v1\\passive_owned_query_console_14188_v1.py": "BCD77161BF03433DA05A38815489D49616514024C3BD99D5808034C84B10E4B2"
+    },
+    "session_assert_owned_body_replaced": false,
+    "direct_guard_globals_are_exact_helper": true,
+    "guard_source_sha256": "EC756B0CABF3F49E9EF0FFE40CFB400980AB0041541318192DA4B92EB71B4FBF",
+    "query_command": "Get-CimInstance Win32_Process -Filter \"Name='cs2.exe' or Name='HLAE.exe'\" | Select-Object ProcessId,Name,@{n='CreationDate';e={$_.CreationDate.ToString('o')}},ExecutablePath,CommandLine",
+    "guard_kind": "pinned_direct_passive_producer",
+    "noimage_wrapper_claimed": false,
+    "qualification_opens_process_or_socket": false
+  },
+  "direct_passive_qualification_at_prepare": true,
+  "preserved_v16_source_sha256": "674C93E772D63B64FE9ADBBC5F8C238BB5BD0F94FD1EABA1D760DD873D12CC77",
+  "world_reader_path": "C:\\demoparser\\DemoWriter\\reports\\build-transition-14188-20261001\\corrected-wa-native-noimage-v1\\read_owned_world_14188_v11_volatile_eflags_comparison.py",
+  "world_reader_sha256": "5BF5CE79AA8733B06362D2CF8E0A96AC8E05177D3C2EA1F9C3B1DEE854693E6A",
+  "world_pause_contract": "qualified engine pause + exact two-pass typed state/context/pointer; external client clock raw diagnostic only",
+  "ordinary_public_tick_delta": 2,
+  "ordinary_literal_command": "demo_step_tick 1",
+  "sampling_group_count": 14,
+  "preserved_sample_multiset": true,
+  "planned_snapshot_orders": {
+    "base": [
+      1550,
+      1549,
+      1549,
+      1548,
+      1317,
+      1316,
+      1315,
+      146,
+      145
+    ],
+    "wf2": [
+      2548,
+      2547,
+      2280,
+      2279,
+      2278,
+      2180,
+      2179,
+      2178
+    ],
+    "he": [
+      2174,
+      2173,
+      2172,
+      2171,
+      2045,
+      2044,
+      2043,
+      2042
+    ]
+  },
+  "guard_initialization_within_socket_finally": true,
+  "fresh_graft_admission": {
+    "schema": "fresh-six-stage-and-preservation-admission.14188.v1",
+    "candidate": "C:\\demoparser\\DemoWriter\\.scratch\\systemic-body-state-198f-v1\\generated-body-state.dem",
+    "candidate_sha256": "6B61DAD8D2337336FF632B541A90F12114E81D4F2D0D0755863EB7A086FDC03B",
+    "manifest": "C:\\demoparser\\DemoWriter\\reports\\build-transition-14188-20261001\\wb326-opening-inventory-v10\\final-graft-wB-replacement-manifest-v1.json",
+    "manifest_sha256": "2C4B56C1DD279D3A3D3CC1CF5741D269D2E8541F2D203D0814ED015F6BC783D6",
+    "execution_receipt": "C:\\demoparser\\DemoWriter\\.scratch\\final-graft-cumulative-v6-wb326-v10\\_executor\\execution-receipt.json",
+    "execution_receipt_sha256": "7314FCD9BB140FC29329B3333895998E097D9E3101AFF050EC489E8E0450C6AF",
+    "final_graft_report": "C:\\demoparser\\DemoWriter\\.scratch\\final-graft-cumulative-v6-wb326-v10\\wF2\\graft-report.json",
+    "final_graft_report_sha256": "AD9FE98BACDB68BB9F8BB244CDEFEE0EE74BD1BE1E83064166E9139A175BDF74",
+    "preservation_report": "C:\\demoparser\\DemoWriter\\.scratch\\wb326-preservation-audit-v1\\report.json",
+    "preservation_report_sha256": "03F205A0284795CBF53F8CA62FAFAE039E893ECE372B890F5F55EE8849A804A0",
+    "preservation_children": {
+      "C:\\demoparser\\DemoWriter\\.scratch\\wb326-preservation-audit-v1\\events\\report.json": "C52A06DF8FA8148C28B306B36A6620786768AB0959B5F3B7084287587F7E4786",
+      "C:\\demoparser\\DemoWriter\\.scratch\\wb326-preservation-audit-v1\\motion.json": "96E65BB9E625BB4B09C767C178E7765A0B3EFBC198482EFE17DDC36F371E5ABB",
+      "C:\\demoparser\\DemoWriter\\.scratch\\wb326-preservation-audit-v1\\inventory.json": "6804F482304659473A3AE9FC059843A3140BF92F328282B46B7819264498B8C0",
+      "C:\\demoparser\\DemoWriter\\.scratch\\wb326-preservation-audit-v1\\vectors.json": "3EF346F916C5D82E2467AA592330B136F34643C9A86554010CBD420FAE7057F8",
+      "C:\\demoparser\\DemoWriter\\.scratch\\wb326-preservation-audit-v1\\outside-recipe-fields.json": "E961795EE0EF4DBF5CBE26D8794D4B018D3383FDF8426D971BFFA6ADEA134AEF"
+    },
+    "stages": [
+      "wB",
+      "wC",
+      "wD",
+      "wE",
+      "wF1",
+      "wF2"
+    ],
+    "native_playback_performed": false,
+    "acceptance": false,
+    "ancestry_candidate": "C:\\demoparser\\DemoWriter\\.scratch\\final-graft-cumulative-v6-wb326-v10\\wF2\\old-demo-engine-recipes.dem",
+    "ancestry_candidate_sha256": "198F381A900A9A14AFE2822AB746A4F6462434D15960EC080D5406CC78A820B6",
+    "systemic_successor": {
+      "schema": "systemic-successor-of-198f-admission.14188.v19",
+      "admission": "C:\\demoparser\\DemoWriter\\.scratch\\systemic-body-candidate-admission-v1\\admission.json",
+      "admission_sha256": "C3E383D106D0C0D60C5C5FE234AE99424F688FC99BFBBB3DF2E83708BF57316B",
+      "base_198f_sha256": "198F381A900A9A14AFE2822AB746A4F6462434D15960EC080D5406CC78A820B6",
+      "native_playback_inherited": false
+    }
+  },
+  "preserved_v14_source_sha256": "04C357817386934595B192DD436E001D6560A79BCDDFC0885C34B0A348412841",
+  "named_selector_path": "C:\\demoparser\\DemoWriter\\reports\\build-transition-14188-20261001\\corrected-wa-native-noimage-v1\\select_reciprocal_named_chase_14188_v3.py",
+  "named_selector_sha256": "9645E3CFE2C81A55E24F8BADF7D40D8B4B944B3CD24F5CF420550567697CD024",
+  "expected_nvidia_event_record_id": 76277,
+  "fps_max": 30,
+  "runtime_settings_manifest": "C:\\demoparser\\DemoWriter\\reports\\build-transition-14188-20261001\\clean-recovery-diagnostic-manifest-v1\\manifest-event76277-current.json",
+  "runtime_settings_manifest_sha256": "1B5B2967B3BBA2293E5E86690ADEF05681400206432EC7754238CEB87578218B",
+  "runtime_settings": {
+    "fps_max": 30,
+    "windowed": true,
+    "width": 1280,
+    "height": 720
+  },
+  "census_path": "H:\\ag2-parity\\native-finalization-20260930\\clean-cs2-recovery-control-v3\\collect_conversion_lane_census_14188_v4_event76277.ps1",
+  "census_sha256": "32ACACB923CFB94DCA0FFA483A1ACA464C5134023701E55C8153B9A11D7B9B28",
+  "owned_helper_path": "C:\\demoparser\\DemoWriter\\reports\\build-transition-14188-20261001\\corrected-wa-native-noimage-v1\\owned_passive_pose_helper_14188_v2.py",
+  "owned_helper_sha256": "699B8238C64646487B9E33A8898A90B20FCC57AC2410678479E960D6AA816BF6",
+  "preserved_v12_source_sha256": "413FE065A145CC3914DCF0A842665ECB26FD81E71B6DEA40BCABFB3AB8268E29",
+  "stage_order": [
+    "continuous_full_playback",
+    "restart_progress_pause",
+    "five_checkpoint_seeks",
+    "ordinary_two_public_tick_seam_reads"
+  ],
+  "all10_seam_body_and_weapon_reads": true,
+  "direct_seek_1549_before_ordinary_control": true,
+  "images_requested": false,
+  "third_body_model_current_asset_admitted": true,
+  "preserved_v8_source_sha256": "307EE5C79FE6734293606944C6B9672B4DC0C21780AD281CE15489DC312AB0D4",
+  "first_load_resume": true,
+  "startup_bounded_step_required": true,
+  "fresh_owned_connection_per_command": true,
+  "seek_second_stable_read_requested_seconds": 5,
+  "seek_second_stable_read_effective_seconds": 8,
+  "seek_second_stable_reads": 3,
+  "preserved_v11_source_sha256": "1BB2718F0B0CCB1179C86E64E2FAFA6D8DBBC9CFA80BE855845079AA201B2C27",
+  "automatic_command_redispatch": false,
+  "preserved_v10_source_sha256": "A79E8EE0A995F651B0A91FFEA8F105F74C0141EBC8C1244A1720C01C464D1BC5",
+  "startup_step_command": "demo_step_tick 1",
+  "preserved_v9_source_sha256": "9C98DC3BC3D4547DAF4142773AEC457176A167F2E7BD44AED0AEC23452363DDF",
+  "startup_settle_seconds": 20,
+  "startup_stable_reads": 3,
+  "initial_cursor_range": [
+    0,
+    600
+  ],
+  "preserved_v7_source_sha256": "7E911EA847C547BF612BD442D6F9C079F28AAAF5E9975942D595C981A77BE400",
+  "preserved_v6_source_sha256": "B59B19AA43DD31C12FB3C1CF5B006007564D9EA007B360768EFD3B0213F9CC75",
+  "native_execution_performed": false,
+  "host_preflight_performed": false,
+  "installed_all7_verified_at_prepare": true,
+  "preserved_v4_source_sha256": "12A93D149F19B95A1CC7577FED0A356990C6F005B13059C160012917EAB9F04B",
+  "preserved_v5_source_sha256": "AA6D3A80F1236C03AFD1F9A717DFE4F3F8E439390F1B9E87537EAABCD4796CC8",
+  "extra_wf2_snapshot_ticks": [
+    2178,
+    2179,
+    2180,
+    2278,
+    2279,
+    2280,
+    2547,
+    2548
+  ],
+  "extra_he_snapshot_ticks": [
+    2042,
+    2043,
+    2044,
+    2045,
+    2171,
+    2172,
+    2173,
+    2174
+  ],
+  "selected_knife_control": {
+    "tick": 1549,
+    "target": 381,
+    "source_subclass": 1338637359,
+    "item": 519,
+    "ordinary_steps": 0
+  },
+  "installed_images_will_be_required_at_actual_preflight_and_launch": true,
+  "gpu_visibility": "unproven",
+  "acceptance": false,
+  "inventory_limit": "Source serialized inventory and runtime owner census are separate; no unqualified native vector layout read.",
+  "body_limit": "Raw component58/A8 conjunction and interpolation readiness; predicate callback and GPU draw are unmeasured in this no-hook run.",
+  "v19_group_order": "Descending samples, one backward seek (sample-2) + one first-step per sample: forward paused demo_goto stalls (run 5) and a second demo_step_tick moves +1 not +2 (run 6). Same 22 samples and targets as V18.",
+  "v19_source_alive": {
+    "145": [
+      143,
+      152,
+      213,
+      298,
+      302,
+      326,
+      381
+    ],
+    "146": [
+      143,
+      152,
+      213,
+      298,
+      302,
+      326,
+      381
+    ],
+    "1315": [
+      95,
+      143,
+      152,
+      177,
+      211,
+      213,
+      298,
+      302,
+      326,
+      381
+    ],
+    "1316": [
+      95,
+      143,
+      152,
+      177,
+      211,
+      213,
+      298,
+      302,
+      326,
+      381
+    ],
+    "1317": [
+      95,
+      143,
+      152,
+      177,
+      211,
+      213,
+      298,
+      302,
+      326,
+      381
+    ],
+    "1548": [
+      95,
+      143,
+      152,
+      177,
+      211,
+      213,
+      298,
+      302,
+      326,
+      381
+    ],
+    "1549": [
+      95,
+      143,
+      152,
+      177,
+      211,
+      213,
+      298,
+      302,
+      326,
+      381
+    ],
+    "1550": [
+      95,
+      143,
+      152,
+      177,
+      211,
+      213,
+      298,
+      302,
+      326,
+      381
+    ],
+    "2042": [
+      95,
+      143,
+      152,
+      177,
+      211,
+      213,
+      298,
+      302,
+      326,
+      381
+    ],
+    "2043": [
+      95,
+      143,
+      152,
+      177,
+      211,
+      213,
+      298,
+      302,
+      326,
+      381
+    ],
+    "2044": [
+      95,
+      143,
+      152,
+      177,
+      211,
+      213,
+      298,
+      302,
+      326,
+      381
+    ],
+    "2045": [
+      95,
+      143,
+      152,
+      177,
+      211,
+      213,
+      298,
+      302,
+      326,
+      381
+    ],
+    "2171": [
+      95,
+      143,
+      152,
+      177,
+      211,
+      213,
+      298,
+      302,
+      326,
+      381
+    ],
+    "2172": [
+      95,
+      143,
+      152,
+      177,
+      211,
+      213,
+      298,
+      302,
+      326,
+      381
+    ],
+    "2173": [
+      95,
+      143,
+      152,
+      177,
+      211,
+      213,
+      298,
+      302,
+      326,
+      381
+    ],
+    "2174": [
+      95,
+      143,
+      152,
+      177,
+      211,
+      213,
+      298,
+      302,
+      326,
+      381
+    ],
+    "2178": [
+      95,
+      143,
+      152,
+      177,
+      211,
+      213,
+      298,
+      302,
+      326,
+      381
+    ],
+    "2179": [
+      95,
+      143,
+      152,
+      177,
+      211,
+      213,
+      298,
+      302,
+      326,
+      381
+    ],
+    "2180": [
+      95,
+      143,
+      152,
+      177,
+      211,
+      213,
+      298,
+      302,
+      326,
+      381
+    ],
+    "2278": [
+      95,
+      143,
+      152,
+      177,
+      211,
+      213,
+      298,
+      302,
+      326,
+      381
+    ],
+    "2279": [
+      95,
+      143,
+      152,
+      177,
+      211,
+      213,
+      298,
+      302,
+      326,
+      381
+    ],
+    "2280": [
+      95,
+      143,
+      152,
+      177,
+      211,
+      213,
+      298,
+      302,
+      326,
+      381
+    ],
+    "2547": [
+      95,
+      143,
+      152,
+      177,
+      211,
+      213,
+      298,
+      302,
+      326,
+      381
+    ],
+    "2548": [
+      95,
+      143,
+      152,
+      177,
+      211,
+      213,
+      298,
+      302,
+      326,
+      381
+    ]
+  },
+  "v19_dead_pawn_rule": "A pawn the original demo says is dead at a snapshot tick must be natively unqualified with reason Target or active full identity invalid; all other pawns keep the unchanged strict checks.",
+  "v19_systemic_wrapper": {
+    "path": "C:\\demoparser\\DemoWriter\\tools\\weapon_zoo\\run_noimage_validation_systemic_14188_v19.py",
+    "v18_sha256": "4ED5AEDCC0432107E22A7055316CB85E7D92CCC1B788D20EFDDBDB0081061704",
+    "systemic_receipts": {
+      "admission": "C:\\demoparser\\DemoWriter\\.scratch\\systemic-body-candidate-admission-v1\\admission.json",
+      "admission_sha256": "C3E383D106D0C0D60C5C5FE234AE99424F688FC99BFBBB3DF2E83708BF57316B",
+      "application": "C:\\demoparser\\DemoWriter\\.scratch\\systemic-body-state-198f-v1\\application-receipt.json",
+      "field_report": "C:\\demoparser\\DemoWriter\\.scratch\\systemic-body-preservation-v1\\report.json",
+      "structure_report": "C:\\demoparser\\DemoWriter\\.scratch\\systemic-body-structure-v1\\report.json"
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "schema": "evaluated-pose-cache-reader-cpu-checkpoint.14188.v1",
+  "sources": {
+    "C:\\demoparser\\DemoWriter\\tools\\weapon_zoo\\read_owned_evaluated_pose_cache_14188_v1.py": "D0D615B05576F1BCEAF9D94AFDBBE1C0DD2E19CBCF1974C157253B86A724B73A",
+    "C:\\demoparser\\DemoWriter\\tools\\weapon_zoo\\test_read_owned_evaluated_pose_cache_14188_v1.py": "0894891A286706ED9AB2D4FDFC367BB8ACEE50CAEDFDE5DBF04BEACC992A29C7"
+  },
+  "test_command": "python -m unittest tools.weapon_zoo.test_read_owned_evaluated_pose_cache_14188_v1 -v",
+  "actual_test_cases": 9,
+  "tests_pass": true,
+  "test_chunk": "75a7d6",
+  "api": {
+    "module": "C:\\demoparser\\DemoWriter\\tools\\weapon_zoo\\read_owned_evaluated_pose_cache_14188_v1.py",
+    "capture": "capture(args): pid, expected_process_start_utc_ticks, owner_token, contract (Path), contract_sha256, output (Path)",
+    "schema": "owned-evaluated-pose-cache.14188.v1",
+    "phase": "evaluated-cache-pre-render-correction",
+    "contract_schema": "evaluated-pose-cache-contract.14188.v1"
+  },
+  "scope": {
+    "body_model": "agents/models/ctm_sas/ctm_sas.vmdl",
+    "body_entries": 94,
+    "body_validity": "all94 required",
+    "owned_weapon_items": [
+      9,
+      42,
+      43,
+      45,
+      61
+    ],
+    "weapon_required_root": "weapon index0; unused invalid mask bits retained",
+    "two_equal_collectors": true,
+    "three_engine_context_pointer_brackets": true,
+    "initial_final_modules": [
+      "client.dll",
+      "engine2.dll",
+      "animationsystem.dll"
+    ],
+    "no_world_census": true,
+    "native_function_calls": 0,
+    "process_memory_writes": 0,
+    "images": 0
+  },
+  "limitation": [
+    "CPU fixtures replace OS/memory I/O and are not native evidence.",
+    "Matrices derive from float32 xyz/scale/quaternion cache operands using pinned quaternion conjugate formula in float64; no renderer output correction.",
+    "All94 mask may fail honestly if evaluated cache is incomplete.",
+    "Paired reference/candidate must use same evaluated-cache phase; post-render callback reference cannot qualify equality.",
+    "Lifecycle must join actual loaded demo/session hash and exact external public tick brackets; reader public_tick remains null."
+  ],
+  "native_execution": false,
+  "acceptance": false,
+  "physical_acceptance": false
+}

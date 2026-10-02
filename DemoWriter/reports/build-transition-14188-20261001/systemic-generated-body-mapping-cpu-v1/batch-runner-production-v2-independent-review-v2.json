@@ -1,0 +1,38 @@
+{
+  "schema": "generated-body-batch-production-case-independent-review.v2",
+  "created_utc": "2026-10-02T07:09:46.225390+00:00",
+  "CPU_review_pass": true,
+  "native_launched_by_reviewer": false,
+  "acceptance": false,
+  "pins": {
+    "C:\\demoparser\\DemoWriter\\tools\\weapon_zoo\\run_awp_generated_body_batch_14188_v2.py": "5A160E3383ABF33EB30BB5C8EE56543501032ECCF87FCC69B8854F516565016E",
+    "C:\\demoparser\\DemoWriter\\tools\\weapon_zoo\\test_awp_generated_body_batch_14188_v2.py": "64150C7080B8599A1D08EF4560412D53C815F512B129C0721B6B58451C5BD5C3",
+    "C:\\demoparser\\DemoWriter\\reports\\build-transition-14188-20261001\\two-tick-geometry-cpu-checkpoint-v1\\generated-body-batch-198f-v4-plan.json": "6BC50FBA5F33AC076F7BD14517ACCDECF962E2F5001180C9955B4E2F26534173"
+  },
+  "source_review": {
+    "runtime_delta": "v9.POSE17 replaced by actual base.POSE17; original run_case scalar archive/brackets/cleanup preserved",
+    "additive_ancestry": "V1 source/plan/failed partial preserved and pinned",
+    "reader_scope": "10 scalar-only body rows; no AWP/names/pose buffer reads",
+    "canonical_result": "original owned-controller-words-diagnostic-run.14188.v3 and case.words archive with two original exact_tick dictionaries",
+    "test_only_successor": "Production reader dispatch+actual typed admission and exact pre/post NetCon dictionary brackets plus archive hash and normal cleanup paths exercised; source/plan unchanged"
+  },
+  "actual_regression": {
+    "command": "python -m unittest tools.weapon_zoo.test_awp_generated_body_batch_14188_v2.GeneratedBodyBatchTests.test_production_run_case_reaches_reader_brackets_archive_and_cleanup -v",
+    "passed": 1,
+    "chunk": "e6f779",
+    "elapsed_seconds": 0.352,
+    "external_OS_launch_NetCon_reader_I_O_mocked": true,
+    "real_run_case_validate_body_exact_public_tick_archive_cleanup_executed": true,
+    "real_pinned_pose17_and_startup_modules_imported": true,
+    "startup_initializer_stubbed": true,
+    "native_read_not_performed": true
+  },
+  "limits": [
+    "No native-zero qualification or DEM application established by this review",
+    "Full compiled 40000 preparation fixture held until native acquisitions close"
+  ],
+  "prior_review": {
+    "path": "C:\\demoparser\\DemoWriter\\reports\\build-transition-14188-20261001\\systemic-generated-body-mapping-cpu-v1\\batch-runner-startup-v2-independent-review.json",
+    "sha256": "D32EB235BAE13BFA878BEC0DC6FDBC04BD3FB4DBCB3193415E7A84C763054CC0"
+  }
+}

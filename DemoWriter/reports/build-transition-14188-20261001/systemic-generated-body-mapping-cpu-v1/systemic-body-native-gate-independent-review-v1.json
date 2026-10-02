@@ -1,0 +1,43 @@
+{
+  "schema": "systemic-body-native-gate-independent-review.v1",
+  "created_utc": "2026-10-02T08:48:06.365439+00:00",
+  "cpu_review_pass": false,
+  "plan": {
+    "path": "C:\\demoparser\\DemoWriter\\.scratch\\systemic-body-native-gate-v2-plan.json",
+    "sha256": "2580BF3DA5394986003C143C08074E16649C4D9E1A107A77273C50A36A68F979"
+  },
+  "runner": {
+    "path": "C:\\demoparser\\DemoWriter\\tools\\weapon_zoo\\run_systemic_body_native_gate_14188_v1.py",
+    "sha256": "B3662ED5FC7014E09B9FAB00AC89E312122410F73ED3D43E931A1BC920A3180C"
+  },
+  "input_pins_verified": 181,
+  "tests": {
+    "count": 5,
+    "pass": true,
+    "chunk": "74ea8c",
+    "scope": "existing actual prepare/loader/schedule refusal tests; no weapon capture coverage"
+  },
+  "blocking_finding": {
+    "stage": "first defaultCT knife stream after body snapshot",
+    "cause": "Runtime composes V1.load_base plus V2._install only; neither installs frozen V3 named-root qualifier or bone metric. Frozen V20 capture still requires all_bones_valid for weapon streams.",
+    "source_sites": [
+      "tools/weapon_zoo/run_systemic_body_native_gate_14188_v1.py load_systemic_base/install_runtime",
+      "tools/weapon_zoo/run_named_attachment_with_recovery_manifest_14188_v1.py load_base",
+      "tools/weapon_zoo/run_named_attachment_with_recovery_manifest_14188_v2.py _install",
+      "reports/build-transition-14188-20261001/corrected-wa-native-noimage-v1/run_named_weapon_attachment_14188_v20.py:263"
+    ],
+    "known_actual_fixture": ".scratch/attachment22-current76277-prepared/Awp326Direct1549-r0-weapon-0-clock-observation.json",
+    "minimal_supported_remedy": "Compose existing frozen manifest V3.load_base named-root-only specialization, preserving full body validity, callback group clock, event/cleanup, and invalid unused weapon bone evidence."
+  },
+  "aligned_scope": {
+    "fresh_candidate_admission_replayed": true,
+    "old8D278_only_ancestry": true,
+    "World8_and_bounded_startup_pinned": true,
+    "sample1549_two_repeats": true,
+    "images_false": true,
+    "current_manifest76277_runtime30fps": true,
+    "physical_acceptance_false": true
+  },
+  "native_launched_by_reviewer": false,
+  "acceptance": false
+}
