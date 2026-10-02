@@ -106,6 +106,7 @@ fn column_to_strings(column: &PropColumn) -> Vec<String> {
             .map(|x| x.clone().unwrap_or_else(|| "-".to_string()))
             .collect(),
         VarVec::StringVec(v) => v.iter().map(|x| format!("{x:?}")).collect(),
+        VarVec::Binary(v) => v.iter().map(|x| format!("{x:?}")).collect(),
         VarVec::U64Vec(v) => v.iter().map(|x| format!("{x:?}")).collect(),
         VarVec::XYVec(v) => v.iter().map(|x| format!("{x:?}")).collect(),
         VarVec::XYZVec(v) => v.iter().map(|x| format!("{x:?}")).collect(),

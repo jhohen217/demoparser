@@ -195,7 +195,10 @@ pub fn plan_trim(
         .last_packet
         .ok_or_else(|| anyhow::anyhow!("no DEM_Packet frames found in the source demo"))?;
 
-    let checkpoint_frame = index.checkpoint_at_or_before(start_tick).ok_or_else(|| {
+    // Prefer a strictly earlier snapshot so the ordinary packet immediately before a
+    // same-tick full packet (which can carry round-start/audio events) remains in the body.
+    let checkpoint_frame = index.checkpoint_at_or_before(start_tick.saturating_sub(1))
+        .or_else(|| index.checkpoint_at_or_before(start_tick)).ok_or_else(|| {
         anyhow::anyhow!(
             "no DEM_FullPacket checkpoint at or before tick {start_tick}; the earliest \
              checkpoint is at tick {}",
@@ -281,7 +284,7 @@ pub fn plan_trim(
             .first()
             .copied()
             .unwrap_or(first_gameplay);
-        if first_full_packet < checkpoint_frame {
+        if first_full_packet <= checkpoint_frame {
             for frame in &index.frames[first_gameplay..first_full_packet] {
                 if is_trailer_cmd(frame.cmd) {
                     continue;

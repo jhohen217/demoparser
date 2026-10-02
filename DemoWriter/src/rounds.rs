@@ -12,12 +12,14 @@ use parser::second_pass::game_events::GameEvent;
 use parser::second_pass::parser_settings::create_huffman_lookup_table;
 use parser::second_pass::variants::Variant;
 
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Round {
     pub round: i32,
     pub start_tick: i32,
     pub freeze_end: i32,
     pub end_tick: i32,
+    /// Next observed round start, including a round whose end was not recorded.
+    pub next_start_tick: Option<i32>,
     /// `round_officially_ended` is a synthesised event and is not always emitted — notably
     /// never for round 1.
     pub officially_ended: Option<i32>,
@@ -158,6 +160,7 @@ pub fn build_rounds(events: &[GameEvent]) -> Result<Vec<Round>> {
             start_tick,
             freeze_end,
             end_tick: round_end.tick,
+            next_start_tick: start_ticks.iter().copied().find(|tick| *tick > round_end.tick),
             officially_ended: None,
             winner: round_end.winner.unwrap_or_else(|| "UNKNOWN".to_string()),
             win_reason: round_end.reason.unwrap_or_else(|| "unknown".to_string()),
@@ -181,6 +184,10 @@ pub fn build_rounds(events: &[GameEvent]) -> Result<Vec<Round>> {
 /// Resolving rounds costs a full parse of the source demo — by far the most expensive step
 /// in a trim. Only the four round events and the props they need are requested.
 pub fn parse_rounds(demo: &[u8]) -> Result<Vec<Round>> {
+    parse_rounds_with_animation_recipes(demo, false)
+}
+
+fn parse_rounds_with_animation_recipes(demo: &[u8], capture_animation_recipes: bool) -> Result<Vec<Round>> {
     let wanted_other_props = vec![
         "total_rounds_played".to_string(),
         "is_warmup_period".to_string(),
@@ -217,7 +224,9 @@ pub fn parse_rounds(demo: &[u8]) -> Result<Vec<Round>> {
         fallback_bytes: None,
     };
 
-    let mut parser = Parser::new(settings, ParsingMode::Normal);
+    // Verification needs game-rule entities, but not per-tick animation snapshots.
+    let mut parser = Parser::new(settings, ParsingMode::Normal)
+        .with_animation_recipes(capture_animation_recipes);
     let output = parser
         .parse_demo(demo)
         .map_err(|e| anyhow::anyhow!("could not parse the source demo: {e}"))
@@ -229,6 +238,21 @@ pub fn parse_rounds(demo: &[u8]) -> Result<Vec<Round>> {
 mod tests {
     use super::*;
     use parser::second_pass::game_events::EventField;
+
+    #[test]
+    #[ignore = "set ROUND_VERIFICATION_DEMO to a real source or verified clip"]
+    fn animation_capture_does_not_change_round_verification() {
+        let path = std::env::var("ROUND_VERIFICATION_DEMO").expect("ROUND_VERIFICATION_DEMO");
+        let demo = std::fs::read(path).unwrap();
+        let started = std::time::Instant::now();
+        let baseline = parse_rounds_with_animation_recipes(&demo, true).unwrap();
+        let baseline_time = started.elapsed();
+        let started = std::time::Instant::now();
+        let lean = parse_rounds(&demo).unwrap();
+        eprintln!("round verification: animation={baseline_time:?}, event-only={:?}, rounds={}", started.elapsed(), lean.len());
+        assert!(!baseline.is_empty());
+        assert_eq!(baseline, lean);
+    }
 
     fn event(name: &str, tick: i32, fields: Vec<(&str, Variant)>) -> GameEvent {
         GameEvent {
@@ -271,6 +295,7 @@ mod tests {
         assert_eq!(rounds[0].freeze_end, 250);
         assert_eq!(rounds[0].end_tick, 900);
         assert_eq!(rounds[0].officially_ended, Some(1000));
+        assert_eq!(rounds[0].next_start_tick, Some(1100));
         assert_eq!(rounds[0].winner, "CT");
         assert_eq!(rounds[1].round, 2);
         assert_eq!(rounds[1].winner, "T");
