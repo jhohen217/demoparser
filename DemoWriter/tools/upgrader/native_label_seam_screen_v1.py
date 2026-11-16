@@ -128,6 +128,12 @@ def load_audit(path):
     return ref,audit,observation
 
 
+def same_capture(reference,observation):
+    io.require(all(reference[k]==observation[k] for k in
+                   ('producer','reader','runtime','running_metrics','requested_observer_modes','fast_mode')),
+               'Same capture program, metrics, camera, read mode and runtime required')
+
+
 def main(argv=None):
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('mode',choices=['calibrate','compare'])
@@ -147,28 +153,55 @@ def main(argv=None):
                'Camera and playback rate differ from the plan')
     starts=plan['capture']['reference_starts'] if args.mode=='calibrate' else [plan['capture']['candidate_start']]
     rows=boundary_rows(audit,plan['eligibility'],starts)
+    extra_refs=[]
+    if args.mode=='calibrate':
+        extra=plan.get('additional_references',[])
+        io.require(isinstance(extra,list) and len(extra)<=8,'Bounded additional genuine references required')
+        for entry in extra:
+            ref,extra_audit,extra_observation=load_audit(Path(entry['audit']['path']))
+            io.require(ref==entry['audit'] and extra_audit['candidate']==entry['genuine_recording'],
+                       'Additional planned genuine reference changed')
+            io.require(extra_observation['schema']=='owned-readonly-genuine-control-playback.2000943.v1' and
+                       extra_audit['source']==extra_audit['candidate'],'Additional reference must be genuine playback')
+            io.require(extra_audit.get('source_clock_kind')==audit.get('source_clock_kind') and
+                       extra_audit.get('source_clock_added_offset')==0,
+                       'Additional reference source-state clock differs')
+            io.require(all(w['timescale']==plan['capture']['run_timescale'] for w in extra_observation['running_windows']),
+                       'Additional reference playback rate differs')
+            same_capture(extra_observation,observation)
+            additional=boundary_rows(extra_audit,plan['eligibility'],entry['starts'])
+            for row in additional:row['reference_audit']=ref
+            rows.extend(additional);extra_refs.append(ref)
     result=dict(schema='source-conditioned-native-seam-screen.v1',mode=args.mode,producer=io.pin(__file__),plan=plan_ref,
                 audit=audit_ref,rows=rows,excluded=dict(collections.Counter(r['exclusion'] for r in rows if r['exclusion'])),
                 phase_qualified=False,renderer_qualified=False,conversion_qualified=False,promoted=False,frames_saved=0,
                 limitations=plan['limitations'])
     if args.mode=='calibrate':
         io.require(args.calibration is None and audit['candidate']==plan['genuine_recording'],'Planned genuine calibration required')
+        io.require(observation['schema']=='owned-readonly-genuine-control-playback.2000943.v1' and
+                   audit['source']==audit['candidate'],'Calibration must use genuine playback')
         result['groups']=calibrate(rows,plan['calibration'])
         io.require(any(g['covered'] for g in result['groups'].values()),'No reference group has enough pairs')
         io.require(not Path(plan['capture']['candidate_observation']).exists(),'Calibration must precede the candidate observation')
         result['frozen_before_candidate_observation']=True
+        result['additional_reference_audits']=extra_refs
         result['sealed_at_unix_ns']=time.time_ns()
     else:
         io.require(args.calibration is not None and audit['candidate']==plan['candidate'],'Planned candidate and calibration required')
         calibration_ref,calibration=numeric_document(args.calibration)
         io.require(calibration['mode']=='calibrate' and calibration['plan']==plan_ref,'Calibration plan differs')
         _,_,reference=load_audit(Path(calibration['audit']['path']))
+        io.require(calibration.get('additional_reference_audits',[])==
+                   [entry['audit'] for entry in plan.get('additional_references',[])],
+                   'Calibration additional references differ from plan')
+        for ref in calibration.get('additional_reference_audits',[]):
+            current,_,extra_observation=load_audit(Path(ref['path']))
+            io.require(current==ref,'Additional calibration audit changed')
+            same_capture(extra_observation,observation)
         io.require(audit['observation']['path']==plan['capture']['candidate_observation'] and
                    (observation['process_birth_filetime']-116444736000000000)*100>calibration['sealed_at_unix_ns'],
                    'Owned candidate process must start after the frozen calibration')
-        io.require(reference['producer']==observation['producer'] and reference['reader']==observation['reader'] and
-                   reference['runtime']==observation['runtime'] and reference['running_metrics']==observation['running_metrics'],
-                   'Same capture program, metrics and runtime required')
+        same_capture(reference,observation)
         result['calibration']=calibration_ref
         for row in rows:row['classification']=classify(row,calibration['groups'])
         result['classifications']=dict(collections.Counter(r['classification'] for r in rows))

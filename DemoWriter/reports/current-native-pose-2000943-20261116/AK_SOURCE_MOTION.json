@@ -1,0 +1,149 @@
+{
+  "schema": "recorded-source-motion-native-ak-seams.2000943.v1",
+  "candidate": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\external-r22-public-20261116-v1\\candidate.dem",
+    "bytes": 13421589,
+    "sha256": "AB75B06AF5FDBDDF9DA6903AF86221DF633B95E31DDA1A66933F2C7BB402E441"
+  },
+  "evidence": {
+    "capture-plan-v4.json": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ak-transition-seams-2000943-v1\\capture-plan-v4.json",
+      "bytes": 5594,
+      "sha256": "C13297B419D44AF8378B4391BC0B118862768F5D85F0BBBC7F48225E77237DAA"
+    },
+    "calibration-v4.json": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ak-transition-seams-2000943-v1\\calibration-v4.json",
+      "bytes": 4418664,
+      "sha256": "F7358A4309084B3A5E28D5D895419CBC2FDFBC99AD6BA5B527BDE6AACF47A06B"
+    },
+    "comparison-v4.json": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ak-transition-seams-2000943-v1\\comparison-v4.json",
+      "bytes": 330272,
+      "sha256": "DB954CBBE6388E73A079B75C7D5F80DCEC8FEB64C400264140850370B0B4074F"
+    },
+    "r22-source-motion-validation-audit.json": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ak-transition-seams-2000943-v1\\r22-source-motion-validation-audit.json",
+      "bytes": 1585385,
+      "sha256": "2AA2313C9A09E6E028776AE983B65D52C51A12C449D2C7E9D2ECD99E18D95AC3"
+    },
+    "non-genuine-reference-negative-result.json": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ak-transition-seams-2000943-v1\\non-genuine-reference-negative-result.json",
+      "bytes": 123,
+      "sha256": "732B0B724C370179EDBAAE1A9B174FAF5502A3040F4A153D5C6DD8444CDB6D61"
+    },
+    "legacy_v3_regression": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ak-transition-seams-2000943-v1\\legacy-v3-regression.json",
+      "bytes": 213563,
+      "sha256": "940E4A74821F2D6AF2350FB7399A03DD7512E5F5A8237C37A2E0D4EE536E11DC"
+    }
+  },
+  "genuine_references": [
+    {
+      "audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ak-transition-seams-2000943-v1\\genuine-source-kinematics-audit.json",
+        "bytes": 16989922,
+        "sha256": "B108E83E22D8059843FD9D3BA2AEB85043B73A1B787948AE7A82C06AF11FA57D"
+      },
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\genuine-ak-transition-boundaries-2000943-v2\\result.json",
+        "bytes": 11687387,
+        "sha256": "4D26808FCC700502217BA13B05FCBBBB53DAF51A7629B1DC5F8FAAD0D65C29B4"
+      },
+      "frames": 5419,
+      "labels": 1735,
+      "weapon_identity_offset_zero": {
+        "match": 5419
+      }
+    },
+    {
+      "audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ak-transition-seams-2000943-v1\\genuine-walking-source-kinematics-audit.json",
+        "bytes": 3736473,
+        "sha256": "3A57A06F88E4902DE93E79A171BD027AD56D5CE84086A10667055A7D48442086"
+      },
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\genuine-ak-walking-draw-boundaries-2000943-v1\\result.json",
+        "bytes": 2542268,
+        "sha256": "D36FBC21123C3218441F9BFE1F8C2430A64D839D7D49719D22589772BE77AFED"
+      },
+      "frames": 1182,
+      "labels": 382,
+      "weapon_identity_offset_zero": {
+        "match": 1182
+      }
+    }
+  ],
+  "candidate_observation": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-ak-source-motion-seams-2000943-v1\\result.json",
+    "bytes": 1072801,
+    "sha256": "19F602C2004F2E6BBCF7DCCAFC4D0E68A01727219D645712AEEF2B4D8702D813"
+  },
+  "candidate_frames": 508,
+  "candidate_labels": 160,
+  "candidate_identity_offset_zero": {
+    "match": 508
+  },
+  "focus_labels": [
+    27,
+    61
+  ],
+  "focus": {
+    "within_genuine_reference_envelope": 31,
+    "uncovered_reference_group": 4
+  },
+  "all_boundaries": {
+    "excluded_from_locomotion_screen": 60,
+    "within_genuine_reference_envelope": 60,
+    "uncovered_reference_group": 39
+  },
+  "uncovered": [
+    {
+      "tick": 33,
+      "group": "agents/models/ctm_sas/ctm_sas.vmdl|weapons/models/ak47/weapon_rif_ak47.vmdl|8D8728CB44B8D0D6E4B5021762C57CA77E2FD5FDED6A4A58BAA2EE8F2C796313|standing|2|state:11>50",
+      "reference_pairs": 2,
+      "minimum_required": 12
+    },
+    {
+      "tick": 57,
+      "group": "agents/models/ctm_sas/ctm_sas.vmdl|weapons/models/ak47/weapon_rif_ak47.vmdl|8D8728CB44B8D0D6E4B5021762C57CA77E2FD5FDED6A4A58BAA2EE8F2C796313|crouch_enter|1|state:50>50",
+      "reference_pairs": 6,
+      "minimum_required": 12
+    },
+    {
+      "tick": 58,
+      "group": "agents/models/ctm_sas/ctm_sas.vmdl|weapons/models/ak47/weapon_rif_ak47.vmdl|8D8728CB44B8D0D6E4B5021762C57CA77E2FD5FDED6A4A58BAA2EE8F2C796313|crouch_enter|1|state:50>50",
+      "reference_pairs": 6,
+      "minimum_required": 12
+    },
+    {
+      "tick": 59,
+      "group": "agents/models/ctm_sas/ctm_sas.vmdl|weapons/models/ak47/weapon_rif_ak47.vmdl|8D8728CB44B8D0D6E4B5021762C57CA77E2FD5FDED6A4A58BAA2EE8F2C796313|crouch_enter|1|state:50>50",
+      "reference_pairs": 6,
+      "minimum_required": 12
+    }
+  ],
+  "frozen_before_candidate_process": true,
+  "source_movement_clock": "Recorded CBodyComponent origins and explicit packet server-tick intervals; cached bone sampling displacement is retained separately.",
+  "reference_pool_rules": "Only explicitly pinned genuine recordings. Same capture program, reader, runtime, camera, numeric metrics and read mode. Playback rates must match. Reject converted recordings as reference; real negative integration check passed.",
+  "correction": "The earlier tick31/32 ankle outliers are within the independently sealed walking/running source-motion reference on the fresh candidate run. The former screen compared unlike real speeds due to bone interpolation. This establishes neither original pose accuracy nor an ERROR-model regression.",
+  "thresholds": {
+    "minimum_pairs_per_group": 12,
+    "limit_factor": 1.5,
+    "changed": false
+  },
+  "tests": {
+    "focused_unit_tests_passed": 20,
+    "real_non_genuine_reference_negative_check_passed": true,
+    "legacy_frozen_plan_classifications_preserved": true
+  },
+  "owned_sessions_closed": true,
+  "frames_saved": 0,
+  "conversion_qualified": false,
+  "promoted": false,
+  "remaining": [
+    "More genuine repetitions for standing source-speed-bin2 draw11->50 (2of12 reference pairs) and slow crouch-enter bin1 (6of12). Four focus boundaries remain uncovered, not passes.",
+    "Broader action/actor/seam checks and source-selected native observations on the independent full recording.",
+    "Rendered model/weapon visibility, cosmetic/lighting presentation, final public workflow qualification and user promotion decision."
+  ],
+  "retention": "Keep genuine SourceTV inputs, numeric observations/audits and frozen plans/limits as the current reproducible seam references. No raw image frames or copied runtimes were generated."
+}

@@ -1,6 +1,6 @@
 import copy
 import unittest
-from .native_label_seam_screen_v1 import wrapped_step,context,calibrate,classify,boundary_rows
+from .native_label_seam_screen_v1 import wrapped_step,context,calibrate,classify,boundary_rows,same_capture
 
 
 class NativeLabelSeamScreenTests(unittest.TestCase):
@@ -69,6 +69,14 @@ class NativeLabelSeamScreenTests(unittest.TestCase):
         self.assertIsNone(reason);self.assertTrue(key.endswith('|3'))
         row['label_boundary']['world_root_step']=.2
         self.assertEqual(context(row,row,rules)[0],key)
+
+    def test_reference_pool_rejects_camera_or_reader_changes(self):
+        baseline=dict(producer='capture',reader='reader',runtime='runtime',running_metrics='metrics',
+                      requested_observer_modes=[3],fast_mode=True)
+        same_capture(baseline,baseline)
+        for key,value in [('requested_observer_modes',[2]),('fast_mode',False),('reader','different')]:
+            with self.subTest(key=key):
+                with self.assertRaisesRegex(ValueError,'Same capture'):same_capture(baseline,dict(baseline,**{key:value}))
 
 
 if __name__=='__main__':unittest.main()

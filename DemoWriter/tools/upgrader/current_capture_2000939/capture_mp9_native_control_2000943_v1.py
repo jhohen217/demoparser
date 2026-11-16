@@ -32,7 +32,7 @@ def selected_weapons(values):
 
 def runway_commands(runway):
     x,y,z,yaw=runway
-    return ['-duck','-forward',f'setpos {x:g} {y:g} {z:g}',f'setang 0 {yaw:g} 0']
+    return ['-duck','-forward','-sprint',f'setpos {x:g} {y:g} {z:g}',f'setang 0 {yaw:g} 0']
 
 
 def movement_extent(rows):
@@ -65,6 +65,7 @@ def main():
     parser.add_argument('--stance-transitions',action='store_true',help='With motion, record three running crouch-enter/hold/exit cycles')
     parser.add_argument('--crouched-redraws',type=int,choices=range(6),default=0,help='Additional moving crouched knife-to-primary controls')
     parser.add_argument('--running-redraws',type=int,choices=range(6),default=0,help='Additional standing running knife-to-primary controls')
+    parser.add_argument('--walking-redraws',type=int,choices=range(6),default=0,help='Additional walking knife-to-primary controls using the installed default Shift command')
     parser.add_argument('--verify-runway',action='store_true',help='Verify a level five-second movement route before collecting transition controls')
     args=parser.parse_args();fresh_directory(args.out)
     weapons=selected_weapons(args.weapons)
@@ -88,6 +89,7 @@ def main():
     report.update(redraws_requested=args.redraws,redraw_after_shot=args.redraw_after_shot)
     report.update(stance_transitions_requested=args.stance_transitions,crouched_redraws_requested=args.crouched_redraws)
     report['running_redraws_requested']=args.running_redraws
+    report['walking_redraws_requested']=args.walking_redraws
     log=(args.out/'netcon.private.log').open('w',encoding='utf8');started=time.monotonic()
 
     def save():
@@ -231,10 +233,12 @@ def main():
                 io.require(report['motion_root_extent']>10,'Movement inputs did not produce a useful genuine control')
             for redraw_kind,repeat in ([('standing',i) for i in range(args.redraws)]+
                                         [('crouched_moving',i) for i in range(args.crouched_redraws)]+
-                                        [('running',i) for i in range(args.running_redraws)]):
-                if redraw_kind in ('crouched_moving','running'):
+                                        [('running',i) for i in range(args.running_redraws)]+
+                                        [('walking',i) for i in range(args.walking_redraws)]):
+                if redraw_kind in ('crouched_moving','running','walking'):
                     send(*runway_commands(runway));read(.6)
                     if redraw_kind=='crouched_moving':send('+duck')
+                    if redraw_kind=='walking':send('+sprint')
                     send('+forward');read(1)
                 if args.redraw_after_shot:
                     send('+attack');read(.04);send('-attack')
@@ -259,10 +263,10 @@ def main():
                     io.require('Unknown command' not in text,'Unknown genuine redraw input')
                 window['refusals']=dict(refused);save();read(.3)
                 io.require(len(window['rows'])>=3,'Insufficient genuine redraw observations')
-                if redraw_kind in ('crouched_moving','running'):
+                if redraw_kind in ('crouched_moving','running','walking'):
                     window['observed_root_displacement']=movement_extent(window['rows'])
                     io.require(window['observed_root_displacement']>60,'Moving redraw control was obstructed')
-                if redraw_kind in ('crouched_moving','running'):send('-forward','-duck');read(.3)
+                if redraw_kind in ('crouched_moving','running','walking'):send('-forward','-duck','-sprint');read(.3)
         send('tv_stoprecord');read(.5);report['state']='observations_collected'
     except Exception as error:
         report['state']='failed';report['error']=str(error)
@@ -270,7 +274,7 @@ def main():
         if observer:report['process_memory_reads']=observer.read_count;observer.close()
         if process and process.poll() is None:
             try:
-                if connection:send('-attack','-reload','-forward','-back','-left','-right','-duck','tv_stoprecord','quit')
+                if connection:send('-attack','-reload','-forward','-back','-left','-right','-duck','-sprint','tv_stoprecord','quit')
                 process.wait(timeout=20)
             except Exception:
                 process.terminate();process.wait(timeout=20)
