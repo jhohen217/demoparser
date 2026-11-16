@@ -1,0 +1,358 @@
+{
+  "schema": "legacy-r22-action-input-progress.2000943.v1",
+  "outcome": "Original 14055 r22 weapon actions now have an exact resident controller/pawn/weapon bridge. Completed checkpoint state reconciles the hold timeline; no checkpoint observation is treated as a fresh draw.",
+  "evidence": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\legacy-r22-action-extraction-2000943-v8\\intents.json",
+    "bytes": 929442,
+    "sha256": "8E95439DF6E7F58C5B83055AFDF2FFFB7B60B9E0021CB38DA3618A3CEFC15B1E"
+  },
+  "source": {
+    "path": "D:\\_codex_migration\\demo-upgrader-20261028\\portable\\drive-D\\December24\\1-000c7846-8d63-4884-9805-223186f7018d_r22.dem",
+    "bytes": 21434325,
+    "sha256": "0B21DFAEBA3FE50AB26F3F548D6D6B2DB8639627BEAE370D9930A628B8B180E8"
+  },
+  "candidate": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\external-r22-public-20261116-v1\\candidate.dem",
+    "bytes": 13421589,
+    "sha256": "AB75B06AF5FDBDDF9DA6903AF86221DF633B95E31DDA1A66933F2C7BB402E441"
+  },
+  "source_origin": 136667,
+  "interval": 0.015625,
+  "action_events": 195,
+  "bound_actions": 195,
+  "unresolved_actions": 0,
+  "action_kinds": {
+    "weapon_zoom": 3,
+    "weapon_fire": 187,
+    "weapon_reload": 5
+  },
+  "hold_intervals": 258,
+  "nonempty_hold_intervals": 244,
+  "resolved_nonempty_hold_generations": 244,
+  "null_hold_intervals": 14,
+  "checkpoint_active_observations": 20,
+  "checkpoints": [
+    1,
+    3841
+  ],
+  "roster_count": 10,
+  "opening_survivors": 4,
+  "opening_dead_with_null_active_weapon": 6,
+  "identity_basis": [
+    "Event userid joins the resident controller at userid+1; its audited m_hPlayerPawn is the actual network wire14 authority.",
+    "Event index15 and serial-low10 projections agree with that handle; the full raw event operand remains preserved and is not labelled full identity authority.",
+    "The resident pawn has the exact class/serial and reverse controller link at the action tick.",
+    "The source active weapon has the exact class/serial and matching owner or parent link. The event weapon token agrees with its class spelling or an explicit installed item definition."
+  ],
+  "item_name_resolution": {
+    "items": [
+      {
+        "item_def_index": 46,
+        "name": "weapon_molotov"
+      },
+      {
+        "item_def_index": 48,
+        "name": "weapon_incgrenade"
+      }
+    ],
+    "source": "Installed inherited item schema and verified compiled counterparts, not a new hard-coded grenade alias list."
+  },
+  "opening_observations": [
+    {
+      "player": "Blind_AR",
+      "pawn": 302,
+      "pawn_wire": 344366,
+      "health": 0,
+      "life_state": 2,
+      "active_handle": 16777215
+    },
+    {
+      "player": "MichaelS",
+      "pawn": 177,
+      "pawn_wire": 2228401,
+      "health": 0,
+      "life_state": 2,
+      "active_handle": 16777215
+    },
+    {
+      "player": "tone_bone",
+      "pawn": 298,
+      "pawn_wire": 15941930,
+      "health": 0,
+      "life_state": 2,
+      "active_handle": 16777215
+    },
+    {
+      "player": "ezkillzx",
+      "pawn": 211,
+      "pawn_wire": 13598931,
+      "health": 0,
+      "life_state": 2,
+      "active_handle": 16777215
+    },
+    {
+      "player": "47roMAN",
+      "pawn": 152,
+      "pawn_wire": 1654936,
+      "health": 81,
+      "life_state": 0,
+      "active_handle": 3736461,
+      "source_weapon_class": "CKnife",
+      "source_weapon_fields": {
+        "m_hOuter": 3736461,
+        "m_hOwnerEntity": 1654936,
+        "m_hParent": 1654936,
+        "m_nSubclassID": 1058568214,
+        "m_iItemDefinitionIndex": 59,
+        "m_hModel": 7398392065489137260,
+        "m_iClip1": 0,
+        "m_iClip2": 0,
+        "m_pReserveAmmo[0]": 1,
+        "m_pReserveAmmo[1]": 1,
+        "m_bInReload": false,
+        "m_bReloadVisuallyComplete": false,
+        "m_hSequence": 19,
+        "m_flSeqStartTime": 2081.8125,
+        "m_flSeqFixedCycle": 0.0,
+        "m_flPlaybackRate": 1.0000005,
+        "m_flFireSequenceStartTime": 0.03258141,
+        "m_nFireSequenceStartTimeChange": 5,
+        "m_fLastShotTime": 2134.8228,
+        "m_ePlayerFireEventAttackType": 2,
+        "m_nNextPrimaryAttackTick": 136719,
+        "m_flNextPrimaryAttackTickRatio": 0.796875,
+        "m_nNextSecondaryAttackTick": 136719,
+        "m_flNextSecondaryAttackTickRatio": 0.796875,
+        "m_weaponMode": 0,
+        "m_bBurstMode": false,
+        "m_bSilencerOn": false,
+        "m_flTimeSilencerSwitchComplete": 2134.25
+      },
+      "source_time_evidence": {
+        "recorded_time": 2135.453125,
+        "since_last_shot": 0.6303250000000844,
+        "since_sequence_start": 53.640625,
+        "initial_animation_intent_qualified": false
+      },
+      "candidate_weapon_state": {
+        "m_iWeaponGameplayAnimState": 11,
+        "m_flWeaponGameplayAnimStateTimestamp": 2135.4375,
+        "m_nDeployTick": 136669
+      },
+      "candidate_origin_deploy_seed": true
+    },
+    {
+      "player": "m4d-_-",
+      "pawn": 143,
+      "pawn_wire": 13877391,
+      "health": 75,
+      "life_state": 0,
+      "active_handle": 14107372,
+      "source_weapon_class": "CWeaponAWP",
+      "source_weapon_fields": {
+        "m_hOuter": 14107372,
+        "m_hOwnerEntity": 13877391,
+        "m_hParent": 13877391,
+        "m_nSubclassID": 2473296462,
+        "m_iItemDefinitionIndex": 9,
+        "m_hModel": 8629077258365044185,
+        "m_iClip1": 4,
+        "m_iClip2": 0,
+        "m_pReserveAmmo[0]": 30,
+        "m_pReserveAmmo[1]": 0,
+        "m_bInReload": false,
+        "m_bReloadVisuallyComplete": false,
+        "m_hSequence": 5,
+        "m_flSeqStartTime": 2129.4844,
+        "m_flSeqFixedCycle": 0.0,
+        "m_flPlaybackRate": 1.0000005,
+        "m_flFireSequenceStartTime": 0.021669498,
+        "m_nFireSequenceStartTimeChange": 2,
+        "m_fLastShotTime": 2129.462,
+        "m_ePlayerFireEventAttackType": 0,
+        "m_nNextPrimaryAttackTick": 136568,
+        "m_flNextPrimaryAttackTickRatio": 0.06666565,
+        "m_nNextSecondaryAttackTick": 136657,
+        "m_flNextSecondaryAttackTickRatio": 0.8218765,
+        "m_weaponMode": 0,
+        "m_zoomLevel": 0,
+        "m_bBurstMode": false,
+        "m_bSilencerOn": false,
+        "m_flTimeSilencerSwitchComplete": 2133.876
+      },
+      "source_time_evidence": {
+        "recorded_time": 2135.453125,
+        "since_last_shot": 5.991125000000011,
+        "since_sequence_start": 5.968725000000177,
+        "initial_animation_intent_qualified": false
+      },
+      "candidate_weapon_state": {
+        "m_iWeaponGameplayAnimState": 11,
+        "m_flWeaponGameplayAnimStateTimestamp": 2135.4375,
+        "m_nDeployTick": 136669
+      },
+      "candidate_origin_deploy_seed": true
+    },
+    {
+      "player": "JohnnyIce-",
+      "pawn": 95,
+      "pawn_wire": 5357663,
+      "health": 46,
+      "life_state": 0,
+      "active_handle": 2409432,
+      "source_weapon_class": "CAK47",
+      "source_weapon_fields": {
+        "m_hOuter": 2409432,
+        "m_hOwnerEntity": 5357663,
+        "m_hParent": 5357663,
+        "m_nSubclassID": 2242710103,
+        "m_iItemDefinitionIndex": 7,
+        "m_hModel": 13735004462736315425,
+        "m_iClip1": 30,
+        "m_iClip2": 0,
+        "m_pReserveAmmo[0]": 68,
+        "m_pReserveAmmo[1]": 0,
+        "m_bInReload": false,
+        "m_bReloadVisuallyComplete": true,
+        "m_hSequence": 3,
+        "m_flSeqStartTime": 2133.7188,
+        "m_flSeqFixedCycle": 0.0,
+        "m_flPlaybackRate": 1.0000005,
+        "m_flFireSequenceStartTime": 0.052323766,
+        "m_nFireSequenceStartTimeChange": 22,
+        "m_fLastShotTime": 2109.8577,
+        "m_ePlayerFireEventAttackType": 0,
+        "m_nNextPrimaryAttackTick": 136707,
+        "m_flNextPrimaryAttackTickRatio": 0.0,
+        "m_nNextSecondaryAttackTick": 136707,
+        "m_flNextSecondaryAttackTickRatio": 0.0,
+        "m_weaponMode": 0,
+        "m_zoomLevel": 0,
+        "m_bBurstMode": false,
+        "m_bSilencerOn": false,
+        "m_flTimeSilencerSwitchComplete": 2136.0469
+      },
+      "source_time_evidence": {
+        "recorded_time": 2135.453125,
+        "since_last_shot": 25.595424999999977,
+        "since_sequence_start": 1.7343249999998989,
+        "initial_animation_intent_qualified": false
+      },
+      "candidate_weapon_state": {
+        "m_iWeaponGameplayAnimState": 11,
+        "m_flWeaponGameplayAnimStateTimestamp": 2135.4375,
+        "m_nDeployTick": 136669
+      },
+      "candidate_origin_deploy_seed": true
+    },
+    {
+      "player": "ImASS",
+      "pawn": 213,
+      "pawn_wire": 14975189,
+      "health": 53,
+      "life_state": 0,
+      "active_handle": 6193924,
+      "source_weapon_class": "CAK47",
+      "source_weapon_fields": {
+        "m_hOuter": 6193924,
+        "m_hOwnerEntity": 14975189,
+        "m_hParent": 14975189,
+        "m_nSubclassID": 2242710103,
+        "m_iItemDefinitionIndex": 7,
+        "m_hModel": 13735004462736315425,
+        "m_iClip1": 30,
+        "m_iClip2": 0,
+        "m_pReserveAmmo[0]": 74,
+        "m_pReserveAmmo[1]": 0,
+        "m_bInReload": false,
+        "m_bReloadVisuallyComplete": true,
+        "m_hSequence": 3,
+        "m_flSeqStartTime": 2095.9219,
+        "m_flSeqFixedCycle": 0.0,
+        "m_flPlaybackRate": 1.0000005,
+        "m_flFireSequenceStartTime": 0.04852457,
+        "m_nFireSequenceStartTimeChange": 16,
+        "m_fLastShotTime": 2094.4463,
+        "m_ePlayerFireEventAttackType": 0,
+        "m_nNextPrimaryAttackTick": 134218,
+        "m_flNextPrimaryAttackTickRatio": 0.8666687,
+        "m_nNextSecondaryAttackTick": 134218,
+        "m_flNextSecondaryAttackTickRatio": 0.8666687,
+        "m_weaponMode": 0,
+        "m_zoomLevel": 0,
+        "m_bBurstMode": false,
+        "m_bSilencerOn": false,
+        "m_flTimeSilencerSwitchComplete": 2096.9531
+      },
+      "source_time_evidence": {
+        "recorded_time": 2135.453125,
+        "since_last_shot": 41.006824999999935,
+        "since_sequence_start": 39.53122500000018,
+        "initial_animation_intent_qualified": false
+      },
+      "candidate_weapon_state": {
+        "m_iWeaponGameplayAnimState": 11,
+        "m_flWeaponGameplayAnimStateTimestamp": 2135.4375,
+        "m_nDeployTick": 136669
+      },
+      "candidate_origin_deploy_seed": true
+    },
+    {
+      "player": "Srb-011",
+      "pawn": 326,
+      "pawn_wire": 11288902,
+      "health": 0,
+      "life_state": 2,
+      "active_handle": 16777215
+    },
+    {
+      "player": "Happybob007",
+      "pawn": 381,
+      "pawn_wire": 9486717,
+      "health": 0,
+      "life_state": 2,
+      "active_handle": 16777215
+    }
+  ],
+  "opening_phase_finding": {
+    "candidate_origin_deploy_seeds": 4,
+    "fact": "All four surviving opening weapons carry gameplay state11 and a deploy tick equal to the first observed NET tick, although their original shot and sequence clocks precede the cut.",
+    "limit": "The candidate bootstrap is not original action-phase authority. Opening idle/attack phase must be derived from legacy state and qualified before replacement. The six dead players legitimately have null active weapons."
+  },
+  "tests": {
+    "count": 53,
+    "result": "passed",
+    "command": "python -B -m unittest tools.upgrader.test_extract_legacy_action_intents_v1 tools.upgrader.test_source_action_timing_v1 tools.upgrader.test_viewmodel_timing_sequence_v1 tools.upgrader.test_viewmodel_draw_builder_v1 tools.upgrader.test_network_anim_timing_v1 tools.upgrader.test_native_render_clock_v1 tools.upgrader.test_numeric_hlae_streams_v1 tools.upgrader.test_inmemory_matte_consumer_v1 tools.upgrader.current_capture_2000939.test_weapon_control_selection_2000943_v1"
+  },
+  "source_files": [
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\extract_legacy_action_intents_v1.py",
+      "bytes": 25363,
+      "sha256": "130A070642695608314F12EEC73727FBD002BB7DB2443E244DD61491234C574E"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\test_extract_legacy_action_intents_v1.py",
+      "bytes": 4614,
+      "sha256": "6A2720E726DEEA256ACFF10560E9BD4BD82504876C313D62614E4600DFF6C260"
+    }
+  ],
+  "source_unchanged": true,
+  "candidate_unchanged": true,
+  "frames_saved": 0,
+  "native_sessions_started": 0,
+  "full_raw_field_exports_retained": false,
+  "new_demo_copies_created": 0,
+  "limits": [
+    "This extractor currently admits the tested 14055/10231 Nuke family with an initial ten-player roster and bounded event data. It is not yet qualified on other inputs or whole-match joins/respawns.",
+    "The selected events are weapon_fire, weapon_reload and weapon_zoom. Inspect intervals, C4 actions and other mechanics need their own neutral signals and recipe rules.",
+    "Hold intervals resolve original handles and generations; generation/owner-safe target writes and per-tick recipe emission are subsequent stages.",
+    "No new candidate or native playback was produced this turn; no opening phase repair or full conversion qualification is claimed."
+  ],
+  "next": [
+    "Derive source opening gun idle and knife attack seeds from old shot/reload/inspect/sequence clocks and current resources; validate them in native playback.",
+    "Connect the reconciled source intervals and events to one recipe pass per pawn generation, including writes at checkpoints.",
+    "Complete the remaining weapon actions, then run full native body/weapon rendering, attachment, event, seam, EOF/seek and presentation gates before integrating and promoting."
+  ],
+  "conversion_qualified": false,
+  "promoted": false
+}
