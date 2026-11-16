@@ -1,0 +1,42 @@
+{
+  "schema": "native-weapon-state-schema.2000943.v1",
+  "client": {
+    "path": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\bin\\win64\\client.dll",
+    "bytes": 39120536,
+    "sha256": "99A6720B29D8B477D55F0A2D7FD4333B5DF13F354BA723804E996BEAD1231AA8"
+  },
+  "class_name": "C_CSWeaponBase",
+  "class_record_rva": "0x220cc70",
+  "size": 8032,
+  "field_count": 57,
+  "fields": [
+    {
+      "name": "m_iWeaponGameplayAnimState",
+      "offset": 6632,
+      "hex": "0x19e8",
+      "field_record_rva": "0x220d190",
+      "raw_record": "48d9bc81010000000000000000000000e8190000000000000000000000000000"
+    },
+    {
+      "name": "m_flWeaponGameplayAnimStateTimestamp",
+      "offset": 6636,
+      "hex": "0x19ec",
+      "field_record_rva": "0x220d1b0",
+      "raw_record": "68d9bc81010000000000000000000000ec190000000000000000000000000000"
+    },
+    {
+      "name": "m_nDeployTick",
+      "offset": 6784,
+      "hex": "0x1a80",
+      "field_record_rva": "0x220d450",
+      "raw_record": "98dbbc81010000000000000000000000801a0000000000000000000000000000"
+    },
+    {
+      "name": "m_flWeaponActionPlaybackRate",
+      "offset": 6820,
+      "hex": "0x1aa4",
+      "field_record_rva": "0x220d590",
+      "raw_record": "88dcbc81010000000e000000000000f0a41a0000000000000000000000000000"
+    }
+  ]
+}

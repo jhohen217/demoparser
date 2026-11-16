@@ -1,0 +1,83 @@
+{
+  "schema": "observer-mode-interpretation-correction.2000943.v1",
+  "client": {
+    "path": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\bin\\win64\\client.dll",
+    "bytes": 39120536,
+    "sha256": "99A6720B29D8B477D55F0A2D7FD4333B5DF13F354BA723804E996BEAD1231AA8"
+  },
+  "enum_entries": [
+    {
+      "name": "OBS_MODE_NONE",
+      "value": 0,
+      "name_rva": "0x1c31e40",
+      "record_rva": "0x1c31d80"
+    },
+    {
+      "name": "OBS_MODE_FIXED",
+      "value": 1,
+      "name_rva": "0x1c31e50",
+      "record_rva": "0x1c31da0"
+    },
+    {
+      "name": "OBS_MODE_IN_EYE",
+      "value": 2,
+      "name_rva": "0x1c31e60",
+      "record_rva": "0x1c31dc0"
+    },
+    {
+      "name": "OBS_MODE_CHASE",
+      "value": 3,
+      "name_rva": "0x1c31e70",
+      "record_rva": "0x1c31de0"
+    },
+    {
+      "name": "OBS_MODE_ROAMING",
+      "value": 4,
+      "name_rva": "0x1c31e80",
+      "record_rva": "0x1c31e00"
+    },
+    {
+      "name": "NUM_OBSERVER_MODES",
+      "value": 5,
+      "name_rva": "0x1c31e98",
+      "record_rva": "0x1c31e20"
+    }
+  ],
+  "interpretation": {
+    "2": "OBS_MODE_IN_EYE",
+    "3": "OBS_MODE_CHASE",
+    "4": "OBS_MODE_ROAMING",
+    "5": "NUM_OBSERVER_MODES, not a valid camera mode"
+  },
+  "affected_observations": [
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-awp-running-2000943-v1\\result.json",
+      "sha256": "87F777961B13D8E144C1122D664386D4DEA853627EA2D99F23DFD4EEAF9E4AE1",
+      "actual_modes": [
+        2
+      ]
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\genuine-awp-running-2000943-v1\\result.json",
+      "sha256": "E4450D8804AF17F5524C0892FEF44ED054337679427CED0C2C4928E0518398D0",
+      "actual_modes": [
+        2
+      ]
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\genuine-awp-draw-running-2000943-v1\\result.json",
+      "sha256": "44B54F8DC9E89C9BB7E1B928FCDEBF29378E23CB1F42E8D6E44EB963F7681005",
+      "actual_modes": [
+        2
+      ]
+    }
+  ],
+  "correction": "Previous recorder requested spec_mode5 while naming it third person. Actual cached reports store mode2. Their pose/weapon identity observations remain, but the camera interpretation is in-eye, not chase.",
+  "diagnostic_failures_excluded": [
+    "baseline-a",
+    "baseline-a-v2",
+    "baseline-a-v3",
+    "baseline-b-v4"
+  ],
+  "conversion_qualified": false
+}

@@ -1,0 +1,186 @@
+{
+  "schema": "awp-gameplay-state-causality.2000943.v1",
+  "native_build": "1.41.9.7/2000943",
+  "source": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\external-r22-public-20261116-v1\\candidate.dem",
+    "bytes": 13421589,
+    "sha256": "AB75B06AF5FDBDDF9DA6903AF86221DF633B95E31DDA1A66933F2C7BB402E441"
+  },
+  "evidence": {
+    "plan.json": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\awp-state-causality-2000943-v1\\plan.json",
+      "bytes": 7754,
+      "sha256": "1F3C9CC64ACB470805A73066227F3FB683F8E0B4F7488C5583EA8FEAD0F9D092"
+    },
+    "coherent-plan.json": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\awp-state-causality-2000943-v1\\coherent-plan.json",
+      "bytes": 11499,
+      "sha256": "FFF89D5281DF4887A7386BE16137E1737952D38799D45295F64EA3E3625CFB0E"
+    },
+    "comparison.json": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\awp-state-causality-2000943-v1\\comparison.json",
+      "bytes": 60468,
+      "sha256": "ACA6333F4DD1A2F116477ADA2E4AAC355552A84CF401489D4E87EC1C7E8B9F45"
+    },
+    "coherent-comparison.json": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\awp-state-causality-2000943-v1\\coherent-comparison.json",
+      "bytes": 60282,
+      "sha256": "C1D7370952DCE973EA1E18CB387C271846B374EC94B2F847EC036DDCA6ABCED2"
+    },
+    "prepare_probe.py": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\awp-state-causality-2000943-v1\\prepare_probe.py",
+      "bytes": 6471,
+      "sha256": "7F5F52CDB2B858BC8BE303C653A11A70E78E7892A65EECCD4D08672116BF203C"
+    },
+    "prepare_coherent_probe.py": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\awp-state-causality-2000943-v1\\prepare_coherent_probe.py",
+      "bytes": 5836,
+      "sha256": "9ABFBC72956510599B32D5FE843AA8598EF2E12EDBDE551F0E7446BE448291FD"
+    },
+    "tests-v6.log": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\awp-state-causality-2000943-v1\\tests-v6.log",
+      "bytes": 2484,
+      "sha256": "4A0EDE920F09594F4B409CFD216AB1792F73587A82648C49B97A8EF93361DDC0"
+    }
+  },
+  "accepted_native_sessions": [
+    {
+      "receipt": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\awp-state-causality-2000943-v1\\baseline-a-v6\\result.json",
+        "bytes": 780120,
+        "sha256": "4E84840DCBB7B9B81BCB069F4A65E5FB4B58E05F25B616418A16EAE0D8F5E4F3"
+      },
+      "samples": 16,
+      "owned_process_closed": true,
+      "exit_code": 0
+    },
+    {
+      "receipt": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\awp-state-causality-2000943-v1\\baseline-b-v6\\result.json",
+        "bytes": 780141,
+        "sha256": "90CD28FAB02B1F5688A0366CD7F5DAC50A892589CB7A7DBA8071E3D078A414D9"
+      },
+      "samples": 16,
+      "owned_process_closed": true,
+      "exit_code": 0
+    },
+    {
+      "receipt": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\awp-state-causality-2000943-v1\\state74-v6\\result.json",
+        "bytes": 780305,
+        "sha256": "2C8D996F20261CC3C9657C9DBBA94576E241DFD37C7D758D4E1E6ACF00FC3B91"
+      },
+      "samples": 16,
+      "owned_process_closed": true,
+      "exit_code": 0
+    },
+    {
+      "receipt": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\awp-state-causality-2000943-v1\\state74-coherent-v1\\result.json",
+        "bytes": 780164,
+        "sha256": "3DCD9926AC96FD409695A0FAFE0130DDD969725BD1AF41E68AE214342A1C5F0F"
+      },
+      "samples": 16,
+      "owned_process_closed": true,
+      "exit_code": 0
+    }
+  ],
+  "design": {
+    "baseline_runs": 2,
+    "treatment_runs": 2,
+    "samples_per_run": 16,
+    "ticks": [
+      120,
+      133,
+      134,
+      145,
+      156,
+      157,
+      165,
+      145
+    ],
+    "observer_modes": {
+      "2": "in-eye",
+      "3": "chase"
+    },
+    "exact_console_and_readonly_labels": true,
+    "observer_target_bracketed": true,
+    "shared_capture_producer": true,
+    "weapon_state_schema_checked_in_loaded_client": true,
+    "root_frame": "Common pawn-root frame for both actor and weapon measurements",
+    "thresholds": {
+      "position_floor_units": 0.01,
+      "rotation_floor_degrees": 0.05,
+      "repeat_noise_multiplier": 3,
+      "repeat_noise_position_ceiling": 0.05,
+      "repeat_noise_angle_ceiling": 0.25
+    }
+  },
+  "enum_only": {
+    "classifications": {
+      "no_material_difference_in_measured_joints": 14,
+      "difference_detected": 2
+    },
+    "affected_labels": [
+      134
+    ],
+    "affected_cameras": [
+      2,
+      3
+    ],
+    "maximum_weapon_bone_difference": 30.604931827517415,
+    "weapon_root_difference": 26.947630299189285,
+    "maximum_weapon_angle_difference": 137.8040290515141,
+    "pawn_joint_position_difference": 0,
+    "other_treated_labels": [
+      145,
+      156
+    ],
+    "interpretation": "Holding draw enum11 with the idle timestamp causes a transient cached weapon displacement at134. This is a deliberately inconsistent state-only intervention, not a production fix."
+  },
+  "timestamp_consistent": {
+    "classifications": {
+      "no_material_difference_in_measured_joints": 16
+    },
+    "pawn_joint_position_difference": 0,
+    "weapon_bone_position_difference": 0,
+    "interpretation": "Extending draw to74 ticks while retaining the draw timestamp and moving the idle timestamp yields no material cached-pose change at any sampled treatment/control label. This does not establish exact continuous playback equivalence."
+  },
+  "preservation": {
+    "serialized_body_recipes_unchanged": true,
+    "source_actions_and_readiness_unchanged": true,
+    "events_equal": 768,
+    "all_other_raw_field_bits_equal_in_modified_packets": true,
+    "production_candidate_unchanged": true
+  },
+  "camera_correction": {
+    "path": "D:\\demoparser\\DemoWriter\\reports\\current-native-pose-2000943-20261116\\OBSERVER_MODES.json",
+    "bytes": 2481,
+    "sha256": "94FF2015C1EA455D7FDE0F1DAA3B203FC544C500487132B7F1411E2FDD9388A9"
+  },
+  "excluded_runs": [
+    "baseline-a",
+    "baseline-a-v2",
+    "baseline-a-v3",
+    "baseline-a-v4",
+    "baseline-b-v4",
+    "baseline-a-v5",
+    "baseline-b-v5",
+    "state74-v5"
+  ],
+  "exclusions": "Early runs diagnose frame/seek/camera issues. All v5 runs are excluded from the accepted comparison because one treatment sample followed another pawn; no samples were silently dropped from the accepted runs.",
+  "tests_passed": 11,
+  "frames_saved": 0,
+  "dll_injection": false,
+  "process_memory_writes": 0,
+  "decision": "Leave production timing unchanged. The51-versus74 enum duration alone does not establish a body pose defect or a repair. Continue recipe/pose accuracy and running seams, initial playback, all weapon/action/actor and rendering qualification.",
+  "limitations": [
+    "Exact paused cached poses, not renderer submission or first-person visibility.",
+    "One restored pawn and one AWP redraw, not every weapon action.",
+    "Body recipes are held fixed, so no general claim about their accuracy follows.",
+    "Diagnostic timings are not promoted as generic conversion rules."
+  ],
+  "conversion_qualified": false,
+  "promoted": false,
+  "goal_status": "active"
+}

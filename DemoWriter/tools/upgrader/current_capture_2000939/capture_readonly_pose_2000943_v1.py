@@ -19,6 +19,7 @@ from ..dockcase_output_path_v1 import fresh_directory
 from ..read_netcon_tcp_rows_winapi_v1 import read_netcon_tcp_rows
 from .readonly_pose_2000943_v1 import OwnedReader
 from ..readonly_pose_metrics_v1 import compact_pose
+from .readonly_observer_modes_2000943_v1 import IN_EYE,CHASE,validate_observer_modes,require_follow_target
 
 
 DEMO_SHA = 'AB75B06AF5FDBDDF9DA6903AF86221DF633B95E31DDA1A66933F2C7BB402E441'
@@ -32,7 +33,7 @@ def main(argv=None):
     parser.add_argument('--ticks', type=int, nargs='+', default=[1500, 2000])
     parser.add_argument('--demo', type=Path, help='Alternative r22-derived candidate with the same source roster')
     parser.add_argument('--sha256', help='Required exact SHA-256 with --demo')
-    parser.add_argument('--follow-player', help='Follow this exact player name in third person before observing')
+    parser.add_argument('--follow-player', help='Follow this exact player name before observing')
     parser.add_argument('--only-pawn', type=int, help='Restrict observations to one member of the source roster')
     parser.add_argument('--settle', type=float, default=0, help='Additional paused rendering seconds after the seek')
     parser.add_argument('--skip-owner-inventory', action='store_true')
@@ -42,12 +43,19 @@ def main(argv=None):
     parser.add_argument('--map-before', action='store_true', help='Observe that receipt original for a missing-model control')
     parser.add_argument('--run-seconds', type=float, default=0, help='Bounded running numeric window after each paused sample')
     parser.add_argument('--run-timescale', type=float, default=.25)
+    parser.add_argument('--seek-timescale',type=float,default=1,help='Playback rate after seek until the paused observation')
+    parser.add_argument('--observer-modes',type=int,nargs='+',choices=[IN_EYE,CHASE],default=[CHASE],help='Requested modes: 2=in-eye, 3=chase')
+    parser.add_argument('--weapon-state',action='store_true',help='Include paired schema-guarded active-weapon state reads')
+    parser.add_argument('--exact-seek',action='store_true',help='Rewind to checkpoint1, then seek with the engine pause flag and require the exact label')
     args = parser.parse_args(argv)
     fresh_directory(args.out)
     io.require(1 <= len(args.ticks) <= 64 and all(2 <= t <= 6500 for t in args.ticks), 'Bounded r22 labels required')
     io.require(0 <= args.settle <= 5, 'Bounded paused rendering interval required')
     io.require(0 <= args.run_seconds <= 30 and .1 <= args.run_timescale <= 1,
                'Bounded running window and playback rate required')
+    io.require(.001<=args.seek_timescale<=1 and len(args.observer_modes)==len(set(args.observer_modes)),
+               'Bounded seek rate and unique observer modes required')
+    io.require(args.observer_modes==[CHASE] or args.follow_player,'Explicit follow player required for camera comparisons')
     io.require(args.follow_player is None or re.fullmatch(r'[A-Za-z0-9_. -]{1,64}',args.follow_player),
                'Simple exact player name required')
     map_models=None
@@ -86,6 +94,8 @@ def main(argv=None):
     if args.only_pawn is not None:
         io.require(args.only_pawn in actors, 'Selected pawn is absent from source roster')
         actors = {args.only_pawn:actors[args.only_pawn]}
+    io.require(not (args.weapon_state and args.follow_player) or len(actors)==1,
+               'Followed weapon-state observation requires exactly one selected pawn')
     exe = io.GAME/'bin/win64/cs2.exe'; exe_ref = io.pin(exe)
     check = subprocess.run(['powershell.exe', '-NoProfile', '-Command',
                             'if(Get-Process cs2 -ErrorAction SilentlyContinue){exit 1}'], capture_output=True)
@@ -107,7 +117,8 @@ def main(argv=None):
     if map_models:
         report.update(schema='owned-readonly-map-models.2000943.v1',map_before=args.map_before)
     report.update(follow_player=args.follow_player,selected_pawns=list(actors),paused_settle_seconds=args.settle,
-                  fast_mode=args.fast)
+                  fast_mode=args.fast,seek_timescale=args.seek_timescale,requested_observer_modes=args.observer_modes,
+                  exact_seek=args.exact_seek)
     if args.run_seconds:
         io.require(len(actors)==1 and args.follow_player, 'Running windows require one explicitly followed pawn')
         report.update(running_windows=[],running_metrics=io.pin(Path(__file__).parents[1]/'readonly_pose_metrics_v1.py'))
@@ -173,32 +184,52 @@ def main(argv=None):
         else:
             raise ValueError('Nuke load was not observed')
         observer = OwnedReader(process)
+        report['observer_mode_witness']=validate_observer_modes(observer)
         if map_models:
             io.require(observer.modules['client.dll']['sha256']==map_models['client_sha256'],
                        'Static-model native profile differs from loaded current client')
         report.update(modules=observer.modules, process_birth_filetime=observer.birth,
                       static_candidates=observer.report_ref, state='observing'); save()
-        for target in args.ticks:
-            send('demo_timescale 1', 'demo_gototick '+str(target), 'demo_resume')
-            text = ''; deadline = time.monotonic()+30
-            while time.monotonic() < deadline:
-                text += read(.05)
-                if f'finished at tick {target}' in text:
-                    break
-            else:
-                raise ValueError('Missing seek acknowledgement '+str(target))
-            if args.follow_player:
-                send('spec_player "'+args.follow_player+'"','spec_mode 5')
-            # Let one rendered interval finish, then freeze network playback.
-            read(.1); send('demo_pause'); read(.3)
-            if args.settle:
-                read(args.settle)
-            send('demo_marktick'); label_text = read(.4)
-            labels = re.findall(r'Marked tick (\d+) in', label_text)
-            io.require(len(labels) == 1, 'One paused console label required')
-            actual = int(labels[0]); before = observer.clock()
+        for target,mode in [(t,m) for m in args.observer_modes for t in args.ticks]:
+            seek_labels=[]
+            for seek_attempt in range(5 if args.exact_seek else 1):
+                for destination in ([1,target] if args.exact_seek else [target]):
+                    if args.exact_seek:
+                        send('demo_timescale '+str(args.seek_timescale),'demo_goto '+str(destination)+' 0 1')
+                    else:
+                        send('demo_timescale '+str(args.seek_timescale), 'demo_gototick '+str(destination), 'demo_resume')
+                    text = ''; deadline = time.monotonic()+30
+                    while time.monotonic() < deadline:
+                        text += read(.05)
+                        if f'finished at tick {destination}' in text:
+                            break
+                    else:
+                        raise ValueError('Missing seek acknowledgement '+str(destination))
+                send('demo_pause');read(.3)
+                if args.follow_player:
+                    send('spec_player "'+args.follow_player+'"');read(.1)
+                    send('spec_mode '+str(mode));read(.1)
+                    if len(actors)==1:
+                        expected=next(iter(actors.values()));deadline=time.monotonic()+3
+                        while True:
+                            witness=observer.observer_target()
+                            if witness.get('mode')==mode and witness.get('target_wire_handle')==expected:break
+                            io.require(time.monotonic()<deadline,'Followed player did not settle to the selected pawn')
+                            read(.1)
+                # Camera changes settle while network playback is already frozen.
+                read(.1)
+                if args.settle:
+                    read(args.settle)
+                send('demo_marktick'); label_text = read(.4)
+                labels = re.findall(r'Marked tick (\d+) in', label_text)
+                io.require(len(labels) == 1, 'One paused console label required')
+                actual = int(labels[0]);seek_labels.append(actual)
+                if not args.exact_seek or actual==target:break
+            before = observer.clock()
+            io.require(not args.exact_seek or actual==target,'Exact seek label differs: '+str(actual)+' versus '+str(target))
             sample = dict(requested_tick=target, actual_paused_console_label=actual,
-                          before_clock=before, actors=[], scene_metadata=[], scene_errors=[], errors=[])
+                          requested_observer_mode=mode,before_clock=before, actors=[], scene_metadata=[], scene_errors=[], errors=[])
+            sample['seek_attempt_labels']=seek_labels
             if map_models:
                 sample.update(map_models=[],expected_absent_models=[],native_absence_checks=[],map_model_errors=[])
                 for binding in map_models['entities']:
@@ -233,8 +264,20 @@ def main(argv=None):
                 except (ValueError, OSError) as error:
                     sample['scene_errors'].append(dict(index=index, source_wire_handle=handle, error=str(error)))
                 try:
-                    value=observer.fast_actor(observer.actor_once(index,handle)) if args.fast else observer.actor(index,handle)
-                    value['animation']=observer.animation_state(value)
+                    cached=None
+                    for attempt in range(20):
+                        try:
+                            if args.fast and cached is None:cached=observer.actor_once(index,handle)
+                            value=observer.fast_actor(cached) if args.fast else observer.actor(index,handle)
+                            value['animation']=observer.animation_state(value)
+                            if args.weapon_state:
+                                from .readonly_weapon_state_2000943_v1 import weapon_state
+                                value['native_weapon_state']=weapon_state(observer,value)
+                            value['pose_read_attempts']=attempt+1
+                            break
+                        except ValueError as error:
+                            if str(error)!='Fast pose/frame changed across paired reads' or attempt==19:raise
+                            time.sleep(.01)
                     sample['actors'].append(value)
                 except (ValueError, OSError) as error:
                     sample['errors'].append(dict(index=index, source_wire_handle=handle, error=str(error)))
@@ -248,12 +291,23 @@ def main(argv=None):
                 sample['demo_player_after'] = observer.demo_clock()
             except (ValueError,OSError) as error:
                 sample['demo_player_after_error'] = str(error)
+            if args.follow_player and len(actors)==1:
+                sample['observer_target_after']=observer.observer_target()
+                for value in sample['actors']:
+                    require_follow_target(sample.get('observer_target',{}),sample['observer_target_after'],mode,value)
+                sample['observer_target_bracketed']=bool(sample['actors'])
             send('demo_marktick'); end_text = read(.3)
             end_labels = re.findall(r'Marked tick (\d+) in', end_text)
             sample.update(after_clock=after, console_label_stable=end_labels == [str(actual)],
                           raw_tick_candidate_stable=before['tick_candidate'] == after['tick_candidate'],
                           limitations='Paused cached poses only; renderer submission, visibility and exact packet/animation phase remain unqualified.')
             report['samples'].append(sample); save()
+            if args.weapon_state:
+                io.require(len(sample['actors'])==len(actors) and not sample['errors'],
+                           'Requested native weapon-state witness was not collected: '+str(sample['errors']))
+            if args.follow_player:
+                io.require(sample.get('observer_target',{}).get('mode')==mode,
+                           'Requested observer mode was not observed')
             if args.run_seconds:
                 io.require(sample.get('demo_player_before',{}).get('normalized_tick_readonly_candidate')==actual==
                            sample.get('demo_player_after',{}).get('normalized_tick_readonly_candidate') and
