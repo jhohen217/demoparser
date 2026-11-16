@@ -1,0 +1,4 @@
+# Python 3.12 packages used by the tested external conversion route.
+# Install with --target D:\demoparser\.scratch\demo-upgrader\python-deps-py312-v1
+cramjam==2.12.1
+bitarray==3.11.0
