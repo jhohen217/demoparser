@@ -36,6 +36,12 @@ class WeaponProbeScheduleTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'source/timeline changed'):
             target.select_points(self.plan,self.demo,{95:100})
 
+    def test_diagnostic_subset_cannot_silently_omit_an_unknown_class(self):
+        other=dict(self.point,weapon_class='CWeaponAWP')
+        self.assertEqual(target.filter_classes([self.point,other],['CAK47']),[self.point])
+        for names in (['Unknown'],['CAK47','CAK47']):
+            with self.assertRaises(ValueError):target.filter_classes([self.point,other],names)
+
     def test_native_identity_requires_same_held_generation_health_and_subclass(self):
         actor=dict(index=95,source_wire_handle=100,active_weapon_wire_handle=200,active_weapon_full_handle=400,
                    health=64,native_weapon_identity=dict(two_pass_equal=True,weapon_full_handle=400,

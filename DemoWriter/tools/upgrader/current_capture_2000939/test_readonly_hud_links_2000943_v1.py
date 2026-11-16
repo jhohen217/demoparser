@@ -47,5 +47,12 @@ class HudHandleLinkTests(unittest.TestCase):
         self.numbers[slot+16]+=4
         with self.assertRaisesRegex(ValueError,'Loaded HUD handle'):target.hud_links(self.reader,self.actor)
 
+    def test_unset_optional_weapon_handle_is_preserved_without_inventing_a_link(self):
+        self.numbers[0x800000+0x18d8]=0xffffffff
+        row=target.hud_links(self.reader,self.actor,strict=False)
+        self.assertIn('hud_arms',row['models']);self.assertNotIn('hud_weapon',row['models'])
+        self.assertEqual(row['errors'][0]['full_handle'],0xffffffff)
+        self.assertEqual(row['raw_handles'][1]['full_handle'],0xffffffff)
+
 
 if __name__=='__main__':unittest.main()

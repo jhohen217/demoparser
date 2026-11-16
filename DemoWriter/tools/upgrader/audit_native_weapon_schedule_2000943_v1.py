@@ -15,7 +15,7 @@ def audit(report):
                report['process_exit_code']==0 and report['alias_removed'] and report['source_unchanged'] and
                report['runtime_unchanged'],'Closed successful scheduled native run required')
     plan=report['scheduled_weapon_probes'];modes=report['requested_observer_modes']
-    io.require(modes==[2,3] and report['exact_seek'] and report['paired_owner_inventory'] and report['hud_pose_links'],
+    io.require(sorted(modes)==[2,3] and report['exact_seek'] and report['paired_owner_inventory'] and report['hud_pose_links'],
                'Both camera modes and exact paired scheduled probes required')
     expected={(p['pawn'],p['tick'],p['handle'],m) for p in plan for m in modes};seen=set();rows=[]
     definitions=item_models(sorted({s['actors'][0]['native_weapon_identity']['values']['m_iItemDefinitionIndex'] for s in report['samples']}))

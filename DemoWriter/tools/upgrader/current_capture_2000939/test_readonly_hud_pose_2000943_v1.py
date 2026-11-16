@@ -22,9 +22,9 @@ class HudPoseTests(unittest.TestCase):
         self.assertTrue(result['same_array']);self.assertFalse(result['records_equal'])
         self.assertEqual(result['max_distance'],5);self.assertEqual(result['max_angle_degrees'],0)
 
-    def test_failed_explicit_handle_does_not_fall_back_to_a_similar_inventory_model(self):
-        with patch.object(target,'hud_links',side_effect=ValueError('Explicit handle generation differs')):
-            with self.assertRaisesRegex(ValueError,'Explicit handle generation'):
+    def test_invalid_loaded_schema_is_not_hidden_by_a_similar_inventory_model(self):
+        with patch.object(target,'hud_links',side_effect=ValueError('Loaded HUD profile differs')):
+            with self.assertRaisesRegex(ValueError,'Loaded HUD profile'):
                 hud_pose_links(None,{},dict(rows=[dict(model_name='active.vmdl')]))
 
 

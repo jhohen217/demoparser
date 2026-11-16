@@ -53,7 +53,9 @@ def main(argv=None):
     parser.add_argument('--exact-seek',action='store_true',help='Rewind to checkpoint1, then seek with the engine pause flag and require the exact label')
     parser.add_argument('--observer-probes',type=Path,help='Pinned named observer entities to inspect independently of living pawn poses')
     parser.add_argument('--weapon-probe-plan',type=Path,help='Source-verified held windows; sample one point per class/subclass in this session')
+    parser.add_argument('--probe-classes',nargs='+',help='Explicit diagnostic subset of weapon classes from --weapon-probe-plan')
     args = parser.parse_args(argv)
+    io.require(not args.probe_classes or args.weapon_probe_plan,'Probe classes require a source weapon plan')
     io.require(not (args.skip_owner_inventory and args.paired_owner_inventory),'Paired inventory cannot be skipped')
     io.require(not args.hud_pose_links or (args.paired_owner_inventory and (args.follow_player or args.weapon_probe_plan)),
                'HUD poses require a followed player and paired owner inventory')
@@ -121,6 +123,9 @@ def main(argv=None):
         from .weapon_probe_schedule_2000943_v1 import select_points
         weapon_plan_ref,plan=io.document(args.weapon_probe_plan)
         points=select_points(plan,demo_ref,actors)
+        if args.probe_classes:
+            from .weapon_probe_schedule_2000943_v1 import filter_classes
+            points=filter_classes(points,args.probe_classes)
     io.require(not args.hud_pose_links or len(actors)==1 or points,'HUD pose links require one selected pawn')
     exe = io.GAME/'bin/win64/cs2.exe'; exe_ref = io.pin(exe)
     check = subprocess.run(['powershell.exe', '-NoProfile', '-Command',
@@ -149,6 +154,7 @@ def main(argv=None):
     if observer_probes:report['observer_probe_plan']=probe_ref
     if points:
         report.update(weapon_probe_plan=weapon_plan_ref,scheduled_weapon_probes=points,
+                      requested_probe_classes=args.probe_classes,
                       weapon_probe_scheduler=io.pin(Path(__file__).with_name('weapon_probe_schedule_2000943_v1.py')))
     if args.run_seconds:
         io.require(len(actors)==1 and args.follow_player, 'Running windows require one explicitly followed pawn')

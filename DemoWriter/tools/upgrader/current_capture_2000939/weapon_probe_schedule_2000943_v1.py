@@ -39,3 +39,9 @@ def require_probe_actor(point,actor):
     io.require(actor['pawn']['model_name'].startswith('agents/models/') and
                actor['weapon']['model_name'].startswith('weapons/models/') and
                'error' not in actor['weapon']['model_name'].lower(),'Native pawn/weapon resource is unexpected')
+
+
+def filter_classes(points,names):
+    io.require(names and len(names)==len(set(names)) and set(names)<=set(p['weapon_class'] for p in points),
+               'Unique source weapon classes required for a probe subset')
+    return [p for p in points if p['weapon_class'] in names]

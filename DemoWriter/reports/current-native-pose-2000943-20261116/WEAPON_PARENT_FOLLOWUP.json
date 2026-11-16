@@ -1,0 +1,127 @@
+{
+  "schema": "native-weapon-parent-layout-followup.2000943.v1",
+  "coverage_source_commit": "a66210d9",
+  "evidence": {
+    "recheck": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\knife-presentation-2000943-v1\\proxy-parent-recheck-audit.json",
+      "bytes": 17144,
+      "sha256": "544ABA10A5CDB4EB238591FB5E6E81B33761519BC50724894C992C2F8055C9E9"
+    },
+    "controllers": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\knife-presentation-2000943-v1\\controller-probe-audit.json",
+      "bytes": 20591,
+      "sha256": "7C59900B273E5CEC28E25C069DAC49C50C5DD1D8937249B00C3AC236314FA7C4"
+    },
+    "source_viewmodel_fields": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\knife-presentation-2000943-v1\\pawn-presentation-fields.json",
+      "bytes": 32578,
+      "sha256": "BFCCB76A5F42D5A4F0DD08E610FF0269DBD16405C2AC9770CE6DA7D450463791"
+    },
+    "genuine_hud_handle_control": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\genuine-ak-hud-handles-2000943-v1\\result.json",
+      "bytes": 353127,
+      "sha256": "AC3F065A2D62DF7FBEE0D22252F72D5745490F737997FBAD7DD217BC25D3461E"
+    }
+  },
+  "recheck_samples": 6,
+  "groups": 3,
+  "geometry": [
+    {
+      "player": "Blind_AR",
+      "tick": 5268,
+      "mode": 3,
+      "parent": "weapon",
+      "hud_weapon_to_arm_scene_origin_distance": 40.0,
+      "hand_to_weapon_root": {
+        "hand_L": 1393.9458720210412,
+        "hand_R": 1393.9458720210412
+      }
+    },
+    {
+      "player": "m4d-_-",
+      "tick": 5527,
+      "mode": 3,
+      "parent": "weapon",
+      "hud_weapon_to_arm_scene_origin_distance": 40.0,
+      "hand_to_weapon_root": {
+        "hand_L": 1992.0035378471894,
+        "hand_R": 1992.0035378471894
+      }
+    },
+    {
+      "player": "Srb-011",
+      "tick": 4868,
+      "mode": 3,
+      "parent": "weapon",
+      "hud_weapon_to_arm_scene_origin_distance": 40.0,
+      "hand_to_weapon_root": {
+        "hand_L": 1771.0950104337708,
+        "hand_R": 1771.0950104337708
+      }
+    },
+    {
+      "player": "Blind_AR",
+      "tick": 5268,
+      "mode": 2,
+      "parent": "weapon",
+      "hud_weapon_to_arm_scene_origin_distance": 0.00022006538546533137,
+      "hand_to_weapon_root": {
+        "hand_L": 8.448651738966518,
+        "hand_R": 7.838231475297621
+      }
+    },
+    {
+      "player": "m4d-_-",
+      "tick": 5527,
+      "mode": 2,
+      "parent": "weapon",
+      "hud_weapon_to_arm_scene_origin_distance": 0.0,
+      "hand_to_weapon_root": {
+        "hand_L": 26.148304371128763,
+        "hand_R": 26.55227672193731
+      }
+    },
+    {
+      "player": "Srb-011",
+      "tick": 4868,
+      "mode": 2,
+      "parent": "weapon",
+      "hud_weapon_to_arm_scene_origin_distance": 0.0002729575167846423,
+      "hand_to_weapon_root": {
+        "hand_L": 6.426813148558248,
+        "hand_R": 8.489977753532006
+      }
+    }
+  ],
+  "controller_source_candidate_comparisons": {
+    "windows": 48,
+    "fields": 3,
+    "mismatches": 0
+  },
+  "source_viewmodel_fields": {
+    "values": 85,
+    "mismatches": 0,
+    "fields": [
+      "m_bIsScoped",
+      "m_flViewmodelFOV",
+      "m_flViewmodelOffsetX",
+      "m_flViewmodelOffsetY",
+      "m_flViewmodelOffsetZ"
+    ]
+  },
+  "findings": [
+    "Reversing camera order to3 then2 retains the three alternate weapon-parent layouts.",
+    "All48 controller snapshots preserve alive status and both pawn handles. The three affected source players are alive and not scoped.",
+    "The legacy m_hViewmodelAttachment handle is also unset(0xffffffff) in genuine current-build playback; that value alone is not a missing conversion field.",
+    "A C_CS2HudModelWeapon can remain beneath the server weapon while its scene origin follows the HUD arm model. Parentage alone does not prove missing or incorrectly positioned rendered geometry.",
+    "The later AK hand/root distances resemble prior controls, but the arm rigs differ; this is diagnostic evidence only, not a matched-rig pose pass."
+  ],
+  "tests_passed": 49,
+  "frames_saved": 0,
+  "conversion_qualified": false,
+  "promoted": false,
+  "next": [
+    "Establish current renderer/pose freshness for the displayed proxy before treating a cache or scene-tree layout as a visual failure.",
+    "Expand source-derived native action/seam coverage and independent14055 Nuke input coverage; preserve the full goal and promotion gate."
+  ]
+}
