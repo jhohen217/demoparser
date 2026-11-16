@@ -138,6 +138,7 @@ def main(argv=None):
     adapted, normalization = normalize_opening(data) if needs_opening_adapter(data) else (data, None)
     args.out.mkdir()
     prepared = args.out/'prepared.dem'
+    converted = args.out/'converted.dem'
     candidate = args.out/'candidate.dem'
     prepared.write_bytes(adapted)
     receipt = dict(schema='external-cs2-upgrade.v1', producer=io.pin(__file__), source=source, converter=tool,
@@ -146,7 +147,7 @@ def main(argv=None):
     def save():
         (args.out/'receipt.json').write_text(json.dumps(receipt, indent=2)+'\n', encoding='utf8')
     save()
-    command = [str(args.exe), 'upgrade', str(prepared), '-o', str(candidate),
+    command = [str(args.exe), 'upgrade', str(prepared), '-o', str(converted),
                '--threads', str(args.threads), '--full-check', '-v']
     with (args.out/'conversion.log').open('w', encoding='utf8') as stream:
         proc = subprocess.run(command, cwd=args.out, stdout=stream, stderr=subprocess.STDOUT, timeout=1200)
@@ -154,6 +155,14 @@ def main(argv=None):
     if proc.returncode:
         receipt['status'] = 'CONVERTER_REJECTED'; save()
         raise ValueError('Converter refused input; see conversion.log')
+    receipt['converter_output'] = io.pin(converted)
+    try:
+        from .repair_inherited_weapon_models_v1 import repair
+        model_ref, model_report = repair(converted,args.out/'models',candidate)
+        receipt['weapon_models'] = dict(receipt=model_ref,writes=model_report['writes'],status=model_report['status'])
+    except Exception:
+        receipt['status'] = 'MODEL_REPAIR_FAILED'; save()
+        raise
     receipt['output'] = io.pin(candidate)
     old_events, new_events = event_rows(args.demo), event_rows(candidate)
     receipt['events'] = dict(source=len(old_events), candidate=len(new_events),
