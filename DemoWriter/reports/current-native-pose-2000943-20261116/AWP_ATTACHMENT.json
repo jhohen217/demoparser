@@ -520,7 +520,8 @@
   ],
   "open_questions": [
     "One converted AWP redraw remains in encoded state11 for 51 ticks (83 through133); genuine first equip stays in state11 for74 ticks (590 through663). Compare original readiness/animation signals before deciding whether conversion timing needs adjustment.",
-    "Restored draw angular error exceeds this single genuine draw maximum; motions, actor models and phases are not matched, so this is not a qualified draw comparison."
+    "Restored draw angular error exceeds this single genuine draw maximum; motions, actor models and phases are not matched, so this is not a qualified draw comparison.",
+    "The clean reviewed parser still treats GameTick_t as U32. Verify and integrate the live maps.rs SignedDecoder change before interpreting attack-readiness ticks. This does not change the recorded active-weapon or enum-state comparisons above."
   ],
   "limitations": [
     "Observed control ranges were not a preregistered pass gate.",
@@ -574,5 +575,11 @@
       "exit_code": 0,
       "owned_closed": true
     }
-  ]
+  ],
+  "original_readiness_probe": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\awp-attachment-2000943-v1\\awp-source-readiness.json",
+    "sha256": "87C01D9743C631A5D68083AB05F86FBC194C9CBEA6398B30480D50BA881498E9",
+    "raw_next_attack_values_preserved": true,
+    "readiness_time_interpretation_qualified": false
+  }
 }
