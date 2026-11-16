@@ -16,6 +16,8 @@ from .current_capture_2000938 import destination_dockcase_v1 as io
 from .audit_external_player_state_v1 import class_id
 from .external_cs2_upgrader_v1 import wire
 from .current_toolset_v1 import Toolset
+from .numeric_report_io_v1 import document as numeric_document
+from .demo_file_io_v1 import pin_demo
 
 
 def resident_path(rows, suffix, *, optional=False):
@@ -71,14 +73,14 @@ def main(argv=None):
     io.require(args.out.is_absolute() and args.out.is_relative_to(io.SCRATCH) and not args.out.exists(),
                'Fresh Dockcase report required')
     io.ordinary_path(args.out.parent,(io.SCRATCH,))
-    ref,observation=io.document(args.observation)
+    ref,observation=numeric_document(args.observation)
     io.require(observation['state']=='observations_collected' and observation['owned_process_closed'] and
                observation['runtime_unchanged'] and observation['source_unchanged'] and observation['alias_removed'],
                'Successful closed owned playback required')
     roster_ref,roster=io.document(observation['source_roster']['path'])
     io.require(roster_ref==observation['source_roster'],'Source roster/recording changed')
     source=roster['recorded_demo'] if observation['schema']=='owned-readonly-genuine-control-playback.2000943.v1' else roster['source']
-    io.require(io.pin(source['path'])==source and io.pin(observation['demo']['path'])==observation['demo'],
+    io.require(pin_demo(source['path'])==source and pin_demo(observation['demo']['path'])==observation['demo'],
                'Source or candidate changed')
     samples=[row for window in observation['running_windows'] for row in window['rows']]
     io.require(samples and all(window['paused_end_clock_matches_console'] for window in observation['running_windows']),

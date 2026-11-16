@@ -30,6 +30,20 @@ def selected_weapons(values):
     return weapons
 
 
+def motion_actions(stance_transitions=False):
+    actions=[('forward',['+forward'],['-forward'],1.5),('backward',['+back'],['-back'],1.5),
+        ('left',['+left'],['-left'],1),('right',['+right'],['-right'],1),
+        ('crouch_forward',['+duck','+forward'],['-forward','-duck'],1.5),
+        ('turn',['setang 0 90 0'],[],.7),('fire',['+attack'],['-attack'],.3),('reload',['+reload'],['-reload'],2.5)]
+    if stance_transitions:
+        for i in range(3):
+            actions.extend([(f'transition_reset_{i}',['-duck','-forward','setpos -1947 -965 -400','setang 0 0 0'],[],.6),
+                (f'run_before_crouch_{i}',['+forward'],[],1.5),
+                (f'crouch_enter_{i}',['+duck'],[],1), (f'crouch_hold_{i}',[],[],1),
+                (f'crouch_exit_{i}',['-duck'],['-forward'],1), (f'transition_idle_{i}',[],[],.5)])
+    return actions
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--out',type=Path,required=True)
@@ -38,8 +52,11 @@ def main():
     parser.add_argument('--redraws',type=int,choices=range(6),default=0,help='Repeat knife-to-primary redraw controls up to five times')
     parser.add_argument('--redraw-after-shot',action='store_true',help='Fire once immediately before each requested knife/primary redraw')
     parser.add_argument('--team',type=int,choices=[2,3],default=3,help='Control team: 2=T, 3=CT; match the restored arm rig')
+    parser.add_argument('--stance-transitions',action='store_true',help='With motion, record three running crouch-enter/hold/exit cycles')
+    parser.add_argument('--crouched-redraws',type=int,choices=range(6),default=0,help='Additional moving crouched knife-to-primary controls')
     args=parser.parse_args();fresh_directory(args.out)
     weapons=selected_weapons(args.weapons)
+    io.require(not args.stance_transitions or args.motion,'Stance transitions require motion controls')
     io.require(not args.redraw_after_shot or args.redraws>0,'Shot/redraw control requires a redraw count')
     motion_weapons=weapons if args.weapons is not None else ['mp9']
     existing=subprocess.run(['powershell.exe','-NoProfile','-Command',
@@ -57,6 +74,7 @@ def main():
                 samples=[],refusals=[],conversion_qualified=False,native_phase_qualified=False)
     report.update(motion_requested=args.motion,motion_windows=[],requested_weapons=weapons,requested_team=args.team)
     report.update(redraws_requested=args.redraws,redraw_after_shot=args.redraw_after_shot)
+    report.update(stance_transitions_requested=args.stance_transitions,crouched_redraws_requested=args.crouched_redraws)
     log=(args.out/'netcon.private.log').open('w',encoding='utf8');started=time.monotonic()
 
     def save():
@@ -131,15 +149,7 @@ def main():
             io.require(accepted>=3,'Insufficient stable live control observations: '+weapon)
             read(.3)
             if args.motion and weapon in motion_weapons:
-                for name,commands,stop,duration in (
-                        ('forward',['+forward'],['-forward'],1.5),
-                        ('backward',['+back'],['-back'],1.5),
-                        ('left',['+left'],['-left'],1),
-                        ('right',['+right'],['-right'],1),
-                        ('crouch_forward',['+duck','+forward'],['-forward','-duck'],1.5),
-                        ('turn',['setang 0 90 0'],[],.7),
-                        ('fire',['+attack'],['-attack'],.3),
-                        ('reload',['+reload'],['-reload'],2.5)):
+                for name,commands,stop,duration in motion_actions(args.stance_transitions):
                     window=dict(weapon=weapon,action=name,commands=commands,stop_commands=stop,seconds=duration,rows=[],refusals={})
                     report['motion_windows'].append(window);previous=None;refused=collections.Counter()
                     send('echo MP9_NATIVE_CONTROL_'+name,*commands);deadline=time.monotonic()+duration
@@ -159,16 +169,25 @@ def main():
                         send(*stop)
                     window['refusals']=dict(refused);save();read(.3)
                     io.require(len(window['rows'])>=3,'Insufficient genuine action observations: '+name)
+                    if name.startswith('run_before_crouch_'):
+                        roots=[r['pawn_root'] for r in window['rows']]
+                        distance=max(math.dist(roots[0],p) for p in roots)
+                        window['observed_root_extent']=distance
+                        io.require(distance>50,'Running transition control was obstructed')
                 positions=[row['pawn_root'] for window in report['motion_windows'] for row in window['rows']
                            if window['action'] in ('forward','backward','left','right','crouch_forward')]
                 report['motion_root_extent']=max(math.dist(positions[0],position) for position in positions)
                 io.require(report['motion_root_extent']>10,'Movement inputs did not produce a useful genuine control')
-            for repeat in range(args.redraws):
+            for redraw_kind,repeat in ([('standing',i) for i in range(args.redraws)]+
+                                        [('crouched_moving',i) for i in range(args.crouched_redraws)]):
+                if redraw_kind=='crouched_moving':
+                    send('setpos -1947 -965 -400','setang 0 0 0','+duck','+forward');read(1)
                 if args.redraw_after_shot:
                     send('+attack');read(.04);send('-attack')
                 send('slot3');read(.05 if args.redraw_after_shot else .5)
                 send('slot1')
                 window=dict(weapon=weapon,action='redraw',repeat=repeat,after_shot=args.redraw_after_shot,
+                            redraw_kind=redraw_kind,
                             commands=['slot3','slot1'],seconds=2.2,rows=[],refusals={})
                 report['motion_windows'].append(window)
                 cached=None;previous=None;refused=collections.Counter();deadline=time.monotonic()+2.2
@@ -186,6 +205,7 @@ def main():
                     io.require('Unknown command' not in text,'Unknown genuine redraw input')
                 window['refusals']=dict(refused);save();read(.3)
                 io.require(len(window['rows'])>=3,'Insufficient genuine redraw observations')
+                if redraw_kind=='crouched_moving':send('-forward','-duck');read(.3)
         send('tv_stoprecord');read(.5);report['state']='observations_collected'
     except Exception as error:
         report['state']='failed';report['error']=str(error)

@@ -50,5 +50,16 @@ class NativeLabelSeamScreenTests(unittest.TestCase):
         self.assertEqual(next(r for r in result if r['demo_label']==20)['exclusion'],'recent_eye_angle_jump')
         self.assertIsNone(result[-1]['exclusion'])
 
+    def test_explicit_transition_plan_separates_draw_and_duck_contexts(self):
+        rules=dict(self.rules,state_pairs=[[11,11],[11,50],[50,50]],include_stance_transitions=True,duck_direction_epsilon=.001)
+        previous=copy.deepcopy(self.row);row=copy.deepcopy(self.row)
+        previous['recorded_weapon_gameplay_state']=row['recorded_weapon_gameplay_state']=11
+        row['source_motion']['m_flDuckAmount']=.1
+        key,reason=context(row,previous,rules)
+        self.assertIsNone(reason);self.assertIn('|crouch_enter|',key);self.assertTrue(key.endswith('|state:11>11'))
+        self.assertEqual(context(row,previous,self.rules)[1],'action_or_action_transition')
+        row['recorded_weapon_gameplay_state']=50
+        self.assertTrue(context(row,previous,rules)[0].endswith('|state:11>50'))
+
 
 if __name__=='__main__':unittest.main()

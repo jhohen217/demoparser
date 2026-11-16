@@ -1,5 +1,5 @@
 import unittest
-from .capture_mp9_native_control_2000943_v1 import selected_weapons
+from .capture_mp9_native_control_2000943_v1 import selected_weapons,motion_actions
 
 
 class WeaponControlSelection(unittest.TestCase):
@@ -14,6 +14,18 @@ class WeaponControlSelection(unittest.TestCase):
             with self.subTest(values=values):
                 with self.assertRaisesRegex(ValueError, 'unique console weapon names'):
                     selected_weapons(values)
+
+    def test_stance_cycles_keep_forward_held_through_duck_and_release_it(self):
+        self.assertEqual(len(motion_actions()),8)
+        pressed=set();enters=0
+        for name,commands,stop,_ in motion_actions(True):
+            for cmd in commands:
+                if cmd.startswith('+'):pressed.add(cmd[1:])
+                elif cmd.startswith('-'):pressed.discard(cmd[1:])
+            if name.startswith('crouch_enter_'):
+                enters+=1;self.assertEqual(pressed,{'forward','duck'})
+            for cmd in stop:pressed.discard(cmd[1:])
+        self.assertEqual(enters,3);self.assertFalse(pressed)
 
 
 if __name__=='__main__':

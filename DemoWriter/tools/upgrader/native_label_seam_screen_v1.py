@@ -10,6 +10,8 @@ import json
 import time
 from pathlib import Path
 from .current_capture_2000938 import destination_dockcase_v1 as io
+from .numeric_report_io_v1 import document as numeric_document
+from .demo_file_io_v1 import pin_demo
 
 
 def wrapped_step(a,b):
@@ -24,8 +26,11 @@ def context(row,previous,rules):
     if row['active_weapon_wire_handle']!=previous['active_weapon_wire_handle']:return None,'weapon_switch'
     if row.get('recorded_weapon_class')!=rules['weapon_class'] or previous.get('recorded_weapon_class')!=rules['weapon_class']:
         return None,'other_weapon_class'
-    if row.get('recorded_weapon_gameplay_state')!=rules['gameplay_state'] or previous.get('recorded_weapon_gameplay_state')!=rules['previous_gameplay_state']:
-        return None,'action_or_action_transition'
+    states=(previous.get('recorded_weapon_gameplay_state'),row.get('recorded_weapon_gameplay_state'))
+    allowed=rules.get('state_pairs')
+    if allowed is not None:
+        if list(states) not in allowed:return None,'action_or_action_transition'
+    elif states!=(rules['previous_gameplay_state'],rules['gameplay_state']):return None,'action_or_action_transition'
     a,b=row.get('source_motion',{}),previous.get('source_motion',{})
     required={'m_angEyeAngles','m_fFlags','m_flDuckAmount','m_iHealth'}
     if not required<=a.keys() or not required<=b.keys():return None,'missing_source_motion'
@@ -34,14 +39,18 @@ def context(row,previous,rules):
     if max(wrapped_step(x,y) for x,y in zip(a['m_angEyeAngles'][:2],b['m_angEyeAngles'][:2]))>rules['maximum_eye_angle_step_degrees']:
         return None,'eye_angle_jump'
     low,high=sorted([a['m_flDuckAmount'],b['m_flDuckAmount']])
-    if high-low>rules['maximum_duck_amount_change']:return None,'stance_transition'
-    if high<=rules['standing_duck_maximum']:stance='standing'
+    change=a['m_flDuckAmount']-b['m_flDuckAmount']
+    if rules.get('include_stance_transitions') and abs(change)>rules['duck_direction_epsilon']:
+        stance='crouch_enter' if change>0 else 'crouch_exit'
+    elif high-low>rules['maximum_duck_amount_change']:return None,'stance_transition'
+    elif high<=rules['standing_duck_maximum']:stance='standing'
     elif low>=rules['crouched_duck_minimum']:stance='crouched'
     else:return None,'intermediate_stance'
     if not all(k in boundary for k in ['root_relative_max_joint_step','root_relative_max_joint_angle_degrees','world_root_step']):
         return None,'missing_joint_metrics'
     speed=bisect.bisect_left(rules['root_step_bins'],boundary['world_root_step'])
     key='|'.join([row['pawn_model'],row['weapon_model'],row['bone_order_sha256'],stance,str(speed)])
+    if allowed is not None:key+='|state:'+str(states[0])+'>'+str(states[1])
     return key,None
 
 
@@ -99,17 +108,17 @@ def classify(row,groups):
 
 
 def load_audit(path):
-    ref,audit=io.document(path)
+    ref,audit=numeric_document(path)
     io.require(audit['schema']=='running-native-source-weapon-audit.v1' and audit['rows'] and
                not audit.get('missing_source_motion_fields') and all(row['source_active_weapon_matches'] for row in audit['rows']),
                'Source-motion audit with exact weapon identity required')
-    observation_ref,observation=io.document(Path(audit['observation']['path']))
+    observation_ref,observation=numeric_document(Path(audit['observation']['path']))
     io.require(observation_ref==audit['observation'] and observation['state']=='observations_collected' and
                observation['owned_process_closed'] and observation['process_exit_code']==0 and observation['source_unchanged'] and
                observation['runtime_unchanged'] and observation['alias_removed'] and observation['label_boundaries'] and
                all(w['paused_end_clock_matches_console'] for w in observation['running_windows']),
                'Closed source-pinned running observations required')
-    io.require(io.pin(audit['source']['path'])==audit['source'] and io.pin(audit['candidate']['path'])==audit['candidate'],
+    io.require(pin_demo(audit['source']['path'])==audit['source'] and pin_demo(audit['candidate']['path'])==audit['candidate'],
                'Audited demos changed')
     return ref,audit,observation
 
@@ -143,7 +152,7 @@ def main(argv=None):
         result['sealed_at_unix_ns']=time.time_ns()
     else:
         io.require(args.calibration is not None and audit['candidate']==plan['candidate'],'Planned candidate and calibration required')
-        calibration_ref,calibration=io.document(args.calibration)
+        calibration_ref,calibration=numeric_document(args.calibration)
         io.require(calibration['mode']=='calibrate' and calibration['plan']==plan_ref,'Calibration plan differs')
         _,_,reference=load_audit(Path(calibration['audit']['path']))
         io.require(audit['observation']['path']==plan['capture']['candidate_observation'] and
