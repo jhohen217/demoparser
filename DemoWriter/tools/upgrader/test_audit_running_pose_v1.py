@@ -1,5 +1,8 @@
 import unittest
-from .audit_running_pose_v1 import resident_path, observed_weapon_classes, state_phases,motion_value,snapshot_label
+from .audit_running_pose_v1 import resident_path, observed_weapon_classes, state_phases,motion_value,snapshot_label,packet_server_clock
+from .external_cs2_upgrader_v1 import wire
+from bitarray import bitarray
+from bitarray.util import int2ba
 
 
 class RunningPoseAuditTests(unittest.TestCase):
@@ -38,6 +41,21 @@ class RunningPoseAuditTests(unittest.TestCase):
         packets=[2,4,6];observed=[4,5,6]
         self.assertEqual([snapshot_label(packets,t) for t in observed],[4,4,6])
         self.assertEqual(observed,[4,5,6]);self.assertIsNone(snapshot_label(packets,1))
+
+    def frame(self,label,server_tick,full=False):
+        tick=wire.encvar(8)+wire.encvar(server_tick);bits=int2ba(4,length=6,endian='little')
+        bits.frombytes(wire.encvar(len(tick)));bits.frombytes(tick);data=bits.tobytes()
+        packet=wire.encvar(26)+wire.encvar(len(data))+data
+        if full:packet=wire.encvar(18)+wire.encvar(len(packet))+packet
+        return wire.encvar(13 if full else 7)+wire.encvar(label)+wire.encvar(len(packet))+packet
+
+    def test_explicit_packet_server_ticks_are_not_a_console_offset_fit(self):
+        data=b'PBDEMS2\0'+b'\0'*8+self.frame(10,1510)+self.frame(11,1511,True)
+        self.assertEqual(packet_server_clock(data,[10,11]),{1510:10,1511:11})
+        duplicate=b'PBDEMS2\0'+b'\0'*8+self.frame(10,1510)+self.frame(11,1510)
+        with self.assertRaisesRegex(ValueError,'Ambiguous'):packet_server_clock(duplicate,[10,11])
+        reset=b'PBDEMS2\0'+b'\0'*8+self.frame(10,1511)+self.frame(11,1510)
+        with self.assertRaisesRegex(ValueError,'epochs'):packet_server_clock(reset,[10,11])
 
 
 if __name__=='__main__':unittest.main()

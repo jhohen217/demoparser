@@ -134,6 +134,9 @@ def main(argv=None):
     io.require(args.out.is_absolute() and args.out.is_relative_to(io.SCRATCH) and not args.out.exists(),'Fresh Dockcase seam report required')
     io.ordinary_path(args.out.parent,(io.SCRATCH,))
     plan_ref,plan=io.document(args.plan);audit_ref,audit,observation=load_audit(args.audit)
+    if plan['capture'].get('source_clock_kind'):
+        io.require(audit.get('source_clock_kind')==plan['capture']['source_clock_kind'] and
+                   audit.get('source_clock_added_offset')==0,'Planned source-state clock differs')
     io.require(observation['requested_observer_modes']==[plan['capture']['camera_mode']] and
                all(w['timescale']==plan['capture']['run_timescale'] for w in observation['running_windows']),
                'Camera and playback rate differ from the plan')

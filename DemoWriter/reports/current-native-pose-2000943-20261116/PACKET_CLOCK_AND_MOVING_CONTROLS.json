@@ -1,0 +1,245 @@
+{
+  "schema": "explicit-packet-clock-and-moving-reference.2000943.v1",
+  "clock_correction": "Native global tick mapped through explicit recorded CSVCMsg_Tick values. Preserve display labels and packet snapshot labels separately; no fitted offset.",
+  "genuine_old_display_label_audit": {
+    "report": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ak-transition-seams-2000943-v1\\genuine-source-audit.json",
+      "bytes": 12714434,
+      "sha256": "B1234623AE129454EF3D5460AB66C9E079D9840A39AA8F8E3EBF88065142C401"
+    },
+    "accepted_frames": 5418,
+    "unique_labels": 1737,
+    "identity_offset_scores": {
+      "-2": {
+        "match": 5346,
+        "mismatch": 72
+      },
+      "-1": {
+        "match": 5376,
+        "mismatch": 42
+      },
+      "0": {
+        "match": 5403,
+        "mismatch": 15
+      },
+      "1": {
+        "match": 5418
+      },
+      "2": {
+        "match": 5385,
+        "mismatch": 33
+      }
+    },
+    "presentation_label_offset_scores": null,
+    "source_clock_kind": null
+  },
+  "genuine_packet_clock_audit": {
+    "report": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ak-transition-seams-2000943-v1\\genuine-packet-clock-audit-v2.json",
+      "bytes": 12717832,
+      "sha256": "FA7C949C2277EC62AF637E1C1B57B950739AB2195E88656F319D703B3336E79F"
+    },
+    "accepted_frames": 5418,
+    "unique_labels": 1737,
+    "identity_offset_scores": {
+      "-2": {
+        "match": 5364,
+        "mismatch": 54
+      },
+      "-1": {
+        "match": 5392,
+        "mismatch": 26
+      },
+      "0": {
+        "match": 5418
+      },
+      "1": {
+        "match": 5402,
+        "mismatch": 16
+      },
+      "2": {
+        "match": 5369,
+        "mismatch": 49
+      }
+    },
+    "presentation_label_offset_scores": {
+      "-2": {
+        "match": 5346,
+        "mismatch": 72
+      },
+      "-1": {
+        "match": 5376,
+        "mismatch": 42
+      },
+      "0": {
+        "match": 5403,
+        "mismatch": 15
+      },
+      "1": {
+        "match": 5418
+      },
+      "2": {
+        "match": 5385,
+        "mismatch": 33
+      }
+    },
+    "source_clock_kind": "native_global_tick_via_recorded_packet_tick"
+  },
+  "r22_existing_observation_packet_clock_audit": {
+    "report": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ak-transition-seams-2000943-v1\\r22-packet-clock-audit-existing-observation.json",
+      "bytes": 970422,
+      "sha256": "3976A34286E1CC8DC30F68A5868BB3AB5EDE05D01D8FDC29B65609DD27D93F42"
+    },
+    "accepted_frames": 413,
+    "unique_labels": 128,
+    "identity_offset_scores": {
+      "-2": {
+        "missing": 1,
+        "match": 412
+      },
+      "-1": {
+        "match": 413
+      },
+      "0": {
+        "match": 413
+      },
+      "1": {
+        "match": 413
+      },
+      "2": {
+        "match": 412,
+        "missing": 1
+      }
+    },
+    "presentation_label_offset_scores": {
+      "-2": {
+        "missing": 2,
+        "match": 411
+      },
+      "-1": {
+        "match": 413
+      },
+      "0": {
+        "match": 413
+      },
+      "1": {
+        "match": 413
+      },
+      "2": {
+        "match": 413
+      }
+    },
+    "source_clock_kind": "native_global_tick_via_recorded_packet_tick"
+  },
+  "control": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ak-native-transition-control-2000943-v6\\result.json",
+    "bytes": 1157398,
+    "sha256": "80DAFB35C488E07F49B4BEFD3AF9B50632F9EB1AAAEFD509A9E96E605BB610A0"
+  },
+  "recorded_demo": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ak-native-transition-control-2000943-v6\\source-control.dem",
+    "bytes": 1407717,
+    "sha256": "B3A2235476CC89CC553C7F1E5B8B3B780DCC0B9DB794834CC368D0ECD881EE9F"
+  },
+  "selected_runway": [
+    -1947,
+    -965,
+    -400,
+    180
+  ],
+  "moving_actions": [
+    {
+      "action": "crouch_enter_0",
+      "kind": null,
+      "root_displacement": 77.57177871533328
+    },
+    {
+      "action": "crouch_hold_0",
+      "kind": null,
+      "root_displacement": 68.06469882878706
+    },
+    {
+      "action": "crouch_exit_0",
+      "kind": null,
+      "root_displacement": 164.8967291183817
+    },
+    {
+      "action": "crouch_enter_1",
+      "kind": null,
+      "root_displacement": 86.30468885970026
+    },
+    {
+      "action": "crouch_hold_1",
+      "kind": null,
+      "root_displacement": 71.76318522896878
+    },
+    {
+      "action": "crouch_exit_1",
+      "kind": null,
+      "root_displacement": 158.59350646457153
+    },
+    {
+      "action": "crouch_enter_2",
+      "kind": null,
+      "root_displacement": 85.53759893152488
+    },
+    {
+      "action": "crouch_hold_2",
+      "kind": null,
+      "root_displacement": 58.424317746063046
+    },
+    {
+      "action": "crouch_exit_2",
+      "kind": null,
+      "root_displacement": 168.17773507276482
+    },
+    {
+      "action": "redraw",
+      "kind": "crouched_moving",
+      "root_displacement": 150.2255893680022
+    },
+    {
+      "action": "redraw",
+      "kind": "crouched_moving",
+      "root_displacement": 132.0759307445407
+    },
+    {
+      "action": "redraw",
+      "kind": "crouched_moving",
+      "root_displacement": 152.59827008223397
+    },
+    {
+      "action": "redraw",
+      "kind": "running",
+      "root_displacement": 377.83129982641617
+    },
+    {
+      "action": "redraw",
+      "kind": "running",
+      "root_displacement": 446.7756359455758
+    },
+    {
+      "action": "redraw",
+      "kind": "running",
+      "root_displacement": 446.67700313333637
+    }
+  ],
+  "prior_control_problem": "v2 crouch-enter/hold/exit and running draws collided at x=-1696.03125. These were stationary references, not evidence of moving transition quality. v3-v5 are retained failed runway/setup diagnostics, each owned session closed normally.",
+  "replacement_capture_plan": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ak-transition-seams-2000943-v1\\capture-plan-v3.json",
+    "bytes": 4818,
+    "sha256": "EC9BC27F3ADD1FE93303C4C1FCCEB652372B3AF0C53677B6CD68565F6CC44D43"
+  },
+  "tests": {
+    "passed": 17
+  },
+  "frames_saved": 0,
+  "conversion_qualified": false,
+  "promoted": false,
+  "limitations": [
+    "Packet-state identity agreement does not prove cached animation freshness, renderer submission or original pose accuracy.",
+    "The replacement genuine playback and candidate seam comparison are pending; this report does not claim they passed.",
+    "Envelope factor1.5 and minimum12 reference pairs remain unchanged."
+  ]
+}

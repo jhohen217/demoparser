@@ -15,7 +15,7 @@ import uuid
 
 from .current_capture_2000938 import destination_dockcase_v1 as io
 from .audit_external_player_state_v1 import class_id
-from .external_cs2_upgrader_v1 import wire
+from .external_cs2_upgrader_v1 import wire,payload,one_field
 from .current_toolset_v1 import Toolset
 from .numeric_report_io_v1 import document as numeric_document
 from .demo_file_io_v1 import pin_demo
@@ -52,6 +52,27 @@ def snapshot_label(ticks,label):
     """A logical playback label can fall between recorded packet snapshots."""
     at=bisect.bisect_right(ticks,label)-1
     return ticks[at] if at>=0 else None
+
+
+def packet_server_clock(data,labels):
+    """Map explicit recorded CSVCMsg_Tick values, not a fitted clock offset."""
+    selected=set(labels);result={}
+    for frame in wire.frames(data):
+        kind=frame[1]&~64;label=frame[2]
+        if kind not in (7,13) or label not in selected:continue
+        packet=one_field(payload(frame),2) if kind==13 else payload(frame)
+        ticks=[v for m in wire.messages(one_field(packet,3)) if m[0]==4
+               for n,w,v,_ in wire.fields(m[1]) if n==1 and w==0]
+        io.require(len(ticks)==1 and type(ticks[0]) is int and 0<=ticks[0]<1<<32,
+                   'One explicit recorded packet server tick required')
+        tick=ticks[0]
+        io.require(tick not in result or result[tick]==label,'Ambiguous server tick/packet label mapping')
+        result[tick]=label
+    io.require(result,'Recorded packet server-clock mapping required')
+    ordered=sorted(result.items(),key=lambda p:p[1])
+    io.require(all(a[0]<=b[0] for a,b in zip(ordered,ordered[1:])),
+               'Source packet-clock epochs require separate handling')
+    return result
 
 
 def motion_value(name,value):
@@ -141,6 +162,12 @@ def main(argv=None):
     action_demo=observation['demo']
     events=json.loads(subprocess.check_output([str(toolset.tool('inspect-entity-events')),action_demo['path']],timeout=120))
     classes=observed_weapon_classes(events,weapon_handles)
+    action_data=data if action_demo==source else Path(action_demo['path']).read_bytes()
+    packet_clock=packet_server_clock(action_data,ticks);server_ticks=sorted(packet_clock)
+    def state_label(client_tick):
+        if client_tick<server_ticks[0] or client_tick>server_ticks[-1]:return None
+        packet_label=packet_clock[snapshot_label(server_ticks,client_tick)]
+        return snapshot_label(ticks,packet_label)
     for h,(cls,name) in sorted(classes.items()):
         first=snapshot_label(ticks,min(r['demo_label'] for r in samples if r['active_weapon_wire_handle']==h))
         io.require(first is not None,'Observed weapon has no preceding source packet snapshot')
@@ -154,7 +181,7 @@ def main(argv=None):
     phase=state_phases(active,states)
     motion={};motion_paths={};missing_motion=[]
     if args.motion_fields:
-        labels={snapshot_label(ticks,r['demo_label']) for r in samples}
+        labels={state_label(r['client_tick']) for r in samples}
         io.require(None not in labels,'A source snapshot must precede every observed label')
         labels=sorted(labels)
         seed=raw_audit([dict(tick=labels[0],entity_id=pawn,serial=handle>>14,class_id=pawn_class,field_paths=[])])
@@ -171,26 +198,29 @@ def main(argv=None):
                 motion.setdefault(row['tick'],{})[name]=motion_value(name,row['value'])
             io.require(set(motion)==set(labels) and all(set(v)==set(motion_paths) for v in motion.values()),
                        'Complete source motion-field coverage required')
-    offsets={}
+    offsets={};presentation_offsets={}
     for offset in range(-2,3):
-        counts=collections.Counter()
+        counts=collections.Counter();presentation=collections.Counter()
         for row in samples:
-            expected=active.get(snapshot_label(ticks,row['demo_label']+offset))
+            expected=active.get(state_label(row['client_tick']+offset))
             counts['missing' if expected is None else 'match' if expected==row['active_weapon_wire_handle'] else 'mismatch']+=1
+            expected=active.get(snapshot_label(ticks,row['demo_label']+offset))
+            presentation['missing' if expected is None else 'match' if expected==row['active_weapon_wire_handle'] else 'mismatch']+=1
         offsets[str(offset)]=dict(counts)
+        presentation_offsets[str(offset)]=dict(presentation)
     annotated=[]
     for row in samples:
-        tick=row['demo_label'];snapshot=snapshot_label(ticks,tick);expected=active.get(snapshot)
+        tick=row['demo_label'];snapshot=state_label(row['client_tick']);expected=active.get(snapshot)
         result=dict(row,source_active_weapon_wire_handle=expected,
                     source_snapshot_label=snapshot,
                     source_active_weapon_matches=expected==row['active_weapon_wire_handle'])
         if snapshot in phase and expected==row['active_weapon_wire_handle']:
             state,start=phase[snapshot]
             result.update(recorded_weapon_class=classes[expected][1],recorded_weapon_gameplay_state=state,
-                          recorded_weapon_state_or_equip_start=start,recorded_weapon_state_or_equip_age_ticks=tick-start)
+                          recorded_weapon_state_or_equip_start=start,recorded_weapon_state_or_equip_age_ticks=snapshot-start)
             if classes[expected][1]=='CWeaponMP9':
                 result.update(recorded_mp9_gameplay_state=state,recorded_mp9_state_or_equip_start=start,
-                              recorded_mp9_state_or_equip_age_ticks=tick-start)
+                              recorded_mp9_state_or_equip_age_ticks=snapshot-start)
         if args.motion_fields:result['source_motion']=motion.get(snapshot,{})
         annotated.append(result)
     io.require(io.pin(args.observation)==ref and all(io.pin(t['path'])==t for t in tools),'Audit inputs changed')
@@ -203,7 +233,9 @@ def main(argv=None):
                     class_name=classes[active[t]][1],state=state) for t,(state,start) in sorted(phase.items()) if t==start],
                 accepted_frames=len(samples),unique_labels=len({r['demo_label'] for r in samples}),
                 identity_offset_scores=offsets,observer_target_bracketed_frames=sum(bool(r.get('observer_target_bracketed')) for r in samples),
-                source_state_join='Last recorded packet snapshot at or before each unchanged native playback label.',
+                source_state_join='Native global tick candidate mapped through explicit recorded CSVCMsg_Tick values; console labels retained unchanged.',
+                source_clock_kind='native_global_tick_via_recorded_packet_tick',
+                source_clock_added_offset=0,presentation_label_offset_scores=presentation_offsets,
                 frames_saved=0,native_animation_phase_qualified=False,renderer_submission_qualified=False,
                 conversion_qualified=False,promoted=False,
                 limitations='Sampled cached poses. Offset scores do not establish packet/animation phase. Gameplay state age is not clip time; no automatic seam threshold or full-demo pose pass is implied.')

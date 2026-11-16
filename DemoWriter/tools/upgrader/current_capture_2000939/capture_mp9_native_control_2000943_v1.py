@@ -30,14 +30,24 @@ def selected_weapons(values):
     return weapons
 
 
-def motion_actions(stance_transitions=False):
+def runway_commands(runway):
+    x,y,z,yaw=runway
+    return ['-duck','-forward',f'setpos {x:g} {y:g} {z:g}',f'setang 0 {yaw:g} 0']
+
+
+def movement_extent(rows):
+    io.require(len(rows)>=3,'Insufficient genuine movement observations')
+    return math.dist(rows[0]['pawn_root'],rows[-1]['pawn_root'])
+
+
+def motion_actions(stance_transitions=False,runway=(-1947,-965,-400,0)):
     actions=[('forward',['+forward'],['-forward'],1.5),('backward',['+back'],['-back'],1.5),
         ('left',['+left'],['-left'],1),('right',['+right'],['-right'],1),
         ('crouch_forward',['+duck','+forward'],['-forward','-duck'],1.5),
         ('turn',['setang 0 90 0'],[],.7),('fire',['+attack'],['-attack'],.3),('reload',['+reload'],['-reload'],2.5)]
     if stance_transitions:
         for i in range(3):
-            actions.extend([(f'transition_reset_{i}',['-duck','-forward','setpos -1947 -965 -400','setang 0 0 0'],[],.6),
+            actions.extend([(f'transition_reset_{i}',runway_commands(runway),[],.6),
                 (f'run_before_crouch_{i}',['+forward'],[],1.5),
                 (f'crouch_enter_{i}',['+duck'],[],1), (f'crouch_hold_{i}',[],[],1),
                 (f'crouch_exit_{i}',['-duck'],['-forward'],1), (f'transition_idle_{i}',[],[],.5)])
@@ -55,6 +65,7 @@ def main():
     parser.add_argument('--stance-transitions',action='store_true',help='With motion, record three running crouch-enter/hold/exit cycles')
     parser.add_argument('--crouched-redraws',type=int,choices=range(6),default=0,help='Additional moving crouched knife-to-primary controls')
     parser.add_argument('--running-redraws',type=int,choices=range(6),default=0,help='Additional standing running knife-to-primary controls')
+    parser.add_argument('--verify-runway',action='store_true',help='Verify a level five-second movement route before collecting transition controls')
     args=parser.parse_args();fresh_directory(args.out)
     weapons=selected_weapons(args.weapons)
     io.require(not args.stance_transitions or args.motion,'Stance transitions require motion controls')
@@ -131,6 +142,41 @@ def main():
         report.update(local_player=local,runtime_candidates=observer.runtime_ref,modules=observer.modules,state='observing')
         send('tv_record '+record_name);report['recording_command_path']=record_name;read(.5)
         index,wire=local['pawn_index'],local['pawn_wire_handle']
+        runway=(-1947,-965,-400,0)
+        if args.verify_runway:
+            report['runway_probes']=[]
+            cached=observer.actor_once(index,wire)
+            # Test the current map rather than treating command input as proof of motion.
+            for candidate in [(-1947,-965,-400,180)]:
+                send(*runway_commands(candidate));read(.8);send('+forward')
+                probe=dict(runway=list(candidate),rows=[],refusals=[])
+                report['runway_probes'].append(probe);deadline=time.monotonic()+5
+                try:
+                    while time.monotonic()<deadline:
+                        try:
+                            value=observer.fast_actor(cached)
+                            probe['rows'].append(dict(pawn_root=value['pawn']['records'][0][:3],
+                                                      elapsed=5-(deadline-time.monotonic())))
+                            if abs(probe['rows'][-1]['pawn_root'][2]-probe['rows'][0]['pawn_root'][2])>4:
+                                probe['left_level_floor']=True;break
+                        except (ValueError,OSError) as error:probe['refusals'].append(str(error))
+                        read(.08)
+                finally:send('-forward')
+                rows=probe['rows'];segments=[]
+                for second in range(5):
+                    part=[r for r in rows if second<=r['elapsed']<second+1]
+                    segments.append(movement_extent(part) if len(part)>=3 else 0)
+                probe['per_second_displacement']=segments
+                probe['vertical_span']=max((r['pawn_root'][2] for r in rows),default=0)-min((r['pawn_root'][2] for r in rows),default=0)
+                # Initial command delivery/settling can be delayed. Require sustained
+                # motion in the final three seconds, then guard each measured action.
+                probe['clear_level_route']=(min(segments[-3:])>100 and
+                    movement_extent(rows)>500 and probe['vertical_span']<2)
+                save()
+                if probe['clear_level_route']:runway=candidate;break
+            else:raise ValueError('No clear level runway; movement controls were not collected')
+            report['selected_runway']=list(runway)
+            send(*runway_commands(runway));read(.8)
         for weapon_index,weapon in enumerate(weapons):
             commands=[] if weapon_index==0 else ['give weapon_'+weapon,'slot1']
             if commands:send(*commands);read(2)
@@ -151,7 +197,7 @@ def main():
             io.require(accepted>=3,'Insufficient stable live control observations: '+weapon)
             read(.3)
             if args.motion and weapon in motion_weapons:
-                for name,commands,stop,duration in motion_actions(args.stance_transitions):
+                for name,commands,stop,duration in motion_actions(args.stance_transitions,runway):
                     window=dict(weapon=weapon,action=name,commands=commands,stop_commands=stop,seconds=duration,rows=[],refusals={})
                     report['motion_windows'].append(window);previous=None;refused=collections.Counter()
                     send('echo MP9_NATIVE_CONTROL_'+name,*commands);deadline=time.monotonic()+duration
@@ -176,6 +222,9 @@ def main():
                         distance=max(math.dist(roots[0],p) for p in roots)
                         window['observed_root_extent']=distance
                         io.require(distance>50,'Running transition control was obstructed')
+                    if name.startswith(('crouch_enter_','crouch_hold_','crouch_exit_')):
+                        window['observed_root_displacement']=movement_extent(window['rows'])
+                        io.require(window['observed_root_displacement']>30,'Moving stance control was obstructed: '+name)
                 positions=[row['pawn_root'] for window in report['motion_windows'] for row in window['rows']
                            if window['action'] in ('forward','backward','left','right','crouch_forward')]
                 report['motion_root_extent']=max(math.dist(positions[0],position) for position in positions)
@@ -184,7 +233,7 @@ def main():
                                         [('crouched_moving',i) for i in range(args.crouched_redraws)]+
                                         [('running',i) for i in range(args.running_redraws)]):
                 if redraw_kind in ('crouched_moving','running'):
-                    send('-duck','setpos -1947 -965 -400','setang 0 0 0')
+                    send(*runway_commands(runway));read(.6)
                     if redraw_kind=='crouched_moving':send('+duck')
                     send('+forward');read(1)
                 if args.redraw_after_shot:
@@ -210,6 +259,9 @@ def main():
                     io.require('Unknown command' not in text,'Unknown genuine redraw input')
                 window['refusals']=dict(refused);save();read(.3)
                 io.require(len(window['rows'])>=3,'Insufficient genuine redraw observations')
+                if redraw_kind in ('crouched_moving','running'):
+                    window['observed_root_displacement']=movement_extent(window['rows'])
+                    io.require(window['observed_root_displacement']>60,'Moving redraw control was obstructed')
                 if redraw_kind in ('crouched_moving','running'):send('-forward','-duck');read(.3)
         send('tv_stoprecord');read(.5);report['state']='observations_collected'
     except Exception as error:

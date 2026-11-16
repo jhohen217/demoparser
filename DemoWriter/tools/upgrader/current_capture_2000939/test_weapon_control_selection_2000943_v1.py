@@ -1,5 +1,5 @@
 import unittest
-from .capture_mp9_native_control_2000943_v1 import selected_weapons,motion_actions
+from .capture_mp9_native_control_2000943_v1 import selected_weapons,motion_actions,movement_extent
 
 
 class WeaponControlSelection(unittest.TestCase):
@@ -26,6 +26,15 @@ class WeaponControlSelection(unittest.TestCase):
                 enters+=1;self.assertEqual(pressed,{'forward','duck'})
             for cmd in stop:pressed.discard(cmd[1:])
         self.assertEqual(enters,3);self.assertFalse(pressed)
+
+    def test_runway_applies_to_every_cycle_and_stationary_reads_are_not_motion(self):
+        resets=[commands for name,commands,_,_ in motion_actions(True,(-1947,-965,-400,90))
+                if name.startswith('transition_reset_')]
+        self.assertEqual(len(resets),3)
+        for commands in resets:self.assertIn('setang 0 90 0',commands)
+        self.assertEqual(movement_extent([{'pawn_root':[1,2,3]}]*4),0)
+        self.assertEqual(movement_extent([{'pawn_root':[1,2,3]},{'pawn_root':[2,2,3]},
+                                          {'pawn_root':[4,6,3]}]),5)
 
 
 if __name__=='__main__':
