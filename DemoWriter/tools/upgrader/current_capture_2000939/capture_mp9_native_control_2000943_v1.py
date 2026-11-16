@@ -1,10 +1,11 @@
-"""Owned live current-build MP9/AK idle control, numeric only and no injection."""
+"""Owned live current-build weapon controls, numeric only and no injection."""
 import argparse
 import collections
 import json
 import math
 import os
 from pathlib import Path
+import re
 import shutil
 import socket
 import subprocess
@@ -21,11 +22,22 @@ from ..readonly_pose_metrics_v1 import compact_pose
 PORT=31397
 
 
+def selected_weapons(values):
+    weapons=['mp9','ak47'] if values is None else values
+    io.require(1<=len(weapons)<=16 and len(set(weapons))==len(weapons) and
+               all(re.fullmatch(r'[a-z][a-z0-9_]{0,31}',w) for w in weapons),
+               'One to sixteen unique console weapon names required')
+    return weapons
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--out',type=Path,required=True)
     parser.add_argument('--motion',action='store_true',help='Record genuine MP9 movement, aim, fire and reload controls')
+    parser.add_argument('--weapons',nargs='+',help='Console suffixes such as awp; with --motion, exercise each requested weapon')
     args=parser.parse_args();fresh_directory(args.out)
+    weapons=selected_weapons(args.weapons)
+    motion_weapons=weapons if args.weapons is not None else ['mp9']
     existing=subprocess.run(['powershell.exe','-NoProfile','-Command',
                              'if(Get-Process cs2 -ErrorAction SilentlyContinue){exit 1}'],capture_output=True)
     io.require(existing.returncode==0 and not any(r['State']=='Listen' for r in read_netcon_tcp_rows(PORT)),
@@ -39,7 +51,7 @@ def main():
                 reader=io.pin(Path(__file__).with_name('readonly_pose_2000943_v1.py')),state='starting',
                 frames_saved=0,dll_injection=False,process_memory_writes=0,engine_function_calls=0,
                 samples=[],refusals=[],conversion_qualified=False,native_phase_qualified=False)
-    report.update(motion_requested=args.motion,motion_windows=[])
+    report.update(motion_requested=args.motion,motion_windows=[],requested_weapons=weapons)
     log=(args.out/'netcon.private.log').open('w',encoding='utf8');started=time.monotonic()
 
     def save():
@@ -89,15 +101,17 @@ def main():
         send('sv_cheats 1','mp_autoteambalance 0','mp_limitteams 0','mp_freezetime 0',
              'mp_ignore_round_win_conditions 1','mp_warmup_end','bot_kick','jointeam 3')
         read(3);send('mp_restartgame 1');read(3)
-        send('give weapon_mp9','slot1','thirdperson');read(2)
+        send('give weapon_'+weapons[0],'slot1','thirdperson');read(2)
         observer=OwnedReader(process);local=observer.local_player()
         report.update(local_player=local,runtime_candidates=observer.runtime_ref,modules=observer.modules,state='observing')
         send('tv_record '+record_name);report['recording_command_path']=record_name;read(.5)
         index,wire=local['pawn_index'],local['pawn_wire_handle']
-        for weapon,commands in (('mp9',[]),('ak47',['give weapon_ak47','slot1'])):
+        for weapon_index,weapon in enumerate(weapons):
+            commands=[] if weapon_index==0 else ['give weapon_'+weapon,'slot1']
             if commands:send(*commands);read(2)
             cached=observer.actor_once(index,wire)
-            io.require('/'+weapon+'/' in cached['weapon']['model_name'],'Control is not holding requested weapon: '+weapon)
+            io.require('/'+weapon+'/' in cached['weapon']['model_name'],
+                       'Control is not holding requested weapon: '+weapon+'; model='+cached['weapon']['model_name'])
             accepted=0
             for attempt in range(40):
                 try:
@@ -111,7 +125,7 @@ def main():
                 read(.05)
             io.require(accepted>=3,'Insufficient stable live control observations: '+weapon)
             read(.3)
-            if args.motion and weapon=='mp9':
+            if args.motion and weapon in motion_weapons:
                 for name,commands,stop,duration in (
                         ('forward',['+forward'],['-forward'],1.5),
                         ('backward',['+back'],['-back'],1.5),
@@ -121,7 +135,7 @@ def main():
                         ('turn',['setang 0 90 0'],[],.7),
                         ('fire',['+attack'],['-attack'],.3),
                         ('reload',['+reload'],['-reload'],2.5)):
-                    window=dict(action=name,commands=commands,stop_commands=stop,seconds=duration,rows=[],refusals={})
+                    window=dict(weapon=weapon,action=name,commands=commands,stop_commands=stop,seconds=duration,rows=[],refusals={})
                     report['motion_windows'].append(window);previous=None;refused=collections.Counter()
                     send('echo MP9_NATIVE_CONTROL_'+name,*commands);deadline=time.monotonic()+duration
                     try:

@@ -1,7 +1,7 @@
-"""Join compact running poses to source weapon identity and recorded MP9 actions.
+"""Join running poses to source weapon identity and recorded weapon actions.
 
-Offset scores describe observed timing; they never rewrite or silently shift
-source labels. MP9 gameplay-state age is not asserted to be clip sampler time.
+Offset scores never rewrite source labels. Encoded weapon gameplay-state age
+is not asserted to be clip sampler time or original 14055 animation ground truth.
 """
 import argparse
 import collections
@@ -13,12 +13,40 @@ import tempfile
 from .current_capture_2000938 import destination_dockcase_v1 as io
 from .audit_external_player_state_v1 import class_id
 from .external_cs2_upgrader_v1 import wire
+from .current_toolset_v1 import Toolset
+
+
+def resident_path(rows, suffix, *, optional=False):
+    paths={tuple(r['field_path']) for r in rows if r['field_name'].endswith('.'+suffix)}
+    io.require(len(paths)==1 or optional and not paths, 'Unique resident field required: '+suffix)
+    return list(next(iter(paths))) if paths else None
+
+
+def observed_weapon_classes(events, handles):
+    result={}
+    for handle in handles:
+        identities={(e['class_id'],e['class_name']) for e in events if e['kind']=='create' and
+                    e['entity']==handle&0x3fff and e['serial']==handle>>14}
+        io.require(len(identities)==1,'Unique exact-generation weapon class required')
+        result[handle]=next(iter(identities))
+    return result
+
+
+def state_phases(active, states):
+    phases={};previous=None;start=None
+    for tick,handle in sorted(active.items()):
+        state=states.get((tick,handle&0x3fff,handle>>14))
+        identity=(handle,state)
+        if identity!=previous:start=tick
+        if state is not None:phases[tick]=(state,start)
+        previous=identity
+    return phases
 
 
 def main(argv=None):
     parser=argparse.ArgumentParser(description=__doc__,allow_abbrev=False)
     parser.add_argument('observation',type=Path)
-    parser.add_argument('--reader',type=Path,required=True)
+    parser.add_argument('--reader',type=Path,help='Explicit historical reader override; otherwise use the reviewed current toolset')
     parser.add_argument('--out',type=Path,required=True)
     args=parser.parse_args(argv)
     io.require(args.out.is_absolute() and args.out.is_relative_to(io.SCRATCH) and not args.out.exists(),
@@ -41,22 +69,19 @@ def main(argv=None):
     pawn,handle=next(iter(handles));maximum=max(row['demo_label'] for row in samples)
     data=Path(source['path']).read_bytes()
     ticks=sorted({f[2] for f in wire.frames(data) if f[1]&~64==7 and 2<=f[2]<=maximum+2})
-    writer=io.ROOT/'DemoWriter/target/release/demo-writer.exe'
-    tools=[io.pin(writer),io.pin(args.reader)]
+    toolset=Toolset();reader=args.reader or toolset.tool('audit-entity-fields')
+    tools=[io.pin(reader),io.pin(toolset.tool('inspect-entity-events'))]
 
-    def field_path(cls,suffix,demo=source['path']):
-        raw=subprocess.check_output([str(writer),'class-paths','--class',cls,demo],timeout=120,text=True)
-        paths=[json.loads(v) for k,v in (line.split('\t',1) for line in raw.splitlines()) if k.endswith('.'+suffix)]
-        io.require(len(paths)==1,'Unique source field path required: '+cls+'.'+suffix)
-        return paths[0]
-
-    def audit(queries,demo=source['path']):
+    def raw_audit(queries,demo=source['path']):
         with tempfile.TemporaryDirectory(prefix='running-pose-fields-',dir=io.SCRATCH) as temp:
             query=Path(temp)/'query.json';query.write_text(json.dumps(dict(queries=queries)),encoding='utf8')
-            raw=subprocess.check_output([str(args.reader),demo,str(query)],timeout=180)
+            raw=subprocess.check_output([str(reader),demo,str(query)],timeout=180)
         io.require(len(raw)<16*1024**2,'Bounded field audit required')
+        return json.loads(raw)
+
+    def audit(queries,demo=source['path']):
         lookup={}
-        for row in json.loads(raw):
+        for row in raw_audit(queries,demo):
             key=(row['tick'],row['entity_id'],row['serial'])
             io.require(row['value'].startswith('U32('),'Typed source value required')
             value=int(row['value'][4:-1])
@@ -65,25 +90,28 @@ def main(argv=None):
         io.require(set(lookup)=={(q['tick'],q['entity_id'],q['serial']) for q in queries},'Complete source query coverage required')
         return lookup
 
-    pawn_class=class_id(data,'CCSPlayerPawn');active_path=field_path('CCSPlayerPawn','m_hActiveWeapon')
+    pawn_class=class_id(data,'CCSPlayerPawn')
+    active_path=resident_path(raw_audit([dict(tick=ticks[0],entity_id=pawn,serial=handle>>14,
+                                            class_id=pawn_class,field_paths=[])]),'m_hActiveWeapon')
     active_rows=audit([dict(tick=t,entity_id=pawn,serial=handle>>14,class_id=pawn_class,field_paths=[active_path]) for t in ticks])
     active={t:v for (t,_,_),v in active_rows.items()}
-    mp9_handles={row['active_weapon_wire_handle'] for row in samples if '/mp9/' in row['weapon_model']}
-    states={};phase={}
+    weapon_handles={row['active_weapon_wire_handle'] for row in samples}
+    states={};state_paths={};unknown_state=[]
     # 14055 has no m_iWeaponGameplayAnimState. Read the observed candidate's
     # encoded actions explicitly; never present those as original ground truth.
     action_demo=observation['demo']
-    if mp9_handles:
-        mp9_class=class_id(Path(action_demo['path']).read_bytes(),'CWeaponMP9')
-        state_path=field_path('CWeaponMP9','m_iWeaponGameplayAnimState',action_demo['path'])
-        states=audit([dict(tick=t,entity_id=h&0x3fff,serial=h>>14,class_id=mp9_class,field_paths=[state_path])
-                      for t,h in active.items() if h in mp9_handles],action_demo['path'])
-        last=None;start=None
-        for t,h in sorted(active.items()):
-            value=states.get((t,h&0x3fff,h>>14));current=(h,value)
-            if current!=last:start=t
-            if value is not None:phase[t]=(value,start)
-            last=current
+    events=json.loads(subprocess.check_output([str(toolset.tool('inspect-entity-events')),action_demo['path']],timeout=120))
+    classes=observed_weapon_classes(events,weapon_handles)
+    for h,(cls,name) in sorted(classes.items()):
+        first=min(r['demo_label'] for r in samples if r['active_weapon_wire_handle']==h)
+        fields=raw_audit([dict(tick=first,entity_id=h&0x3fff,serial=h>>14,class_id=cls,field_paths=[])],action_demo['path'])
+        path=resident_path(fields,'m_iWeaponGameplayAnimState',optional=True)
+        if path is None:unknown_state.append(dict(wire_handle=h,class_name=name,reason='No resident gameplay-state field at first observed label'))
+        else:state_paths[h]=path
+    queries=[dict(tick=t,entity_id=h&0x3fff,serial=h>>14,class_id=classes[h][0],field_paths=[state_paths[h]])
+             for t,h in active.items() if h in state_paths]
+    if queries:states=audit(queries,action_demo['path'])
+    phase=state_phases(active,states)
     offsets={}
     for offset in range(-2,3):
         counts=collections.Counter()
@@ -98,12 +126,20 @@ def main(argv=None):
                     source_active_weapon_matches=expected==row['active_weapon_wire_handle'])
         if tick in phase and expected==row['active_weapon_wire_handle']:
             state,start=phase[tick]
-            result.update(recorded_mp9_gameplay_state=state,recorded_mp9_state_or_equip_start=start,
-                          recorded_mp9_state_or_equip_age_ticks=tick-start)
+            result.update(recorded_weapon_class=classes[expected][1],recorded_weapon_gameplay_state=state,
+                          recorded_weapon_state_or_equip_start=start,recorded_weapon_state_or_equip_age_ticks=tick-start)
+            if classes[expected][1]=='CWeaponMP9':
+                result.update(recorded_mp9_gameplay_state=state,recorded_mp9_state_or_equip_start=start,
+                              recorded_mp9_state_or_equip_age_ticks=tick-start)
         annotated.append(result)
     io.require(io.pin(args.observation)==ref and all(io.pin(t['path'])==t for t in tools),'Audit inputs changed')
+    toolset.check_unchanged()
     report=dict(schema='running-native-source-weapon-audit.v1',producer=io.pin(__file__),observation=ref,
-                source=source,candidate=observation['demo'],action_state_demo=action_demo,tools=tools,rows=annotated,
+                source=source,candidate=observation['demo'],action_state_demo=action_demo,tools=tools,
+                toolset=toolset.receipt(),unknown_weapon_gameplay_states=unknown_state,rows=annotated,
+                observed_weapon_classes=[dict(wire_handle=h,class_id=c,class_name=n) for h,(c,n) in sorted(classes.items())],
+                recorded_weapon_state_transitions=[dict(tick=t,wire_handle=active[t],
+                    class_name=classes[active[t]][1],state=state) for t,(state,start) in sorted(phase.items()) if t==start],
                 accepted_frames=len(samples),unique_labels=len({r['demo_label'] for r in samples}),
                 identity_offset_scores=offsets,observer_target_bracketed_frames=sum(bool(r.get('observer_target_bracketed')) for r in samples),
                 frames_saved=0,native_animation_phase_qualified=False,renderer_submission_qualified=False,

@@ -1,0 +1,578 @@
+{
+  "schema": "native-awp-attachment-comparison.2000943.v1",
+  "control_recording": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\awp-native-motion-control-2000943-v1\\result.json",
+    "bytes": 385840,
+    "sha256": "22F3A64C6D60C67A9C0540C3322D5F4F70768ED7A5B9A4F6F80A42200D7C12B0"
+  },
+  "controller_roster": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\awp-attachment-2000943-v1\\roster.json",
+    "bytes": 1081,
+    "sha256": "0DE7AED4920AED3D1BED9460737146F3E92DCF1477EA46F2023D0349966FE39F"
+  },
+  "selected_restored_player": {
+    "name": "m4d-_-",
+    "controller": 9,
+    "pawn": 143,
+    "wire_handle": 13877391
+  },
+  "cases": {
+    "restored": {
+      "audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\awp-attachment-2000943-v1\\r22-source-audit.json",
+        "bytes": 972302,
+        "sha256": "0F735F13C9A8A2B38F6F937938CFAD323E44FA6319D08CC3A680CB29438DE1BF"
+      },
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-awp-running-2000943-v1\\result.json",
+        "bytes": 932512,
+        "sha256": "87F777961B13D8E144C1122D664386D4DEA853627EA2D99F23DFD4EEAF9E4AE1"
+      },
+      "frames": 549,
+      "unique_labels": 192,
+      "identity_offset_scores": {
+        "-2": {
+          "match": 536,
+          "mismatch": 13
+        },
+        "-1": {
+          "match": 545,
+          "mismatch": 4
+        },
+        "0": {
+          "match": 549
+        },
+        "1": {
+          "match": 541,
+          "mismatch": 8
+        },
+        "2": {
+          "match": 533,
+          "mismatch": 16
+        }
+      },
+      "all_observers_exactly_followed": true,
+      "observed_labels": [
+        57,
+        248
+      ],
+      "pawn_models": [
+        "agents/models/tm_phoenix/tm_phoenix.vmdl"
+      ],
+      "awp_states": {
+        "50": {
+          "rows": 169,
+          "unique_labels": 58,
+          "weapon_root_to_pawn_wpn_distance": {
+            "median": 0.000139849111784541,
+            "p95": 0.00103264918918998,
+            "maximum": 0.001516081829635525
+          },
+          "weapon_root_to_pawn_wpn_angle_degrees": {
+            "median": 8.898926578898697e-05,
+            "p95": 0.0007640181797985089,
+            "maximum": 0.0021433670686577993
+          },
+          "root_relative_max_joint_step": {
+            "median": 0.45375717491916595,
+            "p95": 1.1913344820891443,
+            "maximum": 3.671314344655525
+          },
+          "root_relative_max_bone_step": {
+            "median": 1.8646248054691754,
+            "p95": 8.44164447881055,
+            "maximum": 22.343869870443644
+          }
+        },
+        "100": {
+          "rows": 11,
+          "unique_labels": 4,
+          "weapon_root_to_pawn_wpn_distance": {
+            "median": 0.0020143913367565,
+            "p95": 0.0037252701491764656,
+            "maximum": 0.003786148051579791
+          },
+          "weapon_root_to_pawn_wpn_angle_degrees": {
+            "median": 0.0018414003476133884,
+            "p95": 0.011093077540288324,
+            "maximum": 0.013706551579781692
+          },
+          "root_relative_max_joint_step": {
+            "median": 0.5503885770192712,
+            "p95": 1.1618981486401945,
+            "maximum": 1.3132008016006291
+          },
+          "root_relative_max_bone_step": {
+            "median": 2.0333545824040278,
+            "p95": 2.5981350828425755,
+            "maximum": 3.346509179241584
+          }
+        },
+        "11": {
+          "rows": 146,
+          "unique_labels": 51,
+          "weapon_root_to_pawn_wpn_distance": {
+            "median": 0.0033160287788043673,
+            "p95": 20.442154143145196,
+            "maximum": 25.761732231021647
+          },
+          "weapon_root_to_pawn_wpn_angle_degrees": {
+            "median": 0.009969432264879147,
+            "p95": 102.38587683024623,
+            "maximum": 132.52536224191718
+          },
+          "root_relative_max_joint_step": {
+            "median": 0.6084790602907014,
+            "p95": 1.4779667122753035,
+            "maximum": 3.6838613112309204
+          },
+          "root_relative_max_bone_step": {
+            "median": 3.52229974364425,
+            "p95": 17.761616784504366,
+            "maximum": 28.704813265723658
+          }
+        }
+      },
+      "state_transitions": null,
+      "all_bone_diagnostics": {
+        "rows": 549,
+        "unique_labels": 192,
+        "weapon_root_to_pawn_wpn_distance": {
+          "median": 0.000992173352478568,
+          "p95": 20.019347784667094,
+          "maximum": 32.47564381169984
+        },
+        "weapon_root_to_pawn_wpn_angle_degrees": {
+          "median": 0.000978588485581673,
+          "p95": 84.83754549716228,
+          "maximum": 167.63520665383177
+        },
+        "root_relative_max_joint_step": {
+          "median": 0.5927053325810939,
+          "p95": 1.665684543839043,
+          "maximum": 7.103895307433985
+        },
+        "root_relative_max_bone_step": {
+          "median": 2.748828476067332,
+          "p95": 12.204440303652841,
+          "maximum": 28.704813265723658
+        }
+      },
+      "owned_process_closed": true
+    },
+    "genuine_fire_reload": {
+      "audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\awp-attachment-2000943-v1\\genuine-source-audit-v2.json",
+        "bytes": 1014797,
+        "sha256": "40F725DB56F2C48B7C50C293FCEDB4E8A219DB07B533334CC1D80BB54EA98762"
+      },
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\genuine-awp-running-2000943-v1\\result.json",
+        "bytes": 973189,
+        "sha256": "E4450D8804AF17F5524C0892FEF44ED054337679427CED0C2C4928E0518398D0"
+      },
+      "frames": 573,
+      "unique_labels": 192,
+      "identity_offset_scores": {
+        "-2": {
+          "match": 573
+        },
+        "-1": {
+          "match": 573
+        },
+        "0": {
+          "match": 573
+        },
+        "1": {
+          "match": 573
+        },
+        "2": {
+          "match": 573
+        }
+      },
+      "all_observers_exactly_followed": true,
+      "observed_labels": [
+        1380,
+        1571
+      ],
+      "pawn_models": [
+        "agents/models/ctm_sas/ctm_sas.vmdl"
+      ],
+      "awp_states": {
+        "50": {
+          "rows": 177,
+          "unique_labels": 58,
+          "weapon_root_to_pawn_wpn_distance": {
+            "median": 0.00028790225622731333,
+            "p95": 0.0026869336795721606,
+            "maximum": 0.004957204600760798
+          },
+          "weapon_root_to_pawn_wpn_angle_degrees": {
+            "median": 1.53679256325287e-05,
+            "p95": 0.0006382938770670643,
+            "maximum": 0.0009046955548949349
+          },
+          "root_relative_max_joint_step": {
+            "median": 0.009430957420857347,
+            "p95": 0.3169682003934418,
+            "maximum": 0.4827711070623175
+          },
+          "root_relative_max_bone_step": {
+            "median": 0.009858145334846238,
+            "p95": 16.983978773260453,
+            "maximum": 32.86872153193742
+          }
+        },
+        "100": {
+          "rows": 276,
+          "unique_labels": 93,
+          "weapon_root_to_pawn_wpn_distance": {
+            "median": 0.000213623046875,
+            "p95": 0.0005214846035960407,
+            "maximum": 0.005163606684156582
+          },
+          "weapon_root_to_pawn_wpn_angle_degrees": {
+            "median": 1.0386604689550568e-05,
+            "p95": 0.0002442867072004471,
+            "maximum": 0.02004557508499396
+          },
+          "root_relative_max_joint_step": {
+            "median": 0.08717575843259392,
+            "p95": 0.27984930637834765,
+            "maximum": 0.5666261616021605
+          },
+          "root_relative_max_bone_step": {
+            "median": 0.14355043887551977,
+            "p95": 0.45521262845741656,
+            "maximum": 0.7923558654885712
+          }
+        },
+        "800": {
+          "rows": 48,
+          "unique_labels": 17,
+          "weapon_root_to_pawn_wpn_distance": {
+            "median": 0.00028951516664139215,
+            "p95": 0.000765376965575223,
+            "maximum": 0.0013179213184624746
+          },
+          "weapon_root_to_pawn_wpn_angle_degrees": {
+            "median": 0.00020345981197319318,
+            "p95": 0.0007485272681567157,
+            "maximum": 0.0009358683353188603
+          },
+          "root_relative_max_joint_step": {
+            "median": 0.19369112583020395,
+            "p95": 0.37975256336887414,
+            "maximum": 0.6051194829455872
+          },
+          "root_relative_max_bone_step": {
+            "median": 0.2564360162010119,
+            "p95": 0.4531975905875045,
+            "maximum": 0.7142722947725964
+          }
+        },
+        "802": {
+          "rows": 72,
+          "unique_labels": 24,
+          "weapon_root_to_pawn_wpn_distance": {
+            "median": 0.0006169952102741088,
+            "p95": 0.00128681449232837,
+            "maximum": 0.001443387889451351
+          },
+          "weapon_root_to_pawn_wpn_angle_degrees": {
+            "median": 0.0016326818876602092,
+            "p95": 0.0034167748252132003,
+            "maximum": 0.0036783291619815277
+          },
+          "root_relative_max_joint_step": {
+            "median": 0.383765976036349,
+            "p95": 0.7966295745586712,
+            "maximum": 1.6356534495410353
+          },
+          "root_relative_max_bone_step": {
+            "median": 0.6080046619215683,
+            "p95": 1.267919455141188,
+            "maximum": 2.53749602633433
+          }
+        }
+      },
+      "state_transitions": [
+        {
+          "tick": 590,
+          "wire_handle": 1901022,
+          "class_name": "CWeaponAWP",
+          "state": 11
+        },
+        {
+          "tick": 664,
+          "wire_handle": 1901022,
+          "class_name": "CWeaponAWP",
+          "state": 50
+        },
+        {
+          "tick": 1438,
+          "wire_handle": 1901022,
+          "class_name": "CWeaponAWP",
+          "state": 100
+        },
+        {
+          "tick": 1531,
+          "wire_handle": 1901022,
+          "class_name": "CWeaponAWP",
+          "state": 800
+        },
+        {
+          "tick": 1548,
+          "wire_handle": 1901022,
+          "class_name": "CWeaponAWP",
+          "state": 802
+        }
+      ],
+      "all_bone_diagnostics": {
+        "rows": 573,
+        "unique_labels": 192,
+        "weapon_root_to_pawn_wpn_distance": {
+          "median": 0.0002729575167846423,
+          "p95": 0.00128681449232837,
+          "maximum": 0.005163606684156582
+        },
+        "weapon_root_to_pawn_wpn_angle_degrees": {
+          "median": 1.6643112294063943e-05,
+          "p95": 0.0023630054710656067,
+          "maximum": 0.02004557508499396
+        },
+        "root_relative_max_joint_step": {
+          "median": 0.10040324511750144,
+          "p95": 0.48877125567304447,
+          "maximum": 1.6356534495410353
+        },
+        "root_relative_max_bone_step": {
+          "median": 0.17389072215523768,
+          "p95": 7.720426330231668,
+          "maximum": 32.86872153193742
+        }
+      },
+      "owned_process_closed": true
+    },
+    "genuine_draw": {
+      "audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\awp-attachment-2000943-v1\\genuine-draw-source-audit.json",
+        "bytes": 980099,
+        "sha256": "E068057644B63A030F458338AF3AABB421831572C104AB0009C3DA31633E9CD6"
+      },
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\genuine-awp-draw-running-2000943-v1\\result.json",
+        "bytes": 941329,
+        "sha256": "44B54F8DC9E89C9BB7E1B928FCDEBF29378E23CB1F42E8D6E44EB963F7681005"
+      },
+      "frames": 561,
+      "unique_labels": 192,
+      "identity_offset_scores": {
+        "-2": {
+          "match": 556,
+          "mismatch": 5
+        },
+        "-1": {
+          "match": 559,
+          "mismatch": 2
+        },
+        "0": {
+          "match": 561
+        },
+        "1": {
+          "match": 558,
+          "mismatch": 3
+        },
+        "2": {
+          "match": 555,
+          "mismatch": 6
+        }
+      },
+      "all_observers_exactly_followed": true,
+      "observed_labels": [
+        580,
+        771
+      ],
+      "pawn_models": [
+        "agents/models/ctm_sas/ctm_sas.vmdl"
+      ],
+      "awp_states": {
+        "11": {
+          "rows": 221,
+          "unique_labels": 74,
+          "weapon_root_to_pawn_wpn_distance": {
+            "median": 0.0011712549476559746,
+            "p95": 20.603375448524304,
+            "maximum": 32.093675510764385
+          },
+          "weapon_root_to_pawn_wpn_angle_degrees": {
+            "median": 0.0010744964361693967,
+            "p95": 54.17314142471873,
+            "maximum": 123.02278913296006
+          },
+          "root_relative_max_joint_step": {
+            "median": 0.23648723418782905,
+            "p95": 1.6994614397680363,
+            "maximum": 3.691377670439837
+          },
+          "root_relative_max_bone_step": {
+            "median": 0.27071859802698456,
+            "p95": 2.513929485949203,
+            "maximum": 4.351159228711389
+          }
+        },
+        "50": {
+          "rows": 309,
+          "unique_labels": 108,
+          "weapon_root_to_pawn_wpn_distance": {
+            "median": 0.00024604058069758756,
+            "p95": 0.0004967901793243319,
+            "maximum": 0.0007425247229367944
+          },
+          "weapon_root_to_pawn_wpn_angle_degrees": {
+            "median": 7.0403978477281e-06,
+            "p95": 1.5835142153691186e-05,
+            "maximum": 4.572274741470376e-05
+          },
+          "root_relative_max_joint_step": {
+            "median": 0.005947875193658998,
+            "p95": 0.01992601557318842,
+            "maximum": 0.08694365886870895
+          },
+          "root_relative_max_bone_step": {
+            "median": 0.006944341791242556,
+            "p95": 0.02389284708755507,
+            "maximum": 0.08694365886870895
+          }
+        }
+      },
+      "state_transitions": [
+        {
+          "tick": 519,
+          "wire_handle": 8667613,
+          "class_name": "CWeaponHKP2000",
+          "state": 11
+        },
+        {
+          "tick": 577,
+          "wire_handle": 8667613,
+          "class_name": "CWeaponHKP2000",
+          "state": 50
+        },
+        {
+          "tick": 590,
+          "wire_handle": 1901022,
+          "class_name": "CWeaponAWP",
+          "state": 11
+        },
+        {
+          "tick": 664,
+          "wire_handle": 1901022,
+          "class_name": "CWeaponAWP",
+          "state": 50
+        }
+      ],
+      "all_bone_diagnostics": {
+        "rows": 561,
+        "unique_labels": 192,
+        "weapon_root_to_pawn_wpn_distance": {
+          "median": 0.00026074230179802034,
+          "p95": 0.228388802067594,
+          "maximum": 32.093675510764385
+        },
+        "weapon_root_to_pawn_wpn_angle_degrees": {
+          "median": 1.1581149199548747e-05,
+          "p95": 0.36233287442536405,
+          "maximum": 123.02278913296006
+        },
+        "root_relative_max_joint_step": {
+          "median": 0.01416426631867294,
+          "p95": 0.9059546113585899,
+          "maximum": 3.691377670439837
+        },
+        "root_relative_max_bone_step": {
+          "median": 0.015488655547613481,
+          "p95": 1.3587325995989472,
+          "maximum": 4.351159228711389
+        }
+      },
+      "owned_process_closed": true
+    }
+  },
+  "steady_attachment_comparisons": {
+    "50": {
+      "restored_maximum": 0.001516081829635525,
+      "genuine_observed_maximum": 0.004957204600760798,
+      "within_observed_range": true
+    },
+    "100": {
+      "restored_maximum": 0.003786148051579791,
+      "genuine_observed_maximum": 0.005163606684156582,
+      "within_observed_range": true
+    }
+  },
+  "frames_saved": 0,
+  "findings": [
+    "All 549 restored samples match the original held weapon at the unshifted demo label; displaced-label scores are worse around switches.",
+    "AWP idle and firing attachment distances are within the maxima observed in genuine same-build playback.",
+    "Large weapon-root offsets also occur during genuine AWP draws; their presence alone is not evidence of a broken attachment.",
+    "The generic audit derives exact-generation weapon classes and resident state paths from each recording, covering AWP, Tec9, knives and the genuine default pistol without class-specific path tables."
+  ],
+  "open_questions": [
+    "One converted AWP redraw remains in encoded state11 for 51 ticks (83 through133); genuine first equip stays in state11 for74 ticks (590 through663). Compare original readiness/animation signals before deciding whether conversion timing needs adjustment.",
+    "Restored draw angular error exceeds this single genuine draw maximum; motions, actor models and phases are not matched, so this is not a qualified draw comparison."
+  ],
+  "limitations": [
+    "Observed control ranges were not a preregistered pass gate.",
+    "Action-state age is not animation clip time. Native packet/animation phase and pose accuracy remain unqualified.",
+    "Different motions and character models prevent treating joint-step distributions as matched ground truth.",
+    "No frames or manual watching; this is cached-pose and source-identity evidence, not general rendering/lighting validation."
+  ],
+  "historical_audit_producer": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\awp-attachment-2000943-v1\\audit_running_pose_before_transition_metadata.py",
+    "bytes": 9164,
+    "sha256": "FD8495B9519D4197506882D336B1E4AF13F169F9D5A67140EFF89EDE48827F5A"
+  },
+  "conversion_qualified": false,
+  "promoted": false,
+  "regression": {
+    "mp9_backcompat": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\awp-attachment-2000943-v1\\mp9-backcompat.json",
+      "sha256": "B2A888F22F086043DE7ADE4C56A8645E24553341EE4B7B1AD90BD0AEFF16065E",
+      "rows": 443,
+      "prior_fields_identical": true,
+      "identity_scores_identical": true
+    },
+    "focused_tests": {
+      "run": 11,
+      "passed": 11,
+      "log": "D:\\demoparser\\.scratch\\demo-upgrader\\awp-attachment-2000943-v1\\tests.log"
+    }
+  },
+  "native_sessions": [
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\awp-native-motion-control-2000943-v1\\result.json",
+      "pid": 7952,
+      "exit_code": 0,
+      "owned_closed": true
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-awp-running-2000943-v1\\result.json",
+      "pid": 13448,
+      "exit_code": 0,
+      "owned_closed": true
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\genuine-awp-running-2000943-v1\\result.json",
+      "pid": 15580,
+      "exit_code": 0,
+      "owned_closed": true
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\genuine-awp-draw-running-2000943-v1\\result.json",
+      "pid": 7024,
+      "exit_code": 0,
+      "owned_closed": true
+    }
+  ]
+}
