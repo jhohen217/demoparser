@@ -4,6 +4,7 @@ Offset scores never rewrite source labels. Encoded weapon gameplay-state age
 is not asserted to be clip sampler time or original 14055 animation ground truth.
 """
 import argparse
+import bisect
 import collections
 import json
 import math
@@ -45,6 +46,12 @@ def state_phases(active, states):
         if state is not None:phases[tick]=(state,start)
         previous=identity
     return phases
+
+
+def snapshot_label(ticks,label):
+    """A logical playback label can fall between recorded packet snapshots."""
+    at=bisect.bisect_right(ticks,label)-1
+    return ticks[at] if at>=0 else None
 
 
 def motion_value(name,value):
@@ -89,7 +96,8 @@ def main(argv=None):
     io.require(len(handles)==1,'One exact source pawn generation required')
     pawn,handle=next(iter(handles));maximum=max(row['demo_label'] for row in samples)
     data=Path(source['path']).read_bytes()
-    ticks=sorted({f[2] for f in wire.frames(data) if f[1]&~64==7 and 2<=f[2]<=maximum+2})
+    ticks=sorted({f[2] for f in wire.frames(data) if f[1]&~64 in (7,13) and 2<=f[2]<=maximum+2})
+    io.require(ticks,'Recorded source packet snapshots required')
     toolset=Toolset();reader=args.reader or toolset.tool('audit-entity-fields')
     tools=[io.pin(reader),io.pin(toolset.tool('inspect-entity-events'))]
 
@@ -134,7 +142,8 @@ def main(argv=None):
     events=json.loads(subprocess.check_output([str(toolset.tool('inspect-entity-events')),action_demo['path']],timeout=120))
     classes=observed_weapon_classes(events,weapon_handles)
     for h,(cls,name) in sorted(classes.items()):
-        first=min(r['demo_label'] for r in samples if r['active_weapon_wire_handle']==h)
+        first=snapshot_label(ticks,min(r['demo_label'] for r in samples if r['active_weapon_wire_handle']==h))
+        io.require(first is not None,'Observed weapon has no preceding source packet snapshot')
         fields=raw_audit([dict(tick=first,entity_id=h&0x3fff,serial=h>>14,class_id=cls,field_paths=[])],action_demo['path'])
         path=resident_path(fields,'m_iWeaponGameplayAnimState',optional=True)
         if path is None:unknown_state.append(dict(wire_handle=h,class_name=name,reason='No resident gameplay-state field at first observed label'))
@@ -145,7 +154,9 @@ def main(argv=None):
     phase=state_phases(active,states)
     motion={};motion_paths={};missing_motion=[]
     if args.motion_fields:
-        labels=sorted({r['demo_label'] for r in samples})
+        labels={snapshot_label(ticks,r['demo_label']) for r in samples}
+        io.require(None not in labels,'A source snapshot must precede every observed label')
+        labels=sorted(labels)
         seed=raw_audit([dict(tick=labels[0],entity_id=pawn,serial=handle>>14,class_id=pawn_class,field_paths=[])])
         for name in ['m_angEyeAngles','m_fFlags','m_flDuckAmount','m_iHealth']:
             path=resident_path(seed,name,optional=True)
@@ -164,22 +175,23 @@ def main(argv=None):
     for offset in range(-2,3):
         counts=collections.Counter()
         for row in samples:
-            expected=active.get(row['demo_label']+offset)
+            expected=active.get(snapshot_label(ticks,row['demo_label']+offset))
             counts['missing' if expected is None else 'match' if expected==row['active_weapon_wire_handle'] else 'mismatch']+=1
         offsets[str(offset)]=dict(counts)
     annotated=[]
     for row in samples:
-        tick=row['demo_label'];expected=active.get(tick)
+        tick=row['demo_label'];snapshot=snapshot_label(ticks,tick);expected=active.get(snapshot)
         result=dict(row,source_active_weapon_wire_handle=expected,
+                    source_snapshot_label=snapshot,
                     source_active_weapon_matches=expected==row['active_weapon_wire_handle'])
-        if tick in phase and expected==row['active_weapon_wire_handle']:
-            state,start=phase[tick]
+        if snapshot in phase and expected==row['active_weapon_wire_handle']:
+            state,start=phase[snapshot]
             result.update(recorded_weapon_class=classes[expected][1],recorded_weapon_gameplay_state=state,
                           recorded_weapon_state_or_equip_start=start,recorded_weapon_state_or_equip_age_ticks=tick-start)
             if classes[expected][1]=='CWeaponMP9':
                 result.update(recorded_mp9_gameplay_state=state,recorded_mp9_state_or_equip_start=start,
                               recorded_mp9_state_or_equip_age_ticks=tick-start)
-        if args.motion_fields:result['source_motion']=motion.get(tick,{})
+        if args.motion_fields:result['source_motion']=motion.get(snapshot,{})
         annotated.append(result)
     io.require(io.pin(args.observation)==ref and all(io.pin(t['path'])==t for t in tools),'Audit inputs changed')
     toolset.check_unchanged()
@@ -191,6 +203,7 @@ def main(argv=None):
                     class_name=classes[active[t]][1],state=state) for t,(state,start) in sorted(phase.items()) if t==start],
                 accepted_frames=len(samples),unique_labels=len({r['demo_label'] for r in samples}),
                 identity_offset_scores=offsets,observer_target_bracketed_frames=sum(bool(r.get('observer_target_bracketed')) for r in samples),
+                source_state_join='Last recorded packet snapshot at or before each unchanged native playback label.',
                 frames_saved=0,native_animation_phase_qualified=False,renderer_submission_qualified=False,
                 conversion_qualified=False,promoted=False,
                 limitations='Sampled cached poses. Offset scores do not establish packet/animation phase. Gameplay state age is not clip time; no automatic seam threshold or full-demo pose pass is implied.')

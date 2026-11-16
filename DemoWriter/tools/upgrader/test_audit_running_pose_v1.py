@@ -1,5 +1,5 @@
 import unittest
-from .audit_running_pose_v1 import resident_path, observed_weapon_classes, state_phases,motion_value
+from .audit_running_pose_v1 import resident_path, observed_weapon_classes, state_phases,motion_value,snapshot_label
 
 
 class RunningPoseAuditTests(unittest.TestCase):
@@ -33,6 +33,11 @@ class RunningPoseAuditTests(unittest.TestCase):
                            ('m_flDuckAmount','F32(inf)'),('m_flDuckAmount','F32(2)'),('m_fFlags','I32(1)')]:
             with self.subTest(name=name,value=value):
                 with self.assertRaises(ValueError):motion_value(name,value)
+
+    def test_packet_gaps_carry_only_prior_state_without_relabeling_observations(self):
+        packets=[2,4,6];observed=[4,5,6]
+        self.assertEqual([snapshot_label(packets,t) for t in observed],[4,4,6])
+        self.assertEqual(observed,[4,5,6]);self.assertIsNone(snapshot_label(packets,1))
 
 
 if __name__=='__main__':unittest.main()

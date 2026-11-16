@@ -54,6 +54,7 @@ def main():
     parser.add_argument('--team',type=int,choices=[2,3],default=3,help='Control team: 2=T, 3=CT; match the restored arm rig')
     parser.add_argument('--stance-transitions',action='store_true',help='With motion, record three running crouch-enter/hold/exit cycles')
     parser.add_argument('--crouched-redraws',type=int,choices=range(6),default=0,help='Additional moving crouched knife-to-primary controls')
+    parser.add_argument('--running-redraws',type=int,choices=range(6),default=0,help='Additional standing running knife-to-primary controls')
     args=parser.parse_args();fresh_directory(args.out)
     weapons=selected_weapons(args.weapons)
     io.require(not args.stance_transitions or args.motion,'Stance transitions require motion controls')
@@ -75,6 +76,7 @@ def main():
     report.update(motion_requested=args.motion,motion_windows=[],requested_weapons=weapons,requested_team=args.team)
     report.update(redraws_requested=args.redraws,redraw_after_shot=args.redraw_after_shot)
     report.update(stance_transitions_requested=args.stance_transitions,crouched_redraws_requested=args.crouched_redraws)
+    report['running_redraws_requested']=args.running_redraws
     log=(args.out/'netcon.private.log').open('w',encoding='utf8');started=time.monotonic()
 
     def save():
@@ -179,9 +181,12 @@ def main():
                 report['motion_root_extent']=max(math.dist(positions[0],position) for position in positions)
                 io.require(report['motion_root_extent']>10,'Movement inputs did not produce a useful genuine control')
             for redraw_kind,repeat in ([('standing',i) for i in range(args.redraws)]+
-                                        [('crouched_moving',i) for i in range(args.crouched_redraws)]):
-                if redraw_kind=='crouched_moving':
-                    send('setpos -1947 -965 -400','setang 0 0 0','+duck','+forward');read(1)
+                                        [('crouched_moving',i) for i in range(args.crouched_redraws)]+
+                                        [('running',i) for i in range(args.running_redraws)]):
+                if redraw_kind in ('crouched_moving','running'):
+                    send('-duck','setpos -1947 -965 -400','setang 0 0 0')
+                    if redraw_kind=='crouched_moving':send('+duck')
+                    send('+forward');read(1)
                 if args.redraw_after_shot:
                     send('+attack');read(.04);send('-attack')
                 send('slot3');read(.05 if args.redraw_after_shot else .5)
@@ -205,7 +210,7 @@ def main():
                     io.require('Unknown command' not in text,'Unknown genuine redraw input')
                 window['refusals']=dict(refused);save();read(.3)
                 io.require(len(window['rows'])>=3,'Insufficient genuine redraw observations')
-                if redraw_kind=='crouched_moving':send('-forward','-duck');read(.3)
+                if redraw_kind in ('crouched_moving','running'):send('-forward','-duck');read(.3)
         send('tv_stoprecord');read(.5);report['state']='observations_collected'
     except Exception as error:
         report['state']='failed';report['error']=str(error)
