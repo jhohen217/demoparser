@@ -1,0 +1,176 @@
+{
+  "schema": "source-driven-viewmodel-timing-progress.2000943.v1",
+  "outcome": "Resource-derived graph keys and source weapon transitions reproduce the native-tested 24-byte missing-weapon repair without donor timing bytes. Draw, linear return-to-idle and looping/static idle are implemented as timing primitives, not a full graph state-machine reimplementation.",
+  "graph_catalog": {
+    "resource": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\nm-timing-builder-2000943-v1\\viewmodel-sync-catalog.json",
+      "bytes": 19911,
+      "sha256": "E42A9D5C7BA3A61EF6AEDB43CDD5486B10C734906DB94019C6CC06D978C13782"
+    },
+    "direct_weapon_selections": 62,
+    "unresolved": [
+      {
+        "condition": 351,
+        "state": 346,
+        "weapons": [
+          "weapon_ssg08"
+        ],
+        "reason": "Weapon state requires a compound graph selection"
+      },
+      {
+        "condition": 394,
+        "state": 369,
+        "weapons": [
+          "weapon_healthshot"
+        ],
+        "reason": "Weapon state requires a compound graph selection"
+      },
+      {
+        "condition": 429,
+        "state": 395,
+        "weapons": [
+          "weapon_c4"
+        ],
+        "reason": "Weapon state requires a compound graph selection"
+      }
+    ],
+    "example": {
+      "fiveseven_node": 49,
+      "default_ct_knife_node": 86,
+      "fiveseven_layer_nodes": [
+        23,
+        51
+      ]
+    }
+  },
+  "time_semantics": {
+    "schema": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\nm-timing-builder-2000943-v1\\sync-time-schema.json",
+      "bytes": 1193,
+      "sha256": "FDFFEF3436C9F1A0E2897CCBC00B1817F3FF7D22A76A27378AEACFB32FE295FD"
+    },
+    "u8_field": "NmSyncTrackTime_t.m_nEventIdx",
+    "unorm16_field": "NmSyncTrackTime_t.m_percentageThrough",
+    "range_fields": [
+      "m_startTime",
+      "m_endTime"
+    ],
+    "unorm_divisor": 65535
+  },
+  "current_assets": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\nm-timing-builder-2000943-v1\\resource-extraction-v2.json",
+    "bytes": 10050,
+    "sha256": "4CAE1C132D26EE0906C1459AC0F16EE10E5CF11CA577D644F7A55E813D10AC90"
+  },
+  "source_case": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-derived-fiveseven-timing-proof-2000943-v2\\proof.json",
+    "bytes": 6358,
+    "sha256": "8AD74F548360F2115E25A88F3E890918ED3C5E90BEDF1547048E064F166DE7F3"
+  },
+  "native_reuse": {
+    "prior_report": {
+      "path": "D:\\demoparser\\DemoWriter\\reports\\current-native-pose-2000943-20261116\\NATIVE_RENDER_TIMING.json",
+      "bytes": 37662,
+      "sha256": "A916C2E8982E5B4A432274C0ACF0E3634A401750D09F1389F7DF2186C89971D6"
+    },
+    "scope": "Same baseline demo, exact 25-write schedule and reviewed native writer backend. Native visibility evidence therefore applies to the generated point; this is not another native run or whole-timeline qualification.",
+    "generated_payload": "000028000028000131000000240000280217008019000000"
+  },
+  "reference_validation": {
+    "report": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\nm-timing-builder-2000943-v1\\source-draw-idle-validation-v2.json",
+      "bytes": 36787,
+      "sha256": "E5915FCC516E872D4602B677310D6CA4988F8F4AAFFBAE0ED58537984A55C6A2"
+    },
+    "exact": 60,
+    "total": 60,
+    "scope": "Three Five-Seven draws, their idle transitions, static idle, and short default-knife draws in one genuine recording."
+  },
+  "independent_knife_control": {
+    "receipt": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\knife-idle-timing-control-2000943-v1\\result.json",
+      "bytes": 831516,
+      "sha256": "DFA70F9B27D479AA4B1BCFAF537BA0EC557C981191D3736F356792A4D77DC52E"
+    },
+    "source": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\knife-idle-timing-control-2000943-v1\\source-control.dem",
+      "bytes": 700526,
+      "sha256": "19ECF78C3920C79C2E7C137EBEE66603983F4A05C43E5D3CE8B49A9479EBD72C"
+    },
+    "validation": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\nm-timing-builder-2000943-v1\\knife-draw-idle-validation-v2.json",
+      "bytes": 120000,
+      "sha256": "4C4AF8571C221F9C384ECE15E9CB03EC0862C28A8BB289759D3BB8BF15EBC03D"
+    },
+    "exact": 115,
+    "total": 116,
+    "initial_before_transition_entry_correction": {
+      "exact": 114,
+      "total": 116
+    },
+    "unresolved_tick": 1629,
+    "unresolved": "First active knife update retains the outgoing P2000 graph and the new knife graph in genuine sync data; the current point primitive emits the new graph only.",
+    "note": "The transition-entry adjustment follows VRF StateMachineNode exposing the new target state time. Subsequent updates expose the transition clock. This was calibrated against the reference, not a wholly held-out score."
+  },
+  "wider_codec_validation": {
+    "report": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\nm-timing-builder-2000943-v1\\ak-action-codec-validation.json",
+      "bytes": 76659,
+      "sha256": "DEB55EC3862E5039FAF53507506456719326CB551D6AFE62166E095245F5A39B"
+    },
+    "snapshots": 63,
+    "all_bytes_roundtrip": true,
+    "active_record_tracks_observed": 0
+  },
+  "code": [
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\viewmodel_sync_catalog_v1.py",
+      "bytes": 4210,
+      "sha256": "3BD2761FAB95F93B6C075323CC3107290811EB36A9995AE1B84E914D34142E41"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\build_viewmodel_draw_timing_v1.py",
+      "bytes": 9947,
+      "sha256": "E9245F5D7DEC22F5FEF2625CC865CE241AF56B8819573B2C9DB44053EBF5D5AF"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\prove_source_draw_timing_v1.py",
+      "bytes": 8941,
+      "sha256": "E05D7513E7FFE7A33C3700E33993E446C82A3B2E54875031D6458466FDD5B67E"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\test_viewmodel_draw_builder_v1.py",
+      "bytes": 7141,
+      "sha256": "5CD4E5378EEE83057F1D00123B8586970E7276433DD07E56C6758B891B1F3693"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\vrf_graph_json\\Program.cs",
+      "bytes": 2374,
+      "sha256": "D93C2A6CA470BFCF518351C871D2718DD099638F79519BD04C8E3491027CD93F"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\vrf_graph_json\\GraphJson.csproj",
+      "bytes": 588,
+      "sha256": "6D34C62040B23AE49AEFAC0991AA9E8DBD1DB725ABA2114C27490BB7EBA758EE"
+    }
+  ],
+  "tests": {
+    "count": 26,
+    "command": "python -B -m unittest tools.upgrader.test_viewmodel_draw_builder_v1 tools.upgrader.test_network_anim_timing_v1 tools.upgrader.test_native_render_clock_v1 tools.upgrader.test_numeric_hlae_streams_v1 tools.upgrader.test_inmemory_matte_consumer_v1",
+    "metadata_exporter_build": "net10.0; zero warnings and errors; all artifacts and caches on Dockcase"
+  },
+  "remaining": [
+    "Build one continuous timing pass per pawn, retaining the outgoing graph for the native switch update and resetting by exact entity generation.",
+    "Seed clipped openings from original animation state instead of inventing a new draw at the cut.",
+    "Derive fire, reload, inspect, scope, silencer, burst, grenade and C4 timing from source intents and current compiled clips; validate actual active unsynchronized layer tracks and nested graph cases.",
+    "Resolve conditional SSG08 / inline C4 branches and non-default deploy/idle variants using source item and action evidence.",
+    "Write current timing at checkpoints as well as ordinary deltas, run full native model/weapon/event/seam/presentation gates, then integrate the qualified pass into upgrade_demo.py."
+  ],
+  "frames_saved": 0,
+  "video_files_saved": 0,
+  "raw_field_exports_retained": false,
+  "new_full_match_demo_copies_created": 0,
+  "current_upgrader_inputs_preserved": true,
+  "conversion_qualified": false,
+  "promoted": false
+}
