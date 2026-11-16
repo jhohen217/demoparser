@@ -13,6 +13,7 @@ import subprocess
 
 from .current_capture_2000938 import destination_dockcase_v1 as io
 from .dockcase_output_path_v1 import fresh_directory
+from .demo_file_io_v1 import pin_demo,read_demo
 from .weapon_model_resources_v1 import discover_counterparts, verify_payloads, registered_before_playback
 from tools.source2_resource_id import resource_id
 
@@ -54,8 +55,8 @@ def repair(source, work, output, *, toolset=None):
     fresh_directory(work)
     io.require(output.is_absolute() and output.is_relative_to(io.SCRATCH) and not output.exists(), 'Fresh Dockcase candidate required')
     io.ordinary_path(output.parent, (io.SCRATCH,))
-    source_ref = io.pin(source)
-    data = source.read_bytes()
+    source_ref = pin_demo(source)
+    data = read_demo(source)
     candidates, mapping, _ = discover_counterparts(data)
     typed = toolset.tool('audit-typed-resource-handles') if toolset else io.ROOT/'DemoWriter/target/release/audit-typed-resource-handles.exe'
     scheduler = toolset.tool('schedule-entity-fields') if toolset else io.ROOT/'DemoWriter/target/release/schedule-entity-fields.exe'
@@ -80,7 +81,7 @@ def repair(source, work, output, *, toolset=None):
         destination.with_suffix('.log').write_text(proc.stdout+proc.stderr,encoding='utf8')
         io.require(proc.returncode == 0, 'Typed effective-create audit failed')
         ref, report = io.document(destination)
-        io.require(report['source_demo_sha256'] == io.pin(demo)['sha256'] and report['exporter_sha256'] == typed_ref['sha256'],
+        io.require(report['source_demo_sha256'] == pin_demo(demo)['sha256'] and report['exporter_sha256'] == typed_ref['sha256'],
                    'Typed audit inputs differ')
         return ref, report
 
@@ -103,8 +104,8 @@ def repair(source, work, output, *, toolset=None):
         shutil.copyfile(source,output)
     after_ref, after = audit(output,work/'after.json')
     io.require(not after['matches'], 'Unavailable weapon model references remain in effective creates/packet writes')
-    io.require(io.pin(source) == source_ref and io.pin(typed) == typed_ref and io.pin(scheduler) == scheduler_ref,
+    io.require(pin_demo(source) == source_ref and io.pin(typed) == typed_ref and io.pin(scheduler) == scheduler_ref,
                'Model correction inputs/tools changed')
-    receipt.update(after=after_ref,output=io.pin(output),status='MODELS_CHECKED')
+    receipt.update(after=after_ref,output=pin_demo(output),status='MODELS_CHECKED')
     save()
     return io.pin(work/'receipt.json'), receipt

@@ -13,6 +13,7 @@ import sys
 from .current_capture_2000938 import destination_dockcase_v1 as io
 from .dockcase_output_path_v1 import fresh_directory
 from .current_toolset_v1 import Toolset
+from .demo_file_io_v1 import pin_demo,read_demo
 
 TOOLS = Path(__file__).resolve().parents[1]
 if str(TOOLS) not in sys.path:
@@ -132,10 +133,10 @@ def main(argv=None):
     args = parser.parse_args(argv)
     fresh_directory(args.out)
     io.require(1 <= args.threads <= 16, 'Bounded converter threads required')
-    source, tool = io.pin(args.demo), io.pin(args.exe)
+    source, tool = pin_demo(args.demo), io.pin(args.exe)
     io.require(tool['sha256'] == EXE_SHA, 'Exact tested external converter required')
     toolset = Toolset()
-    data = args.demo.read_bytes()
+    data = read_demo(args.demo)
     io.require(sha(data) == source['sha256'], 'Source changed')
     adapted, normalization = normalize_opening(data) if needs_opening_adapter(data) else (data, None)
     args.out.mkdir()
@@ -144,8 +145,9 @@ def main(argv=None):
     weapons = args.out/'weapons.dem'
     candidate = args.out/'candidate.dem'
     prepared.write_bytes(adapted)
+    del data,adapted
     receipt = dict(schema='external-cs2-upgrade.v1', producer=io.pin(__file__), source=source, converter=tool,
-                   normalization=normalization, prepared=io.pin(prepared), status='PREPARED',
+                   normalization=normalization, prepared=pin_demo(prepared), status='PREPARED',
                    toolset=toolset.receipt(),
                    conversion_qualified=False, native_playback_qualified=False, promotion=False)
     def save():
@@ -159,7 +161,7 @@ def main(argv=None):
     if proc.returncode:
         receipt['status'] = 'CONVERTER_REJECTED'; save()
         raise ValueError('Converter refused input; see conversion.log')
-    receipt['converter_output'] = io.pin(converted)
+    receipt['converter_output'] = pin_demo(converted)
     try:
         from .repair_inherited_weapon_models_v1 import repair
         model_ref, model_report = repair(converted,args.out/'models',weapons,toolset=toolset)
@@ -175,7 +177,7 @@ def main(argv=None):
     except Exception:
         receipt['status']='MAP_MODEL_REPAIR_FAILED';save()
         raise
-    receipt['output'] = io.pin(candidate)
+    receipt['output'] = pin_demo(candidate)
     old_events, new_events = event_rows(args.demo), event_rows(candidate)
     receipt['events'] = dict(source=len(old_events), candidate=len(new_events),
                             identical_order_and_values=old_events == new_events)
@@ -192,7 +194,7 @@ def main(argv=None):
         if audit.returncode:
             receipt['status'] = 'OFFLINE_AUDIT_FAILED'; save()
             raise ValueError(name+' failed')
-    io.require(io.pin(args.demo) == source and io.pin(args.exe) == tool, 'Inputs changed during conversion')
+    io.require(pin_demo(args.demo) == source and io.pin(args.exe) == tool, 'Inputs changed during conversion')
     toolset.check_unchanged()
     receipt['status'] = 'OFFLINE_CHECKED_CANDIDATE' if old_events == new_events else 'EVENT_MISMATCH'
     receipt['limitations'] = 'External output targets protocol14155. Latest-build playback, rendering, bone accuracy, weapons, skins and broader inputs require independent qualification.'

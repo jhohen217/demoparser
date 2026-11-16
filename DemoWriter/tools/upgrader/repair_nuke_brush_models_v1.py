@@ -9,6 +9,7 @@ import tempfile
 
 from .current_capture_2000938 import destination_dockcase_v1 as io
 from .dockcase_output_path_v1 import fresh_directory
+from .demo_file_io_v1 import pin_demo,read_demo
 from .repair_inherited_weapon_models_v1 import TYPED_SHA
 from .nuke_brush_reference_v1 import WINDOW, map_payloads, match_geometry, signature
 from tools.source2_resource_id import resource_id
@@ -55,14 +56,14 @@ def repair(source,work,output,reference_path,*,toolset=None):
     source,work,output=Path(source),Path(work),Path(output)
     fresh_directory(work);io.require(output.is_absolute() and output.is_relative_to(io.SCRATCH) and not output.exists(),
                                    'Fresh Dockcase candidate required')
-    io.ordinary_path(output.parent,(io.SCRATCH,));source_ref=io.pin(source);reference_ref,reference=io.document(reference_path)
+    io.ordinary_path(output.parent,(io.SCRATCH,));source_ref=pin_demo(source);reference_ref,reference=io.document(reference_path)
     io.require(reference['schema']=='nuke-window-geometry-reference.v1','Current window reference required')
     map_ref,payloads=map_payloads([m['path'] for m in reference['models']])
     io.require(map_ref['sha256']==reference['map']['sha256'] and map_ref['bytes']==reference['map']['bytes'],
                'Qualified reference map differs from installed map')
     io.require({p['path']:p for p in payloads}=={m['path']:{k:v for k,v in m.items() if k not in ('geometry','reference_lifetime')}
                                              for m in reference['models']},'Reference map model payloads differ')
-    data=source.read_bytes();registered={}
+    data=read_demo(source);registered={}
     for record in manifest_inventory(data):
         for name in record['paths']:
             registered.setdefault(name,[]).append(record)
@@ -88,15 +89,15 @@ def repair(source,work,output,reference_path,*,toolset=None):
         proc=subprocess.run([str(typed),str(demo),str(ids),str(path)],capture_output=True,text=True,timeout=600)
         (work/(name+'.log')).write_text(proc.stdout+proc.stderr,encoding='utf8')
         io.require(proc.returncode==0,'Typed window audit failed')
-        ref,result=io.document(path);io.require(result['source_demo_sha256']==io.pin(demo)['sha256'] and
+        ref,result=io.document(path);io.require(result['source_demo_sha256']==pin_demo(demo)['sha256'] and
                                               result['exporter_sha256']==tools[0]['sha256'],'Window audit inputs differ')
         return ref,result
     before_ref,before=audit(source,'before');receipt['before']=before_ref
     if not before['matches']:
         shutil.copyfile(source,output)
-        io.require(io.pin(source)==source_ref and io.pin(output)['sha256']==source_ref['sha256'] and
+        io.require(pin_demo(source)==source_ref and pin_demo(output)['sha256']==source_ref['sha256'] and
                    all(io.pin(t['path'])==t for t in tools),'No-op window repair inputs changed')
-        receipt.update(status='NO_SURVIVING_LEGACY_WINDOWS',output=io.pin(output));save()
+        receipt.update(status='NO_SURVIVING_LEGACY_WINDOWS',output=pin_demo(output));save()
         return io.pin(work/'receipt.json'),receipt
     obligations={(r['tick'],r['entity_id'],r['class_id'],r['serial']) for r in before['matches']}
     queries=[dict(tick=t,entity_id=e,class_id=c,serial=s,field_paths=[]) for t,e,c,s in sorted(obligations)]
@@ -121,13 +122,13 @@ def repair(source,work,output,reference_path,*,toolset=None):
     replacements={old.removesuffix('_c'):new.removesuffix('_c') for old,new in mapping.items()}
     manifest_hashes={record['manifest_sha256'] for old in replacements for record in registered[old]}
     io.require(len(manifest_hashes)==1,'One pinned complete registration manifest required')
-    encoded,manifest_report=repair_manifests(intermediate.read_bytes(),replacements,io.pin(intermediate)['sha256'],next(iter(manifest_hashes)))
+    encoded,manifest_report=repair_manifests(read_demo(intermediate),replacements,pin_demo(intermediate)['sha256'],next(iter(manifest_hashes)))
     with output.open('xb') as handle:io.require(handle.write(encoded)==len(encoded),'Complete candidate write required')
     (work/'manifest-repair.json').write_text(json.dumps(manifest_report,indent=2)+'\n')
     after_ref,after=audit(output,'after');io.require(not after['matches'],'Old used window model handles remain')
-    io.require(all(io.pin(t['path'])==t for t in tools) and io.pin(source)==source_ref,'Window repair inputs changed')
+    io.require(all(io.pin(t['path'])==t for t in tools) and pin_demo(source)==source_ref,'Window repair inputs changed')
     receipt.update(status='GEOMETRY_AND_RESOURCES_CHECKED',writes=len(schedule['writes']),mapping=mapping,
-                   entities=entities,schedule=io.pin(schedule_path),after=after_ref,output=io.pin(output),
+                   entities=entities,schedule=io.pin(schedule_path),after=after_ref,output=pin_demo(output),
                    native_vtables=reference['vtables'],client_sha256=reference['client_sha256'])
     save();return io.pin(work/'receipt.json'),receipt
 

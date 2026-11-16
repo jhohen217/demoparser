@@ -35,6 +35,8 @@ def main():
     p.add_argument('--build', type=Path, required=True)
     p.add_argument('--out', type=Path, required=True)
     p.add_argument('--last-tick', type=int, default=6570)
+    p.add_argument('--playback-timescale',type=int,choices=[1,2,4,8,16],default=4,
+                   help='Natural traversal speed; seeks reload at normal speed')
     p.add_argument('--seeks', type=int, nargs='+', default=[1,1000,3840,3841,4800,1000,6200])
     a = p.parse_args()
     fresh_directory(a.out)
@@ -148,8 +150,9 @@ def main():
             raise RuntimeError('NetCon readiness missing')
         report['opening'] = load(); report['state'] = 'playing'; save()
         # Full initial traversal from the opening, then independently acknowledged seeks.
-        send('demo_timescale 4', 'demo_resume')
-        natural_seconds = max(35, a.last_tick / (64 * 4) + 10)
+        send('demo_timescale '+str(a.playback_timescale), 'demo_resume')
+        report['natural_timescale']=a.playback_timescale
+        natural_seconds = max(35, a.last_tick / (64 * a.playback_timescale) + 10)
         text = read(natural_seconds)
         send('demo_pause', 'demo_info', 'demo_marktick')
         text += read(2)
