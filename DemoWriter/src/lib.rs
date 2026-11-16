@@ -13,6 +13,45 @@ pub use boundary::{SystemicBodyGroup, SystemicBodyMapping, SystemicNativeZeroRes
 pub use boundary::PawnMeshGroupRemap;
 pub use boundary::{AuditedEntityField, EntityFieldAuditQuery};
 
+#[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
+pub struct TypedResourceFieldWrite {
+    pub tick: i32,
+    pub entity_id: i32,
+    pub class_id: u32,
+    pub serial: u32,
+    pub field_path: Vec<i32>,
+    pub field_name: String,
+    pub schema_type: String,
+    pub value: String,
+}
+
+fn is_resource_handle_schema_type(schema_type: &str) -> bool {
+    let outer = schema_type.trim().split(['<', '[', '*', ' ']).next().unwrap_or("");
+    outer == "CStrongHandle" || outer == "ResourceId_t"
+}
+
+/// Export resource leaves identified by serializer type, never by integer width.
+pub fn inspect_restore_typed_resource_field_writes(
+    demo: &[u8],
+) -> anyhow::Result<Vec<TypedResourceFieldWrite>> {
+    let idx = index::DemoIndex::build(demo)?;
+    let writes = boundary::field_writes(demo, &idx, -1, i32::MIN, i32::MAX)?;
+    Ok(writes.into_iter().filter_map(|write| {
+        let schema_type = write.schema_type?;
+        is_resource_handle_schema_type(&schema_type).then_some(TypedResourceFieldWrite {
+            tick: write.tick,
+            entity_id: write.entity,
+            class_id: write.class_id,
+            serial: write.serial,
+            field_path: write.path,
+            field_name: write.name,
+            schema_type,
+            value: write.value,
+        })
+    }).collect())
+}
+
+
 /// Decode selected resident entity fields at exact tick/class/serial boundaries without editing
 /// the demo. This is used to inspect values inherited from class baselines as well as packet writes.
 pub fn audit_restore_entity_fields(

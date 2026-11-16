@@ -312,6 +312,8 @@ pub struct VectorField {
 #[derive(Debug, Clone, PartialEq)]
 pub struct ValueField {
     pub decoder: Decoder,
+    /// Exact flattened-serializer type; absent for synthetic fields.
+    pub schema_type: Option<String>,
     pub name: String,
     pub should_parse: bool,
     pub prop_id: u32,
@@ -360,6 +362,7 @@ impl ValueField {
     pub fn new(decoder: Decoder, name: &str) -> ValueField {
         ValueField {
             decoder,
+            schema_type: None,
             name: name.to_string(),
             prop_id: 0,
             should_parse: false,
@@ -556,7 +559,11 @@ fn create_field(
                 Field::Serializer(SerializerField::new(ser))
             }
         }
-        None => Field::Value(ValueField::new(fd.decoder, &fd.var_name)),
+        None => {
+            let mut value = ValueField::new(fd.decoder, &fd.var_name);
+            value.schema_type = Some(fd.var_type.clone());
+            Field::Value(value)
+        }
     };
 
     let element_field = match fd.category {

@@ -266,6 +266,7 @@ mod tests {
         let q=QuantalizedFloat::new(14,Some(4),Some(-128.0),Some(128.0));
         qf.map.insert(0,q);
         let field=Field::Value(parser::first_pass::sendtables::ValueField {
+                schema_type: None,
             name:"m_flRootBoneOffset_z".into(), full_name:"CCSPlayerPawn.CBodyComponentBaseAnimGraph.m_flRootBoneOffset_z".into(),
             decoder:Decoder::QuantalizedFloatDecoder(0), should_parse:true, prop_id:0 });
         let value=BorrowedBodyValue { bits:Bits {bytes:vec![0x02,0x3d],len:15}, name:"m_flRootBoneOffset_z".into(), decoder:Decoder::QuantalizedFloatDecoder(0),quantizer:Some(q)};

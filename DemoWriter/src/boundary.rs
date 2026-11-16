@@ -453,7 +453,10 @@ impl State<'_> {
                         out.push(FieldWrite {
                             tick,
                             entity: id,
+                            class_id: entity.class,
+                            serial: entity.serial,
                             name,
+                            schema_type: field_schema_type(field),
                             value: match &value {
                                 // A binary block is not text; show the bytes that were sent.
                                 Variant::String(_) => binary_block(&bits)
@@ -1172,7 +1175,10 @@ impl Tables {
 pub struct FieldWrite {
     pub tick: i32,
     pub entity: i32,
+    pub class_id: u32,
+    pub serial: u32,
     pub name: String,
+    pub schema_type: Option<String>,
     pub value: String,
     /// The field path the engine addressed. For an array field the trailing element is the index,
     /// which is the only way to tell one element of a serialized blob from another.
@@ -1951,7 +1957,15 @@ pub struct AuditedEntityField {
     pub serial: u32,
     pub field_path: Vec<i32>,
     pub field_name: String,
+    pub schema_type: Option<String>,
     pub value: String,
+}
+
+fn field_schema_type(field: &Field) -> Option<String> {
+    match field {
+        Field::Value(value) => value.schema_type.clone(),
+        _ => None,
+    }
 }
 
 /// Select resident audit targets from the state after a complete entity message.
@@ -3929,7 +3943,7 @@ impl<'a> EntityEditor<'a> {
                 };
                 self.stats.audited_entity_fields.push(AuditedEntityField {
                     tick, entity_id: query.entity_id, class_id: current.class, serial: current.serial,
-                    field_path: path, field_name: field_name(field), value,
+                    field_path: path, field_name: field_name(field), schema_type: field_schema_type(field), value,
                 });
             }
         }

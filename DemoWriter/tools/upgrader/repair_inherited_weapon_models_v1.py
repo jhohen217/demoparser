@@ -2,7 +2,7 @@
 
 Counterparts are derived from registered names and current VPK payloads, rather
 than a per-demo entity table. Body masks, animation inputs and gameplay stay intact.
-The shipped typed reader is an explicit pinned dependency; native qualification
+The canonical typed reader is an explicit pinned dependency; native qualification
 and original source-state/event checks remain separate gates.
 """
 import json
@@ -17,7 +17,7 @@ from .weapon_model_resources_v1 import discover_counterparts, verify_payloads, r
 from tools.source2_resource_id import resource_id
 
 
-TYPED_SHA = '535407B03A8AE658EB9893462AD537F7F5F742EEE46BC128AE072F5597D87CD0'
+TYPED_SHA = 'A25695B7B29660BC60ED04A65D23DBD418B4FB054E06BB7F2D0968CDA91D01B2'
 
 
 def create_schedule(audit, mapping):
@@ -57,7 +57,7 @@ def repair(source, work, output):
     source_ref = io.pin(source)
     data = source.read_bytes()
     candidates, mapping, _ = discover_counterparts(data)
-    typed = io.ROOT/'DemoWriter/tools/resource_typed_followup/bin/audit-typed-resource-handles.exe'
+    typed = io.ROOT/'DemoWriter/target/release/audit-typed-resource-handles.exe'
     scheduler = io.ROOT/'DemoWriter/target/release/schedule-entity-fields.exe'
     typed_ref, scheduler_ref = io.pin(typed), io.pin(scheduler)
     io.require(typed_ref['sha256'] == TYPED_SHA, 'Tested typed resource reader required')

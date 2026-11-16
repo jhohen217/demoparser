@@ -315,6 +315,7 @@ mod tests {
         let mut inner = vec![Field::None; 60];
         inner[58] = Field::Vector(VectorField {
             field_enum: Box::new(Field::Value(ValueField {
+                schema_type: None,
                 decoder: Decoder::UnsignedDecoder,
                 name: "byte".into(),
                 full_name: "byte".into(),
