@@ -1,0 +1,3 @@
+# Bounded read-only current-client diagnostics, not an injected capture DLL.
+-r requirements-external-upgrader.txt
+pefile==2023.2.7

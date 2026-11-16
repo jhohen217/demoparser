@@ -1,0 +1,187 @@
+"""Owned current-client r22 pose observations, numeric only and no injection.
+
+Seek targets are requests. Store the actual paused console label separately;
+no claim of tick/renderer phase or full conversion qualification is implied.
+"""
+import argparse
+import json
+import os
+from pathlib import Path
+import re
+import socket
+import subprocess
+import time
+import uuid
+
+from ..current_capture_2000938 import destination_dockcase_v1 as io
+from ..dockcase_output_path_v1 import fresh_directory
+from ..read_netcon_tcp_rows_winapi_v1 import read_netcon_tcp_rows
+from .readonly_pose_2000943_v1 import OwnedReader
+
+
+DEMO_SHA = '279CF47CD86B244F0F795B17AB8724165CE87C29F91A5511E7E66F13B71E3DA4'
+BOUNDARIES_SHA = '67ACEDECE8BBE5962BD8361F4D7833B776B2F708E3442D9857EA6ACD5C67C98A'
+PORT = 31397
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
+    parser.add_argument('--out', type=Path, required=True)
+    parser.add_argument('--ticks', type=int, nargs='+', default=[1500, 2000])
+    args = parser.parse_args(argv)
+    fresh_directory(args.out)
+    io.require(1 <= len(args.ticks) <= 64 and all(2 <= t <= 6500 for t in args.ticks), 'Bounded r22 labels required')
+    demo = io.SCRATCH/'external-r22-public-20261115-v2/candidate.dem'
+    demo_ref = io.pin(demo)
+    io.require(demo_ref['sha256'] == DEMO_SHA, 'Exact native-tested r22 candidate required')
+    boundary_ref, boundaries = io.document(io.ROOT/'DemoWriter/reports/build-transition-2000938-20261029/DICER-r22-full-source-boundaries-v1.json')
+    io.require(boundary_ref['sha256'] == BOUNDARIES_SHA, 'Exact source roster required')
+    actors = {}
+    for episode in boundaries['episodes']:
+        for index, handle, _, _ in episode['actors']:
+            io.require(index not in actors or actors[index] == handle, 'Ambiguous source pawn generation')
+            actors[index] = handle
+    io.require(len(actors) == 10, 'Complete source roster required')
+    exe = io.GAME/'bin/win64/cs2.exe'; exe_ref = io.pin(exe)
+    check = subprocess.run(['powershell.exe', '-NoProfile', '-Command',
+                            'if(Get-Process cs2 -ErrorAction SilentlyContinue){exit 1}'], capture_output=True)
+    io.require(check.returncode == 0, 'Another CS2 session exists')
+    io.require(not any(r['State'] == 'Listen' for r in read_netcon_tcp_rows(PORT)), 'NetCon port already owned')
+    args.out.mkdir()
+    token = 'r22pose_'+uuid.uuid4().hex
+    alias = io.GAME/'csgo'/(token+'.dem')
+    alias.hardlink_to(demo)
+    process = None; connection = None; observer = None
+    started = time.monotonic()
+    report = dict(schema='owned-readonly-r22-poses.2000943.v1', demo=demo_ref, runtime=exe_ref,
+                  producer=io.pin(__file__), reader=io.pin(Path(__file__).with_name('readonly_pose_2000943_v1.py')),
+                  source_roster=boundary_ref, state='starting', frames_saved=0, process_memory_writes=0,
+                  engine_function_calls=0, dll_injection=False, samples=[], failures=[],
+                  native_pose_qualified=False, conversion_qualified=False, promoted=False)
+    log = (args.out/'netcon.private.log').open('w', encoding='utf8')
+
+    def save():
+        (args.out/'result.json').write_text(json.dumps(report, indent=2)+'\n', encoding='utf8')
+
+    def send(*commands):
+        for command in commands:
+            log.write('SENT: '+command+'\n'); log.flush()
+            connection.sendall((command+'\n').encode())
+
+    def read(seconds):
+        end = time.monotonic()+seconds; result = ''
+        while time.monotonic() < end:
+            io.require(process.poll() is None, 'Owned CS2 exited during observation')
+            connection.settimeout(min(.2, max(.001, end-time.monotonic())))
+            try:
+                data = connection.recv(65536)
+            except socket.timeout:
+                continue
+            io.require(bool(data), 'Owned NetCon closed')
+            text = data.decode('utf8', 'replace'); log.write(text); log.flush(); result += text
+            io.require(not any(s in result for s in ('FATAL ERROR', 'NETWORK_DISCONNECT_MESSAGE_PARSE_ERROR',
+                                                      "Netchan 'DEMO' closed unexpectedly:")), 'Native playback failure')
+        return result
+
+    try:
+        startup = subprocess.STARTUPINFO(); startup.dwFlags = subprocess.STARTF_USESHOWWINDOW; startup.wShowWindow = 0
+        launch = [str(exe), '-insecure', '-novid', '-nojoy', '-nosound', '-windowed', '-w', '1136', '-h', '640',
+                  '-console', '-netconport', str(PORT)]
+        with (args.out/'process.private.log').open('wb') as stream:
+            process = subprocess.Popen(launch, cwd=exe.parent, stdout=stream, stderr=subprocess.STDOUT, startupinfo=startup)
+        report.update(pid=process.pid, launch=launch); save()
+        deadline = time.monotonic()+120
+        while time.monotonic() < deadline:
+            io.require(process.poll() is None, 'Owned CS2 exited before NetCon')
+            try:
+                connection = socket.create_connection(('127.0.0.1', PORT), timeout=1)
+                break
+            except OSError:
+                time.sleep(.5)
+        io.require(connection is not None, 'NetCon did not become available')
+        listeners = [r for r in read_netcon_tcp_rows(PORT) if r['State'] == 'Listen']
+        io.require(len(listeners) == 1 and listeners[0]['OwningProcess'] == process.pid, 'Wrong NetCon owner')
+        text = ''; deadline = time.monotonic()+120
+        while time.monotonic() < deadline:
+            send('echo R22_POSE_READY'); text += read(2)
+            if 'R22_POSE_READY' in text:
+                break
+        else:
+            raise ValueError('Owned console not ready')
+        send('demo_timescale 1', 'playdemo '+token)
+        text = ''; paused = False; deadline = time.monotonic()+180
+        while time.monotonic() < deadline:
+            text += read(.5)
+            if not paused and 'SetIgnorePacketsForResourceLoading(true)' in text:
+                send('demo_pause'); paused = True
+            if 'Created physics for de_nuke' in text:
+                send('demo_pause'); read(5)
+                break
+        else:
+            raise ValueError('Nuke load was not observed')
+        observer = OwnedReader(process)
+        report.update(modules=observer.modules, process_birth_filetime=observer.birth,
+                      static_candidates=observer.report_ref, state='observing'); save()
+        for target in args.ticks:
+            send('demo_timescale 1', 'demo_gototick '+str(target), 'demo_resume')
+            text = ''; deadline = time.monotonic()+30
+            while time.monotonic() < deadline:
+                text += read(.05)
+                if f'finished at tick {target}' in text:
+                    break
+            else:
+                raise ValueError('Missing seek acknowledgement '+str(target))
+            # Let one rendered interval finish, then freeze network playback.
+            read(.1); send('demo_pause'); read(.3)
+            send('demo_marktick'); label_text = read(.4)
+            labels = re.findall(r'Marked tick (\d+) in', label_text)
+            io.require(len(labels) == 1, 'One paused console label required')
+            actual = int(labels[0]); before = observer.clock()
+            sample = dict(requested_tick=target, actual_paused_console_label=actual,
+                          before_clock=before, actors=[], errors=[])
+            for index, handle in sorted(actors.items()):
+                try:
+                    sample['actors'].append(observer.actor(index, handle))
+                except (ValueError, OSError) as error:
+                    sample['errors'].append(dict(index=index, source_wire_handle=handle, error=str(error)))
+            after = observer.clock()
+            send('demo_marktick'); end_text = read(.3)
+            end_labels = re.findall(r'Marked tick (\d+) in', end_text)
+            sample.update(after_clock=after, console_label_stable=end_labels == [str(actual)],
+                          raw_tick_candidate_stable=before['tick_candidate'] == after['tick_candidate'],
+                          limitations='Paused cached poses only; renderer submission, visibility and exact packet/animation phase remain unqualified.')
+            report['samples'].append(sample); save()
+        report['state'] = 'observations_collected'
+    except Exception as error:
+        report['state'] = 'failed'; report['failures'].append(str(error))
+    finally:
+        if observer:
+            report['process_memory_reads'] = observer.read_count
+            observer.close()
+        if process and process.poll() is None:
+            try:
+                if connection:
+                    send('quit')
+                process.wait(timeout=20)
+            except Exception:
+                process.terminate(); process.wait(timeout=20)
+        if connection:
+            connection.close()
+        log.close()
+        report.update(owned_process_closed=not process or process.poll() is not None,
+                      process_exit_code=process.returncode if process else None,
+                      elapsed_seconds=round(time.monotonic()-started, 2),
+                      source_unchanged=io.pin(demo) == demo_ref, runtime_unchanged=io.pin(exe) == exe_ref)
+        if alias.exists() and os.path.samefile(alias, demo) and io.pin(alias)['sha256'] == DEMO_SHA:
+            subprocess.run(['powershell.exe', '-NoProfile', '-Command',
+                            'Remove-Item -LiteralPath $env:POSE_OWNED_ALIAS -ErrorAction Stop'],
+                           env={**os.environ, 'POSE_OWNED_ALIAS': str(alias)}, check=True, capture_output=True)
+        report['alias_removed'] = not alias.exists(); save()
+    print(json.dumps(dict(state=report['state'], failures=report['failures'],
+                          actor_observations=sum(len(s['actors']) for s in report['samples']),
+                          report=str(args.out/'result.json'), owned_process_closed=report['owned_process_closed'])))
+    return 0 if report['state'] == 'observations_collected' and any(s['actors'] for s in report['samples']) else 1
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())
