@@ -1,0 +1,184 @@
+{
+  "schema": "scheduled-native-weapon-coverage.2000943.v1",
+  "native_build": "1.41.9.7/2000943",
+  "audit": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\knife-presentation-2000943-v1\\native-weapon-schedule-audit.json",
+    "bytes": 66841,
+    "sha256": "1EE3CA83A60BC8F4BA2E9FD0D5E886E060D63BEA17A46E75F0155E1959ACAB5F"
+  },
+  "plan": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\knife-presentation-2000943-v1\\source-weapon-probe-windows.json",
+    "bytes": 23625,
+    "sha256": "2B0C7447167BBC9A8CC842B48FA6E90517027A5F1A410B9D577D458B178A5BF7"
+  },
+  "groups": 17,
+  "samples": 34,
+  "item_subclass_and_model_mismatches": 0,
+  "parent_counts": {
+    "2": {
+      "weapon": 3,
+      "hud_arms": 14
+    },
+    "3": {
+      "weapon": 3,
+      "hud_arms": 14
+    }
+  },
+  "in_eye_proxy_outside_arm_tree": [
+    {
+      "player": "Blind_AR",
+      "pawn": 302,
+      "label": 5268,
+      "mode": 2,
+      "weapon_class": "CAK47",
+      "subclass": 2242710103,
+      "weapon_wire_handle": 934129,
+      "item": {
+        "item_def_index": 7,
+        "name": "weapon_ak47",
+        "model": "weapons/models/ak47/weapon_rif_ak47.vmdl"
+      },
+      "body_model": "agents/models/tm_phoenix/tm_phoenix.vmdl",
+      "arm_model": "agents/models/tm_phoenix/tm_phoenix.vmdl",
+      "weapon_parent_role": "weapon",
+      "selection": {
+        "hud_arms": "explicit_full_handle",
+        "hud_weapon": "unique_typed_pawn_tree_model"
+      },
+      "hud_handle_fields": [
+        {
+          "role": "hud_arms",
+          "field": "m_hHudModelArms",
+          "source_entity": 4966883102720,
+          "offset": 7640,
+          "full_handle": 3646014203
+        },
+        {
+          "role": "hud_weapon",
+          "field": "m_hViewmodelAttachment",
+          "source_entity": 4967705354240,
+          "offset": 6360,
+          "full_handle": 4294967295
+        }
+      ],
+      "hud_handle_errors": [
+        {
+          "role": "hud_weapon",
+          "field": "m_hViewmodelAttachment",
+          "full_handle": 4294967295,
+          "error": "Actual full generation handle required"
+        }
+      ],
+      "all_proxy_models": 7,
+      "health": 64,
+      "proxy_bone_count": 7,
+      "body_bone_count": 86
+    },
+    {
+      "player": "m4d-_-",
+      "pawn": 143,
+      "label": 5527,
+      "mode": 2,
+      "weapon_class": "CMolotovGrenade",
+      "subclass": 339822911,
+      "weapon_wire_handle": 1015929,
+      "item": {
+        "item_def_index": 46,
+        "name": "weapon_molotov",
+        "model": "weapons/models/grenade/molotov/weapon_molotov.vmdl"
+      },
+      "body_model": "agents/models/tm_phoenix/tm_phoenix.vmdl",
+      "arm_model": "agents/models/tm_phoenix/tm_phoenix.vmdl",
+      "weapon_parent_role": "weapon",
+      "selection": {
+        "hud_arms": "explicit_full_handle",
+        "hud_weapon": "unique_typed_pawn_tree_model"
+      },
+      "hud_handle_fields": [
+        {
+          "role": "hud_arms",
+          "field": "m_hHudModelArms",
+          "source_entity": 4966864709632,
+          "offset": 7640,
+          "full_handle": 4182328314
+        },
+        {
+          "role": "hud_weapon",
+          "field": "m_hViewmodelAttachment",
+          "source_entity": 4967073187840,
+          "offset": 6360,
+          "full_handle": 4294967295
+        }
+      ],
+      "hud_handle_errors": [
+        {
+          "role": "hud_weapon",
+          "field": "m_hViewmodelAttachment",
+          "full_handle": 4294967295,
+          "error": "Actual full generation handle required"
+        }
+      ],
+      "all_proxy_models": 7,
+      "health": 100,
+      "proxy_bone_count": 11,
+      "body_bone_count": 86
+    },
+    {
+      "player": "Srb-011",
+      "pawn": 326,
+      "label": 4868,
+      "mode": 2,
+      "weapon_class": "CWeaponMP9",
+      "subclass": 1229651836,
+      "weapon_wire_handle": 15335547,
+      "item": {
+        "item_def_index": 34,
+        "name": "weapon_mp9",
+        "model": "weapons/models/mp9/weapon_smg_mp9.vmdl"
+      },
+      "body_model": "agents/models/ctm_sas/ctm_sas.vmdl",
+      "arm_model": "agents/models/ctm_sas/ctm_sas.vmdl",
+      "weapon_parent_role": "weapon",
+      "selection": {
+        "hud_arms": "explicit_full_handle",
+        "hud_weapon": "unique_typed_pawn_tree_model"
+      },
+      "hud_handle_fields": [
+        {
+          "role": "hud_arms",
+          "field": "m_hHudModelArms",
+          "source_entity": 4965565767680,
+          "offset": 7640,
+          "full_handle": 1796260698
+        },
+        {
+          "role": "hud_weapon",
+          "field": "m_hViewmodelAttachment",
+          "source_entity": 4967075946496,
+          "offset": 6360,
+          "full_handle": 4294967295
+        }
+      ],
+      "hud_handle_errors": [
+        {
+          "role": "hud_weapon",
+          "field": "m_hViewmodelAttachment",
+          "full_handle": 4294967295,
+          "error": "Actual full generation handle required"
+        }
+      ],
+      "all_proxy_models": 4,
+      "health": 100,
+      "proxy_bone_count": 6,
+      "body_bone_count": 94
+    }
+  ],
+  "tests_passed": 47,
+  "frames_saved": 0,
+  "conversion_qualified": false,
+  "promoted": false,
+  "next": [
+    "Reproduce the three in-eye parent gaps after changing camera mode and compare explicit HUD fields with a genuine control.",
+    "Continue source/weapon/action and renderer freshness checks; these are resource checks, not a full presentation pass."
+  ]
+}

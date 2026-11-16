@@ -52,9 +52,10 @@ def main(argv=None):
     parser.add_argument('--hud-pose-links',action='store_true',help='Read paired actual HUD arm/weapon cached bones alongside server models')
     parser.add_argument('--exact-seek',action='store_true',help='Rewind to checkpoint1, then seek with the engine pause flag and require the exact label')
     parser.add_argument('--observer-probes',type=Path,help='Pinned named observer entities to inspect independently of living pawn poses')
+    parser.add_argument('--weapon-probe-plan',type=Path,help='Source-verified held windows; sample one point per class/subclass in this session')
     args = parser.parse_args(argv)
     io.require(not (args.skip_owner_inventory and args.paired_owner_inventory),'Paired inventory cannot be skipped')
-    io.require(not args.hud_pose_links or (args.paired_owner_inventory and args.follow_player),
+    io.require(not args.hud_pose_links or (args.paired_owner_inventory and (args.follow_player or args.weapon_probe_plan)),
                'HUD poses require a followed player and paired owner inventory')
     fresh_directory(args.out)
     io.require(1 <= len(args.ticks) <= 64 and all(2 <= t <= 6500 for t in args.ticks), 'Bounded r22 labels required')
@@ -63,7 +64,7 @@ def main(argv=None):
                'Bounded running window and playback rate required')
     io.require(.001<=args.seek_timescale<=1 and len(args.observer_modes)==len(set(args.observer_modes)),
                'Bounded seek rate and unique observer modes required')
-    io.require(args.observer_modes==[CHASE] or args.follow_player,'Explicit follow player required for camera comparisons')
+    io.require(args.observer_modes==[CHASE] or args.follow_player or args.weapon_probe_plan,'Explicit follow player required for camera comparisons')
     io.require(args.follow_player is None or re.fullmatch(r'[A-Za-z0-9_. -]{1,64}',args.follow_player),
                'Simple exact player name required')
     map_models=None
@@ -112,7 +113,15 @@ def main(argv=None):
         actors = {args.only_pawn:actors[args.only_pawn]}
     io.require(not (args.weapon_state and args.follow_player) or len(actors)==1,
                'Followed weapon-state observation requires exactly one selected pawn')
-    io.require(not args.hud_pose_links or len(actors)==1,'HUD pose links require one selected pawn')
+    points=None;weapon_plan_ref=None
+    if args.weapon_probe_plan:
+        io.require(not any((args.control_recording,args.map_model_receipt,args.observer_probes,args.only_pawn,args.follow_player,args.run_seconds)) and
+                   args.exact_seek and args.weapon_identity and args.paired_owner_inventory,
+                   'Weapon probe schedule requires exact seeks, weapon identity and paired inventory, without another selection mode')
+        from .weapon_probe_schedule_2000943_v1 import select_points
+        weapon_plan_ref,plan=io.document(args.weapon_probe_plan)
+        points=select_points(plan,demo_ref,actors)
+    io.require(not args.hud_pose_links or len(actors)==1 or points,'HUD pose links require one selected pawn')
     exe = io.GAME/'bin/win64/cs2.exe'; exe_ref = io.pin(exe)
     check = subprocess.run(['powershell.exe', '-NoProfile', '-Command',
                             'if(Get-Process cs2 -ErrorAction SilentlyContinue){exit 1}'], capture_output=True)
@@ -138,6 +147,9 @@ def main(argv=None):
                   exact_seek=args.exact_seek,label_boundaries=args.label_boundaries,paired_owner_inventory=args.paired_owner_inventory,
                   hud_pose_links=args.hud_pose_links)
     if observer_probes:report['observer_probe_plan']=probe_ref
+    if points:
+        report.update(weapon_probe_plan=weapon_plan_ref,scheduled_weapon_probes=points,
+                      weapon_probe_scheduler=io.pin(Path(__file__).with_name('weapon_probe_schedule_2000943_v1.py')))
     if args.run_seconds:
         io.require(len(actors)==1 and args.follow_player, 'Running windows require one explicitly followed pawn')
         report.update(running_windows=[],running_metrics=io.pin(Path(__file__).parents[1]/'readonly_pose_metrics_v1.py'))
@@ -212,7 +224,12 @@ def main(argv=None):
                        'Static-model native profile differs from loaded current client')
         report.update(modules=observer.modules, process_birth_filetime=observer.birth,
                       static_candidates=observer.report_ref, state='observing'); save()
-        for target,mode in [(t,m) for m in args.observer_modes for t in args.ticks]:
+        schedule=([(p['tick'],m,p) for m in args.observer_modes for p in points] if points else
+                  [(t,m,None) for m in args.observer_modes for t in args.ticks])
+        for target,mode,point in schedule:
+            if point:
+                actors={point['pawn']:point['pawn_wire_handle']}
+                args.follow_player=point['player']
             seek_labels=[]
             for seek_attempt in range(5 if args.exact_seek else 1):
                 for destination in ([1,target] if args.exact_seek else [target]):
@@ -251,6 +268,7 @@ def main(argv=None):
             io.require(not args.exact_seek or actual==target,'Exact seek label differs: '+str(actual)+' versus '+str(target))
             sample = dict(requested_tick=target, actual_paused_console_label=actual,
                           requested_observer_mode=mode,before_clock=before, actors=[], scene_metadata=[], scene_errors=[], errors=[])
+            if point:sample['source_weapon_probe']=point
             sample['seek_attempt_labels']=seek_labels
             if observer_probes:
                 sample['observer_models']=[];sample['observer_model_errors']=[]
@@ -309,6 +327,9 @@ def main(argv=None):
                             if args.weapon_identity:
                                 from .readonly_weapon_identity_2000943_v1 import weapon_identity
                                 value['native_weapon_identity']=weapon_identity(observer,value)
+                            if point:
+                                from .weapon_probe_schedule_2000943_v1 import require_probe_actor
+                                require_probe_actor(point,value)
                             value['pose_read_attempts']=attempt+1
                             break
                         except ValueError as error:

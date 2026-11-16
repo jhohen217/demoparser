@@ -1,4 +1,6 @@
 import unittest
+from unittest.mock import patch
+from . import readonly_hud_pose_2000943_v1 as target
 from .readonly_hud_pose_2000943_v1 import pose_difference,hud_pose_links
 
 
@@ -20,18 +22,10 @@ class HudPoseTests(unittest.TestCase):
         self.assertTrue(result['same_array']);self.assertFalse(result['records_equal'])
         self.assertEqual(result['max_distance'],5);self.assertEqual(result['max_angle_degrees'],0)
 
-    def test_missing_and_ambiguous_actual_hud_models_refuse(self):
-        actor=dict(index=95,weapon=dict(model_name='active.vmdl'))
-        row=dict(pawn_index=95,owner_identity=dict(rtti=dict(type_name='.?AVC_CS2HudModelArms@@')))
-        for rows in ([],[row,row]):
-            with self.assertRaisesRegex(ValueError,'One actual HUD arm'):
-                hud_pose_links(None,actor,dict(rows=rows))
-        with self.assertRaisesRegex(ValueError,'One HUD model matching'):
-            hud_pose_links(None,actor,dict(rows=[row]))
-        weapon=dict(model_name='active.vmdl',owner_identity=dict(rtti=dict(type_name='.?AVC_CS2HudModelWeapon@@')))
-        row['hud_scene_children']=[weapon,weapon]
-        with self.assertRaisesRegex(ValueError,'One HUD model matching'):
-            hud_pose_links(None,actor,dict(rows=[row]))
+    def test_failed_explicit_handle_does_not_fall_back_to_a_similar_inventory_model(self):
+        with patch.object(target,'hud_links',side_effect=ValueError('Explicit handle generation differs')):
+            with self.assertRaisesRegex(ValueError,'Explicit handle generation'):
+                hud_pose_links(None,{},dict(rows=[dict(model_name='active.vmdl')]))
 
 
 if __name__=='__main__':unittest.main()

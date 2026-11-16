@@ -1,0 +1,30 @@
+{
+  "schema": "current-hud-model-handle-fields.2000943.v1",
+  "client_sha256": "99A6720B29D8B477D55F0A2D7FD4333B5DF13F354BA723804E996BEAD1231AA8",
+  "classes": {
+    "C_EconEntity": {
+      "class_record_rva": "0x22449d0",
+      "size": 6424,
+      "field_count": 20,
+      "fields": [
+        {
+          "name": "m_hViewmodelAttachment",
+          "offset": 6360,
+          "field_record_rva": "0x22448d0"
+        }
+      ]
+    },
+    "C_CSPlayerPawn": {
+      "class_record_rva": "0x222b4b0",
+      "size": 14160,
+      "field_count": 105,
+      "fields": [
+        {
+          "name": "m_hHudModelArms",
+          "offset": 7640,
+          "field_record_rva": "0x222acf0"
+        }
+      ]
+    }
+  }
+}

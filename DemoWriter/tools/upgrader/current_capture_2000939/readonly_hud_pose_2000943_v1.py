@@ -8,6 +8,7 @@ from ..readonly_scene_metadata_v1 import read, number, pointer, resolve
 from ..readonly_pose_metrics_v1 import angle
 from .readonly_scene_owner_2000943_v1 import scene_owner
 from .readonly_pose_2000943_v1 import CHUNKS
+from .readonly_hud_links_2000943_v1 import hud_links
 
 
 ARM_JOINTS = frozenset(n+'_'+s for n in ('clavicle','arm_upper','arm_lower','hand') for s in ('L','R'))
@@ -29,25 +30,28 @@ def pose_difference(a, b):
 
 
 def hud_pose_links(reader, actor, inventory):
-    arms=[r for r in inventory['rows'] if r.get('pawn_index')==actor['index'] and
-          r.get('owner_identity',{}).get('rtti',{}).get('type_name')=='.?AVC_CS2HudModelArms@@']
-    io.require(len(arms)==1,'One actual HUD arm model required')
-    arms=arms[0]
-    weapons=[r for r in arms.get('hud_scene_children',[]) if
-             r.get('owner_identity',{}).get('rtti',{}).get('type_name')=='.?AVC_CS2HudModelWeapon@@']
-    matching=[r for r in weapons if r.get('model_name')==actor['weapon']['model_name']]
-    io.require(len(matching)==1,'One HUD model matching the active weapon resource required')
+    links=hud_links(reader,actor,strict=False)
     models={role:reader.object_pose(actor[role+'_entity']) for role in ('pawn','weapon')}
     identities={role:scene_owner(reader,actor[role+'_entity']) for role in ('pawn','weapon')}
-    for role,row in (('hud_arms',arms),('hud_weapon',matching[0])):
-        io.require(row.get('resource_binding_present') and row.get('primary_scene_of_owner'),
-                   'Bound primary HUD skeleton required')
-        models[role]=reader.object_pose(row['owner_entity'])
-        identities[role]=row['owner_identity']
-        io.require(models[role]['scene']==row['scene'] and models[role]['model_object']==row['model_object'] and
-                   scene_owner(reader,row['owner_entity'])==identities[role],'HUD model changed after inventory')
-    io.require(models['hud_weapon']['parent_scene']==models['hud_arms']['scene'],
-               'Actual HUD weapon must be attached to selected HUD arms')
+    allowed={pointer(reader,models[role]['scene']) for role in ('pawn','weapon')}
+    children=reader.scene_children(models['pawn']['scene'],allowed)
+    arms=[r for r in inventory['rows'] if r.get('pawn_index')==actor['index'] and
+          r.get('owner_identity',{}).get('rtti',{}).get('type_name')=='.?AVC_CS2HudModelArms@@']
+    weapons=[r for r in children if r.get('owner_identity',{}).get('rtti',{}).get('type_name')=='.?AVC_CS2HudModelWeapon@@']
+    selections={}
+    for role,candidates in (('hud_arms',arms),('hud_weapon',weapons)):
+        explicit=links['models'].get(role)
+        matches=[r for r in candidates if (r['owner_entity']==explicit['entity'] if explicit else
+                 (role=='hud_arms' or r.get('model_name')==models['weapon']['model_name']))]
+        io.require(len(matches)==1,'One unambiguous HUD model in the selected pawn tree required: '+role)
+        row=matches[0];models[role]=reader.object_pose(row['owner_entity']);identities[role]=row['owner_identity']
+        io.require(scene_owner(reader,row['owner_entity'])==identities[role],'HUD model lifetime changed')
+        selections[role]='explicit_full_handle' if explicit else 'unique_typed_pawn_tree_model'
+    io.require(models['hud_weapon']['model_name']==models['weapon']['model_name'],'Explicit HUD active resource differs')
+    io.require(models['hud_weapon']['parent_scene'] in (models['hud_arms']['scene'],models['pawn']['scene'],models['weapon']['scene']),
+               'Explicit HUD weapon has an unexpected scene parent')
+    io.require(any(r['owner_entity']==models['hud_weapon']['entity'] for r in weapons),
+               'Explicit HUD weapon is absent from the selected pawn scene tree')
 
     def take():
         bound=reader.bound_actor(actor['index'],actor['source_wire_handle'])
@@ -72,8 +76,11 @@ def hud_pose_links(reader, actor, inventory):
             poses[role]=dict(prior,array=array,records=records,
                 scene_origin=list(struct.unpack('<3f',read(reader,scene+0xc8,12))),
                 parent_scene=number(reader,scene+0x38,'Q'),parent_attachment=number(reader,scene+0x100,'h'))
-        io.require(poses['hud_weapon']['parent_scene']==poses['hud_arms']['scene'],
+        io.require(poses['hud_weapon']['parent_scene']==models['hud_weapon']['parent_scene'],
                    'HUD weapon parent changed')
+        for row in links['raw_handles']:
+            io.require(number(reader,row['source_entity']+row['offset'],'I')==row['full_handle'],
+                       'Explicit HUD handle changed during pose reads')
         io.require(number(reader,models['hud_arms']['entity']+0x520,'I')==actor['pawn_full_handle'],
                    'HUD arm owner changed')
         return poses
@@ -87,7 +94,10 @@ def hud_pose_links(reader, actor, inventory):
     io.require('wpn' in arm['names'],'HUD arm weapon anchor missing')
     anchor=arm['records'][arm['names'].index('wpn')];root=weapon['records'][0]
     return dict(producer=io.pin(__file__),two_pass_equal=True,attempts=attempt+1,before_clock=before,after_clock=after,
-        hud_weapon_candidates=len(weapons),selection='Unique model path matching the active server weapon; not a draw-visibility witness.',
+        hud_weapon_candidates=len(weapons),selection=selections,
+        hud_weapon_parent_role=next(role for role in ('hud_arms','pawn','weapon') if
+                                   models[role]['scene']==models['hud_weapon']['parent_scene']),
+        hud_handle_links=links,
         identities=identities,poses=first,
         pawn_to_hud_arms=pose_difference(first['pawn'],arm),
         server_weapon_to_hud_weapon=pose_difference(first['weapon'],weapon),
