@@ -59,6 +59,13 @@ pub const GLOVE_SKIN: u32 = 20000003;
 pub const ECON_ATTRIBUTE_DEF_INDEX_BASE: u32 = 21000000;
 pub const ECON_ATTRIBUTE_RAW_VALUE_BASE: u32 = 22000000;
 
+/// Current CEconItemAttribute vector length, including baseline/creation resizes.
+pub const ECON_ATTRIBUTE_COUNT_ID: u32 = 23000000;
+/// Legacy scalar diagnostic: last decoded definition index of a still-live element.
+/// Cosmetic reconstruction must use the per-slot definition/raw pairs instead.
+pub const ECON_ATTRIBUTE_LEGACY_DEF_ID: u32 = 24000000;
+pub const ECON_ATTRIBUTE_LEGACY_DEF_SLOT_ID: u32 = 25000000;
+
 pub const USERCMD_VIEWANGLE_X: u32 = 100000022;
 pub const USERCMD_VIEWANGLE_Y: u32 = 100000023;
 pub const USERCMD_VIEWANGLE_Z: u32 = 100000024;
@@ -362,6 +369,15 @@ impl PropController {
         self.traverse_fields(&mut ser.fields, ser.name.clone(), vec![])
     }
     fn set_id(&mut self, weap_prop: &str, f: &mut ValueField, is_grenade_or_weapon: bool) {
+        if weap_prop == "CEconItemAttribute.m_iAttributeDefinitionIndex" {
+            // handle_prop later switches the wire field to per-slot storage.
+            // Keep the public scalar column mapped to its explicit diagnostic
+            // alias rather than an ordinary ID that is no longer populated.
+            self.name_to_id.insert(weap_prop.to_string(), ECON_ATTRIBUTE_LEGACY_DEF_ID);
+            self.id_to_name.insert(ECON_ATTRIBUTE_LEGACY_DEF_ID, weap_prop.to_string());
+            f.prop_id = ECON_ATTRIBUTE_LEGACY_DEF_ID;
+            return;
+        }
         match self.name_to_id.get(weap_prop) {
             // If we already have an id for prop of same name then use that id.
             // Mainly for weapon props. For example CAK47.m_iClip1 and CWeaponSCAR20.m_iClip1

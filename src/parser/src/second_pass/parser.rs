@@ -22,6 +22,7 @@ use ahash::AHashSet;
 use csgoproto::message_type::NetMessageType::{self, *};
 use csgoproto::CDemoFullPacket;
 use csgoproto::CDemoPacket;
+use csgoproto::CDemoStringTables;
 use csgoproto::CnetMsgTick;
 use csgoproto::CsgoUserCmdPb;
 use csgoproto::CsvcMsgServerInfo;
@@ -53,6 +54,8 @@ thread_local! {
 
 #[derive(Debug)]
 pub struct SecondPassOutput {
+    pub ag2_recipes: Vec<crate::second_pass::ag2_recipes::Ag2RecipeSnapshot>,
+    pub model_transforms: Vec<crate::second_pass::model_transforms::ModelTransformSnapshot>,
     pub audio_events: Vec<AudioEvent>,
     pub smoke_voxels: Vec<SmokeVoxelTrack>,
     pub df: AHashMap<u32, PropColumn>,
@@ -102,7 +105,7 @@ impl<'a> SecondPassParser<'a> {
                 Err(e) => return Err(e),
             };
             self.current_demo_frame_offset = frame.frame_starts_at as u64;
-            if frame.demo_cmd == DemAnimationData || frame.demo_cmd == DemSendTables || frame.demo_cmd == DemStringTables {
+            if frame.demo_cmd == DemAnimationData || frame.demo_cmd == DemSendTables {
                 self.ptr += frame.size as usize;
                 continue;
             }
@@ -118,6 +121,11 @@ impl<'a> SecondPassParser<'a> {
 
             let ok = match frame.demo_cmd {
                 DemSignonPacket => self.parse_packet(&bytes, &mut buf2),
+                DemStringTables => {
+                    let tables = CDemoStringTables::decode(bytes).map_err(|_| DemoParserError::MalformedMessage)?;
+                    self.parse_full_packet_stringtables(&CDemoFullPacket { string_table: Some(tables), ..Default::default() });
+                    Ok(())
+                }
                 DemPacket => {
                     self.last_packet_tick = frame.tick;
                     self.parse_packet(&bytes, &mut buf2)
@@ -193,6 +201,8 @@ impl<'a> SecondPassParser<'a> {
         let size = read_varint(demo_bytes, &mut self.ptr)?;
         let tick = tick as i32;
         if tick != self.tick {
+            self.ag2_recipes.flush_tick(self.tick);
+            self.model_transforms.flush_tick(self.tick);
             self.smoke_voxels.flush_tick(self.tick);
         }
         self.tick = tick;

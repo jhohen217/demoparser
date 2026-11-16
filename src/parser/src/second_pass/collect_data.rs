@@ -260,14 +260,26 @@ impl<'a> SecondPassParser<'a> {
     /// The Source 2 schema defines 6=paint kit, 7=seed, 8=wear; relying on
     /// this definition rather than vector order also survives absent attrs.
     pub fn econ_attributes(&self, entity_id: i32) -> Vec<(u32, Variant)> {
+        let Some(Some(entity)) = self.entities.get(entity_id as usize) else {
+            return Vec::new();
+        };
+        Self::econ_attributes_from_props(&entity.props)
+    }
+
+    fn econ_attributes_from_props(props: &ahash::AHashMap<u32, Variant>) -> Vec<(u32, Variant)> {
         const MAX_ECON_ATTRIBUTE_SLOTS: u32 = 64;
+        // An absent/malformed length is not permission to scan stale flattened
+        // baseline storage. Valid network vector lengths decode as U32.
+        let Some(Variant::U32(count)) = props.get(&ECON_ATTRIBUTE_COUNT_ID) else {
+            return Vec::new();
+        };
         let mut attrs = Vec::new();
-        for slot in 0..MAX_ECON_ATTRIBUTE_SLOTS {
-            let def = self.get_prop_from_ent(&(ECON_ATTRIBUTE_DEF_INDEX_BASE + slot), &entity_id);
-            let raw = self.get_prop_from_ent(&(ECON_ATTRIBUTE_RAW_VALUE_BASE + slot), &entity_id);
-            if let (Ok(def), Ok(raw)) = (def, raw) {
-                if let Some(definition) = variant_u32(&def) {
-                    attrs.push((definition, raw));
+        for slot in 0..(*count).min(MAX_ECON_ATTRIBUTE_SLOTS) {
+            let def = props.get(&(ECON_ATTRIBUTE_DEF_INDEX_BASE + slot));
+            let raw = props.get(&(ECON_ATTRIBUTE_RAW_VALUE_BASE + slot));
+            if let (Some(def), Some(raw)) = (def, raw) {
+                if let Some(definition) = variant_u32(def) {
+                    attrs.push((definition, raw.clone()));
                 }
             }
         }
@@ -1548,5 +1560,85 @@ impl std::error::Error for PropCollectionError {}
 impl fmt::Display for PropCollectionError {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         write!(f, "{:?}", self)
+    }
+}
+
+#[cfg(test)]
+mod econ_retention_tests {
+    use super::*;
+
+    #[test]
+    fn legacy_econ_definition_diagnostic_tracks_last_live_update_without_losing_slots() {
+        use crate::first_pass::sendtables::FieldInfo;
+        use crate::second_pass::decoder::Decoder;
+        let mut entity = Entity { entity_id: 1, cls_id: 1, serial: 1,
+            props: Default::default(), entity_type: EntityType::Normal, pvs_state: None };
+        let info = |prop_id| Some(FieldInfo { decoder: Decoder::UnsignedDecoder, should_parse: true, prop_id });
+        SecondPassParser::insert_field(&mut entity, Variant::U32(3), info(ECON_ATTRIBUTE_COUNT_ID));
+        SecondPassParser::insert_field(&mut entity, Variant::U32(121), info(ECON_ATTRIBUTE_DEF_INDEX_BASE + 2));
+        SecondPassParser::insert_field(&mut entity, Variant::U32(113), info(ECON_ATTRIBUTE_DEF_INDEX_BASE));
+        // Last decoded, not the numerically highest slot.
+        assert_eq!(entity.props.get(&ECON_ATTRIBUTE_LEGACY_DEF_ID), Some(&Variant::U32(113)));
+        assert_eq!(entity.props.get(&(ECON_ATTRIBUTE_DEF_INDEX_BASE + 2)), Some(&Variant::U32(121)));
+        SecondPassParser::insert_field(&mut entity, Variant::U32(1), info(ECON_ATTRIBUTE_COUNT_ID));
+        assert_eq!(entity.props.get(&ECON_ATTRIBUTE_LEGACY_DEF_ID), Some(&Variant::U32(113)));
+        SecondPassParser::insert_field(&mut entity, Variant::U32(0), info(ECON_ATTRIBUTE_COUNT_ID));
+        assert!(!entity.props.contains_key(&ECON_ATTRIBUTE_LEGACY_DEF_ID));
+        assert!(!entity.props.contains_key(&ECON_ATTRIBUTE_LEGACY_DEF_SLOT_ID));
+        SecondPassParser::insert_field(&mut entity, Variant::U32(3), info(ECON_ATTRIBUTE_COUNT_ID));
+        assert!(!entity.props.contains_key(&ECON_ATTRIBUTE_LEGACY_DEF_ID));
+        SecondPassParser::insert_field(&mut entity, Variant::U32(121), info(ECON_ATTRIBUTE_DEF_INDEX_BASE + 2));
+        SecondPassParser::insert_field(&mut entity, Variant::U32(1), info(ECON_ATTRIBUTE_COUNT_ID));
+        assert!(!entity.props.contains_key(&ECON_ATTRIBUTE_LEGACY_DEF_ID),
+            "a nonzero shrink must also clear a diagnostic whose element was removed");
+    }
+
+    #[test]
+    fn econ_vector_shrink_27_to_7_removes_baseline_holo_stickers() {
+        use crate::first_pass::sendtables::FieldInfo;
+        use crate::second_pass::decoder::Decoder;
+        let mut entity = Entity { entity_id: 261, cls_id: 193, serial: 164,
+            props: Default::default(), entity_type: EntityType::Normal, pvs_state: Some(0) };
+        let count_info = Some(FieldInfo { decoder: Decoder::UnsignedDecoder,
+            should_parse: true, prop_id: ECON_ATTRIBUTE_COUNT_ID });
+        SecondPassParser::insert_field(&mut entity, Variant::U32(27), count_info);
+        // The received seven slots, plus the real stale baseline sticker-id slots.
+        for (slot, def, value) in [
+            (0, 6, 1334.0), (1, 7, 986.0961), (2, 8, 0.07741249),
+            (3, 113, f32::from_bits(9517)), (4, 278, -0.39064178),
+            (5, 279, -0.011177272), (6, 290, 0.0),
+            (7, 121, f32::from_bits(6694)), (9, 125, f32::from_bits(6694)),
+            (26, 293, f32::from_bits(4)),
+        ] {
+            entity.props.insert(ECON_ATTRIBUTE_DEF_INDEX_BASE + slot, Variant::U32(def));
+            entity.props.insert(ECON_ATTRIBUTE_RAW_VALUE_BASE + slot, Variant::F32(value));
+        }
+        assert_eq!(SecondPassParser::stickers_from_econ_attributes(
+            &SecondPassParser::econ_attributes_from_props(&entity.props)).len(), 3);
+        SecondPassParser::insert_field(&mut entity, Variant::U32(7), count_info);
+        let attributes = SecondPassParser::econ_attributes_from_props(&entity.props);
+        assert_eq!(attributes.len(), 7);
+        let stickers = SecondPassParser::stickers_from_econ_attributes(&attributes);
+        assert_eq!(stickers.len(), 1);
+        assert_eq!(stickers[0].id, 9517);
+        assert!(!entity.props.contains_key(&(ECON_ATTRIBUTE_DEF_INDEX_BASE + 7)));
+        assert!(!entity.props.contains_key(&(ECON_ATTRIBUTE_RAW_VALUE_BASE + 26)));
+        SecondPassParser::insert_field(&mut entity, Variant::U32(27), count_info);
+        assert_eq!(SecondPassParser::econ_attributes_from_props(&entity.props).len(), 7,
+            "regrowth must not resurrect removed baseline attributes");
+        SecondPassParser::insert_field(&mut entity, Variant::U32(0), count_info);
+        assert!(SecondPassParser::econ_attributes_from_props(&entity.props).is_empty());
+    }
+
+    #[test]
+    fn econ_attributes_require_a_valid_vector_length() {
+        let mut props = ahash::AHashMap::default();
+        props.insert(ECON_ATTRIBUTE_DEF_INDEX_BASE, Variant::U32(113));
+        props.insert(ECON_ATTRIBUTE_RAW_VALUE_BASE, Variant::F32(f32::from_bits(9517)));
+        assert!(SecondPassParser::econ_attributes_from_props(&props).is_empty());
+        props.insert(ECON_ATTRIBUTE_COUNT_ID, Variant::F32(1.0));
+        assert!(SecondPassParser::econ_attributes_from_props(&props).is_empty());
+        props.insert(ECON_ATTRIBUTE_COUNT_ID, Variant::U32(1));
+        assert_eq!(SecondPassParser::econ_attributes_from_props(&props).len(), 1);
     }
 }

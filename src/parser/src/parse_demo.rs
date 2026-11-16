@@ -120,6 +120,9 @@ fn rebuild_velocity_columns(df: &mut AHashMap<u32, PropColumn>) {
 
 #[derive(Debug)]
 pub struct DemoOutput {
+    pub anim_context_snapshots: Vec<crate::first_pass::anim_context::AnimContextSnapshot>,
+    pub ag2_recipes: Vec<crate::second_pass::ag2_recipes::Ag2RecipeSnapshot>,
+    pub model_transforms: Vec<crate::second_pass::model_transforms::ModelTransformSnapshot>,
     /// Raw Source 2 audio transport records. Only populated by the
     /// projectile/event parser lane, then globally sorted by source position.
     pub audio_events: Vec<AudioEvent>,
@@ -150,6 +153,7 @@ pub struct DemoOutput {
 pub struct Parser<'a> {
     input: ParserInputs<'a>,
     pub parsing_mode: ParsingMode,
+    capture_animation_recipes: bool,
 }
 #[derive(PartialEq)]
 pub enum ParsingMode {
@@ -163,13 +167,21 @@ impl<'a> Parser<'a> {
         Parser {
             input: input,
             parsing_mode: parsing_mode,
+            capture_animation_recipes: true,
         }
+    }
+    /// Event-only consumers can disable the lossless animation capture lane.
+    pub fn with_animation_recipes(mut self, enabled: bool) -> Self {
+        self.capture_animation_recipes = enabled;
+        self
     }
     pub fn parse_demo(&mut self, demo_bytes: &[u8]) -> Result<DemoOutput, DemoParserError> {
         let _prof = std::env::var("CS2_PROF").is_ok();
         let _t = std::time::Instant::now();
         let mut first_pass_parser = FirstPassParser::new(&self.input);
-        let first_pass_output = first_pass_parser.parse_demo(demo_bytes, false)?;
+        first_pass_parser.anim_context = crate::first_pass::anim_context::AnimContextCapture::new(self.capture_animation_recipes);
+        let mut first_pass_output = first_pass_parser.parse_demo(demo_bytes, false)?;
+        first_pass_output.capture_animation_recipes = self.capture_animation_recipes;
         if _prof {
             eprintln!("[prof] first_pass: {:.3}s", _t.elapsed().as_secs_f64());
         }
@@ -474,6 +486,9 @@ impl<'a> Parser<'a> {
             };
 
             return DemoOutput {
+                anim_context_snapshots: first_pass_output.anim_context_snapshots,
+                ag2_recipes: output.ag2_recipes,
+                model_transforms: output.model_transforms,
                 audio_events: output.audio_events,
                 smoke_voxels: output.smoke_voxels,
                 prop_controller,
@@ -511,6 +526,9 @@ impl<'a> Parser<'a> {
         let mut voice_data = Vec::new();
         let mut audio_events = Vec::new();
         let mut smoke_voxels = Vec::new();
+        let mut ag2_recipes = Vec::new();
+        let mut model_transforms = Vec::new();
+        let anim_context_snapshots = first_pass_output.anim_context_snapshots;
 
         for output in outputs {
             dfs.push(output.df);
@@ -539,6 +557,8 @@ impl<'a> Parser<'a> {
             voice_data.extend(output.voice_data);
             audio_events.extend(output.audio_events);
             smoke_voxels.extend(output.smoke_voxels);
+            ag2_recipes.extend(output.ag2_recipes);
+            model_transforms.extend(output.model_transforms);
         }
 
         audio_events.sort_by_key(AudioEvent::sort_key);
@@ -559,6 +579,9 @@ impl<'a> Parser<'a> {
             )
         });
         weapon_entity_snapshots.dedup();
+        ag2_recipes.sort_by_key(|row| (row.tick, row.entity_id, row.entity_serial, row.life_index));
+        ag2_recipes.dedup_by_key(|row| (row.tick, row.entity_id, row.entity_serial, row.life_index));
+        model_transforms.sort_by_key(|row| (row.tick, row.entity_id, row.entity_serial));
         all_prop_names.sort();
         all_prop_names.dedup();
         // Remove temp props
@@ -574,6 +597,9 @@ impl<'a> Parser<'a> {
         }
 
         DemoOutput {
+            anim_context_snapshots,
+            ag2_recipes,
+            model_transforms,
             audio_events,
             smoke_voxels,
             prop_controller: prop_controller,

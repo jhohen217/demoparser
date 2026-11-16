@@ -21,6 +21,7 @@ use csgoproto::CDemoFileHeader;
 use csgoproto::CDemoFullPacket;
 use csgoproto::CDemoPacket;
 use csgoproto::CDemoSendTables;
+use csgoproto::CDemoStringTables;
 use csgoproto::CsvcMsgGameEventList;
 use csgoproto::EDemoCommands;
 use prost::Message;
@@ -52,6 +53,7 @@ pub struct ClassInfoThreadResult {
 }
 #[derive(Debug, Clone)]
 pub struct FirstPassOutput<'a> {
+    pub capture_animation_recipes: bool,
     pub fullpacket_offsets: Vec<usize>,
     pub settings: &'a ParserInputs<'a>,
     pub baselines: AHashMap<u32, Vec<u8>>,
@@ -61,6 +63,7 @@ pub struct FirstPassOutput<'a> {
     pub ge_list: &'a AHashMap<i32, DescriptorT>,
     pub wanted_ticks: AHashSet<i32>,
     pub string_tables: Vec<StringTable>,
+    pub anim_context_snapshots: Vec<super::anim_context::AnimContextSnapshot>,
     pub stringtable_players: BTreeMap<i32, UserInfo>,
     pub added_temp_props: Vec<String>,
     pub wanted_players: AHashSet<u64>,
@@ -98,6 +101,7 @@ impl<'a> FirstPassParser<'a> {
                 break;
             }
             if exit_early && self.cls_by_id.is_some() && !self.ge_list.is_empty() {
+                self.anim_context.mark_unavailable(self.tick);
                 break;
             }
             let frame = match self.read_frame(demo_bytes) {
@@ -105,25 +109,42 @@ impl<'a> FirstPassParser<'a> {
                 Err(DemoParserError::OutOfBytesError) => break,
                 Err(e) => return Err(e),
             };
-            if self.is_packet_we_skip_on_first_pass(frame.demo_cmd) {
+            if frame.demo_cmd == EDemoCommands::DemAnimationData
+                || (frame.demo_cmd == EDemoCommands::DemPacket && !self.anim_context.is_enabled()) {
                 self.ptr += frame.size;
                 continue;
             }
             let bytes = match self.slice_packet_bytes(demo_bytes, frame.size) {
                 Ok(b) => b,
                 Err(_) => {
+                    if matches!(frame.demo_cmd, EDemoCommands::DemPacket | EDemoCommands::DemSignonPacket
+                        | EDemoCommands::DemFullPacket | EDemoCommands::DemStringTables) {
+                        self.anim_context.mark_unavailable(frame.tick);
+                    }
                     self.ptr += frame.size;
                     continue;
                 }
             };
             let bytes = self.decompress_if_needed(&mut reuseable_buffer, bytes, &frame)?;
             self.ptr += frame.size;
+            if frame.demo_cmd == EDemoCommands::DemPacket {
+                // The first pass normally skips packet entity work. The AG2 context
+                // tracker still needs every string-table create/update/reset in order.
+                self.capture_stringtable_messages(bytes);
+                continue;
+            }
             match frame.demo_cmd {
                 EDemoCommands::DemSendTables => self.parse_sendtable_bytes(bytes)?,
                 EDemoCommands::DemFileHeader => self.parse_header(bytes)?,
                 EDemoCommands::DemClassInfo => self.parse_class_info(bytes)?,
                 EDemoCommands::DemSignonPacket => self.parse_packet(bytes)?,
                 EDemoCommands::DemFullPacket => self.parse_full_packet(bytes, &frame)?,
+                EDemoCommands::DemStringTables => {
+                    let tables = CDemoStringTables::decode(bytes).map_err(|_| DemoParserError::MalformedMessage)?;
+                    self.apply_demo_stringtables(&tables);
+                    let source_order = self.next_stringtable_order();
+                    self.anim_context.overlay_checkpoint(&tables, frame.tick, source_order);
+                }
                 EDemoCommands::DemStop => break,
                 _ => {}
             };
@@ -158,14 +179,12 @@ impl<'a> FirstPassParser<'a> {
             tick: self.tick,
         })
     }
-    fn is_packet_we_skip_on_first_pass(&self, demo_cmd: EDemoCommands) -> bool {
-        demo_cmd == EDemoCommands::DemPacket || demo_cmd == EDemoCommands::DemAnimationData
-    }
     fn slice_packet_bytes(&mut self, demo_bytes: &'a [u8], frame_size: usize) -> Result<&'a [u8], DemoParserError> {
-        if self.ptr + frame_size as usize >= demo_bytes.len() {
+        let Some(end) = self.ptr.checked_add(frame_size) else { return Err(DemoParserError::MalformedMessage); };
+        if end > demo_bytes.len() {
             return Err(DemoParserError::MalformedMessage);
         }
-        Ok(&demo_bytes[self.ptr..self.ptr + frame_size])
+        Ok(&demo_bytes[self.ptr..end])
     }
     fn decompress_if_needed<'b>(&mut self, buf: &'b mut Vec<u8>, possibly_uncompressed_bytes: &'b [u8], frame: &Frame) -> Result<&'b [u8], DemoParserError> {
         match frame.is_compressed {
@@ -210,6 +229,7 @@ impl<'a> FirstPassParser<'a> {
             None => return Err(DemoParserError::ClassMapperNotFoundFirstPass),
         };
         Ok(FirstPassOutput {
+            capture_animation_recipes: true,
             order_by_steamid: self.order_by_steamid,
             header: self.header.clone(),
             fullpacket_offsets: self.fullpacket_offsets.clone(),
@@ -223,6 +243,7 @@ impl<'a> FirstPassParser<'a> {
             wanted_players: self.wanted_players.clone(),
             wanted_ticks: self.wanted_ticks.clone(),
             string_tables: self.string_tables.clone(),
+            anim_context_snapshots: self.anim_context.clone().finish(),
             stringtable_players: self.stringtable_players.clone(),
             added_temp_props: self.added_temp_props.clone(),
             list_props: self.list_props,
@@ -258,6 +279,19 @@ impl<'a> FirstPassParser<'a> {
             Err(_) => return Err(DemoParserError::MalformedMessage),
         };
         if let Some(string_table) = full_packet.string_table {
+            self.apply_demo_stringtables(&string_table);
+            let source_order = self.next_stringtable_order();
+            self.anim_context.overlay_checkpoint(&string_table, frame.tick, source_order);
+        }
+        if let Some(packet) = full_packet.packet {
+            self.capture_net_message_stream(packet.data());
+        }
+        Ok(())
+    }
+
+    /// Standalone tables carry the same baseline/user-info state as a full packet.
+    /// Round clips emit them explicitly when the chosen checkpoint has no table snapshot.
+    fn apply_demo_stringtables(&mut self, string_table: &CDemoStringTables) {
             for item in &string_table.tables {
                 if item.table_name() == "instancebaseline" {
                     for i in &item.items {
@@ -275,8 +309,37 @@ impl<'a> FirstPassParser<'a> {
                     }
                 }
             }
+    }
+
+    fn next_stringtable_order(&mut self) -> u64 {
+        self.source_order = self.source_order.saturating_add(1);
+        self.source_order
+    }
+
+    fn capture_stringtable_messages(&mut self, bytes: &[u8]) {
+        let Ok(packet) = CDemoPacket::decode(bytes) else {
+            self.anim_context.mark_unavailable(self.tick);
+            return;
+        };
+        self.capture_net_message_stream(packet.data());
+    }
+
+    fn capture_net_message_stream(&mut self, data: &[u8]) {
+        if !self.anim_context.is_enabled() { return; }
+        let mut bitreader = Bitreader::new(data);
+        while bitreader.bits_remaining().unwrap_or(0) > 8 {
+            let Ok(msg_type) = bitreader.read_u_bit_var() else { self.anim_context.mark_unavailable(self.tick); break; };
+            let Ok(size) = bitreader.read_varint() else { self.anim_context.mark_unavailable(self.tick); break; };
+            if size as usize > 32 * 1024 * 1024 { self.anim_context.mark_unavailable(self.tick); break; }
+            let Ok(msg_bytes) = bitreader.read_n_bytes(size as usize) else { self.anim_context.mark_unavailable(self.tick); break; };
+            let source_order = self.next_stringtable_order();
+            match NetMessageType::from(msg_type as i32) {
+                svc_CreateStringTable => self.anim_context.create(&msg_bytes, self.tick, source_order),
+                svc_UpdateStringTable => self.anim_context.update(&msg_bytes, self.tick, source_order),
+                svc_ClearAllStringTables => self.anim_context.clear_all(self.tick, source_order),
+                _ => {}
+            }
         }
-        Ok(())
     }
 }
 
@@ -292,6 +355,14 @@ impl<'a> FirstPassParser<'a> {
             let msg_type = bitreader.read_u_bit_var()?;
             let size = bitreader.read_varint()?;
             let msg_bytes = bitreader.read_n_bytes(size as usize)?;
+
+            let source_order = self.next_stringtable_order();
+            match NetMessageType::from(msg_type as i32) {
+                svc_CreateStringTable => self.anim_context.create(&msg_bytes, self.tick, source_order),
+                svc_UpdateStringTable => self.anim_context.update(&msg_bytes, self.tick, source_order),
+                svc_ClearAllStringTables => self.anim_context.clear_all(self.tick, source_order),
+                _ => {}
+            }
 
             let ok = match NetMessageType::from(msg_type as i32) {
                 GE_Source1LegacyGameEventList => self.parse_game_event_list(&msg_bytes),
@@ -319,6 +390,7 @@ impl<'a> FirstPassParser<'a> {
         self.header.insert("server_name".to_string(), header.server_name().to_string());
         self.header.insert("client_name".to_string(), header.client_name().to_string());
         self.header.insert("map_name".to_string(), header.map_name().to_string());
+        self.header.insert("server_start_tick".to_string(), header.server_start_tick().to_string());
         self.header.insert("game_directory".to_string(), header.game_directory().to_string());
         self.header.insert("fullpackets_version".to_string(), header.fullpackets_version().to_string());
         self.header

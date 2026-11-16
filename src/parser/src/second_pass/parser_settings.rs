@@ -73,6 +73,8 @@ pub struct SecondPassParser<'a> {
     pub projectile_records: Vec<ProjectileRecord>,
     pub voice_data: Vec<(i32, CsvcMsgVoiceData)>,
     pub audio_events: Vec<AudioEvent>,
+    pub ag2_recipes: crate::second_pass::ag2_recipes::Ag2RecipeCapture,
+    pub model_transforms: crate::second_pass::model_transforms::ModelTransformCapture,
     pub smoke_voxels: SmokeVoxelCapture,
     pub output: AHashMap<u32, PropColumn, RandomState>,
     pub header: HashMap<String, String>,
@@ -196,7 +198,11 @@ pub struct PlayerEndMetaData {
 impl<'a> SecondPassParser<'a> {
     pub fn create_output(mut self) -> SecondPassOutput {
         let smoke_voxels = std::mem::take(&mut self.smoke_voxels).finish(self.tick);
+        let ag2_recipes = std::mem::take(&mut self.ag2_recipes).finish(self.tick);
+        let model_transforms = std::mem::take(&mut self.model_transforms).finish(self.tick);
         SecondPassOutput {
+            ag2_recipes,
+            model_transforms,
             audio_events: self.audio_events,
             smoke_voxels,
             voice_data: self.voice_data,
@@ -243,6 +249,8 @@ impl<'a> SecondPassParser<'a> {
         let debug = if args.len() > 2 { args[2] == "true" } else { false };
 
         Ok(SecondPassParser {
+            ag2_recipes: crate::second_pass::ag2_recipes::Ag2RecipeCapture::new(first_pass_output.capture_animation_recipes),
+            model_transforms: crate::second_pass::model_transforms::ModelTransformCapture::new(first_pass_output.capture_animation_recipes),
             audio_events: vec![],
             smoke_voxels: SmokeVoxelCapture::new(
                 first_pass_output.settings.wanted_player_props.iter()

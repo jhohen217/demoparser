@@ -1,0 +1,632 @@
+{
+  "schema": "upgrader-clean-source-build.20261116.v1",
+  "parser_tree": "91e5704afaada42e5b6174dc1bb40ab060a53170",
+  "source_files_checked_against_index": 85,
+  "source_files": [
+    {
+      "path": "DemoWriter/Cargo.lock",
+      "sha256": "88DDADF7F3D9C72F54D2FB1552AFD064FEE4B15621B30FEF4455A3E8C345E219"
+    },
+    {
+      "path": "DemoWriter/Cargo.toml",
+      "sha256": "81D4A1F765D30F59775DF6EBA7BDEE84CEFFAC5DB6FC1361FA8BD810DA6B57C0"
+    },
+    {
+      "path": "DemoWriter/src/bitwriter.rs",
+      "sha256": "B355E6BF280C75D8DF531836C569BB9951AE85AC338314ED83923F78482E9898"
+    },
+    {
+      "path": "DemoWriter/src/boundary.rs",
+      "sha256": "A683BD9D88601B9954D5E58295E07C2624F80EA040C421C02D6A2E61DB513D4F"
+    },
+    {
+      "path": "DemoWriter/src/boundary_ag2_audit.rs",
+      "sha256": "6CB51B346968DFD0061C4FF873D4E2F8F356712848D4F39B0F2857E1B7735372"
+    },
+    {
+      "path": "DemoWriter/src/boundary_generated_body.rs",
+      "sha256": "2B9CA2FADFD0B6B87AA567FB98359BE038562BAA02E1D1DF8C74E84EC424DEA6"
+    },
+    {
+      "path": "DemoWriter/src/boundary_generated_body_restore.rs",
+      "sha256": "982A3CD437DCB318B03414C079F9BCADEA88E5DE2E7C32A62ED932FC7292041D"
+    },
+    {
+      "path": "DemoWriter/src/boundary_generated_body_systemic.rs",
+      "sha256": "1FF67449AC8FA5616A4DD9E8396963C951790515476FA1D082A445358AA0D96F"
+    },
+    {
+      "path": "DemoWriter/src/frame.rs",
+      "sha256": "CED8DB05C1002A0B16FEF5C6DD144BDF04BB880E48384B55AFDE6535398FBD78"
+    },
+    {
+      "path": "DemoWriter/src/index.rs",
+      "sha256": "158A74AFF097CC36622C882ECBB8AA06C3964264027810C72713BEFECCC7BB14"
+    },
+    {
+      "path": "DemoWriter/src/lib.rs",
+      "sha256": "A278EA6FE0F9FF1B0083F84C6B766591CCA4D548633E45DFC384544A18AD2484"
+    },
+    {
+      "path": "DemoWriter/src/main.rs",
+      "sha256": "359C93230F44991ECCAE2E8A266D59627BBB176C4F8B2E3B72C325F1A0245F57"
+    },
+    {
+      "path": "DemoWriter/src/plan.rs",
+      "sha256": "D4280FD7779C832046C74B60F177CEAA46A1371D99FA4992CA58B43676B5A972"
+    },
+    {
+      "path": "DemoWriter/src/poserecipe.rs",
+      "sha256": "E3F4553EF0F40AA00DBCB24CBB70A31AB15591ABA9889FD86EB8C40FB114D067"
+    },
+    {
+      "path": "DemoWriter/src/poserecipe_topology_tests.rs",
+      "sha256": "2A4B6C2AC40298CC8CE60EDEB28A691D317246EEFF48F7BC36E4027884183584"
+    },
+    {
+      "path": "DemoWriter/src/props.rs",
+      "sha256": "EFE4D5A676D3DE8487B14D0FB80E5879A2A82B6B1CA3FE5DD772ADBDC155CD82"
+    },
+    {
+      "path": "DemoWriter/src/retarget.rs",
+      "sha256": "773F4A401D254F4D4E0A4732D8F45649FE6444B6C22B087C3ECF817FE5505A4A"
+    },
+    {
+      "path": "DemoWriter/src/rounds.rs",
+      "sha256": "393318AF31C2EF8621A7DD149983ABFFBB8E65E045B5B788C6CF67C2735BAC6D"
+    },
+    {
+      "path": "DemoWriter/src/serverinfo.rs",
+      "sha256": "359ED145C3D6940FF04854A574068A592DD54685AA5FD0EFA1035592209D586D"
+    },
+    {
+      "path": "DemoWriter/src/suppress.rs",
+      "sha256": "BBCFF7AEFCC589EB51A2BDEE6285EB3C9F7767AACE2873198D304CDFFB46B221"
+    },
+    {
+      "path": "DemoWriter/src/write.rs",
+      "sha256": "41895D7DA051088D34AB0285BC683798F0A2D56AE024D5CE3A2A3530CF260B19"
+    },
+    {
+      "path": "DemoWriter/src/bin/audit-ag2-cached-bounds.rs",
+      "sha256": "29860BFF25C187008B89566A6B9AC8A1BE0C71709FB71194CF8EF7E6901E3C7F"
+    },
+    {
+      "path": "DemoWriter/src/bin/audit-entity-fields.rs",
+      "sha256": "A2D857BB35B72ED4FCA52A0ECB8C90D3F1A143D55037551D0AD6B043CDD9E97D"
+    },
+    {
+      "path": "DemoWriter/src/bin/audit-typed-resource-handles.rs",
+      "sha256": "5DCE2077A348737DC319DFA9E29ADA587E5BFA449B3494BA216B32DB5E09D3A0"
+    },
+    {
+      "path": "DemoWriter/src/bin/checkpoint-insert-entities.rs",
+      "sha256": "ED08C947EFB494C36132134EB1CC8287721B9E43CB90DB3C73D79B3B09663BBA"
+    },
+    {
+      "path": "DemoWriter/src/bin/decode_attack_subticks.rs",
+      "sha256": "4EE23D72B656ADC6F6681A490F792F3F82D1019A0950E4E7A24FBABA51DC4240"
+    },
+    {
+      "path": "DemoWriter/src/bin/duplicate-checkpoint-packet.rs",
+      "sha256": "05F328190910F121DC8E20754C147101CF4091826C2FEFFE725C68B5D5F1692A"
+    },
+    {
+      "path": "DemoWriter/src/bin/export_usercmd_window.rs",
+      "sha256": "0509C46D68810534A56F25C0851530041DA16661EEF5CB8664A95B95B7E46D0F"
+    },
+    {
+      "path": "DemoWriter/src/bin/graft-generated-body-state-v2.rs",
+      "sha256": "13A570A69CDD441EC5D685F42CD901A8D9009DD66A16FEFC0427C8B774AAF04B"
+    },
+    {
+      "path": "DemoWriter/src/bin/graft-generated-body-state-v3.rs",
+      "sha256": "80F77D250DE58BD4992EDB006542BD2413278681286903C2584BCB1BFCF6B73E"
+    },
+    {
+      "path": "DemoWriter/src/bin/graft-generated-body-state.rs",
+      "sha256": "5909659E7E23E2F7B733F958BE6B990AC51D69E09A1BAE80E3DE3469CA0C3A0B"
+    },
+    {
+      "path": "DemoWriter/src/bin/inspect-entity-events.rs",
+      "sha256": "109F55E7E7D9D5255714F6E104405BF95078814C518B8A323C6791E70CCCDA16"
+    },
+    {
+      "path": "DemoWriter/src/bin/inspect-restore-recipe.rs",
+      "sha256": "04CDE829F1C1FED2D41D7B34C1884F5DC48957066753FDB1CC59AC7819335976"
+    },
+    {
+      "path": "DemoWriter/src/bin/recipe-payload-ends.rs",
+      "sha256": "CE96F532F35E4830460D19F0E9BE9B3230C43C0EAB2F7ACE8C96960F8CE6987C"
+    },
+    {
+      "path": "DemoWriter/src/bin/restore-baseline.rs",
+      "sha256": "ED0EA61A13A27D07F36DE241D578D944890CF7FAA39BE697EF373EB4116E4D22"
+    },
+    {
+      "path": "DemoWriter/src/bin/restore-default-controller.rs",
+      "sha256": "42358C0B63A4D6F45D5E53CE3B4561375DAEC66095407A616EB281A06410B832"
+    },
+    {
+      "path": "DemoWriter/src/bin/restore-hud-weapon-state.rs",
+      "sha256": "0E68562AC8E565D79B18E9FF7EDF537A138F41067312714DD7C42903EEC07AD5"
+    },
+    {
+      "path": "DemoWriter/src/bin/restore-models.rs",
+      "sha256": "00534BB0CBF9C68FEC864E970CFBB21D2FD5DE3D67C698A59F81D3C65D365415"
+    },
+    {
+      "path": "DemoWriter/src/bin/restore-pawn-mesh-groups.rs",
+      "sha256": "FAAB980E846FBDC359EF11EB56D36CA97D8CC0E2C319610BEB640E8D0FFDFCCD"
+    },
+    {
+      "path": "DemoWriter/src/bin/restore-pose.rs",
+      "sha256": "0018A9EDCEEA357C0890A7B93AA0831C4F64BD455E7F373247D2FBB2E5BD32FA"
+    },
+    {
+      "path": "DemoWriter/src/bin/restore-weapon-timing.rs",
+      "sha256": "03876DAED6683D60C95F9A9690D921E7350EAB197E63C9C869AAE150D5644ED0"
+    },
+    {
+      "path": "DemoWriter/src/bin/schedule-entity-fields.rs",
+      "sha256": "E8C20FF06AA1969893F9AB8589D1C9D7BE5C42C86ABB4CC137B3ADD5848ACFF7"
+    },
+    {
+      "path": "DemoWriter/src/bin/verify-fullpacket-roundtrip.rs",
+      "sha256": "6B526D5D4CA6ACE2E23598D1DB8B15A678C3F8D77616652EADE3287581A50BC1"
+    },
+    {
+      "path": "src/csgoproto/build.rs",
+      "sha256": "F3A2E3080DEF16C69968245F07F62707CEF64544CAEC027A0A05A979D24781CF"
+    },
+    {
+      "path": "src/csgoproto/Cargo.toml",
+      "sha256": "D2B02B8C6282A3F5A12A07CE43F7E1F2F958200418D938C0E83CEC94254B8284"
+    },
+    {
+      "path": "src/parser/Cargo.toml",
+      "sha256": "E3141C4F6116836283723341408E0F095B855D32B281C0F610E530F1606B8531"
+    },
+    {
+      "path": "src/parser/test_demo.dem",
+      "sha256": "84A1A4191302BDD2A3BBB5A727842093744B1FB1A228AEEC630369E44B622CB2"
+    },
+    {
+      "path": "src/csgoproto/src/lib.rs",
+      "sha256": "DA23AE522DF2F9AB8A76A42A3A4E68A084AC09FCD803D009E196EF51F45244C8"
+    },
+    {
+      "path": "src/csgoproto/src/main.rs",
+      "sha256": "F0CAFA510A062CC600E61CFCDBA4D58E362D77D10B8C346AEE16A54ECBB8D09A"
+    },
+    {
+      "path": "src/csgoproto/src/maps.rs",
+      "sha256": "30A26D6C32FF320695BD93CE7B6B76EFAA6FA1E26301D606B2D472F5E91A2FEB"
+    },
+    {
+      "path": "src/csgoproto/src/message_type.rs",
+      "sha256": "2F255CB14458DCEAA5D669B33F7EBCE1CC7298E0BB58CBE552303D2CCA80B4AF"
+    },
+    {
+      "path": "src/csgoproto/src/parser.rs",
+      "sha256": "70CE525A5ED09345A6E7CEC51142CF6AFB84A5876C0D9323A0B7038483DB19A4"
+    },
+    {
+      "path": "src/csgoproto/src/protobuf.rs",
+      "sha256": "117FF49CD1A057648DD84E7077DE8E267FECD3B278BCC087AB574CC81199F23F"
+    },
+    {
+      "path": "src/parser/src/e2e_test.rs",
+      "sha256": "17C7B8DCA205FA0A016A2E88CDFFF2BA2CEA3AFB821EA33E45CF6647CD51E1FD"
+    },
+    {
+      "path": "src/parser/src/lib.rs",
+      "sha256": "F7B9D0CF0B4F79142EB532E61DB9266542E59FC1F045AC8E48FFFAEB1B4B682E"
+    },
+    {
+      "path": "src/parser/src/maps.rs",
+      "sha256": "FF8199A545C416D2BF266268BFDA3AFB8FD008F3AB9094C3CE34B6DF23A6805E"
+    },
+    {
+      "path": "src/parser/src/parse_demo.rs",
+      "sha256": "6618BCB01DE3EC2183B008F0AC33846DF1C09D8CFDB662EF3F8EABC9874C3ED8"
+    },
+    {
+      "path": "src/parser/src/bin/parse_bench.rs",
+      "sha256": "D39C5B6365856B793701ED6539ED500239314758BB6BD9DEB9E19529042A6796"
+    },
+    {
+      "path": "src/parser/src/bin/smoke_fixture.rs",
+      "sha256": "D1BAE59D5B60B717D87E25CB835A2DCE3C16C1431529E9A75AAB173D39C27FF5"
+    },
+    {
+      "path": "src/parser/src/first_pass/anim_context.rs",
+      "sha256": "F6308D54A8545E061631879E75C8564B9B87F098F2411A5F4509CE90E0284D29"
+    },
+    {
+      "path": "src/parser/src/first_pass/fallbackbytes.rs",
+      "sha256": "9B8F31C886075FFAE677265BC33CC67019B4441709403E618D77DC404F30FF8A"
+    },
+    {
+      "path": "src/parser/src/first_pass/frameparser.rs",
+      "sha256": "6ACE62E59EB8A955F4D3936E67C277AF2F969F40170FC3F1139D5937DC873B47"
+    },
+    {
+      "path": "src/parser/src/first_pass/mod.rs",
+      "sha256": "37B59414785F2D4471CFC41F7E475EFCC35B0EB697B49FD443BF8EFFA56E75EE"
+    },
+    {
+      "path": "src/parser/src/first_pass/parser.rs",
+      "sha256": "F52423CEE5FB0A5DB46BFC657DEA655BA9894DD81DB53732D927632938049A9D"
+    },
+    {
+      "path": "src/parser/src/first_pass/parser_settings.rs",
+      "sha256": "F0B1D4ABEB69BDF32C5769AF98F3C96F80D3059473EA711FBE602310BB547D55"
+    },
+    {
+      "path": "src/parser/src/first_pass/prop_controller.rs",
+      "sha256": "79E17FEBF99384E568440A7348D3D1033596CE0A5B76222D8CFF6FE4708F0202"
+    },
+    {
+      "path": "src/parser/src/first_pass/read_bits.rs",
+      "sha256": "2C4BBEF6E8B633E5A3285E44BADD05989C6384763501CABFBFE23AC2C26D92B1"
+    },
+    {
+      "path": "src/parser/src/first_pass/sendtables.rs",
+      "sha256": "86CCD171861801D4A9965EF2A9006C68567D52635227C000ABFE86BE9F650996"
+    },
+    {
+      "path": "src/parser/src/first_pass/stringtables.rs",
+      "sha256": "B68C6707651581218118C991DD5083C917000F89B892EC5223B4B438CB38EB3E"
+    },
+    {
+      "path": "src/parser/src/second_pass/ag2_recipes.rs",
+      "sha256": "B6D7153EC2F4A6C44CCFCAE9F91A7CED79397869B1969C41C615557EFFF3C0A5"
+    },
+    {
+      "path": "src/parser/src/second_pass/audio.rs",
+      "sha256": "3D0CFA3DB192BCA7CCB56ACB22C84F03A0A601A695192BDABB78356EDF2F2D54"
+    },
+    {
+      "path": "src/parser/src/second_pass/collect_data.rs",
+      "sha256": "BF6937BF719E3A44ED2D00DD6E5142C862BC8035E85C0616A6C3A6DD1B27F46D"
+    },
+    {
+      "path": "src/parser/src/second_pass/decoder.rs",
+      "sha256": "0D95D86817ECFF3FE618EA6A9B35858A418F4294B31267F2ACB97BBF0A247D35"
+    },
+    {
+      "path": "src/parser/src/second_pass/entities.rs",
+      "sha256": "72FA60AA80C2FAF907E0CE9059152C583520DABB7B0FF5A46263EAFFF73808DA"
+    },
+    {
+      "path": "src/parser/src/second_pass/game_events.rs",
+      "sha256": "00B373C6534ACCAD75D4930E610000AD86B3D4DC5DE3A6FD6EBCFD356B7BD2A7"
+    },
+    {
+      "path": "src/parser/src/second_pass/huf.b",
+      "sha256": "FF2BE57DC3C5CC45562A8470B819B38D89682345B8E2A3647FC9E6E3FD0CBA66"
+    },
+    {
+      "path": "src/parser/src/second_pass/mod.rs",
+      "sha256": "4243373F316FD20B505A6D10FD3826E080DEF67285C088DC3782A23CE5EC7438"
+    },
+    {
+      "path": "src/parser/src/second_pass/model_transforms.rs",
+      "sha256": "C20416B207884B8E5AD8ACA129E17FBCBCE895B85146DCFF7938BD8EDD015DBF"
+    },
+    {
+      "path": "src/parser/src/second_pass/other_netmessages.rs",
+      "sha256": "79A0274BA56586D06738B3EE0365C88ED2E5D10117DE8257C7D934D051E55F5A"
+    },
+    {
+      "path": "src/parser/src/second_pass/parser.rs",
+      "sha256": "AAB9818E4C71486B1A9B7665753254833E6831632FFBE723027646475AC31E93"
+    },
+    {
+      "path": "src/parser/src/second_pass/parser_settings.rs",
+      "sha256": "1CDCC861A00A258365150CDAED50B4674F936554007FA92A8977C0A2650284C8"
+    },
+    {
+      "path": "src/parser/src/second_pass/path_ops.rs",
+      "sha256": "FE52E8E8C638207692CB17B0EEE79E50346815CC3A5765B8C14D4A071A80EE67"
+    },
+    {
+      "path": "src/parser/src/second_pass/smoke_voxels.rs",
+      "sha256": "55900639A6631513CC05DAB8D3212169B0DC632EC9B26C31EDBA94909AB13558"
+    },
+    {
+      "path": "src/parser/src/second_pass/usercmd_delta.rs",
+      "sha256": "08D525C26233B00C3B03CCEA05D3CF609009C6D55ED48F255DE61776C78D6265"
+    },
+    {
+      "path": "src/parser/src/second_pass/variants.rs",
+      "sha256": "B1B34E4E919203F192B51214F6EA2C10B0880B56A39DC998DC9B387F5DB20304"
+    }
+  ],
+  "build": {
+    "offline": true,
+    "locked": true,
+    "regenerate_protobuf": false,
+    "temporary_data_on_dockcase": true,
+    "tools": {
+      "demo-writer": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\clean-source-build-20261116-v1\\target\\release\\demo-writer.exe",
+        "sha256": "B9F50D1552DE3B61BD854F987C0046AE93000AB9EC864072CB5895DF14B53CB6"
+      },
+      "schedule-entity-fields": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\clean-source-build-20261116-v1\\target\\release\\schedule-entity-fields.exe",
+        "sha256": "48124291A5071F7498ABDE18E9EE990E64CB7B8619EC7A7DDD8EF82458C0949B"
+      },
+      "audit-entity-fields": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\clean-source-build-20261116-v1\\target\\release\\audit-entity-fields.exe",
+        "sha256": "1D1769A729BA2F1C2F375907DEFA82CD325DAD479F69F458486319089B4F4621"
+      },
+      "audit-typed-resource-handles": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\clean-source-build-20261116-v1\\target\\release\\audit-typed-resource-handles.exe",
+        "sha256": "9230998FBD170E6C00C56A6B5BF9189E50A1257C27CA337246383438368F15C0"
+      },
+      "inspect-entity-events": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\clean-source-build-20261116-v1\\target\\release\\inspect-entity-events.exe",
+        "sha256": "6529529697AABE717E0183BF1B703B1C30318B7236A576C3357C5CB0D74B082C"
+      }
+    },
+    "log": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\clean-source-build-20261116-v1\\build-v2.log",
+      "bytes": 79927,
+      "sha256": "D331E121730DF7344D69232C5A68B094BAA063A43721E6726BF5A8E6F26DE386"
+    }
+  },
+  "parser_tests": {
+    "passed": 375,
+    "failed": 0,
+    "ignored": 0,
+    "log": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\clean-source-build-20261116-v1\\parser-tests-v2.log",
+      "bytes": 30831,
+      "sha256": "E58DB9407479FEDC8CF8D2C888268E8720EFE3F461A7299691E9B7B26D60311F"
+    }
+  },
+  "fixture": {
+    "original": {
+      "path": "D:\\demoparser\\src\\parser\\test_demo.dem",
+      "bytes": 60601900,
+      "sha256": "84A1A4191302BDD2A3BBB5A727842093744B1FB1A228AEEC630369E44B622CB2"
+    },
+    "protocol": 13984,
+    "map": "de_mirage",
+    "scope": "Historical parser regression only; not independent 14055 Nuke qualification"
+  },
+  "wire_proof": {
+    "seed_writes_checked": 1254,
+    "examples": [
+      {
+        "entity": 94,
+        "independent_signed_value": 1737956009,
+        "parsed": "I32(1737956009)",
+        "tick": 1,
+        "unsigned_word": 3475912018,
+        "wire": "40:d2eab8f90c"
+      },
+      {
+        "entity": 104,
+        "independent_signed_value": 1277876153,
+        "parsed": "I32(1277876153)",
+        "tick": 1,
+        "unsigned_word": 2555752306,
+        "wire": "40:f2ded6c209"
+      }
+    ],
+    "mac10_zero_length_writes": [
+      {
+        "entity": 100,
+        "parsed": "U32(0)",
+        "path": [
+          86
+        ],
+        "tick": 15839,
+        "wire": "8:00"
+      },
+      {
+        "entity": 222,
+        "parsed": "U32(0)",
+        "path": [
+          86
+        ],
+        "tick": 15902,
+        "wire": "8:00"
+      }
+    ],
+    "sticker_ids": [
+      {
+        "tick": 16545,
+        "entity": 403,
+        "path": [
+          86,
+          6,
+          1
+        ],
+        "wire": "32:b5120000",
+        "raw_sticker_id": 4789
+      },
+      {
+        "tick": 16545,
+        "entity": 403,
+        "path": [
+          86,
+          7,
+          1
+        ],
+        "wire": "32:b5120000",
+        "raw_sticker_id": 4789
+      },
+      {
+        "tick": 16545,
+        "entity": 403,
+        "path": [
+          86,
+          8,
+          1
+        ],
+        "wire": "32:b5120000",
+        "raw_sticker_id": 4789
+      },
+      {
+        "tick": 16545,
+        "entity": 403,
+        "path": [
+          86,
+          9,
+          1
+        ],
+        "wire": "32:b5120000",
+        "raw_sticker_id": 4789
+      },
+      {
+        "tick": 16619,
+        "entity": 405,
+        "path": [
+          86,
+          6,
+          1
+        ],
+        "wire": "32:bd110000",
+        "raw_sticker_id": 4541
+      },
+      {
+        "tick": 27452,
+        "entity": 289,
+        "path": [
+          86,
+          4,
+          1
+        ],
+        "wire": "32:8f140000",
+        "raw_sticker_id": 5263
+      },
+      {
+        "tick": 27452,
+        "entity": 289,
+        "path": [
+          86,
+          5,
+          1
+        ],
+        "wire": "32:3c150000",
+        "raw_sticker_id": 5436
+      },
+      {
+        "tick": 27452,
+        "entity": 289,
+        "path": [
+          86,
+          6,
+          1
+        ],
+        "wire": "32:49150000",
+        "raw_sticker_id": 5449
+      }
+    ],
+    "report": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\clean-source-build-20261116-v1\\regression-wire-v2.json",
+      "bytes": 10854,
+      "sha256": "148EB0F3E4FE1DC082E56A42921944D6376E9A756C92857E40187C6946536B16"
+    }
+  },
+  "semantic_parity": {
+    "schema": "clean-source-tool-semantics.v1",
+    "cases": [
+      {
+        "case": "original14055",
+        "demo": "D:\\_codex_migration\\demo-upgrader-20261028\\portable\\drive-D\\December24\\1-000c7846-8d63-4884-9805-223186f7018d_r22.dem",
+        "source_sha256": "0B21DFAEBA3FE50AB26F3F548D6D6B2DB8639627BEAE370D9930A628B8B180E8",
+        "clean_inspector_exit": 0,
+        "baseline_inspector_exit": 0,
+        "inspector_equal": true,
+        "clean_typed_exit": 0,
+        "baseline_typed_exit": 0,
+        "typed_differences": [],
+        "typed_equal": true,
+        "effective_fields": 228351
+      },
+      {
+        "case": "r22corrected14155",
+        "demo": "D:\\demoparser\\.scratch\\demo-upgrader\\external-r22-public-20261116-v1\\candidate.dem",
+        "source_sha256": "AB75B06AF5FDBDDF9DA6903AF86221DF633B95E31DDA1A66933F2C7BB402E441",
+        "clean_inspector_exit": 0,
+        "baseline_inspector_exit": 0,
+        "inspector_equal": true,
+        "clean_typed_exit": 0,
+        "baseline_typed_exit": 0,
+        "typed_differences": [],
+        "typed_equal": true,
+        "effective_fields": 173031
+      },
+      {
+        "case": "r19corrected14155",
+        "demo": "D:\\demoparser\\.scratch\\demo-upgrader\\external-r19-map-models-20261116-v1\\candidate.dem",
+        "source_sha256": "9F54668F372EC1B3172538B30D979806DD5822C77600C97B48F5B4C7BF428C3D",
+        "clean_inspector_exit": 0,
+        "baseline_inspector_exit": 0,
+        "inspector_equal": true,
+        "clean_typed_exit": 0,
+        "baseline_typed_exit": 0,
+        "typed_differences": [],
+        "typed_equal": true,
+        "effective_fields": 239859
+      },
+      {
+        "case": "genuine14197",
+        "demo": "D:\\demoparser\\.scratch\\demo-upgrader\\mp9-native-motion-control-2000943-v1\\source-control.dem",
+        "source_sha256": "7127931AF0B457C94BE48132F329AC10388BBB514448F2DB57FB192D78558DBF",
+        "clean_inspector_exit": 0,
+        "baseline_inspector_exit": 0,
+        "inspector_equal": true,
+        "clean_typed_exit": 0,
+        "baseline_typed_exit": 0,
+        "typed_differences": [],
+        "typed_equal": true,
+        "effective_fields": 63988
+      }
+    ]
+  },
+  "candidate_reproductions": [
+    {
+      "weapon_sha256": "AB75B06AF5FDBDDF9DA6903AF86221DF633B95E31DDA1A66933F2C7BB402E441",
+      "weapon_expected": "AB75B06AF5FDBDDF9DA6903AF86221DF633B95E31DDA1A66933F2C7BB402E441",
+      "case": "r22",
+      "output": "D:\\demoparser\\.scratch\\demo-upgrader\\clean-source-build-20261116-v1\\r22-weapons.dem",
+      "output_sha256": "AB75B06AF5FDBDDF9DA6903AF86221DF633B95E31DDA1A66933F2C7BB402E441",
+      "expected": "D:\\demoparser\\.scratch\\demo-upgrader\\external-r22-public-20261116-v1\\candidate.dem",
+      "exact_candidate_reproduction": true,
+      "structural_verify_exit": 0,
+      "all_packet_roundtrip_exit": 0
+    },
+    {
+      "weapon_sha256": "12DDE1ED534D7BB226DF5CAC7CB7325B210B306D84CAD832E27641AD6544FA5C",
+      "weapon_expected": "12DDE1ED534D7BB226DF5CAC7CB7325B210B306D84CAD832E27641AD6544FA5C",
+      "case": "r19",
+      "output": "D:\\demoparser\\.scratch\\demo-upgrader\\clean-source-build-20261116-v1\\r19-candidate.dem",
+      "output_sha256": "9F54668F372EC1B3172538B30D979806DD5822C77600C97B48F5B4C7BF428C3D",
+      "expected": "D:\\demoparser\\.scratch\\demo-upgrader\\external-r19-map-models-20261116-v1\\candidate.dem",
+      "exact_candidate_reproduction": true,
+      "structural_verify_exit": 0,
+      "all_packet_roundtrip_exit": 0
+    }
+  ],
+  "fixes": [
+    "Restore real animation-context, recipe, root-transform and usercmd APIs required by committed writer tools.",
+    "Decode fixed-width byte/vector elements and binary blocks without varint reinterpretation or byte loss.",
+    "Decode signed ZigZag using unsigned shift; compare sign-boundary cases with prost.",
+    "Retain economy-vector lengths, remove stale baseline slots after shrink, and restore the scalar compatibility diagnostic.",
+    "Use raw fixture evidence to correct sticker, paint and RNG regression expectations."
+  ],
+  "limitations": [
+    "Live working tree contains unrelated uncommitted changes; only scoped staged source was compiled.",
+    "Production binaries and strict typed-reader pin are unchanged; clean rebuild binaries are retained separately.",
+    "r19 and r22 come from the same match; independent input and broader native pose/action/presentation qualification remain.",
+    "Conversion is not promoted or fully qualified."
+  ],
+  "conversion_qualified": false,
+  "promoted": false
+}

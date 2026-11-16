@@ -2241,70 +2241,35 @@ mod tests {
     }
     #[test]
     fn weapon_stickers() {
-        let prop = (
-            "weapon_stickers",
-            PropColumn {
-                data: Some(Stickers(vec![
-                    vec![],
-                    vec![],
-                    vec![],
-                    vec![],
-                    vec![],
-                    vec![],
-                    vec![],
-                    vec![],
-                    vec![],
-                    vec![],
-                    vec![],
-                    vec![],
-                    vec![],
-                    vec![],
-                    vec![],
-                    vec![],
-                    vec![],
-                    vec![],
-                    vec![],
-                    vec![Sticker {
-                        name: "eslcologne2015_signature_taz_foil".to_string(),
-                        wear: 0.0,
-                        id: 477,
-                        x: 6.711e-42,
-                        y: 6.711e-42,
-                    }],
-                    vec![],
-                    vec![],
-                    vec![],
-                    vec![],
-                    vec![],
-                    vec![],
-                    vec![],
-                    vec![],
-                    vec![],
-                    vec![Sticker {
-                        name: "eslcologne2015_signature_taz_gold".to_string(),
-                        wear: 0.0,
-                        id: 478,
-                        x: 6.711e-42,
-                        y: 6.711e-42,
-                    }],
-                    vec![],
-                    vec![],
-                    vec![],
-                    vec![],
-                    vec![],
-                    vec![],
-                    vec![],
-                    vec![],
-                    vec![],
-                    vec![],
-                ])),
-                num_nones: 0,
-            },
-        );
-        assert_eq!(out.0.df[&WEAPON_STICKERS_ID], prop.1);
+        // Independent packet decoding, test_demo.dem SHA256
+        // 84a1a4191302bdd2a3bbb5a727842093744b1fb1a228aeec630369e44b622cb2:
+        // SSG08 entity 403 creation tick 16545: attributes 113/117/121/125
+        // all carry raw bits 4789. M4A4 entity 405 tick 16619: 121 -> 4541.
+        // Deagle entity 289 tick 27452: 113/117/121 -> 5263/5436/5449.
+        // No wear/scale/rotation attributes are present for these stickers.
+        // 6.711e-42 is from_bits(4789), not a recorded scale or rotation.
+        fn sticker(id: u32, _slot: u32, name: &str) -> Sticker {
+            Sticker { name: name.to_owned(), id, wear: 0.0, x: 0.0, y: 0.0 }
+        }
+        let mut expected = vec![vec![]; 40];
+        expected[15] = vec![sticker(4541, 2, "halo_noble")];
+        expected[19] = (0..4).map(|slot| sticker(4789, slot, "rmr2020_team_ren")).collect();
+        expected[21] = vec![
+            sticker(5263, 0, "spring2022_phx_balaclava_holo"),
+            sticker(5436, 1, "antwerp2022_signature_tabsen_2"),
+            sticker(5449, 2, "antwerp2022_signature_krimbo_2_glitter"),
+        ];
+        expected[29] = expected[19].clone();
+        assert_eq!(out.0.df[&WEAPON_STICKERS_ID],
+            PropColumn { data: Some(Stickers(expected)), num_nones: 0 });
     }
     #[test]
     fn weapon_float() {
+        // test_demo.dem (SHA256 84a1a4191302bdd2a3bbb5a727842093744b1fb1a228aeec630369e44b622cb2):
+        // MAC-10 entities 100/222 are created at ticks 15839/15902 with
+        // wire econ-vector path [86] length 0, replacing the six-entry
+        // Monkeyflage baseline. Rows 13/17 must not inherit its paint/seed/wear.
+        // Independently decoded by S2DVR scripts/stickers/econ_vector_probe.rs --state-at 20000.
         let prop = (
             "weapon_float",
             PropColumn {
@@ -2322,11 +2287,11 @@ mod tests {
                     Some(0.43085524),
                     Some(0.6917364),
                     None,
-                    Some(0.7812842),
+                    None,
                     None,
                     Some(0.25730723),
                     None,
-                    Some(0.7812842),
+                    None,
                     None,
                     Some(0.6907767),
                     Some(0.43085524),
@@ -2375,11 +2340,11 @@ mod tests {
                     Some(762),
                     Some(804),
                     Some(0),
-                    Some(760),
+                    Some(0),
                     Some(0),
                     Some(16),
                     Some(0),
-                    Some(760),
+                    Some(0),
                     Some(0),
                     Some(711),
                     Some(762),
@@ -3614,6 +3579,9 @@ mod tests {
     }
     #[test]
     fn CBodyComponentBaseAnimGraph_m_nRandomSeedOffset() {
+        // Raw ZigZag words must be shifted unsigned before conversion.
+        // The fixture wire audit independently checks all 1254 seed writes;
+        // e.g. d2 ea b8 f9 0c = 3475912018 -> positive 1737956009.
         let prop = (
             "CBodyComponentBaseAnimGraph.m_nRandomSeedOffset",
             PropColumn {
@@ -3621,42 +3589,42 @@ mod tests {
                     Some(23958827),
                     Some(94238205),
                     Some(821912157),
-                    Some(-974379763),
-                    Some(-529426837),
-                    Some(-265493256),
-                    Some(-706971072),
+                    Some(1173103885),
+                    Some(1618056811),
+                    Some(1881990392),
+                    Some(1440512576),
                     Some(19183598),
-                    Some(-826435715),
+                    Some(1321047933),
                     Some(739735424),
-                    Some(-318294761),
+                    Some(1829188887),
                     Some(259269252),
                     Some(368845761),
-                    Some(-518486264),
+                    Some(1628997384),
                     None,
                     Some(550904609),
                     Some(68704265),
                     Some(636426175),
                     Some(330607055),
-                    Some(-966642112),
-                    Some(-318294761),
-                    Some(-881717410),
+                    Some(1180841536),
+                    Some(1829188887),
+                    Some(1265766238),
                     None,
                     Some(368845761),
-                    Some(-521444696),
+                    Some(1626038952),
                     None,
-                    Some(-158322847),
+                    Some(1989160801),
                     None,
-                    Some(-183492278),
-                    Some(-966642112),
+                    Some(1963991370),
+                    Some(1180841536),
                     Some(149183010),
-                    Some(-98125674),
-                    Some(-818501016),
-                    Some(-32576437),
-                    Some(-3691338),
+                    Some(2049357974),
+                    Some(1328982632),
+                    Some(2114907211),
+                    Some(2143792310),
                     Some(898728176),
-                    Some(-655850456),
+                    Some(1491633192),
                     Some(1013750409),
-                    Some(-537760741),
+                    Some(1609722907),
                     Some(817940211),
                 ])),
                 num_nones: 0,
@@ -5924,11 +5892,11 @@ mod tests {
                     Some("Head Shot".to_string()),
                     Some("The Emperor".to_string()),
                     None,
-                    Some("Monkeyflage".to_string()),
+                    None,
                     None,
                     Some("Magnesium".to_string()),
                     None,
-                    Some("Monkeyflage".to_string()),
+                    None,
                     None,
                     Some("Necropos".to_string()),
                     Some("Head Shot".to_string()),
@@ -5976,11 +5944,11 @@ mod tests {
                     Some(1221),
                     Some(844),
                     None,
-                    Some(1150),
+                    None,
                     None,
                     Some(811),
                     None,
-                    Some(1150),
+                    None,
                     None,
                     Some(538),
                     Some(1221),
@@ -15231,6 +15199,9 @@ mod tests {
     }
     #[test]
     fn CEconItemAttribute_m_iAttributeDefinitionIndex() {
+        // Compatibility diagnostic: most recently decoded live definition,
+        // not an item identity or a substitute for the complete attribute list.
+        // The two MAC-10s at tick 20000 clear their baseline vector (see weapon_float).
         let prop = (
             "CEconItemAttribute.m_iAttributeDefinitionIndex",
             PropColumn {
@@ -15248,11 +15219,11 @@ mod tests {
                     Some(8),
                     Some(75),
                     None,
-                    Some(81),
+                    None,
                     None,
                     Some(121),
                     None,
-                    Some(81),
+                    None,
                     None,
                     Some(125),
                     Some(8),

@@ -17,6 +17,9 @@ pub enum Decoder {
     StringDecoder,
     SignedDecoder,
     UnsignedDecoder,
+    FixedUnsignedDecoder(u8),
+    FixedSignedDecoder(u8),
+    FixedUnsigned64Decoder(u8),
     ComponentDecoder,
     FloatCoordDecoder,
     FloatSimulationTimeDecoder,
@@ -42,6 +45,13 @@ impl<'a> Bitreader<'a> {
             NoscaleDecoder => Ok(Variant::F32(f32::from_bits(self.read_nbits(32)?))),
             FloatSimulationTimeDecoder => Ok(Variant::F32(self.decode_simul_time()?)),
             UnsignedDecoder => Ok(Variant::U32(self.read_varint()?)),
+            FixedUnsignedDecoder(bits) => Ok(Variant::U32(self.read_nbits(*bits as u32)?)),
+            FixedSignedDecoder(bits) => {
+                let raw = self.read_nbits(*bits as u32)?;
+                let shift = 32 - *bits as u32;
+                Ok(Variant::I32(((raw << shift) as i32) >> shift))
+            }
+            FixedUnsigned64Decoder(bits) => Ok(Variant::U64(self.read_nbits(*bits as u32)? as u64)),
             QuantalizedFloatDecoder(qf_idx) => Ok(self.decode_qfloat(*qf_idx, qf_map)?),
             Qangle3Decoder(bits) => Ok(Variant::VecXYZ(self.decode_qangle_all_3(*bits)?)),
             SignedDecoder => Ok(Variant::I32(self.read_varint32()?)),
@@ -61,14 +71,14 @@ impl<'a> Bitreader<'a> {
             AmmoDecoder => Ok(Variant::U32(self.decode_ammo()?)),
             QanglePresDecoder => Ok(Variant::VecXYZ(self.decode_qangle_variant_pres()?)),
             GameModeRulesDecoder => Ok(Variant::Bool(self.decode_poly()?)),
-            BinaryBlockDecoder => Ok(Variant::String(self.decode_binary_block()?)),
+            BinaryBlockDecoder => Ok(Variant::Binary(self.decode_binary_block()?)),
         }
     }
 
-    pub fn decode_binary_block(&mut self) -> Result<String, DemoParserError> {
+    pub fn decode_binary_block(&mut self) -> Result<Vec<u8>, DemoParserError> {
         let n = self.read_varint()? as usize;
         let bytes = self.read_n_bytes(n)?;
-        Ok(String::from_utf8_lossy(&bytes).to_string())
+        Ok(bytes)
     }
 
     pub fn decode_poly(&mut self) -> Result<bool, DemoParserError> {

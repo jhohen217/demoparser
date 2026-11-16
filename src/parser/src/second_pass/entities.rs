@@ -1,3 +1,4 @@
+use crate::first_pass::prop_controller::{ECON_ATTRIBUTE_COUNT_ID, ECON_ATTRIBUTE_DEF_INDEX_BASE, ECON_ATTRIBUTE_RAW_VALUE_BASE, ECON_ATTRIBUTE_LEGACY_DEF_ID, ECON_ATTRIBUTE_LEGACY_DEF_SLOT_ID, FLATTENED_VEC_MAX_LEN};
 use crate::first_pass::prop_controller::is_grenade_or_weapon;
 use crate::first_pass::prop_controller::ITEM_PURCHASE_DEF_IDX;
 use crate::first_pass::read_bits::Bitreader;
@@ -71,7 +72,8 @@ impl<'a> SecondPassParser<'a> {
         for _ in 0..msg.updated_entries() {
             entity_id += 1 + (bitreader.read_u_bit_var()? as i32);
             // Read 2 bits to know which operation should be done to the entity.
-            let cmd = match bitreader.read_nbits(2)? {
+            let raw_cmd = bitreader.read_nbits(2)?;
+            let cmd = match raw_cmd {
                 0b01 => EntityCmd::Delete,
                 0b11 => EntityCmd::Delete,
                 0b10 => EntityCmd::CreateAndUpdate,
@@ -81,6 +83,12 @@ impl<'a> SecondPassParser<'a> {
 
             match cmd {
                 EntityCmd::Delete => {
+                    if raw_cmd == 0b11 {
+                        if let Some(Some(entity)) = self.entities.get(entity_id as usize) {
+                            self.ag2_recipes.end(entity_id, entity.serial, self.tick);
+                            self.model_transforms.end(entity_id, entity.serial, self.tick);
+                        }
+                    }
                     self.projectiles.remove(&entity_id);
                     self.smoke_voxels.finish_entity(entity_id, self.tick);
                     if self.prop_controller.capture_weapon_entities {
@@ -315,8 +323,8 @@ impl<'a> SecondPassParser<'a> {
         is_baseline: bool,
         events_to_emit: &mut Vec<GameEventInfo>,
     ) -> Result<usize, DemoParserError> {
-        let cls_id = match self.entities.get(entity_id as usize) {
-            Some(Some(entity)) => entity.cls_id,
+        let (cls_id, serial) = match self.entities.get(entity_id as usize) {
+            Some(Some(entity)) => (entity.cls_id, entity.serial),
             _ => return Err(DemoParserError::EntityNotFound),
         };
         let class = match self.cls_by_id.get(cls_id as usize) {
@@ -331,6 +339,8 @@ impl<'a> SecondPassParser<'a> {
             let result = bitreader.decode(&decoder, self.qf_mapper)?;
 
             self.smoke_voxels.observe(entity_id, &class.name, field, path, &result);
+            self.ag2_recipes.observe(entity_id, serial, &class.name, self.tick, field, path, &result);
+            self.model_transforms.observe(entity_id, serial, &class.name, self.tick, field, path, &result);
 
             let entity = match self.entities.get_mut(entity_id as usize) {
                 Some(Some(entity)) => entity,
@@ -398,6 +408,28 @@ impl<'a> SecondPassParser<'a> {
     pub fn insert_field(entity: &mut Entity, result: Variant, field_info: Option<FieldInfo>) {
         if let Some(fi) = field_info {
             if fi.should_parse {
+                if (ECON_ATTRIBUTE_DEF_INDEX_BASE..ECON_ATTRIBUTE_DEF_INDEX_BASE + FLATTENED_VEC_MAX_LEN).contains(&fi.prop_id) {
+                    entity.props.insert(ECON_ATTRIBUTE_LEGACY_DEF_ID, result.clone());
+                    entity.props.insert(ECON_ATTRIBUTE_LEGACY_DEF_SLOT_ID,
+                        Variant::U32(fi.prop_id - ECON_ATTRIBUTE_DEF_INDEX_BASE));
+                }
+                if fi.prop_id == ECON_ATTRIBUTE_COUNT_ID {
+                    if let Variant::U32(count) = &result {
+                        // The legacy scalar is a diagnostic of the last decoded
+                        // live element, never permission to resurrect a removed one.
+                        if matches!(entity.props.get(&ECON_ATTRIBUTE_LEGACY_DEF_SLOT_ID), Some(Variant::U32(slot)) if slot >= count) {
+                            entity.props.remove(&ECON_ATTRIBUTE_LEGACY_DEF_ID);
+                            entity.props.remove(&ECON_ATTRIBUTE_LEGACY_DEF_SLOT_ID);
+                        }
+                        // Truncate storage as well as filtering reads: a later grow
+                        // must not resurrect attributes removed by an earlier shrink.
+                        entity.props.retain(|id, _| {
+                            [ECON_ATTRIBUTE_DEF_INDEX_BASE, ECON_ATTRIBUTE_RAW_VALUE_BASE]
+                                .iter().all(|base| !(*base..*base + FLATTENED_VEC_MAX_LEN).contains(id)
+                                    || *id - *base < *count)
+                        });
+                    }
+                }
                 entity.props.insert(fi.prop_id, result);
             }
         }
@@ -433,6 +465,10 @@ impl<'a> SecondPassParser<'a> {
         let serial = bitreader.read_nbits(NSERIALBITS)?;
         let _unknown = bitreader.read_varint();
         let entity_type = self.check_entity_type(&cls_id)?;
+        if let Some(class) = self.cls_by_id.get(cls_id as usize) {
+            self.ag2_recipes.begin(*entity_id, serial, &class.name);
+            self.model_transforms.begin(*entity_id, serial, &class.name);
+        }
         let is_smoke = self
             .cls_by_id
             .get(cls_id as usize)

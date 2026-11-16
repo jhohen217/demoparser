@@ -83,12 +83,9 @@ impl<'a> Bitreader<'a> {
     }
     #[inline(always)]
     pub fn read_varint32(&mut self) -> Result<i32, DemoParserError> {
-        let x = self.read_varint()? as i32;
-        let mut y = x >> 1;
-        if x & 1 != 0 {
-            y = !y;
-        }
-        Ok(y as i32)
+        // Shift the unsigned wire word before converting, including the full i32 range.
+        let x = self.read_varint()?;
+        Ok(((x >> 1) as i32) ^ -((x & 1) as i32))
     }
     #[inline(always)]
     pub fn read_varint(&mut self) -> Result<u32, DemoParserError> {
@@ -256,5 +253,42 @@ impl std::error::Error for DemoParserError {}
 impl fmt::Display for DemoParserError {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         write!(f, "{:?}", self)
+    }
+}
+
+#[cfg(test)]
+mod signed_varint_regressions {
+    use super::Bitreader;
+    use prost::Message;
+
+    #[derive(Clone, PartialEq, Message)]
+    struct SignedValue {
+        #[prost(sint32, tag = "1")]
+        value: i32,
+    }
+
+    #[test]
+    fn zigzag_matches_prost_at_sign_boundary_and_preserves_next_field() {
+        // Literal wire bytes include a seed independently extracted from the real fixture.
+        let cases: &[(i32, &[u8])] = &[
+            (0, &[0]), (1, &[2]), (-1, &[1]),
+            (1073741824, &[0x80, 0x80, 0x80, 0x80, 0x08]),
+            (-1073741825, &[0x81, 0x80, 0x80, 0x80, 0x08]),
+            (i32::MAX, &[0xfe, 0xff, 0xff, 0xff, 0x0f]),
+            (i32::MIN, &[0xff, 0xff, 0xff, 0xff, 0x0f]),
+            (1737956009, &[0xd2, 0xea, 0xb8, 0xf9, 0x0c]),
+        ];
+        for &(expected, wire) in cases {
+            let mut protobuf = vec![8];
+            protobuf.extend_from_slice(wire);
+            assert_eq!(SignedValue::decode(protobuf.as_slice()).unwrap().value, expected);
+            let mut payload = wire.to_vec();
+            payload.extend_from_slice(&[42, 0, 0, 0, 0, 0, 0, 0]);
+            let mut reader = Bitreader::new(&payload);
+            let before = reader.bits_remaining().unwrap();
+            assert_eq!(reader.read_varint32().unwrap(), expected);
+            assert_eq!(before - reader.bits_remaining().unwrap(), wire.len() * 8);
+            assert_eq!(reader.read_varint().unwrap(), 42);
+        }
     }
 }

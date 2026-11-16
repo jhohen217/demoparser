@@ -1,3 +1,4 @@
+use crate::first_pass::prop_controller::ECON_ATTRIBUTE_COUNT_ID;
 use super::read_bits::Bitreader;
 use super::read_bits::DemoParserError;
 use crate::first_pass::parser_settings::needs_velocity;
@@ -479,6 +480,14 @@ pub fn get_propinfo(field: &Field, path: &FieldPath) -> Option<FieldInfo> {
             prop_id: v.prop_id,
         },
         Field::Vector(v) => match field.get_inner(0) {
+            // A vector of serializers otherwise returns None here and silently drops
+            // its length. Real MAC-10 creation shrinks a 27-attribute baseline to 7;
+            // retaining the tail invents two holo stickers that CS2 never renders.
+            Ok(Field::Serializer(inner)) if inner.serializer.name == "CEconItemAttribute" => FieldInfo {
+                decoder: v.decoder,
+                should_parse: true,
+                prop_id: ECON_ATTRIBUTE_COUNT_ID,
+            },
             Ok(Field::Value(inner)) => FieldInfo {
                 decoder: v.decoder,
                 should_parse: inner.should_parse,
@@ -629,6 +638,23 @@ fn find_field_type(name: &str, field_type_map: &mut AHashMap<String, FieldType>)
 
 impl ConstructorField {
     pub fn find_decoder(&self, qf_map: &mut QfMapper) -> Decoder {
+        // fixedN describes the wire encoding, including array/vector elements.
+        // A high bit in a fixed byte is data, not a varint continuation flag.
+        let fixed_bits = match self.encoder.as_str() {
+            "fixed8" => Some(8),
+            "fixed16" => Some(16),
+            "fixed32" => Some(32),
+            _ => None,
+        };
+        if let Some(bits) = fixed_bits {
+            let value_type = self.field_type.generic_type.as_deref().unwrap_or(&self.field_type);
+            return match BASETYPE_DECODERS.get(value_type.base_type.as_str()) {
+                Some(SignedDecoder) => FixedSignedDecoder(bits),
+                Some(Unsigned64Decoder) => FixedUnsigned64Decoder(bits),
+                _ if matches!(value_type.base_type.as_str(), "uint64" | "ResourceId_t" | "CStrongHandle" | "CEntityHandle") => FixedUnsigned64Decoder(bits),
+                _ => FixedUnsignedDecoder(bits),
+            };
+        }
         if self.var_name == "m_iClip1" {
             return Decoder::AmmoDecoder;
         }
@@ -647,6 +673,7 @@ impl ConstructorField {
                     "VectorWS" => self.find_vector_type(3, qf_map),
                     "Vector4D" => self.find_vector_type(4, qf_map),
                     "uint64" => self.find_uint_decoder(),
+                    "ResourceId_t" => self.find_uint_decoder(),
                     "QAngle" => self.find_qangle_decoder(),
                     "CHandle" => UnsignedDecoder,
                     "CNetworkedQuantizedFloat" => self.find_float_decoder(qf_map),
@@ -803,4 +830,83 @@ pub struct FieldType {
     pub pointer: bool,
     pub count: Option<i32>,
     pub element_type: Option<Box<FieldType>>,
+}
+
+#[cfg(test)]
+mod fixed_width_tests {
+    use super::*;
+    use crate::second_pass::variants::Variant;
+
+    fn decode_field(ty: &str, encoder: &str) -> Decoder {
+        let mut types = AHashMap::default();
+        let ft = find_field_type(ty, &mut types).unwrap();
+        let msg = CsvcMsgFlattenedSerializer {
+            symbols: vec![ty.to_owned(), "m_test".to_owned(), encoder.to_owned()],
+            ..Default::default()
+        };
+        let field = field_from_msg(&ProtoFlattenedSerializerFieldT {
+            var_type_sym: Some(0), var_name_sym: Some(1), var_encoder_sym: Some(2),
+            ..Default::default()
+        }, &msg, ft).unwrap();
+        field.find_decoder(&mut QfMapper { idx: 0, map: AHashMap::default() })
+    }
+
+    #[test]
+    fn fixed_width_schema_preserves_signedness_and_container_elements() {
+        assert_eq!(decode_field("uint8", "fixed8"), FixedUnsignedDecoder(8));
+        assert_eq!(decode_field("int8", "fixed8"), FixedSignedDecoder(8));
+        assert_eq!(decode_field("uint16", "fixed16"), FixedUnsignedDecoder(16));
+        assert_eq!(decode_field("int32", "fixed32"), FixedSignedDecoder(32));
+        assert_eq!(decode_field("uint64", "fixed32"), FixedUnsigned64Decoder(32));
+        assert_eq!(decode_field("uint8[128]", "fixed8"), FixedUnsignedDecoder(8));
+        assert_eq!(decode_field("CNetworkUtlVectorBase< uint8 >", "fixed8"), FixedUnsignedDecoder(8));
+        assert_eq!(decode_field("CNetworkUtlVectorBase< int8 >", "fixed8"), FixedSignedDecoder(8));
+        assert_eq!(decode_field("uint8", ""), UnsignedDecoder);
+    }
+
+    #[test]
+    fn fixed_width_high_bits_do_not_consume_the_following_field() {
+        let map = QfMapper { idx: 0, map: AHashMap::default() };
+        for (ty, encoder, bytes, expected) in [
+            ("uint8", "fixed8", vec![0xff], Variant::U32(255)),
+            ("int8", "fixed8", vec![0x80], Variant::I32(-128)),
+            ("uint16", "fixed16", vec![0xff, 0xff], Variant::U32(65535)),
+            ("int16", "fixed16", vec![0xff, 0xff], Variant::I32(-1)),
+            ("uint32", "fixed32", vec![0xff; 4], Variant::U32(u32::MAX)),
+            ("int32", "fixed32", vec![0, 0, 0, 0x80], Variant::I32(i32::MIN)),
+            ("uint64", "fixed32", vec![0xff; 4], Variant::U64(u32::MAX as u64)),
+        ] {
+            let mut data = bytes.clone();
+            data.extend_from_slice(&[0x2a, 0, 0, 0, 0, 0, 0, 0]);
+            let mut reader = Bitreader::new(&data);
+            let before = reader.bits_remaining().unwrap();
+            assert_eq!(reader.decode(&decode_field(ty, encoder), &map).unwrap(), expected);
+            assert_eq!(before - reader.bits_remaining().unwrap(), bytes.len() * 8);
+            assert_eq!(reader.decode(&UnsignedDecoder, &map).unwrap(), Variant::U32(42));
+        }
+    }
+}
+
+#[cfg(test)]
+mod econ_vector_length_tests {
+    use super::*;
+
+    #[test]
+    fn econ_serializer_vector_exposes_length_without_flattening_it_as_slot_zero() {
+        let serializer = Serializer { name: "CEconItemAttribute".to_owned(), fields: vec![] };
+        let field = Field::Vector(VectorField::new(Field::Serializer(SerializerField::new(&serializer)), None));
+        let path = FieldPath { path: [90, 0, 0, 0, 0, 0, 0], last: 0 };
+        let info = get_propinfo(&field, &path).expect("econ vector length is retained");
+        assert_eq!(info.prop_id, ECON_ATTRIBUTE_COUNT_ID);
+        assert!(info.should_parse);
+        assert!(matches!(info.decoder, UnsignedDecoder));
+    }
+
+    #[test]
+    fn unrelated_serializer_vector_does_not_overwrite_econ_length() {
+        let serializer = Serializer { name: "UnrelatedAttribute".to_owned(), fields: vec![] };
+        let field = Field::Vector(VectorField::new(Field::Serializer(SerializerField::new(&serializer)), None));
+        let path = FieldPath { path: [90, 0, 0, 0, 0, 0, 0], last: 0 };
+        assert!(get_propinfo(&field, &path).is_none());
+    }
 }
