@@ -76,14 +76,14 @@ def packet_server_clock(data,labels):
 
 
 def motion_value(name,value):
-    if name=='m_angEyeAngles':
+    if name in ('m_angEyeAngles','m_angRotation'):
         io.require(value.startswith('VecXYZ(') and value.endswith(')'),'Recorded eye-angle vector required')
         result=json.loads(value[7:-1])
         io.require(isinstance(result,list) and len(result)==3 and
                    all(type(x) in (int,float) and math.isfinite(x) and abs(x)<=360 for x in result),
                    'Finite three-component eye angles required')
         return result
-    kind='F32' if name=='m_flDuckAmount' else 'I32' if name=='m_iHealth' else 'U32'
+    kind='F32' if name in ('m_flDuckAmount','m_vecX','m_vecY','m_vecZ') else 'I32' if name=='m_iHealth' else 'U32'
     io.require(value.startswith(kind+'(') and value.endswith(')'),'Typed source motion field required')
     result=float(value[len(kind)+1:-1]) if kind=='F32' else int(value[len(kind)+1:-1])
     io.require(math.isfinite(result),'Finite source motion value required')
@@ -91,13 +91,28 @@ def motion_value(name,value):
     return result
 
 
+def source_kinematics(current,previous,elapsed_ticks):
+    """Recorded world motion, independent of first-per-display-label bone sampling."""
+    io.require(type(elapsed_ticks) is int and elapsed_ticks>0,'Positive source packet tick interval required')
+    def origin(row):return [row['m_cell'+axis]*512-16384+row['m_vec'+axis] for axis in 'XYZ']
+    now,before=origin(current),origin(previous);delta=[x-y for x,y in zip(now,before)]
+    horizontal=math.hypot(*delta[:2]);heading=math.degrees(math.atan2(delta[1],delta[0]))
+    return dict(origin=now,previous_origin=before,elapsed_server_ticks=elapsed_ticks,
+        planar_step_per_server_tick=horizontal/elapsed_ticks,
+        world_step_per_server_tick=math.dist(now,before)/elapsed_ticks,
+        movement_relative_body_degrees=(heading-current['m_angRotation'][1]+180)%360-180 if horizontal>.001 else None,
+        movement_relative_eye_degrees=(heading-current['m_angEyeAngles'][1]+180)%360-180 if horizontal>.001 else None)
+
+
 def main(argv=None):
     parser=argparse.ArgumentParser(description=__doc__,allow_abbrev=False)
     parser.add_argument('observation',type=Path)
     parser.add_argument('--reader',type=Path,help='Explicit historical reader override; otherwise use the reviewed current toolset')
     parser.add_argument('--motion-fields',action='store_true',help='Join exact source eye angles, flags, duck amount and health where resident')
+    parser.add_argument('--kinematic-fields',action='store_true',help='With motion fields, derive movement from recorded body origins and packet tick intervals')
     parser.add_argument('--out',type=Path,required=True)
     args=parser.parse_args(argv)
+    io.require(not args.kinematic_fields or args.motion_fields,'Kinematic fields require source motion fields')
     io.require(args.out.is_absolute() and args.out.is_relative_to(io.SCRATCH) and not args.out.exists(),
                'Fresh Dockcase report required')
     io.ordinary_path(args.out.parent,(io.SCRATCH,))
@@ -179,7 +194,7 @@ def main(argv=None):
              for t,h in active.items() if h in state_paths]
     if queries:states=audit(queries,action_demo['path'])
     phase=state_phases(active,states)
-    motion={};motion_paths={};missing_motion=[]
+    motion={};motion_paths={};missing_motion=[];kinematics={}
     if args.motion_fields:
         labels={state_label(r['client_tick']) for r in samples}
         io.require(None not in labels,'A source snapshot must precede every observed label')
@@ -189,6 +204,12 @@ def main(argv=None):
             path=resident_path(seed,name,optional=True)
             if path is None:missing_motion.append(name)
             else:motion_paths[name]=path
+        if args.kinematic_fields:
+            bodies=[r for r in seed if 'CBodyComponent' in r['field_name']]
+            for name in ['m_cellX','m_cellY','m_cellZ','m_vecX','m_vecY','m_vecZ','m_angRotation']:
+                motion_paths[name]=resident_path(bodies,name)
+            predecessors={t:snapshot_label(ticks,t-1) for t in labels}
+            labels=sorted(set(labels)|{t for t in predecessors.values() if t is not None})
         if motion_paths:
             rows=raw_audit([dict(tick=t,entity_id=pawn,serial=handle>>14,class_id=pawn_class,
                                  field_paths=list(motion_paths.values())) for t in labels])
@@ -198,6 +219,11 @@ def main(argv=None):
                 motion.setdefault(row['tick'],{})[name]=motion_value(name,row['value'])
             io.require(set(motion)==set(labels) and all(set(v)==set(motion_paths) for v in motion.values()),
                        'Complete source motion-field coverage required')
+            if args.kinematic_fields:
+                source_clock={label:tick for tick,label in packet_server_clock(data,ticks).items()}
+                for tick,previous in predecessors.items():
+                    if previous is not None:
+                        kinematics[tick]=source_kinematics(motion[tick],motion[previous],source_clock[tick]-source_clock[previous])
     offsets={};presentation_offsets={}
     for offset in range(-2,3):
         counts=collections.Counter();presentation=collections.Counter()
@@ -222,6 +248,7 @@ def main(argv=None):
                 result.update(recorded_mp9_gameplay_state=state,recorded_mp9_state_or_equip_start=start,
                               recorded_mp9_state_or_equip_age_ticks=snapshot-start)
         if args.motion_fields:result['source_motion']=motion.get(snapshot,{})
+        if args.kinematic_fields:result['source_kinematics']=kinematics.get(snapshot)
         annotated.append(result)
     io.require(io.pin(args.observation)==ref and all(io.pin(t['path'])==t for t in tools),'Audit inputs changed')
     toolset.check_unchanged()
@@ -240,6 +267,7 @@ def main(argv=None):
                 conversion_qualified=False,promoted=False,
                 limitations='Sampled cached poses. Offset scores do not establish packet/animation phase. Gameplay state age is not clip time; no automatic seam threshold or full-demo pose pass is implied.')
     if args.motion_fields:report.update(source_motion_field_paths=motion_paths,missing_source_motion_fields=missing_motion)
+    if args.kinematic_fields:report['source_kinematics_method']='Recorded CBodyComponent cell*512-16384+offset; differences divided by explicit source CSVCMsg_Tick intervals. Not a renderer pose-phase measurement.'
     args.out.write_text(json.dumps(report,indent=2)+'\n',encoding='utf8')
     print(json.dumps({k:report[k] for k in ('accepted_frames','unique_labels','identity_offset_scores','observer_target_bracketed_frames')}))
     return 0 if not offsets['0'].get('missing',0) and not offsets['0'].get('mismatch',0) else 1

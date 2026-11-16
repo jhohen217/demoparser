@@ -61,5 +61,14 @@ class NativeLabelSeamScreenTests(unittest.TestCase):
         row['recorded_weapon_gameplay_state']=50
         self.assertTrue(context(row,previous,rules)[0].endswith('|state:11>50'))
 
+    def test_interpolated_bone_step_does_not_replace_recorded_source_speed(self):
+        rules=dict(self.rules,movement_clock='source_packet_origins')
+        self.assertEqual(context(self.row,self.row,rules)[1],'missing_source_kinematics')
+        row=copy.deepcopy(self.row);row['source_kinematics']=dict(planar_step_per_server_tick=3.36)
+        key,reason=context(row,row,rules)
+        self.assertIsNone(reason);self.assertTrue(key.endswith('|3'))
+        row['label_boundary']['world_root_step']=.2
+        self.assertEqual(context(row,row,rules)[0],key)
+
 
 if __name__=='__main__':unittest.main()

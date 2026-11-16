@@ -48,7 +48,11 @@ def context(row,previous,rules):
     else:return None,'intermediate_stance'
     if not all(k in boundary for k in ['root_relative_max_joint_step','root_relative_max_joint_angle_degrees','world_root_step']):
         return None,'missing_joint_metrics'
-    speed=bisect.bisect_left(rules['root_step_bins'],boundary['world_root_step'])
+    if rules.get('movement_clock')=='source_packet_origins':
+        motion=row.get('source_kinematics')
+        if not motion:return None,'missing_source_kinematics'
+        speed=bisect.bisect_left(rules['root_step_bins'],motion['planar_step_per_server_tick'])
+    else:speed=bisect.bisect_left(rules['root_step_bins'],boundary['world_root_step'])
     key='|'.join([row['pawn_model'],row['weapon_model'],row['bone_order_sha256'],stance,str(speed)])
     if allowed is not None:key+='|state:'+str(states[0])+'>'+str(states[1])
     return key,None
@@ -76,6 +80,7 @@ def boundary_rows(audit,rules,starts=()):
             key,reason=None,'recent_eye_angle_jump'
         rows.append(dict(demo_label=row['demo_label'],previous_demo_label=step['previous_demo_label'],group=key,
                          exclusion=reason,metrics=step,source_motion=row.get('source_motion'),
+                         source_kinematics=row.get('source_kinematics'),
                          gameplay_state=row.get('recorded_weapon_gameplay_state'),
                          all_bone_metrics_retained=True))
     io.require(rows,'Label-boundary observations required')

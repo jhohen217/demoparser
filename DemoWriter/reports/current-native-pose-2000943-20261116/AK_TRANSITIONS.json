@@ -1,0 +1,128 @@
+{
+  "schema": "expanded-native-ak-transition-screen.2000943.v1",
+  "candidate": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\external-r22-public-20261116-v1\\candidate.dem",
+    "bytes": 13421589,
+    "sha256": "AB75B06AF5FDBDDF9DA6903AF86221DF633B95E31DDA1A66933F2C7BB402E441"
+  },
+  "reference": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ak-native-transition-control-2000943-v6\\source-control.dem",
+    "bytes": 1407717,
+    "sha256": "B3A2235476CC89CC553C7F1E5B8B3B780DCC0B9DB794834CC368D0ECD881EE9F"
+  },
+  "evidence": {
+    "capture-plan-v3.json": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ak-transition-seams-2000943-v1\\capture-plan-v3.json",
+      "bytes": 4818,
+      "sha256": "EC9BC27F3ADD1FE93303C4C1FCCEB652372B3AF0C53677B6CD68565F6CC44D43"
+    },
+    "calibration-v3.json": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ak-transition-seams-2000943-v1\\calibration-v3.json",
+      "bytes": 2196940,
+      "sha256": "58990DF3A80C8C6FD336C8719354BF3FD38BD941FC630588E15CB8E60026D0EB"
+    },
+    "comparison-v3.json": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ak-transition-seams-2000943-v1\\comparison-v3.json",
+      "bytes": 208157,
+      "sha256": "B188807B45840CF193F62E8D827F19B99EB8623559902D2C07863697726BFE90"
+    },
+    "genuine-replacement-packet-clock-audit.json": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ak-transition-seams-2000943-v1\\genuine-replacement-packet-clock-audit.json",
+      "bytes": 12794173,
+      "sha256": "13711C7FB63CF36123EA7FB0917F8DF7B6089DCAF58E4F728A996E291C67A162"
+    },
+    "r22-replacement-reference-packet-clock-audit.json": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ak-transition-seams-2000943-v1\\r22-replacement-reference-packet-clock-audit.json",
+      "bytes": 1188455,
+      "sha256": "E7960FEDBA4843BB9AA63C4B3DC2F70E741505B939E56C4029FC87B929127174"
+    },
+    "genuine-source-kinematics-audit.json": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ak-transition-seams-2000943-v1\\genuine-source-kinematics-audit.json",
+      "bytes": 16989922,
+      "sha256": "B108E83E22D8059843FD9D3BA2AEB85043B73A1B787948AE7A82C06AF11FA57D"
+    },
+    "r22-source-kinematics-audit.json": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ak-transition-seams-2000943-v1\\r22-source-kinematics-audit.json",
+      "bytes": 1577130,
+      "sha256": "FBED079A9333E6730D8BB65EC470C7765CDB947243B8CF889EA54A8D8089D60F"
+    },
+    "source-motion-diagnostic.json": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ak-transition-seams-2000943-v1\\source-motion-diagnostic.json",
+      "bytes": 336283,
+      "sha256": "61E42B8FF1A43EACCDCE9F152C1D44193ADB55C415627153BAFABB3163466F03"
+    },
+    "draw-motion-context.json": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ak-transition-seams-2000943-v1\\draw-motion-context.json",
+      "bytes": 12529,
+      "sha256": "1AED95F409105879F44725966CF041B16540A95DCA980D93F8CC59465B376BA1"
+    }
+  },
+  "reference_observation": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\genuine-ak-transition-boundaries-2000943-v2\\result.json",
+    "bytes": 11687387,
+    "sha256": "4D26808FCC700502217BA13B05FCBBBB53DAF51A7629B1DC5F8FAAD0D65C29B4"
+  },
+  "candidate_observation": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-ak-transition-boundaries-2000943-v1\\result.json",
+    "bytes": 1067729,
+    "sha256": "3486FDAA167CDD779AA37179949EE5D0F40E1AA2BF529D1F3E52F1590C86B54C"
+  },
+  "genuine_frames": 5419,
+  "candidate_frames": 505,
+  "source_weapon_identity_mismatches": {
+    "genuine": 0,
+    "candidate": 0
+  },
+  "sealed_comparison": {
+    "all": {
+      "excluded_from_locomotion_screen": 60,
+      "within_genuine_reference_envelope": 54,
+      "uncovered_reference_group": 43,
+      "outside_genuine_reference_envelope": 2
+    },
+    "focus": {
+      "within_genuine_reference_envelope": 26,
+      "outside_genuine_reference_envelope": 2,
+      "uncovered_reference_group": 7
+    },
+    "focus_labels": [
+      27,
+      61
+    ],
+    "calibration_preceded_candidate_process": true
+  },
+  "outliers": [
+    {
+      "tick": 31,
+      "joint": "ankle_R",
+      "joint_step": 5.1612345420196855
+    },
+    {
+      "tick": 32,
+      "joint": "ankle_R",
+      "joint_step": 5.257813105738646
+    }
+  ],
+  "diagnostic": {
+    "post_hoc": true,
+    "qualification": false,
+    "focus": {
+      "uncovered_reference_group": 9,
+      "within_genuine_reference_envelope": 26
+    },
+    "finding": "Candidate source ticks31/32 move at121.04/126.73 units/s, while genuine steady running is215. Interpolated first-per-label bone steps were incorrectly serving as player-speed bins. The two sealed-screen outliers lack a matching true-source-speed reference; they are not established converter faults."
+  },
+  "source_change": "Optional --kinematic-fields joins exact body-component cell/offset positions, body rotation and preceding packet snapshot using explicit source server-tick intervals. Planned movement_clock=source_packet_origins conditions reference groups on recorded motion; prior plans/results remain unchanged.",
+  "tests": {
+    "passed": 19
+  },
+  "frames_saved": 0,
+  "owned_sessions_closed": true,
+  "conversion_qualified": false,
+  "promoted": false,
+  "next": [
+    "Collect genuine low/medium-speed draw and direction-change controls matching the source-motion ranges, including enough draw-end and crouch-boundary samples.",
+    "Freeze a source-motion-conditioned plan and reference limits before a fresh candidate process, then repeat numeric comparison.",
+    "Extend source-selected native body/action/presentation checks to the independent full-match roster; rendered visibility/lighting and full upgrader qualification remain open."
+  ]
+}

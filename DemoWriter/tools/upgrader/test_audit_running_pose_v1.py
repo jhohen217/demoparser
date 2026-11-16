@@ -1,5 +1,5 @@
 import unittest
-from .audit_running_pose_v1 import resident_path, observed_weapon_classes, state_phases,motion_value,snapshot_label,packet_server_clock
+from .audit_running_pose_v1 import resident_path, observed_weapon_classes, state_phases,motion_value,snapshot_label,packet_server_clock,source_kinematics
 from .external_cs2_upgrader_v1 import wire
 from bitarray import bitarray
 from bitarray.util import int2ba
@@ -41,6 +41,16 @@ class RunningPoseAuditTests(unittest.TestCase):
         packets=[2,4,6];observed=[4,5,6]
         self.assertEqual([snapshot_label(packets,t) for t in observed],[4,4,6])
         self.assertEqual(observed,[4,5,6]);self.assertIsNone(snapshot_label(packets,1))
+
+    def test_source_motion_crosses_cells_and_uses_recorded_tick_gap(self):
+        previous=dict(m_cellX=31,m_cellY=32,m_cellZ=32,m_vecX=511.,m_vecY=0.,m_vecZ=0.,
+                      m_angRotation=[0,90,0],m_angEyeAngles=[0,-179,0])
+        current=dict(previous,m_cellX=32,m_vecX=3.)
+        value=source_kinematics(current,previous,2)
+        self.assertEqual(value['planar_step_per_server_tick'],2)
+        self.assertEqual(value['movement_relative_body_degrees'],-90)
+        self.assertEqual(value['movement_relative_eye_degrees'],179)
+        with self.assertRaises(ValueError):source_kinematics(current,previous,0)
 
     def frame(self,label,server_tick,full=False):
         tick=wire.encvar(8)+wire.encvar(server_tick);bits=int2ba(4,length=6,endian='little')
