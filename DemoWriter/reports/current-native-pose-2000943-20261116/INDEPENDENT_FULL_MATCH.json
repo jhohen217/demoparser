@@ -1,0 +1,115 @@
+{
+  "schema": "independent-full-nuke-native-playback.2000943.v1",
+  "full_run_source_commit": "51b9f801",
+  "source": {
+    "path": "D:\\demoparser\\src\\demoparser_rust\\testdemo\\1-1b284e17-e8de-4644-bf3d-19c705f5a08b.dem",
+    "bytes": 424563984,
+    "sha256": "102D5A6432ECA49C89185B94768B1A139573D17307D3C433FB5BDFE8AB5C0264"
+  },
+  "candidate": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-nuke-full-public-20261116-v1\\candidate.dem",
+    "bytes": 339922735,
+    "sha256": "816F423586B51ACD0861835720B337A0194ACFF953C9DA10EC9544FD73DFF66C"
+  },
+  "original_protocol": 14055,
+  "original_header": 10231,
+  "map": "de_nuke",
+  "candidate_protocol": 14155,
+  "qualified_native_build": "1.41.9.7/2000943",
+  "scope": "Independent full recording: offline checks, natural end traversal at16x and separately checked exact paused seeks. This is not full conversion/presentation qualification.",
+  "evidence": {
+    "public_receipt": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-nuke-full-public-20261116-v1\\receipt.json",
+      "bytes": 6175,
+      "sha256": "660B426D84D27C9A01F7B9A480F214FA3A5726A2A12C94D0EDB225F7B029EEB4"
+    },
+    "independence": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-nuke-full-public-20261116-v1\\independence.json",
+      "bytes": 2969,
+      "sha256": "28A1EB9CD2DBFE69254036CAF2C9EDC1220925249B612B290045B212280A5507"
+    },
+    "frames": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-nuke-full-public-20261116-v1\\source-frame-index.json",
+      "bytes": 908,
+      "sha256": "CAF71A4A943A02408A12A6E3A8261C9EDD00DBAB289079F660D8CFDFC6C47FF6"
+    },
+    "playback": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-nuke-full-native-2000943-v1\\result.json",
+      "bytes": 64520,
+      "sha256": "970CEC14734E448E2242B9121FEA0CB9829D0724EF14E7CE956ACCFA1DBAA872"
+    },
+    "exact_seeks": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-nuke-full-exact-seeks-2000943-v1\\result.json",
+      "bytes": 31085,
+      "sha256": "63DDF2B97122D261A3B5F4460F0E951835B313C82F8493C5D8B5B9FF9378F0C7"
+    },
+    "r22_regression": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\external-r22-full-input-regression-20261116-v1\\receipt.json",
+      "bytes": 6544,
+      "sha256": "665D032AA4E11955BB893271955491ED197309BB51767811547879966EDD48E6"
+    },
+    "noop_regression": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\noop-weapon-repair-regression-20261116-v1\\regression.json",
+      "bytes": 583,
+      "sha256": "FCBB66F8F8483A99297DB16EB17DA39455A7C9220C439053FB41DF489784AC4D"
+    },
+    "retirement": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-nuke-full-retirement-results-20261116-v1.json",
+      "bytes": 2054,
+      "sha256": "08FF241582358FF41DF19E55D7A39913DB70B5DF5C8FA187E17521357F7ADE81"
+    }
+  },
+  "packet_last_tick": 188322,
+  "checkpoint_count": 50,
+  "events": {
+    "source": 19885,
+    "candidate": 19885,
+    "identical_order_and_values": true
+  },
+  "weapon_model_writes": 0,
+  "map_model_writes": 224,
+  "offline_checks": {
+    "structural": 0,
+    "packet_roundtrip": 0,
+    "light_probe_binding": 0
+  },
+  "natural_end_observed": true,
+  "natural_timescale": 16,
+  "acknowledged_seek_targets": [
+    100,
+    3840,
+    3841,
+    96000,
+    153600,
+    1000,
+    187500
+  ],
+  "exact_paused_seek_targets": [
+    100,
+    3840,
+    3841,
+    96000,
+    153600,
+    1000,
+    187500
+  ],
+  "owned_processes_closed": true,
+  "frames_saved": 0,
+  "retention": {
+    "deleted_files": 8,
+    "deleted_bytes": 1499770269,
+    "candidate_preserved": true,
+    "original_preserved": true,
+    "free_bytes": 321634680832
+  },
+  "r22_candidate_reproduced_exactly": true,
+  "native_playback_qualified": true,
+  "native_exact_seeks_qualified": true,
+  "conversion_qualified": false,
+  "promoted": false,
+  "next": [
+    "Qualify remaining animation/action/seam and presentation behavior; resource and traversal passes do not establish rendered visibility or lighting.",
+    "Extend source-selected pose observations to the independent roster and larger tick range.",
+    "Finish public workflow qualification and commit remaining source, then obtain user promotion decision."
+  ]
+}

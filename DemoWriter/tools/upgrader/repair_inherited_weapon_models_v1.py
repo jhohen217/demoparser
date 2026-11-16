@@ -100,9 +100,14 @@ def repair(source, work, output, *, toolset=None):
         (work/'scheduler.log').write_text(proc.stdout+proc.stderr,encoding='utf8')
         applied = re.findall(r'applied (\d+) scheduled entity-field writes;',proc.stdout)
         io.require(proc.returncode == 0 and applied == [str(len(schedule['writes']))], 'Exact model-create write count required')
+        after_ref, after = audit(output,work/'after.json')
     else:
         shutil.copyfile(source,output)
-    after_ref, after = audit(output,work/'after.json')
+        io.require(pin_demo(output)['sha256']==source_ref['sha256'],'No-op model copy differs from audited source')
+        # The before audit already proves these exact bytes. Do not parse a
+        # whole match twice when no create needs correction.
+        after_ref,after=before_ref,before
+        receipt['after_audit_reused_identical_bytes']=True
     io.require(not after['matches'], 'Unavailable weapon model references remain in effective creates/packet writes')
     io.require(pin_demo(source) == source_ref and io.pin(typed) == typed_ref and io.pin(scheduler) == scheduler_ref,
                'Model correction inputs/tools changed')

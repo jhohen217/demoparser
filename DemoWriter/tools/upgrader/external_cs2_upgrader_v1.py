@@ -162,10 +162,12 @@ def main(argv=None):
         receipt['status'] = 'CONVERTER_REJECTED'; save()
         raise ValueError('Converter refused input; see conversion.log')
     receipt['converter_output'] = pin_demo(converted)
+    receipt['status']='CONVERTER_CHECKED';save()
     try:
         from .repair_inherited_weapon_models_v1 import repair
         model_ref, model_report = repair(converted,args.out/'models',weapons,toolset=toolset)
         receipt['weapon_models'] = dict(receipt=model_ref,writes=model_report['writes'],status=model_report['status'])
+        receipt['status']='WEAPON_MODELS_CHECKED';save()
     except Exception:
         receipt['status'] = 'MODEL_REPAIR_FAILED'; save()
         raise
@@ -174,6 +176,7 @@ def main(argv=None):
         map_ref,map_report=repair_brushes(weapons,args.out/'map-models',candidate,
                                          Path(__file__).parent/'profiles/nuke_windows_2000943.json',toolset=toolset)
         receipt['map_models']=dict(receipt=map_ref,writes=map_report['writes'],status=map_report['status'])
+        receipt['status']='MAP_MODELS_CHECKED';save()
     except Exception:
         receipt['status']='MAP_MODEL_REPAIR_FAILED';save()
         raise
@@ -191,6 +194,7 @@ def main(argv=None):
         audit = subprocess.run(cmd, capture_output=True, text=True, timeout=300)
         (args.out/(name+'.log')).write_text(audit.stdout+audit.stderr, encoding='utf8')
         receipt[name] = dict(exit_code=audit.returncode, command=cmd)
+        save()
         if audit.returncode:
             receipt['status'] = 'OFFLINE_AUDIT_FAILED'; save()
             raise ValueError(name+' failed')

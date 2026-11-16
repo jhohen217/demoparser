@@ -24,6 +24,15 @@ def passed(report, seeks):
             [(s['target'],s['acknowledged']) for s in report.get('seeks',[])]==[(t,True) for t in seeks])
 
 
+def exact_seeks_passed(report,seeks):
+    return (report.get('state')=='completed_observations' and report.get('exact_seeks') is True and
+            report.get('seeks_only') is True and not report.get('fatal_lines') and
+            report.get('owned_process_closed') is True and report.get('process_exit_code')==0 and
+            all(report.get(k) is True for k in ('source_unchanged','runtime_unchanged','version_unchanged','alias_removed')) and
+            [(s['target'],s.get('actual_paused_label'),s.get('stable_paused_label')) for s in report.get('seeks',[])]==
+            [(t,t,True) for t in seeks])
+
+
 def sha(path):
     with Path(path).open('rb') as f:
         return hashlib.file_digest(f, 'sha256').hexdigest().upper()
@@ -37,6 +46,8 @@ def main():
     p.add_argument('--last-tick', type=int, default=6570)
     p.add_argument('--playback-timescale',type=int,choices=[1,2,4,8,16],default=4,
                    help='Natural traversal speed; seeks reload at normal speed')
+    p.add_argument('--exact-seeks-only',action='store_true',help='Separate paused-label gate; does not claim full traversal')
+    p.add_argument('--opening-tick',type=int,choices=[0,1],default=1,help='First usable checkpoint: full matches0, saved round clips1')
     p.add_argument('--seeks', type=int, nargs='+', default=[1,1000,3840,3841,4800,1000,6200])
     a = p.parse_args()
     fresh_directory(a.out)
@@ -65,6 +76,7 @@ def main():
     report = dict(source=str(a.demo), source_sha256=source_hash, runtime=str(exe), runtime_sha256=runtime_hash,
                   producer=io.pin(__file__),steam_inf=version,frames_saved=0,dll_injection=False,
                   process_memory_writes=0,engine_function_calls=0,seeks=[],state='starting',alias=str(staged))
+    report.update(exact_seeks=a.exact_seeks_only,seeks_only=a.exact_seeks_only)
     launched = time.monotonic()
     log = (a.out / 'netcon.private.log').open('w', encoding='utf8')
 
@@ -150,18 +162,37 @@ def main():
             raise RuntimeError('NetCon readiness missing')
         report['opening'] = load(); report['state'] = 'playing'; save()
         # Full initial traversal from the opening, then independently acknowledged seeks.
-        send('demo_timescale '+str(a.playback_timescale), 'demo_resume')
-        report['natural_timescale']=a.playback_timescale
-        natural_seconds = max(35, a.last_tick / (64 * a.playback_timescale) + 10)
-        text = read(natural_seconds)
-        send('demo_pause', 'demo_info', 'demo_marktick')
-        text += read(2)
-        report['natural_traversal_seconds'] = natural_seconds
-        report['natural_end_observed'] = 'Demo playback finished (' in text
-        report['natural_terminal_diagnostics'] = text[-5000:]
-        save()
-        report['reload'] = load()
+        if not a.exact_seeks_only:
+            send('demo_timescale '+str(a.playback_timescale), 'demo_resume')
+            report['natural_timescale']=a.playback_timescale
+            natural_seconds = max(35, a.last_tick / (64 * a.playback_timescale) + 10)
+            text = read(natural_seconds)
+            send('demo_pause', 'demo_info', 'demo_marktick')
+            text += read(2)
+            report['natural_traversal_seconds'] = natural_seconds
+            report['natural_end_observed'] = 'Demo playback finished (' in text
+            report['natural_terminal_diagnostics'] = text[-5000:]
+            save()
+            report['reload'] = load()
         for tick in a.seeks:
+            if a.exact_seeks_only:
+                attempts=[]
+                for attempt in range(5):
+                    for destination in (a.opening_tick,tick):
+                        send('demo_timescale .01','demo_goto '+str(destination)+' 0 1')
+                        text='';deadline=time.monotonic()+30
+                        while time.monotonic()<deadline:
+                            text+=read(.05)
+                            if f'finished at tick {destination}' in text:break
+                        else:raise RuntimeError('Missing exact seek acknowledgement '+str(destination))
+                    send('demo_pause','demo_marktick');labels=re.findall(r'Marked tick (\d+) in',read(.3))
+                    io.require(len(labels)==1,'One exact paused label required');actual=int(labels[0]);attempts.append(actual)
+                    if actual==tick:break
+                send('demo_marktick');stable=re.findall(r'Marked tick (\d+) in',read(.3))==[str(tick)]
+                report['seeks'].append(dict(target=tick,acknowledged=True,actual_paused_label=actual,
+                                           stable_paused_label=stable,attempt_labels=attempts));save()
+                io.require(actual==tick and stable,'Exact paused seek label differs from request')
+                continue
             send('demo_gototick ' + str(tick), 'demo_resume')
             text = ''; deadline = time.monotonic() + 30
             while time.monotonic() < deadline:
@@ -212,7 +243,7 @@ def main():
         report['alias_removed'] = not staged.exists()
         save()
     print(json.dumps({k: v for k, v in report.items() if k not in ('opening', 'reload', 'seeks', 'natural_terminal_diagnostics')}))
-    return 0 if passed(report,a.seeks) else 1
+    return 0 if (exact_seeks_passed(report,a.seeks) if a.exact_seeks_only else passed(report,a.seeks)) else 1
 
 
 if __name__ == '__main__':
