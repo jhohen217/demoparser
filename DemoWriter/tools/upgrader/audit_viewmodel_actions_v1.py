@@ -6,6 +6,7 @@ events, exact identities, selected weapon state and complete timing vectors.
 import argparse
 import csv
 import json
+import os
 from pathlib import Path
 import subprocess
 
@@ -32,6 +33,7 @@ def main(argv=None):
     parser.add_argument('--capture',type=Path,required=True)
     parser.add_argument('--out',type=Path,required=True)
     parser.add_argument('--after-reload',type=int,default=210)
+    parser.add_argument('--from-tick',type=int,help='Include an observed draw before the action window')
     args=parser.parse_args(argv);fresh_directory(args.out)
     capture_ref,capture=io.document(args.capture)
     io.require(capture['schema']=='native-weapon-idle-control.2000943.v1'
@@ -46,8 +48,9 @@ def main(argv=None):
     io.require(fires and len(reloads)==1 and 1<=args.after_reload<=512,
                'One bounded fire/reload control window required')
     classes,packets=class_and_packet_index(source['path'])
-    first,last=fires[0]['tick']-5,min(reloads[0]['tick']+args.after_reload,packets[-1])
-    io.require(last-first<=1024 and set(range(first,last+1))<=set(packets),
+    first=(fires[0]['tick']-5 if args.from_tick is None else args.from_tick)
+    last=min(reloads[0]['tick']+args.after_reload,packets[-1])
+    io.require(0<=last-first<=2048 and set(range(first,last+1))<=set(packets),
                'Every control tick must have an actual source packet')
     args.out.mkdir();tools=Toolset();timeline=args.out/'weapon-timeline.csv'
     subprocess.run([str(tools.tool('demo-writer')),'weapon-timeline',source['path'],
@@ -74,20 +77,27 @@ def main(argv=None):
     io.require(all(len(rows)==1 for rows in selected.values()),'Unique resident control fields required')
     paths={name:rows[0]['field_path'] for name,rows in selected.items()}
     pawn_class,timing=timing_field(source['path'])
-    query=args.out/'queries.json';query.write_text(json.dumps(dict(queries=[q
+    queries=[q
         for tick in range(first,last+1) for q in (
             dict(tick=tick,entity_id=pawn_index,serial=pawn>>14,class_id=pawn_class,
                  field_paths=[timing+[i] for i in range(64)]),
             dict(tick=tick,entity_id=handle&16383,serial=handle>>14,class_id=class_id,
-                 field_paths=list(paths.values())))])))
-    rows=audit(query);by_tick={tick:dict(timing={},source={}) for tick in range(first,last+1)}
+                 field_paths=list(paths.values())))]
+    query=args.out/'queries.json';query.write_text(json.dumps(dict(queries=queries)))
+    by_tick={tick:dict(timing={},source={}) for tick in range(first,last+1)}
     names={tuple(path):name for name,path in paths.items()}
-    for row in rows:
-        if row['value']=='<absent/default>':continue
-        point=by_tick[row['tick']]
-        if row['entity_id']==pawn_index:
-            point['timing'][row['field_path'][-1]]=scalar(row['value'])
-        else:point['source'][names[tuple(row['field_path'])]]=scalar(row['value'])
+    # Bounded batches avoid allocating a full raw field export for a longer
+    # draw-to-reload reference. Only selected values survive each batch.
+    batch_query=args.out/'batch-query.json';batches=0
+    for offset in range(0,len(queries),512):
+        batch_query.write_text(json.dumps(dict(queries=queries[offset:offset+512])))
+        for row in audit(batch_query):
+            if row['value']=='<absent/default>':continue
+            point=by_tick[row['tick']]
+            if row['entity_id']==pawn_index:
+                point['timing'][row['field_path'][-1]]=scalar(row['value'])
+            else:point['source'][names[tuple(row['field_path'])]]=scalar(row['value'])
+        batches+=1
     samples=[]
     for tick,point in by_tick.items():
         values=point['timing'];io.require(sorted(values)==list(range(len(values))),
@@ -96,12 +106,16 @@ def main(argv=None):
         io.require(document['padding_bits']<8 and set(point['source'])==set(wanted),
                    'Complete timing vector and source signal set required')
         samples.append(dict(tick=tick,source=point['source'],native_hex=raw.hex()))
+    io.require(pin_demo(source['path'])==source,'Recorded source changed during audit')
+    io.ordinary_path(batch_query,(args.out,))
+    subprocess.run(['powershell.exe','-NoProfile','-Command','Remove-Item -LiteralPath $env:ACTION_BATCH_QUERY -ErrorAction Stop'],
+        env={**os.environ,'ACTION_BATCH_QUERY':str(batch_query)},check=True,capture_output=True)
     result=dict(schema='native-viewmodel-action-reference.v1',producer=io.pin(__file__),
         capture=capture_ref,source=source,source_weapon=held,source_events=events,
         pawn_identity=dict(index=pawn_index,class_id=pawn_class,serial=pawn>>14),
         timing_path=timing,weapon_class_id=class_id,weapon_field_paths=paths,
         interval=interval_from_source(source['path']),timeline=io.pin(timeline),query=io.pin(query),
-        toolset=tools.receipt(),samples=samples,
+        toolset=tools.receipt(),samples=samples,raw_audit_batches=batches,
         source_unchanged=pin_demo(source['path'])==source,full_raw_field_export_retained=False,
         frames_saved=0,conversion_qualified=False)
     (args.out/'reference.json').write_text(json.dumps(result,indent=2)+'\n')

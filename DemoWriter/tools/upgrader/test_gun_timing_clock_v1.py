@@ -19,6 +19,14 @@ def cursor():
 
 
 class GunTimingClockTests(unittest.TestCase):
+    def test_a_looping_idle_is_not_seeded_without_its_source_phase(self):
+        root,graph,_=gun_fixture()
+        with patch('tools.upgrader.gun_timing_clock_v1.gun_action_profile',
+                   return_value=dict(idle=dict(m_flDuration=.033299997448921204))):
+            with self.assertRaisesRegex(ValueError,'Looping idle requires'):
+                GunTimingClock(root,graph,{},'weapon_fiveseven',first_tick=0,interval=1/64,
+                    action_scale=1,seed='static_idle',empty_overlay_tracks=True)
+
     def test_repeated_action_sequences_keep_one_clock_and_gameplay_stage(self):
         clock=cursor();seen={}
         actions={t:'fire' for t in (1391,1397,1403,1410,1720)}

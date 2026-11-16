@@ -1,0 +1,63 @@
+import unittest
+from unittest.mock import patch
+
+from .source_weapon_timing_sequence_v1 import SourceWeaponTimingSequence
+from .test_source_action_timing_v1 import gun_fixture
+
+
+def fixture():
+    root,graph,shoot=gun_fixture()
+    profile=dict(shoot=shoot,reload=dict(shoot,m_flDuration=2),
+        idle=dict(shoot,m_flDuration=0,m_nNumFrames=1),attack_state=25,actions_state=50,
+        attack_complete_remaining=.1,return_duration=.2,attack_to_reload_duration=.2,
+        reload_transition_duration=.2,reload_return_duration=.2,reload_add_ammo_time=.5)
+    class Bank:
+        def get(self,name):return root
+        def weapon(self,name):return root,graph,{}
+    sequence=SourceWeaponTimingSequence(Bank(),pawn_index=421,class_id=45,serial=671,
+        interval=1/64,action_scale=1,empty_overlay_tracks=True)
+    return sequence,profile
+
+
+def advance(sequence,tick=1,**values):
+    args=dict(tick=tick,identity=(421,45,671),weapon_handle=123,
+        weapon='weapon_fiveseven',ammo=None)
+    args.update(values);return sequence.advance(**args)
+
+
+class SourceWeaponTimingSequenceTests(unittest.TestCase):
+    def test_checkpoint_is_read_only_and_a_source_seed_is_explicit(self):
+        sequence,profile=fixture()
+        with patch('tools.upgrader.gun_timing_clock_v1.gun_action_profile',return_value=profile):
+            first=advance(sequence,seed='static_idle')
+            for _ in range(3):self.assertEqual(sequence.snapshot(tick=1,identity=(421,45,671)),first)
+            self.assertEqual(sequence.clock.next_tick,2)
+            advance(sequence,2)
+        other,_=fixture()
+        with self.assertRaises(ValueError):advance(other)
+
+    def test_generation_mismatch_cannot_advance_or_silently_resume_a_clock(self):
+        sequence,profile=fixture()
+        with patch('tools.upgrader.gun_timing_clock_v1.gun_action_profile',return_value=profile):
+            advance(sequence,seed='static_idle')
+            with self.assertRaises(ValueError):advance(sequence,2,identity=(421,45,672))
+            self.assertEqual(sequence.clock.next_tick,2)
+            with self.assertRaises(ValueError):advance(sequence,2)
+
+    def test_gap_and_same_handle_item_change_do_not_reseed(self):
+        for update in (dict(tick=3),dict(tick=2,weapon='weapon_glock'),dict(tick=2,seed='draw')):
+            sequence,profile=fixture()
+            with patch('tools.upgrader.gun_timing_clock_v1.gun_action_profile',return_value=profile):
+                advance(sequence,seed='static_idle')
+                with self.assertRaises(ValueError):advance(sequence,**update)
+
+    def test_an_unqualified_outgoing_shot_is_a_gap_instead_of_an_idle_substitute(self):
+        sequence,profile=fixture()
+        with patch('tools.upgrader.gun_timing_clock_v1.gun_action_profile',return_value=profile):
+            advance(sequence,seed='static_idle');advance(sequence,2,action='fire')
+            with self.assertRaisesRegex(ValueError,'Outgoing gun action/draw'):
+                advance(sequence,3,weapon_handle=124,seed='draw')
+            with self.assertRaises(ValueError):sequence.snapshot(tick=2,identity=(421,45,671))
+
+
+if __name__=='__main__':unittest.main()

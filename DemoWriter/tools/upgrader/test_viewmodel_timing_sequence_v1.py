@@ -38,6 +38,15 @@ def knife_inputs():
 
 
 class ViewmodelTimingSequenceTests(unittest.TestCase):
+    def test_gun_layer_loop_transition_keeps_native_previous_output_at_all_boundaries(self):
+        args=list(clock_inputs(True));args[3]=dict(args[3],m_flDuration=.033299997448921204,m_nNumFrames=2)
+        clock=DrawIdleClock(*args,first_held_tick=597,interval=1/64,action_scale=1)
+        for tick in range(597,669):
+            payload=clock.advance(tick)
+            if tick in (655,656,667):
+                child=decode(payload)['root']['children'][0]['node']
+                self.assertEqual(child['a']['fraction_u16'],{655:59391,656:30750,667:36632}[tick])
+
     def test_single_pass_matches_point_builder_across_draw_transition_and_loops(self):
         for looping in (False, True):
             args = clock_inputs(looping)

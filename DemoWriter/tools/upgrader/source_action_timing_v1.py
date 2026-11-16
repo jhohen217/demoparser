@@ -101,12 +101,13 @@ class LinearClipTransitionClock:
 
     def __init__(self, *, first_tick, source_duration, target_duration,
                  transition_duration, interval, action_scale, initial_time,
-                 advance_target_on_entry=True):
+                 advance_target_on_entry=True,target_loops=False):
         values=(source_duration,target_duration,transition_duration,interval,action_scale,initial_time)
         if (type(first_tick) is not int or first_tick < 0 or not all(math.isfinite(v) for v in values)
                 or source_duration < 0 or target_duration < 0 or transition_duration <= 0
                 or not 0 < interval <= .1 or action_scale <= 0 or not 0 <= initial_time <= 1
-                or type(advance_target_on_entry) is not bool):
+                or type(advance_target_on_entry) is not bool or type(target_loops) is not bool
+                or target_loops and target_duration<=0):
             raise ValueError('Finite compiled durations and an explicit source clock required')
         self.first = self.next_tick = first_tick
         self.source_duration,self.target_duration = source_duration,target_duration
@@ -116,13 +117,15 @@ class LinearClipTransitionClock:
         self.current = f32(initial_time)
         self.complete = False
         self.advance_target_on_entry = advance_target_on_entry
+        self.target_loops = target_loops
 
     def advance(self, tick):
         if type(tick) is not int or tick != self.next_tick:
             raise ValueError('One chronological transition update per source tick required')
         previous = self.current
         if self.target_duration > 0 and (tick != self.first or self.advance_target_on_entry):
-            self.target_time = min(1.0,f32(self.target_time+f32(self.step/self.target_duration)))
+            value=f32(self.target_time+f32(self.step/self.target_duration))
+            self.target_time=(f32(value-int(value)) if value>1 else value) if self.target_loops else min(1.0,value)
         if not self.complete:
             self.progress = f32(self.progress+f32(self.step/self.transition_duration))
             self.complete = self.progress >= 1
@@ -161,7 +164,7 @@ def selected_clip_nodes(graph,clips,found):
     return resource,value
 
 
-def gun_action_profile(graph, clips, *, weapon=None, source_ammo=None):
+def gun_action_profile(graph, clips, *, weapon=None, source_ammo=None,allow_looping_idle=False):
     """Select unambiguous compiled clips and transition values, without donors."""
     paths,nodes=graph['m_nodePaths'],graph['m_nodes']
     def node(path,kind):
@@ -189,8 +192,13 @@ def gun_action_profile(graph, clips, *, weapon=None, source_ammo=None):
     if reload_clip('actions/Actions/SM/Reload/SM/Reload1')[0]!=reload_resource:
         raise ValueError('Reload stages need distinct clip selection')
     idle_resource,idle=clip('actions/Actions/SM/Idle')
-    if idle['m_flDuration']!=0 or idle['m_nNumFrames']!=1:
-        raise ValueError('This action window requires an explicitly seeded static idle')
+    if idle['m_flDuration']>0:
+        idle_nodes=[n for p,n in zip(paths,nodes) if p.startswith('actions/Actions/SM/Idle/')
+            and n['_class']=='CNmClipNode::CDefinition' and n['m_nDataSlotIdx']>=0]
+        if allow_looping_idle is not True or any(not n['m_bAllowLooping'] for n in idle_nodes):
+            raise ValueError('This action window requires an explicitly seeded static idle or a source-seeded looping clock')
+    elif idle['m_flDuration']!=0 or idle['m_nNumFrames']!=1:
+        raise ValueError('Invalid compiled static idle')
     events=[e for e in attack['m_timedRemainingEvents'] if e['m_ID']=='WPN_ACTION_COMPLETE']
     if (len(events)!=1 or events[0]['m_comparisionOperator']!='LessThanEqual'
             or attack['m_bUseActualElapsedTimeInStateForTimedEvents']):

@@ -24,6 +24,17 @@ def gun_fixture():
 
 
 class SourceActionTimingTests(unittest.TestCase):
+    def test_looping_transition_target_wraps_and_keeps_the_exact_endpoint(self):
+        args=dict(first_tick=0,source_duration=1,target_duration=1/32,
+            transition_duration=.2,interval=1/64,action_scale=1,initial_time=0)
+        loop=LinearClipTransitionClock(**args,target_loops=True)
+        clamped=LinearClipTransitionClock(**args)
+        phases=[]
+        for tick in range(3):
+            loop.advance(tick);clamped.advance(tick);phases.append(loop.target_time)
+        self.assertEqual(phases,[.5,1,.5])
+        self.assertEqual(clamped.target_time,1)
+
     def test_shot_reset_preserves_prior_output_time(self):
         _,_,clip=gun_fixture()
         clock=SingleEventClipClock(clip,first_tick=1837,interval=1/64,action_scale=1,initial_time=0)

@@ -7,6 +7,8 @@ they must be reported as coverage gaps before any conversion is qualified.
 """
 import math
 
+from .build_viewmodel_draw_timing_v1 import f32
+
 from .source_action_timing_v1 import (
     SingleEventClipClock,LinearClipTransitionClock,gun_action_profile,make_recipe,select_action_clip,reload_add_ammo_time,
 )
@@ -21,10 +23,13 @@ class GunTimingClock:
                 or not math.isfinite(action_scale) or action_scale<=0 or empty_overlay_tracks is not True):
             raise ValueError('Explicit source seed, clock and inactive overlays required')
         self.root,self.graph,self.clips,self.weapon=root_graph,weapon_graph,clips,weapon
-        self.profile=gun_action_profile(weapon_graph,clips,weapon=weapon,source_ammo=initial_ammo)
+        self.profile=gun_action_profile(weapon_graph,clips,weapon=weapon,source_ammo=initial_ammo,allow_looping_idle=True)
+        if seed=='static_idle' and self.profile['idle']['m_flDuration']!=0:
+            raise ValueError('Looping idle requires a source-observed draw or an independently qualified phase seed')
         self.source_ammo_required=initial_ammo is not None
         self.first=self.next_tick=first_tick
         self.interval,self.scale=interval,action_scale
+        self.step=f32(interval*action_scale)
         self.phase='idle' if seed=='static_idle' else 'draw'
         self.current=0.0
         self.clock=None
@@ -40,10 +45,10 @@ class GunTimingClock:
                 node('actions/Actions/SM/Deploying'),node('actions/Actions/SM/Global Transitions/Idle'),
                 weapon,first_held_tick=first_tick,interval=interval,action_scale=action_scale)
 
-    def _transition(self,tick,source_duration,target_duration,duration,*,advance_entry=True):
+    def _transition(self,tick,source_duration,target_duration,duration,*,advance_entry=True,target_loops=False):
         return LinearClipTransitionClock(first_tick=tick,source_duration=source_duration,
             target_duration=target_duration,transition_duration=duration,interval=self.interval,
-            action_scale=self.scale,initial_time=self.current,advance_target_on_entry=advance_entry)
+            action_scale=self.scale,initial_time=self.current,advance_target_on_entry=advance_entry,target_loops=target_loops)
 
     def advance(self,tick,*,action=None,ammo_after_shot=None,ammo_before_reload=None):
         if self.terminal_error:
@@ -82,7 +87,7 @@ class GunTimingClock:
                     resource,clip=selected[0];profile['reload']=clip;profile['resources']['reload']=resource
                     profile['reload_add_ammo_time']=reload_add_ammo_time(clip)
                 attack=self.phase=='fire'
-                self.clock=self._transition(tick,profile['shoot']['m_flDuration'] if attack else 0,
+                self.clock=self._transition(tick,profile['shoot']['m_flDuration'] if attack else profile['idle']['m_flDuration'],
                     profile['reload']['m_flDuration'],profile['attack_to_reload_duration']
                     if attack else profile['reload_transition_duration'],advance_entry=attack)
                 self.reload_end=tick+math.ceil(profile['reload']['m_flDuration']/
@@ -103,13 +108,19 @@ class GunTimingClock:
             elif self.phase=='fire' or self.phase=='reload' and tick>self.reload_end:
                 attack=self.phase=='fire'
                 self.clock=self._transition(tick,profile['shoot']['m_flDuration'] if attack
-                    else profile['reload']['m_flDuration'],0,profile['return_duration']
-                    if attack else profile['reload_return_duration'])
+                    else profile['reload']['m_flDuration'],profile['idle']['m_flDuration'],profile['return_duration']
+                    if attack else profile['reload_return_duration'],target_loops=profile['idle']['m_flDuration']>0)
                 before,self.current=self.clock.advance(tick);self.phase='return'
             elif self.phase in ('return','reload'):
                 before,self.current=self.clock.advance(tick)
                 if self.phase=='return' and self.clock.complete:self.phase='idle'
-            else:before=self.current=0.0
+            else:
+                before=self.current
+                duration=profile['idle']['m_flDuration']
+                if duration>0:
+                    self.current=f32(self.current+f32(self.step/duration))
+                    if self.current>1:self.current=f32(self.current-int(self.current))
+                else:self.current=0.0
             data=make_recipe(self.root,self.graph,self.weapon,previous=before,current=self.current,
                              evaluated_states=evaluated,empty_overlay_tracks=True)
             state=50

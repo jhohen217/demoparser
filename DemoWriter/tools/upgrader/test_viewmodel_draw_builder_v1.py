@@ -29,6 +29,13 @@ def resources():
 
 
 class ViewmodelDrawBuilderTests(unittest.TestCase):
+    def test_nonbinary_draw_duration_uses_native_f32_accumulation(self):
+        root,child,clip=resources();clip['m_flDuration']=1.1999999284744263
+        for updates,expected in ((39,33280),(64,54612)):
+            payload,_=build_standalone_draw(root,child,clip,'weapon_fiveseven',
+                tick=updates-1,first_held_tick=0,interval=1/64,action_scale=1,source_gameplay_state=11)
+            self.assertEqual(decode(payload)['root']['b']['fraction_u16'],expected)
+
     def build(self, *graphs, **overrides):
         args=dict(tick=27218,first_held_tick=27209,interval=1/64,action_scale=1,source_gameplay_state=11)
         args.update(overrides)

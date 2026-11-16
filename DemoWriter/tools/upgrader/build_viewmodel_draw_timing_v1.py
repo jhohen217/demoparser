@@ -40,6 +40,19 @@ def sync_time(clip, seconds):
     return fraction_time(percentage)
 
 
+def draw_times(clip,updates,interval,action_scale):
+    """Advance the native f32 normalized clock, without elapsed-time division."""
+    sync_time(clip,0)
+    if type(updates) is not int or not 1<=updates<=4096:
+        raise ValueError('Bounded uninterrupted draw clock required')
+    delta=f32(f32(interval*action_scale)/clip['m_flDuration'])
+    previous=current=0.0
+    for _ in range(updates):
+        previous=current;current=f32(current+delta)
+    if current>1:raise ValueError('Draw extends beyond its unlooped clip')
+    return previous,current
+
+
 def pack_tree(root):
     def width(node):
         return (64 + sum(23 + 53 * len(record['tracks']) for record in node['records'])
@@ -69,8 +82,8 @@ def build_standalone_draw(root_graph, weapon_graph, clip, weapon, *,
     if any(not layer['state_machine_layer'] for node in layers for layer in node['layers']):
         raise ValueError('Unqualified non-state-machine draw overlay')
     age = tick - first_held_tick
-    previous = sync_time(clip, f32(age * interval * action_scale))
-    current = sync_time(clip, f32((age + 1) * interval * action_scale))
+    before,after=draw_times(clip,age+1,interval,action_scale)
+    previous,current=fraction_time(before),fraction_time(after)
     child = dict(a=previous, b=current,
                  records=[dict(key=node['node_key'], tracks=[]) for node in layers], children=[])
     root = dict(a=dict(current), b=dict(current), records=[],
@@ -178,7 +191,18 @@ def build_draw_idle_timing(root_graph, weapon_graph, draw_clip, idle_clip,
     elif phase == 'transition' and elapsed == 1:
         # Unlike a running target clip, a static target does not update its
         # previous clock on entry. Preserve the draw's last evaluated time.
-        previous = f32(f32((completion_tick - first_held_tick + 1) * interval * action_scale) / duration)
+        previous = draw_times(draw_clip,completion_tick-first_held_tick+1,interval,action_scale)[1]
+    if child['records']:
+        # A gun's layer previous time follows the evaluated output. A plain
+        # state machine (e.g. a knife) retains its distinct transition history.
+        idle_first = f32(step/idle_clip['m_flDuration']) if idle_clip['m_flDuration']>0 else 0.0
+        if idle_first>1:idle_first=f32(idle_first-int(idle_first))
+        if elapsed==1:
+            previous=draw_times(draw_clip,completion_tick-first_held_tick+1,interval,action_scale)[1]
+        elif phase=='transition' and elapsed==2:
+            previous=idle_first
+        elif phase=='idle' and elapsed==update:
+            previous=idle_first if update==2 else last_transition_time
     root['a'] = root['b'] = fraction_time(current)
     child['a'], child['b'] = fraction_time(previous), fraction_time(current)
     return pack_tree(root), dict(proof, source_tick=tick, phase=phase,

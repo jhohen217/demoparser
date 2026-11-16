@@ -7,7 +7,7 @@ it must not silently repeat yesterday's bytes or extrapolate a quantized value.
 from copy import deepcopy
 
 from .build_viewmodel_draw_timing_v1 import (
-    build_draw_idle_timing, f32, fraction_time, pack_tree, sync_time,
+    build_draw_idle_timing, f32, fraction_time, pack_tree,
 )
 from .network_anim_timing_v1 import decode
 
@@ -37,16 +37,18 @@ class DrawIdleClock:
         self.phase = 'draw'
         self.last = None
         self.output_time = None
+        self.draw_time = 0.0
+        self.draw_delta = f32(self.step/self.draw['m_flDuration'])
 
     def advance(self, tick):
         if type(tick) is not int or tick != self.next_tick:
             raise ValueError('Advance exactly once per consecutive source tick')
         prior_phase = self.phase
         if tick <= self.completion:
-            age = tick - self.first
-            previous = sync_time(self.draw, f32(age * self.interval * self.scale))
-            current = sync_time(self.draw, f32((age + 1) * self.interval * self.scale))
-            self.output_time = f32(f32((age + 1) * self.interval * self.scale) / self.draw['m_flDuration'])
+            before=self.draw_time
+            self.draw_time=f32(self.draw_time+self.draw_delta)
+            previous,current=fraction_time(before),fraction_time(self.draw_time)
+            self.output_time=self.draw_time
         else:
             idle_previous = self.idle_time
             if self.idle_duration > 0:
@@ -77,9 +79,13 @@ class DrawIdleClock:
                 # boundary update. Copy its serialized value; never advance
                 # a clock by extrapolating a quantized delta.
                 previous = dict(self.root['b'])
+        child = self.root['children'][0]['node']
+        if child['records'] and self.last is not None:
+            # Unsynchronized gun layers serialize their previous evaluated
+            # output, including entry/exit of a looping idle transition.
+            previous = dict(self.root['b'])
         self.root['a'] = dict(current)
         self.root['b'] = dict(current)
-        child = self.root['children'][0]['node']
         child['a'], child['b'] = previous, current
         self.last = pack_tree(self.root)
         self.next_tick += 1

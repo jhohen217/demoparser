@@ -1,0 +1,353 @@
+{
+  "schema": "continuous-source-weapon-timeline-progress.2000943.v1",
+  "outcome": "One source-bound sequence builder reproduces all 7433 complete native vectors and gameplay states across five genuine controls, including twelve weapon switches. Earlier isolated outgoing-USP mismatches are accounted for by actual source item identity, ownership and phase history.",
+  "target_client": 2000943,
+  "protocol": 14197,
+  "proof": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-weapon-sequence-proof-2000943-v5\\proof.json",
+    "bytes": 26853,
+    "sha256": "985F374BBE1BFB6CEA5C441B6F3BB47396EF3898069999EEDF8596F3F4EFE095"
+  },
+  "native_controls": [
+    {
+      "receipt": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\glock-loop-switch-control-2000943-v1\\result.json",
+        "bytes": 687140,
+        "sha256": "9B94DDFBA3FAFE47963A670052FF3F708DEC1ACB83FC47CE987552ABEB865A97"
+      },
+      "recorded_demo": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\glock-loop-switch-control-2000943-v1\\source-control.dem",
+        "bytes": 765060,
+        "sha256": "71A2289E139F1FEE8935966C5CCF967AD36B165974661B62D1231B32340A8C8D"
+      },
+      "owned_session_closed": true,
+      "recorder_alias_retired": true,
+      "runtime_unchanged": true,
+      "frames_saved": 0,
+      "dll_injection": false
+    },
+    {
+      "receipt": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\glock-ak-switch-control-2000943-v1\\result.json",
+        "bytes": 371433,
+        "sha256": "DEFA50488A125B6EA7936D8CB6967AED2F88C3B8F18BB9B3C8D33979262C3420"
+      },
+      "recorded_demo": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\glock-ak-switch-control-2000943-v1\\source-control.dem",
+        "bytes": 368405,
+        "sha256": "A167F21B0EBBCED3597AF176407484E2E60698E5C00213357328A3F9A3AFA648"
+      },
+      "owned_session_closed": true,
+      "recorder_alias_retired": true,
+      "runtime_unchanged": true,
+      "frames_saved": 0,
+      "dll_injection": false
+    }
+  ],
+  "scored_sequences": [
+    {
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\glock-loop-switch-control-2000943-v1\\source-control.dem",
+        "bytes": 765060,
+        "sha256": "71A2289E139F1FEE8935966C5CCF967AD36B165974661B62D1231B32340A8C8D"
+      },
+      "window": [
+        596,
+        2930
+      ],
+      "ticks": 2335,
+      "opening_seed": {
+        "kind": "static_idle",
+        "source_draw_start_tick": null
+      },
+      "full_vectors_exact": 2335,
+      "gameplay_states_exact": 2335,
+      "switches": [
+        {
+          "tick": 597,
+          "outgoing": 2965981,
+          "incoming": 2408926,
+          "mode": "restart_gun_draw_dropped_outgoing",
+          "full_vector_exact": true
+        },
+        {
+          "tick": 2347,
+          "outgoing": 2408926,
+          "incoming": 12567004,
+          "mode": "continue_owned_idle_gun",
+          "full_vector_exact": true
+        },
+        {
+          "tick": 2380,
+          "outgoing": 12567004,
+          "incoming": 2408926,
+          "mode": "restart_drawing_knife",
+          "full_vector_exact": true
+        },
+        {
+          "tick": 2545,
+          "outgoing": 2408926,
+          "incoming": 12567004,
+          "mode": "continue_owned_idle_gun",
+          "full_vector_exact": true
+        },
+        {
+          "tick": 2578,
+          "outgoing": 12567004,
+          "incoming": 2408926,
+          "mode": "restart_drawing_knife",
+          "full_vector_exact": true
+        },
+        {
+          "tick": 2739,
+          "outgoing": 2408926,
+          "incoming": 12567004,
+          "mode": "continue_owned_idle_gun",
+          "full_vector_exact": true
+        },
+        {
+          "tick": 2772,
+          "outgoing": 12567004,
+          "incoming": 2408926,
+          "mode": "restart_drawing_knife",
+          "full_vector_exact": true
+        }
+      ],
+      "source_item_aliases": [
+        {
+          "class_name": "CWeaponHKP2000",
+          "item_id": 61,
+          "actual_weapon": "weapon_usp_silencer"
+        },
+        {
+          "class_name": "CWeaponGlock",
+          "item_id": 4,
+          "actual_weapon": "weapon_glock"
+        },
+        {
+          "class_name": "CKnife",
+          "item_id": 42,
+          "actual_weapon": "weapon_knife"
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\glock-ak-switch-control-2000943-v1\\source-control.dem",
+        "bytes": 368405,
+        "sha256": "A167F21B0EBBCED3597AF176407484E2E60698E5C00213357328A3F9A3AFA648"
+      },
+      "window": [
+        597,
+        980
+      ],
+      "ticks": 384,
+      "opening_seed": {
+        "kind": "static_idle",
+        "source_draw_start_tick": null
+      },
+      "full_vectors_exact": 384,
+      "gameplay_states_exact": 384,
+      "switches": [
+        {
+          "tick": 598,
+          "outgoing": 377309,
+          "incoming": 12222942,
+          "mode": "restart_gun_draw_dropped_outgoing",
+          "full_vector_exact": true
+        },
+        {
+          "tick": 834,
+          "outgoing": 12222942,
+          "incoming": 15057376,
+          "mode": "restart_gun_draw_owned",
+          "full_vector_exact": true
+        }
+      ],
+      "source_item_aliases": [
+        {
+          "class_name": "CWeaponHKP2000",
+          "item_id": 61,
+          "actual_weapon": "weapon_usp_silencer"
+        },
+        {
+          "class_name": "CWeaponGlock",
+          "item_id": 4,
+          "actual_weapon": "weapon_glock"
+        },
+        {
+          "class_name": "CAK47",
+          "item_id": 7,
+          "actual_weapon": "weapon_ak47"
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ak-normal-reload-timing-control-2000943-v1\\source-control.dem",
+        "bytes": 509905,
+        "sha256": "5F1E94C0EE1B50CB5B8ED8F8F80EC480AC19D00ABF1B61A61DDC5BEC11AB39A7"
+      },
+      "window": [
+        571,
+        1712
+      ],
+      "ticks": 1142,
+      "opening_seed": {
+        "kind": "static_idle",
+        "source_draw_start_tick": null
+      },
+      "full_vectors_exact": 1142,
+      "gameplay_states_exact": 1142,
+      "switches": [
+        {
+          "tick": 572,
+          "outgoing": 12698077,
+          "incoming": 10076638,
+          "mode": "restart_gun_draw_owned",
+          "full_vector_exact": true
+        }
+      ],
+      "source_item_aliases": [
+        {
+          "class_name": "CWeaponHKP2000",
+          "item_id": 61,
+          "actual_weapon": "weapon_usp_silencer"
+        },
+        {
+          "class_name": "CAK47",
+          "item_id": 7,
+          "actual_weapon": "weapon_ak47"
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\mp9-normal-reload-timing-control-2000943-v1\\source-control.dem",
+        "bytes": 512675,
+        "sha256": "9907E7E772337CE710059CB6D7C15EE949A51D5893C9B6310090C3E7376A2CDB"
+      },
+      "window": [
+        578,
+        1732
+      ],
+      "ticks": 1155,
+      "opening_seed": {
+        "kind": "static_idle",
+        "source_draw_start_tick": null
+      },
+      "full_vectors_exact": 1155,
+      "gameplay_states_exact": 1155,
+      "switches": [
+        {
+          "tick": 579,
+          "outgoing": 8241629,
+          "incoming": 12075486,
+          "mode": "restart_gun_draw_owned",
+          "full_vector_exact": true
+        }
+      ],
+      "source_item_aliases": [
+        {
+          "class_name": "CWeaponHKP2000",
+          "item_id": 61,
+          "actual_weapon": "weapon_usp_silencer"
+        },
+        {
+          "class_name": "CWeaponMP9",
+          "item_id": 34,
+          "actual_weapon": "weapon_mp9"
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\tec9-ammo-timing-control-2000943-v2\\source-control.dem",
+        "bytes": 769307,
+        "sha256": "A29E7A032314351F9F28D5E407DD9C0A0E1C3BA09D7CBDCDD682052E4D1B7270"
+      },
+      "window": [
+        582,
+        2998
+      ],
+      "ticks": 2417,
+      "opening_seed": {
+        "kind": "draw_history",
+        "source_draw_start_tick": 520
+      },
+      "full_vectors_exact": 2417,
+      "gameplay_states_exact": 2417,
+      "switches": [
+        {
+          "tick": 583,
+          "outgoing": 7291357,
+          "incoming": 2933214,
+          "mode": "continue_gun_draw_return",
+          "full_vector_exact": true
+        }
+      ],
+      "source_item_aliases": [
+        {
+          "class_name": "CWeaponHKP2000",
+          "item_id": 61,
+          "actual_weapon": "weapon_usp_silencer"
+        },
+        {
+          "class_name": "CWeaponTec9",
+          "item_id": 30,
+          "actual_weapon": "weapon_tec9"
+        }
+      ]
+    }
+  ],
+  "unique_native_source_tick_samples": 7433,
+  "full_vectors_exact": 7433,
+  "gameplay_states_exact": 7433,
+  "weapon_switches_exact": 12,
+  "switch_modes": {
+    "restart_gun_draw_dropped_outgoing": 2,
+    "continue_owned_idle_gun": 3,
+    "restart_drawing_knife": 3,
+    "restart_gun_draw_owned": 3,
+    "continue_gun_draw_return": 1
+  },
+  "changes": [
+    "Gun clocks now support source-seeded looping idle, including loops while a transition target advances. Static-idle seeds reject looping clips with unknown phase.",
+    "Gun layer previous time retains the last evaluated output at looping transition entry, its second update and completion. Plain knife state machines keep their distinct history.",
+    "Uninterrupted draw clocks accumulate normalized f32 time every tick. Absolute elapsed-time division was one quantization count wrong at two MP9 samples and their following previous-time fields.",
+    "The shared per-pawn sequence uses full generation identities, explicit seeds and read-only checkpoint snapshots. It composes generated outgoing then incoming graph contexts.",
+    "Source item ID61 selects the USP-S even when its serializer class is CWeaponHKP2000. Graph selection uses the installed item schema, not the class label.",
+    "Source ownership distinguishes a retained holster from a detached outgoing item. The native audit accepts a drop only with both null handles, inactive identity and recorded state1.",
+    "A recent outgoing draw-return is reconstructed from original deploy/completion clocks and compiled duration/completion threshold; it continues during the observed switch. No native vector seeds that history.",
+    "Native field auditing is batched and keeps only selected state and complete timing vectors. Temporary batch queries are removed after source identity and numeric checks."
+  ],
+  "tests": {
+    "unit_tests_passed": 84,
+    "diff_check_passed": true
+  },
+  "scope": "Current-build genuine control timing qualification. The old r22 complete timeline has not yet been emitted or natively qualified.",
+  "limitations": [
+    "Outgoing guns in active firing, reload and unfinished draw phases still stop the shared sequence as explicit qualification gaps.",
+    "Outgoing knives after idle/action and same-graph item switches still need their own controls. The tested outgoing knives are still drawing.",
+    "Knife attack/idle-breaker variants, grenade/C4 actions, scopes and special weapon mechanics remain open.",
+    "The remaining old-demo opening phases and full per-pawn source timeline binding are not complete.",
+    "Exact network timing vectors do not independently establish third-person attachment, body-bone alignment or seam accuracy.",
+    "The full r22 graft, EOF/seeks/rendered weapon checks, remaining body/presentation rules and production upgrade_demo.py integration still remain."
+  ],
+  "next_steps": [
+    "Bind the shared builder to the full legacy r22 per-pawn hold/action records, using actual item identities and checkpoint generations; inventory every unresolved interval.",
+    "Collect short controls for rapid draw/fire/reload switches and knife idle-out, then add the missing shared transition templates.",
+    "Emit a complete timing graft, preserve all source events, audit every resident field and checkpoint, and run coordinated numeric-only native validation.",
+    "Finish body/presentation and seam qualification, integrate the qualified stages, test and commit. Promotion still requires the user decision."
+  ],
+  "retention": {
+    "new_genuine_demo_bytes": 1133465,
+    "keep_reason": "These two small genuine controls and the canonical filtered references are current reproducible inputs for looping-idle and switch qualification.",
+    "full_raw_field_exports_saved": false,
+    "frames_or_video_saved": 0,
+    "new_runtime_or_dll_tree_copies": 0
+  },
+  "goal_status": "active",
+  "conversion_qualified": false,
+  "promoted": false
+}

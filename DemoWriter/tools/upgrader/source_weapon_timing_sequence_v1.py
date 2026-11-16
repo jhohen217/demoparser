@@ -1,0 +1,127 @@
+"""One source-bound weapon timeline with exact pawn and weapon generations.
+
+Compiled resource families select shared clock templates. This composes their
+evaluated output; it never evaluates a graph state machine or copies a native
+recipe. Unsupported outgoing phases remain explicit qualification gaps.
+"""
+from .build_viewmodel_draw_timing_v1 import fraction_time,pack_tree
+from .gun_timing_clock_v1 import GunTimingClock
+from .network_anim_timing_v1 import decode
+from .source_action_timing_v1 import select_action_clip
+from .viewmodel_sync_catalog_v1 import weapon_branches
+from .viewmodel_timing_sequence_v1 import DrawIdleClock,PawnTimingSequence
+
+
+def compiled_kind(bank,weapon):
+    root=bank.get('animation/graphs/viewmodel/viewmodel.vnmgraph')
+    branch=weapon_branches(root)['weapons'].get(weapon)
+    if branch is None:raise ValueError('Unresolved source item graph')
+    resource=branch['graph_resource']
+    if '/viewmodel_gun.vnmgraph+' in resource:return 'gun'
+    if '/viewmodel_knife.vnmgraph+' in resource:return 'knife'
+    raise ValueError('Source weapon needs a different qualified clock family')
+
+
+def draw_clock(bank,weapon,kind,*,tick,interval,action_scale):
+    root,graph,clips=bank.weapon(weapon)
+    prefix='actions/Actions/SM' if kind=='gun' else 'actions'
+    _,draw=select_action_clip(graph,clips,prefix+'/Deploying')
+    _,idle=select_action_clip(graph,clips,prefix+'/Idle' if kind=='gun' else 'actions/Idle/SM/Idle')
+    def node(path):
+        found=[n for p,n in zip(graph['m_nodePaths'],graph['m_nodes']) if p==path]
+        if len(found)!=1:raise ValueError('One compiled draw/idle action node required')
+        return found[0]
+    return DrawIdleClock(root,graph,draw,idle,node(prefix+'/Deploying'),
+        node(prefix+'/Global Transitions/Idle'),weapon,
+        first_held_tick=tick,interval=interval,action_scale=action_scale)
+
+
+class SourceWeaponTimingSequence:
+    def __init__(self,bank,*,pawn_index,class_id,serial,interval,action_scale,empty_overlay_tracks):
+        if empty_overlay_tracks is not True:raise ValueError('Source-qualified inactive overlays required')
+        self.bank,self.interval,self.scale=bank,interval,action_scale
+        self.sequence=PawnTimingSequence(pawn_index=pawn_index,class_id=class_id,serial=serial)
+        self.clock=self.kind=self.weapon=self.handle=self.last=None
+        self.error=None
+
+    def _new(self,weapon,kind,tick,seed,ammo,seed_start_tick):
+        if kind=='gun':
+            root,graph,clips=self.bank.weapon(weapon)
+            first=seed_start_tick if seed=='draw_history' else tick
+            if type(first) is not int or not 0<=first<=tick or tick-first>4096:
+                raise ValueError('Bounded source draw-history start required')
+            clock=GunTimingClock(root,graph,clips,weapon,first_tick=first,interval=self.interval,
+                action_scale=self.scale,seed='draw' if seed=='draw_history' else seed,
+                initial_ammo=ammo,empty_overlay_tracks=True)
+            for t in range(first,tick):clock.advance(t)
+            return clock
+        if seed!='draw':raise ValueError('Knife requires a source-observed draw seed')
+        return draw_clock(self.bank,weapon,kind,tick=tick,interval=self.interval,action_scale=self.scale)
+
+    def _advance(self,tick,action,ammo):
+        if self.kind=='gun':
+            return self.clock.advance(tick,action=action,ammo_after_shot=ammo if action=='fire' else None,
+                                      ammo_before_reload=ammo if action=='reload' else None)
+        if action is not None:raise ValueError('Knife action needs its own source-intent clock')
+        data=self.clock.advance(tick)
+        return dict(tick=tick,phase=self.clock.phase,payload=data,current_time=self.clock.output_time,
+                    gameplay_state=50 if tick>=self.clock.completion else 11)
+
+    def _outgoing(self,tick,incoming_kind,disposition):
+        if disposition not in ('owned','dropped_outgoing'):raise ValueError('Source departure role required')
+        if self.kind=='gun':
+            if self.last['phase']=='draw_return' and incoming_kind=='gun':
+                return self.clock.advance(tick)['payload'],'continue_gun_draw_return'
+            if self.last['phase']!='idle':raise ValueError('Outgoing gun action/draw phase needs native qualification')
+            if incoming_kind=='knife':
+                if disposition!='owned':raise ValueError('Dropped-gun-to-knife transition is not qualified')
+                return self.clock.advance(tick)['payload'],'continue_owned_idle_gun'
+            reset=draw_clock(self.bank,self.weapon,self.kind,tick=tick,interval=self.interval,action_scale=self.scale)
+            data=reset.advance(tick)
+            if disposition=='owned':
+                tree=decode(data)['root']
+                tree['children'][0]['node']['a']=fraction_time(self.last['current_time'])
+                data=pack_tree(tree)
+            return data,'restart_gun_draw_'+disposition
+        if incoming_kind!='gun' or disposition!='owned' or self.clock.phase!='draw':
+            raise ValueError('Outgoing knife idle/action or same-family switch needs native qualification')
+        reset=draw_clock(self.bank,self.weapon,self.kind,tick=tick,interval=self.interval,action_scale=self.scale)
+        return reset.advance(tick),'restart_drawing_knife'
+
+    def advance(self,*,tick,identity,weapon_handle,weapon,ammo,action=None,seed=None,
+                outgoing_disposition='owned',seed_start_tick=None):
+        if self.error:raise ValueError('Source sequence continuity was lost: '+self.error)
+        try:
+            if tuple(identity)!=self.sequence.identity:raise ValueError('Pawn lifetime changed')
+            if type(tick) is not int or tick<0 or self.last is not None and tick!=self.last['tick']+1:
+                raise ValueError('One consecutive source update required')
+            if type(weapon_handle) is not int or not 0<=weapon_handle<0xffffff:
+                raise ValueError('Exact non-null weapon handle required')
+            changed=self.handle!=weapon_handle
+            outgoing=None;mode=None
+            if changed:
+                if seed not in ('draw','static_idle','draw_history') or self.handle is not None and seed!='draw':
+                    raise ValueError('Explicit source opening seed or observed weapon draw required')
+                kind=compiled_kind(self.bank,weapon)
+                if self.handle is not None:
+                    payload,mode=self._outgoing(tick,kind,outgoing_disposition)
+                    outgoing=(self.handle,tick,payload)
+                if seed!='draw_history' and seed_start_tick is not None:raise ValueError('Unexpected source history seed')
+                self.clock=self._new(weapon,kind,tick,seed,ammo,seed_start_tick)
+                self.kind,self.weapon=kind,weapon
+            elif weapon!=self.weapon or seed is not None or seed_start_tick is not None:
+                raise ValueError('Same generation changed item identity or was reseeded')
+            row=self._advance(tick,action,ammo)
+            data=self.sequence.emit(tick=tick,identity=identity,weapon_handle=weapon_handle,
+                                    incoming=row['payload'],outgoing=outgoing)
+            self.handle=weapon_handle
+            self.last=dict(row,payload=data,weapon=weapon,weapon_handle=weapon_handle,outgoing_mode=mode,
+                outgoing_gameplay_state=(1 if outgoing_disposition=='dropped_outgoing' else 10) if outgoing else None)
+            return dict(self.last)
+        except Exception as error:
+            self.error=str(error);raise
+
+    def snapshot(self,*,tick,identity):
+        if self.error:raise ValueError('Source sequence continuity was lost')
+        data=self.sequence.snapshot(tick=tick,identity=identity)
+        return dict(self.last,payload=data)
