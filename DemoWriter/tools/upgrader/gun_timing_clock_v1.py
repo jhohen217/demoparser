@@ -1,0 +1,116 @@
+"""One continuous resource-driven gun clock, independent of native templates.
+
+The caller binds source events, source generation, opening phase and inactive
+overlays. This composes existing qualified primitives rather than interpreting
+the compiled graph state machine. Unsupported interruptions stop the clock;
+they must be reported as coverage gaps before any conversion is qualified.
+"""
+import math
+
+from .source_action_timing_v1 import (
+    SingleEventClipClock,LinearClipTransitionClock,gun_action_profile,make_recipe,select_action_clip,
+)
+from .viewmodel_timing_sequence_v1 import DrawIdleClock
+
+
+class GunTimingClock:
+    def __init__(self,root_graph,weapon_graph,clips,weapon,*,first_tick,interval,action_scale,
+                 seed,empty_overlay_tracks):
+        if (type(first_tick) is not int or first_tick<0 or seed not in ('draw','static_idle')
+                or not math.isfinite(interval) or not 0<interval<=.1
+                or not math.isfinite(action_scale) or action_scale<=0 or empty_overlay_tracks is not True):
+            raise ValueError('Explicit source seed, clock and inactive overlays required')
+        self.root,self.graph,self.clips,self.weapon=root_graph,weapon_graph,clips,weapon
+        self.profile=gun_action_profile(weapon_graph,clips)
+        self.first=self.next_tick=first_tick
+        self.interval,self.scale=interval,action_scale
+        self.phase='idle' if seed=='static_idle' else 'draw'
+        self.current=0.0
+        self.clock=None
+        self.last=None
+        self.terminal_error=None
+        if seed=='draw':
+            _,draw=select_action_clip(weapon_graph,clips,'actions/Actions/SM/Deploying')
+            def node(path):
+                matches=[n for p,n in zip(weapon_graph['m_nodePaths'],weapon_graph['m_nodes']) if p==path]
+                if len(matches)!=1:raise ValueError('One compiled draw action node required')
+                return matches[0]
+            self.clock=DrawIdleClock(root_graph,weapon_graph,draw,self.profile['idle'],
+                node('actions/Actions/SM/Deploying'),node('actions/Actions/SM/Global Transitions/Idle'),
+                weapon,first_held_tick=first_tick,interval=interval,action_scale=action_scale)
+
+    def _transition(self,tick,source_duration,target_duration,duration,*,advance_entry=True):
+        return LinearClipTransitionClock(first_tick=tick,source_duration=source_duration,
+            target_duration=target_duration,transition_duration=duration,interval=self.interval,
+            action_scale=self.scale,initial_time=self.current,advance_target_on_entry=advance_entry)
+
+    def advance(self,tick,*,action=None):
+        if self.terminal_error:
+            raise ValueError('Timing continuity was lost: '+self.terminal_error)
+        if type(tick) is not int or tick!=self.next_tick or action not in (None,'fire','reload'):
+            raise ValueError('One chronological source update and a supported action required')
+        profile=self.profile
+        evaluated=[profile['actions_state']]
+        try:
+            if action=='fire':
+                old_phase=self.phase
+                if old_phase!='fire':
+                    self.clock=SingleEventClipClock(profile['shoot'],first_tick=tick,
+                        interval=self.interval,action_scale=self.scale,initial_time=self.current)
+                before,self.current=self.clock.advance(tick,reset=True)
+                self.phase='fire'
+                self.fire_end=tick+math.ceil((profile['shoot']['m_flDuration']-
+                    profile['attack_complete_remaining'])/(self.interval*self.scale))-1
+                evaluated=[profile['attack_state']]+([profile['actions_state']] if old_phase!='fire' else [])
+            elif action=='reload':
+                if self.phase not in ('idle','fire'):
+                    raise ValueError('Reload interrupts an unqualified draw/return/reload transition')
+                attack=self.phase=='fire'
+                self.clock=self._transition(tick,profile['shoot']['m_flDuration'] if attack else 0,
+                    profile['reload']['m_flDuration'],profile['attack_to_reload_duration']
+                    if attack else profile['reload_transition_duration'],advance_entry=attack)
+                self.reload_end=tick+math.ceil(profile['reload']['m_flDuration']/
+                    (self.interval*self.scale))-int(attack)
+                before,self.current=self.clock.advance(tick);self.phase='reload'
+            elif self.phase in ('draw','draw_return'):
+                data=self.clock.advance(tick)
+                self.current=self.clock.output_time
+                self.phase='draw_return' if self.clock.phase=='transition' else self.clock.phase
+                state=50 if tick>=self.clock.completion else 11
+                self.last=dict(tick=tick,phase=self.phase,payload=data,current_time=self.current,
+                               gameplay_state=state)
+                self.next_tick+=1
+                return dict(self.last)
+            elif self.phase=='fire' and tick<=self.fire_end:
+                before,self.current=self.clock.advance(tick)
+                evaluated=[profile['attack_state']]
+            elif self.phase=='fire' or self.phase=='reload' and tick>self.reload_end:
+                attack=self.phase=='fire'
+                self.clock=self._transition(tick,profile['shoot']['m_flDuration'] if attack
+                    else profile['reload']['m_flDuration'],0,profile['return_duration']
+                    if attack else profile['reload_return_duration'])
+                before,self.current=self.clock.advance(tick);self.phase='return'
+            elif self.phase in ('return','reload'):
+                before,self.current=self.clock.advance(tick)
+                if self.phase=='return' and self.clock.complete:self.phase='idle'
+            else:before=self.current=0.0
+            data=make_recipe(self.root,self.graph,self.weapon,previous=before,current=self.current,
+                             evaluated_states=evaluated,empty_overlay_tracks=True)
+            state=50
+            if self.phase=='fire' and tick<self.fire_end:state=100
+            elif self.phase=='reload' and tick<self.reload_end:
+                threshold=profile['reload_add_ammo_time']
+                state=(None if threshold is None else
+                       801 if self.clock.target_time>=threshold else 800)
+            self.last=dict(tick=tick,phase=self.phase,payload=data,current_time=self.current,
+                           gameplay_state=state)
+            self.next_tick+=1
+            return dict(self.last)
+        except Exception as error:
+            self.terminal_error=str(error)
+            raise
+
+    def snapshot(self):
+        if self.last is None or self.terminal_error:
+            raise ValueError('No continuous evaluated source state is available')
+        return dict(self.last)

@@ -138,6 +138,22 @@ class LinearClipTransitionClock:
         return previous,self.current
 
 
+def select_action_clip(graph,clips,prefix):
+    """Resolve a resource only when every valid clip choice is identical."""
+    found=[n for p,n in zip(graph['m_nodePaths'],graph['m_nodes']) if p.startswith(prefix+'/')
+               and n['_class']=='CNmClipNode::CDefinition' and n['m_nDataSlotIdx']>=0]
+    if any(n['m_flSpeedMultiplier']!=1 or n['m_nStartSyncEventOffset']!=0
+               or n['m_nResetTimeValueNodeIdx']!=-1 or n['m_nPlayInReverseValueNodeIdx']!=-1
+               for n in found):
+        raise ValueError('Clip speed, reverse or event reset requires source parameter resolution')
+    selected={graph['m_resources'][n['m_nDataSlotIdx']] for n in found}
+    if len(selected)!=1:raise ValueError('Source action needs a qualified clip variant: '+prefix)
+    resource=next(iter(selected));value=clips[resource]
+    if value['m_skeleton']!=graph['m_skeleton']:raise ValueError('Action clip skeleton differs')
+    if value['m_flDuration']>0:sync_time(value,0)
+    return resource,value
+
+
 def gun_action_profile(graph, clips):
     """Select unambiguous compiled clips and transition values, without donors."""
     paths,nodes=graph['m_nodePaths'],graph['m_nodes']
@@ -145,19 +161,7 @@ def gun_action_profile(graph, clips):
         matches=[n for p,n in zip(paths,nodes) if p==path and n['_class']==kind]
         if len(matches)!=1:raise ValueError('Unique compiled action node required: '+path)
         return matches[0]
-    def clip(prefix):
-        found=[n for p,n in zip(paths,nodes) if p.startswith(prefix+'/')
-               and n['_class']=='CNmClipNode::CDefinition' and n['m_nDataSlotIdx']>=0]
-        if any(n['m_flSpeedMultiplier']!=1 or n['m_nStartSyncEventOffset']!=0
-               or n['m_nResetTimeValueNodeIdx']!=-1 or n['m_nPlayInReverseValueNodeIdx']!=-1
-               for n in found):
-            raise ValueError('Clip speed, reverse or event reset requires source parameter resolution')
-        selected={graph['m_resources'][n['m_nDataSlotIdx']] for n in found}
-        if len(selected)!=1:raise ValueError('Source action needs a qualified clip variant: '+prefix)
-        resource=next(iter(selected));value=clips[resource]
-        if value['m_skeleton']!=graph['m_skeleton']:raise ValueError('Action clip skeleton differs')
-        if value['m_flDuration']>0:sync_time(value,0)
-        return resource,value
+    def clip(prefix):return select_action_clip(graph,clips,prefix)
     def transition(path,flags):
         result=node(path,'CNmTransitionNode::CDefinition')
         if (result['m_blendWeightEasing']!='Linear' or result['m_transitionOptions']['m_flags']!=flags
@@ -197,11 +201,16 @@ def gun_action_profile(graph, clips):
     idle_transition=transition('actions/Actions/SM/Global Transitions/Idle',0)
     if reload_transition['m_nDurationOverrideNodeIdx']!=-1 or idle_transition['m_nDurationOverrideNodeIdx']!=-1:
         raise ValueError('Reload/idle duration override requires source parameter resolution')
+    add_ammo=[e['m_flStartTime']['m_flValue'] for e in reload.get('m_events',[])
+              if e['_class']=='CNmIDEvent' and e.get('m_ID')=='WPN_RELOAD_ADD_AMMO']
+    if len(add_ammo)>1 or any(not 0<=t<=1 for t in add_ammo):
+        raise ValueError('Reload ammo stage requires an explicit compiled event rule')
     return dict(shoot=shoot,reload=reload,idle=idle,attack_state=attack['m_nNodeIdx'],
         actions_state=actions['m_nNodeIdx'],attack_complete_remaining=events[0]['m_flTimeValueSeconds'],
         return_duration=return_duration('action_idle'),attack_to_reload_duration=return_duration('action_reload'),
         reload_transition_duration=reload_transition['m_flDuration'],
         reload_return_duration=idle_transition['m_flDuration'],
+        reload_add_ammo_time=add_ammo[0] if add_ammo else None,
         resources=dict(shoot=shoot_resource,reload=reload_resource,idle=idle_resource))
 
 

@@ -36,6 +36,7 @@ class DrawIdleClock:
         self.transition_time = self.progress = self.idle_time = 0.0
         self.phase = 'draw'
         self.last = None
+        self.output_time = None
 
     def advance(self, tick):
         if type(tick) is not int or tick != self.next_tick:
@@ -45,6 +46,7 @@ class DrawIdleClock:
             age = tick - self.first
             previous = sync_time(self.draw, f32(age * self.interval * self.scale))
             current = sync_time(self.draw, f32((age + 1) * self.interval * self.scale))
+            self.output_time = f32(f32((age + 1) * self.interval * self.scale) / self.draw['m_flDuration'])
         else:
             idle_previous = self.idle_time
             if self.idle_duration > 0:
@@ -68,6 +70,7 @@ class DrawIdleClock:
                 self.transition_time = f32(f32(before + f32(self.step / blended)) % 1)
                 after = self.transition_time
             previous, current = fraction_time(before), fraction_time(after)
+            self.output_time = after
             if self.idle_duration == 0 and (tick == self.completion + 1
                                            or self.phase == 'idle' and prior_phase != 'idle'):
                 # A static target retains the outgoing previous time for the

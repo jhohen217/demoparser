@@ -61,7 +61,7 @@ def build_standalone_draw(root_graph, weapon_graph, clip, weapon, *,
     branch = weapon_branches(root_graph)['weapons'].get(weapon)
     if branch is None:
         raise ValueError('Weapon requires an unresolved installed graph selection')
-    if branch['graph_resource'].rsplit('+', 1)[-1].removesuffix('.vnmgraph') != weapon_graph['m_variationID']:
+    if branch['graph_resource'].rsplit('+', 1)[-1].removesuffix('.vnmgraph').casefold() != weapon_graph['m_variationID'].casefold():
         raise ValueError('Weapon graph variation differs from the selected installed resource')
     if root_graph['m_skeleton'] != weapon_graph['m_skeleton'] or weapon_graph['m_skeleton'] != clip['m_skeleton']:
         raise ValueError('Draw clip and graphs do not share the compiled skeleton')

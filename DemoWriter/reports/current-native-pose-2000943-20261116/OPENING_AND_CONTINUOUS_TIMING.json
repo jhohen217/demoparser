@@ -1,0 +1,362 @@
+{
+  "schema": "source-opening-and-continuous-gun-timing-progress.2000943.v1",
+  "outcome": "The source-derived static-idle seed restores the missing in-eye AK in r22 at tick 27. The continuous resource-driven gun clock matches all active graphs and gameplay states in two dense native controls.",
+  "target_client": 2000943,
+  "protocol": 14197,
+  "native_cases": [
+    {
+      "case": "baseline",
+      "evidence": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-opening-render-2000943-v1\\baseline-t27\\result.json",
+        "bytes": 18181,
+        "sha256": "88036C2D7401EA5161BADA43EF044FEB826FA7B09B1E91A49ECDE57E2EE3E7D9"
+      },
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\external-r22-public-20261116-v1\\candidate.dem",
+        "bytes": 13421589,
+        "sha256": "AB75B06AF5FDBDDF9DA6903AF86221DF633B95E31DDA1A66933F2C7BB402E441"
+      },
+      "target_tick": 27,
+      "observer_pawn": 213,
+      "weapon_entity": 772,
+      "weapon": "weapon_ak47",
+      "renderer_clock_stable": true,
+      "opaque_pixels": {
+        "prime-metrics": [
+          727040,
+          727040,
+          727040,
+          727040
+        ],
+        "body-metrics": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "weapons-metrics": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "viewmodel-metrics": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "bodyAbsent-metrics": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "weaponsAbsent-metrics": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "viewmodelAbsent-metrics": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "owned_session_restored": true,
+      "frames_saved": 0
+    },
+    {
+      "case": "seeded",
+      "evidence": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-opening-render-2000943-v1\\seeded-t27\\result.json",
+        "bytes": 20030,
+        "sha256": "596003AE2BF52A4271A0F0AFA185A57C2981E38229EA0873F8A98740FD1D18C1"
+      },
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-opening-idle-pilot-2000943-v2\\pilot.dem",
+        "bytes": 13421783,
+        "sha256": "216D667E4905E10514445B5C85C5B0C7AE93114FBA0B878EDFC8B0FAB5E0F4E1"
+      },
+      "target_tick": 27,
+      "observer_pawn": 213,
+      "weapon_entity": 772,
+      "weapon": "weapon_ak47",
+      "renderer_clock_stable": true,
+      "opaque_pixels": {
+        "prime-metrics": [
+          727040,
+          727040,
+          727040,
+          727040
+        ],
+        "body-metrics": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "weapons-metrics": [
+          55294,
+          55294,
+          55294,
+          55294
+        ],
+        "viewmodel-metrics": [
+          81773,
+          81773,
+          81773,
+          81773
+        ],
+        "bodyAbsent-metrics": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "weaponsAbsent-metrics": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "viewmodelAbsent-metrics": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "owned_session_restored": true,
+      "frames_saved": 0
+    }
+  ],
+  "source_opening_pilot": {
+    "evidence": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-opening-idle-pilot-2000943-v2\\pilot.json",
+      "bytes": 5233,
+      "sha256": "A4CE71131D9919661286D8C1C189479EDE29258A0C6A6092861511DC8D87D926"
+    },
+    "schedule": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-opening-idle-pilot-2000943-v2\\schedule.json",
+      "bytes": 12787,
+      "sha256": "441DCCF7A48D09BDE508B8DB3A58BF6229F69094C3321336961E6ACF89806E7F"
+    },
+    "source": {
+      "path": "D:\\_codex_migration\\demo-upgrader-20261028\\portable\\drive-D\\December24\\1-000c7846-8d63-4884-9805-223186f7018d_r22.dem",
+      "bytes": 21434325,
+      "sha256": "0B21DFAEBA3FE50AB26F3F548D6D6B2DB8639627BEAE370D9930A628B8B180E8"
+    },
+    "base": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\external-r22-public-20261116-v1\\candidate.dem",
+      "bytes": 13421589,
+      "sha256": "AB75B06AF5FDBDDF9DA6903AF86221DF633B95E31DDA1A66933F2C7BB402E441"
+    },
+    "output": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-opening-idle-pilot-2000943-v2\\pilot.dem",
+      "bytes": 13421783,
+      "sha256": "216D667E4905E10514445B5C85C5B0C7AE93114FBA0B878EDFC8B0FAB5E0F4E1"
+    },
+    "writes": 52,
+    "source_guard_snapshots": 61,
+    "window": [
+      0,
+      61
+    ],
+    "actor": [
+      {
+        "pawn": 213,
+        "weapon": "weapon_ak47",
+        "seed": {
+          "kind": "legacy_ready_static_idle",
+          "inferred_from_original_fields": true,
+          "original_animation_graph_state_claimed": false,
+          "recorded_time": 2135.4375,
+          "last_shot_age": 40.991199999999935,
+          "sequence_age": 39.51560000000018,
+          "primary_ready_tick": 134218.8666687,
+          "secondary_ready_tick": 134218.8666687,
+          "compiled_bounds": {
+            "shoot": 0.7666999697685242,
+            "draw": 1,
+            "returning": 0.20000000298023224
+          },
+          "gameplay_state": 50,
+          "normalized_time": 0.0
+        },
+        "timing_hex": "0000000000000001c7000000000000000217008019000000"
+      }
+    ],
+    "excluded": [
+      {
+        "pawn": 302,
+        "reason": "No loaded opening gun"
+      },
+      {
+        "pawn": 177,
+        "reason": "No loaded opening gun"
+      },
+      {
+        "pawn": 298,
+        "reason": "No loaded opening gun"
+      },
+      {
+        "pawn": 211,
+        "reason": "No loaded opening gun"
+      },
+      {
+        "pawn": 152,
+        "reason": "No loaded opening gun"
+      },
+      {
+        "pawn": 143,
+        "reason": "An opening shot, sequence or attack cooldown has not settled"
+      },
+      {
+        "pawn": 95,
+        "reason": "An opening shot, sequence or attack cooldown has not settled"
+      },
+      {
+        "pawn": 326,
+        "reason": "No loaded opening gun"
+      },
+      {
+        "pawn": 381,
+        "reason": "No loaded opening gun"
+      }
+    ],
+    "events_unchanged": true,
+    "resident_fields_verified": true,
+    "native_tested_ticks": [
+      27
+    ],
+    "selected_from_original_clocks": true,
+    "donor_vectors_copied": false
+  },
+  "continuous_clock": {
+    "evidence": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-gun-clock-proof-2000943-v1\\proof.json",
+      "bytes": 6871,
+      "sha256": "26EC765B9EF8D0F429BAE1D254E56254B4D0B4F6D5F869D2A2F3CC84A2BC45DD"
+    },
+    "controls": [
+      {
+        "source": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ak-normal-reload-timing-control-2000943-v1\\source-control.dem",
+          "bytes": 509905,
+          "sha256": "5F1E94C0EE1B50CB5B8ED8F8F80EC480AC19D00ABF1B61A61DDC5BEC11AB39A7"
+        },
+        "weapon": "weapon_ak47",
+        "window": [
+          572,
+          1712
+        ],
+        "seed": "draw",
+        "ticks": 1141,
+        "source_actions": 5,
+        "full_vectors_exact": 1140,
+        "active_graphs_exact": 1141,
+        "gameplay_states_exact": 1141,
+        "mismatches": [
+          {
+            "tick": 572,
+            "full_vector_exact": false,
+            "active_graph_exact": true,
+            "gameplay_state_exact": true,
+            "native_child_keys": [
+              31,
+              199
+            ],
+            "actual_hex": "0000040000040001c7000000000000040217008019000000",
+            "native_hex": "00000400000400021f0000000000000402170080190000c03100000000000081c005006006000000"
+          }
+        ]
+      },
+      {
+        "source": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ak-normal-reload-timing-control-2000943-v1\\source-control.dem",
+          "bytes": 509905,
+          "sha256": "5F1E94C0EE1B50CB5B8ED8F8F80EC480AC19D00ABF1B61A61DDC5BEC11AB39A7"
+        },
+        "weapon": "weapon_ak47",
+        "window": [
+          1386,
+          1712
+        ],
+        "seed": "static_idle",
+        "ticks": 327,
+        "source_actions": 5,
+        "full_vectors_exact": 327,
+        "active_graphs_exact": 327,
+        "gameplay_states_exact": 327,
+        "mismatches": []
+      },
+      {
+        "source": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\mp9-normal-reload-timing-control-2000943-v1\\source-control.dem",
+          "bytes": 512675,
+          "sha256": "9907E7E772337CE710059CB6D7C15EE949A51D5893C9B6310090C3E7376A2CDB"
+        },
+        "weapon": "weapon_mp9",
+        "window": [
+          1408,
+          1732
+        ],
+        "seed": "static_idle",
+        "ticks": 325,
+        "source_actions": 6,
+        "full_vectors_exact": 325,
+        "active_graphs_exact": 325,
+        "gameplay_states_exact": 325,
+        "mismatches": []
+      }
+    ],
+    "unique_native_source_tick_samples": 1466,
+    "unique_active_graphs_exact": 1466,
+    "unique_gameplay_states_exact": 1466,
+    "unique_full_vectors_exact": 1465,
+    "duplicate_sample_note": "The 327-tick AK action-only reference overlaps the 1141-tick AK draw/action reference; it is not counted twice.",
+    "switch_gap": "At AK draw tick 572 the real vector also contains outgoing graph key 31 (USP). The single-weapon clock emits only incoming AK key 199. No outgoing state was guessed or copied.",
+    "overlays": "Empty unsynchronized tracks are explicit inputs; nonempty tracks and unsupported interruptions remain unqualified."
+  },
+  "resource_loading": {
+    "module": {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_graph_resource_bank_v1.py",
+      "bytes": 6690,
+      "sha256": "AFE12D8BDCDCA147B8A43A24A3792BF64C267729AB227ED6468C486E94F58C42"
+    },
+    "mode": "Required graph/clip metadata is fetched directly from the installed VPK with CRC and pinned exporter/library checks. Clip pose JSON is omitted.",
+    "receipts": "Immutable content-addressed snapshots; expanding the live asset bank does not invalidate existing evidence.",
+    "case_insensitive_authored_variation": "The MP9 path is lowercase but its authored variation is Mp9."
+  },
+  "tests": {
+    "unit_tests_passed": 59,
+    "diff_check_passed": true
+  },
+  "limitations": [
+    "This is a bounded opening diagnostic, not a whole-match timing graft. Timing after tick 61 is not built.",
+    "The other opening weapons are not forced to idle: source cooldowns/actions or unsupported weapon families reject them.",
+    "First-person visibility at one tick does not qualify bone alignment, third-person attachments or animation seams.",
+    "Native empty/nonempty pistol shot selection, knife actions, grenade actions, scopes and special mechanics still need source mapping and controls.",
+    "General weapon-switch outgoing-state generation and interrupted action transitions remain incomplete.",
+    "The source timing stage is not integrated into the production upgrade_demo.py route yet."
+  ],
+  "next_steps": [
+    "Bind the continuous clock to complete per-pawn source timelines and checkpoint generations; expose and resolve every unsupported interval.",
+    "Qualify outgoing switch state and clip selection from source ammo/weapon parameters, without copying native vectors.",
+    "Emit and audit the full r22 timing graft, then validate rendered weapons, third-person attachment/bones, seams, seeks and end of playback.",
+    "Finish remaining body/presentation rules, integrate qualified production stages, test and commit; promotion still requires the user decision."
+  ],
+  "retention": {
+    "current_pilot_dem": "Retain the current 13.4 MB prefix pilot as the native-tested input until a full-timeline replacement is qualified; its canonical base and 52-write schedule are pinned.",
+    "resource_cache": "Retain the small shared graph/clip metadata cache and immutable receipts for current reproducible builds.",
+    "frames_or_video_saved": 0,
+    "temporary_runtime_trees_created": 0
+  },
+  "goal_status": "active",
+  "whole_match_timing_qualified": false,
+  "conversion_qualified": false,
+  "promoted": false
+}
