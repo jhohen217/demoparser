@@ -1,19 +1,40 @@
 """Validate source-derived held windows and compare exact native identities."""
 import re
 from ..current_capture_2000938 import destination_dockcase_v1 as io
+from ..demo_file_io_v1 import pin_demo
 
 
-def select_points(plan,demo,roster):
+def source_plan_roster(plan):
+    io.require(plan['schema']=='source-derived-native-weapon-probe-windows.v1' and
+               plan.get('selection')=='all_source_points','Source-wide probe plan required')
+    maximum=plan['source_last_packet_label']
+    io.require(type(maximum) is int and 2<=maximum<1_000_000,'Bounded source packet extent required')
+    rows=plan['roster'];io.require(isinstance(rows,list) and len(rows)==10,'Ten source roster entries required')
+    actors={}
+    for row in rows:
+        pawn,handle=row['pawn'],row['pawn_wire_handle']
+        io.require(type(pawn) is int and 0<pawn<0x3fff and type(handle) is int and
+                   0<handle<1<<31 and handle&0x3fff==pawn and pawn not in actors,
+                   'Exact unique source pawn generation required')
+        io.require(re.fullmatch(r'[A-Za-z0-9_. -]{1,64}',row['player']), 'Bounded source player name required')
+        actors[pawn]=handle
+    io.require(sorted(actors)==plan['planned_pawns'] and plan['planned_match_thirds']==[0,1,2],
+               'Source probe roster or temporal coverage differs')
+    return actors,maximum
+
+
+def select_points(plan,demo,roster,maximum_tick=6500):
     io.require(plan['schema']=='source-derived-native-weapon-probe-windows.v1' and plan['candidate']==demo,
                'Weapon probe plan candidate differs')
-    io.require(io.pin(plan['source']['path'])==plan['source'] and io.pin(plan['timeline']['path'])==plan['timeline'],
+    io.require(pin_demo(plan['source']['path'])==plan['source'] and io.pin(plan['timeline']['path'])==plan['timeline'],
                'Weapon probe source/timeline changed')
+    io.require(type(maximum_tick) is int and 2<=maximum_tick<1_000_000,'Bounded source packet extent required')
     points=plan['points'];io.require(1<=len(points)<=192,'Bounded weapon probe plan required')
     selected={}
     for row in points:
         io.require(type(row['pawn']) is int and row['pawn'] in roster and
                    row['pawn_wire_handle']==roster[row['pawn']],'Probe source pawn generation differs')
-        io.require(type(row['tick']) is int and 2<=row['tick']<=6500 and
+        io.require(type(row['tick']) is int and 2<=row['tick']<=maximum_tick and
                    row['start']<=row['tick']<=row['end'],'Probe label is outside the held interval')
         io.require(re.fullmatch(r'[A-Za-z0-9_. -]{1,64}',row['player']) and
                    re.fullmatch(r'C[A-Za-z0-9_]{1,63}',row['weapon_class']),'Bounded probe player/class required')
@@ -25,6 +46,10 @@ def select_points(plan,demo,roster):
         selected.setdefault((row['weapon_class'],row['subclass']),row)
     io.require(len(selected)==plan['covered_groups']==plan['source_class_subclass_groups'] and
                not plan['unplanned_groups'],'Probe plan does not cover all declared source groups')
+    if plan.get('selection')=='all_source_points':
+        io.require(len({(p['tick'],p['pawn'],p['handle']) for p in points})==len(points),'Duplicate source probe point')
+        io.require({p['pawn'] for p in points}==set(roster),'Source probe schedule omits a roster pawn')
+        return points
     return list(selected.values())
 
 

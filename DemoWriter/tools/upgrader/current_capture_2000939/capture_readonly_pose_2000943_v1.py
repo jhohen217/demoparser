@@ -1,4 +1,4 @@
-"""Owned current-client r22 pose observations, numeric only and no injection.
+"""Owned current-client source-selected poses, numeric only and no injection.
 
 Seek targets are requests. Store the actual paused console label separately;
 no claim of tick/renderer phase or full conversion qualification is implied.
@@ -16,6 +16,7 @@ import uuid
 
 from ..current_capture_2000938 import destination_dockcase_v1 as io
 from ..dockcase_output_path_v1 import fresh_directory
+from ..demo_file_io_v1 import pin_demo
 from ..read_netcon_tcp_rows_winapi_v1 import read_netcon_tcp_rows
 from .readonly_pose_2000943_v1 import OwnedReader
 from ..readonly_pose_metrics_v1 import compact_pose,LabelPoseTracker
@@ -53,8 +54,15 @@ def main(argv=None):
     parser.add_argument('--exact-seek',action='store_true',help='Rewind to checkpoint1, then seek with the engine pause flag and require the exact label')
     parser.add_argument('--observer-probes',type=Path,help='Pinned named observer entities to inspect independently of living pawn poses')
     parser.add_argument('--weapon-probe-plan',type=Path,help='Source-verified held windows; sample one point per class/subclass in this session')
+    parser.add_argument('--source-weapon-plan',type=Path,help='Source-wide plan supplying its demo, exact roster and larger tick extent')
     parser.add_argument('--probe-classes',nargs='+',help='Explicit diagnostic subset of weapon classes from --weapon-probe-plan')
     args = parser.parse_args(argv)
+    if args.source_weapon_plan:
+        io.require(not any((args.weapon_probe_plan,args.control_recording,args.map_model_receipt,
+                            args.demo,args.sha256,args.only_pawn,args.follow_player,args.run_seconds,
+                            args.observer_probes,args.probe_classes)),
+                   'Source-wide plan supplies the complete demo, roster and observation schedule')
+        args.weapon_probe_plan=args.source_weapon_plan
     io.require(not args.probe_classes or args.weapon_probe_plan,'Probe classes require a source weapon plan')
     io.require(not (args.skip_owner_inventory and args.paired_owner_inventory),'Paired inventory cannot be skipped')
     io.require(not args.hud_pose_links or (args.paired_owner_inventory and (args.follow_player or args.weapon_probe_plan)),
@@ -79,6 +87,11 @@ def main(argv=None):
                    map_models['status']=='GEOMETRY_AND_RESOURCES_CHECKED','Checked map correction required')
         identity=map_models['source'] if args.map_before else map_models['output']
         demo=Path(identity['path']);expected_sha=identity['sha256'];actors={}
+    elif args.source_weapon_plan:
+        from .weapon_probe_schedule_2000943_v1 import source_plan_roster
+        boundary_ref,source_plan=io.document(args.source_weapon_plan)
+        actors,source_maximum_tick=source_plan_roster(source_plan)
+        demo=Path(source_plan['candidate']['path']);expected_sha=source_plan['candidate']['sha256']
     elif args.control_recording:
         io.require(args.demo is None and args.sha256 is None,'Control receipt supplies the recorded demo identity')
         boundary_ref, control = io.document(args.control_recording)
@@ -100,7 +113,7 @@ def main(argv=None):
                 actors[index] = handle
         io.require(len(actors) == 10, 'Complete source roster required')
     io.require(len(expected_sha) == 64 and all(c in '0123456789ABCDEF' for c in expected_sha), 'Exact candidate SHA required')
-    demo_ref = io.pin(demo)
+    demo_ref = pin_demo(demo)
     io.require(demo_ref['sha256'] == expected_sha, 'Exact candidate/control identity required')
     observer_probes=None;probe_ref=None
     if args.observer_probes:
@@ -122,7 +135,7 @@ def main(argv=None):
                    'Weapon probe schedule requires exact seeks, weapon identity and paired inventory, without another selection mode')
         from .weapon_probe_schedule_2000943_v1 import select_points
         weapon_plan_ref,plan=io.document(args.weapon_probe_plan)
-        points=select_points(plan,demo_ref,actors)
+        points=select_points(plan,demo_ref,actors,maximum_tick=source_maximum_tick if args.source_weapon_plan else 6500)
         if args.probe_classes:
             from .weapon_probe_schedule_2000943_v1 import filter_classes
             points=filter_classes(points,args.probe_classes)
@@ -145,6 +158,9 @@ def main(argv=None):
                   native_pose_qualified=False, conversion_qualified=False, promoted=False)
     if args.control_recording:
         report['schema']='owned-readonly-genuine-control-playback.2000943.v1'
+    if args.source_weapon_plan:
+        report['schema']='owned-readonly-source-weapon-probes.2000943.v1'
+        report['source_packet_extent']=source_maximum_tick
     if map_models:
         report.update(schema='owned-readonly-map-models.2000943.v1',map_before=args.map_before)
     report.update(follow_player=args.follow_player,selected_pawns=list(actors),paused_settle_seconds=args.settle,
@@ -486,12 +502,16 @@ def main(argv=None):
         report.update(owned_process_closed=not process or process.poll() is not None,
                       process_exit_code=process.returncode if process else None,
                       elapsed_seconds=round(time.monotonic()-started, 2),
-                      source_unchanged=io.pin(demo) == demo_ref, runtime_unchanged=io.pin(exe) == exe_ref)
-        if alias.exists() and os.path.samefile(alias, demo) and io.pin(alias)['sha256'] == expected_sha:
+                      source_unchanged=pin_demo(demo) == demo_ref, runtime_unchanged=io.pin(exe) == exe_ref)
+        if alias.exists() and os.path.samefile(alias, demo) and pin_demo(alias)['sha256'] == expected_sha:
             subprocess.run(['powershell.exe', '-NoProfile', '-Command',
                             'Remove-Item -LiteralPath $env:POSE_OWNED_ALIAS -ErrorAction Stop'],
                            env={**os.environ, 'POSE_OWNED_ALIAS': str(alias)}, check=True, capture_output=True)
         report['alias_removed'] = not alias.exists(); save()
+        if args.source_weapon_plan:
+            report.update(original_source_unchanged=pin_demo(source_plan['source']['path'])==source_plan['source'],
+                          source_plan_unchanged=io.pin(args.source_weapon_plan)==boundary_ref)
+            save()
     print(json.dumps(dict(state=report['state'], failures=report['failures'],
                           actor_observations=sum(len(s['actors']) for s in report['samples']),
                           running_observations=sum(len(w['rows']) for w in report.get('running_windows',[])),

@@ -15,6 +15,7 @@ class WeaponProbeScheduleTests(unittest.TestCase):
                        source=dict(path='source'),timeline=dict(path='timeline'),points=[self.point],
                        covered_groups=1,source_class_subclass_groups=1,unplanned_groups=[])
         p=patch.object(target.io,'pin',side_effect=lambda p:dict(path=p));p.start();self.addCleanup(p.stop)
+        p=patch.object(target,'pin_demo',side_effect=lambda p:dict(path=p));p.start();self.addCleanup(p.stop)
 
     def test_selects_one_window_per_group_without_losing_a_group(self):
         self.plan['points'].append(dict(self.point,tick=90))
@@ -42,6 +43,15 @@ class WeaponProbeScheduleTests(unittest.TestCase):
         for names in (['Unknown'],['CAK47','CAK47']):
             with self.assertRaises(ValueError):target.filter_classes([self.point,other],names)
 
+    def test_full_source_points_preserve_roster_coverage_and_explicit_larger_extent(self):
+        later=dict(self.point,pawn=96,pawn_wire_handle=101,tick=12000,start=11990,end=12010)
+        self.plan.update(selection='all_source_points',points=[self.point,later])
+        self.assertEqual(target.select_points(self.plan,self.demo,{95:100,96:101},maximum_tick=20000),[self.point,later])
+        with self.assertRaisesRegex(ValueError,'outside the held interval'):
+            target.select_points(self.plan,self.demo,{95:100,96:101})
+        with self.assertRaisesRegex(ValueError,'omits a roster pawn'):
+            target.select_points(self.plan,self.demo,{95:100,96:101,97:102},maximum_tick=20000)
+
     def test_native_identity_requires_same_held_generation_health_and_subclass(self):
         actor=dict(index=95,source_wire_handle=100,active_weapon_wire_handle=200,active_weapon_full_handle=400,
                    health=64,native_weapon_identity=dict(two_pass_equal=True,weapon_full_handle=400,
@@ -52,6 +62,15 @@ class WeaponProbeScheduleTests(unittest.TestCase):
                             ('weapon',dict(model_name='models/error.vmdl')),
                             ('native_weapon_identity',dict(two_pass_equal=True,weapon_full_handle=400,values=dict(m_nSubclassID=301)))]:
             with self.assertRaises(ValueError):target.require_probe_actor(self.point,dict(actor,**{field:value}))
+
+    def test_source_wide_roster_is_not_the_old_fixed_r22_roster(self):
+        roster=[dict(pawn=i,pawn_wire_handle=i|(7<<14),player='Player_'+str(i)) for i in range(200,210)]
+        plan=dict(self.plan,selection='all_source_points',source_last_packet_label=188322,
+                  roster=roster,planned_pawns=list(range(200,210)),planned_match_thirds=[0,1,2])
+        actors,last=target.source_plan_roster(plan)
+        self.assertEqual(actors[203],203|(7<<14));self.assertEqual(last,188322)
+        bad=copy.deepcopy(plan);bad['roster'][1]['pawn_wire_handle']=roster[0]['pawn_wire_handle']
+        with self.assertRaisesRegex(ValueError,'Exact unique'):target.source_plan_roster(bad)
 
 
 if __name__=='__main__':unittest.main()

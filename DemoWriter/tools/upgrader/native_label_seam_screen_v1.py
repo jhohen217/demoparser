@@ -40,6 +40,9 @@ def context(row,previous,rules):
         return None,'eye_angle_jump'
     low,high=sorted([a['m_flDuckAmount'],b['m_flDuckAmount']])
     change=a['m_flDuckAmount']-b['m_flDuckAmount']
+    if rules.get('stance_clock')=='source_packet_origins':
+        change=(row.get('source_kinematics') or {}).get('duck_amount_change')
+        if change is None:return None,'missing_source_stance_delta'
     if rules.get('include_stance_transitions') and abs(change)>rules['duck_direction_epsilon']:
         stance='crouch_enter' if change>0 else 'crouch_exit'
     elif high-low>rules['maximum_duck_amount_change']:return None,'stance_transition'

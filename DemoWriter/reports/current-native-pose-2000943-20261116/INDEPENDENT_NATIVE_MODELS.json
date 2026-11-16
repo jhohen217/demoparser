@@ -1,0 +1,97 @@
+{
+  "schema": "independent-full-match-native-model-coverage.2000943.v1",
+  "source": {
+    "path": "D:\\demoparser\\src\\demoparser_rust\\testdemo\\1-1b284e17-e8de-4644-bf3d-19c705f5a08b.dem",
+    "bytes": 424563984,
+    "sha256": "102D5A6432ECA49C89185B94768B1A139573D17307D3C433FB5BDFE8AB5C0264"
+  },
+  "candidate": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-nuke-full-public-20261116-v1\\candidate.dem",
+    "bytes": 339922735,
+    "sha256": "816F423586B51ACD0861835720B337A0194ACFF953C9DA10EC9544FD73DFF66C"
+  },
+  "audit": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-source-weapon-probe-plan-2000943-v1\\native-audit.json",
+    "bytes": 111561,
+    "sha256": "8AAB7338B514B65F07EBD7A7C8F95B8B948DB34272776ECF698B977E14CF6C1C"
+  },
+  "plan": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-source-weapon-probe-plan-2000943-v1\\plan.json",
+    "bytes": 23928,
+    "sha256": "9B418330F8B4FEFD43BF52DD2C9F91A8C9D1FAE86DDF92160C35AD58DCCC019B"
+  },
+  "observation": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-source-weapon-probes-2000943-v1\\result.json",
+    "bytes": 10945782,
+    "sha256": "38AA35E9D5A2AEE00263C539E5147EF2C31C2E1D30DE2CD6827E8294D9063878"
+  },
+  "samples": 64,
+  "groups": 32,
+  "pawns": [
+    203,
+    230,
+    439,
+    492,
+    615,
+    769,
+    814,
+    875,
+    941,
+    951
+  ],
+  "body_models": [
+    "agents/models/ctm_fbi/ctm_fbi_variantf.vmdl",
+    "agents/models/ctm_sas/ctm_sas.vmdl",
+    "agents/models/tm_balkan/tm_balkan_variantj.vmdl",
+    "agents/models/tm_phoenix/tm_phoenix.vmdl"
+  ],
+  "item_subclass_and_model_mismatches": 0,
+  "body_arm_chains_measured": 64,
+  "both_elbows_nearly_straight": 0,
+  "covered_match_thirds": [
+    0,
+    1,
+    2
+  ],
+  "native_sessions_closed": true,
+  "frames_saved": 0,
+  "unresolved_cached_anchor_cases": [
+    {
+      "player": "LethalxWow",
+      "tick": 27218,
+      "mode": 2,
+      "weapon": "weapon_fiveseven",
+      "distance": 13.074244776314634,
+      "angle": 64.3455708346794
+    },
+    {
+      "player": "Dino-1",
+      "tick": 34408,
+      "mode": 2,
+      "weapon": "weapon_elite",
+      "distance": 36.848037529506115,
+      "angle": 68.98581590312241
+    },
+    {
+      "player": "LethalxWow",
+      "tick": 27218,
+      "mode": 3,
+      "weapon": "weapon_fiveseven",
+      "distance": 13.074244776314634,
+      "angle": 64.3455708346794
+    },
+    {
+      "player": "Dino-1",
+      "tick": 34408,
+      "mode": 3,
+      "weapon": "weapon_elite",
+      "distance": 36.848542010110236,
+      "angle": 68.9868971980512
+    }
+  ],
+  "investigation": "Five-SeveN and Dual Berettas cases are9/8 ticks after equip. The genuine Five-SeveN idle control aligns, but that is action-mismatched. Recorded candidate playback rate is alreadyF32(1.0000005); native effective rate0 is not evidence that the wire rate needs rewriting. No field patch or diagnostic candidate was emitted.",
+  "scope": "All32 recorded weapon/subclass groups, all10 independent source players, both cameras,4 agent model types, matching installed item models and compiled VPK resources. Exact source/candidate selected pawn state and native subclass/held handles verified.",
+  "limitations": "Cached skeleton/resource/item agreement across selected points and both cameras. Arm bends are descriptive, not an animation-accuracy or renderer test. Does not prove mesh draw submission, HUD icon pixels, skins/material colours, lighting, grip phase or continuous action/seam correctness.",
+  "conversion_qualified": false,
+  "promoted": false
+}

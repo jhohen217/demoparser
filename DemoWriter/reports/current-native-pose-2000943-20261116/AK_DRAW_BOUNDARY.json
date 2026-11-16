@@ -1,0 +1,43 @@
+{
+  "schema": "expanded-ak-source-motion-boundary-followup.2000943.v1",
+  "evidence": {
+    "capture-plan-v5.json": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ak-transition-seams-2000943-v1\\capture-plan-v5.json",
+      "bytes": 6984,
+      "sha256": "E7735877E31AD9D3818A405FB8A36E988CB578971E7DD4E9CFF24D9D760C8210"
+    },
+    "calibration-v5.json": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ak-transition-seams-2000943-v1\\calibration-v5.json",
+      "bytes": 9353857,
+      "sha256": "232840B4FE824A2DC26856CDB25A9BE4E59376677E7951F30C067ACB69B9094D"
+    },
+    "comparison-v5.json": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ak-transition-seams-2000943-v1\\comparison-v5.json",
+      "bytes": 330239,
+      "sha256": "9C029556D725C7A55172155A70EAC7E153F2EAFBC13B6967B565D46C8CFAB573"
+    },
+    "r22-source-motion-repetition-validation-audit.json": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ak-transition-seams-2000943-v1\\r22-source-motion-repetition-validation-audit.json",
+      "bytes": 1585792,
+      "sha256": "8B9434C60A29DD7FC5CCA14F074FA2C2D1DB469A9FF01DCE43FC5DF4040C7423"
+    },
+    "r22-draw-end-pose-fields.csv": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ak-transition-seams-2000943-v1\\r22-draw-end-pose-fields.csv",
+      "bytes": 5389,
+      "sha256": "E39285ADAC48C32C48227E902E8A08F40BC66C49D1F819846BCB9267FB9FF4F0"
+    }
+  },
+  "focus": {
+    "within_genuine_reference_envelope": 33,
+    "outside_genuine_reference_envelope": 1,
+    "excluded_from_locomotion_screen": 1
+  },
+  "reference_gaps_filled": true,
+  "remaining_alert_tick": 33,
+  "remaining_exclusion_tick": 53,
+  "alert": "At33 the left ankle changes1.9561units against the sealed reference limit1.3620. All decoded locomotion sampler times continue and topology is unchanged across32/33; this alone does not prove every payload field or pose is correct.",
+  "next": "Matched movement/turning/gait-phase controls. New source-packet duck derivatives avoid misclassifying repeated packet snapshots during a real crouch transition. Old comparison retained unchanged.",
+  "frames_saved": 0,
+  "conversion_qualified": false,
+  "promoted": false
+}

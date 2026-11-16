@@ -78,5 +78,15 @@ class NativeLabelSeamScreenTests(unittest.TestCase):
             with self.subTest(key=key):
                 with self.assertRaisesRegex(ValueError,'Same capture'):same_capture(baseline,dict(baseline,**{key:value}))
 
+    def test_repeated_packet_snapshot_does_not_hide_a_recorded_crouch_transition(self):
+        row=copy.deepcopy(self.row);row['source_motion']['m_flDuckAmount']=.57
+        row['source_kinematics']=dict(duck_amount_change=.08)
+        rules=dict(self.rules,include_stance_transitions=True,duck_direction_epsilon=.001,
+                   stance_clock='source_packet_origins')
+        key,reason=context(row,row,rules)
+        self.assertIsNone(reason);self.assertIn('|crouch_enter|',key)
+        row['source_kinematics']=None
+        self.assertEqual(context(row,row,rules)[1],'missing_source_stance_delta')
+
 
 if __name__=='__main__':unittest.main()

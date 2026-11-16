@@ -17,6 +17,7 @@ from ..dockcase_output_path_v1 import fresh_directory
 from ..read_netcon_tcp_rows_winapi_v1 import read_netcon_tcp_rows
 from .readonly_pose_2000943_v1 import OwnedReader
 from ..readonly_pose_metrics_v1 import compact_pose
+from ..installed_item_models_v1 import weapon_controls
 
 
 PORT=31397
@@ -37,7 +38,8 @@ def runway_commands(runway):
 
 def movement_extent(rows):
     io.require(len(rows)>=3,'Insufficient genuine movement observations')
-    return math.dist(rows[0]['pawn_root'],rows[-1]['pawn_root'])
+    return math.dist(rows[0].get('scene_origin',rows[0]['pawn_root']),
+                     rows[-1].get('scene_origin',rows[-1]['pawn_root']))
 
 
 def motion_actions(stance_transitions=False,runway=(-1947,-965,-400,0)):
@@ -65,10 +67,14 @@ def main():
     parser.add_argument('--stance-transitions',action='store_true',help='With motion, record three running crouch-enter/hold/exit cycles')
     parser.add_argument('--crouched-redraws',type=int,choices=range(6),default=0,help='Additional moving crouched knife-to-primary controls')
     parser.add_argument('--running-redraws',type=int,choices=range(6),default=0,help='Additional standing running knife-to-primary controls')
-    parser.add_argument('--walking-redraws',type=int,choices=range(6),default=0,help='Additional walking knife-to-primary controls using the installed default Shift command')
+    parser.add_argument('--walking-redraws',type=int,choices=range(17),default=0,help='Up to sixteen walking knife-to-primary controls for transition calibration using the installed default Shift command')
     parser.add_argument('--verify-runway',action='store_true',help='Verify a level five-second movement route before collecting transition controls')
+    parser.add_argument('--vary-draw-phase',action='store_true',help='Counterbalance moving-draw approach durations over five gait phases')
+    parser.add_argument('--draw-view-turn',type=float,default=0,help='Turn view by up to30degrees during each draw to sample ordinary turning motion')
     args=parser.parse_args();fresh_directory(args.out)
     weapons=selected_weapons(args.weapons)
+    catalog=weapon_controls(weapons);controls={w['weapon']:w for w in catalog['weapons']}
+    io.require(math.isfinite(args.draw_view_turn) and abs(args.draw_view_turn)<=30,'Bounded draw view turn required')
     io.require(not args.stance_transitions or args.motion,'Stance transitions require motion controls')
     io.require(not args.redraw_after_shot or args.redraws>0,'Shot/redraw control requires a redraw count')
     motion_weapons=weapons if args.weapons is not None else ['mp9']
@@ -90,6 +96,8 @@ def main():
     report.update(stance_transitions_requested=args.stance_transitions,crouched_redraws_requested=args.crouched_redraws)
     report['running_redraws_requested']=args.running_redraws
     report['walking_redraws_requested']=args.walking_redraws
+    report.update(vary_draw_phase=args.vary_draw_phase,draw_view_turn=args.draw_view_turn)
+    report['control_weapon_catalog']=catalog
     log=(args.out/'netcon.private.log').open('w',encoding='utf8');started=time.monotonic()
 
     def save():
@@ -139,7 +147,7 @@ def main():
         send('sv_cheats 1','mp_autoteambalance 0','mp_limitteams 0','mp_freezetime 0',
              'mp_ignore_round_win_conditions 1','mp_warmup_end','bot_kick','jointeam '+str(args.team))
         read(3);send('mp_restartgame 1');read(3)
-        send('give weapon_'+weapons[0],'slot1','thirdperson');read(2)
+        send('give weapon_'+weapons[0],controls[weapons[0]]['select_command'],'thirdperson');read(2)
         observer=OwnedReader(process);local=observer.local_player()
         report.update(local_player=local,runtime_candidates=observer.runtime_ref,modules=observer.modules,state='observing')
         send('tv_record '+record_name);report['recording_command_path']=record_name;read(.5)
@@ -150,7 +158,14 @@ def main():
             cached=observer.actor_once(index,wire)
             # Test the current map rather than treating command input as proof of motion.
             for candidate in [(-1947,-965,-400,180)]:
-                send(*runway_commands(candidate));read(.8);send('+forward')
+                send(*runway_commands(candidate));read(.8)
+                settle_deadline=time.monotonic()+3
+                while True:
+                    current=observer.fast_actor(cached)['pawn']['scene_origin']
+                    if math.dist(current[:2],candidate[:2])<1:break
+                    io.require(time.monotonic()<settle_deadline,'Runway setpos was not observed')
+                    read(.1)
+                send('+forward')
                 probe=dict(runway=list(candidate),rows=[],refusals=[])
                 report['runway_probes'].append(probe);deadline=time.monotonic()+5
                 try:
@@ -158,8 +173,10 @@ def main():
                         try:
                             value=observer.fast_actor(cached)
                             probe['rows'].append(dict(pawn_root=value['pawn']['records'][0][:3],
+                                                      scene_origin=value['pawn']['scene_origin'],
+                                                      client_tick=value['raw_clock']['tick_candidate'],
                                                       elapsed=5-(deadline-time.monotonic())))
-                            if abs(probe['rows'][-1]['pawn_root'][2]-probe['rows'][0]['pawn_root'][2])>4:
+                            if abs(probe['rows'][-1]['scene_origin'][2]-probe['rows'][0]['scene_origin'][2])>4:
                                 probe['left_level_floor']=True;break
                         except (ValueError,OSError) as error:probe['refusals'].append(str(error))
                         read(.08)
@@ -169,21 +186,22 @@ def main():
                     part=[r for r in rows if second<=r['elapsed']<second+1]
                     segments.append(movement_extent(part) if len(part)>=3 else 0)
                 probe['per_second_displacement']=segments
-                probe['vertical_span']=max((r['pawn_root'][2] for r in rows),default=0)-min((r['pawn_root'][2] for r in rows),default=0)
-                # Initial command delivery/settling can be delayed. Require sustained
-                # motion in the final three seconds, then guard each measured action.
-                probe['clear_level_route']=(min(segments[-3:])>100 and
-                    movement_extent(rows)>500 and probe['vertical_span']<2)
+                probe['vertical_span']=max((r['scene_origin'][2] for r in rows),default=0)-min((r['scene_origin'][2] for r in rows),default=0)
+                probe['movement_source']='Paired native scene origins; cached bone roots retained separately'
+                probe['observed_scene_displacement']=movement_extent(rows)
+                # Sparse wall-clock buckets are not evidence of blocked movement.
+                # Position commands are acknowledged above; each action is guarded too.
+                probe['clear_level_route']=movement_extent(rows)>750 and probe['vertical_span']<2
                 save()
                 if probe['clear_level_route']:runway=candidate;break
             else:raise ValueError('No clear level runway; movement controls were not collected')
             report['selected_runway']=list(runway)
             send(*runway_commands(runway));read(.8)
         for weapon_index,weapon in enumerate(weapons):
-            commands=[] if weapon_index==0 else ['give weapon_'+weapon,'slot1']
+            commands=[] if weapon_index==0 else ['give weapon_'+weapon,controls[weapon]['select_command']]
             if commands:send(*commands);read(2)
             cached=observer.actor_once(index,wire)
-            io.require('/'+weapon+'/' in cached['weapon']['model_name'],
+            io.require(cached['weapon']['model_name']==controls[weapon]['model'],
                        'Control is not holding requested weapon: '+weapon+'; model='+cached['weapon']['model_name'])
             accepted=0
             for attempt in range(40):
@@ -209,6 +227,7 @@ def main():
                                 value=observer.fast_actor(cached)
                                 row=compact_pose(value,previous)
                                 row.update(client_frame=value['raw_clock']['frame_candidate'],
+                                           scene_origin=value['pawn']['scene_origin'],
                                            client_tick=value['raw_clock']['tick_candidate'])
                                 window['rows'].append(row);previous=value
                             except (ValueError,OSError) as error:
@@ -239,23 +258,30 @@ def main():
                     send(*runway_commands(runway));read(.6)
                     if redraw_kind=='crouched_moving':send('+duck')
                     if redraw_kind=='walking':send('+sprint')
-                    send('+forward');read(1)
+                    approach=(.25,.5,.75,1.,1.25)[repeat%5] if args.vary_draw_phase else 1.
+                    send('+forward');read(approach)
                 if args.redraw_after_shot:
                     send('+attack');read(.04);send('-attack')
                 send('slot3');read(.05 if args.redraw_after_shot else .5)
-                send('slot1')
+                send(controls[weapon]['select_command'])
                 window=dict(weapon=weapon,action='redraw',repeat=repeat,after_shot=args.redraw_after_shot,
                             redraw_kind=redraw_kind,
-                            commands=['slot3','slot1'],seconds=2.2,rows=[],refusals={})
+                            approach_seconds=approach if redraw_kind in ('crouched_moving','running','walking') else None,
+                            view_turn_degrees=args.draw_view_turn,
+                            commands=['slot3',controls[weapon]['select_command']],seconds=2.2,rows=[],refusals={})
                 report['motion_windows'].append(window)
-                cached=None;previous=None;refused=collections.Counter();deadline=time.monotonic()+2.2
+                cached=None;previous=None;refused=collections.Counter();deadline=time.monotonic()+2.2;turned=False
                 while time.monotonic()<deadline:
+                    if args.draw_view_turn and not turned and 2.2-(deadline-time.monotonic())>=.4:
+                        send(f'setang 0 {runway[3]+args.draw_view_turn:g} 0');turned=True
+                        window['view_turn_command_sent']=True
                     try:
                         if cached is None:cached=observer.actor_once(index,wire)
                         value=observer.fast_actor(cached)
-                        io.require('/'+weapon+'/' in value['weapon']['model_name'],'Requested primary redraw is not yet observed')
+                        io.require(value['weapon']['model_name']==controls[weapon]['model'],'Requested weapon redraw is not yet observed')
                         row=compact_pose(value,previous)
-                        row.update(client_frame=value['raw_clock']['frame_candidate'],client_tick=value['raw_clock']['tick_candidate'])
+                        row.update(client_frame=value['raw_clock']['frame_candidate'],client_tick=value['raw_clock']['tick_candidate'],
+                                   scene_origin=value['pawn']['scene_origin'])
                         window['rows'].append(row);previous=value
                     except (ValueError,OSError) as error:
                         refused[str(error)]+=1;cached=None

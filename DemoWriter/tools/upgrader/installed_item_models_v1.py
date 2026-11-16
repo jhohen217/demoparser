@@ -4,6 +4,28 @@ from .weapon_model_resources_v1 import read_vpk_entry,vpk_entries,verify_payload
 from tools.weapon_zoo.qualify_item_weapon_rigs_14188_v2 import kv,one,selected_item
 
 
+def weapon_controls(names):
+    """Resolve console weapon selection from the installed, inherited item data."""
+    io.require(0<len(names)<=16 and len(set(names))==len(names),'Bounded unique control weapons required')
+    vpk=io.GAME/'csgo/pak01_dir.vpk';ref=io.pin(vpk)
+    entries,start=vpk_entries(vpk.read_bytes());path='scripts/items/items_game.txt'
+    raw,proof=read_vpk_entry(vpk,start,entries[path]);game=one(kv(raw.decode('utf-8-sig')),'items_game')
+    definitions=[entry for section,entries in game if section=='items' for entry in entries];result=[]
+    for name in names:
+        matches=[int(index) for index,row in definitions if dict(row).get('name')=='weapon_'+name]
+        io.require(len(matches)==1,'Unique installed control weapon required: '+name)
+        item=matches[0];definition,model=selected_item(game,item);gear=definition.get('item_gear_slot')
+        slots={'primary':1,'secondary':2,'melee':3,'grenade':4,'item':5,'boost':12}
+        io.require(gear in slots and (gear!='melee' or definition.get('item_gear_slot_position','0')=='0'),
+                   'Control slot variant requires explicit qualification: '+name)
+        io.require(gear!='item' or definition.get('flexible_loadout_slot')=='c4','Unsupported item control slot')
+        io.require(model+'_c' in entries,'Installed control weapon model missing')
+        result.append(dict(weapon=name,item_def_index=item,model=model,gear_slot=gear,
+                           select_command='slot'+str(slots[gear])))
+    io.require(io.pin(vpk)==ref,'Installed control item directory changed')
+    return dict(vpk=ref,item_schema=dict(path=path,**proof),weapons=result)
+
+
 def item_models(items):
     io.require(items and len(items)<=64 and len(items)==len(set(items)) and
                all(type(i) is int and 0<i<65536 for i in items),'One to64 unique item definitions required')

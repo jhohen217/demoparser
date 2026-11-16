@@ -1,0 +1,27 @@
+import unittest
+from .plan_source_weapon_probes_v1 import choose_points,field_paths
+
+
+class SourceWeaponProbePlanTests(unittest.TestCase):
+    def test_one_weapon_group_still_preserves_all_players_and_match_thirds(self):
+        roster=[dict(pawn=i) for i in (20,30,40)]
+        rows=[dict(pawn=pawn,tick=tick,start=tick-10,end=tick+10,
+                   weapon_class='CAK47',subclass=7) for pawn,tick in [(20,100),(30,500),(40,900)]]
+        selected=choose_points(rows,roster,1000)
+        self.assertEqual({r['pawn'] for r in selected},{20,30,40})
+        self.assertEqual(len(selected),3)
+
+    def test_an_unrepresented_player_is_a_gap_not_a_silent_pass(self):
+        rows=[dict(pawn=20,tick=tick,start=tick,end=tick+1,
+                   weapon_class='CAK47',subclass=7) for tick in (100,500,900)]
+        with self.assertRaisesRegex(ValueError,'No living held source window'):
+            choose_points(rows,[dict(pawn=20),dict(pawn=30)],1000)
+
+    def test_resident_paths_are_discovered_and_ambiguity_is_rejected(self):
+        rows=[dict(field_name='CCSPlayerPawn.Services.m_hActiveWeapon',field_path=[91,3])]
+        self.assertEqual(field_paths(rows,['m_hActiveWeapon']),{'m_hActiveWeapon':[91,3]})
+        with self.assertRaisesRegex(ValueError,'Unique resident'):
+            field_paths(rows+[dict(field_name='Other.m_hActiveWeapon',field_path=[2])],['m_hActiveWeapon'])
+
+
+if __name__=='__main__':unittest.main()
