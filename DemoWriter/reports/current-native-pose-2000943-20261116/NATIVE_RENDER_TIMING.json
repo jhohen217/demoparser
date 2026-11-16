@@ -1,0 +1,1520 @@
+{
+  "schema": "native-numeric-render-and-network-timing.2000943.v1",
+  "runtime": {
+    "client_version": 2000943,
+    "protocol": 14197,
+    "hlae": "2.193.0",
+    "native_hooks_active": true
+  },
+  "finding": "At pawn 814 / source label 27218, the current converted full match renders no first-person model after an exact paused seek. Adding only the current 24-byte m_networkAnimTiming vector restores the Five-Seven and first-person arms. An unmodified baseline with the same two final seeks remains empty. This is a one-field native causality pilot, not a production timing builder or complete phase qualification.",
+  "cases": {
+    "genuine_default": {
+      "receipt": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\render-matte-memory-probe-2000943-v1\\genuine-in-eye-clock-v4\\result.json",
+        "bytes": 19445,
+        "sha256": "82B284180CC81EE473E4BCFE9EC96D6406D5F8B40320A0FDEC52B91369FAAF7E"
+      },
+      "demo": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\fiveseven-native-draw-control-2000943-v1\\source-control.dem",
+        "bytes": 437205,
+        "sha256": "044F3A710CBFC9685AB018E6911A1EA0B963B8C38111D73C8F5628D16C6C1DF1"
+      },
+      "label": 1053,
+      "mode": 2,
+      "entity_witnesses": {
+        "pawn_index": 421,
+        "pawn": {
+          "handle": 21987749,
+          "debug_name": "c_cs_player_for_precache",
+          "class_name": "c_cs_player_for_precache",
+          "client_class": "C_CSPlayerPawn"
+        },
+        "weapon_index": 478,
+        "weapon": {
+          "handle": 30671326,
+          "debug_name": "weapon_fiveseven",
+          "class_name": "weapon_fiveseven",
+          "client_class": "C_CSWeaponBaseGun"
+        }
+      },
+      "streams": {
+        "prime-metrics": {
+          "pixel_counts": [
+            727040,
+            727040,
+            727040,
+            727040
+          ],
+          "boxes": [
+            [
+              0,
+              0,
+              1136,
+              640
+            ],
+            [
+              0,
+              0,
+              1136,
+              640
+            ],
+            [
+              0,
+              0,
+              1136,
+              640
+            ],
+            [
+              0,
+              0,
+              1136,
+              640
+            ]
+          ],
+          "mean_luma": [
+            125.61628723144531,
+            125.61785888671875,
+            125.61628723144531,
+            125.61628723144531
+          ],
+          "near_black_fraction": [
+            2.750880281690141e-06,
+            2.750880281690141e-06,
+            2.750880281690141e-06,
+            2.750880281690141e-06
+          ]
+        },
+        "body-metrics": {
+          "pixel_counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "boxes": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "mean_luma": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "near_black_fraction": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "weapons-metrics": {
+          "pixel_counts": [
+            12343,
+            12343,
+            12343,
+            12343
+          ],
+          "boxes": [
+            [
+              657,
+              466,
+              835,
+              640
+            ],
+            [
+              657,
+              466,
+              835,
+              640
+            ],
+            [
+              657,
+              466,
+              835,
+              640
+            ],
+            [
+              657,
+              466,
+              835,
+              640
+            ]
+          ],
+          "mean_luma": [
+            27.95298957824707,
+            27.952856063842773,
+            27.952856063842773,
+            27.952856063842773
+          ],
+          "near_black_fraction": [
+            0.00016203516163007373,
+            0.00016203516163007373,
+            0.00016203516163007373,
+            0.00016203516163007373
+          ]
+        },
+        "viewmodel-metrics": {
+          "pixel_counts": [
+            58228,
+            58228,
+            58228,
+            58228
+          ],
+          "boxes": [
+            [
+              324,
+              416,
+              885,
+              640
+            ],
+            [
+              324,
+              416,
+              885,
+              640
+            ],
+            [
+              324,
+              416,
+              885,
+              640
+            ],
+            [
+              324,
+              416,
+              885,
+              640
+            ]
+          ],
+          "mean_luma": [
+            35.27223205566406,
+            35.27223205566406,
+            35.27223205566406,
+            35.27223205566406
+          ],
+          "near_black_fraction": [
+            3.4347736484165694e-05,
+            3.4347736484165694e-05,
+            3.4347736484165694e-05,
+            3.4347736484165694e-05
+          ]
+        },
+        "bodyAbsent-metrics": {
+          "pixel_counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "boxes": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "mean_luma": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "near_black_fraction": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "weaponsAbsent-metrics": {
+          "pixel_counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "boxes": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "mean_luma": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "near_black_fraction": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "viewmodelAbsent-metrics": {
+          "pixel_counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "boxes": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "mean_luma": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "near_black_fraction": [
+            null,
+            null,
+            null,
+            null
+          ]
+        }
+      },
+      "clock": {
+        "before": {
+          "curtime": 18.907760620117188,
+          "demoTick": 1053,
+          "localPawn": 1912553500,
+          "mode": 2,
+          "target": 21987749
+        },
+        "after": {
+          "curtime": 18.907760620117188,
+          "demoTick": 1053,
+          "localPawn": 1912553500,
+          "mode": 2,
+          "target": 21987749
+        },
+        "renderer_clock_stable": true,
+        "animation_phase_qualified": false
+      }
+    },
+    "genuine_prediction_disabled": {
+      "receipt": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\render-matte-memory-probe-2000943-v1\\genuine-in-eye-nopredict-v1\\result.json",
+        "bytes": 19508,
+        "sha256": "181B8FCB4F4F5370BED84CE2DFD4421CEE848DEBADBE3278C5616D84C89324AF"
+      },
+      "demo": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\fiveseven-native-draw-control-2000943-v1\\source-control.dem",
+        "bytes": 437205,
+        "sha256": "044F3A710CBFC9685AB018E6911A1EA0B963B8C38111D73C8F5628D16C6C1DF1"
+      },
+      "label": 1053,
+      "mode": 2,
+      "entity_witnesses": {
+        "pawn_index": 421,
+        "pawn": {
+          "handle": 21987749,
+          "debug_name": "c_cs_player_for_precache",
+          "class_name": "c_cs_player_for_precache",
+          "client_class": "C_CSPlayerPawn"
+        },
+        "weapon_index": 478,
+        "weapon": {
+          "handle": 30671326,
+          "debug_name": "weapon_fiveseven",
+          "class_name": "weapon_fiveseven",
+          "client_class": "C_CSWeaponBaseGun"
+        }
+      },
+      "streams": {
+        "prime-metrics": {
+          "pixel_counts": [
+            727040,
+            727040,
+            727040,
+            727040
+          ],
+          "boxes": [
+            [
+              0,
+              0,
+              1136,
+              640
+            ],
+            [
+              0,
+              0,
+              1136,
+              640
+            ],
+            [
+              0,
+              0,
+              1136,
+              640
+            ],
+            [
+              0,
+              0,
+              1136,
+              640
+            ]
+          ],
+          "mean_luma": [
+            125.61648559570312,
+            125.61798095703125,
+            125.61648559570312,
+            125.61648559570312
+          ],
+          "near_black_fraction": [
+            2.750880281690141e-06,
+            2.750880281690141e-06,
+            2.750880281690141e-06,
+            2.750880281690141e-06
+          ]
+        },
+        "body-metrics": {
+          "pixel_counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "boxes": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "mean_luma": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "near_black_fraction": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "weapons-metrics": {
+          "pixel_counts": [
+            12347,
+            12347,
+            12347,
+            12347
+          ],
+          "boxes": [
+            [
+              657,
+              466,
+              835,
+              640
+            ],
+            [
+              657,
+              466,
+              835,
+              640
+            ],
+            [
+              657,
+              466,
+              835,
+              640
+            ],
+            [
+              657,
+              466,
+              835,
+              640
+            ]
+          ],
+          "mean_luma": [
+            27.974462509155273,
+            27.974462509155273,
+            27.974462509155273,
+            27.974462509155273
+          ],
+          "near_black_fraction": [
+            0.00016198266785453957,
+            0.00016198266785453957,
+            0.00016198266785453957,
+            0.00016198266785453957
+          ]
+        },
+        "viewmodel-metrics": {
+          "pixel_counts": [
+            58226,
+            58226,
+            58226,
+            58226
+          ],
+          "boxes": [
+            [
+              324,
+              416,
+              885,
+              640
+            ],
+            [
+              324,
+              416,
+              885,
+              640
+            ],
+            [
+              324,
+              416,
+              885,
+              640
+            ],
+            [
+              324,
+              416,
+              885,
+              640
+            ]
+          ],
+          "mean_luma": [
+            35.2701530456543,
+            35.2701530456543,
+            35.2701530456543,
+            35.2701530456543
+          ],
+          "near_black_fraction": [
+            3.4348916291691e-05,
+            3.4348916291691e-05,
+            3.4348916291691e-05,
+            3.4348916291691e-05
+          ]
+        },
+        "bodyAbsent-metrics": {
+          "pixel_counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "boxes": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "mean_luma": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "near_black_fraction": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "weaponsAbsent-metrics": {
+          "pixel_counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "boxes": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "mean_luma": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "near_black_fraction": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "viewmodelAbsent-metrics": {
+          "pixel_counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "boxes": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "mean_luma": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "near_black_fraction": [
+            null,
+            null,
+            null,
+            null
+          ]
+        }
+      },
+      "clock": {
+        "before": {
+          "curtime": 18.90745735168457,
+          "demoTick": 1053,
+          "localPawn": 1587363868,
+          "mode": 2,
+          "target": 21987749
+        },
+        "after": {
+          "curtime": 18.90745735168457,
+          "demoTick": 1053,
+          "localPawn": 1587363868,
+          "mode": 2,
+          "target": 21987749
+        },
+        "renderer_clock_stable": true,
+        "animation_phase_qualified": false
+      }
+    },
+    "converted_baseline_two_final_seeks": {
+      "receipt": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\render-matte-memory-probe-2000943-v1\\converted-timing-matched-baseline-v1\\result.json",
+        "bytes": 18566,
+        "sha256": "77DB47F16CB4AF2E36D2DD67823AC05D459235024475D96DA26053C83875B6D0"
+      },
+      "demo": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-nuke-full-public-20261116-v1\\candidate.dem",
+        "bytes": 339922735,
+        "sha256": "816F423586B51ACD0861835720B337A0194ACFF953C9DA10EC9544FD73DFF66C"
+      },
+      "label": 27218,
+      "mode": 2,
+      "entity_witnesses": {
+        "pawn_index": 814,
+        "pawn": {
+          "handle": 4621102,
+          "debug_name": "c_cs_player_for_precache",
+          "class_name": "c_cs_player_for_precache",
+          "client_class": "C_CSPlayerPawn"
+        },
+        "weapon_index": 190,
+        "weapon": {
+          "handle": 8159422,
+          "debug_name": "weapon_fiveseven",
+          "class_name": "weapon_fiveseven",
+          "client_class": "C_CSWeaponBaseGun"
+        }
+      },
+      "streams": {
+        "prime-metrics": {
+          "pixel_counts": [
+            727040,
+            727040,
+            727040,
+            727040
+          ],
+          "boxes": [
+            [
+              0,
+              0,
+              1136,
+              640
+            ],
+            [
+              0,
+              0,
+              1136,
+              640
+            ],
+            [
+              0,
+              0,
+              1136,
+              640
+            ],
+            [
+              0,
+              0,
+              1136,
+              640
+            ]
+          ],
+          "mean_luma": [
+            116.9136962890625,
+            116.91368103027344,
+            116.91368865966797,
+            116.9136962890625
+          ],
+          "near_black_fraction": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "body-metrics": {
+          "pixel_counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "boxes": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "mean_luma": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "near_black_fraction": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "weapons-metrics": {
+          "pixel_counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "boxes": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "mean_luma": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "near_black_fraction": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "viewmodel-metrics": {
+          "pixel_counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "boxes": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "mean_luma": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "near_black_fraction": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "bodyAbsent-metrics": {
+          "pixel_counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "boxes": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "mean_luma": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "near_black_fraction": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "weaponsAbsent-metrics": {
+          "pixel_counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "boxes": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "mean_luma": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "near_black_fraction": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "viewmodelAbsent-metrics": {
+          "pixel_counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "boxes": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "mean_luma": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "near_black_fraction": [
+            null,
+            null,
+            null,
+            null
+          ]
+        }
+      },
+      "clock": {
+        "before": {
+          "curtime": 514.3743286132812,
+          "demoTick": 27218,
+          "localPawn": 162054172,
+          "mode": 2,
+          "target": 4621102
+        },
+        "after": {
+          "curtime": 514.3743286132812,
+          "demoTick": 27218,
+          "localPawn": 162054172,
+          "mode": 2,
+          "target": 4621102
+        },
+        "renderer_clock_stable": true,
+        "animation_phase_qualified": false
+      }
+    },
+    "converted_timing_only_pilot": {
+      "receipt": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\render-matte-memory-probe-2000943-v1\\converted-timing-pilot-in-eye-v2\\result.json",
+        "bytes": 20708,
+        "sha256": "21835ACCCD4881DD921D91EB110CDDE3C3E6C4BC22DD25D46F6AAED85ED1EDFE"
+      },
+      "demo": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\fiveseven-anim-timing-pilot-2000943-v1\\candidate.dem",
+        "bytes": 339923401,
+        "sha256": "48E4F1AC954BC3B0174C51EDB8429A85641F647D8EA338ED129371BE41F97E2F"
+      },
+      "label": 27218,
+      "mode": 2,
+      "entity_witnesses": {
+        "pawn_index": 814,
+        "pawn": {
+          "handle": 4621102,
+          "debug_name": "c_cs_player_for_precache",
+          "class_name": "c_cs_player_for_precache",
+          "client_class": "C_CSPlayerPawn"
+        },
+        "weapon_index": 190,
+        "weapon": {
+          "handle": 8159422,
+          "debug_name": "weapon_fiveseven",
+          "class_name": "weapon_fiveseven",
+          "client_class": "C_CSWeaponBaseGun"
+        }
+      },
+      "streams": {
+        "prime-metrics": {
+          "pixel_counts": [
+            727040,
+            727040,
+            727040,
+            727040
+          ],
+          "boxes": [
+            [
+              0,
+              0,
+              1136,
+              640
+            ],
+            [
+              0,
+              0,
+              1136,
+              640
+            ],
+            [
+              0,
+              0,
+              1136,
+              640
+            ],
+            [
+              0,
+              0,
+              1136,
+              640
+            ]
+          ],
+          "mean_luma": [
+            114.30792236328125,
+            114.30792236328125,
+            114.30792236328125,
+            114.30792236328125
+          ],
+          "near_black_fraction": [
+            1.3754401408450705e-06,
+            1.3754401408450705e-06,
+            1.3754401408450705e-06,
+            1.3754401408450705e-06
+          ]
+        },
+        "body-metrics": {
+          "pixel_counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "boxes": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "mean_luma": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "near_black_fraction": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "weapons-metrics": {
+          "pixel_counts": [
+            10611,
+            10611,
+            10611,
+            10611
+          ],
+          "boxes": [
+            [
+              672,
+              490,
+              855,
+              640
+            ],
+            [
+              672,
+              490,
+              855,
+              640
+            ],
+            [
+              672,
+              490,
+              855,
+              640
+            ],
+            [
+              672,
+              490,
+              855,
+              640
+            ]
+          ],
+          "mean_luma": [
+            36.31062698364258,
+            36.31062698364258,
+            36.31062698364258,
+            36.31062698364258
+          ],
+          "near_black_fraction": [
+            9.424182452172274e-05,
+            9.424182452172274e-05,
+            9.424182452172274e-05,
+            9.424182452172274e-05
+          ]
+        },
+        "viewmodel-metrics": {
+          "pixel_counts": [
+            50316,
+            50316,
+            50316,
+            50316
+          ],
+          "boxes": [
+            [
+              435,
+              432,
+              869,
+              640
+            ],
+            [
+              435,
+              432,
+              869,
+              640
+            ],
+            [
+              435,
+              432,
+              869,
+              640
+            ],
+            [
+              435,
+              432,
+              869,
+              640
+            ]
+          ],
+          "mean_luma": [
+            40.197696685791016,
+            40.197696685791016,
+            40.197696685791016,
+            40.197696685791016
+          ],
+          "near_black_fraction": [
+            1.9874393830988156e-05,
+            1.9874393830988156e-05,
+            1.9874393830988156e-05,
+            1.9874393830988156e-05
+          ]
+        },
+        "bodyAbsent-metrics": {
+          "pixel_counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "boxes": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "mean_luma": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "near_black_fraction": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "weaponsAbsent-metrics": {
+          "pixel_counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "boxes": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "mean_luma": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "near_black_fraction": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "viewmodelAbsent-metrics": {
+          "pixel_counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "boxes": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "mean_luma": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "near_black_fraction": [
+            null,
+            null,
+            null,
+            null
+          ]
+        }
+      },
+      "clock": {
+        "before": {
+          "curtime": 514.3599853515625,
+          "demoTick": 27218,
+          "localPawn": 3903373709,
+          "mode": 2,
+          "target": 4621102
+        },
+        "after": {
+          "curtime": 514.3599853515625,
+          "demoTick": 27218,
+          "localPawn": 3903373709,
+          "mode": 2,
+          "target": 4621102
+        },
+        "renderer_clock_stable": true,
+        "animation_phase_qualified": false
+      }
+    }
+  },
+  "chase_presence_only": {
+    "receipt": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\render-matte-memory-probe-2000943-v1\\converted-controlled-v4\\result.json",
+      "bytes": 16891,
+      "sha256": "5FF1955B0273D6B6A6D87C9DA9389B0326B19A221F47D45935AC7CDDFEDC3C62"
+    },
+    "demo": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-nuke-full-public-20261116-v1\\candidate.dem",
+      "bytes": 339922735,
+      "sha256": "816F423586B51ACD0861835720B337A0194ACFF953C9DA10EC9544FD73DFF66C"
+    },
+    "label": 27218,
+    "mode": 3,
+    "entity_witnesses": {
+      "pawn_index": 814,
+      "pawn": {
+        "handle": 4621102,
+        "debug_name": "c_cs_player_for_precache",
+        "class_name": "c_cs_player_for_precache",
+        "client_class": "C_CSPlayerPawn"
+      },
+      "weapon_index": 190,
+      "weapon": {
+        "handle": 8159422,
+        "debug_name": "weapon_fiveseven",
+        "class_name": "weapon_fiveseven",
+        "client_class": "C_CSWeaponBaseGun"
+      }
+    },
+    "streams": {
+      "prime-metrics": {
+        "pixel_counts": [
+          727040,
+          727040,
+          727040,
+          727040
+        ],
+        "boxes": [
+          [
+            0,
+            0,
+            1136,
+            640
+          ],
+          [
+            0,
+            0,
+            1136,
+            640
+          ],
+          [
+            0,
+            0,
+            1136,
+            640
+          ],
+          [
+            0,
+            0,
+            1136,
+            640
+          ]
+        ],
+        "mean_luma": [
+          92.21302795410156,
+          92.20552062988281,
+          92.19670104980469,
+          92.16387176513672
+        ],
+        "near_black_fraction": [
+          7.014744718309859e-05,
+          5.7768485915492955e-05,
+          7.152288732394366e-05,
+          7.152288732394366e-05
+        ]
+      },
+      "body-metrics": {
+        "pixel_counts": [
+          20611,
+          20539,
+          20467,
+          20557
+        ],
+        "boxes": [
+          [
+            496,
+            265,
+            616,
+            626
+          ],
+          [
+            496,
+            265,
+            616,
+            626
+          ],
+          [
+            496,
+            265,
+            616,
+            626
+          ],
+          [
+            496,
+            266,
+            618,
+            626
+          ]
+        ],
+        "mean_luma": [
+          30.909326553344727,
+          31.021167755126953,
+          31.14121437072754,
+          31.221899032592773
+        ],
+        "near_black_fraction": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "weapons-metrics": {
+        "pixel_counts": [
+          22,
+          3,
+          0,
+          0
+        ],
+        "boxes": [
+          [
+            595,
+            421,
+            601,
+            432
+          ],
+          [
+            596,
+            415,
+            599,
+            416
+          ],
+          null,
+          null
+        ],
+        "mean_luma": [
+          24.284271240234375,
+          18.192934036254883,
+          null,
+          null
+        ],
+        "near_black_fraction": [
+          0.0,
+          0.0,
+          null,
+          null
+        ]
+      },
+      "viewmodel-metrics": {
+        "pixel_counts": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "mean_luma": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "near_black_fraction": [
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "bodyAbsent-metrics": {
+        "pixel_counts": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "mean_luma": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "near_black_fraction": [
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "weaponsAbsent-metrics": {
+        "pixel_counts": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "mean_luma": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "near_black_fraction": [
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "viewmodelAbsent-metrics": {
+        "pixel_counts": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "boxes": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "mean_luma": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "near_black_fraction": [
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    "clock_unqualified": true
+  },
+  "cause_scope": "The installed schema declares m_networkAnimTiming in both demos. It is populated in genuine playback and absent in the converted resident fields. This does not mean every missing-weapon case has this cause.",
+  "ruled_out": [
+    "The scoped flag is false in the original, converted and genuine selected pawn states.",
+    "Disabling TrueView prediction on the genuine control still renders its first-person model.",
+    "A second final seek alone does not restore the unmodified converted first-person model."
+  ],
+  "harness_corrections": [
+    "Route raw BGRA directly to a numeric Python stdin consumer using the temporary HLAE ffmpeg.ini executable selection; restore it after closing the owned client.",
+    "Use short alphanumeric stream names and settings commands of at most 250 UTF-8 bytes; route reports through short numeric arguments.",
+    "Retry transient Windows JSON-sharing replacement failures with a bounded deadline.",
+    "Configure all streams before the final seek. Verify the actual local observer, target, native curtime and demo tick before and after capture. Earlier moving supposedly paused captures cannot measure animation error."
+  ],
+  "codec": {
+    "module": {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\network_anim_timing_v1.py",
+      "bytes": 4099,
+      "sha256": "B7F3A2D4C33BB9520A0D651938FEF9A6C54DF34C5C68F7C772B0A046C036D529"
+    },
+    "validation": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\fiveseven-render-state-audit-2000943-v1\\timing-codec-validation.json",
+      "bytes": 67311,
+      "sha256": "084C43288FD999506EDD40B3EBBAC202F6E58B2B31920FCB3494DB94C725A014"
+    },
+    "genuine_vectors_roundtripped": 60,
+    "vector_byte_lengths": [
+      18,
+      24
+    ],
+    "viewmodel_key_semantics_qualified": false,
+    "layout": {
+      "time": "u8 code then u16 UNorm fraction (native divisor 65535)",
+      "tree": "two times, u8 record count, records, u8 child count, children",
+      "record": "u16 key, u7 track count, tracks",
+      "track": "u5 key, two times",
+      "child": "u16 key, recursive tree",
+      "suffix": "Every remaining bit is preserved explicitly; the 24-byte fixture consumes 190 bits and has 2 suffix bits"
+    },
+    "binary_anchors": {
+      "client_sha256": "99A6720B29D8B477D55F0A2D7FD4333B5DF13F354BA723804E996BEAD1231AA8",
+      "weapon_service_offset": "0x15c0",
+      "caller_rva": "0x8fd7c0",
+      "vector_copy_rva": "0x12f4ad0",
+      "tree_reader_rva": "0x12f4e90",
+      "record_reader_rva": "0x12f5570",
+      "time_reader_rva": "0x12f5b30",
+      "unorm16_reader_rva": "0x706750"
+    }
+  },
+  "evidence": [
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\fiveseven-render-state-audit-2000943-v1\\original-selected.json",
+      "bytes": 18869,
+      "sha256": "1C3201FECED0EB087B0526E7FA97E392A5A2106CC7CBA776C2BD0EDF31626937"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\fiveseven-render-state-audit-2000943-v1\\converted-selected.json",
+      "bytes": 17230,
+      "sha256": "AF27522DAB34A36105B535548E76E2B93ACA310CFF59176281DABE2E3DADA1EC"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\fiveseven-render-state-audit-2000943-v1\\genuine-selected.json",
+      "bytes": 25399,
+      "sha256": "E022338720D219C46EEB81DE8AA3398D4EAA0DFB7881D4486F6E1068A97EE631"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\fiveseven-render-state-audit-2000943-v1\\weapon-service-schemas.json",
+      "bytes": 3655,
+      "sha256": "2B84B3C63B0CA2B414D897E4B5FDEC21E9C246DA8F53F5750AE16D3F6C9696A7"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\fiveseven-render-state-audit-2000943-v1\\timing-offset-discovery.json",
+      "bytes": 6366,
+      "sha256": "3004F906A7A754170C565C782C1151AA36F1744EB9DB74969AFEC94E04EFE4EB"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\fiveseven-render-state-audit-2000943-v1\\timing-reader-2000943.asm.txt",
+      "bytes": 5740,
+      "sha256": "C7C219DAAB2C9BB5CE47B38954C4E7AEE6DA2FF47692D0F82443327F2467B0BC"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\fiveseven-render-state-audit-2000943-v1\\timing-reader-continuation-2000943.asm.txt",
+      "bytes": 11460,
+      "sha256": "1803CDBEA81219ECDA5C8AD97BE9283AF51D127AEF1F45CA861C03D6D2EB2365"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\fiveseven-render-state-audit-2000943-v1\\timing-reader-primitives-2000943.asm.txt",
+      "bytes": 21015,
+      "sha256": "078A26CD8C115014FBFBF1FA8CADB26FFEF4A69150DB3A5EE8133F4656C9F6FE"
+    }
+  ],
+  "pilot": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\fiveseven-anim-timing-pilot-2000943-v1\\pilot.json",
+    "bytes": 1113,
+    "sha256": "BE7A7AB38F2E18BCFAE66FE571857D2FE78FD9976E46F9B8B9DBEF818C785035"
+  },
+  "tests": {
+    "count": 19,
+    "command": "python -B -m unittest tools.upgrader.test_network_anim_timing_v1 tools.upgrader.test_native_render_clock_v1 tools.upgrader.test_numeric_hlae_streams_v1 tools.upgrader.test_inmemory_matte_consumer_v1"
+  },
+  "next": [
+    "Derive timing-tree keys and normalized time pairs from current native controls and source weapon/actions; do not splice donor timing into production.",
+    "Validate the codec on actual record tracks and deeper trees beyond these Five-Seven / knife draws.",
+    "Apply source-derived timing to continuous pawn timelines and checkpoints; recheck first-person and chase rendering across weapon/action transitions.",
+    "Finish the remaining animation seam, cosmetic/presentation, independent-match and CLI qualification before promotion."
+  ],
+  "frames_saved": 0,
+  "video_files_saved": 0,
+  "source_originals_preserved": true,
+  "conversion_qualified": false,
+  "promoted": false,
+  "diagnostic_demo_retention": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\fiveseven-anim-timing-pilot-2000943-v1\\retention.json",
+    "bytes": 752,
+    "sha256": "2085C55933E7ED925AFA761870DE03AB1061F7959AE9575EB340874B9BC36272"
+  }
+}
