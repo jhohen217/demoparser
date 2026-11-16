@@ -93,6 +93,8 @@ pub static BASETYPE_DECODERS: phf::Map<&'static str, Decoder> = phf_map! {
     "uint8" =>   UnsignedDecoder,
     "color32" => UnsignedDecoder,
     "GameTime_t" => NoscaleDecoder,
+    // GameTick_t wraps signed int32; network words use ZigZag.
+    "GameTick_t" => SignedDecoder,
     "CBodyComponent" =>       ComponentDecoder,
     "CGameSceneNodeHandle" => UnsignedDecoder,
     "Color" =>                UnsignedDecoder,
@@ -164,6 +166,8 @@ pub static BASETYPE_DECODERS2: phf::Map<&'static str, Decoder> = phf_map! {
     "color32" => UnsignedDecoder,
     "HSequence" => Unsigned64Decoder,
     "GameTime_t" => NoscaleDecoder,
+    // GameTick_t wraps signed int32; network words use ZigZag.
+    "GameTick_t" => SignedDecoder,
     "gamerulesmode_fix" => GameModeRulesDecoder,
 };
 
@@ -1180,3 +1184,7 @@ pub static NON_MULTITHREADABLE_PROPS: phf::Set<&'static str> = phf_set! {
     "CCSPlayerPawn.CCSPlayer_MovementServices.m_bDucking",
     "CCSPlayerPawn.CCSPlayer_MovementServices.m_nJumpTimeMsecs",
 };
+
+#[cfg(test)]
+#[path = "gametick_signed_tests.rs"]
+mod gametick_signed_tests;

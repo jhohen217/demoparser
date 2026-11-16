@@ -1,0 +1,242 @@
+{
+  "schema": "signed-gametick-build.20261116.v1",
+  "parser_tree": "ec7b133042d65147238998fd6167ce45e760f8b4",
+  "source_files_verified_against_index": 86,
+  "build": {
+    "offline": true,
+    "locked": true,
+    "protobuf_regeneration": false,
+    "tools": {
+      "demo-writer": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\gametick-source-build-20261116-v1\\target\\release\\demo-writer.exe",
+        "bytes": 7582720,
+        "sha256": "4C621185B961F36501F193FD1F538C83D60A423E44EF1C1409148C5046AE9A41"
+      },
+      "schedule-entity-fields": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\gametick-source-build-20261116-v1\\target\\release\\schedule-entity-fields.exe",
+        "bytes": 3656192,
+        "sha256": "D836913695B049790C239B2A071EBEDCBC97AB680475BA85754592CDE6A681FC"
+      },
+      "audit-entity-fields": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\gametick-source-build-20261116-v1\\target\\release\\audit-entity-fields.exe",
+        "bytes": 3641856,
+        "sha256": "F4492BAF50BBC3C58C082ED1B3794A3469A75E5960C5AF54BBBA4C4BD5E0EDF5"
+      },
+      "audit-typed-resource-handles": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\gametick-source-build-20261116-v1\\target\\release\\audit-typed-resource-handles.exe",
+        "bytes": 3891200,
+        "sha256": "7BCCBEF029D12C80DC978BAC734E2BF3F467B412934D1F4945A9FFC81ED30A51"
+      },
+      "inspect-entity-events": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\gametick-source-build-20261116-v1\\target\\release\\inspect-entity-events.exe",
+        "bytes": 3228672,
+        "sha256": "61EB635D0DDBC3BEBAC8816733CC5E26EDFB8B9A242304146D2A1B7228821227"
+      }
+    },
+    "log": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\gametick-source-build-20261116-v1\\build.log",
+      "bytes": 83320,
+      "sha256": "888F9CED002E05F3569C1BA77C0F9FEEEDB92AA6BA0A77A88EB9AA5E2DF509A8"
+    }
+  },
+  "tests": {
+    "passed": 380,
+    "failed": 0,
+    "ignored": 0,
+    "log": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\gametick-source-build-20261116-v1\\parser-tests-v3.log",
+      "bytes": 31360,
+      "sha256": "C6331502147152EAA0233C3E90382725172C5837D02F2F2F9CB7E4A63CF49D22"
+    }
+  },
+  "wire_checks": {
+    "schema": "gametick-wire-proof.v1",
+    "cases": [
+      {
+        "case": "original14055",
+        "demo": "D:\\_codex_migration\\demo-upgrader-20261028\\portable\\drive-D\\December24\\1-000c7846-8d63-4884-9805-223186f7018d_r22.dem",
+        "source_sha256": "0B21DFAEBA3FE50AB26F3F548D6D6B2DB8639627BEAE370D9930A628B8B180E8",
+        "wire_writes_checked": 2019,
+        "class_counts": {
+          "CAK47": 300,
+          "CC4": 658,
+          "CCSPlayerController": 3,
+          "CCSPlayerPawn": 16,
+          "CDecoyGrenade": 11,
+          "CFlashbang": 60,
+          "CHEGrenade": 61,
+          "CIncendiaryGrenade": 21,
+          "CKnife": 304,
+          "CMolotovGrenade": 27,
+          "CSmokeGrenade": 45,
+          "CWeaponAWP": 108,
+          "CWeaponGlock": 73,
+          "CWeaponHKP2000": 79,
+          "CWeaponM4A1": 6,
+          "CWeaponMP9": 154,
+          "CWeaponTec9": 64,
+          "m_nNextThinkTick": 29
+        },
+        "report": "D:\\demoparser\\.scratch\\demo-upgrader\\gametick-source-build-20261116-v1\\original14055-wire.json"
+      },
+      {
+        "case": "converted14155",
+        "demo": "D:\\demoparser\\.scratch\\demo-upgrader\\external-r22-public-20261116-v1\\candidate.dem",
+        "source_sha256": "AB75B06AF5FDBDDF9DA6903AF86221DF633B95E31DDA1A66933F2C7BB402E441",
+        "wire_writes_checked": 2052,
+        "class_counts": {
+          "CAK47": 307,
+          "CC4": 658,
+          "CCSPlayerController": 3,
+          "CCSPlayerPawn": 22,
+          "CDecoyGrenade": 11,
+          "CFlashbang": 60,
+          "CHEGrenade": 61,
+          "CIncendiaryGrenade": 24,
+          "CKnife": 292,
+          "CMolotovGrenade": 27,
+          "CSmokeGrenade": 48,
+          "CWeaponAWP": 114,
+          "CWeaponGlock": 83,
+          "CWeaponHKP2000": 81,
+          "CWeaponM4A1": 12,
+          "CWeaponMP9": 160,
+          "CWeaponTec9": 66,
+          "m_nNextThinkTick": 23
+        },
+        "report": "D:\\demoparser\\.scratch\\demo-upgrader\\gametick-source-build-20261116-v1\\converted14155-wire.json"
+      },
+      {
+        "case": "genuine14197",
+        "demo": "D:\\demoparser\\.scratch\\demo-upgrader\\awp-native-motion-control-2000943-v1\\source-control.dem",
+        "source_sha256": "28D8A4D401F18D01A70AAFDEC399614A0F60714BD1D6DCF90D36C4FC445C8A1D",
+        "wire_writes_checked": 22,
+        "class_counts": {
+          "CCSPlayerController": 4,
+          "CCSPlayerPawn": 2,
+          "CKnife": 2,
+          "CWeaponAWP": 10,
+          "CWeaponHKP2000": 2,
+          "m_nNextThinkTick": 2
+        },
+        "report": "D:\\demoparser\\.scratch\\demo-upgrader\\gametick-source-build-20261116-v1\\genuine14197-wire.json"
+      },
+      {
+        "case": "historical13984",
+        "demo": "D:\\demoparser\\src\\parser\\test_demo.dem",
+        "source_sha256": "84A1A4191302BDD2A3BBB5A727842093744B1FB1A228AEEC630369E44B622CB2",
+        "wire_writes_checked": 24813,
+        "class_counts": {
+          "CAK47": 2533,
+          "CC4": 12434,
+          "CCSPlayerController": 17,
+          "CCSPlayerPawn": 7,
+          "CDEagle": 766,
+          "CFlashbang": 555,
+          "CHEGrenade": 457,
+          "CIncendiaryGrenade": 46,
+          "CKnife": 2817,
+          "CMolotovGrenade": 201,
+          "CSmokeGrenade": 520,
+          "CWeaponAWP": 253,
+          "CWeaponFamas": 129,
+          "CWeaponFiveSeven": 46,
+          "CWeaponGlock": 617,
+          "CWeaponHKP2000": 1672,
+          "CWeaponM4A1": 764,
+          "CWeaponMAC10": 292,
+          "CWeaponMP9": 86,
+          "CWeaponP250": 143,
+          "CWeaponP90": 4,
+          "CWeaponSSG08": 321,
+          "m_nNextThinkTick": 133
+        },
+        "report": "D:\\demoparser\\.scratch\\demo-upgrader\\gametick-source-build-20261116-v1\\historical13984-wire.json"
+      }
+    ]
+  },
+  "total_wire_writes_checked": 28906,
+  "scalar_alias_correction": "GameTick_t now uses SignedDecoder in both base maps; uint32 and GameTime_t are unchanged.",
+  "independent_decoder": "Literal bytes are independently checked with prost sint32 and separate byte arithmetic.",
+  "scheduler_proof": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\gametick-source-build-20261116-v1\\signed-scheduler.json",
+    "bytes": 1216,
+    "sha256": "16B0FA034070762F262904A175607E9C5E626A00B30859886A06C09006332F5C"
+  },
+  "semantic_parity": {
+    "schema": "clean-source-tool-semantics.v1",
+    "cases": [
+      {
+        "case": "original14055",
+        "demo": "D:\\_codex_migration\\demo-upgrader-20261028\\portable\\drive-D\\December24\\1-000c7846-8d63-4884-9805-223186f7018d_r22.dem",
+        "source_sha256": "0B21DFAEBA3FE50AB26F3F548D6D6B2DB8639627BEAE370D9930A628B8B180E8",
+        "clean_inspector_exit": 0,
+        "baseline_inspector_exit": 0,
+        "inspector_equal": true,
+        "clean_typed_exit": 0,
+        "baseline_typed_exit": 0,
+        "typed_differences": [],
+        "typed_equal": true,
+        "effective_fields": 228351
+      },
+      {
+        "case": "r22corrected14155",
+        "demo": "D:\\demoparser\\.scratch\\demo-upgrader\\external-r22-public-20261116-v1\\candidate.dem",
+        "source_sha256": "AB75B06AF5FDBDDF9DA6903AF86221DF633B95E31DDA1A66933F2C7BB402E441",
+        "clean_inspector_exit": 0,
+        "baseline_inspector_exit": 0,
+        "inspector_equal": true,
+        "clean_typed_exit": 0,
+        "baseline_typed_exit": 0,
+        "typed_differences": [],
+        "typed_equal": true,
+        "effective_fields": 173031
+      },
+      {
+        "case": "r19corrected14155",
+        "demo": "D:\\demoparser\\.scratch\\demo-upgrader\\external-r19-map-models-20261116-v1\\candidate.dem",
+        "source_sha256": "9F54668F372EC1B3172538B30D979806DD5822C77600C97B48F5B4C7BF428C3D",
+        "clean_inspector_exit": 0,
+        "baseline_inspector_exit": 0,
+        "inspector_equal": true,
+        "clean_typed_exit": 0,
+        "baseline_typed_exit": 0,
+        "typed_differences": [],
+        "typed_equal": true,
+        "effective_fields": 239859
+      },
+      {
+        "case": "genuine14197",
+        "demo": "D:\\demoparser\\.scratch\\demo-upgrader\\mp9-native-motion-control-2000943-v1\\source-control.dem",
+        "source_sha256": "7127931AF0B457C94BE48132F329AC10388BBB514448F2DB57FB192D78558DBF",
+        "clean_inspector_exit": 0,
+        "baseline_inspector_exit": 0,
+        "inspector_equal": true,
+        "clean_typed_exit": 0,
+        "baseline_typed_exit": 0,
+        "typed_differences": [],
+        "typed_equal": true,
+        "effective_fields": 63988
+      }
+    ]
+  },
+  "readiness": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\gametick-source-build-20261116-v1\\awp-signed-readiness.json",
+    "bytes": 82317,
+    "sha256": "FAB8EC9D340704EF914FE11BCF7E0ACABE421BBC6F32CCEBB24DBA3F0F92FA80"
+  },
+  "original_awp_attack_readiness_preserved": true,
+  "findings": [
+    "Raw AWP 8a da 10 means signed tick136837, not unsigned273674; old source and converted packet preserve the same value.",
+    "After first shot78, primary readiness is demo170 with fractional ratio0.38562775 in both source and converted. Next shot is171.",
+    "Genuine first equip590 becomes state50 at664 while primary readiness is670. Idle state and gameplay readiness are different signals.",
+    "Four old U32 wire-word regression goldens are corrected to I32 tick values, including negative next-think sentinel."
+  ],
+  "limitations": [
+    "GameTick_t API values change from U32 wire words to I32 ticks; historical unsigned schedules must keep their historical tools or translate explicitly.",
+    "Current native animation/packet phase, same-weapon redraw comparison and broader conversion qualification remain incomplete.",
+    "r19/r22 share one match; the historical Mirage parser fixture does not qualify an independent Nuke input."
+  ],
+  "conversion_qualified": false,
+  "promoted": false
+}
