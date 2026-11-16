@@ -21,7 +21,7 @@ from .readonly_pose_2000943_v1 import OwnedReader
 from ..readonly_pose_metrics_v1 import compact_pose
 
 
-DEMO_SHA = '279CF47CD86B244F0F795B17AB8724165CE87C29F91A5511E7E66F13B71E3DA4'
+DEMO_SHA = 'AB75B06AF5FDBDDF9DA6903AF86221DF633B95E31DDA1A66933F2C7BB402E441'
 BOUNDARIES_SHA = '67ACEDECE8BBE5962BD8361F4D7833B776B2F708E3442D9857EA6ACD5C67C98A'
 PORT = 31397
 
@@ -71,7 +71,7 @@ def main(argv=None):
     else:
         io.require((args.demo is None) == (args.sha256 is None), '--demo and --sha256 must be supplied together')
         expected_sha = DEMO_SHA if args.sha256 is None else args.sha256.upper()
-        demo = io.SCRATCH/'external-r22-public-20261115-v2/candidate.dem' if args.demo is None else args.demo
+        demo = io.SCRATCH/'external-r22-public-20261116-v1/candidate.dem' if args.demo is None else args.demo
         boundary_ref, boundaries = io.document(io.ROOT/'DemoWriter/reports/build-transition-2000938-20261029/DICER-r22-full-source-boundaries-v1.json')
         io.require(boundary_ref['sha256'] == BOUNDARIES_SHA, 'Exact source roster required')
         actors = {}
