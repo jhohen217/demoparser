@@ -49,10 +49,13 @@ def main(argv=None):
     parser.add_argument('--observer-modes',type=int,nargs='+',choices=[IN_EYE,CHASE],default=[CHASE],help='Requested modes: 2=in-eye, 3=chase')
     parser.add_argument('--weapon-state',action='store_true',help='Include paired schema-guarded active-weapon state reads')
     parser.add_argument('--weapon-identity',action='store_true',help='Include paired schema-guarded item definition and subclass reads')
+    parser.add_argument('--hud-pose-links',action='store_true',help='Read paired actual HUD arm/weapon cached bones alongside server models')
     parser.add_argument('--exact-seek',action='store_true',help='Rewind to checkpoint1, then seek with the engine pause flag and require the exact label')
     parser.add_argument('--observer-probes',type=Path,help='Pinned named observer entities to inspect independently of living pawn poses')
     args = parser.parse_args(argv)
     io.require(not (args.skip_owner_inventory and args.paired_owner_inventory),'Paired inventory cannot be skipped')
+    io.require(not args.hud_pose_links or (args.paired_owner_inventory and args.follow_player),
+               'HUD poses require a followed player and paired owner inventory')
     fresh_directory(args.out)
     io.require(1 <= len(args.ticks) <= 64 and all(2 <= t <= 6500 for t in args.ticks), 'Bounded r22 labels required')
     io.require(0 <= args.settle <= 5, 'Bounded paused rendering interval required')
@@ -109,6 +112,7 @@ def main(argv=None):
         actors = {args.only_pawn:actors[args.only_pawn]}
     io.require(not (args.weapon_state and args.follow_player) or len(actors)==1,
                'Followed weapon-state observation requires exactly one selected pawn')
+    io.require(not args.hud_pose_links or len(actors)==1,'HUD pose links require one selected pawn')
     exe = io.GAME/'bin/win64/cs2.exe'; exe_ref = io.pin(exe)
     check = subprocess.run(['powershell.exe', '-NoProfile', '-Command',
                             'if(Get-Process cs2 -ErrorAction SilentlyContinue){exit 1}'], capture_output=True)
@@ -131,7 +135,8 @@ def main(argv=None):
         report.update(schema='owned-readonly-map-models.2000943.v1',map_before=args.map_before)
     report.update(follow_player=args.follow_player,selected_pawns=list(actors),paused_settle_seconds=args.settle,
                   fast_mode=args.fast,seek_timescale=args.seek_timescale,requested_observer_modes=args.observer_modes,
-                  exact_seek=args.exact_seek,label_boundaries=args.label_boundaries,paired_owner_inventory=args.paired_owner_inventory)
+                  exact_seek=args.exact_seek,label_boundaries=args.label_boundaries,paired_owner_inventory=args.paired_owner_inventory,
+                  hud_pose_links=args.hud_pose_links)
     if observer_probes:report['observer_probe_plan']=probe_ref
     if args.run_seconds:
         io.require(len(actors)==1 and args.follow_player, 'Running windows require one explicitly followed pawn')
@@ -330,6 +335,14 @@ def main(argv=None):
                     sample['owner_inventory_read_attempts']=inventory_attempt+1
                 except (ValueError, OSError) as error:
                     sample['owned_model_inventory_error'] = str(error)
+            if args.hud_pose_links:
+                try:
+                    from .readonly_hud_pose_2000943_v1 import hud_pose_links
+                    io.require(len(sample['actors'])==1 and sample.get('owner_inventory_two_pass_equal'),
+                               'HUD poses need the requested actor and paired inventory')
+                    sample['hud_pose_links']=hud_pose_links(observer,sample['actors'][0],sample['owned_model_inventory'])
+                except (ValueError,OSError) as error:
+                    sample['hud_pose_links_error']=str(error)
             after = observer.clock()
             try:
                 sample['demo_player_after'] = observer.demo_clock()
@@ -346,6 +359,9 @@ def main(argv=None):
                           raw_tick_candidate_stable=before['tick_candidate'] == after['tick_candidate'],
                           limitations='Paused cached poses only; renderer submission, visibility and exact packet/animation phase remain unqualified.')
             report['samples'].append(sample); save()
+            if args.hud_pose_links:
+                io.require(sample.get('hud_pose_links',{}).get('two_pass_equal'),
+                           'Requested HUD poses were not collected: '+str(sample.get('hud_pose_links_error')))
             if args.paired_owner_inventory:
                 io.require(sample.get('owner_inventory_two_pass_equal') and not sample.get('owned_model_inventory_error'),
                            'Requested paired owner inventory was not collected: '+str(sample.get('owned_model_inventory_error')))

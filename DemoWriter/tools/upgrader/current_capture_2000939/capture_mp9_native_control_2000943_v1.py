@@ -37,6 +37,7 @@ def main():
     parser.add_argument('--weapons',nargs='+',help='Console suffixes such as awp; with --motion, exercise each requested weapon')
     parser.add_argument('--redraws',type=int,choices=range(6),default=0,help='Repeat knife-to-primary redraw controls up to five times')
     parser.add_argument('--redraw-after-shot',action='store_true',help='Fire once immediately before each requested knife/primary redraw')
+    parser.add_argument('--team',type=int,choices=[2,3],default=3,help='Control team: 2=T, 3=CT; match the restored arm rig')
     args=parser.parse_args();fresh_directory(args.out)
     weapons=selected_weapons(args.weapons)
     io.require(not args.redraw_after_shot or args.redraws>0,'Shot/redraw control requires a redraw count')
@@ -54,7 +55,7 @@ def main():
                 reader=io.pin(Path(__file__).with_name('readonly_pose_2000943_v1.py')),state='starting',
                 frames_saved=0,dll_injection=False,process_memory_writes=0,engine_function_calls=0,
                 samples=[],refusals=[],conversion_qualified=False,native_phase_qualified=False)
-    report.update(motion_requested=args.motion,motion_windows=[],requested_weapons=weapons)
+    report.update(motion_requested=args.motion,motion_windows=[],requested_weapons=weapons,requested_team=args.team)
     report.update(redraws_requested=args.redraws,redraw_after_shot=args.redraw_after_shot)
     log=(args.out/'netcon.private.log').open('w',encoding='utf8');started=time.monotonic()
 
@@ -103,7 +104,7 @@ def main():
         else:raise ValueError('Control map did not load')
         read(3)
         send('sv_cheats 1','mp_autoteambalance 0','mp_limitteams 0','mp_freezetime 0',
-             'mp_ignore_round_win_conditions 1','mp_warmup_end','bot_kick','jointeam 3')
+             'mp_ignore_round_win_conditions 1','mp_warmup_end','bot_kick','jointeam '+str(args.team))
         read(3);send('mp_restartgame 1');read(3)
         send('give weapon_'+weapons[0],'slot1','thirdperson');read(2)
         observer=OwnedReader(process);local=observer.local_player()

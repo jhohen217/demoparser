@@ -1,0 +1,88 @@
+{
+  "schema": "native-hud-cached-geometry.2000943.v1",
+  "native_build": "1.41.9.7/2000943",
+  "paid_knife_source_commit": "29e40a5c",
+  "comparison": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\knife-presentation-2000943-v1\\hud-comparison-v3.json",
+    "bytes": 60082,
+    "sha256": "BFFC8283E6A90481188EA2F90F1306ABB16AA9FB27B814F0BD68CEB337E306B5"
+  },
+  "coverage_plan": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\knife-presentation-2000943-v1\\source-weapon-probe-windows.json",
+    "bytes": 23625,
+    "sha256": "2B0C7447167BBC9A8CC842B48FA6E90517027A5F1A410B9D577D458B178A5BF7"
+  },
+  "observations": {
+    "genuine-ak-hud-pose-2000943-v1": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\genuine-ak-hud-pose-2000943-v1\\result.json",
+      "bytes": 74479,
+      "sha256": "F524EEE07289D0C268EF1B7C5A0AF4E06BC95D591CA9C38EA11861997B4B04B7"
+    },
+    "genuine-ak-hud-pose-2000943-v2": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\genuine-ak-hud-pose-2000943-v2\\result.json",
+      "bytes": 690791,
+      "sha256": "992F5E11D8CFDFDE238CC6761420554A811A686AA0D1CF6C92D75F3EECD8F375"
+    },
+    "r22-ak-hud-pose-2000943-v1": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-ak-hud-pose-2000943-v1\\result.json",
+      "bytes": 725262,
+      "sha256": "1A09071A13913628FCB8DF6A452EDBF950A6923F01748C08406034D0227851AC"
+    },
+    "genuine-awp-hud-pose-2000943-v1": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\genuine-awp-hud-pose-2000943-v1\\result.json",
+      "bytes": 680110,
+      "sha256": "1F1B896ECBF9E295AE92325B4C03D649D6E9E3713777E80DBAD84712FB898B1D"
+    },
+    "r22-awp-hud-pose-2000943-v1": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-awp-hud-pose-2000943-v1\\result.json",
+      "bytes": 635633,
+      "sha256": "B38862CF902115277524CBA7FFC4D61B37EE9333658BE3365F55FC053E9D45FC"
+    },
+    "genuine-awp-phoenix-hud-pose-2000943-v1": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\genuine-awp-phoenix-hud-pose-2000943-v1\\result.json",
+      "bytes": 665280,
+      "sha256": "D406A696B5CDEEA5AEFB017F79A0A5CAF9C9554CC87ED8CCD212D1B890CA0437"
+    }
+  },
+  "matched_reference_samples": 8,
+  "restored_samples": 8,
+  "in_eye": {
+    "samples": 4,
+    "max_position_error": 0.003989948165259678,
+    "max_angle_error_degrees": 0.013486763605950912
+  },
+  "chase": {
+    "samples": 4,
+    "max_position_error": 1410.9043175100344,
+    "max_angle_error_degrees": 157.78192230176487
+  },
+  "findings": [
+    "Actual HUD arms and weapon arrays are distinct from the server pawn and weapon arrays. Compare named hand transforms in weapon-root coordinates.",
+    "In-eye AK/SAS and AWP/Phoenix hand-to-weapon cached transforms closely match genuine current-build controls at the selected labels.",
+    "Genuine controls can retain several HUD weapon descendants simultaneously, including inactive inventory models. Model count and effects flags alone are not a multiple-visible-weapons test.",
+    "Chase AWP samples include large inconsistent HUD hand-to-weapon distances in both genuine and restored playback. Paired stable buffers do not establish renderer freshness or use in that camera.",
+    "The initial genuine AK run refused its one-HUD-model assumption and closed cleanly. The revised selector requires a unique model path matching the active weapon and retains all inventory candidates.",
+    "The SAS AWP reference was rejected for Phoenix; the Phoenix control was recorded separately with the explicit team option."
+  ],
+  "systematic_coverage": {
+    "class_subclass_groups": 17,
+    "planned_groups": 17,
+    "source_and_candidate_held_windows": 48,
+    "native_coverage_complete": false
+  },
+  "tests": {
+    "selected_suite_passed": 38
+  },
+  "unchanged_candidates": [
+    "AB75B06AF5FDBDDF9DA6903AF86221DF633B95E31DDA1A66933F2C7BB402E441",
+    "9F54668F372EC1B3172538B30D979806DD5822C77600C97B48F5B4C7BF428C3D"
+  ],
+  "frames_saved": 0,
+  "conversion_qualified": false,
+  "promoted": false,
+  "next": [
+    "Drive the source-derived per-player probe schedule in one owned CS2 session; confirm active generations, subclass and model bindings across all17 groups.",
+    "Establish renderer/model freshness before treating chase HUD or hidden server cached poses as displayed third-person geometry.",
+    "Expand action/seam and independent-match coverage, finish presentation checks and run the public pipeline qualification before promotion."
+  ]
+}
