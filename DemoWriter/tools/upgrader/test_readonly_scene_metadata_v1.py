@@ -2,7 +2,7 @@ import struct
 import unittest
 
 from . import readonly_scene_metadata_v1 as metadata
-from .current_capture_2000939.readonly_pose_2000943_v1 import OwnedReader, projected_handle
+from .current_capture_2000939.readonly_pose_2000943_v1 import OwnedReader, projected_handle, leaf_i32_member
 
 
 class Memory:
@@ -21,6 +21,13 @@ class Memory:
 
 
 class SceneMetadataTests(unittest.TestCase):
+    def test_tick_getter_whitelist_rejects_nonleaf_and_negative_member(self):
+        self.assertEqual(leaf_i32_member(bytes.fromhex('8b8134020000c3')),0x234)
+        self.assertEqual(leaf_i32_member(bytes.fromhex('8b4124c3')),0x24)
+        for raw in ('8b81fcffffffc3','8b4130e900000000','e800000000c3'):
+            with self.subTest(code=raw),self.assertRaises(ValueError):
+                leaf_i32_member(bytes.fromhex(raw))
+
     def model(self):
         mem = Memory(); scene = 0x11000; entity = 0x60000
         mem.put(entity+0x330, 'Q', scene); mem.put(scene+0x30, 'Q', entity)

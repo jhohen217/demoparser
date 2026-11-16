@@ -4,6 +4,7 @@ Seek targets are requests. Store the actual paused console label separately;
 no claim of tick/renderer phase or full conversion qualification is implied.
 """
 import argparse
+import collections
 import json
 import os
 from pathlib import Path
@@ -17,6 +18,7 @@ from ..current_capture_2000938 import destination_dockcase_v1 as io
 from ..dockcase_output_path_v1 import fresh_directory
 from ..read_netcon_tcp_rows_winapi_v1 import read_netcon_tcp_rows
 from .readonly_pose_2000943_v1 import OwnedReader
+from ..readonly_pose_metrics_v1 import compact_pose
 
 
 DEMO_SHA = '279CF47CD86B244F0F795B17AB8724165CE87C29F91A5511E7E66F13B71E3DA4'
@@ -36,10 +38,14 @@ def main(argv=None):
     parser.add_argument('--skip-owner-inventory', action='store_true')
     parser.add_argument('--fast', action='store_true', help='Use guarded paired array reads after model metadata validation')
     parser.add_argument('--control-recording', type=Path, help='Closed genuine current-build control receipt to replay')
+    parser.add_argument('--run-seconds', type=float, default=0, help='Bounded running numeric window after each paused sample')
+    parser.add_argument('--run-timescale', type=float, default=.25)
     args = parser.parse_args(argv)
     fresh_directory(args.out)
     io.require(1 <= len(args.ticks) <= 64 and all(2 <= t <= 6500 for t in args.ticks), 'Bounded r22 labels required')
     io.require(0 <= args.settle <= 5, 'Bounded paused rendering interval required')
+    io.require(0 <= args.run_seconds <= 30 and .1 <= args.run_timescale <= 1,
+               'Bounded running window and playback rate required')
     io.require(args.follow_player is None or re.fullmatch(r'[A-Za-z0-9_. -]{1,64}',args.follow_player),
                'Simple exact player name required')
     if args.control_recording:
@@ -88,6 +94,9 @@ def main(argv=None):
         report['schema']='owned-readonly-genuine-control-playback.2000943.v1'
     report.update(follow_player=args.follow_player,selected_pawns=list(actors),paused_settle_seconds=args.settle,
                   fast_mode=args.fast)
+    if args.run_seconds:
+        io.require(len(actors)==1 and args.follow_player, 'Running windows require one explicitly followed pawn')
+        report.update(running_windows=[],running_metrics=io.pin(Path(__file__).parents[1]/'readonly_pose_metrics_v1.py'))
     log = (args.out/'netcon.private.log').open('w', encoding='utf8')
 
     def save():
@@ -175,10 +184,13 @@ def main(argv=None):
                           before_clock=before, actors=[], scene_metadata=[], scene_errors=[], errors=[])
             try:
                 sample['demo_player_before'] = observer.demo_clock()
-                sample['observer_target'] = observer.observer_target()
                 report['runtime_candidates'] = observer.runtime_ref
             except (ValueError,OSError) as error:
                 sample['runtime_read_error'] = str(error)
+            try:
+                sample['observer_target'] = observer.observer_target()
+            except (ValueError,OSError) as error:
+                sample['observer_read_error'] = str(error)
             for index, handle in sorted(actors.items()):
                 try:
                     first = observer.actor_scenes(index, handle)
@@ -208,6 +220,65 @@ def main(argv=None):
                           raw_tick_candidate_stable=before['tick_candidate'] == after['tick_candidate'],
                           limitations='Paused cached poses only; renderer submission, visibility and exact packet/animation phase remain unqualified.')
             report['samples'].append(sample); save()
+            if args.run_seconds:
+                io.require(sample.get('demo_player_before',{}).get('normalized_tick_readonly_candidate')==actual==
+                           sample.get('demo_player_after',{}).get('normalized_tick_readonly_candidate') and
+                           sample['console_label_stable'], 'Running window needs a console-calibrated starting playhead')
+                index,handle=next(iter(actors.items()))
+                window=dict(requested_tick=target,paused_start_label=actual,rows=[],refusals={},
+                            refusal_examples=[],timescale=args.run_timescale,wall_seconds=args.run_seconds,
+                            renderer_submission_qualified=False,native_animation_phase_qualified=False)
+                report['running_windows'].append(window)
+                cached=None;local=None;previous=None;previous_tick=None;previous_frame=None;last_save=time.monotonic()
+                refused=collections.Counter();send('demo_timescale '+str(args.run_timescale),'demo_resume')
+                begin=time.monotonic();deadline=begin+args.run_seconds
+                while time.monotonic()<deadline and len(window['rows'])<1000:
+                    try:
+                        clock_before=observer.demo_clock()
+                        follow_before=observer.observer_target(local);local=follow_before['local']
+                        io.require(follow_before.get('target_wire_handle')==handle,'Running observer is not following the selected source pawn')
+                        if cached is None:
+                            cached=observer.actor_once(index,handle)
+                        value=observer.fast_actor(cached)
+                        follow_after=observer.observer_target(local)
+                        io.require(follow_after.get('target_full_handle')==value['pawn_full_handle']==follow_before.get('target_full_handle'),
+                                   'Running observer target changed across pose observation')
+                        clock_after=observer.demo_clock()
+                        tick=clock_before['normalized_tick_readonly_candidate']
+                        io.require(tick==clock_after['normalized_tick_readonly_candidate'],
+                                   'Demo label changed across running pose observation')
+                        frame=value['raw_clock']['frame_candidate']
+                        if (tick,frame)!=(previous_tick,previous_frame):
+                            row=compact_pose(value,previous)
+                            row.update(demo_label=tick,client_frame=frame,
+                                       elapsed_wall_seconds=round(time.monotonic()-begin,6),
+                                       previous_demo_label=previous_tick,
+                                       client_tick=value['raw_clock']['tick_candidate'],
+                                       observer_target_bracketed=True)
+                            window['rows'].append(row)
+                            previous=value;previous_tick=tick;previous_frame=frame
+                    except (ValueError,OSError) as error:
+                        message=str(error);refused[message]+=1
+                        if len(window['refusal_examples'])<10:
+                            window['refusal_examples'].append(message)
+                        if 'lifetime changed' in message or 'model identity/count changed' in message:
+                            cached=None
+                        if 'observer' in message.lower():
+                            local=None
+                    if time.monotonic()-last_save>1:
+                        window['refusals']=dict(refused);save();last_save=time.monotonic()
+                    time.sleep(.01)
+                send('demo_pause');read(.3)
+                end_before=observer.demo_clock();send('demo_marktick');end_text=read(.3);end_after=observer.demo_clock()
+                end_labels=re.findall(r'Marked tick (\d+) in',end_text)
+                window.update(refusals=dict(refused),paused_end_clock_before=end_before,paused_end_clock_after=end_after,
+                              paused_end_console_labels=[int(x) for x in end_labels],
+                              paused_end_clock_matches_console=len(end_labels)==1 and
+                              end_before['normalized_tick_readonly_candidate']==int(end_labels[0])==
+                              end_after['normalized_tick_readonly_candidate'])
+                save()
+                io.require(window['rows'] and window['paused_end_clock_matches_console'],
+                           'Running window needs accepted poses and a console-calibrated ending playhead')
         report['state'] = 'observations_collected'
     except Exception as error:
         report['state'] = 'failed'; report['failures'].append(str(error))

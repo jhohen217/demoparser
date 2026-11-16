@@ -29,6 +29,18 @@ def projected_handle(full):
     return (full & 0x3fff) | (((full >> 15) & 0x3ff) << 14)
 
 
+def leaf_i32_member(code):
+    """Recognize only a straight, side-effect-free x64 member getter."""
+    if code[:2] == b'\x8b\x81' and code[6:7] == b'\xc3':
+        offset=struct.unpack_from('<i',code,2)[0]
+    elif code[:2] == b'\x8b\x41' and code[3:4] == b'\xc3':
+        offset=struct.unpack_from('<b',code,2)[0]
+    else:
+        raise ValueError('Tick provider is not an exact leaf i32 member getter')
+    io.require(0 <= offset <= 1024*1024,'Bounded getter member required')
+    return offset
+
+
 class ModuleInfo(C.Structure):
     _fields_ = [('base', C.c_void_p), ('size', W.DWORD), ('entry', C.c_void_p)]
 
@@ -193,6 +205,35 @@ class OwnedReader:
                       pending_target_candidate=number(self,obj+0x208,'i'),semantics_qualified=False,
                       packet_label_member_invalidated=True,
                       limitation='Member0x22c stays zero while actual console labels change on2000943. Do not use it as a playhead.')
+        guard=next(g for g in profile['guards'] if g['slot']==0x18)
+        code=bytes.fromhex(guard['code_hex'])
+        io.require(code[:12]==bytes.fromhex('40534883ec20488bd9488b0d') and
+                   code[16:31]==bytes.fromhex('488b01ff90c00100002b8304020000'),
+                   'Normalized demo tick caller dataflow differs')
+        service_slot=engine+guard['target_rva']+16+struct.unpack_from('<i',code,12)[0]
+        service=pointer(self,service_slot);vtable=pointer(self,service);target=pointer(self,vtable+0x1c0)
+        result['tick_provider']=dict(service=service,vtable=vtable,target=target)
+        if not hasattr(self,'_tick_getter'):
+            module=next((m for m in self.modules.values() if m['base']<=target<m['base']+m['image_size']),None)
+            io.require(module is not None,'Tick getter outside validated current modules')
+            import pefile
+            pe=pefile.PE(module['path'],fast_load=True)
+            try:expected=pe.get_data(target-module['base'],32)
+            finally:pe.close()
+            actual=read(self,target,32)
+            result['tick_provider']['code_hex']=actual.hex()
+            io.require(actual==expected,'Loaded tick getter differs from current file')
+            offset=leaf_i32_member(actual)
+            self._tick_getter=dict(target=target,code=actual,offset=offset)
+        getter=self._tick_getter
+        io.require(target==getter['target'] and read(self,target,32)==getter['code'],'Tick getter identity/code changed')
+        raw=number(self,service+getter['offset'],'i')
+        label=(raw-result['label_remap_candidate'])&0xffffffff
+        result.update(provider_tick_raw=raw,provider_member_offset=getter['offset'],
+                      normalized_tick_readonly_candidate=label if label<0x80000000 else label-0x100000000,
+                      tick_method_evaluated_by_reads_only=True)
+        io.require(pointer(self,service_slot)==service and pointer(self,service)==vtable,
+                   'Tick provider lifetime changed during read')
         io.require(pointer(self,engine+profile['global_rva']) == obj, 'Demo-player pointer changed')
         return result
 
@@ -215,11 +256,24 @@ class OwnedReader:
         io.require(len(rows) == 1,'One exact native local controller required')
         return rows[0]
 
-    def observer_target(self):
-        local = self.local_player(); service = number(self,local['pawn']+0x1308,'Q')
+    def observer_target(self, cached_local=None):
+        if cached_local is None:
+            local = self.local_player()
+        else:
+            local = cached_local; profile=self.runtime_profile()
+            chunks=pointer(self,self.client+CHUNKS)
+            controller,_=resolve(self,chunks,local['controller_full_handle'])
+            pawn,_=resolve(self,chunks,local['pawn_full_handle'])
+            io.require(controller==local['controller'] and pawn==local['pawn'] and
+                       pointer(self,controller)==self.client+profile['controller_vtable_rva'] and
+                       number(self,controller+0x790,'B') and
+                       number(self,controller+0x6bc,'I')==local['pawn_full_handle'],
+                       'Cached local observer lifetime changed')
+        service = number(self,local['pawn']+0x1308,'Q')
         if not service:
             return dict(local=local,observer_services_present=False)
         mode = number(self,service+0x48,'B'); target = number(self,service+0x4c,'I')
+        io.require(number(self,local['pawn']+0x1308,'Q')==service,'Observer service changed during read')
         return dict(local=local,observer_services_present=True,mode=mode,target_full_handle=target,
                     target_wire_handle=projected_handle(target) if 0 < target < 0xfffffffe else None)
 
