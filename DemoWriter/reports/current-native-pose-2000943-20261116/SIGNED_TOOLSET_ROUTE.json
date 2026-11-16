@@ -1,0 +1,133 @@
+{
+  "schema": "public-upgrader-signed-toolset.20261116.v1",
+  "source_commit": "7cd4f36575382588e33ec977e686add60d4c4e41",
+  "profile": {
+    "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\upgrader_tools_7cd4f365.json",
+    "bytes": 1404,
+    "sha256": "282BFC3CEFA4366EC7C31082C3BDA82A4889B6DA774B4AE42D653461D703C75F"
+  },
+  "cases": [
+    {
+      "case": "r22",
+      "receipt": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\external-r22-signed-tools-20261116-v1\\receipt.json",
+        "bytes": 6454,
+        "sha256": "C815467D684CA21FEC1622DFF6E6E859C337AEB0E5ED6FE8BCCDE86CE6101A68"
+      },
+      "canonical_output": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\external-r22-public-20261116-v1\\candidate.dem",
+        "bytes": 13421589,
+        "sha256": "AB75B06AF5FDBDDF9DA6903AF86221DF633B95E31DDA1A66933F2C7BB402E441"
+      },
+      "exact_candidate_reproduced": true,
+      "events": {
+        "source": 768,
+        "candidate": 768,
+        "identical_order_and_values": true
+      },
+      "toolset": {
+        "profile": {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\upgrader_tools_7cd4f365.json",
+          "bytes": 1404,
+          "sha256": "282BFC3CEFA4366EC7C31082C3BDA82A4889B6DA774B4AE42D653461D703C75F"
+        },
+        "source_commit": "7cd4f36575382588e33ec977e686add60d4c4e41",
+        "tools": {
+          "audit-entity-fields": {
+            "path": "D:\\demoparser\\.scratch\\demo-upgrader\\gametick-source-build-20261116-v1\\target\\release\\audit-entity-fields.exe",
+            "bytes": 3641856,
+            "sha256": "F4492BAF50BBC3C58C082ED1B3794A3469A75E5960C5AF54BBBA4C4BD5E0EDF5"
+          },
+          "audit-typed-resource-handles": {
+            "path": "D:\\demoparser\\.scratch\\demo-upgrader\\gametick-source-build-20261116-v1\\target\\release\\audit-typed-resource-handles.exe",
+            "bytes": 3891200,
+            "sha256": "7BCCBEF029D12C80DC978BAC734E2BF3F467B412934D1F4945A9FFC81ED30A51"
+          },
+          "demo-writer": {
+            "path": "D:\\demoparser\\.scratch\\demo-upgrader\\gametick-source-build-20261116-v1\\target\\release\\demo-writer.exe",
+            "bytes": 7582720,
+            "sha256": "4C621185B961F36501F193FD1F538C83D60A423E44EF1C1409148C5046AE9A41"
+          },
+          "inspect-entity-events": {
+            "path": "D:\\demoparser\\.scratch\\demo-upgrader\\gametick-source-build-20261116-v1\\target\\release\\inspect-entity-events.exe",
+            "bytes": 3228672,
+            "sha256": "61EB635D0DDBC3BEBAC8816733CC5E26EDFB8B9A242304146D2A1B7228821227"
+          },
+          "schedule-entity-fields": {
+            "path": "D:\\demoparser\\.scratch\\demo-upgrader\\gametick-source-build-20261116-v1\\target\\release\\schedule-entity-fields.exe",
+            "bytes": 3656192,
+            "sha256": "D836913695B049790C239B2A071EBEDCBC97AB680475BA85754592CDE6A681FC"
+          }
+        }
+      }
+    },
+    {
+      "case": "r19",
+      "receipt": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\external-r19-signed-tools-20261116-v1\\receipt.json",
+        "bytes": 6461,
+        "sha256": "9A0009F5051FC1ED35CF266E10D8FFD221BAFA693C736F3076305DE1F479D3D7"
+      },
+      "canonical_output": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\external-r19-map-models-20261116-v1\\candidate.dem",
+        "bytes": 17246609,
+        "sha256": "9F54668F372EC1B3172538B30D979806DD5822C77600C97B48F5B4C7BF428C3D"
+      },
+      "exact_candidate_reproduced": true,
+      "events": {
+        "source": 859,
+        "candidate": 859,
+        "identical_order_and_values": true
+      },
+      "toolset": {
+        "profile": {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\upgrader_tools_7cd4f365.json",
+          "bytes": 1404,
+          "sha256": "282BFC3CEFA4366EC7C31082C3BDA82A4889B6DA774B4AE42D653461D703C75F"
+        },
+        "source_commit": "7cd4f36575382588e33ec977e686add60d4c4e41",
+        "tools": {
+          "audit-entity-fields": {
+            "path": "D:\\demoparser\\.scratch\\demo-upgrader\\gametick-source-build-20261116-v1\\target\\release\\audit-entity-fields.exe",
+            "bytes": 3641856,
+            "sha256": "F4492BAF50BBC3C58C082ED1B3794A3469A75E5960C5AF54BBBA4C4BD5E0EDF5"
+          },
+          "audit-typed-resource-handles": {
+            "path": "D:\\demoparser\\.scratch\\demo-upgrader\\gametick-source-build-20261116-v1\\target\\release\\audit-typed-resource-handles.exe",
+            "bytes": 3891200,
+            "sha256": "7BCCBEF029D12C80DC978BAC734E2BF3F467B412934D1F4945A9FFC81ED30A51"
+          },
+          "demo-writer": {
+            "path": "D:\\demoparser\\.scratch\\demo-upgrader\\gametick-source-build-20261116-v1\\target\\release\\demo-writer.exe",
+            "bytes": 7582720,
+            "sha256": "4C621185B961F36501F193FD1F538C83D60A423E44EF1C1409148C5046AE9A41"
+          },
+          "inspect-entity-events": {
+            "path": "D:\\demoparser\\.scratch\\demo-upgrader\\gametick-source-build-20261116-v1\\target\\release\\inspect-entity-events.exe",
+            "bytes": 3228672,
+            "sha256": "61EB635D0DDBC3BEBAC8816733CC5E26EDFB8B9A242304146D2A1B7228821227"
+          },
+          "schedule-entity-fields": {
+            "path": "D:\\demoparser\\.scratch\\demo-upgrader\\gametick-source-build-20261116-v1\\target\\release\\schedule-entity-fields.exe",
+            "bytes": 3656192,
+            "sha256": "D836913695B049790C239B2A071EBEDCBC97AB680475BA85754592CDE6A681FC"
+          }
+        }
+      }
+    }
+  ],
+  "tests": {
+    "run": 46,
+    "passed": 45,
+    "skipped": 1,
+    "skip_reason": "Optional historical H: manifest fixture absent",
+    "log": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\gametick-source-build-20261116-v1\\route-tests.log",
+      "bytes": 8394,
+      "sha256": "FBB320D0BAFD9BA4BA135FE52D4C7ACE192C571259504AF517926B24F8233479"
+    }
+  },
+  "legacy_binary_tools_unchanged": true,
+  "conversion_qualified": false,
+  "promoted": false
+}

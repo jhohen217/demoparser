@@ -1,0 +1,27 @@
+{
+  "schema": "upgrader-toolset.v1",
+  "source_commit": "7cd4f36575382588e33ec977e686add60d4c4e41",
+  "evidence": "DemoWriter/reports/current-native-pose-2000943-20261116/GAMETICK.json",
+  "tools": {
+    "demo-writer": {
+      "path": ".scratch/demo-upgrader/gametick-source-build-20261116-v1/target/release/demo-writer.exe",
+      "sha256": "4C621185B961F36501F193FD1F538C83D60A423E44EF1C1409148C5046AE9A41"
+    },
+    "schedule-entity-fields": {
+      "path": ".scratch/demo-upgrader/gametick-source-build-20261116-v1/target/release/schedule-entity-fields.exe",
+      "sha256": "D836913695B049790C239B2A071EBEDCBC97AB680475BA85754592CDE6A681FC"
+    },
+    "audit-entity-fields": {
+      "path": ".scratch/demo-upgrader/gametick-source-build-20261116-v1/target/release/audit-entity-fields.exe",
+      "sha256": "F4492BAF50BBC3C58C082ED1B3794A3469A75E5960C5AF54BBBA4C4BD5E0EDF5"
+    },
+    "audit-typed-resource-handles": {
+      "path": ".scratch/demo-upgrader/gametick-source-build-20261116-v1/target/release/audit-typed-resource-handles.exe",
+      "sha256": "7BCCBEF029D12C80DC978BAC734E2BF3F467B412934D1F4945A9FFC81ED30A51"
+    },
+    "inspect-entity-events": {
+      "path": ".scratch/demo-upgrader/gametick-source-build-20261116-v1/target/release/inspect-entity-events.exe",
+      "sha256": "61EB635D0DDBC3BEBAC8816733CC5E26EDFB8B9A242304146D2A1B7228821227"
+    }
+  }
+}

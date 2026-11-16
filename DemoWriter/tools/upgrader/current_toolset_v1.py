@@ -7,7 +7,7 @@ from .current_capture_2000938 import destination_dockcase_v1 as io
 
 NAMES = frozenset(('demo-writer', 'schedule-entity-fields', 'audit-entity-fields',
                    'audit-typed-resource-handles', 'inspect-entity-events'))
-DEFAULT_PROFILE = Path(__file__).parent / 'profiles/upgrader_tools_50814862.json'
+DEFAULT_PROFILE = Path(__file__).parent / 'profiles/upgrader_tools_7cd4f365.json'
 
 
 class Toolset:
