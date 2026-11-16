@@ -1,0 +1,151 @@
+{
+  "schema": "source-viewmodel-sequence-progress.2000943.v1",
+  "outcome": "One-pass, bounded-memory draw/idle timing and guarded switch composition implemented. Dense reference checks exposed and fixed static-idle previous-time errors on transition entry and exit. Outgoing knife resets remain unresolved; conversion is not qualified.",
+  "previous_source_commit": "03935478",
+  "source_derived_native_repair": {
+    "proof": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-derived-fiveseven-timing-proof-2000943-v3\\proof.json",
+      "bytes": 6359,
+      "sha256": "02B774A638C0BD2D0F290F70A050C0A6F114F6038E5B0E140522A0BD57EBDF1C"
+    },
+    "whole_schedule_identical_to_prior_native_test": true,
+    "new_native_run_this_turn": false,
+    "note": "Generated source schedule is identical to the earlier native-tested missing-Five-Seven repair. This is not a fresh playback or full-match timing pass."
+  },
+  "consecutive_reference": {
+    "evidence": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\viewmodel-consecutive-validation-2000943-v3\\result.json",
+      "bytes": 214429,
+      "sha256": "3546F1945CF62AD687D8C912611AAF8E20123A6C9F42F6B605D8E5A5483D2E22"
+    },
+    "window": [
+      800,
+      1399
+    ],
+    "samples": 600,
+    "full_vector_exact": 597,
+    "active_graph_exact": 600,
+    "source": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\fiveseven-native-draw-control-2000943-v1\\source-control.dem",
+      "bytes": 437205,
+      "sha256": "044F3A710CBFC9685AB018E6911A1EA0B963B8C38111D73C8F5628D16C6C1DF1"
+    },
+    "remaining": [
+      {
+        "tick": 851,
+        "weapon": "weapon_fiveseven",
+        "switch": true,
+        "active_graph_exact": true
+      },
+      {
+        "tick": 1044,
+        "weapon": "weapon_fiveseven",
+        "switch": true,
+        "active_graph_exact": true
+      },
+      {
+        "tick": 1238,
+        "weapon": "weapon_fiveseven",
+        "switch": true,
+        "active_graph_exact": true
+      }
+    ],
+    "remaining_reason": "Outgoing knife node resets to draw time zero on the switch update; the current default outgoing continuation does not. Incoming graph and root clock match. Do not replace this with copied donor bytes."
+  },
+  "second_reference": {
+    "evidence": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\viewmodel-knife-consecutive-validation-2000943-v1\\result.json",
+      "bytes": 79280,
+      "sha256": "4899B90D255B6DD19A7D85863212D4984E31E7C1AE6CB06A6D46EE026990921A"
+    },
+    "window": [
+      1629,
+      1859
+    ],
+    "samples": 231,
+    "full_vector_exact": 230,
+    "active_graph_exact": 231,
+    "source": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\knife-idle-timing-control-2000943-v1\\source-control.dem",
+      "bytes": 700526,
+      "sha256": "19ECF78C3920C79C2E7C137EBEE66603983F4A05C43E5D3CE8B49A9479EBD72C"
+    },
+    "remaining_tick": 1629,
+    "remaining_reason": "The validation starts at the first knife hold and lacks its outgoing P2000 history. Native retains that graph for this update. All 230 following full vectors match."
+  },
+  "boundary_corrections": {
+    "previous_dense_evidence": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\viewmodel-consecutive-validation-2000943-v2\\result.json",
+      "bytes": 214441,
+      "sha256": "D47CABB29B668BCAF0C8B1F9F3645865A0BB72D511E02C011A5766C4C9A7FA01"
+    },
+    "before": {
+      "full_vector_exact": 591,
+      "active_graph_exact": 594
+    },
+    "after": {
+      "full_vector_exact": 597,
+      "active_graph_exact": 600
+    },
+    "affected_ticks": [
+      909,
+      921,
+      1102,
+      1114,
+      1296,
+      1308
+    ],
+    "reason": "A zero-duration target preserves the outgoing previous time for one entry/completion update; subsequent updates return zero. Running target clips update their own previous clock."
+  },
+  "implementation": {
+    "one_clock_update_per_tick": true,
+    "bounded_memory": true,
+    "checkpoint_snapshot_does_not_advance": true,
+    "pawn_generation_bound": true,
+    "full_weapon_wire_handle_required": true,
+    "outgoing_graph_required_at_exact_switch_tick": true,
+    "unknown_same_graph_item_reset_refused": true,
+    "graph_state_machine_reimplemented": false
+  },
+  "tests": {
+    "count": 32,
+    "result": "passed",
+    "command": "python -B -m unittest tools.upgrader.test_viewmodel_timing_sequence_v1 tools.upgrader.test_viewmodel_draw_builder_v1 tools.upgrader.test_network_anim_timing_v1 tools.upgrader.test_native_render_clock_v1 tools.upgrader.test_numeric_hlae_streams_v1 tools.upgrader.test_inmemory_matte_consumer_v1"
+  },
+  "source_files": [
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\build_viewmodel_draw_timing_v1.py",
+      "bytes": 10537,
+      "sha256": "594139C91E0C424EF5A77128681EBD82AFF3690D3042D64D12A62F355BFF7E05"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\viewmodel_timing_sequence_v1.py",
+      "bytes": 7465,
+      "sha256": "F9B39A5D8B12851E63B006216FA7D19973C2A0F94DD29045CFC6FE3A88BDCA44"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\test_viewmodel_timing_sequence_v1.py",
+      "bytes": 6084,
+      "sha256": "B13F501ACBCB486151DCEB05074FCC3ED43372AC294852993B2D26404DE202F3"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\validate_viewmodel_timing_sequence_v1.py",
+      "bytes": 11432,
+      "sha256": "8B78ECBD0D0251C2315CBB2B0DFCE0F90B3234CAC34DE2EBAB9C03A972DEAA62"
+    }
+  ],
+  "remaining": [
+    "Resolve outgoing graph reset from source action/holster semantics; retain evaluation order instead of sorting keys.",
+    "Seed clipped openings and same-graph item switches from exact original state.",
+    "Implement and validate fire/reload/inspect/scope/silencer/burst/grenade/C4 timing and actual active overlay tracks.",
+    "Resolve conditional weapon branches and non-default variations with source item evidence.",
+    "Write qualified timing through ordinary packets and checkpoints; run full native rendering, body/weapon, event, seek and seam checks before CLI integration and promotion."
+  ],
+  "frames_saved": 0,
+  "video_files_saved": 0,
+  "full_raw_field_exports_retained": false,
+  "new_full_match_demo_copies_created": 0,
+  "current_inputs_preserved": true,
+  "conversion_qualified": false,
+  "promoted": false
+}

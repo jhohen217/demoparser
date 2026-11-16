@@ -1,0 +1,108 @@
+import copy
+import unittest
+
+from .build_viewmodel_draw_timing_v1 import build_draw_idle_timing
+from .network_anim_timing_v1 import decode
+from .test_viewmodel_draw_builder_v1 import resources
+from .viewmodel_timing_sequence_v1 import DrawIdleClock, PawnTimingSequence, compose_switch
+
+
+def clock_inputs(looping=False):
+    root, child, draw = resources()
+    idle = dict(draw, m_nNumFrames=61 if looping else 1, m_flDuration=2 if looping else 0)
+    state = dict(m_timedRemainingEvents=[dict(m_ID='WPN_ACTION_COMPLETE',
+        m_flTimeValueSeconds=.10000000149011612, m_comparisionOperator='LessThanEqual')],
+        m_bUseActualElapsedTimeInStateForTimedEvents=False)
+    transition = dict(m_blendWeightEasing='Linear', m_transitionOptions=dict(m_flags=0),
+        m_nDurationOverrideNodeIdx=-1, m_timeOffsetOverrideNodeIdx=-1,
+        m_flTimeOffset=0, m_flDuration=.20000000298023224)
+    return root, child, draw, idle, state, transition, 'weapon_fiveseven'
+
+
+def knife_inputs():
+    args = list(copy.deepcopy(clock_inputs(True)))
+    root, child = args[:2]
+    root['m_nodes'].extend(dict(_class='unused', m_nNodeIdx=i) for i in range(52, 87))
+    root['m_nodePaths'].extend([''] * 35)
+    root['m_nodes'][2]['m_nChildNodeIdx'] = 86
+    root['m_nodes'][86] = dict(_class='CNmReferencedGraphNode::CDefinition', m_nNodeIdx=86)
+    root['m_referencedGraphSlots'][0]['m_nNodeIdx'] = 86
+    root['m_resources'][0] = 'animation/graphs/viewmodel/viewmodel_knife.vnmgraph+default_ct.vnmgraph'
+    root['m_nodes'][1]['m_comparisionIDs'] = ['weapon_knife']
+    child['m_variationID'] = 'default_ct'
+    for key in (23, 51):
+        child['m_nodes'][key] = dict(_class='unused', m_nNodeIdx=key)
+    args[4]['m_timedRemainingEvents'][0]['m_flTimeValueSeconds'] = .20000000298023224
+    args[-1] = 'weapon_knife'
+    return args
+
+
+class ViewmodelTimingSequenceTests(unittest.TestCase):
+    def test_single_pass_matches_point_builder_across_draw_transition_and_loops(self):
+        for looping in (False, True):
+            args = clock_inputs(looping)
+            cursor = DrawIdleClock(*args, first_held_tick=100, interval=1/64, action_scale=1)
+            for tick in range(100, 650):
+                point, _ = build_draw_idle_timing(*args, tick=tick,
+                    first_held_tick=100, interval=1/64, action_scale=1)
+                self.assertEqual(cursor.advance(tick), point, (looping, tick))
+
+    def test_checkpoints_do_not_advance_and_gap_or_duplicate_is_rejected(self):
+        cursor = DrawIdleClock(*clock_inputs(), first_held_tick=100, interval=1/64, action_scale=1)
+        with self.assertRaises(ValueError): cursor.snapshot()
+        first = cursor.advance(100)
+        for _ in range(3): self.assertEqual(cursor.snapshot(), first)
+        for tick in (100, 102, 101.0):
+            with self.assertRaises(ValueError): cursor.advance(tick)
+        cursor.advance(101)
+
+    def test_static_target_keeps_previous_time_on_both_native_boundaries(self):
+        cursor = DrawIdleClock(*clock_inputs(), first_held_tick=851, interval=1/64, action_scale=1)
+        for tick in range(851, 923):
+            data = cursor.advance(tick)
+            if tick in (909, 921, 922):
+                child = decode(data)['root']['children'][0]['node']
+                self.assertEqual(child['a']['fraction_u16'], {909:59391, 921:44435, 922:0}[tick])
+                self.assertEqual(child['b']['fraction_u16'], 0)
+
+    def test_source_generated_idle_to_knife_switch_matches_native_tick_817(self):
+        old, _ = build_draw_idle_timing(*clock_inputs(), tick=817,
+            first_held_tick=585, interval=1/64, action_scale=1)
+        incoming = DrawIdleClock(*knife_inputs(), first_held_tick=817, interval=1/64, action_scale=1).advance(817)
+        self.assertEqual(compose_switch(incoming, old).hex(),
+            '00000400000400023100000000000000021700801900008015000000000000010000')
+        # Evaluation order matters; graph IDs must not be sorted numerically.
+        reversed_tree = decode(compose_switch(old, incoming))['root']
+        self.assertEqual([c['key'] for c in reversed_tree['children']], [86, 49])
+        self.assertEqual(decode(old)['root']['children'][0]['key'], 49)
+
+    def test_sequence_requires_current_outgoing_state_and_exact_generations(self):
+        old, _ = build_draw_idle_timing(*clock_inputs(), tick=816,
+            first_held_tick=585, interval=1/64, action_scale=1)
+        new = DrawIdleClock(*knife_inputs(), first_held_tick=817, interval=1/64, action_scale=1).advance(817)
+        identity = (421, 45, 671)
+        sequence = PawnTimingSequence(pawn_index=421, class_id=45, serial=671)
+        sequence.emit(tick=816, identity=identity, weapon_handle=15335902, incoming=old)
+        for handle, tick in ((15335902, 816), (15335903, 817)):
+            with self.assertRaises(ValueError):
+                sequence.emit(tick=817, identity=identity, weapon_handle=11583964,
+                    incoming=new, outgoing=(handle, tick, old))
+        with self.assertRaises(ValueError):
+            sequence.emit(tick=817, identity=identity, weapon_handle=11583964, incoming=new)
+        result = sequence.emit(tick=817, identity=identity, weapon_handle=11583964,
+            incoming=new, outgoing=(15335902, 817, old))
+        self.assertEqual(sequence.snapshot(tick=817, identity=identity), result)
+        with self.assertRaises(ValueError): sequence.snapshot(tick=817, identity=(421, 45, 672))
+        with self.assertRaises(ValueError):
+            sequence.emit(tick=818, identity=(421, 45, 672), weapon_handle=11583964, incoming=new)
+        with self.assertRaises(ValueError):
+            sequence.emit(tick=818, identity=identity, weapon_handle=11583964, incoming=new,
+                outgoing=(15335902, 818, old))
+
+    def test_same_graph_item_switch_does_not_silently_duplicate_graph(self):
+        cursor = DrawIdleClock(*clock_inputs(), first_held_tick=0, interval=1/64, action_scale=1)
+        data = cursor.advance(0)
+        with self.assertRaises(ValueError): compose_switch(data, data)
+
+
+if __name__ == '__main__': unittest.main()

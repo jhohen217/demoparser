@@ -139,6 +139,7 @@ def build_draw_idle_timing(root_graph, weapon_graph, draw_clip, idle_clip,
     for update in range(1, min(elapsed, 4096) + 1):
         progress = f32(progress + increment)
         if progress >= 1:
+            last_transition_time = current
             phase = 'idle'
             previous = current = 0.0
             idle_duration = idle_clip['m_flDuration']
@@ -152,6 +153,10 @@ def build_draw_idle_timing(root_graph, weapon_graph, draw_clip, idle_clip,
                     # A looping clip retains the 100% endpoint for one update.
                     if current > 1:
                         current = f32(current - int(current))
+            elif elapsed == update:
+                # A zero-duration target keeps the outgoing clock's previous
+                # time on the completion update, then reports zero afterwards.
+                previous = last_transition_time
             break
         if update == 1:
             continue
@@ -170,6 +175,10 @@ def build_draw_idle_timing(root_graph, weapon_graph, draw_clip, idle_clip,
         current = f32(step / idle_clip['m_flDuration'])
         if current > 1:
             current = f32(current - int(current))
+    elif phase == 'transition' and elapsed == 1:
+        # Unlike a running target clip, a static target does not update its
+        # previous clock on entry. Preserve the draw's last evaluated time.
+        previous = f32(f32((completion_tick - first_held_tick + 1) * interval * action_scale) / duration)
     root['a'] = root['b'] = fraction_time(current)
     child['a'], child['b'] = fraction_time(previous), fraction_time(current)
     return pack_tree(root), dict(proof, source_tick=tick, phase=phase,
