@@ -322,11 +322,15 @@ class OwnedReader:
         if vtable not in allowed_vtables:
             result['model_read_refused'] = 'Scene vtable differs from the live bound pawn/weapon skeleton instances'
             return result
-        binding = pointer(self, scene+0x1e0); model = pointer(self, binding)
-        name = string(self, pointer(self, scene+0x1e8, 1))
-        io.require(name.endswith('.vmdl'), 'Bounded model name required')
+        binding = number(self, scene+0x1e0, 'Q')
+        model = number(self, binding, 'Q') if binding else 0
+        name_pointer = number(self, scene+0x1e8, 'Q')
+        name = string(self, name_pointer) if name_pointer else None
+        io.require(name is None or name.endswith('.vmdl'), 'Bounded model name required')
+        io.require(not model or name is not None, 'Bound model has no model name')
         result.update(model_name=name, model_binding=binding, model_object=model,
-                      model_bone_count=number(self, model+0x178, 'i'),
+                      resource_binding_present=bool(model),
+                      model_bone_count=number(self, model+0x178, 'i') if model else None,
                       cached_bone_count=number(self, scene+0x1d4, 'H'),
                       mesh_group_mask=number(self, scene+0x348, 'Q'),
                       primary_scene_of_owner=number(self, owner+0x330, 'Q') == scene if owner else None)
@@ -387,7 +391,10 @@ class OwnedReader:
         allowed = {pointer(self, pawn_scene), pointer(self, weapon_scene)}
         lo = self.client; hi = lo+self.modules['client.dll']['image_size']
         io.require(all(lo <= value < hi for value in allowed), 'Skeleton vtable outside current client')
-        return dict(**bound, pawn=self.scene_model(pawn_scene, allowed), weapon=self.scene_model(weapon_scene, allowed),
+        pawn=self.scene_model(pawn_scene, allowed);weapon=self.scene_model(weapon_scene, allowed)
+        io.require(pawn.get('resource_binding_present') and weapon.get('resource_binding_present'),
+                   'Primary pawn or active-weapon model is not bound')
+        return dict(**bound, pawn=pawn, weapon=weapon,
                     pawn_children=self.scene_children(pawn_scene, allowed), weapon_children=self.scene_children(weapon_scene, allowed))
 
     def owned_model_inventory(self, actors):

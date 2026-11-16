@@ -283,7 +283,11 @@ def main(argv=None):
                     sample['errors'].append(dict(index=index, source_wire_handle=handle, error=str(error)))
             if not args.skip_owner_inventory:
                 try:
-                    sample['owned_model_inventory'] = observer.owned_model_inventory(actors)
+                    readable={value['index']:value['source_wire_handle'] for value in sample['actors']}
+                    sample['owner_inventory_selected_pawns']=sorted(readable)
+                    sample['owner_inventory_excluded_pawns']=sorted(set(actors)-set(readable))
+                    io.require(readable,'No readable living actors for owner inventory')
+                    sample['owned_model_inventory'] = observer.owned_model_inventory(readable)
                 except (ValueError, OSError) as error:
                     sample['owned_model_inventory_error'] = str(error)
             after = observer.clock()

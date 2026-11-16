@@ -1,0 +1,771 @@
+{
+  "schema": "r22-opening-native-census.2000943.v1",
+  "candidate": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\external-r22-public-20261116-v1\\candidate.dem",
+    "bytes": 13421589,
+    "sha256": "AB75B06AF5FDBDDF9DA6903AF86221DF633B95E31DDA1A66933F2C7BB402E441"
+  },
+  "original": {
+    "path": "D:\\_codex_migration\\demo-upgrader-20261028\\portable\\drive-D\\December24\\1-000c7846-8d63-4884-9805-223186f7018d_r22.dem",
+    "bytes": 21434325,
+    "sha256": "0B21DFAEBA3FE50AB26F3F548D6D6B2DB8639627BEAE370D9930A628B8B180E8"
+  },
+  "evidence": {
+    "observation": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-opening-all-actors-2000943-v2\\result.json",
+      "bytes": 828693,
+      "sha256": "17F532ECE21EB1CF956FC6B9E604AFE0CF5226F92E8F78E2BCB07400D1B30BD6"
+    },
+    "audit": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-opening-all-actors-2000943-v2\\audit.json",
+      "bytes": 211242,
+      "sha256": "B184FA3B1F57F3C7000AECEBBB0770656908304E98CA1920933B3C12D3D4DDFE"
+    },
+    "auditor": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-opening-all-actors-2000943-v1\\audit_opening_v2.py",
+      "bytes": 5717,
+      "sha256": "9DE80A29105E8D63463F2672290C469DF34C4AB28F421F0B0B636E6F6A9C4B7E"
+    },
+    "tests": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-opening-all-actors-2000943-v2\\tests.log",
+      "bytes": 3132,
+      "sha256": "131DA220EC164D231FB0CF205EC0DB0A51461213EC689EB3C6F5BE95CB499406"
+    }
+  },
+  "ticks": [
+    27,
+    35,
+    44,
+    61
+  ],
+  "total_roster_life_assessments": 40,
+  "cached_living_pose_observations": 16,
+  "source_health_or_held_weapon_mismatches": 0,
+  "unexplained_missing_living_pawns": 0,
+  "rows": [
+    {
+      "tick": 27,
+      "alive": [
+        95,
+        143,
+        152,
+        213
+      ],
+      "dead_in_original": [
+        177,
+        211,
+        298,
+        302,
+        326,
+        381
+      ],
+      "poses": [
+        {
+          "pawn": 152,
+          "name": "47roMAN",
+          "source_state": {
+            "m_iHealth": 81,
+            "m_lifeState": 0,
+            "m_hActiveWeapon": 3736461
+          },
+          "pawn_model": "agents/models/tm_phoenix/tm_phoenix.vmdl",
+          "weapon_model": "weapons/models/knife/knife_default_t/weapon_knife_default_t.vmdl",
+          "pawn_bones": 86,
+          "weapon_bones": 3,
+          "graph_fields": {
+            "m_nAnimationAlgorithm": 2,
+            "m_nSecondarySkeletonMasterCount": 0,
+            "m_nSerializePoseRecipeAG2ActiveSlot": 1,
+            "m_nSerializePoseRecipeVersionAG2": 2
+          }
+        },
+        {
+          "pawn": 143,
+          "name": "m4d-_-",
+          "source_state": {
+            "m_iHealth": 75,
+            "m_lifeState": 0,
+            "m_hActiveWeapon": 14107372
+          },
+          "pawn_model": "agents/models/tm_phoenix/tm_phoenix.vmdl",
+          "weapon_model": "weapons/models/awp/weapon_snip_awp.vmdl",
+          "pawn_bones": 86,
+          "weapon_bones": 7,
+          "graph_fields": {
+            "m_nAnimationAlgorithm": 2,
+            "m_nSecondarySkeletonMasterCount": 0,
+            "m_nSerializePoseRecipeAG2ActiveSlot": 4,
+            "m_nSerializePoseRecipeVersionAG2": 2
+          }
+        },
+        {
+          "pawn": 95,
+          "name": "JohnnyIce-",
+          "source_state": {
+            "m_iHealth": 46,
+            "m_lifeState": 0,
+            "m_hActiveWeapon": 2409432
+          },
+          "pawn_model": "agents/models/ctm_sas/ctm_sas.vmdl",
+          "weapon_model": "weapons/models/ak47/weapon_rif_ak47.vmdl",
+          "pawn_bones": 94,
+          "weapon_bones": 7,
+          "graph_fields": {
+            "m_nAnimationAlgorithm": 2,
+            "m_nSecondarySkeletonMasterCount": 0,
+            "m_nSerializePoseRecipeAG2ActiveSlot": 4,
+            "m_nSerializePoseRecipeVersionAG2": 2
+          }
+        },
+        {
+          "pawn": 213,
+          "name": "ImASS",
+          "source_state": {
+            "m_iHealth": 53,
+            "m_lifeState": 0,
+            "m_hActiveWeapon": 6193924
+          },
+          "pawn_model": "agents/models/tm_balkan/tm_balkan_variantg.vmdl",
+          "weapon_model": "weapons/models/ak47/weapon_rif_ak47.vmdl",
+          "pawn_bones": 86,
+          "weapon_bones": 7,
+          "graph_fields": {
+            "m_nAnimationAlgorithm": 2,
+            "m_nSecondarySkeletonMasterCount": 0,
+            "m_nSerializePoseRecipeAG2ActiveSlot": 1,
+            "m_nSerializePoseRecipeVersionAG2": 2
+          }
+        }
+      ],
+      "auxiliary_unbound_scenes": [
+        {
+          "pawn": 95,
+          "branch": "pawn_children",
+          "name": null,
+          "dormant": false
+        },
+        {
+          "pawn": 95,
+          "branch": "pawn_children",
+          "name": null,
+          "dormant": false
+        },
+        {
+          "pawn": 95,
+          "branch": "pawn_children",
+          "name": null,
+          "dormant": false
+        },
+        {
+          "pawn": 95,
+          "branch": "pawn_children",
+          "name": null,
+          "dormant": false
+        },
+        {
+          "pawn": 152,
+          "branch": "pawn_children",
+          "name": null,
+          "dormant": false
+        },
+        {
+          "pawn": 213,
+          "branch": "pawn_children",
+          "name": null,
+          "dormant": false
+        }
+      ],
+      "owned_model_entities": 18,
+      "living_primary_scene_errors": 0
+    },
+    {
+      "tick": 35,
+      "alive": [
+        95,
+        143,
+        152,
+        213
+      ],
+      "dead_in_original": [
+        177,
+        211,
+        298,
+        302,
+        326,
+        381
+      ],
+      "poses": [
+        {
+          "pawn": 152,
+          "name": "47roMAN",
+          "source_state": {
+            "m_iHealth": 81,
+            "m_lifeState": 0,
+            "m_hActiveWeapon": 3736461
+          },
+          "pawn_model": "agents/models/tm_phoenix/tm_phoenix.vmdl",
+          "weapon_model": "weapons/models/knife/knife_default_t/weapon_knife_default_t.vmdl",
+          "pawn_bones": 86,
+          "weapon_bones": 3,
+          "graph_fields": {
+            "m_nAnimationAlgorithm": 2,
+            "m_nSecondarySkeletonMasterCount": 0,
+            "m_nSerializePoseRecipeAG2ActiveSlot": 1,
+            "m_nSerializePoseRecipeVersionAG2": 2
+          },
+          "pawn_step": {
+            "bones": 86,
+            "maximum_position": 21.703671114806586,
+            "rms_position": 5.071270008595884,
+            "maximum_position_bone": "eye_target",
+            "maximum_angle": 34.88896328928285,
+            "world_root_distance": 30.26848391115246,
+            "fourth_component_maximum": 0.0,
+            "records_exactly_equal": false,
+            "measured_joint_count": 21,
+            "joint_maximum_position": 18.600387738676197,
+            "joint_maximum_angle": 34.88896328928285
+          }
+        },
+        {
+          "pawn": 143,
+          "name": "m4d-_-",
+          "source_state": {
+            "m_iHealth": 75,
+            "m_lifeState": 0,
+            "m_hActiveWeapon": 14107372
+          },
+          "pawn_model": "agents/models/tm_phoenix/tm_phoenix.vmdl",
+          "weapon_model": "weapons/models/awp/weapon_snip_awp.vmdl",
+          "pawn_bones": 86,
+          "weapon_bones": 7,
+          "graph_fields": {
+            "m_nAnimationAlgorithm": 2,
+            "m_nSecondarySkeletonMasterCount": 0,
+            "m_nSerializePoseRecipeAG2ActiveSlot": 4,
+            "m_nSerializePoseRecipeVersionAG2": 2
+          },
+          "pawn_step": {
+            "bones": 86,
+            "maximum_position": 16.593378433723707,
+            "rms_position": 4.023149520601583,
+            "maximum_position_bone": "ball_R",
+            "maximum_angle": 58.061025472897704,
+            "world_root_distance": 21.742520648132412,
+            "fourth_component_maximum": 0.0,
+            "records_exactly_equal": false,
+            "measured_joint_count": 21,
+            "joint_maximum_position": 13.372201098261522,
+            "joint_maximum_angle": 55.07241244636735
+          }
+        },
+        {
+          "pawn": 95,
+          "name": "JohnnyIce-",
+          "source_state": {
+            "m_iHealth": 46,
+            "m_lifeState": 0,
+            "m_hActiveWeapon": 2409432
+          },
+          "pawn_model": "agents/models/ctm_sas/ctm_sas.vmdl",
+          "weapon_model": "weapons/models/ak47/weapon_rif_ak47.vmdl",
+          "pawn_bones": 94,
+          "weapon_bones": 7,
+          "graph_fields": {
+            "m_nAnimationAlgorithm": 2,
+            "m_nSecondarySkeletonMasterCount": 0,
+            "m_nSerializePoseRecipeAG2ActiveSlot": 4,
+            "m_nSerializePoseRecipeVersionAG2": 2
+          },
+          "pawn_step": {
+            "bones": 94,
+            "maximum_position": 100.40930359807987,
+            "rms_position": 11.348073300562433,
+            "maximum_position_bone": "eye_target",
+            "maximum_angle": 70.3307889931198,
+            "world_root_distance": 16.59908849659965,
+            "fourth_component_maximum": 0.0,
+            "records_exactly_equal": false,
+            "measured_joint_count": 21,
+            "joint_maximum_position": 16.255189861570607,
+            "joint_maximum_angle": 65.76205853417808
+          }
+        },
+        {
+          "pawn": 213,
+          "name": "ImASS",
+          "source_state": {
+            "m_iHealth": 53,
+            "m_lifeState": 0,
+            "m_hActiveWeapon": 6193924
+          },
+          "pawn_model": "agents/models/tm_balkan/tm_balkan_variantg.vmdl",
+          "weapon_model": "weapons/models/ak47/weapon_rif_ak47.vmdl",
+          "pawn_bones": 86,
+          "weapon_bones": 7,
+          "graph_fields": {
+            "m_nAnimationAlgorithm": 2,
+            "m_nSecondarySkeletonMasterCount": 0,
+            "m_nSerializePoseRecipeAG2ActiveSlot": 6,
+            "m_nSerializePoseRecipeVersionAG2": 2
+          },
+          "pawn_step": {
+            "bones": 86,
+            "maximum_position": 60.630222545275956,
+            "rms_position": 9.701663462196803,
+            "maximum_position_bone": "eye_target",
+            "maximum_angle": 30.946915677535756,
+            "world_root_distance": 24.01663269957979,
+            "fourth_component_maximum": 0.0,
+            "records_exactly_equal": false,
+            "measured_joint_count": 21,
+            "joint_maximum_position": 11.428998240205365,
+            "joint_maximum_angle": 30.946915677535756
+          }
+        }
+      ],
+      "auxiliary_unbound_scenes": [
+        {
+          "pawn": 95,
+          "branch": "pawn_children",
+          "name": null,
+          "dormant": false
+        },
+        {
+          "pawn": 95,
+          "branch": "pawn_children",
+          "name": null,
+          "dormant": false
+        },
+        {
+          "pawn": 95,
+          "branch": "pawn_children",
+          "name": null,
+          "dormant": false
+        },
+        {
+          "pawn": 95,
+          "branch": "pawn_children",
+          "name": null,
+          "dormant": false
+        },
+        {
+          "pawn": 152,
+          "branch": "pawn_children",
+          "name": null,
+          "dormant": false
+        },
+        {
+          "pawn": 213,
+          "branch": "pawn_children",
+          "name": null,
+          "dormant": false
+        }
+      ],
+      "owned_model_entities": 18,
+      "living_primary_scene_errors": 0
+    },
+    {
+      "tick": 44,
+      "alive": [
+        95,
+        143,
+        152,
+        213
+      ],
+      "dead_in_original": [
+        177,
+        211,
+        298,
+        302,
+        326,
+        381
+      ],
+      "poses": [
+        {
+          "pawn": 152,
+          "name": "47roMAN",
+          "source_state": {
+            "m_iHealth": 81,
+            "m_lifeState": 0,
+            "m_hActiveWeapon": 3736461
+          },
+          "pawn_model": "agents/models/tm_phoenix/tm_phoenix.vmdl",
+          "weapon_model": "weapons/models/knife/knife_default_t/weapon_knife_default_t.vmdl",
+          "pawn_bones": 86,
+          "weapon_bones": 3,
+          "graph_fields": {
+            "m_nAnimationAlgorithm": 2,
+            "m_nSecondarySkeletonMasterCount": 0,
+            "m_nSerializePoseRecipeAG2ActiveSlot": 1,
+            "m_nSerializePoseRecipeVersionAG2": 2
+          },
+          "pawn_step": {
+            "bones": 86,
+            "maximum_position": 21.851593869728333,
+            "rms_position": 5.0078521867655015,
+            "maximum_position_bone": "ball_R",
+            "maximum_angle": 71.43699240486885,
+            "world_root_distance": 35.0079655932842,
+            "fourth_component_maximum": 0.0,
+            "records_exactly_equal": false,
+            "measured_joint_count": 21,
+            "joint_maximum_position": 17.5327737976298,
+            "joint_maximum_angle": 71.43699240486885
+          }
+        },
+        {
+          "pawn": 143,
+          "name": "m4d-_-",
+          "source_state": {
+            "m_iHealth": 75,
+            "m_lifeState": 0,
+            "m_hActiveWeapon": 14107372
+          },
+          "pawn_model": "agents/models/tm_phoenix/tm_phoenix.vmdl",
+          "weapon_model": "weapons/models/awp/weapon_snip_awp.vmdl",
+          "pawn_bones": 86,
+          "weapon_bones": 7,
+          "graph_fields": {
+            "m_nAnimationAlgorithm": 2,
+            "m_nSecondarySkeletonMasterCount": 0,
+            "m_nSerializePoseRecipeAG2ActiveSlot": 4,
+            "m_nSerializePoseRecipeVersionAG2": 2
+          },
+          "pawn_step": {
+            "bones": 86,
+            "maximum_position": 9.724312230167913,
+            "rms_position": 2.367498362401182,
+            "maximum_position_bone": "ball_R",
+            "maximum_angle": 27.227926954010314,
+            "world_root_distance": 10.351021283954275,
+            "fourth_component_maximum": 0.0,
+            "records_exactly_equal": false,
+            "measured_joint_count": 21,
+            "joint_maximum_position": 8.806505905223352,
+            "joint_maximum_angle": 27.227926954010314
+          }
+        },
+        {
+          "pawn": 95,
+          "name": "JohnnyIce-",
+          "source_state": {
+            "m_iHealth": 46,
+            "m_lifeState": 0,
+            "m_hActiveWeapon": 2409432
+          },
+          "pawn_model": "agents/models/ctm_sas/ctm_sas.vmdl",
+          "weapon_model": "weapons/models/ak47/weapon_rif_ak47.vmdl",
+          "pawn_bones": 94,
+          "weapon_bones": 7,
+          "graph_fields": {
+            "m_nAnimationAlgorithm": 2,
+            "m_nSecondarySkeletonMasterCount": 0,
+            "m_nSerializePoseRecipeAG2ActiveSlot": 4,
+            "m_nSerializePoseRecipeVersionAG2": 2
+          },
+          "pawn_step": {
+            "bones": 94,
+            "maximum_position": 85.44053440111107,
+            "rms_position": 9.869271042035416,
+            "maximum_position_bone": "eye_target",
+            "maximum_angle": 40.90439221034702,
+            "world_root_distance": 22.544768192706343,
+            "fourth_component_maximum": 0.0,
+            "records_exactly_equal": false,
+            "measured_joint_count": 21,
+            "joint_maximum_position": 15.376398336503748,
+            "joint_maximum_angle": 40.90439221034702
+          }
+        },
+        {
+          "pawn": 213,
+          "name": "ImASS",
+          "source_state": {
+            "m_iHealth": 53,
+            "m_lifeState": 0,
+            "m_hActiveWeapon": 6193924
+          },
+          "pawn_model": "agents/models/tm_balkan/tm_balkan_variantg.vmdl",
+          "weapon_model": "weapons/models/ak47/weapon_rif_ak47.vmdl",
+          "pawn_bones": 86,
+          "weapon_bones": 7,
+          "graph_fields": {
+            "m_nAnimationAlgorithm": 2,
+            "m_nSecondarySkeletonMasterCount": 0,
+            "m_nSerializePoseRecipeAG2ActiveSlot": 9,
+            "m_nSerializePoseRecipeVersionAG2": 2
+          },
+          "pawn_step": {
+            "bones": 86,
+            "maximum_position": 174.06604497315368,
+            "rms_position": 19.069529730408693,
+            "maximum_position_bone": "eye_target",
+            "maximum_angle": 31.83518450796231,
+            "world_root_distance": 2.9882841247345304,
+            "fourth_component_maximum": 0.0,
+            "records_exactly_equal": false,
+            "measured_joint_count": 21,
+            "joint_maximum_position": 11.68470151326869,
+            "joint_maximum_angle": 31.83518450796231
+          }
+        }
+      ],
+      "auxiliary_unbound_scenes": [
+        {
+          "pawn": 95,
+          "branch": "pawn_children",
+          "name": null,
+          "dormant": false
+        },
+        {
+          "pawn": 95,
+          "branch": "pawn_children",
+          "name": null,
+          "dormant": false
+        },
+        {
+          "pawn": 95,
+          "branch": "pawn_children",
+          "name": null,
+          "dormant": false
+        },
+        {
+          "pawn": 95,
+          "branch": "pawn_children",
+          "name": null,
+          "dormant": false
+        },
+        {
+          "pawn": 152,
+          "branch": "pawn_children",
+          "name": null,
+          "dormant": false
+        },
+        {
+          "pawn": 213,
+          "branch": "pawn_children",
+          "name": null,
+          "dormant": false
+        }
+      ],
+      "owned_model_entities": 18,
+      "living_primary_scene_errors": 0
+    },
+    {
+      "tick": 61,
+      "alive": [
+        95,
+        143,
+        152,
+        213
+      ],
+      "dead_in_original": [
+        177,
+        211,
+        298,
+        302,
+        326,
+        381
+      ],
+      "poses": [
+        {
+          "pawn": 152,
+          "name": "47roMAN",
+          "source_state": {
+            "m_iHealth": 81,
+            "m_lifeState": 0,
+            "m_hActiveWeapon": 3736461
+          },
+          "pawn_model": "agents/models/tm_phoenix/tm_phoenix.vmdl",
+          "weapon_model": "weapons/models/knife/knife_default_t/weapon_knife_default_t.vmdl",
+          "pawn_bones": 86,
+          "weapon_bones": 3,
+          "graph_fields": {
+            "m_nAnimationAlgorithm": 2,
+            "m_nSecondarySkeletonMasterCount": 0,
+            "m_nSerializePoseRecipeAG2ActiveSlot": 4,
+            "m_nSerializePoseRecipeVersionAG2": 2
+          },
+          "pawn_step": {
+            "bones": 86,
+            "maximum_position": 32.90962779921199,
+            "rms_position": 8.356948608936731,
+            "maximum_position_bone": "ball_R",
+            "maximum_angle": 58.79648247893953,
+            "world_root_distance": 66.39433410030836,
+            "fourth_component_maximum": 0.0,
+            "records_exactly_equal": false,
+            "measured_joint_count": 21,
+            "joint_maximum_position": 30.956594886319262,
+            "joint_maximum_angle": 56.72931963159433
+          }
+        },
+        {
+          "pawn": 143,
+          "name": "m4d-_-",
+          "source_state": {
+            "m_iHealth": 75,
+            "m_lifeState": 0,
+            "m_hActiveWeapon": 14107372
+          },
+          "pawn_model": "agents/models/tm_phoenix/tm_phoenix.vmdl",
+          "weapon_model": "weapons/models/awp/weapon_snip_awp.vmdl",
+          "pawn_bones": 86,
+          "weapon_bones": 7,
+          "graph_fields": {
+            "m_nAnimationAlgorithm": 2,
+            "m_nSecondarySkeletonMasterCount": 0,
+            "m_nSerializePoseRecipeAG2ActiveSlot": 4,
+            "m_nSerializePoseRecipeVersionAG2": 2
+          },
+          "pawn_step": {
+            "bones": 86,
+            "maximum_position": 18.882088638892117,
+            "rms_position": 2.9139896597885975,
+            "maximum_position_bone": "eye_target",
+            "maximum_angle": 26.959273739579157,
+            "world_root_distance": 24.181060222675722,
+            "fourth_component_maximum": 0.0,
+            "records_exactly_equal": false,
+            "measured_joint_count": 21,
+            "joint_maximum_position": 6.577367113631411,
+            "joint_maximum_angle": 26.959273739579157
+          }
+        },
+        {
+          "pawn": 95,
+          "name": "JohnnyIce-",
+          "source_state": {
+            "m_iHealth": 46,
+            "m_lifeState": 0,
+            "m_hActiveWeapon": 2409432
+          },
+          "pawn_model": "agents/models/ctm_sas/ctm_sas.vmdl",
+          "weapon_model": "weapons/models/ak47/weapon_rif_ak47.vmdl",
+          "pawn_bones": 94,
+          "weapon_bones": 7,
+          "graph_fields": {
+            "m_nAnimationAlgorithm": 2,
+            "m_nSecondarySkeletonMasterCount": 0,
+            "m_nSerializePoseRecipeAG2ActiveSlot": 8,
+            "m_nSerializePoseRecipeVersionAG2": 2
+          },
+          "pawn_step": {
+            "bones": 94,
+            "maximum_position": 68.36644657117634,
+            "rms_position": 20.344183401349852,
+            "maximum_position_bone": "eye_target",
+            "maximum_angle": 53.995169201545586,
+            "world_root_distance": 33.29377942394577,
+            "fourth_component_maximum": 0.0,
+            "records_exactly_equal": false,
+            "measured_joint_count": 21,
+            "joint_maximum_position": 23.455318254826864,
+            "joint_maximum_angle": 53.99516787120151
+          }
+        },
+        {
+          "pawn": 213,
+          "name": "ImASS",
+          "source_state": {
+            "m_iHealth": 53,
+            "m_lifeState": 0,
+            "m_hActiveWeapon": 6193924
+          },
+          "pawn_model": "agents/models/tm_balkan/tm_balkan_variantg.vmdl",
+          "weapon_model": "weapons/models/ak47/weapon_rif_ak47.vmdl",
+          "pawn_bones": 86,
+          "weapon_bones": 7,
+          "graph_fields": {
+            "m_nAnimationAlgorithm": 2,
+            "m_nSecondarySkeletonMasterCount": 0,
+            "m_nSerializePoseRecipeAG2ActiveSlot": 13,
+            "m_nSerializePoseRecipeVersionAG2": 2
+          },
+          "pawn_step": {
+            "bones": 86,
+            "maximum_position": 569.9738431691655,
+            "rms_position": 62.63078936024647,
+            "maximum_position_bone": "eye_target",
+            "maximum_angle": 54.82759220481962,
+            "world_root_distance": 14.820264572886511,
+            "fourth_component_maximum": 0.0,
+            "records_exactly_equal": false,
+            "measured_joint_count": 21,
+            "joint_maximum_position": 19.84377126843141,
+            "joint_maximum_angle": 54.82759220481962
+          }
+        }
+      ],
+      "auxiliary_unbound_scenes": [
+        {
+          "pawn": 95,
+          "branch": "pawn_children",
+          "name": null,
+          "dormant": false
+        },
+        {
+          "pawn": 95,
+          "branch": "pawn_children",
+          "name": null,
+          "dormant": false
+        },
+        {
+          "pawn": 95,
+          "branch": "pawn_children",
+          "name": null,
+          "dormant": false
+        },
+        {
+          "pawn": 95,
+          "branch": "pawn_children",
+          "name": null,
+          "dormant": false
+        },
+        {
+          "pawn": 152,
+          "branch": "pawn_children",
+          "name": null,
+          "dormant": false
+        },
+        {
+          "pawn": 213,
+          "branch": "pawn_children",
+          "name": null,
+          "dormant": false
+        }
+      ],
+      "owned_model_entities": 18,
+      "living_primary_scene_errors": 0
+    }
+  ],
+  "fixes": [
+    "Record null auxiliary model bindings explicitly instead of losing the whole child-scene tree. Primary pawn and active-weapon bindings must still be present.",
+    "Run the ownership inventory for readable living actors and list excluded actors explicitly; source-dead pawns no longer abort the entire inventory."
+  ],
+  "findings": [
+    "Four living source players have named body and weapon models with AG2 and changing anatomical joint poses at all four exact opening labels.",
+    "Six pawns are dead in the original and are rejected as non-alive in the client at each label.",
+    "Six auxiliary child scenes lack model bindings at each label. Their entity classes and whether absence is expected remain unclassified.",
+    "Each living-actor inventory finds18 owned model entities. Owner links do not establish rendering or simultaneous weapon visibility."
+  ],
+  "tests_passed": 14,
+  "frames_saved": 0,
+  "dll_injection": false,
+  "process_memory_writes": 0,
+  "owned_process_closed": true,
+  "limitations": [
+    "Cached native poses and scene metadata; visibility, first-person weapons and renderer submission are not qualified.",
+    "Changing skeletons do not establish pose accuracy or exclude all T-pose defects.",
+    "Only four sought labels; sequential playback and continuous seams remain separate checks."
+  ],
+  "next": [
+    "Identify the six unbound child owners and compare equivalent attachments in a genuine current-build control.",
+    "Qualify continuous opening playback and seam errors against current-build ground truth.",
+    "Continue broader weapon/actions, presentation and independent-match qualification."
+  ],
+  "conversion_qualified": false,
+  "promoted": false,
+  "goal_status": "active"
+}
