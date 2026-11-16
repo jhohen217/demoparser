@@ -28,12 +28,17 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--ticks', type=int, nargs='+', default=[1500, 2000])
+    parser.add_argument('--demo', type=Path, help='Alternative r22-derived candidate with the same source roster')
+    parser.add_argument('--sha256', help='Required exact SHA-256 with --demo')
     args = parser.parse_args(argv)
     fresh_directory(args.out)
     io.require(1 <= len(args.ticks) <= 64 and all(2 <= t <= 6500 for t in args.ticks), 'Bounded r22 labels required')
-    demo = io.SCRATCH/'external-r22-public-20261115-v2/candidate.dem'
+    io.require((args.demo is None) == (args.sha256 is None), '--demo and --sha256 must be supplied together')
+    expected_sha = DEMO_SHA if args.sha256 is None else args.sha256.upper()
+    io.require(len(expected_sha) == 64 and all(c in '0123456789ABCDEF' for c in expected_sha), 'Exact candidate SHA required')
+    demo = io.SCRATCH/'external-r22-public-20261115-v2/candidate.dem' if args.demo is None else args.demo
     demo_ref = io.pin(demo)
-    io.require(demo_ref['sha256'] == DEMO_SHA, 'Exact native-tested r22 candidate required')
+    io.require(demo_ref['sha256'] == expected_sha, 'Exact r22 candidate identity required')
     boundary_ref, boundaries = io.document(io.ROOT/'DemoWriter/reports/build-transition-2000938-20261029/DICER-r22-full-source-boundaries-v1.json')
     io.require(boundary_ref['sha256'] == BOUNDARIES_SHA, 'Exact source roster required')
     actors = {}
@@ -138,12 +143,22 @@ def main(argv=None):
             io.require(len(labels) == 1, 'One paused console label required')
             actual = int(labels[0]); before = observer.clock()
             sample = dict(requested_tick=target, actual_paused_console_label=actual,
-                          before_clock=before, actors=[], errors=[])
+                          before_clock=before, actors=[], scene_metadata=[], scene_errors=[], errors=[])
             for index, handle in sorted(actors.items()):
+                try:
+                    first = observer.actor_scenes(index, handle)
+                    second = observer.actor_scenes(index, handle)
+                    sample['scene_metadata'].append(dict(two_pass_equal=first == second, **first))
+                except (ValueError, OSError) as error:
+                    sample['scene_errors'].append(dict(index=index, source_wire_handle=handle, error=str(error)))
                 try:
                     sample['actors'].append(observer.actor(index, handle))
                 except (ValueError, OSError) as error:
                     sample['errors'].append(dict(index=index, source_wire_handle=handle, error=str(error)))
+            try:
+                sample['owned_model_inventory'] = observer.owned_model_inventory(actors)
+            except (ValueError, OSError) as error:
+                sample['owned_model_inventory_error'] = str(error)
             after = observer.clock()
             send('demo_marktick'); end_text = read(.3)
             end_labels = re.findall(r'Marked tick (\d+) in', end_text)
@@ -172,7 +187,7 @@ def main(argv=None):
                       process_exit_code=process.returncode if process else None,
                       elapsed_seconds=round(time.monotonic()-started, 2),
                       source_unchanged=io.pin(demo) == demo_ref, runtime_unchanged=io.pin(exe) == exe_ref)
-        if alias.exists() and os.path.samefile(alias, demo) and io.pin(alias)['sha256'] == DEMO_SHA:
+        if alias.exists() and os.path.samefile(alias, demo) and io.pin(alias)['sha256'] == expected_sha:
             subprocess.run(['powershell.exe', '-NoProfile', '-Command',
                             'Remove-Item -LiteralPath $env:POSE_OWNED_ALIAS -ErrorAction Stop'],
                            env={**os.environ, 'POSE_OWNED_ALIAS': str(alias)}, check=True, capture_output=True)

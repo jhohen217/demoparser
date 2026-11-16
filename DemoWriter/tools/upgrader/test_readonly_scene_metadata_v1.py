@@ -78,6 +78,28 @@ class SceneMetadataTests(unittest.TestCase):
         self.assertEqual(projected_handle(((327+1024) << 15) | 95), 5357663)
         self.assertNotEqual(projected_handle((328 << 15) | 95), 5357663)
 
+    def test_unknown_scene_vtable_refuses_model_cast(self):
+        mem, scene, _ = self.model()
+        mem.put(scene, 'Q', 0x1811110)
+        reader = OwnedReader.__new__(OwnedReader); reader.read_bytes = mem.read_bytes
+        row = reader.scene_model(scene, {0x1812220})
+        self.assertIn('model_read_refused', row)
+        self.assertNotIn('model_name', row)
+
+    def test_child_model_may_have_no_entity_owner_without_inventing_one(self):
+        mem, scene, _ = self.model()
+        mem.put(scene, 'Q', 0x1811110); mem.put(scene+0x30, 'Q', 0)
+        mem.put(scene+0x348, 'Q', 4)
+        reader = OwnedReader.__new__(OwnedReader); reader.read_bytes = mem.read_bytes
+        row = reader.scene_model(scene, {0x1811110})
+        self.assertEqual(row['model_name'], 'agents/models/test.vmdl')
+        self.assertEqual(row['mesh_group_mask'], 4)
+        self.assertFalse(row['owner_entity_present'])
+        self.assertIsNone(row['primary_scene_of_owner'])
+        # Root pawn/weapon observations still enforce their owner backlinks.
+        with self.assertRaisesRegex(ValueError, 'Invalid metadata pointer'):
+            reader.object_pose(0x60000)
+
 
 if __name__ == '__main__':
     unittest.main()

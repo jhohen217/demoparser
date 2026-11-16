@@ -144,10 +144,12 @@ class OwnedReader:
                 ('C_BasePlayerPawn', 'm_pWeaponServices', 0x12f0), ('C_BasePlayerPawn', 'm_hController', 0x14bc),
                 ('CCSPlayerController', 'm_hPlayerPawn', 0x92c), ('CPlayer_WeaponServices', 'm_hActiveWeapon', 0x60),
                 ('CGameSceneNode', 'm_pOwner', 0x30), ('CGameSceneNode', 'm_pParent', 0x38),
+                ('CGameSceneNode', 'm_pChild', 0x40), ('CGameSceneNode', 'm_pNextSibling', 0x48),
                 ('CGameSceneNode', 'm_vecAbsOrigin', 0xc8),
                 ('CGameSceneNode', 'm_nParentAttachmentOrBone', 0x100), ('CGameSceneNode', 'm_bDormant', 0x103),
                 ('CSkeletonInstance', 'm_modelState', 0x140),
-                ('CModelState', 'm_hModel', 0xa0), ('CModelState', 'm_ModelName', 0xa8)):
+                ('CModelState', 'm_hModel', 0xa0), ('CModelState', 'm_ModelName', 0xa8),
+                ('CModelState', 'm_MeshGroupMask', 0x208)):
             io.require(self.field(cls, name) == expected, 'Changed current layout: '+name)
 
     def clock(self):
@@ -174,7 +176,7 @@ class OwnedReader:
                     parent_scene=number(self, scene+0x38, 'Q'), parent_attachment=number(self, scene+0x100, 'h'),
                     dormant=bool(number(self, scene+0x103, 'B')))
 
-    def actor_once(self, index, expected_wire_handle):
+    def bound_actor(self, index, expected_wire_handle):
         io.require(0 < index < 0x4000 and expected_wire_handle & 0x3fff == index, 'Exact source pawn handle required')
         chunks = pointer(self, self.client+CHUNKS)
         io.require(pointer(self, self.client+SYSTEM)+16 == chunks, 'Entity globals disagree')
@@ -188,16 +190,107 @@ class OwnedReader:
         services = pointer(self, entity+0x12f0)
         weapon_handle = number(self, services+0x60, 'I'); weapon, _ = resolve(self, chunks, weapon_handle)
         io.require(number(self, weapon+0x520, 'I') == full, 'Active weapon owner differs')
-        pawn_pose, weapon_pose = self.object_pose(entity), self.object_pose(weapon)
+        return dict(index=index, pawn_full_handle=full, source_wire_handle=expected_wire_handle,
+                    health=number(self, entity+0x34c, 'i'), active_weapon_full_handle=weapon_handle,
+                    active_weapon_wire_handle=projected_handle(weapon_handle), pawn_entity=entity, weapon_entity=weapon)
+
+    def scene_model(self, scene, allowed_vtables):
+        vtable = pointer(self, scene)
+        owner = number(self, scene+0x30, 'Q')
+        result = dict(scene=scene, scene_vtable=vtable, owner_entity=owner,
+                      owner_entity_present=bool(owner),
+                      parent_scene=number(self, scene+0x38, 'Q'), dormant=bool(number(self, scene+0x103, 'B')))
+        if vtable not in allowed_vtables:
+            result['model_read_refused'] = 'Scene vtable differs from the live bound pawn/weapon skeleton instances'
+            return result
+        binding = pointer(self, scene+0x1e0); model = pointer(self, binding)
+        name = string(self, pointer(self, scene+0x1e8, 1))
+        io.require(name.endswith('.vmdl'), 'Bounded model name required')
+        result.update(model_name=name, model_binding=binding, model_object=model,
+                      model_bone_count=number(self, model+0x178, 'i'),
+                      cached_bone_count=number(self, scene+0x1d4, 'H'),
+                      mesh_group_mask=number(self, scene+0x348, 'Q'),
+                      primary_scene_of_owner=number(self, owner+0x330, 'Q') == scene if owner else None)
+        return result
+
+    def scene_children(self, scene, allowed_vtables):
+        rows = []; visited = {scene}; queue = [scene]
+        for parent in queue:
+            child = number(self, parent+0x40, 'Q')
+            while child:
+                io.require(len(visited) < 65 and child not in visited, 'Child scene limit/cycle')
+                visited.add(child)
+                row = self.scene_model(child, allowed_vtables)
+                io.require(row['parent_scene'] == parent, 'Child scene parent backlink differs')
+                rows.append(row); queue.append(child)
+                child = number(self, child+0x48, 'Q')
+        return rows
+
+    def actor_scenes(self, index, expected_wire_handle):
+        bound = self.bound_actor(index, expected_wire_handle)
+        pawn_scene = pointer(self, bound['pawn_entity']+0x330)
+        weapon_scene = pointer(self, bound['weapon_entity']+0x330)
+        io.require(pointer(self, pawn_scene+0x30) == bound['pawn_entity'] and
+                   pointer(self, weapon_scene+0x30) == bound['weapon_entity'], 'Bound scene owner differs')
+        allowed = {pointer(self, pawn_scene), pointer(self, weapon_scene)}
+        lo = self.client; hi = lo+self.modules['client.dll']['image_size']
+        io.require(all(lo <= value < hi for value in allowed), 'Skeleton vtable outside current client')
+        return dict(**bound, pawn=self.scene_model(pawn_scene, allowed), weapon=self.scene_model(weapon_scene, allowed),
+                    pawn_children=self.scene_children(pawn_scene, allowed), weapon_children=self.scene_children(weapon_scene, allowed))
+
+    def owned_model_inventory(self, actors):
+        """Bounded structural owner-link candidates; not visibility/draw calls."""
+        selected = [self.bound_actor(index, wire) for index, wire in actors.items()]
+        owners = {row['pawn_full_handle']: row['index'] for row in selected}
+        allowed = {pointer(self, pointer(self, row[role]+0x330)) for row in selected for role in ('pawn_entity', 'weapon_entity')}
+        chunks = pointer(self, self.client+CHUNKS)
+        rows = []; refused = 0; examined = 0
+        for chunk_index in range(64):
+            chunk = number(self, chunks+8*chunk_index, 'Q')
+            if not chunk:
+                continue
+            for half in range(2):
+                raw = read(self, chunk+half*256*112, 256*112)
+                for local in range(256):
+                    index = chunk_index*512+half*256+local
+                    entity = struct.unpack_from('<Q', raw, local*112)[0]
+                    full = struct.unpack_from('<I', raw, local*112+16)[0]
+                    if not entity or not full or full >= 0xfffffffe or full & 0x7fff != index:
+                        continue
+                    examined += 1
+                    try:
+                        obj, record = resolve(self, chunks, full)
+                        io.require(obj == entity, 'Entity changed across inventory')
+                        owner = number(self, entity+0x520, 'I')
+                        if owner not in owners:
+                            continue
+                        scene = pointer(self, entity+0x330)
+                        io.require(pointer(self, scene+0x30) == entity, 'Owned attachment scene backlink differs')
+                        model = self.scene_model(scene, allowed)
+                        rows.append(dict(index=index, full_handle=full, pawn_index=owners[owner], owner_full_handle=owner,
+                                         record=record, **model))
+                    except (ValueError, OSError):
+                        refused += 1
+        return dict(rows=rows, records_examined=examined, refused_reads=refused, limit_records=32768,
+                    owner_field_layout_candidate_only=True, renderer_submission_qualified=False)
+
+    def actor_once(self, index, expected_wire_handle):
+        bound = self.bound_actor(index, expected_wire_handle)
+        entity, weapon = bound['pawn_entity'], bound['weapon_entity']
+        try:
+            pawn_pose = self.object_pose(entity)
+        except ValueError as error:
+            raise ValueError('pawn pose: '+str(error)) from error
+        try:
+            weapon_pose = self.object_pose(weapon)
+        except ValueError as error:
+            raise ValueError('weapon pose: '+str(error)) from error
         body = pointer(self, entity+0x30); graph = body+0x510
         graph_fields = {}
         for name, fmt in (('m_nAnimationAlgorithm', 'I'), ('m_nSecondarySkeletonMasterCount', 'i'),
                           ('m_nSerializePoseRecipeAG2ActiveSlot', 'I'), ('m_nSerializePoseRecipeVersionAG2', 'i')):
             graph_fields[name] = number(self, graph+self.field('CBaseAnimGraphController', name), fmt)
-        return dict(index=index, pawn_full_handle=full, source_wire_handle=expected_wire_handle,
-                    health=number(self, entity+0x34c, 'i'), active_weapon_full_handle=weapon_handle,
-                    active_weapon_wire_handle=projected_handle(weapon_handle),
-                    pawn=pawn_pose, weapon=weapon_pose, graph_fields=graph_fields)
+        return dict(**bound, pawn=pawn_pose, weapon=weapon_pose, graph_fields=graph_fields)
 
     def actor(self, index, expected_wire_handle):
         before = self.clock()
