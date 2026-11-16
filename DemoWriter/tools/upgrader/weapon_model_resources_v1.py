@@ -58,6 +58,29 @@ def vpk_entries(data):
     return entries, limit
 
 
+def read_vpk_entry(vpk,data_start,entry):
+    """Read one bounded CRC-checked entry without extracting its archive."""
+    vpk=Path(vpk)
+    archive = vpk if entry['archive'] == 0x7fff else vpk.with_name(f"pak01_{entry['archive']:03d}.vpk")
+    io.ordinary_path(archive,(io.GAME,))
+    offset=entry['offset']+(data_start if entry['archive']==0x7fff else 0)
+    length=entry['length']
+    io.require(0<=offset and 0<=length and length+len(entry['preload'])<=16*1024**2,'Bounded VPK payload required')
+    with archive.open('rb') as stream:
+        before=os.fstat(stream.fileno())
+        io.require(offset+length<=before.st_size,'Payload extent outside archive')
+        stream.seek(offset);raw=entry['preload']+stream.read(length)
+        after=os.fstat(stream.fileno());current=archive.stat()
+        fields=('st_dev','st_ino','st_size','st_mtime_ns')
+        io.require(tuple(getattr(before,k) for k in fields)==tuple(getattr(after,k) for k in fields)==
+                   tuple(getattr(current,k) for k in fields),'Archive changed during payload read')
+    io.require(len(raw)==len(entry['preload'])+length and zlib.crc32(raw)&0xffffffff==entry['crc'],
+               'Current resource payload CRC differs')
+    proof=dict(archive=str(archive),offset=offset,archive_bytes=length,preload_bytes=len(entry['preload']),
+               crc32=f"{entry['crc']:08X}",sha256=hashlib.sha256(raw).hexdigest().upper())
+    return raw,proof
+
+
 def verify_payloads(paths):
     paths = set(paths)
     io.require(paths and all(p.startswith('weapons/') and p.endswith('.vmdl_c') for p in paths),
@@ -69,24 +92,8 @@ def verify_payloads(paths):
     checked = []
     for path in sorted(paths):
         entry = entries[path]
-        archive = vpk if entry['archive'] == 0x7fff else vpk.with_name(f"pak01_{entry['archive']:03d}.vpk")
-        io.ordinary_path(archive, (io.GAME,))
-        offset = entry['offset']+(data_start if entry['archive'] == 0x7fff else 0)
-        length = entry['length']
-        io.require(0 <= length and length+len(entry['preload']) <= 16*1024**2, 'Bounded model payload required')
-        with archive.open('rb') as stream:
-            before = os.fstat(stream.fileno())
-            io.require(offset+length <= before.st_size, 'Payload extent outside archive')
-            stream.seek(offset); raw = entry['preload']+stream.read(length)
-            after = os.fstat(stream.fileno()); current = archive.stat()
-            fields = ('st_dev', 'st_ino', 'st_size', 'st_mtime_ns')
-            io.require(tuple(getattr(before, k) for k in fields) == tuple(getattr(after, k) for k in fields) ==
-                       tuple(getattr(current, k) for k in fields), 'Archive changed during payload read')
-        io.require(len(raw) == len(entry['preload'])+length and zlib.crc32(raw)&0xffffffff == entry['crc'],
-                   'Current resource payload CRC differs: '+path)
-        checked.append(dict(path=path, archive=str(archive), offset=offset, archive_bytes=length,
-                            preload_bytes=len(entry['preload']), crc32=f"{entry['crc']:08X}",
-                            sha256=hashlib.sha256(raw).hexdigest().upper()))
+        _,proof=read_vpk_entry(vpk,data_start,entry)
+        checked.append(dict(path=path,**proof))
     io.require(io.pin(vpk) == vpk_ref, 'VPK directory changed')
     return dict(vpk=vpk_ref, payloads=checked)
 

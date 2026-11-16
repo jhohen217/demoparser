@@ -1,0 +1,114 @@
+{
+  "schema": "paid-knife-identity-model-check.2000943.v1",
+  "native_build": "1.41.9.7/2000943",
+  "evidence": {
+    "attribute-bit-audit.json": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\knife-presentation-2000943-v1\\attribute-bit-audit.json",
+      "bytes": 64669,
+      "sha256": "864BFB27308A71AE09AA1F36409B70300B32B94F904095F04C3E602957DE0F7C"
+    },
+    "attribute-query.json": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\knife-presentation-2000943-v1\\attribute-query.json",
+      "bytes": 95,
+      "sha256": "F05ECF2B13E312F76F7710D48EA162A4EC81B6EC8858012ACB3220334F669325"
+    },
+    "field-audit.json": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\knife-presentation-2000943-v1\\field-audit.json",
+      "bytes": 79890,
+      "sha256": "81324F653480C2A788020F5A9CC8532B408E24F0A3084A9773B4655422CDBD1B"
+    },
+    "held-queries.json": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\knife-presentation-2000943-v1\\held-queries.json",
+      "bytes": 52520,
+      "sha256": "8851F011723BA7F51CDD38D6B79C7D2E911A33E83B0292B8024939B20119FF1B"
+    },
+    "held-windows.json": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\knife-presentation-2000943-v1\\held-windows.json",
+      "bytes": 10408,
+      "sha256": "DDD31D04D68DC145C07B6D26842E6EEF95351424AF185B4BC15E3B71BFE619D7"
+    },
+    "identity-queries.json": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\knife-presentation-2000943-v1\\identity-queries.json",
+      "bytes": 938,
+      "sha256": "7DC8139147A8E63232351C157519DE5D42C47B001947AF71E98101D737D9FF7C"
+    },
+    "installed-items.json": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\knife-presentation-2000943-v1\\installed-items.json",
+      "bytes": 3280,
+      "sha256": "C6D068F22D0BE44F83FEC79A4FE41F4B6FB011B3A24C9F29308B56BC5A5891F6"
+    },
+    "native-knife-audit.json": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\knife-presentation-2000943-v1\\native-knife-audit.json",
+      "bytes": 40327,
+      "sha256": "F77B9D57CA8CBCAE86806CE98A9E1E179A0E2C7F92697948C32A7AA4427FC82C"
+    },
+    "r19-daggers-paired-2000943-v1-query.json": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\knife-presentation-2000943-v1\\r19-daggers-paired-2000943-v1-query.json",
+      "bytes": 182,
+      "sha256": "A94825E24BBD4950118CD82C0C6671B3C9E1FAB2951EEC443196216BD199A181"
+    },
+    "r19-knife-events.json": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\knife-presentation-2000943-v1\\r19-knife-events.json",
+      "bytes": 5343,
+      "sha256": "72B55C6930FEB4970DA1FCE8DC5B76E7C3198DA6BF2FF386495C2FB73D39FFC7"
+    },
+    "r19-ursus-paired-2000943-v1-query.json": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\knife-presentation-2000943-v1\\r19-ursus-paired-2000943-v1-query.json",
+      "bytes": 181,
+      "sha256": "DBD8BFCBA9B750B182CA7D4C6ECE79B3CA03AA68DA797580082D9A77813A46E6"
+    },
+    "r22-daggers-paired-2000943-v1-query.json": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\knife-presentation-2000943-v1\\r22-daggers-paired-2000943-v1-query.json",
+      "bytes": 181,
+      "sha256": "B9FADCF8B4071C7366D9A311A914F0C08206EF580567696745F5DBBBF403BCAF"
+    },
+    "r22-knife-events.json": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\knife-presentation-2000943-v1\\r22-knife-events.json",
+      "bytes": 4519,
+      "sha256": "A278CCCC6C4CF7B5521EAA2B4577D61B235FA5967AF2F280D335B91F8D3AD818"
+    },
+    "r22-ursus-paired-2000943-v1-query.json": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\knife-presentation-2000943-v1\\r22-ursus-paired-2000943-v1-query.json",
+      "bytes": 185,
+      "sha256": "DFF657D0D0EA963BB44766ABC36C118599BBF7C60B01D26FFC23B8A69AF5A58F"
+    },
+    "resident-queries.json": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\knife-presentation-2000943-v1\\resident-queries.json",
+      "bytes": 843,
+      "sha256": "D9CDA3BAF0201584D220A228115A2F67592FB87A3CFED8A7D7A8677A1F4E490B"
+    },
+    "vpk-regression.json": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\knife-presentation-2000943-v1\\vpk-regression.json",
+      "bytes": 190,
+      "sha256": "B87DB0F7C81B380829D19B2B5E9E064571E6E36317262D160C35D94C9E035C36"
+    }
+  },
+  "source_knives": 23,
+  "paid_generations": 5,
+  "cosmetic_attribute_value_bit_writes": 100,
+  "native_samples": 16,
+  "item_and_subclass_mismatches": 0,
+  "world_and_hud_model_mismatches": 0,
+  "extra_default_knives_in_hud_trees": 0,
+  "tests": {
+    "command": "python -B -m unittest (six selected resource, adapter, item selection and native reader modules)",
+    "passed": 22
+  },
+  "findings": [
+    "Both paid knife designs resolve to the installed item schema models in both r19/r22 and both actual observer modes 2/3.",
+    "Server weapon entities have EF_NODRAW32; actual HUD model cached bones need separate inspection.",
+    "The attribute vector schema root shifts 89 to90. Compare exact field names and element/leaf indices, preserving both root paths.",
+    "Only actual packet snapshots can be queried by the current auditor; absent packet labels do not imply a dead pawn."
+  ],
+  "limits": [
+    "Two rounds of one match, not independent family qualification.",
+    "Bound resources, nominal render flags and cached metadata do not prove submitted geometry, HUD icon pixels, materials or correct poses."
+  ],
+  "frames_saved": 0,
+  "conversion_qualified": false,
+  "promoted": false,
+  "next": [
+    "Read actual HUD arm/weapon pose buffers with exact entity generations and paired reads.",
+    "Compare against a genuine current-build control before changing candidate pose or timing fields."
+  ]
+}

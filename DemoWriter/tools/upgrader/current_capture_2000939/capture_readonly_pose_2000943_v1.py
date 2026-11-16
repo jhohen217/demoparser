@@ -37,6 +37,7 @@ def main(argv=None):
     parser.add_argument('--only-pawn', type=int, help='Restrict observations to one member of the source roster')
     parser.add_argument('--settle', type=float, default=0, help='Additional paused rendering seconds after the seek')
     parser.add_argument('--skip-owner-inventory', action='store_true')
+    parser.add_argument('--paired-owner-inventory',action='store_true',help='Require two equal model/attachment inventories while paused')
     parser.add_argument('--fast', action='store_true', help='Use guarded paired array reads after model metadata validation')
     parser.add_argument('--control-recording', type=Path, help='Closed genuine current-build control receipt to replay')
     parser.add_argument('--map-model-receipt', type=Path, help='Geometry-checked map correction receipt to observe')
@@ -47,9 +48,11 @@ def main(argv=None):
     parser.add_argument('--seek-timescale',type=float,default=1,help='Playback rate after seek until the paused observation')
     parser.add_argument('--observer-modes',type=int,nargs='+',choices=[IN_EYE,CHASE],default=[CHASE],help='Requested modes: 2=in-eye, 3=chase')
     parser.add_argument('--weapon-state',action='store_true',help='Include paired schema-guarded active-weapon state reads')
+    parser.add_argument('--weapon-identity',action='store_true',help='Include paired schema-guarded item definition and subclass reads')
     parser.add_argument('--exact-seek',action='store_true',help='Rewind to checkpoint1, then seek with the engine pause flag and require the exact label')
     parser.add_argument('--observer-probes',type=Path,help='Pinned named observer entities to inspect independently of living pawn poses')
     args = parser.parse_args(argv)
+    io.require(not (args.skip_owner_inventory and args.paired_owner_inventory),'Paired inventory cannot be skipped')
     fresh_directory(args.out)
     io.require(1 <= len(args.ticks) <= 64 and all(2 <= t <= 6500 for t in args.ticks), 'Bounded r22 labels required')
     io.require(0 <= args.settle <= 5, 'Bounded paused rendering interval required')
@@ -128,7 +131,7 @@ def main(argv=None):
         report.update(schema='owned-readonly-map-models.2000943.v1',map_before=args.map_before)
     report.update(follow_player=args.follow_player,selected_pawns=list(actors),paused_settle_seconds=args.settle,
                   fast_mode=args.fast,seek_timescale=args.seek_timescale,requested_observer_modes=args.observer_modes,
-                  exact_seek=args.exact_seek,label_boundaries=args.label_boundaries)
+                  exact_seek=args.exact_seek,label_boundaries=args.label_boundaries,paired_owner_inventory=args.paired_owner_inventory)
     if observer_probes:report['observer_probe_plan']=probe_ref
     if args.run_seconds:
         io.require(len(actors)==1 and args.follow_player, 'Running windows require one explicitly followed pawn')
@@ -298,6 +301,9 @@ def main(argv=None):
                             if args.weapon_state:
                                 from .readonly_weapon_state_2000943_v1 import weapon_state
                                 value['native_weapon_state']=weapon_state(observer,value)
+                            if args.weapon_identity:
+                                from .readonly_weapon_identity_2000943_v1 import weapon_identity
+                                value['native_weapon_identity']=weapon_identity(observer,value)
                             value['pose_read_attempts']=attempt+1
                             break
                         except ValueError as error:
@@ -312,7 +318,16 @@ def main(argv=None):
                     sample['owner_inventory_selected_pawns']=sorted(readable)
                     sample['owner_inventory_excluded_pawns']=sorted(set(actors)-set(readable))
                     io.require(readable,'No readable living actors for owner inventory')
-                    sample['owned_model_inventory'] = observer.owned_model_inventory(readable)
+                    for inventory_attempt in range(8 if args.paired_owner_inventory else 1):
+                        inventory=observer.owned_model_inventory(readable)
+                        if not args.paired_owner_inventory:break
+                        paired=observer.owned_model_inventory(readable)
+                        if paired==inventory:break
+                        read(.05)
+                    io.require(not args.paired_owner_inventory or paired==inventory,'Owned model inventory did not settle across paired reads')
+                    sample['owned_model_inventory']=inventory
+                    sample['owner_inventory_two_pass_equal']=args.paired_owner_inventory
+                    sample['owner_inventory_read_attempts']=inventory_attempt+1
                 except (ValueError, OSError) as error:
                     sample['owned_model_inventory_error'] = str(error)
             after = observer.clock()
@@ -331,10 +346,13 @@ def main(argv=None):
                           raw_tick_candidate_stable=before['tick_candidate'] == after['tick_candidate'],
                           limitations='Paused cached poses only; renderer submission, visibility and exact packet/animation phase remain unqualified.')
             report['samples'].append(sample); save()
+            if args.paired_owner_inventory:
+                io.require(sample.get('owner_inventory_two_pass_equal') and not sample.get('owned_model_inventory_error'),
+                           'Requested paired owner inventory was not collected: '+str(sample.get('owned_model_inventory_error')))
             if observer_probes:
                 io.require(len(sample['observer_models'])==len(observer_probes['entities']) and
                            not sample['observer_model_errors'],'Requested named observer model probes were not collected')
-            if args.weapon_state:
+            if args.weapon_state or args.weapon_identity:
                 io.require(len(sample['actors'])==len(actors) and not sample['errors'],
                            'Requested native weapon-state witness was not collected: '+str(sample['errors']))
             if args.follow_player:

@@ -337,6 +337,12 @@ class OwnedReader:
         if owner:
             from .readonly_scene_owner_2000943_v1 import scene_owner
             result['owner_identity']=scene_owner(self,owner)
+            if not hasattr(self,'_scene_render_fields'):
+                self._scene_render_fields=(self.field('C_BaseEntity','m_fEffects'),
+                    self.field('C_BaseEntity','m_bRenderWithViewModels'),self.field('CGameSceneNode','m_nParentAttachmentOrBone'))
+            effects,viewmodels,attachment=self._scene_render_fields
+            result.update(effects=number(self,owner+effects,'I'),render_with_viewmodels=bool(number(self,owner+viewmodels,'B')),
+                          parent_attachment=number(self,scene+attachment,'h'))
         return result
 
     def static_model_entity(self, index, wire_handle, vtables):
@@ -453,6 +459,8 @@ class OwnedReader:
                         scene = pointer(self, entity+0x330)
                         io.require(pointer(self, scene+0x30) == entity, 'Owned attachment scene backlink differs')
                         model = self.scene_model(scene, allowed)
+                        if model.get('owner_identity',{}).get('rtti',{}).get('type_name')=='.?AVC_CS2HudModelArms@@':
+                            model['hud_scene_children']=self.scene_children(scene,allowed)
                         rows.append(dict(index=index, full_handle=full, pawn_index=owners[owner], owner_full_handle=owner,
                                          record=record, **model))
                     except (ValueError, OSError):
