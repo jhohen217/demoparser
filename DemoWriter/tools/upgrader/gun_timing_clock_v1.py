@@ -8,20 +8,21 @@ they must be reported as coverage gaps before any conversion is qualified.
 import math
 
 from .source_action_timing_v1 import (
-    SingleEventClipClock,LinearClipTransitionClock,gun_action_profile,make_recipe,select_action_clip,
+    SingleEventClipClock,LinearClipTransitionClock,gun_action_profile,make_recipe,select_action_clip,reload_add_ammo_time,
 )
 from .viewmodel_timing_sequence_v1 import DrawIdleClock
 
 
 class GunTimingClock:
     def __init__(self,root_graph,weapon_graph,clips,weapon,*,first_tick,interval,action_scale,
-                 seed,empty_overlay_tracks):
+                 seed,empty_overlay_tracks,initial_ammo=None):
         if (type(first_tick) is not int or first_tick<0 or seed not in ('draw','static_idle')
                 or not math.isfinite(interval) or not 0<interval<=.1
                 or not math.isfinite(action_scale) or action_scale<=0 or empty_overlay_tracks is not True):
             raise ValueError('Explicit source seed, clock and inactive overlays required')
         self.root,self.graph,self.clips,self.weapon=root_graph,weapon_graph,clips,weapon
-        self.profile=gun_action_profile(weapon_graph,clips)
+        self.profile=gun_action_profile(weapon_graph,clips,weapon=weapon,source_ammo=initial_ammo)
+        self.source_ammo_required=initial_ammo is not None
         self.first=self.next_tick=first_tick
         self.interval,self.scale=interval,action_scale
         self.phase='idle' if seed=='static_idle' else 'draw'
@@ -44,7 +45,7 @@ class GunTimingClock:
             target_duration=target_duration,transition_duration=duration,interval=self.interval,
             action_scale=self.scale,initial_time=self.current,advance_target_on_entry=advance_entry)
 
-    def advance(self,tick,*,action=None):
+    def advance(self,tick,*,action=None,ammo_after_shot=None,ammo_before_reload=None):
         if self.terminal_error:
             raise ValueError('Timing continuity was lost: '+self.terminal_error)
         if type(tick) is not int or tick!=self.next_tick or action not in (None,'fire','reload'):
@@ -53,8 +54,15 @@ class GunTimingClock:
         evaluated=[profile['actions_state']]
         try:
             if action=='fire':
+                if self.source_ammo_required:
+                    from .source_fire_clip_selection_v1 import select_source_fire_clip
+                    resource,clip=select_source_fire_clip(self.graph,self.clips,
+                        weapon=self.weapon,ammo_after_shot=ammo_after_shot)
+                    changed=resource!=profile['resources']['shoot']
+                    profile['shoot']=clip;profile['resources']['shoot']=resource
+                else:changed=False
                 old_phase=self.phase
-                if old_phase!='fire':
+                if old_phase!='fire' or changed:
                     self.clock=SingleEventClipClock(profile['shoot'],first_tick=tick,
                         interval=self.interval,action_scale=self.scale,initial_time=self.current)
                 before,self.current=self.clock.advance(tick,reset=True)
@@ -65,6 +73,14 @@ class GunTimingClock:
             elif action=='reload':
                 if self.phase not in ('idle','fire'):
                     raise ValueError('Reload interrupts an unqualified draw/return/reload transition')
+                if self.source_ammo_required:
+                    from .source_reload_clip_selection_v1 import select_source_reload_clip
+                    selected=[select_source_reload_clip(self.graph,self.clips,
+                        prefix='actions/Actions/SM/Reload/SM/'+stage,ammo_before_reload=ammo_before_reload)
+                        for stage in ('Reload0','Reload1')]
+                    if selected[0][0]!=selected[1][0]:raise ValueError('Reload stages need distinct clip selection')
+                    resource,clip=selected[0];profile['reload']=clip;profile['resources']['reload']=resource
+                    profile['reload_add_ammo_time']=reload_add_ammo_time(clip)
                 attack=self.phase=='fire'
                 self.clock=self._transition(tick,profile['shoot']['m_flDuration'] if attack else 0,
                     profile['reload']['m_flDuration'],profile['attack_to_reload_duration']

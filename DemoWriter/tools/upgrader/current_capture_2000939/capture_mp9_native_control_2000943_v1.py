@@ -42,11 +42,14 @@ def movement_extent(rows):
                      rows[-1].get('scene_origin',rows[-1]['pawn_root']))
 
 
-def motion_actions(stance_transitions=False,runway=(-1947,-965,-400,0),fire_settle_seconds=0):
+def motion_actions(stance_transitions=False,runway=(-1947,-965,-400,0),fire_settle_seconds=0,single_shots=0):
     actions=[('forward',['+forward'],['-forward'],1.5),('backward',['+back'],['-back'],1.5),
         ('left',['+left'],['-left'],1),('right',['+right'],['-right'],1),
         ('crouch_forward',['+duck','+forward'],['-forward','-duck'],1.5),
         ('turn',['setang 0 90 0'],[],.7),('fire',['+attack'],['-attack'],.3),('reload',['+reload'],['-reload'],2.5)]
+    io.require(type(single_shots) is int and 0<=single_shots<=32,'Bounded single-shot count required')
+    if single_shots:
+        actions[-2:-1]=[(f'single_fire_{i}',['+attack'],['-attack'],.5) for i in range(single_shots)]
     io.require(math.isfinite(fire_settle_seconds) and 0<=fire_settle_seconds<=2,
                'Bounded fire-to-idle reference pause required')
     if fire_settle_seconds:
@@ -79,15 +82,17 @@ def main():
                         help='Observe up to two seconds of fire-to-idle before reloading')
     parser.add_argument('--normal-reload',action='store_true',
                         help='Release reload after 50ms while continuing numeric observation, avoiding hold-to-stealth reload')
+    parser.add_argument('--single-shots',type=int,choices=range(33),default=0,
+                        help='With motion, replace held fire with up to 32 separate presses to exercise last-bullet selection')
     args=parser.parse_args();fresh_directory(args.out)
     weapons=selected_weapons(args.weapons)
     catalog=weapon_controls(weapons);controls={w['weapon']:w for w in catalog['weapons']}
     io.require(math.isfinite(args.draw_view_turn) and abs(args.draw_view_turn)<=30,'Bounded draw view turn required')
     io.require(not args.stance_transitions or args.motion,'Stance transitions require motion controls')
     io.require(not args.redraw_after_shot or args.redraws>0,'Shot/redraw control requires a redraw count')
-    io.require(not (args.normal_reload or args.fire_settle_seconds) or args.motion,
+    io.require(not (args.normal_reload or args.fire_settle_seconds or args.single_shots) or args.motion,
                'Action timing controls require --motion')
-    motion_actions(args.stance_transitions,fire_settle_seconds=args.fire_settle_seconds)
+    motion_actions(args.stance_transitions,fire_settle_seconds=args.fire_settle_seconds,single_shots=args.single_shots)
     motion_weapons=weapons if args.weapons is not None else ['mp9']
     existing=subprocess.run(['powershell.exe','-NoProfile','-Command',
                              'if(Get-Process cs2 -ErrorAction SilentlyContinue){exit 1}'],capture_output=True)
@@ -104,6 +109,7 @@ def main():
                 samples=[],refusals=[],conversion_qualified=False,native_phase_qualified=False)
     report.update(motion_requested=args.motion,motion_windows=[],requested_weapons=weapons,requested_team=args.team)
     report.update(fire_settle_seconds=args.fire_settle_seconds,normal_reload_requested=args.normal_reload)
+    report['single_shots_requested']=args.single_shots
     report.update(redraws_requested=args.redraws,redraw_after_shot=args.redraw_after_shot)
     report.update(stance_transitions_requested=args.stance_transitions,crouched_redraws_requested=args.crouched_redraws)
     report['running_redraws_requested']=args.running_redraws
@@ -230,11 +236,11 @@ def main():
             io.require(accepted>=3,'Insufficient stable live control observations: '+weapon)
             read(.3)
             if args.motion and weapon in motion_weapons:
-                for name,commands,stop,duration in motion_actions(args.stance_transitions,runway,args.fire_settle_seconds):
+                for name,commands,stop,duration in motion_actions(args.stance_transitions,runway,args.fire_settle_seconds,args.single_shots):
                     window=dict(weapon=weapon,action=name,commands=commands,stop_commands=stop,seconds=duration,rows=[],refusals={})
                     report['motion_windows'].append(window);previous=None;refused=collections.Counter()
                     send('echo MP9_NATIVE_CONTROL_'+name,*commands);started=time.monotonic();deadline=started+duration
-                    release_at=started+.05 if args.normal_reload and name=='reload' else None
+                    release_at=started+.05 if (args.normal_reload and name=='reload' or name.startswith('single_fire_')) else None
                     try:
                         while time.monotonic()<deadline:
                             if release_at is not None and time.monotonic()>=release_at:

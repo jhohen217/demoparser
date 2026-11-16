@@ -14,6 +14,7 @@ from .demo_file_io_v1 import pin_demo
 from .dockcase_output_path_v1 import fresh_directory
 from .gun_timing_clock_v1 import GunTimingClock
 from .network_anim_timing_v1 import decode
+from .source_reload_intents_v1 import reload_edges,merge_reload_intents
 from .viewmodel_sync_catalog_v1 import weapon_branches
 
 
@@ -49,12 +50,16 @@ def prove(reference,bank):
         if event['name']=='weapon_fire':
             io.require(event['keys']['weapon']==weapon,'Source event weapon differs from held graph')
         actions[event['tick']]='fire' if event['name']=='weapon_fire' else 'reload'
+    actions,inferred=merge_reload_intents(actions,reload_edges(samples))
     clock=GunTimingClock(root,graph,clips,weapon,first_tick=first,interval=document['interval'],
-                         action_scale=rate,seed=seed,empty_overlay_tracks=True)
+                         action_scale=rate,seed=seed,empty_overlay_tracks=True,
+                         initial_ammo=samples[0]['source']['m_iClip1'])
     key=weapon_branches(root)['weapons'][weapon]['node_key']
     mismatches=[];full=active=states=0
     for sample in samples:
-        row=clock.advance(sample['tick'],action=actions.get(sample['tick']))
+        row=clock.advance(sample['tick'],action=actions.get(sample['tick']),
+                          ammo_after_shot=sample['source']['m_iClip1'] if actions.get(sample['tick'])=='fire' else None,
+                          ammo_before_reload=sample['source']['m_iClip1'] if actions.get(sample['tick'])=='reload' else None)
         expected=bytes.fromhex(sample['native_hex']);actual=row['payload']
         native_children=decode(expected)['root']['children']
         selected=[c for c in native_children if c['key']==key]
@@ -69,7 +74,7 @@ def prove(reference,bank):
                 native_child_keys=[c['key'] for c in native_children],
                 actual_hex=actual.hex(),native_hex=expected.hex()))
     return dict(reference=ref,source=document['source'],weapon=weapon,window=[first,last],
-        seed=seed,ticks=len(samples),source_actions=len(actions),full_vectors_exact=full,
+        seed=seed,ticks=len(samples),source_actions=len(actions),inferred_reload_intents=inferred,full_vectors_exact=full,
         active_graphs_exact=active,gameplay_states_exact=states,mismatches=mismatches,
         native_vectors_used_as_templates=False,frames_saved=0,
         limitation='Independent outgoing-weapon evaluation is not inferred by a single-weapon clock.')
@@ -84,7 +89,8 @@ def main(argv=None):
     bank=ResourceBank(args.resource_bank,exporter=args.exporter,vrf_library=args.vrf_library)
     results=[prove(reference,bank) for reference in args.reference]
     modules=('gun_timing_clock_v1.py','source_action_timing_v1.py','viewmodel_timing_sequence_v1.py',
-        'build_viewmodel_draw_timing_v1.py','network_anim_timing_v1.py','viewmodel_sync_catalog_v1.py')
+        'build_viewmodel_draw_timing_v1.py','network_anim_timing_v1.py','viewmodel_sync_catalog_v1.py',
+        'source_fire_clip_selection_v1.py','source_reload_clip_selection_v1.py','source_reload_intents_v1.py')
     report=dict(schema='continuous-source-gun-clock-proof.v1',producer=io.pin(__file__),
         sources=[io.pin(Path(__file__).with_name(name)) for name in modules],
         resource_bank=bank.receipt(),results=results,conversion_qualified=False,promoted=False)

@@ -1,0 +1,194 @@
+{
+  "schema": "source-ammo-and-eventless-reload-progress.2000943.v1",
+  "outcome": "Source ammo resolves normal versus last-bullet shot clips and partial versus empty-mag reload templates. The new genuine Tec-9 control matches all 1577 complete vectors and gameplay states after including the eventless automatic reload from original Boolean field edges.",
+  "target_client": 2000943,
+  "protocol": 14197,
+  "native_control": {
+    "capture": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\tec9-ammo-timing-control-2000943-v2\\result.json",
+      "bytes": 709158,
+      "sha256": "BA287F859AB9EE6A021C2CCF2B862869DE987E90D664EA5E77DD0A6FF9A5ECE7"
+    },
+    "recorded_demo": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\tec9-ammo-timing-control-2000943-v2\\source-control.dem",
+      "bytes": 769307,
+      "sha256": "A29E7A032314351F9F28D5E407DD9C0A0E1C3BA09D7CBDCDD682052E4D1B7270"
+    },
+    "reference": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\tec9-ammo-action-reference-2000943-v1\\reference.json",
+      "bytes": 606320,
+      "sha256": "A507DF98F1EE161A50A69403D2C8690CDDCE6D667EAA95ACAA083DB6880794BA"
+    },
+    "attack_presses_requested": 24,
+    "observed_fire_events": 21,
+    "last_bullet_fire_tick": 2351,
+    "automatic_reload_start_tick": 2358,
+    "explicit_reload_event_tick": 2816,
+    "owned_session_closed": true,
+    "record_alias_retired": true,
+    "runtime_unchanged": true,
+    "frames_saved": 0,
+    "first_attempt": {
+      "evidence": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\tec9-ammo-timing-control-2000943-v1\\result.json",
+        "bytes": 345319,
+        "sha256": "A763E8616C6798362E8F3BA8A1221599A64BE05A5FD3D07F47A37B49D570E1E8"
+      },
+      "failure": "One 250ms observation window yielded only two stable paired pose reads. Replaced with 500ms observation windows; press remains short.",
+      "redundant_recording_retired": true,
+      "retired_bytes": 473144
+    }
+  },
+  "source_clock_proof": {
+    "evidence": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-ammo-gun-clock-proof-2000943-v1\\proof.json",
+      "bytes": 7814,
+      "sha256": "2BE5142340B1D1E6C1E7A49C97751558C2F2E8BB89570A67C65B21CDA897D24E"
+    },
+    "controls": [
+      {
+        "source": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ak-normal-reload-timing-control-2000943-v1\\source-control.dem",
+          "bytes": 509905,
+          "sha256": "5F1E94C0EE1B50CB5B8ED8F8F80EC480AC19D00ABF1B61A61DDC5BEC11AB39A7"
+        },
+        "weapon": "weapon_ak47",
+        "window": [
+          572,
+          1712
+        ],
+        "ticks": 1141,
+        "source_actions": 5,
+        "inferred_reload_intents": [],
+        "full_vectors_exact": 1140,
+        "active_graphs_exact": 1141,
+        "gameplay_states_exact": 1141,
+        "mismatches": [
+          {
+            "tick": 572,
+            "full_vector_exact": false,
+            "active_graph_exact": true,
+            "gameplay_state_exact": true,
+            "native_child_keys": [
+              31,
+              199
+            ],
+            "actual_hex": "0000040000040001c7000000000000040217008019000000",
+            "native_hex": "00000400000400021f0000000000000402170080190000c03100000000000081c005006006000000"
+          }
+        ]
+      },
+      {
+        "source": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\mp9-normal-reload-timing-control-2000943-v1\\source-control.dem",
+          "bytes": 512675,
+          "sha256": "9907E7E772337CE710059CB6D7C15EE949A51D5893C9B6310090C3E7376A2CDB"
+        },
+        "weapon": "weapon_mp9",
+        "window": [
+          1408,
+          1732
+        ],
+        "ticks": 325,
+        "source_actions": 6,
+        "inferred_reload_intents": [],
+        "full_vectors_exact": 325,
+        "active_graphs_exact": 325,
+        "gameplay_states_exact": 325,
+        "mismatches": []
+      },
+      {
+        "source": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\tec9-ammo-timing-control-2000943-v2\\source-control.dem",
+          "bytes": 769307,
+          "sha256": "A29E7A032314351F9F28D5E407DD9C0A0E1C3BA09D7CBDCDD682052E4D1B7270"
+        },
+        "weapon": "weapon_tec9",
+        "window": [
+          1422,
+          2998
+        ],
+        "ticks": 1577,
+        "source_actions": 23,
+        "inferred_reload_intents": [
+          {
+            "tick": 2358,
+            "kind": "reload",
+            "origin": "source_m_bInReload_rising_edge",
+            "original_event_required": false
+          }
+        ],
+        "full_vectors_exact": 1577,
+        "active_graphs_exact": 1577,
+        "gameplay_states_exact": 1577,
+        "mismatches": []
+      }
+    ],
+    "unique_native_source_tick_samples": 3043,
+    "active_graphs_exact": 3043,
+    "gameplay_states_exact": 3043,
+    "full_vectors_exact": 3042,
+    "known_full_vector_gap": "AK switch tick 572 contains outgoing USP key31; incoming AK graph is exact. Outgoing evaluation remains unimplemented.",
+    "native_recipe_bytes_used_as_inputs": false
+  },
+  "original_r22": {
+    "reload_field_audit": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\legacy-r22-reload-edges-2000943-v3\\reload-edges.json",
+      "bytes": 10566,
+      "sha256": "EEA0139250B72FFF089F97C5548F4BB29440425578605CA95F204E70E638A2B4"
+    },
+    "resident_reload_flag_snapshots": 41646,
+    "reload_edges": 5,
+    "eventless_observed_reload_edges": 0,
+    "unmatched_reload_events": 0,
+    "packet_gap_records": 13,
+    "reload_start_across_a_gap_inferred": false,
+    "source_fire_events_by_class": {
+      "CWeaponAWP": 2,
+      "CKnife": 27,
+      "CWeaponTec9": 19,
+      "CAK47": 86,
+      "CSmokeGrenade": 3,
+      "CFlashbang": 1,
+      "CHEGrenade": 4,
+      "CIncendiaryGrenade": 1,
+      "CWeaponMP9": 43,
+      "CMolotovGrenade": 1
+    },
+    "fire_events_in_ak_mp9_tec9_classes": 148,
+    "all_source_fire_events": 187,
+    "coverage_note": "148/187 is event-class coverage for the qualified primitive families, not converted-tick coverage or whole-match qualification."
+  },
+  "implementation": {
+    "selector_scope": "Named compiled shot and reload selector templates are validated structurally against source ammo. No general graph state-machine evaluator or per-weapon clip table was added.",
+    "ammo_policy": "Every source-bound fire supplies completed-packet ammo; reload supplies entry ammo. Missing/ambiguous inputs and unmatched selectors are rejected.",
+    "reload_policy": "m_bInReload false-to-true edges supplement events. Duplicate explicit events are merged; same-tick fire/reload conflicts and source-packet gaps are reported without invented order/ticks."
+  },
+  "tests": {
+    "unit_tests_passed": 72,
+    "ak_mp9_regression_unchanged": true,
+    "diff_check_passed": true
+  },
+  "limitations": [
+    "The new Tec-9 result is a genuine-control timing qualification, not a full-r22 native graft.",
+    "Glock looping idle still prevents its use with the static-idle gun clock. P2000 ammo selection resolves but its full timing sequence has not been independently qualified.",
+    "Outgoing switch evaluation, nonempty overlay tracks, knife/grenade actions, scopes and special mechanics remain open.",
+    "The remaining old opening action phases, body/attachment alignment, animation seams and whole-match presentation still require validation.",
+    "Production upgrade_demo.py integration and final end-to-end qualification are not complete."
+  ],
+  "next_steps": [
+    "Add source-seeded looping-idle support and qualify Glock, then resolve outgoing switch state with native controls.",
+    "Generate the complete per-pawn r22 timing stream, reporting every unsupported state and preserving checkpoint continuity.",
+    "Apply and verify the full graft; validate first/third-person weapons, body poses, seams, EOF and seeks before integrating the qualified production stage."
+  ],
+  "retention": {
+    "dense_r22_query_bytes_removed": 3706231,
+    "full_raw_field_exports_saved": false,
+    "frames_or_video_saved": 0,
+    "active_control": "Retain the 769307-byte genuine Tec-9 demo plus compact reference/proof to reproduce the current timing qualification.",
+    "obsolete_failed_recording_removed": true
+  },
+  "goal_status": "active",
+  "conversion_qualified": false,
+  "promoted": false
+}

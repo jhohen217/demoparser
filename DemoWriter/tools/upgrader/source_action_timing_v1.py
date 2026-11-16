@@ -142,19 +142,26 @@ def select_action_clip(graph,clips,prefix):
     """Resolve a resource only when every valid clip choice is identical."""
     found=[n for p,n in zip(graph['m_nodePaths'],graph['m_nodes']) if p.startswith(prefix+'/')
                and n['_class']=='CNmClipNode::CDefinition' and n['m_nDataSlotIdx']>=0]
+    return selected_clip_nodes(graph,clips,found)
+
+
+def selected_clip_nodes(graph,clips,found):
+    if not found or any(type(n['m_nDataSlotIdx']) is not int
+                        or not 0<=n['m_nDataSlotIdx']<len(graph['m_resources']) for n in found):
+        raise ValueError('Selected source action has no installed compiled clip')
     if any(n['m_flSpeedMultiplier']!=1 or n['m_nStartSyncEventOffset']!=0
                or n['m_nResetTimeValueNodeIdx']!=-1 or n['m_nPlayInReverseValueNodeIdx']!=-1
                for n in found):
         raise ValueError('Clip speed, reverse or event reset requires source parameter resolution')
     selected={graph['m_resources'][n['m_nDataSlotIdx']] for n in found}
-    if len(selected)!=1:raise ValueError('Source action needs a qualified clip variant: '+prefix)
+    if len(selected)!=1:raise ValueError('Source action needs a qualified clip variant')
     resource=next(iter(selected));value=clips[resource]
     if value['m_skeleton']!=graph['m_skeleton']:raise ValueError('Action clip skeleton differs')
     if value['m_flDuration']>0:sync_time(value,0)
     return resource,value
 
 
-def gun_action_profile(graph, clips):
+def gun_action_profile(graph, clips, *, weapon=None, source_ammo=None):
     """Select unambiguous compiled clips and transition values, without donors."""
     paths,nodes=graph['m_nodePaths'],graph['m_nodes']
     def node(path,kind):
@@ -170,9 +177,16 @@ def gun_action_profile(graph, clips):
         return result
     attack=node('actions/Attack','CNmStateNode::CDefinition')
     actions=node('actions/Actions','CNmStateNode::CDefinition')
-    shoot_resource,shoot=clip('actions/Attack')
-    reload_resource,reload=clip('actions/Actions/SM/Reload/SM/Reload0')
-    if clip('actions/Actions/SM/Reload/SM/Reload1')[0]!=reload_resource:
+    if source_ammo is None:shoot_resource,shoot=clip('actions/Attack')
+    else:
+        from .source_fire_clip_selection_v1 import select_source_fire_clip
+        shoot_resource,shoot=select_source_fire_clip(graph,clips,weapon=weapon,ammo_after_shot=source_ammo)
+    if source_ammo is None:reload_clip=clip
+    else:
+        from .source_reload_clip_selection_v1 import select_source_reload_clip
+        reload_clip=lambda prefix:select_source_reload_clip(graph,clips,prefix=prefix,ammo_before_reload=source_ammo)
+    reload_resource,reload=reload_clip('actions/Actions/SM/Reload/SM/Reload0')
+    if reload_clip('actions/Actions/SM/Reload/SM/Reload1')[0]!=reload_resource:
         raise ValueError('Reload stages need distinct clip selection')
     idle_resource,idle=clip('actions/Actions/SM/Idle')
     if idle['m_flDuration']!=0 or idle['m_nNumFrames']!=1:
@@ -201,17 +215,21 @@ def gun_action_profile(graph, clips):
     idle_transition=transition('actions/Actions/SM/Global Transitions/Idle',0)
     if reload_transition['m_nDurationOverrideNodeIdx']!=-1 or idle_transition['m_nDurationOverrideNodeIdx']!=-1:
         raise ValueError('Reload/idle duration override requires source parameter resolution')
-    add_ammo=[e['m_flStartTime']['m_flValue'] for e in reload.get('m_events',[])
-              if e['_class']=='CNmIDEvent' and e.get('m_ID')=='WPN_RELOAD_ADD_AMMO']
-    if len(add_ammo)>1 or any(not 0<=t<=1 for t in add_ammo):
-        raise ValueError('Reload ammo stage requires an explicit compiled event rule')
     return dict(shoot=shoot,reload=reload,idle=idle,attack_state=attack['m_nNodeIdx'],
         actions_state=actions['m_nNodeIdx'],attack_complete_remaining=events[0]['m_flTimeValueSeconds'],
         return_duration=return_duration('action_idle'),attack_to_reload_duration=return_duration('action_reload'),
         reload_transition_duration=reload_transition['m_flDuration'],
         reload_return_duration=idle_transition['m_flDuration'],
-        reload_add_ammo_time=add_ammo[0] if add_ammo else None,
+        reload_add_ammo_time=reload_add_ammo_time(reload),
         resources=dict(shoot=shoot_resource,reload=reload_resource,idle=idle_resource))
+
+
+def reload_add_ammo_time(reload):
+    add_ammo=[e['m_flStartTime']['m_flValue'] for e in reload.get('m_events',[])
+              if e['_class']=='CNmIDEvent' and e.get('m_ID')=='WPN_RELOAD_ADD_AMMO']
+    if len(add_ammo)>1 or any(not 0<=t<=1 for t in add_ammo):
+        raise ValueError('Reload ammo stage requires an explicit compiled event rule')
+    return add_ammo[0] if add_ammo else None
 
 
 def build_fire_reload_window(root_graph, weapon_graph, clips, weapon, *, first_tick,
