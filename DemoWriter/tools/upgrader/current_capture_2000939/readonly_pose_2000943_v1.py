@@ -334,6 +334,9 @@ class OwnedReader:
                       cached_bone_count=number(self, scene+0x1d4, 'H'),
                       mesh_group_mask=number(self, scene+0x348, 'Q'),
                       primary_scene_of_owner=number(self, owner+0x330, 'Q') == scene if owner else None)
+        if owner:
+            from .readonly_scene_owner_2000943_v1 import scene_owner
+            result['owner_identity']=scene_owner(self,owner)
         return result
 
     def static_model_entity(self, index, wire_handle, vtables):
@@ -368,6 +371,30 @@ class OwnedReader:
         io.require(number(self,record,'Q')==entity and number(self,record+16,'I')==full and
                    pointer(self,self.client+CHUNKS)==chunks,'Entity identity changed during absence read')
         return dict(index=index,source_generation_present=present,chunk_present=True,current_native_full_handle=full)
+
+    def observer_model_entity(self,index,wire_handle,profile):
+        """Only named, exact-profile observer skeleton instances are read."""
+        from .readonly_scene_owner_2000943_v1 import object_rtti,scene_owner
+        io.require(0<index<0x4000 and wire_handle&0x3fff==index,'Exact observer entity index required')
+        chunks=pointer(self,self.client+CHUNKS);record=pointer(self,chunks+8*(index//512))+112*(index%512)
+        full=number(self,record+16,'I');entity,_=resolve(self,chunks,full)
+        identity=scene_owner(self,entity)
+        io.require(projected_handle(full)==wire_handle and identity['rtti']['type_name']==profile['expected_type'] and
+                   pointer(self,entity)==self.client+profile['vtables']['entity'],'Named observer entity differs')
+        scene=pointer(self,entity+0x330);scene_type=object_rtti(self,scene)
+        io.require(pointer(self,scene+0x30)==entity,'Observer scene owner backlink differs')
+        io.require(scene_type['type_name']==profile['expected_scene_type'] and scene_type['type_name'] in
+                   ('.?AVCSkeletonInstance@@','.?AVNetworkVar_m_skeletonInstance@CBodyComponentSkeletonInstance@@'),
+                   'Unknown observer skeleton class')
+        result=self.static_model_entity(index,wire_handle,profile['vtables'])
+        result['scene_kind']='skeleton_instance'
+        field=profile['effects_field'];slot=self.client+int(field['field_record_rva'],16)
+        io.require(string(self,pointer(self,slot,1))=='m_fEffects' and number(self,slot+16,'I')==field['offset'],
+                   'Loaded observer effects field differs')
+        result.update(owner_identity=identity,scene_type=scene_type,parent_scene=number(self,scene+0x38,'Q'),
+                      effects=number(self,entity+field['offset'],'I'))
+        io.require(scene_owner(self,entity)==identity and pointer(self,entity+0x330)==scene,'Observer model identity changed')
+        return result
 
     def scene_children(self, scene, allowed_vtables):
         rows = []; visited = {scene}; queue = [scene]

@@ -47,6 +47,7 @@ def main(argv=None):
     parser.add_argument('--observer-modes',type=int,nargs='+',choices=[IN_EYE,CHASE],default=[CHASE],help='Requested modes: 2=in-eye, 3=chase')
     parser.add_argument('--weapon-state',action='store_true',help='Include paired schema-guarded active-weapon state reads')
     parser.add_argument('--exact-seek',action='store_true',help='Rewind to checkpoint1, then seek with the engine pause flag and require the exact label')
+    parser.add_argument('--observer-probes',type=Path,help='Pinned named observer entities to inspect independently of living pawn poses')
     args = parser.parse_args(argv)
     fresh_directory(args.out)
     io.require(1 <= len(args.ticks) <= 64 and all(2 <= t <= 6500 for t in args.ticks), 'Bounded r22 labels required')
@@ -91,6 +92,14 @@ def main(argv=None):
     io.require(len(expected_sha) == 64 and all(c in '0123456789ABCDEF' for c in expected_sha), 'Exact candidate SHA required')
     demo_ref = io.pin(demo)
     io.require(demo_ref['sha256'] == expected_sha, 'Exact candidate/control identity required')
+    observer_probes=None;probe_ref=None
+    if args.observer_probes:
+        probe_ref,observer_probes=io.document(args.observer_probes)
+        io.require(observer_probes['schema']=='named-observer-model-probes.2000943.v1' and
+                   observer_probes['demo']==demo_ref and observer_probes['expected_type']=='.?AVC_CSObserverPawn@@' and
+                   observer_probes.get('expected_scene_type') in
+                   ('.?AVCSkeletonInstance@@','.?AVNetworkVar_m_skeletonInstance@CBodyComponentSkeletonInstance@@') and
+                   1<=len(observer_probes['entities'])<=16,'Named observer probe plan differs')
     if args.only_pawn is not None:
         io.require(args.only_pawn in actors, 'Selected pawn is absent from source roster')
         actors = {args.only_pawn:actors[args.only_pawn]}
@@ -119,6 +128,7 @@ def main(argv=None):
     report.update(follow_player=args.follow_player,selected_pawns=list(actors),paused_settle_seconds=args.settle,
                   fast_mode=args.fast,seek_timescale=args.seek_timescale,requested_observer_modes=args.observer_modes,
                   exact_seek=args.exact_seek)
+    if observer_probes:report['observer_probe_plan']=probe_ref
     if args.run_seconds:
         io.require(len(actors)==1 and args.follow_player, 'Running windows require one explicitly followed pawn')
         report.update(running_windows=[],running_metrics=io.pin(Path(__file__).parents[1]/'readonly_pose_metrics_v1.py'))
@@ -185,6 +195,9 @@ def main(argv=None):
             raise ValueError('Nuke load was not observed')
         observer = OwnedReader(process)
         report['observer_mode_witness']=validate_observer_modes(observer)
+        if observer_probes:
+            io.require(observer.modules['client.dll']['sha256']==observer_probes['client_sha256'],
+                       'Named observer model profile differs from the loaded client')
         if map_models:
             io.require(observer.modules['client.dll']['sha256']==map_models['client_sha256'],
                        'Static-model native profile differs from loaded current client')
@@ -230,6 +243,17 @@ def main(argv=None):
             sample = dict(requested_tick=target, actual_paused_console_label=actual,
                           requested_observer_mode=mode,before_clock=before, actors=[], scene_metadata=[], scene_errors=[], errors=[])
             sample['seek_attempt_labels']=seek_labels
+            if observer_probes:
+                sample['observer_models']=[];sample['observer_model_errors']=[]
+                for probe in observer_probes['entities']:
+                    try:
+                        first=observer.observer_model_entity(probe['index'],probe['wire_handle'],observer_probes)
+                        second=observer.observer_model_entity(probe['index'],probe['wire_handle'],observer_probes)
+                        io.require(first==second,
+                                   'Named observer model identity changed')
+                        sample['observer_models'].append(dict(two_pass_equal=True,**first))
+                    except (ValueError,OSError) as error:
+                        sample['observer_model_errors'].append(dict(**probe,error=str(error)))
             if map_models:
                 sample.update(map_models=[],expected_absent_models=[],native_absence_checks=[],map_model_errors=[])
                 for binding in map_models['entities']:
@@ -306,6 +330,9 @@ def main(argv=None):
                           raw_tick_candidate_stable=before['tick_candidate'] == after['tick_candidate'],
                           limitations='Paused cached poses only; renderer submission, visibility and exact packet/animation phase remain unqualified.')
             report['samples'].append(sample); save()
+            if observer_probes:
+                io.require(len(sample['observer_models'])==len(observer_probes['entities']) and
+                           not sample['observer_model_errors'],'Requested named observer model probes were not collected')
             if args.weapon_state:
                 io.require(len(sample['actors'])==len(actors) and not sample['errors'],
                            'Requested native weapon-state witness was not collected: '+str(sample['errors']))
@@ -403,8 +430,9 @@ def main(argv=None):
                           actor_observations=sum(len(s['actors']) for s in report['samples']),
                           running_observations=sum(len(w['rows']) for w in report.get('running_windows',[])),
                           model_observations=sum(len(s.get('map_models',[])) for s in report['samples']),
+                          observer_model_observations=sum(len(s.get('observer_models',[])) for s in report['samples']),
                           report=str(args.out/'result.json'), owned_process_closed=report['owned_process_closed'])))
-    accepted=any(s['actors'] or s.get('map_models') for s in report['samples']) or any(w['rows'] for w in report.get('running_windows',[]))
+    accepted=any(s['actors'] or s.get('map_models') or s.get('observer_models') for s in report['samples']) or any(w['rows'] for w in report.get('running_windows',[]))
     return 0 if report['state']=='observations_collected' and accepted else 1
 
 

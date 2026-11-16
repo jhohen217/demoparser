@@ -1,0 +1,124 @@
+{
+  "schema": "observer-and-hud-model-classification.2000943.v1",
+  "candidate": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\external-r22-public-20261116-v1\\candidate.dem",
+    "bytes": 13421589,
+    "sha256": "AB75B06AF5FDBDDF9DA6903AF86221DF633B95E31DDA1A66933F2C7BB402E441"
+  },
+  "original": {
+    "path": "D:\\_codex_migration\\demo-upgrader-20261028\\portable\\drive-D\\December24\\1-000c7846-8d63-4884-9805-223186f7018d_r22.dem",
+    "bytes": 21434325,
+    "sha256": "0B21DFAEBA3FE50AB26F3F548D6D6B2DB8639627BEAE370D9930A628B8B180E8"
+  },
+  "evidence": {
+    "audit": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-opening-owner-types-2000943-v1\\observer-audit.json",
+      "bytes": 36606,
+      "sha256": "9393F443CAF7BCC8038B3E186661EAB0C69404D27D0506FE38FEC091D2C7EFF8"
+    },
+    "auditor": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-opening-owner-types-2000943-v1\\audit_observers.py",
+      "bytes": 6826,
+      "sha256": "8B968C31EC8D1C5E0DEA4824D20DA3E5D2AA8FAF546C1392609BCFC41F1E0BC1"
+    },
+    "restored": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-observer-models-2000943-v3\\result.json",
+      "bytes": 537643,
+      "sha256": "35873AFBA4570BB8757705B80F9681B5006CB9FA9D3964D93DC18477F4941566"
+    },
+    "genuine": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\genuine-observer-models-2000943-v2\\result.json",
+      "bytes": 136160,
+      "sha256": "5217B9FD80C580BD7A36929C8A4756BA3A7F64EAB47A8E4E532E27C17B74FC97"
+    },
+    "sdk_flag_definition": {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\ag2_reenact_pilot\\stage1_hook_probe_14184\\deps\\hl2sdk-cs2\\public\\const.h",
+      "bytes": 18220,
+      "sha256": "CA9E74DD925AF4A9FA53239B90C0B57A1FF34BD5EEC75B3B66F8D1E6C67FC7B1"
+    },
+    "tests": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-opening-owner-types-2000943-v1\\tests-final.log",
+      "bytes": 126,
+      "sha256": "8C4E1D4E933FB383CF6CF8B30729BDCD757B92BFE6723E4AF6B099B2237A4AD5"
+    }
+  },
+  "counts": {
+    "restored_observer_observations": 20,
+    "source_null_model_and_no_draw_matches": 20,
+    "attached_observer_observations": 12,
+    "genuine_observer_observations": 2,
+    "hud_arm_observations": 10
+  },
+  "restored_observer_state": {
+    "entity_type": "C_CSObserverPawn",
+    "source_model_handle": 0,
+    "native_model_bound": false,
+    "original_and_native_effects": 32,
+    "effect_name": "EF_NODRAW",
+    "native_skeleton_type": "NetworkVar_m_skeletonInstance@CBodyComponentSkeletonInstance",
+    "attached_native_parent_matches_original_follow_target": true
+  },
+  "genuine_observer_state": {
+    "entity_type": "C_CSObserverPawn",
+    "model": "characters/models/shared/observer/cs_observer.vmdl",
+    "bones": 0,
+    "effects": 0
+  },
+  "client_agent_models": {
+    "type": "C_CS2HudModelArms",
+    "genuine_ct_model": "agents/models/ctm_sas/ctm_sas.vmdl",
+    "genuine_ct_mesh_group_mask": 17,
+    "restored_ct_same_model_and_mask": true,
+    "restored_t_masks": [
+      4
+    ],
+    "visibility_not_qualified": true
+  },
+  "findings": [
+    "All20 restored observer observations preserve original zero model handles and effects32 (EF_NODRAW).",
+    "The six attached unbound scenes at each label are source spectator pawns following the same living pawn; this does not indicate six missing player-body resources.",
+    "The genuine observer has a zero-bone observer helper model; it is not a humanoid body reference.",
+    "Extra client-only agent models in both captures are C_CS2HudModelArms, with matching CT model/mask17. This identifies their type, not renderer visibility."
+  ],
+  "decision": "The six unbound child scenes identified in OPENING_CENSUS.json are hidden spectator entities with source-preserved model/effects state. They are not six missing living-player bodies. Leave their model handles and visibility flags unchanged; do not graft the genuine observer helper or a player model onto them.",
+  "profile_reproduction": {
+    "tool": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\prepare_observer_model_probes_2000943_v1.py",
+    "r22": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-opening-owner-types-2000943-v1\\reproduced-r22-observer-plan.json",
+      "bytes": 3791,
+      "sha256": "90CD2365DBBA16FEEA64447605EC54A169FD6F27CA1760AAF4956CD06B697677"
+    },
+    "genuine": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-opening-owner-types-2000943-v1\\reproduced-genuine-observer-plan.json",
+      "bytes": 3201,
+      "sha256": "CA8F6027F3479E82CC2F6C1510D3A8F176BABF69F6A1BA0AFDF5955C04103F41"
+    },
+    "all_native_tested_values_reproduced": true
+  },
+  "exclusions": [
+    "genuine-observer-models-2000943-v1: rejected exact vtable assumption; body observations alone are not an observer-model pass.",
+    "r22-observer-models-2000943-v2: rejected base skeleton type; actual RTTI is the named nested skeleton wrapper."
+  ],
+  "changes": [
+    "Paired generation/backlink and current-client RTTI witnesses identify scene owners, including client-only HUD arm models.",
+    "Optional observer-model probes require exact entity and skeleton types, loaded effects-field metadata and paired model reads. Missing requested probe observations now fail the capture.",
+    "The profile builder derives exact observer generations from each demo and named skeleton/layout values from the installed client."
+  ],
+  "tests_passed": 22,
+  "frames_saved": 0,
+  "process_memory_writes": 0,
+  "dll_injection": false,
+  "production_candidate_unchanged": true,
+  "limitations": [
+    "Different observer initialization is observed; no blanket rule rewrites spectator models.",
+    "Not a renderer-submission, first-person weapon, body-pose accuracy or seam pass."
+  ],
+  "next": [
+    "Validate continuous opening motion and animation seams with current-build controls.",
+    "Qualify first-person weapon/arm rendering, broader weapon actions and presentation.",
+    "Run an independent14055 Nuke match and the public pipeline end to end; promotion remains the user decision."
+  ],
+  "conversion_qualified": false,
+  "promoted": false,
+  "goal_status": "active"
+}
