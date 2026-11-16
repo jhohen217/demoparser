@@ -1,0 +1,140 @@
+"""Owned live current-build MP9/AK idle control, numeric only and no injection."""
+import argparse
+import json
+import os
+from pathlib import Path
+import shutil
+import socket
+import subprocess
+import time
+import uuid
+
+from ..current_capture_2000938 import destination_dockcase_v1 as io
+from ..dockcase_output_path_v1 import fresh_directory
+from ..read_netcon_tcp_rows_winapi_v1 import read_netcon_tcp_rows
+from .readonly_pose_2000943_v1 import OwnedReader
+
+
+PORT=31397
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--out',type=Path,required=True)
+    args=parser.parse_args();fresh_directory(args.out)
+    existing=subprocess.run(['powershell.exe','-NoProfile','-Command',
+                             'if(Get-Process cs2 -ErrorAction SilentlyContinue){exit 1}'],capture_output=True)
+    io.require(existing.returncode==0 and not any(r['State']=='Listen' for r in read_netcon_tcp_rows(PORT)),
+               'Another native session owns the lane/port')
+    args.out.mkdir();exe=io.GAME/'bin/win64/cs2.exe';exe_ref=io.pin(exe)
+    record_name='codex_weapon_control_'+uuid.uuid4().hex
+    staged_record=io.GAME/'csgo'/(record_name+'.dem')
+    io.require(not staged_record.exists(),'Fresh owned relative recorder filename required')
+    record_path=args.out/'source-control';process=None;connection=None;observer=None
+    report=dict(schema='native-weapon-idle-control.2000943.v1',producer=io.pin(__file__),runtime=exe_ref,
+                reader=io.pin(Path(__file__).with_name('readonly_pose_2000943_v1.py')),state='starting',
+                frames_saved=0,dll_injection=False,process_memory_writes=0,engine_function_calls=0,
+                samples=[],refusals=[],conversion_qualified=False,native_phase_qualified=False)
+    log=(args.out/'netcon.private.log').open('w',encoding='utf8');started=time.monotonic()
+
+    def save():
+        (args.out/'result.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf8')
+
+    def send(*commands):
+        for command in commands:
+            log.write('SENT: '+command+'\n');log.flush();connection.sendall((command+'\n').encode())
+
+    def read(seconds):
+        end=time.monotonic()+seconds;result=''
+        while time.monotonic()<end:
+            io.require(process.poll() is None,'Owned control client exited')
+            connection.settimeout(min(.2,max(.001,end-time.monotonic())))
+            try:data=connection.recv(65536)
+            except socket.timeout:continue
+            io.require(data,'Owned control NetCon closed')
+            text=data.decode('utf8','replace');log.write(text);log.flush();result+=text
+            io.require('FATAL ERROR' not in result,'Native control fatal error')
+        return result
+
+    try:
+        startup=subprocess.STARTUPINFO();startup.dwFlags=subprocess.STARTF_USESHOWWINDOW;startup.wShowWindow=0
+        launch=[str(exe),'-insecure','-novid','-nojoy','-nosound','-windowed','-w','1136','-h','640','-console','-netconport',str(PORT)]
+        with (args.out/'process.private.log').open('wb') as output:
+            process=subprocess.Popen(launch,cwd=exe.parent,stdout=output,stderr=subprocess.STDOUT,startupinfo=startup)
+        report.update(pid=process.pid,launch=launch);save()
+        deadline=time.monotonic()+120
+        while time.monotonic()<deadline:
+            io.require(process.poll() is None,'Control exited before console')
+            try:connection=socket.create_connection(('127.0.0.1',PORT),timeout=1);break
+            except OSError:time.sleep(.5)
+        io.require(connection is not None,'Control console unavailable')
+        rows=[r for r in read_netcon_tcp_rows(PORT) if r['State']=='Listen']
+        io.require(len(rows)==1 and rows[0]['OwningProcess']==process.pid,'Control console owner differs')
+        marker='MP9_CONTROL_'+uuid.uuid4().hex;deadline=time.monotonic()+120;text=''
+        while time.monotonic()<deadline:
+            send('echo '+marker);text+=read(2)
+            if marker in text:break
+        else:raise ValueError('Control console not ready')
+        send('tv_enable 1','map de_nuke');text='';deadline=time.monotonic()+180
+        while time.monotonic()<deadline:
+            text+=read(.5)
+            if 'Created physics for de_nuke' in text:break
+        else:raise ValueError('Control map did not load')
+        read(3)
+        send('sv_cheats 1','mp_autoteambalance 0','mp_limitteams 0','mp_freezetime 0',
+             'mp_ignore_round_win_conditions 1','mp_warmup_end','bot_kick','jointeam 3')
+        read(3);send('mp_restartgame 1');read(3)
+        send('give weapon_mp9','slot1','thirdperson');read(2)
+        observer=OwnedReader(process);local=observer.local_player()
+        report.update(local_player=local,runtime_candidates=observer.runtime_ref,modules=observer.modules,state='observing')
+        send('tv_record '+record_name);report['recording_command_path']=record_name;read(.5)
+        index,wire=local['pawn_index'],local['pawn_wire_handle']
+        for weapon,commands in (('mp9',[]),('ak47',['give weapon_ak47','slot1'])):
+            if commands:send(*commands);read(2)
+            cached=observer.actor_once(index,wire)
+            io.require('/'+weapon+'/' in cached['weapon']['model_name'],'Control is not holding requested weapon: '+weapon)
+            accepted=0
+            for attempt in range(40):
+                try:
+                    sample=observer.fast_actor(cached)
+                    sample['animation']=observer.animation_state(sample)
+                    report['samples'].append(dict(control_weapon=weapon,attempt=attempt,local_player=local,**sample));accepted+=1
+                except (ValueError,OSError) as error:
+                    report['refusals'].append(dict(weapon=weapon,attempt=attempt,error=str(error)))
+                save()
+                if accepted>=5:break
+                read(.05)
+            io.require(accepted>=3,'Insufficient stable live control observations: '+weapon)
+            read(.3)
+        send('tv_stoprecord');read(.5);report['state']='observations_collected'
+    except Exception as error:
+        report['state']='failed';report['error']=str(error)
+    finally:
+        if observer:report['process_memory_reads']=observer.read_count;observer.close()
+        if process and process.poll() is None:
+            try:
+                if connection:send('tv_stoprecord','quit')
+                process.wait(timeout=20)
+            except Exception:
+                process.terminate();process.wait(timeout=20)
+        if connection:connection.close()
+        log.close()
+        recorded=record_path.with_suffix('.dem')
+        if staged_record.exists() and staged_record.stat().st_size:
+            staged_ref=io.pin(staged_record)
+            io.require(not recorded.exists(),'Fresh retained control recording required')
+            shutil.copyfile(staged_record,recorded)
+            io.require(io.pin(recorded)['sha256']==staged_ref['sha256'],'Control recording copy differs')
+            subprocess.run(['powershell.exe','-NoProfile','-Command',
+                            'Remove-Item -LiteralPath $env:CONTROL_OWNED_RECORD -ErrorAction Stop'],
+                           env={**os.environ,'CONTROL_OWNED_RECORD':str(staged_record)},check=True,capture_output=True)
+            report['owned_record_retired']=not staged_record.exists()
+        report.update(owned_process_closed=not process or process.poll() is not None,
+                      process_exit_code=process.returncode if process else None,elapsed_seconds=round(time.monotonic()-started,2),
+                      runtime_unchanged=io.pin(exe)==exe_ref,recorded_demo=io.pin(recorded) if recorded.exists() else None)
+        save()
+    print(json.dumps({k:report.get(k) for k in ('state','error','owned_process_closed','process_exit_code','recorded_demo')}))
+    return 0 if report['state']=='observations_collected' else 1
+
+
+if __name__=='__main__':raise SystemExit(main())

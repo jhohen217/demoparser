@@ -30,23 +30,44 @@ def main(argv=None):
     parser.add_argument('--ticks', type=int, nargs='+', default=[1500, 2000])
     parser.add_argument('--demo', type=Path, help='Alternative r22-derived candidate with the same source roster')
     parser.add_argument('--sha256', help='Required exact SHA-256 with --demo')
+    parser.add_argument('--follow-player', help='Follow this exact player name in third person before observing')
+    parser.add_argument('--only-pawn', type=int, help='Restrict observations to one member of the source roster')
+    parser.add_argument('--settle', type=float, default=0, help='Additional paused rendering seconds after the seek')
+    parser.add_argument('--skip-owner-inventory', action='store_true')
+    parser.add_argument('--fast', action='store_true', help='Use guarded paired array reads after model metadata validation')
+    parser.add_argument('--control-recording', type=Path, help='Closed genuine current-build control receipt to replay')
     args = parser.parse_args(argv)
     fresh_directory(args.out)
     io.require(1 <= len(args.ticks) <= 64 and all(2 <= t <= 6500 for t in args.ticks), 'Bounded r22 labels required')
-    io.require((args.demo is None) == (args.sha256 is None), '--demo and --sha256 must be supplied together')
-    expected_sha = DEMO_SHA if args.sha256 is None else args.sha256.upper()
+    io.require(0 <= args.settle <= 5, 'Bounded paused rendering interval required')
+    io.require(args.follow_player is None or re.fullmatch(r'[A-Za-z0-9_. -]{1,64}',args.follow_player),
+               'Simple exact player name required')
+    if args.control_recording:
+        io.require(args.demo is None and args.sha256 is None,'Control receipt supplies the recorded demo identity')
+        boundary_ref, control = io.document(args.control_recording)
+        io.require(control['schema']=='native-weapon-idle-control.2000943.v1' and control['state']=='observations_collected' and
+                   control['owned_process_closed'] and control['runtime_unchanged'] and control['recorded_demo'],
+                   'Closed successful genuine control recording required')
+        demo=Path(control['recorded_demo']['path']);expected_sha=control['recorded_demo']['sha256']
+        actors={control['local_player']['pawn_index']:control['local_player']['pawn_wire_handle']}
+    else:
+        io.require((args.demo is None) == (args.sha256 is None), '--demo and --sha256 must be supplied together')
+        expected_sha = DEMO_SHA if args.sha256 is None else args.sha256.upper()
+        demo = io.SCRATCH/'external-r22-public-20261115-v2/candidate.dem' if args.demo is None else args.demo
+        boundary_ref, boundaries = io.document(io.ROOT/'DemoWriter/reports/build-transition-2000938-20261029/DICER-r22-full-source-boundaries-v1.json')
+        io.require(boundary_ref['sha256'] == BOUNDARIES_SHA, 'Exact source roster required')
+        actors = {}
+        for episode in boundaries['episodes']:
+            for index, handle, _, _ in episode['actors']:
+                io.require(index not in actors or actors[index] == handle, 'Ambiguous source pawn generation')
+                actors[index] = handle
+        io.require(len(actors) == 10, 'Complete source roster required')
     io.require(len(expected_sha) == 64 and all(c in '0123456789ABCDEF' for c in expected_sha), 'Exact candidate SHA required')
-    demo = io.SCRATCH/'external-r22-public-20261115-v2/candidate.dem' if args.demo is None else args.demo
     demo_ref = io.pin(demo)
-    io.require(demo_ref['sha256'] == expected_sha, 'Exact r22 candidate identity required')
-    boundary_ref, boundaries = io.document(io.ROOT/'DemoWriter/reports/build-transition-2000938-20261029/DICER-r22-full-source-boundaries-v1.json')
-    io.require(boundary_ref['sha256'] == BOUNDARIES_SHA, 'Exact source roster required')
-    actors = {}
-    for episode in boundaries['episodes']:
-        for index, handle, _, _ in episode['actors']:
-            io.require(index not in actors or actors[index] == handle, 'Ambiguous source pawn generation')
-            actors[index] = handle
-    io.require(len(actors) == 10, 'Complete source roster required')
+    io.require(demo_ref['sha256'] == expected_sha, 'Exact candidate/control identity required')
+    if args.only_pawn is not None:
+        io.require(args.only_pawn in actors, 'Selected pawn is absent from source roster')
+        actors = {args.only_pawn:actors[args.only_pawn]}
     exe = io.GAME/'bin/win64/cs2.exe'; exe_ref = io.pin(exe)
     check = subprocess.run(['powershell.exe', '-NoProfile', '-Command',
                             'if(Get-Process cs2 -ErrorAction SilentlyContinue){exit 1}'], capture_output=True)
@@ -63,6 +84,10 @@ def main(argv=None):
                   source_roster=boundary_ref, state='starting', frames_saved=0, process_memory_writes=0,
                   engine_function_calls=0, dll_injection=False, samples=[], failures=[],
                   native_pose_qualified=False, conversion_qualified=False, promoted=False)
+    if args.control_recording:
+        report['schema']='owned-readonly-genuine-control-playback.2000943.v1'
+    report.update(follow_player=args.follow_player,selected_pawns=list(actors),paused_settle_seconds=args.settle,
+                  fast_mode=args.fast)
     log = (args.out/'netcon.private.log').open('w', encoding='utf8')
 
     def save():
@@ -136,14 +161,24 @@ def main(argv=None):
                     break
             else:
                 raise ValueError('Missing seek acknowledgement '+str(target))
+            if args.follow_player:
+                send('spec_player "'+args.follow_player+'"','spec_mode 5')
             # Let one rendered interval finish, then freeze network playback.
             read(.1); send('demo_pause'); read(.3)
+            if args.settle:
+                read(args.settle)
             send('demo_marktick'); label_text = read(.4)
             labels = re.findall(r'Marked tick (\d+) in', label_text)
             io.require(len(labels) == 1, 'One paused console label required')
             actual = int(labels[0]); before = observer.clock()
             sample = dict(requested_tick=target, actual_paused_console_label=actual,
                           before_clock=before, actors=[], scene_metadata=[], scene_errors=[], errors=[])
+            try:
+                sample['demo_player_before'] = observer.demo_clock()
+                sample['observer_target'] = observer.observer_target()
+                report['runtime_candidates'] = observer.runtime_ref
+            except (ValueError,OSError) as error:
+                sample['runtime_read_error'] = str(error)
             for index, handle in sorted(actors.items()):
                 try:
                     first = observer.actor_scenes(index, handle)
@@ -152,14 +187,21 @@ def main(argv=None):
                 except (ValueError, OSError) as error:
                     sample['scene_errors'].append(dict(index=index, source_wire_handle=handle, error=str(error)))
                 try:
-                    sample['actors'].append(observer.actor(index, handle))
+                    value=observer.fast_actor(observer.actor_once(index,handle)) if args.fast else observer.actor(index,handle)
+                    value['animation']=observer.animation_state(value)
+                    sample['actors'].append(value)
                 except (ValueError, OSError) as error:
                     sample['errors'].append(dict(index=index, source_wire_handle=handle, error=str(error)))
-            try:
-                sample['owned_model_inventory'] = observer.owned_model_inventory(actors)
-            except (ValueError, OSError) as error:
-                sample['owned_model_inventory_error'] = str(error)
+            if not args.skip_owner_inventory:
+                try:
+                    sample['owned_model_inventory'] = observer.owned_model_inventory(actors)
+                except (ValueError, OSError) as error:
+                    sample['owned_model_inventory_error'] = str(error)
             after = observer.clock()
+            try:
+                sample['demo_player_after'] = observer.demo_clock()
+            except (ValueError,OSError) as error:
+                sample['demo_player_after_error'] = str(error)
             send('demo_marktick'); end_text = read(.3)
             end_labels = re.findall(r'Marked tick (\d+) in', end_text)
             sample.update(after_clock=after, console_label_stable=end_labels == [str(actual)],

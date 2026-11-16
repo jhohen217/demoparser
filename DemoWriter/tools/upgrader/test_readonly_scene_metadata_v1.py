@@ -100,6 +100,26 @@ class SceneMetadataTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'Invalid metadata pointer'):
             reader.object_pose(0x60000)
 
+    def test_fast_pose_rechecks_model_identity_and_count(self):
+        mem,scene,entity=self.model()
+        mem.put(entity+0x30,'Q',0x19000)
+        reader=OwnedReader.__new__(OwnedReader);reader.read_bytes=mem.read_bytes
+        fields=('m_nAnimationAlgorithm','m_nSecondarySkeletonMasterCount',
+                'm_nSerializePoseRecipeAG2ActiveSlot','m_nSerializePoseRecipeVersionAG2')
+        reader._graph_offsets=dict(zip(fields,(0x18,0x50,0x3f8,0x3fc)))
+        reader.clock=lambda:dict(pointer=0x70000,frame_candidate=20,tick_candidate=30)
+        bound=dict(index=95,source_wire_handle=5357663,pawn_full_handle=(327<<15)|95,
+                   active_weapon_full_handle=(50<<15)|123,pawn_entity=entity,weapon_entity=entity)
+        reader.bound_actor=lambda index,wire:dict(bound)
+        pose=reader.object_pose(entity)
+        cached=dict(**bound,pawn=pose,weapon=pose)
+        result=reader.fast_actor(cached)
+        self.assertTrue(result['two_pass_equal'])
+        self.assertEqual(result['pawn']['records'],pose['records'])
+        mem.put(scene+0x1d4,'H',1)
+        with self.assertRaisesRegex(ValueError,'model identity/count changed'):
+            reader.fast_actor(cached)
+
 
 if __name__ == '__main__':
     unittest.main()

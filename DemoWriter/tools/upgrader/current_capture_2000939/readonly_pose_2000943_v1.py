@@ -17,6 +17,7 @@ from ..readonly_scene_metadata_v1 import read, number, pointer, string, resolve,
 CLIENT_SHA = '99A6720B29D8B477D55F0A2D7FD4333B5DF13F354BA723804E996BEAD1231AA8'
 ENGINE_SHA = 'DCB5FE13F60F0DB9FAA365C7B48C3CA107CE56783748BF9ED9CA41FD892AF63C'
 REPORT_SHA = 'CA533E75CC544E9E8BD8DBBB6514E21FAA12132115314BD5E6369C5A1BAD06A9'
+RUNTIME_REPORT_SHA = '9F9AE2791795BE3D95AB8563541F54E026BC4BD08D1E3E41BEE4EE2D93ACD592'
 SYSTEM = 0x23a99b0
 CHUNKS = 0x235db70
 CLOCK = 0x2221ab8
@@ -61,6 +62,8 @@ class OwnedReader:
             self.exe = self.image()
             io.require(self.exe.resolve() == (io.GAME/'bin/win64/cs2.exe').resolve(), 'Owned current CS2 executable required')
             self.report_ref, self.profile = io.document(io.SCRATCH/'readonly-pose-candidates-2000943-v1.json')
+            self.schemas = dict(self.profile['schemas'])
+            self.runtime_ref = None
             io.require(self.report_ref['sha256'] == REPORT_SHA, 'Exact current static report required')
             for ref in self.profile['inputs'][:3]:
                 io.require(io.pin(ref['path']) == ref, 'Installed current module/version changed')
@@ -119,7 +122,7 @@ class OwnedReader:
         return result
 
     def field(self, cls, name):
-        rows = [r for r in self.profile['schemas'][cls]['fields'] if r['name'] == name]
+        rows = [r for r in self.schemas[cls]['fields'] if r['name'] == name]
         io.require(len(rows) == 1, 'Unique current schema field required: '+cls+'.'+name)
         row = rows[0]; slot = self.client+int(row['field_record_rva'], 16)
         io.require(string(self, pointer(self, slot, 1)) == name and number(self, slot+16, 'I') == row['offset'],
@@ -157,6 +160,68 @@ class OwnedReader:
         frame, tick, time = number(self, ptr+4, 'i'), number(self, ptr+0x44, 'i'), number(self, ptr+0x30, 'f')
         io.require(math.isfinite(time) and pointer(self, self.client+CLOCK) == ptr, 'Unstable clock candidate')
         return dict(pointer=ptr, frame_candidate=frame, tick_candidate=tick, time_candidate=time)
+
+    def runtime_profile(self):
+        if self.runtime_ref is not None:
+            return self.runtime
+        ref, report = io.document(io.SCRATCH/'readonly-runtime-candidates-2000943-v1.json')
+        io.require(ref['sha256'] == RUNTIME_REPORT_SHA, 'Exact current runtime candidates required')
+        io.require(all(io.pin(r['path']) == r for r in report['inputs']), 'Current runtime files changed')
+        self.schemas.update(report['schemas'])
+        engine = self.modules['engine2.dll']['base']; demo = report['demo_player']
+        for guard in demo['guards']:
+            code = bytes.fromhex(guard['code_hex'])
+            io.require(pointer(self,engine+demo['vtable_rva']+guard['slot']) == engine+guard['target_rva'] and
+                       read(self,engine+guard['target_rva'],len(code)) == code, 'Loaded demo-player guard differs')
+        ctor = demo['constructor']; code = bytes.fromhex(ctor['code_hex'])
+        io.require(read(self,engine+ctor['site'],len(code)) == code, 'Loaded singleton constructor differs')
+        for cls,name,offset in (('CBasePlayerController','m_hPawn',0x6bc),
+                               ('CBasePlayerController','m_bIsLocalPlayerController',0x790),
+                               ('CPlayer_ObserverServices','m_iObserverMode',0x48),
+                               ('CPlayer_ObserverServices','m_hObserverTarget',0x4c),
+                               ('C_BasePlayerPawn','m_pObserverServices',0x1308)):
+            io.require(self.field(cls,name) == offset, 'Current observer schema differs')
+        self.runtime_ref, self.runtime = ref, report
+        return report
+
+    def demo_clock(self):
+        profile = self.runtime_profile()['demo_player']; engine = self.modules['engine2.dll']['base']
+        obj = pointer(self,engine+profile['global_rva'])
+        io.require(obj == engine+profile['object_rva'] and pointer(self,obj) == engine+profile['vtable_rva'],
+                   'Actual demo-player singleton identity differs')
+        result = dict(packet_label_candidate=number(self,obj+0x22c,'i'),label_remap_candidate=number(self,obj+0x204,'i'),
+                      pending_target_candidate=number(self,obj+0x208,'i'),semantics_qualified=False,
+                      packet_label_member_invalidated=True,
+                      limitation='Member0x22c stays zero while actual console labels change on2000943. Do not use it as a playhead.')
+        io.require(pointer(self,engine+profile['global_rva']) == obj, 'Demo-player pointer changed')
+        return result
+
+    def local_player(self):
+        profile = self.runtime_profile(); chunks = pointer(self,self.client+CHUNKS)
+        chunk = pointer(self,chunks); rows = []
+        for index in range(1,65):
+            record = chunk+112*index; entity = number(self,record,'Q')
+            if not entity:
+                continue
+            if pointer(self,entity) != self.client+profile['controller_vtable_rva']:
+                continue
+            if not number(self,entity+0x790,'B'):
+                continue
+            full = number(self,record+16,'I')
+            io.require(resolve(self,chunks,full) == (entity,record), 'Local controller generation differs')
+            pawn_handle = number(self,entity+0x6bc,'I'); pawn,_ = resolve(self,chunks,pawn_handle)
+            rows.append(dict(controller=entity,controller_full_handle=full,pawn=pawn,pawn_full_handle=pawn_handle,
+                             pawn_index=pawn_handle&0x7fff,pawn_wire_handle=projected_handle(pawn_handle)))
+        io.require(len(rows) == 1,'One exact native local controller required')
+        return rows[0]
+
+    def observer_target(self):
+        local = self.local_player(); service = number(self,local['pawn']+0x1308,'Q')
+        if not service:
+            return dict(local=local,observer_services_present=False)
+        mode = number(self,service+0x48,'B'); target = number(self,service+0x4c,'I')
+        return dict(local=local,observer_services_present=True,mode=mode,target_full_handle=target,
+                    target_wire_handle=projected_handle(target) if 0 < target < 0xfffffffe else None)
 
     def object_pose(self, entity):
         scene = pointer(self, entity+0x330)
@@ -301,6 +366,71 @@ class OwnedReader:
                    before['tick_candidate'] == after['tick_candidate'], 'Transient pose/lifetime changed across paired reads')
         return dict(two_pass_equal=True, raw_clock=before, after_clock=after, **first,
                     native_clock_phase_qualified=False, renderer_submission_qualified=False)
+
+    def fast_actor(self, cached):
+        """Re-read poses using previously validated immutable model metadata.
+
+        Full handles, owner links, scenes, model bindings/counts and array
+        pointers are rechecked. A weapon/model switch requires fresh metadata.
+        """
+        fields = ('m_nAnimationAlgorithm','m_nSecondarySkeletonMasterCount',
+                  'm_nSerializePoseRecipeAG2ActiveSlot','m_nSerializePoseRecipeVersionAG2')
+        if not hasattr(self,'_graph_offsets'):
+            self._graph_offsets = {name:self.field('CBaseAnimGraphController',name) for name in fields}
+
+        def take():
+            bound=self.bound_actor(cached['index'],cached['source_wire_handle'])
+            io.require(all(bound[name]==cached[name] for name in
+                           ('pawn_full_handle','active_weapon_full_handle','pawn_entity','weapon_entity')),
+                       'Cached actor or active-weapon lifetime changed')
+            poses={}
+            for role in ('pawn','weapon'):
+                prior=cached[role]; entity=bound[role+'_entity']; scene=pointer(self,entity+0x330)
+                io.require(scene==prior['scene'] and pointer(self,scene+0x30)==entity and
+                           pointer(self,scene+0x1e0)==prior['model_binding'] and
+                           pointer(self,prior['model_binding'])==prior['model_object'] and
+                           number(self,prior['model_object']+0x178,'i')==prior['bone_count'] and
+                           number(self,scene+0x1d4,'H')==prior['bone_count'],'Cached model identity/count changed')
+                array=pointer(self,scene+0x1c0); count=prior['bone_count']
+                raw=read(self,array,count*32)
+                records=[list(struct.unpack_from('<8f',raw,i*32)) for i in range(count)]
+                io.require(all(math.isfinite(v) for row in records for v in row) and
+                           all(.8<=sum(v*v for v in row[4:8])<=1.2 for row in records),'Invalid fast pose records')
+                io.require(pointer(self,scene+0x1c0)==array,'Pose array changed during read')
+                poses[role]=dict(prior,array=array,records=records,
+                                 scene_origin=list(struct.unpack('<3f',read(self,scene+0xc8,12))))
+            graph=pointer(self,bound['pawn_entity']+0x30)+0x510
+            values={name:number(self,graph+self._graph_offsets[name],fmt) for name,fmt in
+                    zip(fields,('I','i','I','i'))}
+            return dict(**bound,**poses,graph_fields=values)
+
+        before=self.clock();first=take();second=take();after=self.clock()
+        io.require(first==second and before['pointer']==after['pointer'] and
+                   before['frame_candidate']==after['frame_candidate'] and
+                   before['tick_candidate']==after['tick_candidate'],'Fast pose/frame changed across paired reads')
+        return dict(two_pass_equal=True,raw_clock=before,after_clock=after,metadata_reused=True,**first,
+                    native_clock_phase_qualified=False,renderer_submission_qualified=False)
+
+    def animation_state(self, actor):
+        formats=dict(m_nAnimationAlgorithm='I',m_nSecondarySkeletonMasterCount='i',m_hSequence='I',
+                     m_flSeqStartTime='f',m_flSeqFixedCycle='f',m_flPlaybackRate='f',
+                     m_nSerializePoseRecipeVersionAG2='i',m_nServerGraphInstanceIteration='i',
+                     m_nServerSerializationContextIteration='i')
+        if not hasattr(self,'_animation_offsets'):
+            self._animation_offsets={name:self.field('CBaseAnimGraphController',name) for name in formats}
+            self._secondary_offset=self.field('CBaseAnimGraphController','m_vecSecondarySkeletons')
+        result={}
+        for role in ('pawn','weapon'):
+            entity=actor[role+'_entity'];graph=pointer(self,entity+0x30)+0x510
+            values={name:number(self,graph+self._animation_offsets[name],fmt) for name,fmt in formats.items()}
+            header=read(self,graph+self._secondary_offset,24)
+            length,pad,ptr,cap=struct.unpack('<IIQQ',header)
+            values['secondary_header_hex']=header.hex()
+            if pad==0 and length<=cap<=64 and (not length or ptr>=0x10000):
+                values['secondary_u32_candidates']=list(struct.unpack('<'+str(length)+'I',read(self,ptr,length*4))) if length else []
+            values['secondary_elements_semantics_qualified']=False
+            result[role]=values
+        return result
 
     def close(self):
         if self.handle:
