@@ -1,6 +1,8 @@
 """Owned live current-build MP9/AK idle control, numeric only and no injection."""
 import argparse
+import collections
 import json
+import math
 import os
 from pathlib import Path
 import shutil
@@ -13,6 +15,7 @@ from ..current_capture_2000938 import destination_dockcase_v1 as io
 from ..dockcase_output_path_v1 import fresh_directory
 from ..read_netcon_tcp_rows_winapi_v1 import read_netcon_tcp_rows
 from .readonly_pose_2000943_v1 import OwnedReader
+from ..readonly_pose_metrics_v1 import compact_pose
 
 
 PORT=31397
@@ -21,6 +24,7 @@ PORT=31397
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--out',type=Path,required=True)
+    parser.add_argument('--motion',action='store_true',help='Record genuine MP9 movement, aim, fire and reload controls')
     args=parser.parse_args();fresh_directory(args.out)
     existing=subprocess.run(['powershell.exe','-NoProfile','-Command',
                              'if(Get-Process cs2 -ErrorAction SilentlyContinue){exit 1}'],capture_output=True)
@@ -35,6 +39,7 @@ def main():
                 reader=io.pin(Path(__file__).with_name('readonly_pose_2000943_v1.py')),state='starting',
                 frames_saved=0,dll_injection=False,process_memory_writes=0,engine_function_calls=0,
                 samples=[],refusals=[],conversion_qualified=False,native_phase_qualified=False)
+    report.update(motion_requested=args.motion,motion_windows=[])
     log=(args.out/'netcon.private.log').open('w',encoding='utf8');started=time.monotonic()
 
     def save():
@@ -106,6 +111,39 @@ def main():
                 read(.05)
             io.require(accepted>=3,'Insufficient stable live control observations: '+weapon)
             read(.3)
+            if args.motion and weapon=='mp9':
+                for name,commands,stop,duration in (
+                        ('forward',['+forward'],['-forward'],1.5),
+                        ('backward',['+back'],['-back'],1.5),
+                        ('left',['+left'],['-left'],1),
+                        ('right',['+right'],['-right'],1),
+                        ('crouch_forward',['+duck','+forward'],['-forward','-duck'],1.5),
+                        ('turn',['setang 0 90 0'],[],.7),
+                        ('fire',['+attack'],['-attack'],.3),
+                        ('reload',['+reload'],['-reload'],2.5)):
+                    window=dict(action=name,commands=commands,stop_commands=stop,seconds=duration,rows=[],refusals={})
+                    report['motion_windows'].append(window);previous=None;refused=collections.Counter()
+                    send('echo MP9_NATIVE_CONTROL_'+name,*commands);deadline=time.monotonic()+duration
+                    try:
+                        while time.monotonic()<deadline:
+                            try:
+                                value=observer.fast_actor(cached)
+                                row=compact_pose(value,previous)
+                                row.update(client_frame=value['raw_clock']['frame_candidate'],
+                                           client_tick=value['raw_clock']['tick_candidate'])
+                                window['rows'].append(row);previous=value
+                            except (ValueError,OSError) as error:
+                                refused[str(error)]+=1
+                            text=read(.04)
+                            io.require('Unknown command' not in text,'Unknown genuine control input: '+name)
+                    finally:
+                        send(*stop)
+                    window['refusals']=dict(refused);save();read(.3)
+                    io.require(len(window['rows'])>=3,'Insufficient genuine action observations: '+name)
+                positions=[row['pawn_root'] for window in report['motion_windows'] for row in window['rows']
+                           if window['action'] in ('forward','backward','left','right','crouch_forward')]
+                report['motion_root_extent']=max(math.dist(positions[0],position) for position in positions)
+                io.require(report['motion_root_extent']>10,'Movement inputs did not produce a useful genuine control')
         send('tv_stoprecord');read(.5);report['state']='observations_collected'
     except Exception as error:
         report['state']='failed';report['error']=str(error)
@@ -113,7 +151,7 @@ def main():
         if observer:report['process_memory_reads']=observer.read_count;observer.close()
         if process and process.poll() is None:
             try:
-                if connection:send('tv_stoprecord','quit')
+                if connection:send('-attack','-reload','-forward','-back','-left','-right','-duck','tv_stoprecord','quit')
                 process.wait(timeout=20)
             except Exception:
                 process.terminate();process.wait(timeout=20)

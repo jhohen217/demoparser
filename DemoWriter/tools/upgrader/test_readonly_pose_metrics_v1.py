@@ -33,3 +33,13 @@ class PoseMetricTests(unittest.TestCase):
         result=compact_pose(after,before)
         self.assertFalse(result['previous_lifetime_and_models_match'])
         self.assertNotIn('root_relative_max_bone_step',result)
+
+    def test_helper_and_named_joint_diagnostics_remain_separate(self):
+        before=actor();before['pawn']['names']=['pelvis','wpn','hand_R','eye_target']
+        before['pawn']['records'].append([0,0,0,1,0,0,0,1])
+        after=copy.deepcopy(before);after['pawn']['records'][3][2]=100
+        after['pawn']['records'][2][2]=2
+        result=compact_pose(after,before)
+        self.assertEqual(result['root_relative_max_bone_step'],100)
+        self.assertEqual(result['root_relative_max_joint_step'],2)
+        self.assertEqual(result['root_relative_max_joint'],'hand_R')

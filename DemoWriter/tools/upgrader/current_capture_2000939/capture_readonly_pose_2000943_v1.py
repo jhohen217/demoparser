@@ -273,6 +273,8 @@ def main(argv=None):
                 end_labels=re.findall(r'Marked tick (\d+) in',end_text)
                 window.update(refusals=dict(refused),paused_end_clock_before=end_before,paused_end_clock_after=end_after,
                               paused_end_console_labels=[int(x) for x in end_labels],
+                              actual_wall_seconds=round(time.monotonic()-begin,6),sample_limit=1000,
+                              sample_limit_reached=len(window['rows'])>=1000,
                               paused_end_clock_matches_console=len(end_labels)==1 and
                               end_before['normalized_tick_readonly_candidate']==int(end_labels[0])==
                               end_after['normalized_tick_readonly_candidate'])
@@ -307,8 +309,10 @@ def main(argv=None):
         report['alias_removed'] = not alias.exists(); save()
     print(json.dumps(dict(state=report['state'], failures=report['failures'],
                           actor_observations=sum(len(s['actors']) for s in report['samples']),
+                          running_observations=sum(len(w['rows']) for w in report.get('running_windows',[])),
                           report=str(args.out/'result.json'), owned_process_closed=report['owned_process_closed'])))
-    return 0 if report['state'] == 'observations_collected' and any(s['actors'] for s in report['samples']) else 1
+    accepted=any(s['actors'] for s in report['samples']) or any(w['rows'] for w in report.get('running_windows',[]))
+    return 0 if report['state']=='observations_collected' and accepted else 1
 
 
 if __name__ == '__main__':

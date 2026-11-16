@@ -2,6 +2,13 @@
 import math
 
 
+# Named joint diagnostics are additional measurements, not a claim that all
+# other bones are invisible. Keep the all-bone maximum alongside this subset.
+JOINTS = frozenset(['pelvis', 'spine_0', 'spine_1', 'spine_2', 'spine_3', 'neck_0', 'head_0']+
+                   [name+'_'+side for name in ('clavicle','arm_upper','arm_lower','hand',
+                                               'leg_upper','leg_lower','ankle') for side in ('L','R')])
+
+
 def unit(q):
     length = math.sqrt(sum(x*x for x in q))
     if not math.isfinite(length) or length < .5:
@@ -58,4 +65,10 @@ def compact_pose(actor, previous=None):
                        root_relative_max_bone_step=max(distances),
                        root_relative_max_bone=pawn['names'][maximum],
                        root_relative_max_angle_degrees=max(angles))
+            joints=[i for i,name in enumerate(pawn['names']) if name in JOINTS]
+            if joints:
+                at=max(joints,key=distances.__getitem__)
+                row.update(named_joint_count=len(joints),root_relative_max_joint_step=distances[at],
+                           root_relative_max_joint=pawn['names'][at],
+                           root_relative_max_joint_angle_degrees=max(angles[i] for i in joints))
     return row
