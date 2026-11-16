@@ -1,4 +1,4 @@
-"""Use the pinned external converter with an audited r22 opening adapter.
+"""Use the pinned external converter with a clock-checked old Nuke opening adapter.
 
 Writes a candidate and offline evidence. Native/visual qualification is separate.
 """
@@ -38,9 +38,15 @@ def one_field(data, tag):
     return values[0]
 
 
-def normalize_r22(data):
-    io.require(sha(data) == R22_SHA, 'Opening adapter is qualified only for the exact r22 source')
+def normalize_opening(data):
     rows = list(wire.frames(data))
+    headers = [r for r in rows if r[1] & ~64 == 1]
+    io.require(len(headers) == 1, 'Unique demo header required')
+    header = {n: v for n, w, v, raw in wire.fields(payload(headers[0]))}
+    io.require((header.get(2), header.get(5), header.get(13)) == (14055, b'de_nuke', 10231),
+               'Opening adapter requires the tested 14055/10231 Nuke family')
+    start_tick = header.get(15)
+    io.require(type(start_tick) is int and start_tick > 0, 'Recorded source clock origin required')
     checkpoints = [r for r in rows if r[1] & ~64 == 13 and r[2] == 1]
     openings = [r for r in rows if r[1] & ~64 == 7 and r[2] == 0]
     io.require(len(checkpoints) == len(openings) == 1 and
@@ -54,11 +60,15 @@ def normalize_r22(data):
     before = list(wire.messages(one_field(old_packet, 3)))
     io.require(set(m[0] for m in before) == {4, 55, 76, 207, 208}, 'Unexpected earlier-epoch message')
     events = [m for m in before if m[0] == 207]
-    io.require(len(events) == 33, 'Exact opening game events required')
+    io.require(events, 'Opening game events required')
     tick = lambda msg: next(v for n, w, v, raw in wire.fields(msg[1]) if n == 1 and w == 0)
     old_tick = tick(next(m for m in before if m[0] == 4))
     new_tick = tick(snapshot[0])
-    io.require((old_tick, new_tick) == (9948, 136668), 'Opening epochs changed')
+    first = [r for r in rows if r[1] & ~64 == 7 and r[2] == 2]
+    io.require(len(first) == 1, 'Unique first ordinary clip update required')
+    next_ticks = [tick(m) for m in wire.messages(one_field(payload(first[0]), 3)) if m[0] == 4]
+    io.require(old_tick < start_tick and new_tick == start_tick+1 and next_ticks == [start_tick+2],
+               'Earlier warmup epoch and exact opening clock continuity required')
     bits = bitarray(endian='little')
     for msg in events + snapshot:
         bits.extend(msg[2])
@@ -81,9 +91,30 @@ def normalize_r22(data):
                all(a[4] == b[4] for a, b in zip(rows, after) if a[0] != opening[0]),
                'Only the opening packet may change; ticks/checkpoints must remain')
     return bytes(out), dict(changed_frames=1, preserved_frames=len(rows)-1, total_frames=len(rows),
-                            preserved_opening_events=33, prior_server_tick=old_tick,
+                            preserved_opening_events=len(events), prior_server_tick=old_tick,
                             opening_server_tick=new_tick, checkpoint_tick=1,
                             source_unchanged=True, native_equivalence_proven=False)
+
+
+def normalize_r22(data):
+    io.require(sha(data) == R22_SHA, 'Opening adapter is qualified only for the exact r22 source')
+    return normalize_opening(data)
+
+
+def needs_opening_adapter(data):
+    rows = list(wire.frames(data))
+    headers = [r for r in rows if r[1] & ~64 == 1]
+    if len(headers) != 1:
+        return False
+    header = {n: v for n, w, v, raw in wire.fields(payload(headers[0]))}
+    if (header.get(2), header.get(5), header.get(13)) != (14055, b'de_nuke', 10231):
+        return False
+    zero = [r for r in rows if r[1] & ~64 == 7 and r[2] == 0]
+    if len(zero) != 1 or not isinstance(header.get(15), int):
+        return False
+    ticks = [v for m in wire.messages(one_field(payload(zero[0]), 3)) if m[0] == 4
+             for n, w, v, raw in wire.fields(m[1]) if n == 1 and w == 0]
+    return len(ticks) == 1 and ticks[0] < header[15]
 
 
 def event_rows(path):
@@ -104,7 +135,7 @@ def main(argv=None):
     io.require(tool['sha256'] == EXE_SHA, 'Exact tested external converter required')
     data = args.demo.read_bytes()
     io.require(sha(data) == source['sha256'], 'Source changed')
-    adapted, normalization = normalize_r22(data) if source['sha256'] == R22_SHA else (data, None)
+    adapted, normalization = normalize_opening(data) if needs_opening_adapter(data) else (data, None)
     args.out.mkdir()
     prepared = args.out/'prepared.dem'
     candidate = args.out/'candidate.dem'
