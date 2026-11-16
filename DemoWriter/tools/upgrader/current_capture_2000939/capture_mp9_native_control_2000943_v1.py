@@ -42,11 +42,15 @@ def movement_extent(rows):
                      rows[-1].get('scene_origin',rows[-1]['pawn_root']))
 
 
-def motion_actions(stance_transitions=False,runway=(-1947,-965,-400,0)):
+def motion_actions(stance_transitions=False,runway=(-1947,-965,-400,0),fire_settle_seconds=0):
     actions=[('forward',['+forward'],['-forward'],1.5),('backward',['+back'],['-back'],1.5),
         ('left',['+left'],['-left'],1),('right',['+right'],['-right'],1),
         ('crouch_forward',['+duck','+forward'],['-forward','-duck'],1.5),
         ('turn',['setang 0 90 0'],[],.7),('fire',['+attack'],['-attack'],.3),('reload',['+reload'],['-reload'],2.5)]
+    io.require(math.isfinite(fire_settle_seconds) and 0<=fire_settle_seconds<=2,
+               'Bounded fire-to-idle reference pause required')
+    if fire_settle_seconds:
+        actions.insert(-1,('fire_settle',[],[],fire_settle_seconds))
     if stance_transitions:
         for i in range(3):
             actions.extend([(f'transition_reset_{i}',runway_commands(runway),[],.6),
@@ -71,12 +75,19 @@ def main():
     parser.add_argument('--verify-runway',action='store_true',help='Verify a level five-second movement route before collecting transition controls')
     parser.add_argument('--vary-draw-phase',action='store_true',help='Counterbalance moving-draw approach durations over five gait phases')
     parser.add_argument('--draw-view-turn',type=float,default=0,help='Turn view by up to30degrees during each draw to sample ordinary turning motion')
+    parser.add_argument('--fire-settle-seconds',type=float,default=0,
+                        help='Observe up to two seconds of fire-to-idle before reloading')
+    parser.add_argument('--normal-reload',action='store_true',
+                        help='Release reload after 50ms while continuing numeric observation, avoiding hold-to-stealth reload')
     args=parser.parse_args();fresh_directory(args.out)
     weapons=selected_weapons(args.weapons)
     catalog=weapon_controls(weapons);controls={w['weapon']:w for w in catalog['weapons']}
     io.require(math.isfinite(args.draw_view_turn) and abs(args.draw_view_turn)<=30,'Bounded draw view turn required')
     io.require(not args.stance_transitions or args.motion,'Stance transitions require motion controls')
     io.require(not args.redraw_after_shot or args.redraws>0,'Shot/redraw control requires a redraw count')
+    io.require(not (args.normal_reload or args.fire_settle_seconds) or args.motion,
+               'Action timing controls require --motion')
+    motion_actions(args.stance_transitions,fire_settle_seconds=args.fire_settle_seconds)
     motion_weapons=weapons if args.weapons is not None else ['mp9']
     existing=subprocess.run(['powershell.exe','-NoProfile','-Command',
                              'if(Get-Process cs2 -ErrorAction SilentlyContinue){exit 1}'],capture_output=True)
@@ -92,6 +103,7 @@ def main():
                 frames_saved=0,dll_injection=False,process_memory_writes=0,engine_function_calls=0,
                 samples=[],refusals=[],conversion_qualified=False,native_phase_qualified=False)
     report.update(motion_requested=args.motion,motion_windows=[],requested_weapons=weapons,requested_team=args.team)
+    report.update(fire_settle_seconds=args.fire_settle_seconds,normal_reload_requested=args.normal_reload)
     report.update(redraws_requested=args.redraws,redraw_after_shot=args.redraw_after_shot)
     report.update(stance_transitions_requested=args.stance_transitions,crouched_redraws_requested=args.crouched_redraws)
     report['running_redraws_requested']=args.running_redraws
@@ -167,7 +179,7 @@ def main():
                     read(.1)
                 send('+forward')
                 probe=dict(runway=list(candidate),rows=[],refusals=[])
-                report['runway_probes'].append(probe);deadline=time.monotonic()+5
+                report['runway_probes'].append(probe);probe_started=time.monotonic();deadline=probe_started+8
                 try:
                     while time.monotonic()<deadline:
                         try:
@@ -175,9 +187,10 @@ def main():
                             probe['rows'].append(dict(pawn_root=value['pawn']['records'][0][:3],
                                                       scene_origin=value['pawn']['scene_origin'],
                                                       client_tick=value['raw_clock']['tick_candidate'],
-                                                      elapsed=5-(deadline-time.monotonic())))
+                                                      elapsed=time.monotonic()-probe_started))
                             if abs(probe['rows'][-1]['scene_origin'][2]-probe['rows'][0]['scene_origin'][2])>4:
                                 probe['left_level_floor']=True;break
+                            if len(probe['rows'])>=3 and movement_extent(probe['rows'])>780:break
                         except (ValueError,OSError) as error:probe['refusals'].append(str(error))
                         read(.08)
                 finally:send('-forward')
@@ -217,12 +230,17 @@ def main():
             io.require(accepted>=3,'Insufficient stable live control observations: '+weapon)
             read(.3)
             if args.motion and weapon in motion_weapons:
-                for name,commands,stop,duration in motion_actions(args.stance_transitions,runway):
+                for name,commands,stop,duration in motion_actions(args.stance_transitions,runway,args.fire_settle_seconds):
                     window=dict(weapon=weapon,action=name,commands=commands,stop_commands=stop,seconds=duration,rows=[],refusals={})
                     report['motion_windows'].append(window);previous=None;refused=collections.Counter()
-                    send('echo MP9_NATIVE_CONTROL_'+name,*commands);deadline=time.monotonic()+duration
+                    send('echo MP9_NATIVE_CONTROL_'+name,*commands);started=time.monotonic();deadline=started+duration
+                    release_at=started+.05 if args.normal_reload and name=='reload' else None
                     try:
                         while time.monotonic()<deadline:
+                            if release_at is not None and time.monotonic()>=release_at:
+                                send(*stop)
+                                window['release_after_seconds']=time.monotonic()-started
+                                release_at=None
                             try:
                                 value=observer.fast_actor(cached)
                                 row=compact_pose(value,previous)

@@ -1,0 +1,227 @@
+{
+  "schema": "source-gun-action-timing-progress.2000943.v1",
+  "outcome": "Installed-resource timing and source fire/reload events reproduce every complete vector in two new genuine normal-reload controls. A prior AK reference also matches through the ordinary reload interruption, before its separate stealth reload begins.",
+  "target_client": 2000943,
+  "protocol": 14197,
+  "evidence": [
+    {
+      "evidence": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-ak-action-proof-2000943-v2\\proof.json",
+        "bytes": 78042,
+        "sha256": "B3320154C1C73821CAFDF2FA00970F6A318FCF0CD3809C9730F8F21653068692"
+      },
+      "weapon": "weapon_ak47",
+      "window": [
+        1386,
+        1712
+      ],
+      "samples": 327,
+      "full_vector_exact": 327,
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ak-normal-reload-timing-control-2000943-v1\\source-control.dem",
+        "bytes": 509905,
+        "sha256": "5F1E94C0EE1B50CB5B8ED8F8F80EC480AC19D00ABF1B61A61DDC5BEC11AB39A7"
+      }
+    },
+    {
+      "evidence": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-mp9-action-proof-2000943-v2\\proof.json",
+        "bytes": 77558,
+        "sha256": "C98C935FE12D0F1679DEDC73659527F406CF28DC5EA1716044D52FDE4702A706"
+      },
+      "weapon": "weapon_mp9",
+      "window": [
+        1408,
+        1732
+      ],
+      "samples": 325,
+      "full_vector_exact": 325,
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\mp9-normal-reload-timing-control-2000943-v1\\source-control.dem",
+        "bytes": 512675,
+        "sha256": "9907E7E772337CE710059CB6D7C15EE949A51D5893C9B6310090C3E7376A2CDB"
+      }
+    },
+    {
+      "evidence": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-ak-overlap-action-proof-2000943-v1\\proof.json",
+        "bytes": 17902,
+        "sha256": "FF20CA72AE8467977169F08E2CD9341AB7FDE95936470E979BA2250C74A77A6E"
+      },
+      "weapon": "weapon_ak47",
+      "window": [
+        1832,
+        1897
+      ],
+      "samples": 66,
+      "full_vector_exact": 66,
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ak-native-transition-control-2000943-v6\\source-control.dem",
+        "bytes": 1407717,
+        "sha256": "B3A2235476CC89CC553C7F1E5B8B3B780DCC0B9DB794834CC368D0ECD881EE9F"
+      }
+    }
+  ],
+  "new_native_controls": [
+    {
+      "receipt": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ak-normal-reload-timing-control-2000943-v1\\result.json",
+        "bytes": 447960,
+        "sha256": "8101D20DCECE13DACD98C5E31B52C813898CEE92ADD8790116A38978F237096F"
+      },
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ak-normal-reload-timing-control-2000943-v1\\source-control.dem",
+        "bytes": 509905,
+        "sha256": "5F1E94C0EE1B50CB5B8ED8F8F80EC480AC19D00ABF1B61A61DDC5BEC11AB39A7"
+      },
+      "owned_process_closed": true,
+      "owned_record_retired": true,
+      "runtime_unchanged": true,
+      "frames_saved": 0,
+      "reload_release_after_seconds": [
+        0.0930000000007567
+      ]
+    },
+    {
+      "receipt": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\mp9-normal-reload-timing-control-2000943-v1\\result.json",
+        "bytes": 447979,
+        "sha256": "141488833CB0E7FA2157E19358076E733282C6138ED6A0825181B4755D4AD92D"
+      },
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\mp9-normal-reload-timing-control-2000943-v1\\source-control.dem",
+        "bytes": 512675,
+        "sha256": "9907E7E772337CE710059CB6D7C15EE949A51D5893C9B6310090C3E7376A2CDB"
+      },
+      "owned_process_closed": true,
+      "owned_record_retired": true,
+      "runtime_unchanged": true,
+      "frames_saved": 0,
+      "reload_release_after_seconds": [
+        0.06300000000192085
+      ]
+    }
+  ],
+  "fresh_normal_control_ticks": 652,
+  "fresh_normal_control_full_vectors_exact": 652,
+  "earlier_fire_to_reload_ticks": 66,
+  "earlier_fire_to_reload_full_vectors_exact": 66,
+  "resource_evidence": [
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-action-timing-2000943-v1\\resource-extraction-v2.json",
+      "bytes": 8603,
+      "sha256": "500B0F032DA47B07DCEA858D2B23376BA29E4AABE7E64E4C510A2A11189B6BC6"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-action-timing-2000943-v1\\mp9-resource-extraction.json",
+      "bytes": 4566,
+      "sha256": "73EECC930D8371FFC4B01FF90722971EAC335A8F88CC2DB958E7873658460E90"
+    }
+  ],
+  "source_behavior": {
+    "source_events_reset_shoot_clock": true,
+    "prior_output_time_retained_on_reset": true,
+    "layer_nodes_selected_from_compiled_base_chains": true,
+    "first_fire_tick_keeps_evaluated_outgoing_action_layer": true,
+    "return_to_idle_from_compiled_timed_event": true,
+    "normal_reload_entry_and_exit_from_compiled_clips": true,
+    "reload_clip_stages_share_resource_verified": true,
+    "source_action_rate_and_tick_interval_used": true,
+    "donor_timing_bytes_copied": false,
+    "graph_state_machine_reimplemented": false,
+    "mp9_timing_constants_added": false,
+    "resource_variation_case_note": "The exact lower-case mp9 VPK resource declares authored variation Mp9; metadata comparison now tolerates case while resource selection stays exact."
+  },
+  "stealth_reload": {
+    "negative_control": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-action-timing-2000943-v1\\stealth-negative-control.json",
+      "bytes": 883,
+      "sha256": "AC83969FEC91B826E29DCBE7B7750FFD79DA7A81C7F6928ADF1B3870FC66C173"
+    },
+    "reason": "The older held-reload input changes source gameplay state 800 to 802 with m_bIsInStealthReload at tick1898, selecting a different compiled clip. It is explicitly refused by the normal-reload builder.",
+    "full_mixed_reference": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ak-mixed-reload-action-reference-2000943-v1\\reference.json",
+      "bytes": 103431,
+      "sha256": "33C7BA554AF3FB592E22C3D7AADB2ED85CF295C4D91CB97BC0542D58AB3FED5A"
+    },
+    "ordinary_only_overlap_window": [
+      1832,
+      1897
+    ],
+    "qualified": false
+  },
+  "tests": {
+    "count": 45,
+    "result": "passed",
+    "command": "python -B -m unittest tools.upgrader.test_source_action_timing_v1 tools.upgrader.test_viewmodel_timing_sequence_v1 tools.upgrader.test_viewmodel_draw_builder_v1 tools.upgrader.test_network_anim_timing_v1 tools.upgrader.test_native_render_clock_v1 tools.upgrader.test_numeric_hlae_streams_v1 tools.upgrader.test_inmemory_matte_consumer_v1 tools.upgrader.current_capture_2000939.test_weapon_control_selection_2000943_v1"
+  },
+  "source_files": [
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\source_action_timing_v1.py",
+      "bytes": 16701,
+      "sha256": "308D22E5647FBAF06E3E8403632541DF45D830AEFFA395193E5C0B1BE97F0A04"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\audit_viewmodel_actions_v1.py",
+      "bytes": 7066,
+      "sha256": "88AB1CE69BEFF9A8D55A3202E4BB3C32D41CA9DE350CFD87811F1A7F1B0B82D9"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\prove_source_action_timing_v1.py",
+      "bytes": 5316,
+      "sha256": "022166BBE99CD2B25C40346B67D9B249F8AE0606BEECF7EAC6305F6E350CD93A"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\test_source_action_timing_v1.py",
+      "bytes": 6010,
+      "sha256": "94FEC6381288CD28967A05A1F6A4C2AACA3CBD85980AF43C4FA38176AB221A56"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\capture_mp9_native_control_2000943_v1.py",
+      "bytes": 23346,
+      "sha256": "1D90B6250C3990E68E8B6380DF39DCB132155EB6146C53E1E8A44B581C0437E2"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\test_weapon_control_selection_2000943_v1.py",
+      "bytes": 2573,
+      "sha256": "49D03C71684561641EC9855CE6F675921875A43458B4B9A652BDA2E95DD5F7D4"
+    }
+  ],
+  "qualification_limits": [
+    "These compare generated timing vectors against genuine current-build recordings; no whole-match candidate with the new action timing was played or promoted this turn.",
+    "The source must begin in proven static idle, hold the same exact weapon generation, use constant action speed and have inactive overlay tracks. Empty-ammo and changing-rate cases remain unqualified.",
+    "An ordinary reload may start from firing or static idle. Reload interrupting a return transition and subsequent stealth reload are explicitly unsupported.",
+    "Only AK47 and MP9 normal actions were checked here. Other weapons and variants need their own resource selections and independent native reference checks.",
+    "The capture source includes the earlier pending runway timeout/distance refinement; --verify-runway was not exercised by these action controls."
+  ],
+  "remaining": [
+    "Resolve outgoing knife reset and clipped opening history, including same-graph item switches.",
+    "Complete ordinary firing/reload interruptions, inspect, scope/silencer/burst, grenades/C4, knife attacks, active overlays and conditional weapon branches for the original 14055 inputs. Keep the separate current-control stealth path refused until it is needed and qualified.",
+    "Derive legacy neutral action/opening intents from available 14055 fields and events, compose all timing primitives in one generation-qualified pawn pass, and write current values at ordinary packets and checkpoints.",
+    "Run full upgraded-match native rendering, body/weapon attachment, event, EOF/seek, animation seam, model/skin and map presentation qualification; integrate qualified stages into upgrade_demo.py and commit."
+  ],
+  "retention": {
+    "new_native_demos": "Two small genuine references retained as current reproduction inputs; no frames/videos or full-match copies were generated.",
+    "compiled_metadata": "Only selected installed compiled resources and metadata are extracted on Dockcase. The existing codec/reference inputs remain current.",
+    "full_raw_field_exports_retained": false
+  },
+  "frames_saved": 0,
+  "video_files_saved": 0,
+  "new_full_match_demo_copies_created": 0,
+  "current_upgrader_inputs_preserved": true,
+  "full_match_action_timing_grafted": false,
+  "conversion_qualified": false,
+  "promoted": false,
+  "original_r22_priority": {
+    "inventory": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-action-timing-2000943-v1\\original-r22-action-inventory.json",
+      "bytes": 1929,
+      "sha256": "E4BC75789194CEBA7801DD5B09D0FDECB5979849BD74593362182BB147C9DC4F"
+    },
+    "source_fire_events": 187,
+    "source_reload_events": 5,
+    "ak_and_mp9_fire_events": 129,
+    "note": "129 events use the two gun families checked here. This is event coverage, not proof that 129 converted actions or the full round now render correctly.",
+    "integration_requirement": "These newer gameplay-animation state/rate/stealth symbols are absent from the original sendtable symbol table. The legacy extractor must derive neutral action and opening-state intents from old fields and events rather than assume the current control fields exist."
+  }
+}

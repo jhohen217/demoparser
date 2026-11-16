@@ -27,6 +27,14 @@ class WeaponControlSelection(unittest.TestCase):
             for cmd in stop:pressed.discard(cmd[1:])
         self.assertEqual(enters,3);self.assertFalse(pressed)
 
+    def test_fire_settle_releases_attack_before_the_reload_window(self):
+        actions=motion_actions(fire_settle_seconds=1.2)
+        self.assertEqual([row[0] for row in actions[-3:]],['fire','fire_settle','reload'])
+        self.assertEqual(actions[-3][2],['-attack'])
+        self.assertEqual(actions[-2],('fire_settle',[],[],1.2))
+        for value in (-1,3,float('nan'),float('inf')):
+            with self.assertRaises(ValueError):motion_actions(fire_settle_seconds=value)
+
     def test_runway_applies_to_every_cycle_and_stationary_reads_are_not_motion(self):
         resets=[commands for name,commands,_,_ in motion_actions(True,(-1947,-965,-400,90))
                 if name.startswith('transition_reset_')]
