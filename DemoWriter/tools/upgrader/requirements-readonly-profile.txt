@@ -1,0 +1,4 @@
+# Offline PE/schema/RTTI discovery used to prepare guarded read-only profiles.
+-r requirements-readonly-pose.txt
+numpy==2.2.6
+capstone==5.0.9
