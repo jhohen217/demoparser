@@ -1,0 +1,71 @@
+{
+  "schema": "public-upgrader-verified-toolset.20261116.v1",
+  "profile": {
+    "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\upgrader_tools_50814862.json",
+    "bytes": 1365,
+    "sha256": "C4F3DFEE0B5BA0CAF93B081A33A1C28A6547FBCE56C386F5D7C3FB2D975A6715"
+  },
+  "source_commit": "50814862099e82ae0e79ddaa86dee82543b41c48",
+  "tests": {
+    "run": 43,
+    "passed": 42,
+    "skipped": 1,
+    "reason": "Optional historical H: manifest fixture absent",
+    "log": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\clean-source-build-20261116-v1\\public-toolset-regression.log",
+      "bytes": 7769,
+      "sha256": "73819A4DBEE47C00F3859356C4CF0F50F97546CFF0A4F23C0AC695512421546E"
+    }
+  },
+  "cases": [
+    {
+      "case": "r22",
+      "receipt": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\external-r22-clean-tools-20261116-v1\\receipt.json",
+        "bytes": 6420,
+        "sha256": "EF1D599F028A95A632FAF3626FB6A20F3485E1A732A118EE5179E1ACC48807C3"
+      },
+      "canonical_output": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\external-r22-public-20261116-v1\\candidate.dem",
+        "bytes": 13421589,
+        "sha256": "AB75B06AF5FDBDDF9DA6903AF86221DF633B95E31DDA1A66933F2C7BB402E441"
+      },
+      "exact_candidate_reproduced": true,
+      "events": {
+        "source": 768,
+        "candidate": 768,
+        "identical_order_and_values": true
+      },
+      "weapon_model_writes": 30,
+      "map_model_writes": 0,
+      "all_five_reviewed_tools_used": true
+    },
+    {
+      "case": "r19",
+      "receipt": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\external-r19-clean-tools-20261116-v1\\receipt.json",
+        "bytes": 6427,
+        "sha256": "CC3CF49580E63B7423F48D25EF02BB7BA2E24A97B85F362351EA56FF69EC7C98"
+      },
+      "canonical_output": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\external-r19-map-models-20261116-v1\\candidate.dem",
+        "bytes": 17246609,
+        "sha256": "9F54668F372EC1B3172538B30D979806DD5822C77600C97B48F5B4C7BF428C3D"
+      },
+      "exact_candidate_reproduced": true,
+      "events": {
+        "source": 859,
+        "candidate": 859,
+        "identical_order_and_values": true
+      },
+      "weapon_model_writes": 26,
+      "map_model_writes": 12,
+      "all_five_reviewed_tools_used": true
+    }
+  ],
+  "legacy_binaries_unchanged": true,
+  "frames_saved": 0,
+  "new_native_run_required_for_identical_outputs": false,
+  "conversion_qualified": false,
+  "promoted": false
+}

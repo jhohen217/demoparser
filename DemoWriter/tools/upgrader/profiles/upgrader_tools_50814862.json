@@ -1,0 +1,27 @@
+{
+  "schema": "upgrader-toolset.v1",
+  "source_commit": "50814862099e82ae0e79ddaa86dee82543b41c48",
+  "evidence": "DemoWriter/reports/current-native-pose-2000943-20261116/CLEAN_BUILD.json",
+  "tools": {
+    "demo-writer": {
+      "path": ".scratch/demo-upgrader/clean-source-build-20261116-v1/target/release/demo-writer.exe",
+      "sha256": "B9F50D1552DE3B61BD854F987C0046AE93000AB9EC864072CB5895DF14B53CB6"
+    },
+    "schedule-entity-fields": {
+      "path": ".scratch/demo-upgrader/clean-source-build-20261116-v1/target/release/schedule-entity-fields.exe",
+      "sha256": "48124291A5071F7498ABDE18E9EE990E64CB7B8619EC7A7DDD8EF82458C0949B"
+    },
+    "audit-entity-fields": {
+      "path": ".scratch/demo-upgrader/clean-source-build-20261116-v1/target/release/audit-entity-fields.exe",
+      "sha256": "1D1769A729BA2F1C2F375907DEFA82CD325DAD479F69F458486319089B4F4621"
+    },
+    "audit-typed-resource-handles": {
+      "path": ".scratch/demo-upgrader/clean-source-build-20261116-v1/target/release/audit-typed-resource-handles.exe",
+      "sha256": "9230998FBD170E6C00C56A6B5BF9189E50A1257C27CA337246383438368F15C0"
+    },
+    "inspect-entity-events": {
+      "path": ".scratch/demo-upgrader/clean-source-build-20261116-v1/target/release/inspect-entity-events.exe",
+      "sha256": "6529529697AABE717E0183BF1B703B1C30318B7236A576C3357C5CB0D74B082C"
+    }
+  }
+}

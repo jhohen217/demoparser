@@ -51,7 +51,7 @@ def plan(audit,geometry,reference):
     return dict(writes=list(writes.values())),mapping,list(entities.values())
 
 
-def repair(source,work,output,reference_path):
+def repair(source,work,output,reference_path,*,toolset=None):
     source,work,output=Path(source),Path(work),Path(output)
     fresh_directory(work);io.require(output.is_absolute() and output.is_relative_to(io.SCRATCH) and not output.exists(),
                                    'Fresh Dockcase candidate required')
@@ -68,11 +68,16 @@ def repair(source,work,output,reference_path):
             registered.setdefault(name,[]).append(record)
     current={m['path'].removesuffix('_c') for m in reference['models']}
     legacy={p+'_c':f'0x{resource_id(p):016X}' for p in registered if WINDOW.fullmatch(p+'_c') and p not in current}
-    work.mkdir();typed=io.ROOT/'DemoWriter/target/release/audit-typed-resource-handles.exe'
-    reader=io.ROOT/'DemoWriter/target/release/audit-entity-fields.exe'
-    scheduler=io.ROOT/'DemoWriter/target/release/schedule-entity-fields.exe'
-    inspector=io.ROOT/'DemoWriter/target/release/inspect-entity-events.exe'
-    tools=[io.pin(p) for p in (typed,reader,scheduler,inspector)];io.require(tools[0]['sha256']==TYPED_SHA,'Tested canonical typed reader required')
+    work.mkdir()
+    def selected(name):
+        return toolset.tool(name) if toolset else io.ROOT/'DemoWriter/target/release'/(name+'.exe')
+    typed,reader,scheduler,inspector=map(selected,('audit-typed-resource-handles','audit-entity-fields',
+                                                'schedule-entity-fields','inspect-entity-events'))
+    tools=[io.pin(p) for p in (typed,reader,scheduler,inspector)]
+    if toolset:
+        toolset.check_unchanged()
+    else:
+        io.require(tools[0]['sha256']==TYPED_SHA,'Tested canonical typed reader required')
     ids=work/'legacy-window-ids.json';ids.write_text(json.dumps(dict(candidate_path_resource_ids=legacy),indent=2)+'\n')
     receipt=dict(schema='nuke-brush-model-repair.v1',producer=io.pin(__file__),source=source_ref,reference=reference_ref,
                  installed_map=map_ref,tools=tools,legacy_manifest_paths=len(legacy),writes=0,

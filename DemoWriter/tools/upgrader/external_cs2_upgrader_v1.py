@@ -12,6 +12,7 @@ import sys
 
 from .current_capture_2000938 import destination_dockcase_v1 as io
 from .dockcase_output_path_v1 import fresh_directory
+from .current_toolset_v1 import Toolset
 
 TOOLS = Path(__file__).resolve().parents[1]
 if str(TOOLS) not in sys.path:
@@ -133,6 +134,7 @@ def main(argv=None):
     io.require(1 <= args.threads <= 16, 'Bounded converter threads required')
     source, tool = io.pin(args.demo), io.pin(args.exe)
     io.require(tool['sha256'] == EXE_SHA, 'Exact tested external converter required')
+    toolset = Toolset()
     data = args.demo.read_bytes()
     io.require(sha(data) == source['sha256'], 'Source changed')
     adapted, normalization = normalize_opening(data) if needs_opening_adapter(data) else (data, None)
@@ -144,6 +146,7 @@ def main(argv=None):
     prepared.write_bytes(adapted)
     receipt = dict(schema='external-cs2-upgrade.v1', producer=io.pin(__file__), source=source, converter=tool,
                    normalization=normalization, prepared=io.pin(prepared), status='PREPARED',
+                   toolset=toolset.receipt(),
                    conversion_qualified=False, native_playback_qualified=False, promotion=False)
     def save():
         (args.out/'receipt.json').write_text(json.dumps(receipt, indent=2)+'\n', encoding='utf8')
@@ -159,7 +162,7 @@ def main(argv=None):
     receipt['converter_output'] = io.pin(converted)
     try:
         from .repair_inherited_weapon_models_v1 import repair
-        model_ref, model_report = repair(converted,args.out/'models',weapons)
+        model_ref, model_report = repair(converted,args.out/'models',weapons,toolset=toolset)
         receipt['weapon_models'] = dict(receipt=model_ref,writes=model_report['writes'],status=model_report['status'])
     except Exception:
         receipt['status'] = 'MODEL_REPAIR_FAILED'; save()
@@ -167,7 +170,7 @@ def main(argv=None):
     try:
         from .repair_nuke_brush_models_v1 import repair as repair_brushes
         map_ref,map_report=repair_brushes(weapons,args.out/'map-models',candidate,
-                                         Path(__file__).parent/'profiles/nuke_windows_2000943.json')
+                                         Path(__file__).parent/'profiles/nuke_windows_2000943.json',toolset=toolset)
         receipt['map_models']=dict(receipt=map_ref,writes=map_report['writes'],status=map_report['status'])
     except Exception:
         receipt['status']='MAP_MODEL_REPAIR_FAILED';save()
@@ -176,7 +179,7 @@ def main(argv=None):
     old_events, new_events = event_rows(args.demo), event_rows(candidate)
     receipt['events'] = dict(source=len(old_events), candidate=len(new_events),
                             identical_order_and_values=old_events == new_events)
-    writer = io.ROOT/'DemoWriter/target/release/demo-writer.exe'
+    writer = toolset.tool('demo-writer')
     receipt['structural_reader'] = io.pin(writer)
     for name, cmd in (
         ('structural', [str(writer), 'verify', str(candidate)]),
@@ -190,6 +193,7 @@ def main(argv=None):
             receipt['status'] = 'OFFLINE_AUDIT_FAILED'; save()
             raise ValueError(name+' failed')
     io.require(io.pin(args.demo) == source and io.pin(args.exe) == tool, 'Inputs changed during conversion')
+    toolset.check_unchanged()
     receipt['status'] = 'OFFLINE_CHECKED_CANDIDATE' if old_events == new_events else 'EVENT_MISMATCH'
     receipt['limitations'] = 'External output targets protocol14155. Latest-build playback, rendering, bone accuracy, weapons, skins and broader inputs require independent qualification.'
     save()

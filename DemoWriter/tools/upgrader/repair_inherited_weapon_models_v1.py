@@ -49,7 +49,7 @@ def create_schedule(audit, mapping):
     return dict(writes=list(writes.values())), used
 
 
-def repair(source, work, output):
+def repair(source, work, output, *, toolset=None):
     source, work, output = Path(source), Path(work), Path(output)
     fresh_directory(work)
     io.require(output.is_absolute() and output.is_relative_to(io.SCRATCH) and not output.exists(), 'Fresh Dockcase candidate required')
@@ -57,10 +57,13 @@ def repair(source, work, output):
     source_ref = io.pin(source)
     data = source.read_bytes()
     candidates, mapping, _ = discover_counterparts(data)
-    typed = io.ROOT/'DemoWriter/target/release/audit-typed-resource-handles.exe'
-    scheduler = io.ROOT/'DemoWriter/target/release/schedule-entity-fields.exe'
+    typed = toolset.tool('audit-typed-resource-handles') if toolset else io.ROOT/'DemoWriter/target/release/audit-typed-resource-handles.exe'
+    scheduler = toolset.tool('schedule-entity-fields') if toolset else io.ROOT/'DemoWriter/target/release/schedule-entity-fields.exe'
     typed_ref, scheduler_ref = io.pin(typed), io.pin(scheduler)
-    io.require(typed_ref['sha256'] == TYPED_SHA, 'Tested typed resource reader required')
+    if toolset:
+        toolset.check_unchanged()
+    else:
+        io.require(typed_ref['sha256'] == TYPED_SHA, 'Tested typed resource reader required')
     work.mkdir()
     ids = work/'candidate-ids.json'
     ids.write_text(json.dumps(dict(candidate_path_resource_ids={p:f'0x{resource_id(p.removesuffix("_c")):016X}'
