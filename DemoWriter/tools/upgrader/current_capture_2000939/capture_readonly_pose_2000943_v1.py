@@ -38,6 +38,8 @@ def main(argv=None):
     parser.add_argument('--skip-owner-inventory', action='store_true')
     parser.add_argument('--fast', action='store_true', help='Use guarded paired array reads after model metadata validation')
     parser.add_argument('--control-recording', type=Path, help='Closed genuine current-build control receipt to replay')
+    parser.add_argument('--map-model-receipt', type=Path, help='Geometry-checked map correction receipt to observe')
+    parser.add_argument('--map-before', action='store_true', help='Observe that receipt original for a missing-model control')
     parser.add_argument('--run-seconds', type=float, default=0, help='Bounded running numeric window after each paused sample')
     parser.add_argument('--run-timescale', type=float, default=.25)
     args = parser.parse_args(argv)
@@ -48,7 +50,17 @@ def main(argv=None):
                'Bounded running window and playback rate required')
     io.require(args.follow_player is None or re.fullmatch(r'[A-Za-z0-9_. -]{1,64}',args.follow_player),
                'Simple exact player name required')
-    if args.control_recording:
+    map_models=None
+    io.require(not args.map_before or args.map_model_receipt,'Map-before requires a map receipt')
+    if args.map_model_receipt:
+        io.require(args.control_recording is None and args.demo is None and args.sha256 is None and
+                   args.only_pawn is None and not args.run_seconds,'Map receipt supplies a static-model observation')
+        boundary_ref,map_models=io.document(args.map_model_receipt)
+        io.require(map_models['schema']=='nuke-brush-model-repair.v1' and
+                   map_models['status']=='GEOMETRY_AND_RESOURCES_CHECKED','Checked map correction required')
+        identity=map_models['source'] if args.map_before else map_models['output']
+        demo=Path(identity['path']);expected_sha=identity['sha256'];actors={}
+    elif args.control_recording:
         io.require(args.demo is None and args.sha256 is None,'Control receipt supplies the recorded demo identity')
         boundary_ref, control = io.document(args.control_recording)
         io.require(control['schema']=='native-weapon-idle-control.2000943.v1' and control['state']=='observations_collected' and
@@ -92,6 +104,8 @@ def main(argv=None):
                   native_pose_qualified=False, conversion_qualified=False, promoted=False)
     if args.control_recording:
         report['schema']='owned-readonly-genuine-control-playback.2000943.v1'
+    if map_models:
+        report.update(schema='owned-readonly-map-models.2000943.v1',map_before=args.map_before)
     report.update(follow_player=args.follow_player,selected_pawns=list(actors),paused_settle_seconds=args.settle,
                   fast_mode=args.fast)
     if args.run_seconds:
@@ -159,6 +173,9 @@ def main(argv=None):
         else:
             raise ValueError('Nuke load was not observed')
         observer = OwnedReader(process)
+        if map_models:
+            io.require(observer.modules['client.dll']['sha256']==map_models['client_sha256'],
+                       'Static-model native profile differs from loaded current client')
         report.update(modules=observer.modules, process_birth_filetime=observer.birth,
                       static_candidates=observer.report_ref, state='observing'); save()
         for target in args.ticks:
@@ -182,6 +199,23 @@ def main(argv=None):
             actual = int(labels[0]); before = observer.clock()
             sample = dict(requested_tick=target, actual_paused_console_label=actual,
                           before_clock=before, actors=[], scene_metadata=[], scene_errors=[], errors=[])
+            if map_models:
+                sample.update(map_models=[],expected_absent_models=[],native_absence_checks=[],map_model_errors=[])
+                for binding in map_models['entities']:
+                    events=[e for e in binding['source_events'] if not e['checkpoint'] and e['tick']<=actual]
+                    if not events or events[-1]['kind']=='delete':
+                        sample['expected_absent_models'].append(binding['index'])
+                        try:sample['native_absence_checks'].append(observer.source_generation_presence(binding['index'],binding['wire_handle']))
+                        except (ValueError,OSError) as error:sample['map_model_errors'].append(dict(index=binding['index'],error=str(error)))
+                        continue
+                    try:
+                        first=observer.static_model_entity(binding['index'],binding['wire_handle'],map_models['native_vtables'])
+                        second=observer.static_model_entity(binding['index'],binding['wire_handle'],map_models['native_vtables'])
+                        io.require(first==second,'Static model changed across paired reads')
+                        sample['map_models'].append(dict(two_pass_equal=True,expected_model=binding['expected_model_name'],
+                                                         model_matches_expected=first['model_name']==binding['expected_model_name'],**first))
+                    except (ValueError,OSError) as error:
+                        sample['map_model_errors'].append(dict(index=binding['index'],error=str(error)))
             try:
                 sample['demo_player_before'] = observer.demo_clock()
                 report['runtime_candidates'] = observer.runtime_ref
@@ -310,8 +344,9 @@ def main(argv=None):
     print(json.dumps(dict(state=report['state'], failures=report['failures'],
                           actor_observations=sum(len(s['actors']) for s in report['samples']),
                           running_observations=sum(len(w['rows']) for w in report.get('running_windows',[])),
+                          model_observations=sum(len(s.get('map_models',[])) for s in report['samples']),
                           report=str(args.out/'result.json'), owned_process_closed=report['owned_process_closed'])))
-    accepted=any(s['actors'] for s in report['samples']) or any(w['rows'] for w in report.get('running_windows',[]))
+    accepted=any(s['actors'] or s.get('map_models') for s in report['samples']) or any(w['rows'] for w in report.get('running_windows',[]))
     return 0 if report['state']=='observations_collected' and accepted else 1
 
 

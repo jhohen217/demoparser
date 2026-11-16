@@ -1,0 +1,216 @@
+"""Owned numeric-only direct CS2 playback; no injection or frame capture."""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import socket
+import subprocess
+import time
+import uuid
+
+from ..current_capture_2000938 import destination_dockcase_v1 as io
+from ..dockcase_output_path_v1 import fresh_directory
+from ..read_netcon_tcp_rows_winapi_v1 import read_netcon_tcp_rows
+
+
+def passed(report, seeks):
+    return (report.get('state')=='completed_observations' and report.get('natural_end_observed') is True and
+            not report.get('fatal_lines') and report.get('owned_process_closed') is True and
+            report.get('process_exit_code')==0 and report.get('source_unchanged') is True and
+            report.get('runtime_unchanged') is True and report.get('version_unchanged') is True and
+            report.get('alias_removed') is True and
+            [(s['target'],s['acknowledged']) for s in report.get('seeks',[])]==[(t,True) for t in seeks])
+
+
+def sha(path):
+    with Path(path).open('rb') as f:
+        return hashlib.file_digest(f, 'sha256').hexdigest().upper()
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument('--demo', type=Path, required=True)
+    p.add_argument('--build', type=Path, required=True)
+    p.add_argument('--out', type=Path, required=True)
+    p.add_argument('--last-tick', type=int, default=6570)
+    p.add_argument('--seeks', type=int, nargs='+', default=[1,1000,3840,3841,4800,1000,6200])
+    a = p.parse_args()
+    fresh_directory(a.out)
+    io.require(a.last_tick>0 and all(0<=t<=a.last_tick for t in a.seeks),'Bounded requested demo ticks required')
+    io.require((a.build/'game').resolve()==io.GAME.resolve(),'Installed runtime required')
+    io.ordinary_path(a.demo,(io.ROOT,io.BUNDLE,io.SCRATCH))
+    io.require(not any(r['State']=='Listen' for r in read_netcon_tcp_rows(31397)),'Another session owns NetCon')
+    a.out.mkdir(exist_ok=False)
+    exe = a.build / 'game/bin/win64/cs2.exe'
+    config = a.build / 'game/csgo/steam.inf'
+    source_hash = sha(a.demo)
+    runtime_hash = sha(exe)
+    version = config.read_text()
+    version_hash=sha(config)
+    check = subprocess.run(['powershell.exe', '-NoProfile', '-Command',
+                            'if(Get-Process cs2 -ErrorAction SilentlyContinue){exit 1}'], capture_output=True)
+    if check.returncode:
+        raise RuntimeError('Existing CS2 process')
+    token = 'r22external_' + uuid.uuid4().hex
+    staged = a.build / ('game/csgo/' + token + '.dem')
+    staged.hardlink_to(a.demo)
+    console = a.build / 'game/csgo/console.log'
+    offset = console.stat().st_size if console.exists() else 0
+    process = None
+    sock = None
+    report = dict(source=str(a.demo), source_sha256=source_hash, runtime=str(exe), runtime_sha256=runtime_hash,
+                  producer=io.pin(__file__),steam_inf=version,frames_saved=0,dll_injection=False,
+                  process_memory_writes=0,engine_function_calls=0,seeks=[],state='starting',alias=str(staged))
+    launched = time.monotonic()
+    log = (a.out / 'netcon.private.log').open('w', encoding='utf8')
+
+    def save():
+        temp = a.out / 'result.tmp'
+        temp.write_text(json.dumps(report, indent=2), encoding='utf8')
+        temp.replace(a.out / 'result.json')
+
+    def send(*cmds):
+        for cmd in cmds:
+            log.write('SENT: ' + cmd + '\n'); log.flush()
+            sock.sendall((cmd + '\n').encode())
+
+    def read(seconds):
+        until = time.monotonic() + seconds
+        result = ''
+        while time.monotonic() < until:
+            if process.poll() is not None:
+                raise RuntimeError('Owned CS2 exited with ' + str(process.returncode))
+            sock.settimeout(min(.5, max(.01, until - time.monotonic())))
+            try:
+                data = sock.recv(65536)
+            except socket.timeout:
+                continue
+            if not data:
+                raise RuntimeError('Native console closed')
+            text = data.decode('utf8', 'replace')
+            log.write(text); log.flush(); result += text
+            if any(s in result for s in ('FATAL ERROR', 'REPLAY_INCOMPATIBLE', 'NETWORK_DISCONNECT_MESSAGE_PARSE_ERROR', "Netchan 'DEMO' closed unexpectedly:")):
+                raise RuntimeError('Native playback error: ' + result[-1800:])
+        return result
+
+    def load():
+        send('demo_timescale 1')
+        send('playdemo ' + token)
+        text = ''
+        paused = False
+        deadline = time.monotonic() + 180
+        while time.monotonic() < deadline:
+            text += read(1)
+            if not paused and 'SetIgnorePacketsForResourceLoading(true)' in text:
+                send('demo_pause')
+                paused = True
+            if 'Created physics for de_nuke' in text:
+                send('demo_pause', 'demo_info', 'version')
+                text += read(5)
+                send('demo_pause', 'demo_marktick')
+                text += read(2)
+                return text
+        raise RuntimeError('Map load not observed')
+
+    try:
+        startup = subprocess.STARTUPINFO()
+        startup.dwFlags = subprocess.STARTF_USESHOWWINDOW
+        startup.wShowWindow = 0
+        report['launch_args'] = ['-insecure', '-novid', '-nojoy', '-nosound', '-windowed', '-w', '1136', '-h', '640',
+                                 '-console', '-condebug', '-netconport', '31397']
+        with (a.out / 'process.private.log').open('wb') as childlog:
+            process = subprocess.Popen([str(exe), *report['launch_args']], cwd=exe.parent,
+                                       stdout=childlog, stderr=subprocess.STDOUT, startupinfo=startup)
+        report['pid'] = process.pid; save()
+        deadline = time.monotonic() + 120
+        while time.monotonic() < deadline:
+            if process.poll() is not None:
+                raise RuntimeError('Owned CS2 exited before NetCon')
+            try:
+                sock = socket.create_connection(('127.0.0.1', 31397), timeout=1)
+                break
+            except OSError:
+                time.sleep(.5)
+        if sock is None:
+            raise RuntimeError('NetCon unavailable')
+        listeners=[r for r in read_netcon_tcp_rows(31397) if r['State']=='Listen']
+        io.require(len(listeners)==1 and listeners[0]['OwningProcess']==process.pid,'Console listener is not owned by this run')
+        deadline = time.monotonic() + 120
+        ready = ''
+        while time.monotonic() < deadline:
+            send('echo R22_EXTERNAL_READY')
+            ready += read(3)
+            if 'R22_EXTERNAL_READY' in ready:
+                break
+        else:
+            raise RuntimeError('NetCon readiness missing')
+        report['opening'] = load(); report['state'] = 'playing'; save()
+        # Full initial traversal from the opening, then independently acknowledged seeks.
+        send('demo_timescale 4', 'demo_resume')
+        natural_seconds = max(35, a.last_tick / (64 * 4) + 10)
+        text = read(natural_seconds)
+        send('demo_pause', 'demo_info', 'demo_marktick')
+        text += read(2)
+        report['natural_traversal_seconds'] = natural_seconds
+        report['natural_end_observed'] = 'Demo playback finished (' in text
+        report['natural_terminal_diagnostics'] = text[-5000:]
+        save()
+        report['reload'] = load()
+        for tick in a.seeks:
+            send('demo_gototick ' + str(tick), 'demo_resume')
+            text = ''; deadline = time.monotonic() + 30
+            while time.monotonic() < deadline:
+                text += read(.5)
+                if f'finished at tick {tick}' in text:
+                    break
+            else:
+                raise RuntimeError('Missing seek acknowledgement ' + str(tick) + ': ' + text[-2000:])
+            send('demo_marktick', 'demo_timescale 1', 'demo_resume')
+            text += read(2)
+            send('demo_pause')
+            text += read(.3)
+            report['seeks'].append(dict(target=tick, acknowledged=True, diagnostics=text[-3000:]))
+            save()
+        report['state'] = 'completed_observations'
+    except Exception as e:
+        report['state'] = 'failed'; report['error'] = str(e)
+    finally:
+        if process and process.poll() is None:
+            try:
+                if sock:
+                    send('quit')
+                process.wait(timeout=20)
+            except Exception:
+                process.terminate(); process.wait(timeout=20)
+        if sock:
+            sock.close()
+        log.close()
+        if console.exists():
+            with console.open('rb') as f:
+                if console.stat().st_size >= offset:
+                    f.seek(offset)
+                raw = f.read()
+            (a.out / 'console.private.log').write_bytes(raw)
+            report['fatal_lines'] = [s for s in raw.decode('utf8', 'replace').splitlines()
+                                     if any(w in s for w in ('FATAL ERROR', 'NETWORK_DISCONNECT_MESSAGE_PARSE_ERROR', "Netchan 'DEMO' closed unexpectedly:"))]
+        report['owned_process_closed'] = not process or process.poll() is not None
+        report['process_exit_code'] = process.returncode if process else None
+        report['elapsed_seconds'] = round(time.monotonic() - launched, 2)
+        report['source_unchanged'] = sha(a.demo) == source_hash
+        report['runtime_unchanged'] = sha(exe) == runtime_hash
+        report['version_unchanged'] = sha(config) == version_hash
+        if staged.exists() and os.path.samefile(staged, a.demo) and sha(staged) == source_hash:
+            # Only the owned alias link is removed; the canonical candidate remains.
+            subprocess.run(['powershell.exe', '-NoProfile', '-Command',
+                            'Remove-Item -LiteralPath $env:R22_OWNED_ALIAS -ErrorAction Stop'],
+                           env={**os.environ, 'R22_OWNED_ALIAS': str(staged)}, check=True, capture_output=True)
+        report['alias_removed'] = not staged.exists()
+        save()
+    print(json.dumps({k: v for k, v in report.items() if k not in ('opening', 'reload', 'seeks', 'natural_terminal_diagnostics')}))
+    return 0 if passed(report,a.seeks) else 1
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

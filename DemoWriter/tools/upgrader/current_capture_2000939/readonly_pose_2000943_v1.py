@@ -332,6 +332,39 @@ class OwnedReader:
                       primary_scene_of_owner=number(self, owner+0x330, 'Q') == scene if owner else None)
         return result
 
+    def static_model_entity(self, index, wire_handle, vtables):
+        """Named-class static model observation; a missing binding is explicit."""
+        io.require(0<index<0x4000 and wire_handle&0x3fff==index,'Exact source model entity required')
+        chunks=pointer(self,self.client+CHUNKS)
+        record=pointer(self,chunks+8*(index//512))+112*(index%512)
+        full=number(self,record+16,'I');entity,_=resolve(self,chunks,full)
+        io.require(full&0x7fff==index and projected_handle(full)==wire_handle and
+                   pointer(self,entity)==self.client+vtables['entity'],'Static model class/generation differs')
+        scene=pointer(self,entity+0x330)
+        io.require(pointer(self,scene)==self.client+vtables['scene'] and pointer(self,scene+0x30)==entity,
+                   f'Static skeleton scene class/owner differs: vtable_rva={pointer(self,scene)-self.client:#x}, '
+                   f'expected={vtables["scene"]:#x}, owner_matches={pointer(self,scene+0x30)==entity}')
+        name_ptr=number(self,scene+0x1e8,'Q');name=string(self,name_ptr) if name_ptr else None
+        binding=number(self,scene+0x1e0,'Q');model=(number(self,binding,'Q') if binding else 0) or None
+        count=number(self,model+0x178,'i') if model else None
+        io.require(count is None or 0<=count<=256,'Bounded static model bone count required')
+        return dict(index=index,source_wire_handle=wire_handle,full_handle=full,entity=entity,scene=scene,
+                    model_name=name,model_binding=binding,model_object=model,model_bone_count=count,
+                    resource_binding_present=model is not None,renderer_submission_qualified=False)
+
+    def source_generation_presence(self,index,wire_handle):
+        io.require(0<index<0x4000 and wire_handle&0x3fff==index,'Exact source entity index required')
+        chunks=pointer(self,self.client+CHUNKS);chunk=number(self,chunks+8*(index//512),'Q')
+        if not chunk:
+            io.require(pointer(self,self.client+CHUNKS)==chunks,'Entity table changed during absence read')
+            return dict(index=index,source_generation_present=False,chunk_present=False)
+        record=chunk+112*(index%512);entity=number(self,record,'Q');full=number(self,record+16,'I')
+        present=bool(entity and 0<full<0xfffffffe and full&0x7fff==index and projected_handle(full)==wire_handle)
+        if present:io.require(resolve(self,chunks,full)==(entity,record),'Present entity backlink differs')
+        io.require(number(self,record,'Q')==entity and number(self,record+16,'I')==full and
+                   pointer(self,self.client+CHUNKS)==chunks,'Entity identity changed during absence read')
+        return dict(index=index,source_generation_present=present,chunk_present=True,current_native_full_handle=full)
+
     def scene_children(self, scene, allowed_vtables):
         rows = []; visited = {scene}; queue = [scene]
         for parent in queue:

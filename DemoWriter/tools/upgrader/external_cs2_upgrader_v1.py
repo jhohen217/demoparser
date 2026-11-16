@@ -139,6 +139,7 @@ def main(argv=None):
     args.out.mkdir()
     prepared = args.out/'prepared.dem'
     converted = args.out/'converted.dem'
+    weapons = args.out/'weapons.dem'
     candidate = args.out/'candidate.dem'
     prepared.write_bytes(adapted)
     receipt = dict(schema='external-cs2-upgrade.v1', producer=io.pin(__file__), source=source, converter=tool,
@@ -158,10 +159,18 @@ def main(argv=None):
     receipt['converter_output'] = io.pin(converted)
     try:
         from .repair_inherited_weapon_models_v1 import repair
-        model_ref, model_report = repair(converted,args.out/'models',candidate)
+        model_ref, model_report = repair(converted,args.out/'models',weapons)
         receipt['weapon_models'] = dict(receipt=model_ref,writes=model_report['writes'],status=model_report['status'])
     except Exception:
         receipt['status'] = 'MODEL_REPAIR_FAILED'; save()
+        raise
+    try:
+        from .repair_nuke_brush_models_v1 import repair as repair_brushes
+        map_ref,map_report=repair_brushes(weapons,args.out/'map-models',candidate,
+                                         Path(__file__).parent/'profiles/nuke_windows_2000943.json')
+        receipt['map_models']=dict(receipt=map_ref,writes=map_report['writes'],status=map_report['status'])
+    except Exception:
+        receipt['status']='MAP_MODEL_REPAIR_FAILED';save()
         raise
     receipt['output'] = io.pin(candidate)
     old_events, new_events = event_rows(args.demo), event_rows(candidate)

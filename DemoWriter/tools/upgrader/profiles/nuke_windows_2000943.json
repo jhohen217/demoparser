@@ -1,0 +1,297 @@
+{
+  "schema": "nuke-window-geometry-reference.v1",
+  "producer": {
+    "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\nuke_brush_reference_v1.py",
+    "bytes": 7248,
+    "sha256": "6B1469EBF6D2EB12D2AFB749B3945FA6E5C3CCC77BAF5364867E486994200EAC"
+  },
+  "control": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\mp9-native-motion-control-2000943-v1\\result.json",
+    "bytes": 567325,
+    "sha256": "1766BEAF87A640DAD7597DF0514C6968E9BA75D8AAE6C3663B99FF441A9FA315"
+  },
+  "source_demo": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\mp9-native-motion-control-2000943-v1\\source-control.dem",
+    "bytes": 525105,
+    "sha256": "7127931AF0B457C94BE48132F329AC10388BBB514448F2DB57FB192D78558DBF"
+  },
+  "reader": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\cargo-current-reader-2863-v1\\release\\audit-entity-fields.exe",
+    "bytes": 3659264,
+    "sha256": "D8A46A688C8DFC820753FC0E06D9DD01AD5233107E975D6E08D94B6E121F0FF4"
+  },
+  "inspector": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\cargo-current-reader-2863-v1\\release\\inspect-entity-events.exe",
+    "bytes": 3232768,
+    "sha256": "5432FCE099C529365C6DCA8AD6EC0D10C3DF9BB97C3D2B06B71CB8CD6A68809C"
+  },
+  "map": {
+    "path": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\maps\\de_nuke.vpk",
+    "bytes": 246935525,
+    "sha256": "AB56860B13C86EAD3F0F17F1488E4CEC44AC0208DBFDDA9F1FECB5D5E769D4A7"
+  },
+  "client_sha256": "99A6720B29D8B477D55F0A2D7FD4333B5DF13F354BA723804E996BEAD1231AA8",
+  "vtables": {
+    "entity": 28426232,
+    "scene": 28081120
+  },
+  "models": [
+    {
+      "path": "maps/de_nuke/entities/21604_window_additive_21604_2.vmdl_c",
+      "resource_id": 8255608191947680313,
+      "bytes": 4500,
+      "crc32": "9ADEFDB9",
+      "sha256": "6D3A87FE5D131F7639D0838A693E46B64B862E123FA0509CB78FA0CA78AFC1C6",
+      "geometry": {
+        "m_cellX": "U32(32)",
+        "m_cellY": "U32(28)",
+        "m_cellZ": "U32(32)",
+        "m_vecX": "F32(403.40625)",
+        "m_vecY": "F32(932.0)",
+        "m_vecZ": "F32(120.46875)",
+        "m_angRotation": "VecXYZ([0.0, 0.0, 0.0])",
+        "m_nCollisionGroup": "U32(4)",
+        "m_vecMins": "VecXYZ([-7.4090576, -40.000004, -35.457718])",
+        "m_vecMaxs": "VecXYZ([7.409088, 40.000004, 35.457718])",
+        "m_usSolidFlags": "U32(0)",
+        "m_nSolidType": "U64(6)",
+        "m_vecSpecifiedSurroundingMins": "VecXYZ([0.0, 0.0, 0.0])",
+        "m_vecSpecifiedSurroundingMaxs": "VecXYZ([0.0, 0.0, 0.0])"
+      },
+      "reference_lifetime": {
+        "checkpoint": false,
+        "class_id": 79,
+        "class_name": "CFuncBrush",
+        "entity": 297,
+        "kind": "create",
+        "serial": 152,
+        "tick": 1
+      }
+    },
+    {
+      "path": "maps/de_nuke/entities/21605_window_additive_21605_2.vmdl_c",
+      "resource_id": 14068092075265124445,
+      "bytes": 4500,
+      "crc32": "A738B4B0",
+      "sha256": "95AD75A7DC9A277E6A87BF5B8F3D5BB841A826EB401ED1B2DB8FFF8BA62D0179",
+      "geometry": {
+        "m_cellX": "U32(32)",
+        "m_cellY": "U32(28)",
+        "m_cellZ": "U32(32)",
+        "m_vecX": "F32(403.40625)",
+        "m_vecY": "F32(850.0)",
+        "m_vecZ": "F32(120.46875)",
+        "m_angRotation": "VecXYZ([0.0, 0.0, 0.0])",
+        "m_nCollisionGroup": "U32(4)",
+        "m_vecMins": "VecXYZ([-7.4090576, -40.000004, -35.457718])",
+        "m_vecMaxs": "VecXYZ([7.409088, 40.000004, 35.457718])",
+        "m_usSolidFlags": "U32(0)",
+        "m_nSolidType": "U64(6)",
+        "m_vecSpecifiedSurroundingMins": "VecXYZ([0.0, 0.0, 0.0])",
+        "m_vecSpecifiedSurroundingMaxs": "VecXYZ([0.0, 0.0, 0.0])"
+      },
+      "reference_lifetime": {
+        "checkpoint": false,
+        "class_id": 79,
+        "class_name": "CFuncBrush",
+        "entity": 299,
+        "kind": "create",
+        "serial": 475,
+        "tick": 1
+      }
+    },
+    {
+      "path": "maps/de_nuke/entities/21616_window_additive_21616_2.vmdl_c",
+      "resource_id": 10815364391191469689,
+      "bytes": 4500,
+      "crc32": "98F33146",
+      "sha256": "8A8EB6E3787F6BA708E55CFB844021737093B5BF5B17CC51ADC9B7D92893B4D2",
+      "geometry": {
+        "m_cellX": "U32(32)",
+        "m_cellY": "U32(30)",
+        "m_cellZ": "U32(32)",
+        "m_vecX": "F32(403.40625)",
+        "m_vecY": "F32(420.0)",
+        "m_vecZ": "F32(120.46875)",
+        "m_angRotation": "VecXYZ([0.0, 0.0, 0.0])",
+        "m_nCollisionGroup": "U32(4)",
+        "m_vecMins": "VecXYZ([-7.4090576, -40.000004, -35.457718])",
+        "m_vecMaxs": "VecXYZ([7.409088, 40.000004, 35.457718])",
+        "m_usSolidFlags": "U32(0)",
+        "m_nSolidType": "U64(6)",
+        "m_vecSpecifiedSurroundingMins": "VecXYZ([0.0, 0.0, 0.0])",
+        "m_vecSpecifiedSurroundingMaxs": "VecXYZ([0.0, 0.0, 0.0])"
+      },
+      "reference_lifetime": {
+        "checkpoint": false,
+        "class_id": 79,
+        "class_name": "CFuncBrush",
+        "entity": 301,
+        "kind": "create",
+        "serial": 389,
+        "tick": 1
+      }
+    },
+    {
+      "path": "maps/de_nuke/entities/21617_window_additive_21617_2.vmdl_c",
+      "resource_id": 8683301446057942587,
+      "bytes": 4500,
+      "crc32": "A515784F",
+      "sha256": "9546723F5A9849A9122325C0D189DDAF84FFB8F84F5EE48BA3D1D49DBE5E1E53",
+      "geometry": {
+        "m_cellX": "U32(32)",
+        "m_cellY": "U32(30)",
+        "m_cellZ": "U32(32)",
+        "m_vecX": "F32(403.40625)",
+        "m_vecY": "F32(338.0)",
+        "m_vecZ": "F32(120.46875)",
+        "m_angRotation": "VecXYZ([0.0, 0.0, 0.0])",
+        "m_nCollisionGroup": "U32(4)",
+        "m_vecMins": "VecXYZ([-7.4090576, -40.000004, -35.457718])",
+        "m_vecMaxs": "VecXYZ([7.409088, 40.000004, 35.457718])",
+        "m_usSolidFlags": "U32(0)",
+        "m_nSolidType": "U64(6)",
+        "m_vecSpecifiedSurroundingMins": "VecXYZ([0.0, 0.0, 0.0])",
+        "m_vecSpecifiedSurroundingMaxs": "VecXYZ([0.0, 0.0, 0.0])"
+      },
+      "reference_lifetime": {
+        "checkpoint": false,
+        "class_id": 79,
+        "class_name": "CFuncBrush",
+        "entity": 303,
+        "kind": "create",
+        "serial": 308,
+        "tick": 1
+      }
+    },
+    {
+      "path": "maps/de_nuke/entities/21628_window_additive_21628_2.vmdl_c",
+      "resource_id": 1004361534038638024,
+      "bytes": 4500,
+      "crc32": "AAC62A4E",
+      "sha256": "D80AECEDA7BDFDF8879ADFF4DBCDFEB3A577319CF0C15D3E2810F6215591D48B",
+      "geometry": {
+        "m_cellX": "U32(32)",
+        "m_cellY": "U32(30)",
+        "m_cellZ": "U32(32)",
+        "m_vecX": "F32(707.40625)",
+        "m_vecY": "F32(420.0)",
+        "m_vecZ": "F32(120.46875)",
+        "m_angRotation": "VecXYZ([0.0, 0.0, 0.0])",
+        "m_nCollisionGroup": "U32(4)",
+        "m_vecMins": "VecXYZ([-7.4090576, -40.000004, -35.457718])",
+        "m_vecMaxs": "VecXYZ([7.409088, 40.000004, 35.457718])",
+        "m_usSolidFlags": "U32(0)",
+        "m_nSolidType": "U64(6)",
+        "m_vecSpecifiedSurroundingMins": "VecXYZ([0.0, 0.0, 0.0])",
+        "m_vecSpecifiedSurroundingMaxs": "VecXYZ([0.0, 0.0, 0.0])"
+      },
+      "reference_lifetime": {
+        "checkpoint": false,
+        "class_id": 79,
+        "class_name": "CFuncBrush",
+        "entity": 305,
+        "kind": "create",
+        "serial": 666,
+        "tick": 1
+      }
+    },
+    {
+      "path": "maps/de_nuke/entities/21629_window_additive_21629_2.vmdl_c",
+      "resource_id": 8305323503243630670,
+      "bytes": 4500,
+      "crc32": "97206347",
+      "sha256": "5EE69A1253CB9BBA677A9B610C9C49A0142CFD9733C1F95FB19C62F31D3BA223",
+      "geometry": {
+        "m_cellX": "U32(32)",
+        "m_cellY": "U32(30)",
+        "m_cellZ": "U32(32)",
+        "m_vecX": "F32(707.40625)",
+        "m_vecY": "F32(338.0)",
+        "m_vecZ": "F32(120.46875)",
+        "m_angRotation": "VecXYZ([0.0, 0.0, 0.0])",
+        "m_nCollisionGroup": "U32(4)",
+        "m_vecMins": "VecXYZ([-7.4090576, -40.000004, -35.457718])",
+        "m_vecMaxs": "VecXYZ([7.409088, 40.000004, 35.457718])",
+        "m_usSolidFlags": "U32(0)",
+        "m_nSolidType": "U64(6)",
+        "m_vecSpecifiedSurroundingMins": "VecXYZ([0.0, 0.0, 0.0])",
+        "m_vecSpecifiedSurroundingMaxs": "VecXYZ([0.0, 0.0, 0.0])"
+      },
+      "reference_lifetime": {
+        "checkpoint": false,
+        "class_id": 79,
+        "class_name": "CFuncBrush",
+        "entity": 307,
+        "kind": "create",
+        "serial": 117,
+        "tick": 1
+      }
+    },
+    {
+      "path": "maps/de_nuke/entities/21640_window_additive_21640_2.vmdl_c",
+      "resource_id": 7322258045239258921,
+      "bytes": 4500,
+      "crc32": "51B3A468",
+      "sha256": "659DE2C9C0C3D6BBD3DFCE2557E1C00BD6FFCE8ED1D7F7B2ED18299805B285AC",
+      "geometry": {
+        "m_cellX": "U32(32)",
+        "m_cellY": "U32(28)",
+        "m_cellZ": "U32(32)",
+        "m_vecX": "F32(707.40625)",
+        "m_vecY": "F32(932.0)",
+        "m_vecZ": "F32(120.46875)",
+        "m_angRotation": "VecXYZ([0.0, 0.0, 0.0])",
+        "m_nCollisionGroup": "U32(4)",
+        "m_vecMins": "VecXYZ([-7.4090576, -40.000004, -35.457718])",
+        "m_vecMaxs": "VecXYZ([7.409088, 40.000004, 35.457718])",
+        "m_usSolidFlags": "U32(0)",
+        "m_nSolidType": "U64(6)",
+        "m_vecSpecifiedSurroundingMins": "VecXYZ([0.0, 0.0, 0.0])",
+        "m_vecSpecifiedSurroundingMaxs": "VecXYZ([0.0, 0.0, 0.0])"
+      },
+      "reference_lifetime": {
+        "checkpoint": false,
+        "class_id": 79,
+        "class_name": "CFuncBrush",
+        "entity": 309,
+        "kind": "create",
+        "serial": 502,
+        "tick": 1
+      }
+    },
+    {
+      "path": "maps/de_nuke/entities/21641_window_additive_21641_2.vmdl_c",
+      "resource_id": 17499230295577534494,
+      "bytes": 4500,
+      "crc32": "6C55ED61",
+      "sha256": "D9534E83FA00CF1462D2448E77AC8089D9B85AAF524E387AEBDE303626F5D985",
+      "geometry": {
+        "m_cellX": "U32(32)",
+        "m_cellY": "U32(28)",
+        "m_cellZ": "U32(32)",
+        "m_vecX": "F32(707.40625)",
+        "m_vecY": "F32(850.0)",
+        "m_vecZ": "F32(120.46875)",
+        "m_angRotation": "VecXYZ([0.0, 0.0, 0.0])",
+        "m_nCollisionGroup": "U32(4)",
+        "m_vecMins": "VecXYZ([-7.4090576, -40.000004, -35.457718])",
+        "m_vecMaxs": "VecXYZ([7.409088, 40.000004, 35.457718])",
+        "m_usSolidFlags": "U32(0)",
+        "m_nSolidType": "U64(6)",
+        "m_vecSpecifiedSurroundingMins": "VecXYZ([0.0, 0.0, 0.0])",
+        "m_vecSpecifiedSurroundingMaxs": "VecXYZ([0.0, 0.0, 0.0])"
+      },
+      "reference_lifetime": {
+        "checkpoint": false,
+        "class_id": 79,
+        "class_name": "CFuncBrush",
+        "entity": 311,
+        "kind": "create",
+        "serial": 907,
+        "tick": 1
+      }
+    }
+  ],
+  "native_correction_qualified": false
+}

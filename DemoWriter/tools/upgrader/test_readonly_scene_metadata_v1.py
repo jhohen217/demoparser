@@ -2,7 +2,7 @@ import struct
 import unittest
 
 from . import readonly_scene_metadata_v1 as metadata
-from .current_capture_2000939.readonly_pose_2000943_v1 import OwnedReader, projected_handle, leaf_i32_member
+from .current_capture_2000939.readonly_pose_2000943_v1 import OwnedReader, projected_handle, leaf_i32_member, CHUNKS
 
 
 class Memory:
@@ -21,6 +21,22 @@ class Memory:
 
 
 class SceneMetadataTests(unittest.TestCase):
+    def test_static_model_missing_binding_is_explicit_and_generation_is_checked(self):
+        mem,scene,entity=self.model();index=95;full=(327<<15)|index;record=0x30000+112*index
+        mem.put(0x20000,'Q',0x30000);mem.put(record,'Q',entity);mem.put(record+16,'I',full)
+        mem.put(entity+16,'Q',record)
+        reader=OwnedReader.__new__(OwnedReader);reader.client=0x10000000
+        reader.read_bytes=lambda address,size:struct.pack('<Q',0x20000) if address==reader.client+CHUNKS else mem.read_bytes(address,size)
+        vtables=dict(entity=0x17000,scene=0x18000)
+        mem.put(entity,'Q',reader.client+vtables['entity']);mem.put(scene,'Q',reader.client+vtables['scene'])
+        self.assertTrue(reader.static_model_entity(index,projected_handle(full),vtables)['resource_binding_present'])
+        mem.put(0x12000,'Q',0)
+        self.assertFalse(reader.static_model_entity(index,projected_handle(full),vtables)['resource_binding_present'])
+        mem.put(record+16,'I',full+(1<<15))
+        self.assertFalse(reader.source_generation_presence(index,projected_handle(full))['source_generation_present'])
+        with self.assertRaisesRegex(ValueError,'generation differs'):
+            reader.static_model_entity(index,projected_handle(full),vtables)
+
     def test_tick_getter_whitelist_rejects_nonleaf_and_negative_member(self):
         self.assertEqual(leaf_i32_member(bytes.fromhex('8b8134020000c3')),0x234)
         self.assertEqual(leaf_i32_member(bytes.fromhex('8b4124c3')),0x24)
