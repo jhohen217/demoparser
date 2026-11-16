@@ -1,0 +1,166 @@
+"""Source-conditioned outlier screen for first accepted poses across demo labels.
+
+This compares continuity with a genuine playback envelope. It does not establish
+the original animation's pose accuracy, exact animation phase or visibility.
+"""
+import argparse
+import bisect
+import collections
+import json
+import time
+from pathlib import Path
+from .current_capture_2000938 import destination_dockcase_v1 as io
+
+
+def wrapped_step(a,b):
+    return abs((a-b+180)%360-180)
+
+
+def context(row,previous,rules):
+    boundary=row['label_boundary']
+    if boundary['label_delta']!=1:return None,'skipped_labels'
+    if not boundary.get('previous_pawn_lifetime_and_model_match'):return None,'pawn_lifetime_or_model'
+    if previous is None:return None,'missing_previous_source_label'
+    if row['active_weapon_wire_handle']!=previous['active_weapon_wire_handle']:return None,'weapon_switch'
+    if row.get('recorded_weapon_class')!=rules['weapon_class'] or previous.get('recorded_weapon_class')!=rules['weapon_class']:
+        return None,'other_weapon_class'
+    if row.get('recorded_weapon_gameplay_state')!=rules['gameplay_state'] or previous.get('recorded_weapon_gameplay_state')!=rules['previous_gameplay_state']:
+        return None,'action_or_action_transition'
+    a,b=row.get('source_motion',{}),previous.get('source_motion',{})
+    required={'m_angEyeAngles','m_fFlags','m_flDuckAmount','m_iHealth'}
+    if not required<=a.keys() or not required<=b.keys():return None,'missing_source_motion'
+    if not (a['m_fFlags']&1 and b['m_fFlags']&1):return None,'airborne'
+    if a['m_iHealth']<=0 or a['m_iHealth']!=b['m_iHealth']:return None,'health_change'
+    if max(wrapped_step(x,y) for x,y in zip(a['m_angEyeAngles'][:2],b['m_angEyeAngles'][:2]))>rules['maximum_eye_angle_step_degrees']:
+        return None,'eye_angle_jump'
+    low,high=sorted([a['m_flDuckAmount'],b['m_flDuckAmount']])
+    if high-low>rules['maximum_duck_amount_change']:return None,'stance_transition'
+    if high<=rules['standing_duck_maximum']:stance='standing'
+    elif low>=rules['crouched_duck_minimum']:stance='crouched'
+    else:return None,'intermediate_stance'
+    if not all(k in boundary for k in ['root_relative_max_joint_step','root_relative_max_joint_angle_degrees','world_root_step']):
+        return None,'missing_joint_metrics'
+    speed=bisect.bisect_left(rules['root_step_bins'],boundary['world_root_step'])
+    key='|'.join([row['pawn_model'],row['weapon_model'],row['bone_order_sha256'],stance,str(speed)])
+    return key,None
+
+
+def boundary_rows(audit,rules,starts=()):
+    first={}
+    for row in audit['rows']:first.setdefault(row['demo_label'],row)
+    jumps=[]
+    for label,row in first.items():
+        previous=first.get(label-1)
+        if previous and 'm_angEyeAngles' in row.get('source_motion',{}) and 'm_angEyeAngles' in previous.get('source_motion',{}):
+            if max(wrapped_step(x,y) for x,y in zip(row['source_motion']['m_angEyeAngles'][:2],previous['source_motion']['m_angEyeAngles'][:2]))>rules['maximum_eye_angle_step_degrees']:
+                jumps.append(label)
+    rows=[]
+    for row in audit['rows']:
+        if 'label_boundary' not in row:continue
+        step=row['label_boundary']
+        io.require(step['demo_label']==row['demo_label'],'Boundary and sampled label differ')
+        previous=first.get(step['previous_demo_label'])
+        key,reason=context(row,previous,rules)
+        if any(start<=row['demo_label']<=start+rules.get('seek_warmup_labels',0) for start in starts):
+            key,reason=None,'post_seek_settling'
+        elif any(0<=row['demo_label']-jump<=rules.get('source_angle_jump_lookback_labels',0) for jump in jumps):
+            key,reason=None,'recent_eye_angle_jump'
+        rows.append(dict(demo_label=row['demo_label'],previous_demo_label=step['previous_demo_label'],group=key,
+                         exclusion=reason,metrics=step,source_motion=row.get('source_motion'),
+                         gameplay_state=row.get('recorded_weapon_gameplay_state'),
+                         all_bone_metrics_retained=True))
+    io.require(rows,'Label-boundary observations required')
+    return rows
+
+
+def calibrate(rows,rule):
+    groups=collections.defaultdict(list)
+    for row in rows:
+        if row['group'] is not None:groups[row['group']].append(row['metrics'])
+    result={}
+    for name,values in groups.items():
+        position=max(v['root_relative_max_joint_step'] for v in values)
+        angle=max(v['root_relative_max_joint_angle_degrees'] for v in values)
+        result[name]=dict(pairs=len(values),covered=len(values)>=rule['minimum_pairs_per_group'],
+            reference_maximum_joint_step=position,reference_maximum_joint_angle=angle,
+            position_limit=max(rule['position_floor_units'],rule['limit_factor']*position),
+            angle_limit=max(rule['angle_floor_degrees'],rule['limit_factor']*angle))
+    return result
+
+
+def classify(row,groups):
+    if row['exclusion'] is not None:return 'excluded_from_locomotion_screen'
+    group=groups.get(row['group'])
+    if group is None or not group['covered']:return 'uncovered_reference_group'
+    step=row['metrics']
+    if step['root_relative_max_joint_step']>group['position_limit'] or step['root_relative_max_joint_angle_degrees']>group['angle_limit']:
+        return 'outside_genuine_reference_envelope'
+    return 'within_genuine_reference_envelope'
+
+
+def load_audit(path):
+    ref,audit=io.document(path)
+    io.require(audit['schema']=='running-native-source-weapon-audit.v1' and audit['rows'] and
+               not audit.get('missing_source_motion_fields') and all(row['source_active_weapon_matches'] for row in audit['rows']),
+               'Source-motion audit with exact weapon identity required')
+    observation_ref,observation=io.document(Path(audit['observation']['path']))
+    io.require(observation_ref==audit['observation'] and observation['state']=='observations_collected' and
+               observation['owned_process_closed'] and observation['process_exit_code']==0 and observation['source_unchanged'] and
+               observation['runtime_unchanged'] and observation['alias_removed'] and observation['label_boundaries'] and
+               all(w['paused_end_clock_matches_console'] for w in observation['running_windows']),
+               'Closed source-pinned running observations required')
+    io.require(io.pin(audit['source']['path'])==audit['source'] and io.pin(audit['candidate']['path'])==audit['candidate'],
+               'Audited demos changed')
+    return ref,audit,observation
+
+
+def main(argv=None):
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('mode',choices=['calibrate','compare'])
+    parser.add_argument('--plan',type=Path,required=True)
+    parser.add_argument('--audit',type=Path,required=True)
+    parser.add_argument('--calibration',type=Path)
+    parser.add_argument('--out',type=Path,required=True)
+    args=parser.parse_args(argv)
+    io.require(args.out.is_absolute() and args.out.is_relative_to(io.SCRATCH) and not args.out.exists(),'Fresh Dockcase seam report required')
+    io.ordinary_path(args.out.parent,(io.SCRATCH,))
+    plan_ref,plan=io.document(args.plan);audit_ref,audit,observation=load_audit(args.audit)
+    io.require(observation['requested_observer_modes']==[plan['capture']['camera_mode']] and
+               all(w['timescale']==plan['capture']['run_timescale'] for w in observation['running_windows']),
+               'Camera and playback rate differ from the plan')
+    starts=plan['capture']['reference_starts'] if args.mode=='calibrate' else [plan['capture']['candidate_start']]
+    rows=boundary_rows(audit,plan['eligibility'],starts)
+    result=dict(schema='source-conditioned-native-seam-screen.v1',mode=args.mode,producer=io.pin(__file__),plan=plan_ref,
+                audit=audit_ref,rows=rows,excluded=dict(collections.Counter(r['exclusion'] for r in rows if r['exclusion'])),
+                phase_qualified=False,renderer_qualified=False,conversion_qualified=False,promoted=False,frames_saved=0,
+                limitations=plan['limitations'])
+    if args.mode=='calibrate':
+        io.require(args.calibration is None and audit['candidate']==plan['genuine_recording'],'Planned genuine calibration required')
+        result['groups']=calibrate(rows,plan['calibration'])
+        io.require(any(g['covered'] for g in result['groups'].values()),'No reference group has enough pairs')
+        io.require(not Path(plan['capture']['candidate_observation']).exists(),'Calibration must precede the candidate observation')
+        result['frozen_before_candidate_observation']=True
+        result['sealed_at_unix_ns']=time.time_ns()
+    else:
+        io.require(args.calibration is not None and audit['candidate']==plan['candidate'],'Planned candidate and calibration required')
+        calibration_ref,calibration=io.document(args.calibration)
+        io.require(calibration['mode']=='calibrate' and calibration['plan']==plan_ref,'Calibration plan differs')
+        _,_,reference=load_audit(Path(calibration['audit']['path']))
+        io.require(audit['observation']['path']==plan['capture']['candidate_observation'] and
+                   (observation['process_birth_filetime']-116444736000000000)*100>calibration['sealed_at_unix_ns'],
+                   'Owned candidate process must start after the frozen calibration')
+        io.require(reference['producer']==observation['producer'] and reference['reader']==observation['reader'] and
+                   reference['runtime']==observation['runtime'] and reference['running_metrics']==observation['running_metrics'],
+                   'Same capture program, metrics and runtime required')
+        result['calibration']=calibration_ref
+        for row in rows:row['classification']=classify(row,calibration['groups'])
+        result['classifications']=dict(collections.Counter(r['classification'] for r in rows))
+        lo,hi=plan['capture']['focus_labels']
+        result['focus_classifications']=dict(collections.Counter(r['classification'] for r in rows if lo<=r['demo_label']<=hi))
+    io.require(io.pin(args.audit)==audit_ref and io.pin(args.plan)==plan_ref,'Seam inputs changed')
+    args.out.write_text(json.dumps(result,indent=2)+'\n',encoding='utf8')
+    print(json.dumps(dict(report=io.pin(args.out),groups=result.get('groups'),classifications=result.get('classifications'),focus=result.get('focus_classifications'))))
+    return 0
+
+
+if __name__=='__main__':raise SystemExit(main())

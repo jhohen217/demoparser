@@ -18,7 +18,7 @@ from ..current_capture_2000938 import destination_dockcase_v1 as io
 from ..dockcase_output_path_v1 import fresh_directory
 from ..read_netcon_tcp_rows_winapi_v1 import read_netcon_tcp_rows
 from .readonly_pose_2000943_v1 import OwnedReader
-from ..readonly_pose_metrics_v1 import compact_pose
+from ..readonly_pose_metrics_v1 import compact_pose,LabelPoseTracker
 from .readonly_observer_modes_2000943_v1 import IN_EYE,CHASE,validate_observer_modes,require_follow_target
 
 
@@ -43,6 +43,7 @@ def main(argv=None):
     parser.add_argument('--map-before', action='store_true', help='Observe that receipt original for a missing-model control')
     parser.add_argument('--run-seconds', type=float, default=0, help='Bounded running numeric window after each paused sample')
     parser.add_argument('--run-timescale', type=float, default=.25)
+    parser.add_argument('--label-boundaries',action='store_true',help='Measure first accepted poses across running demo labels')
     parser.add_argument('--seek-timescale',type=float,default=1,help='Playback rate after seek until the paused observation')
     parser.add_argument('--observer-modes',type=int,nargs='+',choices=[IN_EYE,CHASE],default=[CHASE],help='Requested modes: 2=in-eye, 3=chase')
     parser.add_argument('--weapon-state',action='store_true',help='Include paired schema-guarded active-weapon state reads')
@@ -127,7 +128,7 @@ def main(argv=None):
         report.update(schema='owned-readonly-map-models.2000943.v1',map_before=args.map_before)
     report.update(follow_player=args.follow_player,selected_pawns=list(actors),paused_settle_seconds=args.settle,
                   fast_mode=args.fast,seek_timescale=args.seek_timescale,requested_observer_modes=args.observer_modes,
-                  exact_seek=args.exact_seek)
+                  exact_seek=args.exact_seek,label_boundaries=args.label_boundaries)
     if observer_probes:report['observer_probe_plan']=probe_ref
     if args.run_seconds:
         io.require(len(actors)==1 and args.follow_player, 'Running windows require one explicitly followed pawn')
@@ -349,6 +350,7 @@ def main(argv=None):
                             renderer_submission_qualified=False,native_animation_phase_qualified=False)
                 report['running_windows'].append(window)
                 cached=None;local=None;previous=None;previous_tick=None;previous_frame=None;last_save=time.monotonic()
+                label_tracker=LabelPoseTracker()
                 refused=collections.Counter();send('demo_timescale '+str(args.run_timescale),'demo_resume')
                 begin=time.monotonic();deadline=begin+args.run_seconds
                 while time.monotonic()<deadline and len(window['rows'])<1000:
@@ -369,6 +371,9 @@ def main(argv=None):
                         frame=value['raw_clock']['frame_candidate']
                         if (tick,frame)!=(previous_tick,previous_frame):
                             row=compact_pose(value,previous)
+                            if args.label_boundaries:
+                                boundary=label_tracker.observe(value,tick)
+                                if boundary is not None:row['label_boundary']=boundary
                             row.update(demo_label=tick,client_frame=frame,
                                        elapsed_wall_seconds=round(time.monotonic()-begin,6),
                                        previous_demo_label=previous_tick,

@@ -6,9 +6,11 @@ is not asserted to be clip sampler time or original 14055 animation ground truth
 import argparse
 import collections
 import json
+import math
+import os
 from pathlib import Path
 import subprocess
-import tempfile
+import uuid
 
 from .current_capture_2000938 import destination_dockcase_v1 as io
 from .audit_external_player_state_v1 import class_id
@@ -43,10 +45,27 @@ def state_phases(active, states):
     return phases
 
 
+def motion_value(name,value):
+    if name=='m_angEyeAngles':
+        io.require(value.startswith('VecXYZ(') and value.endswith(')'),'Recorded eye-angle vector required')
+        result=json.loads(value[7:-1])
+        io.require(isinstance(result,list) and len(result)==3 and
+                   all(type(x) in (int,float) and math.isfinite(x) and abs(x)<=360 for x in result),
+                   'Finite three-component eye angles required')
+        return result
+    kind='F32' if name=='m_flDuckAmount' else 'I32' if name=='m_iHealth' else 'U32'
+    io.require(value.startswith(kind+'(') and value.endswith(')'),'Typed source motion field required')
+    result=float(value[len(kind)+1:-1]) if kind=='F32' else int(value[len(kind)+1:-1])
+    io.require(math.isfinite(result),'Finite source motion value required')
+    if name=='m_flDuckAmount':io.require(-.001<=result<=1.001,'Bounded source duck amount required')
+    return result
+
+
 def main(argv=None):
     parser=argparse.ArgumentParser(description=__doc__,allow_abbrev=False)
     parser.add_argument('observation',type=Path)
     parser.add_argument('--reader',type=Path,help='Explicit historical reader override; otherwise use the reviewed current toolset')
+    parser.add_argument('--motion-fields',action='store_true',help='Join exact source eye angles, flags, duck amount and health where resident')
     parser.add_argument('--out',type=Path,required=True)
     args=parser.parse_args(argv)
     io.require(args.out.is_absolute() and args.out.is_relative_to(io.SCRATCH) and not args.out.exists(),
@@ -73,9 +92,19 @@ def main(argv=None):
     tools=[io.pin(reader),io.pin(toolset.tool('inspect-entity-events'))]
 
     def raw_audit(queries,demo=source['path']):
-        with tempfile.TemporaryDirectory(prefix='running-pose-fields-',dir=io.SCRATCH) as temp:
-            query=Path(temp)/'query.json';query.write_text(json.dumps(dict(queries=queries)),encoding='utf8')
+        query=io.SCRATCH/('running-pose-fields-'+uuid.uuid4().hex+'.json')
+        created=False
+        try:
+            with query.open('x',encoding='utf8') as stream:
+                created=True
+                json.dump(dict(queries=queries),stream)
             raw=subprocess.check_output([str(reader),demo,str(query)],timeout=180)
+        finally:
+            if created and query.exists():
+                io.ordinary_path(query,(io.SCRATCH,))
+                subprocess.run(['powershell.exe','-NoProfile','-Command',
+                                'Remove-Item -LiteralPath $env:RUNNING_POSE_QUERY -ErrorAction Stop'],
+                               env={**os.environ,'RUNNING_POSE_QUERY':str(query)},check=True,capture_output=True)
         io.require(len(raw)<16*1024**2,'Bounded field audit required')
         return json.loads(raw)
 
@@ -112,6 +141,23 @@ def main(argv=None):
              for t,h in active.items() if h in state_paths]
     if queries:states=audit(queries,action_demo['path'])
     phase=state_phases(active,states)
+    motion={};motion_paths={};missing_motion=[]
+    if args.motion_fields:
+        labels=sorted({r['demo_label'] for r in samples})
+        seed=raw_audit([dict(tick=labels[0],entity_id=pawn,serial=handle>>14,class_id=pawn_class,field_paths=[])])
+        for name in ['m_angEyeAngles','m_fFlags','m_flDuckAmount','m_iHealth']:
+            path=resident_path(seed,name,optional=True)
+            if path is None:missing_motion.append(name)
+            else:motion_paths[name]=path
+        if motion_paths:
+            rows=raw_audit([dict(tick=t,entity_id=pawn,serial=handle>>14,class_id=pawn_class,
+                                 field_paths=list(motion_paths.values())) for t in labels])
+            for row in rows:
+                name=row['field_name'].rsplit('.',1)[-1]
+                io.require(name in motion_paths,'Unexpected source motion field')
+                motion.setdefault(row['tick'],{})[name]=motion_value(name,row['value'])
+            io.require(set(motion)==set(labels) and all(set(v)==set(motion_paths) for v in motion.values()),
+                       'Complete source motion-field coverage required')
     offsets={}
     for offset in range(-2,3):
         counts=collections.Counter()
@@ -131,6 +177,7 @@ def main(argv=None):
             if classes[expected][1]=='CWeaponMP9':
                 result.update(recorded_mp9_gameplay_state=state,recorded_mp9_state_or_equip_start=start,
                               recorded_mp9_state_or_equip_age_ticks=tick-start)
+        if args.motion_fields:result['source_motion']=motion.get(tick,{})
         annotated.append(result)
     io.require(io.pin(args.observation)==ref and all(io.pin(t['path'])==t for t in tools),'Audit inputs changed')
     toolset.check_unchanged()
@@ -145,6 +192,7 @@ def main(argv=None):
                 frames_saved=0,native_animation_phase_qualified=False,renderer_submission_qualified=False,
                 conversion_qualified=False,promoted=False,
                 limitations='Sampled cached poses. Offset scores do not establish packet/animation phase. Gameplay state age is not clip time; no automatic seam threshold or full-demo pose pass is implied.')
+    if args.motion_fields:report.update(source_motion_field_paths=motion_paths,missing_source_motion_fields=missing_motion)
     args.out.write_text(json.dumps(report,indent=2)+'\n',encoding='utf8')
     print(json.dumps({k:report[k] for k in ('accepted_frames','unique_labels','identity_offset_scores','observer_target_bracketed_frames')}))
     return 0 if not offsets['0'].get('missing',0) and not offsets['0'].get('mismatch',0) else 1

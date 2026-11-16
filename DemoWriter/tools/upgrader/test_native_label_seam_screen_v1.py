@@ -1,0 +1,54 @@
+import copy
+import unittest
+from .native_label_seam_screen_v1 import wrapped_step,context,calibrate,classify,boundary_rows
+
+
+class NativeLabelSeamScreenTests(unittest.TestCase):
+    def setUp(self):
+        self.rules=dict(weapon_class='CAK47',gameplay_state=50,previous_gameplay_state=50,
+            maximum_eye_angle_step_degrees=5,maximum_duck_amount_change=.05,
+            standing_duck_maximum=.05,crouched_duck_minimum=.95,root_step_bins=[.5,1.5,3,4.5],
+            seek_warmup_labels=8,source_angle_jump_lookback_labels=16)
+        self.row=dict(active_weapon_wire_handle=123,pawn_model='pawn',weapon_model='AK',bone_order_sha256='a',
+            recorded_weapon_class='CAK47',recorded_weapon_gameplay_state=50,demo_label=10,
+            source_motion=dict(m_angEyeAngles=[0,179,0],m_fFlags=1,m_flDuckAmount=0,m_iHealth=100),
+            label_boundary=dict(label_delta=1,previous_pawn_lifetime_and_model_match=True,
+                previous_demo_label=9,demo_label=10,world_root_step=2,
+                root_relative_max_joint_step=3,root_relative_max_joint_angle_degrees=10))
+
+    def test_angle_wrap_does_not_create_a_false_discontinuity(self):
+        previous=copy.deepcopy(self.row);previous['source_motion']['m_angEyeAngles'][1]=-179
+        self.assertEqual(wrapped_step(179,-179),2)
+        self.assertIsNone(context(self.row,previous,self.rules)[1])
+
+    def test_health_actions_weapon_changes_and_skipped_labels_remain_exclusions(self):
+        for key,value,reason in [('active_weapon_wire_handle',456,'weapon_switch'),
+                                 ('recorded_weapon_gameplay_state',100,'action_or_action_transition')]:
+            altered=copy.deepcopy(self.row);altered[key]=value
+            self.assertEqual(context(altered,self.row,self.rules)[1],reason)
+        altered=copy.deepcopy(self.row);altered['label_boundary']['label_delta']=2
+        self.assertEqual(context(altered,self.row,self.rules)[1],'skipped_labels')
+
+    def test_sparse_reference_is_uncovered_and_an_outlier_is_not_a_pose_failure_claim(self):
+        rule=dict(minimum_pairs_per_group=12,position_floor_units=.01,angle_floor_degrees=.05,limit_factor=1.5)
+        row=dict(group='g',exclusion=None,metrics=self.row['label_boundary'])
+        self.assertEqual(classify(row,calibrate([row]*11,rule)),'uncovered_reference_group')
+        groups=calibrate([row]*12,rule)
+        self.assertEqual(classify(row,groups),'within_genuine_reference_envelope')
+        large=copy.deepcopy(row);large['metrics']['root_relative_max_joint_step']=5
+        self.assertEqual(classify(large,groups),'outside_genuine_reference_envelope')
+
+    def test_settling_and_after_turn_context_are_explicit(self):
+        rows=[]
+        for label in range(9,31):
+            row=copy.deepcopy(self.row);row['demo_label']=label
+            row['label_boundary'].update(previous_demo_label=label-1,demo_label=label)
+            row['source_motion']['m_angEyeAngles'][1]=0 if label<12 else 90
+            rows.append(row)
+        result=boundary_rows(dict(rows=rows),self.rules,[9])
+        self.assertEqual(result[1]['exclusion'],'post_seek_settling')
+        self.assertEqual(next(r for r in result if r['demo_label']==20)['exclusion'],'recent_eye_angle_jump')
+        self.assertIsNone(result[-1]['exclusion'])
+
+
+if __name__=='__main__':unittest.main()

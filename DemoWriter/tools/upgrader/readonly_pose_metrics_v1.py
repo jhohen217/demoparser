@@ -52,11 +52,14 @@ def compact_pose(actor, previous=None):
              weapon_root_to_pawn_wpn_angle_degrees=angle(anchor[4:8],root[4:8]),
              graph_fields=actor['graph_fields'])
     if previous:
-        compatible=all(actor[k]==previous[k] for k in
-                       ('pawn_full_handle','active_weapon_full_handle')) and all(
-            actor[r]['bone_order_sha256']==previous[r]['bone_order_sha256'] for r in ('pawn','weapon'))
-        row['previous_lifetime_and_models_match']=compatible
-        if compatible:
+        pawn_matches=(actor['pawn_full_handle']==previous['pawn_full_handle'] and
+                      pawn['bone_order_sha256']==previous['pawn']['bone_order_sha256'])
+        weapon_matches=(actor['active_weapon_full_handle']==previous['active_weapon_full_handle'] and
+                        weapon['bone_order_sha256']==previous['weapon']['bone_order_sha256'])
+        row.update(previous_lifetime_and_models_match=pawn_matches and weapon_matches,
+                   previous_pawn_lifetime_and_model_match=pawn_matches,
+                   previous_weapon_lifetime_and_model_match=weapon_matches)
+        if pawn_matches:
             old=relative_records(previous['pawn']);new=relative_records(pawn)
             distances=[math.dist(a[0],b[0]) for a,b in zip(old,new)]
             angles=[angle(a[1],b[1]) for a,b in zip(old,new)]
@@ -72,3 +75,21 @@ def compact_pose(actor, previous=None):
                            root_relative_max_joint=pawn['names'][at],
                            root_relative_max_joint_angle_degrees=max(angles[i] for i in joints))
     return row
+
+
+class LabelPoseTracker:
+    """Compare first accepted poses across labels; preserve sampling limitations."""
+    def __init__(self):
+        self.label=None;self.actor=None
+
+    def observe(self,actor,label):
+        if self.label is not None and label<self.label:raise ValueError('Running pose labels went backward')
+        if label==self.label:return None
+        result=None
+        if self.actor is not None:
+            metrics=compact_pose(actor,self.actor)
+            result={k:v for k,v in metrics.items() if k.startswith(('root_relative_','previous_')) or
+                    k in ('world_root_step','named_joint_count')}
+            result.update(previous_demo_label=self.label,demo_label=label,label_delta=label-self.label)
+        self.label=label;self.actor=actor
+        return result

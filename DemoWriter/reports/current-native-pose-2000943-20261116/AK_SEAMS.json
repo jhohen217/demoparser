@@ -1,0 +1,298 @@
+{
+  "schema": "native-ak-label-boundary-seams.2000943.v1",
+  "candidate_demo": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\external-r22-public-20261116-v1\\candidate.dem",
+    "bytes": 13421589,
+    "sha256": "AB75B06AF5FDBDDF9DA6903AF86221DF633B95E31DDA1A66933F2C7BB402E441"
+  },
+  "genuine_control": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ak-native-motion-control-2000943-v1\\result.json",
+    "bytes": 390304,
+    "sha256": "AEDCC1EE817237BB20F13EABB4D48B7D00773CFDFE2B01E7C73A4149FB5C81A2"
+  },
+  "genuine_recording": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ak-native-motion-control-2000943-v1\\source-control.dem",
+    "bytes": 526488,
+    "sha256": "8FEE96F9BE6E05E6A8316D8958E46BCADD51E42AE628367D7BC3CECD961B73AC"
+  },
+  "evidence": {
+    "plan.json": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ak-boundary-seams-2000943-v1\\plan.json",
+      "bytes": 2633,
+      "sha256": "2A7E2DDA6B816BF6D832FFC2963931A4CD0C2E226D9E62841F0912BB1DA094AE"
+    },
+    "plan-v2.json": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ak-boundary-seams-2000943-v1\\plan-v2.json",
+      "bytes": 3184,
+      "sha256": "5358F8BA54957FFA2497E0EC75D7C647320F71498628479F98B10A282435ED7C"
+    },
+    "preroll-plan.json": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ak-boundary-seams-2000943-v1\\preroll-plan.json",
+      "bytes": 978,
+      "sha256": "6002F72469687B13BE7E40A6F22D6ECA96A3F2303C71BB6B10C9C82C8A829D4E"
+    },
+    "calibration.json": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ak-boundary-seams-2000943-v1\\calibration.json",
+      "bytes": 326339,
+      "sha256": "2AC6E89D00ADD2D9E5DAF5A3D652ECFB983D6C435F5D65A20D6FC20DDA1EAF89"
+    },
+    "calibration-v2.json": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ak-boundary-seams-2000943-v1\\calibration-v2.json",
+      "bytes": 323945,
+      "sha256": "6FBCC383CC774B4F2705B03EEF55658078514368FBAA0A4EB6C47445B74D330E"
+    },
+    "comparison.json": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ak-boundary-seams-2000943-v1\\comparison.json",
+      "bytes": 163460,
+      "sha256": "50281B378AE981CFFE2A2F5675146F184644C55912924074AEF13B5D81B3BBDC"
+    },
+    "preroll-comparison.json": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ak-boundary-seams-2000943-v1\\preroll-comparison.json",
+      "bytes": 163784,
+      "sha256": "0A8A2ADBD265085557FCB5035794A5F3E5EF0EB83C0A675ECE2C1A611E142A1B"
+    },
+    "genuine-source-audit.json": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ak-boundary-seams-2000943-v1\\genuine-source-audit.json",
+      "bytes": 1960921,
+      "sha256": "20BFAF03097578A90E83ABE1AA57B588F5362EACF1B0B0E415183A3E23544DBE"
+    },
+    "r22-source-audit.json": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ak-boundary-seams-2000943-v1\\r22-source-audit.json",
+      "bytes": 944620,
+      "sha256": "8C5BB43597EA4D3B1BA527AD8AA7B9135A894AE06271A4CA076F6E6A2F8F026E"
+    },
+    "r22-preroll-source-audit.json": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ak-boundary-seams-2000943-v1\\r22-preroll-source-audit.json",
+      "bytes": 954921,
+      "sha256": "3D8D4B323C3EAD20159493A562717185EEC8B5B4E4249E62C29B7C0BC52DCDB3"
+    },
+    "compare_preroll.py": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ak-boundary-seams-2000943-v1\\compare_preroll.py",
+      "bytes": 2933,
+      "sha256": "3E6A5C2CFAAD9DC53CA29E0A4A4D6D715616ECE8A46D5C29BADBB342B2B547AB"
+    },
+    "audit_running_pose_at_initial_experiment.py": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ak-boundary-seams-2000943-v1\\audit_running_pose_at_initial_experiment.py",
+      "bytes": 12301,
+      "sha256": "CE0B9C4CAD8049454E772946C02DEDC32A612DECD6E0CDBB11736577984919C2"
+    },
+    "mp9-regression.json": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ak-boundary-seams-2000943-v1\\mp9-regression.json",
+      "bytes": 547,
+      "sha256": "DF603BEF78AAE38730D4E5FBF82F566BD58D726BBBBB802ADCFCB0B076983527"
+    },
+    "source-repeat-consistency.json": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ak-boundary-seams-2000943-v1\\source-repeat-consistency.json",
+      "bytes": 1100,
+      "sha256": "D9789E1FF04A988FF2EE2AAA9257A853EB66033ACCAD458569CE3BB8AA74ADE1"
+    },
+    "tests-final.log": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ak-boundary-seams-2000943-v1\\tests-final.log",
+      "bytes": 138,
+      "sha256": "801E93FA8EEA1CD929D82FF901F6D6A481C6015618B6B2D841C0E691749CAAC5"
+    }
+  },
+  "native_runs": [
+    {
+      "receipt": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\genuine-ak-boundary-playback-2000943-v1\\result.json",
+        "bytes": 1796093,
+        "sha256": "71FA719FAA48B0F7EC5F0BED011ACBB1DB58C8B9BFDC307F3F381824D429E8F8"
+      },
+      "owned_process_closed": true,
+      "exit_code": 0
+    },
+    {
+      "receipt": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-ak-boundary-playback-2000943-v1\\result.json",
+        "bytes": 873695,
+        "sha256": "B953679CB69169FA460C99ABCA6136F596A87216A1DAC156583A500FC4838A28"
+      },
+      "owned_process_closed": true,
+      "exit_code": 0
+    },
+    {
+      "receipt": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-ak-boundary-preroll-2000943-v1\\result.json",
+        "bytes": 882498,
+        "sha256": "9521C5A8B4CA7080FE42B178024A50641716321C4505D20B08032ADADBAECFF8"
+      },
+      "owned_process_closed": true,
+      "exit_code": 0
+    }
+  ],
+  "measurements": {
+    "reference_samples": 849,
+    "reference_labels": 257,
+    "candidate_samples": 408,
+    "candidate_labels": 128,
+    "preroll_samples": 413,
+    "preroll_labels": 128,
+    "original_weapon_identity_mismatches": 0,
+    "all_observers_bracketed": true
+  },
+  "reference": {
+    "groups": {
+      "agents/models/ctm_sas/ctm_sas.vmdl|weapons/models/ak47/weapon_rif_ak47.vmdl|8D8728CB44B8D0D6E4B5021762C57CA77E2FD5FDED6A4A58BAA2EE8F2C796313|standing|0": {
+        "pairs": 80,
+        "covered": true,
+        "reference_maximum_joint_step": 2.094215911475378,
+        "reference_maximum_joint_angle": 8.332204367246526,
+        "position_limit": 3.141323867213067,
+        "angle_limit": 12.498306550869788
+      },
+      "agents/models/ctm_sas/ctm_sas.vmdl|weapons/models/ak47/weapon_rif_ak47.vmdl|8D8728CB44B8D0D6E4B5021762C57CA77E2FD5FDED6A4A58BAA2EE8F2C796313|standing|1": {
+        "pairs": 12,
+        "covered": true,
+        "reference_maximum_joint_step": 2.5026902291873023,
+        "reference_maximum_joint_angle": 10.192846013958306,
+        "position_limit": 3.7540353437809535,
+        "angle_limit": 15.289269020937459
+      },
+      "agents/models/ctm_sas/ctm_sas.vmdl|weapons/models/ak47/weapon_rif_ak47.vmdl|8D8728CB44B8D0D6E4B5021762C57CA77E2FD5FDED6A4A58BAA2EE8F2C796313|standing|2": {
+        "pairs": 25,
+        "covered": true,
+        "reference_maximum_joint_step": 3.765177878890844,
+        "reference_maximum_joint_angle": 10.931802293448058,
+        "position_limit": 5.647766818336266,
+        "angle_limit": 16.397703440172087
+      },
+      "agents/models/ctm_sas/ctm_sas.vmdl|weapons/models/ak47/weapon_rif_ak47.vmdl|8D8728CB44B8D0D6E4B5021762C57CA77E2FD5FDED6A4A58BAA2EE8F2C796313|standing|3": {
+        "pairs": 14,
+        "covered": true,
+        "reference_maximum_joint_step": 2.9566704143772795,
+        "reference_maximum_joint_angle": 14.490347709865688,
+        "position_limit": 4.435005621565919,
+        "angle_limit": 21.735521564798532
+      },
+      "agents/models/ctm_sas/ctm_sas.vmdl|weapons/models/ak47/weapon_rif_ak47.vmdl|8D8728CB44B8D0D6E4B5021762C57CA77E2FD5FDED6A4A58BAA2EE8F2C796313|crouched|0": {
+        "pairs": 15,
+        "covered": true,
+        "reference_maximum_joint_step": 0.9688977472056457,
+        "reference_maximum_joint_angle": 2.5876377232648995,
+        "position_limit": 1.4533466208084684,
+        "angle_limit": 3.8814565848973492
+      },
+      "agents/models/ctm_sas/ctm_sas.vmdl|weapons/models/ak47/weapon_rif_ak47.vmdl|8D8728CB44B8D0D6E4B5021762C57CA77E2FD5FDED6A4A58BAA2EE8F2C796313|crouched|1": {
+        "pairs": 65,
+        "covered": true,
+        "reference_maximum_joint_step": 2.115598394758055,
+        "reference_maximum_joint_angle": 8.357742567000683,
+        "position_limit": 3.1733975921370825,
+        "angle_limit": 12.536613850501023
+      }
+    },
+    "exclusions": {
+      "post_seek_settling": 16,
+      "stance_transition": 16,
+      "skipped_labels": 1,
+      "recent_eye_angle_jump": 11
+    },
+    "calibration_sealed_before_owned_candidate_process": true,
+    "initial_reference_screen_preserved": true,
+    "correction": "The first reference included a forced eye-angle turn and seek settling. The amended plan excludes8 labels after a seek and16 after a source eye-angle jump, before any candidate observation. Preserve both versions; no threshold changes after candidate results."
+  },
+  "candidate_screen": {
+    "classifications": {
+      "excluded_from_locomotion_screen": 65,
+      "within_genuine_reference_envelope": 61,
+      "uncovered_reference_group": 1
+    },
+    "focus_classifications": {
+      "excluded_from_locomotion_screen": 20,
+      "within_genuine_reference_envelope": 13,
+      "uncovered_reference_group": 1
+    },
+    "exclusions": {
+      "post_seek_settling": 8,
+      "stance_transition": 12,
+      "recent_eye_angle_jump": 18,
+      "action_or_action_transition": 27
+    },
+    "uncovered_observations": [
+      {
+        "demo_label": 59,
+        "previous_demo_label": 58,
+        "group": "agents/models/ctm_sas/ctm_sas.vmdl|weapons/models/ak47/weapon_rif_ak47.vmdl|8D8728CB44B8D0D6E4B5021762C57CA77E2FD5FDED6A4A58BAA2EE8F2C796313|crouched|2",
+        "exclusion": null,
+        "metrics": {
+          "previous_lifetime_and_models_match": true,
+          "previous_pawn_lifetime_and_model_match": true,
+          "previous_weapon_lifetime_and_model_match": true,
+          "world_root_step": 1.5815031559530048,
+          "root_relative_max_bone_step": 3.3814808964767558,
+          "root_relative_max_bone": "ball_R",
+          "root_relative_max_angle_degrees": 8.6072138252889,
+          "named_joint_count": 21,
+          "root_relative_max_joint_step": 3.0132094882604603,
+          "root_relative_max_joint": "ankle_R",
+          "root_relative_max_joint_angle_degrees": 8.6072138252889,
+          "previous_demo_label": 58,
+          "demo_label": 59,
+          "label_delta": 1
+        },
+        "source_motion": {
+          "m_angEyeAngles": [
+            2.6312256,
+            12.0993805,
+            0.0
+          ],
+          "m_fFlags": 65667,
+          "m_flDuckAmount": 1.0,
+          "m_iHealth": 46
+        },
+        "gameplay_state": 50,
+        "all_bone_metrics_retained": true,
+        "classification": "uncovered_reference_group"
+      }
+    ]
+  },
+  "continuous_preroll": {
+    "start_tick": 2,
+    "classifications": {
+      "excluded_from_locomotion_screen": 63,
+      "within_genuine_reference_envelope": 64
+    },
+    "focus_classifications": {
+      "excluded_from_locomotion_screen": 19,
+      "within_genuine_reference_envelope": 16
+    },
+    "focus_exclusions": {
+      "action_or_action_transition": 7,
+      "stance_transition": 12
+    },
+    "frozen_limits_and_eligibility_unchanged": true,
+    "earlier_uncovered_tick59_remains_evidence": true
+  },
+  "fixes": [
+    "Measure body continuity across weapon changes while separately reporting weapon/model compatibility.",
+    "Compare first accepted poses across advancing labels and record skipped labels; retain ordinary sample-to-sample diagnostics.",
+    "Join eye angles, flags, duck amount and health from the exact original source where resident.",
+    "Remove generated field-query files through non-forced literal-path PowerShell after the reader exits; only clean files created by this audit."
+  ],
+  "regression": {
+    "tests_passed": 34,
+    "mp9_legacy_rows_unchanged": 443,
+    "mp9_identity_scores_unchanged": true,
+    "r22_repeated_source_labels_equal": 104
+  },
+  "decision": "No production pose/timing repair is justified by this screen. No covered locomotion pair exceeds the frozen genuine envelope. The original tick59 speed group is uncovered; draw/action and stance transitions remain excluded. These are remaining coverage requirements, not passes.",
+  "limitations": [
+    "One restored actor and one AK trajectory; other weapons, actors and actions are not qualified.",
+    "First accepted pose per label is not an exact animation/packet phase. Root-relative joints and world movement are measured separately.",
+    "Different motions and terrain prevent interpreting envelope overlap as original-animation accuracy.",
+    "No renderer submission, first-person weapon visibility, skins or full-demo seam pass follows."
+  ],
+  "next": [
+    "Add genuine draw, crouch-transition and broader crouched-motion controls; evaluate excluded phases and the original uncovered speed group without retuning the frozen screen against candidate results.",
+    "Audit restored knife item definitions against actual native model/HUD presentation and qualify first-person weapon visibility.",
+    "Qualify all required actors/actions, presentation and an independent14055 Nuke match; run the public pipeline end to end and seek user promotion approval."
+  ],
+  "frames_saved": 0,
+  "dll_injection": false,
+  "process_memory_writes": 0,
+  "production_candidate_unchanged": true,
+  "conversion_qualified": false,
+  "promoted": false,
+  "goal_status": "active"
+}

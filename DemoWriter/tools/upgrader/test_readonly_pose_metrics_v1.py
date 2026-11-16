@@ -1,7 +1,7 @@
 import copy
 import math
 import unittest
-from .readonly_pose_metrics_v1 import compact_pose, multiply, rotate
+from .readonly_pose_metrics_v1 import compact_pose, multiply, rotate,LabelPoseTracker
 
 
 def actor():
@@ -32,7 +32,10 @@ class PoseMetricTests(unittest.TestCase):
         after['active_weapon_full_handle']=456
         result=compact_pose(after,before)
         self.assertFalse(result['previous_lifetime_and_models_match'])
-        self.assertNotIn('root_relative_max_bone_step',result)
+        self.assertTrue(result['previous_pawn_lifetime_and_model_match'])
+        self.assertEqual(result['root_relative_max_bone_step'],3)
+        after['pawn_full_handle']=96
+        self.assertNotIn('root_relative_max_bone_step',compact_pose(after,before))
 
     def test_helper_and_named_joint_diagnostics_remain_separate(self):
         before=actor();before['pawn']['names']=['pelvis','wpn','hand_R','eye_target']
@@ -43,3 +46,13 @@ class PoseMetricTests(unittest.TestCase):
         self.assertEqual(result['root_relative_max_bone_step'],100)
         self.assertEqual(result['root_relative_max_joint_step'],2)
         self.assertEqual(result['root_relative_max_joint'],'hand_R')
+
+    def test_label_boundary_uses_first_pose_not_the_last_subframe(self):
+        tracker=LabelPoseTracker();a=actor();b=copy.deepcopy(a);c=copy.deepcopy(a)
+        b['pawn']['records'][2][2]=1;c['pawn']['records'][2][2]=3
+        self.assertIsNone(tracker.observe(a,10));self.assertIsNone(tracker.observe(b,10))
+        step=tracker.observe(c,11)
+        self.assertEqual(step['root_relative_max_bone_step'],3)
+        self.assertEqual(step['label_delta'],1)
+        self.assertEqual(tracker.observe(c,13)['label_delta'],2)
+        with self.assertRaisesRegex(ValueError,'backward'):tracker.observe(c,12)
