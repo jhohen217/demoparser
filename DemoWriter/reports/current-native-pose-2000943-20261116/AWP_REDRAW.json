@@ -1,0 +1,283 @@
+{
+  "schema": "native-awp-redraw-control.2000943.v1",
+  "control": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\awp-native-redraw-control-2000943-v1\\result.json",
+    "bytes": 290722,
+    "sha256": "220EEB2E233ED5D62B57FC843F59F9308AB4B7F93D6560C16E153D5900181D48"
+  },
+  "recorded_demo": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\awp-native-redraw-control-2000943-v1\\source-control.dem",
+    "bytes": 428110,
+    "sha256": "218337ADA9F0100DDFEFE31BD3D781AC937B8B391DBC37CA502292A059257E1E"
+  },
+  "timing_audit": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\gametick-source-build-20261116-v1\\awp-redraw-timing.json",
+    "bytes": 6316,
+    "sha256": "73F1BD01783512B52605CB6AA0BF07D389C964897AA640FAC5DD76C9D34A53BE"
+  },
+  "cases": [
+    {
+      "case": "converted",
+      "demo": "D:\\demoparser\\.scratch\\demo-upgrader\\external-r22-public-20261116-v1\\candidate.dem",
+      "sha256": "AB75B06AF5FDBDDF9DA6903AF86221DF633B95E31DDA1A66933F2C7BB402E441",
+      "wire_handle": 14107372,
+      "source_start_tick": 136667,
+      "transitions": [
+        {
+          "tick": 0,
+          "state": 11,
+          "deploy_native_tick": 136669,
+          "next_primary_demo_tick": -99
+        },
+        {
+          "tick": 52,
+          "state": 50,
+          "deploy_native_tick": 136669,
+          "next_primary_demo_tick": -99
+        },
+        {
+          "tick": 78,
+          "state": 100,
+          "deploy_native_tick": 136669,
+          "next_primary_demo_tick": 170
+        },
+        {
+          "tick": 80,
+          "state": 10,
+          "deploy_native_tick": 136669,
+          "next_primary_demo_tick": 170
+        },
+        {
+          "tick": 83,
+          "state": 11,
+          "deploy_native_tick": 136751,
+          "next_primary_demo_tick": 170
+        },
+        {
+          "tick": 134,
+          "state": 50,
+          "deploy_native_tick": 136751,
+          "next_primary_demo_tick": 170
+        },
+        {
+          "tick": 171,
+          "state": 100,
+          "deploy_native_tick": 136751,
+          "next_primary_demo_tick": 263
+        },
+        {
+          "tick": 173,
+          "state": 10,
+          "deploy_native_tick": 136751,
+          "next_primary_demo_tick": 263
+        }
+      ],
+      "deploy_intervals": [
+        {
+          "start": 0,
+          "end": 52,
+          "duration": 52,
+          "next_state": 50
+        },
+        {
+          "start": 83,
+          "end": 134,
+          "duration": 51,
+          "next_state": 50
+        }
+      ],
+      "awp_fire_ticks": [
+        78,
+        171
+      ],
+      "fields_checked": 744
+    },
+    {
+      "case": "genuine_first",
+      "demo": "D:\\demoparser\\.scratch\\demo-upgrader\\awp-native-motion-control-2000943-v1\\source-control.dem",
+      "sha256": "28D8A4D401F18D01A70AAFDEC399614A0F60714BD1D6DCF90D36C4FC445C8A1D",
+      "wire_handle": 1901022,
+      "source_start_tick": 266,
+      "transitions": [
+        {
+          "tick": 590,
+          "state": 11,
+          "deploy_native_tick": 855,
+          "next_primary_demo_tick": 670
+        },
+        {
+          "tick": 664,
+          "state": 50,
+          "deploy_native_tick": 855,
+          "next_primary_demo_tick": 670
+        },
+        {
+          "tick": 1438,
+          "state": 100,
+          "deploy_native_tick": 855,
+          "next_primary_demo_tick": 1530
+        },
+        {
+          "tick": 1531,
+          "state": 800,
+          "deploy_native_tick": 855,
+          "next_primary_demo_tick": 1764
+        },
+        {
+          "tick": 1548,
+          "state": 802,
+          "deploy_native_tick": 855,
+          "next_primary_demo_tick": 1981
+        }
+      ],
+      "deploy_intervals": [
+        {
+          "start": 590,
+          "end": 664,
+          "duration": 74,
+          "next_state": 50
+        }
+      ],
+      "awp_fire_ticks": [
+        1438
+      ],
+      "fields_checked": 3210
+    },
+    {
+      "case": "genuine_redraw",
+      "demo": "D:\\demoparser\\.scratch\\demo-upgrader\\awp-native-redraw-control-2000943-v1\\source-control.dem",
+      "sha256": "218337ADA9F0100DDFEFE31BD3D781AC937B8B391DBC37CA502292A059257E1E",
+      "wire_handle": 3031518,
+      "source_start_tick": 217,
+      "transitions": [
+        {
+          "tick": 575,
+          "state": 11,
+          "deploy_native_tick": 791,
+          "next_primary_demo_tick": 655
+        },
+        {
+          "tick": 649,
+          "state": 50,
+          "deploy_native_tick": 791,
+          "next_primary_demo_tick": 655
+        },
+        {
+          "tick": 810,
+          "state": 10,
+          "deploy_native_tick": 791,
+          "next_primary_demo_tick": 655
+        },
+        {
+          "tick": 813,
+          "state": 11,
+          "deploy_native_tick": 1030,
+          "next_primary_demo_tick": 894
+        },
+        {
+          "tick": 887,
+          "state": 50,
+          "deploy_native_tick": 1030,
+          "next_primary_demo_tick": 894
+        },
+        {
+          "tick": 980,
+          "state": 100,
+          "deploy_native_tick": 1030,
+          "next_primary_demo_tick": 1072
+        },
+        {
+          "tick": 982,
+          "state": 10,
+          "deploy_native_tick": 1030,
+          "next_primary_demo_tick": 1072
+        },
+        {
+          "tick": 986,
+          "state": 11,
+          "deploy_native_tick": 1203,
+          "next_primary_demo_tick": 1072
+        },
+        {
+          "tick": 1060,
+          "state": 50,
+          "deploy_native_tick": 1203,
+          "next_primary_demo_tick": 1072
+        },
+        {
+          "tick": 1147,
+          "state": 100,
+          "deploy_native_tick": 1203,
+          "next_primary_demo_tick": 1239
+        },
+        {
+          "tick": 1149,
+          "state": 10,
+          "deploy_native_tick": 1203,
+          "next_primary_demo_tick": 1239
+        },
+        {
+          "tick": 1153,
+          "state": 11,
+          "deploy_native_tick": 1370,
+          "next_primary_demo_tick": 1239
+        },
+        {
+          "tick": 1227,
+          "state": 50,
+          "deploy_native_tick": 1370,
+          "next_primary_demo_tick": 1239
+        }
+      ],
+      "deploy_intervals": [
+        {
+          "start": 575,
+          "end": 649,
+          "duration": 74,
+          "next_state": 50
+        },
+        {
+          "start": 813,
+          "end": 887,
+          "duration": 74,
+          "next_state": 50
+        },
+        {
+          "start": 986,
+          "end": 1060,
+          "duration": 74,
+          "next_state": 50
+        },
+        {
+          "start": 1153,
+          "end": 1227,
+          "duration": 74,
+          "next_state": 50
+        }
+      ],
+      "awp_fire_ticks": [
+        980,
+        1147
+      ],
+      "fields_checked": 2229
+    }
+  ],
+  "measured_redraws": {
+    "count": 3,
+    "modal_ticks": 74,
+    "modal_share": 1.0
+  },
+  "requested_shots": 3,
+  "recorded_shots": 2,
+  "limitations": [
+    "Only two of three requested pre-redraw shots were recorded; no claim of three successful shot controls.",
+    "State11-to50 duration is not a measurement of serialized task clip duration or native pose accuracy.",
+    "The converted redraw is51 ticks and genuine redraws74. Test whether that state difference affects poses before altering the conversion.",
+    "Initial converted state11 also spans clip startup; original source opening pose must be considered separately from a genuine first equip."
+  ],
+  "source_attack_readiness_preserved": true,
+  "frames_saved": 0,
+  "owned_process_closed": true,
+  "conversion_qualified": false,
+  "promoted": false
+}

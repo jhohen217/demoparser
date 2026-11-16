@@ -35,8 +35,11 @@ def main():
     parser.add_argument('--out',type=Path,required=True)
     parser.add_argument('--motion',action='store_true',help='Record genuine MP9 movement, aim, fire and reload controls')
     parser.add_argument('--weapons',nargs='+',help='Console suffixes such as awp; with --motion, exercise each requested weapon')
+    parser.add_argument('--redraws',type=int,choices=range(6),default=0,help='Repeat knife-to-primary redraw controls up to five times')
+    parser.add_argument('--redraw-after-shot',action='store_true',help='Fire once immediately before each requested knife/primary redraw')
     args=parser.parse_args();fresh_directory(args.out)
     weapons=selected_weapons(args.weapons)
+    io.require(not args.redraw_after_shot or args.redraws>0,'Shot/redraw control requires a redraw count')
     motion_weapons=weapons if args.weapons is not None else ['mp9']
     existing=subprocess.run(['powershell.exe','-NoProfile','-Command',
                              'if(Get-Process cs2 -ErrorAction SilentlyContinue){exit 1}'],capture_output=True)
@@ -52,6 +55,7 @@ def main():
                 frames_saved=0,dll_injection=False,process_memory_writes=0,engine_function_calls=0,
                 samples=[],refusals=[],conversion_qualified=False,native_phase_qualified=False)
     report.update(motion_requested=args.motion,motion_windows=[],requested_weapons=weapons)
+    report.update(redraws_requested=args.redraws,redraw_after_shot=args.redraw_after_shot)
     log=(args.out/'netcon.private.log').open('w',encoding='utf8');started=time.monotonic()
 
     def save():
@@ -158,6 +162,29 @@ def main():
                            if window['action'] in ('forward','backward','left','right','crouch_forward')]
                 report['motion_root_extent']=max(math.dist(positions[0],position) for position in positions)
                 io.require(report['motion_root_extent']>10,'Movement inputs did not produce a useful genuine control')
+            for repeat in range(args.redraws):
+                if args.redraw_after_shot:
+                    send('+attack');read(.04);send('-attack')
+                send('slot3');read(.05 if args.redraw_after_shot else .5)
+                send('slot1')
+                window=dict(weapon=weapon,action='redraw',repeat=repeat,after_shot=args.redraw_after_shot,
+                            commands=['slot3','slot1'],seconds=2.2,rows=[],refusals={})
+                report['motion_windows'].append(window)
+                cached=None;previous=None;refused=collections.Counter();deadline=time.monotonic()+2.2
+                while time.monotonic()<deadline:
+                    try:
+                        if cached is None:cached=observer.actor_once(index,wire)
+                        value=observer.fast_actor(cached)
+                        io.require('/'+weapon+'/' in value['weapon']['model_name'],'Requested primary redraw is not yet observed')
+                        row=compact_pose(value,previous)
+                        row.update(client_frame=value['raw_clock']['frame_candidate'],client_tick=value['raw_clock']['tick_candidate'])
+                        window['rows'].append(row);previous=value
+                    except (ValueError,OSError) as error:
+                        refused[str(error)]+=1;cached=None
+                    text=read(.04)
+                    io.require('Unknown command' not in text,'Unknown genuine redraw input')
+                window['refusals']=dict(refused);save();read(.3)
+                io.require(len(window['rows'])>=3,'Insufficient genuine redraw observations')
         send('tv_stoprecord');read(.5);report['state']='observations_collected'
     except Exception as error:
         report['state']='failed';report['error']=str(error)
