@@ -56,6 +56,7 @@ def main(argv=None):
     parser.add_argument('--task-context',action='store_true',help='Read paired exact-build serialization context and actual resource-index width')
     parser.add_argument('--task-resources',action='store_true',help='Read paired task resource names/IDs through the bound current resource system')
     parser.add_argument('--task-resource-indices',type=int,nargs='+',help='Optional explicit subset instead of the full task resource table')
+    parser.add_argument('--task-mask-bindings',action='store_true',help='Observe bound skeleton/graph identities and mask-name definition lookups')
     parser.add_argument('--exact-seek',action='store_true',help='Rewind to checkpoint1, then seek with the engine pause flag and require the exact label')
     parser.add_argument('--observer-preroll-ticks',type=int,default=0,
                         help='Preselect pawn/camera this many ticks before the final exact seek (up to128); no rendered-phase claim')
@@ -66,6 +67,7 @@ def main(argv=None):
     args = parser.parse_args(argv)
     io.require(not args.task_resources or args.task_context,'Task resources require the bound task context')
     io.require(not args.task_resource_indices or args.task_resources,'Resource indices require task resources')
+    io.require(not args.task_mask_bindings or args.task_context,'Task masks require the bound task context')
     if args.source_weapon_plan:
         io.require(not any((args.weapon_probe_plan,args.control_recording,args.map_model_receipt,
                             args.demo,args.sha256,args.only_pawn,args.follow_player,args.run_seconds,
@@ -201,6 +203,9 @@ def main(argv=None):
         report['requested_task_resource_indices']=args.task_resource_indices
     if args.task_context:
         report['task_context_source']=io.pin(Path(__file__).with_name('readonly_animtask_context_2000943_v1.py'))
+    if args.task_mask_bindings:
+        io.require(len(actors)==1,'Task-mask metadata requires one explicit actor')
+        report['task_mask_reader_source']=io.pin(Path(__file__).with_name('readonly_task_masks_2000943_v1.py'))
     frame_controls=[]
     if args.fixed_frame_time is not None:
         report['owned_frame_time_controls']=frame_controls
@@ -401,6 +406,9 @@ def main(argv=None):
                             if args.task_context:
                                 from .readonly_animtask_context_2000943_v1 import task_context
                                 value['task_serialization_context']=task_context(observer,value)
+                                if args.task_mask_bindings:
+                                    from .readonly_task_masks_2000943_v1 import task_masks
+                                    value['task_mask_bindings']=task_masks(observer,value,value['task_serialization_context'])
                                 if args.task_resources:
                                     from .readonly_task_resources_2000943_v1 import task_resources
                                     value['task_resources']=task_resources(observer,value,value['task_serialization_context'],
@@ -603,6 +611,11 @@ def main(argv=None):
             report['task_resource_names_source_unchanged']=io.pin(report['task_resource_names_source']['path'])==report['task_resource_names_source']
             if not report['task_resource_reader_unchanged']or not report['task_resource_names_source_unchanged']:
                 report['state']='failed';report['failures'].append('Task-resource input changed during capture')
+            save()
+        if args.task_mask_bindings:
+            report['task_mask_reader_unchanged']=io.pin(report['task_mask_reader_source']['path'])==report['task_mask_reader_source']
+            if not report['task_mask_reader_unchanged']:
+                report['state']='failed';report['failures'].append('Task-mask reader source changed during capture')
             save()
         if args.source_weapon_plan:
             report.update(original_source_unchanged=pin_demo(source_plan['source']['path'])==source_plan['source'],

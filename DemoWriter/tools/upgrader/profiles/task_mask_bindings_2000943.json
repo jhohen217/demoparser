@@ -1,0 +1,43 @@
+{
+  "schema": "readonly-task-mask-bindings-profile.2000943.v1",
+  "client": {
+    "path": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\bin\\win64\\client.dll",
+    "bytes": 39120536,
+    "sha256": "99A6720B29D8B477D55F0A2D7FD4333B5DF13F354BA723804E996BEAD1231AA8"
+  },
+  "resource_profile": {
+    "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\task_resource_bindings_2000943.json",
+    "bytes": 2040,
+    "sha256": "C014EE9A93D3CFA2B1D505FF436F5779B018D05AC52E55BB399F2F958AB0252D"
+  },
+  "skeleton_binding_in_context": 0,
+  "primary_graph_binding_in_context": 56,
+  "skeleton_mask_count": 152,
+  "skeleton_mask_capacity": 156,
+  "skeleton_mask_data": 160,
+  "skeleton_mask_stride": 176,
+  "expected_skeleton": "animation/skeletons/characters/worldmodel.vnmskel",
+  "witnesses": [
+    {
+      "name": "mask_token_resolves_against_bound_skeleton",
+      "rva": "0x12e5aae",
+      "bytes": "488b53204963ca488b82b8010000488b04c8488b0a4885c97405488b09eb03498bcd488d5424684889442468e8612b0000"
+    },
+    {
+      "name": "skeleton_mask_lookup_header",
+      "rva": "0x12e8640",
+      "bytes": "48895c2408486381980000004533c985c07e45448b919c0000004533c0488b1a410fbaf21f33d24c8bd8"
+    },
+    {
+      "name": "skeleton_mask_lookup_stride",
+      "rva": "0x12e8670",
+      "bytes": "4585d2750433c0eb07488b81a000000048391c02741d41ffc149ffc04881c2b00000004d3bc37cd8b8"
+    },
+    {
+      "name": "primary_graph_binding_resource_walk",
+      "rva": "0x12e49a6",
+      "bytes": "498b4538c745bb0a0000004885c07405488b08eb03498bce488d9980010000"
+    }
+  ],
+  "scope": "Read identity metadata and mask-name lookup ordinals only. No mask weights, bone transforms, primary graph data, compressed clip data or engine calls."
+}
