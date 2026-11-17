@@ -17,7 +17,7 @@ class DrawIdleClock:
 
     def __init__(self, root_graph, weapon_graph, draw_clip, idle_clip,
                  draw_state, idle_transition, weapon, *, first_held_tick,
-                 interval, action_scale):
+                 interval, action_scale,static_target_sample=None):
         first, proof = build_draw_idle_timing(
             root_graph, weapon_graph, draw_clip, idle_clip, draw_state,
             idle_transition, weapon, tick=first_held_tick,
@@ -33,7 +33,13 @@ class DrawIdleClock:
         self.transition_duration = idle_transition['m_flDuration']
         self.completion = proof['completion_tick']
         self.root = decode(first)['root']
-        self.transition_time = self.progress = self.idle_time = 0.0
+        if static_target_sample is not None and (type(static_target_sample) not in (int,float)
+            or static_target_sample not in (0,1) or self.idle_duration!=0
+            or self.root['children'][0]['node']['records']):
+            raise ValueError('Static pose target requires a plain zero-duration state machine')
+        self.static_target_sample=static_target_sample
+        self.transition_time = self.progress = 0.0
+        self.idle_time=0.0 if static_target_sample is None else float(static_target_sample)
         self.phase = 'draw'
         self.last = None
         self.output_time = None
@@ -64,7 +70,7 @@ class DrawIdleClock:
             elif tick == self.completion + 1:
                 # Entry exposes the target clock; the transition clock is zero.
                 self.phase = 'transition'
-                before, after = idle_previous, self.idle_time
+                before, after = (0.0 if self.static_target_sample is not None else idle_previous), self.idle_time
             else:
                 before = self.transition_time
                 blended = f32(self.draw['m_flDuration'] + f32(
@@ -73,7 +79,7 @@ class DrawIdleClock:
                 after = self.transition_time
             previous, current = fraction_time(before), fraction_time(after)
             self.output_time = after
-            if self.idle_duration == 0 and (tick == self.completion + 1
+            if self.idle_duration == 0 and self.static_target_sample is None and (tick == self.completion + 1
                                            or self.phase == 'idle' and prior_phase != 'idle'):
                 # A static target retains the outgoing previous time for the
                 # boundary update. Copy its serialized value; never advance

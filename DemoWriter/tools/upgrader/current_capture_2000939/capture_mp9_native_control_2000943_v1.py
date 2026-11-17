@@ -88,6 +88,18 @@ def motion_actions(stance_transitions=False,runway=(-1947,-965,-400,0),fire_sett
     return actions
 
 
+def grenade_actions(weapon):
+    io.require(re.fullmatch(r'[a-z][a-z0-9_]{0,31}',weapon) is not None,'One console grenade suffix required')
+    actions=motion_actions()[:6]
+    for mode,buttons in [('strong',['+attack']),('soft',['+attack2']),('lob',['+attack','+attack2'])]:
+        actions.extend([(mode+'_knife',['slot3'],[],.6),
+            (mode+'_supply',['give weapon_'+weapon],[],.4),
+            (mode+'_draw',['slot4'],[],1.5),
+            (mode+'_pin',buttons,[],1.4),
+            (mode+'_release',['-attack','-attack2'],[],1.2)])
+    return actions
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--out',type=Path,required=True)
@@ -119,9 +131,15 @@ def main():
                         help='Before each knife press crouch and look down at the floor; audit world-hit cooldowns')
     parser.add_argument('--knife-idle-seconds',type=float,default=0,
                         help='With default knife motion controls, observe up to30seconds of uninterrupted idle')
+    parser.add_argument('--grenade-control',action='store_true',
+                        help='Record strong, soft and combined-button grenade draws, held pins and throws')
     args=parser.parse_args();fresh_directory(args.out)
     weapons=selected_weapons(args.weapons)
     catalog=weapon_controls(weapons);controls={w['weapon']:w for w in catalog['weapons']}
+    io.require(not args.grenade_control or (args.motion and len(weapons)==1
+        and controls[weapons[0]]['gear_slot']=='grenade' and not args.single_shots and not args.secondary_shots
+        and not args.fire_settle_seconds and not args.knife_idle_seconds),
+        'Grenade control requires one grenade with motion and no gun/knife action flags')
     io.require(not args.knife_contact_control or (args.motion and weapons==['knife'] and args.team==3
         and args.single_shots>0 and args.secondary_shots>0),
         'Knife contact control requires CT, --motion, --weapons knife and both attack counts')
@@ -160,6 +178,7 @@ def main():
     report['knife_contact_facing_requested']=args.knife_contact_facing
     report['knife_world_control_requested']=args.knife_world_control
     report['knife_idle_seconds_requested']=args.knife_idle_seconds
+    report['grenade_control_requested']=args.grenade_control
     report.update(redraws_requested=args.redraws,redraw_after_shot=args.redraw_after_shot)
     report.update(stance_transitions_requested=args.stance_transitions,crouched_redraws_requested=args.crouched_redraws)
     report['running_redraws_requested']=args.running_redraws
@@ -215,7 +234,17 @@ def main():
         send('sv_cheats 1','mp_autoteambalance 0','mp_limitteams 0','mp_freezetime 0',
              'mp_ignore_round_win_conditions 1','mp_warmup_end','bot_kick','jointeam '+str(args.team))
         read(3);send('mp_restartgame 1');read(3)
-        send('give weapon_'+weapons[0],controls[weapons[0]]['select_command'],'thirdperson');read(2)
+        if args.grenade_control:
+            send('ff_damage_reduction_grenade_self 0','inferno_damage 0');text=read(.3)
+            io.require('Unknown command' not in text,'Grenade self-damage control is unavailable')
+            send('ff_damage_reduction_grenade_self','inferno_damage');text=read(.4)
+            io.require('Unknown command' not in text,'Grenade calibration readback is unavailable')
+            report['grenade_calibration_cvar_readback']=[line for line in text.splitlines()
+                if any(name in line for name in ('ff_damage_reduction_grenade_self','inferno_damage'))]
+            io.require(len(report['grenade_calibration_cvar_readback'])>=2,'Grenade calibration readback is missing')
+            report['grenade_calibration_settings_requested']=dict(ff_damage_reduction_grenade_self=0,inferno_damage=0)
+        send('give weapon_'+weapons[0]);read(.4)
+        send(controls[weapons[0]]['select_command'],'thirdperson');read(2)
         observer=OwnedReader(process);local=observer.local_player()
         report.update(local_player=local,runtime_candidates=observer.runtime_ref,modules=observer.modules,state='observing')
         send('tv_record '+record_name);report['recording_command_path']=record_name;read(.5)
@@ -286,8 +315,10 @@ def main():
             io.require(accepted>=3,'Insufficient stable live control observations: '+weapon)
             read(.3)
             if args.motion and weapon in motion_weapons:
-                for name,commands,stop,duration in motion_actions(args.stance_transitions,runway,args.fire_settle_seconds,
-                    args.single_shots,controls[weapon]['gear_slot']=='melee',args.secondary_shots,args.knife_idle_seconds):
+                actions=(grenade_actions(weapon) if args.grenade_control else
+                    motion_actions(args.stance_transitions,runway,args.fire_settle_seconds,
+                        args.single_shots,controls[weapon]['gear_slot']=='melee',args.secondary_shots,args.knife_idle_seconds))
+                for name,commands,stop,duration in actions:
                     contact_setup=[]
                     if args.knife_world_control and name.startswith(('single_fire_','secondary_fire_')):
                         setup=runway_commands(runway)+['+duck','setang 89 0 0']
@@ -337,6 +368,7 @@ def main():
                                 window['release_after_seconds']=time.monotonic()-started
                                 release_at=None
                             try:
+                                if cached is None:cached=observer.actor_once(index,wire)
                                 value=observer.fast_actor(cached)
                                 row=compact_pose(value,previous)
                                 row.update(client_frame=value['raw_clock']['frame_candidate'],
@@ -345,6 +377,7 @@ def main():
                                 window['rows'].append(row);previous=value
                             except (ValueError,OSError) as error:
                                 refused[str(error)]+=1
+                                if args.grenade_control and 'frame changed across paired reads' not in str(error):cached=None
                             text=read(.04)
                             io.require('Unknown command' not in text,'Unknown genuine control input: '+name)
                     finally:

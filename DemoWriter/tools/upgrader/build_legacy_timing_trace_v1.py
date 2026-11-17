@@ -29,6 +29,7 @@ from .knife_attack_timing_v1 import INTENT_STATES
 from .external_cs2_upgrader_v1 import source_weapon_events
 from .extract_legacy_action_intents_v1 import event_projection
 from .weapon_idle_driver_2000943_v1 import driver_profile
+from .source_grenade_intents_v1 import grenade_intent
 from .timing_signal_deltas_v1 import expand_signals
 
 
@@ -49,6 +50,7 @@ def error_code(error):
     message=str(error)
     for needle,code in (('Knife action','knife_action'),('clip variant','clip_variant'),
         ('Knife idle-breaker','knife_idle_breaker'),
+        ('Outgoing grenade','outgoing_grenade_phase'),('Grenade','grenade_clock'),
         ('Outgoing gun action/draw','outgoing_gun_phase'),('Outgoing knife','outgoing_knife_phase'),
         ('same-graph','same_graph_switch'),('unresolved','graph_selection'),('Unresolved','graph_selection'),
         ('different qualified clock family','weapon_family'),('Reload interrupts','reload_interrupt'),
@@ -158,11 +160,18 @@ def main(argv=None):
                                 item=fields['m_iItemDefinitionIndex'],intent=action))
                         except (ValueError,KeyError) as error:
                             reason='knife_source_intent';examples.setdefault(reason,str(error))
+                    if kind=='grenade' and tick in observed:
+                        try:
+                            if action not in (None,'fire'):raise ValueError('Unexpected grenade action event')
+                            action=grenade_intent(old_fields,fields)
+                        except (ValueError,KeyError) as error:
+                            reason='grenade_source_intent';examples.setdefault(reason,str(error))
                 if reason:sequence=None;status='gap'
-                elif sequence is None and kind=='knife' and not (
+                elif sequence is None and kind in ('knife','grenade') and not (
                     tick==hold['start'] and hold['draw_intent_observed'] or action in INTENT_STATES
+                    and previous is not None and previous['handle']==state['handle'] or action=='grenade_charge'
                     and previous is not None and previous['handle']==state['handle']):
-                    reason=loss_reason if lost_handle==state['handle'] else 'opening_knife_phase'
+                    reason=loss_reason if lost_handle==state['handle'] else 'opening_'+kind+'_phase'
                     status='gap'
                 else:
                     departure=changes.get(tick,{}).get('outgoing')
@@ -173,13 +182,15 @@ def main(argv=None):
                         if sequence is None:
                             if kind=='knife' and action in INTENT_STATES and previous is not None and previous['handle']==state['handle']:
                                 seed='knife_attack'
+                            elif kind=='grenade' and action=='grenade_charge' and previous is not None and previous['handle']==state['handle']:
+                                seed='grenade_charge'
                             elif tick==hold['start'] and hold['draw_intent_observed']:seed='draw'
                             else:ready(weapon,state,wire,tick);seed='static_idle'
                             sequence=new_sequence()
                         elif changed:seed='draw'
                         row=sequence.advance(tick=tick,identity=identity,weapon_handle=state['handle'],weapon=weapon,
                             ammo=fields.get('m_iClip1'),action=action,seed=seed,outgoing_disposition=disposition,
-                            server_tick=signals['origin']+tick)
+                            server_tick=signals['origin']+tick,throw_strength=fields.get('m_flThrowStrength'))
                         if row['gameplay_state'] is None:raise ValueError('Gameplay stage is not source-qualified')
                         status='built_pending_native'
                         if seed=='draw' and previous and previous['handle']!=0xffffff and row['outgoing_mode'] is None:
@@ -193,7 +204,8 @@ def main(argv=None):
                             try:
                                 sequence=new_sequence()
                                 row=sequence.advance(tick=tick,identity=identity,weapon_handle=state['handle'],
-                                    weapon=weapon,ammo=fields.get('m_iClip1'),action=action,seed='draw',server_tick=signals['origin']+tick)
+                                    weapon=weapon,ammo=fields.get('m_iClip1'),action=action,seed='draw',server_tick=signals['origin']+tick,
+                                    throw_strength=fields.get('m_flThrowStrength'))
                                 reason='unknown_outgoing_context'
                             except (ValueError,KeyError) as recovery_error:
                                 sequence=None;row=None;reason=error_code(recovery_error)
@@ -233,7 +245,8 @@ def main(argv=None):
             'weapon_idle_driver_2000943_v1.py','gun_timing_clock_v1.py','source_action_timing_v1.py',
             'source_fire_clip_selection_v1.py','source_reload_clip_selection_v1.py','viewmodel_timing_sequence_v1.py',
             'build_viewmodel_draw_timing_v1.py','network_anim_timing_v1.py','timing_signal_deltas_v1.py',
-            'legacy_ready_gun_seed_v1.py','build_legacy_opening_idle_pilot_v1.py')],
+            'legacy_ready_gun_seed_v1.py','build_legacy_opening_idle_pilot_v1.py',
+            'grenade_timing_clock_v1.py','source_grenade_intents_v1.py')],
         weapon_idle_driver=driver_profile(),full_coverage=totals['gap']==0,
         native_qualified=False,DEM_written=False,conversion_qualified=False,promoted=False)
     (args.out/'trace.json').write_text(json.dumps(result,indent=2)+'\n')

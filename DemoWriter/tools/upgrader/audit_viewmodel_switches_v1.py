@@ -74,7 +74,8 @@ def main(argv=None):
         'm_flWeaponActionPlaybackRate','m_bInReload','m_bIsInStealthReload','m_iItemDefinitionIndex',
         'm_nSubclassID','m_hOwnerEntity','m_hParent','m_nDeployTick','m_fLastShotTime',
         'm_ePlayerFireEventAttackType','m_nNextPrimaryAttackTick','m_flNextPrimaryAttackTickRatio',
-        'm_nNextSecondaryAttackTick','m_flNextSecondaryAttackTickRatio','m_flTimeSilencerSwitchComplete')
+        'm_nNextSecondaryAttackTick','m_flNextSecondaryAttackTickRatio','m_flTimeSilencerSwitchComplete',
+        'm_bPinPulled','m_fThrowTime','m_flThrowStrength','m_bRedraw','m_bIsHeldByPlayer')
     paths={cls:path_map([r for r in discovery if r['class_id']==cls],wanted)
            for cls in {classes[e['weapon_class']] for e in entries.values()}}
     required={'m_iWeaponGameplayAnimState','m_flWeaponActionPlaybackRate','m_iItemDefinitionIndex'}

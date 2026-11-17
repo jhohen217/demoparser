@@ -1,0 +1,792 @@
+{
+  "schema": "grenade-family-qualification.v1",
+  "sources": [
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\grenade_timing_clock_v1.py",
+      "bytes": 7504,
+      "sha256": "F3ECC2B522C7D383E52D004C8D0FC9ABDF334920214B0386805567D90E9E454F"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\source_grenade_intents_v1.py",
+      "bytes": 1169,
+      "sha256": "E6B42382ED650D25398749AC692EB99DC737B07DA8D945B129B825973DB19C61"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\prove_grenade_sequence_v1.py",
+      "bytes": 6814,
+      "sha256": "C9BE93C1814D67F1C068A1CCB1B93F3AB9B082EA7C419BCE05E8EC1BC35C3911"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\source_weapon_timing_sequence_v1.py",
+      "bytes": 11645,
+      "sha256": "9AE57642CD5F38D5164F07A5F864DAFC3CA5BFD1229F0193F7159BB3C6EAE2D5"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\viewmodel_timing_sequence_v1.py",
+      "bytes": 8453,
+      "sha256": "DAF74B38B2084B20E4371F8BE29DF85B543B62D90541CBC0C25624963D3A1887"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\build_legacy_timing_trace_v1.py",
+      "bytes": 17451,
+      "sha256": "99B976DB28336D336AF27FFF171D9D9435E8445ED64CA6A07CB5E1D5D60D1B88"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\capture_mp9_native_control_2000943_v1.py",
+      "bytes": 33083,
+      "sha256": "7145C8706D521A845AB456BCB838F53F5B3F3D276195A81159E38C1A303AF2F5"
+    }
+  ],
+  "native_controls": [
+    {
+      "result": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\he-grenade-control-2000943-v3\\result.json",
+        "bytes": 701787,
+        "sha256": "CF12B2ECC0D7493A21439DC2C1B28C325A4240FADDD8F58B3F7888E1AC48986D"
+      },
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\he-grenade-control-2000943-v3\\source-control.dem",
+        "bytes": 739215,
+        "sha256": "C364575CCC2055CCCF582257E1735DDA88D8A1D7B00D7CA192BFD0CBBEE9A8BE"
+      },
+      "state": "observations_collected",
+      "owned_process_closed": true,
+      "owned_record_retired": true,
+      "process_exit_code": 0,
+      "runtime_unchanged": true,
+      "frames_saved": 0
+    },
+    {
+      "result": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\molotov-grenade-control-2000943-v1\\result.json",
+        "bytes": 679508,
+        "sha256": "B114CE6F1C8B3C98C7581067371F41DF7D5D0BA435C26D0EE565B0F42830A50E"
+      },
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\molotov-grenade-control-2000943-v1\\source-control.dem",
+        "bytes": 732801,
+        "sha256": "4291DB61E07406C823D3A82FAB874006CBE7AA5BA56DE1AD34D8ED00DB711B57"
+      },
+      "state": "observations_collected",
+      "owned_process_closed": true,
+      "owned_record_retired": true,
+      "process_exit_code": 0,
+      "runtime_unchanged": true,
+      "frames_saved": 0
+    },
+    {
+      "result": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\flash-grenade-control-2000943-v1\\result.json",
+        "bytes": 694937,
+        "sha256": "4BB80F1332A25E95003664D0CB345B483B33816B780966A5D8E99C23DC4312F9"
+      },
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\flash-grenade-control-2000943-v1\\source-control.dem",
+        "bytes": 736005,
+        "sha256": "095B739A698781510ED780EC7964BC558EED66DC200A66BEA5C6A570C482121D"
+      },
+      "state": "observations_collected",
+      "owned_process_closed": true,
+      "owned_record_retired": true,
+      "process_exit_code": 0,
+      "runtime_unchanged": true,
+      "frames_saved": 0
+    }
+  ],
+  "proofs": [
+    {
+      "proof": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\flash-grenade-sequence-proof-2000943-v2\\proof.json",
+        "bytes": 11259,
+        "sha256": "70F1950E39ADD96692E9A3781576827C9A25D3EEBA98DC4B8E740DC9AB7D8119"
+      },
+      "scored": [
+        {
+          "ticks": 2167,
+          "full_vectors_exact": 2167,
+          "gameplay_states_exact": 2167,
+          "family_ticks": {
+            "gun": 172,
+            "grenade": 1667,
+            "knife": 328
+          },
+          "switches": [
+            {
+              "tick": 654,
+              "mode": "continue_owned_idle_gun",
+              "vector_equal": true
+            },
+            {
+              "tick": 1496,
+              "mode": "continue_grenade_idle",
+              "vector_equal": true
+            },
+            {
+              "tick": 1605,
+              "mode": "continue_owned_idle_knife",
+              "vector_equal": true
+            },
+            {
+              "tick": 1885,
+              "mode": "continue_grenade_throw",
+              "vector_equal": true
+            },
+            {
+              "tick": 1931,
+              "mode": "restart_drawing_gun_to_knife",
+              "vector_equal": true
+            },
+            {
+              "tick": 2040,
+              "mode": "continue_owned_idle_knife",
+              "vector_equal": true
+            },
+            {
+              "tick": 2303,
+              "mode": "continue_grenade_throw",
+              "vector_equal": true
+            },
+            {
+              "tick": 2369,
+              "mode": "continue_gun_draw_return",
+              "vector_equal": true
+            },
+            {
+              "tick": 2479,
+              "mode": "continue_owned_idle_knife",
+              "vector_equal": true
+            },
+            {
+              "tick": 2761,
+              "mode": "continue_grenade_throw",
+              "vector_equal": true
+            }
+          ],
+          "source_actions": [
+            {
+              "tick": 1723,
+              "handle": 2310623,
+              "action": "grenade_charge",
+              "strength": 1.0
+            },
+            {
+              "tick": 1835,
+              "handle": 2310623,
+              "action": "grenade_throw",
+              "strength": 1.0
+            },
+            {
+              "tick": 2159,
+              "handle": 2310623,
+              "action": "grenade_charge",
+              "strength": 0.0
+            },
+            {
+              "tick": 2271,
+              "handle": 2310623,
+              "action": "grenade_throw",
+              "strength": 0.0
+            },
+            {
+              "tick": 2600,
+              "handle": 2310623,
+              "action": "grenade_charge",
+              "strength": 0.5
+            },
+            {
+              "tick": 2711,
+              "handle": 2310623,
+              "action": "grenade_throw",
+              "strength": 0.5
+            }
+          ],
+          "window": [
+            642,
+            2808
+          ]
+        }
+      ]
+    },
+    {
+      "proof": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\he-grenade-sequence-proof-2000943-v2\\proof.json",
+        "bytes": 11250,
+        "sha256": "2EA52052C7BB23BC679A0B6931A4DD39CDB238EE0B08693D4033A34AF583AAE4"
+      },
+      "scored": [
+        {
+          "ticks": 2170,
+          "full_vectors_exact": 2170,
+          "gameplay_states_exact": 2170,
+          "family_ticks": {
+            "gun": 174,
+            "grenade": 1667,
+            "knife": 329
+          },
+          "switches": [
+            {
+              "tick": 662,
+              "mode": "continue_owned_idle_gun",
+              "vector_equal": true
+            },
+            {
+              "tick": 1501,
+              "mode": "continue_grenade_idle",
+              "vector_equal": true
+            },
+            {
+              "tick": 1609,
+              "mode": "continue_owned_idle_knife",
+              "vector_equal": true
+            },
+            {
+              "tick": 1890,
+              "mode": "continue_grenade_throw",
+              "vector_equal": true
+            },
+            {
+              "tick": 1939,
+              "mode": "restart_drawing_gun_to_knife",
+              "vector_equal": true
+            },
+            {
+              "tick": 2048,
+              "mode": "continue_owned_idle_knife",
+              "vector_equal": true
+            },
+            {
+              "tick": 2312,
+              "mode": "continue_grenade_throw",
+              "vector_equal": true
+            },
+            {
+              "tick": 2377,
+              "mode": "continue_gun_draw_return",
+              "vector_equal": true
+            },
+            {
+              "tick": 2489,
+              "mode": "continue_owned_idle_knife",
+              "vector_equal": true
+            },
+            {
+              "tick": 2772,
+              "mode": "continue_grenade_throw",
+              "vector_equal": true
+            }
+          ],
+          "source_actions": [
+            {
+              "tick": 1729,
+              "handle": 6078942,
+              "action": "grenade_charge",
+              "strength": 1.0
+            },
+            {
+              "tick": 1840,
+              "handle": 6078942,
+              "action": "grenade_throw",
+              "strength": 1.0
+            },
+            {
+              "tick": 2168,
+              "handle": 6078942,
+              "action": "grenade_charge",
+              "strength": 0.0
+            },
+            {
+              "tick": 2280,
+              "handle": 6078942,
+              "action": "grenade_throw",
+              "strength": 0.0
+            },
+            {
+              "tick": 2609,
+              "handle": 6078942,
+              "action": "grenade_charge",
+              "strength": 0.5
+            },
+            {
+              "tick": 2722,
+              "handle": 6078942,
+              "action": "grenade_throw",
+              "strength": 0.5
+            }
+          ],
+          "window": [
+            650,
+            2819
+          ]
+        }
+      ]
+    },
+    {
+      "proof": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\molotov-grenade-sequence-proof-2000943-v2\\proof.json",
+        "bytes": 11260,
+        "sha256": "7EC66BCDFA0980A3BC5BBBE330603B382C2361D3A7EC3F01F08AE1F00F214C7A"
+      },
+      "scored": [
+        {
+          "ticks": 2165,
+          "full_vectors_exact": 2165,
+          "gameplay_states_exact": 2165,
+          "family_ticks": {
+            "gun": 170,
+            "grenade": 1664,
+            "knife": 331
+          },
+          "switches": [
+            {
+              "tick": 671,
+              "mode": "continue_owned_idle_gun",
+              "vector_equal": true
+            },
+            {
+              "tick": 1507,
+              "mode": "continue_grenade_idle",
+              "vector_equal": true
+            },
+            {
+              "tick": 1617,
+              "mode": "continue_owned_idle_knife",
+              "vector_equal": true
+            },
+            {
+              "tick": 1897,
+              "mode": "continue_grenade_throw",
+              "vector_equal": true
+            },
+            {
+              "tick": 1944,
+              "mode": "restart_drawing_gun_to_knife",
+              "vector_equal": true
+            },
+            {
+              "tick": 2055,
+              "mode": "continue_owned_idle_knife",
+              "vector_equal": true
+            },
+            {
+              "tick": 2319,
+              "mode": "continue_grenade_throw",
+              "vector_equal": true
+            },
+            {
+              "tick": 2384,
+              "mode": "continue_gun_draw_return",
+              "vector_equal": true
+            },
+            {
+              "tick": 2494,
+              "mode": "continue_owned_idle_knife",
+              "vector_equal": true
+            },
+            {
+              "tick": 2778,
+              "mode": "continue_grenade_throw",
+              "vector_equal": true
+            }
+          ],
+          "source_actions": [
+            {
+              "tick": 1737,
+              "handle": 14090718,
+              "action": "grenade_charge",
+              "strength": 1.0
+            },
+            {
+              "tick": 1847,
+              "handle": 14090718,
+              "action": "grenade_throw",
+              "strength": 1.0
+            },
+            {
+              "tick": 2175,
+              "handle": 14090718,
+              "action": "grenade_charge",
+              "strength": 0.0
+            },
+            {
+              "tick": 2287,
+              "handle": 14090718,
+              "action": "grenade_throw",
+              "strength": 0.0
+            },
+            {
+              "tick": 2613,
+              "handle": 14090718,
+              "action": "grenade_charge",
+              "strength": 0.5
+            },
+            {
+              "tick": 2728,
+              "handle": 14090718,
+              "action": "grenade_throw",
+              "strength": 0.5
+            }
+          ],
+          "window": [
+            659,
+            2823
+          ]
+        }
+      ]
+    },
+    {
+      "proof": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\knife-grenade-regression-backstab-2000943-v1\\proof.json",
+        "bytes": 9003,
+        "sha256": "C5CE55FB2B263140BE8CBD38B841496A3A598C7BCBCD12ED9DE6B368537810B4"
+      },
+      "scored": [
+        {
+          "ticks": 1680,
+          "full_vectors_exact": 1680,
+          "gameplay_states_exact": 1680,
+          "scored_window": [
+            1571,
+            3250
+          ],
+          "gap_ticks": []
+        }
+      ]
+    },
+    {
+      "proof": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\knife-grenade-regression-front-hit-2000943-v1\\proof.json",
+        "bytes": 8048,
+        "sha256": "F6A441E8702E699DE72E86968DA0B3027E9C7609534747A456322B3C70BC49B7"
+      },
+      "scored": [
+        {
+          "ticks": 1551,
+          "full_vectors_exact": 1551,
+          "gameplay_states_exact": 1551,
+          "scored_window": [
+            1550,
+            3100
+          ],
+          "gap_ticks": []
+        }
+      ]
+    },
+    {
+      "proof": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\knife-grenade-regression-long-2000943-v1\\proof.json",
+        "bytes": 8282,
+        "sha256": "98C068E9BA43F18C0BB9D4F4A863FFD0B4EB4A85E1BE93285A8C02DDD16683F4"
+      },
+      "scored": [
+        {
+          "ticks": 1355,
+          "full_vectors_exact": 1355,
+          "gameplay_states_exact": 1355,
+          "scored_window": [
+            1398,
+            2752
+          ],
+          "gap_ticks": []
+        }
+      ]
+    },
+    {
+      "proof": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\knife-grenade-regression-miss-2000943-v1\\proof.json",
+        "bytes": 8228,
+        "sha256": "C623779679A18941869408A2D4126153687CDF01680984F461923E4D0AD13618"
+      },
+      "scored": [
+        {
+          "ticks": 824,
+          "full_vectors_exact": 824,
+          "gameplay_states_exact": 824,
+          "scored_window": [
+            1417,
+            2240
+          ],
+          "gap_ticks": []
+        }
+      ]
+    },
+    {
+      "proof": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\knife-grenade-regression-t-long-2000943-v1\\proof.json",
+        "bytes": 8353,
+        "sha256": "0D0A50131E4B8E5B592F3DCB92BAE5A1C5720C4CFF3C92AF200687764D93E314"
+      },
+      "scored": [
+        {
+          "ticks": 1353,
+          "full_vectors_exact": 1353,
+          "gameplay_states_exact": 1353,
+          "scored_window": [
+            1407,
+            2759
+          ],
+          "gap_ticks": []
+        }
+      ]
+    },
+    {
+      "proof": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\knife-grenade-regression-t-miss-2000943-v1\\proof.json",
+        "bytes": 8279,
+        "sha256": "C9422BB89FB4610BE8572295D061FF7924A343C079F99AF9E3F860A5C0223A78"
+      },
+      "scored": [
+        {
+          "ticks": 795,
+          "full_vectors_exact": 795,
+          "gameplay_states_exact": 795,
+          "scored_window": [
+            1401,
+            2195
+          ],
+          "gap_ticks": []
+        }
+      ]
+    },
+    {
+      "proof": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\knife-grenade-regression-world-hit-2000943-v1\\proof.json",
+        "bytes": 7912,
+        "sha256": "6F70D834593C9B68A70FE91ED0444199312BC0AE61F4C7C2A81E56D46A9F38AD"
+      },
+      "scored": [
+        {
+          "ticks": 755,
+          "full_vectors_exact": 755,
+          "gameplay_states_exact": 755,
+          "scored_window": [
+            1461,
+            2215
+          ],
+          "gap_ticks": []
+        }
+      ]
+    },
+    {
+      "proof": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-weapon-sequence-proof-2000943-v8\\proof.json",
+        "bytes": 28271,
+        "sha256": "16E65DE7B786007FEAFEDE62841DA013C22093EA267A86C2CFD0432B5E6FF4E5"
+      },
+      "scored": [
+        {
+          "ticks": 2335,
+          "full_vectors_exact": 2335,
+          "gameplay_states_exact": 2335,
+          "switches": [
+            {
+              "tick": 597,
+              "outgoing": 2965981,
+              "incoming": 2408926,
+              "mode": "restart_gun_draw_dropped_outgoing",
+              "full_vector_exact": true
+            },
+            {
+              "tick": 2347,
+              "outgoing": 2408926,
+              "incoming": 12567004,
+              "mode": "continue_owned_idle_gun",
+              "full_vector_exact": true
+            },
+            {
+              "tick": 2380,
+              "outgoing": 12567004,
+              "incoming": 2408926,
+              "mode": "restart_drawing_knife",
+              "full_vector_exact": true
+            },
+            {
+              "tick": 2545,
+              "outgoing": 2408926,
+              "incoming": 12567004,
+              "mode": "continue_owned_idle_gun",
+              "full_vector_exact": true
+            },
+            {
+              "tick": 2578,
+              "outgoing": 12567004,
+              "incoming": 2408926,
+              "mode": "restart_drawing_knife",
+              "full_vector_exact": true
+            },
+            {
+              "tick": 2739,
+              "outgoing": 2408926,
+              "incoming": 12567004,
+              "mode": "continue_owned_idle_gun",
+              "full_vector_exact": true
+            },
+            {
+              "tick": 2772,
+              "outgoing": 12567004,
+              "incoming": 2408926,
+              "mode": "restart_drawing_knife",
+              "full_vector_exact": true
+            }
+          ],
+          "window": [
+            596,
+            2930
+          ]
+        },
+        {
+          "ticks": 384,
+          "full_vectors_exact": 384,
+          "gameplay_states_exact": 384,
+          "switches": [
+            {
+              "tick": 598,
+              "outgoing": 377309,
+              "incoming": 12222942,
+              "mode": "restart_gun_draw_dropped_outgoing",
+              "full_vector_exact": true
+            },
+            {
+              "tick": 834,
+              "outgoing": 12222942,
+              "incoming": 15057376,
+              "mode": "restart_gun_draw_owned",
+              "full_vector_exact": true
+            }
+          ],
+          "window": [
+            597,
+            980
+          ]
+        },
+        {
+          "ticks": 1142,
+          "full_vectors_exact": 1142,
+          "gameplay_states_exact": 1142,
+          "switches": [
+            {
+              "tick": 572,
+              "outgoing": 12698077,
+              "incoming": 10076638,
+              "mode": "restart_gun_draw_owned",
+              "full_vector_exact": true
+            }
+          ],
+          "window": [
+            571,
+            1712
+          ]
+        },
+        {
+          "ticks": 1155,
+          "full_vectors_exact": 1155,
+          "gameplay_states_exact": 1155,
+          "switches": [
+            {
+              "tick": 579,
+              "outgoing": 8241629,
+              "incoming": 12075486,
+              "mode": "restart_gun_draw_owned",
+              "full_vector_exact": true
+            }
+          ],
+          "window": [
+            578,
+            1732
+          ]
+        },
+        {
+          "ticks": 2417,
+          "full_vectors_exact": 2417,
+          "gameplay_states_exact": 2417,
+          "switches": [
+            {
+              "tick": 583,
+              "outgoing": 7291357,
+              "incoming": 2933214,
+              "mode": "continue_gun_draw_return",
+              "full_vector_exact": true
+            }
+          ],
+          "window": [
+            582,
+            2998
+          ]
+        }
+      ]
+    }
+  ],
+  "exact_native_control_ticks": 22248,
+  "grenade_control_ticks": 6502,
+  "actual_grenade_ticks": 4998,
+  "grenade_switches": 30,
+  "throw_modes": [
+    0,
+    0.5,
+    1
+  ],
+  "tests": {
+    "receipt": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\grenade-family-tests-2000943-v1.json",
+      "bytes": 4032,
+      "sha256": "CAA9F4C47C5CF319075276AEC353DF1709DA0E45B77E63AF2A21BE07EA2BB31D"
+    },
+    "tests_run": 89,
+    "failures": 0,
+    "errors": 0
+  },
+  "legacy_trace": {
+    "receipt": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\legacy-r22-timing-trace-2000943-v10\\trace.json",
+      "bytes": 25961,
+      "sha256": "6971CCB9566DAFB2934D69AEC3844F4EACB80B1B461012D5ABB08BE9E87D073A"
+    },
+    "counts": {
+      "not_required_dead": 24021,
+      "gap": 2434,
+      "built_pending_native": 39245
+    },
+    "gap_reasons": {
+      "graph_selection": 810,
+      "unknown_outgoing_context": 102,
+      "opening_knife_phase": 95,
+      "reload_interrupt": 1,
+      "opening_state": 28,
+      "opening_transient": 57,
+      "scope": 186,
+      "clip_variant": 1155
+    },
+    "formerly_grenade_gaps_closed": 2726,
+    "additional_native_proved_switch_gaps_closed": 12
+  },
+  "retirement": {
+    "plan": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\grenade-family-retirement-2000943-v1.json",
+      "bytes": 8422,
+      "sha256": "18FE7ADEAC26FF8821F0B411126B3B2C737136CC1D212CE98763BB1C45C639C9"
+    },
+    "completed": true,
+    "removed_files": 13,
+    "removed_bytes": 6510460
+  },
+  "findings": [
+    "One compiled grenade family supports HE, flash, smoke, Molotov, incendiary and decoy; direct native controls cover HE, Molotov and flash only.",
+    "Ready AnimationPoseNode samples time0 with evaluated duration0 even when source resource contains many frames; zero-duration idle ClipNode samples time1.",
+    "Throw intent comes from source pin and scheduled throw time; delayed weapon_fire events do not restart it.",
+    "Overhand outgoing throw evaluated while non-grenade becomes active selects underhand at incoming strength0; full composite vector and outgoing gameplay state are checked.",
+    "Controls retain zero-damage player_hurt notifications from HE; actual health/armor damage and deaths are refused. Self/inferno damage settings are recorded/read back; god is ineffective.",
+    "All timing vector bytes are compared. Current gun/knife regressions retain15746 exact ticks; no native recipe bytes are prediction inputs."
+  ],
+  "scope": {
+    "viewmodel_timing_controls_qualified": true,
+    "full_original_trace_native_qualified": false,
+    "body_pose_grip_seams_qualified": false,
+    "DEM_written": false,
+    "conversion_qualified": false,
+    "promoted": false
+  },
+  "next": [
+    "Resolve paid-knife deploy variants and the embedded C4 root-graph template.",
+    "Resolve remaining source opening/scope/outgoing/reload gaps.",
+    "Apply source-built sequences and qualify complete original-demo playback/seeks, body/grip/seams/presentation, then production integration."
+  ]
+}

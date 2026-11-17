@@ -6,6 +6,7 @@ recipe. Unsupported outgoing phases remain explicit qualification gaps.
 """
 from .build_viewmodel_draw_timing_v1 import fraction_time,pack_tree
 from .gun_timing_clock_v1 import GunTimingClock
+from .grenade_timing_clock_v1 import GrenadeTimingClock
 from .knife_attack_timing_v1 import KnifeAttackClock,INTENT_STATES,idle_limit
 from .knife_idle_timing_v1 import KnifeIdleClock
 from .network_anim_timing_v1 import decode
@@ -21,6 +22,7 @@ def compiled_kind(bank,weapon):
     resource=branch['graph_resource']
     if '/viewmodel_gun.vnmgraph+' in resource:return 'gun'
     if '/viewmodel_knife.vnmgraph+' in resource:return 'knife'
+    if '/viewmodel_grenade.vnmgraph+' in resource:return 'grenade'
     raise ValueError('Source weapon needs a different qualified clock family')
 
 
@@ -59,6 +61,9 @@ class SourceWeaponTimingSequence:
                 initial_ammo=ammo,empty_overlay_tracks=True)
             for t in range(first,tick):clock.advance(t)
             return clock
+        if kind=='grenade':
+            if seed not in ('draw','grenade_charge'):raise ValueError('Grenade requires a source-observed draw or accepted charge seed')
+            return GrenadeTimingClock(self.bank,weapon,first_tick=tick,interval=self.interval,action_scale=self.scale)
         if seed=='knife_attack':
             return KnifeAttackClock(self.bank,weapon,tick=tick,interval=self.interval,
                 action_scale=self.scale,intent=action,weapon_index=weapon_handle&16383)
@@ -68,10 +73,11 @@ class SourceWeaponTimingSequence:
         return KnifeIdleClock(base,graph,clips,weapon_index=weapon_handle&16383,interval=self.interval,
             action_scale=self.scale,active_state=11,attack=False)
 
-    def _advance(self,tick,action,ammo,server_tick,weapon_handle):
+    def _advance(self,tick,action,ammo,server_tick,weapon_handle,throw_strength):
         if self.kind=='gun':
             return self.clock.advance(tick,action=action,ammo_after_shot=ammo if action=='fire' else None,
                                       ammo_before_reload=ammo if action=='reload' else None)
+        if self.kind=='grenade':return self.clock.advance(tick,action=action,strength=throw_strength)
         if action is not None:
             if action not in INTENT_STATES:
                 raise ValueError('Knife action needs an explicitly qualified source intent')
@@ -83,13 +89,18 @@ class SourceWeaponTimingSequence:
         return dict(tick=tick,phase=self.clock.phase,payload=data,current_time=self.clock.output_time,
                     gameplay_state=50 if tick>=self.clock.completion else 11)
 
-    def _outgoing(self,tick,incoming_kind,disposition):
+    def _outgoing(self,tick,incoming_kind,disposition,server_tick,incoming_strength):
         if disposition not in ('owned','dropped_outgoing'):raise ValueError('Source departure role required')
         if self.kind=='gun':
-            if self.last['phase']=='draw_return' and incoming_kind=='gun':
+            if self.last['phase']=='draw_return' and incoming_kind in ('gun','knife','grenade'):
                 return self.clock.advance(tick)['payload'],'continue_gun_draw_return'
+            if self.last['phase']=='draw' and incoming_kind=='knife' and disposition=='owned':
+                reset=draw_clock(self.bank,self.weapon,self.kind,tick=tick,interval=self.interval,action_scale=self.scale)
+                tree=decode(reset.advance(tick))['root']
+                tree['children'][0]['node']['a']=fraction_time(self.last['current_time'])
+                return pack_tree(tree),'restart_drawing_gun_to_knife'
             if self.last['phase']!='idle':raise ValueError('Outgoing gun action/draw phase needs native qualification')
-            if incoming_kind=='knife':
+            if incoming_kind in ('knife','grenade'):
                 if disposition!='owned':raise ValueError('Dropped-gun-to-knife transition is not qualified')
                 return self.clock.advance(tick)['payload'],'continue_owned_idle_gun'
             reset=draw_clock(self.bank,self.weapon,self.kind,tick=tick,interval=self.interval,action_scale=self.scale)
@@ -99,13 +110,21 @@ class SourceWeaponTimingSequence:
                 tree['children'][0]['node']['a']=fraction_time(self.last['current_time'])
                 data=pack_tree(tree)
             return data,'restart_gun_draw_'+disposition
+        if self.kind=='grenade':
+            if disposition!='owned' or incoming_kind not in ('gun','knife') or self.last['phase'] not in ('idle','throw'):
+                raise ValueError('Outgoing grenade phase/ownership needs native qualification')
+            # The incoming non-grenade supplies a zero throw-strength input
+            # while the outgoing reference is evaluated on the switch tick.
+            return self.clock.advance(tick,strength=0 if incoming_strength is None else incoming_strength)['payload'],'continue_grenade_'+self.last['phase']
+        if incoming_kind=='grenade' and disposition=='owned' and self.last['phase']=='idle':
+            return self.clock.advance(tick,server_tick=server_tick)['payload'],'continue_owned_idle_knife'
         if incoming_kind!='gun' or disposition!='owned' or self.last['phase']!='draw':
             raise ValueError('Outgoing knife idle/action or same-family switch needs native qualification')
         reset=draw_clock(self.bank,self.weapon,self.kind,tick=tick,interval=self.interval,action_scale=self.scale)
         return reset.advance(tick),'restart_drawing_knife'
 
     def advance(self,*,tick,identity,weapon_handle,weapon,ammo,action=None,seed=None,
-                outgoing_disposition='owned',seed_start_tick=None,server_tick=None):
+                outgoing_disposition='owned',seed_start_tick=None,server_tick=None,throw_strength=None):
         if self.error:raise ValueError('Source sequence continuity was lost: '+self.error)
         try:
             if tuple(identity)!=self.sequence.identity:raise ValueError('Pawn lifetime changed')
@@ -116,22 +135,24 @@ class SourceWeaponTimingSequence:
             changed=self.handle!=weapon_handle
             outgoing=None;mode=None
             if changed:
-                if seed not in ('draw','static_idle','draw_history','knife_attack') or self.handle is not None and seed!='draw':
+                if seed not in ('draw','static_idle','draw_history','knife_attack','grenade_charge') or self.handle is not None and seed!='draw':
                     raise ValueError('Explicit source opening seed or observed weapon draw required')
                 kind=compiled_kind(self.bank,weapon)
                 if seed=='knife_attack' and (kind!='knife' or self.handle is not None):
                     raise ValueError('Accepted knife attack can only seed an already-held opening context')
+                if seed=='grenade_charge' and (kind!='grenade' or action!='grenade_charge' or self.handle is not None):
+                    raise ValueError('Accepted grenade charge can only seed an already-held opening context')
                 if kind=='knife' and action is not None and seed!='knife_attack':
                     raise ValueError('Knife draw/switch coincides with an unqualified attack')
                 if self.handle is not None:
-                    payload,mode=self._outgoing(tick,kind,outgoing_disposition)
+                    payload,mode=self._outgoing(tick,kind,outgoing_disposition,server_tick,throw_strength)
                     outgoing=(self.handle,tick,payload)
                 if seed!='draw_history' and seed_start_tick is not None:raise ValueError('Unexpected source history seed')
                 self.clock=self._new(weapon,kind,tick,seed,ammo,seed_start_tick,action,weapon_handle)
                 self.kind,self.weapon=kind,weapon
             elif weapon!=self.weapon or seed is not None or seed_start_tick is not None:
                 raise ValueError('Same generation changed item identity or was reseeded')
-            row=self._advance(tick,None if seed=='knife_attack' else action,ammo,server_tick,weapon_handle)
+            row=self._advance(tick,None if seed=='knife_attack' else action,ammo,server_tick,weapon_handle,throw_strength)
             data=self.sequence.emit(tick=tick,identity=identity,weapon_handle=weapon_handle,
                                     incoming=row['payload'],outgoing=outgoing)
             self.handle=weapon_handle

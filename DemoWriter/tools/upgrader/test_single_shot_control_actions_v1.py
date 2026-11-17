@@ -1,9 +1,18 @@
 import unittest
 
-from .current_capture_2000939.capture_mp9_native_control_2000943_v1 import motion_actions
+from .current_capture_2000939.capture_mp9_native_control_2000943_v1 import motion_actions,grenade_actions
 
 
 class SingleShotControlActionsTests(unittest.TestCase):
+    def test_grenade_pins_hold_until_explicit_release_and_do_not_attempt_reload(self):
+        actions=grenade_actions('hegrenade');rows={name:(start,stop,duration) for name,start,stop,duration in actions}
+        self.assertEqual(rows['strong_pin'][:2],(['+attack'],[]))
+        self.assertEqual(rows['soft_pin'][:2],(['+attack2'],[]))
+        self.assertEqual(rows['lob_pin'][:2],(['+attack','+attack2'],[]))
+        self.assertEqual(rows['strong_release'][0],['-attack','-attack2'])
+        self.assertNotIn('reload',rows)
+        self.assertEqual(sum(name.endswith('_draw') for name in rows),3)
+
     def test_long_idle_control_does_not_add_another_attack_or_reload(self):
         actions=motion_actions(single_shots=1,melee=True,knife_idle_seconds=20)
         self.assertEqual(actions[-1],('knife_idle',[],[],20))

@@ -38,6 +38,20 @@ def knife_inputs():
 
 
 class ViewmodelTimingSequenceTests(unittest.TestCase):
+    def test_plain_static_pose_zero_and_clip_endpoint_one_have_distinct_boundary_samples(self):
+        for sample in (0,1):
+            args=knife_inputs();args[3]=dict(args[3],m_flDuration=0,m_nNumFrames=1)
+            cursor=DrawIdleClock(*args,first_held_tick=0,interval=1/64,action_scale=1,static_target_sample=sample)
+            seen={}
+            for tick in range(65):
+                payload=cursor.advance(tick)
+                if tick in (52,64):
+                    node=decode(payload)['root']['children'][0]['node']
+                    seen[tick]=(node['a']['fraction_u16'],node['b']['fraction_u16'])
+            self.assertEqual(seen,{52:(0,65535*sample),64:(65535*sample,65535*sample)})
+        with self.assertRaisesRegex(ValueError,'plain zero-duration'):
+            DrawIdleClock(*clock_inputs(),first_held_tick=0,interval=1/64,action_scale=1,static_target_sample=1)
+
     def test_gun_layer_loop_transition_keeps_native_previous_output_at_all_boundaries(self):
         args=list(clock_inputs(True));args[3]=dict(args[3],m_flDuration=.033299997448921204,m_nNumFrames=2)
         clock=DrawIdleClock(*args,first_held_tick=597,interval=1/64,action_scale=1)
