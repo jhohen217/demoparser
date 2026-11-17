@@ -1,0 +1,761 @@
+{
+  "schema": "context-aware-task-codec-evidence.2000943.v1",
+  "recorded_on": "2026-11-17",
+  "producer": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\summarize_task_context_codec_2000943_v1.py",
+    "bytes": 5813,
+    "sha256": "95AF0A9417E4AD32DBF5E39E38610D417DE75F626B13D30930EBEE0AC4AB0302"
+  },
+  "sources": [
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\animtask_context_codec_2000943_v1.py",
+      "bytes": 6256,
+      "sha256": "7955963189D873FBE2726F92F2774F5D0A3DA4F91A3C48B3E5DC5B962C1F7481"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\test_animtask_context_codec_2000943_v1.py",
+      "bytes": 3941,
+      "sha256": "1BEB6EFB3A6BD665E97B98E354D258A41B8BBBDADE622AF8A2A591DE0279A43B"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_animtask_context_2000943_v1.py",
+      "bytes": 4674,
+      "sha256": "576CAEF6CDE0A3C62C4C0CC2FE3FADFD30C2D20F5674F6422503DB8F83886A3C"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\test_readonly_animtask_context_2000943_v1.py",
+      "bytes": 5005,
+      "sha256": "A5026F239FD60A267E21D086940EBE7C3DEE4B32BC4CE6DAAEA3DA486D96A937"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\animtask_context_2000943_v2.json",
+      "bytes": 2600,
+      "sha256": "D903DAA2B76283EA44D81F0850E1300401C8132E9691959E6CD2BAB7C6FB56E0"
+    }
+  ],
+  "qualification": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\task-context-codec-qualification-2000943-v2\\result.json",
+    "bytes": 18520,
+    "sha256": "EE600E29B41377E0538DA7C9A0FB87B80A63415A43F4BB0424D537DB56639917"
+  },
+  "groups": [
+    {
+      "kind": "converted",
+      "demo": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-timing-timeline-pilot-2000943-v9\\pilot.dem",
+        "bytes": 19017405,
+        "sha256": "A1CC8DCA2403BB6E01AD60D709EC3AB1E0BCE4616D82F207F5DCA538BDF7B968"
+      },
+      "native": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\animtask-mask-context-poses-2000943-v1-converted-a\\result.json",
+        "bytes": 699233,
+        "sha256": "305DCF975F595C1E05BE0A3663211FCF0C47BAA092DF0CB8CCC3B46C163DBB57"
+      },
+      "query": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\task-context-codec-qualification-2000943-v2\\converted.query.json",
+        "bytes": 286,
+        "sha256": "C280A65B23DF11694EF98A2A6D97A5E10314A41304B702BFACCCC9D77FE9B9A0"
+      },
+      "selected_fields": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\task-context-codec-qualification-2000943-v2\\converted.fields.json",
+        "bytes": 42354,
+        "sha256": "01289F7A86DAAE89DDC246220DC46EBEACDAC7748C204E72E352DC382C172F03"
+      },
+      "decoded": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\task-context-codec-qualification-2000943-v2\\converted.decoded.json",
+        "bytes": 27190,
+        "sha256": "7818AD39E999869572E10BF6CBF7D2BDA37A342050BB85C22ADD756430847963"
+      },
+      "observations": [
+        {
+          "tick": 1773,
+          "mode": 2,
+          "context": {
+            "recipe_version": 2,
+            "resource_index_bits": 10,
+            "mask_index_bits": 4,
+            "resource_count": 976,
+            "mask_count": 12
+          },
+          "context_reads_same_frame": true,
+          "pose_context_same_tick_time": true,
+          "pose_context_same_display_frame": false
+        },
+        {
+          "tick": 1774,
+          "mode": 2,
+          "context": {
+            "recipe_version": 2,
+            "resource_index_bits": 10,
+            "mask_index_bits": 4,
+            "resource_count": 976,
+            "mask_count": 12
+          },
+          "context_reads_same_frame": true,
+          "pose_context_same_tick_time": true,
+          "pose_context_same_display_frame": true
+        },
+        {
+          "tick": 1773,
+          "mode": 3,
+          "context": {
+            "recipe_version": 2,
+            "resource_index_bits": 10,
+            "mask_index_bits": 4,
+            "resource_count": 976,
+            "mask_count": 12
+          },
+          "context_reads_same_frame": true,
+          "pose_context_same_tick_time": true,
+          "pose_context_same_display_frame": true
+        },
+        {
+          "tick": 1774,
+          "mode": 3,
+          "context": {
+            "recipe_version": 2,
+            "resource_index_bits": 10,
+            "mask_index_bits": 4,
+            "resource_count": 976,
+            "mask_count": 12
+          },
+          "context_reads_same_frame": true,
+          "pose_context_same_tick_time": true,
+          "pose_context_same_display_frame": true
+        }
+      ],
+      "rows": [
+        {
+          "tick": 1773,
+          "task_count": 13,
+          "payload_bytes": 47,
+          "consumed_bits": 375,
+          "opaque_tail_bits": 1,
+          "aim": {
+            "index": 11,
+            "type_id": 14,
+            "dependencies": [
+              10
+            ],
+            "payload_start": 301,
+            "payload_end": 373
+          },
+          "snap": {
+            "index": 12,
+            "type_id": 5,
+            "dependencies": [
+              11
+            ],
+            "payload_start": 373,
+            "payload_end": 375
+          },
+          "aim_fields": [
+            {
+              "name": "task11.aim.member74.raw16",
+              "offset": 301,
+              "width": 16,
+              "raw": 36539
+            },
+            {
+              "name": "task11.aim.member78.raw16",
+              "offset": 317,
+              "width": 16,
+              "raw": 32803
+            },
+            {
+              "name": "task11.aim.member80.raw8",
+              "offset": 333,
+              "width": 8,
+              "raw": 0
+            },
+            {
+              "name": "task11.aim.member84.raw8",
+              "offset": 341,
+              "width": 8,
+              "raw": 1
+            },
+            {
+              "name": "task11.aim.member88.raw8",
+              "offset": 349,
+              "width": 8,
+              "raw": 0
+            },
+            {
+              "name": "task11.aim.member7c.raw8",
+              "offset": 357,
+              "width": 8,
+              "raw": 210
+            },
+            {
+              "name": "task11.aim.member97.raw3",
+              "offset": 365,
+              "width": 3,
+              "raw": 3
+            },
+            {
+              "name": "task11.aim.member98.raw5",
+              "offset": 368,
+              "width": 5,
+              "raw": 0
+            }
+          ]
+        },
+        {
+          "tick": 1774,
+          "task_count": 13,
+          "payload_bytes": 47,
+          "consumed_bits": 375,
+          "opaque_tail_bits": 1,
+          "aim": {
+            "index": 11,
+            "type_id": 14,
+            "dependencies": [
+              10
+            ],
+            "payload_start": 301,
+            "payload_end": 373
+          },
+          "snap": {
+            "index": 12,
+            "type_id": 5,
+            "dependencies": [
+              11
+            ],
+            "payload_start": 373,
+            "payload_end": 375
+          },
+          "aim_fields": [
+            {
+              "name": "task11.aim.member74.raw16",
+              "offset": 301,
+              "width": 16,
+              "raw": 36539
+            },
+            {
+              "name": "task11.aim.member78.raw16",
+              "offset": 317,
+              "width": 16,
+              "raw": 32803
+            },
+            {
+              "name": "task11.aim.member80.raw8",
+              "offset": 333,
+              "width": 8,
+              "raw": 0
+            },
+            {
+              "name": "task11.aim.member84.raw8",
+              "offset": 341,
+              "width": 8,
+              "raw": 3
+            },
+            {
+              "name": "task11.aim.member88.raw8",
+              "offset": 349,
+              "width": 8,
+              "raw": 0
+            },
+            {
+              "name": "task11.aim.member7c.raw8",
+              "offset": 357,
+              "width": 8,
+              "raw": 210
+            },
+            {
+              "name": "task11.aim.member97.raw3",
+              "offset": 365,
+              "width": 3,
+              "raw": 3
+            },
+            {
+              "name": "task11.aim.member98.raw5",
+              "offset": 368,
+              "width": 5,
+              "raw": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "genuine",
+      "demo": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\stationary-c4-ak-view-control-2000943-v1\\source-control.dem",
+        "bytes": 929225,
+        "sha256": "2C2201CE7488080C68007B7781DF0FDE76363866DD41022232113FDD88652415"
+      },
+      "native": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\animtask-mask-context-poses-2000943-v1-genuine-a\\result.json",
+        "bytes": 712198,
+        "sha256": "012622CC1CAB51CB02EB2D1B36C686D21284334CDB6AF12A813244D4B40DDC5E"
+      },
+      "query": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\task-context-codec-qualification-2000943-v2\\genuine.query.json",
+        "bytes": 288,
+        "sha256": "E005163DF07B080662EAE916F30487F3960E5591FF185A63273C9811C2C0EE3C"
+      },
+      "selected_fields": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\task-context-codec-qualification-2000943-v2\\genuine.fields.json",
+        "bytes": 60312,
+        "sha256": "C89DFF4CBB0ECD5685EE40B3ECB11E2AE3FA00506383CFF4802EB3127AEB9D8C"
+      },
+      "decoded": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\task-context-codec-qualification-2000943-v2\\genuine.decoded.json",
+        "bytes": 26012,
+        "sha256": "FDB8ABD899629E3E746C437D8942C99B242C1257F7B6DFD739B626B666872DBA"
+      },
+      "observations": [
+        {
+          "tick": 1767,
+          "mode": 2,
+          "context": {
+            "recipe_version": 65539,
+            "resource_index_bits": 11,
+            "mask_index_bits": 4,
+            "resource_count": 1041,
+            "mask_count": 12
+          },
+          "context_reads_same_frame": true,
+          "pose_context_same_tick_time": true,
+          "pose_context_same_display_frame": false
+        },
+        {
+          "tick": 1768,
+          "mode": 2,
+          "context": {
+            "recipe_version": 65539,
+            "resource_index_bits": 11,
+            "mask_index_bits": 4,
+            "resource_count": 1041,
+            "mask_count": 12
+          },
+          "context_reads_same_frame": true,
+          "pose_context_same_tick_time": true,
+          "pose_context_same_display_frame": false
+        },
+        {
+          "tick": 1767,
+          "mode": 3,
+          "context": {
+            "recipe_version": 65539,
+            "resource_index_bits": 11,
+            "mask_index_bits": 4,
+            "resource_count": 1041,
+            "mask_count": 12
+          },
+          "context_reads_same_frame": true,
+          "pose_context_same_tick_time": true,
+          "pose_context_same_display_frame": true
+        },
+        {
+          "tick": 1768,
+          "mode": 3,
+          "context": {
+            "recipe_version": 65539,
+            "resource_index_bits": 11,
+            "mask_index_bits": 4,
+            "resource_count": 1041,
+            "mask_count": 12
+          },
+          "context_reads_same_frame": true,
+          "pose_context_same_tick_time": true,
+          "pose_context_same_display_frame": true
+        }
+      ],
+      "rows": [
+        {
+          "tick": 1767,
+          "task_count": 11,
+          "payload_bytes": 64,
+          "consumed_bits": 376,
+          "opaque_tail_bits": 136,
+          "aim": {
+            "index": 9,
+            "type_id": 14,
+            "dependencies": [
+              8
+            ],
+            "payload_start": 271,
+            "payload_end": 374
+          },
+          "snap": {
+            "index": 10,
+            "type_id": 5,
+            "dependencies": [
+              9
+            ],
+            "payload_start": 374,
+            "payload_end": 376
+          },
+          "aim_fields": [
+            {
+              "name": "task9.aim.member74.raw16",
+              "offset": 271,
+              "width": 16,
+              "raw": 32768
+            },
+            {
+              "name": "task9.aim.member78.raw16",
+              "offset": 287,
+              "width": 16,
+              "raw": 32803
+            },
+            {
+              "name": "task9.aim.member80.raw8",
+              "offset": 303,
+              "width": 8,
+              "raw": 242
+            },
+            {
+              "name": "task9.aim.member84.raw8",
+              "offset": 311,
+              "width": 8,
+              "raw": 1
+            },
+            {
+              "name": "task9.aim.member88.raw8",
+              "offset": 319,
+              "width": 8,
+              "raw": 0
+            },
+            {
+              "name": "task9.aim.member7c.raw8",
+              "offset": 327,
+              "width": 8,
+              "raw": 128
+            },
+            {
+              "name": "task9.aim.member97.raw3",
+              "offset": 335,
+              "width": 3,
+              "raw": 3
+            },
+            {
+              "name": "task9.aim.member98.raw5",
+              "offset": 338,
+              "width": 5,
+              "raw": 15
+            },
+            {
+              "name": "task9.aim.member8c.raw8",
+              "offset": 343,
+              "width": 8,
+              "raw": 0
+            },
+            {
+              "name": "task9.aim.member90.raw8",
+              "offset": 351,
+              "width": 8,
+              "raw": 13
+            },
+            {
+              "name": "task9.aim.member95.raw3",
+              "offset": 359,
+              "width": 3,
+              "raw": 5
+            },
+            {
+              "name": "task9.aim.member96.raw5",
+              "offset": 362,
+              "width": 5,
+              "raw": 9
+            },
+            {
+              "name": "task9.aim.member70.raw6",
+              "offset": 367,
+              "width": 6,
+              "raw": 0
+            },
+            {
+              "name": "task9.aim.member94.raw1",
+              "offset": 373,
+              "width": 1,
+              "raw": 0
+            }
+          ]
+        },
+        {
+          "tick": 1768,
+          "task_count": 11,
+          "payload_bytes": 64,
+          "consumed_bits": 376,
+          "opaque_tail_bits": 136,
+          "aim": {
+            "index": 9,
+            "type_id": 14,
+            "dependencies": [
+              8
+            ],
+            "payload_start": 271,
+            "payload_end": 374
+          },
+          "snap": {
+            "index": 10,
+            "type_id": 5,
+            "dependencies": [
+              9
+            ],
+            "payload_start": 374,
+            "payload_end": 376
+          },
+          "aim_fields": [
+            {
+              "name": "task9.aim.member74.raw16",
+              "offset": 271,
+              "width": 16,
+              "raw": 32768
+            },
+            {
+              "name": "task9.aim.member78.raw16",
+              "offset": 287,
+              "width": 16,
+              "raw": 32803
+            },
+            {
+              "name": "task9.aim.member80.raw8",
+              "offset": 303,
+              "width": 8,
+              "raw": 228
+            },
+            {
+              "name": "task9.aim.member84.raw8",
+              "offset": 311,
+              "width": 8,
+              "raw": 3
+            },
+            {
+              "name": "task9.aim.member88.raw8",
+              "offset": 319,
+              "width": 8,
+              "raw": 0
+            },
+            {
+              "name": "task9.aim.member7c.raw8",
+              "offset": 327,
+              "width": 8,
+              "raw": 210
+            },
+            {
+              "name": "task9.aim.member97.raw3",
+              "offset": 335,
+              "width": 3,
+              "raw": 3
+            },
+            {
+              "name": "task9.aim.member98.raw5",
+              "offset": 338,
+              "width": 5,
+              "raw": 15
+            },
+            {
+              "name": "task9.aim.member8c.raw8",
+              "offset": 343,
+              "width": 8,
+              "raw": 0
+            },
+            {
+              "name": "task9.aim.member90.raw8",
+              "offset": 351,
+              "width": 8,
+              "raw": 27
+            },
+            {
+              "name": "task9.aim.member95.raw3",
+              "offset": 359,
+              "width": 3,
+              "raw": 5
+            },
+            {
+              "name": "task9.aim.member96.raw5",
+              "offset": 362,
+              "width": 5,
+              "raw": 9
+            },
+            {
+              "name": "task9.aim.member70.raw6",
+              "offset": 367,
+              "width": 6,
+              "raw": 0
+            },
+            {
+              "name": "task9.aim.member94.raw1",
+              "offset": 373,
+              "width": 1,
+              "raw": 0
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "current_client": {
+    "path": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\bin\\win64\\client.dll",
+    "bytes": 39120536,
+    "sha256": "99A6720B29D8B477D55F0A2D7FD4333B5DF13F354BA723804E996BEAD1231AA8"
+  },
+  "reader_rtti": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\current-animtask-readers-2000943-v1\\report.json",
+    "bytes": 474575,
+    "sha256": "0D873B3748C4EC102B4C77FB2659625B7E587B2549BBF3754D5489507533FE12"
+  },
+  "aim_reader_rva": "0x702990",
+  "aim_reader_witnesses": [
+    {
+      "rva": "0x7029a7",
+      "bytes": "410fb7e9",
+      "mnemonic": "movzx",
+      "operands": "ebp, r9w"
+    },
+    {
+      "rva": "0x702baf",
+      "bytes": "663bee",
+      "mnemonic": "cmp",
+      "operands": "bp, si"
+    },
+    {
+      "rva": "0x702bb2",
+      "bytes": "7d31",
+      "mnemonic": "jge",
+      "operands": "0x180702be5"
+    },
+    {
+      "rva": "0x702bb4",
+      "bytes": "0fb68797000000",
+      "mnemonic": "movzx",
+      "operands": "eax, byte ptr [rdi + 0x97]"
+    },
+    {
+      "rva": "0x702bbb",
+      "bytes": "888795000000",
+      "mnemonic": "mov",
+      "operands": "byte ptr [rdi + 0x95], al"
+    },
+    {
+      "rva": "0x702bc1",
+      "bytes": "48c7878c0000000000803f",
+      "mnemonic": "mov",
+      "operands": "qword ptr [rdi + 0x8c], 0x3f800000"
+    },
+    {
+      "rva": "0x702bcc",
+      "bytes": "888f96000000",
+      "mnemonic": "mov",
+      "operands": "byte ptr [rdi + 0x96], cl"
+    },
+    {
+      "rva": "0x702bd2",
+      "bytes": "c6879400000000",
+      "mnemonic": "mov",
+      "operands": "byte ptr [rdi + 0x94], 0"
+    },
+    {
+      "rva": "0x702bd9",
+      "bytes": "4088b799000000",
+      "mnemonic": "mov",
+      "operands": "byte ptr [rdi + 0x99], sil"
+    },
+    {
+      "rva": "0x702be8",
+      "bytes": "e8333e0000",
+      "mnemonic": "call",
+      "operands": "0x180706a20"
+    },
+    {
+      "rva": "0x702bf0",
+      "bytes": "f30f11878c000000",
+      "mnemonic": "movss",
+      "operands": "dword ptr [rdi + 0x8c], xmm0"
+    },
+    {
+      "rva": "0x702bf8",
+      "bytes": "e8233e0000",
+      "mnemonic": "call",
+      "operands": "0x180706a20"
+    },
+    {
+      "rva": "0x702bfd",
+      "bytes": "f30f118790000000",
+      "mnemonic": "movss",
+      "operands": "dword ptr [rdi + 0x90], xmm0"
+    },
+    {
+      "rva": "0x702c96",
+      "bytes": "888f95000000",
+      "mnemonic": "mov",
+      "operands": "byte ptr [rdi + 0x95], cl"
+    },
+    {
+      "rva": "0x702d7d",
+      "bytes": "888f96000000",
+      "mnemonic": "mov",
+      "operands": "byte ptr [rdi + 0x96], cl"
+    },
+    {
+      "rva": "0x702e84",
+      "bytes": "884f70",
+      "mnemonic": "mov",
+      "operands": "byte ptr [rdi + 0x70], cl"
+    },
+    {
+      "rva": "0x702eac",
+      "bytes": "888794000000",
+      "mnemonic": "mov",
+      "operands": "byte ptr [rdi + 0x94], al"
+    }
+  ],
+  "version_rule": "The high16 recipe version is in R9W. AimCS high0 consumes72 bits and defaults8c=1,90=0,95/96=current97/98,94=false. High1 consumes103 bits: the same72 plus raw8/8/3/5/6/1 at runtime8c/90/95/96/70/94. Current writer/reader support is not inferred for unobserved hybrid versions.",
+  "asset_closure": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\current-body-graph-resource-closure-2000943-v1.json",
+    "bytes": 370362,
+    "sha256": "F284515308BC771DDB60D637DC4737AC3E2B8C347518125DDFD3C4DFEFEFA6AC"
+  },
+  "current_aim_definition": {
+    "source": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\current-body-graph-resources-2000943-v1\\animation\\graphs\\worldmodel\\worldmodel.vnmgraph_c.json",
+      "bytes": 1173754,
+      "sha256": "899B718E4BB35B18E9AF2D7E2054124F723351CB10FB60D582F6FBD374B406DA"
+    },
+    "definition": {
+      "_class": "CNmAimCSNode::CDefinition",
+      "m_nNodeIdx": 67,
+      "m_nChildNodeIdx": 68,
+      "m_nVerticalAngleNodeIdx": 26,
+      "m_nHorizontalAngleNodeIdx": 27,
+      "m_nWeaponCategoryNodeIdx": 10,
+      "m_nWeaponTypeNodeIdx": 14,
+      "m_nWeaponActionNodeIdx": 0,
+      "m_nWeaponDropNodeIdx": 38,
+      "m_nIsDefusingNodeIdx": 40,
+      "m_nCrouchWeightNodeIdx": 64,
+      "m_flHandIKBlendInTimeSeconds": 0.30000001192092896,
+      "m_flActionBlendTimeSeconds": 0.4000000059604645,
+      "m_flPlantingBlendTimeSeconds": 0.20000000298023224,
+      "m_flTransitionBlendTimeSeconds": 0.30000001192092896
+    }
+  },
+  "findings": [
+    "Both cameras observe legacy context(version2,10 resource bits,976 entries) and genuine context(version65539,11 bits,1041 entries); mask width4 and12 entries in both. Native context reads are paired and bound to the parent pose tick/time.",
+    "All four recorded vectors reconstruct every byte. Legacy Aim occupiesbits301..373 and Snap373..375, with1 preserved opaque bit. Genuine Aim271..374 and Snap374..376, with136 preserved opaque suffix bits.",
+    "The31 extra bits are versioned task fields, not arbitrary recoil bytes. The remaining17 genuine suffix bytes are explicitly opaque; full-vector reconstruction is not complete semantic coverage.",
+    "Genuine member90 raw8 grows13->27 while member80 is242->228 on adjacent draw ticks; the compiled Aim definition has0.3-second hand-IK and transition blend settings. A relationship is plausible but not yet established as a source-driven encoding rule.",
+    "The same held AK has member98 raw5 value0 in converted recipes and15 in genuine recipes. Current native execution passes97/98 into its settings resolver; old viewer weapon enums cannot settle the current meaning or whether this causes the grip discrepancy.",
+    "Current worldmodel graph closure references1041 unique resources, matching the observed genuine context count. Native index order and legacy976-entry membership are not qualified by the count match."
+  ],
+  "tests": {
+    "command": "python -B -m unittest tools.upgrader.test_animtask_context_codec_2000943_v1 tools.upgrader.current_capture_2000939.test_readonly_animtask_context_2000943_v1 tools.upgrader.current_capture_2000939.test_observer_preroll_2000943_v1 tools.upgrader.current_capture_2000939.test_owned_frame_time_2000943_v1",
+    "passed": 22,
+    "exit_code": 0
+  },
+  "limitations": [
+    "Structural decoder accepts only observed versions2/65539 and task types1,5,7,8,10,14. It refuses unknown tasks/versions; FootIK/recoil and the full corpus are not qualified.",
+    "Two adjacent AK draw ticks per recording. Converted AK is newly created; genuine AK is re-equipped. Body yaw and history differ. This is not matched full-pose ground truth.",
+    "No task field values, demo bytes, rendering, resource index maps or production conversion policy changed. No weapon draw repair or full upgrader qualification is claimed."
+  ],
+  "retention": "Keep four bounded native context observations per recording, four selected recipe field exports, compiled graph metadata/paths and the current graph closure as reproducible format/mapping inputs. No compressed clip poses, frames, runtime copies or full raw field dumps were saved.",
+  "native_processes_closed": true,
+  "frames_saved": 0,
+  "fields_modified": false,
+  "conversion_qualified": false,
+  "promoted": false,
+  "next": "Use the structurally located fields for a single-variable diagnostic with native bone comparison; resolve current settings semantics and transition generation before adding production rules."
+}

@@ -10,13 +10,13 @@ from pathlib import Path
 from ..current_capture_2000938 import destination_dockcase_v1 as io
 from ..readonly_scene_metadata_v1 import number, pointer, read
 
-PROFILE=Path(__file__).parents[1]/'profiles/animtask_context_2000943.json'
-PROFILE_SHA='B723393CE9DE904563579C6661B2C79AC2441762D72BBFF4F3596A72A999412B'
+PROFILE=Path(__file__).parents[1]/'profiles/animtask_context_2000943_v2.json'
+PROFILE_SHA='D903DAA2B76283EA44D81F0850E1300401C8132E9691959E6CD2BAB7C6FB56E0'
 
 
 def task_context(observer, actor):
     ref,p=io.document(PROFILE)
-    io.require(ref['sha256']==PROFILE_SHA and p['schema']=='readonly-animtask-context-profile.2000943.v1',
+    io.require(ref['sha256']==PROFILE_SHA and p['schema']=='readonly-animtask-context-profile.2000943.v2',
                'Exact current task-context profile required')
     io.require(observer.modules['client.dll']['sha256']==p['client']['sha256'],
                'Task-context client build differs')
@@ -48,11 +48,22 @@ def task_context(observer, actor):
         header=read(observer,context+p['resource_header_in_context'],24)
         count,pad,header_pointer,capacity=struct.unpack('<iIQQ',header)
         io.require(header_pointer==table,'Task resource table pointer differs across reads')
+        mask_width=number(observer,context+p['mask_width_in_context'],'I')
+        io.require(1<=mask_width<=16,'Bounded actual task mask-index width required')
+        mask_table=pointer(observer,context+p['mask_table_in_context'])
+        mask_header=read(observer,context+p['mask_header_in_context'],24)
+        mask_count,mask_pad,mask_pointer,mask_capacity=struct.unpack('<iIQQ',mask_header)
+        io.require(mask_pointer==mask_table,'Task mask table pointer differs across reads')
         return dict(body_component=body,controller=controller,graph_instance=instance,context=context,
             recipe_version=version,recipe_version_low16=version&0xffff,recipe_version_high16=(version>>16)&0xffff,
             validity_root_raw=root,validity_count_at_a0=validity,resource_index_bits=width,resource_table=table,
             resource_header_hex=header.hex(),resource_vector_candidate=dict(count=count,pad=pad,capacity=capacity),
+            mask_index_bits=mask_width,mask_table=mask_table,mask_header_hex=mask_header.hex(),
+            mask_vector_candidate=dict(count=mask_count,pad=mask_pad,capacity=mask_capacity),
             resource_vector_layout_qualified=False,task_field_layout_qualified=False)
-    before=observer.clock();identity();first=take();second=take();identity();after=observer.clock()
+    before=observer.clock()
+    io.require(all(before[k]==actor['raw_clock'][k]for k in('pointer','tick_candidate','time_candidate')),
+               'Task context belongs to another pose tick/time')
+    identity();first=take();second=take();identity();after=observer.clock()
     io.require(first==second and before==after,'Task serialization context/frame changed across paired reads')
     return dict(profile=ref,two_pass_equal=True,before_clock=before,after_clock=after,**first)
