@@ -4083,7 +4083,7 @@ pub fn pose_samples(
         { let (writes, _, creates) = scan_entity_stream_with_pose_baselines(
             demo, idx, entity_id, i32::MIN, to_tick, None, true)?;
           (writes, creates) };
-    let mut bytes: Vec<Option<u8>> = vec![None; crate::poserecipe::PAYLOAD_BYTES];
+    let mut bytes: Vec<Option<u8>> = vec![None; pose_baseline::MAX_EXPORT_BYTES];
     let recipe_path = writes.iter()
         .find(|write| write.name.rsplit('.').next() == Some(RECIPE))
         .and_then(|write| write.path.split_last().map(|(_, parent)| parent.to_vec()));
@@ -4185,10 +4185,9 @@ pub fn pose_samples(
         let body = write.name.contains(".CBodyComponentBaseAnimGraph.");
         if write.name == "<vector length>" && recipe_path.as_deref() == Some(write.path.as_slice()) {
             if let Some(size) = number.and_then(|value| usize::try_from(value as u64).ok()) {
-                if size <= bytes.len() {
-                    payload_len = Some(size);
-                    bytes[size..].fill(None);
-                }
+                ensure!(size <= bytes.len(), "pose recipe exceeds bounded export capacity");
+                payload_len = Some(size);
+                bytes[size..].fill(None);
             }
         }
         match bare {

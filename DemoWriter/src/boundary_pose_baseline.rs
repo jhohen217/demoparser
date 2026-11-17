@@ -2,6 +2,7 @@
 use super::*;
 
 pub(super) const CREATE_MARKER: &str = "<pose entity create>";
+pub(super) const MAX_EXPORT_BYTES: usize = 512;
 
 pub(super) fn prepend_create_baselines(
     state: &State<'_>, events: &[EntityEvent], entity_id: i32, tick: i32,
@@ -30,6 +31,12 @@ pub(super) fn prepend_create_baselines(
         fp.path[..path.len()].copy_from_slice(&path);
         fp.last = path.len() - 1;
         let field = find_field(&fp, serializer)?;
+        let name = field_name(field);
+        let bare = name.rsplit('.').next().unwrap_or(&name);
+        if !matches!(bare, "m_SerializePoseRecipeAG2Dynamic" |
+                     "m_nSerializePoseRecipeAG2ActiveSlot" | "m_topology" | "<vector length>") {
+            continue;
+        }
         let value = decode_stored_variant(&bits, &get_decoder_from_field(field)?, state.qf)?;
         let formatted = match &value {
             Variant::String(_) => binary_block(&bits).map(|bytes| format!("Binary({bytes:?})"))
@@ -38,7 +45,7 @@ pub(super) fn prepend_create_baselines(
         };
         inherited.push(FieldWrite {
             tick, entity: entity_id, class_id: event.class_id, serial: event.serial,
-            name: field_name(field), schema_type: field_schema_type(field), value: formatted,
+            name, schema_type: field_schema_type(field), value: formatted,
             path, bits,
         });
     }
