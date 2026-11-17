@@ -1,0 +1,453 @@
+{
+  "schema": "continuous-birth-aim-native-summary.2000943.v1",
+  "plan": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-c4-ak-aim-2000943-v1\\plan.json",
+    "bytes": 438400,
+    "sha256": "E53D10FA171E15525FA391913F24C43C5C6D79E2C57E1BF68ABCC52178F4F6BC"
+  },
+  "packet_audit": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-c4-ak-aim-2000943-v1\\bits.json",
+    "bytes": 8155,
+    "sha256": "6382CE46ED41AE8ECC1A2FC4940EF2B5C7DB816EED4C2C0F6790807A38E324B4"
+  },
+  "candidate": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-c4-ak-aim-2000943-v1\\continuous-prefix.dem",
+    "bytes": 19094338,
+    "sha256": "130C84BB8BB5AC68FC04A3F978C97B40AD706386E49C0577269AA8E0D84B2675"
+  },
+  "actual_animation_updates": 590,
+  "resident_vectors": 591,
+  "first_live_source_label": 1281,
+  "last_modified_source_label": 1873,
+  "diagnostic_restoration_label": 1874,
+  "all_resident_target_payloads_audited": true,
+  "unchanged_non_target_field_writes": 71504,
+  "events_preserved": 768,
+  "identical_old_warmup_overlap_vectors": 115,
+  "source_packet_gap": [
+    {
+      "tick": 1285,
+      "previous_header": 137948,
+      "current_header": 137952,
+      "samples": [
+        [
+          "animation/anims/world/knife/_default_knife/idle_knife.vnmclip_c",
+          2420
+        ],
+        [
+          "animation/anims/world/knife/_default_knife/planted_w2e_knife.vnmclip_c",
+          1920
+        ],
+        [
+          "animation/anims/world/equipment/c4/idle_c4.vnmclip_c",
+          0
+        ],
+        [
+          "animation/anims/world/equipment/c4/draw_c4.vnmclip_c",
+          2048
+        ]
+      ]
+    }
+  ],
+  "paused_observations": [
+    {
+      "kind": "spawn",
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-c4-ak-aim-native-2000943-v1-spawn\\result.json",
+        "bytes": 817414,
+        "sha256": "2FF6E3D05CADFC3EF34C9E29A3ABA905BFC2091290666FA2463E453DBDD160E2"
+      },
+      "closed_exit_zero": true,
+      "wire_and_context_match": true,
+      "samples": [
+        {
+          "tick": 1281,
+          "version": 65538,
+          "payload_bytes": 33,
+          "body_bones": 86,
+          "cache_primary_bones": 75,
+          "cache_local_differs_from_reference": true,
+          "different_reference_bones": [
+            74
+          ]
+        },
+        {
+          "tick": 1285,
+          "version": 65538,
+          "payload_bytes": 37,
+          "body_bones": 86,
+          "cache_primary_bones": 75,
+          "cache_local_differs_from_reference": true,
+          "different_reference_bones": [
+            74
+          ]
+        },
+        {
+          "tick": 1290,
+          "version": 65538,
+          "payload_bytes": 37,
+          "body_bones": 86,
+          "cache_primary_bones": 75,
+          "cache_local_differs_from_reference": true,
+          "different_reference_bones": [
+            74
+          ]
+        },
+        {
+          "tick": 1300,
+          "version": 65538,
+          "payload_bytes": 37,
+          "body_bones": 86,
+          "cache_primary_bones": 75,
+          "cache_local_differs_from_reference": true,
+          "different_reference_bones": [
+            74
+          ]
+        },
+        {
+          "tick": 1320,
+          "version": 65538,
+          "payload_bytes": 33,
+          "body_bones": 86,
+          "cache_primary_bones": 75,
+          "cache_local_differs_from_reference": true,
+          "different_reference_bones": [
+            74
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "draw",
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-c4-ak-aim-native-2000943-v1-draw\\result.json",
+        "bytes": 1586047,
+        "sha256": "9AAAAE7A4510650543362B3A8FB1E382966CBE6974D7E790B34713E588FEFB34"
+      },
+      "closed_exit_zero": true,
+      "wire_and_context_match": true,
+      "samples": [
+        {
+          "tick": 1770,
+          "version": 65538,
+          "payload_bytes": 33,
+          "body_bones": 86,
+          "cache_primary_bones": 75,
+          "cache_local_differs_from_reference": true,
+          "different_reference_bones": [
+            74
+          ]
+        },
+        {
+          "tick": 1773,
+          "version": 65538,
+          "payload_bytes": 51,
+          "body_bones": 86,
+          "cache_primary_bones": 75,
+          "cache_local_differs_from_reference": true,
+          "different_reference_bones": [
+            74
+          ]
+        },
+        {
+          "tick": 1774,
+          "version": 65538,
+          "payload_bytes": 51,
+          "body_bones": 86,
+          "cache_primary_bones": 75,
+          "cache_local_differs_from_reference": true,
+          "different_reference_bones": [
+            74
+          ]
+        },
+        {
+          "tick": 1776,
+          "version": 65538,
+          "payload_bytes": 51,
+          "body_bones": 86,
+          "cache_primary_bones": 75,
+          "cache_local_differs_from_reference": true,
+          "different_reference_bones": [
+            74
+          ]
+        },
+        {
+          "tick": 1791,
+          "version": 65538,
+          "payload_bytes": 33,
+          "body_bones": 86,
+          "cache_primary_bones": 75,
+          "cache_local_differs_from_reference": true,
+          "different_reference_bones": [
+            74
+          ]
+        },
+        {
+          "tick": 1793,
+          "version": 65538,
+          "payload_bytes": 33,
+          "body_bones": 86,
+          "cache_primary_bones": 75,
+          "cache_local_differs_from_reference": true,
+          "different_reference_bones": [
+            74
+          ]
+        },
+        {
+          "tick": 1800,
+          "version": 65538,
+          "payload_bytes": 33,
+          "body_bones": 86,
+          "cache_primary_bones": 75,
+          "cache_local_differs_from_reference": true,
+          "different_reference_bones": [
+            74
+          ]
+        },
+        {
+          "tick": 1836,
+          "version": 65538,
+          "payload_bytes": 39,
+          "body_bones": 86,
+          "cache_primary_bones": 75,
+          "cache_local_differs_from_reference": true,
+          "different_reference_bones": [
+            74
+          ]
+        },
+        {
+          "tick": 1874,
+          "version": 2,
+          "payload_bytes": 29,
+          "body_bones": 86,
+          "cache_primary_bones": 75,
+          "cache_local_differs_from_reference": true,
+          "different_reference_bones": [
+            74
+          ]
+        }
+      ]
+    }
+  ],
+  "old_warmup_draw_observation": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-aim-cache-warmup-poses-2000943-v1-a\\result.json",
+    "bytes": 3242178,
+    "sha256": "82278FE3099B3E0909B18B7D38A6B43D03C92988D3B0C57589AC3D1C489E9857"
+  },
+  "draw_comparison": [
+    {
+      "tick": 1770,
+      "role": "pawn",
+      "bones": 86,
+      "position": 0.0,
+      "angle": 2.8213311528866122e-05,
+      "root_position": 0.0,
+      "root_angle": 0.0,
+      "own_root_position": 0.0,
+      "own_root_angle": 2.8213311528866122e-05
+    },
+    {
+      "tick": 1770,
+      "role": "weapon",
+      "bones": 5,
+      "position": 0.0,
+      "angle": 0.0,
+      "root_position": 0.0,
+      "root_angle": 0.0,
+      "own_root_position": 0.0,
+      "own_root_angle": 0.0
+    },
+    {
+      "tick": 1773,
+      "role": "pawn",
+      "bones": 86,
+      "position": 0.0,
+      "angle": 2.7533372779140136e-05,
+      "root_position": 0.0,
+      "root_angle": 0.0,
+      "own_root_position": 0.0,
+      "own_root_angle": 2.7533372779140136e-05
+    },
+    {
+      "tick": 1773,
+      "role": "weapon",
+      "bones": 7,
+      "position": 0.0,
+      "angle": 0.0,
+      "root_position": 0.0,
+      "root_angle": 0.0,
+      "own_root_position": 0.0,
+      "own_root_angle": 0.0
+    },
+    {
+      "tick": 1774,
+      "role": "pawn",
+      "bones": 86,
+      "position": 0.0,
+      "angle": 0.0,
+      "root_position": 0.0,
+      "root_angle": 0.0,
+      "own_root_position": 0.0,
+      "own_root_angle": 0.0
+    },
+    {
+      "tick": 1774,
+      "role": "weapon",
+      "bones": 7,
+      "position": 0.0,
+      "angle": 0.0,
+      "root_position": 0.0,
+      "root_angle": 0.0,
+      "own_root_position": 0.0,
+      "own_root_angle": 0.0
+    },
+    {
+      "tick": 1776,
+      "role": "pawn",
+      "bones": 86,
+      "position": 0.0,
+      "angle": 1.7075472925031877e-06,
+      "root_position": 0.0,
+      "root_angle": 0.0,
+      "own_root_position": 0.0,
+      "own_root_angle": 1.7075472925031877e-06
+    },
+    {
+      "tick": 1776,
+      "role": "weapon",
+      "bones": 7,
+      "position": 0.0,
+      "angle": 0.0,
+      "root_position": 0.0,
+      "root_angle": 0.0,
+      "own_root_position": 0.0,
+      "own_root_angle": 0.0
+    },
+    {
+      "tick": 1791,
+      "role": "pawn",
+      "bones": 86,
+      "position": 0.0,
+      "angle": 0.0,
+      "root_position": 0.0,
+      "root_angle": 0.0,
+      "own_root_position": 0.0,
+      "own_root_angle": 0.0
+    },
+    {
+      "tick": 1791,
+      "role": "weapon",
+      "bones": 7,
+      "position": 0.0,
+      "angle": 0.0,
+      "root_position": 0.0,
+      "root_angle": 0.0,
+      "own_root_position": 0.0,
+      "own_root_angle": 0.0
+    },
+    {
+      "tick": 1793,
+      "role": "pawn",
+      "bones": 86,
+      "position": 0.0,
+      "angle": 2.8725391641998546e-05,
+      "root_position": 0.0,
+      "root_angle": 0.0,
+      "own_root_position": 0.0,
+      "own_root_angle": 2.8725391641998546e-05
+    },
+    {
+      "tick": 1793,
+      "role": "weapon",
+      "bones": 7,
+      "position": 0.0,
+      "angle": 0.0,
+      "root_position": 0.0,
+      "root_angle": 0.0,
+      "own_root_position": 0.0,
+      "own_root_angle": 0.0
+    },
+    {
+      "tick": 1800,
+      "role": "pawn",
+      "bones": 86,
+      "position": 0.0,
+      "angle": 3.148561635232658e-05,
+      "root_position": 0.0,
+      "root_angle": 0.0,
+      "own_root_position": 0.0,
+      "own_root_angle": 3.148561635232658e-05
+    },
+    {
+      "tick": 1800,
+      "role": "weapon",
+      "bones": 7,
+      "position": 0.0,
+      "angle": 0.0,
+      "root_position": 0.0,
+      "root_angle": 0.0,
+      "own_root_position": 0.0,
+      "own_root_angle": 0.0
+    },
+    {
+      "tick": 1836,
+      "role": "pawn",
+      "bones": 86,
+      "position": 0.0,
+      "angle": 2.0632372437402982e-05,
+      "root_position": 0.0,
+      "root_angle": 0.0,
+      "own_root_position": 0.0,
+      "own_root_angle": 2.0632372437402982e-05
+    },
+    {
+      "tick": 1836,
+      "role": "weapon",
+      "bones": 7,
+      "position": 0.0,
+      "angle": 0.0,
+      "root_position": 0.0,
+      "root_angle": 0.0,
+      "own_root_position": 0.0,
+      "own_root_angle": 0.0
+    },
+    {
+      "tick": 1874,
+      "role": "pawn",
+      "bones": 86,
+      "position": 0.0,
+      "angle": 2.578339869758786e-05,
+      "root_position": 0.0,
+      "root_angle": 0.0,
+      "own_root_position": 0.0,
+      "own_root_angle": 2.578339869758786e-05
+    },
+    {
+      "tick": 1874,
+      "role": "weapon",
+      "bones": 7,
+      "position": 0.0,
+      "angle": 0.0,
+      "root_position": 0.0,
+      "root_angle": 0.0,
+      "own_root_position": 0.0,
+      "own_root_angle": 0.0
+    }
+  ],
+  "maximum_draw_position_difference": 0.0,
+  "maximum_draw_angle_difference": 3.148561635232658e-05,
+  "limitations": [
+    "One pawn and one C4-to-AK prefix; not a complete production lifetime policy.",
+    "The 1874 restoration is diagnostic and must not become a production seam.",
+    "Identical draw samples compare different candidates; this is not a same-input repeatability qualification.",
+    "Cached primary75-bone and physical86-bone rigs are distinct valid domains.",
+    "Native wire/context/cache agreement does not establish original-pose accuracy or rendered pixels."
+  ],
+  "producer": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\summarize_continuous_birth_aim_2000943_v1.py",
+    "bytes": 9735,
+    "sha256": "4993C53A108B0987FBDC03C7F5371C8157CE73C555380CD9654E7DD2C639ADEB"
+  },
+  "conversion_qualified": false,
+  "promoted": false
+}

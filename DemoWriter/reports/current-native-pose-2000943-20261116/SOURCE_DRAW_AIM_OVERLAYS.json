@@ -1,0 +1,87 @@
+{
+  "schema": "source-draw-aim-overlays-summary.2000943.v1",
+  "qualification": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-draw-overlay-qualification-2000943-v2\\qualification.json",
+    "bytes": 10336,
+    "sha256": "07024BF84C9A62DB6C116EE95F2192B17BC948C739603850C2345048D2AF524D"
+  },
+  "sources": [
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\source_aim_values_v1.py",
+      "bytes": 4849,
+      "sha256": "5FBA734D98BFF6582DCB54E857E39E60308CDE130FFEB14F5FA9E7CE668ED58B"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\source_aim_overlay_values_v1.py",
+      "bytes": 2958,
+      "sha256": "B1615503EA5329476E9C7755558A747FBCBFFBADDF3D5D703715B15FDD063587"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\body_draw_event_inputs_v1.py",
+      "bytes": 6247,
+      "sha256": "D7BBA171C0E6A950A253B564A36AAEFE5B1B8B73F541A7CCC64F1660FEA4B9C1"
+    }
+  ],
+  "settings": {
+    "hand_ik_seconds": 0.30000001192092896,
+    "action_seconds": 0.4000000059604645,
+    "transition_seconds": 0.30000001192092896,
+    "recovery_in_seconds": 0.3499999940395355,
+    "recovery_out_seconds": 0.10000000149011612
+  },
+  "counts": {
+    "updates": 1329,
+    "fields": 9310,
+    "rows": 1330,
+    "held": 1
+  },
+  "prior_draw_groups": [
+    {
+      "kind": "reference",
+      "draws": 4,
+      "fields": 1064,
+      "recording": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\stationary-c4-ak-view-control-2000943-v1\\source-control.dem",
+        "bytes": 929225,
+        "sha256": "2C2201CE7488080C68007B7781DF0FDE76363866DD41022232113FDD88652415"
+      }
+    },
+    {
+      "kind": "heldout",
+      "draws": 4,
+      "fields": 1064,
+      "recording": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\stationary-c4-ak-exact-prime-control-2000943-v1\\source-control.dem",
+        "bytes": 932111,
+        "sha256": "3734F077DBE619A846EC4993467397D45AC04106669F96DAD85E7F04B0755A78"
+      }
+    }
+  ],
+  "harvested_states": 127,
+  "harvested_deploy_clips": 141,
+  "marker_free_clips_requiring_source_completion": [
+    "animation/anims/world/grenade/_default_grenade/draw_crouch_grenade.vnmclip_c",
+    "animation/anims/world/knife/knife_butterfly/draw2_butterfly.vnmclip_c",
+    "animation/anims/world/knife/knife_butterfly/draw2_crouch_butterfly.vnmclip_c",
+    "animation/anims/world/knife/knife_canis/draw2_canis.vnmclip_c",
+    "animation/anims/world/knife/knife_canis/draw2_crouch_canis.vnmclip_c",
+    "animation/anims/world/knife/knife_outdoor/draw2_outdoor.vnmclip_c",
+    "animation/anims/world/knife/knife_outdoor/draw2_crouch_outdoor.vnmclip_c",
+    "animation/anims/world/knife/knife_ursus/draw2_ursus.vnmclip_c",
+    "animation/anims/world/knife/knife_ursus/draw2_crouch_ursus.vnmclip_c"
+  ],
+  "all_11438_scalar_fields_exact": true,
+  "limitations": [
+    "Seven task-local scalar outputs; current weapon contexts supplied as recorded inputs in the lifecycle proof.",
+    "Compiled deployment templates are harvested by clip identity, without evaluating the animation graph.",
+    "Nine marker-free deployment clips require explicit source completion; they do not inherit an invented event.",
+    "Other action families, native pose accuracy and full lifetime emission are not qualified by these proofs."
+  ],
+  "producer": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\summarize_continuous_birth_aim_2000943_v1.py",
+    "bytes": 9735,
+    "sha256": "4993C53A108B0987FBDC03C7F5371C8157CE73C555380CD9654E7DD2C639ADEB"
+  },
+  "conversion_qualified": false,
+  "promoted": false
+}

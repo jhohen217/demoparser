@@ -49,6 +49,12 @@ class Blend:
         if type(initial)is not bool or type(quad)is not bool:raise ValueError('Explicit blend flags required')
         self.mode=3 if initial else 0;self.elapsed=0.;self.quad=quad
 
+    def set_duration(self,seconds):
+        """Native positive-duration update preserves normalized progress."""
+        seconds=finite(seconds,.0001,60)
+        if self.mode in(1,2):self.elapsed=f32(f32(self.elapsed/self.duration)*seconds)
+        self.duration=seconds
+
     def weight(self):
         if self.mode==0:return 0.
         if self.mode==3:return 1.
@@ -82,33 +88,19 @@ class StandingC4AKDraw:
     writer, resource map, complete recipe or other action/weapon histories.
     """
     def __init__(self,*,hand_ik_seconds,action_seconds,transition_seconds,
-                 disable_until,action_ending_at,recovery_seconds):
-        self.hand=Blend(hand_ik_seconds,True)
-        self.action=Blend(action_seconds,False,quad=True)
-        from .source_aim_context_transition_v1 import AimContextTransition
-        self.transition=AimContextTransition(transition_seconds=transition_seconds,
-                                             initial_context=dict(category=5,type=9))
-        self.recovery=Blend(recovery_seconds,False)
+                 disable_until,action_ending_at,recovery_seconds,
+                 recovery_out_seconds=.10000000149011612):
+        from .source_aim_overlay_values_v1 import AimOverlayValues
+        self.overlay=AimOverlayValues(hand_ik_seconds=hand_ik_seconds,action_seconds=action_seconds,
+            transition_seconds=transition_seconds,recovery_in_seconds=recovery_seconds,
+            recovery_out_seconds=recovery_out_seconds,initial_context=dict(category=5,type=9),
+            initial_hand_enabled=True,initial_action_active=False,initial_recovery_active=False)
         self.disable_until=finite(disable_until,0,60)
         self.action_ending_at=finite(action_ending_at,0,60)
         self.age=0.;self.current_context=dict(category=3,type=15)
-        self.recovery_started=False
 
     def step(self,seconds):
         seconds=finite(seconds,.001,.05);self.age=f32(self.age+seconds)
         ending=self.age>=self.action_ending_at
-        self.hand.update(seconds,self.age>self.disable_until)
-        self.action.update(seconds,not ending)
-        grip=self.transition.step(seconds,self.current_context)
-        if ending and not self.recovery_started:
-            self.recovery.update(0,True);self.recovery_started=True
-        if self.recovery.mode in(1,2):self.recovery.update(seconds,self.recovery.mode==2)
-        return {
-            'member80.raw8':quantized_unit(self.hand.weight(),8),
-            'member84.raw8':quantized_unit(self.action.weight(),8),
-            'member8c.raw8':quantized_unit(self.recovery.weight(),8),
-            'member90.raw8':grip['member90_raw8'],
-            'member95.raw3':grip['member95_raw3'],
-            'member96.raw5':grip['member96_raw5'],
-            'member94.raw1':int(self.hand.mode==2),
-        }
+        return self.overlay.step(seconds,self.current_context,hand_enabled=self.age>self.disable_until,
+                                 action_active=not ending,action_ending=ending)

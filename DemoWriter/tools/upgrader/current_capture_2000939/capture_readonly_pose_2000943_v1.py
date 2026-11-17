@@ -39,6 +39,8 @@ def main(argv=None):
     parser.add_argument('--settle', type=float, default=0, help='Additional paused rendering seconds after the seek')
     parser.add_argument('--fixed-frame-time',type=float,
                         help='Optional host_framerate frame-time control in seconds (.001 to.05), read back and restored before close')
+    parser.add_argument('--fps-limit',type=int,help='Optional owned fps_max cap (30..300), read back and restored')
+    parser.add_argument('--fps-restore-from',type=Path,help='Recover the recorded original FPS value from a closed owned run')
     parser.add_argument('--skip-owner-inventory', action='store_true')
     parser.add_argument('--paired-owner-inventory',action='store_true',help='Require two equal model/attachment inventories while paused')
     parser.add_argument('--fast', action='store_true', help='Use guarded paired array reads after model metadata validation')
@@ -83,6 +85,8 @@ def main(argv=None):
     if args.fixed_frame_time is not None:
         import math
         io.require(math.isfinite(args.fixed_frame_time)and .001<=args.fixed_frame_time<=.05,'Bounded fixed frame time required')
+    io.require(args.fps_limit is None or 30<=args.fps_limit<=300,'Bounded owned FPS limit required')
+    io.require(not args.fps_restore_from or args.fps_limit is not None,'FPS recovery needs an owned cap test')
     io.require(0<=args.observer_preroll_ticks<=128 and (not args.observer_preroll_ticks or
                args.exact_seek and (args.follow_player or args.weapon_probe_plan)),
                'Observer preroll requires bounded exact seeks and an explicit followed target')
@@ -163,6 +167,14 @@ def main(argv=None):
             points=filter_classes(points,args.probe_classes)
     io.require(not args.hud_pose_links or len(actors)==1 or points,'HUD pose links require one selected pawn')
     exe = io.GAME/'bin/win64/cs2.exe'; exe_ref = io.pin(exe)
+    fps_recovery_ref=None;fps_restore_original=None
+    if args.fps_restore_from:
+        fps_recovery_ref,prior=io.document(args.fps_restore_from)
+        controls=prior.get('owned_fps_limit_controls',[])
+        io.require(prior.get('owned_process_closed')is True and prior.get('runtime')==exe_ref and
+                   len(controls)==1 and controls[0]['name']=='fps_max',
+                   'Recorded original must come from a closed matching owned native client')
+        fps_restore_original=controls[0]['original']
     check = subprocess.run(['powershell.exe', '-NoProfile', '-Command',
                             'if(Get-Process cs2 -ErrorAction SilentlyContinue){exit 1}'], capture_output=True)
     io.require(check.returncode == 0, 'Another CS2 session exists')
@@ -193,6 +205,8 @@ def main(argv=None):
     if args.observer_preroll_ticks:
         report['observer_preroll_source']=io.pin(Path(__file__).with_name('observer_preroll_2000943_v1.py'))
     report['fixed_frame_time']=args.fixed_frame_time
+    report['fps_limit']=args.fps_limit
+    if fps_recovery_ref:report['fps_limit_recovery_source']=fps_recovery_ref
     task_resource_names=None
     if args.task_resources:
         io.require(len(actors)==1,'Task-resource metadata requires one explicit actor')
@@ -217,6 +231,10 @@ def main(argv=None):
         io.require(len(actors)==1,'Task pose-cache requires one explicit actor')
         report['task_pose_cache_source']=io.pin(Path(__file__).with_name('readonly_task_pose_cache_2000943_v1.py'))
     frame_controls=[]
+    fps_controls=[]
+    if args.fps_limit is not None:
+        report['owned_fps_limit_controls']=fps_controls
+        report['fps_limit_control_source']=io.pin(Path(__file__).with_name('owned_fps_limit_2000943_v1.py'))
     if args.fixed_frame_time is not None:
         report['owned_frame_time_controls']=frame_controls
         report['frame_time_control_source']=io.pin(Path(__file__).with_name('owned_frame_time_2000943_v1.py'))
@@ -238,6 +256,8 @@ def main(argv=None):
             log.write('SENT: '+command+'\n'); log.flush()
             connection.sendall((command+'\n').encode())
 
+    cleanup_disconnect=False
+
     def read(seconds):
         end = time.monotonic()+seconds; result = ''
         while time.monotonic() < end:
@@ -249,8 +269,9 @@ def main(argv=None):
                 continue
             io.require(bool(data), 'Owned NetCon closed')
             text = data.decode('utf8', 'replace'); log.write(text); log.flush(); result += text
-            io.require(not any(s in result for s in ('FATAL ERROR', 'NETWORK_DISCONNECT_MESSAGE_PARSE_ERROR',
-                                                      "Netchan 'DEMO' closed unexpectedly:")), 'Native playback failure')
+            errors=('FATAL ERROR','NETWORK_DISCONNECT_MESSAGE_PARSE_ERROR')
+            if not cleanup_disconnect:errors+=("Netchan 'DEMO' closed unexpectedly:",)
+            io.require(not any(s in result for s in errors), 'Native playback failure')
         return result
 
     try:
@@ -281,6 +302,9 @@ def main(argv=None):
         if args.fixed_frame_time is not None:
             from .owned_frame_time_2000943_v1 import apply as apply_frame_time
             apply_frame_time(send,read,args.fixed_frame_time,frame_controls);save()
+        if args.fps_limit is not None:
+            from .owned_fps_limit_2000943_v1 import apply as apply_fps_limit
+            apply_fps_limit(send,read,args.fps_limit,fps_controls,restore_original=fps_restore_original);save()
         send('demo_timescale 1', 'playdemo '+token)
         text = ''; paused = False; deadline = time.monotonic()+180
         while time.monotonic() < deadline:
@@ -588,12 +612,29 @@ def main(argv=None):
             except Exception as error:
                 report['state']='failed';report['failures'].append('Frame-time restoration: '+str(error))
             report['frame_time_controls_restored']=all(x['restored']for x in frame_controls);save()
+        if fps_controls:
+            try:
+                io.require(process is not None and process.poll()is None and connection is not None,
+                           'Owned client unavailable for FPS limit restoration')
+                # Measurements are complete. Leave playback after restoring its
+                # time mode, then verify the original client FPS setting.
+                cleanup_disconnect=True
+                send('disconnect');read(.5)
+                report['demo_disconnected_for_fps_restore']=True
+                from .owned_fps_limit_2000943_v1 import restore as restore_fps_limit
+                restore_fps_limit(send,read,fps_controls)
+            except Exception as error:
+                report['state']='failed';report['failures'].append('FPS limit restoration: '+str(error))
+            report['fps_limit_controls_restored']=all(x['restored']for x in fps_controls);save()
         if process and process.poll() is None:
+            report['owned_shutdown']=dict(quit_sent=False,forced_termination=False)
             try:
                 if connection:
                     send('quit')
+                    report['owned_shutdown']['quit_sent']=True
                 process.wait(timeout=20)
-            except Exception:
+            except Exception as error:
+                report['owned_shutdown'].update(forced_termination=True,error=str(error))
                 process.terminate(); process.wait(timeout=20)
         if connection:
             connection.close()
@@ -602,6 +643,9 @@ def main(argv=None):
                       process_exit_code=process.returncode if process else None,
                       elapsed_seconds=round(time.monotonic()-started, 2),
                       source_unchanged=pin_demo(demo) == demo_ref, runtime_unchanged=io.pin(exe) == exe_ref)
+        if process is not None and process.returncode!=0:
+            report['state']='failed'
+            report['failures'].append('Owned native client exit code: '+str(process.returncode))
         if alias.exists() and os.path.samefile(alias, demo) and pin_demo(alias)['sha256'] == expected_sha:
             subprocess.run(['powershell.exe', '-NoProfile', '-Command',
                             'Remove-Item -LiteralPath $env:POSE_OWNED_ALIAS -ErrorAction Stop'],
@@ -616,6 +660,11 @@ def main(argv=None):
             report['frame_time_source_unchanged']=io.pin(report['frame_time_control_source']['path'])==report['frame_time_control_source']
             if not report['frame_time_source_unchanged']:
                 report['state']='failed';report['failures'].append('Frame-time control source changed during capture')
+            save()
+        if args.fps_limit is not None:
+            report['fps_limit_source_unchanged']=io.pin(report['fps_limit_control_source']['path'])==report['fps_limit_control_source']
+            if not report['fps_limit_source_unchanged']:
+                report['state']='failed';report['failures'].append('FPS limit control source changed during capture')
             save()
         if args.task_context:
             report['task_context_source_unchanged']=io.pin(report['task_context_source']['path'])==report['task_context_source']
