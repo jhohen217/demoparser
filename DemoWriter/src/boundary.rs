@@ -35,6 +35,9 @@ mod generated_body_systemic;
 pub use generated_body_systemic::{SystemicBodyGroup, SystemicBodyMapping, SystemicNativeZeroRestore,
     validate_systemic_body_mapping, qualify_systemic_native_body_zero_restore, borrow_systemic_generated_body_state};
 
+#[path = "boundary_pose_baseline.rs"]
+mod pose_baseline;
+
 #[derive(Clone, PartialEq, Eq)]
 pub struct Bits {
     bytes: Vec<u8>,
@@ -1295,6 +1298,13 @@ fn scan_entity_stream(
     demo: &[u8], idx: &index::DemoIndex, entity_id: i32,
     from_tick: i32, to_tick: i32, only_fields: Option<&[&str]>,
 ) -> Result<(Vec<FieldWrite>, Vec<EntityEvent>, Vec<BodyYawCreate>)> {
+    scan_entity_stream_with_pose_baselines(demo, idx, entity_id, from_tick, to_tick, only_fields, false)
+}
+
+fn scan_entity_stream_with_pose_baselines(
+    demo: &[u8], idx: &index::DemoIndex, entity_id: i32,
+    from_tick: i32, to_tick: i32, only_fields: Option<&[&str]>, include_pose_baselines: bool,
+) -> Result<(Vec<FieldWrite>, Vec<EntityEvent>, Vec<BodyYawCreate>)> {
     let builder = BoundaryBuilder::new(demo, idx)?;
     let mut state = State {
         classes: &builder.classes,
@@ -1326,7 +1336,12 @@ fn scan_entity_stream(
                         if message.msg_type == 55 {
                             let msg = CsvcMsgPacketEntities::decode(message.payload.as_slice())?;
                             let previous_events = events.len();
+                            let previous_writes = written.len();
                             state.observe(&msg, tick, entity_id, from_tick, to_tick, only_fields, &mut written, &mut events, true)?;
+                            if include_pose_baselines && tick >= from_tick && tick <= to_tick {
+                                pose_baseline::prepend_create_baselines(&state, &events[previous_events..],
+                                    entity_id, tick, previous_writes, &mut written)?;
+                            }
                             collect_body_yaw_creates(&state, &events[previous_events..], entity_id,
                                 tick, &mut body_yaw_creates)?;
                         }
@@ -1339,7 +1354,12 @@ fn scan_entity_stream(
                     if message.msg_type == 55 {
                         let msg = CsvcMsgPacketEntities::decode(message.payload.as_slice())?;
                         let previous_events = events.len();
+                            let previous_writes = written.len();
                         state.observe(&msg, tick, entity_id, from_tick, to_tick, only_fields, &mut written, &mut events, false)?;
+                        if include_pose_baselines && tick >= from_tick && tick <= to_tick {
+                                pose_baseline::prepend_create_baselines(&state, &events[previous_events..],
+                                    entity_id, tick, previous_writes, &mut written)?;
+                            }
                         collect_body_yaw_creates(&state, &events[previous_events..], entity_id,
                             tick, &mut body_yaw_creates)?;
                     }
@@ -4060,7 +4080,9 @@ pub fn pose_samples(
     // A requested window still needs the preceding writes to establish its
     // active slot, weapon and position. Emit only the requested ticks below.
     let (writes, body_yaw_creates) =
-        field_writes_with_body_yaw_creates(demo, idx, entity_id, i32::MIN, to_tick)?;
+        { let (writes, _, creates) = scan_entity_stream_with_pose_baselines(
+            demo, idx, entity_id, i32::MIN, to_tick, None, true)?;
+          (writes, creates) };
     let mut bytes: Vec<Option<u8>> = vec![None; crate::poserecipe::PAYLOAD_BYTES];
     let recipe_path = writes.iter()
         .find(|write| write.name.rsplit('.').next() == Some(RECIPE))
@@ -4140,6 +4162,11 @@ pub fn pose_samples(
             body_yaw = create.value;
             body_yaw_provenance = create.value.map(|_| "instancebaseline");
             next_body_yaw_create += 1;
+        }
+
+        if write.name == pose_baseline::CREATE_MARKER {
+            pose_baseline::reset_recipe(&mut bytes, &mut payload_len, &mut slot, &mut topologies);
+            continue;
         }
 
         let bare = write.name.rsplit('.').next().unwrap_or(write.name.as_str());
