@@ -26,6 +26,22 @@ def advance(sequence,tick=1,**values):
 
 
 class SourceWeaponTimingSequenceTests(unittest.TestCase):
+    def test_a_new_knife_switch_does_not_discard_its_draw_in_favor_of_an_attack(self):
+        sequence,_=fixture()
+        with patch('tools.upgrader.source_weapon_timing_sequence_v1.compiled_kind',return_value='knife'):
+            with self.assertRaisesRegex(ValueError,'coincides with an unqualified attack'):
+                advance(sequence,weapon='weapon_knife',seed='draw',action='primary_miss')
+        self.assertIsNone(sequence.clock)
+
+    def test_knife_attack_seed_does_not_become_a_gun_or_unknown_knife_fallback(self):
+        sequence,_=fixture()
+        with self.assertRaisesRegex(ValueError,'Accepted knife attack'):
+            advance(sequence,seed='knife_attack',action='primary_miss')
+        sequence,_=fixture()
+        with patch('tools.upgrader.source_weapon_timing_sequence_v1.compiled_kind',return_value='knife'):
+            with self.assertRaisesRegex(ValueError,'explicit default-knife attack intent'):
+                advance(sequence,weapon='weapon_knife',seed='knife_attack',action='fire')
+
     def test_checkpoint_is_read_only_and_a_source_seed_is_explicit(self):
         sequence,profile=fixture()
         with patch('tools.upgrader.gun_timing_clock_v1.gun_action_profile',return_value=profile):

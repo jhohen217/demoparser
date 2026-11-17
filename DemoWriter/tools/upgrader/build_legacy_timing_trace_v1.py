@@ -23,6 +23,11 @@ from .legacy_ready_gun_seed_v1 import ready_gun_seed
 from .plan_source_weapon_probes_v1 import class_and_packet_index
 from .source_action_timing_v1 import select_action_clip
 from .source_weapon_timing_sequence_v1 import SourceWeaponTimingSequence,compiled_kind
+from .source_knife_intents_v1 import knife_cooldown_without_fire
+from .source_knife_intents_v1 import knife_intent
+from .knife_attack_timing_v1 import INTENT_STATES
+from .external_cs2_upgrader_v1 import source_weapon_events
+from .extract_legacy_action_intents_v1 import event_projection
 from .timing_signal_deltas_v1 import expand_signals
 
 
@@ -39,21 +44,10 @@ def feature_gap(pawn,weapon):
     return None
 
 
-def knife_cooldown_without_fire(previous,current,*,server_tick,interval):
-    """Flag an unmodelled accepted input; do not guess its animation state."""
-    if previous.get('m_fLastShotTime')!=current.get('m_fLastShotTime'):return False
-    names=('Primary','Secondary');advanced=[]
-    for name in names:
-        field='m_nNext'+name+'AttackTick';ratio='m_flNext'+name+'AttackTickRatio'
-        if field not in previous or field not in current:return False
-        before=previous[field]+previous.get(ratio,0);after=current[field]+current.get(ratio,0)
-        advanced.append(after>before and 0<=(after-server_tick)*interval<=2)
-    return all(advanced)
-
-
 def error_code(error):
     message=str(error)
     for needle,code in (('Knife action','knife_action'),('clip variant','clip_variant'),
+        ('Knife idle-breaker','knife_idle_breaker'),
         ('Outgoing gun action/draw','outgoing_gun_phase'),('Outgoing knife','outgoing_knife_phase'),
         ('same-graph','same_graph_switch'),('unresolved','graph_selection'),('Unresolved','graph_selection'),
         ('different qualified clock family','weapon_family'),('Reload interrupts','reload_interrupt'),
@@ -84,6 +78,16 @@ def main(argv=None):
     catalog=item_models(sorted(items));names={r['item_def_index']:r['name'] for r in catalog['items']}
     all_actions=collections.defaultdict(list)
     for action in intents['actions']:all_actions[action['pawn_wire'],action['tick']].append(action)
+    damage={}
+    for event in source_weapon_events.read_events(Path(signals['source']['path'])):
+        if event['name']!='player_hurt' or 'knife' not in event['keys'].get('weapon',''):continue
+        pawn=event_projection(event['keys']['attacker_pawn'])
+        candidates=[a for a in intents['roster'] if a['pawn']==pawn['index15']
+            and a['pawn_wire']>>14&1023==pawn['serial_low10']]
+        io.require(len(candidates)==1,'Knife damage attacker is not source-bound')
+        key=(candidates[0]['pawn_wire'],event['tick'])
+        io.require(key not in damage,'Multiple knife contacts need explicit source ordering')
+        damage[key]=event['keys']['dmg_health']
     holds=collections.defaultdict(list)
     for hold in intents['hold_intervals']:holds[hold['pawn_wire']].append(hold)
     args.out.mkdir();totals=collections.Counter();reasons=collections.Counter();examples={};outputs=[]
@@ -105,7 +109,7 @@ def main(argv=None):
         return ready_gun_seed(opening,server_tick=signals['origin']+tick,interval=signals['interval'],**ready_cache[weapon])
     for entry,actor_data in loaded:
         actor=entry['actor'];wire=actor['pawn_wire'];identity=(actor['pawn'],pawn_class,wire>>14)
-        changes={r['tick']:r for r in actor_data['changes']}
+        changes={r['tick']:r for r in actor_data['changes']};knife_actions=[]
         stream=iter(expand_signals(actor_data['changes'],signals['observed_ticks']))
         next_observed=next(stream);state=None;previous=None;sequence=None;hold_at=0
         spans=[];records=[];last_record=None;timestamps={};digest=hashlib.sha256();counts=collections.Counter()
@@ -144,11 +148,19 @@ def main(argv=None):
                     if old_fields.get('m_bInReload') is False and fields.get('m_bInReload') is True:
                         if action not in (None,'reload'):reason='same_tick_actions'
                         else:action='reload'
-                    if kind=='knife' and action is None and tick in observed and knife_cooldown_without_fire(
-                        old_fields,fields,server_tick=signals['origin']+tick,interval=signals['interval']):
-                        reason='knife_cooldown_without_fire'
+                    if kind=='knife' and tick in observed:
+                        try:
+                            if action not in (None,'fire'):raise ValueError('Knife action is not an accepted attack')
+                            action=knife_intent(old_fields,fields,primary_fire=action=='fire',
+                                server_tick=signals['origin']+tick,interval=signals['interval'],damage=damage.get((wire,tick)))
+                            if action:knife_actions.append(dict(tick=tick,handle=state['handle'],
+                                item=fields['m_iItemDefinitionIndex'],intent=action))
+                        except (ValueError,KeyError) as error:
+                            reason='knife_source_intent';examples.setdefault(reason,str(error))
                 if reason:sequence=None;status='gap'
-                elif sequence is None and kind=='knife' and not (tick==hold['start'] and hold['draw_intent_observed']):
+                elif sequence is None and kind=='knife' and not (
+                    tick==hold['start'] and hold['draw_intent_observed'] or action in INTENT_STATES
+                    and previous is not None and previous['handle']==state['handle']):
                     reason=loss_reason if lost_handle==state['handle'] else 'opening_knife_phase'
                     status='gap'
                 else:
@@ -158,7 +170,9 @@ def main(argv=None):
                         disposition={'owned':'owned','detached':'dropped_outgoing'}.get(departure['role'],departure['role'])
                     try:
                         if sequence is None:
-                            if tick==hold['start'] and hold['draw_intent_observed']:seed='draw'
+                            if kind=='knife' and action in INTENT_STATES and previous is not None and previous['handle']==state['handle']:
+                                seed='knife_attack'
+                            elif tick==hold['start'] and hold['draw_intent_observed']:seed='draw'
                             else:ready(weapon,state,wire,tick);seed='static_idle'
                             sequence=new_sequence()
                         elif changed:seed='draw'
@@ -201,11 +215,12 @@ def main(argv=None):
             elif status=='built_pending_native':lost_handle=loss_reason=None
             previous=state
         output=dict(schema='legacy-actor-built-timing-trace.v1',actor=actor,source_signals=entry['signals'],
-            spans=spans,recipes=records,counts=dict(counts),recipe_digest=digest.hexdigest().upper(),
+            spans=spans,recipes=records,knife_actions=knife_actions,counts=dict(counts),recipe_digest=digest.hexdigest().upper(),
             qualified_for_demo_grafting=False)
         raw=(json.dumps(output,indent=2)+'\n').encode();io.require(len(raw)<=2*1024**2,'Bounded actor recipe trace required')
         path=args.out/(str(actor['pawn'])+'-'+str(wire>>14)+'.json');path.write_bytes(raw)
-        outputs.append(dict(actor=actor,trace=io.pin(path),counts=dict(counts),recipe_records=len(records)))
+        outputs.append(dict(actor=actor,trace=io.pin(path),counts=dict(counts),recipe_records=len(records),
+            inferred_knife_actions=len(knife_actions)))
     io.require(pin_demo(signals['source']['path'])==signals['source'],'Original changed during construction')
     result=dict(schema='legacy-built-timing-trace.v1',producer=io.pin(__file__),signals=signals_ref,
         source=signals['source'],item_catalog=catalog,resource_bank=bank.receipt(),actors=outputs,

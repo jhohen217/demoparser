@@ -45,7 +45,7 @@ class KnifeAttackTimingTests(unittest.TestCase):
     def test_paid_designs_and_unknown_hit_intents_are_not_mapped_to_default_misses(self):
         for weapon,intent in (('weapon_knife_ursus','primary_miss'),('weapon_knife','hit'),
                               ('weapon_knife','primary')):
-            with self.assertRaisesRegex(ValueError,'default-knife miss intent'):
+            with self.assertRaisesRegex(ValueError,'default-knife attack intent'):
                 KnifeAttackClock(None,weapon,tick=0,interval=1/64,action_scale=1,intent=intent)
 
 

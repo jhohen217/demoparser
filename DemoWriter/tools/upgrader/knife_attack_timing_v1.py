@@ -1,4 +1,4 @@
-"""Resource-derived default-knife miss timing, with explicit accepted inputs.
+"""Resource-derived default-knife timing, with explicit accepted inputs.
 
 This emits sync times, not a selected clip or a body pose. Several knife clips
 may share one timing signature. That equivalence never licenses choosing an
@@ -7,6 +7,25 @@ unknown attack type, hit result, paid-knife variation, or outgoing switch.
 from .build_viewmodel_draw_timing_v1 import sync_time
 from .source_action_timing_v1 import select_action_clip
 from .viewmodel_timing_sequence_v1 import DrawIdleClock
+import math
+
+
+INTENT_STATES=dict(primary_hit=500,primary_miss=501,secondary_hit=502,
+                   secondary_miss=503,primary_backstab=504,secondary_backstab=505)
+
+
+def idle_limit(graph,idle,completion,interval,action_scale):
+    states=[n for p,n in zip(graph['m_nodePaths'],graph['m_nodes']) if p=='actions/Idle/SM/Idle']
+    if len(states)!=1 or states[0]['m_bUseActualElapsedTimeInStateForTimedEvents']:
+        raise ValueError('Compiled knife idle completion rule required')
+    events=states[0]['m_timedRemainingEvents']
+    if (len(events)!=1 or events[0]['m_ID']!='WPN_IDLE_COMPLETE'
+            or events[0]['m_comparisionOperator']!='LessThanEqual'
+            or not 0<=events[0]['m_flTimeValueSeconds']<idle['m_flDuration']):
+        raise ValueError('One bounded knife idle-complete event required')
+    # An external idle-reset input may follow this first event. Without that
+    # input, looping indefinitely would silently miss native idle-breakers.
+    return completion+math.ceil((idle['m_flDuration']-events[0]['m_flTimeValueSeconds'])/(interval*action_scale))
 
 
 def attack_profile(graph, clips):
@@ -56,22 +75,24 @@ def attack_profile(graph, clips):
 
 
 class KnifeAttackClock:
-    """A source-qualified miss resets its own state-machine previous time.
+    """An accepted attack resets its own state-machine previous time.
 
-    Native validation uses default knife primary/secondary
-    misses. Hit/backstab gameplay states and other designs remain unqualified.
+    Explicit primary/secondary miss, hit and backstab intents have native
+    controls. This does not infer an intent or qualify other knife designs.
     """
     def __init__(self, bank, weapon, *, tick, interval, action_scale, intent):
-        if weapon not in ('weapon_knife', 'weapon_knife_t') or intent not in ('primary_miss', 'secondary_miss'):
-            raise ValueError('An explicit default-knife miss intent is required')
+        if weapon not in ('weapon_knife', 'weapon_knife_t') or intent not in INTENT_STATES:
+            raise ValueError('An explicit default-knife attack intent is required')
         root, graph, clips = bank.weapon(weapon)
         self.profile = attack_profile(graph, clips)
-        self.state = 501 if intent == 'primary_miss' else 503
+        self.state = INTENT_STATES[intent]
         self.clock = DrawIdleClock(root, graph, self.profile['attack'], self.profile['idle'],
             self.profile['state'], self.profile['transition'], weapon,
             first_held_tick=tick, interval=interval, action_scale=action_scale)
+        self.source_idle_limit=idle_limit(graph,self.profile['idle'],self.clock.completion,interval,action_scale)
 
     def advance(self, tick):
+        if tick>self.source_idle_limit:raise ValueError('Knife idle-breaker intent required')
         payload = self.clock.advance(tick)
         phase = dict(draw='attack', transition='attack_return', idle='idle')[self.clock.phase]
         return dict(tick=tick, payload=payload, phase=phase,

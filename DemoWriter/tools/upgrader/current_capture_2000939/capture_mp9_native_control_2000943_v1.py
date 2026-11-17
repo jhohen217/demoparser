@@ -15,7 +15,7 @@ import uuid
 from ..current_capture_2000938 import destination_dockcase_v1 as io
 from ..dockcase_output_path_v1 import fresh_directory
 from ..read_netcon_tcp_rows_winapi_v1 import read_netcon_tcp_rows
-from .readonly_pose_2000943_v1 import OwnedReader
+from .readonly_pose_2000943_v1 import OwnedReader,CHUNKS,number,pointer,resolve,projected_handle
 from ..readonly_pose_metrics_v1 import compact_pose
 from ..installed_item_models_v1 import weapon_controls
 
@@ -40,6 +40,24 @@ def movement_extent(rows):
     io.require(len(rows)>=3,'Insufficient genuine movement observations')
     return math.dist(rows[0].get('scene_origin',rows[0]['pawn_root']),
                      rows[-1].get('scene_origin',rows[-1]['pawn_root']))
+
+
+def contact_targets(observer,local):
+    """Read current owned-server player generations; never place a dead target."""
+    profile=observer.runtime_profile();chunks=pointer(observer,observer.client+CHUNKS)
+    chunk=pointer(observer,chunks);result=[]
+    for index in range(1,65):
+        record=chunk+112*index;entity=number(observer,record,'Q')
+        if not entity or pointer(observer,entity)!=observer.client+profile['controller_vtable_rva']:continue
+        controller=number(observer,record+16,'I')
+        io.require(resolve(observer,chunks,controller)==(entity,record),'Contact controller generation differs')
+        pawn=number(observer,entity+0x92c,'I')
+        if pawn==local['pawn_full_handle'] or not 0<pawn<0xfffffffe:continue
+        bound=observer.bound_actor(pawn&0x7fff,projected_handle(pawn))
+        pose=observer.object_pose(bound['pawn_entity'])
+        result.append(dict(index=bound['index'],wire_handle=bound['source_wire_handle'],
+            health=bound['health'],scene_origin=pose['scene_origin']))
+    return result
 
 
 def motion_actions(stance_transitions=False,runway=(-1947,-965,-400,0),fire_settle_seconds=0,
@@ -90,9 +108,21 @@ def main():
                         help='With motion, replace held fire with up to 32 separate presses to exercise last-bullet selection')
     parser.add_argument('--secondary-shots',type=int,choices=range(17),default=0,
                         help='With motion, collect up to 16 separate secondary attack presses')
+    parser.add_argument('--knife-contact-control',action='store_true',
+                        help='Place a fresh stopped enemy bot before each default CT knife press; audit actual contact from SourceTV')
+    parser.add_argument('--knife-contact-facing',choices=('back','front'),default='back',
+                        help='For front contact controls, place the attacker on the opposite side of the stopped bot')
+    parser.add_argument('--knife-world-control',action='store_true',
+                        help='Before each knife press crouch and look down at the floor; audit world-hit cooldowns')
     args=parser.parse_args();fresh_directory(args.out)
     weapons=selected_weapons(args.weapons)
     catalog=weapon_controls(weapons);controls={w['weapon']:w for w in catalog['weapons']}
+    io.require(not args.knife_contact_control or (args.motion and weapons==['knife'] and args.team==3
+        and args.single_shots>0 and args.secondary_shots>0),
+        'Knife contact control requires CT, --motion, --weapons knife and both attack counts')
+    io.require(not args.knife_world_control or (not args.knife_contact_control and args.motion
+        and weapons==['knife'] and args.single_shots>0 and args.secondary_shots>0),
+        'World contact requires separate default-knife controls and both attack counts')
     io.require(math.isfinite(args.draw_view_turn) and abs(args.draw_view_turn)<=30,'Bounded draw view turn required')
     io.require(not args.stance_transitions or args.motion,'Stance transitions require motion controls')
     io.require(not args.redraw_after_shot or args.redraws>0,'Shot/redraw control requires a redraw count')
@@ -118,13 +148,16 @@ def main():
     report.update(fire_settle_seconds=args.fire_settle_seconds,normal_reload_requested=args.normal_reload)
     report['single_shots_requested']=args.single_shots
     report['secondary_shots_requested']=args.secondary_shots
+    report['knife_contact_control_requested']=args.knife_contact_control
+    report['knife_contact_facing_requested']=args.knife_contact_facing
+    report['knife_world_control_requested']=args.knife_world_control
     report.update(redraws_requested=args.redraws,redraw_after_shot=args.redraw_after_shot)
     report.update(stance_transitions_requested=args.stance_transitions,crouched_redraws_requested=args.crouched_redraws)
     report['running_redraws_requested']=args.running_redraws
     report['walking_redraws_requested']=args.walking_redraws
     report.update(vary_draw_phase=args.vary_draw_phase,draw_view_turn=args.draw_view_turn)
     report['control_weapon_catalog']=catalog
-    log=(args.out/'netcon.private.log').open('w',encoding='utf8');started=time.monotonic()
+    log=(args.out/'netcon.private.log').open('w',encoding='utf8');run_started=time.monotonic()
 
     def save():
         (args.out/'result.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf8')
@@ -246,7 +279,44 @@ def main():
             if args.motion and weapon in motion_weapons:
                 for name,commands,stop,duration in motion_actions(args.stance_transitions,runway,args.fire_settle_seconds,
                     args.single_shots,controls[weapon]['gear_slot']=='melee',args.secondary_shots):
+                    contact_setup=[]
+                    if args.knife_world_control and name.startswith(('single_fire_','secondary_fire_')):
+                        setup=runway_commands(runway)+['+duck','setang 89 0 0']
+                        send(*setup);text=read(.6)
+                        io.require('Unknown command' not in text,'Unknown knife world setup command')
+                    if args.knife_contact_control and name.startswith(('single_fire_','secondary_fire_')):
+                        # Ordinary owned-server commands only. Fresh targets
+                        # avoid carrying health/death state between strikes.
+                        contact_setup=[runway_commands(runway)+['bot_kick','mp_join_grace_time 9999',
+                            'mp_respawn_on_death_t 1','bot_stop 1','bot_dont_shoot 1','bot_add_t'],
+                            ['setang 65 0 0'],['bot_place'],['setang 0 0 0']]
+                        for setup in contact_setup:
+                            send(*setup);text=read(1 if 'bot_add_t' in setup else .3)
+                            io.require('Unknown command' not in text,'Unknown knife contact setup command')
+                        deadline=time.monotonic()+2;setup_refusals=[]
+                        repositioned=False
+                        while True:
+                            try:
+                                targets=contact_targets(observer,local)
+                                io.require(len(targets)==1,'One live contact target required')
+                                if args.knife_contact_facing=='front' and not repositioned:
+                                    x,y,z=targets[0]['scene_origin']
+                                    setup=[f'setpos {x+36:g} {y:g} {z+16:g}','setang 0 180 0']
+                                    send(*setup);read(.4);contact_setup.append(setup);repositioned=True
+                                own=observer.fast_actor(cached)['pawn']['scene_origin']
+                                io.require(math.dist(own[:2],targets[0]['scene_origin'][:2])<45
+                                    and abs(own[2]-targets[0]['scene_origin'][2])<20,'Contact target is out of reach')
+                                break
+                            except (ValueError,OSError) as error:
+                                setup_refusals.append(str(error))
+                                io.require(time.monotonic()<deadline,'Contact setup did not stabilize: '+str(error))
+                                read(.04)
+                        duration=1.8
                     window=dict(weapon=weapon,action=name,commands=commands,stop_commands=stop,seconds=duration,rows=[],refusals={})
+                    if args.knife_world_control:window['world_control_requested']=True
+                    if contact_setup:
+                        window.update(contact_setup_commands=contact_setup,contact_targets_before=targets,
+                            contact_setup_refusals=setup_refusals)
                     report['motion_windows'].append(window);previous=None;refused=collections.Counter()
                     send('echo MP9_NATIVE_CONTROL_'+name,*commands);started=time.monotonic();deadline=started+duration
                     release_at=started+.05 if (args.normal_reload and name=='reload'
@@ -334,7 +404,7 @@ def main():
         if observer:report['process_memory_reads']=observer.read_count;observer.close()
         if process and process.poll() is None:
             try:
-                if connection:send('-attack','-reload','-forward','-back','-left','-right','-duck','-sprint','tv_stoprecord','quit')
+                if connection:send('-attack','-attack2','-reload','-forward','-back','-left','-right','-duck','-sprint','tv_stoprecord','quit')
                 process.wait(timeout=20)
             except Exception:
                 process.terminate();process.wait(timeout=20)
@@ -351,7 +421,7 @@ def main():
                            env={**os.environ,'CONTROL_OWNED_RECORD':str(staged_record)},check=True,capture_output=True)
             report['owned_record_retired']=not staged_record.exists()
         report.update(owned_process_closed=not process or process.poll() is not None,
-                      process_exit_code=process.returncode if process else None,elapsed_seconds=round(time.monotonic()-started,2),
+                      process_exit_code=process.returncode if process else None,elapsed_seconds=round(time.monotonic()-run_started,2),
                       runtime_unchanged=io.pin(exe)==exe_ref,recorded_demo=io.pin(recorded) if recorded.exists() else None)
         save()
     print(json.dumps({k:report.get(k) for k in ('state','error','owned_process_closed','process_exit_code','recorded_demo')}))
