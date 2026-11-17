@@ -189,10 +189,13 @@ def main(argv=None):
     task_resource_names=None
     if args.task_resources:
         io.require(len(actors)==1,'Task-resource metadata requires one explicit actor')
-        resource_names_ref,resource_closure=io.document(io.SCRATCH/'current-body-graph-resource-closure-2000943-v1.json')
-        io.require(io.pin(resource_closure['bank']['environment']['vpk']['path'])==resource_closure['bank']['environment']['vpk'],
-                   'Task-resource graph closure belongs to another installed VPK')
-        task_resource_names=set(resource_closure['resources'])|{resource_closure['root']}
+        resource_names_ref,resource_inventory=io.document(io.SCRATCH/'current-installed-animation-names-2000943-v1.json')
+        io.require(resource_inventory['schema']=='installed-animation-name-index.v1'and
+                   io.pin(resource_inventory['vpk']['path'])==resource_inventory['vpk'],
+                   'Task-resource name inventory belongs to another installed VPK')
+        task_resource_names=set(resource_inventory['names'])
+        io.require(len(task_resource_names)==len(resource_inventory['names']),
+                   'Unique installed animation names required')
         report['task_resource_names_source']=resource_names_ref
         report['task_resource_reader_source']=io.pin(Path(__file__).with_name('readonly_task_resources_2000943_v1.py'))
         report['requested_task_resource_indices']=args.task_resource_indices

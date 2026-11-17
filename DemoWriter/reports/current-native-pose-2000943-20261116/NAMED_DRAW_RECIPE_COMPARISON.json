@@ -1,0 +1,457 @@
+{
+  "schema": "named-draw-task-dag-comparison.2000943.v1",
+  "producer": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\compare_named_draw_recipes_2000943_v1.py",
+    "bytes": 4179,
+    "sha256": "914ED139FB2546A2BFF8818BACB55F2D363865F3C15EB8AA709DCE0E565F057C"
+  },
+  "resource_index_catalog": {
+    "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\task_resource_indices_2000943.json",
+    "bytes": 237712,
+    "sha256": "6B4B0D5DF46C899F4345BEC9F25D8B1CF129AD08FDE9E5DEAF8DC3C9B8527143"
+  },
+  "recipe_inputs": [
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\task-context-codec-qualification-2000943-v2\\converted.decoded.json",
+      "bytes": 27190,
+      "sha256": "7818AD39E999869572E10BF6CBF7D2BDA37A342050BB85C22ADD756430847963"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\task-context-codec-qualification-2000943-v2\\genuine.decoded.json",
+      "bytes": 26012,
+      "sha256": "FDB8ABD899629E3E746C437D8942C99B242C1257F7B6DFD739B626B666872DBA"
+    }
+  ],
+  "rows": [
+    {
+      "converted_tick": 1773,
+      "genuine_tick": 1767,
+      "converted_original_tasks": 13,
+      "genuine_original_tasks": 11,
+      "converted_duplicate_blends_reduced": [
+        8
+      ],
+      "genuine_duplicate_blends_reduced": [],
+      "body_before_aim_differences": [
+        {
+          "path": [
+            "fields",
+            "mask.op2.weight_raw8"
+          ],
+          "left": 179,
+          "right": 40
+        }
+      ],
+      "converted_body_tree": {
+        "type": 10,
+        "fields": {
+          "blend.weight_raw8": 57,
+          "blend.has_mask": 1,
+          "mask.count": 3,
+          "mask.op0.kind": 0,
+          "mask.op0.named_index": 0,
+          "mask.op1.kind": 0,
+          "mask.op1.named_index": 0,
+          "mask.op2.kind": 2,
+          "mask.op2.operand0": 0,
+          "mask.op2.operand1": 1,
+          "mask.op2.weight_raw8": 179
+        },
+        "dependencies": [
+          {
+            "type": 8,
+            "fields": {
+              "blend.weight_raw8": 255,
+              "blend.has_mask": 1,
+              "mask.count": 3,
+              "mask.op0.kind": 0,
+              "mask.op0.named_index": 0,
+              "mask.op1.kind": 0,
+              "mask.op1.named_index": 0,
+              "mask.op2.kind": 2,
+              "mask.op2.operand0": 0,
+              "mask.op2.operand1": 1,
+              "mask.op2.weight_raw8": 20
+            },
+            "dependencies": [
+              {
+                "type": 1,
+                "fields": {
+                  "sample.resource_index": "animation/anims/world/pistol/_default_pistol/idle_pistol.vnmclip_c",
+                  "sample.normalized_time_raw16": 0
+                },
+                "dependencies": []
+              },
+              {
+                "type": 7,
+                "fields": {
+                  "blend.weight_raw8": 20,
+                  "blend.has_mask": 0
+                },
+                "dependencies": [
+                  {
+                    "type": 1,
+                    "fields": {
+                      "sample.resource_index": "animation/anims/world/equipment/c4/idle_c4.vnmclip_c",
+                      "sample.normalized_time_raw16": 0
+                    },
+                    "dependencies": []
+                  },
+                  {
+                    "type": 1,
+                    "fields": {
+                      "sample.resource_index": "animation/anims/world/rifle/rifle_ak/idle_ak.vnmclip_c",
+                      "sample.normalized_time_raw16": 0
+                    },
+                    "dependencies": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": 7,
+            "fields": {
+              "blend.weight_raw8": 40,
+              "blend.has_mask": 0
+            },
+            "dependencies": [
+              {
+                "type": 1,
+                "fields": {
+                  "sample.resource_index": "animation/anims/world/equipment/c4/draw_c4.vnmclip_c",
+                  "sample.normalized_time_raw16": 1024
+                },
+                "dependencies": []
+              },
+              {
+                "type": 1,
+                "fields": {
+                  "sample.resource_index": "animation/anims/world/rifle/rifle_ak/draw_ak.vnmclip_c",
+                  "sample.normalized_time_raw16": 1024
+                },
+                "dependencies": []
+              }
+            ]
+          }
+        ]
+      },
+      "genuine_body_tree": {
+        "type": 10,
+        "fields": {
+          "blend.weight_raw8": 57,
+          "blend.has_mask": 1,
+          "mask.count": 3,
+          "mask.op0.kind": 0,
+          "mask.op0.named_index": 0,
+          "mask.op1.kind": 0,
+          "mask.op1.named_index": 0,
+          "mask.op2.kind": 2,
+          "mask.op2.operand0": 0,
+          "mask.op2.operand1": 1,
+          "mask.op2.weight_raw8": 40
+        },
+        "dependencies": [
+          {
+            "type": 8,
+            "fields": {
+              "blend.weight_raw8": 255,
+              "blend.has_mask": 1,
+              "mask.count": 3,
+              "mask.op0.kind": 0,
+              "mask.op0.named_index": 0,
+              "mask.op1.kind": 0,
+              "mask.op1.named_index": 0,
+              "mask.op2.kind": 2,
+              "mask.op2.operand0": 0,
+              "mask.op2.operand1": 1,
+              "mask.op2.weight_raw8": 20
+            },
+            "dependencies": [
+              {
+                "type": 1,
+                "fields": {
+                  "sample.resource_index": "animation/anims/world/pistol/_default_pistol/idle_pistol.vnmclip_c",
+                  "sample.normalized_time_raw16": 0
+                },
+                "dependencies": []
+              },
+              {
+                "type": 7,
+                "fields": {
+                  "blend.weight_raw8": 20,
+                  "blend.has_mask": 0
+                },
+                "dependencies": [
+                  {
+                    "type": 1,
+                    "fields": {
+                      "sample.resource_index": "animation/anims/world/equipment/c4/idle_c4.vnmclip_c",
+                      "sample.normalized_time_raw16": 0
+                    },
+                    "dependencies": []
+                  },
+                  {
+                    "type": 1,
+                    "fields": {
+                      "sample.resource_index": "animation/anims/world/rifle/rifle_ak/idle_ak.vnmclip_c",
+                      "sample.normalized_time_raw16": 0
+                    },
+                    "dependencies": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": 7,
+            "fields": {
+              "blend.weight_raw8": 40,
+              "blend.has_mask": 0
+            },
+            "dependencies": [
+              {
+                "type": 1,
+                "fields": {
+                  "sample.resource_index": "animation/anims/world/equipment/c4/draw_c4.vnmclip_c",
+                  "sample.normalized_time_raw16": 1024
+                },
+                "dependencies": []
+              },
+              {
+                "type": 1,
+                "fields": {
+                  "sample.resource_index": "animation/anims/world/rifle/rifle_ak/draw_ak.vnmclip_c",
+                  "sample.normalized_time_raw16": 1024
+                },
+                "dependencies": []
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "converted_tick": 1774,
+      "genuine_tick": 1768,
+      "converted_original_tasks": 13,
+      "genuine_original_tasks": 11,
+      "converted_duplicate_blends_reduced": [
+        8
+      ],
+      "genuine_duplicate_blends_reduced": [],
+      "body_before_aim_differences": [
+        {
+          "path": [
+            "fields",
+            "mask.op2.weight_raw8"
+          ],
+          "left": 190,
+          "right": 80
+        }
+      ],
+      "converted_body_tree": {
+        "type": 10,
+        "fields": {
+          "blend.weight_raw8": 107,
+          "blend.has_mask": 1,
+          "mask.count": 3,
+          "mask.op0.kind": 0,
+          "mask.op0.named_index": 0,
+          "mask.op1.kind": 0,
+          "mask.op1.named_index": 0,
+          "mask.op2.kind": 2,
+          "mask.op2.operand0": 0,
+          "mask.op2.operand1": 1,
+          "mask.op2.weight_raw8": 190
+        },
+        "dependencies": [
+          {
+            "type": 8,
+            "fields": {
+              "blend.weight_raw8": 255,
+              "blend.has_mask": 1,
+              "mask.count": 3,
+              "mask.op0.kind": 0,
+              "mask.op0.named_index": 0,
+              "mask.op1.kind": 0,
+              "mask.op1.named_index": 0,
+              "mask.op2.kind": 2,
+              "mask.op2.operand0": 0,
+              "mask.op2.operand1": 1,
+              "mask.op2.weight_raw8": 40
+            },
+            "dependencies": [
+              {
+                "type": 1,
+                "fields": {
+                  "sample.resource_index": "animation/anims/world/pistol/_default_pistol/idle_pistol.vnmclip_c",
+                  "sample.normalized_time_raw16": 0
+                },
+                "dependencies": []
+              },
+              {
+                "type": 7,
+                "fields": {
+                  "blend.weight_raw8": 40,
+                  "blend.has_mask": 0
+                },
+                "dependencies": [
+                  {
+                    "type": 1,
+                    "fields": {
+                      "sample.resource_index": "animation/anims/world/equipment/c4/idle_c4.vnmclip_c",
+                      "sample.normalized_time_raw16": 0
+                    },
+                    "dependencies": []
+                  },
+                  {
+                    "type": 1,
+                    "fields": {
+                      "sample.resource_index": "animation/anims/world/rifle/rifle_ak/idle_ak.vnmclip_c",
+                      "sample.normalized_time_raw16": 0
+                    },
+                    "dependencies": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": 7,
+            "fields": {
+              "blend.weight_raw8": 80,
+              "blend.has_mask": 0
+            },
+            "dependencies": [
+              {
+                "type": 1,
+                "fields": {
+                  "sample.resource_index": "animation/anims/world/equipment/c4/draw_c4.vnmclip_c",
+                  "sample.normalized_time_raw16": 2048
+                },
+                "dependencies": []
+              },
+              {
+                "type": 1,
+                "fields": {
+                  "sample.resource_index": "animation/anims/world/rifle/rifle_ak/draw_ak.vnmclip_c",
+                  "sample.normalized_time_raw16": 2048
+                },
+                "dependencies": []
+              }
+            ]
+          }
+        ]
+      },
+      "genuine_body_tree": {
+        "type": 10,
+        "fields": {
+          "blend.weight_raw8": 107,
+          "blend.has_mask": 1,
+          "mask.count": 3,
+          "mask.op0.kind": 0,
+          "mask.op0.named_index": 0,
+          "mask.op1.kind": 0,
+          "mask.op1.named_index": 0,
+          "mask.op2.kind": 2,
+          "mask.op2.operand0": 0,
+          "mask.op2.operand1": 1,
+          "mask.op2.weight_raw8": 80
+        },
+        "dependencies": [
+          {
+            "type": 8,
+            "fields": {
+              "blend.weight_raw8": 255,
+              "blend.has_mask": 1,
+              "mask.count": 3,
+              "mask.op0.kind": 0,
+              "mask.op0.named_index": 0,
+              "mask.op1.kind": 0,
+              "mask.op1.named_index": 0,
+              "mask.op2.kind": 2,
+              "mask.op2.operand0": 0,
+              "mask.op2.operand1": 1,
+              "mask.op2.weight_raw8": 40
+            },
+            "dependencies": [
+              {
+                "type": 1,
+                "fields": {
+                  "sample.resource_index": "animation/anims/world/pistol/_default_pistol/idle_pistol.vnmclip_c",
+                  "sample.normalized_time_raw16": 0
+                },
+                "dependencies": []
+              },
+              {
+                "type": 7,
+                "fields": {
+                  "blend.weight_raw8": 40,
+                  "blend.has_mask": 0
+                },
+                "dependencies": [
+                  {
+                    "type": 1,
+                    "fields": {
+                      "sample.resource_index": "animation/anims/world/equipment/c4/idle_c4.vnmclip_c",
+                      "sample.normalized_time_raw16": 0
+                    },
+                    "dependencies": []
+                  },
+                  {
+                    "type": 1,
+                    "fields": {
+                      "sample.resource_index": "animation/anims/world/rifle/rifle_ak/idle_ak.vnmclip_c",
+                      "sample.normalized_time_raw16": 0
+                    },
+                    "dependencies": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": 7,
+            "fields": {
+              "blend.weight_raw8": 80,
+              "blend.has_mask": 0
+            },
+            "dependencies": [
+              {
+                "type": 1,
+                "fields": {
+                  "sample.resource_index": "animation/anims/world/equipment/c4/draw_c4.vnmclip_c",
+                  "sample.normalized_time_raw16": 2048
+                },
+                "dependencies": []
+              },
+              {
+                "type": 1,
+                "fields": {
+                  "sample.resource_index": "animation/anims/world/rifle/rifle_ak/draw_ak.vnmclip_c",
+                  "sample.normalized_time_raw16": 2048
+                },
+                "dependencies": []
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    "Both draw samples reference the same idle_pistol/idle_c4/idle_ak/draw_c4/draw_ak clips at the same raw sampler times.",
+    "The legacy DAG contains a standard blend of two identical draw_ak sample tasks. Reducing that identity for analysis removes the apparent13-versus11 task difference.",
+    "After named resource resolution and the duplicate-input blend reduction, the only pre-Aim field difference on these two ticks is the final model-space blend mask operation2 weight. Raw named-mask indices and operation structure match; mask semantics/context identities and the effect of this weight remain unqualified.",
+    "The rejected Aim-only hybrid cannot be explained solely by different clip names or task counts. Secondary pose/frame conventions and remaining mask/solver/context differences need direct investigation."
+  ],
+  "limitations": [
+    "Only two adjacent draw ticks. The genuine body yaw and buy-versus-reequip history differ from the original; this is not original-pose ground truth.",
+    "Duplicate standard blends are reduced only for diagnostic comparison. No production topology rewrite, mask algebra simplification or native-equivalence claim is made."
+  ],
+  "fields_modified": false,
+  "frames_saved": 0,
+  "conversion_qualified": false,
+  "promoted": false
+}

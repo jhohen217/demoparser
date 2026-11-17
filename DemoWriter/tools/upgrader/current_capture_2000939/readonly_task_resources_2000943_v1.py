@@ -101,7 +101,7 @@ def task_resources(observer,actor,context,allowed_resources,indices=None):
                 extension='vnmclip'if compiled.endswith('.vnmclip_c')else'vnmgraph'
                 expected=int.from_bytes(extension.encode().ljust(8,b'\0'),'little')
                 io.require(tag==expected,'Resource binding type differs from its name')
-                io.require(compiled in allowed,'Task resource name absent from current graph closure: '+name)
+                io.require(compiled in allowed,'Task resource name absent from installed animation inventory: '+name)
                 row.update(name_pointer=name_pointer,name=name,compiled_name=compiled,type_tag_raw=tag,identity_qualified=True)
             rows.append(row)
         return raw_table,rows

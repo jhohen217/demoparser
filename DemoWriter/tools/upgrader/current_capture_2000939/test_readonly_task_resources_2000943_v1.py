@@ -86,7 +86,7 @@ class ResourceTableTests(unittest.TestCase):
         m=Memory();m.put(0x71000+28,b'\0')
         with self.assertRaisesRegex(ValueError,'type differs'):observe(m)
         m=Memory();m.allowed.remove('animation/anims/world/a.vnmclip')
-        with self.assertRaisesRegex(ValueError,'absent from current graph closure'):observe(m)
+        with self.assertRaisesRegex(ValueError,'absent from installed animation inventory'):observe(m)
         m=Memory();w=m.profile['witnesses'][0];m.put(m.module_base+int(w['rva'],16),b'\xcc')
         with self.assertRaisesRegex(ValueError,'code differs'):observe(m)
 

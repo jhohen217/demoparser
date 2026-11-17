@@ -1,0 +1,410 @@
+{
+  "schema": "native-task-resource-index-map-qualification.2000943.v1",
+  "recorded_on": "2026-11-17",
+  "producer": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\qualify_task_resource_indices_2000943_v1.py",
+    "bytes": 9984,
+    "sha256": "CFC1BD93C89F5E7A1BB4D58025BADD6E1FE64679A3A5E14FFAD7F3FAA1718BAF"
+  },
+  "catalog": {
+    "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\task_resource_indices_2000943.json",
+    "bytes": 237712,
+    "sha256": "6B4B0D5DF46C899F4345BEC9F25D8B1CF129AD08FDE9E5DEAF8DC3C9B8527143"
+  },
+  "sources": [
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\task_resource_index_map_v1.py",
+      "bytes": 4733,
+      "sha256": "DC9F395B6DF7BF824AA87BF184C679448146B4AD5C1C97C0209DF68E23B121AB"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\test_task_resource_index_map_v1.py",
+      "bytes": 2764,
+      "sha256": "9F0CDCB588E77D619677FA6CFB5C32D0C2EA4E363EB9FC478BE7803E1DBA4926"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_task_resources_2000943_v1.py",
+      "bytes": 7590,
+      "sha256": "B48C6306B2E5CC9565F037FD6DAB796CEB22AFE1F8F27854C8FAB2ABD97C1CEF"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\test_readonly_task_resources_2000943_v1.py",
+      "bytes": 5804,
+      "sha256": "6B5C2BF3B0F99E9DA37C84E07B1430CEF12E3EAA42F6987DEAE22E0351D33FE1"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\capture_readonly_pose_2000943_v1.py",
+      "bytes": 45131,
+      "sha256": "3C3E10DD2167281650D9216FDFECCCE9607A64429F11D5808F17F01AFCF7C42A"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\task_resource_bindings_2000943.json",
+      "bytes": 2040,
+      "sha256": "C014EE9A93D3CFA2B1D505FF436F5779B018D05AC52E55BB399F2F958AB0252D"
+    }
+  ],
+  "environment": {
+    "client": {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\bin\\win64\\client.dll",
+      "bytes": 39120536,
+      "sha256": "99A6720B29D8B477D55F0A2D7FD4333B5DF13F354BA723804E996BEAD1231AA8"
+    },
+    "resource_system": {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\bin\\win64\\resourcesystem.dll",
+      "bytes": 532632,
+      "sha256": "075112BD12CCF50DA3E3ADD370ACAD7F92EC2E67DCA0EFB31292AC50169B8F21"
+    },
+    "vpk": {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_dir.vpk",
+      "bytes": 7714340,
+      "sha256": "50226F207F0A90B2B85C095717BD42BFA3804A801149903CB6F7262D000D6B5D"
+    }
+  },
+  "installed_name_inventory": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\current-installed-animation-names-2000943-v1.json",
+    "bytes": 248161,
+    "sha256": "96CA01C32DCBA2A1B86ACCABCFA286A1DC8295B85B55D386DC1C8E244293D1F5"
+  },
+  "groups": [
+    {
+      "kind": "converted",
+      "version": 2,
+      "context": {
+        "resource_count": 976,
+        "resource_index_bits": 10,
+        "mask_count": 12,
+        "mask_index_bits": 4
+      },
+      "observations": [
+        {
+          "observation": {
+            "path": "D:\\demoparser\\.scratch\\demo-upgrader\\task-resource-map-2000943-v2-converted-a\\result.json",
+            "bytes": 979284,
+            "sha256": "CB563FF624083E03C34D8745997585FBB89C6C891EAED5035D4BF3B188522E0B"
+          },
+          "pid": 28120,
+          "process_birth_filetime": 134394150250666950,
+          "requested_tick": 1773,
+          "source_wire": 344366,
+          "context": {
+            "resource_count": 976,
+            "resource_index_bits": 10,
+            "mask_count": 12,
+            "mask_index_bits": 4
+          },
+          "resource_profile": {
+            "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\task_resource_bindings_2000943.json",
+            "bytes": 2040,
+            "sha256": "C014EE9A93D3CFA2B1D505FF436F5779B018D05AC52E55BB399F2F958AB0252D"
+          },
+          "resource_module": {
+            "path": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\bin\\win64\\resourcesystem.dll",
+            "bytes": 532632,
+            "sha256": "075112BD12CCF50DA3E3ADD370ACAD7F92EC2E67DCA0EFB31292AC50169B8F21"
+          },
+          "native_tick_time_stable": true,
+          "same_display_frame": false,
+          "resource_reader_source": {
+            "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_task_resources_2000943_v1.py",
+            "bytes": 7590,
+            "sha256": "B48C6306B2E5CC9565F037FD6DAB796CEB22AFE1F8F27854C8FAB2ABD97C1CEF"
+          },
+          "capture_source": {
+            "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\capture_readonly_pose_2000943_v1.py",
+            "bytes": 45131,
+            "sha256": "3C3E10DD2167281650D9216FDFECCCE9607A64429F11D5808F17F01AFCF7C42A"
+          }
+        },
+        {
+          "observation": {
+            "path": "D:\\demoparser\\.scratch\\demo-upgrader\\task-resource-map-2000943-v2-converted-b\\result.json",
+            "bytes": 979315,
+            "sha256": "087B61A1F9FD30E4B80F3335767BA38F5A7C59952631801415A08B0ACAD0C399"
+          },
+          "pid": 29220,
+          "process_birth_filetime": 134394154586625321,
+          "requested_tick": 1774,
+          "source_wire": 344366,
+          "context": {
+            "resource_count": 976,
+            "resource_index_bits": 10,
+            "mask_count": 12,
+            "mask_index_bits": 4
+          },
+          "resource_profile": {
+            "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\task_resource_bindings_2000943.json",
+            "bytes": 2040,
+            "sha256": "C014EE9A93D3CFA2B1D505FF436F5779B018D05AC52E55BB399F2F958AB0252D"
+          },
+          "resource_module": {
+            "path": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\bin\\win64\\resourcesystem.dll",
+            "bytes": 532632,
+            "sha256": "075112BD12CCF50DA3E3ADD370ACAD7F92EC2E67DCA0EFB31292AC50169B8F21"
+          },
+          "native_tick_time_stable": true,
+          "same_display_frame": false,
+          "resource_reader_source": {
+            "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_task_resources_2000943_v1.py",
+            "bytes": 7590,
+            "sha256": "B48C6306B2E5CC9565F037FD6DAB796CEB22AFE1F8F27854C8FAB2ABD97C1CEF"
+          },
+          "capture_source": {
+            "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\capture_readonly_pose_2000943_v1.py",
+            "bytes": 45131,
+            "sha256": "3C3E10DD2167281650D9216FDFECCCE9607A64429F11D5808F17F01AFCF7C42A"
+          }
+        }
+      ],
+      "index_order_repeated_exactly": true,
+      "ordered_name_identity_sha256": "4F7687C5AE0A0984BD6719F36026CB913011021D4675EE0437E98E7D2E69157C",
+      "counts": {
+        "vnmgraph_c": 66,
+        "vnmclip_c": 910
+      }
+    },
+    {
+      "kind": "genuine",
+      "version": 65539,
+      "context": {
+        "resource_count": 1041,
+        "resource_index_bits": 11,
+        "mask_count": 12,
+        "mask_index_bits": 4
+      },
+      "observations": [
+        {
+          "observation": {
+            "path": "D:\\demoparser\\.scratch\\demo-upgrader\\task-resource-map-2000943-v1-genuine-a\\result.json",
+            "bytes": 1036521,
+            "sha256": "20942E4625D8B8553FDA7302DB06BB874E87A4464C071CBCCDBB137C76807D5F"
+          },
+          "pid": 27172,
+          "process_birth_filetime": 134394148127625643,
+          "requested_tick": 1767,
+          "source_wire": 1884581,
+          "context": {
+            "resource_count": 1041,
+            "resource_index_bits": 11,
+            "mask_count": 12,
+            "mask_index_bits": 4
+          },
+          "resource_profile": {
+            "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\task_resource_bindings_2000943.json",
+            "bytes": 2040,
+            "sha256": "C014EE9A93D3CFA2B1D505FF436F5779B018D05AC52E55BB399F2F958AB0252D"
+          },
+          "resource_module": {
+            "path": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\bin\\win64\\resourcesystem.dll",
+            "bytes": 532632,
+            "sha256": "075112BD12CCF50DA3E3ADD370ACAD7F92EC2E67DCA0EFB31292AC50169B8F21"
+          },
+          "native_tick_time_stable": true,
+          "same_display_frame": false,
+          "resource_reader_source": {
+            "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_task_resources_2000943_v1.py",
+            "bytes": 7582,
+            "sha256": "92EAF094E696BBC6A695416ECAB2025BB568E6951D8184FC9737037C02BD51BF"
+          },
+          "capture_source": {
+            "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\capture_readonly_pose_2000943_v1.py",
+            "bytes": 44970,
+            "sha256": "50C1F0056E13E87BFEA0267DEB531F4E50E85AE99B5C1AD38C8B9365642EB0CB"
+          }
+        },
+        {
+          "observation": {
+            "path": "D:\\demoparser\\.scratch\\demo-upgrader\\task-resource-map-2000943-v2-genuine-b\\result.json",
+            "bytes": 1036439,
+            "sha256": "A2ACF7AEB03C3F2E8CB53B95C83C802EF05ABD407343FFEE56C4771812E2B70D"
+          },
+          "pid": 7252,
+          "process_birth_filetime": 134394154355091325,
+          "requested_tick": 1768,
+          "source_wire": 1884581,
+          "context": {
+            "resource_count": 1041,
+            "resource_index_bits": 11,
+            "mask_count": 12,
+            "mask_index_bits": 4
+          },
+          "resource_profile": {
+            "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\task_resource_bindings_2000943.json",
+            "bytes": 2040,
+            "sha256": "C014EE9A93D3CFA2B1D505FF436F5779B018D05AC52E55BB399F2F958AB0252D"
+          },
+          "resource_module": {
+            "path": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\bin\\win64\\resourcesystem.dll",
+            "bytes": 532632,
+            "sha256": "075112BD12CCF50DA3E3ADD370ACAD7F92EC2E67DCA0EFB31292AC50169B8F21"
+          },
+          "native_tick_time_stable": true,
+          "same_display_frame": false,
+          "resource_reader_source": {
+            "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_task_resources_2000943_v1.py",
+            "bytes": 7590,
+            "sha256": "B48C6306B2E5CC9565F037FD6DAB796CEB22AFE1F8F27854C8FAB2ABD97C1CEF"
+          },
+          "capture_source": {
+            "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\capture_readonly_pose_2000943_v1.py",
+            "bytes": 45131,
+            "sha256": "3C3E10DD2167281650D9216FDFECCCE9607A64429F11D5808F17F01AFCF7C42A"
+          }
+        }
+      ],
+      "index_order_repeated_exactly": true,
+      "ordered_name_identity_sha256": "B405DFD024BC6B27797C3558B8A83C307E9D6624839046104E05EE35A2855B4D",
+      "counts": {
+        "vnmclip_c": 975,
+        "vnmgraph_c": 66
+      }
+    }
+  ],
+  "primary_graph_resource_id_hex": "87CE5FF43C25BA7D",
+  "counts": {
+    "legacy_clips": 910,
+    "legacy_graphs": 66,
+    "current_clips": 975,
+    "current_graphs": 66,
+    "shared_resources": 970,
+    "shared_clips": 904,
+    "legacy_only": 6,
+    "current_only": 71
+  },
+  "legacy_only": [
+    "animation/anims/world/knife/_default_knife/planted_fast_twitch_knife.vnmclip_c",
+    "animation/anims/world/knife/_default_knife/planted_fast_twitch_walk_knife.vnmclip_c",
+    "animation/anims/world/pistol/_default_pistol/planted_fast_twitch_pistol.vnmclip_c",
+    "animation/anims/world/pistol/_default_pistol/planted_fast_twitch_walk_pistol.vnmclip_c",
+    "animation/anims/world/rifle/_default_rifle/planted_fast_twitch_rifle.vnmclip_c",
+    "animation/anims/world/rifle/_default_rifle/planted_fast_twitch_walk_rifle.vnmclip_c"
+  ],
+  "current_only": [
+    "animation/anims/world/pistol/pistol_deagle/reload_crouch_deagle_silent.vnmclip_c",
+    "animation/anims/world/pistol/pistol_deagle/reload_deagle_silent.vnmclip_c",
+    "animation/anims/world/pistol/pistol_elite/reload_crouch_elite_silent.vnmclip_c",
+    "animation/anims/world/pistol/pistol_elite/reload_elite_silent.vnmclip_c",
+    "animation/anims/world/pistol/pistol_fiveseven/reload_crouch_fiveseven_silent.vnmclip_c",
+    "animation/anims/world/pistol/pistol_fiveseven/reload_empty_crouch_fiveseven.vnmclip_c",
+    "animation/anims/world/pistol/pistol_fiveseven/reload_fiveseven_silent.vnmclip_c",
+    "animation/anims/world/pistol/pistol_glock/reload_crouch_glock_silent.vnmclip_c",
+    "animation/anims/world/pistol/pistol_glock/reload_glock_silent.vnmclip_c",
+    "animation/anims/world/pistol/pistol_hkp2000/reload_crouch_hkp_silent.vnmclip_c",
+    "animation/anims/world/pistol/pistol_hkp2000/reload_hkp_silent.vnmclip_c",
+    "animation/anims/world/pistol/pistol_p250/reload_crouch_p250_silent.vnmclip_c",
+    "animation/anims/world/pistol/pistol_p250/reload_p250_silent.vnmclip_c",
+    "animation/anims/world/pistol/pistol_revolver/reload_crouch_revolver_silent.vnmclip_c",
+    "animation/anims/world/pistol/pistol_revolver/reload_revolver_silent.vnmclip_c",
+    "animation/anims/world/pistol/pistol_tec9/reload_crouch_tec9_silent.vnmclip_c",
+    "animation/anims/world/pistol/pistol_tec9/reload_tec9_silent.vnmclip_c",
+    "animation/anims/world/pistol/pistol_usp/reload_crouch_usp_silent.vnmclip_c",
+    "animation/anims/world/pistol/pistol_usp/reload_usp_silent.vnmclip_c",
+    "animation/anims/world/rifle/rifle_ak/reload_ak_silent.vnmclip_c",
+    "animation/anims/world/rifle/rifle_ak/reload_crouch_ak_silent.vnmclip_c",
+    "animation/anims/world/rifle/rifle_aug/reload_aug_silent.vnmclip_c",
+    "animation/anims/world/rifle/rifle_aug/reload_crouch_aug_silent.vnmclip_c",
+    "animation/anims/world/rifle/rifle_awp/reload_awp_silent.vnmclip_c",
+    "animation/anims/world/rifle/rifle_awp/reload_crouch_awp_silent.vnmclip_c",
+    "animation/anims/world/rifle/rifle_bizon/reload_bizon_silent.vnmclip_c",
+    "animation/anims/world/rifle/rifle_bizon/reload_crouch_bizon_silent.vnmclip_c",
+    "animation/anims/world/rifle/rifle_famas/reload_crouch_famas_silent.vnmclip_c",
+    "animation/anims/world/rifle/rifle_famas/reload_famas_silent.vnmclip_c",
+    "animation/anims/world/rifle/rifle_g3sg1/reload_crouch_g3sg1_silent.vnmclip_c",
+    "animation/anims/world/rifle/rifle_g3sg1/reload_g3sg1_silent.vnmclip_c",
+    "animation/anims/world/rifle/rifle_galilar/reload_crouch_galilar_silent.vnmclip_c",
+    "animation/anims/world/rifle/rifle_galilar/reload_galilar_silent.vnmclip_c",
+    "animation/anims/world/rifle/rifle_m249/reload_crouch_m249_silent.vnmclip_c",
+    "animation/anims/world/rifle/rifle_m249/reload_m249_silent.vnmclip_c",
+    "animation/anims/world/rifle/rifle_m4a1_silencer/reload_crouch_m4a1s_silent.vnmclip_c",
+    "animation/anims/world/rifle/rifle_m4a1_silencer/reload_m4a1s_silent.vnmclip_c",
+    "animation/anims/world/rifle/rifle_m4a4/reload_crouch_m4a4_silent.vnmclip_c",
+    "animation/anims/world/rifle/rifle_m4a4/reload_m4a4_silent.vnmclip_c",
+    "animation/anims/world/rifle/rifle_mac10/reload__crouch_mac10_silent.vnmclip_c",
+    "animation/anims/world/rifle/rifle_mac10/reload_mac10_silent.vnmclip_c",
+    "animation/anims/world/rifle/rifle_mag7/reload_crouch_mag7_silent.vnmclip_c",
+    "animation/anims/world/rifle/rifle_mag7/reload_mag7_silent.vnmclip_c",
+    "animation/anims/world/rifle/rifle_mp5sd/reload_crouch_mp5sd_silent.vnmclip_c",
+    "animation/anims/world/rifle/rifle_mp5sd/reload_mp5sd_silent.vnmclip_c",
+    "animation/anims/world/rifle/rifle_mp7/reload_crouch_mp7_silent.vnmclip_c",
+    "animation/anims/world/rifle/rifle_mp7/reload_mp7_silent.vnmclip_c",
+    "animation/anims/world/rifle/rifle_mp9/reload_crouch_mp9_silent.vnmclip_c",
+    "animation/anims/world/rifle/rifle_mp9/reload_mp9_silent.vnmclip_c",
+    "animation/anims/world/rifle/rifle_negev/reload_crouch_negev_silent.vnmclip_c",
+    "animation/anims/world/rifle/rifle_negev/reload_negev_silent.vnmclip_c",
+    "animation/anims/world/rifle/rifle_nova/reload_crouch_nova_silent.vnmclip_c",
+    "animation/anims/world/rifle/rifle_nova/reload_nova_silent.vnmclip_c",
+    "animation/anims/world/rifle/rifle_p90/reload_crouch_p90_silent.vnmclip_c",
+    "animation/anims/world/rifle/rifle_p90/reload_p90_silent.vnmclip_c",
+    "animation/anims/world/rifle/rifle_sawedoff/reload_crouch_sawedoff_silent.vnmclip_c",
+    "animation/anims/world/rifle/rifle_sawedoff/reload_sawedoff_silent.vnmclip_c",
+    "animation/anims/world/rifle/rifle_scar/reload_crouch_scar20_silent.vnmclip_c",
+    "animation/anims/world/rifle/rifle_scar/reload_scar20_silent.vnmclip_c",
+    "animation/anims/world/rifle/rifle_sg556/reload_crouch_sg556_silent.vnmclip_c",
+    "animation/anims/world/rifle/rifle_sg556/reload_sg556_silent.vnmclip_c",
+    "animation/anims/world/rifle/rifle_ssg08/reload_crouch_ssg08_silent.vnmclip_c",
+    "animation/anims/world/rifle/rifle_ssg08/reload_ssg08_silent.vnmclip_c",
+    "animation/anims/world/rifle/rifle_ump45/reload_crouch_ump45_silent.vnmclip_c",
+    "animation/anims/world/rifle/rifle_ump45/reload_ump45_silent.vnmclip_c",
+    "animation/anims/world/rifle/rifle_xm1014/reload_crouch_xm1014_silent.vnmclip_c",
+    "animation/anims/world/rifle/rifle_xm1014/reload_xm1014_silent.vnmclip_c",
+    "animation/anims/world/shared/defuse/defuse_crouch_enter_knife_talon.vnmclip_c",
+    "animation/anims/world/shared/defuse/defuse_crouch_loop_knife_talon.vnmclip_c",
+    "animation/anims/world/shared/defuse/defuse_enter_knife_talon.vnmclip_c",
+    "animation/anims/world/shared/defuse/defuse_loop_knife_talon.vnmclip_c"
+  ],
+  "active_draw_sampler_mapping": [
+    {
+      "name": "animation/anims/world/pistol/_default_pistol/idle_pistol.vnmclip_c",
+      "legacy_index": 73,
+      "current_index": 642
+    },
+    {
+      "name": "animation/anims/world/equipment/c4/idle_c4.vnmclip_c",
+      "legacy_index": 380,
+      "current_index": 326
+    },
+    {
+      "name": "animation/anims/world/rifle/rifle_ak/idle_ak.vnmclip_c",
+      "legacy_index": 463,
+      "current_index": 923
+    },
+    {
+      "name": "animation/anims/world/equipment/c4/draw_c4.vnmclip_c",
+      "legacy_index": 17,
+      "current_index": 689
+    },
+    {
+      "name": "animation/anims/world/rifle/rifle_ak/draw_ak.vnmclip_c",
+      "legacy_index": 471,
+      "current_index": 247
+    }
+  ],
+  "name_guard_correction": {
+    "failed_observation": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\task-resource-map-2000943-v1-converted-a\\result.json",
+      "bytes": 35755,
+      "sha256": "D2278168D29238EF3666DBEA4AEDE815106CAEBF1FD86D2CE4B29DAE9F8C63AE"
+    },
+    "reason": "Legacy context includes shipped compatibility clips absent from the current graph closure. The initial closure-only allowlist refused planted_fast_twitch_pistol; the corrected reader verifies exact installed animation names against the pinned VPK directory instead. No name guessing or fallback assets were used."
+  },
+  "static_metadata_contract": "RTTI-derived resourcesystem primary vtable65348 and utils65868(+48). Slots33/34/36 read binding ID at+10, name handle+8->symbol string, and type index+1c via system type records+50+index*a8. Exact module/code/client callsite witnesses are checked before read-only access; no native virtual calls or resource data reads.",
+  "findings": [
+    "Every slot is explicitly named:976 legacy and1041 current resources per process. No null or unresolved entry remained.",
+    "Legacy and current AK/C4 draw samplers reference the same five named clips; index values differ. Wrong resource identity is not established for this sampled draw.",
+    "The compatibility context includes six older planted-fast-twitch clips. Current-only entries include silent reload and Talon-defuse clips; no absent counterpart is silently substituted.",
+    "The checked resource map gives the builder a systematic name-to-index path across the full observed body table rather than per-weapon hardcoded clip indices."
+  ],
+  "limitations": [
+    "Only this installed client/VPK/primary graph and two observed versions. External resource overrides, other graphs/builds and mask-name identities require their own bindings.",
+    "Metadata reads span display frames but preserve native tick/time, actor generation, context header and identical table/binding/name records across two passes; no same-display-frame pose claim.",
+    "A complete resource map does not qualify animation intents, blend/mask values, secondary pose binding, mesh submission, skins, lighting or the full upgrader."
+  ],
+  "retention": "Keep the canonical compact index catalog, current source, four bounded native numeric observations and exact installed VPK/client/module pins. No frames, full field dumps or compiled animation pose arrays were saved.",
+  "next": "Normalize the two draw DAGs by named clips, account for the duplicate legacy AK sampler and remaining mask/blend differences, and resolve secondary-pose context before another complete recipe conversion.",
+  "native_processes_closed": true,
+  "frames_saved": 0,
+  "compressed_resource_data_read": false,
+  "canonical_candidate_unchanged": true,
+  "original_pose_qualified": false,
+  "conversion_qualified": false,
+  "promoted": false
+}
