@@ -48,6 +48,11 @@ class MaskBindingTests(unittest.TestCase):
         m=Memory();m.put(0xe0000,struct.pack('<Q',0x999));r=observe(m)
         self.assertEqual(r['context_to_definition_index'],[None,0])
 
+    def test_optional_primary_graph_binding_is_explicit(self):
+        m=Memory();m.put(m.ctx+0x38,struct.pack('<Q',0));r=observe(m)
+        self.assertIsNone(r['primary_graph'])
+        self.assertEqual(r['context_to_definition_index'],[1,0])
+
     def test_changed_tokens_or_duplicate_definitions_refuse(self):
         m=Memory();m.token_drift=True
         with self.assertRaisesRegex(ValueError,'paired reads'):observe(m)

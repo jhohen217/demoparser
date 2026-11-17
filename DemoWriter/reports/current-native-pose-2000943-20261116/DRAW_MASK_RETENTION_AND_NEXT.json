@@ -1,0 +1,52 @@
+{
+  "schema": "draw-mask-retention-and-next.v1",
+  "retirement": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\draw-mask-causality-2000943-v1\\retirement.json",
+    "bytes": 571,
+    "sha256": "F749FD45F190B09FA52A88C70D2B867F1BDA5AE20DBCA3FA474BC6367D3F0338"
+  },
+  "native_mask_result": {
+    "path": "D:\\demoparser\\DemoWriter\\reports\\current-native-pose-2000943-20261116\\DRAW_MASK_CAUSALITY.json",
+    "bytes": 12977,
+    "sha256": "458ED8C44ED4CD810072B992B84402715FEB01EC6C0602F6030C51CD38EF5A6E"
+  },
+  "canonical_candidate": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-timing-timeline-pilot-2000943-v9\\pilot.dem",
+    "bytes": 19017405,
+    "sha256": "A1CC8DCA2403BB6E01AD60D709EC3AB1E0BCE4616D82F207F5DCA538BDF7B968"
+  },
+  "retired_candidate": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\draw-mask-causality-2000943-v1\\mask-matched.dem",
+    "bytes": 19017404,
+    "sha256": "BCC5D5AD6FE1977250A795406FE11937B3E79686D0FA412D32F6D12CE802E174"
+  },
+  "reproduction": {
+    "source": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-timing-timeline-pilot-2000943-v9\\pilot.dem",
+      "bytes": 19017405,
+      "sha256": "A1CC8DCA2403BB6E01AD60D709EC3AB1E0BCE4616D82F207F5DCA538BDF7B968"
+    },
+    "schedule": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\draw-mask-causality-2000943-v1\\schedule.json",
+      "bytes": 1526,
+      "sha256": "8D3C0598D815979B23295DB7CE0EAB5217FBA7C708EF5DB3A2470A8C32045AC2"
+    },
+    "writer": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\gametick-source-build-20261116-v1\\target\\release\\schedule-entity-fields-replace.exe",
+      "bytes": 3652096,
+      "sha256": "C1D700942C13AE680458E9B4AB9038AAECB72DC4B31CC16C744F0A7130756C9A"
+    },
+    "command": "schedule-entity-fields-replace --replace-existing-delta-writes SOURCE SCHEDULE FRESH_OUTPUT"
+  },
+  "next_static_dataflow": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\pose-pool-dataflow-2000943-v2.json",
+    "bytes": 32633,
+    "sha256": "9D3A3618DEB265367E4D5F7ECC2E30855ED11C5A28A662E1A6A8A0F0ADC0B676"
+  },
+  "next": "Add a bounded read-only secondary pose pool observer using the validated constructor/lookup dataflow; inspect actual buffer0 metadata and frame conventions. Native observation and transform interpretation remain pending.",
+  "native_processes_closed": true,
+  "removed_bytes": 19017404,
+  "frames_saved": 0,
+  "conversion_qualified": false,
+  "promoted": false
+}

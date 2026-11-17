@@ -35,7 +35,7 @@ def task_masks(observer,actor,context):
         io.require(data>=0x10000 and data%8==0 and name_info>=0x10000 and name_info%8==0 and not flags&0x140,
                    'Named resident mask-context binding required')
         io.require(0<=type_index<127,'Bounded mask-context resource type required')
-        name=string(observer,pointer(observer,name_info,1),511)
+        name=string(observer,pointer(observer,name_info,1,field='mask binding name string'),511)
         io.require(re.fullmatch(r'animation/[a-z0-9_+./-]+\.'+kind+r'(?:_c)?',name)is not None,
                    'Typed mask-context resource name required')
         tag=number(observer,system+rp['type_table_offset']+type_index*rp['type_record_size'],'Q')
@@ -53,12 +53,13 @@ def task_masks(observer,actor,context):
     def take():
         io.require(read(observer,ctx+0x1b0,24).hex()==context['mask_header_hex']and pointer(observer,ctx+0x1b8)==mask_table,
                    'Task mask-name header changed')
-        skeleton=binding_info(pointer(observer,ctx+p['skeleton_binding_in_context']),'vnmskel')
-        primary=binding_info(pointer(observer,ctx+p['primary_graph_binding_in_context']),'vnmgraph')
+        skeleton=binding_info(pointer(observer,ctx+p['skeleton_binding_in_context'],field='mask context skeleton binding'),'vnmskel')
+        primary_pointer=number(observer,ctx+p['primary_graph_binding_in_context'],'Q')
+        primary=binding_info(primary_pointer,'vnmgraph')if primary_pointer else None
         data=skeleton['data'];count=number(observer,data+p['skeleton_mask_count'],'i')
         capacity=number(observer,data+p['skeleton_mask_capacity'],'I')&0x7fffffff
         io.require(0<count<=capacity<=256,'Bounded native skeleton mask definitions required')
-        definitions=pointer(observer,data+p['skeleton_mask_data'])
+        definitions=pointer(observer,data+p['skeleton_mask_data'],field='skeleton mask definitions vector')
         tokens=list(struct.unpack('<'+'Q'*mask_count,read(observer,mask_table,mask_count*8)))
         definition_tokens=[number(observer,definitions+i*p['skeleton_mask_stride'],'Q')for i in range(count)]
         io.require(len(set(definition_tokens))==count,'Unique skeleton mask identities required')

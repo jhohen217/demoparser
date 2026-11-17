@@ -1,0 +1,255 @@
+{
+  "schema": "native-task-mask-binding-qualification.2000943.v1",
+  "recorded_on": "2026-11-17",
+  "producer": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\summarize_task_mask_investigation_2000943_v1.py",
+    "bytes": 7670,
+    "sha256": "237147172BF1BB196EA78709B717F769A49D2BE4603D3962F6DFF4199820503E"
+  },
+  "run_receipts": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\task-mask-bindings-receipts-2000943-v2.json",
+    "bytes": 842,
+    "sha256": "5AB8449860297E2FAC825196C5C870E05731A659B701C8E6060C89F72BCFCF53"
+  },
+  "skeleton_asset": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\current-body-skeleton-assets-2000943-v1\\receipt.json",
+    "bytes": 1390,
+    "sha256": "54DD8408081716BE3A99D76C178EDE7196060B9C1DBC5E51BF1F38BAEC27CF43"
+  },
+  "observations": [
+    {
+      "kind": "genuine",
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\task-mask-bindings-2000943-v2-genuine-a\\result.json",
+        "bytes": 180066,
+        "sha256": "22842C20C9A813E7A9C90293C3F4D7841A40041C60DE21F125D228EB936D55BE"
+      },
+      "recipe_version": 65539,
+      "requested_tick": 1767,
+      "skeleton_name": "animation/skeletons/characters/worldmodel.vnmskel",
+      "skeleton_resource_id_hex": "A3193FB3BC4AD00A",
+      "context_to_definition_index": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "compiled_definition_names": [
+        "UpperBody",
+        "Flashed",
+        "Flinch",
+        "Breathing",
+        "Elite_Right",
+        "Defuse",
+        "Defuse_Grenade",
+        "ui_inventory_inspect",
+        "UpperBody_Ladder",
+        "Off",
+        "c4_plant",
+        "StutterStep"
+      ],
+      "context_name_tokens_hex": [
+        "0000031C88C47A46",
+        "0000031C88C47AEB",
+        "0000031C88C481E9",
+        "0000031C88C47ACD",
+        "0000031C88C47ADB",
+        "0000031C88C47AC2",
+        "0000031C88C47AAF",
+        "0000031C88C47C8C",
+        "0000031C88C47A54",
+        "0000031C88C48206",
+        "0000031C88C4820E",
+        "0000031C88C4821B"
+      ],
+      "definition_name_tokens_hex": [
+        "0000031C88C47A46",
+        "0000031C88C47AEB",
+        "0000031C88C481E9",
+        "0000031C88C47ACD",
+        "0000031C88C47ADB",
+        "0000031C88C47AC2",
+        "0000031C88C47AAF",
+        "0000031C88C47C8C",
+        "0000031C88C47A54",
+        "0000031C88C48206",
+        "0000031C88C4820E",
+        "0000031C88C4821B"
+      ],
+      "optional_context_graph_field": null,
+      "profile": {
+        "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\task_mask_bindings_2000943.json",
+        "bytes": 1806,
+        "sha256": "5A665D98E3512BAEF01EB0A599912D04F3084062ED31D79E34845622B4EA12C4"
+      },
+      "module": {
+        "base": 140720100016128,
+        "image_size": 614400,
+        "path": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\bin\\win64\\resourcesystem.dll",
+        "bytes": 532632,
+        "sha256": "075112BD12CCF50DA3E3ADD370ACAD7F92EC2E67DCA0EFB31292AC50169B8F21"
+      },
+      "reads_paired_equal": true,
+      "native_tick_time_stable": true,
+      "same_display_frame": false
+    },
+    {
+      "kind": "converted",
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\task-mask-bindings-2000943-v2-converted-a\\result.json",
+        "bytes": 176868,
+        "sha256": "04943CE7F4A7E7A8052250848C19F66BB0240CDEB6E652E4020E4215AFC54186"
+      },
+      "recipe_version": 2,
+      "requested_tick": 1773,
+      "skeleton_name": "animation/skeletons/characters/worldmodel.vnmskel",
+      "skeleton_resource_id_hex": "A3193FB3BC4AD00A",
+      "context_to_definition_index": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "compiled_definition_names": [
+        "UpperBody",
+        "Flashed",
+        "Flinch",
+        "Breathing",
+        "Elite_Right",
+        "Defuse",
+        "Defuse_Grenade",
+        "ui_inventory_inspect",
+        "UpperBody_Ladder",
+        "Off",
+        "c4_plant",
+        "StutterStep"
+      ],
+      "context_name_tokens_hex": [
+        "0000034EE4AB7977",
+        "0000034EE4AB7A1C",
+        "0000034EE4AB9A3C",
+        "0000034EE4AB79FE",
+        "0000034EE4AB7A0C",
+        "0000034EE4AB79F3",
+        "0000034EE4AB79E0",
+        "0000034EE4AB7BDA",
+        "0000034EE4AB7985",
+        "0000034EE4AB9A47",
+        "0000034EE4AB9A4F",
+        "0000034EE4AB9A5C"
+      ],
+      "definition_name_tokens_hex": [
+        "0000034EE4AB7977",
+        "0000034EE4AB7A1C",
+        "0000034EE4AB9A3C",
+        "0000034EE4AB79FE",
+        "0000034EE4AB7A0C",
+        "0000034EE4AB79F3",
+        "0000034EE4AB79E0",
+        "0000034EE4AB7BDA",
+        "0000034EE4AB7985",
+        "0000034EE4AB9A47",
+        "0000034EE4AB9A4F",
+        "0000034EE4AB9A5C"
+      ],
+      "optional_context_graph_field": null,
+      "profile": {
+        "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\task_mask_bindings_2000943.json",
+        "bytes": 1806,
+        "sha256": "5A665D98E3512BAEF01EB0A599912D04F3084062ED31D79E34845622B4EA12C4"
+      },
+      "module": {
+        "base": 140720100016128,
+        "image_size": 614400,
+        "path": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\bin\\win64\\resourcesystem.dll",
+        "bytes": 532632,
+        "sha256": "075112BD12CCF50DA3E3ADD370ACAD7F92EC2E67DCA0EFB31292AC50169B8F21"
+      },
+      "reads_paired_equal": true,
+      "native_tick_time_stable": true,
+      "same_display_frame": true
+    }
+  ],
+  "sources": [
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_task_masks_2000943_v1.py",
+      "bytes": 6000,
+      "sha256": "F2BA0DA42DFC4A19260EBBC8EACB8DED9FAA69AAB1C5F6AE3E9D36378DB93828"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\test_readonly_task_masks_2000943_v1.py",
+      "bytes": 3921,
+      "sha256": "7FC04C6E580AC5F457219F88E1B7E77CC8D06EB4C34EC0BEE8EFD307E0A1613B"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\capture_readonly_pose_2000943_v1.py",
+      "bytes": 46257,
+      "sha256": "2E496FACE1E8403BDEDBF2C2E1633F89D5220DD37C9DE0E2A0F3E50E30627CAA"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\task_mask_bindings_2000943.json",
+      "bytes": 1806,
+      "sha256": "5A665D98E3512BAEF01EB0A599912D04F3084062ED31D79E34845622B4EA12C4"
+    }
+  ],
+  "compiled_upper_body_definition": {
+    "m_ID": "UpperBody",
+    "m_primaryWeightList": {
+      "m_skeletonName": "animation/skeletons/characters/worldmodel.vnmskel",
+      "m_boneIDs": [
+        "wpnHand_L",
+        "wpnHand_R",
+        "wpnTip",
+        "wpnEnd",
+        "wpnPivot",
+        "wpn",
+        "spine_0"
+      ],
+      "m_weights": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "m_secondaryWeightLists": []
+  },
+  "compiled_skeleton_bones": 75,
+  "finding": "Both observed contexts resolve all12 mask-name slots to the same definition ordinals on the same loaded worldmodel skeleton identity. Named slot0 resolves to ordinal0; the compiled asset names that definition UpperBody. Thus both inputs of the differing op2 reference the same mask definition.",
+  "reader_correction": {
+    "first_failure": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\task-mask-bindings-2000943-v1-genuine-a\\result.json",
+      "bytes": 33863,
+      "sha256": "52C36568B72A7E5C2A0657BC5A7476464332540AE357DF3B4FA99817EC5F58DF"
+    },
+    "reason": "The initially required context+38 graph-binding candidate is null in these native contexts. It is now retained as explicitly unavailable. This does not establish absence of an active graph; primary graph identity still comes from separately audited recorded fields."
+  },
+  "limits": [
+    "One draw tick per context. No complete mask-weight evaluator, all-skeleton identity table or native bone-transform/frame convention was established.",
+    "Only skeleton/graph identity headers and name/definition lookup metadata were read; no native weight lists, primary graph data or compressed clip data were read."
+  ],
+  "native_processes_closed": true,
+  "frames_saved": 0,
+  "mask_weight_data_read": false,
+  "conversion_qualified": false,
+  "promoted": false
+}

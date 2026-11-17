@@ -1,0 +1,446 @@
+{
+  "schema": "draw-mask-field-causality-result.2000943.v1",
+  "recorded_on": "2026-11-17",
+  "producer": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\summarize_task_mask_investigation_2000943_v1.py",
+    "bytes": 7670,
+    "sha256": "237147172BF1BB196EA78709B717F769A49D2BE4603D3962F6DFF4199820503E"
+  },
+  "plan": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\draw-mask-causality-2000943-v1\\plan.json",
+    "bytes": 8007,
+    "sha256": "695E25FDFF4CC47B2B0FE69E21ED8E48819DFF2125E6C204625C0361CF01C189"
+  },
+  "run_receipts": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\draw-mask-causality-2000943-v1\\receipts.json",
+    "bytes": 1089,
+    "sha256": "E46A23D7CC55EE0DD6625083FC40EFF815175AD408897B64301E1711390373D7"
+  },
+  "native_observations": [
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\draw-mask-causality-poses-2000943-v1-baseline-a\\result.json",
+      "bytes": 1447094,
+      "sha256": "38002C67692E745BC093DC25E72527F937EA79C7E2A4E14B3C72242023238F2C"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\draw-mask-causality-poses-2000943-v1-mask-matched-a\\result.json",
+      "bytes": 1446955,
+      "sha256": "A91E1CEC04D20C0752875EE45B4A95D0FD1EE121A7C8866F168CBE2A23547A24"
+    }
+  ],
+  "mask_binding_evidence": {
+    "path": "D:\\demoparser\\DemoWriter\\reports\\current-native-pose-2000943-20261116\\TASK_MASK_BINDINGS.json",
+    "bytes": 8801,
+    "sha256": "C1EB64899EB68ECE66A2320D8482FC581A9F1C45239BC897D2893CF658EDFD69"
+  },
+  "rows": [
+    {
+      "tick": 1773,
+      "mode": 2,
+      "pose_errors": {
+        "pawn": {
+          "bones": 86,
+          "position": 0.0,
+          "angle": 3.0640840678340816e-05,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 3.0640840678340816e-05
+        },
+        "weapon": {
+          "bones": 7,
+          "position": 0.0,
+          "angle": 0.0,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 0.0
+        },
+        "hud_arms": {
+          "bones": 86,
+          "position": 0.0,
+          "angle": 2.689048165283536e-05,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 2.683621220972401e-05
+        },
+        "hud_weapon": {
+          "bones": 7,
+          "position": 0.0,
+          "angle": 0.0,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 0.0
+        }
+      }
+    },
+    {
+      "tick": 1774,
+      "mode": 2,
+      "pose_errors": {
+        "pawn": {
+          "bones": 86,
+          "position": 0.0,
+          "angle": 2.7533372779140136e-05,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 2.7533372779140136e-05
+        },
+        "weapon": {
+          "bones": 7,
+          "position": 0.0,
+          "angle": 0.0,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 0.0
+        },
+        "hud_arms": {
+          "bones": 86,
+          "position": 0.0,
+          "angle": 2.9526252879164333e-05,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 2.9575586669422044e-05
+        },
+        "hud_weapon": {
+          "bones": 7,
+          "position": 0.0,
+          "angle": 0.0,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 0.0
+        }
+      }
+    },
+    {
+      "tick": 1775,
+      "mode": 2,
+      "pose_errors": {
+        "pawn": {
+          "bones": 86,
+          "position": 0.0,
+          "angle": 2.996733336300671e-05,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 2.996733336300671e-05
+        },
+        "weapon": {
+          "bones": 7,
+          "position": 0.0,
+          "angle": 0.0,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 0.0
+        },
+        "hud_arms": {
+          "bones": 86,
+          "position": 0.0,
+          "angle": 2.8978038473417675e-05,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 2.8978038473417675e-05
+        },
+        "hud_weapon": {
+          "bones": 7,
+          "position": 0.0,
+          "angle": 0.0,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 0.0
+        }
+      }
+    },
+    {
+      "tick": 2000,
+      "mode": 2,
+      "pose_errors": {
+        "pawn": {
+          "bones": 86,
+          "position": 0.0,
+          "angle": 2.5441881649397815e-05,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 2.5441881649397815e-05
+        },
+        "weapon": {
+          "bones": 7,
+          "position": 0.0,
+          "angle": 0.0,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 0.0
+        },
+        "hud_arms": {
+          "bones": 86,
+          "position": 0.0,
+          "angle": 3.650319184062801e-05,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 3.6543107863314335e-05
+        },
+        "hud_weapon": {
+          "bones": 7,
+          "position": 0.0,
+          "angle": 0.0,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 0.0
+        }
+      }
+    },
+    {
+      "tick": 1773,
+      "mode": 3,
+      "pose_errors": {
+        "pawn": {
+          "bones": 86,
+          "position": 0.0,
+          "angle": 2.650826247094536e-05,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 2.650826247094536e-05
+        },
+        "weapon": {
+          "bones": 7,
+          "position": 0.0,
+          "angle": 0.0,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 0.0
+        },
+        "hud_arms": {
+          "bones": 86,
+          "position": 0.0,
+          "angle": 2.90784825821284e-05,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 2.902830397255427e-05
+        },
+        "hud_weapon": {
+          "bones": 7,
+          "position": 0.0,
+          "angle": 0.0,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 1.7075472925031877e-06
+        }
+      }
+    },
+    {
+      "tick": 1774,
+      "mode": 3,
+      "pose_errors": {
+        "pawn": {
+          "bones": 86,
+          "position": 0.0,
+          "angle": 1.7075472925031877e-06,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 1.7075472925031877e-06
+        },
+        "weapon": {
+          "bones": 7,
+          "position": 0.0,
+          "angle": 0.0,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 0.0
+        },
+        "hud_arms": {
+          "bones": 86,
+          "position": 0.0,
+          "angle": 0.0,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 0.0
+        },
+        "hud_weapon": {
+          "bones": 7,
+          "position": 0.0,
+          "angle": 0.0,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 0.0
+        }
+      }
+    },
+    {
+      "tick": 1775,
+      "mode": 3,
+      "pose_errors": {
+        "pawn": {
+          "bones": 86,
+          "position": 0.0,
+          "angle": 0.0,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 0.0
+        },
+        "weapon": {
+          "bones": 7,
+          "position": 0.0,
+          "angle": 0.0,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 0.0
+        },
+        "hud_arms": {
+          "bones": 86,
+          "position": 0.0,
+          "angle": 0.0,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 0.0
+        },
+        "hud_weapon": {
+          "bones": 7,
+          "position": 0.0,
+          "angle": 0.0,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 0.0
+        }
+      }
+    },
+    {
+      "tick": 2000,
+      "mode": 3,
+      "pose_errors": {
+        "pawn": {
+          "bones": 86,
+          "position": 0.0,
+          "angle": 3.199088827155914e-05,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 3.199088827155914e-05
+        },
+        "weapon": {
+          "bones": 7,
+          "position": 0.0,
+          "angle": 0.0,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 0.0
+        },
+        "hud_arms": {
+          "bones": 86,
+          "position": 0.0,
+          "angle": 0.0,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 0.0
+        },
+        "hud_weapon": {
+          "bones": 7,
+          "position": 0.0,
+          "angle": 0.0,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 0.0
+        }
+      }
+    }
+  ],
+  "unchanged_source_events": 768,
+  "source_field_bit_audits": [
+    {
+      "tick": 1773,
+      "changed_keys": [
+        [
+          302,
+          "CCSPlayerPawn.CBodyComponentBaseAnimGraph.m_SerializePoseRecipeAG2Dynamic",
+          [
+            9,
+            33,
+            37
+          ]
+        ],
+        [
+          302,
+          "CCSPlayerPawn.CBodyComponentBaseAnimGraph.m_SerializePoseRecipeAG2Dynamic",
+          [
+            9,
+            33,
+            36
+          ]
+        ]
+      ],
+      "all_other_field_bits_equal": true
+    },
+    {
+      "tick": 1774,
+      "changed_keys": [
+        [
+          302,
+          "CCSPlayerPawn.CBodyComponentBaseAnimGraph.m_SerializePoseRecipeAG2Dynamic",
+          [
+            9,
+            33,
+            37
+          ]
+        ],
+        [
+          302,
+          "CCSPlayerPawn.CBodyComponentBaseAnimGraph.m_SerializePoseRecipeAG2Dynamic",
+          [
+            9,
+            33,
+            36
+          ]
+        ]
+      ],
+      "all_other_field_bits_equal": true
+    },
+    {
+      "tick": 1775,
+      "changed_keys": [],
+      "all_other_field_bits_equal": true
+    }
+  ],
+  "result": "Matching the remaining pre-Aim mask weight179->40 and190->80 changes no sampled body or weapon bone positions, and no world-weapon bone orientations. Body angle differences stay below0.00004deg rounding. This weight does not cause the measured early draw discrepancy on the tested ticks.",
+  "native_samples": 16,
+  "maximum_body_position_change": 0,
+  "maximum_weapon_position_change": 0,
+  "maximum_world_weapon_angle_change": 0,
+  "maximum_body_angle_change": 3.199088827155914e-05,
+  "scope": "One pawn/AK generation, two edited ticks, two restored/settled checks, both cameras. No global mask-equivalence or original-pose accuracy claim.",
+  "next": "Keep the original recipe mask fields. Inspect the task-system secondary-pose buffer and frame/binding conventions before modifying complete recipes.",
+  "retention": "The19MiB disposable DEM can be retired after this numeric audit and owned cleanup; keep the exact schedule, source/output hashes, writer pin and selected numeric observations.",
+  "all_owned_processes_closed": true,
+  "all_owned_controls_restored": true,
+  "frames_saved": 0,
+  "canonical_candidate_unchanged": true,
+  "production_fix": false,
+  "conversion_qualified": false,
+  "promoted": false
+}
