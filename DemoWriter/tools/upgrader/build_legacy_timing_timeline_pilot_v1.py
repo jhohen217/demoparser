@@ -62,6 +62,14 @@ class Lifetimes:
         return last['kind'] == 'create' and (last['entity'],last['class_id'],last['serial']) == identity
 
 
+def reset_disposition(requesters,owners,*,source_override):
+    """An old pawn's reset cannot change a weapon now owned by another pawn."""
+    io.require(len(owners)<=1,'Conflicting current pawn ownership at reset')
+    if owners and not owners.intersection(requesters):return 'skip_transferred_owner'
+    if source_override:return 'keep_source_constructed_fields'
+    return 'restore_base'
+
+
 def main(argv=None):
     p=argparse.ArgumentParser(description=__doc__,allow_abbrev=False)
     for key in ('trace','writer','out'): p.add_argument('--'+key,type=Path,required=True)
@@ -154,7 +162,7 @@ def main(argv=None):
     for r in audit(base['path'],owner_checks):owner_values[r['tick'],r['entity_id']].append(scalar(r['value']))
     io.require(set(owners)==set(owner_values) and all(owners[k] in owner_values[k] for k in owners), 'Target weapon ownership differs from source pawn')
 
-    writes=[]; expected={}; changed_paths=collections.defaultdict(set); reset_queries=[]; resets=[]
+    writes=[]; expected={}; changed_paths=collections.defaultdict(set); reset_requests={}; resets=[]
     def write(t,identity,path,kind,value):
         key=(t,*identity,tuple(path)); io.require(key not in expected, 'Conflicting planned field')
         io.require(life.present(t,identity), 'Write outside exact live/checkpoint generation')
@@ -187,13 +195,31 @@ def main(argv=None):
                 for h in sorted(touched):
                     g=handles[h]
                     if life.present(t,g['identity']):
-                        reset_queries.append(query(t,g['identity'],[g['paths'][k] for k in wanted[:2]]))
+                        reset_requests.setdefault((t,*g['identity']),set()).add(d['actor']['actor']['pawn_wire'])
                         reset_handles.append(h)
-                resets.append(dict(pawn=identity[0],tick=t,status=row['status'],reason=row['reason'],restored_handles=reset_handles))
+                resets.append(dict(pawn=identity[0],tick=t,status=row['status'],reason=row['reason'],requested_live_handles=reset_handles))
                 touched=set(); overridden=False
-    for r in audit(base['path'],reset_queries):
-        value=scalar(r['value']); kind='f32' if r['schema_type']=='GameTime_t' else 'u32'
-        write(r['tick'],(r['entity_id'],r['class_id'],r['serial']),r['field_path'],kind,f32(value) if kind=='f32' else value)
+    by_identity={g['identity']:g for g in handles.values()}; reset_queries=[]
+    for t,e,c,n in reset_requests:
+        g=by_identity[e,c,n]
+        reset_queries.append(query(t,(e,c,n),[g['paths'][k] for k in wanted if k in g['paths']]))
+    reset_rows=collections.defaultdict(list)
+    for r in audit(base['path'],reset_queries):reset_rows[r['tick'],r['entity_id'],r['class_id'],r['serial']].append(r)
+    reset_outcomes=[]; pawn_wires={d['actor']['actor']['pawn_wire'] for d in actors}
+    for key,requesters in reset_requests.items():
+        t,e,c,n=key;g=by_identity[e,c,n];rows=reset_rows[key]
+        reset_owner_values={scalar(r['value'])for r in rows if r['field_path'] in [g['paths'][k]for k in wanted[2:]if k in g['paths']]}
+        live_owners=reset_owner_values.intersection(pawn_wires)
+        io.require(live_owners or reset_owner_values=={0xffffff},'Unknown ownership role at scalar reset')
+        keys=[(t,e,c,n,tuple(g['paths'][k]))for k in wanted[:2]]
+        present=[k in expected for k in keys];io.require(all(present)or not any(present),'Partial source scalar override')
+        disposition=reset_disposition(requesters,live_owners,source_override=all(present))
+        reset_outcomes.append(dict(tick=t,entity=e,serial=n,requesters=sorted(requesters),current_owners=sorted(live_owners),disposition=disposition))
+        if disposition!='restore_base':continue
+        for r in rows:
+            if r['field_path'] not in [g['paths'][k]for k in wanted[:2]]:continue
+            value=scalar(r['value']);kind='f32' if r['schema_type']=='GameTime_t'else'u32'
+            write(t,(e,c,n),r['field_path'],kind,f32(value)if kind=='f32'else value)
     # Every touched field and every constructed observed vector are checked.
     schedule=a.out/'schedule.json'; schedule.write_text(json.dumps(dict(writes=writes),separators=(',',':'))+'\n')
     io.require(schedule.stat().st_size <= 64*1024**2, 'Bounded temporary schedule required')
@@ -243,9 +269,10 @@ def main(argv=None):
         resident_written_fields_verified=verified,pruned_descendants_verified=pruned,audit_batches=audit_count,
         complete_observed_vectors_verified=len(vector_queries),resident_vector_fields_verified=vector_fields,
         base_active_ownership_checks=len(owners),identical_sequential_checkpoint_rows_verified=duplicate_rows,
+        scalar_reset_ownership_outcomes=reset_outcomes,
         changed_packet_count=len(changed),original_events_unchanged=True,original_event_count=len(events),
         source_packet_gaps=trace['source_packet_gaps'],frames_saved=0,body_recipes_changed=False,models_changed=False,
-        reset_policy='Empty base timing vector; exact base scalar fields restored only for still-present exact generations at each gap/death entry.',
+        reset_policy='Empty base timing vector; restore base scalars only for exact present generations still owned by the resetting pawn or detached. Preserve current source writes and never reset another pawn\'s weapon.',
         fallback_ticks_qualified=False,native_qualified=False,usable_whole_match=False,conversion_qualified=False,promoted=False)
     (a.out/'pilot.json').write_text(json.dumps(report,indent=2)+'\n')
     print(json.dumps({k:report[k] for k in ('output','actors','observed_built_actor_ticks','resident_written_fields_verified','original_event_count')}))

@@ -24,7 +24,8 @@ from .build_viewmodel_draw_timing_v1 import f32
 from .dockcase_output_path_v1 import fresh_directory
 
 
-def context(references,bank):
+def context(references,bank,*,control_flag='action_switch_control_requested'):
+    io.require(control_flag in('action_switch_control_requested','return_reload_control_requested'),'Known source control mode required')
     docs=[io.document(p) for p in references];original=docs[0][1]
     source=original['source'];pawn=original['pawn_identity']
     io.require(pin_demo(source['path'])==source,'Unchanged native source required')
@@ -32,7 +33,7 @@ def context(references,bank):
     io.require(cap_ref==original['capture'] and cap['recorded_demo']==source and
         cap['state']=='observations_collected' and cap['owned_process_closed'] and
         cap['process_exit_code']==0 and cap['owned_record_retired'] and cap['runtime_unchanged'] and
-        cap.get('action_switch_control_requested') is True and
+        cap.get(control_flag) is True and
         len(cap['draw_switch_steps'])==len(cap['draw_switch_plan']['rows']), 'Complete closed action control required')
     samples={};entries={}
     for _,d in docs:

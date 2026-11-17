@@ -1,12 +1,20 @@
 import unittest
 import io
 import json
-from .build_legacy_timing_timeline_pilot_v1 import timeline,Lifetimes
+from .build_legacy_timing_timeline_pilot_v1 import timeline,Lifetimes,reset_disposition
 from .stream_entity_audit_v1 import rows
 from .current_capture_2000939.follow_observer_target_v1 import follow
 
 
 class TimelinePilotTests(unittest.TestCase):
+    def test_old_owner_reset_does_not_clobber_the_current_owners_weapon(self):
+        self.assertEqual(reset_disposition({152},{213},source_override=True),'skip_transferred_owner')
+        self.assertEqual(reset_disposition({152},{213},source_override=False),'skip_transferred_owner')
+        self.assertEqual(reset_disposition({152},{152},source_override=True),'keep_source_constructed_fields')
+        self.assertEqual(reset_disposition({152},{152},source_override=False),'restore_base')
+        self.assertEqual(reset_disposition({152},set(),source_override=False),'restore_base')
+        with self.assertRaises(ValueError):reset_disposition({152},{152,213},source_override=False)
+
     def test_numeric_player_name_uses_bounded_cycle_and_exact_target(self):
         selected=[0];commands=[]
         def send(*args):
@@ -19,6 +27,17 @@ class TimelinePilotTests(unittest.TestCase):
         self.assertEqual(commands.count('spec_next'),2)
         with self.assertRaisesRegex(ValueError,'ten verified cycles'):
             follow(send,lambda _:None,observe,player='47roMAN',mode=3,wire=300)
+
+    def test_numeric_name_uses_source_slot_and_still_requires_the_exact_pawn(self):
+        commands=[]
+        result=follow(lambda *args:commands.extend(args),lambda _:None,
+            lambda:dict(mode=3,target_wire_handle=300),player='47roMAN',mode=3,wire=300,
+            controller_index=8)
+        self.assertEqual(result['method'],'source_controller_slot')
+        self.assertIn('spec_player 8',commands)
+        with self.assertRaises(ValueError):
+            follow(lambda *args:None,lambda _:None,lambda:dict(mode=3,target_wire_handle=300),
+                player='47roMAN',mode=3,wire=300,controller_index=65)
 
     def test_streamed_raw_audit_is_lossless_across_utf8_and_object_boundaries(self):
         expected=[dict(value='\u00e9\u96ea',field_path=[1,2]),dict(value='brackets ], { escaped "',tick=3)]

@@ -271,7 +271,8 @@ def main(argv=None):
                     if len(actors)==1:
                         from .follow_observer_target_v1 import follow
                         follow_selection=follow(send,read,observer.observer_target,player=args.follow_player,
-                            mode=mode,wire=next(iter(actors.values())),trace=report.setdefault('follow_attempts',[]))
+                            mode=mode,wire=next(iter(actors.values())),trace=report.setdefault('follow_attempts',[]),
+                            controller_index=next(r['controller']for r in plan['roster']if r['pawn']==point['pawn'])if points else None)
                         report['follow_selector']=io.pin(Path(__file__).with_name('follow_observer_target_v1.py'))
                     else:
                         send('spec_player "'+args.follow_player+'"');read(.1)

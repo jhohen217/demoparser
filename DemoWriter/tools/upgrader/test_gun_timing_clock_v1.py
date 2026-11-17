@@ -1,7 +1,9 @@
 import unittest
 from unittest.mock import patch
 
-from .gun_timing_clock_v1 import GunTimingClock
+from .gun_timing_clock_v1 import GunTimingClock,ReloadDuringReturnClock
+from .source_action_timing_v1 import LinearClipTransitionClock
+from .build_viewmodel_draw_timing_v1 import fraction_time
 from .network_anim_timing_v1 import decode
 from .test_source_action_timing_v1 import gun_fixture
 
@@ -57,13 +59,29 @@ class GunTimingClockTests(unittest.TestCase):
         self.assertEqual(clock.snapshot(),first)
         clock.advance(1387)
 
-    def test_unsupported_reload_interrupt_poisoning_prevents_silent_recovery(self):
+    def test_native_interrupted_return_fixture_keeps_both_clocks(self):
+        # Fixed current-build AK outputs from an accepted reload while the
+        # fire-return clock is 3 updates into its 0.2-second transition.
+        args=dict(interval=1/64,action_scale=1,transition_duration=.20000000298023224)
+        outer=LinearClipTransitionClock(first_tick=1179,source_duration=.7666999697685242,
+            target_duration=0,initial_time=0,**args)
+        for tick in (1179,1180,1181):outer.advance(tick)
+        inner=LinearClipTransitionClock(first_tick=1182,source_duration=0,
+            target_duration=2.433300018310547,initial_time=outer.current,
+            advance_target_on_entry=False,**args)
+        clock=ReloadDuringReturnClock(outer,inner)
+        expected=[4123,4845,5506,6117,6683,7211,7706,8172,8611,10390,10880,11329,5050]
+        actual=[fraction_time(clock.advance(t)[1])['fraction_u16'] for t in range(1182,1195)]
+        self.assertEqual(actual,expected)
+        self.assertTrue(clock.complete)
+
+    def test_unqualified_reload_return_interrupt_poisoning_prevents_silent_recovery(self):
         clock=cursor()
-        for tick in range(1386,1435):clock.advance(tick,action='fire' if tick==1391 else None)
+        for tick in range(1386,1549):clock.advance(tick,action='reload' if tick==1391 else None)
         self.assertEqual(clock.snapshot()['phase'],'return')
-        with self.assertRaises(ValueError):clock.advance(1435,action='reload')
+        with self.assertRaises(ValueError):clock.advance(1549,action='reload')
         with self.assertRaises(ValueError):clock.snapshot()
-        with self.assertRaises(ValueError):clock.advance(1435,action='fire')
+        with self.assertRaises(ValueError):clock.advance(1549,action='fire')
 
 
 if __name__=='__main__':unittest.main()

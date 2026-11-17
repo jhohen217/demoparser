@@ -15,6 +15,43 @@ from .source_action_timing_v1 import (
 from .viewmodel_timing_sequence_v1 import DrawIdleClock
 
 
+class ReloadDuringReturnClock:
+    """Two action clocks: fire return outside an idle-to-reload transition.
+
+    The returning outer node keeps advancing against the newly selected
+    action's clip duration. The inner reload advances independently; when the
+    outer transition ends, its output becomes the exposed clock. This is a
+    source-selected timing template, not graph condition evaluation.
+    """
+    def __init__(self,outer,inner):
+        if (not isinstance(outer,LinearClipTransitionClock) or
+            not isinstance(inner,LinearClipTransitionClock) or outer.complete or
+            outer.target_duration!=0 or inner.source_duration!=0 or
+            outer.next_tick!=inner.next_tick or inner.advance_target_on_entry):
+            raise ValueError('Reload interrupts an unqualified nested return clock')
+        self.outer,self.inner=outer,inner
+        self.current=outer.current
+
+    @property
+    def target_time(self):return self.inner.target_time
+
+    @property
+    def complete(self):return self.inner.complete
+
+    def advance(self,tick):
+        before=self.current
+        self.inner.advance(tick)
+        if self.outer is not None:
+            progress=f32(self.outer.progress+f32(self.outer.step/self.outer.transition_duration))
+            if progress>=1:
+                self.outer=None
+            else:
+                self.outer.target_duration=self.inner.target_duration
+                self.outer.advance(tick)
+        self.current=self.inner.current if self.outer is None else self.outer.current
+        return before,self.current
+
+
 class GunTimingClock:
     def __init__(self,root_graph,weapon_graph,clips,weapon,*,first_tick,interval,action_scale,
                  seed,empty_overlay_tracks,initial_ammo=None):
@@ -31,6 +68,7 @@ class GunTimingClock:
         self.interval,self.scale=interval,action_scale
         self.step=f32(interval*action_scale)
         self.phase='idle' if seed=='static_idle' else 'draw'
+        self.return_from=None
         self.current=0.0
         self.clock=None
         self.last=None
@@ -76,7 +114,8 @@ class GunTimingClock:
                     profile['attack_complete_remaining'])/(self.interval*self.scale))-1
                 evaluated=[profile['attack_state']]+([profile['actions_state']] if old_phase!='fire' else [])
             elif action=='reload':
-                if self.phase not in ('idle','fire'):
+                returning=self.phase=='return' and self.return_from=='fire'
+                if self.phase not in ('idle','fire') and not returning:
                     raise ValueError('Reload interrupts an unqualified draw/return/reload transition')
                 if self.source_ammo_required:
                     from .source_reload_clip_selection_v1 import select_source_reload_clip
@@ -87,9 +126,11 @@ class GunTimingClock:
                     resource,clip=selected[0];profile['reload']=clip;profile['resources']['reload']=resource
                     profile['reload_add_ammo_time']=reload_add_ammo_time(clip)
                 attack=self.phase=='fire'
-                self.clock=self._transition(tick,profile['shoot']['m_flDuration'] if attack else profile['idle']['m_flDuration'],
+                outer=self.clock if returning else None
+                new_clock=self._transition(tick,profile['shoot']['m_flDuration'] if attack else profile['idle']['m_flDuration'],
                     profile['reload']['m_flDuration'],profile['attack_to_reload_duration']
                     if attack else profile['reload_transition_duration'],advance_entry=attack)
+                self.clock=ReloadDuringReturnClock(outer,new_clock) if returning else new_clock
                 self.reload_end=tick+math.ceil(profile['reload']['m_flDuration']/
                     (self.interval*self.scale))-int(attack)
                 before,self.current=self.clock.advance(tick);self.phase='reload'
@@ -111,6 +152,7 @@ class GunTimingClock:
                     else profile['reload']['m_flDuration'],profile['idle']['m_flDuration'],profile['return_duration']
                     if attack else profile['reload_return_duration'],target_loops=profile['idle']['m_flDuration']>0)
                 before,self.current=self.clock.advance(tick);self.phase='return'
+                self.return_from='fire' if attack else 'reload'
             elif self.phase in ('return','reload'):
                 before,self.current=self.clock.advance(tick)
                 if self.phase=='return' and self.clock.complete:self.phase='idle'
