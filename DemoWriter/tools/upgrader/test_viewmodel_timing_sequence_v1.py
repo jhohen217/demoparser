@@ -127,5 +127,27 @@ class ViewmodelTimingSequenceTests(unittest.TestCase):
         data = cursor.advance(0)
         with self.assertRaises(ValueError): compose_switch(data, data)
 
+    def test_embedded_c4_root_keeps_its_own_clock_and_only_retains_referenced_outgoing_child(self):
+        from .build_viewmodel_draw_timing_v1 import pack_tree,fraction_time
+        cursor=DrawIdleClock(*clock_inputs(),first_held_tick=0,interval=1/64,action_scale=1)
+        referenced=cursor.advance(0)
+        embedded=pack_tree(dict(a=fraction_time(.25),b=fraction_time(.5),records=[],children=[]))
+        with self.assertRaises(ValueError):compose_switch(embedded,referenced)
+        result=decode(compose_switch(embedded,referenced,incoming_embedded=True))['root']
+        self.assertEqual(result['a'],decode(embedded)['root']['a'])
+        self.assertEqual(result['b'],decode(embedded)['root']['b'])
+        self.assertEqual(result['children'],decode(referenced)['root']['children'])
+        self.assertEqual(compose_switch(referenced,embedded,outgoing_embedded=True),referenced)
+        with self.assertRaises(ValueError):compose_switch(embedded,embedded,incoming_embedded=True,outgoing_embedded=True)
+
+    def test_embedded_layout_must_be_explicit_and_cannot_change_within_one_weapon_generation(self):
+        from .build_viewmodel_draw_timing_v1 import pack_tree,fraction_time
+        embedded=pack_tree(dict(a=fraction_time(0),b=fraction_time(.5),records=[],children=[]))
+        life=(421,45,671);seq=PawnTimingSequence(pawn_index=421,class_id=45,serial=671)
+        with self.assertRaises(ValueError):seq.emit(tick=1,identity=life,weapon_handle=1,incoming=embedded)
+        self.assertEqual(seq.emit(tick=1,identity=life,weapon_handle=1,incoming=embedded,embedded_root=True),embedded)
+        with self.assertRaises(ValueError):seq.emit(tick=2,identity=life,weapon_handle=1,incoming=embedded)
+        self.assertEqual(seq.snapshot(tick=1,identity=life),embedded)
+
 
 if __name__ == '__main__': unittest.main()

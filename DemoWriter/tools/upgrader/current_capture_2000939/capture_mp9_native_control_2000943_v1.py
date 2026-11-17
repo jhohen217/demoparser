@@ -100,6 +100,21 @@ def grenade_actions(weapon):
     return actions
 
 
+def c4_actions(site):
+    actions=motion_actions()[:6]
+    actions.append(('c4_site',[f'setpos {site[0]:g} {site[1]:g} {site[2]:g}','setang 0 0 0'],[],1))
+    for i in range(3):
+        actions.extend([(f'plant_abort_{i}',['+attack'],['-attack'],1.2),
+                        (f'plant_abort_settle_{i}',[],[],2)])
+    for i,wait in enumerate((.86,.90,.94)):
+        actions.extend([(f'plant_fast_knife_{i}',['slot3'],[],.6),
+                        (f'plant_fast_draw_{i}',['slot5'],[],wait),
+                        (f'plant_fast_abort_{i}',['+attack'],['-attack'],1.2),
+                        (f'plant_fast_settle_{i}',[],[],2)])
+    actions.append(('plant_complete',['+attack'],['-attack'],4.5))
+    return actions
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--out',type=Path,required=True)
@@ -133,9 +148,17 @@ def main():
                         help='With default knife motion controls, observe up to30seconds of uninterrupted idle')
     parser.add_argument('--grenade-control',action='store_true',
                         help='Record strong, soft and combined-button grenade draws, held pins and throws')
+    parser.add_argument('--c4-control',action='store_true',help='Record idle/fast-redraw cancelled plants and one complete plant')
+    parser.add_argument('--c4-site',type=float,nargs=3,help='Source-derived current-map bombsite position for C4 control')
     args=parser.parse_args();fresh_directory(args.out)
     weapons=selected_weapons(args.weapons)
     catalog=weapon_controls(weapons);controls={w['weapon']:w for w in catalog['weapons']}
+    io.require(not args.c4_control or (args.motion and weapons==['c4'] and args.team==2
+        and not args.grenade_control and not args.single_shots and not args.secondary_shots
+        and not args.redraws and not args.knife_idle_seconds and args.c4_site is not None
+        and all(math.isfinite(x) and abs(x)<16384 for x in args.c4_site)),
+        'C4 plant control requires T, one C4, motion and a bounded explicit bombsite')
+    io.require(args.c4_control or args.c4_site is None,'C4 site needs an explicit plant control')
     io.require(not args.grenade_control or (args.motion and len(weapons)==1
         and controls[weapons[0]]['gear_slot']=='grenade' and not args.single_shots and not args.secondary_shots
         and not args.fire_settle_seconds and not args.knife_idle_seconds),
@@ -179,6 +202,7 @@ def main():
     report['knife_world_control_requested']=args.knife_world_control
     report['knife_idle_seconds_requested']=args.knife_idle_seconds
     report['grenade_control_requested']=args.grenade_control
+    report.update(c4_control_requested=args.c4_control,c4_site_requested=args.c4_site)
     report.update(redraws_requested=args.redraws,redraw_after_shot=args.redraw_after_shot)
     report.update(stance_transitions_requested=args.stance_transitions,crouched_redraws_requested=args.crouched_redraws)
     report['running_redraws_requested']=args.running_redraws
@@ -315,7 +339,7 @@ def main():
             io.require(accepted>=3,'Insufficient stable live control observations: '+weapon)
             read(.3)
             if args.motion and weapon in motion_weapons:
-                actions=(grenade_actions(weapon) if args.grenade_control else
+                actions=(c4_actions(args.c4_site) if args.c4_control else grenade_actions(weapon) if args.grenade_control else
                     motion_actions(args.stance_transitions,runway,args.fire_settle_seconds,
                         args.single_shots,controls[weapon]['gear_slot']=='melee',args.secondary_shots,args.knife_idle_seconds))
                 for name,commands,stop,duration in actions:
@@ -377,7 +401,7 @@ def main():
                                 window['rows'].append(row);previous=value
                             except (ValueError,OSError) as error:
                                 refused[str(error)]+=1
-                                if args.grenade_control and 'frame changed across paired reads' not in str(error):cached=None
+                                if (args.grenade_control or args.c4_control) and 'frame changed across paired reads' not in str(error):cached=None
                             text=read(.04)
                             io.require('Unknown command' not in text,'Unknown genuine control input: '+name)
                     finally:

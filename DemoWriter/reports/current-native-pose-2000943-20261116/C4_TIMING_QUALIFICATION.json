@@ -1,0 +1,1062 @@
+{
+  "schema": "c4-timing-qualification.v1",
+  "sources": [
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\c4_timing_clock_v1.py",
+      "bytes": 8763,
+      "sha256": "50B594A598E8AA6AF7311175CAB677C52A503492A63903DD94D99D313376DC95"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\source_c4_intents_v1.py",
+      "bytes": 937,
+      "sha256": "EEA5D837B09D2DD3DFD2980AD0445EA745D4DB5D9BDF1237A26083938EAEC464"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\prove_c4_timing_v1.py",
+      "bytes": 4887,
+      "sha256": "B310900199455276ACA4DEC716A70821404C4296FCC37B1F142C3AFA8A38FE5A"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\prove_c4_plant_timing_v1.py",
+      "bytes": 5935,
+      "sha256": "42181565B70944EE303D2E2FBEF7ED8D19EA8FA8790B183F4FF6BDA09C0FCA5A"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\source_weapon_timing_sequence_v1.py",
+      "bytes": 12912,
+      "sha256": "E9EC1BEAF2F3D10E1BAF34352986F01C78515911C5E4EB07E7757CB1952C4477"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\viewmodel_timing_sequence_v1.py",
+      "bytes": 9658,
+      "sha256": "310976D61128554AFC0CF1B309BB5DF60492264B117B670E365B7B5E552F4B1C"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\build_legacy_timing_trace_v1.py",
+      "bytes": 17959,
+      "sha256": "A59F57A2454315A62D4A3BDCF7F93D0595DB9BD57151ACFCA9FA659D8F88C6C1"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\audit_viewmodel_switches_v1.py",
+      "bytes": 8355,
+      "sha256": "66C2BA18AFCF916A29CB9E893E481DBF31022BC7C91C4A0AD404B81B83F8E08F"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\capture_mp9_native_control_2000943_v1.py",
+      "bytes": 34745,
+      "sha256": "CEFC43538C1F6FF2D0A4B7F32BEF9D2A74908009919700CD0F1FC28C71A4C500"
+    }
+  ],
+  "native_controls": [
+    {
+      "capture": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\c4-draw-control-2000943-v1\\result.json",
+        "bytes": 506724,
+        "sha256": "F02BA609A06D2B73B366C1D6D7CD7CA73D56A96CAD9DDEFD40B003580962C3CD"
+      },
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\c4-draw-control-2000943-v1\\source-control.dem",
+        "bytes": 621424,
+        "sha256": "5E17F36C29099726AA3FEB96CCDC814185C8C68C416D682CF3C7E6B6D5849F6B"
+      },
+      "owned_process_closed": true,
+      "owned_record_retired": true,
+      "runtime_unchanged": true,
+      "process_exit_code": 0,
+      "frames_saved": 0
+    },
+    {
+      "capture": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\c4-plant-control-2000943-v1\\result.json",
+        "bytes": 615577,
+        "sha256": "06C67357165D2C41C52B2D4D56C40407539AA44D29609538FBE9ED3D9AD16FDD"
+      },
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\c4-plant-control-2000943-v1\\source-control.dem",
+        "bytes": 695697,
+        "sha256": "8A5DCA04039EE5B11CC3EBE6CCFFE1980C36C5F3AC957DBD28817FAA0E3FF8EC"
+      },
+      "owned_process_closed": true,
+      "owned_record_retired": true,
+      "runtime_unchanged": true,
+      "process_exit_code": 0,
+      "frames_saved": 0
+    },
+    {
+      "capture": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\c4-plant-control-2000943-v3\\result.json",
+        "bytes": 971815,
+        "sha256": "1774E513065DDCE2ADBAC0E38F7065E8F93488AE469ECAFD5B1B2EC4DF3C2E7B"
+      },
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\c4-plant-control-2000943-v3\\source-control.dem",
+        "bytes": 923775,
+        "sha256": "E540D2A94E537C4F7ABDF0AEE71620F5AFCE302A15B5E62996C15320A32D1EB2"
+      },
+      "owned_process_closed": true,
+      "owned_record_retired": true,
+      "runtime_unchanged": true,
+      "process_exit_code": 0,
+      "frames_saved": 0
+    }
+  ],
+  "proofs": [
+    {
+      "proof": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\c4-draw-proof-2000943-v3\\proof.json",
+        "bytes": 5933,
+        "sha256": "760BE5CED1A9B82C905A65B0CBE055534F16D0481FB9486268A7558AEE03B609"
+      },
+      "results": [
+        {
+          "ticks": 590,
+          "full_vectors_exact": 590,
+          "gameplay_states_exact": 590,
+          "window": [
+            1646,
+            2235
+          ],
+          "family_ticks": {
+            "weapon_knife_t": 98,
+            "weapon_c4": 492
+          },
+          "c4_draws": [
+            1679,
+            1876,
+            2071
+          ],
+          "switches": [
+            {
+              "tick": 1679,
+              "mode": "restart_drawing_knife"
+            },
+            {
+              "tick": 1844,
+              "mode": "leave_embedded_c4_idle"
+            },
+            {
+              "tick": 1876,
+              "mode": "restart_drawing_knife"
+            },
+            {
+              "tick": 2038,
+              "mode": "leave_embedded_c4_idle"
+            },
+            {
+              "tick": 2071,
+              "mode": "restart_drawing_knife"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "proof": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\c4-plant-proof-2000943-v2\\proof.json",
+        "bytes": 6469,
+        "sha256": "33F307DF2E6BA6BF557B12ED8F6221D08AAD44941FC0FDDC60193CAF6C323975"
+      },
+      "results": [
+        {
+          "ticks": 946,
+          "full_vectors_exact": 946,
+          "gameplay_states_exact": 946,
+          "window": [
+            1554,
+            2499
+          ],
+          "family_ticks": {
+            "weapon_c4": 946
+          },
+          "actions": [
+            {
+              "tick": 1554,
+              "action": "c4_plant",
+              "previous_phase": "source_settled_idle"
+            },
+            {
+              "tick": 1633,
+              "action": "c4_abort",
+              "previous_phase": "plant"
+            },
+            {
+              "tick": 1805,
+              "action": "c4_plant",
+              "previous_phase": "idle"
+            },
+            {
+              "tick": 1881,
+              "action": "c4_abort",
+              "previous_phase": "plant"
+            },
+            {
+              "tick": 2051,
+              "action": "c4_plant",
+              "previous_phase": "idle"
+            },
+            {
+              "tick": 2130,
+              "action": "c4_abort",
+              "previous_phase": "plant"
+            },
+            {
+              "tick": 2300,
+              "action": "c4_plant",
+              "previous_phase": "idle"
+            }
+          ],
+          "switches": []
+        }
+      ]
+    },
+    {
+      "proof": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\c4-fast-plant-proof-2000943-v2\\proof.json",
+        "bytes": 7963,
+        "sha256": "3EF058DCA51D1460DAAF00AD883CB818A25980442A7C9E05238FA33DA0F899C8"
+      },
+      "results": [
+        {
+          "ticks": 2120,
+          "full_vectors_exact": 2120,
+          "gameplay_states_exact": 2120,
+          "window": [
+            1525,
+            3644
+          ],
+          "family_ticks": {
+            "weapon_c4": 1932,
+            "weapon_knife_t": 188
+          },
+          "actions": [
+            {
+              "tick": 1525,
+              "action": "c4_plant",
+              "previous_phase": "source_settled_idle"
+            },
+            {
+              "tick": 1603,
+              "action": "c4_abort",
+              "previous_phase": "plant"
+            },
+            {
+              "tick": 1772,
+              "action": "c4_plant",
+              "previous_phase": "idle"
+            },
+            {
+              "tick": 1850,
+              "action": "c4_abort",
+              "previous_phase": "plant"
+            },
+            {
+              "tick": 2020,
+              "action": "c4_plant",
+              "previous_phase": "idle"
+            },
+            {
+              "tick": 2097,
+              "action": "c4_abort",
+              "previous_phase": "plant"
+            },
+            {
+              "tick": 2409,
+              "action": "c4_plant",
+              "previous_phase": "draw_return"
+            },
+            {
+              "tick": 2485,
+              "action": "c4_abort",
+              "previous_phase": "plant"
+            },
+            {
+              "tick": 2797,
+              "action": "c4_plant",
+              "previous_phase": "draw_return"
+            },
+            {
+              "tick": 2876,
+              "action": "c4_abort",
+              "previous_phase": "plant"
+            },
+            {
+              "tick": 3196,
+              "action": "c4_plant",
+              "previous_phase": "idle"
+            },
+            {
+              "tick": 3273,
+              "action": "c4_abort",
+              "previous_phase": "plant"
+            },
+            {
+              "tick": 3445,
+              "action": "c4_plant",
+              "previous_phase": "idle"
+            }
+          ],
+          "switches": [
+            {
+              "tick": 2267,
+              "mode": "leave_embedded_c4_idle"
+            },
+            {
+              "tick": 2330,
+              "mode": "continue_knife_draw_return_to_c4"
+            },
+            {
+              "tick": 2654,
+              "mode": "leave_embedded_c4_idle"
+            },
+            {
+              "tick": 2716,
+              "mode": "continue_knife_draw_return_to_c4"
+            },
+            {
+              "tick": 3047,
+              "mode": "leave_embedded_c4_idle"
+            },
+            {
+              "tick": 3110,
+              "mode": "continue_knife_draw_return_to_c4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "proof": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\he-grenade-sequence-proof-2000943-v4\\proof.json",
+        "bytes": 11456,
+        "sha256": "9407982E198A5F00B85F969C28574944614BD93D5D90273584B0CD9B5AE0C529"
+      },
+      "results": [
+        {
+          "ticks": 2170,
+          "full_vectors_exact": 2170,
+          "gameplay_states_exact": 2170,
+          "window": [
+            650,
+            2819
+          ],
+          "family_ticks": {
+            "gun": 174,
+            "grenade": 1667,
+            "knife": 329
+          },
+          "switches": [
+            {
+              "tick": 662,
+              "mode": "continue_owned_idle_gun",
+              "vector_equal": true
+            },
+            {
+              "tick": 1501,
+              "mode": "continue_grenade_idle",
+              "vector_equal": true
+            },
+            {
+              "tick": 1609,
+              "mode": "continue_owned_idle_knife",
+              "vector_equal": true
+            },
+            {
+              "tick": 1890,
+              "mode": "continue_grenade_throw",
+              "vector_equal": true
+            },
+            {
+              "tick": 1939,
+              "mode": "restart_drawing_gun_to_knife",
+              "vector_equal": true
+            },
+            {
+              "tick": 2048,
+              "mode": "continue_owned_idle_knife",
+              "vector_equal": true
+            },
+            {
+              "tick": 2312,
+              "mode": "continue_grenade_throw",
+              "vector_equal": true
+            },
+            {
+              "tick": 2377,
+              "mode": "continue_gun_draw_return",
+              "vector_equal": true
+            },
+            {
+              "tick": 2489,
+              "mode": "continue_owned_idle_knife",
+              "vector_equal": true
+            },
+            {
+              "tick": 2772,
+              "mode": "continue_grenade_throw",
+              "vector_equal": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "proof": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\molotov-grenade-sequence-proof-2000943-v4\\proof.json",
+        "bytes": 11466,
+        "sha256": "1D6066A1046D92CCA24DC2E7A9A0744461DA613803E856865DC44A7396271D17"
+      },
+      "results": [
+        {
+          "ticks": 2165,
+          "full_vectors_exact": 2165,
+          "gameplay_states_exact": 2165,
+          "window": [
+            659,
+            2823
+          ],
+          "family_ticks": {
+            "gun": 170,
+            "grenade": 1664,
+            "knife": 331
+          },
+          "switches": [
+            {
+              "tick": 671,
+              "mode": "continue_owned_idle_gun",
+              "vector_equal": true
+            },
+            {
+              "tick": 1507,
+              "mode": "continue_grenade_idle",
+              "vector_equal": true
+            },
+            {
+              "tick": 1617,
+              "mode": "continue_owned_idle_knife",
+              "vector_equal": true
+            },
+            {
+              "tick": 1897,
+              "mode": "continue_grenade_throw",
+              "vector_equal": true
+            },
+            {
+              "tick": 1944,
+              "mode": "restart_drawing_gun_to_knife",
+              "vector_equal": true
+            },
+            {
+              "tick": 2055,
+              "mode": "continue_owned_idle_knife",
+              "vector_equal": true
+            },
+            {
+              "tick": 2319,
+              "mode": "continue_grenade_throw",
+              "vector_equal": true
+            },
+            {
+              "tick": 2384,
+              "mode": "continue_gun_draw_return",
+              "vector_equal": true
+            },
+            {
+              "tick": 2494,
+              "mode": "continue_owned_idle_knife",
+              "vector_equal": true
+            },
+            {
+              "tick": 2778,
+              "mode": "continue_grenade_throw",
+              "vector_equal": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "proof": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\flash-grenade-sequence-proof-2000943-v4\\proof.json",
+        "bytes": 11465,
+        "sha256": "1628C29921588182876BD4E6AF2B084ED28698BC604706BA8656568F85F2D91C"
+      },
+      "results": [
+        {
+          "ticks": 2167,
+          "full_vectors_exact": 2167,
+          "gameplay_states_exact": 2167,
+          "window": [
+            642,
+            2808
+          ],
+          "family_ticks": {
+            "gun": 172,
+            "grenade": 1667,
+            "knife": 328
+          },
+          "switches": [
+            {
+              "tick": 654,
+              "mode": "continue_owned_idle_gun",
+              "vector_equal": true
+            },
+            {
+              "tick": 1496,
+              "mode": "continue_grenade_idle",
+              "vector_equal": true
+            },
+            {
+              "tick": 1605,
+              "mode": "continue_owned_idle_knife",
+              "vector_equal": true
+            },
+            {
+              "tick": 1885,
+              "mode": "continue_grenade_throw",
+              "vector_equal": true
+            },
+            {
+              "tick": 1931,
+              "mode": "restart_drawing_gun_to_knife",
+              "vector_equal": true
+            },
+            {
+              "tick": 2040,
+              "mode": "continue_owned_idle_knife",
+              "vector_equal": true
+            },
+            {
+              "tick": 2303,
+              "mode": "continue_grenade_throw",
+              "vector_equal": true
+            },
+            {
+              "tick": 2369,
+              "mode": "continue_gun_draw_return",
+              "vector_equal": true
+            },
+            {
+              "tick": 2479,
+              "mode": "continue_owned_idle_knife",
+              "vector_equal": true
+            },
+            {
+              "tick": 2761,
+              "mode": "continue_grenade_throw",
+              "vector_equal": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "proof": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-weapon-sequence-proof-2000943-v10\\proof.json",
+        "bytes": 28477,
+        "sha256": "683AA1979B899115D65EAF07017AE05FFDAF771107DEFA9E42EA1265B9A9D34C"
+      },
+      "results": [
+        {
+          "ticks": 2335,
+          "full_vectors_exact": 2335,
+          "gameplay_states_exact": 2335,
+          "window": [
+            596,
+            2930
+          ],
+          "switches": [
+            {
+              "tick": 597,
+              "outgoing": 2965981,
+              "incoming": 2408926,
+              "mode": "restart_gun_draw_dropped_outgoing",
+              "full_vector_exact": true
+            },
+            {
+              "tick": 2347,
+              "outgoing": 2408926,
+              "incoming": 12567004,
+              "mode": "continue_owned_idle_gun",
+              "full_vector_exact": true
+            },
+            {
+              "tick": 2380,
+              "outgoing": 12567004,
+              "incoming": 2408926,
+              "mode": "restart_drawing_knife",
+              "full_vector_exact": true
+            },
+            {
+              "tick": 2545,
+              "outgoing": 2408926,
+              "incoming": 12567004,
+              "mode": "continue_owned_idle_gun",
+              "full_vector_exact": true
+            },
+            {
+              "tick": 2578,
+              "outgoing": 12567004,
+              "incoming": 2408926,
+              "mode": "restart_drawing_knife",
+              "full_vector_exact": true
+            },
+            {
+              "tick": 2739,
+              "outgoing": 2408926,
+              "incoming": 12567004,
+              "mode": "continue_owned_idle_gun",
+              "full_vector_exact": true
+            },
+            {
+              "tick": 2772,
+              "outgoing": 12567004,
+              "incoming": 2408926,
+              "mode": "restart_drawing_knife",
+              "full_vector_exact": true
+            }
+          ]
+        },
+        {
+          "ticks": 384,
+          "full_vectors_exact": 384,
+          "gameplay_states_exact": 384,
+          "window": [
+            597,
+            980
+          ],
+          "switches": [
+            {
+              "tick": 598,
+              "outgoing": 377309,
+              "incoming": 12222942,
+              "mode": "restart_gun_draw_dropped_outgoing",
+              "full_vector_exact": true
+            },
+            {
+              "tick": 834,
+              "outgoing": 12222942,
+              "incoming": 15057376,
+              "mode": "restart_gun_draw_owned",
+              "full_vector_exact": true
+            }
+          ]
+        },
+        {
+          "ticks": 1142,
+          "full_vectors_exact": 1142,
+          "gameplay_states_exact": 1142,
+          "window": [
+            571,
+            1712
+          ],
+          "switches": [
+            {
+              "tick": 572,
+              "outgoing": 12698077,
+              "incoming": 10076638,
+              "mode": "restart_gun_draw_owned",
+              "full_vector_exact": true
+            }
+          ]
+        },
+        {
+          "ticks": 1155,
+          "full_vectors_exact": 1155,
+          "gameplay_states_exact": 1155,
+          "window": [
+            578,
+            1732
+          ],
+          "switches": [
+            {
+              "tick": 579,
+              "outgoing": 8241629,
+              "incoming": 12075486,
+              "mode": "restart_gun_draw_owned",
+              "full_vector_exact": true
+            }
+          ]
+        },
+        {
+          "ticks": 2417,
+          "full_vectors_exact": 2417,
+          "gameplay_states_exact": 2417,
+          "window": [
+            582,
+            2998
+          ],
+          "switches": [
+            {
+              "tick": 583,
+              "outgoing": 7291357,
+              "incoming": 2933214,
+              "mode": "continue_gun_draw_return",
+              "full_vector_exact": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "proof": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\knife-c4-regression-backstab-2000943-v2\\proof.json",
+        "bytes": 9209,
+        "sha256": "497A0283ED71720863B6B67B9A0DFD242E73BEC77B6A5E1A4450A47D0A0C1732"
+      },
+      "results": [
+        {
+          "ticks": 1680,
+          "full_vectors_exact": 1680,
+          "gameplay_states_exact": 1680,
+          "actions": [
+            {
+              "tick": 1571,
+              "intent": "primary_backstab"
+            },
+            {
+              "tick": 1892,
+              "intent": "primary_backstab"
+            },
+            {
+              "tick": 2211,
+              "intent": "primary_backstab"
+            },
+            {
+              "tick": 2528,
+              "intent": "secondary_backstab"
+            },
+            {
+              "tick": 2844,
+              "intent": "secondary_backstab"
+            },
+            {
+              "tick": 3167,
+              "intent": "secondary_backstab"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "proof": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\knife-c4-regression-front-hit-2000943-v2\\proof.json",
+        "bytes": 8254,
+        "sha256": "503432D99AD6E0441015EB6D6452C949BCF24F182B99A4C26F64244F38E026CA"
+      },
+      "results": [
+        {
+          "ticks": 1551,
+          "full_vectors_exact": 1551,
+          "gameplay_states_exact": 1551,
+          "actions": [
+            {
+              "tick": 1550,
+              "intent": "primary_hit"
+            },
+            {
+              "tick": 1838,
+              "intent": "primary_hit"
+            },
+            {
+              "tick": 2135,
+              "intent": "primary_hit"
+            },
+            {
+              "tick": 2428,
+              "intent": "secondary_hit"
+            },
+            {
+              "tick": 2729,
+              "intent": "secondary_hit"
+            },
+            {
+              "tick": 3018,
+              "intent": "secondary_hit"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "proof": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\knife-c4-regression-long-2000943-v2\\proof.json",
+        "bytes": 8488,
+        "sha256": "BD9C6613A5AF7500A8BEB661C0100B249B0353CF00FAD8BD824A90279002FF2F"
+      },
+      "results": [
+        {
+          "ticks": 1355,
+          "full_vectors_exact": 1355,
+          "gameplay_states_exact": 1355,
+          "actions": [
+            {
+              "tick": 1398,
+              "intent": "primary_miss"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "proof": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\knife-c4-regression-miss-2000943-v2\\proof.json",
+        "bytes": 8434,
+        "sha256": "D706E025C08DD3E107B8098C963338F000C01D3BBB93AA6AC24BBB24012BBFA0"
+      },
+      "results": [
+        {
+          "ticks": 824,
+          "full_vectors_exact": 824,
+          "gameplay_states_exact": 824,
+          "actions": [
+            {
+              "tick": 1417,
+              "intent": "primary_miss"
+            },
+            {
+              "tick": 1471,
+              "intent": "primary_miss"
+            },
+            {
+              "tick": 1525,
+              "intent": "primary_miss"
+            },
+            {
+              "tick": 1580,
+              "intent": "primary_miss"
+            },
+            {
+              "tick": 1634,
+              "intent": "primary_miss"
+            },
+            {
+              "tick": 1688,
+              "intent": "primary_miss"
+            },
+            {
+              "tick": 1741,
+              "intent": "secondary_miss"
+            },
+            {
+              "tick": 1847,
+              "intent": "secondary_miss"
+            },
+            {
+              "tick": 1952,
+              "intent": "secondary_miss"
+            },
+            {
+              "tick": 2057,
+              "intent": "secondary_miss"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "proof": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\knife-c4-regression-t-long-2000943-v2\\proof.json",
+        "bytes": 8559,
+        "sha256": "36E11965869406C4BFC9A50FEA7FC95F16CA89D4C33C3767FA00452FD89F23C6"
+      },
+      "results": [
+        {
+          "ticks": 1353,
+          "full_vectors_exact": 1353,
+          "gameplay_states_exact": 1353,
+          "actions": [
+            {
+              "tick": 1407,
+              "intent": "primary_miss"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "proof": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\knife-c4-regression-t-miss-2000943-v2\\proof.json",
+        "bytes": 8485,
+        "sha256": "FD9367069C9CBA079F1D5B10DDBFD9CCC2651B8FBABE193DB2406DF8D2561CE8"
+      },
+      "results": [
+        {
+          "ticks": 795,
+          "full_vectors_exact": 795,
+          "gameplay_states_exact": 795,
+          "actions": [
+            {
+              "tick": 1401,
+              "intent": "primary_miss"
+            },
+            {
+              "tick": 1454,
+              "intent": "primary_miss"
+            },
+            {
+              "tick": 1508,
+              "intent": "primary_miss"
+            },
+            {
+              "tick": 1563,
+              "intent": "primary_miss"
+            },
+            {
+              "tick": 1616,
+              "intent": "primary_miss"
+            },
+            {
+              "tick": 1669,
+              "intent": "primary_miss"
+            },
+            {
+              "tick": 1723,
+              "intent": "secondary_miss"
+            },
+            {
+              "tick": 1828,
+              "intent": "secondary_miss"
+            },
+            {
+              "tick": 1933,
+              "intent": "secondary_miss"
+            },
+            {
+              "tick": 2038,
+              "intent": "secondary_miss"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "proof": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\knife-c4-regression-world-hit-2000943-v2\\proof.json",
+        "bytes": 8118,
+        "sha256": "B339310133DF3E7C68DBE7570EFC85B826B81FCD5B06A0DE86B87B12CF62E710"
+      },
+      "results": [
+        {
+          "ticks": 755,
+          "full_vectors_exact": 755,
+          "gameplay_states_exact": 755,
+          "actions": [
+            {
+              "tick": 1461,
+              "intent": "primary_hit"
+            },
+            {
+              "tick": 1554,
+              "intent": "primary_hit"
+            },
+            {
+              "tick": 1647,
+              "intent": "primary_hit"
+            },
+            {
+              "tick": 1739,
+              "intent": "secondary_hit"
+            },
+            {
+              "tick": 1882,
+              "intent": "secondary_hit"
+            },
+            {
+              "tick": 2026,
+              "intent": "secondary_hit"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "exact_native_control_ticks": 25904,
+  "c4_controls": {
+    "ticks": 3656,
+    "actual_c4_ticks": 3370,
+    "draw_timeline_ticks": 590,
+    "first_plant_timeline_ticks": 946,
+    "early_redraw_plant_timeline_ticks": 2120,
+    "early_plant_from_draw_return_ticks": [
+      2409,
+      2797
+    ],
+    "state": 300,
+    "full_plant_source_ticks": 200,
+    "scope": "Full compared intervals, including complete vectors/gameplay states/switches/checkpoints; initial unobserved C4 draw and post-plant deletion switch excluded."
+  },
+  "tests": {
+    "receipt": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\c4-family-tests-2000943-v2.json",
+      "bytes": 4456,
+      "sha256": "F15C27B7E7C1C0A1C8DC68954CD318A44E52977707E6CC431F08333796A1AF88"
+    },
+    "tests_run": 94,
+    "failures": 0,
+    "errors": 0
+  },
+  "legacy_trace": {
+    "receipt": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\legacy-r22-timing-trace-2000943-v13\\trace.json",
+      "bytes": 26311,
+      "sha256": "9A578268CCFCA9913B81E41DDD03B72A20AC51557BDC16FC795A680BDFAB9771"
+    },
+    "counts": {
+      "not_required_dead": 24021,
+      "built_pending_native": 40053,
+      "gap": 1626
+    },
+    "gap_reasons": {
+      "unknown_outgoing_context": 104,
+      "opening_knife_phase": 95,
+      "reload_interrupt": 1,
+      "opening_state": 28,
+      "opening_transient": 57,
+      "scope": 186,
+      "clip_variant": 1155
+    },
+    "additional_constructed_ticks": 808,
+    "prior_grenade_counts": {
+      "built_pending_native": 39245,
+      "gap": 2434
+    }
+  },
+  "original_plant_location": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\c4-plant-original-location-2000943-v1.json",
+    "bytes": 3520,
+    "sha256": "3275EAF0EE68AE1D0D28E05880A5A89FE2BCF27BB0BAB9F4AF6A0C6B7C31C268"
+  },
+  "retirement": {
+    "plan": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\c4-family-retirement-2000943-v1.json",
+      "bytes": 16109,
+      "sha256": "93509C52201EF53FFDBE2E7D7C572485D4ECA0DE1E0D0F977D7406F6A64F2A36"
+    },
+    "completed": true,
+    "removed_files": 24,
+    "removed_bytes": 13831698
+  },
+  "findings": [
+    "C4 is embedded in the main viewmodel graph, not a referenced weapon graph. Ordinary root serialization retains distinct previous/current times with no child. Explicit layout flags prevent silently accepting an empty referenced branch or changing a weapon generation layout.",
+    "Compiled C4 draw1.233299970626831s, idle1s, plant4s, linear transition0.20000000298023224s. Current2000943 full-plant entity lifetime is200ticks, independently matching the original r22 arming interval; clip continues only until source entity deletion.",
+    "Source m_bStartedArming/m_fArmedTime edges select plant/abort. They do not infer plant start from delayed events or copy native gameplay states. No donor recipe/graph execution.",
+    "Global plant transition interrupting a draw return uses the previous transition target Idle duration1s, rather than its intermediate blended duration. Two early native plants distinguish those alternatives; later idle plant is also compared.",
+    "Outgoing knife draw return continues into C4; outgoing embedded C4 contributes no referenced child on a knife switch. Full vectors and both gameplay states are compared on scored switches.",
+    "One early-redraw attempt failed because C4 did not refresh its actor cache after active handle change. Refresh now applies to C4/grenade controls on identity/model failures, while transient paired-frame failures retain cache. The complete replacement passed; failed recording retired and compact result retained.",
+    "All original pre-plant constructed fields remain unchanged in v11-to-v13 comparison39853ticks; superseded v12 actor bytes are identical to v13."
+  ],
+  "scope": {
+    "viewmodel_timing_controls_qualified": true,
+    "full_original_trace_native_qualified": false,
+    "body_grip_pose_seams_qualified": false,
+    "plant_deletion_switch_qualified": false,
+    "DEM_written": false,
+    "conversion_qualified": false,
+    "promoted": false
+  },
+  "next": [
+    "Resolve1155 paid-knife clip-variant gaps; qualify their source deploy selection.",
+    "Resolve471 remaining opening/scope/outgoing/reload gaps, including C4 completion deletion.",
+    "Apply source-built timing and qualify complete original-demo playback/seeks, body/grip/seams/presentation; finish production integration and commit."
+  ]
+}
