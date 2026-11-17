@@ -1,0 +1,58 @@
+{
+  "schema": "controlled-pose-clock-retention-summary.v1",
+  "qualification": {
+    "path": "D:\\demoparser\\DemoWriter\\reports\\current-native-pose-2000943-20261116\\CONTROLLED_POSE_CLOCK_QUALIFICATION.json",
+    "bytes": 13421,
+    "sha256": "3CFC3AA0A303053C1E09323C8506B060200227A1EFBA490A01C324CD9E0725B3"
+  },
+  "qualification_commit": "aea95768",
+  "console_refinement": {
+    "path": "D:\\demoparser\\DemoWriter\\reports\\current-native-pose-2000943-20261116\\POSE_CLOCK_CONSOLE_REFINEMENT.json",
+    "bytes": 5113,
+    "sha256": "272A453250BD4F49FE51C9112A9A61C4FA8F71D26F4C1C63CFACC2B699443FE0"
+  },
+  "plan": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\pose-clock-retirement-2000943-v1\\plan.json",
+    "bytes": 5051,
+    "sha256": "6C0915F40204CA0D01E102CCD6CEA2B5B164041779D27D6F915F6DBE0E01F037"
+  },
+  "results": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\pose-clock-retirement-2000943-v1\\results.json",
+    "bytes": 971,
+    "sha256": "150CF9FBA47DA57F4414D5EF2688B37CAA773E4E2B5574188E65AFA04847A2FC"
+  },
+  "metadata": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\pose-clock-retirement-2000943-v1\\metadata.json",
+    "bytes": 137438,
+    "sha256": "F8A61032FAC9D6492D23E267B2CABE773F4A45F1CCBEAF298B037026EF224AB7"
+  },
+  "deleted_files": 8,
+  "deleted_bytes": 34571425,
+  "retained_failures": [],
+  "free_bytes": 320127819776,
+  "current_candidate": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-timing-timeline-pilot-2000943-v9\\pilot.dem",
+    "bytes": 19017405,
+    "sha256": "A1CC8DCA2403BB6E01AD60D709EC3AB1E0BCE4616D82F207F5DCA538BDF7B968"
+  },
+  "current_full_pose_pair": [
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\full-pose-clock-repeat-2000943-v1-a\\result.json",
+      "bytes": 16789998,
+      "sha256": "B68FE33DBE38117D9538498F68BD18F0C5EB3AF9484A2B467BAC10CCB3995D39"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\full-pose-clock-repeat-2000943-v1-b\\result.json",
+      "bytes": 16790745,
+      "sha256": "2D68619DC21A1E4FD9B922B484ADD333428BBF75776B4464520F5B45FAC2476E"
+    }
+  ],
+  "current_matched_grip": {
+    "path": "D:\\demoparser\\DemoWriter\\reports\\current-native-pose-2000943-20261116\\MATCHED_AK_GRIP_DIAGNOSTIC.json",
+    "bytes": 8404,
+    "sha256": "E076DCAC1FDD2B203633C4DC22BF7BBCFFC1A1A557050E7B15C5DB30D7B90D4A"
+  },
+  "retained": "Both first qualified fixed-clock92-point reports; current genuine/converted grip controls; canonical uncontrolled v9a/v9b negative fixture; distinct prior94/100 placement/throw/deletion-phase baselines pending controlled remeasurement. Originals, v9/v30/v3, successful control DEMs/numeric references, resources/tools and compact historical evidence are untouched.",
+  "superseded": "Old86/92 full uncontrolled pose dumps and four preroll-only intermediate dumps replaced by the qualified controlled-clock pair; two zero-pose failed receipts summarized. Exact source/runtime/closure metadata, schedules, private logs and compact numerical comparisons retained.",
+  "historical_source_reproducibility": "Parent helper/code is sealed at aea95768. Current helper refines only startup/teardown console acknowledgement and is tested separately on16 fresh observations; no rewritten historical qualification or pose threshold."
+}

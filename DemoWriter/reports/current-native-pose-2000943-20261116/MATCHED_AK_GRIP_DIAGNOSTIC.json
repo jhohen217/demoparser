@@ -1,0 +1,258 @@
+{
+  "schema": "matched-model-c4-to-ak-draw-grip-diagnostic.v1",
+  "recorded_on": "2026-11-17",
+  "producer": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\summarize_matched_grip_and_console_refinement_2000943_v1.py",
+    "bytes": 7761,
+    "sha256": "8604E06077FDFDB5F389D9FD69CB30368AF0D0298AED28CBE1231CB4F1B5014E"
+  },
+  "observations": [
+    {
+      "kind": "converted",
+      "observations": [
+        {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\weapon-pose-repeat-2000943-v1-currenta\\result.json",
+          "bytes": 691285,
+          "sha256": "5CF9D23813B8C7D77B157C49B777302FC6FDB60937889D77E32852B81F08AF17"
+        },
+        {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\weapon-pose-repeat-2000943-v1-currentb\\result.json",
+          "bytes": 691421,
+          "sha256": "24A5EBD083E4924298027AF4D5DB7A4FD08A7D4C5230EAB51203A310ADFDB0E1"
+        }
+      ],
+      "comparison": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\current-converted-grip-repeatability-2000943-v1.json",
+        "bytes": 13302,
+        "sha256": "BF83E52A3B5DE10DB1DF04D5445C45877023A374A99DD8DFA3144A58181CDC6A"
+      },
+      "settings_restored": [
+        [
+          {
+            "name": "host_framerate",
+            "original": 0.0,
+            "requested": 0.015625,
+            "restored": true,
+            "actual": 0.015625,
+            "restored_value": 0.0
+          }
+        ],
+        [
+          {
+            "name": "host_framerate",
+            "original": 0.0,
+            "requested": 0.015625,
+            "restored": true,
+            "actual": 0.015625,
+            "restored_value": 0.0
+          }
+        ]
+      ]
+    },
+    {
+      "kind": "genuine",
+      "observations": [
+        {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\matching-c4-ak-grip-2000943-v2-a\\result.json",
+          "bytes": 753928,
+          "sha256": "7C0DC58E4E03D5D23BE59C91435D1B2DFDF39302102F9195FAF147CE3E468FC6"
+        },
+        {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\matching-c4-ak-grip-2000943-v2-b\\result.json",
+          "bytes": 754061,
+          "sha256": "DD0CBD5D8ABE373DAF596FF1C4452B7430CB0AC617EEA03FA7C39DA2E5D9DD10"
+        }
+      ],
+      "comparison": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\matching-c4-ak-grip-repeatability-2000943-v2.json",
+        "bytes": 13111,
+        "sha256": "4E9CC6AF5B6223B7EDD98DAD31688B4B57DAC5E0CE15110863C5ABEAA55FA7D8"
+      },
+      "settings_restored": [
+        [
+          {
+            "name": "host_framerate",
+            "original": 0.0,
+            "requested": 0.015625,
+            "restored": true,
+            "actual": 0.015625,
+            "restored_value": 0.0
+          }
+        ],
+        [
+          {
+            "name": "host_framerate",
+            "original": 0.0,
+            "requested": 0.015625,
+            "restored": true,
+            "actual": 0.015625,
+            "restored_value": 0.0
+          }
+        ]
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "mode": 2,
+      "converted_tick": 1773,
+      "genuine_tick": 2428,
+      "elapsed_state_time": 0.015625,
+      "right_hand_relative_weapon_root_position_error": 0.0003851715103209996,
+      "right_hand_relative_weapon_root_angle_error": 1.01019860158646e-05,
+      "converted_relative": {
+        "position": [
+          -7.2886473239762175,
+          -0.33063794691280296,
+          2.195034561470952
+        ],
+        "quaternion": [
+          0.21986833788627314,
+          -0.09511306099604415,
+          -0.9694872351936773,
+          -0.052018462295710666
+        ]
+      },
+      "genuine_relative": {
+        "position": [
+          -7.288768837707228,
+          -0.3302760430688463,
+          2.1950857192002626
+        ],
+        "quaternion": [
+          0.2198683044731562,
+          -0.09511310258505629,
+          -0.9694872423794818,
+          -0.0520183935562379
+        ]
+      },
+      "converted_body_recipe_version": 2,
+      "genuine_body_recipe_version": 65539
+    },
+    {
+      "mode": 3,
+      "converted_tick": 1773,
+      "genuine_tick": 2428,
+      "elapsed_state_time": 0.015625,
+      "right_hand_relative_weapon_root_position_error": 7.548783719961323,
+      "right_hand_relative_weapon_root_angle_error": 28.05462043261288,
+      "converted_relative": {
+        "position": [
+          17.85368677804477,
+          -8.346197457555645,
+          6.495946592788131
+        ],
+        "quaternion": [
+          -0.6432380293212477,
+          0.570485609166303,
+          0.3122700080019352,
+          0.40407728155829425
+        ]
+      },
+      "genuine_relative": {
+        "position": [
+          15.547949040976778,
+          -14.886760577987289,
+          3.5145470546075885
+        ],
+        "quaternion": [
+          -0.4652788443019609,
+          0.677360002484195,
+          0.43556754120147556,
+          0.3673961637406465
+        ]
+      },
+      "converted_body_recipe_version": 2,
+      "genuine_body_recipe_version": 65539
+    },
+    {
+      "mode": 2,
+      "converted_tick": 1774,
+      "genuine_tick": 2429,
+      "elapsed_state_time": 0.03125,
+      "right_hand_relative_weapon_root_position_error": 0.00047425388370482004,
+      "right_hand_relative_weapon_root_angle_error": 3.0640840678340816e-05,
+      "converted_relative": {
+        "position": [
+          -7.318185580553823,
+          -0.2978421496009564,
+          2.181456373808152
+        ],
+        "quaternion": [
+          0.22110205524623883,
+          -0.09462762457216765,
+          -0.9691926676776943,
+          -0.05315135702419091
+        ]
+      },
+      "genuine_relative": {
+        "position": [
+          -7.3182633667117445,
+          -0.29737505658807817,
+          2.181430102585011
+        ],
+        "quaternion": [
+          0.22110218059974973,
+          -0.0946277354123495,
+          -0.9691926395935095,
+          -0.05315115034062158
+        ]
+      },
+      "converted_body_recipe_version": 2,
+      "genuine_body_recipe_version": 65539
+    },
+    {
+      "mode": 3,
+      "converted_tick": 1774,
+      "genuine_tick": 2429,
+      "elapsed_state_time": 0.03125,
+      "right_hand_relative_weapon_root_position_error": 8.362836096424957,
+      "right_hand_relative_weapon_root_angle_error": 29.687992462145292,
+      "converted_relative": {
+        "position": [
+          17.82342171642361,
+          -8.930415138049666,
+          8.15091889054229
+        ],
+        "quaternion": [
+          -0.659409655670189,
+          0.583262589270072,
+          0.28046555198466416,
+          0.3825215446439998
+        ]
+      },
+      "genuine_relative": {
+        "position": [
+          14.949736279433237,
+          -15.090005716757833,
+          3.278711640477158
+        ],
+        "quaternion": [
+          -0.48014406613869354,
+          0.6401548967346518,
+          0.45751340645165706,
+          0.3877433002070443
+        ]
+      },
+      "converted_body_recipe_version": 2,
+      "genuine_body_recipe_version": 65539
+    }
+  ],
+  "body_and_weapon_models_and_rigs_match": true,
+  "source_action_family": "Interrupted C4 draw to AK draw",
+  "first_person_max_position_error": 0.00047425388370482004,
+  "first_person_max_angle_error": 3.0640840678340816e-05,
+  "third_person_max_position_error": 8.362836096424957,
+  "third_person_max_angle_error": 29.687992462145292,
+  "interpretation": "First-person hand-relative geometry closely agrees. A repeatable third-person difference remains after matching model/rig, action family and scalar elapsed phase. This localizes further investigation; it does not isolate a conversion defect.",
+  "uncontrolled_inputs": [
+    "Source motion and view angles",
+    "Exact pre-switch body animation history and graph phase"
+  ],
+  "next": "Compare settled idle and then bind source movement/view for the same control. Inspect body-to-world attachment/recipe inputs; do not infer a wire playback-rate or recipe-version repair from cached effective fields alone.",
+  "converter_modified": false,
+  "renderer_qualified": false,
+  "grip_accuracy_qualified": false,
+  "conversion_qualified": false,
+  "promoted": false
+}

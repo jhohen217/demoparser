@@ -1,0 +1,126 @@
+{
+  "schema": "owned-console-frame-time-readback-refinement.v1",
+  "recorded_on": "2026-11-17",
+  "producer": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\summarize_matched_grip_and_console_refinement_2000943_v1.py",
+    "bytes": 7761,
+    "sha256": "8604E06077FDFDB5F389D9FD69CB30368AF0D0298AED28CBE1231CB4F1B5014E"
+  },
+  "parent_qualification": {
+    "path": "D:\\demoparser\\DemoWriter\\reports\\current-native-pose-2000943-20261116\\CONTROLLED_POSE_CLOCK_QUALIFICATION.json",
+    "bytes": 13421,
+    "sha256": "3CFC3AA0A303053C1E09323C8506B060200227A1EFBA490A01C324CD9E0725B3"
+  },
+  "parent_capture_commit": "aea95768",
+  "old_helper_sha256": "7389BE59686F884298298EC1EFAA3D345E77D7EAEA1735DBD7EC5F12AD13A6CA",
+  "current_helper": {
+    "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\owned_frame_time_2000943_v1.py",
+    "bytes": 2196,
+    "sha256": "35E6D080A8733B3AAB2B6211152FBA5C0586CDC95903A27D77E28A111AE92D4A"
+  },
+  "unit_tests": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\pose-observer-preroll-control-2000943-v1\\tests-v2.json",
+    "bytes": 1467,
+    "sha256": "7847B7704AD74426B5BFB047C2DDAD687165F3C34AD377B1B467783B62820F01"
+  },
+  "new_independent_observations": [
+    {
+      "kind": "converted",
+      "observations": [
+        {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\weapon-pose-repeat-2000943-v1-currenta\\result.json",
+          "bytes": 691285,
+          "sha256": "5CF9D23813B8C7D77B157C49B777302FC6FDB60937889D77E32852B81F08AF17"
+        },
+        {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\weapon-pose-repeat-2000943-v1-currentb\\result.json",
+          "bytes": 691421,
+          "sha256": "24A5EBD083E4924298027AF4D5DB7A4FD08A7D4C5230EAB51203A310ADFDB0E1"
+        }
+      ],
+      "comparison": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\current-converted-grip-repeatability-2000943-v1.json",
+        "bytes": 13302,
+        "sha256": "BF83E52A3B5DE10DB1DF04D5445C45877023A374A99DD8DFA3144A58181CDC6A"
+      },
+      "settings_restored": [
+        [
+          {
+            "name": "host_framerate",
+            "original": 0.0,
+            "requested": 0.015625,
+            "restored": true,
+            "actual": 0.015625,
+            "restored_value": 0.0
+          }
+        ],
+        [
+          {
+            "name": "host_framerate",
+            "original": 0.0,
+            "requested": 0.015625,
+            "restored": true,
+            "actual": 0.015625,
+            "restored_value": 0.0
+          }
+        ]
+      ]
+    },
+    {
+      "kind": "genuine",
+      "observations": [
+        {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\matching-c4-ak-grip-2000943-v2-a\\result.json",
+          "bytes": 753928,
+          "sha256": "7C0DC58E4E03D5D23BE59C91435D1B2DFDF39302102F9195FAF147CE3E468FC6"
+        },
+        {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\matching-c4-ak-grip-2000943-v2-b\\result.json",
+          "bytes": 754061,
+          "sha256": "DD0CBD5D8ABE373DAF596FF1C4452B7430CB0AC617EEA03FA7C39DA2E5D9DD10"
+        }
+      ],
+      "comparison": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\matching-c4-ak-grip-repeatability-2000943-v2.json",
+        "bytes": 13111,
+        "sha256": "4E9CC6AF5B6223B7EDD98DAD31688B4B57DAC5E0CE15110863C5ABEAA55FA7D8"
+      },
+      "settings_restored": [
+        [
+          {
+            "name": "host_framerate",
+            "original": 0.0,
+            "requested": 0.015625,
+            "restored": true,
+            "actual": 0.015625,
+            "restored_value": 0.0
+          }
+        ],
+        [
+          {
+            "name": "host_framerate",
+            "original": 0.0,
+            "requested": 0.015625,
+            "restored": true,
+            "actual": 0.015625,
+            "restored_value": 0.0
+          }
+        ]
+      ]
+    }
+  ],
+  "new_observation_count": 16,
+  "all_source_runtime_and_owned_settings_restored": true,
+  "change": "One fixed0.2s query could miss a delayed startup response. Tag ordinary console request/reply boundaries and wait at most5seconds; require one finite value. Set/restore acknowledgements are also fenced. Duplicate values remain refused; restoration duty is retained before any write.",
+  "scope": "Setup/teardown console I/O only: host value1/64, observer preroll8 and pose/math limits unchanged. Parent full92-point pair was measured on the parent helper; current helper additionally passes two fresh converted and two matched genuine four-point captures.",
+  "matched_grip_diagnostic": {
+    "path": "D:\\demoparser\\DemoWriter\\reports\\current-native-pose-2000943-20261116\\MATCHED_AK_GRIP_DIAGNOSTIC.json",
+    "bytes": 8404,
+    "sha256": "E076DCAC1FDD2B203633C4DC22BF7BBCFFC1A1A557050E7B15C5DB30D7B90D4A"
+  },
+  "frames_saved": 0,
+  "converter_modified": false,
+  "native_pose_accuracy_qualified": false,
+  "conversion_qualified": false,
+  "promoted": false
+}
