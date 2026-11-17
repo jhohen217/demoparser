@@ -1,0 +1,260 @@
+{
+  "schema": "source-view-stationary-c4-ak-native-control.v1",
+  "recorded_on": "2026-11-17",
+  "producer": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\summarize_stationary_c4_ak_view_control_2000943_v1.py",
+    "bytes": 7993,
+    "sha256": "42304701420E020A2123215E5BEF9671EA6FF2B7DD510C7F5E266A16CE3EC084"
+  },
+  "sources": [
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\stationary_c4_ak_grip_control_v1.py",
+      "bytes": 2408,
+      "sha256": "3FFD1443A17F1D2F8DE73E55905E07F0F84CE6DD80653A668DCE67182F404B23"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\test_stationary_c4_ak_grip_control_v1.py",
+      "bytes": 3297,
+      "sha256": "29832C803F7B8B9E5D73DD2252466D0ADFE4A8F676D8FC35873E2A2208E3CEE5"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\capture_mp9_native_control_2000943_v1.py",
+      "bytes": 51638,
+      "sha256": "5F2123E603517443BC1219917FF7ED98708D5A013C16FCEE5F3BD26E2A092FC2"
+    }
+  ],
+  "tests": {
+    "command": "python -B -m unittest tools.upgrader.test_stationary_c4_ak_grip_control_v1 tools.upgrader.current_capture_2000939.test_weapon_control_selection_2000943_v1",
+    "passed": 10,
+    "exit_code": 0,
+    "cli_help_checked": true,
+    "scope": "Bounded console-only plans, ownership/team/weapon/repeat limits, finite view values and conflicting/incomplete modes refused before native preflight; existing weapon selection checks."
+  },
+  "control_recording": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\stationary-c4-ak-view-control-2000943-v1\\result.json",
+    "bytes": 191671,
+    "sha256": "2D0A169827668EBCAEBA428E73189CD52F89F59B738874BF028F46BF133BC210"
+  },
+  "recorded_demo": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\stationary-c4-ak-view-control-2000943-v1\\source-control.dem",
+    "bytes": 929225,
+    "sha256": "2C2201CE7488080C68007B7781DF0FDE76363866DD41022232113FDD88652415"
+  },
+  "original_source_motion": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\stationary-c4-ak-view-motion-2000943-v1\\report.json",
+    "bytes": 20447,
+    "sha256": "E0F95229F1CA7DE7D9D3D9A0C3823A3A9D9C1175C0F042EA5FF4B22AF31CCFEE"
+  },
+  "exact_source_switch_reference": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\stationary-c4-ak-view-switch-reference-2000943-v1\\reference.json",
+    "bytes": 27208,
+    "sha256": "A9BE25C838812B7EE63A0CBB2FC8CA80D8945477D55B81AAE39481EC8B1B19FE"
+  },
+  "converted_trace": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\legacy-r22-timing-trace-2000943-v30\\302-21.json",
+    "bytes": 602836,
+    "sha256": "D75E00F5A4D3F8D4EC9C61032032FA380507F0C744978F021E0E5E33088DF32D"
+  },
+  "converted_signals": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\legacy-r22-timing-signals-2000943-v3\\signals.json",
+    "bytes": 99537,
+    "sha256": "2FD568C5EF691FA772DB80EB5DF7580C25518BE0D08FA5BB2FF13A02FFE0DDCD"
+  },
+  "native_observations": [
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\stationary-c4-ak-view-poses-2000943-v1-a\\result.json",
+      "bytes": 704217,
+      "sha256": "53104B21FCB3DCD69D22970F90264FF334A00A41AFD492AF04E159516FA0651B"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\stationary-c4-ak-view-poses-2000943-v1-b\\result.json",
+      "bytes": 704401,
+      "sha256": "C65E888EFDD7B278BB811059CC0062AC5138CA6F9210E8B1922A85CC542C79CC"
+    }
+  ],
+  "native_repeatability": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\stationary-c4-ak-view-repeatability-2000943-v1.json",
+    "bytes": 13111,
+    "sha256": "832B0093ABB2948E2D449EE766E6E33658FEFE02580B098CDD2CB7C77D27C915"
+  },
+  "converted_observation": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\weapon-pose-repeat-2000943-v1-currenta\\result.json",
+    "bytes": 691285,
+    "sha256": "5CF9D23813B8C7D77B157C49B777302FC6FDB60937889D77E32852B81F08AF17"
+  },
+  "new_paused_native_observations": 8,
+  "rows": [
+    {
+      "mode": 2,
+      "converted_tick": 1773,
+      "genuine_tick": 1767,
+      "gameplay_state_age": 0.015625,
+      "viewmodel_timing_vector_exact": true,
+      "right_hand_relative_weapon_root_position_error": 0.0006573687508711253,
+      "right_hand_relative_weapon_root_angle_error": 1.7075472925031877e-06,
+      "converted_relative": {
+        "position": [
+          -7.2886473239762175,
+          -0.33063794691280296,
+          2.195034561470952
+        ],
+        "quaternion": [
+          0.21986833788627314,
+          -0.09511306099604415,
+          -0.9694872351936773,
+          -0.052018462295710666
+        ]
+      },
+      "genuine_relative": {
+        "position": [
+          -7.288692246772977,
+          -0.32998223727782716,
+          2.1950472299970323
+        ],
+        "quaternion": [
+          0.21986833788627314,
+          -0.09511306099604415,
+          -0.9694872351936773,
+          -0.052018462295710666
+        ]
+      }
+    },
+    {
+      "mode": 3,
+      "converted_tick": 1773,
+      "genuine_tick": 1767,
+      "gameplay_state_age": 0.015625,
+      "viewmodel_timing_vector_exact": true,
+      "right_hand_relative_weapon_root_position_error": 1.9975478993703606,
+      "right_hand_relative_weapon_root_angle_error": 8.501238774674956,
+      "converted_relative": {
+        "position": [
+          17.85368677804477,
+          -8.346197457555645,
+          6.495946592788131
+        ],
+        "quaternion": [
+          -0.6432380293212477,
+          0.570485609166303,
+          0.3122700080019352,
+          0.40407728155829425
+        ]
+      },
+      "genuine_relative": {
+        "position": [
+          17.109080402896044,
+          -8.765930138033065,
+          4.69051494542342
+        ],
+        "quaternion": [
+          -0.6108196321114504,
+          0.5468139926195681,
+          0.3562140477320294,
+          0.44833624290374163
+        ]
+      }
+    },
+    {
+      "mode": 2,
+      "converted_tick": 1774,
+      "genuine_tick": 1768,
+      "gameplay_state_age": 0.03125,
+      "viewmodel_timing_vector_exact": true,
+      "right_hand_relative_weapon_root_position_error": 0.00025349804269190725,
+      "right_hand_relative_weapon_root_angle_error": 0.0,
+      "converted_relative": {
+        "position": [
+          -7.318185580553823,
+          -0.2978421496009564,
+          2.181456373808152
+        ],
+        "quaternion": [
+          0.22110205524623883,
+          -0.09462762457216765,
+          -0.9691926676776943,
+          -0.05315135702419091
+        ]
+      },
+      "genuine_relative": {
+        "position": [
+          -7.317993688712762,
+          -0.29768908852691456,
+          2.181519706947943
+        ],
+        "quaternion": [
+          0.22110205524623883,
+          -0.09462762457216765,
+          -0.9691926676776943,
+          -0.05315135702419091
+        ]
+      }
+    },
+    {
+      "mode": 3,
+      "converted_tick": 1774,
+      "genuine_tick": 1768,
+      "gameplay_state_age": 0.03125,
+      "viewmodel_timing_vector_exact": true,
+      "right_hand_relative_weapon_root_position_error": 2.859718631424897,
+      "right_hand_relative_weapon_root_angle_error": 10.06745106340003,
+      "converted_relative": {
+        "position": [
+          17.82342171642361,
+          -8.930415138049666,
+          8.15091889054229
+        ],
+        "quaternion": [
+          -0.659409655670189,
+          0.583262589270072,
+          0.28046555198466416,
+          0.3825215446439998
+        ]
+      },
+      "genuine_relative": {
+        "position": [
+          17.11712669960151,
+          -9.208648857790863,
+          5.393796478074912
+        ],
+        "quaternion": [
+          -0.6260094896008512,
+          0.5550534800697788,
+          0.3411946896395925,
+          0.4285019684363791
+        ]
+      }
+    }
+  ],
+  "matched": [
+    "Phoenix player and AK model/rig",
+    "Stationary, grounded, standing, healthy",
+    "Eye pitch0.09681702 and yaw-37.642242",
+    "Outgoing idle-C4 to incoming AK draw",
+    "Complete24-byte viewmodel timing vectors at the two draw points",
+    "Native gameplay-state ages1/64 and2/64"
+  ],
+  "unmatched": {
+    "converted_body_yaw": -47.999954,
+    "genuine_body_yaw": -37.642242,
+    "converted_eye_minus_body_yaw": 10.357712,
+    "genuine_eye_minus_body_yaw": 0.0,
+    "requested_c4_hold_ticks": 492,
+    "actual_c4_hold_ticks": [
+      495,
+      495,
+      494
+    ],
+    "exact_pre_switch_body_and_idle_clip_history_matched": false
+  },
+  "interpretation": "The normal console sequence reproduces the requested eyes and scalar/vector timing, but setang also turns the recorded body. Third-person draw remains8.50/10.07degrees different while HUD geometry remains within0.00066units. Body/view-relative orientation is still a confound, not a demonstrated attachment defect.",
+  "next": "Use normal view input that can alter eye yaw without resetting body orientation, with resulting SourceTV body/eye fields verified before scoring. Preserve the idle-grip result and do not patch entity angles, gameplay timestamps or body recipe fields to force a comparison.",
+  "retention": "Keep this929225-byte original control recording, its closed receipt, two bounded pose result files and compact source audits as current reproducible body-yaw investigation inputs. No copied runtime tree or full raw-field dump is retained.",
+  "converter_modified": false,
+  "frames_saved": 0,
+  "all_owned_processes_closed": true,
+  "all_owned_frame_controls_restored": true,
+  "renderer_qualified": false,
+  "grip_accuracy_qualified": false,
+  "conversion_qualified": false,
+  "promoted": false
+}

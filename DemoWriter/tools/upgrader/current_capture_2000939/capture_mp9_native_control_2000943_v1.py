@@ -179,16 +179,26 @@ def main():
     parser.add_argument('--switch-repeats',type=int,default=3)
     parser.add_argument('--switch-include-c4',action='store_true',help='Include embedded C4 in stationary draw-switch calibration')
     parser.add_argument('--switch-phase',choices=('draw','return','idle'),default='draw',help='Source-verified outgoing draw, draw-return or settled-idle phase')
+    parser.add_argument('--stationary-c4-ak-grip-control',action='store_true',help='Record stationary idle-C4 to AK switches with explicit view history')
+    parser.add_argument('--stationary-view-history',type=float,nargs=4,metavar=('PITCH0','YAW0','PITCH1','YAW1'),
+                        help='Bounded initial/final console view request; resulting source angles still require verification')
     args=parser.parse_args();fresh_directory(args.out)
     weapons=selected_weapons(args.weapons)
     catalog=weapon_controls(weapons,knife_variant=args.knife_variant);controls={w['weapon']:w for w in catalog['weapons']}
     switch_plan=None;switch_plan_name=None
-    io.require(sum((args.draw_switch_control,args.action_switch_control,args.return_reload_control))<=1,'Select one calibration mode')
-    if args.draw_switch_control or args.action_switch_control or args.return_reload_control:
+    io.require(sum((args.draw_switch_control,args.action_switch_control,args.return_reload_control,args.stationary_c4_ak_grip_control))<=1,'Select one calibration mode')
+    io.require((args.stationary_view_history is not None)==args.stationary_c4_ak_grip_control,
+               'Stationary view history requires the explicit C4/AK grip control')
+    if args.draw_switch_control or args.action_switch_control or args.return_reload_control or args.stationary_c4_ak_grip_control:
         io.require(len(weapons)==1 and controls[weapons[0]]['gear_slot']=='primary' and args.team==2 and not any((args.motion,args.redraws,args.crouched_redraws,
             args.running_redraws,args.walking_redraws,args.single_shots,args.secondary_shots,args.scope_control,
             args.grenade_control,args.c4_control,args.knife_variant)), 'Draw-switch control needs a stationary T with one initial primary gun')
-        if args.draw_switch_control:
+        if args.stationary_c4_ak_grip_control:
+            from ..stationary_c4_ak_grip_control_v1 import plan
+            io.require(args.switch_include_c4,'Stationary C4/AK control requires native spawn C4 supply')
+            switch_plan=plan(args.team,weapons[0],args.stationary_view_history,repeats=args.switch_repeats)
+            switch_plan_name='stationary_c4_ak_grip_control_v1.py'
+        elif args.draw_switch_control:
             from ..draw_switch_matrix_v1 import plan
             switch_plan=plan(args.team,args.switch_dwell,args.switch_repeats,include_c4=args.switch_include_c4,gun=weapons[0],phase=args.switch_phase)
             switch_plan_name='draw_switch_matrix_v1.py'
@@ -254,6 +264,8 @@ def main():
                 frames_saved=0,dll_injection=False,process_memory_writes=0,engine_function_calls=0,
                 samples=[],refusals=[],conversion_qualified=False,native_phase_qualified=False)
     report.update(motion_requested=args.motion,motion_windows=[],requested_weapons=weapons,requested_team=args.team)
+    report.update(stationary_c4_ak_grip_control_requested=args.stationary_c4_ak_grip_control,
+                  stationary_view_history_requested=args.stationary_view_history)
     report.update(fire_settle_seconds=args.fire_settle_seconds,normal_reload_requested=args.normal_reload)
     report['single_shots_requested']=args.single_shots
     report['secondary_shots_requested']=args.secondary_shots
@@ -497,7 +509,7 @@ def main():
                         key='control_only_fire_completion_witness'if args.return_reload_control else'control_only_draw_completion_witness'
                         point[key]=completion_witness
                         if completion_refusals:point['control_only_completion_read_refusals']=completion_refusals
-                    if step['role']in('anchor','incoming','settled'):
+                    if step['role']in('anchor','incoming','settled') or args.stationary_c4_ak_grip_control:
                         observed=observer.actor_once(index,wire)
                         point.update(actual_weapon_model=observed['weapon']['model_name'],
                             actual_weapon_handle=observed['active_weapon_wire_handle'])
