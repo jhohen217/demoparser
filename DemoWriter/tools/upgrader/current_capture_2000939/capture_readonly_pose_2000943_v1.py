@@ -54,6 +54,8 @@ def main(argv=None):
     parser.add_argument('--weapon-identity',action='store_true',help='Include paired schema-guarded item definition and subclass reads')
     parser.add_argument('--hud-pose-links',action='store_true',help='Read paired actual HUD arm/weapon cached bones alongside server models')
     parser.add_argument('--task-context',action='store_true',help='Read paired exact-build serialization context and actual resource-index width')
+    parser.add_argument('--task-resources',action='store_true',help='Read paired task resource names/IDs through the bound current resource system')
+    parser.add_argument('--task-resource-indices',type=int,nargs='+',help='Optional explicit subset instead of the full task resource table')
     parser.add_argument('--exact-seek',action='store_true',help='Rewind to checkpoint1, then seek with the engine pause flag and require the exact label')
     parser.add_argument('--observer-preroll-ticks',type=int,default=0,
                         help='Preselect pawn/camera this many ticks before the final exact seek (up to128); no rendered-phase claim')
@@ -62,6 +64,8 @@ def main(argv=None):
     parser.add_argument('--source-weapon-plan',type=Path,help='Source-wide plan supplying its demo, exact roster and larger tick extent')
     parser.add_argument('--probe-classes',nargs='+',help='Explicit diagnostic subset of weapon classes from --weapon-probe-plan')
     args = parser.parse_args(argv)
+    io.require(not args.task_resources or args.task_context,'Task resources require the bound task context')
+    io.require(not args.task_resource_indices or args.task_resources,'Resource indices require task resources')
     if args.source_weapon_plan:
         io.require(not any((args.weapon_probe_plan,args.control_recording,args.map_model_receipt,
                             args.demo,args.sha256,args.only_pawn,args.follow_player,args.run_seconds,
@@ -182,6 +186,16 @@ def main(argv=None):
     if args.observer_preroll_ticks:
         report['observer_preroll_source']=io.pin(Path(__file__).with_name('observer_preroll_2000943_v1.py'))
     report['fixed_frame_time']=args.fixed_frame_time
+    task_resource_names=None
+    if args.task_resources:
+        io.require(len(actors)==1,'Task-resource metadata requires one explicit actor')
+        resource_names_ref,resource_closure=io.document(io.SCRATCH/'current-body-graph-resource-closure-2000943-v1.json')
+        io.require(io.pin(resource_closure['bank']['environment']['vpk']['path'])==resource_closure['bank']['environment']['vpk'],
+                   'Task-resource graph closure belongs to another installed VPK')
+        task_resource_names=set(resource_closure['resources'])|{resource_closure['root']}
+        report['task_resource_names_source']=resource_names_ref
+        report['task_resource_reader_source']=io.pin(Path(__file__).with_name('readonly_task_resources_2000943_v1.py'))
+        report['requested_task_resource_indices']=args.task_resource_indices
     if args.task_context:
         report['task_context_source']=io.pin(Path(__file__).with_name('readonly_animtask_context_2000943_v1.py'))
     frame_controls=[]
@@ -384,6 +398,10 @@ def main(argv=None):
                             if args.task_context:
                                 from .readonly_animtask_context_2000943_v1 import task_context
                                 value['task_serialization_context']=task_context(observer,value)
+                                if args.task_resources:
+                                    from .readonly_task_resources_2000943_v1 import task_resources
+                                    value['task_resources']=task_resources(observer,value,value['task_serialization_context'],
+                                        task_resource_names,args.task_resource_indices)
                             if args.weapon_state:
                                 from .readonly_weapon_state_2000943_v1 import weapon_state
                                 value['native_weapon_state']=weapon_state(observer,value)
@@ -576,6 +594,12 @@ def main(argv=None):
             report['task_context_source_unchanged']=io.pin(report['task_context_source']['path'])==report['task_context_source']
             if not report['task_context_source_unchanged']:
                 report['state']='failed';report['failures'].append('Task-context reader source changed during capture')
+            save()
+        if args.task_resources:
+            report['task_resource_reader_unchanged']=io.pin(report['task_resource_reader_source']['path'])==report['task_resource_reader_source']
+            report['task_resource_names_source_unchanged']=io.pin(report['task_resource_names_source']['path'])==report['task_resource_names_source']
+            if not report['task_resource_reader_unchanged']or not report['task_resource_names_source_unchanged']:
+                report['state']='failed';report['failures'].append('Task-resource input changed during capture')
             save()
         if args.source_weapon_plan:
             report.update(original_source_unchanged=pin_demo(source_plan['source']['path'])==source_plan['source'],
