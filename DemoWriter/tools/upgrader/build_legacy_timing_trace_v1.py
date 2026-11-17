@@ -31,7 +31,7 @@ from .external_cs2_upgrader_v1 import source_weapon_events
 from .extract_legacy_action_intents_v1 import event_projection
 from .weapon_idle_driver_2000943_v1 import driver_profile
 from .source_grenade_intents_v1 import grenade_intent
-from .source_c4_intents_v1 import c4_intent
+from .source_c4_intents_v1 import c4_intent,c4_placement_edge
 from .source_gameplay_timestamp_v1 import state_timestamp
 from .installed_weapon_action_data_v1 import WeaponActionData
 from .scope_input_timing_v1 import compatible_scope_clock,scope_change,calibrated_scope_profile
@@ -156,7 +156,7 @@ def main(argv=None):
             elif status!='live_owned':sequence=None;reason='source_'+status;status='gap'
             else:
                 weapon=names.get(fields.get('m_iItemDefinitionIndex'))
-                actions=all_actions.get((wire,tick),[]);action=None;scope_input=False
+                actions=all_actions.get((wire,tick),[]);action=None;scope_input=False;placement=False
                 matches=[a for a in actions if a['weapon']['handle']==state['handle']]
                 if len(matches)>1:reason='same_tick_actions'
                 elif matches:
@@ -199,6 +199,7 @@ def main(argv=None):
                         try:
                             if action is not None:raise ValueError('Unexpected source C4 action event')
                             action=c4_intent(old_fields,fields)
+                            placement=c4_placement_edge(old_fields,fields)
                         except (ValueError,KeyError) as error:
                             reason='c4_source_intent';examples.setdefault(reason,str(error))
                 if reason:sequence=None;status='gap'
@@ -264,12 +265,13 @@ def main(argv=None):
                 try:
                     if scope_input and row['phase']not in('idle','draw_return'):
                         raise ValueError('Scope input interrupts unqualified source phase: '+row['phase'])
-                    if (action or seed or scope_input or state['handle']not in timestamps
+                    if (action or seed or scope_input or placement or state['handle']not in timestamps
                         or last_record is not None and last_record.get('state')!=row['gameplay_state']):
                         data=action_data.get(weapon)
                         if scope_input:
                             _,profile=calibrated_scope_profile();data=dict(data,scope_cooldown_seconds=profile['scope_cooldown_seconds'])
-                        timestamps[state['handle']]=state_timestamp(kind,'scope'if scope_input else action,server_tick=signals['origin']+tick,
+                        timestamps[state['handle']]=state_timestamp(kind,'c4_place'if placement else'scope'if scope_input else action,
+                            server_tick=signals['origin']+tick,previous_server_tick=signals['origin']+tick-1 if tick-1 in observed else None,
                             interval=signals['interval'],fields=fields,action_data=data,deploy=seed=='draw')
                 except(ValueError,KeyError)as error:
                     reason='gameplay_timestamp';examples.setdefault(reason,str(error));status='gap';sequence=None

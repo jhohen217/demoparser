@@ -1,0 +1,50 @@
+{
+  "schema": "placement-grenade-timestamp-retention-summary.v1",
+  "plan": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\placement-clock-retirement-2000943-v1\\plan-v2.json",
+    "bytes": 12046,
+    "sha256": "B0C7EB9A0DEF5FA2B5CBF1366964166F3F2F894E49CCE3B68DC47822C3DF139B"
+  },
+  "results": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\placement-clock-retirement-2000943-v1\\results.json",
+    "bytes": 2427,
+    "sha256": "DD08242233E94EB0D35FCC694A002386A961694356349BD15FB106DEB65EE030"
+  },
+  "metadata": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\placement-clock-retirement-2000943-v1\\metadata.json",
+    "bytes": 37773,
+    "sha256": "9E70C66DFF88ACA0DB89C8349AE09A693AFE88369278E04D7745D72AF1F68449"
+  },
+  "deleted_files": 23,
+  "deleted_bytes": 54232261,
+  "retained_failures": [],
+  "free_bytes": 320237494272,
+  "retained_negative_fixture": [
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\incgrenade-consumed-control-2000943-v1\\source-control.dem",
+      "bytes": 645513,
+      "sha256": "71AE4E3819571CE539F447C2268DEDDFE498A749F380CE53CB712006B8CA580B"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\damaged-incendiary-reference-2000943-v1\\reference.json",
+      "bytes": 264955,
+      "sha256": "3D1B6D51C3D42FAA2EAF6DE1E5A69A467D6BFE6378CEF020C6639843F60A51B3"
+    }
+  ],
+  "retained_prior_pose_baseline_reason": "Previous94-pose numeric baseline remains until body/grip/seam comparison is complete; the new100-point schedule samples different phases.",
+  "current_candidate": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-timing-timeline-pilot-2000943-v7\\pilot.dem",
+    "bytes": 19017402,
+    "sha256": "7AD009105BAF3AC94F40F336262AF57AB16D77FB147AF4194137CD7501DAF1AD"
+  },
+  "current_trace": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\legacy-r22-timing-trace-2000943-v27\\trace.json",
+    "bytes": 38923,
+    "sha256": "B94CB9C34B706EEB0863E766244EFF8935547BEA1B698E38A6405CBD67ADF3BC"
+  },
+  "current_signals": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\legacy-r22-timing-signals-2000943-v3\\signals.json",
+    "bytes": 99537,
+    "sha256": "2FD568C5EF691FA772DB80EB5DF7580C25518BE0D08FA5BB2FF13A02FFE0DDCD"
+  }
+}

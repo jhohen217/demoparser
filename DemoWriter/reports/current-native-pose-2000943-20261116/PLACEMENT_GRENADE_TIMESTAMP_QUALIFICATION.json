@@ -1,0 +1,1042 @@
+{
+  "schema": "source-placement-and-grenade-timestamp-qualification.v1",
+  "recorded_on": "2026-11-17",
+  "evidence_auditor": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\summarize_placement_clock_2000943_v1.py",
+    "bytes": 9396,
+    "sha256": "5D58DE1366B50E1C40E78946211834B1A4557C25C158F6904F9E8122FE2C23F8"
+  },
+  "sources": [
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\source_gameplay_timestamp_v1.py",
+      "bytes": 5518,
+      "sha256": "4B79A2A927A34CFEDE4FBADA780469BD8B8C38F6306A811C19BC1F0297F91118"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\source_c4_intents_v1.py",
+      "bytes": 1745,
+      "sha256": "F8308C2C163B0EE8F7B4F8C888F41FAC385344D3C344928DFAC042B4D355A13B"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\extract_legacy_timing_signals_v1.py",
+      "bytes": 13682,
+      "sha256": "9F2C3D24DD9BEC2BB23DC5EB27BFA4305646CEADAE72787841F26B7D8C3F797F"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\build_legacy_timing_trace_v1.py",
+      "bytes": 22856,
+      "sha256": "539AEC499EC0692624A6B947AF1C6FD69004A1FD1D18A3C796F22C6788D973B2"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\audit_viewmodel_switches_v1.py",
+      "bytes": 11472,
+      "sha256": "783DF75047382C5F60078DD95A45FA9D07948124518C8E8B25D14E07716CC9A7"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\prove_deleted_c4_sequence_v1.py",
+      "bytes": 8271,
+      "sha256": "B20EB86BBEC648C47B9B16F01503926DE83ED2A3C83E393474DD8F8B80247DF8"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\prove_deleted_grenade_sequence_v1.py",
+      "bytes": 7945,
+      "sha256": "5B09935D1046AADBC7BDE561D33239AEC9ECB0B4994667CB2908A7CA03D90FE0"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\prove_grenade_sequence_v1.py",
+      "bytes": 8737,
+      "sha256": "F6FB58F355FB37E6C3E38F834308820BFC447BD58E852A3253ECD8C325DE8B56"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\capture_mp9_native_control_2000943_v1.py",
+      "bytes": 47385,
+      "sha256": "735323308981804E7889364419503DF30FA843FD62BEB2F2B4079C3DF6DFCF51"
+    }
+  ],
+  "proofs": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\placement-and-grenade-clock-proofs-2000943-v3.json",
+    "bytes": 53548,
+    "sha256": "A0B6ED1D0BE4C4E178BA88F617B47DB80C1DA9DD3FBA61957708E46AFDCBD362"
+  },
+  "prior_regression": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\placement-grenade-prior-regression-2000943-v2.json",
+    "bytes": 312035,
+    "sha256": "3C71C65783BA307A85DCF8E2390F0324BC0BB9E8751C9A622B746BDBBB8BEE2F"
+  },
+  "tests": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\placement-grenade-tests-2000943-v2.json",
+    "bytes": 6216,
+    "sha256": "6A42178AC0DA9B9A5BAC2109FA422B215FC406179DAE9476F7E7FD5C2071A3C3"
+  },
+  "scalar_timestamp_observations_exact": 12804,
+  "scored_control_ticks": 6308,
+  "new_unique_control_ticks": 1590,
+  "previous_unique_control_ticks": 81011,
+  "total_unique_vector_state_control_ticks": 82601,
+  "all_six_grenade_types": [
+    "weapon_decoy",
+    "weapon_flashbang",
+    "weapon_hegrenade",
+    "weapon_incgrenade",
+    "weapon_molotov",
+    "weapon_smokegrenade"
+  ],
+  "current_c4_placement_edges": [
+    2460,
+    3605
+  ],
+  "original_c4_placement_edge": 6051,
+  "timestamp_rules": {
+    "c4": "Observed placement flag edge resets scalar time without restarting the compiled clip clock.",
+    "grenade_charge": "Accepted pin edge uses the dense previous recorded server clock; gaps are rejected.",
+    "grenade_throw": "Invert the recorded f32 launch deadline using the native-qualified f32 0.1-second delay; soft throws do not require a shot timestamp."
+  },
+  "previous_deletion_controls": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\deleted-switch-updated-proofs-2000943-v1.json",
+    "bytes": 153499,
+    "sha256": "9B265A2FE14BD30C0D0FD44AB3375AF6E569EC1C0CB7B6A51E0B95CCCB0E1457"
+  },
+  "prior_deletion_vectors_states_windows_and_actions_unchanged": true,
+  "independent_new_native_controls": [
+    {
+      "receipt": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\smokegrenade-consumed-control-2000943-v1\\result.json",
+        "bytes": 710455,
+        "sha256": "124068AEEE929366E80E0ACDC8446225029B89B0F98B76BC36303BEDFEF36EAA"
+      },
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\smokegrenade-consumed-control-2000943-v1\\source-control.dem",
+        "bytes": 759922,
+        "sha256": "A6C84DAD94A74C205161BFBD9F06A96E3F6A6A053273F001CB17FF36EA26BEA6"
+      },
+      "owned_closed_zero": true,
+      "damage_audit": "Independently checked by proof scorer; no damage/death events."
+    },
+    {
+      "receipt": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\incgrenade-consumed-control-2000943-v4\\result.json",
+        "bytes": 718744,
+        "sha256": "4914F6B4FBA934318CD3127ECBF3753C534E6CDC23FA6DDC5FBCB919B6968CA4"
+      },
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\incgrenade-consumed-control-2000943-v4\\source-control.dem",
+        "bytes": 755559,
+        "sha256": "801206FFB37089D8A1F5ABB6EE2BA6C9615437AF8B3A9E9FFC7D2E04C31363A4"
+      },
+      "owned_closed_zero": true,
+      "damage_audit": {
+        "damage_or_death_events": 0,
+        "undamaged": true,
+        "source": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\incgrenade-consumed-control-2000943-v4\\source-control.dem",
+          "bytes": 755559,
+          "sha256": "801206FFB37089D8A1F5ABB6EE2BA6C9615437AF8B3A9E9FFC7D2E04C31363A4"
+        },
+        "console_settings_are_not_a_damage_witness": true
+      }
+    },
+    {
+      "receipt": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\decoy-consumed-control-2000943-v1\\result.json",
+        "bytes": 721896,
+        "sha256": "72FB9A6FDB20667204B8A381E331C24487EB3B4EB606BC4AC84CE45B20C2183E"
+      },
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\decoy-consumed-control-2000943-v1\\source-control.dem",
+        "bytes": 738594,
+        "sha256": "DB27476B258EFA852779F77579868B44ED798349236D196ED5A436190678E60F"
+      },
+      "owned_closed_zero": true,
+      "damage_audit": {
+        "damage_or_death_events": 0,
+        "undamaged": true,
+        "source": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\decoy-consumed-control-2000943-v1\\source-control.dem",
+          "bytes": 738594,
+          "sha256": "DB27476B258EFA852779F77579868B44ED798349236D196ED5A436190678E60F"
+        },
+        "console_settings_are_not_a_damage_witness": true
+      }
+    }
+  ],
+  "damaged_native_control_rejection": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\damaged-incendiary-rejection-2000943-v1.json",
+    "bytes": 548,
+    "sha256": "A8142780DEF43A3A4E6843174DAFC582E4B872F17544E9D796829F140A25C614"
+  },
+  "incendiary_control_fix": "Installed server exposes separate inferno_damage_ct. Both inferno damage settings and grenade self-damage reduction are read back at zero; source events independently reject damage/deaths. God-command experiments were not accepted calibration and are absent from the implementation.",
+  "legacy_trace": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\legacy-r22-timing-trace-2000943-v27\\trace.json",
+    "bytes": 38923,
+    "sha256": "B94CB9C34B706EEB0863E766244EFF8935547BEA1B698E38A6405CBD67ADF3BC"
+  },
+  "legacy_counts": {
+    "not_required_dead": 24021,
+    "built_pending_native": 41514,
+    "gap": 165
+  },
+  "remaining_gap_reasons": {
+    "unknown_outgoing_context": 15,
+    "opening_knife_phase": 95,
+    "opening_transient": 55
+  },
+  "legacy_comparison": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\placement-grenade-trace-comparison-2000943-v1.json",
+    "bytes": 77592,
+    "sha256": "F661C0B889C4B56D0162112C8D9DFEB3C9C02351CF1A0EE02636E2BD786AD62A"
+  },
+  "active_timestamp_snapshots_changed": 483,
+  "timestamp_change_items": {
+    "44": 190,
+    "45": 120,
+    "46": 62,
+    "49": 40,
+    "48": 42,
+    "43": 29
+  },
+  "source_inputs_unchanged_except_placement_operand": 65660,
+  "all_recipe_vectors_and_states_unchanged": true,
+  "full_timeline_cpu": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-timing-timeline-pilot-2000943-v7\\pilot.json",
+    "bytes": 24635,
+    "sha256": "EF9DC80C7CDF6DDB1BBEAC38E90C7DE6258B5F463BC35B8FD728649EF7A72BF4"
+  },
+  "packet_impact": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\placement-grenade-packet-impact-2000943-v1.json",
+    "bytes": 24280,
+    "sha256": "8672E20614C1250E9092B024A5796AA9E972B82E7BE2C464D36ED0D636E53313"
+  },
+  "native_playback": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\placement-clock-full-playback-2000943-v1\\result.json",
+    "bytes": 73201,
+    "sha256": "C520D2DB9CB4BD21ECB332E68A0A086AE602BCAC9ACBDB48C24386653F5BC09F"
+  },
+  "native_probe": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\placement-clock-native-probes-2000943-v1\\result.json",
+    "bytes": 18178246,
+    "sha256": "B4DE0AF787920697231793D321E3AAD4C659C6474F36F523703E2154ADCC7270"
+  },
+  "model_audit": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\placement-clock-native-probe-plan-2000943-v1\\native-audit.json",
+    "bytes": 157065,
+    "sha256": "C6368F08C8356F82952B13F06CE05D752F8D72588849451880654FE24C600400"
+  },
+  "native_source_state_and_timestamp_checks": [
+    {
+      "pawn": 302,
+      "tick": 1526,
+      "mode": 2,
+      "handle": 13631990,
+      "state": 50,
+      "timestamp": 2156.5625
+    },
+    {
+      "pawn": 213,
+      "tick": 1560,
+      "mode": 2,
+      "handle": 5161294,
+      "state": 50,
+      "timestamp": 2156.328125
+    },
+    {
+      "pawn": 211,
+      "tick": 1666,
+      "mode": 2,
+      "handle": 13205624,
+      "state": 50,
+      "timestamp": 2156.328125
+    },
+    {
+      "pawn": 381,
+      "tick": 1735,
+      "mode": 2,
+      "handle": 16613569,
+      "state": 50,
+      "timestamp": 2156.96875
+    },
+    {
+      "pawn": 143,
+      "tick": 1999,
+      "mode": 2,
+      "handle": 16269497,
+      "state": 50,
+      "timestamp": 2160.671875
+    },
+    {
+      "pawn": 298,
+      "tick": 2462,
+      "mode": 2,
+      "handle": 12174322,
+      "state": 50,
+      "timestamp": 2173.359375
+    },
+    {
+      "pawn": 177,
+      "tick": 2762,
+      "mode": 2,
+      "handle": 3539150,
+      "state": 50,
+      "timestamp": 2171.796875
+    },
+    {
+      "pawn": 152,
+      "tick": 2790,
+      "mode": 2,
+      "handle": 14795202,
+      "state": 50,
+      "timestamp": 2178.9375
+    },
+    {
+      "pawn": 298,
+      "tick": 2833,
+      "mode": 2,
+      "handle": 15827031,
+      "state": 50,
+      "timestamp": 2176.046875
+    },
+    {
+      "pawn": 143,
+      "tick": 2850,
+      "mode": 2,
+      "handle": 2687139,
+      "state": 50,
+      "timestamp": 2178.96875
+    },
+    {
+      "pawn": 213,
+      "tick": 2921,
+      "mode": 2,
+      "handle": 6078971,
+      "state": 50,
+      "timestamp": 2179.625
+    },
+    {
+      "pawn": 95,
+      "tick": 3158,
+      "mode": 2,
+      "handle": 5128550,
+      "state": 50,
+      "timestamp": 2184.15625
+    },
+    {
+      "pawn": 326,
+      "tick": 4868,
+      "mode": 2,
+      "handle": 15335547,
+      "state": 50,
+      "timestamp": 2206.875
+    },
+    {
+      "pawn": 143,
+      "tick": 5079,
+      "mode": 2,
+      "handle": 1541042,
+      "state": 50,
+      "timestamp": 2210.65625
+    },
+    {
+      "pawn": 302,
+      "tick": 5268,
+      "mode": 2,
+      "handle": 934129,
+      "state": 50,
+      "timestamp": 2215.625
+    },
+    {
+      "pawn": 143,
+      "tick": 5527,
+      "mode": 2,
+      "handle": 1015929,
+      "state": 50,
+      "timestamp": 2221.609375
+    },
+    {
+      "pawn": 143,
+      "tick": 6226,
+      "mode": 2,
+      "handle": 14107372,
+      "state": 50,
+      "timestamp": 2231.75
+    },
+    {
+      "pawn": 211,
+      "tick": 3099,
+      "mode": 2,
+      "handle": 7422958,
+      "state": 50,
+      "timestamp": 2183.65625
+    },
+    {
+      "pawn": 211,
+      "tick": 3100,
+      "mode": 2,
+      "handle": 7422958,
+      "state": 200,
+      "timestamp": 2183.84375
+    },
+    {
+      "pawn": 211,
+      "tick": 3101,
+      "mode": 2,
+      "handle": 7422958,
+      "state": 200,
+      "timestamp": 2183.84375
+    },
+    {
+      "pawn": 211,
+      "tick": 3169,
+      "mode": 2,
+      "handle": 7422958,
+      "state": 201,
+      "timestamp": 2184.625
+    },
+    {
+      "pawn": 211,
+      "tick": 3170,
+      "mode": 2,
+      "handle": 7422958,
+      "state": 202,
+      "timestamp": 2184.940673828125
+    },
+    {
+      "pawn": 211,
+      "tick": 3171,
+      "mode": 2,
+      "handle": 7422958,
+      "state": 202,
+      "timestamp": 2184.940673828125
+    },
+    {
+      "pawn": 143,
+      "tick": 2892,
+      "mode": 2,
+      "handle": 2687139,
+      "state": 50,
+      "timestamp": 2178.96875
+    },
+    {
+      "pawn": 143,
+      "tick": 2893,
+      "mode": 2,
+      "handle": 2687139,
+      "state": 200,
+      "timestamp": 2180.609375
+    },
+    {
+      "pawn": 143,
+      "tick": 2894,
+      "mode": 2,
+      "handle": 2687139,
+      "state": 200,
+      "timestamp": 2180.609375
+    },
+    {
+      "pawn": 143,
+      "tick": 2946,
+      "mode": 2,
+      "handle": 2687139,
+      "state": 201,
+      "timestamp": 2181.390625
+    },
+    {
+      "pawn": 143,
+      "tick": 2947,
+      "mode": 2,
+      "handle": 2687139,
+      "state": 202,
+      "timestamp": 2181.454345703125
+    },
+    {
+      "pawn": 143,
+      "tick": 2948,
+      "mode": 2,
+      "handle": 2687139,
+      "state": 202,
+      "timestamp": 2181.454345703125
+    },
+    {
+      "pawn": 143,
+      "tick": 5528,
+      "mode": 2,
+      "handle": 1015929,
+      "state": 50,
+      "timestamp": 2221.609375
+    },
+    {
+      "pawn": 143,
+      "tick": 5529,
+      "mode": 2,
+      "handle": 1015929,
+      "state": 200,
+      "timestamp": 2221.796875
+    },
+    {
+      "pawn": 143,
+      "tick": 5530,
+      "mode": 2,
+      "handle": 1015929,
+      "state": 200,
+      "timestamp": 2221.796875
+    },
+    {
+      "pawn": 143,
+      "tick": 5584,
+      "mode": 2,
+      "handle": 1015929,
+      "state": 200,
+      "timestamp": 2221.796875
+    },
+    {
+      "pawn": 143,
+      "tick": 5585,
+      "mode": 2,
+      "handle": 1015929,
+      "state": 202,
+      "timestamp": 2222.677734375
+    },
+    {
+      "pawn": 143,
+      "tick": 5586,
+      "mode": 2,
+      "handle": 1015929,
+      "state": 202,
+      "timestamp": 2222.677734375
+    },
+    {
+      "pawn": 95,
+      "tick": 3187,
+      "mode": 2,
+      "handle": 5128550,
+      "state": 50,
+      "timestamp": 2184.15625
+    },
+    {
+      "pawn": 95,
+      "tick": 3188,
+      "mode": 2,
+      "handle": 5128550,
+      "state": 200,
+      "timestamp": 2185.21875
+    },
+    {
+      "pawn": 95,
+      "tick": 3189,
+      "mode": 2,
+      "handle": 5128550,
+      "state": 200,
+      "timestamp": 2185.21875
+    },
+    {
+      "pawn": 95,
+      "tick": 3229,
+      "mode": 2,
+      "handle": 5128550,
+      "state": 200,
+      "timestamp": 2185.21875
+    },
+    {
+      "pawn": 95,
+      "tick": 3230,
+      "mode": 2,
+      "handle": 5128550,
+      "state": 202,
+      "timestamp": 2185.890625
+    },
+    {
+      "pawn": 95,
+      "tick": 3231,
+      "mode": 2,
+      "handle": 5128550,
+      "state": 202,
+      "timestamp": 2185.890625
+    },
+    {
+      "pawn": 213,
+      "tick": 3038,
+      "mode": 2,
+      "handle": 6078971,
+      "state": 50,
+      "timestamp": 2179.625
+    },
+    {
+      "pawn": 213,
+      "tick": 3039,
+      "mode": 2,
+      "handle": 6078971,
+      "state": 200,
+      "timestamp": 2182.890625
+    },
+    {
+      "pawn": 213,
+      "tick": 3040,
+      "mode": 2,
+      "handle": 6078971,
+      "state": 200,
+      "timestamp": 2182.890625
+    },
+    {
+      "pawn": 213,
+      "tick": 3044,
+      "mode": 2,
+      "handle": 6078971,
+      "state": 200,
+      "timestamp": 2182.890625
+    },
+    {
+      "pawn": 213,
+      "tick": 3045,
+      "mode": 2,
+      "handle": 6078971,
+      "state": 202,
+      "timestamp": 2182.994384765625
+    },
+    {
+      "pawn": 213,
+      "tick": 3046,
+      "mode": 2,
+      "handle": 6078971,
+      "state": 202,
+      "timestamp": 2182.994384765625
+    },
+    {
+      "pawn": 143,
+      "tick": 6050,
+      "mode": 2,
+      "handle": 13631990,
+      "state": 300,
+      "timestamp": 2227.46875
+    },
+    {
+      "pawn": 143,
+      "tick": 6051,
+      "mode": 2,
+      "handle": 13631990,
+      "state": 300,
+      "timestamp": 2229.96875
+    },
+    {
+      "pawn": 143,
+      "tick": 6052,
+      "mode": 2,
+      "handle": 13631990,
+      "state": 300,
+      "timestamp": 2229.96875
+    },
+    {
+      "pawn": 302,
+      "tick": 1526,
+      "mode": 3,
+      "handle": 13631990,
+      "state": 50,
+      "timestamp": 2156.5625
+    },
+    {
+      "pawn": 213,
+      "tick": 1560,
+      "mode": 3,
+      "handle": 5161294,
+      "state": 50,
+      "timestamp": 2156.328125
+    },
+    {
+      "pawn": 211,
+      "tick": 1666,
+      "mode": 3,
+      "handle": 13205624,
+      "state": 50,
+      "timestamp": 2156.328125
+    },
+    {
+      "pawn": 381,
+      "tick": 1735,
+      "mode": 3,
+      "handle": 16613569,
+      "state": 50,
+      "timestamp": 2156.96875
+    },
+    {
+      "pawn": 143,
+      "tick": 1999,
+      "mode": 3,
+      "handle": 16269497,
+      "state": 50,
+      "timestamp": 2160.671875
+    },
+    {
+      "pawn": 298,
+      "tick": 2462,
+      "mode": 3,
+      "handle": 12174322,
+      "state": 50,
+      "timestamp": 2173.359375
+    },
+    {
+      "pawn": 177,
+      "tick": 2762,
+      "mode": 3,
+      "handle": 3539150,
+      "state": 50,
+      "timestamp": 2171.796875
+    },
+    {
+      "pawn": 152,
+      "tick": 2790,
+      "mode": 3,
+      "handle": 14795202,
+      "state": 50,
+      "timestamp": 2178.9375
+    },
+    {
+      "pawn": 298,
+      "tick": 2833,
+      "mode": 3,
+      "handle": 15827031,
+      "state": 50,
+      "timestamp": 2176.046875
+    },
+    {
+      "pawn": 143,
+      "tick": 2850,
+      "mode": 3,
+      "handle": 2687139,
+      "state": 50,
+      "timestamp": 2178.96875
+    },
+    {
+      "pawn": 213,
+      "tick": 2921,
+      "mode": 3,
+      "handle": 6078971,
+      "state": 50,
+      "timestamp": 2179.625
+    },
+    {
+      "pawn": 95,
+      "tick": 3158,
+      "mode": 3,
+      "handle": 5128550,
+      "state": 50,
+      "timestamp": 2184.15625
+    },
+    {
+      "pawn": 326,
+      "tick": 4868,
+      "mode": 3,
+      "handle": 15335547,
+      "state": 50,
+      "timestamp": 2206.875
+    },
+    {
+      "pawn": 143,
+      "tick": 5079,
+      "mode": 3,
+      "handle": 1541042,
+      "state": 50,
+      "timestamp": 2210.65625
+    },
+    {
+      "pawn": 302,
+      "tick": 5268,
+      "mode": 3,
+      "handle": 934129,
+      "state": 50,
+      "timestamp": 2215.625
+    },
+    {
+      "pawn": 143,
+      "tick": 5527,
+      "mode": 3,
+      "handle": 1015929,
+      "state": 50,
+      "timestamp": 2221.609375
+    },
+    {
+      "pawn": 143,
+      "tick": 6226,
+      "mode": 3,
+      "handle": 14107372,
+      "state": 50,
+      "timestamp": 2231.75
+    },
+    {
+      "pawn": 211,
+      "tick": 3099,
+      "mode": 3,
+      "handle": 7422958,
+      "state": 50,
+      "timestamp": 2183.65625
+    },
+    {
+      "pawn": 211,
+      "tick": 3100,
+      "mode": 3,
+      "handle": 7422958,
+      "state": 200,
+      "timestamp": 2183.84375
+    },
+    {
+      "pawn": 211,
+      "tick": 3101,
+      "mode": 3,
+      "handle": 7422958,
+      "state": 200,
+      "timestamp": 2183.84375
+    },
+    {
+      "pawn": 211,
+      "tick": 3169,
+      "mode": 3,
+      "handle": 7422958,
+      "state": 201,
+      "timestamp": 2184.625
+    },
+    {
+      "pawn": 211,
+      "tick": 3170,
+      "mode": 3,
+      "handle": 7422958,
+      "state": 202,
+      "timestamp": 2184.940673828125
+    },
+    {
+      "pawn": 211,
+      "tick": 3171,
+      "mode": 3,
+      "handle": 7422958,
+      "state": 202,
+      "timestamp": 2184.940673828125
+    },
+    {
+      "pawn": 143,
+      "tick": 2892,
+      "mode": 3,
+      "handle": 2687139,
+      "state": 50,
+      "timestamp": 2178.96875
+    },
+    {
+      "pawn": 143,
+      "tick": 2893,
+      "mode": 3,
+      "handle": 2687139,
+      "state": 200,
+      "timestamp": 2180.609375
+    },
+    {
+      "pawn": 143,
+      "tick": 2894,
+      "mode": 3,
+      "handle": 2687139,
+      "state": 200,
+      "timestamp": 2180.609375
+    },
+    {
+      "pawn": 143,
+      "tick": 2946,
+      "mode": 3,
+      "handle": 2687139,
+      "state": 201,
+      "timestamp": 2181.390625
+    },
+    {
+      "pawn": 143,
+      "tick": 2947,
+      "mode": 3,
+      "handle": 2687139,
+      "state": 202,
+      "timestamp": 2181.454345703125
+    },
+    {
+      "pawn": 143,
+      "tick": 2948,
+      "mode": 3,
+      "handle": 2687139,
+      "state": 202,
+      "timestamp": 2181.454345703125
+    },
+    {
+      "pawn": 143,
+      "tick": 5528,
+      "mode": 3,
+      "handle": 1015929,
+      "state": 50,
+      "timestamp": 2221.609375
+    },
+    {
+      "pawn": 143,
+      "tick": 5529,
+      "mode": 3,
+      "handle": 1015929,
+      "state": 200,
+      "timestamp": 2221.796875
+    },
+    {
+      "pawn": 143,
+      "tick": 5530,
+      "mode": 3,
+      "handle": 1015929,
+      "state": 200,
+      "timestamp": 2221.796875
+    },
+    {
+      "pawn": 143,
+      "tick": 5584,
+      "mode": 3,
+      "handle": 1015929,
+      "state": 200,
+      "timestamp": 2221.796875
+    },
+    {
+      "pawn": 143,
+      "tick": 5585,
+      "mode": 3,
+      "handle": 1015929,
+      "state": 202,
+      "timestamp": 2222.677734375
+    },
+    {
+      "pawn": 143,
+      "tick": 5586,
+      "mode": 3,
+      "handle": 1015929,
+      "state": 202,
+      "timestamp": 2222.677734375
+    },
+    {
+      "pawn": 95,
+      "tick": 3187,
+      "mode": 3,
+      "handle": 5128550,
+      "state": 50,
+      "timestamp": 2184.15625
+    },
+    {
+      "pawn": 95,
+      "tick": 3188,
+      "mode": 3,
+      "handle": 5128550,
+      "state": 200,
+      "timestamp": 2185.21875
+    },
+    {
+      "pawn": 95,
+      "tick": 3189,
+      "mode": 3,
+      "handle": 5128550,
+      "state": 200,
+      "timestamp": 2185.21875
+    },
+    {
+      "pawn": 95,
+      "tick": 3229,
+      "mode": 3,
+      "handle": 5128550,
+      "state": 200,
+      "timestamp": 2185.21875
+    },
+    {
+      "pawn": 95,
+      "tick": 3230,
+      "mode": 3,
+      "handle": 5128550,
+      "state": 202,
+      "timestamp": 2185.890625
+    },
+    {
+      "pawn": 95,
+      "tick": 3231,
+      "mode": 3,
+      "handle": 5128550,
+      "state": 202,
+      "timestamp": 2185.890625
+    },
+    {
+      "pawn": 213,
+      "tick": 3038,
+      "mode": 3,
+      "handle": 6078971,
+      "state": 50,
+      "timestamp": 2179.625
+    },
+    {
+      "pawn": 213,
+      "tick": 3039,
+      "mode": 3,
+      "handle": 6078971,
+      "state": 200,
+      "timestamp": 2182.890625
+    },
+    {
+      "pawn": 213,
+      "tick": 3040,
+      "mode": 3,
+      "handle": 6078971,
+      "state": 200,
+      "timestamp": 2182.890625
+    },
+    {
+      "pawn": 213,
+      "tick": 3044,
+      "mode": 3,
+      "handle": 6078971,
+      "state": 200,
+      "timestamp": 2182.890625
+    },
+    {
+      "pawn": 213,
+      "tick": 3045,
+      "mode": 3,
+      "handle": 6078971,
+      "state": 202,
+      "timestamp": 2182.994384765625
+    },
+    {
+      "pawn": 213,
+      "tick": 3046,
+      "mode": 3,
+      "handle": 6078971,
+      "state": 202,
+      "timestamp": 2182.994384765625
+    },
+    {
+      "pawn": 143,
+      "tick": 6050,
+      "mode": 3,
+      "handle": 13631990,
+      "state": 300,
+      "timestamp": 2227.46875
+    },
+    {
+      "pawn": 143,
+      "tick": 6051,
+      "mode": 3,
+      "handle": 13631990,
+      "state": 300,
+      "timestamp": 2229.96875
+    },
+    {
+      "pawn": 143,
+      "tick": 6052,
+      "mode": 3,
+      "handle": 13631990,
+      "state": 300,
+      "timestamp": 2229.96875
+    }
+  ],
+  "native_model_samples": 100,
+  "native_model_groups": 17,
+  "both_elbows_nearly_straight": 0,
+  "limits": {
+    "clock_kind": "Viewmodel synchronization/scalar gameplay timing, not body CNmTaskSystem recipes.",
+    "all_source_timing_covered": false,
+    "continuous_body_grip_seams_qualified": false,
+    "rendered_presentation_qualified": false,
+    "production_integration_complete": false,
+    "conversion_qualified": false,
+    "promoted": false
+  },
+  "next": [
+    "Resolve remaining15 outgoing,95 opening-knife and55 opening-transient source ticks.",
+    "Complete continuous body/grip/seam and presentation qualification, independent-family/full-match coverage, and production integration."
+  ]
+}

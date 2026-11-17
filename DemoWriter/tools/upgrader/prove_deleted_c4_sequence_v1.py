@@ -8,7 +8,7 @@ from .current_graph_resource_bank_v1 import ResourceBank
 from .demo_file_io_v1 import pin_demo
 from .dockcase_output_path_v1 import fresh_directory
 from .source_weapon_timing_sequence_v1 import SourceWeaponTimingSequence
-from .source_c4_intents_v1 import c4_intent
+from .source_c4_intents_v1 import c4_intent,c4_placement_edge
 from .c4_timing_clock_v1 import C4TimingClock
 from .installed_item_models_v1 import item_models
 from .source_gameplay_timestamp_v1 import state_timestamp
@@ -43,11 +43,13 @@ def prove(references,bank):
     seq=SourceWeaponTimingSequence(bank,pawn_index=pawn['index'],class_id=pawn['class_id'],serial=pawn['serial'],
         interval=firstdoc['interval'],action_scale=1,empty_overlay_tracks=True)
     identity=tuple(pawn[k]for k in('index','class_id','serial'));previous=None;first=None;actions=[];deleted=[];bad=[]
-    timestamp=None;prior_state=None;predecessor_time_misses=[];incoming_time_checks=0
+    timestamp=None;prior_state=None;predecessor_time_misses=[];incoming_time_checks=0;placements=[]
     for tick in ticks:
         s=samples[tick];h=s['active_handle'];fields=s['weapon_states'][str(h)];item=fields['m_iItemDefinitionIndex']
-        action=None;changed=previous is None or previous['active_handle']!=h
-        if item==49 and not changed:action=c4_intent(previous['weapon_states'][str(h)],fields)
+        action=None;placement=False;changed=previous is None or previous['active_handle']!=h
+        if item==49 and not changed:
+            action=c4_intent(previous['weapon_states'][str(h)],fields)
+            placement=c4_placement_edge(previous['weapon_states'][str(h)],fields)
         if first is None:
             if action!='c4_plant':previous=s;continue
             profile=C4TimingClock(bank,first_tick=tick,interval=firstdoc['interval'],action_scale=1).profile
@@ -65,8 +67,8 @@ def prove(references,bank):
         row=seq.advance(tick=tick,identity=identity,weapon_handle=h,weapon=names[item],ammo=fields.get('m_iClip1'),
             seed=seed,action=action,server_tick=s['recorded_server_tick'],
             outgoing_disposition='deleted_predecessor'if removal else'owned')
-        if timestamp is None or changed or action or row['gameplay_state']!=prior_state:
-            timestamp=state_timestamp(seq.kind,action,server_tick=s['recorded_server_tick'],
+        if timestamp is None or changed or action or placement or row['gameplay_state']!=prior_state:
+            timestamp=state_timestamp(seq.kind,'c4_place'if placement else action,server_tick=s['recorded_server_tick'],
                 interval=firstdoc['interval'],fields=fields,deploy=changed)
         native_time=f32(fields['m_flWeaponGameplayAnimStateTimestamp'])
         if deleted or removal:
@@ -84,11 +86,15 @@ def prove(references,bank):
                 'Living outgoing scalar state differs')
         io.require(seq.snapshot(tick=tick,identity=identity)==row,'Checkpoint advanced the clock')
         if action:actions.append(dict(tick=tick,action=action))
+        if placement:placements.append(tick)
         previous=s;prior_state=row['gameplay_state']
     io.require(not bad,'Plant/deletion vectors differ: '+str(bad[:8]))
+    io.require(not predecessor_time_misses,'Predecessor C4 gameplay timestamps differ: '+str(predecessor_time_misses[:8]))
+    io.require(len(placements)==1,'One source-observed completed-plant placement edge required')
     io.require(len(deleted)==1 and len(actions)>=4,'A complete plant/deletion and prior source actions required')
     return dict(source=source,references=[r for r,d in docs],window=[first,ticks[-1]],ticks=ticks[-1]-first+1,
         full_vectors_exact=ticks[-1]-first+1,gameplay_states_exact=ticks[-1]-first+1,
+        full_gameplay_timestamps_exact=ticks[-1]-first+1,placement_ticks=placements,
         incoming_gameplay_timestamps_exact=incoming_time_checks,
         predecessor_timestamp_mismatches=predecessor_time_misses,
         predecessor_timestamp_qualified=not predecessor_time_misses,

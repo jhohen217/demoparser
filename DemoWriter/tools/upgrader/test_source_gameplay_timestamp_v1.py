@@ -4,6 +4,30 @@ from .source_gameplay_timestamp_v1 import state_timestamp
 
 
 class SourceGameplayTimestampTests(unittest.TestCase):
+    def test_native_grenade_input_clocks_include_soft_throws_without_shot_times(self):
+        self.assertEqual(state_timestamp('grenade','grenade_charge',server_tick=1863,previous_server_tick=1862,
+            interval=1/64,fields=dict(m_bPinPulled=True,m_fThrowTime=0,m_fLastShotTime=0)),29.09375)
+        for tick,deadline,expected in((1974,30.928125,30.828125),(2411,37.75625,37.65625),(2849,44.6,44.5)):
+            self.assertEqual(state_timestamp('grenade','grenade_throw',server_tick=tick,interval=1/64,
+                fields=dict(m_bPinPulled=False,m_fThrowTime=deadline,m_fLastShotTime=0)),expected)
+
+    def test_grenade_input_clocks_refuse_gaps_and_unrelated_deadlines(self):
+        args=dict(server_tick=1863,interval=1/64,fields=dict(m_bPinPulled=True,m_fThrowTime=0))
+        for clock in(None,1861,1863):
+            with self.assertRaises(ValueError):state_timestamp('grenade','grenade_charge',previous_server_tick=clock,**args)
+        for fields in(dict(m_bPinPulled=True,m_fThrowTime=30.928125),
+                      dict(m_bPinPulled=False,m_fThrowTime=0),dict(m_bPinPulled=False,m_fThrowTime=float('nan')),
+                      dict(m_bPinPulled=False,m_fThrowTime=20)):
+            with self.assertRaises(ValueError):state_timestamp('grenade','grenade_throw',server_tick=1974,interval=1/64,fields=fields)
+
+    def test_c4_placement_requires_the_actual_source_phase_flag(self):
+        args=dict(server_tick=2599,interval=1/64)
+        self.assertEqual(state_timestamp('c4','c4_place',**args,
+            fields=dict(m_bBombPlacedAnimation=True,m_bStartedArming=True)),40.609375)
+        for fields in({},dict(m_bBombPlacedAnimation=False,m_bStartedArming=True),
+                       dict(m_bBombPlacedAnimation=True,m_bStartedArming=False)):
+            with self.assertRaises(ValueError):state_timestamp('c4','c4_place',**args,fields=fields)
+
     def test_primary_attacks_use_shot_clock_while_other_transitions_use_server_clock(self):
         fields=dict(m_fLastShotTime=9.984375,m_flWeaponGameplayAnimStateTimestamp=999)
         args=dict(server_tick=640,interval=1/64,fields=fields)

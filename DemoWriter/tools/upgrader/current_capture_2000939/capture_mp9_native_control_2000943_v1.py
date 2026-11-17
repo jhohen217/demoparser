@@ -322,14 +322,17 @@ def main():
              'mp_ignore_round_win_conditions 1','mp_warmup_end','bot_kick','jointeam '+str(args.team))
         read(3);send('mp_restartgame 1');read(3)
         if args.grenade_control:
-            send('ff_damage_reduction_grenade_self 0','inferno_damage 0');text=read(.3)
+            send('ff_damage_reduction_grenade_self 0','inferno_damage 0','inferno_damage_ct 0');text=read(.3)
             io.require('Unknown command' not in text,'Grenade self-damage control is unavailable')
-            send('ff_damage_reduction_grenade_self','inferno_damage');text=read(.4)
+            send('ff_damage_reduction_grenade_self','inferno_damage','inferno_damage_ct');text=read(.4)
             io.require('Unknown command' not in text,'Grenade calibration readback is unavailable')
             report['grenade_calibration_cvar_readback']=[line for line in text.splitlines()
                 if any(name in line for name in ('ff_damage_reduction_grenade_self','inferno_damage'))]
-            io.require(len(report['grenade_calibration_cvar_readback'])>=2,'Grenade calibration readback is missing')
-            report['grenade_calibration_settings_requested']=dict(ff_damage_reduction_grenade_self=0,inferno_damage=0)
+            io.require(len(report['grenade_calibration_cvar_readback'])>=3,'Grenade calibration readback is missing')
+            for name in('ff_damage_reduction_grenade_self','inferno_damage','inferno_damage_ct'):
+                io.require(re.search(r'\b'+name+r'\s*=\s*0(?:\.0+)?(?:\s|$)',text)is not None,
+                    'Grenade damage setting was not observed at zero: '+name)
+            report['grenade_calibration_settings_requested']=dict(ff_damage_reduction_grenade_self=0,inferno_damage=0,inferno_damage_ct=0)
             if args.consume_grenades:
                 send('sv_infinite_ammo 0');read(.2);send('sv_infinite_ammo')
                 response=read(.3)
@@ -630,6 +633,16 @@ def main():
         report.update(owned_process_closed=not process or process.poll() is not None,
                       process_exit_code=process.returncode if process else None,elapsed_seconds=round(time.monotonic()-run_started,2),
                       runtime_unchanged=io.pin(exe)==exe_ref,recorded_demo=io.pin(recorded) if recorded.exists() else None)
+        save()
+    if args.grenade_control and report.get('recorded_demo'):
+        from ..external_cs2_upgrader_v1 import source_weapon_events
+        events=source_weapon_events.read_events(Path(report['recorded_demo']['path']))
+        damaged=[e for e in events if e['name']=='player_death' or e['name']=='player_hurt'
+            and (e['keys']['dmg_health']or e['keys']['dmg_armor'])]
+        report['grenade_damage_audit']=dict(damage_or_death_events=len(damaged),undamaged=not damaged,
+            source=report['recorded_demo'],console_settings_are_not_a_damage_witness=True)
+        if damaged and report['state']=='observations_collected':
+            report.update(state='failed',error='Recorded grenade control has damage or death events')
         save()
     print(json.dumps({k:report.get(k) for k in ('state','error','owned_process_closed','process_exit_code','recorded_demo')}))
     return 0 if report['state']=='observations_collected' else 1

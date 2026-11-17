@@ -17,3 +17,19 @@ def c4_intent(previous,current):
     if before and current['m_fArmedTime']!=previous['m_fArmedTime']:
         raise ValueError('An ongoing C4 plant changed its scheduled completion')
     return None
+
+
+def c4_placement_edge(previous,current):
+    """Placement restarts the scalar timestamp without restarting the clip."""
+    c4_intent(previous,current)
+    for state in(previous,current):
+        if type(state.get('m_bBombPlacedAnimation'))is not bool:
+            raise ValueError('Explicit source C4 placement operand required')
+    before,after=previous['m_bBombPlacedAnimation'],current['m_bBombPlacedAnimation']
+    if before and not after and previous['m_bStartedArming']and current['m_bStartedArming']:
+        raise ValueError('An ongoing C4 plant cleared its placement flag')
+    if not before and after:
+        if not(previous['m_bStartedArming']and current['m_bStartedArming']):
+            raise ValueError('C4 placement requires an ongoing source plant')
+        return True
+    return False

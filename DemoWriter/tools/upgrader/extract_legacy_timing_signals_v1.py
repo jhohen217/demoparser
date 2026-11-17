@@ -28,7 +28,7 @@ WEAPON=('m_hOuter','m_hOwnerEntity','m_hParent','m_iItemDefinitionIndex','m_nSub
     'm_weaponMode','m_zoomLevel','m_hSequence','m_flSeqStartTime','m_fLastShotTime',
     'm_ePlayerFireEventAttackType','m_nNextPrimaryAttackTick','m_flNextPrimaryAttackTickRatio',
     'm_nNextSecondaryAttackTick','m_flNextSecondaryAttackTickRatio','m_flTimeSilencerSwitchComplete',
-    'm_bPinPulled','m_fThrowTime','m_flThrowStrength','m_bRedraw','m_bStartedArming','m_fArmedTime')
+    'm_bPinPulled','m_fThrowTime','m_flThrowStrength','m_bRedraw','m_bStartedArming','m_fArmedTime','m_bBombPlacedAnimation')
 
 
 def role(handle,pawn,weapon,pawn_wire):
@@ -85,6 +85,8 @@ def main(argv=None):
                 g=h['weapon_generation'];discoveries.setdefault(g['class_id'],request(h['start'],g['entity'],g['serial'],g['class_id'],[]))
     rows=audit(list(discoveries.values()))
     maps={cls:path_map([r for r in rows if r['class_id']==cls],WEAPON) for cls in discoveries}
+    if 'CC4'in classes and classes['CC4']in maps:
+        io.require('m_bBombPlacedAnimation'in maps[classes['CC4']],'Source C4 placement field is absent')
     pawn_class=classes['CCSPlayerPawn'];one=next(iter(actors.values()))
     pm=path_map(audit([request(ticks[0],one['pawn'],one['pawn_wire']>>14,pawn_class,[])]),PAWN)
     io.require(set(PAWN)<=set(pm),'Original pawn timing flags are absent')
