@@ -37,6 +37,8 @@ def main(argv=None):
     parser.add_argument('--follow-player', help='Follow this exact player name before observing')
     parser.add_argument('--only-pawn', type=int, help='Restrict observations to one member of the source roster')
     parser.add_argument('--settle', type=float, default=0, help='Additional paused rendering seconds after the seek')
+    parser.add_argument('--fixed-frame-time',type=float,
+                        help='Optional host_framerate frame-time control in seconds (.001 to.05), read back and restored before close')
     parser.add_argument('--skip-owner-inventory', action='store_true')
     parser.add_argument('--paired-owner-inventory',action='store_true',help='Require two equal model/attachment inventories while paused')
     parser.add_argument('--fast', action='store_true', help='Use guarded paired array reads after model metadata validation')
@@ -52,6 +54,8 @@ def main(argv=None):
     parser.add_argument('--weapon-identity',action='store_true',help='Include paired schema-guarded item definition and subclass reads')
     parser.add_argument('--hud-pose-links',action='store_true',help='Read paired actual HUD arm/weapon cached bones alongside server models')
     parser.add_argument('--exact-seek',action='store_true',help='Rewind to checkpoint1, then seek with the engine pause flag and require the exact label')
+    parser.add_argument('--observer-preroll-ticks',type=int,default=0,
+                        help='Preselect pawn/camera this many ticks before the final exact seek (up to128); no rendered-phase claim')
     parser.add_argument('--observer-probes',type=Path,help='Pinned named observer entities to inspect independently of living pawn poses')
     parser.add_argument('--weapon-probe-plan',type=Path,help='Source-verified held windows; sample one point per class/subclass in this session')
     parser.add_argument('--source-weapon-plan',type=Path,help='Source-wide plan supplying its demo, exact roster and larger tick extent')
@@ -64,6 +68,12 @@ def main(argv=None):
                    'Source-wide plan supplies the complete demo, roster and observation schedule')
         args.weapon_probe_plan=args.source_weapon_plan
     io.require(not args.probe_classes or args.weapon_probe_plan,'Probe classes require a source weapon plan')
+    if args.fixed_frame_time is not None:
+        import math
+        io.require(math.isfinite(args.fixed_frame_time)and .001<=args.fixed_frame_time<=.05,'Bounded fixed frame time required')
+    io.require(0<=args.observer_preroll_ticks<=128 and (not args.observer_preroll_ticks or
+               args.exact_seek and (args.follow_player or args.weapon_probe_plan)),
+               'Observer preroll requires bounded exact seeks and an explicit followed target')
     io.require(not (args.skip_owner_inventory and args.paired_owner_inventory),'Paired inventory cannot be skipped')
     io.require(not args.hud_pose_links or (args.paired_owner_inventory and (args.follow_player or args.weapon_probe_plan)),
                'HUD poses require a followed player and paired owner inventory')
@@ -167,6 +177,14 @@ def main(argv=None):
                   fast_mode=args.fast,seek_timescale=args.seek_timescale,requested_observer_modes=args.observer_modes,
                   exact_seek=args.exact_seek,label_boundaries=args.label_boundaries,paired_owner_inventory=args.paired_owner_inventory,
                   hud_pose_links=args.hud_pose_links)
+    report['observer_preroll_ticks']=args.observer_preroll_ticks
+    if args.observer_preroll_ticks:
+        report['observer_preroll_source']=io.pin(Path(__file__).with_name('observer_preroll_2000943_v1.py'))
+    report['fixed_frame_time']=args.fixed_frame_time
+    frame_controls=[]
+    if args.fixed_frame_time is not None:
+        report['owned_frame_time_controls']=frame_controls
+        report['frame_time_control_source']=io.pin(Path(__file__).with_name('owned_frame_time_2000943_v1.py'))
     if observer_probes:report['observer_probe_plan']=probe_ref
     if points:
         report.update(weapon_probe_plan=weapon_plan_ref,scheduled_weapon_probes=points,
@@ -225,6 +243,9 @@ def main(argv=None):
                 break
         else:
             raise ValueError('Owned console not ready')
+        if args.fixed_frame_time is not None:
+            from .owned_frame_time_2000943_v1 import apply as apply_frame_time
+            apply_frame_time(send,read,args.fixed_frame_time,frame_controls);save()
         send('demo_timescale 1', 'playdemo '+token)
         text = ''; paused = False; deadline = time.monotonic()+180
         while time.monotonic() < deadline:
@@ -252,9 +273,11 @@ def main(argv=None):
             if point:
                 actors={point['pawn']:point['pawn_wire_handle']}
                 args.follow_player=point['player']
-            seek_labels=[]
+            seek_labels=[];actual=None
             for seek_attempt in range(5 if args.exact_seek else 1):
-                for destination in ([1,target] if args.exact_seek else [target]):
+                preroll_start=max(1,target-args.observer_preroll_ticks)if args.observer_preroll_ticks else None
+                destinations=([1,preroll_start]if preroll_start>1 else[1])if preroll_start else([1,target]if args.exact_seek else[target])
+                for destination in destinations:
                     if args.exact_seek:
                         send('demo_timescale '+str(args.seek_timescale),'demo_goto '+str(destination)+' 0 1')
                     else:
@@ -277,6 +300,16 @@ def main(argv=None):
                     else:
                         send('spec_player "'+args.follow_player+'"');read(.1)
                         send('spec_mode '+str(mode));read(.1)
+                preroll_witness=None
+                if preroll_start:
+                    from .observer_preroll_2000943_v1 import advance_followed,PrerollStartMismatch
+                    io.require(len(actors)==1,'Observer preroll requires exactly one selected pawn')
+                    try:
+                        preroll_witness=advance_followed(send,read,observer.observer_target,observer.demo_clock,
+                            start=preroll_start,target=target,mode=mode,wire=next(iter(actors.values())),rate=args.seek_timescale)
+                    except PrerollStartMismatch as error:
+                        report.setdefault('preroll_start_refusals',[]).append(dict(target=target,mode=mode,
+                            attempt=seek_attempt,witness=error.witness));save();continue
                 # Camera changes settle while network playback is already frozen.
                 read(.1)
                 if args.settle:
@@ -291,6 +324,7 @@ def main(argv=None):
             sample = dict(requested_tick=target, actual_paused_console_label=actual,
                           requested_observer_mode=mode,before_clock=before, actors=[], scene_metadata=[], scene_errors=[], errors=[])
             if point:sample['source_weapon_probe']=point
+            if preroll_witness:sample['observer_preroll_witness']=preroll_witness
             if args.follow_player and len(actors)==1:sample['follow_selection']=follow_selection
             sample['seek_attempt_labels']=seek_labels
             if observer_probes:
@@ -493,6 +527,15 @@ def main(argv=None):
         if observer:
             report['process_memory_reads'] = observer.read_count
             observer.close()
+        if frame_controls:
+            try:
+                io.require(process is not None and process.poll()is None and connection is not None,
+                           'Owned client unavailable for frame-time restoration')
+                from .owned_frame_time_2000943_v1 import restore as restore_frame_time
+                restore_frame_time(send,read,frame_controls)
+            except Exception as error:
+                report['state']='failed';report['failures'].append('Frame-time restoration: '+str(error))
+            report['frame_time_controls_restored']=all(x['restored']for x in frame_controls);save()
         if process and process.poll() is None:
             try:
                 if connection:
@@ -512,6 +555,16 @@ def main(argv=None):
                             'Remove-Item -LiteralPath $env:POSE_OWNED_ALIAS -ErrorAction Stop'],
                            env={**os.environ, 'POSE_OWNED_ALIAS': str(alias)}, check=True, capture_output=True)
         report['alias_removed'] = not alias.exists(); save()
+        if args.observer_preroll_ticks:
+            report['observer_preroll_source_unchanged']=io.pin(report['observer_preroll_source']['path'])==report['observer_preroll_source']
+            if not report['observer_preroll_source_unchanged']:
+                report['state']='failed';report['failures'].append('Observer preroll source changed during capture')
+            save()
+        if args.fixed_frame_time is not None:
+            report['frame_time_source_unchanged']=io.pin(report['frame_time_control_source']['path'])==report['frame_time_control_source']
+            if not report['frame_time_source_unchanged']:
+                report['state']='failed';report['failures'].append('Frame-time control source changed during capture')
+            save()
         if args.source_weapon_plan:
             report.update(original_source_unchanged=pin_demo(source_plan['source']['path'])==source_plan['source'],
                           source_plan_unchanged=io.pin(args.source_weapon_plan)==boundary_ref)

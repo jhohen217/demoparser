@@ -135,6 +135,12 @@ def same_capture(reference,observation):
     io.require(all(reference[k]==observation[k] for k in
                    ('producer','reader','runtime','running_metrics','requested_observer_modes','fast_mode')),
                'Same capture program, metrics, camera, read mode and runtime required')
+    io.require(reference.get('observer_preroll_ticks',0)==observation.get('observer_preroll_ticks',0),
+               'Same observer preroll required')
+    io.require(reference.get('fixed_frame_time')==observation.get('fixed_frame_time'),
+               'Same fixed frame-time setting required')
+    io.require(all(reference.get(k)==observation.get(k)for k in('observer_preroll_source','frame_time_control_source')),
+               'Same observation-control producers required')
 
 
 def main(argv=None):

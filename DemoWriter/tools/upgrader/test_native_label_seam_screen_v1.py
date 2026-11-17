@@ -77,6 +77,12 @@ class NativeLabelSeamScreenTests(unittest.TestCase):
         for key,value in [('requested_observer_modes',[2]),('fast_mode',False),('reader','different')]:
             with self.subTest(key=key):
                 with self.assertRaisesRegex(ValueError,'Same capture'):same_capture(baseline,dict(baseline,**{key:value}))
+        with self.assertRaisesRegex(ValueError,'Same observer preroll'):
+            same_capture(baseline,dict(baseline,observer_preroll_ticks=8))
+        with self.assertRaisesRegex(ValueError,'Same fixed frame-time'):
+            same_capture(baseline,dict(baseline,fixed_frame_time=1/64))
+        with self.assertRaisesRegex(ValueError,'Same observation-control producers'):
+            same_capture(baseline,dict(baseline,observer_preroll_source='different'))
 
     def test_repeated_packet_snapshot_does_not_hide_a_recorded_crouch_transition(self):
         row=copy.deepcopy(self.row);row['source_motion']['m_flDuckAmount']=.57

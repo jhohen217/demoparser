@@ -1,0 +1,324 @@
+{
+  "schema": "controlled-native-pose-clock-repeatability-qualification.v1",
+  "recorded_on": "2026-11-17",
+  "evidence_auditor": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\summarize_pose_clock_qualification_2000943_v1.py",
+    "bytes": 9064,
+    "sha256": "244E4E06D4106549943392FD424DCE9BD70BFFAF4CCE612AC9E5E7440E4A16A5"
+  },
+  "sources": [
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\capture_readonly_pose_2000943_v1.py",
+      "bytes": 41699,
+      "sha256": "D364813706848ED4965130BF7E185C705A1ACB5FE926D10C052D3679B595AEDA"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\observer_preroll_2000943_v1.py",
+      "bytes": 2661,
+      "sha256": "D8BF5D406DB0F7F982621CACA4736389574BE5FAD1F53B4F1A56C00D02157C2C"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\owned_frame_time_2000943_v1.py",
+      "bytes": 1404,
+      "sha256": "7389BE59686F884298298EC1EFAA3D345E77D7EAEA1735DBD7EC5F12AD13A6CA"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\native_pose_repeatability_v1.py",
+      "bytes": 8556,
+      "sha256": "EA31AF39C0B0C408446D7ABEC4FBCF57B8ED9BEB217FC7F1494F87D54B94CA91"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\native_label_seam_screen_v1.py",
+      "bytes": 14508,
+      "sha256": "1617F3DA562468A0CF50F8DB6B4DCED4AEBFF492738DBA06C20794755D39D620"
+    }
+  ],
+  "tests": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\pose-observer-preroll-control-2000943-v1\\tests.json",
+    "bytes": 1467,
+    "sha256": "7C9C7D708E19585170B39B29621477AED3CE70C9578E6CE49267B61A5DCE7FF4"
+  },
+  "full_repeat": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\full-pose-clock-repeat-comparison-2000943-v1.json",
+    "bytes": 264854,
+    "sha256": "BE0CFE2276C0D6A167A4C4CA6EC0B3E06E25C7B8D44C0B97BCE5657AF27BE462"
+  },
+  "full_repeat_receipts": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\full-pose-clock-repeat-receipts-2000943-v1.json",
+    "bytes": 1767,
+    "sha256": "CC4F9186FAB374AFD454459D24C2B51E983565819FF94BAF4B3EF1AA56086424"
+  },
+  "model_audits": [
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\full-pose-clock-repeat-2000943-v1-a\\native-audit.json",
+      "bytes": 145830,
+      "sha256": "B2D98537E2F2034E80204F9D23096FA1F88139CAD49554C8102830FD53A45BBC"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\full-pose-clock-repeat-2000943-v1-b\\native-audit.json",
+      "bytes": 145830,
+      "sha256": "9253F707D642EB4DC0158B78F849BC4301F1D94645A1D5536ABE0E665379431A"
+    }
+  ],
+  "original_source_state_audits": [
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\full-pose-clock-repeat-2000943-v1-a\\source-state-audit.json",
+      "bytes": 878,
+      "sha256": "A80996C4B8F3AE124B9852A71DCF8A4F8FDFA104DC57DF49F7DE1D1FD8C4F984"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\full-pose-clock-repeat-2000943-v1-b\\source-state-audit.json",
+      "bytes": 878,
+      "sha256": "2CAB29AA60ABCD30FD3DED062FCABDD62DB24230340450FFB9B9FD6BB736C53F"
+    }
+  ],
+  "candidate": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-timing-timeline-pilot-2000943-v9\\pilot.dem",
+    "bytes": 19017405,
+    "sha256": "A1CC8DCA2403BB6E01AD60D709EC3AB1E0BCE4616D82F207F5DCA538BDF7B968"
+  },
+  "candidate_bytes_and_converter_fields_unchanged": true,
+  "source_clock_states_and_timestamps_unchanged": 184,
+  "observed_samples_per_independent_process": 92,
+  "total_full_schedule_observations": 184,
+  "players": 10,
+  "weapon_subclass_groups": 17,
+  "observer_modes": [
+    2,
+    3
+  ],
+  "scope": "Same input and complete92-point schedule in two owned processes; all player/body/world/HUD models and active source state/time remain correct. Pose repeatability under a controlled clock, not pose accuracy or rendered output.",
+  "settings": {
+    "observer_preroll_ticks": 8,
+    "host_framerate_seconds": 0.015625,
+    "exact_seek": true,
+    "fast_paired_reads": true
+  },
+  "method": "Select and witness the exact pawn/camera8ticks before the final native seek. Lock per-frame time to1/64s through the ordinary console; read back and restore the original value before closing. Retry bounded start-label drift, never admit a wrong label, handle or camera.",
+  "limits": {
+    "position_units": 0.05,
+    "angle_degrees": 0.25
+  },
+  "maximum_required_position_error": 0.0,
+  "maximum_required_rotation_error_degrees": 3.61016043548253e-05,
+  "maximum_world_weapon_rotation_error_degrees": 0.0,
+  "all_measured_role_maximum_position_error": 0.0,
+  "all_measured_role_maximum_rotation_error_degrees": 3.61016043548253e-05,
+  "same_measured_clock_times": 92,
+  "bit_exact_required_pose_record_sets": 105,
+  "total_required_pose_record_sets": 184,
+  "bit_exactness_limitation": "Geometry matches within fixed limits;105of184 required cached record sets are bit-exact. No byte-exact pose claim.",
+  "camera_role_policy": {
+    "2": [
+      "hud_arms",
+      "hud_weapon"
+    ],
+    "3": [
+      "pawn",
+      "weapon"
+    ]
+  },
+  "all_other_role_measurements_retained": true,
+  "genuine_and_converted_short_controls": [
+    {
+      "kind": "converted",
+      "comparison": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\pose-observer-preroll-control-2000943-v1\\converted-fixed-frame-comparison.json",
+        "bytes": 13323,
+        "sha256": "6E994BAC32C9BF13D6C29BF7F6FEF24C674F43277626BD173EF4D800E53D87BD"
+      },
+      "same_input_frames": 4,
+      "maximum_required_position": 0.0,
+      "maximum_required_angle": 3.0640840678340816e-05
+    },
+    {
+      "kind": "genuine",
+      "comparison": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\pose-observer-preroll-control-2000943-v1\\genuine-fixed-frame-comparison.json",
+        "bytes": 13270,
+        "sha256": "2D35226655F07771A250229B5D384A4E6D34E8CA0BB2404BC8B66D4C52C11DB6"
+      },
+      "same_input_frames": 4,
+      "maximum_required_position": 0.0,
+      "maximum_required_angle": 2.6998693283819223e-05
+    }
+  ],
+  "preroll_only_controls_remain_outside_fixed_limits": [
+    {
+      "kind": "converted",
+      "comparison": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\pose-observer-preroll-control-2000943-v1\\converted-short-comparison.json",
+        "bytes": 15682,
+        "sha256": "1367BEBD8EF7B78BD09942F070967E2AC45D895A8180957E99F553501FD7AD31"
+      },
+      "maximum_required_position": 0.07228782029436945,
+      "maximum_required_angle": 0.3666284197997217
+    },
+    {
+      "kind": "genuine",
+      "comparison": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\pose-observer-preroll-control-2000943-v1\\genuine-short-comparison.json",
+        "bytes": 14665,
+        "sha256": "BEC651A2FAA8F41E733D6C6F8F41B9E8B266D99DFED565B729BD0C9670831785"
+      },
+      "maximum_required_position": 0.06341365484680246,
+      "maximum_required_angle": 0.32553249027771625
+    }
+  ],
+  "uncontrolled_same_candidate_negative_gate": {
+    "report": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\pose-observer-preroll-control-2000943-v1\\uncontrolled-negative-gate-verified.json",
+      "bytes": 15758,
+      "sha256": "B4A2F9B5322D5C5B8287DDF325D51D0E1885A55DE991A11FEE7AC72F53527309"
+    },
+    "exit_code": 1
+  },
+  "native_sessions": [
+    {
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\full-pose-clock-repeat-2000943-v1-a\\result.json",
+        "bytes": 16789998,
+        "sha256": "B68FE33DBE38117D9538498F68BD18F0C5EB3AF9484A2B467BAC10CCB3995D39"
+      },
+      "frame_control_restore": [
+        {
+          "name": "host_framerate",
+          "original": 0.0,
+          "requested": 0.015625,
+          "restored": true,
+          "actual": 0.015625,
+          "restored_value": 0.0
+        }
+      ],
+      "exact_start_refusals": [
+        {
+          "target": 1526,
+          "mode": 2,
+          "attempt": 0,
+          "witness": {
+            "requested": 1518,
+            "before": {
+              "packet_label_candidate": 0,
+              "label_remap_candidate": -1203,
+              "pending_target_candidate": -1,
+              "semantics_qualified": false,
+              "packet_label_member_invalidated": true,
+              "limitation": "Member0x22c stays zero while actual console labels change on2000943. Do not use it as a playhead.",
+              "tick_provider": {
+                "service": 140719330949776,
+                "vtable": 140719327144312,
+                "target": 140719322715312,
+                "code_hex": "8b8190000000c3cccccccccccccccccc48895c2418554883ec20488b0de75c55"
+              },
+              "provider_tick_raw": 317,
+              "provider_member_offset": 144,
+              "normalized_tick_readonly_candidate": 1520,
+              "tick_method_evaluated_by_reads_only": true
+            },
+            "after": {
+              "packet_label_candidate": 0,
+              "label_remap_candidate": -1203,
+              "pending_target_candidate": -1,
+              "semantics_qualified": false,
+              "packet_label_member_invalidated": true,
+              "limitation": "Member0x22c stays zero while actual console labels change on2000943. Do not use it as a playhead.",
+              "tick_provider": {
+                "service": 140719330949776,
+                "vtable": 140719327144312,
+                "target": 140719322715312
+              },
+              "provider_tick_raw": 317,
+              "provider_member_offset": 144,
+              "normalized_tick_readonly_candidate": 1520,
+              "tick_method_evaluated_by_reads_only": true
+            },
+            "labels": [
+              "1520"
+            ]
+          }
+        }
+      ],
+      "all_92_preroll_witnesses_present": true
+    },
+    {
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\full-pose-clock-repeat-2000943-v1-b\\result.json",
+        "bytes": 16790745,
+        "sha256": "2D68619DC21A1E4FD9B922B484ADD333428BBF75776B4464520F5B45FAC2476E"
+      },
+      "frame_control_restore": [
+        {
+          "name": "host_framerate",
+          "original": 0.0,
+          "requested": 0.015625,
+          "restored": true,
+          "actual": 0.015625,
+          "restored_value": 0.0
+        }
+      ],
+      "exact_start_refusals": [
+        {
+          "target": 1526,
+          "mode": 2,
+          "attempt": 0,
+          "witness": {
+            "requested": 1518,
+            "before": {
+              "packet_label_candidate": 0,
+              "label_remap_candidate": -1213,
+              "pending_target_candidate": -1,
+              "semantics_qualified": false,
+              "packet_label_member_invalidated": true,
+              "limitation": "Member0x22c stays zero while actual console labels change on2000943. Do not use it as a playhead.",
+              "tick_provider": {
+                "service": 140719330949776,
+                "vtable": 140719327144312,
+                "target": 140719322715312,
+                "code_hex": "8b8190000000c3cccccccccccccccccc48895c2418554883ec20488b0de75c55"
+              },
+              "provider_tick_raw": 309,
+              "provider_member_offset": 144,
+              "normalized_tick_readonly_candidate": 1522,
+              "tick_method_evaluated_by_reads_only": true
+            },
+            "after": {
+              "packet_label_candidate": 0,
+              "label_remap_candidate": -1213,
+              "pending_target_candidate": -1,
+              "semantics_qualified": false,
+              "packet_label_member_invalidated": true,
+              "limitation": "Member0x22c stays zero while actual console labels change on2000943. Do not use it as a playhead.",
+              "tick_provider": {
+                "service": 140719330949776,
+                "vtable": 140719327144312,
+                "target": 140719322715312
+              },
+              "provider_tick_raw": 309,
+              "provider_member_offset": 144,
+              "normalized_tick_readonly_candidate": 1522,
+              "tick_method_evaluated_by_reads_only": true
+            },
+            "labels": [
+              "1522"
+            ]
+          }
+        }
+      ],
+      "all_92_preroll_witnesses_present": true
+    }
+  ],
+  "remaining": {
+    "native_original_pose_accuracy_qualified": false,
+    "continuous_animation_grip_seams_qualified": false,
+    "renderer_and_visibility_qualified": false,
+    "materials_and_lighting_qualified": false,
+    "production_integration_complete": false,
+    "conversion_qualified": false,
+    "promoted": false
+  },
+  "next": [
+    "Use the controlled-clock protocol for action-matched genuine/converted grip and running seam measurements.",
+    "Resolve six outgoing timing contexts,95 initial-knife and55 opening-transient source ticks without invented phase.",
+    "Complete independent-family/full-match/presentation checks and production upgrade_demo.py integration, testing/commit and user promotion decision."
+  ]
+}
