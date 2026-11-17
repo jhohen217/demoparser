@@ -115,6 +115,18 @@ def c4_actions(site):
     return actions
 
 
+def scope_actions(cycles=3,early_draw=False):
+    actions=motion_actions()[:6]
+    for i in range(cycles):
+        if early_draw:
+            actions.extend([(f'scope_fast_knife_{i}',['slot3'],[],.4),
+                            (f'scope_fast_draw_{i}',['slot1'],[],.75)])
+        actions.extend([(f'scope_enter_{i}',['+attack2'],['-attack2'],.8),
+                        (f'scoped_fire_{i}',['+attack'],['-attack'],2),
+                        (f'scope_settle_{i}',[],[],1)])
+    return actions
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--out',type=Path,required=True)
@@ -152,9 +164,15 @@ def main():
     parser.add_argument('--c4-site',type=float,nargs=3,help='Source-derived current-map bombsite position for C4 control')
     parser.add_argument('--knife-variant',type=int,help='Acquire one installed economy knife with subclass_create')
     parser.add_argument('--knife-deploy-control',action='store_true',help='Knife movement, idle and redraws without attacks')
+    parser.add_argument('--scope-control',action='store_true',help='AWP scope/shot/return controls')
+    parser.add_argument('--scope-cycles',type=int,default=3,help='Three to five AWP scope/shot repeats')
+    parser.add_argument('--scope-early-draw',action='store_true',help='Hold scope input across the AWP deploy cooldown boundary')
     args=parser.parse_args();fresh_directory(args.out)
     weapons=selected_weapons(args.weapons)
     catalog=weapon_controls(weapons,knife_variant=args.knife_variant);controls={w['weapon']:w for w in catalog['weapons']}
+    io.require(not args.scope_control or (args.motion and weapons==['awp'] and not args.single_shots
+        and not args.secondary_shots and not args.knife_deploy_control and 3<=args.scope_cycles<=5),'Scope control requires one AWP with three to five repeats and no other shot inputs')
+    io.require(not args.scope_early_draw or args.scope_control,'Early scope needs the scope control')
     io.require(not args.knife_deploy_control or (args.motion and weapons in (['knife'],['knife_t'])
         and not args.single_shots and not args.secondary_shots and not args.knife_contact_control
         and not args.knife_world_control and args.redraws>=3),'Knife deploy control needs one knife, three redraws and no attacks')
@@ -209,6 +227,9 @@ def main():
     report['grenade_control_requested']=args.grenade_control
     report.update(c4_control_requested=args.c4_control,c4_site_requested=args.c4_site)
     report.update(knife_variant_requested=args.knife_variant,knife_deploy_control_requested=args.knife_deploy_control)
+    report['scope_control_requested']=args.scope_control
+    report['scope_cycles_requested']=args.scope_cycles if args.scope_control else None
+    report['scope_early_draw_requested']=args.scope_early_draw
     report.update(redraws_requested=args.redraws,redraw_after_shot=args.redraw_after_shot)
     report.update(stance_transitions_requested=args.stance_transitions,crouched_redraws_requested=args.crouched_redraws)
     report['running_redraws_requested']=args.running_redraws
@@ -349,7 +370,7 @@ def main():
             io.require(accepted>=3,'Insufficient stable live control observations: '+weapon)
             read(.3)
             if args.motion and weapon in motion_weapons:
-                actions=(c4_actions(args.c4_site) if args.c4_control else grenade_actions(weapon) if args.grenade_control else
+                actions=(scope_actions(args.scope_cycles,args.scope_early_draw) if args.scope_control else c4_actions(args.c4_site) if args.c4_control else grenade_actions(weapon) if args.grenade_control else
                     motion_actions(args.stance_transitions,runway,args.fire_settle_seconds,
                         args.single_shots,controls[weapon]['gear_slot']=='melee',args.secondary_shots,args.knife_idle_seconds))
                 if args.knife_deploy_control:
@@ -396,7 +417,8 @@ def main():
                     report['motion_windows'].append(window);previous=None;refused=collections.Counter()
                     send('echo MP9_NATIVE_CONTROL_'+name,*commands);started=time.monotonic();deadline=started+duration
                     release_at=started+.05 if (args.normal_reload and name=='reload'
-                        or name.startswith(('single_fire_','secondary_fire_'))) else None
+                        or name.startswith(('single_fire_','secondary_fire_','scope_enter_','scoped_fire_'))) else None
+                    if args.scope_control and name.startswith(('scope_enter_','scoped_fire_')):release_at=started+.25
                     try:
                         while time.monotonic()<deadline:
                             if release_at is not None and time.monotonic()>=release_at:
@@ -413,7 +435,7 @@ def main():
                                 window['rows'].append(row);previous=value
                             except (ValueError,OSError) as error:
                                 refused[str(error)]+=1
-                                if (args.grenade_control or args.c4_control) and 'frame changed across paired reads' not in str(error):cached=None
+                                if (args.grenade_control or args.c4_control or args.scope_early_draw) and 'frame changed across paired reads' not in str(error):cached=None
                             text=read(.04)
                             io.require('Unknown command' not in text,'Unknown genuine control input: '+name)
                     finally:

@@ -1,0 +1,782 @@
+{
+  "schema": "scoped-gun-and-timestamp-qualification.v1",
+  "recorded_on": "2026-11-17",
+  "sources": [
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\control_ready_gun_seed_v1.py",
+      "bytes": 2638,
+      "sha256": "18D51C9F10A9291A55C4CC688856C32EB73AAE33E8BA1A4BC38F9B73F557313B"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\source_gameplay_timestamp_v1.py",
+      "bytes": 3008,
+      "sha256": "7ABBC57428652093FC27C62D3EC0FFB569B283A7BD582B37ED5EDDF99C90B5B4"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\installed_weapon_action_data_v1.py",
+      "bytes": 2185,
+      "sha256": "8B36CC5C0113ED0223DECE5D6F2ABD11C75CDDAEC28AAEB5042B21C4A5C6CB13"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\scope_input_timing_v1.py",
+      "bytes": 2894,
+      "sha256": "DA58203D5EF39E35A041C13F3291265BE95C18766686B6428AAE20D793CA5CAB"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\calibrate_scope_input_v1.py",
+      "bytes": 3433,
+      "sha256": "60592B5C5B3D654B39453D0941FE35CD3464C7D49C5CCF439C38CA564F3FA94F"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\prove_source_weapon_sequence_v1.py",
+      "bytes": 14744,
+      "sha256": "B9EEADBF20AD4D19F5DFD45FE693FDA93096A5ACA642E719A06A03F9C970722E"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\build_legacy_timing_trace_v1.py",
+      "bytes": 20594,
+      "sha256": "E160E4369927DC39ED2F9214240E281C9C3487CC067D07A61EC474D5D1EF91A5"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\legacy_ready_gun_seed_v1.py",
+      "bytes": 3277,
+      "sha256": "3997F6519027CA4DEF2AECBA77965CDD5B7872AB01166DD3C0CB7337638579F2"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\audit_viewmodel_switches_v1.py",
+      "bytes": 9694,
+      "sha256": "917233227C61C2F1E178DBC285DCFCCF6315FC5667E5BA3304E3E3742C2BB10E"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\capture_mp9_native_control_2000943_v1.py",
+      "bytes": 37872,
+      "sha256": "853304E12C03EE0281D887F18A608540A519336F18ACC7C5504A4257CC13ACCB"
+    }
+  ],
+  "native_controls": [
+    {
+      "capture": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\awp-scope-control-2000943-v1\\result.json",
+        "bytes": 661366,
+        "sha256": "A368DCACA6553996BD9F32CE14F24593EA323F84C386BCC644919E5C817F08D5"
+      },
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\awp-scope-control-2000943-v1\\source-control.dem",
+        "bytes": 692707,
+        "sha256": "1B7336ADD9BBAAEB10DD887D905E6DDC26057F6A2ABDF2721EA8DD2631513C48"
+      },
+      "owned_process_closed": true,
+      "owned_record_retired": true,
+      "runtime_unchanged": true,
+      "process_exit_code": 0,
+      "frames_saved": 0,
+      "retention_reason": "Canonical scoped-shot/input calibration or early-draw reference. V1 prefix is qualified; its later interrupted reload remains a separate unqualified case."
+    },
+    {
+      "capture": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\awp-scope-control-2000943-v2\\result.json",
+        "bytes": 733079,
+        "sha256": "F43566BE2FA967132067747369F0362046BBF0A366A685B7CB92BF543E4F9B11"
+      },
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\awp-scope-control-2000943-v2\\source-control.dem",
+        "bytes": 735353,
+        "sha256": "4F560A1C956218842B7A00435B0F788A75B7AE798C47C7E9418B95245C63BF9F"
+      },
+      "owned_process_closed": true,
+      "owned_record_retired": true,
+      "runtime_unchanged": true,
+      "process_exit_code": 0,
+      "frames_saved": 0,
+      "retention_reason": "Canonical scoped-shot/input calibration or early-draw reference. V1 prefix is qualified; its later interrupted reload remains a separate unqualified case."
+    },
+    {
+      "capture": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\awp-scope-control-2000943-v3\\result.json",
+        "bytes": 788044,
+        "sha256": "0B3FCB4DA4BAEF1926EB0E5AB7AA5D3D348783A20A72D7B91119F95633614AF3"
+      },
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\awp-scope-control-2000943-v3\\source-control.dem",
+        "bytes": 745049,
+        "sha256": "FB32F9319BB925414392776856180E1BB0950ACDC0D3A7A574CF91FC35EE0BAB"
+      },
+      "owned_process_closed": true,
+      "owned_record_retired": true,
+      "runtime_unchanged": true,
+      "process_exit_code": 0,
+      "frames_saved": 0,
+      "retention_reason": "Canonical scoped-shot/input calibration or early-draw reference. V1 prefix is qualified; its later interrupted reload remains a separate unqualified case."
+    },
+    {
+      "capture": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\awp-scope-control-2000943-v4\\result.json",
+        "bytes": 657250,
+        "sha256": "CED5A0182D9EFE7AFF874AF5A337E64634748A20080F966EF5740EFCD926FFB1"
+      },
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\awp-scope-control-2000943-v4\\source-control.dem",
+        "bytes": 699938,
+        "sha256": "7DAF3C0886E36ED4E942AF28461D9FD5570A08934E3357D4F52BD91016474DB1"
+      },
+      "owned_process_closed": true,
+      "owned_record_retired": true,
+      "runtime_unchanged": true,
+      "process_exit_code": 0,
+      "frames_saved": 0,
+      "retention_reason": "Canonical scoped-shot/input calibration or early-draw reference. V1 prefix is qualified; its later interrupted reload remains a separate unqualified case."
+    }
+  ],
+  "proofs": [
+    {
+      "proof": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ursus-redraw-proof-2000943-v2\\proof.json",
+        "bytes": 9334,
+        "sha256": "5F20B0A22AF73DEEA49EBBBA7C68A66B048420EDD3837433D7034C7B5C7306CC"
+      },
+      "results": [
+        {
+          "ticks": 990,
+          "full_vectors_exact": 990,
+          "gameplay_states_exact": 990,
+          "window": [
+            2851,
+            3840
+          ],
+          "source_state_timestamp_checks": 1000
+        }
+      ]
+    },
+    {
+      "proof": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ursus-long-redraw-proof-2000943-v2\\proof.json",
+        "bytes": 10765,
+        "sha256": "B11E1F97E9F116CC4B2DB7EB6CD642C2AF3F1C5476F44479C1ED318E98D5C513"
+      },
+      "results": [
+        {
+          "ticks": 2261,
+          "full_vectors_exact": 2261,
+          "gameplay_states_exact": 2261,
+          "window": [
+            1517,
+            3777
+          ],
+          "source_state_timestamp_checks": 2271
+        }
+      ]
+    },
+    {
+      "proof": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\push-long-redraw-proof-2000943-v2\\proof.json",
+        "bytes": 9876,
+        "sha256": "68684D663EB24C0880299F3A5FFE8368A4B04D9418D319B86FA4EC3FE98EA282"
+      },
+      "results": [
+        {
+          "ticks": 1867,
+          "full_vectors_exact": 1867,
+          "gameplay_states_exact": 1867,
+          "window": [
+            1519,
+            3385
+          ],
+          "source_state_timestamp_checks": 1873
+        }
+      ]
+    },
+    {
+      "proof": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\c4-knife-regression-draw-2000943-v1\\proof.json",
+        "bytes": 6143,
+        "sha256": "9FBDE868396D4837902B26D502B6EEC6CA0F28B9981FE76A92DFF7981B4F14DD"
+      },
+      "results": [
+        {
+          "ticks": 590,
+          "full_vectors_exact": 590,
+          "gameplay_states_exact": 590,
+          "window": [
+            1646,
+            2235
+          ]
+        }
+      ]
+    },
+    {
+      "proof": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\c4-knife-regression-plant-2000943-v1\\proof.json",
+        "bytes": 6679,
+        "sha256": "43FBC7ADF86A114956D285493778832D7FA0BB0F54869BF1C26D16DFB1FE99FA"
+      },
+      "results": [
+        {
+          "ticks": 946,
+          "full_vectors_exact": 946,
+          "gameplay_states_exact": 946,
+          "window": [
+            1554,
+            2499
+          ]
+        }
+      ]
+    },
+    {
+      "proof": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\c4-knife-regression-fast-2000943-v1\\proof.json",
+        "bytes": 8173,
+        "sha256": "2CAC8A294E4E1B2AF1188E6DA39C5D1A8911A48983A1967A51BF24685E3E5C63"
+      },
+      "results": [
+        {
+          "ticks": 2120,
+          "full_vectors_exact": 2120,
+          "gameplay_states_exact": 2120,
+          "window": [
+            1525,
+            3644
+          ]
+        }
+      ]
+    },
+    {
+      "proof": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\he-grenade-sequence-proof-2000943-v5\\proof.json",
+        "bytes": 11666,
+        "sha256": "D380ACCC91A9AF50067CD93E16420DB53C2AF6A92814CEEDF343D9D85288678B"
+      },
+      "results": [
+        {
+          "ticks": 2170,
+          "full_vectors_exact": 2170,
+          "gameplay_states_exact": 2170,
+          "window": [
+            650,
+            2819
+          ]
+        }
+      ]
+    },
+    {
+      "proof": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\molotov-grenade-sequence-proof-2000943-v5\\proof.json",
+        "bytes": 11676,
+        "sha256": "C0CF2B7970A5A319AB1D3E486EB39CF343C84F31BC314F083D5529321E7C9A4E"
+      },
+      "results": [
+        {
+          "ticks": 2165,
+          "full_vectors_exact": 2165,
+          "gameplay_states_exact": 2165,
+          "window": [
+            659,
+            2823
+          ]
+        }
+      ]
+    },
+    {
+      "proof": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\flash-grenade-sequence-proof-2000943-v5\\proof.json",
+        "bytes": 11675,
+        "sha256": "5675361549EB83B59F41B6505EBC5EFF772DA231559C13F71CFA004CFDB24121"
+      },
+      "results": [
+        {
+          "ticks": 2167,
+          "full_vectors_exact": 2167,
+          "gameplay_states_exact": 2167,
+          "window": [
+            642,
+            2808
+          ]
+        }
+      ]
+    },
+    {
+      "proof": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\knife-variant-regression-backstab-2000943-v1\\proof.json",
+        "bytes": 9419,
+        "sha256": "7C24D5AD680DE74EA694ECB7D4B13995D34593D34EA153FB7616CEE4155684CE"
+      },
+      "results": [
+        {
+          "ticks": 1680,
+          "full_vectors_exact": 1680,
+          "gameplay_states_exact": 1680
+        }
+      ]
+    },
+    {
+      "proof": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\knife-variant-regression-front-hit-2000943-v1\\proof.json",
+        "bytes": 8464,
+        "sha256": "D181C8B2D1F29D7F29F4D41EF8EAE922150084D5BEC8C796629CF7C75D7090C1"
+      },
+      "results": [
+        {
+          "ticks": 1551,
+          "full_vectors_exact": 1551,
+          "gameplay_states_exact": 1551
+        }
+      ]
+    },
+    {
+      "proof": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\knife-variant-regression-long-2000943-v1\\proof.json",
+        "bytes": 8698,
+        "sha256": "85E983BED56F65619C6B3E78D24AA87612DB44C128C4CEC7CC82E6C8C5C0213E"
+      },
+      "results": [
+        {
+          "ticks": 1355,
+          "full_vectors_exact": 1355,
+          "gameplay_states_exact": 1355
+        }
+      ]
+    },
+    {
+      "proof": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\knife-variant-regression-miss-2000943-v1\\proof.json",
+        "bytes": 8644,
+        "sha256": "B21DC700CB18DD16AA71467B074C7DCBC84221C47BDDEE75C2C5DB84AAA69267"
+      },
+      "results": [
+        {
+          "ticks": 824,
+          "full_vectors_exact": 824,
+          "gameplay_states_exact": 824
+        }
+      ]
+    },
+    {
+      "proof": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\knife-variant-regression-t-long-2000943-v1\\proof.json",
+        "bytes": 8769,
+        "sha256": "F42C127F8D43618E28C7993A81110E447D81846BE11BCA8A17BFB1DFEE794FC8"
+      },
+      "results": [
+        {
+          "ticks": 1353,
+          "full_vectors_exact": 1353,
+          "gameplay_states_exact": 1353
+        }
+      ]
+    },
+    {
+      "proof": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\knife-variant-regression-t-miss-2000943-v1\\proof.json",
+        "bytes": 8695,
+        "sha256": "FAF4B34BC21EE5B240BD6CBFBFAA1978258C02BD833EC0BD51BEF3EC978120EE"
+      },
+      "results": [
+        {
+          "ticks": 795,
+          "full_vectors_exact": 795,
+          "gameplay_states_exact": 795
+        }
+      ]
+    },
+    {
+      "proof": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\knife-variant-regression-world-hit-2000943-v1\\proof.json",
+        "bytes": 8328,
+        "sha256": "E9B56FEB037D285CC5C2516336D2ABAAC0B3E0D91AB218F2B7C39CE4FCEFA11E"
+      },
+      "results": [
+        {
+          "ticks": 755,
+          "full_vectors_exact": 755,
+          "gameplay_states_exact": 755
+        }
+      ]
+    },
+    {
+      "proof": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-weapon-sequence-proof-2000943-v15\\proof.json",
+        "bytes": 43302,
+        "sha256": "3ED074BB7C641EC26DE06E74D7E4B295962FDC7E5CBB44B9BCCC0BB5D8396798"
+      },
+      "results": [
+        {
+          "ticks": 2333,
+          "full_vectors_exact": 2333,
+          "gameplay_states_exact": 2333,
+          "window": [
+            598,
+            2930
+          ],
+          "excluded_prefix_ticks": 2,
+          "warmup_tick": 597,
+          "source_state_timestamp_checks": 2340,
+          "scoped_ticks": 0,
+          "scoped_shot_ticks": [],
+          "scope_input_ticks": [],
+          "scope_input_phases": {}
+        },
+        {
+          "ticks": 2415,
+          "full_vectors_exact": 2415,
+          "gameplay_states_exact": 2415,
+          "window": [
+            584,
+            2998
+          ],
+          "excluded_prefix_ticks": 2,
+          "warmup_tick": 583,
+          "source_state_timestamp_checks": 2416,
+          "scoped_ticks": 0,
+          "scoped_shot_ticks": [],
+          "scope_input_ticks": [],
+          "scope_input_phases": {}
+        },
+        {
+          "ticks": 384,
+          "full_vectors_exact": 384,
+          "gameplay_states_exact": 384,
+          "window": [
+            597,
+            980
+          ],
+          "excluded_prefix_ticks": 0,
+          "warmup_tick": null,
+          "source_state_timestamp_checks": 385,
+          "scoped_ticks": 0,
+          "scoped_shot_ticks": [],
+          "scope_input_ticks": [],
+          "scope_input_phases": {}
+        },
+        {
+          "ticks": 1142,
+          "full_vectors_exact": 1142,
+          "gameplay_states_exact": 1142,
+          "window": [
+            571,
+            1712
+          ],
+          "excluded_prefix_ticks": 0,
+          "warmup_tick": null,
+          "source_state_timestamp_checks": 1142,
+          "scoped_ticks": 0,
+          "scoped_shot_ticks": [],
+          "scope_input_ticks": [],
+          "scope_input_phases": {}
+        },
+        {
+          "ticks": 1155,
+          "full_vectors_exact": 1155,
+          "gameplay_states_exact": 1155,
+          "window": [
+            578,
+            1732
+          ],
+          "excluded_prefix_ticks": 0,
+          "warmup_tick": null,
+          "source_state_timestamp_checks": 1155,
+          "scoped_ticks": 0,
+          "scoped_shot_ticks": [],
+          "scope_input_ticks": [],
+          "scope_input_phases": {}
+        }
+      ]
+    },
+    {
+      "proof": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\awp-scope-sequence-proof-2000943-v5\\proof.json",
+        "bytes": 24705,
+        "sha256": "38C18728E7BA86B1BCEFACE0734AC521C49EAD3354B70B726B0EBD42FA64BD51"
+      },
+      "results": [
+        {
+          "ticks": 2282,
+          "full_vectors_exact": 2282,
+          "gameplay_states_exact": 2282,
+          "window": [
+            665,
+            2946
+          ],
+          "excluded_prefix_ticks": 93,
+          "warmup_tick": null,
+          "source_state_timestamp_checks": 1535,
+          "scoped_ticks": 437,
+          "scoped_shot_ticks": [
+            1492,
+            1806
+          ],
+          "scope_input_ticks": [
+            1418,
+            1731,
+            2041
+          ],
+          "scope_input_phases": {
+            "1418": "idle",
+            "1731": "idle",
+            "2041": "idle"
+          }
+        }
+      ]
+    },
+    {
+      "proof": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\awp-scope-prefix-proof-2000943-v2\\proof.json",
+        "bytes": 21849,
+        "sha256": "78F0953A7425B2F1D3E54251465A737E6A63692FF6FEDDC5E8B2D9E1D8C9ECA5"
+      },
+      "results": [
+        {
+          "ticks": 1420,
+          "full_vectors_exact": 1420,
+          "gameplay_states_exact": 1420,
+          "window": [
+            689,
+            2108
+          ],
+          "excluded_prefix_ticks": 93,
+          "warmup_tick": null,
+          "source_state_timestamp_checks": 661,
+          "scoped_ticks": 211,
+          "scoped_shot_ticks": [],
+          "scope_input_ticks": [
+            1716,
+            1821
+          ],
+          "scope_input_phases": {
+            "1716": "idle",
+            "1821": "idle"
+          }
+        }
+      ]
+    },
+    {
+      "proof": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\awp-early-scope-proof-2000943-v2\\proof.json",
+        "bytes": 24765,
+        "sha256": "0D5CCBEC07D885CC3518B98357F94438E9294531E98F058F5A391EB89AB41C6C"
+      },
+      "results": [
+        {
+          "ticks": 2042,
+          "full_vectors_exact": 2042,
+          "gameplay_states_exact": 2042,
+          "window": [
+            676,
+            2717
+          ],
+          "excluded_prefix_ticks": 93,
+          "warmup_tick": null,
+          "source_state_timestamp_checks": 1297,
+          "scoped_ticks": 619,
+          "scoped_shot_ticks": [
+            1622,
+            2054,
+            2483
+          ],
+          "scope_input_ticks": [
+            1560,
+            1989,
+            2420
+          ],
+          "scope_input_phases": {
+            "1560": "draw_return",
+            "1989": "draw_return",
+            "2420": "draw_return"
+          }
+        }
+      ]
+    }
+  ],
+  "exact_native_control_ticks": 36762,
+  "native_timestamp_checks_in_reporting_proofs": 16075,
+  "scoped_controls": [
+    {
+      "proof": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\awp-scope-sequence-proof-2000943-v5\\proof.json",
+        "bytes": 24705,
+        "sha256": "38C18728E7BA86B1BCEFACE0734AC521C49EAD3354B70B726B0EBD42FA64BD51"
+      },
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\awp-scope-control-2000943-v2\\source-control.dem",
+        "bytes": 735353,
+        "sha256": "4F560A1C956218842B7A00435B0F788A75B7AE798C47C7E9418B95245C63BF9F"
+      },
+      "ticks": 2282,
+      "full_vectors_exact": 2282,
+      "gameplay_states_exact": 2282,
+      "window": [
+        665,
+        2946
+      ],
+      "excluded_prefix_ticks": 93,
+      "warmup_tick": null,
+      "source_state_timestamp_checks": 1535,
+      "scoped_ticks": 437,
+      "scoped_shot_ticks": [
+        1492,
+        1806
+      ],
+      "scope_input_ticks": [
+        1418,
+        1731,
+        2041
+      ],
+      "scope_input_phases": {
+        "1418": "idle",
+        "1731": "idle",
+        "2041": "idle"
+      }
+    },
+    {
+      "proof": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\awp-scope-prefix-proof-2000943-v2\\proof.json",
+        "bytes": 21849,
+        "sha256": "78F0953A7425B2F1D3E54251465A737E6A63692FF6FEDDC5E8B2D9E1D8C9ECA5"
+      },
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\awp-scope-control-2000943-v1\\source-control.dem",
+        "bytes": 692707,
+        "sha256": "1B7336ADD9BBAAEB10DD887D905E6DDC26057F6A2ABDF2721EA8DD2631513C48"
+      },
+      "ticks": 1420,
+      "full_vectors_exact": 1420,
+      "gameplay_states_exact": 1420,
+      "window": [
+        689,
+        2108
+      ],
+      "excluded_prefix_ticks": 93,
+      "warmup_tick": null,
+      "source_state_timestamp_checks": 661,
+      "scoped_ticks": 211,
+      "scoped_shot_ticks": [],
+      "scope_input_ticks": [
+        1716,
+        1821
+      ],
+      "scope_input_phases": {
+        "1716": "idle",
+        "1821": "idle"
+      }
+    },
+    {
+      "proof": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\awp-early-scope-proof-2000943-v2\\proof.json",
+        "bytes": 24765,
+        "sha256": "0D5CCBEC07D885CC3518B98357F94438E9294531E98F058F5A391EB89AB41C6C"
+      },
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\awp-scope-control-2000943-v4\\source-control.dem",
+        "bytes": 699938,
+        "sha256": "7DAF3C0886E36ED4E942AF28461D9FD5570A08934E3357D4F52BD91016474DB1"
+      },
+      "ticks": 2042,
+      "full_vectors_exact": 2042,
+      "gameplay_states_exact": 2042,
+      "window": [
+        676,
+        2717
+      ],
+      "excluded_prefix_ticks": 93,
+      "warmup_tick": null,
+      "source_state_timestamp_checks": 1297,
+      "scoped_ticks": 619,
+      "scoped_shot_ticks": [
+        1622,
+        2054,
+        2483
+      ],
+      "scope_input_ticks": [
+        1560,
+        1989,
+        2420
+      ],
+      "scope_input_phases": {
+        "1560": "draw_return",
+        "1989": "draw_return",
+        "2420": "draw_return"
+      }
+    }
+  ],
+  "scope_calibration": {
+    "profile": {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\sniper_scope_input_2000943_v1.json",
+      "bytes": 2277,
+      "sha256": "050AFD1A8BD3912C9B64EBBF3A9AA90E194A40240755EF0D68DBF3EEB1094AC2"
+    },
+    "source": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\awp-scope-control-2000943-v3\\source-control.dem",
+      "bytes": 745049,
+      "sha256": "FB32F9319BB925414392776856180E1BB0950ACDC0D3A7A574CF91FC35EE0BAB"
+    },
+    "count": 5,
+    "scope_cooldown_seconds": 0.30000001192092896,
+    "held_out_sources_independent": true
+  },
+  "tests": {
+    "receipt": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\scope-timestamp-tests-2000943-v1.json",
+      "bytes": 5551,
+      "sha256": "D350DD1B8BFCD34E3AC7E1F2117D8778588643E3ADD5D78B36237DCFC3D6DD06"
+    },
+    "tests_run": 108,
+    "failures": 0,
+    "errors": 0
+  },
+  "legacy_trace": {
+    "receipt": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\legacy-r22-timing-trace-2000943-v19\\trace.json",
+      "bytes": 33002,
+      "sha256": "2A29E0C78B9A61CF833EA808BF4602640F7951766E261EA0661BEC080249D0A1"
+    },
+    "counts": {
+      "not_required_dead": 24021,
+      "built_pending_native": 41412,
+      "gap": 267
+    },
+    "gap_reasons": {
+      "unknown_outgoing_context": 88,
+      "opening_knife_phase": 95,
+      "reload_interrupt": 1,
+      "opening_state": 28,
+      "opening_transient": 55
+    },
+    "new_constructed_ticks": 190,
+    "field_impact": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\scope-timestamp-field-impact-2000943-v1.json",
+      "bytes": 130,
+      "sha256": "F1EABF81EC8D48F1D1D7C69A18C9A2BBD984822D5498898152BE77E65C810DED"
+    },
+    "retention_reason": "Canonical current full-source timing/scalar trace for the next graft. V15 is retained for the pending native before/after comparison."
+  },
+  "retirement": {
+    "plan": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\scope-timestamp-retirement-2000943-v1.json",
+      "bytes": 28930,
+      "sha256": "BF0E6ECD8296FFBE970CDB0B304410C9404342B894F1ADA4D0225C89312E3702"
+    },
+    "completed": true,
+    "removed_files": 37,
+    "removed_bytes": 26627183
+  },
+  "corrections": [
+    "Earlier gun-control opening selection read native gameplay state/timestamp. This scorer now uses source deploy/shot/cooldown clocks or an observed draw, with an explicit unscored outgoing-context warmup. Five controls score7429 exact ticks, replacing7433; four startup ticks are not claimed. Historical receipts remain unchanged.",
+    "Gun fire timestamps use source last-shot time, not the later packet NET tick. Reload timestamps invert typed attack tick+ratio with the installed VData disallow-after-reload duration, keeping double precision until final f32. A duration inconsistent with the source frame refuses.",
+    "Modern source deploy ticks supply incoming timestamp; paired outgoing holster shares that incoming deploy time. AG1 sources lacking the modern tick use the explicitly recorded handle-edge server tick for the new template, without claiming original input subtick recovery.",
+    "A typed scope/secondary-cooldown edge resets idle timestamp while preserving the normal gun timing clock. Primary fire, automatic rezoom without a secondary edge, and reload-forced unzoom are excluded. Ironsight guns and looping-idle variants remain outside this scoped template.",
+    "Five calibration scope inputs yield float32(0.3s). Separate held-out recordings qualify2282 scoped-shot ticks,1420 scope/reload-prefix ticks and2042 early-draw ticks. All three early inputs occur in draw_return and preserve the complete native timing vector; late reload/switch frames beyond the v1 prefix remain unqualified.",
+    "All41222 formerly constructed r22 timing vectors and handle/gameplay/outgoing states remain identical, with no new gaps.1415 scalar timestamp values are corrected; the new trace constructs41412 ticks and has267 remaining gaps."
+  ],
+  "scope": {
+    "viewmodel_timing_controls_qualified": true,
+    "full_original_trace_native_qualified": false,
+    "body_grip_pose_seams_qualified": false,
+    "HUD_item_skin_parity_qualified": false,
+    "DEM_written": false,
+    "conversion_qualified": false,
+    "promoted": false
+  },
+  "next": [
+    "Prepare/apply the source-built fields to an isolated old-demo diagnostic and audit native bodies/weapon attachments, EOF and seeks.",
+    "Resolve267 remaining source gaps:95opening knife,88outgoing contexts,28opening state,55opening transients and1reload interruption.",
+    "Complete full-demo body/pose/seam/presentation qualification and production integration; promotion remains the user decision."
+  ]
+}

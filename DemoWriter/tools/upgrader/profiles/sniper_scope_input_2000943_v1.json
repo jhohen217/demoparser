@@ -1,0 +1,67 @@
+{
+  "schema": "sniper-scope-input-profile.v1",
+  "producer": {
+    "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\calibrate_scope_input_v1.py",
+    "bytes": 3433,
+    "sha256": "60592B5C5B3D654B39453D0941FE35CD3464C7D49C5CCF439C38CA564F3FA94F"
+  },
+  "client_sha256": "99A6720B29D8B477D55F0A2D7FD4333B5DF13F354BA723804E996BEAD1231AA8",
+  "calibration_source": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\awp-scope-control-2000943-v3\\source-control.dem",
+    "bytes": 745049,
+    "sha256": "FB32F9319BB925414392776856180E1BB0950ACDC0D3A7A574CF91FC35EE0BAB"
+  },
+  "references": [
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\awp-scope-reference-2000943-v3-part1\\reference.json",
+      "bytes": 1349315,
+      "sha256": "37A4F0D2437A98369E76BBE8BEF2D3DDEA8FEC508EBCCCF883D004C2CCE8A793"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\awp-scope-reference-2000943-v3-part2\\reference.json",
+      "bytes": 1356457,
+      "sha256": "198FC55C655150A63EB91882DF26E9DBB32DC392231361BCA6DF749825FB516C"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\awp-scope-reference-2000943-v3-part3\\reference.json",
+      "bytes": 494699,
+      "sha256": "5EDCE033957A95C9DF5C3611C7485228CDCD3815F95AF184AC03507C38E1E0AD"
+    }
+  ],
+  "calibration_count": 5,
+  "scope_cooldown_seconds": 0.30000001192092896,
+  "observations": [
+    {
+      "tick": 1443,
+      "cooldown_end": 25.03437501192093,
+      "native_state_time": 24.734375,
+      "difference": 0.30000001192092896
+    },
+    {
+      "tick": 1756,
+      "cooldown_end": 29.92500001192093,
+      "native_state_time": 29.625,
+      "difference": 0.30000001192092896
+    },
+    {
+      "tick": 2067,
+      "cooldown_end": 34.78437501192093,
+      "native_state_time": 34.484375,
+      "difference": 0.30000001192092896
+    },
+    {
+      "tick": 2378,
+      "cooldown_end": 39.64375001192093,
+      "native_state_time": 39.34375,
+      "difference": 0.30000001192092896
+    },
+    {
+      "tick": 2688,
+      "cooldown_end": 44.48750001192093,
+      "native_state_time": 44.1875,
+      "difference": 0.30000001192092896
+    }
+  ],
+  "held_out_validation_required": true,
+  "frames_saved": 0
+}

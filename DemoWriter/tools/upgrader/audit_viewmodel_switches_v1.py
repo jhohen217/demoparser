@@ -91,13 +91,14 @@ def main(argv=None):
         'm_nSubclassID','m_hOwnerEntity','m_hParent','m_nDeployTick','m_fLastShotTime',
         'm_ePlayerFireEventAttackType','m_nNextPrimaryAttackTick','m_flNextPrimaryAttackTickRatio',
         'm_nNextSecondaryAttackTick','m_flNextSecondaryAttackTickRatio','m_flTimeSilencerSwitchComplete',
-        'm_bPinPulled','m_fThrowTime','m_flThrowStrength','m_bRedraw','m_bIsHeldByPlayer','m_bStartedArming','m_fArmedTime','m_hModel')
+        'm_bPinPulled','m_fThrowTime','m_flThrowStrength','m_bRedraw','m_bIsHeldByPlayer','m_bStartedArming','m_fArmedTime','m_hModel','m_zoomLevel')
     paths={cls:path_map([r for r in discovery if r['class_id']==cls],wanted)
            for cls in {classes[e['weapon_class']] for e in entries.values()}}
     required={'m_iWeaponGameplayAnimState','m_flWeaponActionPlaybackRate','m_iItemDefinitionIndex'}
     io.require(all(required<=set(m) for m in paths.values()),'Source weapon action/item fields required')
     pawn_class,timing=timing_field(source['path'])
-    pawn_fields=path_map(audit([query(first,pawn,pawn_class,[])]),('m_hActiveWeapon',))
+    pawn_fields=path_map(audit([query(first,pawn,pawn_class,[])]),
+        ('m_hActiveWeapon','m_bIsScoped','m_bIsLookingAtWeapon','m_bIsHoldingLookAtWeapon'))
     io.require('m_hActiveWeapon' in pawn_fields,'Source active handle field required')
     queries=[]
     for tick,point in by_tick.items():
@@ -105,12 +106,15 @@ def main(argv=None):
         for handle in set([point['active_handle']]+([point['outgoing_handle']] if point['outgoing_handle'] else [])):
             cls=classes[entries[handle]['weapon_class']]
             queries.append(query(tick,handle,cls,list(paths[cls].values())))
-    timings={t:{} for t in by_tick};weapons={};active={}
+    timings={t:{} for t in by_tick};weapons={};active={};pawn_states={t:{}for t in by_tick}
     for offset in range(0,len(queries),512):
         rows=audit(queries[offset:offset+512])
         for row in rows:
             if row['entity_id']!=pawn_index or row['value']=='<absent/default>':continue
-            if row['field_path']==pawn_fields['m_hActiveWeapon']:active[row['tick']]=scalar(row['value'])
+            field=next((name for name,path in pawn_fields.items()if path==row['field_path']),None)
+            if field:
+                pawn_states[row['tick']][field]=scalar(row['value'])
+                if field=='m_hActiveWeapon':active[row['tick']]=scalar(row['value'])
             else:timings[row['tick']][row['field_path'][-1]]=scalar(row['value'])
         for cls,mapping in paths.items():
             weapons.update(values_by_point([r for r in rows if r['class_id']==cls],mapping))
@@ -127,7 +131,7 @@ def main(argv=None):
                 handle=handle,state=state))
             observed[str(handle)]=state
         samples.append(dict(tick=tick,recorded_server_tick=server_ticks[tick],**point,
-                            weapon_states=observed,native_hex=raw.hex()))
+                            pawn_state=pawn_states[tick],weapon_states=observed,native_hex=raw.hex()))
     tools.check_unchanged();io.require(pin_demo(source['path'])==source,'Source changed during switch audit')
     io.ordinary_path(batch,(args.out,))
     subprocess.run(['powershell.exe','-NoProfile','-Command','Remove-Item -LiteralPath $env:SWITCH_BATCH_QUERY -ErrorAction Stop'],

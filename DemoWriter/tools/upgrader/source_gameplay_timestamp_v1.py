@@ -1,0 +1,46 @@
+"""Native-qualified gameplay-state time from source clocks, not demo output."""
+import math
+
+from .build_viewmodel_draw_timing_v1 import f32
+
+
+def state_timestamp(kind,action,*,server_tick,interval,fields,action_data=None,deploy=False):
+    if type(server_tick)is not int or server_tick<0 or not math.isfinite(interval)or not 0<interval<=.1:
+        raise ValueError('Exact source server clock required for gameplay timestamp')
+    if deploy and 'm_nDeployTick'in fields:
+        value=fields['m_nDeployTick']
+        if type(value)is not int or not 0<=value<=server_tick:raise ValueError('Past source deploy tick required')
+        return f32(value*interval)
+    if deploy:
+        # AG1 sources do not carry the modern deploy tick. Their observed
+        # active-handle edge defines the new template's start; old attack
+        # cooldowns may remain stale during freeze-time inventory changes.
+        return f32(server_tick*interval)
+    if not deploy and kind=='gun'and action=='fire':
+        shot=fields.get('m_fLastShotTime')
+        if type(shot)not in(int,float)or not math.isfinite(shot)or not 0<f32(shot)<=f32((server_tick+1)*interval):
+            raise ValueError('Recorded source shot time required for fire-state timestamp')
+        return f32(shot)
+    if kind=='gun'and action=='reload':
+        duration=(action_data or {}).get('m_flDisallowAttackAfterReloadStartDuration')
+        tick=fields.get('m_nNextPrimaryAttackTick');ratio=fields.get('m_flNextPrimaryAttackTickRatio')
+        if (type(duration)not in(int,float)or not math.isfinite(duration)or duration<=0
+            or type(tick)is not int or type(ratio)not in(int,float)or not math.isfinite(ratio)or not 0<=ratio<1):
+            raise ValueError('Typed source action cooldown and installed lock duration required')
+        # Keep the tick+ratio time in double precision until the final f32
+        # timestamp. Rounding the summed end time first loses the subtick.
+        value=f32((tick+f32(ratio))*interval-f32(duration))
+        if not f32((server_tick-1)*interval)<=value<=f32((server_tick+1)*interval):
+            raise ValueError('Source action clock differs from installed duration; separate source-build data required')
+        return value
+    if kind=='gun'and action=='scope':
+        duration=(action_data or {}).get('scope_cooldown_seconds')
+        tick=fields.get('m_nNextSecondaryAttackTick');ratio=fields.get('m_flNextSecondaryAttackTickRatio')
+        if (type(duration)not in(int,float)or not math.isfinite(duration)or duration<=0
+            or type(tick)is not int or type(ratio)not in(int,float)or not math.isfinite(ratio)or not 0<=ratio<1):
+            raise ValueError('Calibrated source scope cooldown required')
+        value=f32((tick+f32(ratio))*interval-f32(duration))
+        if not f32((server_tick-1)*interval)<=value<=f32((server_tick+1)*interval):
+            raise ValueError('Source scope clock differs from calibrated cooldown')
+        return value
+    return f32(server_tick*interval)

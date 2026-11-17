@@ -31,6 +31,9 @@ from .extract_legacy_action_intents_v1 import event_projection
 from .weapon_idle_driver_2000943_v1 import driver_profile
 from .source_grenade_intents_v1 import grenade_intent
 from .source_c4_intents_v1 import c4_intent
+from .source_gameplay_timestamp_v1 import state_timestamp
+from .installed_weapon_action_data_v1 import WeaponActionData
+from .scope_input_timing_v1 import compatible_scope_clock,scope_change,calibrated_scope_profile
 from .timing_signal_deltas_v1 import expand_signals
 
 
@@ -40,8 +43,8 @@ def append_span(spans,tick,status,reason):
     else:spans.append(dict(start=tick,end=tick,status=status,reason=reason))
 
 
-def feature_gap(pawn,weapon):
-    if pawn.get('m_bIsScoped'):return 'scope'
+def feature_gap(pawn,weapon,*,allow_scope=False):
+    if pawn.get('m_bIsScoped')and not allow_scope:return 'scope'
     if pawn.get('m_bIsLookingAtWeapon') or pawn.get('m_bIsHoldingLookAtWeapon'):return 'inspect'
     if weapon.get('m_bBurstMode'):return 'burst_mode'
     return None
@@ -70,6 +73,7 @@ def main(argv=None):
         and signals['controller_conflict_count']==0 and pin_demo(signals['source']['path'])==signals['source']
         and io.pin(signals['intents']['path'])==signals['intents'],'Unchanged complete original signal binding required')
     bank=ResourceBank(args.resource_bank,exporter=args.exporter,vrf_library=args.vrf_library)
+    action_data=WeaponActionData(bank)
     classes,_=class_and_packet_index(signals['source']['path']);pawn_class=classes['CCSPlayerPawn']
     loaded=[];items=set()
     for entry in signals['actors']:
@@ -95,7 +99,19 @@ def main(argv=None):
     holds=collections.defaultdict(list)
     for hold in intents['hold_intervals']:holds[hold['pawn_wire']].append(hold)
     args.out.mkdir();totals=collections.Counter();reasons=collections.Counter();examples={};outputs=[]
-    ready_cache={};kind_cache={};observed=set(signals['observed_ticks']);first,last=min(observed),max(observed)
+    ready_cache={};kind_cache={};scope_cache={};scope_profile_ref=None
+    observed=set(signals['observed_ticks']);first,last=min(observed),max(observed)
+    def scope_allowed(weapon):
+        nonlocal scope_profile_ref
+        if weapon is None:return False
+        if weapon not in scope_cache:
+            data=action_data.get(weapon)
+            if data.get('m_nZoomLevels',0)<=0:scope_cache[weapon]=False
+            else:
+                _,graph,clips=bank.weapon(weapon)
+                scope_cache[weapon]=compatible_scope_clock(graph,weapon,data,clips)
+                if scope_cache[weapon]:scope_profile_ref,_=calibrated_scope_profile()
+        return scope_cache[weapon]
     def kind_of(weapon):
         if weapon not in kind_cache:
             try:kind_cache[weapon]=(compiled_kind(bank,weapon),None)
@@ -110,7 +126,8 @@ def main(argv=None):
                 return_duration=return_bound(graph),idle_duration=idle['m_flDuration'])
         opening=dict(pawn_state=state['pawn'],weapon=dict(handle=state['handle'],fields=state['weapon'],
             ownership_verified=True,full_generation_verified=True))
-        return ready_gun_seed(opening,server_tick=signals['origin']+tick,interval=signals['interval'],**ready_cache[weapon])
+        return ready_gun_seed(opening,server_tick=signals['origin']+tick,interval=signals['interval'],
+            allow_scope=scope_allowed(weapon),**ready_cache[weapon])
     for entry,actor_data in loaded:
         actor=entry['actor'];wire=actor['pawn_wire'];identity=(actor['pawn'],pawn_class,wire>>14)
         changes={r['tick']:r for r in actor_data['changes']};knife_actions=[]
@@ -132,13 +149,13 @@ def main(argv=None):
             elif status!='live_owned':sequence=None;reason='source_'+status;status='gap'
             else:
                 weapon=names.get(fields.get('m_iItemDefinitionIndex'))
-                actions=all_actions.get((wire,tick),[]);action=None
+                actions=all_actions.get((wire,tick),[]);action=None;scope_input=False
                 matches=[a for a in actions if a['weapon']['handle']==state['handle']]
                 if len(matches)>1:reason='same_tick_actions'
                 elif matches:
                     action={'weapon_fire':'fire','weapon_reload':'reload'}.get(matches[0]['kind'])
-                    if matches[0]['kind']=='weapon_zoom':reason='scope'
-                if not reason:reason=feature_gap(pawn,fields)
+                    if matches[0]['kind']=='weapon_zoom'and not scope_allowed(weapon):reason='scope'
+                if not reason:reason=feature_gap(pawn,fields,allow_scope=scope_allowed(weapon)if weapon else False)
                 if weapon is None:reason='item_identity'
                 kind=None
                 if not reason:
@@ -152,6 +169,10 @@ def main(argv=None):
                     if old_fields.get('m_bInReload') is False and fields.get('m_bInReload') is True:
                         if action not in (None,'reload'):reason='same_tick_actions'
                         else:action='reload'
+                    if kind=='gun'and tick in observed and scope_allowed(weapon):
+                        try:scope_input=scope_change(old_fields,fields,previous['pawn'],pawn,action=action)
+                        except(ValueError,KeyError)as error:
+                            reason='scope_source_intent';examples.setdefault(reason,str(error))
                     if kind=='knife' and tick in observed:
                         try:
                             if action not in (None,'fire'):raise ValueError('Knife action is not an accepted attack')
@@ -218,8 +239,18 @@ def main(argv=None):
                                 sequence=None;row=None;reason=error_code(recovery_error)
                                 examples.setdefault(reason,str(recovery_error))
             if status=='built_pending_native':
-                if action or seed or not last_record or last_record.get('state')!=row['gameplay_state']:
-                    timestamps[state['handle']]=(signals['origin']+tick)*signals['interval']
+                try:
+                    if scope_input and row['phase']not in('idle','draw_return'):
+                        raise ValueError('Scope input interrupts unqualified source phase: '+row['phase'])
+                    if action or seed or scope_input or not last_record or last_record.get('state')!=row['gameplay_state']:
+                        data=action_data.get(weapon)
+                        if scope_input:
+                            _,profile=calibrated_scope_profile();data=dict(data,scope_cooldown_seconds=profile['scope_cooldown_seconds'])
+                        timestamps[state['handle']]=state_timestamp(kind,'scope'if scope_input else action,server_tick=signals['origin']+tick,
+                            interval=signals['interval'],fields=fields,action_data=data,deploy=seed=='draw')
+                except(ValueError,KeyError)as error:
+                    reason='gameplay_timestamp';examples.setdefault(reason,str(error));status='gap';sequence=None
+            if status=='built_pending_native':
                 sample=dict(tick=tick,handle=state['handle'],state=row['gameplay_state'],
                     timestamp=timestamps[state['handle']],hex=row['payload'].hex(),
                     outgoing_state=row['outgoing_gameplay_state'],
@@ -254,7 +285,10 @@ def main(argv=None):
             'build_viewmodel_draw_timing_v1.py','network_anim_timing_v1.py','timing_signal_deltas_v1.py',
             'legacy_ready_gun_seed_v1.py','build_legacy_opening_idle_pilot_v1.py',
             'grenade_timing_clock_v1.py','source_grenade_intents_v1.py','c4_timing_clock_v1.py','source_c4_intents_v1.py',
-            'knife_deploy_timing_v1.py')],
+            'knife_deploy_timing_v1.py','source_gameplay_timestamp_v1.py','installed_weapon_action_data_v1.py','scope_input_timing_v1.py')],
+        weapon_action_data=action_data.receipt(names.values()),
+        scope_input_profile=scope_profile_ref,
+        legacy_deploy_timestamp_policy='When m_nDeployTick is absent, the observed active-handle edge starts the new template at the source server tick; no original input subtick is claimed.',
         weapon_idle_driver=driver_profile(),full_coverage=totals['gap']==0,
         native_qualified=False,DEM_written=False,conversion_qualified=False,promoted=False)
     (args.out/'trace.json').write_text(json.dumps(result,indent=2)+'\n')

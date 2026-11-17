@@ -8,18 +8,18 @@ import math
 
 
 def ready_gun_seed(opening,*,server_tick,interval,max_shoot_duration,max_draw_duration,
-                   return_duration,idle_duration):
+                   return_duration,idle_duration,allow_scope=False):
     values=(interval,max_shoot_duration,max_draw_duration,return_duration,idle_duration)
     if (type(server_tick) is not int or server_tick<0 or not all(math.isfinite(v) for v in values)
             or not 0<interval<=.1 or min(max_shoot_duration,max_draw_duration)<=0
-            or return_duration<0 or idle_duration!=0):
+            or return_duration<0 or idle_duration!=0 or type(allow_scope)is not bool):
         raise ValueError('Finite compiled transient bounds and static idle required')
     pawn=opening['pawn_state'];weapon=opening.get('weapon')
     if not weapon or not weapon['ownership_verified'] or not weapon['full_generation_verified']:
         raise ValueError('Exact owned opening weapon required')
     fields=weapon['fields']
     if (pawn['m_iHealth']<=0 or pawn['m_lifeState']!=0 or pawn['m_hActiveWeapon']!=weapon['handle']
-            or pawn['m_bIsScoped'] or pawn['m_bIsLookingAtWeapon'] or pawn['m_bIsHoldingLookAtWeapon']
+            or (pawn['m_bIsScoped']and not allow_scope) or pawn['m_bIsLookingAtWeapon'] or pawn['m_bIsHoldingLookAtWeapon']
             or not 0<fields.get('m_iClip1',-1)<65536 or fields.get('m_bInReload') is not False):
         raise ValueError('Opening is not an observed unscoped, non-inspecting loaded gun')
     now=server_tick*interval
