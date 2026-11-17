@@ -28,6 +28,7 @@ from .source_knife_intents_v1 import knife_intent
 from .knife_attack_timing_v1 import INTENT_STATES
 from .external_cs2_upgrader_v1 import source_weapon_events
 from .extract_legacy_action_intents_v1 import event_projection
+from .weapon_idle_driver_2000943_v1 import driver_profile
 from .timing_signal_deltas_v1 import expand_signals
 
 
@@ -177,7 +178,8 @@ def main(argv=None):
                             sequence=new_sequence()
                         elif changed:seed='draw'
                         row=sequence.advance(tick=tick,identity=identity,weapon_handle=state['handle'],weapon=weapon,
-                            ammo=fields.get('m_iClip1'),action=action,seed=seed,outgoing_disposition=disposition)
+                            ammo=fields.get('m_iClip1'),action=action,seed=seed,outgoing_disposition=disposition,
+                            server_tick=signals['origin']+tick)
                         if row['gameplay_state'] is None:raise ValueError('Gameplay stage is not source-qualified')
                         status='built_pending_native'
                         if seed=='draw' and previous and previous['handle']!=0xffffff and row['outgoing_mode'] is None:
@@ -191,7 +193,7 @@ def main(argv=None):
                             try:
                                 sequence=new_sequence()
                                 row=sequence.advance(tick=tick,identity=identity,weapon_handle=state['handle'],
-                                    weapon=weapon,ammo=fields.get('m_iClip1'),action=action,seed='draw')
+                                    weapon=weapon,ammo=fields.get('m_iClip1'),action=action,seed='draw',server_tick=signals['origin']+tick)
                                 reason='unknown_outgoing_context'
                             except (ValueError,KeyError) as recovery_error:
                                 sequence=None;row=None;reason=error_code(recovery_error)
@@ -226,7 +228,14 @@ def main(argv=None):
         source=signals['source'],item_catalog=catalog,resource_bank=bank.receipt(),actors=outputs,
         logical_tick_count=last-first+1,source_packet_gaps=signals['packet_gaps'],counts=dict(totals),
         gap_reasons=dict(reasons),gap_examples=examples,
-        full_coverage=totals['gap']==0,native_qualified=False,DEM_written=False,conversion_qualified=False,promoted=False)
+        clock_sources=[io.pin(Path(__file__).with_name(name)) for name in (
+            'source_weapon_timing_sequence_v1.py','knife_attack_timing_v1.py','knife_idle_timing_v1.py',
+            'weapon_idle_driver_2000943_v1.py','gun_timing_clock_v1.py','source_action_timing_v1.py',
+            'source_fire_clip_selection_v1.py','source_reload_clip_selection_v1.py','viewmodel_timing_sequence_v1.py',
+            'build_viewmodel_draw_timing_v1.py','network_anim_timing_v1.py','timing_signal_deltas_v1.py',
+            'legacy_ready_gun_seed_v1.py','build_legacy_opening_idle_pilot_v1.py')],
+        weapon_idle_driver=driver_profile(),full_coverage=totals['gap']==0,
+        native_qualified=False,DEM_written=False,conversion_qualified=False,promoted=False)
     (args.out/'trace.json').write_text(json.dumps(result,indent=2)+'\n')
     print(json.dumps(dict(counts=dict(totals),gap_reasons=dict(reasons),gap_examples=examples)))
 

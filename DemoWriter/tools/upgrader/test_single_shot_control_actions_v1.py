@@ -4,6 +4,13 @@ from .current_capture_2000939.capture_mp9_native_control_2000943_v1 import motio
 
 
 class SingleShotControlActionsTests(unittest.TestCase):
+    def test_long_idle_control_does_not_add_another_attack_or_reload(self):
+        actions=motion_actions(single_shots=1,melee=True,knife_idle_seconds=20)
+        self.assertEqual(actions[-1],('knife_idle',[],[],20))
+        self.assertEqual(sum(a[0].startswith('single_fire_') for a in actions),1)
+        self.assertNotIn('reload',[a[0] for a in actions])
+        with self.assertRaises(ValueError):motion_actions(knife_idle_seconds=31)
+
     def test_melee_controls_collect_both_attack_modes_without_an_impossible_reload(self):
         actions=motion_actions(single_shots=6,secondary_shots=4,melee=True,fire_settle_seconds=1)
         self.assertNotIn('reload',[a[0] for a in actions])

@@ -1,0 +1,533 @@
+{
+  "schema": "knife-idle-driver-qualification.v1",
+  "sources": [
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\knife_idle_timing_v1.py",
+      "bytes": 9487,
+      "sha256": "32797A79387B697CC2E7E24EF48224B8ABB78501F619427BE33DEAC1172EC5F6"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\weapon_idle_driver_2000943_v1.py",
+      "bytes": 1333,
+      "sha256": "3F8F556130FE125152E013261512FB6F85A0A2DB32E9E0E3B41EE784A702F8C1"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\inspect_weapon_idle_driver_2000943_v1.py",
+      "bytes": 2564,
+      "sha256": "75C81A38DB9BF4D09D7D10B6F5FDC1A6A61205692777F332E5588614136B6255"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\knife_attack_timing_v1.py",
+      "bytes": 6093,
+      "sha256": "79F397C1B2937042638BB77B4A8499A99D6CDED80C04F51BED10CB2A0376FD4D"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\source_weapon_timing_sequence_v1.py",
+      "bytes": 9550,
+      "sha256": "3B7821FA84DE325410CDC02168DDC36B5A87E4AD25D1330CF253AA4A2CFFBF55"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\prove_knife_attack_timing_v1.py",
+      "bytes": 8932,
+      "sha256": "7EE14846148345CCB70250D0405F3C9ED67CC96547296BF3AEF349DCDC5D036A"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\prove_source_weapon_sequence_v1.py",
+      "bytes": 10911,
+      "sha256": "C4ABFCEE0CDD809A19BB4389DE9B193CB30F2DBB7920F28E766EA309E1BCE95E"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\build_legacy_timing_trace_v1.py",
+      "bytes": 16351,
+      "sha256": "C937317B72DC5D99DD754FBFF769B27D47FD6CF265686647F41765CB7DE15771"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\capture_mp9_native_control_2000943_v1.py",
+      "bytes": 30747,
+      "sha256": "5109A4334A625FDDA72D68C60D02FF5199B89B0BA9A9E95DFA64241E5EC97128"
+    }
+  ],
+  "static_driver": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\weapon-idle-driver-static-2000943-v1\\driver.json",
+    "bytes": 68486,
+    "sha256": "90B0279F52A6B05CD85812E6289746BD34F99D7B6B007D425483DED33F8CC40F"
+  },
+  "driver_profile": {
+    "client": {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\bin\\win64\\client.dll",
+      "bytes": 39120536,
+      "sha256": "99A6720B29D8B477D55F0A2D7FD4333B5DF13F354BA723804E996BEAD1231AA8"
+    },
+    "minimum_idle_seconds": 3.0,
+    "variation_increment": 1.0,
+    "timestamp_rate": 64.0,
+    "timestamp_rounding": 0.5,
+    "class_name": "CCS2WeaponGraphController",
+    "idle_seconds_member": 712,
+    "action_reset_binding": 224,
+    "idle_variation_binding": 488
+  },
+  "native_controls": [
+    {
+      "capture": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\knife-actions-control-2000943-v1\\result.json",
+        "bytes": 539702,
+        "sha256": "F87D4FBD5CA11D3426A489996E08471B0686AB1140F3F0D987B28F39C1503FD5"
+      },
+      "demo": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\knife-actions-control-2000943-v1\\source-control.dem",
+        "bytes": 620543,
+        "sha256": "17696506C7CD509CAA72466A11B8D6BE6B8DB2587167A68B5BDF430B62487ABA"
+      },
+      "owned_process_closed": true,
+      "alias_retired": true
+    },
+    {
+      "capture": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\knife-t-actions-control-2000943-v1\\result.json",
+        "bytes": 548996,
+        "sha256": "5967B427C83630E04C7A2D7EA821C70C08B9C627B027E6E3F553464BC439A226"
+      },
+      "demo": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\knife-t-actions-control-2000943-v1\\source-control.dem",
+        "bytes": 623511,
+        "sha256": "8A2D62126DD6A3E3BD2043B7DE57AB306FF919D425F7DB50C087EED5F9457979"
+      },
+      "owned_process_closed": true,
+      "alias_retired": true
+    },
+    {
+      "capture": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\knife-contact-front-control-2000943-v1\\result.json",
+        "bytes": 601828,
+        "sha256": "9074375A1B4E768EAD678AC1D127BD46D4C3A8F29536D44D2646B1C40C299C72"
+      },
+      "demo": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\knife-contact-front-control-2000943-v1\\source-control.dem",
+        "bytes": 969488,
+        "sha256": "3248D61E0154A709522DFC34F89CF9709976B406A3FC16EC323951ADC6E9F83E"
+      },
+      "owned_process_closed": true,
+      "alias_retired": true
+    },
+    {
+      "capture": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\knife-contact-front-control-2000943-v2\\result.json",
+        "bytes": 601300,
+        "sha256": "D55B54A6D00CD87A77790F2873B865641BD7B864F4734C7D8E3EF24410085AC9"
+      },
+      "demo": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\knife-contact-front-control-2000943-v2\\source-control.dem",
+        "bytes": 949644,
+        "sha256": "54CA3FE98A96A0FB5F1159FDC26758511D11860C09268BBD072D0D7CE6854797"
+      },
+      "owned_process_closed": true,
+      "alias_retired": true
+    },
+    {
+      "capture": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\knife-world-control-2000943-v1\\result.json",
+        "bytes": 485110,
+        "sha256": "B73A0AAF4B616E40CE87CC829D72DC5A9A5F8CFD9A3266239CC7C6963F1B0974"
+      },
+      "demo": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\knife-world-control-2000943-v1\\source-control.dem",
+        "bytes": 625274,
+        "sha256": "5222C4F7A1E7E38E15D01061AF8AB02C616066A20DB379C8AA54B153837ACD78"
+      },
+      "owned_process_closed": true,
+      "alias_retired": true
+    },
+    {
+      "capture": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\knife-long-idle-control-2000943-v1\\result.json",
+        "bytes": 807731,
+        "sha256": "D2D0CB1A1EC779E0E7EA70FDFB715F4CE4F3E1453DC649EE8F7F626A52172A0A"
+      },
+      "demo": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\knife-long-idle-control-2000943-v1\\source-control.dem",
+        "bytes": 714793,
+        "sha256": "D2934D50F15455CEC8D8F820F558C9788A6B2BCEDB1A0DF77FA847EA060EB556"
+      },
+      "owned_process_closed": true,
+      "alias_retired": true
+    },
+    {
+      "capture": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\knife-t-long-idle-control-2000943-v1\\result.json",
+        "bytes": 813279,
+        "sha256": "ADFCC5435249B56A13C5602A6730417857029B05B53C428E2EC6896D8192FAEC"
+      },
+      "demo": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\knife-t-long-idle-control-2000943-v1\\source-control.dem",
+        "bytes": 717279,
+        "sha256": "C2961241EA6E15D86D0813DA87C324F75059A6F04AA04A87F6FB1651A1D24D51"
+      },
+      "owned_process_closed": true,
+      "alias_retired": true
+    }
+  ],
+  "knife_proofs": [
+    {
+      "proof": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\knife-idle-qualified-miss-2000943-v1\\proof.json",
+        "bytes": 8014,
+        "sha256": "710DA0069053F701AC2D23605324B1B10D9905EE7D2B2735ED8CBC09EA144842"
+      },
+      "weapon": "weapon_knife",
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\knife-actions-control-2000943-v1\\source-control.dem",
+        "bytes": 620543,
+        "sha256": "17696506C7CD509CAA72466A11B8D6BE6B8DB2587167A68B5BDF430B62487ABA"
+      },
+      "window": [
+        1417,
+        2240
+      ],
+      "ticks": 824,
+      "full_vectors_exact": 824,
+      "gameplay_states_exact": 824,
+      "checkpoint_checks": 13,
+      "idle_cycles": [],
+      "action_count": 10,
+      "idle_control": false,
+      "gap_ticks": 0
+    },
+    {
+      "proof": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\knife-idle-qualified-t-miss-2000943-v1\\proof.json",
+        "bytes": 8065,
+        "sha256": "FE928EF2F2B15DDBC701F8CC1D851DB5A00B7F65647ACC9D142FB56C4EE09937"
+      },
+      "weapon": "weapon_knife_t",
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\knife-t-actions-control-2000943-v1\\source-control.dem",
+        "bytes": 623511,
+        "sha256": "8A2D62126DD6A3E3BD2043B7DE57AB306FF919D425F7DB50C087EED5F9457979"
+      },
+      "window": [
+        1401,
+        2195
+      ],
+      "ticks": 795,
+      "full_vectors_exact": 795,
+      "gameplay_states_exact": 795,
+      "checkpoint_checks": 13,
+      "idle_cycles": [],
+      "action_count": 10,
+      "idle_control": false,
+      "gap_ticks": 0
+    },
+    {
+      "proof": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\knife-idle-qualified-backstab-2000943-v1\\proof.json",
+        "bytes": 8789,
+        "sha256": "4517D26F5878CAABF6D7488F2C17F6EC034549C7BDAC1176CC567404EEB87EE7"
+      },
+      "weapon": "weapon_knife",
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\knife-contact-front-control-2000943-v1\\source-control.dem",
+        "bytes": 969488,
+        "sha256": "3248D61E0154A709522DFC34F89CF9709976B406A3FC16EC323951ADC6E9F83E"
+      },
+      "window": [
+        1571,
+        3250
+      ],
+      "ticks": 1680,
+      "full_vectors_exact": 1680,
+      "gameplay_states_exact": 1680,
+      "checkpoint_checks": 26,
+      "idle_cycles": [
+        {
+          "tick": 1883,
+          "variation": 2266.0,
+          "option": 1,
+          "resource": "animation/anims/viewmodel/knife/_default_knife/idle2_knife.vnmclip"
+        },
+        {
+          "tick": 2204,
+          "variation": 2587.0,
+          "option": 1,
+          "resource": "animation/anims/viewmodel/knife/_default_knife/idle2_knife.vnmclip"
+        },
+        {
+          "tick": 2523,
+          "variation": 2906.0,
+          "option": 2,
+          "resource": "animation/anims/viewmodel/knife/_default_knife/idle_knife.vnmclip"
+        },
+        {
+          "tick": 2840,
+          "variation": 3223.0,
+          "option": 1,
+          "resource": "animation/anims/viewmodel/knife/_default_knife/idle2_knife.vnmclip"
+        },
+        {
+          "tick": 3156,
+          "variation": 3539.0,
+          "option": 2,
+          "resource": "animation/anims/viewmodel/knife/_default_knife/idle_knife.vnmclip"
+        }
+      ],
+      "action_count": 6,
+      "idle_control": false,
+      "gap_ticks": 0
+    },
+    {
+      "proof": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\knife-idle-qualified-front-hit-2000943-v1\\proof.json",
+        "bytes": 7834,
+        "sha256": "4D4D565D9044FA21AD89774AE04FA516AD75BB9255FE0FC1EE34C41E0FCE2BE2"
+      },
+      "weapon": "weapon_knife",
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\knife-contact-front-control-2000943-v2\\source-control.dem",
+        "bytes": 949644,
+        "sha256": "54CA3FE98A96A0FB5F1159FDC26758511D11860C09268BBD072D0D7CE6854797"
+      },
+      "window": [
+        1550,
+        3100
+      ],
+      "ticks": 1551,
+      "full_vectors_exact": 1551,
+      "gameplay_states_exact": 1551,
+      "checkpoint_checks": 24,
+      "idle_cycles": [],
+      "action_count": 6,
+      "idle_control": false,
+      "gap_ticks": 0
+    },
+    {
+      "proof": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\knife-idle-qualified-world-hit-2000943-v1\\proof.json",
+        "bytes": 7698,
+        "sha256": "5D21C31A8076C16F07494AFEEDE9766508589DFBE8D979F82ED21A9594F6AEE3"
+      },
+      "weapon": "weapon_knife",
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\knife-world-control-2000943-v1\\source-control.dem",
+        "bytes": 625274,
+        "sha256": "5222C4F7A1E7E38E15D01061AF8AB02C616066A20DB379C8AA54B153837ACD78"
+      },
+      "window": [
+        1461,
+        2215
+      ],
+      "ticks": 755,
+      "full_vectors_exact": 755,
+      "gameplay_states_exact": 755,
+      "checkpoint_checks": 12,
+      "idle_cycles": [],
+      "action_count": 6,
+      "idle_control": false,
+      "gap_ticks": 0
+    },
+    {
+      "proof": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\knife-idle-qualified-long-2000943-v1\\proof.json",
+        "bytes": 8068,
+        "sha256": "A561229CF372440A2783AA04CC9B148D132FA2BA8E2B37B17771F8B18F7CEC23"
+      },
+      "weapon": "weapon_knife",
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\knife-long-idle-control-2000943-v1\\source-control.dem",
+        "bytes": 714793,
+        "sha256": "D2934D50F15455CEC8D8F820F558C9788A6B2BCEDB1A0DF77FA847EA060EB556"
+      },
+      "window": [
+        1398,
+        2752
+      ],
+      "ticks": 1355,
+      "full_vectors_exact": 1355,
+      "gameplay_states_exact": 1355,
+      "checkpoint_checks": 22,
+      "idle_cycles": [
+        {
+          "tick": 1710,
+          "variation": 2242.0,
+          "option": 1,
+          "resource": "animation/anims/viewmodel/knife/_default_knife/idle2_knife.vnmclip"
+        },
+        {
+          "tick": 2011,
+          "variation": 2243.0,
+          "option": 2,
+          "resource": "animation/anims/viewmodel/knife/_default_knife/idle_knife.vnmclip"
+        },
+        {
+          "tick": 2248,
+          "variation": 2244.0,
+          "option": 0,
+          "resource": "animation/anims/viewmodel/knife/_default_knife/idle_knife.vnmclip"
+        },
+        {
+          "tick": 2485,
+          "variation": 2245.0,
+          "option": 1,
+          "resource": "animation/anims/viewmodel/knife/_default_knife/idle2_knife.vnmclip"
+        }
+      ],
+      "action_count": 1,
+      "idle_control": true,
+      "gap_ticks": 0
+    },
+    {
+      "proof": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\knife-idle-qualified-t-long-2000943-v1\\proof.json",
+        "bytes": 8139,
+        "sha256": "D485D95A1F3B1743F35EAB7A9B7F06A5B072813852EF43C41152718A732200CB"
+      },
+      "weapon": "weapon_knife_t",
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\knife-t-long-idle-control-2000943-v1\\source-control.dem",
+        "bytes": 717279,
+        "sha256": "C2961241EA6E15D86D0813DA87C324F75059A6F04AA04A87F6FB1651A1D24D51"
+      },
+      "window": [
+        1407,
+        2759
+      ],
+      "ticks": 1353,
+      "full_vectors_exact": 1353,
+      "gameplay_states_exact": 1353,
+      "checkpoint_checks": 22,
+      "idle_cycles": [
+        {
+          "tick": 1719,
+          "variation": 2106.0,
+          "option": 0,
+          "resource": "animation/anims/viewmodel/knife/knife_default_t/idle_default_t.vnmclip"
+        },
+        {
+          "tick": 1956,
+          "variation": 2107.0,
+          "option": 1,
+          "resource": "animation/anims/viewmodel/knife/knife_default_t/idle2_default_t.vnmclip"
+        },
+        {
+          "tick": 2257,
+          "variation": 2108.0,
+          "option": 0,
+          "resource": "animation/anims/viewmodel/knife/knife_default_t/idle_default_t.vnmclip"
+        },
+        {
+          "tick": 2494,
+          "variation": 2109.0,
+          "option": 1,
+          "resource": "animation/anims/viewmodel/knife/knife_default_t/idle2_default_t.vnmclip"
+        }
+      ],
+      "action_count": 1,
+      "idle_control": true,
+      "gap_ticks": 0
+    }
+  ],
+  "native_knife_ticks": 8313,
+  "full_vectors_exact": 8313,
+  "gameplay_states_exact": 8313,
+  "native_idle_cycles": 13,
+  "gun_switch_regression": {
+    "proof": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-weapon-sequence-proof-2000943-v7\\proof.json",
+      "bytes": 28057,
+      "sha256": "9F3BE5AC01754DF68266716191B8FB7DA205F191727D1137958DDAEB52E89516"
+    },
+    "ticks": 7433,
+    "full_vectors_exact": 7433,
+    "gameplay_states_exact": 7433,
+    "switches": 12
+  },
+  "legacy_trace": {
+    "manifest": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\legacy-r22-timing-trace-2000943-v8\\trace.json",
+      "bytes": 25485,
+      "sha256": "F035857E190E6D9D49F8247705A5970527D208813085507BB420470AF043A0FB"
+    },
+    "source": {
+      "path": "D:\\_codex_migration\\demo-upgrader-20261028\\portable\\drive-D\\December24\\1-000c7846-8d63-4884-9805-223186f7018d_r22.dem",
+      "bytes": 21434325,
+      "sha256": "0B21DFAEBA3FE50AB26F3F548D6D6B2DB8639627BEAE370D9930A628B8B180E8"
+    },
+    "counts": {
+      "not_required_dead": 24021,
+      "gap": 5172,
+      "built_pending_native": 36507
+    },
+    "gap_reasons": {
+      "graph_selection": 810,
+      "unknown_outgoing_context": 114,
+      "weapon_family": 2726,
+      "opening_knife_phase": 95,
+      "reload_interrupt": 1,
+      "opening_state": 28,
+      "opening_transient": 57,
+      "scope": 186,
+      "clip_variant": 1155
+    },
+    "knife_idle_gaps": 0,
+    "closed_idle_gaps": 4276,
+    "formerly_constructed_observed_ticks_unchanged": 32201,
+    "DEM_written": false,
+    "native_qualified": false
+  },
+  "findings": [
+    "The current CCS2WeaponGraphController accumulates graph delta while action_idle is active. WPN_IDLE_COMPLETE with a strictly greater than3second accumulator increments idle_variation, pulses action_reset and clears the accumulator.",
+    "State50 entry resets the accumulator and derives the numeric variation from the weapon entity index plus rounded64Hz animation-state time. In the scored controls the derived entry timestamp comes from the recorded NET tick; native timing vectors and gameplay-state values are not seeds.",
+    "The clock template selects the compiled idle option, blends into it, applies its compiled completion condition and blends back to normal idle. It preserves float32 operations and distinct state-machine PreviousTime history.",
+    "The T graph explicitly skips an invalid data-slot option. Valid authored slots are preserved, and repeated resource paths are not deduplicated into a different selection modulus.",
+    "Two independent20second CT/T controls cover complete cycles and exercise every valid slot in the source-derived selector. Native timing confirms the resulting clocks; independent clip-pose identity is outside this check.",
+    "The shared builder closes all4276 former original knife idle gaps. All32201 formerly constructed observed source ticks retain identical handle/state/timestamp/full recipe/outgoing fields.",
+    "Source clocks are explicit inputs; callers without an authoritative server clock still stop at the conservative boundary. Unknown graph structures, weighted selectors, missing resources or different client binaries are rejected.",
+    "The trace manifest now pins every clock implementation and the reviewed client profile, not only its entrypoint."
+  ],
+  "limitations": [
+    "The36,507 original constructed logical actor-ticks remain pending native graft validation. These source-control timing checks do not qualify full old-demo playback, seek behavior, renderer submission, body bones, weapon grip or animation seams.",
+    "Remaining5172 timing gaps include grenade family2726, C4 graph selection810, paid-knife clip variants1155, and481 other opening/scope/outgoing/reload cases.",
+    "Other weapon designs, maps and source builds still need their declared coverage and end-to-end proof. No full converted DEM was emitted or promoted in this step."
+  ],
+  "tests": {
+    "receipt": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\knife-idle-driver-tests-2000943-v1.json",
+      "bytes": 3831,
+      "sha256": "E124BF47E2057B07346F4D50464132AD316EE6EC31008C2938DAA298ABF8A073"
+    },
+    "passed": 84,
+    "failures": 0,
+    "errors": 0
+  },
+  "retention": {
+    "receipt": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\knife-idle-retirement-2000943-v1.json",
+      "bytes": 7821,
+      "sha256": "D1504EF1F91C0D12B9610141DE12CE897C96B317BE0CD4E628DEDD4B0BDD2550"
+    },
+    "removed_bytes": 8693624,
+    "new_control_demo_bytes": 1432072,
+    "frames_saved": 0,
+    "raw_field_dumps_saved": false,
+    "runtime_trees_copied": 0,
+    "keep_reason": "The two small long-idle demos, filtered full-vector references and static instruction audit reproduce the driver and complete-cycle tests; existing canonical controls and original demos remain preserved."
+  },
+  "next_steps": [
+    "Add source-driven grenade and C4 clock families using the installed graphs and short native numeric controls.",
+    "Resolve paid-knife variants and the remaining opening/scope/outgoing cases before emitting the complete r22 timing graft.",
+    "Validate the complete graft with original events/checkpoints/EOF/seeks and native body/weapon/seam measurements; finish presentation rules, integrate qualified stages into upgrade_demo.py and commit. Promotion remains a user decision."
+  ],
+  "goal_status": "active",
+  "conversion_qualified": false,
+  "promoted": false,
+  "inferred_idle_option_coverage": {
+    "weapon_knife_t": [
+      0,
+      1
+    ],
+    "weapon_knife": [
+      0,
+      1,
+      2
+    ]
+  }
+}

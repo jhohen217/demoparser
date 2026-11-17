@@ -7,6 +7,7 @@ unknown attack type, hit result, paid-knife variation, or outgoing switch.
 from .build_viewmodel_draw_timing_v1 import sync_time
 from .source_action_timing_v1 import select_action_clip
 from .viewmodel_timing_sequence_v1 import DrawIdleClock
+from .knife_idle_timing_v1 import KnifeIdleClock
 import math
 
 
@@ -80,7 +81,7 @@ class KnifeAttackClock:
     Explicit primary/secondary miss, hit and backstab intents have native
     controls. This does not infer an intent or qualify other knife designs.
     """
-    def __init__(self, bank, weapon, *, tick, interval, action_scale, intent):
+    def __init__(self, bank, weapon, *, tick, interval, action_scale, intent,weapon_index=None):
         if weapon not in ('weapon_knife', 'weapon_knife_t') or intent not in INTENT_STATES:
             raise ValueError('An explicit default-knife attack intent is required')
         root, graph, clips = bank.weapon(weapon)
@@ -90,8 +91,12 @@ class KnifeAttackClock:
             self.profile['state'], self.profile['transition'], weapon,
             first_held_tick=tick, interval=interval, action_scale=action_scale)
         self.source_idle_limit=idle_limit(graph,self.profile['idle'],self.clock.completion,interval,action_scale)
+        self.clock.source_idle_limit=self.source_idle_limit
+        self.idle=(KnifeIdleClock(self.clock,graph,clips,weapon_index=weapon_index,interval=interval,
+            action_scale=action_scale,active_state=self.state,attack=True) if weapon_index is not None else None)
 
-    def advance(self, tick):
+    def advance(self, tick,*,server_tick=None):
+        if self.idle is not None:return self.idle.advance(tick,server_tick=server_tick)
         if tick>self.source_idle_limit:raise ValueError('Knife idle-breaker intent required')
         payload = self.clock.advance(tick)
         phase = dict(draw='attack', transition='attack_return', idle='idle')[self.clock.phase]

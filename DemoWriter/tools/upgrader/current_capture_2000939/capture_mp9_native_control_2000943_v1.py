@@ -61,7 +61,7 @@ def contact_targets(observer,local):
 
 
 def motion_actions(stance_transitions=False,runway=(-1947,-965,-400,0),fire_settle_seconds=0,
-                   single_shots=0,melee=False,secondary_shots=0):
+                   single_shots=0,melee=False,secondary_shots=0,knife_idle_seconds=0):
     actions=[('forward',['+forward'],['-forward'],1.5),('backward',['+back'],['-back'],1.5),
         ('left',['+left'],['-left'],1),('right',['+right'],['-right'],1),
         ('crouch_forward',['+duck','+forward'],['-forward','-duck'],1.5),
@@ -76,6 +76,9 @@ def motion_actions(stance_transitions=False,runway=(-1947,-965,-400,0),fire_sett
     if fire_settle_seconds:
         actions.append(('fire_settle',[],[],fire_settle_seconds))
     if not melee:actions.append(('reload',['+reload'],['-reload'],2.5))
+    io.require(math.isfinite(knife_idle_seconds) and 0<=knife_idle_seconds<=30,
+               'Bounded knife idle control required')
+    if knife_idle_seconds:actions.append(('knife_idle',[],[],knife_idle_seconds))
     if stance_transitions:
         for i in range(3):
             actions.extend([(f'transition_reset_{i}',runway_commands(runway),[],.6),
@@ -114,6 +117,8 @@ def main():
                         help='For front contact controls, place the attacker on the opposite side of the stopped bot')
     parser.add_argument('--knife-world-control',action='store_true',
                         help='Before each knife press crouch and look down at the floor; audit world-hit cooldowns')
+    parser.add_argument('--knife-idle-seconds',type=float,default=0,
+                        help='With default knife motion controls, observe up to30seconds of uninterrupted idle')
     args=parser.parse_args();fresh_directory(args.out)
     weapons=selected_weapons(args.weapons)
     catalog=weapon_controls(weapons);controls={w['weapon']:w for w in catalog['weapons']}
@@ -123,13 +128,16 @@ def main():
     io.require(not args.knife_world_control or (not args.knife_contact_control and args.motion
         and weapons==['knife'] and args.single_shots>0 and args.secondary_shots>0),
         'World contact requires separate default-knife controls and both attack counts')
+    io.require(not args.knife_idle_seconds or args.motion and weapons in (['knife'],['knife_t']),
+        'Idle control requires default knife motion inputs')
     io.require(math.isfinite(args.draw_view_turn) and abs(args.draw_view_turn)<=30,'Bounded draw view turn required')
     io.require(not args.stance_transitions or args.motion,'Stance transitions require motion controls')
     io.require(not args.redraw_after_shot or args.redraws>0,'Shot/redraw control requires a redraw count')
     io.require(not (args.normal_reload or args.fire_settle_seconds or args.single_shots or args.secondary_shots) or args.motion,
                'Action timing controls require --motion')
     motion_actions(args.stance_transitions,fire_settle_seconds=args.fire_settle_seconds,
-                   single_shots=args.single_shots,secondary_shots=args.secondary_shots)
+                   single_shots=args.single_shots,secondary_shots=args.secondary_shots,
+                   knife_idle_seconds=args.knife_idle_seconds)
     motion_weapons=weapons if args.weapons is not None else ['mp9']
     existing=subprocess.run(['powershell.exe','-NoProfile','-Command',
                              'if(Get-Process cs2 -ErrorAction SilentlyContinue){exit 1}'],capture_output=True)
@@ -151,6 +159,7 @@ def main():
     report['knife_contact_control_requested']=args.knife_contact_control
     report['knife_contact_facing_requested']=args.knife_contact_facing
     report['knife_world_control_requested']=args.knife_world_control
+    report['knife_idle_seconds_requested']=args.knife_idle_seconds
     report.update(redraws_requested=args.redraws,redraw_after_shot=args.redraw_after_shot)
     report.update(stance_transitions_requested=args.stance_transitions,crouched_redraws_requested=args.crouched_redraws)
     report['running_redraws_requested']=args.running_redraws
@@ -278,7 +287,7 @@ def main():
             read(.3)
             if args.motion and weapon in motion_weapons:
                 for name,commands,stop,duration in motion_actions(args.stance_transitions,runway,args.fire_settle_seconds,
-                    args.single_shots,controls[weapon]['gear_slot']=='melee',args.secondary_shots):
+                    args.single_shots,controls[weapon]['gear_slot']=='melee',args.secondary_shots,args.knife_idle_seconds):
                     contact_setup=[]
                     if args.knife_world_control and name.startswith(('single_fire_','secondary_fire_')):
                         setup=runway_commands(runway)+['+duck','setang 89 0 0']

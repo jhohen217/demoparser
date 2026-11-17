@@ -7,6 +7,7 @@ recipe. Unsupported outgoing phases remain explicit qualification gaps.
 from .build_viewmodel_draw_timing_v1 import fraction_time,pack_tree
 from .gun_timing_clock_v1 import GunTimingClock
 from .knife_attack_timing_v1 import KnifeAttackClock,INTENT_STATES,idle_limit
+from .knife_idle_timing_v1 import KnifeIdleClock
 from .network_anim_timing_v1 import decode
 from .source_action_timing_v1 import select_action_clip
 from .viewmodel_sync_catalog_v1 import weapon_branches
@@ -47,7 +48,7 @@ class SourceWeaponTimingSequence:
         self.clock=self.kind=self.weapon=self.handle=self.last=None
         self.error=None
 
-    def _new(self,weapon,kind,tick,seed,ammo,seed_start_tick,action):
+    def _new(self,weapon,kind,tick,seed,ammo,seed_start_tick,action,weapon_handle):
         if kind=='gun':
             root,graph,clips=self.bank.weapon(weapon)
             first=seed_start_tick if seed=='draw_history' else tick
@@ -60,11 +61,14 @@ class SourceWeaponTimingSequence:
             return clock
         if seed=='knife_attack':
             return KnifeAttackClock(self.bank,weapon,tick=tick,interval=self.interval,
-                action_scale=self.scale,intent=action)
+                action_scale=self.scale,intent=action,weapon_index=weapon_handle&16383)
         if seed!='draw':raise ValueError('Knife requires a source-observed draw or accepted attack seed')
-        return draw_clock(self.bank,weapon,kind,tick=tick,interval=self.interval,action_scale=self.scale)
+        base=draw_clock(self.bank,weapon,kind,tick=tick,interval=self.interval,action_scale=self.scale)
+        _,graph,clips=self.bank.weapon(weapon)
+        return KnifeIdleClock(base,graph,clips,weapon_index=weapon_handle&16383,interval=self.interval,
+            action_scale=self.scale,active_state=11,attack=False)
 
-    def _advance(self,tick,action,ammo):
+    def _advance(self,tick,action,ammo,server_tick,weapon_handle):
         if self.kind=='gun':
             return self.clock.advance(tick,action=action,ammo_after_shot=ammo if action=='fire' else None,
                                       ammo_before_reload=ammo if action=='reload' else None)
@@ -72,8 +76,8 @@ class SourceWeaponTimingSequence:
             if action not in INTENT_STATES:
                 raise ValueError('Knife action needs an explicitly qualified source intent')
             self.clock=KnifeAttackClock(self.bank,self.weapon,tick=tick,interval=self.interval,
-                action_scale=self.scale,intent=action)
-        if isinstance(self.clock,KnifeAttackClock):return self.clock.advance(tick)
+                action_scale=self.scale,intent=action,weapon_index=weapon_handle&16383)
+        if isinstance(self.clock,(KnifeAttackClock,KnifeIdleClock)):return self.clock.advance(tick,server_tick=server_tick)
         if tick>self.clock.source_idle_limit:raise ValueError('Knife idle-breaker intent required')
         data=self.clock.advance(tick)
         return dict(tick=tick,phase=self.clock.phase,payload=data,current_time=self.clock.output_time,
@@ -101,7 +105,7 @@ class SourceWeaponTimingSequence:
         return reset.advance(tick),'restart_drawing_knife'
 
     def advance(self,*,tick,identity,weapon_handle,weapon,ammo,action=None,seed=None,
-                outgoing_disposition='owned',seed_start_tick=None):
+                outgoing_disposition='owned',seed_start_tick=None,server_tick=None):
         if self.error:raise ValueError('Source sequence continuity was lost: '+self.error)
         try:
             if tuple(identity)!=self.sequence.identity:raise ValueError('Pawn lifetime changed')
@@ -123,11 +127,11 @@ class SourceWeaponTimingSequence:
                     payload,mode=self._outgoing(tick,kind,outgoing_disposition)
                     outgoing=(self.handle,tick,payload)
                 if seed!='draw_history' and seed_start_tick is not None:raise ValueError('Unexpected source history seed')
-                self.clock=self._new(weapon,kind,tick,seed,ammo,seed_start_tick,action)
+                self.clock=self._new(weapon,kind,tick,seed,ammo,seed_start_tick,action,weapon_handle)
                 self.kind,self.weapon=kind,weapon
             elif weapon!=self.weapon or seed is not None or seed_start_tick is not None:
                 raise ValueError('Same generation changed item identity or was reseeded')
-            row=self._advance(tick,None if seed=='knife_attack' else action,ammo)
+            row=self._advance(tick,None if seed=='knife_attack' else action,ammo,server_tick,weapon_handle)
             data=self.sequence.emit(tick=tick,identity=identity,weapon_handle=weapon_handle,
                                     incoming=row['payload'],outgoing=outgoing)
             self.handle=weapon_handle
