@@ -1,0 +1,219 @@
+"""Run the shared clock builder over complete original per-pawn timelines.
+
+This retains constructible recipes and explicit gaps, never a partial upgraded
+demo. Native qualification and full coverage are required before production
+grafting. Observed draws can recover an incoming context after an unknown
+outgoing tick; that first incomplete tick is always marked as a gap.
+"""
+import argparse
+import collections
+import hashlib
+import json
+from pathlib import Path
+import struct
+
+from .build_legacy_opening_idle_pilot_v1 import transient_bounds,return_bound
+from .current_capture_2000938 import destination_dockcase_v1 as io
+from .current_graph_resource_bank_v1 import ResourceBank
+from .demo_file_io_v1 import pin_demo
+from .dockcase_output_path_v1 import fresh_directory
+from .extract_legacy_timing_signals_v1 import role
+from .installed_item_models_v1 import item_models
+from .legacy_ready_gun_seed_v1 import ready_gun_seed
+from .plan_source_weapon_probes_v1 import class_and_packet_index
+from .source_action_timing_v1 import select_action_clip
+from .source_weapon_timing_sequence_v1 import SourceWeaponTimingSequence,compiled_kind
+from .timing_signal_deltas_v1 import expand_signals
+
+
+def append_span(spans,tick,status,reason):
+    if spans and spans[-1]['end']+1==tick and (spans[-1]['status'],spans[-1]['reason'])==(status,reason):
+        spans[-1]['end']=tick
+    else:spans.append(dict(start=tick,end=tick,status=status,reason=reason))
+
+
+def feature_gap(pawn,weapon):
+    if pawn.get('m_bIsScoped'):return 'scope'
+    if pawn.get('m_bIsLookingAtWeapon') or pawn.get('m_bIsHoldingLookAtWeapon'):return 'inspect'
+    if weapon.get('m_bBurstMode'):return 'burst_mode'
+    return None
+
+
+def knife_cooldown_without_fire(previous,current,*,server_tick,interval):
+    """Flag an unmodelled accepted input; do not guess its animation state."""
+    if previous.get('m_fLastShotTime')!=current.get('m_fLastShotTime'):return False
+    names=('Primary','Secondary');advanced=[]
+    for name in names:
+        field='m_nNext'+name+'AttackTick';ratio='m_flNext'+name+'AttackTickRatio'
+        if field not in previous or field not in current:return False
+        before=previous[field]+previous.get(ratio,0);after=current[field]+current.get(ratio,0)
+        advanced.append(after>before and 0<=(after-server_tick)*interval<=2)
+    return all(advanced)
+
+
+def error_code(error):
+    message=str(error)
+    for needle,code in (('Knife action','knife_action'),('clip variant','clip_variant'),
+        ('Outgoing gun action/draw','outgoing_gun_phase'),('Outgoing knife','outgoing_knife_phase'),
+        ('same-graph','same_graph_switch'),('unresolved','graph_selection'),('Unresolved','graph_selection'),
+        ('different qualified clock family','weapon_family'),('Reload interrupts','reload_interrupt'),
+        ('reloading','opening_reload'),('cooldown','opening_transient'),('Looping idle','opening_loop_phase'),
+        ('static idle','opening_loop_phase'),('not an observed','opening_state')):
+        if needle in message:return code
+    return 'clock_template'
+
+
+def main(argv=None):
+    p=argparse.ArgumentParser(description=__doc__,allow_abbrev=False)
+    for key in ('signals','resource-bank','exporter','vrf-library','out'):p.add_argument('--'+key,type=Path,required=True)
+    args=p.parse_args(argv);fresh_directory(args.out)
+    signals_ref,signals=io.document(args.signals);_,intents=io.document(signals['intents']['path'])
+    io.require(signals['schema']=='legacy-timing-signals.v1' and signals['sparse_roundtrip_exact']
+        and signals['controller_conflict_count']==0 and pin_demo(signals['source']['path'])==signals['source']
+        and io.pin(signals['intents']['path'])==signals['intents'],'Unchanged complete original signal binding required')
+    bank=ResourceBank(args.resource_bank,exporter=args.exporter,vrf_library=args.vrf_library)
+    classes,_=class_and_packet_index(signals['source']['path']);pawn_class=classes['CCSPlayerPawn']
+    loaded=[];items=set()
+    for entry in signals['actors']:
+        ref,actor=io.document(entry['signals']['path']);io.require(ref==entry['signals'],'Original actor signals changed')
+        loaded.append((entry,actor))
+        for row in actor['changes']:
+            if row.get('weapon',{}):
+                item=row['weapon'].get('m_iItemDefinitionIndex')
+                if item:items.add(item)
+    catalog=item_models(sorted(items));names={r['item_def_index']:r['name'] for r in catalog['items']}
+    all_actions=collections.defaultdict(list)
+    for action in intents['actions']:all_actions[action['pawn_wire'],action['tick']].append(action)
+    holds=collections.defaultdict(list)
+    for hold in intents['hold_intervals']:holds[hold['pawn_wire']].append(hold)
+    args.out.mkdir();totals=collections.Counter();reasons=collections.Counter();examples={};outputs=[]
+    ready_cache={};kind_cache={};observed=set(signals['observed_ticks']);first,last=min(observed),max(observed)
+    def kind_of(weapon):
+        if weapon not in kind_cache:
+            try:kind_cache[weapon]=(compiled_kind(bank,weapon),None)
+            except ValueError as error:kind_cache[weapon]=(None,(error_code(error),str(error)))
+        return kind_cache[weapon]
+    def ready(weapon,state,wire,tick):
+        if weapon not in ready_cache:
+            root,graph,clips=bank.weapon(weapon)
+            _,idle=select_action_clip(graph,clips,'actions/Actions/SM/Idle')
+            ready_cache[weapon]=dict(max_shoot_duration=transient_bounds(graph,clips,'actions/Attack'),
+                max_draw_duration=transient_bounds(graph,clips,'actions/Actions/SM/Deploying'),
+                return_duration=return_bound(graph),idle_duration=idle['m_flDuration'])
+        opening=dict(pawn_state=state['pawn'],weapon=dict(handle=state['handle'],fields=state['weapon'],
+            ownership_verified=True,full_generation_verified=True))
+        return ready_gun_seed(opening,server_tick=signals['origin']+tick,interval=signals['interval'],**ready_cache[weapon])
+    for entry,actor_data in loaded:
+        actor=entry['actor'];wire=actor['pawn_wire'];identity=(actor['pawn'],pawn_class,wire>>14)
+        changes={r['tick']:r for r in actor_data['changes']}
+        stream=iter(expand_signals(actor_data['changes'],signals['observed_ticks']))
+        next_observed=next(stream);state=None;previous=None;sequence=None;hold_at=0
+        spans=[];records=[];last_record=None;timestamps={};digest=hashlib.sha256();counts=collections.Counter()
+        lost_handle=loss_reason=None
+        def new_sequence():
+            return SourceWeaponTimingSequence(bank,pawn_index=actor['pawn'],class_id=pawn_class,serial=wire>>14,
+                interval=signals['interval'],action_scale=1,empty_overlay_tracks=True)
+        for tick in range(first,last+1):
+            if next_observed and next_observed['tick']==tick:
+                state=next_observed;next_observed=next(stream,None)
+            while holds[wire][hold_at]['end']<tick:hold_at+=1
+            hold=holds[wire][hold_at];pawn,fields=state['pawn'],state['weapon']
+            status=role(state['handle'],pawn,fields,wire);reason=None;row=None;seed=None
+            if status=='dead_no_weapon':
+                sequence=None;status='not_required_dead'
+            elif status!='live_owned':sequence=None;reason='source_'+status;status='gap'
+            else:
+                weapon=names.get(fields.get('m_iItemDefinitionIndex'))
+                actions=all_actions.get((wire,tick),[]);action=None
+                matches=[a for a in actions if a['weapon']['handle']==state['handle']]
+                if len(matches)>1:reason='same_tick_actions'
+                elif matches:
+                    action={'weapon_fire':'fire','weapon_reload':'reload'}.get(matches[0]['kind'])
+                    if matches[0]['kind']=='weapon_zoom':reason='scope'
+                if not reason:reason=feature_gap(pawn,fields)
+                if weapon is None:reason='item_identity'
+                kind=None
+                if not reason:
+                    kind,kind_error=kind_of(weapon)
+                    if kind_error:
+                        reason,message=kind_error;examples.setdefault(reason,message)
+                changed=previous is not None and previous['handle']!=state['handle']
+                if not reason and previous and previous['handle']==state['handle']:
+                    old_fields=previous['weapon'] or {}
+                    if (old_fields.get('m_bSilencerOn')!=fields.get('m_bSilencerOn')):reason='silencer_switch'
+                    if old_fields.get('m_bInReload') is False and fields.get('m_bInReload') is True:
+                        if action not in (None,'reload'):reason='same_tick_actions'
+                        else:action='reload'
+                    if kind=='knife' and action is None and tick in observed and knife_cooldown_without_fire(
+                        old_fields,fields,server_tick=signals['origin']+tick,interval=signals['interval']):
+                        reason='knife_cooldown_without_fire'
+                if reason:sequence=None;status='gap'
+                elif sequence is None and kind=='knife' and not (tick==hold['start'] and hold['draw_intent_observed']):
+                    reason=loss_reason if lost_handle==state['handle'] else 'opening_knife_phase'
+                    status='gap'
+                else:
+                    departure=changes.get(tick,{}).get('outgoing')
+                    disposition='owned'
+                    if departure:
+                        disposition={'owned':'owned','detached':'dropped_outgoing'}.get(departure['role'],departure['role'])
+                    try:
+                        if sequence is None:
+                            if tick==hold['start'] and hold['draw_intent_observed']:seed='draw'
+                            else:ready(weapon,state,wire,tick);seed='static_idle'
+                            sequence=new_sequence()
+                        elif changed:seed='draw'
+                        row=sequence.advance(tick=tick,identity=identity,weapon_handle=state['handle'],weapon=weapon,
+                            ammo=fields.get('m_iClip1'),action=action,seed=seed,outgoing_disposition=disposition)
+                        if row['gameplay_state'] is None:raise ValueError('Gameplay stage is not source-qualified')
+                        status='built_pending_native'
+                        if seed=='draw' and previous and previous['handle']!=0xffffff and row['outgoing_mode'] is None:
+                            status='gap';reason='unknown_outgoing_context'
+                    except (ValueError,KeyError) as error:
+                        sequence=None;status='gap';reason=error_code(error)
+                        examples.setdefault(reason,str(error))
+                        # An explicit new draw recovers the incoming context;
+                        # never count the missing outgoing switch tick as built.
+                        if tick==hold['start'] and hold['draw_intent_observed']:
+                            try:
+                                sequence=new_sequence()
+                                row=sequence.advance(tick=tick,identity=identity,weapon_handle=state['handle'],
+                                    weapon=weapon,ammo=fields.get('m_iClip1'),action=action,seed='draw')
+                                reason='unknown_outgoing_context'
+                            except (ValueError,KeyError) as recovery_error:
+                                sequence=None;row=None;reason=error_code(recovery_error)
+                                examples.setdefault(reason,str(recovery_error))
+            if status=='built_pending_native':
+                if action or seed or not last_record or last_record.get('state')!=row['gameplay_state']:
+                    timestamps[state['handle']]=(signals['origin']+tick)*signals['interval']
+                sample=dict(tick=tick,handle=state['handle'],state=row['gameplay_state'],
+                    timestamp=timestamps[state['handle']],hex=row['payload'].hex(),
+                    outgoing_state=row['outgoing_gameplay_state'],
+                    outgoing_handle=previous['handle'] if row['outgoing_mode'] else None)
+                digest.update(struct.pack('<i',tick)+row['payload'])
+                comparable={k:v for k,v in sample.items() if k!='tick'}
+                if (tick in observed and (comparable!=last_record or tick in signals['checkpoints'])):
+                    records.append(dict(sample,checkpoint=tick in signals['checkpoints']))
+                last_record=comparable
+            else:last_record=None
+            append_span(spans,tick,status,reason);counts[status]+=1;totals[status]+=1
+            if reason:
+                reasons[reason]+=1;lost_handle=state['handle'];loss_reason=reason
+            elif status=='built_pending_native':lost_handle=loss_reason=None
+            previous=state
+        output=dict(schema='legacy-actor-built-timing-trace.v1',actor=actor,source_signals=entry['signals'],
+            spans=spans,recipes=records,counts=dict(counts),recipe_digest=digest.hexdigest().upper(),
+            qualified_for_demo_grafting=False)
+        raw=(json.dumps(output,indent=2)+'\n').encode();io.require(len(raw)<=2*1024**2,'Bounded actor recipe trace required')
+        path=args.out/(str(actor['pawn'])+'-'+str(wire>>14)+'.json');path.write_bytes(raw)
+        outputs.append(dict(actor=actor,trace=io.pin(path),counts=dict(counts),recipe_records=len(records)))
+    io.require(pin_demo(signals['source']['path'])==signals['source'],'Original changed during construction')
+    result=dict(schema='legacy-built-timing-trace.v1',producer=io.pin(__file__),signals=signals_ref,
+        source=signals['source'],item_catalog=catalog,resource_bank=bank.receipt(),actors=outputs,
+        logical_tick_count=last-first+1,source_packet_gaps=signals['packet_gaps'],counts=dict(totals),
+        gap_reasons=dict(reasons),gap_examples=examples,
+        full_coverage=totals['gap']==0,native_qualified=False,DEM_written=False,conversion_qualified=False,promoted=False)
+    (args.out/'trace.json').write_text(json.dumps(result,indent=2)+'\n')
+    print(json.dumps(dict(counts=dict(totals),gap_reasons=dict(reasons),gap_examples=examples)))
+
+
+if __name__=='__main__':main()

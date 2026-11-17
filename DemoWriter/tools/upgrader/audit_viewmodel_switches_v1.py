@@ -72,7 +72,9 @@ def main(argv=None):
     discovery=audit([query(r['discovery_tick'],h,classes[r['weapon_class']],[]) for h,r in entries.items()])
     wanted=('m_iClip1','m_iWeaponGameplayAnimState','m_flWeaponGameplayAnimStateTimestamp',
         'm_flWeaponActionPlaybackRate','m_bInReload','m_bIsInStealthReload','m_iItemDefinitionIndex',
-        'm_nSubclassID','m_hOwnerEntity','m_hParent','m_nDeployTick')
+        'm_nSubclassID','m_hOwnerEntity','m_hParent','m_nDeployTick','m_fLastShotTime',
+        'm_ePlayerFireEventAttackType','m_nNextPrimaryAttackTick','m_flNextPrimaryAttackTickRatio',
+        'm_nNextSecondaryAttackTick','m_flNextSecondaryAttackTickRatio','m_flTimeSilencerSwitchComplete')
     paths={cls:path_map([r for r in discovery if r['class_id']==cls],wanted)
            for cls in {classes[e['weapon_class']] for e in entries.values()}}
     required={'m_iWeaponGameplayAnimState','m_flWeaponActionPlaybackRate','m_iItemDefinitionIndex'}

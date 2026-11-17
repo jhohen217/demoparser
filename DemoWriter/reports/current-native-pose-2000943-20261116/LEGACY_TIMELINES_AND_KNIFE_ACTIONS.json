@@ -1,0 +1,385 @@
+{
+  "schema": "legacy-timelines-and-knife-actions.v1",
+  "source": {
+    "path": "D:\\_codex_migration\\demo-upgrader-20261028\\portable\\drive-D\\December24\\1-000c7846-8d63-4884-9805-223186f7018d_r22.dem",
+    "bytes": 21434325,
+    "sha256": "0B21DFAEBA3FE50AB26F3F548D6D6B2DB8639627BEAE370D9930A628B8B180E8"
+  },
+  "sources": [
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\timing_signal_deltas_v1.py",
+      "bytes": 3329,
+      "sha256": "4E451D498B8FAED3D467AC2115BEAA19E77139D3709067AC3DA0189FEEAEBD1A"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\extract_legacy_timing_signals_v1.py",
+      "bytes": 13501,
+      "sha256": "DCE6136F1706444D15D2D850013849626945D18537FF09D6643C63DE9196D842"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\build_legacy_timing_trace_v1.py",
+      "bytes": 14274,
+      "sha256": "16017DBA565A2159992A3774493995965FD4FD07EB4A9D1459AA3463E26F49CB"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\knife_attack_timing_v1.py",
+      "bytes": 4385,
+      "sha256": "CA9A014FC5350CF5152A651B8FA72D4EBCC698E1A74A4F45FF2C438FAFB0710A"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\prove_knife_attack_timing_v1.py",
+      "bytes": 7123,
+      "sha256": "BE14EBBCE62D6D44E16FC2A3FC235DC39CA1D381CDF6A7FC0F3CCC81ABF07B26"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\source_weapon_timing_sequence_v1.py",
+      "bytes": 7844,
+      "sha256": "8972B57852155DF9730045F29D68E8D8B9A2E1F934215C601DD6BB72FC5263AE"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\gun_timing_clock_v1.py",
+      "bytes": 8990,
+      "sha256": "95350CD48BA80C448F92F969063A2D0A1B16A159B8E64B84EE7DA2B00FF5D8B9"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\viewmodel_timing_sequence_v1.py",
+      "bytes": 7881,
+      "sha256": "83F7642DB84C3A1341ED214C1D75CD76C5864574C6747A7102CA363F21CC93DA"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\source_action_timing_v1.py",
+      "bytes": 18825,
+      "sha256": "1CB259728A83C5896875A1BFFBFC585BEF79385690B948767A5D2F31A0BF05C9"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\network_anim_timing_v1.py",
+      "bytes": 4099,
+      "sha256": "B7F3A2D4C33BB9520A0D651938FEF9A6C54DF34C5C68F7C772B0A046C036D529"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\build_viewmodel_draw_timing_v1.py",
+      "bytes": 11767,
+      "sha256": "4F577D4011A5B33A8A60FA15801FC4F917FB5DA5D74AB7016C049BB918A1AD57"
+    }
+  ],
+  "source_signals": {
+    "manifest": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\legacy-r22-timing-signals-2000943-v2\\signals.json",
+      "bytes": 99476,
+      "sha256": "95A7F06E58089B508358F4520D3A2E78FC063C3B459BFE816A595BB0B11ED83C"
+    },
+    "observed_actor_snapshots": 65660,
+    "actors": 10,
+    "observed_packet_ticks": 6566,
+    "sparse_changes": 856,
+    "source_snapshot_digests_verified": true,
+    "controller_conflict_count": 0,
+    "roles": {
+      "dead_no_weapon": 24014,
+      "live_owned": 41646
+    },
+    "departures": {
+      "owned": 222,
+      "detached": 9,
+      "deleted_predecessor": 10
+    },
+    "packet_gaps": [
+      {
+        "previous": 833,
+        "next": 835
+      },
+      {
+        "previous": 1281,
+        "next": 1285
+      }
+    ],
+    "full_raw_exports_retained": false
+  },
+  "legacy_trace": {
+    "manifest": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\legacy-r22-timing-trace-2000943-v4\\trace.json",
+      "bytes": 21670,
+      "sha256": "165559FF0583E1D8D9DBB0E87C22460213FA069CFFDC08B03CB0052A197E09D5"
+    },
+    "logical_actor_ticks": 65700,
+    "counts": {
+      "not_required_dead": 24021,
+      "gap": 8287,
+      "built_pending_native": 33392
+    },
+    "gap_reasons": {
+      "graph_selection": 810,
+      "unknown_outgoing_context": 114,
+      "knife_cooldown_without_fire": 1772,
+      "knife_action": 1315,
+      "weapon_family": 2726,
+      "opening_knife_phase": 123,
+      "reload_interrupt": 1,
+      "opening_state": 28,
+      "opening_transient": 57,
+      "scope": 186,
+      "clip_variant": 1155
+    },
+    "DEM_written": false,
+    "native_qualified": false
+  },
+  "knife_controls": [
+    {
+      "capture": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\knife-actions-control-2000943-v1\\result.json",
+        "bytes": 539702,
+        "sha256": "F87D4FBD5CA11D3426A489996E08471B0686AB1140F3F0D987B28F39C1503FD5"
+      },
+      "demo": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\knife-actions-control-2000943-v1\\source-control.dem",
+        "bytes": 620543,
+        "sha256": "17696506C7CD509CAA72466A11B8D6BE6B8DB2587167A68B5BDF430B62487ABA"
+      },
+      "owned_process_closed": true,
+      "runtime_unchanged": true,
+      "recording_alias_retired": true
+    },
+    {
+      "capture": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\knife-t-actions-control-2000943-v1\\result.json",
+        "bytes": 548996,
+        "sha256": "5967B427C83630E04C7A2D7EA821C70C08B9C627B027E6E3F553464BC439A226"
+      },
+      "demo": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\knife-t-actions-control-2000943-v1\\source-control.dem",
+        "bytes": 623511,
+        "sha256": "8A2D62126DD6A3E3BD2043B7DE57AB306FF919D425F7DB50C087EED5F9457979"
+      },
+      "owned_process_closed": true,
+      "runtime_unchanged": true,
+      "recording_alias_retired": true
+    }
+  ],
+  "knife_proofs": [
+    {
+      "proof": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\knife-actions-proof-2000943-v2\\proof.json",
+        "bytes": 5936,
+        "sha256": "1F46B954E028CF377E519255ECD7A70ED46966AD50D6B68DCFB865C4EEF3DD29"
+      },
+      "reference": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\knife-actions-reference-2000943-v1\\reference.json",
+        "bytes": 862359,
+        "sha256": "D1BE0585F5A355766F30605D788A63B5C875021661CE2ACC8523EB01CD38DA12"
+      },
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\knife-actions-control-2000943-v1\\source-control.dem",
+        "bytes": 620543,
+        "sha256": "17696506C7CD509CAA72466A11B8D6BE6B8DB2587167A68B5BDF430B62487ABA"
+      },
+      "weapon": "weapon_knife",
+      "observed_window": [
+        1408,
+        2240
+      ],
+      "scored_window": [
+        1417,
+        2240
+      ],
+      "ticks": 824,
+      "full_vectors_exact": 824,
+      "gameplay_states_exact": 824,
+      "actions": [
+        {
+          "tick": 1417,
+          "intent": "primary_miss"
+        },
+        {
+          "tick": 1471,
+          "intent": "primary_miss"
+        },
+        {
+          "tick": 1525,
+          "intent": "primary_miss"
+        },
+        {
+          "tick": 1580,
+          "intent": "primary_miss"
+        },
+        {
+          "tick": 1634,
+          "intent": "primary_miss"
+        },
+        {
+          "tick": 1688,
+          "intent": "primary_miss"
+        },
+        {
+          "tick": 1741,
+          "intent": "secondary_miss"
+        },
+        {
+          "tick": 1847,
+          "intent": "secondary_miss"
+        },
+        {
+          "tick": 1952,
+          "intent": "secondary_miss"
+        },
+        {
+          "tick": 2057,
+          "intent": "secondary_miss"
+        }
+      ],
+      "timing_equivalent_resources": [
+        "animation/anims/viewmodel/knife/_default_knife/heavy_backstab_knife.vnmclip",
+        "animation/anims/viewmodel/knife/_default_knife/heavy_hit1_knife.vnmclip",
+        "animation/anims/viewmodel/knife/_default_knife/heavy_miss1_knife.vnmclip",
+        "animation/anims/viewmodel/knife/_default_knife/light_backstab2_knife.vnmclip",
+        "animation/anims/viewmodel/knife/_default_knife/light_backstab_knife.vnmclip",
+        "animation/anims/viewmodel/knife/_default_knife/light_hit1_knife.vnmclip",
+        "animation/anims/viewmodel/knife/_default_knife/light_hit2_knife.vnmclip",
+        "animation/anims/viewmodel/knife/_default_knife/light_miss1_knife.vnmclip",
+        "animation/anims/viewmodel/knife/_default_knife/light_miss2_knife.vnmclip"
+      ],
+      "native_recipe_bytes_used_as_inputs": false,
+      "native_gameplay_state_used_as_input": false,
+      "source_input_to_net_tick_lag": 1,
+      "clip_choice_resolved": false,
+      "miss_only_control": true,
+      "frames_saved": 0
+    },
+    {
+      "proof": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\knife-t-actions-proof-2000943-v1\\proof.json",
+        "bytes": 5987,
+        "sha256": "A56AC8F0AD6B48D859E4ABA8F98F99924547F6665EFE1536891B1E5A28C96720"
+      },
+      "reference": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\knife-t-actions-reference-2000943-v1\\reference.json",
+        "bytes": 828307,
+        "sha256": "ADEEC073DE4FA8738178D8C9395FEA9514FB1A2BCD32C244670D459E66491C91"
+      },
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\knife-t-actions-control-2000943-v1\\source-control.dem",
+        "bytes": 623511,
+        "sha256": "8A2D62126DD6A3E3BD2043B7DE57AB306FF919D425F7DB50C087EED5F9457979"
+      },
+      "weapon": "weapon_knife_t",
+      "observed_window": [
+        1395,
+        2195
+      ],
+      "scored_window": [
+        1401,
+        2195
+      ],
+      "ticks": 795,
+      "full_vectors_exact": 795,
+      "gameplay_states_exact": 795,
+      "actions": [
+        {
+          "tick": 1401,
+          "intent": "primary_miss"
+        },
+        {
+          "tick": 1454,
+          "intent": "primary_miss"
+        },
+        {
+          "tick": 1508,
+          "intent": "primary_miss"
+        },
+        {
+          "tick": 1563,
+          "intent": "primary_miss"
+        },
+        {
+          "tick": 1616,
+          "intent": "primary_miss"
+        },
+        {
+          "tick": 1669,
+          "intent": "primary_miss"
+        },
+        {
+          "tick": 1723,
+          "intent": "secondary_miss"
+        },
+        {
+          "tick": 1828,
+          "intent": "secondary_miss"
+        },
+        {
+          "tick": 1933,
+          "intent": "secondary_miss"
+        },
+        {
+          "tick": 2038,
+          "intent": "secondary_miss"
+        }
+      ],
+      "timing_equivalent_resources": [
+        "animation/anims/viewmodel/knife/knife_default_t/heavy_backstab_default_t.vnmclip",
+        "animation/anims/viewmodel/knife/knife_default_t/heavy_hit1_default_t.vnmclip",
+        "animation/anims/viewmodel/knife/knife_default_t/heavy_miss1_default_t.vnmclip",
+        "animation/anims/viewmodel/knife/knife_default_t/light_backstab2_default_t.vnmclip",
+        "animation/anims/viewmodel/knife/knife_default_t/light_backstab_default_t.vnmclip",
+        "animation/anims/viewmodel/knife/knife_default_t/light_hit1_default_t.vnmclip",
+        "animation/anims/viewmodel/knife/knife_default_t/light_hit2_default_t.vnmclip",
+        "animation/anims/viewmodel/knife/knife_default_t/light_miss1_default_t.vnmclip",
+        "animation/anims/viewmodel/knife/knife_default_t/light_miss2_default_t.vnmclip"
+      ],
+      "native_recipe_bytes_used_as_inputs": false,
+      "native_gameplay_state_used_as_input": false,
+      "source_input_to_net_tick_lag": 1,
+      "clip_choice_resolved": false,
+      "miss_only_control": true,
+      "frames_saved": 0
+    }
+  ],
+  "full_vectors_exact": 1619,
+  "gameplay_states_exact": 1619,
+  "changes": [
+    "Bind all original held-weapon generations and per-pawn timing signals, including controller releases and departure ownership, into compact lossless deltas.",
+    "Build complete source timelines with explicit gaps and read-only checkpoint samples; do not emit a partially qualified DEM.",
+    "Flag eventless knife cooldown changes. Seventeen original r22 edges are candidates; the 27 knife fire events have attack-type0 whereas these candidate edges retain2. That is an observation, not an enum mapping.",
+    "Measure accepted-input/NET clock offset from genuine primary shot times before checking secondary cooldowns; both controls have a one-tick offset.",
+    "Use shared draw/return/idle primitives for default knife attack timing. Validate all candidate clip durations, sync tracks, skeletons, speed/reset/reverse/loop flags and completion thresholds before declaring time-equivalence. Do not claim the clip or pose choice is resolved.",
+    "Record repeated primary/secondary melee actions while omitting reload. Existing gun controls retain their prior action list."
+  ],
+  "limitations": [
+    "Native knife proofs cover default CT/T misses only, not damage, backstab or paid designs. Source recipe bytes and gameplay states are scoring targets only.",
+    "The knife primitive is not yet connected to the production per-pawn sequence. The old-demo trace deliberately retains unclassified knife actions as gaps.",
+    "The 33392 constructed logical actor-ticks are pending native qualification, not a completion percentage. Four absent source packet ticks are explicit and are not claimed as observations.",
+    "Grenade/C4 graphs, paid-knife variants, scope and special mechanics, opening phases and outgoing contexts remain gaps.",
+    "Viewmodel timing does not independently prove body poses, attachment/grip or animation seams. Full graft, end-to-end validation, qualified production integration and broader input coverage remain."
+  ],
+  "tests": {
+    "receipt": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\legacy-source-knife-tests-2000943-v1.json",
+      "bytes": 3402,
+      "sha256": "9A8EB3FDEB459599CC80BC7416378E2FCC480A5A5B242DECDA133886795E0D50"
+    },
+    "passed": 73,
+    "failures": 0,
+    "errors": 0
+  },
+  "retention": {
+    "receipt": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\legacy-source-knife-retirement-2000943-v1.json",
+      "bytes": 25031,
+      "sha256": "0A57A77B577CC633FCFEE1041AF8B56A21A4BF40FA9E2F9D7549182D598ED32B"
+    },
+    "obsolete_generated_bytes_removed": 12329835,
+    "new_native_control_demo_bytes": 1244054,
+    "frames_saved": 0,
+    "raw_field_dumps_retained": false,
+    "runtime_trees_copied": 0,
+    "keep_reason": "Small genuine controls and filtered references reproduce knife timing; canonical original signals and recipe trace preserve current input binding and explicit coverage gaps."
+  },
+  "next_steps": [
+    "Qualify source knife intent/hit interpretation and connect the proven clock to the shared per-pawn sequence; test idle/action outgoing switches.",
+    "Resolve paid-knife draw variants and grenade/C4 state families from current resources with short numeric controls.",
+    "Close all r22 trace gaps before emitting the complete graft; audit original events, checkpoints, EOF/seeks, native body/weapon poses and seams.",
+    "Integrate qualified stages into upgrade_demo.py, test and commit; user decides promotion."
+  ],
+  "goal_status": "active",
+  "conversion_qualified": false,
+  "promoted": false
+}
