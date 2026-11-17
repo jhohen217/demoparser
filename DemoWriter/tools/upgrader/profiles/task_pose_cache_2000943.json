@@ -1,0 +1,76 @@
+{
+  "schema": "readonly-task-pose-cache-profile.2000943.v1",
+  "client": {
+    "path": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\bin\\win64\\client.dll",
+    "bytes": 39120536,
+    "sha256": "99A6720B29D8B477D55F0A2D7FD4333B5DF13F354BA723804E996BEAD1231AA8"
+  },
+  "evidence": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\pose-pool-dataflow-2000943-v2.json",
+    "bytes": 32633,
+    "sha256": "9D3A3618DEB265367E4D5F7ECC2E30855ED11C5A28A662E1A6A8A0F0ADC0B676"
+  },
+  "task_system_in_graph_instance": 264,
+  "pose_pool_in_task_system": 24,
+  "frame_pool_pointer_in_task_system": 18328,
+  "cache_vector_in_pool": 8968,
+  "cache_group_stride": 904,
+  "cache_id_in_group": 896,
+  "inline_capacity": 10,
+  "pose_stride": 88,
+  "pose_local_header": 8,
+  "pose_model_header": 32,
+  "pose_state": 56,
+  "skeleton_bone_count": 8,
+  "skeleton_reference_header": 48,
+  "transform_stride": 32,
+  "witnesses": [
+    {
+      "name": "graph_task_system",
+      "rva": "0x12dcdf3",
+      "bytes": "4c8bb608010000"
+    },
+    {
+      "name": "pool_constructor",
+      "rva": "0x12eecab",
+      "bytes": "488d4f18410fb6d6e848ceffff"
+    },
+    {
+      "name": "pool_frame_binding",
+      "rva": "0x12eee99",
+      "bytes": "488d471848898798470000"
+    },
+    {
+      "name": "cache_scan_header",
+      "rva": "0x12ed150",
+      "bytes": "448b810c2300004181e0ffffff7f750a4533c933c04533d2eb1b4c8d89102300004d8bd14183f80a76034d8b09498bc176034d8b12486389082300004c69c1880300004d03c24d3bc8"
+    },
+    {
+      "name": "cache_scan_id",
+      "rva": "0x12ed1a0",
+      "bytes": "389080030000740e480588030000493bc075ed"
+    },
+    {
+      "name": "pose_stride",
+      "rva": "0x12ec691",
+      "bytes": "4863442440486bf0584803f3483bde731a488bcbe8764dddff4883c358"
+    },
+    {
+      "name": "pose_skeleton_local_model_headers",
+      "rva": "0x12e9386",
+      "bytes": "488911488d59088b42084533ed4c896b0825ffffff3f894314488bea44896b10488bf144892b4c8969284c89693044896920448969384c8969484c89695044896940"
+    },
+    {
+      "name": "skeleton_reference_copy",
+      "rva": "0x12e949a",
+      "bytes": "488b394883c730483bfb743a8b0f8bc18b132bc285c07e0d448bc0488bcbe8136c08ffeb047902890b488b57084c630749c1e0054a8d0402483bc27609488b4b08e8406c7600"
+    },
+    {
+      "name": "cached_model_pose_lookup",
+      "rva": "0x12eabd0",
+      "bytes": "40554883ec20488d6c24208379200048895d10488bd94889751848897d20488bfa4c8975284963f0741d488b412848c1e6050f1004060f11020f104c06100f114a10e9dc000000488b114863420848c1e002"
+    }
+  ],
+  "meaning": "Read-only emulation of cached pose group lookup; native lookup writes a usage flag and is never called. Each group contains a vector of CNmPose objects, not a flat weapon bone array. Transform float components remain uninterpreted.",
+  "conversion_qualified": false
+}
