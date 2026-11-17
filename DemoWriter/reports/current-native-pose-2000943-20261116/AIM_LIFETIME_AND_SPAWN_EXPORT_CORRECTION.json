@@ -1,0 +1,114 @@
+{
+  "schema": "aim-lifetime-and-spawn-export-correction.2000943.v1",
+  "evidence": {
+    "native_lifecycle": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\aim-lifecycle-control-2000943-v2\\result.json",
+      "bytes": 228924,
+      "sha256": "B65883CDB58BB69AB8C2716997FAD9AAF1FB5A4106A791592EA6096A76B4527E"
+    },
+    "phase_audit": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\aim-lifecycle-control-2000943-v2\\body-enums-v2.json",
+      "bytes": 19535,
+      "sha256": "7E3E9FE0FE72FC58F298E7FB72F572998B536434B3E1FDF1738C6CFAF0398E76"
+    },
+    "full_lifecycle_audit": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\aim-lifecycle-control-2000943-v2\\full-stream-audit.json",
+      "bytes": 6536,
+      "sha256": "642A9F2DABEFEF081B95F14107C0146F4EBFB18B5DDD6F6F46CD637A1DD93552"
+    },
+    "context_trace": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\body-aim-context-lifetime-trace-2000943-v2\\trace.json",
+      "bytes": 10125,
+      "sha256": "EA37B8020A1B16EC66EAEAA76907499D8A0943DF57881FD4EFA8AD9C87F4A445"
+    },
+    "context_source_parity": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\body-aim-context-lifetime-trace-2000943-v1\\source-parity.json",
+      "bytes": 739,
+      "sha256": "4143BF2827F82625D24378516259AA75DC76D6F3FA1079DF333B75D7AA680940"
+    },
+    "reported_gap_resident_audit": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\reported-spawn-gaps-resident-2000943-v1.json",
+      "bytes": 13196,
+      "sha256": "A4C3F6966D240A4FB2BD904D83C94A5B0B6FC5BD5742B4EF6358B9E312C97C94"
+    },
+    "native_spawn_byte_comparison": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\spawn-wire-compare-2000943-v1.json",
+      "bytes": 10248,
+      "sha256": "8E49C3296EB6B89E20048937B457E61435C47AC14AF51E7B612833632544368E"
+    },
+    "native_spawn_observation": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\spawn-readiness-wire-data-2000943-v1-michaels\\result.json",
+      "bytes": 378354,
+      "sha256": "097DA0290FE01ECF0335932984E21F8186BE0A8A3BEEDDC776651EE2126D88B2"
+    }
+  },
+  "lifecycle": {
+    "owned_server_commands_only": true,
+    "settings_restored": true,
+    "owned_session_closed": true,
+    "phases": 10,
+    "resident_phase_witnesses": 28,
+    "full_stream_aim_rows": 1329,
+    "subtype_mismatches": 0,
+    "inventory_category_transitions_preceding_body_output": 1,
+    "transition_tick": 1234,
+    "conclusion": "AWP subtype13 persists into knife and default pistol across round restart and death/respawn on the same pawn/graph generation. Health/life changes do not justify resetting Aim context. Preserve the serialized body category at a transition; do not impose a blanket one-tick lag.",
+    "valid_startup_without_aim": {
+      "tick": 519,
+      "payload_bytes": 32,
+      "task_types": [
+        1,
+        1,
+        8,
+        1,
+        8,
+        5
+      ]
+    }
+  },
+  "source_context": {
+    "snapshots": 65660,
+    "live": 41646,
+    "dead": 24014,
+    "pawns": 10,
+    "alive_entries": 11,
+    "nonzero_subtype_retained_at_alive_entry": 1,
+    "prior_graph_only_context_comparisons": 41620,
+    "disagreements": 0,
+    "disagreements_against_rejected_health_reset_policy": 557,
+    "limits": "Cold target-node zero seed is explicit. Original pre-demo state, all action values and native pose accuracy are not established by this context trace."
+  },
+  "correction": {
+    "prior_reports": [
+      "BODY_TIMELINE_COVERAGE.json",
+      "AIM_WEAPON_CONTEXT_HISTORY.json"
+    ],
+    "prior_statement": "26 source-live rows lacked a complete exported recipe.",
+    "corrected_statement": "All26 have nonempty resident version2 recipes. Five MichaelS samples at1281,1285,1289,1290,1300 have native payload bytes exactly equal to resident audit. This is an offline-export omission, not evidence that these source poses need synthesis.",
+    "root_cause": "The pose exporter accumulates packet writes but does not replay inherited active-slot values from entity-create baselines. Pawn177 slot0 is present in resident state; no packet slot write occurs until1290. The exporter reports unknown slot before then even though the topology and every recipe byte are present.",
+    "no_demo_repair_emitted": true,
+    "exporter_fix_validation_pending": false,
+    "exporter_fix_validation": {
+      "path": "D:\\demoparser\\DemoWriter\\reports\\current-native-pose-2000943-20261116\\POSE_EXPORT_BASELINES.json",
+      "bytes": 5331,
+      "sha256": "4B2EE0BB7349044738CA02FD9E7CB7290FF10877782C5067145CDDA035DD1CF1"
+    }
+  },
+  "tests": {
+    "command": "python -B -m unittest [15 explicitly selected Aim/context/reader/control modules]",
+    "passed": 70
+  },
+  "frames_saved": 0,
+  "conversion_qualified": false,
+  "promoted": false,
+  "next": [
+    "Qualify baseline-aware pose export against resident fields, including the26 previously omitted rows and checkpoint neighbors.",
+    "Use corrected source recipes and qualified stateful context histories to build/cache-warm the full per-pawn timeline; score native continuity and actions.",
+    "Complete full conversion, public pipeline integration, end-to-end tests and user promotion decision."
+  ],
+  "retention": {
+    "path": "D:\\demoparser\\DemoWriter\\reports\\current-native-pose-2000943-20261116\\POSE_EXPORT_RETENTION.json",
+    "bytes": 2402,
+    "sha256": "AD740D7905A17BB152430DF8080040B1382EFB4805F8383B4C14B4D62BB0C6F1"
+  }
+}

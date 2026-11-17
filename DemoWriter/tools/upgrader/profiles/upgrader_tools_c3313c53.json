@@ -1,0 +1,32 @@
+{
+  "schema": "upgrader-toolset.v1",
+  "source_commit": "c3313c53be42a2dbfb6a6ba9c3f9dc254766a05a",
+  "evidence": "DemoWriter/reports/current-native-pose-2000943-20261116/POSE_EXPORT_BASELINES.json",
+  "source_manifest": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\pose-baseline-source-build-20261117-v1\\source-committed.json",
+    "bytes": 16015,
+    "sha256": "4F915C533111F83F63BA097454EF1E904BC86232CBE84CF39AB07C8A8EB9DDEE"
+  },
+  "tools": {
+    "demo-writer": {
+      "path": ".scratch/demo-upgrader/pose-baseline-source-build-20261117-v1/target/release/demo-writer.exe",
+      "sha256": "7E31F0A10C84DF22EC49CFB4719C8747F0220900C56778557B9A9F727E2A8995"
+    },
+    "schedule-entity-fields": {
+      "path": ".scratch/demo-upgrader/pose-baseline-source-build-20261117-v1/target/release/schedule-entity-fields.exe",
+      "sha256": "DE6C657F4B8EBB31B1D77AE36C8FDC7752B4F0606AAF480A974D7BFFEA752AA1"
+    },
+    "audit-entity-fields": {
+      "path": ".scratch/demo-upgrader/pose-baseline-source-build-20261117-v1/target/release/audit-entity-fields.exe",
+      "sha256": "41369F6775B42E73FC594CEB311542D3F88EB5438B82030BDAFC123443E1745B"
+    },
+    "audit-typed-resource-handles": {
+      "path": ".scratch/demo-upgrader/pose-baseline-source-build-20261117-v1/target/release/audit-typed-resource-handles.exe",
+      "sha256": "CB774B559A2793C45DE5025DFD53901F4D9D4639DEAB42BF1A63D68CE39FCF9B"
+    },
+    "inspect-entity-events": {
+      "path": ".scratch/demo-upgrader/pose-baseline-source-build-20261117-v1/target/release/inspect-entity-events.exe",
+      "sha256": "E552057DAF8A7B09FA86B324E310B3E6075C93B53BBABF25F401035CD1E3E1FD"
+    }
+  }
+}

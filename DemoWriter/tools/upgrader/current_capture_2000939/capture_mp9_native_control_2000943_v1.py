@@ -131,6 +131,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--out',type=Path,required=True)
     parser.add_argument('--motion',action='store_true',help='Record genuine MP9 movement, aim, fire and reload controls')
+    parser.add_argument('--aim-lifecycle-control',action='store_true',help='Record owned CT AWP/knife state across a restart and death/respawn')
     parser.add_argument('--weapons',nargs='+',help='Console suffixes such as awp; with --motion, exercise each requested weapon')
     parser.add_argument('--redraws',type=int,choices=range(6),default=0,help='Repeat knife-to-primary redraw controls up to five times')
     parser.add_argument('--redraw-after-shot',action='store_true',help='Fire once immediately before each requested knife/primary redraw')
@@ -187,6 +188,10 @@ def main():
     parser.add_argument('--stationary-yaw-scale',type=float,help='Expected unchanged m_yaw*sensitivity for the normal yaw action')
     args=parser.parse_args();fresh_directory(args.out)
     weapons=selected_weapons(args.weapons)
+    io.require(not args.aim_lifecycle_control or (weapons==['awp']and args.team==3 and not any((args.motion,
+        args.draw_switch_control,args.action_switch_control,args.return_reload_control,args.stationary_c4_ak_grip_control,
+        args.redraws,args.crouched_redraws,args.running_redraws,args.walking_redraws,args.grenade_control,
+        args.c4_control,args.scope_control,args.knife_variant))), 'Aim lifecycle control requires one stationary CT AWP control')
     catalog=weapon_controls(weapons,knife_variant=args.knife_variant);controls={w['weapon']:w for w in catalog['weapons']}
     switch_plan=None;switch_plan_name=None
     io.require(sum((args.draw_switch_control,args.action_switch_control,args.return_reload_control,args.stationary_c4_ak_grip_control))<=1,'Select one calibration mode')
@@ -273,6 +278,8 @@ def main():
                 reader=io.pin(Path(__file__).with_name('readonly_pose_2000943_v1.py')),state='starting',
                 frames_saved=0,dll_injection=False,process_memory_writes=0,engine_function_calls=0,
                 samples=[],refusals=[],conversion_qualified=False,native_phase_qualified=False)
+    if args.aim_lifecycle_control:
+        report['aim_lifecycle_source']=io.pin(Path(__file__).with_name('aim_lifecycle_control_2000943_v1.py'))
     report.update(motion_requested=args.motion,motion_windows=[],requested_weapons=weapons,requested_team=args.team)
     report.update(stationary_c4_ak_grip_control_requested=args.stationary_c4_ak_grip_control,
                   stationary_view_history_requested=args.stationary_view_history,
@@ -676,6 +683,11 @@ def main():
                     window['observed_root_displacement']=movement_extent(window['rows'])
                     io.require(window['observed_root_displacement']>60,'Moving redraw control was obstructed')
                 if redraw_kind in ('crouched_moving','running','walking'):send('-forward','-duck','-sprint');read(.3)
+        if args.aim_lifecycle_control:
+            from .aim_lifecycle_control_2000943_v1 import run as run_aim_lifecycle
+            run_aim_lifecycle(observer,send,read,report,save)
+            io.require(io.pin(report['aim_lifecycle_source']['path'])==report['aim_lifecycle_source'],
+                       'Aim lifecycle helper changed during recording')
         send('tv_stoprecord');read(.5);report['state']='observations_collected'
     except Exception as error:
         report['state']='failed';report['error']=str(error)

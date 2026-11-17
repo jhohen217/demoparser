@@ -54,6 +54,8 @@ def main(argv=None):
     parser.add_argument('--weapon-identity',action='store_true',help='Include paired schema-guarded item definition and subclass reads')
     parser.add_argument('--hud-pose-links',action='store_true',help='Read paired actual HUD arm/weapon cached bones alongside server models')
     parser.add_argument('--task-context',action='store_true',help='Read paired exact-build serialization context and actual resource-index width')
+    parser.add_argument('--task-wire-state',action='store_true',help='Read the paired schema-bound dynamic task vector header without its data')
+    parser.add_argument('--task-wire-data',action='store_true',help='Also observe up to512 candidate dynamic task bytes through the bounded header')
     parser.add_argument('--task-resources',action='store_true',help='Read paired task resource names/IDs through the bound current resource system')
     parser.add_argument('--task-resource-indices',type=int,nargs='+',help='Optional explicit subset instead of the full task resource table')
     parser.add_argument('--task-mask-bindings',action='store_true',help='Observe bound skeleton/graph identities and mask-name definition lookups')
@@ -70,6 +72,7 @@ def main(argv=None):
     io.require(not args.task_resource_indices or args.task_resources,'Resource indices require task resources')
     io.require(not args.task_mask_bindings or args.task_context,'Task masks require the bound task context')
     io.require(not args.task_pose_cache or args.task_context,'Task pose-cache requires the bound task context')
+    io.require(not args.task_wire_data or args.task_wire_state,'Task byte observations require the bound wire-state header')
     if args.source_weapon_plan:
         io.require(not any((args.weapon_probe_plan,args.control_recording,args.map_model_receipt,
                             args.demo,args.sha256,args.only_pawn,args.follow_player,args.run_seconds,
@@ -205,6 +208,8 @@ def main(argv=None):
         report['requested_task_resource_indices']=args.task_resource_indices
     if args.task_context:
         report['task_context_source']=io.pin(Path(__file__).with_name('readonly_animtask_context_2000943_v1.py'))
+    if args.task_wire_state:
+        report['task_wire_state_source']=io.pin(Path(__file__).with_name('readonly_task_wire_state_2000943_v1.py'))
     if args.task_mask_bindings:
         io.require(len(actors)==1,'Task-mask metadata requires one explicit actor')
         report['task_mask_reader_source']=io.pin(Path(__file__).with_name('readonly_task_masks_2000943_v1.py'))
@@ -408,6 +413,9 @@ def main(argv=None):
                             if args.fast and cached is None:cached=observer.actor_once(index,handle)
                             value=observer.fast_actor(cached) if args.fast else observer.actor(index,handle)
                             value['animation']=observer.animation_state(value)
+                            if args.task_wire_state:
+                                from .readonly_task_wire_state_2000943_v1 import task_wire_state
+                                value['task_wire_state']=task_wire_state(observer,value,read_data=args.task_wire_data)
                             if args.task_context:
                                 from .readonly_animtask_context_2000943_v1 import task_context
                                 value['task_serialization_context']=task_context(observer,value)
@@ -613,6 +621,11 @@ def main(argv=None):
             report['task_context_source_unchanged']=io.pin(report['task_context_source']['path'])==report['task_context_source']
             if not report['task_context_source_unchanged']:
                 report['state']='failed';report['failures'].append('Task-context reader source changed during capture')
+            save()
+        if args.task_wire_state:
+            report['task_wire_state_source_unchanged']=io.pin(report['task_wire_state_source']['path'])==report['task_wire_state_source']
+            if not report['task_wire_state_source_unchanged']:
+                report['state']='failed';report['failures'].append('Task wire-state reader changed during capture')
             save()
         if args.task_resources:
             report['task_resource_reader_unchanged']=io.pin(report['task_resource_reader_source']['path'])==report['task_resource_reader_source']

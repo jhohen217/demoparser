@@ -1,0 +1,103 @@
+{
+  "schema": "pose-export-baseline-qualification.2000943.v1",
+  "source_commit": "c3313c53be42a2dbfb6a6ba9c3f9dc254766a05a",
+  "source_manifest": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\pose-baseline-source-build-20261117-v1\\source-committed.json",
+    "bytes": 16015,
+    "sha256": "4F915C533111F83F63BA097454EF1E904BC86232CBE84CF39AB07C8A8EB9DDEE"
+  },
+  "profile": {
+    "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\upgrader_tools_c3313c53.json",
+    "bytes": 1694,
+    "sha256": "B724FFD8B1C6247E0E9C1EF052E5F6731C88A8892801C1AFBCED78D73B99A5C1"
+  },
+  "qualification": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\pose-baseline-census-2000943-v3\\qualification.json",
+    "bytes": 25085,
+    "sha256": "9A5E13E2BAA27EBA5E442DB81242CB2F3E1D8ADE9FA4ECBD2F1E34814779B887"
+  },
+  "wide_vector_qualification": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\wide-pose-export-2000943-v2\\qualification.json",
+    "bytes": 3578,
+    "sha256": "7D7CCD833050C807A3A28065ECAEFF691C53771709F1E799649C105653C13887"
+  },
+  "resident_regression": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\pose-baseline-source-build-20261117-v1\\resident-regression.json",
+    "bytes": 4243,
+    "sha256": "01475A401FCB1A4DEE507015AC4F83F7CD14400D16B05A0CBED96F2C1F06F246"
+  },
+  "public_regression": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\pose-baseline-r22-public-regression-20261117-v1\\receipt.json",
+    "bytes": 6594,
+    "sha256": "C1AE2259C17F121B7C7582CBAFA05E04557A7830B68F5D7A5EE57475E2ED58CC"
+  },
+  "changes": [
+    "Pose export prepends the actual class/alternate baseline at each exact entity create, before its packet delta.",
+    "Each create/checkpoint clears the export accumulator slot pool and payload; no earlier lifetime recipe is inherited.",
+    "Only pose fields are replayed from baseline, preserving existing motion columns and body-yaw provenance.",
+    "The bounded export capacity is512bytes. Larger declared vectors fail explicitly instead of retaining a stale length.",
+    "The default five-tool profile now selects a build from the committed source; all earlier pinned tools/profiles remain available."
+  ],
+  "coverage": {
+    "pawns": 10,
+    "live_snapshots": 41646,
+    "live_missing_recipes": 0,
+    "prior_complete_rows_byte_identical": 41620,
+    "previously_omitted_rows_matching_resident_audit": 26,
+    "prior_resident_witnesses_preserved": 579,
+    "unique_topologies": 537,
+    "native_spawn_payload_witnesses": 5
+  },
+  "wide_vector": {
+    "legacy_bytes": 125,
+    "high1_bytes": 129,
+    "all_bytes_equal_resident": true,
+    "over512_refused": true,
+    "extra_inputs_are_io_diagnostic_constants": true,
+    "native_execution": false
+  },
+  "tests": {
+    "rust": {
+      "passed": 73,
+      "ignored": 1,
+      "log": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\pose-baseline-source-build-20261117-v1\\committed-tests.log",
+        "bytes": 25887,
+        "sha256": "CA1545701EE570E2DF02C8FBA8B443F269F3837ECE26BC513059A23A7FF4F012"
+      }
+    },
+    "aim_context_and_capture_reader_python": 70,
+    "public_route_toolset_and_storage_python": 15,
+    "total_passed": 158,
+    "limits": "An attempted broader historical current_public_output_policy import is incompatible with migrated D paths: stopped_recording_provenance_v1 requires a literal C path. That old module was not changed; the current external public route and Dockcase storage tests pass."
+  },
+  "regression": {
+    "r22_base_candidate_sha256": "AB75B06AF5FDBDDF9DA6903AF86221DF633B95E31DDA1A66933F2C7BB402E441",
+    "exactly_matches_existing_canonical_base": true,
+    "structural_and_packet_roundtrip_passed": true,
+    "no_new_native_run_needed_for_identical_base_bytes": true
+  },
+  "retention": {
+    "raw_csv_and_duplicate_diagnostic_demo_retirement_pending": false,
+    "current_canonical_v9_unchanged": true,
+    "originals_preserved": true,
+    "result": {
+      "path": "D:\\demoparser\\DemoWriter\\reports\\current-native-pose-2000943-20261116\\POSE_EXPORT_RETENTION.json",
+      "bytes": 2402,
+      "sha256": "AD740D7905A17BB152430DF8080040B1382EFB4805F8383B4C14B4D62BB0C6F1"
+    }
+  },
+  "limits": "This fixes observation/export correctness and records lifecycle context evidence. It does not establish native all-pawn animation accuracy, cache initialization, source prefix history, continuous seams, grips, rendered visibility, skins or lighting. No final conversion qualification or promotion.",
+  "next": [
+    "Use complete source recipes plus the stateful per-pawn context histories for continuous target Aim/cache initialization.",
+    "Extend source-derived action/hand-IK/recovery values beyond the standing C4-to-AK pilot and validate native actions and seams.",
+    "Finish full playback/seek/weapon/event/presentation qualification and integrate qualified stages into the public workflow."
+  ],
+  "conversion_qualified": false,
+  "promoted": false,
+  "recovered_context_binding": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\pose-baseline-census-2000943-v3\\recovered-context-binding.json",
+    "bytes": 6239,
+    "sha256": "0A7FA4B3023CE42AC3A065B8552620F8165EF8D4C2B88294955A8ABDB371565C"
+  }
+}

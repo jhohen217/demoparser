@@ -1,0 +1,43 @@
+{
+  "schema": "pose-export-lifetime-retention.2000943.v1",
+  "retirement": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\pose-export-lifetime-retirement-20261117-v1.result.json",
+    "bytes": 28403,
+    "sha256": "F87AEB11A04652ECB572D1D3BE259D3403A40DAE51D2FEC8E68636A1CD843C28"
+  },
+  "deleted_files": 73,
+  "deleted_logical_bytes": 1064290781,
+  "free_space_delta_bytes": 666562560,
+  "free_bytes_after": 319347478528,
+  "retained_deletion_failures": [],
+  "preserved": {
+    "original": {
+      "path": "D:\\_codex_migration\\demo-upgrader-20261028\\portable\\drive-D\\December24\\1-000c7846-8d63-4884-9805-223186f7018d_r22.dem",
+      "bytes": 21434325,
+      "sha256": "0B21DFAEBA3FE50AB26F3F548D6D6B2DB8639627BEAE370D9930A628B8B180E8"
+    },
+    "canonical_v9": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-timing-timeline-pilot-2000943-v9\\pilot.dem",
+      "bytes": 19017405,
+      "sha256": "A1CC8DCA2403BB6E01AD60D709EC3AB1E0BCE4616D82F207F5DCA538BDF7B968"
+    },
+    "canonical_base": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\external-r22-public-20261116-v1\\candidate.dem",
+      "bytes": 13421589,
+      "sha256": "AB75B06AF5FDBDDF9DA6903AF86221DF633B95E31DDA1A66933F2C7BB402E441"
+    },
+    "warm_cache_pilot": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-aim-cache-warmup-2000943-v1\\cache-warm.dem",
+      "bytes": 19032705,
+      "sha256": "ADE3AB2C871C4AF259D01766E952D1889F4BAB3C73CE41AA3A316F42797D6207"
+    },
+    "genuine_lifecycle_control": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\aim-lifecycle-control-2000943-v2\\source-control.dem",
+      "bytes": 560115,
+      "sha256": "79AC770B45CFE9B4B145C47B0A36B9961D35B042082C09937A96489242F89B0A"
+    }
+  },
+  "why_build_cache_remains": "The current committed five-tool build and dependency cache support the ongoing complete body/Aim builder work; all PDBs from this attempt were removed. Canonical older tools remain because existing reproducible input recipes and diagnostics pin their exact binaries.",
+  "policy": "No frames were captured. Audited full CSVs, diagnostic-only demos, duplicate regression outputs, superseded actor trace copies and generated PDBs retired after hash/size/reparse/process/exclusive-open checks; non-forced literal PowerShell deletion only.",
+  "source_preserved": true
+}
