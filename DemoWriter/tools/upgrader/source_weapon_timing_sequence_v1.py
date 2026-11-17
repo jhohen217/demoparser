@@ -101,6 +101,17 @@ class SourceWeaponTimingSequence:
                     gameplay_state=50 if tick>=self.clock.completion else 11)
 
     def _outgoing(self,tick,incoming_kind,disposition,server_tick,incoming_strength):
+        if disposition=='deleted_predecessor' and self.kind=='c4' and self.last['phase']=='plant' and incoming_kind=='gun':
+            # The embedded C4 graph has no referenced branch to serialize at
+            # the switch. The caller proves the exact deletion; no current C4
+            # scalar state exists or may be written.
+            return self.clock.advance(tick)['payload'],'leave_deleted_embedded_c4'
+        if (disposition=='deleted_predecessor' and self.kind=='grenade'
+            and self.last['phase']=='throw' and incoming_kind in ('gun','knife')):
+            # The removed entity has no current scalar snapshot, but the
+            # outgoing graph is still evaluated once on the switch tick.
+            # Incoming non-grenades supply zero strength, as on owned exits.
+            return self.clock.advance(tick,strength=0)['payload'],'continue_deleted_grenade_throw'
         if disposition not in ('owned','dropped_outgoing'):raise ValueError('Source departure role required')
         if (disposition=='owned' and self.last['phase']=='draw'
             and self.kind in ('gun','knife','grenade') and incoming_kind in ('gun','knife','grenade')):
@@ -171,6 +182,8 @@ class SourceWeaponTimingSequence:
             if type(weapon_handle) is not int or not 0<=weapon_handle<0xffffff:
                 raise ValueError('Exact non-null weapon handle required')
             changed=self.handle!=weapon_handle
+            if outgoing_disposition!='owned' and (not changed or self.handle is None):
+                raise ValueError('A departure requires an observed exact-handle switch')
             outgoing=None;mode=None
             if changed:
                 if seed not in ('draw','static_idle','draw_history','knife_attack','grenade_charge','c4_plant') or self.handle is not None and seed!='draw':
@@ -197,7 +210,8 @@ class SourceWeaponTimingSequence:
                                     incoming=row['payload'],outgoing=outgoing,embedded_root=self.kind=='c4')
             self.handle=weapon_handle
             self.last=dict(row,payload=data,weapon=weapon,weapon_handle=weapon_handle,outgoing_mode=mode,
-                outgoing_gameplay_state=(1 if outgoing_disposition=='dropped_outgoing' else 10) if outgoing else None)
+                outgoing_gameplay_state=(1 if outgoing_disposition=='dropped_outgoing' else 10)
+                    if outgoing and outgoing_disposition!='deleted_predecessor' else None)
             return dict(self.last)
         except Exception as error:
             self.error=str(error);raise

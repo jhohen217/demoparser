@@ -11,6 +11,7 @@ import hashlib
 import json
 from pathlib import Path
 import struct
+import subprocess
 
 from .build_legacy_opening_idle_pilot_v1 import transient_bounds,return_bound
 from .current_capture_2000938 import destination_dockcase_v1 as io
@@ -35,6 +36,8 @@ from .source_gameplay_timestamp_v1 import state_timestamp
 from .installed_weapon_action_data_v1 import WeaponActionData
 from .scope_input_timing_v1 import compatible_scope_clock,scope_change,calibrated_scope_profile
 from .timing_signal_deltas_v1 import expand_signals
+from .weapon_deletion_generation_v1 import exact_deletion
+from .current_toolset_v1 import Toolset
 
 
 def append_span(spans,tick,status,reason):
@@ -75,6 +78,10 @@ def main(argv=None):
     bank=ResourceBank(args.resource_bank,exporter=args.exporter,vrf_library=args.vrf_library)
     action_data=WeaponActionData(bank)
     classes,_=class_and_packet_index(signals['source']['path']);pawn_class=classes['CCSPlayerPawn']
+    deletion_tools=Toolset()
+    deletion_raw=subprocess.check_output([str(deletion_tools.tool('inspect-entity-events')),signals['source']['path']],timeout=120)
+    io.require(len(deletion_raw)<=32*1024**2,'Bounded original lifetime evidence required')
+    original_lifetimes=json.loads(deletion_raw);deletion_proofs=[]
     loaded=[];items=set()
     for entry in signals['actors']:
         ref,actor=io.document(entry['signals']['path']);io.require(ref==entry['signals'],'Original actor signals changed')
@@ -207,6 +214,10 @@ def main(argv=None):
                     if departure:
                         disposition={'owned':'owned','detached':'dropped_outgoing'}.get(departure['role'],departure['role'])
                     try:
+                        if disposition=='deleted_predecessor':
+                            io.require(departure['field_tick']==tick-1,'Dense previous source snapshot required for deletion')
+                            proof=exact_deletion(original_lifetimes,departure['generation'],tick)
+                            deletion_proofs.append(dict(pawn=actor['pawn'],handle=departure['handle'],**proof))
                         if sequence is None:
                             if kind=='knife' and action in INTENT_STATES and previous is not None and previous['handle']==state['handle']:
                                 seed='knife_attack'
@@ -234,6 +245,7 @@ def main(argv=None):
                                 row=sequence.advance(tick=tick,identity=identity,weapon_handle=state['handle'],
                                     weapon=weapon,ammo=fields.get('m_iClip1'),action=action,seed='draw',server_tick=signals['origin']+tick,
                                     throw_strength=fields.get('m_flThrowStrength'))
+                                seed='draw'
                                 reason='unknown_outgoing_context'
                             except (ValueError,KeyError) as recovery_error:
                                 sequence=None;row=None;reason=error_code(recovery_error)
@@ -265,7 +277,9 @@ def main(argv=None):
                 sample=dict(tick=tick,handle=state['handle'],state=row['gameplay_state'],
                     timestamp=timestamps[state['handle']],hex=row['payload'].hex(),
                     outgoing_state=row['outgoing_gameplay_state'],
-                    outgoing_handle=previous['handle'] if row['outgoing_mode'] else None)
+                    outgoing_handle=previous['handle'] if row['outgoing_gameplay_state'] is not None else None)
+                if disposition=='deleted_predecessor':
+                    sample['deleted_outgoing_handle']=previous['handle']
                 digest.update(struct.pack('<i',tick)+row['payload'])
                 comparable={k:v for k,v in sample.items() if k!='tick'}
                 if (tick in observed and (comparable!=last_record or tick in signals['checkpoints'])):
@@ -285,10 +299,12 @@ def main(argv=None):
         outputs.append(dict(actor=actor,trace=io.pin(path),counts=dict(counts),recipe_records=len(records),
             inferred_knife_actions=len(knife_actions)))
     io.require(pin_demo(signals['source']['path'])==signals['source'],'Original changed during construction')
+    deletion_tools.check_unchanged()
     result=dict(schema='legacy-built-timing-trace.v1',producer=io.pin(__file__),signals=signals_ref,
         source=signals['source'],item_catalog=catalog,resource_bank=bank.receipt(),actors=outputs,
         logical_tick_count=last-first+1,source_packet_gaps=signals['packet_gaps'],counts=dict(totals),
         gap_reasons=dict(reasons),gap_examples=examples,
+        verified_source_deletions=deletion_proofs,
         clock_sources=[io.pin(Path(__file__).with_name(name)) for name in (
             'source_weapon_timing_sequence_v1.py','knife_attack_timing_v1.py','knife_idle_timing_v1.py',
             'weapon_idle_driver_2000943_v1.py','gun_timing_clock_v1.py','source_action_timing_v1.py',
@@ -296,7 +312,8 @@ def main(argv=None):
             'build_viewmodel_draw_timing_v1.py','network_anim_timing_v1.py','timing_signal_deltas_v1.py',
             'legacy_ready_gun_seed_v1.py','build_legacy_opening_idle_pilot_v1.py',
             'grenade_timing_clock_v1.py','source_grenade_intents_v1.py','c4_timing_clock_v1.py','source_c4_intents_v1.py',
-            'knife_deploy_timing_v1.py','source_gameplay_timestamp_v1.py','installed_weapon_action_data_v1.py','scope_input_timing_v1.py')],
+            'knife_deploy_timing_v1.py','source_gameplay_timestamp_v1.py','installed_weapon_action_data_v1.py','scope_input_timing_v1.py',
+            'weapon_deletion_generation_v1.py')],
         weapon_action_data=action_data.receipt(names.values()),
         scope_input_profile=scope_profile_ref,
         legacy_deploy_timestamp_policy='When m_nDeployTick is absent, the observed active-handle edge starts the new template at the source server tick; no original input subtick is claimed.',

@@ -26,6 +26,17 @@ def advance(sequence,tick=1,**values):
 
 
 class SourceWeaponTimingSequenceTests(unittest.TestCase):
+    def test_deleted_departure_requires_an_existing_handle_and_an_actual_switch(self):
+        sequence,profile=fixture()
+        with self.assertRaisesRegex(ValueError,'observed exact-handle switch'):
+            advance(sequence,seed='static_idle',outgoing_disposition='deleted_predecessor')
+        sequence,profile=fixture()
+        with patch('tools.upgrader.gun_timing_clock_v1.gun_action_profile',return_value=profile):
+            advance(sequence,seed='static_idle')
+            with self.assertRaisesRegex(ValueError,'observed exact-handle switch'):
+                advance(sequence,2,outgoing_disposition='deleted_predecessor')
+            self.assertEqual(sequence.clock.next_tick,2)
+
     def test_a_new_knife_switch_does_not_discard_its_draw_in_favor_of_an_attack(self):
         sequence,_=fixture()
         with patch('tools.upgrader.source_weapon_timing_sequence_v1.compiled_kind',return_value='knife'):

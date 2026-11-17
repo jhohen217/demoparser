@@ -1,0 +1,1536 @@
+{
+  "schema": "source-deleted-weapon-switch-qualification.v1",
+  "recorded_on": "2026-11-17",
+  "evidence_auditor": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\summarize_deleted_switches_2000943_v1.py",
+    "bytes": 8847,
+    "sha256": "02AA0576D843FA2248B53C095A42CC7036C95D5658FFEC2B3DEB7F4E3A91C2EC"
+  },
+  "sources": [
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\weapon_deletion_generation_v1.py",
+      "bytes": 1520,
+      "sha256": "ACE395C31421445F464DFAF8429E350CB77B23A61F87C5146058A5C67F1484E1"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\audit_viewmodel_switches_v1.py",
+      "bytes": 11447,
+      "sha256": "F75732EC044BE39C83CD9C2AB39CADA881EDAEDF449747E3665C514CF3E3F310"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\source_weapon_timing_sequence_v1.py",
+      "bytes": 15831,
+      "sha256": "DE1FBE9858DDFFCA9C5B7BB1AB3FA0B80C40304C176EAE0157E79A54259FB62A"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\build_legacy_timing_trace_v1.py",
+      "bytes": 22600,
+      "sha256": "F31FA36CF8AC78DEA88793465F38895DA7166B90CA1DE17186DD2EB36596034C"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\prove_deleted_c4_sequence_v1.py",
+      "bytes": 7737,
+      "sha256": "FD0106BE263A3E358BD12A1DBCF084CCD30E102B716C51CA11E921FD54CC028B"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\prove_deleted_grenade_sequence_v1.py",
+      "bytes": 7356,
+      "sha256": "7C7F7CA87CD3DE038999ECBF619B0AD6FB99A9FE71BC88DCE67A2BEEFFA6BB60"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\capture_mp9_native_control_2000943_v1.py",
+      "bytes": 46299,
+      "sha256": "B9A1A1E57328DDA1C19C19DC9C909293FEF67A87BCE5DC20B1235F593272F625"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\capture_readonly_pose_2000943_v1.py",
+      "bytes": 37644,
+      "sha256": "2C69EB1A0F30E449B56405266DD8A1750EC5EA0C2F17E184094F3E6507678E4E"
+    }
+  ],
+  "regression": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\deleted-switch-regression-2000943-v1.json",
+    "bytes": 312032,
+    "sha256": "A7B10E203CB81698709A797F46D719813BE8A75FC6494F0898FAA82786CFEB62"
+  },
+  "tests": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\deleted-switch-tests-2000943-v2.json",
+    "bytes": 6216,
+    "sha256": "5CED0C732420584E1F785EAB7C485371D1E7CAEC5B30D95E60BD3DC17895C4DC"
+  },
+  "control_proofs": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\deleted-switch-updated-proofs-2000943-v1.json",
+    "bytes": 153499,
+    "sha256": "9B265A2FE14BD30C0D0FD44AB3375AF6E569EC1C0CB7B6A51E0B95CCCB0E1457"
+  },
+  "native_control_sessions": [
+    {
+      "receipt": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\he-consumed-control-2000943-v2\\result.json",
+        "bytes": 705800,
+        "sha256": "0F4B1DDBE04E0F4CD1AFC30E9B5E19788DCD8C0C7D0FD1BE6B01A8EA4A90F4EE"
+      },
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\he-consumed-control-2000943-v2\\source-control.dem",
+        "bytes": 736016,
+        "sha256": "7F3211FEF912A2310601EB0C4534EC80094287A514A6D5CF4F43C1C00291279E"
+      },
+      "owned_closed_zero": true
+    },
+    {
+      "receipt": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\he-consumed-knife-control-2000943-v2\\result.json",
+        "bytes": 711764,
+        "sha256": "3259ED936A8A391E9CE07B0713221C16BAA9A99978FFAD2D2EC40F401261300C"
+      },
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\he-consumed-knife-control-2000943-v2\\source-control.dem",
+        "bytes": 784399,
+        "sha256": "764A94A2FC778E90B645A9B42A4F7F508B1F2114F7080CF81E2A9EED3E99EB3E"
+      },
+      "owned_closed_zero": true
+    },
+    {
+      "receipt": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\molotov-consumed-control-2000943-v2\\result.json",
+        "bytes": 714383,
+        "sha256": "91F18E2739465A53F3FDC6D3C81E55D493CA395BF566194EFD199E207FD010E7"
+      },
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\molotov-consumed-control-2000943-v2\\source-control.dem",
+        "bytes": 745858,
+        "sha256": "FF30886C31E7A8B7C0084A03E40AEFB6628A26E621B9B02536D91B29C0DB9424"
+      },
+      "owned_closed_zero": true
+    }
+  ],
+  "exact_scored_control_ticks": 4718,
+  "new_unique_control_ticks": 1652,
+  "prior_control_ticks_unchanged": 79359,
+  "total_current_unique_exact_vector_and_state_control_ticks": 81011,
+  "control_overlap_policy": "The 977/2151-tick C4 extensions include 946/2120 ticks already counted; only 31+31 are new. The three grenade recordings are independent new sources.",
+  "native_deletion_cases": {
+    "c4_to_gun": 2,
+    "grenade_to_gun": 6,
+    "grenade_to_knife": 3
+  },
+  "deletion_policy": "Prove exact generation present at the previous observation and one same-tick delta delete without reuse. Initial/checkpoint creation evidence is accepted explicitly. Retain the current-tick outgoing graph, never fabricate current deleted-entity fields or scalar writes.",
+  "legacy_trace": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\legacy-r22-timing-trace-2000943-v26\\trace.json",
+    "bytes": 38922,
+    "sha256": "2968C943C6D995D6B3F4E253F346C914D67FB2F12A6C4D5C7F9307ED3E890FA6"
+  },
+  "legacy_counts": {
+    "not_required_dead": 24021,
+    "built_pending_native": 41514,
+    "gap": 165
+  },
+  "gap_reasons": {
+    "unknown_outgoing_context": 15,
+    "opening_knife_phase": 95,
+    "opening_transient": 55
+  },
+  "legacy_comparison": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\deleted-switch-trace-comparison-2000943-v1.json",
+    "bytes": 8083,
+    "sha256": "474E0B4D7C3D3A85A2DB734E8867659A7C5E12C3A648E464DFEC9D8AE9CEDAAD"
+  },
+  "repaired_boundaries": [
+    {
+      "pawn": 211,
+      "tick": 3191,
+      "deleted_handle": 7422958
+    },
+    {
+      "pawn": 152,
+      "tick": 3361,
+      "deleted_handle": 14795202
+    },
+    {
+      "pawn": 143,
+      "tick": 2966,
+      "deleted_handle": 2687139
+    },
+    {
+      "pawn": 143,
+      "tick": 5591,
+      "deleted_handle": 1015929
+    },
+    {
+      "pawn": 143,
+      "tick": 6091,
+      "deleted_handle": 13631990
+    },
+    {
+      "pawn": 95,
+      "tick": 3250,
+      "deleted_handle": 5128550
+    },
+    {
+      "pawn": 95,
+      "tick": 4201,
+      "deleted_handle": 10617817
+    },
+    {
+      "pawn": 326,
+      "tick": 3098,
+      "deleted_handle": 12435565
+    },
+    {
+      "pawn": 326,
+      "tick": 3552,
+      "deleted_handle": 9486697
+    },
+    {
+      "pawn": 381,
+      "tick": 3150,
+      "deleted_handle": 16155626
+    }
+  ],
+  "full_timeline_cpu": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-timing-timeline-pilot-2000943-v6\\pilot.json",
+    "bytes": 24635,
+    "sha256": "1B666431825831E318C24C583F1B6CBFFCDD307215C0FD3FB8B9E001BF39A237"
+  },
+  "packet_impact": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\deleted-switch-packet-impact-2000943-v1.json",
+    "bytes": 1823,
+    "sha256": "EE083AFDEFCE65541392CA26C0FE1A28EE6667136F9A4C522B2B1651A575D578"
+  },
+  "reset_followup_resident_audit": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\deleted-switch-reset-impact-2000943-v1\\impact.json",
+    "bytes": 167,
+    "sha256": "65679D7EA17FE600D5A02A6100BD7737D7697928B48FF13B8F0C01B473E956D1"
+  },
+  "native_playback": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\deleted-switch-full-playback-2000943-v1\\result.json",
+    "bytes": 69123,
+    "sha256": "EAF131EE64FCF64F3B771AA8B43B231FEEE49CF248188D12E6F1EEB58F9E1679"
+  },
+  "native_probe": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\deleted-switch-native-probes-2000943-v3\\result.json",
+    "bytes": 17060643,
+    "sha256": "B62818CDECD811576F2F3264F6EAAB9E7AABCFE62D63D99A285015A216C8687D"
+  },
+  "model_audit": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\deleted-switch-native-probe-plan-2000943-v1\\native-audit.json",
+    "bytes": 148276,
+    "sha256": "897C4CB16497C90BEA548DB8EBC93DBC485AE2A4CF0E515D9362A20C9A490D7B"
+  },
+  "native_model_samples": 94,
+  "native_model_groups": 17,
+  "native_source_state_and_timestamp_checks": [
+    {
+      "pawn": 302,
+      "tick": 1526,
+      "mode": 2,
+      "handle": 13631990,
+      "state": 50,
+      "timestamp": 2156.5625,
+      "pose_read_attempts": 1,
+      "pose_read_refusals": []
+    },
+    {
+      "pawn": 213,
+      "tick": 1560,
+      "mode": 2,
+      "handle": 5161294,
+      "state": 50,
+      "timestamp": 2156.328125,
+      "pose_read_attempts": 2,
+      "pose_read_refusals": [
+        "Fast pose/frame changed across paired reads"
+      ]
+    },
+    {
+      "pawn": 211,
+      "tick": 1666,
+      "mode": 2,
+      "handle": 13205624,
+      "state": 50,
+      "timestamp": 2156.328125,
+      "pose_read_attempts": 1,
+      "pose_read_refusals": []
+    },
+    {
+      "pawn": 381,
+      "tick": 1735,
+      "mode": 2,
+      "handle": 16613569,
+      "state": 50,
+      "timestamp": 2156.96875,
+      "pose_read_attempts": 1,
+      "pose_read_refusals": []
+    },
+    {
+      "pawn": 143,
+      "tick": 1999,
+      "mode": 2,
+      "handle": 16269497,
+      "state": 50,
+      "timestamp": 2160.671875,
+      "pose_read_attempts": 2,
+      "pose_read_refusals": [
+        "Fast pose/frame changed across paired reads"
+      ]
+    },
+    {
+      "pawn": 298,
+      "tick": 2462,
+      "mode": 2,
+      "handle": 12174322,
+      "state": 50,
+      "timestamp": 2173.359375,
+      "pose_read_attempts": 1,
+      "pose_read_refusals": []
+    },
+    {
+      "pawn": 177,
+      "tick": 2762,
+      "mode": 2,
+      "handle": 3539150,
+      "state": 50,
+      "timestamp": 2171.796875,
+      "pose_read_attempts": 1,
+      "pose_read_refusals": []
+    },
+    {
+      "pawn": 152,
+      "tick": 2790,
+      "mode": 2,
+      "handle": 14795202,
+      "state": 50,
+      "timestamp": 2178.9375,
+      "pose_read_attempts": 1,
+      "pose_read_refusals": []
+    },
+    {
+      "pawn": 298,
+      "tick": 2833,
+      "mode": 2,
+      "handle": 15827031,
+      "state": 50,
+      "timestamp": 2176.046875,
+      "pose_read_attempts": 2,
+      "pose_read_refusals": [
+        "Fast pose/frame changed across paired reads"
+      ]
+    },
+    {
+      "pawn": 143,
+      "tick": 2850,
+      "mode": 2,
+      "handle": 2687139,
+      "state": 50,
+      "timestamp": 2178.96875,
+      "pose_read_attempts": 1,
+      "pose_read_refusals": []
+    },
+    {
+      "pawn": 213,
+      "tick": 2921,
+      "mode": 2,
+      "handle": 6078971,
+      "state": 50,
+      "timestamp": 2179.625,
+      "pose_read_attempts": 2,
+      "pose_read_refusals": [
+        "Fast pose/frame changed across paired reads"
+      ]
+    },
+    {
+      "pawn": 95,
+      "tick": 3158,
+      "mode": 2,
+      "handle": 5128550,
+      "state": 50,
+      "timestamp": 2184.15625,
+      "pose_read_attempts": 1,
+      "pose_read_refusals": []
+    },
+    {
+      "pawn": 326,
+      "tick": 4868,
+      "mode": 2,
+      "handle": 15335547,
+      "state": 50,
+      "timestamp": 2206.875,
+      "pose_read_attempts": 1,
+      "pose_read_refusals": []
+    },
+    {
+      "pawn": 143,
+      "tick": 5079,
+      "mode": 2,
+      "handle": 1541042,
+      "state": 50,
+      "timestamp": 2210.65625,
+      "pose_read_attempts": 1,
+      "pose_read_refusals": []
+    },
+    {
+      "pawn": 302,
+      "tick": 5268,
+      "mode": 2,
+      "handle": 934129,
+      "state": 50,
+      "timestamp": 2215.625,
+      "pose_read_attempts": 1,
+      "pose_read_refusals": []
+    },
+    {
+      "pawn": 143,
+      "tick": 5527,
+      "mode": 2,
+      "handle": 1015929,
+      "state": 50,
+      "timestamp": 2221.609375,
+      "pose_read_attempts": 1,
+      "pose_read_refusals": []
+    },
+    {
+      "pawn": 143,
+      "tick": 6226,
+      "mode": 2,
+      "handle": 14107372,
+      "state": 50,
+      "timestamp": 2231.75,
+      "pose_read_attempts": 2,
+      "pose_read_refusals": [
+        "Fast pose/frame changed across paired reads"
+      ]
+    },
+    {
+      "pawn": 211,
+      "tick": 3190,
+      "mode": 2,
+      "handle": 7422958,
+      "state": 202,
+      "timestamp": 2184.953125,
+      "pose_read_attempts": 1,
+      "pose_read_refusals": []
+    },
+    {
+      "pawn": 211,
+      "tick": 3191,
+      "mode": 2,
+      "handle": 5751779,
+      "state": 11,
+      "timestamp": 2185.28125,
+      "pose_read_attempts": 2,
+      "pose_read_refusals": [
+        "Fast pose/frame changed across paired reads"
+      ]
+    },
+    {
+      "pawn": 211,
+      "tick": 3192,
+      "mode": 2,
+      "handle": 5751779,
+      "state": 11,
+      "timestamp": 2185.28125,
+      "pose_read_attempts": 2,
+      "pose_read_refusals": [
+        "Fast pose/frame changed across paired reads"
+      ]
+    },
+    {
+      "pawn": 152,
+      "tick": 3360,
+      "mode": 2,
+      "handle": 14795202,
+      "state": 202,
+      "timestamp": 2187.625,
+      "pose_read_attempts": 1,
+      "pose_read_refusals": []
+    },
+    {
+      "pawn": 152,
+      "tick": 3361,
+      "mode": 2,
+      "handle": 16351561,
+      "state": 11,
+      "timestamp": 2187.9375,
+      "pose_read_attempts": 1,
+      "pose_read_refusals": []
+    },
+    {
+      "pawn": 152,
+      "tick": 3362,
+      "mode": 2,
+      "handle": 16351561,
+      "state": 11,
+      "timestamp": 2187.9375,
+      "pose_read_attempts": 1,
+      "pose_read_refusals": []
+    },
+    {
+      "pawn": 143,
+      "tick": 2965,
+      "mode": 2,
+      "handle": 2687139,
+      "state": 202,
+      "timestamp": 2181.46875,
+      "pose_read_attempts": 1,
+      "pose_read_refusals": []
+    },
+    {
+      "pawn": 143,
+      "tick": 2966,
+      "mode": 2,
+      "handle": 16269497,
+      "state": 11,
+      "timestamp": 2181.765625,
+      "pose_read_attempts": 2,
+      "pose_read_refusals": [
+        "Fast pose/frame changed across paired reads"
+      ]
+    },
+    {
+      "pawn": 143,
+      "tick": 2967,
+      "mode": 2,
+      "handle": 16269497,
+      "state": 11,
+      "timestamp": 2181.765625,
+      "pose_read_attempts": 1,
+      "pose_read_refusals": []
+    },
+    {
+      "pawn": 143,
+      "tick": 5590,
+      "mode": 2,
+      "handle": 1015929,
+      "state": 202,
+      "timestamp": 2222.6875,
+      "pose_read_attempts": 1,
+      "pose_read_refusals": []
+    },
+    {
+      "pawn": 143,
+      "tick": 5591,
+      "mode": 2,
+      "handle": 1541042,
+      "state": 11,
+      "timestamp": 2222.78125,
+      "pose_read_attempts": 1,
+      "pose_read_refusals": []
+    },
+    {
+      "pawn": 143,
+      "tick": 5592,
+      "mode": 2,
+      "handle": 1541042,
+      "state": 11,
+      "timestamp": 2222.78125,
+      "pose_read_attempts": 1,
+      "pose_read_refusals": []
+    },
+    {
+      "pawn": 143,
+      "tick": 6090,
+      "mode": 2,
+      "handle": 13631990,
+      "state": 300,
+      "timestamp": 2227.46875,
+      "pose_read_attempts": 1,
+      "pose_read_refusals": []
+    },
+    {
+      "pawn": 143,
+      "tick": 6091,
+      "mode": 2,
+      "handle": 14107372,
+      "state": 11,
+      "timestamp": 2230.59375,
+      "pose_read_attempts": 1,
+      "pose_read_refusals": []
+    },
+    {
+      "pawn": 143,
+      "tick": 6092,
+      "mode": 2,
+      "handle": 14107372,
+      "state": 11,
+      "timestamp": 2230.59375,
+      "pose_read_attempts": 1,
+      "pose_read_refusals": []
+    },
+    {
+      "pawn": 95,
+      "tick": 3249,
+      "mode": 2,
+      "handle": 5128550,
+      "state": 202,
+      "timestamp": 2185.890625,
+      "pose_read_attempts": 1,
+      "pose_read_refusals": []
+    },
+    {
+      "pawn": 95,
+      "tick": 3250,
+      "mode": 2,
+      "handle": 2409432,
+      "state": 11,
+      "timestamp": 2186.203125,
+      "pose_read_attempts": 1,
+      "pose_read_refusals": []
+    },
+    {
+      "pawn": 95,
+      "tick": 3251,
+      "mode": 2,
+      "handle": 2409432,
+      "state": 11,
+      "timestamp": 2186.203125,
+      "pose_read_attempts": 1,
+      "pose_read_refusals": []
+    },
+    {
+      "pawn": 95,
+      "tick": 4200,
+      "mode": 2,
+      "handle": 10617817,
+      "state": 202,
+      "timestamp": 2200.640625,
+      "pose_read_attempts": 1,
+      "pose_read_refusals": []
+    },
+    {
+      "pawn": 95,
+      "tick": 4201,
+      "mode": 2,
+      "handle": 2409432,
+      "state": 11,
+      "timestamp": 2201.0625,
+      "pose_read_attempts": 1,
+      "pose_read_refusals": []
+    },
+    {
+      "pawn": 95,
+      "tick": 4202,
+      "mode": 2,
+      "handle": 2409432,
+      "state": 11,
+      "timestamp": 2201.0625,
+      "pose_read_attempts": 1,
+      "pose_read_refusals": []
+    },
+    {
+      "pawn": 326,
+      "tick": 3097,
+      "mode": 2,
+      "handle": 12435565,
+      "state": 202,
+      "timestamp": 2183.640625,
+      "pose_read_attempts": 1,
+      "pose_read_refusals": []
+    },
+    {
+      "pawn": 326,
+      "tick": 3098,
+      "mode": 2,
+      "handle": 7635210,
+      "state": 11,
+      "timestamp": 2183.828125,
+      "pose_read_attempts": 1,
+      "pose_read_refusals": []
+    },
+    {
+      "pawn": 326,
+      "tick": 3099,
+      "mode": 2,
+      "handle": 7635210,
+      "state": 11,
+      "timestamp": 2183.828125,
+      "pose_read_attempts": 1,
+      "pose_read_refusals": []
+    },
+    {
+      "pawn": 326,
+      "tick": 3551,
+      "mode": 2,
+      "handle": 9486697,
+      "state": 202,
+      "timestamp": 2190.734375,
+      "pose_read_attempts": 1,
+      "pose_read_refusals": []
+    },
+    {
+      "pawn": 326,
+      "tick": 3552,
+      "mode": 2,
+      "handle": 7635210,
+      "state": 11,
+      "timestamp": 2190.921875,
+      "pose_read_attempts": 1,
+      "pose_read_refusals": []
+    },
+    {
+      "pawn": 326,
+      "tick": 3553,
+      "mode": 2,
+      "handle": 7635210,
+      "state": 11,
+      "timestamp": 2190.921875,
+      "pose_read_attempts": 2,
+      "pose_read_refusals": [
+        "Fast pose/frame changed across paired reads"
+      ]
+    },
+    {
+      "pawn": 381,
+      "tick": 3149,
+      "mode": 2,
+      "handle": 16155626,
+      "state": 202,
+      "timestamp": 2184.328125,
+      "pose_read_attempts": 1,
+      "pose_read_refusals": []
+    },
+    {
+      "pawn": 381,
+      "tick": 3150,
+      "mode": 2,
+      "handle": 525288,
+      "state": 11,
+      "timestamp": 2184.640625,
+      "pose_read_attempts": 1,
+      "pose_read_refusals": []
+    },
+    {
+      "pawn": 381,
+      "tick": 3151,
+      "mode": 2,
+      "handle": 525288,
+      "state": 11,
+      "timestamp": 2184.640625,
+      "pose_read_attempts": 2,
+      "pose_read_refusals": [
+        "Fast pose/frame changed across paired reads"
+      ]
+    },
+    {
+      "pawn": 302,
+      "tick": 1526,
+      "mode": 3,
+      "handle": 13631990,
+      "state": 50,
+      "timestamp": 2156.5625,
+      "pose_read_attempts": 1,
+      "pose_read_refusals": []
+    },
+    {
+      "pawn": 213,
+      "tick": 1560,
+      "mode": 3,
+      "handle": 5161294,
+      "state": 50,
+      "timestamp": 2156.328125,
+      "pose_read_attempts": 1,
+      "pose_read_refusals": []
+    },
+    {
+      "pawn": 211,
+      "tick": 1666,
+      "mode": 3,
+      "handle": 13205624,
+      "state": 50,
+      "timestamp": 2156.328125,
+      "pose_read_attempts": 1,
+      "pose_read_refusals": []
+    },
+    {
+      "pawn": 381,
+      "tick": 1735,
+      "mode": 3,
+      "handle": 16613569,
+      "state": 50,
+      "timestamp": 2156.96875,
+      "pose_read_attempts": 1,
+      "pose_read_refusals": []
+    },
+    {
+      "pawn": 143,
+      "tick": 1999,
+      "mode": 3,
+      "handle": 16269497,
+      "state": 50,
+      "timestamp": 2160.671875,
+      "pose_read_attempts": 1,
+      "pose_read_refusals": []
+    },
+    {
+      "pawn": 298,
+      "tick": 2462,
+      "mode": 3,
+      "handle": 12174322,
+      "state": 50,
+      "timestamp": 2173.359375,
+      "pose_read_attempts": 1,
+      "pose_read_refusals": []
+    },
+    {
+      "pawn": 177,
+      "tick": 2762,
+      "mode": 3,
+      "handle": 3539150,
+      "state": 50,
+      "timestamp": 2171.796875,
+      "pose_read_attempts": 1,
+      "pose_read_refusals": []
+    },
+    {
+      "pawn": 152,
+      "tick": 2790,
+      "mode": 3,
+      "handle": 14795202,
+      "state": 50,
+      "timestamp": 2178.9375,
+      "pose_read_attempts": 1,
+      "pose_read_refusals": []
+    },
+    {
+      "pawn": 298,
+      "tick": 2833,
+      "mode": 3,
+      "handle": 15827031,
+      "state": 50,
+      "timestamp": 2176.046875,
+      "pose_read_attempts": 1,
+      "pose_read_refusals": []
+    },
+    {
+      "pawn": 143,
+      "tick": 2850,
+      "mode": 3,
+      "handle": 2687139,
+      "state": 50,
+      "timestamp": 2178.96875,
+      "pose_read_attempts": 1,
+      "pose_read_refusals": []
+    },
+    {
+      "pawn": 213,
+      "tick": 2921,
+      "mode": 3,
+      "handle": 6078971,
+      "state": 50,
+      "timestamp": 2179.625,
+      "pose_read_attempts": 1,
+      "pose_read_refusals": []
+    },
+    {
+      "pawn": 95,
+      "tick": 3158,
+      "mode": 3,
+      "handle": 5128550,
+      "state": 50,
+      "timestamp": 2184.15625,
+      "pose_read_attempts": 1,
+      "pose_read_refusals": []
+    },
+    {
+      "pawn": 326,
+      "tick": 4868,
+      "mode": 3,
+      "handle": 15335547,
+      "state": 50,
+      "timestamp": 2206.875,
+      "pose_read_attempts": 1,
+      "pose_read_refusals": []
+    },
+    {
+      "pawn": 143,
+      "tick": 5079,
+      "mode": 3,
+      "handle": 1541042,
+      "state": 50,
+      "timestamp": 2210.65625,
+      "pose_read_attempts": 1,
+      "pose_read_refusals": []
+    },
+    {
+      "pawn": 302,
+      "tick": 5268,
+      "mode": 3,
+      "handle": 934129,
+      "state": 50,
+      "timestamp": 2215.625,
+      "pose_read_attempts": 1,
+      "pose_read_refusals": []
+    },
+    {
+      "pawn": 143,
+      "tick": 5527,
+      "mode": 3,
+      "handle": 1015929,
+      "state": 50,
+      "timestamp": 2221.609375,
+      "pose_read_attempts": 2,
+      "pose_read_refusals": [
+        "Fast pose/frame changed across paired reads"
+      ]
+    },
+    {
+      "pawn": 143,
+      "tick": 6226,
+      "mode": 3,
+      "handle": 14107372,
+      "state": 50,
+      "timestamp": 2231.75,
+      "pose_read_attempts": 1,
+      "pose_read_refusals": []
+    },
+    {
+      "pawn": 211,
+      "tick": 3190,
+      "mode": 3,
+      "handle": 7422958,
+      "state": 202,
+      "timestamp": 2184.953125,
+      "pose_read_attempts": 2,
+      "pose_read_refusals": [
+        "Fast pose/frame changed across paired reads"
+      ]
+    },
+    {
+      "pawn": 211,
+      "tick": 3191,
+      "mode": 3,
+      "handle": 5751779,
+      "state": 11,
+      "timestamp": 2185.28125,
+      "pose_read_attempts": 1,
+      "pose_read_refusals": []
+    },
+    {
+      "pawn": 211,
+      "tick": 3192,
+      "mode": 3,
+      "handle": 5751779,
+      "state": 11,
+      "timestamp": 2185.28125,
+      "pose_read_attempts": 2,
+      "pose_read_refusals": [
+        "Fast pose/frame changed across paired reads"
+      ]
+    },
+    {
+      "pawn": 152,
+      "tick": 3360,
+      "mode": 3,
+      "handle": 14795202,
+      "state": 202,
+      "timestamp": 2187.625,
+      "pose_read_attempts": 1,
+      "pose_read_refusals": []
+    },
+    {
+      "pawn": 152,
+      "tick": 3361,
+      "mode": 3,
+      "handle": 16351561,
+      "state": 11,
+      "timestamp": 2187.9375,
+      "pose_read_attempts": 1,
+      "pose_read_refusals": []
+    },
+    {
+      "pawn": 152,
+      "tick": 3362,
+      "mode": 3,
+      "handle": 16351561,
+      "state": 11,
+      "timestamp": 2187.9375,
+      "pose_read_attempts": 1,
+      "pose_read_refusals": []
+    },
+    {
+      "pawn": 143,
+      "tick": 2965,
+      "mode": 3,
+      "handle": 2687139,
+      "state": 202,
+      "timestamp": 2181.46875,
+      "pose_read_attempts": 1,
+      "pose_read_refusals": []
+    },
+    {
+      "pawn": 143,
+      "tick": 2966,
+      "mode": 3,
+      "handle": 16269497,
+      "state": 11,
+      "timestamp": 2181.765625,
+      "pose_read_attempts": 1,
+      "pose_read_refusals": []
+    },
+    {
+      "pawn": 143,
+      "tick": 2967,
+      "mode": 3,
+      "handle": 16269497,
+      "state": 11,
+      "timestamp": 2181.765625,
+      "pose_read_attempts": 1,
+      "pose_read_refusals": []
+    },
+    {
+      "pawn": 143,
+      "tick": 5590,
+      "mode": 3,
+      "handle": 1015929,
+      "state": 202,
+      "timestamp": 2222.6875,
+      "pose_read_attempts": 1,
+      "pose_read_refusals": []
+    },
+    {
+      "pawn": 143,
+      "tick": 5591,
+      "mode": 3,
+      "handle": 1541042,
+      "state": 11,
+      "timestamp": 2222.78125,
+      "pose_read_attempts": 2,
+      "pose_read_refusals": [
+        "Fast pose/frame changed across paired reads"
+      ]
+    },
+    {
+      "pawn": 143,
+      "tick": 5592,
+      "mode": 3,
+      "handle": 1541042,
+      "state": 11,
+      "timestamp": 2222.78125,
+      "pose_read_attempts": 1,
+      "pose_read_refusals": []
+    },
+    {
+      "pawn": 143,
+      "tick": 6090,
+      "mode": 3,
+      "handle": 13631990,
+      "state": 300,
+      "timestamp": 2227.46875,
+      "pose_read_attempts": 1,
+      "pose_read_refusals": []
+    },
+    {
+      "pawn": 143,
+      "tick": 6091,
+      "mode": 3,
+      "handle": 14107372,
+      "state": 11,
+      "timestamp": 2230.59375,
+      "pose_read_attempts": 2,
+      "pose_read_refusals": [
+        "Fast pose/frame changed across paired reads"
+      ]
+    },
+    {
+      "pawn": 143,
+      "tick": 6092,
+      "mode": 3,
+      "handle": 14107372,
+      "state": 11,
+      "timestamp": 2230.59375,
+      "pose_read_attempts": 1,
+      "pose_read_refusals": []
+    },
+    {
+      "pawn": 95,
+      "tick": 3249,
+      "mode": 3,
+      "handle": 5128550,
+      "state": 202,
+      "timestamp": 2185.890625,
+      "pose_read_attempts": 1,
+      "pose_read_refusals": []
+    },
+    {
+      "pawn": 95,
+      "tick": 3250,
+      "mode": 3,
+      "handle": 2409432,
+      "state": 11,
+      "timestamp": 2186.203125,
+      "pose_read_attempts": 1,
+      "pose_read_refusals": []
+    },
+    {
+      "pawn": 95,
+      "tick": 3251,
+      "mode": 3,
+      "handle": 2409432,
+      "state": 11,
+      "timestamp": 2186.203125,
+      "pose_read_attempts": 1,
+      "pose_read_refusals": []
+    },
+    {
+      "pawn": 95,
+      "tick": 4200,
+      "mode": 3,
+      "handle": 10617817,
+      "state": 202,
+      "timestamp": 2200.640625,
+      "pose_read_attempts": 2,
+      "pose_read_refusals": [
+        "Fast pose/frame changed across paired reads"
+      ]
+    },
+    {
+      "pawn": 95,
+      "tick": 4201,
+      "mode": 3,
+      "handle": 2409432,
+      "state": 11,
+      "timestamp": 2201.0625,
+      "pose_read_attempts": 1,
+      "pose_read_refusals": []
+    },
+    {
+      "pawn": 95,
+      "tick": 4202,
+      "mode": 3,
+      "handle": 2409432,
+      "state": 11,
+      "timestamp": 2201.0625,
+      "pose_read_attempts": 1,
+      "pose_read_refusals": []
+    },
+    {
+      "pawn": 326,
+      "tick": 3097,
+      "mode": 3,
+      "handle": 12435565,
+      "state": 202,
+      "timestamp": 2183.640625,
+      "pose_read_attempts": 1,
+      "pose_read_refusals": []
+    },
+    {
+      "pawn": 326,
+      "tick": 3098,
+      "mode": 3,
+      "handle": 7635210,
+      "state": 11,
+      "timestamp": 2183.828125,
+      "pose_read_attempts": 1,
+      "pose_read_refusals": []
+    },
+    {
+      "pawn": 326,
+      "tick": 3099,
+      "mode": 3,
+      "handle": 7635210,
+      "state": 11,
+      "timestamp": 2183.828125,
+      "pose_read_attempts": 1,
+      "pose_read_refusals": []
+    },
+    {
+      "pawn": 326,
+      "tick": 3551,
+      "mode": 3,
+      "handle": 9486697,
+      "state": 202,
+      "timestamp": 2190.734375,
+      "pose_read_attempts": 1,
+      "pose_read_refusals": []
+    },
+    {
+      "pawn": 326,
+      "tick": 3552,
+      "mode": 3,
+      "handle": 7635210,
+      "state": 11,
+      "timestamp": 2190.921875,
+      "pose_read_attempts": 1,
+      "pose_read_refusals": []
+    },
+    {
+      "pawn": 326,
+      "tick": 3553,
+      "mode": 3,
+      "handle": 7635210,
+      "state": 11,
+      "timestamp": 2190.921875,
+      "pose_read_attempts": 1,
+      "pose_read_refusals": []
+    },
+    {
+      "pawn": 381,
+      "tick": 3149,
+      "mode": 3,
+      "handle": 16155626,
+      "state": 202,
+      "timestamp": 2184.328125,
+      "pose_read_attempts": 1,
+      "pose_read_refusals": []
+    },
+    {
+      "pawn": 381,
+      "tick": 3150,
+      "mode": 3,
+      "handle": 525288,
+      "state": 11,
+      "timestamp": 2184.640625,
+      "pose_read_attempts": 2,
+      "pose_read_refusals": [
+        "Fast pose/frame changed across paired reads"
+      ]
+    },
+    {
+      "pawn": 381,
+      "tick": 3151,
+      "mode": 3,
+      "handle": 525288,
+      "state": 11,
+      "timestamp": 2184.640625,
+      "pose_read_attempts": 1,
+      "pose_read_refusals": []
+    }
+  ],
+  "both_elbows_nearly_straight": 0,
+  "predecessor_timestamp_audit": [
+    {
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\c4-plant-control-2000943-v1\\source-control.dem",
+        "bytes": 695697,
+        "sha256": "8A5DCA04039EE5B11CC3EBE6CCFFE1980C36C5F3AC957DBD28817FAA0E3FF8EC"
+      },
+      "misses": 40,
+      "spans": [
+        {
+          "start": 2460,
+          "end": 2499,
+          "predicted": 38.109375,
+          "native": 40.609375
+        }
+      ],
+      "incoming_after_deletion_exact": 31
+    },
+    {
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\c4-plant-control-2000943-v3\\source-control.dem",
+        "bytes": 923775,
+        "sha256": "E540D2A94E537C4F7ABDF0AEE71620F5AFCE302A15B5E62996C15320A32D1EB2"
+      },
+      "misses": 40,
+      "spans": [
+        {
+          "start": 3605,
+          "end": 3644,
+          "predicted": 56.0,
+          "native": 58.5
+        }
+      ],
+      "incoming_after_deletion_exact": 31
+    },
+    {
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\he-consumed-control-2000943-v2\\source-control.dem",
+        "bytes": 736016,
+        "sha256": "7F3211FEF912A2310601EB0C4534EC80094287A514A6D5CF4F43C1C00291279E"
+      },
+      "misses": 279,
+      "spans": [
+        {
+          "start": 1727,
+          "end": 1775,
+          "predicted": 29.109375,
+          "native": 29.09375
+        },
+        {
+          "start": 1838,
+          "end": 1887,
+          "predicted": 30.84375,
+          "native": 30.828125
+        },
+        {
+          "start": 2164,
+          "end": 2212,
+          "predicted": 35.9375,
+          "native": 35.921875
+        },
+        {
+          "start": 2275,
+          "end": 2306,
+          "predicted": 37.671875,
+          "native": 37.65625
+        },
+        {
+          "start": 2602,
+          "end": 2650,
+          "predicted": 42.78125,
+          "native": 42.765625
+        },
+        {
+          "start": 2713,
+          "end": 2762,
+          "predicted": 44.515625,
+          "native": 44.5
+        }
+      ],
+      "incoming_after_deletion_exact": 63
+    },
+    {
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\he-consumed-knife-control-2000943-v2\\source-control.dem",
+        "bytes": 784399,
+        "sha256": "764A94A2FC778E90B645A9B42A4F7F508B1F2114F7080CF81E2A9EED3E99EB3E"
+      },
+      "misses": 279,
+      "spans": [
+        {
+          "start": 1924,
+          "end": 1972,
+          "predicted": 32.296875,
+          "native": 32.28125
+        },
+        {
+          "start": 2036,
+          "end": 2085,
+          "predicted": 34.046875,
+          "native": 34.03125
+        },
+        {
+          "start": 2385,
+          "end": 2433,
+          "predicted": 39.5,
+          "native": 39.484375
+        },
+        {
+          "start": 2497,
+          "end": 2528,
+          "predicted": 41.25,
+          "native": 41.234375
+        },
+        {
+          "start": 2848,
+          "end": 2896,
+          "predicted": 46.734375,
+          "native": 46.71875
+        },
+        {
+          "start": 2962,
+          "end": 3011,
+          "predicted": 48.515625,
+          "native": 48.5
+        }
+      ],
+      "incoming_after_deletion_exact": 63
+    },
+    {
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\molotov-consumed-control-2000943-v2\\source-control.dem",
+        "bytes": 745858,
+        "sha256": "FF30886C31E7A8B7C0084A03E40AEFB6628A26E621B9B02536D91B29C0DB9424"
+      },
+      "misses": 309,
+      "spans": [
+        {
+          "start": 1784,
+          "end": 1842,
+          "predicted": 30.03125,
+          "native": 30.015625
+        },
+        {
+          "start": 1895,
+          "end": 1944,
+          "predicted": 31.765625,
+          "native": 31.75
+        },
+        {
+          "start": 2246,
+          "end": 2304,
+          "predicted": 37.25,
+          "native": 37.234375
+        },
+        {
+          "start": 2358,
+          "end": 2389,
+          "predicted": 39.0,
+          "native": 38.984375
+        },
+        {
+          "start": 2711,
+          "end": 2769,
+          "predicted": 44.515625,
+          "native": 44.5
+        },
+        {
+          "start": 2822,
+          "end": 2871,
+          "predicted": 46.25,
+          "native": 46.234375
+        }
+      ],
+      "incoming_after_deletion_exact": 63
+    }
+  ],
+  "c4_placement_field_diagnostic": {
+    "results": [
+      {
+        "reference": "c4-deletion-reference-2000943-v1",
+        "source": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\c4-plant-control-2000943-v1\\source-control.dem",
+          "bytes": 695697,
+          "sha256": "8A5DCA04039EE5B11CC3EBE6CCFFE1980C36C5F3AC957DBD28817FAA0E3FF8EC"
+        },
+        "paths": {
+          "m_bStartedArming": [
+            135
+          ],
+          "m_fArmedTime": [
+            136
+          ],
+          "m_bBombPlacedAnimation": [
+            137
+          ],
+          "m_iWeaponGameplayAnimState": [
+            100
+          ],
+          "m_flWeaponGameplayAnimStateTimestamp": [
+            101
+          ]
+        },
+        "changes": [
+          {
+            "tick": 2400,
+            "fields": {
+              "m_bStartedArming": true,
+              "m_fArmedTime": 41.109375,
+              "m_bBombPlacedAnimation": false,
+              "m_iWeaponGameplayAnimState": 300,
+              "m_flWeaponGameplayAnimStateTimestamp": 38.109375
+            }
+          },
+          {
+            "tick": 2460,
+            "fields": {
+              "m_bStartedArming": true,
+              "m_fArmedTime": 41.109375,
+              "m_bBombPlacedAnimation": true,
+              "m_iWeaponGameplayAnimState": 300,
+              "m_flWeaponGameplayAnimStateTimestamp": 40.609375
+            }
+          }
+        ]
+      },
+      {
+        "reference": "c4-deletion-reference-2000943-v2",
+        "source": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\c4-plant-control-2000943-v3\\source-control.dem",
+          "bytes": 923775,
+          "sha256": "E540D2A94E537C4F7ABDF0AEE71620F5AFCE302A15B5E62996C15320A32D1EB2"
+        },
+        "paths": {
+          "m_bStartedArming": [
+            135
+          ],
+          "m_fArmedTime": [
+            136
+          ],
+          "m_bBombPlacedAnimation": [
+            137
+          ],
+          "m_iWeaponGameplayAnimState": [
+            100
+          ],
+          "m_flWeaponGameplayAnimStateTimestamp": [
+            101
+          ]
+        },
+        "changes": [
+          {
+            "tick": 3545,
+            "fields": {
+              "m_bStartedArming": true,
+              "m_fArmedTime": 59.0,
+              "m_bBombPlacedAnimation": false,
+              "m_iWeaponGameplayAnimState": 300,
+              "m_flWeaponGameplayAnimStateTimestamp": 56.0
+            }
+          },
+          {
+            "tick": 3605,
+            "fields": {
+              "m_bStartedArming": true,
+              "m_fArmedTime": 59.0,
+              "m_bBombPlacedAnimation": true,
+              "m_iWeaponGameplayAnimState": 300,
+              "m_flWeaponGameplayAnimStateTimestamp": 58.5
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "original_c4_placement_field_diagnostic": {
+    "source": {
+      "path": "D:\\_codex_migration\\demo-upgrader-20261028\\portable\\drive-D\\December24\\1-000c7846-8d63-4884-9805-223186f7018d_r22.dem",
+      "bytes": 21434325,
+      "sha256": "0B21DFAEBA3FE50AB26F3F548D6D6B2DB8639627BEAE370D9930A628B8B180E8"
+    },
+    "generation": {
+      "checkpoint": true,
+      "class_id": 25,
+      "class_name": "CC4",
+      "entity": 502,
+      "kind": "create",
+      "serial": 832,
+      "tick": 3841
+    },
+    "paths": {
+      "m_bStartedArming": [
+        124
+      ],
+      "m_fArmedTime": [
+        125
+      ],
+      "m_bBombPlacedAnimation": [
+        126
+      ]
+    },
+    "changes": [
+      {
+        "tick": 5891,
+        "fields": {
+          "m_bStartedArming": true,
+          "m_fArmedTime": 2230.4688,
+          "m_bBombPlacedAnimation": false
+        }
+      },
+      {
+        "tick": 6051,
+        "fields": {
+          "m_bStartedArming": true,
+          "m_fArmedTime": 2230.4688,
+          "m_bBombPlacedAnimation": true
+        }
+      }
+    ],
+    "producer": "Source field inspection only; no conversion edit"
+  },
+  "limits": {
+    "clock_kind": "Viewmodel synchronization vectors, not body CNmTaskSystem recipes.",
+    "predecessor_gameplay_timestamps_qualified": false,
+    "full_timing_coverage": false,
+    "continuous_body_grip_and_seams_qualified": false,
+    "rendered_presentation_qualified": false,
+    "production_integration_complete": false,
+    "conversion_qualified": false,
+    "promoted": false
+  },
+  "next": [
+    "Extract m_bBombPlacedAnimation and qualify its timestamp reset; source tick6051 carries the old-demo edge.",
+    "Qualify grenade charge/throw timestamps; native controls expose a one-tick difference before deletion.",
+    "Resolve remaining15 outgoing,95 opening-knife and55 opening-transient timing ticks.",
+    "Complete continuous body/grip/seams, presentation, independent-family and production integration gates."
+  ]
+}

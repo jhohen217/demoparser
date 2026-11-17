@@ -338,7 +338,7 @@ def main(argv=None):
                 except (ValueError, OSError) as error:
                     sample['scene_errors'].append(dict(index=index, source_wire_handle=handle, error=str(error)))
                 try:
-                    cached=None
+                    cached=None;pose_read_refusals=[]
                     for attempt in range(20):
                         try:
                             if args.fast and cached is None:cached=observer.actor_once(index,handle)
@@ -354,9 +354,12 @@ def main(argv=None):
                                 from .weapon_probe_schedule_2000943_v1 import require_probe_actor
                                 require_probe_actor(point,value)
                             value['pose_read_attempts']=attempt+1
+                            value['pose_read_refusals']=list(pose_read_refusals)
                             break
                         except ValueError as error:
-                            if str(error)!='Fast pose/frame changed across paired reads' or attempt==19:raise
+                            pose_read_refusals.append(str(error))
+                            if str(error)not in ('Fast pose/frame changed across paired reads',
+                                'Transient pose/lifetime changed across paired reads') or attempt==19:raise
                             time.sleep(.01)
                     sample['actors'].append(value)
                 except (ValueError, OSError) as error:

@@ -20,6 +20,7 @@ from .plan_source_weapon_probes_v1 import class_and_packet_index
 from .prove_source_draw_timing_v1 import interval_from_source,timing_field
 from .recorded_server_ticks_v1 import recorded_server_ticks
 from .extract_legacy_action_intents_v1 import lifecycle_at
+from .weapon_deletion_generation_v1 import exact_deletion
 
 
 def require_weapon_generation(row,tick,events):
@@ -46,6 +47,7 @@ def main(argv=None):
     p=argparse.ArgumentParser(description=__doc__,allow_abbrev=False)
     p.add_argument('--capture',type=Path,required=True);p.add_argument('--out',type=Path,required=True)
     p.add_argument('--from-tick',type=int,required=True);p.add_argument('--to-tick',type=int,required=True)
+    p.add_argument('--allow-deleted-predecessor',action='store_true',help='Record exact same-tick deletion evidence; never synthesize current fields for the deleted weapon')
     args=p.parse_args(argv);fresh_directory(args.out)
     capture_ref,capture=io.document(args.capture)
     io.require(capture['schema']=='native-weapon-idle-control.2000943.v1'
@@ -70,13 +72,21 @@ def main(argv=None):
         io.require(candidates,'Source hold is unknown');row=candidates[-1]
         require_weapon_generation(row,tick,life.get(int(row['handle'])&16383,[]))
         return row
-    entries={};by_tick={}
+    entries={};by_tick={};deleted={}
     for tick in range(first,last+1):
         current,previous=held(tick),held(tick-1)
         active=int(current['handle']);old=int(previous['handle'])
         by_tick[tick]=dict(active_handle=active,outgoing_handle=old if active!=old else None)
+        if active!=old:
+            prior=lifecycle_at(life.get(old&16383,[]),old&16383,tick-1)
+            current_old=lifecycle_at(life.get(old&16383,[]),old&16383,tick)
+            if current_old is None or current_old['serial']!=old>>14:
+                io.require(args.allow_deleted_predecessor,'Deleted outgoing operand requires explicit deletion support')
+                io.require(prior is not None and prior['serial']==old>>14,'Exact previous weapon generation required')
+                deleted[tick]=dict(handle=old,**exact_deletion(life[old&16383],prior,tick))
         for row in (current,previous):
-            entries.setdefault(int(row['handle']),dict(row,discovery_tick=tick))
+            h=int(row['handle']);discovery_tick=tick-1 if tick in deleted and h==old else tick
+            entries.setdefault(h,dict(row,discovery_tick=discovery_tick))
     def query(tick,handle,cls,paths):
         return dict(tick=tick,entity_id=handle&16383,serial=handle>>14,class_id=cls,field_paths=paths)
     batch=args.out/'batch-query.json'
@@ -105,7 +115,8 @@ def main(argv=None):
         queries.append(query(tick,pawn,pawn_class,[timing+[i] for i in range(64)]+list(pawn_fields.values())))
         for handle in set([point['active_handle']]+([point['outgoing_handle']] if point['outgoing_handle'] else [])):
             cls=classes[entries[handle]['weapon_class']]
-            queries.append(query(tick,handle,cls,list(paths[cls].values())))
+            field_tick=tick-1 if tick in deleted and handle==point['outgoing_handle']else tick
+            queries.append(query(field_tick,handle,cls,list(paths[cls].values())))
     timings={t:{} for t in by_tick};weapons={};active={};pawn_states={t:{}for t in by_tick}
     for offset in range(0,len(queries),512):
         rows=audit(queries[offset:offset+512])
@@ -126,12 +137,18 @@ def main(argv=None):
         io.require(document['padding_bits']<8,'Full native vector required')
         observed={}
         for handle in set([point['active_handle']]+([point['outgoing_handle']] if point['outgoing_handle'] else [])):
+            if tick in deleted and handle==point['outgoing_handle']:continue
             cls=classes[entries[handle]['weapon_class']];state=weapons[tick,handle&16383,handle>>14]
             state=dict(state,ownership_role=ownership_role(pawn=pawn,active_handle=point['active_handle'],
                 handle=handle,state=state))
             observed[str(handle)]=state
-        samples.append(dict(tick=tick,recorded_server_tick=server_ticks[tick],**point,
-                            pawn_state=pawn_states[tick],weapon_states=observed,native_hex=raw.hex()))
+        sample=dict(tick=tick,recorded_server_tick=server_ticks[tick],**point,
+                            pawn_state=pawn_states[tick],weapon_states=observed,native_hex=raw.hex())
+        if tick in deleted:
+            h=point['outgoing_handle'];before=weapons[tick-1,h&16383,h>>14]
+            io.require(pawn in(before.get('m_hOwnerEntity'),before.get('m_hParent')),'Deleted weapon was not previously owned by source pawn')
+            sample['deleted_outgoing']=dict(deleted[tick],last_live_fields=before)
+        samples.append(sample)
     tools.check_unchanged();io.require(pin_demo(source['path'])==source,'Source changed during switch audit')
     io.ordinary_path(batch,(args.out,))
     subprocess.run(['powershell.exe','-NoProfile','-Command','Remove-Item -LiteralPath $env:SWITCH_BATCH_QUERY -ErrorAction Stop'],
@@ -141,6 +158,10 @@ def main(argv=None):
         weapons=entries,timeline=io.pin(timeline),interval=interval_from_source(source['path']),
         window=[first,last],samples=samples,full_raw_field_export_retained=False,frames_saved=0,
         source_unchanged=True,source_lifetime_generation_verified=True,toolset=tools.receipt(),conversion_qualified=False)
+    if args.allow_deleted_predecessor:
+        result.update(schema='native-viewmodel-deletion-switch-reference.v1',
+            deleted_current_snapshots_synthesized=False,verified_deleted_predecessors=len(deleted),
+            deletion_validator=io.pin(Path(__file__).with_name('weapon_deletion_generation_v1.py')))
     (args.out/'reference.json').write_text(json.dumps(result,indent=2)+'\n')
     print(json.dumps(dict(samples=len(samples),switches=[s['tick'] for s in samples if s['outgoing_handle']])))
 

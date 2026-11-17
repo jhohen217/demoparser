@@ -160,6 +160,8 @@ def main():
                         help='With default knife motion controls, observe up to30seconds of uninterrupted idle')
     parser.add_argument('--grenade-control',action='store_true',
                         help='Record strong, soft and combined-button grenade draws, held pins and throws')
+    parser.add_argument('--consume-grenades',action='store_true',help='Set and verify finite grenade ammo for actual weapon-deletion controls')
+    parser.add_argument('--grenade-knife-only',action='store_true',help='Drop the owned CT pistol before grenade controls so consumption returns to the knife')
     parser.add_argument('--c4-control',action='store_true',help='Record idle/fast-redraw cancelled plants and one complete plant')
     parser.add_argument('--c4-site',type=float,nargs=3,help='Source-derived current-map bombsite position for C4 control')
     parser.add_argument('--knife-variant',type=int,help='Acquire one installed economy knife with subclass_create')
@@ -213,6 +215,8 @@ def main():
         and controls[weapons[0]]['gear_slot']=='grenade' and not args.single_shots and not args.secondary_shots
         and not args.fire_settle_seconds and not args.knife_idle_seconds),
         'Grenade control requires one grenade with motion and no gun/knife action flags')
+    io.require(not args.consume_grenades or args.grenade_control,'Finite grenade supply requires a grenade control')
+    io.require(not args.grenade_knife_only or(args.consume_grenades and args.team==3),'Knife return requires a finite-ammo CT grenade control')
     io.require(not args.knife_contact_control or (args.motion and weapons==['knife'] and args.team==3
         and args.single_shots>0 and args.secondary_shots>0),
         'Knife contact control requires CT, --motion, --weapons knife and both attack counts')
@@ -326,6 +330,11 @@ def main():
                 if any(name in line for name in ('ff_damage_reduction_grenade_self','inferno_damage'))]
             io.require(len(report['grenade_calibration_cvar_readback'])>=2,'Grenade calibration readback is missing')
             report['grenade_calibration_settings_requested']=dict(ff_damage_reduction_grenade_self=0,inferno_damage=0)
+            if args.consume_grenades:
+                send('sv_infinite_ammo 0');read(.2);send('sv_infinite_ammo')
+                response=read(.3)
+                io.require(re.search(r'sv_infinite_ammo\s*=\s*0\b',response) is not None,'Finite ammo readback was not confirmed')
+                report['finite_grenade_ammo_readback']=response.splitlines()
         if args.knife_variant is not None:
             send('ent_fire weapon_knife kill','ent_fire weapon_knife_t kill','give weapon_glock','slot2','setang 80 0 0');read(.6)
             send('subclass_create '+str(args.knife_variant));read(.6)
@@ -334,6 +343,18 @@ def main():
         send(controls[weapons[0]]['select_command'],'thirdperson');read(2)
         observer=OwnedReader(process);local=observer.local_player()
         report.update(local_player=local,runtime_candidates=observer.runtime_ref,modules=observer.modules,state='observing')
+        if args.grenade_knife_only:
+            send('slot2');read(.4)
+            pistol=observer.actor_once(local['pawn_index'],local['pawn_wire_handle'])
+            expected_pistols={w['model']for w in weapon_controls(['hkp2000','usp_silencer','glock'])['weapons']}
+            io.require(pistol['weapon']['model_name']in expected_pistols,'Pistol must be selected before the owned setup drop')
+            # Remove the owned setup pistol before the motion pass can walk
+            # over it and pick it back up. These are ordinary local-server
+            # entity commands, before recording and with no other players.
+            removal=['drop','ent_fire weapon_hkp2000 kill','ent_fire weapon_usp_silencer kill','ent_fire weapon_glock kill','slot3']
+            send(*removal);read(.6)
+            report['knife_return_setup']=dict(dropped_model=pistol['weapon']['model_name'],commands=['slot2']+removal)
+            send(controls[weapons[0]]['select_command']);read(.6)
         send('tv_record '+record_name);report['recording_command_path']=record_name;read(.5)
         index,wire=local['pawn_index'],local['pawn_wire_handle']
         runway=(-1947,-965,-400,0)
@@ -452,6 +473,13 @@ def main():
                 if args.knife_deploy_control:
                     actions=motion_actions()[:6]
                 for name,commands,stop,duration in actions:
+                    if args.consume_grenades and name.endswith('_supply'):
+                        duration=max(duration,.8)
+                    if args.consume_grenades and name=='strong_supply':
+                        # The requested grenade was supplied during setup.
+                        # Giving another here leaves a spare in the inventory
+                        # and prevents the held generation's final deletion.
+                        commands=[]
                     contact_setup=[]
                     if args.knife_world_control and name.startswith(('single_fire_','secondary_fire_')):
                         setup=runway_commands(runway)+['+duck','setang 89 0 0']

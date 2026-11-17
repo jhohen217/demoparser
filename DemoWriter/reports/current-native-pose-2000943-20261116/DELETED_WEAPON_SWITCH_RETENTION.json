@@ -1,0 +1,33 @@
+{
+  "schema": "deleted-weapon-switch-retention-summary.v1",
+  "plan": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\deleted-switch-retirement-2000943-v1\\plan.json",
+    "bytes": 21982,
+    "sha256": "9E9E1E59608AF205E921CC3FD895A0614D907A6638F611A9425CAC1A7B0EFC1E"
+  },
+  "results": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\deleted-switch-retirement-2000943-v1\\results.json",
+    "bytes": 4425,
+    "sha256": "D2ED30D08391A95D2170771A951D6ABD24D301627912318A2C78837562213284"
+  },
+  "metadata": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\deleted-switch-retirement-2000943-v1\\metadata.json",
+    "bytes": 68497,
+    "sha256": "3AA8E29C0BA06CA234F1255DB8D929BEEF9D86A03CF46519EF7321C92CB35DE4"
+  },
+  "deleted_files": 43,
+  "deleted_bytes": 80477541,
+  "retained_failures": [],
+  "free_bytes": 320272834560,
+  "current_candidate": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-timing-timeline-pilot-2000943-v6\\pilot.dem",
+    "bytes": 19017402,
+    "sha256": "67BA76A83CB25E8E2F9CAEC3C260A3CC2113F0BFA09E0DD23EABBF8192DF23A5"
+  },
+  "current_trace": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\legacy-r22-timing-trace-2000943-v26\\trace.json",
+    "bytes": 38922,
+    "sha256": "2968C943C6D995D6B3F4E253F346C914D67FB2F12A6C4D5C7F9307ED3E890FA6"
+  },
+  "reason": "Retire superseded diagnostics/actor traces and raw failed/duplicate controls only after full replacement verification; preserve compact reports and reproducible current inputs."
+}
