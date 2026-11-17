@@ -1,0 +1,48 @@
+{
+  "schema": "ak-task-diagnostic-retention.v1",
+  "retirement": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ak-task-diagnostic-retirement-2000943-v1.json",
+    "bytes": 1104,
+    "sha256": "A5BF431CD126C73EB98C59A5D1A4BA6B36EEDBD2774064E809B57F42C9367ACB"
+  },
+  "canonical": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-timing-timeline-pilot-2000943-v9\\pilot.dem",
+    "bytes": 19017405,
+    "sha256": "A1CC8DCA2403BB6E01AD60D709EC3AB1E0BCE4616D82F207F5DCA538BDF7B968"
+  },
+  "removed_bytes": 38034832,
+  "files": [
+    {
+      "exclusive_open_verified": true,
+      "removed": true,
+      "bytes": 19017412,
+      "reparse_ancestors_absent": true,
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ak-aim98-causality-2000943-v1\\aim98-15.dem",
+      "sha256": "AF9D900BF14569A6B1E4E5696BCD6E7FBE5CAAB585396021102ED23B59B23F6E"
+    },
+    {
+      "exclusive_open_verified": true,
+      "removed": true,
+      "bytes": 19017420,
+      "reparse_ancestors_absent": true,
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ak-aim74-causality-2000943-v1\\aim74-zero.dem",
+      "sha256": "BD8FBFB226F6D76B1B291F153DFF2915D7388D585283E32374BEB873006EAD76"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "D:\\demoparser\\DemoWriter\\reports\\current-native-pose-2000943-20261116\\AK_AIM98_CAUSALITY.json",
+      "bytes": 32306,
+      "sha256": "E8817CB0FF70FE165871423C6A0FA31BC340CA620FB7BB3B7AE2025E164536A4"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\reports\\current-native-pose-2000943-20261116\\AK_AIM74_SENSITIVITY.json",
+      "bytes": 55815,
+      "sha256": "96349695AE77BC92371EC1B3A64F3B85B05774AE59C01BFDEE9269D90F4517ED"
+    }
+  ],
+  "reproduction": "Both plan.json files retain exact source/output hashes, replacement-writer pin, schedule and preparer. Rebuild to a fresh D scratch output with schedule-entity-fields-replace --replace-existing-delta-writes SOURCE SCHEDULE OUTPUT. Verify against the recorded output SHA before native use. Original preparers require fresh directories; their names are historical attempt IDs.",
+  "reason": "Measurements and owned cleanup verified. Retain compact reports, numeric poses and reproducible inputs instead of two19MiB disposable DEMs.",
+  "frames_saved": 0,
+  "canonical_candidate_unchanged": true
+}

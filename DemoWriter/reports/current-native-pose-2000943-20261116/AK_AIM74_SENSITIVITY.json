@@ -1,0 +1,1649 @@
+{
+  "schema": "ak-aim74-sensitivity-result.v1",
+  "recorded_on": "2026-11-17",
+  "producer": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\summarize_ak_aim74_causality_2000943_v1.py",
+    "bytes": 5433,
+    "sha256": "A91BFC567ECD185C1868EF32FCD8696D6AD2A8DDB50C75765EA7C345B177E05A"
+  },
+  "plan": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ak-aim74-causality-2000943-v1\\plan.json",
+    "bytes": 10358,
+    "sha256": "DB857516BA707EFF5E0ECA3887E86C67D26BE320FCBECF299AC5F0F97A2D2B10"
+  },
+  "baseline": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ak-aim98-poses-2000943-v1-baseline-a\\result.json",
+    "bytes": 1418327,
+    "sha256": "968DF937AA0C9C8A0181D9C4FB045DC780290B7AD89DC51D332AF6CD4D6D8B4D"
+  },
+  "treated": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ak-aim74-poses-2000943-v1-zero-a\\result.json",
+    "bytes": 1418444,
+    "sha256": "FFA0AE351BF18552604146F986453E291C68D6CF6D3A706D18174143F8260052"
+  },
+  "genuine_draw": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\stationary-c4-ak-view-poses-2000943-v1-a\\result.json",
+    "bytes": 704217,
+    "sha256": "53104B21FCB3DCD69D22970F90264FF334A00A41AFD492AF04E159516FA0651B"
+  },
+  "current_client": {
+    "path": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\bin\\win64\\client.dll",
+    "bytes": 39120536,
+    "sha256": "99A6720B29D8B477D55F0A2D7FD4333B5DF13F354BA723804E996BEAD1231AA8"
+  },
+  "static_angle_rule": {
+    "reader": "0x7029b1->0x706750; mulss7029b6; subss7029c1",
+    "scale_constant_rva": "0x1ad40b4",
+    "scale": 180,
+    "offset_constant_rva": "0x1ad40b0",
+    "offset": 90,
+    "equation": "raw16/65535*180-90",
+    "before_degrees": 10.358892195010299,
+    "after_degrees": 0.0013733119706955677
+  },
+  "rows": [
+    {
+      "tick": 1773,
+      "mode": 2,
+      "pose_errors": {
+        "pawn": {
+          "bones": 86,
+          "position": 2.5864951493688726,
+          "angle": 7.547961748075734,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 2.5864951493688726,
+          "own_root_angle": 7.547961748075734
+        },
+        "weapon": {
+          "bones": 7,
+          "position": 1.2044858497167128,
+          "angle": 0.0,
+          "root_position": 1.2044858497167112,
+          "root_angle": 0.0,
+          "own_root_position": 1.2044858497167583,
+          "own_root_angle": 0.0
+        },
+        "hud_arms": {
+          "bones": 86,
+          "position": 0.0,
+          "angle": 2.6453208906905703e-05,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 2.6231839250190885e-05
+        },
+        "hud_weapon": {
+          "bones": 7,
+          "position": 0.0,
+          "angle": 0.0,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 0.0
+        }
+      },
+      "baseline_animation": {
+        "pawn": {
+          "m_nAnimationAlgorithm": 2,
+          "m_nSecondarySkeletonMasterCount": 0,
+          "m_hSequence": 4294967295,
+          "m_flSeqStartTime": 1336.625,
+          "m_flSeqFixedCycle": 0.0,
+          "m_flPlaybackRate": 1.0,
+          "m_nAnimLoopMode": 0,
+          "m_nSerializePoseRecipeVersionAG2": 2,
+          "m_nServerGraphInstanceIteration": 1,
+          "m_nServerSerializationContextIteration": 23,
+          "secondary_header_hex": "010000000000000060da1184610200000800000000000000",
+          "secondary_u32_candidates": [
+            1868017
+          ],
+          "secondary_elements_semantics_qualified": false
+        },
+        "weapon": {
+          "m_nAnimationAlgorithm": 3,
+          "m_nSecondarySkeletonMasterCount": 1,
+          "m_hSequence": 0,
+          "m_flSeqStartTime": 2163.015625,
+          "m_flSeqFixedCycle": 0.0,
+          "m_flPlaybackRate": 0.0,
+          "m_nAnimLoopMode": 0,
+          "m_nSerializePoseRecipeVersionAG2": -1,
+          "m_nServerGraphInstanceIteration": 0,
+          "m_nServerSerializationContextIteration": 0,
+          "secondary_header_hex": "000000000000000000000000000000000000000000000000",
+          "secondary_u32_candidates": [],
+          "secondary_elements_semantics_qualified": false
+        }
+      },
+      "treated_animation": {
+        "pawn": {
+          "m_nAnimationAlgorithm": 2,
+          "m_nSecondarySkeletonMasterCount": 0,
+          "m_hSequence": 4294967295,
+          "m_flSeqStartTime": 1336.625,
+          "m_flSeqFixedCycle": 0.0,
+          "m_flPlaybackRate": 1.0,
+          "m_nAnimLoopMode": 0,
+          "m_nSerializePoseRecipeVersionAG2": 2,
+          "m_nServerGraphInstanceIteration": 1,
+          "m_nServerSerializationContextIteration": 23,
+          "secondary_header_hex": "0100000000000000406746fcfb0400000800000000000000",
+          "secondary_u32_candidates": [
+            1868017
+          ],
+          "secondary_elements_semantics_qualified": false
+        },
+        "weapon": {
+          "m_nAnimationAlgorithm": 3,
+          "m_nSecondarySkeletonMasterCount": 1,
+          "m_hSequence": 0,
+          "m_flSeqStartTime": 2163.015625,
+          "m_flSeqFixedCycle": 0.0,
+          "m_flPlaybackRate": 0.0,
+          "m_nAnimLoopMode": 0,
+          "m_nSerializePoseRecipeVersionAG2": -1,
+          "m_nServerGraphInstanceIteration": 0,
+          "m_nServerSerializationContextIteration": 0,
+          "secondary_header_hex": "000000000000000000000000000000000000000000000000",
+          "secondary_u32_candidates": [],
+          "secondary_elements_semantics_qualified": false
+        }
+      }
+    },
+    {
+      "tick": 1774,
+      "mode": 2,
+      "pose_errors": {
+        "pawn": {
+          "bones": 86,
+          "position": 2.6827497203071062,
+          "angle": 7.497470220730393,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 2.6827497203071062,
+          "own_root_angle": 7.497470220730393
+        },
+        "weapon": {
+          "bones": 7,
+          "position": 1.1940518350881197,
+          "angle": 0.0,
+          "root_position": 1.1940518350881182,
+          "root_angle": 0.0,
+          "own_root_position": 1.1940518350881082,
+          "own_root_angle": 0.0
+        },
+        "hud_arms": {
+          "bones": 86,
+          "position": 0.0,
+          "angle": 2.9526252879164333e-05,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 2.9575586669422044e-05
+        },
+        "hud_weapon": {
+          "bones": 7,
+          "position": 0.0,
+          "angle": 0.0,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 0.0
+        }
+      },
+      "baseline_animation": {
+        "pawn": {
+          "m_nAnimationAlgorithm": 2,
+          "m_nSecondarySkeletonMasterCount": 0,
+          "m_hSequence": 4294967295,
+          "m_flSeqStartTime": 1336.625,
+          "m_flSeqFixedCycle": 0.0,
+          "m_flPlaybackRate": 1.0,
+          "m_nAnimLoopMode": 0,
+          "m_nSerializePoseRecipeVersionAG2": 2,
+          "m_nServerGraphInstanceIteration": 1,
+          "m_nServerSerializationContextIteration": 23,
+          "secondary_header_hex": "01000000000000000044cb7d610200000800000000000000",
+          "secondary_u32_candidates": [
+            1868017
+          ],
+          "secondary_elements_semantics_qualified": false
+        },
+        "weapon": {
+          "m_nAnimationAlgorithm": 3,
+          "m_nSecondarySkeletonMasterCount": 1,
+          "m_hSequence": 0,
+          "m_flSeqStartTime": 2163.03125,
+          "m_flSeqFixedCycle": 0.0,
+          "m_flPlaybackRate": 0.0,
+          "m_nAnimLoopMode": 0,
+          "m_nSerializePoseRecipeVersionAG2": -1,
+          "m_nServerGraphInstanceIteration": 0,
+          "m_nServerSerializationContextIteration": 0,
+          "secondary_header_hex": "000000000000000000000000000000000000000000000000",
+          "secondary_u32_candidates": [],
+          "secondary_elements_semantics_qualified": false
+        }
+      },
+      "treated_animation": {
+        "pawn": {
+          "m_nAnimationAlgorithm": 2,
+          "m_nSecondarySkeletonMasterCount": 0,
+          "m_hSequence": 4294967295,
+          "m_flSeqStartTime": 1336.625,
+          "m_flSeqFixedCycle": 0.0,
+          "m_flPlaybackRate": 1.0,
+          "m_nAnimLoopMode": 0,
+          "m_nSerializePoseRecipeVersionAG2": 2,
+          "m_nServerGraphInstanceIteration": 1,
+          "m_nServerSerializationContextIteration": 23,
+          "secondary_header_hex": "010000000000000040a9075cfb0400000800000000000000",
+          "secondary_u32_candidates": [
+            1868017
+          ],
+          "secondary_elements_semantics_qualified": false
+        },
+        "weapon": {
+          "m_nAnimationAlgorithm": 3,
+          "m_nSecondarySkeletonMasterCount": 1,
+          "m_hSequence": 0,
+          "m_flSeqStartTime": 2163.03125,
+          "m_flSeqFixedCycle": 0.0,
+          "m_flPlaybackRate": 0.0,
+          "m_nAnimLoopMode": 0,
+          "m_nSerializePoseRecipeVersionAG2": -1,
+          "m_nServerGraphInstanceIteration": 0,
+          "m_nServerSerializationContextIteration": 0,
+          "secondary_header_hex": "000000000000000000000000000000000000000000000000",
+          "secondary_u32_candidates": [],
+          "secondary_elements_semantics_qualified": false
+        }
+      }
+    },
+    {
+      "tick": 1775,
+      "mode": 2,
+      "pose_errors": {
+        "pawn": {
+          "bones": 86,
+          "position": 0.0,
+          "angle": 2.996733336300671e-05,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 2.996733336300671e-05
+        },
+        "weapon": {
+          "bones": 7,
+          "position": 0.0,
+          "angle": 0.0,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 0.0
+        },
+        "hud_arms": {
+          "bones": 86,
+          "position": 0.0,
+          "angle": 2.6944641791599498e-05,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 2.7052636780725834e-05
+        },
+        "hud_weapon": {
+          "bones": 7,
+          "position": 0.0,
+          "angle": 0.0,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 0.0
+        }
+      },
+      "baseline_animation": {
+        "pawn": {
+          "m_nAnimationAlgorithm": 2,
+          "m_nSecondarySkeletonMasterCount": 0,
+          "m_hSequence": 4294967295,
+          "m_flSeqStartTime": 1336.625,
+          "m_flSeqFixedCycle": 0.0,
+          "m_flPlaybackRate": 1.0,
+          "m_nAnimLoopMode": 0,
+          "m_nSerializePoseRecipeVersionAG2": 2,
+          "m_nServerGraphInstanceIteration": 1,
+          "m_nServerSerializationContextIteration": 23,
+          "secondary_header_hex": "0100000000000000201cdf40620200000800000000000000",
+          "secondary_u32_candidates": [
+            1868017
+          ],
+          "secondary_elements_semantics_qualified": false
+        },
+        "weapon": {
+          "m_nAnimationAlgorithm": 3,
+          "m_nSecondarySkeletonMasterCount": 1,
+          "m_hSequence": 0,
+          "m_flSeqStartTime": 2163.046875,
+          "m_flSeqFixedCycle": 0.0,
+          "m_flPlaybackRate": 0.0,
+          "m_nAnimLoopMode": 0,
+          "m_nSerializePoseRecipeVersionAG2": -1,
+          "m_nServerGraphInstanceIteration": 0,
+          "m_nServerSerializationContextIteration": 0,
+          "secondary_header_hex": "000000000000000000000000000000000000000000000000",
+          "secondary_u32_candidates": [],
+          "secondary_elements_semantics_qualified": false
+        }
+      },
+      "treated_animation": {
+        "pawn": {
+          "m_nAnimationAlgorithm": 2,
+          "m_nSecondarySkeletonMasterCount": 0,
+          "m_hSequence": 4294967295,
+          "m_flSeqStartTime": 1336.625,
+          "m_flSeqFixedCycle": 0.0,
+          "m_flPlaybackRate": 1.0,
+          "m_nAnimLoopMode": 0,
+          "m_nSerializePoseRecipeVersionAG2": 2,
+          "m_nServerGraphInstanceIteration": 1,
+          "m_nServerSerializationContextIteration": 23,
+          "secondary_header_hex": "0100000000000000c00046fcfb0400000800000000000000",
+          "secondary_u32_candidates": [
+            1868017
+          ],
+          "secondary_elements_semantics_qualified": false
+        },
+        "weapon": {
+          "m_nAnimationAlgorithm": 3,
+          "m_nSecondarySkeletonMasterCount": 1,
+          "m_hSequence": 0,
+          "m_flSeqStartTime": 2163.046875,
+          "m_flSeqFixedCycle": 0.0,
+          "m_flPlaybackRate": 0.0,
+          "m_nAnimLoopMode": 0,
+          "m_nSerializePoseRecipeVersionAG2": -1,
+          "m_nServerGraphInstanceIteration": 0,
+          "m_nServerSerializationContextIteration": 0,
+          "secondary_header_hex": "000000000000000000000000000000000000000000000000",
+          "secondary_u32_candidates": [],
+          "secondary_elements_semantics_qualified": false
+        }
+      }
+    },
+    {
+      "tick": 2000,
+      "mode": 2,
+      "pose_errors": {
+        "pawn": {
+          "bones": 86,
+          "position": 0.0,
+          "angle": 3.199088827155914e-05,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 3.199088827155914e-05
+        },
+        "weapon": {
+          "bones": 7,
+          "position": 0.0,
+          "angle": 0.0,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 0.0
+        },
+        "hud_arms": {
+          "bones": 86,
+          "position": 0.0,
+          "angle": 3.650319184062801e-05,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 3.6543107863314335e-05
+        },
+        "hud_weapon": {
+          "bones": 7,
+          "position": 0.0,
+          "angle": 0.0,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 0.0
+        }
+      },
+      "baseline_animation": {
+        "pawn": {
+          "m_nAnimationAlgorithm": 2,
+          "m_nSecondarySkeletonMasterCount": 0,
+          "m_hSequence": 4294967295,
+          "m_flSeqStartTime": 1336.625,
+          "m_flSeqFixedCycle": 0.0,
+          "m_flPlaybackRate": 1.0,
+          "m_nAnimLoopMode": 0,
+          "m_nSerializePoseRecipeVersionAG2": 2,
+          "m_nServerGraphInstanceIteration": 1,
+          "m_nServerSerializationContextIteration": 23,
+          "secondary_header_hex": "0100000000000000c035cb7d610200000800000000000000",
+          "secondary_u32_candidates": [
+            1868017
+          ],
+          "secondary_elements_semantics_qualified": false
+        },
+        "weapon": {
+          "m_nAnimationAlgorithm": 3,
+          "m_nSecondarySkeletonMasterCount": 1,
+          "m_hSequence": 0,
+          "m_flSeqStartTime": 2163.125,
+          "m_flSeqFixedCycle": 0.0,
+          "m_flPlaybackRate": 0.0,
+          "m_nAnimLoopMode": 0,
+          "m_nSerializePoseRecipeVersionAG2": -1,
+          "m_nServerGraphInstanceIteration": 0,
+          "m_nServerSerializationContextIteration": 0,
+          "secondary_header_hex": "000000000000000000000000000000000000000000000000",
+          "secondary_u32_candidates": [],
+          "secondary_elements_semantics_qualified": false
+        }
+      },
+      "treated_animation": {
+        "pawn": {
+          "m_nAnimationAlgorithm": 2,
+          "m_nSecondarySkeletonMasterCount": 0,
+          "m_hSequence": 4294967295,
+          "m_flSeqStartTime": 1336.625,
+          "m_flSeqFixedCycle": 0.0,
+          "m_flPlaybackRate": 1.0,
+          "m_nAnimLoopMode": 0,
+          "m_nSerializePoseRecipeVersionAG2": 2,
+          "m_nServerGraphInstanceIteration": 1,
+          "m_nServerSerializationContextIteration": 23,
+          "secondary_header_hex": "010000000000000060b68901fc0400000800000000000000",
+          "secondary_u32_candidates": [
+            1868017
+          ],
+          "secondary_elements_semantics_qualified": false
+        },
+        "weapon": {
+          "m_nAnimationAlgorithm": 3,
+          "m_nSecondarySkeletonMasterCount": 1,
+          "m_hSequence": 0,
+          "m_flSeqStartTime": 2163.125,
+          "m_flSeqFixedCycle": 0.0,
+          "m_flPlaybackRate": 0.0,
+          "m_nAnimLoopMode": 0,
+          "m_nSerializePoseRecipeVersionAG2": -1,
+          "m_nServerGraphInstanceIteration": 0,
+          "m_nServerSerializationContextIteration": 0,
+          "secondary_header_hex": "000000000000000000000000000000000000000000000000",
+          "secondary_u32_candidates": [],
+          "secondary_elements_semantics_qualified": false
+        }
+      }
+    },
+    {
+      "tick": 1773,
+      "mode": 3,
+      "pose_errors": {
+        "pawn": {
+          "bones": 86,
+          "position": 2.5864951493688726,
+          "angle": 7.547961748075734,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 2.5864951493688726,
+          "own_root_angle": 7.547961748075734
+        },
+        "weapon": {
+          "bones": 7,
+          "position": 1.2044858497167128,
+          "angle": 0.0,
+          "root_position": 1.2044858497167112,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 0.0
+        },
+        "hud_arms": {
+          "bones": 86,
+          "position": 0.0,
+          "angle": 2.90784825821284e-05,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 2.902830397255427e-05
+        },
+        "hud_weapon": {
+          "bones": 7,
+          "position": 0.0,
+          "angle": 0.0,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 1.7075472925031877e-06
+        }
+      },
+      "baseline_animation": {
+        "pawn": {
+          "m_nAnimationAlgorithm": 2,
+          "m_nSecondarySkeletonMasterCount": 0,
+          "m_hSequence": 4294967295,
+          "m_flSeqStartTime": 1336.625,
+          "m_flSeqFixedCycle": 0.0,
+          "m_flPlaybackRate": 1.0,
+          "m_nAnimLoopMode": 0,
+          "m_nSerializePoseRecipeVersionAG2": 2,
+          "m_nServerGraphInstanceIteration": 1,
+          "m_nServerSerializationContextIteration": 23,
+          "secondary_header_hex": "01000000000000008069cb7d610200000800000000000000",
+          "secondary_u32_candidates": [
+            1868017
+          ],
+          "secondary_elements_semantics_qualified": false
+        },
+        "weapon": {
+          "m_nAnimationAlgorithm": 3,
+          "m_nSecondarySkeletonMasterCount": 1,
+          "m_hSequence": 0,
+          "m_flSeqStartTime": 2163.015625,
+          "m_flSeqFixedCycle": 0.0,
+          "m_flPlaybackRate": 0.0,
+          "m_nAnimLoopMode": 0,
+          "m_nSerializePoseRecipeVersionAG2": -1,
+          "m_nServerGraphInstanceIteration": 0,
+          "m_nServerSerializationContextIteration": 0,
+          "secondary_header_hex": "000000000000000000000000000000000000000000000000",
+          "secondary_u32_candidates": [],
+          "secondary_elements_semantics_qualified": false
+        }
+      },
+      "treated_animation": {
+        "pawn": {
+          "m_nAnimationAlgorithm": 2,
+          "m_nSecondarySkeletonMasterCount": 0,
+          "m_hSequence": 4294967295,
+          "m_flSeqStartTime": 1336.625,
+          "m_flSeqFixedCycle": 0.0,
+          "m_flPlaybackRate": 1.0,
+          "m_nAnimLoopMode": 0,
+          "m_nSerializePoseRecipeVersionAG2": 2,
+          "m_nServerGraphInstanceIteration": 1,
+          "m_nServerSerializationContextIteration": 23,
+          "secondary_header_hex": "0100000000000000e0b40662fb0400000800000000000000",
+          "secondary_u32_candidates": [
+            1868017
+          ],
+          "secondary_elements_semantics_qualified": false
+        },
+        "weapon": {
+          "m_nAnimationAlgorithm": 3,
+          "m_nSecondarySkeletonMasterCount": 1,
+          "m_hSequence": 0,
+          "m_flSeqStartTime": 2163.015625,
+          "m_flSeqFixedCycle": 0.0,
+          "m_flPlaybackRate": 0.0,
+          "m_nAnimLoopMode": 0,
+          "m_nSerializePoseRecipeVersionAG2": -1,
+          "m_nServerGraphInstanceIteration": 0,
+          "m_nServerSerializationContextIteration": 0,
+          "secondary_header_hex": "000000000000000000000000000000000000000000000000",
+          "secondary_u32_candidates": [],
+          "secondary_elements_semantics_qualified": false
+        }
+      },
+      "genuine_comparison": {
+        "baseline": {
+          "root_to_hand": {
+            "position_error": 2.566143156338966,
+            "angle_error_degrees": 11.44217065181882,
+            "left": {
+              "position": [
+                10.278371068580263,
+                -6.088717055316279,
+                47.249999999999986
+              ],
+              "quaternion": [
+                0.009977714194584812,
+                -0.0770266364112617,
+                -0.9811062962110458,
+                0.1771941817263251
+              ]
+            },
+            "right": {
+              "position": [
+                8.047202752309444,
+                -7.321709160089978,
+                47.544464111328125
+              ],
+              "quaternion": [
+                -0.007998634785558652,
+                -0.0017864897136871793,
+                -0.9932954065323834,
+                0.11531290325777721
+              ]
+            }
+          },
+          "root_to_attachment": {
+            "position_error": 2.440415180421831,
+            "angle_error_degrees": 11.442206295610701,
+            "left": {
+              "position": [
+                7.871118156554967,
+                -6.224986875116732,
+                45.44326782226562
+              ],
+              "quaternion": [
+                -0.09992955508968952,
+                0.5353284832437623,
+                0.1548819534719083,
+                -0.8242870128397239
+              ]
+            },
+            "right": {
+              "position": [
+                5.56690318271651,
+                -6.89455678986678,
+                45.88812255859375
+              ],
+              "quaternion": [
+                -0.12086343644725601,
+                0.5061287149769034,
+                0.24773348832076925,
+                -0.8172232695967557
+              ]
+            }
+          },
+          "hand_to_attachment": {
+            "position_error": 0.00023033921858160464,
+            "angle_error_degrees": 4.600881536134151e-05,
+            "left": {
+              "position": [
+                2.28925222515041,
+                -0.9866511362335377,
+                -1.6922059547574206
+              ],
+              "quaternion": [
+                -0.5227665450507882,
+                -0.06513111130377851,
+                -0.7789131142718131,
+                -0.3402461434482137
+              ]
+            },
+            "right": {
+              "position": [
+                2.2891793987231743,
+                -0.9868696582686312,
+                -1.692205188407973
+              ],
+              "quaternion": [
+                -0.5227665385982847,
+                -0.06513141535681398,
+                -0.7789129919978303,
+                -0.34024637507631783
+              ]
+            }
+          },
+          "attachment_to_weapon": {
+            "position_error": 1.9974777055240436,
+            "angle_error_degrees": 8.501280153151548,
+            "left": {
+              "position": [
+                -1.5503694442040858,
+                2.1467977332821366,
+                18.879830540228568
+              ],
+              "quaternion": [
+                0.006077113374556048,
+                -0.8320583758538687,
+                0.5486180264354659,
+                -0.08160998060598701
+              ]
+            },
+            "right": {
+              "position": [
+                -3.026380144194147,
+                1.9841114823207708,
+                17.54385045754448
+              ],
+              "quaternion": [
+                0.03948455352349936,
+                -0.8188428367256403,
+                0.5536539912351206,
+                -0.14630323566338876
+              ]
+            }
+          },
+          "hand_to_weapon": {
+            "position_error": 1.9975478993703606,
+            "angle_error_degrees": 8.501238774674956,
+            "left": {
+              "position": [
+                17.85368677804477,
+                -8.346197457555645,
+                6.495946592788131
+              ],
+              "quaternion": [
+                -0.6432380293212477,
+                0.570485609166303,
+                0.3122700080019352,
+                0.40407728155829425
+              ]
+            },
+            "right": {
+              "position": [
+                17.109080402896044,
+                -8.765930138033065,
+                4.69051494542342
+              ],
+              "quaternion": [
+                -0.6108196321114504,
+                0.5468139926195681,
+                0.3562140477320294,
+                0.44833624290374163
+              ]
+            }
+          }
+        },
+        "aim74_zero": {
+          "root_to_hand": {
+            "position_error": 0.9557488462763405,
+            "angle_error_degrees": 8.816530149414534,
+            "left": {
+              "position": [
+                8.873200147528836,
+                -7.701855170183294,
+                47.25006103515624
+              ],
+              "quaternion": [
+                0.004925127289965681,
+                -0.07752284212424053,
+                -0.9905747148371177,
+                0.11281704833721135
+              ]
+            },
+            "right": {
+              "position": [
+                8.047202752309444,
+                -7.321709160089978,
+                47.544464111328125
+              ],
+              "quaternion": [
+                -0.007998634785558652,
+                -0.0017864897136871793,
+                -0.9932954065323834,
+                0.11531290325777721
+              ]
+            }
+          },
+          "root_to_attachment": {
+            "position_error": 1.1859749562116013,
+            "angle_error_degrees": 8.816539927743293,
+            "left": {
+              "position": [
+                6.468567301656268,
+                -7.523622862626427,
+                45.44335937499999
+              ],
+              "quaternion": [
+                -0.06478663673798143,
+                0.5407045052188741,
+                0.20831762350798677,
+                -0.8124315955649302
+              ]
+            },
+            "right": {
+              "position": [
+                5.56690318271651,
+                -6.89455678986678,
+                45.88812255859375
+              ],
+              "quaternion": [
+                -0.12086343644725601,
+                0.5061287149769034,
+                0.24773348832076925,
+                -0.8172232695967557
+              ]
+            }
+          },
+          "hand_to_attachment": {
+            "position_error": 0.00027713342584250936,
+            "angle_error_degrees": 1.0386604689550568e-05,
+            "left": {
+              "position": [
+                2.2893592924879007,
+                -0.9866589620016473,
+                -1.692198242026841
+              ],
+              "quaternion": [
+                -0.5227665449353515,
+                -0.06513133341776114,
+                -0.7789130110034634,
+                -0.34024633751606814
+              ]
+            },
+            "right": {
+              "position": [
+                2.2891793987231743,
+                -0.9868696582686312,
+                -1.692205188407973
+              ],
+              "quaternion": [
+                -0.5227665385982847,
+                -0.06513141535681398,
+                -0.7789129919978303,
+                -0.34024637507631783
+              ]
+            }
+          },
+          "attachment_to_weapon": {
+            "position_error": 1.8931086588230177,
+            "angle_error_degrees": 11.183821640424686,
+            "left": {
+              "position": [
+                -1.4772249856740354,
+                2.3350373614711315,
+                18.57381633867053
+              ],
+              "quaternion": [
+                0.035435256607027066,
+                -0.8623635815910083,
+                0.4989272400063212,
+                -0.07839008173485604
+              ]
+            },
+            "right": {
+              "position": [
+                -3.026380144194147,
+                1.9841114823207708,
+                17.54385045754448
+              ],
+              "quaternion": [
+                0.03948455352349936,
+                -0.8188428367256403,
+                0.5536539912351206,
+                -0.14630323566338876
+              ]
+            }
+          },
+          "hand_to_weapon": {
+            "position_error": 1.8931947860383047,
+            "angle_error_degrees": 11.183813537142045,
+            "left": {
+              "position": [
+                17.48783285903745,
+                -8.36769868226715,
+                6.502184005292809
+              ],
+              "quaternion": [
+                -0.6752790144305907,
+                0.5317431878064734,
+                0.34442366403697583,
+                0.37765033369825574
+              ]
+            },
+            "right": {
+              "position": [
+                17.109080402896044,
+                -8.765930138033065,
+                4.69051494542342
+              ],
+              "quaternion": [
+                -0.6108196321114504,
+                0.5468139926195681,
+                0.3562140477320294,
+                0.44833624290374163
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "tick": 1774,
+      "mode": 3,
+      "pose_errors": {
+        "pawn": {
+          "bones": 86,
+          "position": 2.6827497203071062,
+          "angle": 7.497470220730393,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 2.6827497203071062,
+          "own_root_angle": 7.497470220730393
+        },
+        "weapon": {
+          "bones": 7,
+          "position": 1.1940518350881197,
+          "angle": 0.0,
+          "root_position": 1.1940518350881182,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 0.0
+        },
+        "hud_arms": {
+          "bones": 86,
+          "position": 0.0,
+          "angle": 0.0,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 0.0
+        },
+        "hud_weapon": {
+          "bones": 7,
+          "position": 0.0,
+          "angle": 0.0,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 0.0
+        }
+      },
+      "baseline_animation": {
+        "pawn": {
+          "m_nAnimationAlgorithm": 2,
+          "m_nSecondarySkeletonMasterCount": 0,
+          "m_hSequence": 4294967295,
+          "m_flSeqStartTime": 1336.625,
+          "m_flSeqFixedCycle": 0.0,
+          "m_flPlaybackRate": 1.0,
+          "m_nAnimLoopMode": 0,
+          "m_nSerializePoseRecipeVersionAG2": 2,
+          "m_nServerGraphInstanceIteration": 1,
+          "m_nServerSerializationContextIteration": 23,
+          "secondary_header_hex": "0100000000000000c004df40620200000800000000000000",
+          "secondary_u32_candidates": [
+            1868017
+          ],
+          "secondary_elements_semantics_qualified": false
+        },
+        "weapon": {
+          "m_nAnimationAlgorithm": 3,
+          "m_nSecondarySkeletonMasterCount": 1,
+          "m_hSequence": 0,
+          "m_flSeqStartTime": 2163.03125,
+          "m_flSeqFixedCycle": 0.0,
+          "m_flPlaybackRate": 0.0,
+          "m_nAnimLoopMode": 0,
+          "m_nSerializePoseRecipeVersionAG2": -1,
+          "m_nServerGraphInstanceIteration": 0,
+          "m_nServerSerializationContextIteration": 0,
+          "secondary_header_hex": "000000000000000000000000000000000000000000000000",
+          "secondary_u32_candidates": [],
+          "secondary_elements_semantics_qualified": false
+        }
+      },
+      "treated_animation": {
+        "pawn": {
+          "m_nAnimationAlgorithm": 2,
+          "m_nSecondarySkeletonMasterCount": 0,
+          "m_hSequence": 4294967295,
+          "m_flSeqStartTime": 1336.625,
+          "m_flSeqFixedCycle": 0.0,
+          "m_flPlaybackRate": 1.0,
+          "m_nAnimLoopMode": 0,
+          "m_nSerializePoseRecipeVersionAG2": 2,
+          "m_nServerGraphInstanceIteration": 1,
+          "m_nServerSerializationContextIteration": 23,
+          "secondary_header_hex": "0100000000000000202146fcfb0400000800000000000000",
+          "secondary_u32_candidates": [
+            1868017
+          ],
+          "secondary_elements_semantics_qualified": false
+        },
+        "weapon": {
+          "m_nAnimationAlgorithm": 3,
+          "m_nSecondarySkeletonMasterCount": 1,
+          "m_hSequence": 0,
+          "m_flSeqStartTime": 2163.03125,
+          "m_flSeqFixedCycle": 0.0,
+          "m_flPlaybackRate": 0.0,
+          "m_nAnimLoopMode": 0,
+          "m_nSerializePoseRecipeVersionAG2": -1,
+          "m_nServerGraphInstanceIteration": 0,
+          "m_nServerSerializationContextIteration": 0,
+          "secondary_header_hex": "000000000000000000000000000000000000000000000000",
+          "secondary_u32_candidates": [],
+          "secondary_elements_semantics_qualified": false
+        }
+      },
+      "genuine_comparison": {
+        "baseline": {
+          "root_to_hand": {
+            "position_error": 2.738192662451814,
+            "angle_error_degrees": 13.550421436281688,
+            "left": {
+              "position": [
+                10.856044132240939,
+                -6.633496320234487,
+                46.93917846679687
+              ],
+              "quaternion": [
+                0.0254732753641,
+                -0.11741571904929257,
+                -0.9758757280627959,
+                0.1822943349099753
+              ]
+            },
+            "right": {
+              "position": [
+                8.310550176994777,
+                -7.518641115368194,
+                47.423614501953125
+              ],
+              "quaternion": [
+                -0.0028230606343374823,
+                -0.025301563876402276,
+                -0.992919010336166,
+                0.11603318537001336
+              ]
+            }
+          },
+          "root_to_attachment": {
+            "position_error": 2.9955106665332543,
+            "angle_error_degrees": 13.550417930282205,
+            "left": {
+              "position": [
+                6.886202320968868,
+                -7.344294150110098,
+                42.67120361328124
+              ],
+              "quaternion": [
+                -0.25639499439833785,
+                0.39736991517623177,
+                0.26310717662601063,
+                -0.8409122254838493
+              ]
+            },
+            "right": {
+              "position": [
+                4.025291621956249,
+                -6.924128763519824,
+                43.45333862304687
+              ],
+              "quaternion": [
+                -0.2918923944727633,
+                0.35779247607602227,
+                0.3637171150658054,
+                -0.8090075613494312
+              ]
+            }
+          },
+          "hand_to_attachment": {
+            "position_error": 0.00026193173463265757,
+            "angle_error_degrees": 2.779685603401525e-05,
+            "left": {
+              "position": [
+                3.9874811373711303,
+                -1.762451681989341,
+                -3.9337317091387787
+              ],
+              "quaternion": [
+                -0.38220930325358804,
+                -0.2698054794819117,
+                -0.7526803931506504,
+                -0.4632421370239596
+              ]
+            },
+            "right": {
+              "position": [
+                3.9873249564758724,
+                -1.7626619559240049,
+                -3.933730912919542
+              ],
+              "quaternion": [
+                -0.3822094211466343,
+                -0.26980565870357687,
+                -0.7526803278166143,
+                -0.463242041524901
+              ]
+            }
+          },
+          "attachment_to_weapon": {
+            "position_error": 2.85965725118226,
+            "angle_error_degrees": 10.06745359839165,
+            "left": {
+              "position": [
+                -6.399976521467493,
+                5.440667942064204,
+                17.84071648784654
+              ],
+              "quaternion": [
+                0.08833045885427834,
+                -0.7705066616226248,
+                0.5588337311301551,
+                -0.29363595724110547
+              ]
+            },
+            "right": {
+              "position": [
+                -7.351580177274359,
+                3.8095384516418918,
+                15.693274599932238
+              ],
+              "quaternion": [
+                0.1280498259426205,
+                -0.7431047040878029,
+                0.5455168495060012,
+                -0.3658005026564214
+              ]
+            }
+          },
+          "hand_to_weapon": {
+            "position_error": 2.859718631424897,
+            "angle_error_degrees": 10.06745106340003,
+            "left": {
+              "position": [
+                17.82342171642361,
+                -8.930415138049666,
+                8.15091889054229
+              ],
+              "quaternion": [
+                -0.659409655670189,
+                0.583262589270072,
+                0.28046555198466416,
+                0.3825215446439998
+              ]
+            },
+            "right": {
+              "position": [
+                17.11712669960151,
+                -9.208648857790863,
+                5.393796478074912
+              ],
+              "quaternion": [
+                -0.6260094896008512,
+                0.5550534800697788,
+                0.3411946896395925,
+                0.4285019684363791
+              ]
+            }
+          }
+        },
+        "aim74_zero": {
+          "root_to_hand": {
+            "position_error": 1.3968474691599244,
+            "angle_error_degrees": 11.012983810168611,
+            "left": {
+              "position": [
+                9.359963095501495,
+                -8.303087010269186,
+                46.93930053710937
+              ],
+              "quaternion": [
+                0.01775260572749368,
+                -0.11883647941587959,
+                -0.9856876662619629,
+                0.11824787832755596
+              ]
+            },
+            "right": {
+              "position": [
+                8.310550176994777,
+                -7.518641115368194,
+                47.423614501953125
+              ],
+              "quaternion": [
+                -0.0028230606343374823,
+                -0.025301563876402276,
+                -0.992919010336166,
+                0.11603318537001336
+              ]
+            }
+          },
+          "root_to_attachment": {
+            "position_error": 2.184627474047492,
+            "angle_error_degrees": 11.01296596953421,
+            "left": {
+              "position": [
+                5.331469890533313,
+                -8.490957182201344,
+                42.67132568359374
+              ],
+              "quaternion": [
+                -0.2299175486943372,
+                0.4132473054327728,
+                0.3173991339327914,
+                -0.8219625144333855
+              ]
+            },
+            "right": {
+              "position": [
+                4.025291621956249,
+                -6.924128763519824,
+                43.45333862304687
+              ],
+              "quaternion": [
+                -0.2918923944727633,
+                0.35779247607602227,
+                0.3637171150658054,
+                -0.8090075613494312
+              ]
+            }
+          },
+          "hand_to_attachment": {
+            "position_error": 0.00010735770318711548,
+            "angle_error_degrees": 3.025781511322959e-05,
+            "left": {
+              "position": [
+                3.987301962035604,
+                -1.762561055583826,
+                -3.9337594795697157
+              ],
+              "quaternion": [
+                -0.38220946231671504,
+                -0.26980574465731844,
+                -0.7526801628746356,
+                -0.46324222549384414
+              ]
+            },
+            "right": {
+              "position": [
+                3.9873249564758724,
+                -1.7626619559240049,
+                -3.933730912919542
+              ],
+              "quaternion": [
+                -0.3822094211466343,
+                -0.26980565870357687,
+                -0.7526803278166143,
+                -0.463242041524901
+              ]
+            }
+          },
+          "attachment_to_weapon": {
+            "position_error": 2.7919201365565476,
+            "angle_error_degrees": 11.731012310760304,
+            "left": {
+              "position": [
+                -6.313428422974532,
+                5.6293076839000245,
+                17.53867399444844
+              ],
+              "quaternion": [
+                0.12903980492156916,
+                -0.7973951594015845,
+                0.5165529206005984,
+                -0.28404712413210054
+              ]
+            },
+            "right": {
+              "position": [
+                -7.351580177274359,
+                3.8095384516418918,
+                15.693274599932238
+              ],
+              "quaternion": [
+                0.1280498259426205,
+                -0.7431047040878029,
+                0.5455168495060012,
+                -0.3658005026564214
+              ]
+            }
+          },
+          "hand_to_weapon": {
+            "position_error": 2.7918983390679823,
+            "angle_error_degrees": 11.731015719892504,
+            "left": {
+              "position": [
+                17.45720489984484,
+                -8.948251615065518,
+                8.152643416451678
+              ],
+              "quaternion": [
+                -0.6907636516734075,
+                0.5463303667386454,
+                0.31409516691758493,
+                0.3545601980271488
+              ]
+            },
+            "right": {
+              "position": [
+                17.11712669960151,
+                -9.208648857790863,
+                5.393796478074912
+              ],
+              "quaternion": [
+                -0.6260094896008512,
+                0.5550534800697788,
+                0.3411946896395925,
+                0.4285019684363791
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "tick": 1775,
+      "mode": 3,
+      "pose_errors": {
+        "pawn": {
+          "bones": 86,
+          "position": 0.0,
+          "angle": 2.996733336300671e-05,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 2.996733336300671e-05
+        },
+        "weapon": {
+          "bones": 7,
+          "position": 0.0,
+          "angle": 0.0,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 0.0
+        },
+        "hud_arms": {
+          "bones": 86,
+          "position": 0.0,
+          "angle": 0.0,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 0.0
+        },
+        "hud_weapon": {
+          "bones": 7,
+          "position": 0.0,
+          "angle": 0.0,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 0.0
+        }
+      },
+      "baseline_animation": {
+        "pawn": {
+          "m_nAnimationAlgorithm": 2,
+          "m_nSecondarySkeletonMasterCount": 0,
+          "m_hSequence": 4294967295,
+          "m_flSeqStartTime": 1336.625,
+          "m_flSeqFixedCycle": 0.0,
+          "m_flPlaybackRate": 1.0,
+          "m_nAnimLoopMode": 0,
+          "m_nSerializePoseRecipeVersionAG2": 2,
+          "m_nServerGraphInstanceIteration": 1,
+          "m_nServerSerializationContextIteration": 23,
+          "secondary_header_hex": "0100000000000000c0173c42620200000800000000000000",
+          "secondary_u32_candidates": [
+            1868017
+          ],
+          "secondary_elements_semantics_qualified": false
+        },
+        "weapon": {
+          "m_nAnimationAlgorithm": 3,
+          "m_nSecondarySkeletonMasterCount": 1,
+          "m_hSequence": 0,
+          "m_flSeqStartTime": 2163.046875,
+          "m_flSeqFixedCycle": 0.0,
+          "m_flPlaybackRate": 0.0,
+          "m_nAnimLoopMode": 0,
+          "m_nSerializePoseRecipeVersionAG2": -1,
+          "m_nServerGraphInstanceIteration": 0,
+          "m_nServerSerializationContextIteration": 0,
+          "secondary_header_hex": "000000000000000000000000000000000000000000000000",
+          "secondary_u32_candidates": [],
+          "secondary_elements_semantics_qualified": false
+        }
+      },
+      "treated_animation": {
+        "pawn": {
+          "m_nAnimationAlgorithm": 2,
+          "m_nSecondarySkeletonMasterCount": 0,
+          "m_hSequence": 4294967295,
+          "m_flSeqStartTime": 1336.625,
+          "m_flSeqFixedCycle": 0.0,
+          "m_flPlaybackRate": 1.0,
+          "m_nAnimLoopMode": 0,
+          "m_nSerializePoseRecipeVersionAG2": 2,
+          "m_nServerGraphInstanceIteration": 1,
+          "m_nServerSerializationContextIteration": 23,
+          "secondary_header_hex": "0100000000000000c0f20662fb0400000800000000000000",
+          "secondary_u32_candidates": [
+            1868017
+          ],
+          "secondary_elements_semantics_qualified": false
+        },
+        "weapon": {
+          "m_nAnimationAlgorithm": 3,
+          "m_nSecondarySkeletonMasterCount": 1,
+          "m_hSequence": 0,
+          "m_flSeqStartTime": 2163.046875,
+          "m_flSeqFixedCycle": 0.0,
+          "m_flPlaybackRate": 0.0,
+          "m_nAnimLoopMode": 0,
+          "m_nSerializePoseRecipeVersionAG2": -1,
+          "m_nServerGraphInstanceIteration": 0,
+          "m_nServerSerializationContextIteration": 0,
+          "secondary_header_hex": "000000000000000000000000000000000000000000000000",
+          "secondary_u32_candidates": [],
+          "secondary_elements_semantics_qualified": false
+        }
+      }
+    },
+    {
+      "tick": 2000,
+      "mode": 3,
+      "pose_errors": {
+        "pawn": {
+          "bones": 86,
+          "position": 0.0,
+          "angle": 3.199088827155914e-05,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 3.199088827155914e-05
+        },
+        "weapon": {
+          "bones": 7,
+          "position": 0.0,
+          "angle": 0.0,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 0.0
+        },
+        "hud_arms": {
+          "bones": 86,
+          "position": 0.0,
+          "angle": 0.0,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 0.0
+        },
+        "hud_weapon": {
+          "bones": 7,
+          "position": 0.0,
+          "angle": 0.0,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 0.0
+        }
+      },
+      "baseline_animation": {
+        "pawn": {
+          "m_nAnimationAlgorithm": 2,
+          "m_nSecondarySkeletonMasterCount": 0,
+          "m_hSequence": 4294967295,
+          "m_flSeqStartTime": 1336.625,
+          "m_flSeqFixedCycle": 0.0,
+          "m_flPlaybackRate": 1.0,
+          "m_nAnimLoopMode": 0,
+          "m_nSerializePoseRecipeVersionAG2": 2,
+          "m_nServerGraphInstanceIteration": 1,
+          "m_nServerSerializationContextIteration": 23,
+          "secondary_header_hex": "0100000000000000a078611a620200000800000000000000",
+          "secondary_u32_candidates": [
+            1868017
+          ],
+          "secondary_elements_semantics_qualified": false
+        },
+        "weapon": {
+          "m_nAnimationAlgorithm": 3,
+          "m_nSecondarySkeletonMasterCount": 1,
+          "m_hSequence": 0,
+          "m_flSeqStartTime": 2163.125,
+          "m_flSeqFixedCycle": 0.0,
+          "m_flPlaybackRate": 0.0,
+          "m_nAnimLoopMode": 0,
+          "m_nSerializePoseRecipeVersionAG2": -1,
+          "m_nServerGraphInstanceIteration": 0,
+          "m_nServerSerializationContextIteration": 0,
+          "secondary_header_hex": "000000000000000000000000000000000000000000000000",
+          "secondary_u32_candidates": [],
+          "secondary_elements_semantics_qualified": false
+        }
+      },
+      "treated_animation": {
+        "pawn": {
+          "m_nAnimationAlgorithm": 2,
+          "m_nSecondarySkeletonMasterCount": 0,
+          "m_hSequence": 4294967295,
+          "m_flSeqStartTime": 1336.625,
+          "m_flSeqFixedCycle": 0.0,
+          "m_flPlaybackRate": 1.0,
+          "m_nAnimLoopMode": 0,
+          "m_nSerializePoseRecipeVersionAG2": 2,
+          "m_nServerGraphInstanceIteration": 1,
+          "m_nServerSerializationContextIteration": 23,
+          "secondary_header_hex": "010000000000000040a6075cfb0400000800000000000000",
+          "secondary_u32_candidates": [
+            1868017
+          ],
+          "secondary_elements_semantics_qualified": false
+        },
+        "weapon": {
+          "m_nAnimationAlgorithm": 3,
+          "m_nSecondarySkeletonMasterCount": 1,
+          "m_hSequence": 0,
+          "m_flSeqStartTime": 2163.125,
+          "m_flSeqFixedCycle": 0.0,
+          "m_flPlaybackRate": 0.0,
+          "m_nAnimLoopMode": 0,
+          "m_nSerializePoseRecipeVersionAG2": -1,
+          "m_nServerGraphInstanceIteration": 0,
+          "m_nServerSerializationContextIteration": 0,
+          "secondary_header_hex": "000000000000000000000000000000000000000000000000",
+          "secondary_u32_candidates": [],
+          "secondary_elements_semantics_qualified": false
+        }
+      }
+    }
+  ],
+  "native_samples": 16,
+  "events_preserved": 768,
+  "wire_preservation": [
+    {
+      "tick": 1773,
+      "changed_keys": [
+        [
+          302,
+          "CCSPlayerPawn.CBodyComponentBaseAnimGraph.m_SerializePoseRecipeAG2Dynamic",
+          [
+            9,
+            33,
+            38
+          ]
+        ],
+        [
+          302,
+          "CCSPlayerPawn.CBodyComponentBaseAnimGraph.m_SerializePoseRecipeAG2Dynamic",
+          [
+            9,
+            33,
+            39
+          ]
+        ],
+        [
+          302,
+          "CCSPlayerPawn.CBodyComponentBaseAnimGraph.m_SerializePoseRecipeAG2Dynamic",
+          [
+            9,
+            33,
+            37
+          ]
+        ]
+      ],
+      "all_other_field_bits_equal": true
+    },
+    {
+      "tick": 1774,
+      "changed_keys": [
+        [
+          302,
+          "CCSPlayerPawn.CBodyComponentBaseAnimGraph.m_SerializePoseRecipeAG2Dynamic",
+          [
+            9,
+            33,
+            38
+          ]
+        ],
+        [
+          302,
+          "CCSPlayerPawn.CBodyComponentBaseAnimGraph.m_SerializePoseRecipeAG2Dynamic",
+          [
+            9,
+            33,
+            39
+          ]
+        ],
+        [
+          302,
+          "CCSPlayerPawn.CBodyComponentBaseAnimGraph.m_SerializePoseRecipeAG2Dynamic",
+          [
+            9,
+            33,
+            37
+          ]
+        ]
+      ],
+      "all_other_field_bits_equal": true
+    },
+    {
+      "tick": 1775,
+      "changed_keys": [
+        [
+          302,
+          "CCSPlayerPawn.CBodyComponentBaseAnimGraph.m_SerializePoseRecipeAG2Dynamic",
+          [
+            9,
+            33,
+            38
+          ]
+        ],
+        [
+          302,
+          "CCSPlayerPawn.CBodyComponentBaseAnimGraph.m_SerializePoseRecipeAG2Dynamic",
+          [
+            9,
+            33,
+            39
+          ]
+        ]
+      ],
+      "all_other_field_bits_equal": true
+    }
+  ],
+  "result": "Positive task-field sensitivity control: changing only raw16 member74 shifts body bones by2.5865/2.6827units and world-weapon position by1.2045/1.1941units on the edited ticks. World-weapon orientations remain unchanged. Both post-restoration/settled points have zero position difference. The capture is sensitive to the edited body task at the requested tick.",
+  "accuracy_result": "The approximate-zero angle reduces source-relative root-to-hand error but worsens genuine hand-relative weapon angular agreement from8.50/10.07deg to11.18/11.73deg. It is not a qualified draw/grip repair.",
+  "limitations": [
+    "Genuine raw value is a sensitivity input, not a proved original-eye-to-task mapping.",
+    "Body yaw and prior history differ, and converted AK is new-created while the genuine AK is re-equipped.",
+    "Single generation and two adjacent edited ticks; no continuous action/seam or full-family qualification.",
+    "Current primitive normalization is grounded in binary code/constants. This does not assign every other task member a semantic meaning."
+  ],
+  "next": "Build a source-driven aim/transition mapping and validate it against current-recording ground truth. Preserve topology/resource contexts and avoid a permanent angle, enum, sequence or grip-transform override based on these isolated pilots.",
+  "retention": "Retire the19MiB disposable angle DEM after this audit; keep source, exact writer/schedule/identities and numeric capture reports for reconstruction. No frames or full raw field dumps were saved.",
+  "all_owned_processes_closed": true,
+  "all_frame_controls_restored": true,
+  "canonical_candidate_unchanged": true,
+  "frames_saved": 0,
+  "production_change": false,
+  "conversion_qualified": false,
+  "promoted": false
+}
