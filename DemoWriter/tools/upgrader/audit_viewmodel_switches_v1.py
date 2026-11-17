@@ -19,6 +19,19 @@ from .network_anim_timing_v1 import decode
 from .plan_source_weapon_probes_v1 import class_and_packet_index
 from .prove_source_draw_timing_v1 import interval_from_source,timing_field
 from .recorded_server_ticks_v1 import recorded_server_ticks
+from .extract_legacy_action_intents_v1 import lifecycle_at
+
+
+def require_weapon_generation(row,tick,events):
+    handle=int(row['handle']);entity=handle&16383
+    io.require(row['resolution']=='exact_handle' and row['handle_proof'] in ('entity_serial','m_hOuter'),
+        'Exact held source handle required')
+    same_tick={(e['kind'],e['serial'],e['class_name'])for e in events if e['tick']==tick}
+    io.require(len(same_tick)<=1,'Ambiguous same-tick source weapon lifetime')
+    current=lifecycle_at(events,entity,tick)
+    io.require(current is not None and current['serial']==handle>>14
+        and current['class_name']==row['weapon_class'],'Source handle differs from living create generation')
+    return current
 
 
 def ownership_role(*,pawn,active_handle,handle,state):
@@ -46,13 +59,16 @@ def main(argv=None):
     args.out.mkdir();tools=Toolset();timeline=args.out/'weapon-timeline.csv'
     subprocess.run([str(tools.tool('demo-writer')),'weapon-timeline',source['path'],'--output',str(timeline)],
         check=True,capture_output=True,timeout=120)
+    raw_life=subprocess.check_output([str(tools.tool('inspect-entity-events')),source['path']],timeout=120)
+    io.require(len(raw_life)<=32*1024**2,'Bounded source lifetime inventory required')
+    life={}
+    for event in json.loads(raw_life):life.setdefault(event['entity'],[]).append(event)
     pawn=capture['local_player']['pawn_wire_handle'];pawn_index=pawn&16383
     changes=[r for r in csv.DictReader(timeline.open()) if int(r['pawn_entity'])==pawn_index]
     def held(tick):
         candidates=[r for r in changes if int(r['tick'])<=tick]
         io.require(candidates,'Source hold is unknown');row=candidates[-1]
-        io.require(row['resolution']=='exact_handle' and row['handle_proof']=='entity_serial',
-                   'Exact held source generation required')
+        require_weapon_generation(row,tick,life.get(int(row['handle'])&16383,[]))
         return row
     entries={};by_tick={}
     for tick in range(first,last+1):
@@ -75,7 +91,7 @@ def main(argv=None):
         'm_nSubclassID','m_hOwnerEntity','m_hParent','m_nDeployTick','m_fLastShotTime',
         'm_ePlayerFireEventAttackType','m_nNextPrimaryAttackTick','m_flNextPrimaryAttackTickRatio',
         'm_nNextSecondaryAttackTick','m_flNextSecondaryAttackTickRatio','m_flTimeSilencerSwitchComplete',
-        'm_bPinPulled','m_fThrowTime','m_flThrowStrength','m_bRedraw','m_bIsHeldByPlayer','m_bStartedArming','m_fArmedTime')
+        'm_bPinPulled','m_fThrowTime','m_flThrowStrength','m_bRedraw','m_bIsHeldByPlayer','m_bStartedArming','m_fArmedTime','m_hModel')
     paths={cls:path_map([r for r in discovery if r['class_id']==cls],wanted)
            for cls in {classes[e['weapon_class']] for e in entries.values()}}
     required={'m_iWeaponGameplayAnimState','m_flWeaponActionPlaybackRate','m_iItemDefinitionIndex'}
@@ -120,7 +136,7 @@ def main(argv=None):
         source=source,pawn_identity=dict(index=pawn_index,class_id=pawn_class,serial=pawn>>14),
         weapons=entries,timeline=io.pin(timeline),interval=interval_from_source(source['path']),
         window=[first,last],samples=samples,full_raw_field_export_retained=False,frames_saved=0,
-        source_unchanged=True,conversion_qualified=False)
+        source_unchanged=True,source_lifetime_generation_verified=True,toolset=tools.receipt(),conversion_qualified=False)
     (args.out/'reference.json').write_text(json.dumps(result,indent=2)+'\n')
     print(json.dumps(dict(samples=len(samples),switches=[s['tick'] for s in samples if s['outgoing_handle']])))
 

@@ -150,9 +150,14 @@ def main():
                         help='Record strong, soft and combined-button grenade draws, held pins and throws')
     parser.add_argument('--c4-control',action='store_true',help='Record idle/fast-redraw cancelled plants and one complete plant')
     parser.add_argument('--c4-site',type=float,nargs=3,help='Source-derived current-map bombsite position for C4 control')
+    parser.add_argument('--knife-variant',type=int,help='Acquire one installed economy knife with subclass_create')
+    parser.add_argument('--knife-deploy-control',action='store_true',help='Knife movement, idle and redraws without attacks')
     args=parser.parse_args();fresh_directory(args.out)
     weapons=selected_weapons(args.weapons)
-    catalog=weapon_controls(weapons);controls={w['weapon']:w for w in catalog['weapons']}
+    catalog=weapon_controls(weapons,knife_variant=args.knife_variant);controls={w['weapon']:w for w in catalog['weapons']}
+    io.require(not args.knife_deploy_control or (args.motion and weapons in (['knife'],['knife_t'])
+        and not args.single_shots and not args.secondary_shots and not args.knife_contact_control
+        and not args.knife_world_control and args.redraws>=3),'Knife deploy control needs one knife, three redraws and no attacks')
     io.require(not args.c4_control or (args.motion and weapons==['c4'] and args.team==2
         and not args.grenade_control and not args.single_shots and not args.secondary_shots
         and not args.redraws and not args.knife_idle_seconds and args.c4_site is not None
@@ -203,6 +208,7 @@ def main():
     report['knife_idle_seconds_requested']=args.knife_idle_seconds
     report['grenade_control_requested']=args.grenade_control
     report.update(c4_control_requested=args.c4_control,c4_site_requested=args.c4_site)
+    report.update(knife_variant_requested=args.knife_variant,knife_deploy_control_requested=args.knife_deploy_control)
     report.update(redraws_requested=args.redraws,redraw_after_shot=args.redraw_after_shot)
     report.update(stance_transitions_requested=args.stance_transitions,crouched_redraws_requested=args.crouched_redraws)
     report['running_redraws_requested']=args.running_redraws
@@ -267,7 +273,11 @@ def main():
                 if any(name in line for name in ('ff_damage_reduction_grenade_self','inferno_damage'))]
             io.require(len(report['grenade_calibration_cvar_readback'])>=2,'Grenade calibration readback is missing')
             report['grenade_calibration_settings_requested']=dict(ff_damage_reduction_grenade_self=0,inferno_damage=0)
-        send('give weapon_'+weapons[0]);read(.4)
+        if args.knife_variant is not None:
+            send('ent_fire weapon_knife kill','ent_fire weapon_knife_t kill','give weapon_glock','slot2','setang 80 0 0');read(.6)
+            send('subclass_create '+str(args.knife_variant));read(.6)
+            send('+use','+forward');read(.3);send('-use','-forward');read(.3)
+        else:send('give weapon_'+weapons[0]);read(.4)
         send(controls[weapons[0]]['select_command'],'thirdperson');read(2)
         observer=OwnedReader(process);local=observer.local_player()
         report.update(local_player=local,runtime_candidates=observer.runtime_ref,modules=observer.modules,state='observing')
@@ -342,6 +352,8 @@ def main():
                 actions=(c4_actions(args.c4_site) if args.c4_control else grenade_actions(weapon) if args.grenade_control else
                     motion_actions(args.stance_transitions,runway,args.fire_settle_seconds,
                         args.single_shots,controls[weapon]['gear_slot']=='melee',args.secondary_shots,args.knife_idle_seconds))
+                if args.knife_deploy_control:
+                    actions=motion_actions()[:6]
                 for name,commands,stop,duration in actions:
                     contact_setup=[]
                     if args.knife_world_control and name.startswith(('single_fire_','secondary_fire_')):
@@ -432,17 +444,20 @@ def main():
                     send('+forward');read(approach)
                 if args.redraw_after_shot:
                     send('+attack');read(.04);send('-attack')
-                send('slot3');read(.05 if args.redraw_after_shot else .5)
+                fallback='slot2' if controls[weapon]['gear_slot']=='melee' else 'slot3'
+                send(fallback);read(.05 if args.redraw_after_shot else .5)
                 send(controls[weapon]['select_command'])
+                redraw_seconds=(2.2+args.knife_idle_seconds if args.knife_deploy_control
+                    and redraw_kind=='standing' and repeat==args.redraws-1 else 2.2)
                 window=dict(weapon=weapon,action='redraw',repeat=repeat,after_shot=args.redraw_after_shot,
                             redraw_kind=redraw_kind,
                             approach_seconds=approach if redraw_kind in ('crouched_moving','running','walking') else None,
                             view_turn_degrees=args.draw_view_turn,
-                            commands=['slot3',controls[weapon]['select_command']],seconds=2.2,rows=[],refusals={})
+                            commands=[fallback,controls[weapon]['select_command']],seconds=redraw_seconds,rows=[],refusals={})
                 report['motion_windows'].append(window)
-                cached=None;previous=None;refused=collections.Counter();deadline=time.monotonic()+2.2;turned=False
+                cached=None;previous=None;refused=collections.Counter();deadline=time.monotonic()+redraw_seconds;turned=False
                 while time.monotonic()<deadline:
-                    if args.draw_view_turn and not turned and 2.2-(deadline-time.monotonic())>=.4:
+                    if args.draw_view_turn and not turned and redraw_seconds-(deadline-time.monotonic())>=.4:
                         send(f'setang 0 {runway[3]+args.draw_view_turn:g} 0');turned=True
                         window['view_turn_command_sent']=True
                     try:

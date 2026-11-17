@@ -8,6 +8,7 @@ from .build_viewmodel_draw_timing_v1 import fraction_time,pack_tree
 from .gun_timing_clock_v1 import GunTimingClock
 from .grenade_timing_clock_v1 import GrenadeTimingClock
 from .c4_timing_clock_v1 import C4TimingClock
+from .knife_deploy_timing_v1 import deploy_profile
 from .knife_attack_timing_v1 import KnifeAttackClock,INTENT_STATES,idle_limit
 from .knife_idle_timing_v1 import KnifeIdleClock
 from .network_anim_timing_v1 import decode
@@ -31,7 +32,8 @@ def compiled_kind(bank,weapon):
 def draw_clock(bank,weapon,kind,*,tick,interval,action_scale):
     root,graph,clips=bank.weapon(weapon)
     prefix='actions/Actions/SM' if kind=='gun' else 'actions'
-    _,draw=select_action_clip(graph,clips,prefix+'/Deploying')
+    deploy=deploy_profile(graph,clips) if kind=='knife' else None
+    draw=deploy['clip'] if deploy is not None else select_action_clip(graph,clips,prefix+'/Deploying')[1]
     _,idle=select_action_clip(graph,clips,prefix+'/Idle' if kind=='gun' else 'actions/Idle/SM/Idle')
     def node(path):
         found=[n for p,n in zip(graph['m_nodePaths'],graph['m_nodes']) if p==path]
@@ -40,7 +42,9 @@ def draw_clock(bank,weapon,kind,*,tick,interval,action_scale):
     clock=DrawIdleClock(root,graph,draw,idle,node(prefix+'/Deploying'),
         node(prefix+'/Global Transitions/Idle'),weapon,
         first_held_tick=tick,interval=interval,action_scale=action_scale)
-    if kind=='knife':clock.source_idle_limit=idle_limit(graph,idle,clock.completion,interval,action_scale)
+    if kind=='knife':
+        clock.source_idle_limit=idle_limit(graph,idle,clock.completion,interval,action_scale)
+        clock.source_deploy_profile=deploy
     return clock
 
 
@@ -127,7 +131,7 @@ class SourceWeaponTimingSequence:
             # The incoming non-grenade supplies a zero throw-strength input
             # while the outgoing reference is evaluated on the switch tick.
             return self.clock.advance(tick,strength=0 if incoming_strength is None else incoming_strength)['payload'],'continue_grenade_'+self.last['phase']
-        if incoming_kind=='grenade' and disposition=='owned' and self.last['phase']=='idle':
+        if incoming_kind in ('grenade','gun') and disposition=='owned' and self.last['phase']=='idle':
             return self.clock.advance(tick,server_tick=server_tick)['payload'],'continue_owned_idle_knife'
         if incoming_kind=='c4' and disposition=='owned' and self.last['phase']=='transition':
             return self.clock.advance(tick,server_tick=server_tick)['payload'],'continue_knife_draw_return_to_c4'

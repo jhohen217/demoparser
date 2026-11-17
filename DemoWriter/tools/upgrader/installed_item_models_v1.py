@@ -4,7 +4,7 @@ from .weapon_model_resources_v1 import read_vpk_entry,vpk_entries,verify_payload
 from tools.weapon_zoo.qualify_item_weapon_rigs_14188_v2 import kv,one,selected_item
 
 
-def weapon_controls(names):
+def weapon_controls(names,*,knife_variant=None):
     """Resolve console weapon selection from the installed, inherited item data."""
     io.require(0<len(names)<=16 and len(set(names))==len(names),'Bounded unique control weapons required')
     vpk=io.GAME/'csgo/pak01_dir.vpk';ref=io.pin(vpk)
@@ -22,6 +22,14 @@ def weapon_controls(names):
         io.require(model+'_c' in entries,'Installed control weapon model missing')
         result.append(dict(weapon=name,item_def_index=item,model=model,gear_slot=gear,
                            select_command='slot'+str(slots[gear])))
+    if knife_variant is not None:
+        io.require(type(knife_variant) is int and 0<knife_variant<65536 and names in (['knife'],['knife_t']),
+            'One default carrier and one explicit economy knife required')
+        definition,model=selected_item(game,knife_variant)
+        io.require(definition.get('item_gear_slot')=='melee' and model+'_c'in entries
+            and definition['name'] not in ('weapon_knife','weapon_knife_t'),'Available economy knife model required')
+        result[0].update(model=model,requested_variant=dict(item_def_index=knife_variant,name=definition['name'],
+            acquisition='subclass_create; default item carrier is preserved'))
     io.require(io.pin(vpk)==ref,'Installed control item directory changed')
     return dict(vpk=ref,item_schema=dict(path=path,**proof),weapons=result)
 

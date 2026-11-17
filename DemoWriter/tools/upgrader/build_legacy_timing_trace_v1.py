@@ -253,7 +253,8 @@ def main(argv=None):
             'source_fire_clip_selection_v1.py','source_reload_clip_selection_v1.py','viewmodel_timing_sequence_v1.py',
             'build_viewmodel_draw_timing_v1.py','network_anim_timing_v1.py','timing_signal_deltas_v1.py',
             'legacy_ready_gun_seed_v1.py','build_legacy_opening_idle_pilot_v1.py',
-            'grenade_timing_clock_v1.py','source_grenade_intents_v1.py','c4_timing_clock_v1.py','source_c4_intents_v1.py')],
+            'grenade_timing_clock_v1.py','source_grenade_intents_v1.py','c4_timing_clock_v1.py','source_c4_intents_v1.py',
+            'knife_deploy_timing_v1.py')],
         weapon_idle_driver=driver_profile(),full_coverage=totals['gap']==0,
         native_qualified=False,DEM_written=False,conversion_qualified=False,promoted=False)
     (args.out/'trace.json').write_text(json.dumps(result,indent=2)+'\n')

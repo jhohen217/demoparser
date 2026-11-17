@@ -1,0 +1,843 @@
+{
+  "schema": "knife-variant-timing-qualification.v1",
+  "sources": [
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\knife_deploy_timing_v1.py",
+      "bytes": 3018,
+      "sha256": "F5F03089592F9AFD4164D214A9E41D6D59B47BFA98E7ECB08FDA54385D6946B2"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\source_weapon_timing_sequence_v1.py",
+      "bytes": 13134,
+      "sha256": "D3B6CF5D5BD0F2DAFC51CA3214D5EE005476D008CF67E178C94AA39254D2B9E3"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\prove_knife_deploy_sequence_v1.py",
+      "bytes": 9505,
+      "sha256": "D7FF0045B85E882F15ADD5BA4FF1FB6CCB002877B9F33695B875CB51D563A50B"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\installed_item_models_v1.py",
+      "bytes": 3783,
+      "sha256": "8079DE0FBCD6D716927A2968BFD7339B032D1FF38DDF2E753406944C82544985"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\audit_viewmodel_switches_v1.py",
+      "bytes": 9375,
+      "sha256": "E3D6E049C403F3F0D36DFE41D981F28390E5C0A1C96575F0FEE7E1268F5D245E"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\build_legacy_timing_trace_v1.py",
+      "bytes": 18000,
+      "sha256": "BEFF30DEDA5E2CF3BA0DD8B608726BB55B5202603DD64D4348C34C48ACB68CBE"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\capture_mp9_native_control_2000943_v1.py",
+      "bytes": 36188,
+      "sha256": "F59A71553E8BAEBD8E89D2C1E94CAB6AFD34B6D214DD81F0398460807AAD7B04"
+    }
+  ],
+  "native_controls": [
+    {
+      "capture": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ursus-deploy-control-2000943-v1\\result.json",
+        "bytes": 1012466,
+        "sha256": "F3470936C38ACB21233FAFBE376BE79C5CA642F8A6E8DE2ED996C0E1921FD8DC"
+      },
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ursus-deploy-control-2000943-v1\\source-control.dem",
+        "bytes": 913762,
+        "sha256": "6A991BA3C0A81D32E99B5A3F8EFD6926E09FC4F08748BDD53D47393479BC0541"
+      },
+      "owned_process_closed": true,
+      "owned_record_retired": true,
+      "runtime_unchanged": true,
+      "process_exit_code": 0,
+      "frames_saved": 0,
+      "retention_reason": "Independent native timing/model/handle and source-state reference; canonical input for the linked proof."
+    },
+    {
+      "capture": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ursus-deploy-control-2000943-v2\\result.json",
+        "bytes": 947090,
+        "sha256": "2F91E32529A58380814E9E5F94A00A426468510A3689439585980E933EE71EE3"
+      },
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ursus-deploy-control-2000943-v2\\source-control.dem",
+        "bytes": 902927,
+        "sha256": "3B35E1402F91022114224BFD8128AD421E14A04C32EB8DBEC96DD2DDD29E0F1B"
+      },
+      "owned_process_closed": true,
+      "owned_record_retired": true,
+      "runtime_unchanged": true,
+      "process_exit_code": 0,
+      "frames_saved": 0,
+      "retention_reason": "Independent native timing/model/handle and source-state reference; canonical input for the linked proof."
+    },
+    {
+      "capture": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\push-deploy-control-2000943-v1\\result.json",
+        "bytes": 829793,
+        "sha256": "115AC9968610167AA99F4CE0409B532044E4A657B6884BC040E495B62A7A654A"
+      },
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\push-deploy-control-2000943-v1\\source-control.dem",
+        "bytes": 842433,
+        "sha256": "A161920F1B9759B3C66B0248CC47E20073874D433DDC97AF9FAB7CFD0F6F8A65"
+      },
+      "owned_process_closed": true,
+      "owned_record_retired": true,
+      "runtime_unchanged": true,
+      "process_exit_code": 0,
+      "frames_saved": 0,
+      "retention_reason": "Independent native timing/model/handle and source-state reference; canonical input for the linked proof."
+    }
+  ],
+  "proofs": [
+    {
+      "proof": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ursus-redraw-proof-2000943-v2\\proof.json",
+        "bytes": 9334,
+        "sha256": "5F20B0A22AF73DEEA49EBBBA7C68A66B048420EDD3837433D7034C7B5C7306CC"
+      },
+      "results": [
+        {
+          "weapon": "weapon_knife_ursus",
+          "ticks": 990,
+          "full_vectors_exact": 990,
+          "gameplay_states_exact": 990,
+          "window": [
+            2851,
+            3840
+          ],
+          "family_ticks": {
+            "weapon_glock": 164,
+            "weapon_knife_ursus": 826
+          },
+          "source_state_timestamp_checks": 1000,
+          "source_generations": {
+            "4063711": {
+              "subclass": 1485632617,
+              "model_id": 13436868610912392940,
+              "carrier_item": 42
+            }
+          },
+          "timing_equivalent_resources": [
+            "animation/anims/viewmodel/knife/knife_ursus/draw2_ursus.vnmclip",
+            "animation/anims/viewmodel/knife/knife_ursus/draw_ursus.vnmclip"
+          ],
+          "clip_choice_resolved": false,
+          "warmup": {
+            "tick": 2850,
+            "source": "Observed fallback draw",
+            "not_scored_reason": "Outgoing opening knife phase is not inferred; fallback draw is advanced once before scoring."
+          },
+          "idle_events": []
+        }
+      ]
+    },
+    {
+      "proof": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ursus-long-redraw-proof-2000943-v2\\proof.json",
+        "bytes": 10765,
+        "sha256": "B11E1F97E9F116CC4B2DB7EB6CD642C2AF3F1C5476F44479C1ED318E98D5C513"
+      },
+      "results": [
+        {
+          "weapon": "weapon_knife_ursus",
+          "ticks": 2261,
+          "full_vectors_exact": 2261,
+          "gameplay_states_exact": 2261,
+          "window": [
+            1517,
+            3777
+          ],
+          "family_ticks": {
+            "weapon_glock": 163,
+            "weapon_knife_ursus": 2098
+          },
+          "source_state_timestamp_checks": 2271,
+          "source_generations": {
+            "4211167": {
+              "subclass": 1485632617,
+              "model_id": 13436868610912392940,
+              "carrier_item": 42
+            }
+          },
+          "timing_equivalent_resources": [
+            "animation/anims/viewmodel/knife/knife_ursus/draw2_ursus.vnmclip",
+            "animation/anims/viewmodel/knife/knife_ursus/draw_ursus.vnmclip"
+          ],
+          "clip_choice_resolved": false,
+          "warmup": {
+            "tick": 1516,
+            "source": "Observed fallback draw",
+            "not_scored_reason": "Outgoing opening knife phase is not inferred; fallback draw is advanced once before scoring."
+          },
+          "idle_events": [
+            {
+              "tick": 2633,
+              "variation": 3001.0,
+              "option": 1,
+              "resource": "animation/anims/viewmodel/knife/knife_ursus/idle2_ursus.vnmclip"
+            },
+            {
+              "tick": 2934,
+              "variation": 3002.0,
+              "option": 0,
+              "resource": "animation/anims/viewmodel/knife/knife_ursus/idle1_ursus.vnmclip"
+            },
+            {
+              "tick": 3171,
+              "variation": 3003.0,
+              "option": 1,
+              "resource": "animation/anims/viewmodel/knife/knife_ursus/idle2_ursus.vnmclip"
+            },
+            {
+              "tick": 3472,
+              "variation": 3004.0,
+              "option": 0,
+              "resource": "animation/anims/viewmodel/knife/knife_ursus/idle1_ursus.vnmclip"
+            },
+            {
+              "tick": 3709,
+              "variation": 3005.0,
+              "option": 1,
+              "resource": "animation/anims/viewmodel/knife/knife_ursus/idle2_ursus.vnmclip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "proof": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\push-long-redraw-proof-2000943-v2\\proof.json",
+        "bytes": 9876,
+        "sha256": "68684D663EB24C0880299F3A5FFE8368A4B04D9418D319B86FA4EC3FE98EA282"
+      },
+      "results": [
+        {
+          "weapon": "weapon_knife_push",
+          "ticks": 1867,
+          "full_vectors_exact": 1867,
+          "gameplay_states_exact": 1867,
+          "window": [
+            1519,
+            3385
+          ],
+          "family_ticks": {
+            "weapon_glock": 97,
+            "weapon_knife_push": 1770
+          },
+          "source_state_timestamp_checks": 1873,
+          "source_generations": {
+            "4620768": {
+              "subclass": 692817716,
+              "model_id": 17878167055880896157,
+              "carrier_item": 42
+            }
+          },
+          "timing_equivalent_resources": [
+            "animation/anims/viewmodel/knife/knife_push/draw_push.vnmclip"
+          ],
+          "clip_choice_resolved": true,
+          "warmup": {
+            "tick": 1518,
+            "source": "Observed fallback draw",
+            "not_scored_reason": "Outgoing opening knife phase is not inferred; fallback draw is advanced once before scoring."
+          },
+          "idle_events": [
+            {
+              "tick": 2328,
+              "variation": 2607.0,
+              "option": 0,
+              "resource": "animation/anims/viewmodel/knife/knife_push/idle1_push.vnmclip"
+            },
+            {
+              "tick": 2650,
+              "variation": 2608.0,
+              "option": 0,
+              "resource": "animation/anims/viewmodel/knife/knife_push/idle1_push.vnmclip"
+            },
+            {
+              "tick": 2972,
+              "variation": 2609.0,
+              "option": 0,
+              "resource": "animation/anims/viewmodel/knife/knife_push/idle1_push.vnmclip"
+            },
+            {
+              "tick": 3294,
+              "variation": 2610.0,
+              "option": 0,
+              "resource": "animation/anims/viewmodel/knife/knife_push/idle1_push.vnmclip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "proof": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\c4-knife-regression-draw-2000943-v1\\proof.json",
+        "bytes": 6143,
+        "sha256": "9FBDE868396D4837902B26D502B6EEC6CA0F28B9981FE76A92DFF7981B4F14DD"
+      },
+      "results": [
+        {
+          "ticks": 590,
+          "full_vectors_exact": 590,
+          "gameplay_states_exact": 590,
+          "window": [
+            1646,
+            2235
+          ],
+          "family_ticks": {
+            "weapon_knife_t": 98,
+            "weapon_c4": 492
+          }
+        }
+      ]
+    },
+    {
+      "proof": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\c4-knife-regression-plant-2000943-v1\\proof.json",
+        "bytes": 6679,
+        "sha256": "43FBC7ADF86A114956D285493778832D7FA0BB0F54869BF1C26D16DFB1FE99FA"
+      },
+      "results": [
+        {
+          "ticks": 946,
+          "full_vectors_exact": 946,
+          "gameplay_states_exact": 946,
+          "window": [
+            1554,
+            2499
+          ],
+          "family_ticks": {
+            "weapon_c4": 946
+          }
+        }
+      ]
+    },
+    {
+      "proof": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\c4-knife-regression-fast-2000943-v1\\proof.json",
+        "bytes": 8173,
+        "sha256": "2CAC8A294E4E1B2AF1188E6DA39C5D1A8911A48983A1967A51BF24685E3E5C63"
+      },
+      "results": [
+        {
+          "ticks": 2120,
+          "full_vectors_exact": 2120,
+          "gameplay_states_exact": 2120,
+          "window": [
+            1525,
+            3644
+          ],
+          "family_ticks": {
+            "weapon_c4": 1932,
+            "weapon_knife_t": 188
+          }
+        }
+      ]
+    },
+    {
+      "proof": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\he-grenade-sequence-proof-2000943-v5\\proof.json",
+        "bytes": 11666,
+        "sha256": "D380ACCC91A9AF50067CD93E16420DB53C2AF6A92814CEEDF343D9D85288678B"
+      },
+      "results": [
+        {
+          "ticks": 2170,
+          "full_vectors_exact": 2170,
+          "gameplay_states_exact": 2170,
+          "window": [
+            650,
+            2819
+          ],
+          "family_ticks": {
+            "gun": 174,
+            "grenade": 1667,
+            "knife": 329
+          }
+        }
+      ]
+    },
+    {
+      "proof": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\molotov-grenade-sequence-proof-2000943-v5\\proof.json",
+        "bytes": 11676,
+        "sha256": "C0CF2B7970A5A319AB1D3E486EB39CF343C84F31BC314F083D5529321E7C9A4E"
+      },
+      "results": [
+        {
+          "ticks": 2165,
+          "full_vectors_exact": 2165,
+          "gameplay_states_exact": 2165,
+          "window": [
+            659,
+            2823
+          ],
+          "family_ticks": {
+            "gun": 170,
+            "grenade": 1664,
+            "knife": 331
+          }
+        }
+      ]
+    },
+    {
+      "proof": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\flash-grenade-sequence-proof-2000943-v5\\proof.json",
+        "bytes": 11675,
+        "sha256": "5675361549EB83B59F41B6505EBC5EFF772DA231559C13F71CFA004CFDB24121"
+      },
+      "results": [
+        {
+          "ticks": 2167,
+          "full_vectors_exact": 2167,
+          "gameplay_states_exact": 2167,
+          "window": [
+            642,
+            2808
+          ],
+          "family_ticks": {
+            "gun": 172,
+            "grenade": 1667,
+            "knife": 328
+          }
+        }
+      ]
+    },
+    {
+      "proof": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-weapon-sequence-proof-2000943-v11\\proof.json",
+        "bytes": 28687,
+        "sha256": "AEF77C70DA968D3BF693E88872FBCD8D82BDF8109075B8C571D8947B52B00ABE"
+      },
+      "results": [
+        {
+          "ticks": 2335,
+          "full_vectors_exact": 2335,
+          "gameplay_states_exact": 2335,
+          "window": [
+            596,
+            2930
+          ]
+        },
+        {
+          "ticks": 384,
+          "full_vectors_exact": 384,
+          "gameplay_states_exact": 384,
+          "window": [
+            597,
+            980
+          ]
+        },
+        {
+          "ticks": 1142,
+          "full_vectors_exact": 1142,
+          "gameplay_states_exact": 1142,
+          "window": [
+            571,
+            1712
+          ]
+        },
+        {
+          "ticks": 1155,
+          "full_vectors_exact": 1155,
+          "gameplay_states_exact": 1155,
+          "window": [
+            578,
+            1732
+          ]
+        },
+        {
+          "ticks": 2417,
+          "full_vectors_exact": 2417,
+          "gameplay_states_exact": 2417,
+          "window": [
+            582,
+            2998
+          ]
+        }
+      ]
+    },
+    {
+      "proof": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\knife-variant-regression-backstab-2000943-v1\\proof.json",
+        "bytes": 9419,
+        "sha256": "7C24D5AD680DE74EA694ECB7D4B13995D34593D34EA153FB7616CEE4155684CE"
+      },
+      "results": [
+        {
+          "weapon": "weapon_knife",
+          "ticks": 1680,
+          "full_vectors_exact": 1680,
+          "gameplay_states_exact": 1680,
+          "timing_equivalent_resources": [
+            "animation/anims/viewmodel/knife/_default_knife/heavy_backstab_knife.vnmclip",
+            "animation/anims/viewmodel/knife/_default_knife/heavy_hit1_knife.vnmclip",
+            "animation/anims/viewmodel/knife/_default_knife/heavy_miss1_knife.vnmclip",
+            "animation/anims/viewmodel/knife/_default_knife/light_backstab2_knife.vnmclip",
+            "animation/anims/viewmodel/knife/_default_knife/light_backstab_knife.vnmclip",
+            "animation/anims/viewmodel/knife/_default_knife/light_hit1_knife.vnmclip",
+            "animation/anims/viewmodel/knife/_default_knife/light_hit2_knife.vnmclip",
+            "animation/anims/viewmodel/knife/_default_knife/light_miss1_knife.vnmclip",
+            "animation/anims/viewmodel/knife/_default_knife/light_miss2_knife.vnmclip"
+          ],
+          "clip_choice_resolved": false,
+          "idle_events": [
+            {
+              "tick": 1883,
+              "variation": 2266.0,
+              "option": 1,
+              "resource": "animation/anims/viewmodel/knife/_default_knife/idle2_knife.vnmclip"
+            },
+            {
+              "tick": 2204,
+              "variation": 2587.0,
+              "option": 1,
+              "resource": "animation/anims/viewmodel/knife/_default_knife/idle2_knife.vnmclip"
+            },
+            {
+              "tick": 2523,
+              "variation": 2906.0,
+              "option": 2,
+              "resource": "animation/anims/viewmodel/knife/_default_knife/idle_knife.vnmclip"
+            },
+            {
+              "tick": 2840,
+              "variation": 3223.0,
+              "option": 1,
+              "resource": "animation/anims/viewmodel/knife/_default_knife/idle2_knife.vnmclip"
+            },
+            {
+              "tick": 3156,
+              "variation": 3539.0,
+              "option": 2,
+              "resource": "animation/anims/viewmodel/knife/_default_knife/idle_knife.vnmclip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "proof": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\knife-variant-regression-front-hit-2000943-v1\\proof.json",
+        "bytes": 8464,
+        "sha256": "D181C8B2D1F29D7F29F4D41EF8EAE922150084D5BEC8C796629CF7C75D7090C1"
+      },
+      "results": [
+        {
+          "weapon": "weapon_knife",
+          "ticks": 1551,
+          "full_vectors_exact": 1551,
+          "gameplay_states_exact": 1551,
+          "timing_equivalent_resources": [
+            "animation/anims/viewmodel/knife/_default_knife/heavy_backstab_knife.vnmclip",
+            "animation/anims/viewmodel/knife/_default_knife/heavy_hit1_knife.vnmclip",
+            "animation/anims/viewmodel/knife/_default_knife/heavy_miss1_knife.vnmclip",
+            "animation/anims/viewmodel/knife/_default_knife/light_backstab2_knife.vnmclip",
+            "animation/anims/viewmodel/knife/_default_knife/light_backstab_knife.vnmclip",
+            "animation/anims/viewmodel/knife/_default_knife/light_hit1_knife.vnmclip",
+            "animation/anims/viewmodel/knife/_default_knife/light_hit2_knife.vnmclip",
+            "animation/anims/viewmodel/knife/_default_knife/light_miss1_knife.vnmclip",
+            "animation/anims/viewmodel/knife/_default_knife/light_miss2_knife.vnmclip"
+          ],
+          "clip_choice_resolved": false,
+          "idle_events": []
+        }
+      ]
+    },
+    {
+      "proof": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\knife-variant-regression-long-2000943-v1\\proof.json",
+        "bytes": 8698,
+        "sha256": "85E983BED56F65619C6B3E78D24AA87612DB44C128C4CEC7CC82E6C8C5C0213E"
+      },
+      "results": [
+        {
+          "weapon": "weapon_knife",
+          "ticks": 1355,
+          "full_vectors_exact": 1355,
+          "gameplay_states_exact": 1355,
+          "timing_equivalent_resources": [
+            "animation/anims/viewmodel/knife/_default_knife/heavy_backstab_knife.vnmclip",
+            "animation/anims/viewmodel/knife/_default_knife/heavy_hit1_knife.vnmclip",
+            "animation/anims/viewmodel/knife/_default_knife/heavy_miss1_knife.vnmclip",
+            "animation/anims/viewmodel/knife/_default_knife/light_backstab2_knife.vnmclip",
+            "animation/anims/viewmodel/knife/_default_knife/light_backstab_knife.vnmclip",
+            "animation/anims/viewmodel/knife/_default_knife/light_hit1_knife.vnmclip",
+            "animation/anims/viewmodel/knife/_default_knife/light_hit2_knife.vnmclip",
+            "animation/anims/viewmodel/knife/_default_knife/light_miss1_knife.vnmclip",
+            "animation/anims/viewmodel/knife/_default_knife/light_miss2_knife.vnmclip"
+          ],
+          "clip_choice_resolved": false,
+          "idle_events": [
+            {
+              "tick": 1710,
+              "variation": 2242.0,
+              "option": 1,
+              "resource": "animation/anims/viewmodel/knife/_default_knife/idle2_knife.vnmclip"
+            },
+            {
+              "tick": 2011,
+              "variation": 2243.0,
+              "option": 2,
+              "resource": "animation/anims/viewmodel/knife/_default_knife/idle_knife.vnmclip"
+            },
+            {
+              "tick": 2248,
+              "variation": 2244.0,
+              "option": 0,
+              "resource": "animation/anims/viewmodel/knife/_default_knife/idle_knife.vnmclip"
+            },
+            {
+              "tick": 2485,
+              "variation": 2245.0,
+              "option": 1,
+              "resource": "animation/anims/viewmodel/knife/_default_knife/idle2_knife.vnmclip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "proof": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\knife-variant-regression-miss-2000943-v1\\proof.json",
+        "bytes": 8644,
+        "sha256": "B21DC700CB18DD16AA71467B074C7DCBC84221C47BDDEE75C2C5DB84AAA69267"
+      },
+      "results": [
+        {
+          "weapon": "weapon_knife",
+          "ticks": 824,
+          "full_vectors_exact": 824,
+          "gameplay_states_exact": 824,
+          "timing_equivalent_resources": [
+            "animation/anims/viewmodel/knife/_default_knife/heavy_backstab_knife.vnmclip",
+            "animation/anims/viewmodel/knife/_default_knife/heavy_hit1_knife.vnmclip",
+            "animation/anims/viewmodel/knife/_default_knife/heavy_miss1_knife.vnmclip",
+            "animation/anims/viewmodel/knife/_default_knife/light_backstab2_knife.vnmclip",
+            "animation/anims/viewmodel/knife/_default_knife/light_backstab_knife.vnmclip",
+            "animation/anims/viewmodel/knife/_default_knife/light_hit1_knife.vnmclip",
+            "animation/anims/viewmodel/knife/_default_knife/light_hit2_knife.vnmclip",
+            "animation/anims/viewmodel/knife/_default_knife/light_miss1_knife.vnmclip",
+            "animation/anims/viewmodel/knife/_default_knife/light_miss2_knife.vnmclip"
+          ],
+          "clip_choice_resolved": false,
+          "idle_events": []
+        }
+      ]
+    },
+    {
+      "proof": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\knife-variant-regression-t-long-2000943-v1\\proof.json",
+        "bytes": 8769,
+        "sha256": "F42C127F8D43618E28C7993A81110E447D81846BE11BCA8A17BFB1DFEE794FC8"
+      },
+      "results": [
+        {
+          "weapon": "weapon_knife_t",
+          "ticks": 1353,
+          "full_vectors_exact": 1353,
+          "gameplay_states_exact": 1353,
+          "timing_equivalent_resources": [
+            "animation/anims/viewmodel/knife/knife_default_t/heavy_backstab_default_t.vnmclip",
+            "animation/anims/viewmodel/knife/knife_default_t/heavy_hit1_default_t.vnmclip",
+            "animation/anims/viewmodel/knife/knife_default_t/heavy_miss1_default_t.vnmclip",
+            "animation/anims/viewmodel/knife/knife_default_t/light_backstab2_default_t.vnmclip",
+            "animation/anims/viewmodel/knife/knife_default_t/light_backstab_default_t.vnmclip",
+            "animation/anims/viewmodel/knife/knife_default_t/light_hit1_default_t.vnmclip",
+            "animation/anims/viewmodel/knife/knife_default_t/light_hit2_default_t.vnmclip",
+            "animation/anims/viewmodel/knife/knife_default_t/light_miss1_default_t.vnmclip",
+            "animation/anims/viewmodel/knife/knife_default_t/light_miss2_default_t.vnmclip"
+          ],
+          "clip_choice_resolved": false,
+          "idle_events": [
+            {
+              "tick": 1719,
+              "variation": 2106.0,
+              "option": 0,
+              "resource": "animation/anims/viewmodel/knife/knife_default_t/idle_default_t.vnmclip"
+            },
+            {
+              "tick": 1956,
+              "variation": 2107.0,
+              "option": 1,
+              "resource": "animation/anims/viewmodel/knife/knife_default_t/idle2_default_t.vnmclip"
+            },
+            {
+              "tick": 2257,
+              "variation": 2108.0,
+              "option": 0,
+              "resource": "animation/anims/viewmodel/knife/knife_default_t/idle_default_t.vnmclip"
+            },
+            {
+              "tick": 2494,
+              "variation": 2109.0,
+              "option": 1,
+              "resource": "animation/anims/viewmodel/knife/knife_default_t/idle2_default_t.vnmclip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "proof": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\knife-variant-regression-t-miss-2000943-v1\\proof.json",
+        "bytes": 8695,
+        "sha256": "FAF4B34BC21EE5B240BD6CBFBFAA1978258C02BD833EC0BD51BEF3EC978120EE"
+      },
+      "results": [
+        {
+          "weapon": "weapon_knife_t",
+          "ticks": 795,
+          "full_vectors_exact": 795,
+          "gameplay_states_exact": 795,
+          "timing_equivalent_resources": [
+            "animation/anims/viewmodel/knife/knife_default_t/heavy_backstab_default_t.vnmclip",
+            "animation/anims/viewmodel/knife/knife_default_t/heavy_hit1_default_t.vnmclip",
+            "animation/anims/viewmodel/knife/knife_default_t/heavy_miss1_default_t.vnmclip",
+            "animation/anims/viewmodel/knife/knife_default_t/light_backstab2_default_t.vnmclip",
+            "animation/anims/viewmodel/knife/knife_default_t/light_backstab_default_t.vnmclip",
+            "animation/anims/viewmodel/knife/knife_default_t/light_hit1_default_t.vnmclip",
+            "animation/anims/viewmodel/knife/knife_default_t/light_hit2_default_t.vnmclip",
+            "animation/anims/viewmodel/knife/knife_default_t/light_miss1_default_t.vnmclip",
+            "animation/anims/viewmodel/knife/knife_default_t/light_miss2_default_t.vnmclip"
+          ],
+          "clip_choice_resolved": false,
+          "idle_events": []
+        }
+      ]
+    },
+    {
+      "proof": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\knife-variant-regression-world-hit-2000943-v1\\proof.json",
+        "bytes": 8328,
+        "sha256": "E9B56FEB037D285CC5C2516336D2ABAAC0B3E0D91AB218F2B7C39CE4FCEFA11E"
+      },
+      "results": [
+        {
+          "weapon": "weapon_knife",
+          "ticks": 755,
+          "full_vectors_exact": 755,
+          "gameplay_states_exact": 755,
+          "timing_equivalent_resources": [
+            "animation/anims/viewmodel/knife/_default_knife/heavy_backstab_knife.vnmclip",
+            "animation/anims/viewmodel/knife/_default_knife/heavy_hit1_knife.vnmclip",
+            "animation/anims/viewmodel/knife/_default_knife/heavy_miss1_knife.vnmclip",
+            "animation/anims/viewmodel/knife/_default_knife/light_backstab2_knife.vnmclip",
+            "animation/anims/viewmodel/knife/_default_knife/light_backstab_knife.vnmclip",
+            "animation/anims/viewmodel/knife/_default_knife/light_hit1_knife.vnmclip",
+            "animation/anims/viewmodel/knife/_default_knife/light_hit2_knife.vnmclip",
+            "animation/anims/viewmodel/knife/_default_knife/light_miss1_knife.vnmclip",
+            "animation/anims/viewmodel/knife/_default_knife/light_miss2_knife.vnmclip"
+          ],
+          "clip_choice_resolved": false,
+          "idle_events": []
+        }
+      ]
+    }
+  ],
+  "exact_native_control_ticks": 31022,
+  "knife_variant_controls": {
+    "ticks": 5118,
+    "ursus_ticks": 3251,
+    "push_ticks": 1867,
+    "source_state_timestamp_checks": 5144,
+    "scored_switches": 23,
+    "idle_resets": 9,
+    "scope": "Complete compared consecutive timing vectors, gameplay states and both switch timestamps. One fallback-draw warmup tick per recording is explicitly excluded because the opening outgoing knife phase is unknown."
+  },
+  "tests": {
+    "receipt": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\knife-variant-tests-2000943-v1.json",
+      "bytes": 4897,
+      "sha256": "0313D7E016EA24A0ABC2FD71268E668B9E4525317AA0618C0F23FE1FBB99E6DA"
+    },
+    "tests_run": 98,
+    "failures": 0,
+    "errors": 0
+  },
+  "legacy_trace": {
+    "receipt": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\legacy-r22-timing-trace-2000943-v15\\trace.json",
+      "bytes": 26402,
+      "sha256": "86599E64F0ECF96CA9BD5DB208F9FEDBBC08B781310EDFB8A29BFEB713350C65"
+    },
+    "counts": {
+      "not_required_dead": 24021,
+      "built_pending_native": 41222,
+      "gap": 457
+    },
+    "gap_reasons": {
+      "unknown_outgoing_context": 90,
+      "opening_knife_phase": 95,
+      "reload_interrupt": 1,
+      "opening_state": 28,
+      "opening_transient": 57,
+      "scope": 186
+    },
+    "formerly_ursus_clip_variant_gaps_closed": 1155,
+    "additional_owned_idle_knife_to_gun_gaps_closed": 14,
+    "retention_reason": "Canonical full original per-pawn source-built trace for graft preparation; never a full native pose qualification."
+  },
+  "retirement": {
+    "plan": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\knife-variant-retirement-2000943-v1.json",
+      "bytes": 58386,
+      "sha256": "B0C7714231A1B1494C5A6CF0BFE59EA6AFA2168D0942620F77A0EAA181E6FF6A"
+    },
+    "completed": true,
+    "removed_files": 44,
+    "removed_bytes": 22110461,
+    "comparisons": {
+      "8": {
+        "compared_known_ticks": 36507,
+        "core_fields_exact": true,
+        "timestamp_change_spans": 57
+      },
+      "10": {
+        "compared_known_ticks": 39245,
+        "core_fields_exact": true,
+        "timestamp_change_spans": 14
+      },
+      "13": {
+        "compared_known_ticks": 40053,
+        "core_fields_exact": true,
+        "timestamp_change_spans": 14
+      },
+      "14": {
+        "compared_known_ticks": 41208,
+        "core_fields_exact": true,
+        "timestamp_change_spans": 14
+      }
+    }
+  },
+  "findings": [
+    "Both valid Ursus deploy resources have identical1s/31frame timing and full-length sync track. The builder checks all authored valid options and refuses different timing signatures, while leaving actual weighted pose selection to the current engine. Clip identity is not claimed.",
+    "The remaining1155 clip-variant gaps all belonged to original item519. Original516 Push has one valid draw clip; it also passes an independent native long-idle/redraw control.",
+    "Economy knives are acquired on the owned local server via subclass_create with installed item IDs. No inventory purchase, DLL injection or process writes. Native model/handle observations are joined to exact recorded create generations, model IDs and subclasses; default carrier item42 remains explicit in controls. This does not prove final upgraded HUD/item/skin parity.",
+    "weapon-timeline may label a handle m_hOuter even when a matching create serial is present. The reference auditor now independently requires the living entity/class/serial at every sampled tick, rejects same-tick ambiguity and does not accept index-snapshot authority.",
+    "Owned idle knife-to-gun switches continue the outgoing clock, as natively compared in Ursus and Push controls. This closes14 additional source switch gaps; unchanged known payloads remain exact.",
+    "All older constructed payload/identity/gameplay-state fields match current trace. Some timestamps move earlier by one tick after newly qualified switches; exact affected spans remain in the retirement audit. New native knife controls independently compare these derived state timestamps.",
+    "A PowerShell module-import access violation occurred before the Push launch. Process/WinAPI port checks confirmed no session started; the run then completed through Windows PowerShell with no native failure."
+  ],
+  "scope": {
+    "viewmodel_timing_controls_qualified": true,
+    "full_original_trace_native_qualified": false,
+    "knife_attack_variants_qualified": false,
+    "body_grip_pose_seams_qualified": false,
+    "HUD_item_skin_parity_qualified": false,
+    "DEM_written": false,
+    "conversion_qualified": false,
+    "promoted": false
+  },
+  "next": [
+    "Resolve457 source timing gaps:186scope,95opening knife,90outgoing context,85other openings and1reload interruption.",
+    "Apply complete source-built sequences and qualify original-demo body/grip/seams/presentation, full playback and seeks.",
+    "Finish production integration/tests and source commits; promotion remains the user decision."
+  ]
+}

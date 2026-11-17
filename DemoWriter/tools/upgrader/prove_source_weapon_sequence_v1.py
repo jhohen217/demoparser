@@ -146,7 +146,7 @@ def main(argv=None):
     sources=('source_weapon_timing_sequence_v1.py','gun_timing_clock_v1.py','source_action_timing_v1.py',
         'viewmodel_timing_sequence_v1.py','build_viewmodel_draw_timing_v1.py','network_anim_timing_v1.py',
         'source_fire_clip_selection_v1.py','source_reload_clip_selection_v1.py','installed_item_models_v1.py',
-        'knife_attack_timing_v1.py','knife_idle_timing_v1.py','weapon_idle_driver_2000943_v1.py','grenade_timing_clock_v1.py','c4_timing_clock_v1.py')
+        'knife_attack_timing_v1.py','knife_idle_timing_v1.py','weapon_idle_driver_2000943_v1.py','grenade_timing_clock_v1.py','c4_timing_clock_v1.py','knife_deploy_timing_v1.py')
     result=dict(schema='source-weapon-timeline-proof.v1',producer=io.pin(__file__),
         sources=[io.pin(Path(__file__).with_name(n)) for n in sources],resource_bank=bank.receipt(),
         weapon_idle_driver=driver_profile(),results=results,
