@@ -1696,6 +1696,8 @@ pub struct EntityEdit {
     /// Explicit opt-in for placing scheduled writes inside matching create entries.
     /// Missing entities are still never created from a schedule.
     pub allow_scheduled_create_writes: bool,
+    /// Explicit replacement of an existing delta leaf after exact lifetime/type checks.
+    pub replace_scheduled_delta_writes: bool,
     /// Apply scheduled rows only to matching existing create entries, never to
     /// same-tick deltas or synthetic update entries. Used for create-boundary repairs.
     pub create_only_scheduled_writes: bool,
@@ -3835,13 +3837,14 @@ impl<'a> EntityEditor<'a> {
             scheduled_for_entity.sort_by(|a, b| a.1.cmp(&b.1));
             for (schedule_index, path, bits, vector_len) in scheduled_for_entity {
                 if let Some((_, current_bits)) = kept.iter_mut().find(|(old, _)| *old == path) {
-                    // Only privately descriptor-qualified generated body Bits may
-                    // replace an original delta value at the identical path. The
-                    // target class/serial was checked above before this lookup.
+                    // Replacements require explicit create/delta opt-in or privately
+                    // descriptor-qualified generated body Bits. The target class/serial
+                    // was checked above before this lookup.
                     let borrowed_body_delta = command == 0 && matches!(
                         &self.edit.scheduled_writes[schedule_index].value,
                         ScheduledScalar::BorrowedBody(_));
                     ensure!((command == 2 && self.edit.allow_scheduled_create_writes)
+                        || (command == 0 && self.edit.replace_scheduled_delta_writes)
                         || borrowed_body_delta,
                         "scheduled field {:?} already appears in entity {id} update at tick {tick}", path);
                     *current_bits = bits.clone();

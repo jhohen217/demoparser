@@ -202,7 +202,7 @@ pub fn apply_scheduled_entity_writes(
 pub fn apply_scheduled_entity_writes_with_create(
     demo: &[u8], writes: Vec<ScheduledFieldWrite>, allow_create_writes: bool,
 ) -> anyhow::Result<(Vec<u8>, usize)> {
-    apply_scheduled_entity_writes_mode(demo, writes, allow_create_writes, false)
+    apply_scheduled_entity_writes_mode(demo, writes, allow_create_writes, false, false)
 }
 
 /// Apply scheduled scalar writes exclusively inside matching existing create
@@ -211,12 +211,20 @@ pub fn apply_scheduled_entity_writes_with_create(
 pub fn apply_scheduled_entity_writes_create_only(
     demo: &[u8], writes: Vec<ScheduledFieldWrite>,
 ) -> anyhow::Result<(Vec<u8>, usize)> {
-    apply_scheduled_entity_writes_mode(demo, writes, true, true)
+    apply_scheduled_entity_writes_mode(demo, writes, true, true, false)
+}
+
+/// Explicit replacement of existing scalar delta leaves at checked lifetimes.
+/// Default scheduling APIs retain overlap refusal. No missing entity is created.
+pub fn replace_scheduled_entity_writes_with_create(
+    demo: &[u8], writes: Vec<ScheduledFieldWrite>, allow_create_writes: bool,
+) -> anyhow::Result<(Vec<u8>, usize)> {
+    apply_scheduled_entity_writes_mode(demo, writes, allow_create_writes, false, true)
 }
 
 fn apply_scheduled_entity_writes_mode(
     demo: &[u8], writes: Vec<ScheduledFieldWrite>, allow_create_writes: bool,
-    create_only: bool,
+    create_only: bool, replace_delta_writes: bool,
 ) -> anyhow::Result<(Vec<u8>, usize)> {
     use anyhow::ensure;
     ensure!(!writes.is_empty(), "scheduled write list is empty");
@@ -236,6 +244,7 @@ fn apply_scheduled_entity_writes_mode(
         scheduled_writes: writes,
         allow_scheduled_create_writes: allow_create_writes,
         create_only_scheduled_writes: create_only,
+        replace_scheduled_delta_writes: replace_delta_writes,
         ..Default::default()
     };
     let (out, stats) = rewrite_restore_entity_fields(demo, edit)?;

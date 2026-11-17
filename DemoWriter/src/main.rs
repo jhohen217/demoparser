@@ -1143,6 +1143,7 @@ fn cmd_suppress(
             scheduled_writes: Default::default(),
             audit_entity_fields: Default::default(),
             allow_scheduled_create_writes: false,
+            replace_scheduled_delta_writes: false,
             create_only_scheduled_writes: false,
             from_tick,
             to_tick,

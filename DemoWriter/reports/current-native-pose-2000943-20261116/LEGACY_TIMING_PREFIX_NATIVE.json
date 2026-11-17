@@ -1,0 +1,679 @@
+{
+  "schema": "legacy-source-timing-prefix-native-qualification.v1",
+  "recorded_on": "2026-11-17",
+  "producer": {
+    "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\build_legacy_timing_prefix_pilot_v1.py",
+    "bytes": 13010,
+    "sha256": "BFCE05CFDD0C9912D244B13E52B9FB77913BA6031B7796CCF393144B35E4FDF6"
+  },
+  "evidence_auditor": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\scheduled-replace-source-build-20261117-v1\\summarize_prefix_native.py",
+    "bytes": 7847,
+    "sha256": "5B7C8B1BB5AE5F55747FE5A5265F77C26F07AD94900EDFB1F053F95FA46D5658"
+  },
+  "source": {
+    "path": "D:\\_codex_migration\\demo-upgrader-20261028\\portable\\drive-D\\December24\\1-000c7846-8d63-4884-9805-223186f7018d_r22.dem",
+    "bytes": 21434325,
+    "sha256": "0B21DFAEBA3FE50AB26F3F548D6D6B2DB8639627BEAE370D9930A628B8B180E8"
+  },
+  "base": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\external-r22-public-20261116-v1\\candidate.dem",
+    "bytes": 13421589,
+    "sha256": "AB75B06AF5FDBDDF9DA6903AF86221DF633B95E31DDA1A66933F2C7BB402E441"
+  },
+  "diagnostic": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-timing-prefix-pilot-2000943-v2\\pilot.dem",
+    "bytes": 13877284,
+    "sha256": "58F3952E14B9F32015B1E5FA0A5620A5DF55A7EBB5810D114212160158B2F48B"
+  },
+  "window": [
+    1,
+    650
+  ],
+  "reset_tick": 651,
+  "cpu": {
+    "proof": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-timing-prefix-pilot-2000943-v2\\pilot.json",
+      "bytes": 41086,
+      "sha256": "921222749539BB0E93662E3A4AB1F53C18AAD8D45DBDA3CB9349B4FBCCD1CF72"
+    },
+    "resident_fields_verified": 17362,
+    "pruned_vector_descendants_verified": 50,
+    "owner_active_snapshots_verified": 650,
+    "events_unchanged": 768,
+    "changed_packet_frames": 652,
+    "reset_policy": "Restore exact base scalar values and vector bytes; absent base vector becomes explicit empty."
+  },
+  "exact_delta_writer": {
+    "proof": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\scheduled-replace-source-build-20261117-v1\\qualification-final.json",
+      "bytes": 4291,
+      "sha256": "469DC1DF08A8417AE371A59F68918613D3BE3A27D09E481B6444CC2A6939CF1F"
+    },
+    "writer": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\gametick-source-build-20261116-v1\\target\\release\\schedule-entity-fields-replace.exe",
+      "bytes": 3652096,
+      "sha256": "C1D700942C13AE680458E9B4AB9038AAECB72DC4B31CC16C744F0A7130756C9A"
+    },
+    "tests_passed": 7,
+    "source_export": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\scheduled-replace-source-build-20261117-v1\\export-final.json",
+      "bytes": 15768,
+      "sha256": "63D12C130F5E3ACAEEEF9EAA68BAB1242937EBF03D34A0CB1C1DA89026FA54AF"
+    },
+    "staged_source_equals_tested_build": true,
+    "byte_identical_reproduction": {
+      "output": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\scheduled-replace-source-build-20261117-v1\\final-prefix-reproduction.dem",
+        "bytes": 13877284,
+        "sha256": "58F3952E14B9F32015B1E5FA0A5620A5DF55A7EBB5810D114212160158B2F48B"
+      },
+      "native_tested": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-timing-prefix-pilot-2000943-v2\\pilot.dem",
+        "bytes": 13877284,
+        "sha256": "58F3952E14B9F32015B1E5FA0A5620A5DF55A7EBB5810D114212160158B2F48B"
+      },
+      "byte_identical": true
+    }
+  },
+  "native": {
+    "baseline": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-prefix-base-poses-2000943-v1\\result.json",
+      "bytes": 2221351,
+      "sha256": "B1CCCA871210243DEC9BF5CD610B8719EA37406921E870FFBDA579870D7BAB79"
+    },
+    "constructed": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-prefix-built-poses-2000943-v1\\result.json",
+      "bytes": 2216739,
+      "sha256": "81925174ECE5B502CED888621D5749BAC6F0C4754B3B6663CC8E85B1D33F8A07"
+    },
+    "playback": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-prefix-full-playback-2000943-v1\\result.json",
+      "bytes": 62476,
+      "sha256": "B678FDFD39C4A466778521763D024AB669A1E830A099BE9A18DEADF7BCF03509"
+    },
+    "paired_exact_label_points": 14,
+    "full_eof_observed": true,
+    "acknowledged_seeks": [
+      1,
+      602,
+      603,
+      608,
+      651,
+      3841,
+      6200
+    ],
+    "all_owned_sessions_closed_zero": true,
+    "aliases_removed": true,
+    "frames_saved": 0,
+    "dll_injection": false,
+    "process_memory_writes": 0
+  },
+  "pose_metric_source": {
+    "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\readonly_pose_metrics_v1.py",
+    "bytes": 4557,
+    "sha256": "FF6A448C50FA2F43B3D5A2737DD987970F123138B3D25F6C3F6258BF6D687ADD"
+  },
+  "points": [
+    {
+      "tick": 27,
+      "mode": 2,
+      "weapon_handle": 6193924,
+      "weapon_model": "weapons/models/ak47/weapon_rif_ak47.vmdl",
+      "state_before": {
+        "m_iWeaponGameplayAnimState": 11,
+        "m_flWeaponGameplayAnimStateTimestamp": 2135.4375,
+        "m_nDeployTick": 136669,
+        "m_flWeaponActionPlaybackRate": 1.0
+      },
+      "state_after": {
+        "m_iWeaponGameplayAnimState": 50,
+        "m_flWeaponGameplayAnimStateTimestamp": 2135.4375,
+        "m_nDeployTick": 136669,
+        "m_flWeaponActionPlaybackRate": 1.0
+      },
+      "source_state_and_time_match": true,
+      "pawn": {
+        "world_root_distance": 0.0,
+        "root_relative_max_distance": 0.0,
+        "root_relative_median_distance": 0.0,
+        "root_relative_max_angle_degrees": 3.253314533636427e-05
+      },
+      "server_weapon": {
+        "world_root_distance": 0.0,
+        "root_relative_max_distance": 0.0,
+        "root_relative_median_distance": 0.0,
+        "root_relative_max_angle_degrees": 0.0
+      },
+      "hud_arms": {
+        "world_root_distance": 0.012021727772533321,
+        "root_relative_max_distance": 17.45051117660601,
+        "root_relative_median_distance": 6.821619343992079,
+        "root_relative_max_angle_degrees": 137.87027456116869
+      },
+      "hud_weapon": {
+        "world_root_distance": 8.358520072612317,
+        "root_relative_max_distance": 141.55466292787145,
+        "root_relative_median_distance": 2.009309932104347e-05,
+        "root_relative_max_angle_degrees": 26.930038201211765
+      }
+    },
+    {
+      "tick": 602,
+      "mode": 2,
+      "weapon_handle": 6193924,
+      "weapon_model": "weapons/models/ak47/weapon_rif_ak47.vmdl",
+      "state_before": {
+        "m_iWeaponGameplayAnimState": 50,
+        "m_flWeaponGameplayAnimStateTimestamp": 2136.234375,
+        "m_nDeployTick": 136669,
+        "m_flWeaponActionPlaybackRate": 1.0
+      },
+      "state_after": {
+        "m_iWeaponGameplayAnimState": 50,
+        "m_flWeaponGameplayAnimStateTimestamp": 2135.4375,
+        "m_nDeployTick": 136669,
+        "m_flWeaponActionPlaybackRate": 1.0
+      },
+      "source_state_and_time_match": true,
+      "pawn": {
+        "world_root_distance": 0.0,
+        "root_relative_max_distance": 0.0,
+        "root_relative_median_distance": 0.0,
+        "root_relative_max_angle_degrees": 2.732075668005107e-05
+      },
+      "server_weapon": {
+        "world_root_distance": 0.0,
+        "root_relative_max_distance": 0.0,
+        "root_relative_median_distance": 0.0,
+        "root_relative_max_angle_degrees": 0.0
+      },
+      "hud_arms": {
+        "world_root_distance": 0.003851023328698085,
+        "root_relative_max_distance": 0.0005077303220468308,
+        "root_relative_median_distance": 0.0002151761107144809,
+        "root_relative_max_angle_degrees": 0.0028593296227603497
+      },
+      "hud_weapon": {
+        "world_root_distance": 0.0036955262459034675,
+        "root_relative_max_distance": 0.013081495364353869,
+        "root_relative_median_distance": 2.8632187785848635e-05,
+        "root_relative_max_angle_degrees": 0.0005416882610016069
+      }
+    },
+    {
+      "tick": 603,
+      "mode": 2,
+      "weapon_handle": 5194707,
+      "weapon_model": "weapons/models/glock18/weapon_pist_glock18.vmdl",
+      "state_before": {
+        "m_iWeaponGameplayAnimState": 11,
+        "m_flWeaponGameplayAnimStateTimestamp": 2144.84375,
+        "m_nDeployTick": 137271,
+        "m_flWeaponActionPlaybackRate": 1.0
+      },
+      "state_after": {
+        "m_iWeaponGameplayAnimState": 11,
+        "m_flWeaponGameplayAnimStateTimestamp": 2144.84375,
+        "m_nDeployTick": 137271,
+        "m_flWeaponActionPlaybackRate": 1.0
+      },
+      "source_state_and_time_match": true,
+      "pawn": {
+        "world_root_distance": 0.0,
+        "root_relative_max_distance": 0.0,
+        "root_relative_median_distance": 0.0,
+        "root_relative_max_angle_degrees": 3.101913698871303e-05
+      },
+      "server_weapon": {
+        "world_root_distance": 0.0,
+        "root_relative_max_distance": 0.0,
+        "root_relative_median_distance": 0.0,
+        "root_relative_max_angle_degrees": 0.0
+      },
+      "hud_arms": {
+        "world_root_distance": 0.007972275571131414,
+        "root_relative_max_distance": 1.4678379736450207,
+        "root_relative_median_distance": 0.5797007674063498,
+        "root_relative_max_angle_degrees": 15.999815833032983
+      },
+      "hud_weapon": {
+        "world_root_distance": 0.6886141923547346,
+        "root_relative_max_distance": 42.135697367540764,
+        "root_relative_median_distance": 5.743415720602103e-05,
+        "root_relative_max_angle_degrees": 2.705662726283199
+      }
+    },
+    {
+      "tick": 604,
+      "mode": 2,
+      "weapon_handle": 5194707,
+      "weapon_model": "weapons/models/glock18/weapon_pist_glock18.vmdl",
+      "state_before": {
+        "m_iWeaponGameplayAnimState": 11,
+        "m_flWeaponGameplayAnimStateTimestamp": 2144.84375,
+        "m_nDeployTick": 137271,
+        "m_flWeaponActionPlaybackRate": 1.0
+      },
+      "state_after": {
+        "m_iWeaponGameplayAnimState": 11,
+        "m_flWeaponGameplayAnimStateTimestamp": 2144.84375,
+        "m_nDeployTick": 137271,
+        "m_flWeaponActionPlaybackRate": 1.0
+      },
+      "source_state_and_time_match": true,
+      "pawn": {
+        "world_root_distance": 0.0,
+        "root_relative_max_distance": 0.0,
+        "root_relative_median_distance": 0.0,
+        "root_relative_max_angle_degrees": 2.486226386113331e-05
+      },
+      "server_weapon": {
+        "world_root_distance": 0.0,
+        "root_relative_max_distance": 0.0,
+        "root_relative_median_distance": 0.0,
+        "root_relative_max_angle_degrees": 0.0
+      },
+      "hud_arms": {
+        "world_root_distance": 0.013097552937624367,
+        "root_relative_max_distance": 3.0801091117007435,
+        "root_relative_median_distance": 1.2435389801378116,
+        "root_relative_max_angle_degrees": 25.535598809372978
+      },
+      "hud_weapon": {
+        "world_root_distance": 1.4802845010496257,
+        "root_relative_max_distance": 83.79812526158828,
+        "root_relative_median_distance": 3.4911103013557975e-05,
+        "root_relative_max_angle_degrees": 5.490738924558704
+      }
+    },
+    {
+      "tick": 620,
+      "mode": 2,
+      "weapon_handle": 16401314,
+      "weapon_model": "weapons/models/knife/knife_default_t/weapon_knife_default_t.vmdl",
+      "state_before": {
+        "m_iWeaponGameplayAnimState": 11,
+        "m_flWeaponGameplayAnimStateTimestamp": 2144.921875,
+        "m_nDeployTick": 137276,
+        "m_flWeaponActionPlaybackRate": 1.0
+      },
+      "state_after": {
+        "m_iWeaponGameplayAnimState": 11,
+        "m_flWeaponGameplayAnimStateTimestamp": 2144.921875,
+        "m_nDeployTick": 137276,
+        "m_flWeaponActionPlaybackRate": 1.0
+      },
+      "source_state_and_time_match": true,
+      "pawn": {
+        "world_root_distance": 0.0,
+        "root_relative_max_distance": 0.0,
+        "root_relative_median_distance": 0.0,
+        "root_relative_max_angle_degrees": 2.7901552660883233e-05
+      },
+      "server_weapon": {
+        "world_root_distance": 0.0,
+        "root_relative_max_distance": 0.0,
+        "root_relative_median_distance": 0.0,
+        "root_relative_max_angle_degrees": 0.0
+      },
+      "hud_arms": {
+        "world_root_distance": 0.19220649074916085,
+        "root_relative_max_distance": 17.116601078915423,
+        "root_relative_median_distance": 8.179602136732562,
+        "root_relative_max_angle_degrees": 99.63215445862659
+      },
+      "hud_weapon": {
+        "world_root_distance": 15.205563045405912,
+        "root_relative_max_distance": 2122.165065023671,
+        "root_relative_median_distance": 0.0,
+        "root_relative_max_angle_degrees": 99.43616350656434
+      }
+    },
+    {
+      "tick": 650,
+      "mode": 2,
+      "weapon_handle": 16401314,
+      "weapon_model": "weapons/models/knife/knife_default_t/weapon_knife_default_t.vmdl",
+      "state_before": {
+        "m_iWeaponGameplayAnimState": 11,
+        "m_flWeaponGameplayAnimStateTimestamp": 2144.921875,
+        "m_nDeployTick": 137276,
+        "m_flWeaponActionPlaybackRate": 1.0
+      },
+      "state_after": {
+        "m_iWeaponGameplayAnimState": 11,
+        "m_flWeaponGameplayAnimStateTimestamp": 2144.921875,
+        "m_nDeployTick": 137276,
+        "m_flWeaponActionPlaybackRate": 1.0
+      },
+      "source_state_and_time_match": true,
+      "pawn": {
+        "world_root_distance": 0.0,
+        "root_relative_max_distance": 0.0,
+        "root_relative_median_distance": 0.0,
+        "root_relative_max_angle_degrees": 2.4027320194202382e-05
+      },
+      "server_weapon": {
+        "world_root_distance": 0.0,
+        "root_relative_max_distance": 0.0,
+        "root_relative_median_distance": 0.0,
+        "root_relative_max_angle_degrees": 0.0
+      },
+      "hud_arms": {
+        "world_root_distance": 0.2673126787030548,
+        "root_relative_max_distance": 22.622015321482305,
+        "root_relative_median_distance": 8.610758615491115,
+        "root_relative_max_angle_degrees": 107.22970156382058
+      },
+      "hud_weapon": {
+        "world_root_distance": 15.493061908615978,
+        "root_relative_max_distance": 1915.2847299790985,
+        "root_relative_median_distance": 0.0,
+        "root_relative_max_angle_degrees": 106.99306998188833
+      }
+    },
+    {
+      "tick": 651,
+      "mode": 2,
+      "weapon_handle": 16401314,
+      "weapon_model": "weapons/models/knife/knife_default_t/weapon_knife_default_t.vmdl",
+      "state_before": {
+        "m_iWeaponGameplayAnimState": 11,
+        "m_flWeaponGameplayAnimStateTimestamp": 2144.921875,
+        "m_nDeployTick": 137276,
+        "m_flWeaponActionPlaybackRate": 1.0
+      },
+      "state_after": {
+        "m_iWeaponGameplayAnimState": 11,
+        "m_flWeaponGameplayAnimStateTimestamp": 2144.921875,
+        "m_nDeployTick": 137276,
+        "m_flWeaponActionPlaybackRate": 1.0
+      },
+      "source_state_and_time_match": true,
+      "pawn": {
+        "world_root_distance": 0.0,
+        "root_relative_max_distance": 0.0,
+        "root_relative_median_distance": 0.0,
+        "root_relative_max_angle_degrees": 2.5153742327560134e-05
+      },
+      "server_weapon": {
+        "world_root_distance": 0.0,
+        "root_relative_max_distance": 0.0,
+        "root_relative_median_distance": 0.0,
+        "root_relative_max_angle_degrees": 0.0
+      },
+      "hud_arms": {
+        "world_root_distance": 0.21229674246344427,
+        "root_relative_max_distance": 0.323605492988355,
+        "root_relative_median_distance": 0.18224900328061033,
+        "root_relative_max_angle_degrees": 1.5048206234343855
+      },
+      "hud_weapon": {
+        "world_root_distance": 0.14400316431973773,
+        "root_relative_max_distance": 36.90388470260035,
+        "root_relative_median_distance": 0.0,
+        "root_relative_max_angle_degrees": 1.3191052961919785
+      }
+    },
+    {
+      "tick": 27,
+      "mode": 3,
+      "weapon_handle": 6193924,
+      "weapon_model": "weapons/models/ak47/weapon_rif_ak47.vmdl",
+      "state_before": {
+        "m_iWeaponGameplayAnimState": 11,
+        "m_flWeaponGameplayAnimStateTimestamp": 2135.4375,
+        "m_nDeployTick": 136669,
+        "m_flWeaponActionPlaybackRate": 1.0
+      },
+      "state_after": {
+        "m_iWeaponGameplayAnimState": 50,
+        "m_flWeaponGameplayAnimStateTimestamp": 2135.4375,
+        "m_nDeployTick": 136669,
+        "m_flWeaponActionPlaybackRate": 1.0
+      },
+      "source_state_and_time_match": true,
+      "pawn": {
+        "world_root_distance": 0.0,
+        "root_relative_max_distance": 0.0,
+        "root_relative_median_distance": 0.0,
+        "root_relative_max_angle_degrees": 3.208190093987029e-05
+      },
+      "server_weapon": {
+        "world_root_distance": 0.0,
+        "root_relative_max_distance": 0.0,
+        "root_relative_median_distance": 0.0,
+        "root_relative_max_angle_degrees": 0.0
+      }
+    },
+    {
+      "tick": 602,
+      "mode": 3,
+      "weapon_handle": 6193924,
+      "weapon_model": "weapons/models/ak47/weapon_rif_ak47.vmdl",
+      "state_before": {
+        "m_iWeaponGameplayAnimState": 50,
+        "m_flWeaponGameplayAnimStateTimestamp": 2136.234375,
+        "m_nDeployTick": 136669,
+        "m_flWeaponActionPlaybackRate": 1.0
+      },
+      "state_after": {
+        "m_iWeaponGameplayAnimState": 50,
+        "m_flWeaponGameplayAnimStateTimestamp": 2135.4375,
+        "m_nDeployTick": 136669,
+        "m_flWeaponActionPlaybackRate": 1.0
+      },
+      "source_state_and_time_match": true,
+      "pawn": {
+        "world_root_distance": 0.0,
+        "root_relative_max_distance": 0.0,
+        "root_relative_median_distance": 0.0,
+        "root_relative_max_angle_degrees": 1.7075472925031877e-06
+      },
+      "server_weapon": {
+        "world_root_distance": 0.0,
+        "root_relative_max_distance": 0.0,
+        "root_relative_median_distance": 0.0,
+        "root_relative_max_angle_degrees": 0.0
+      }
+    },
+    {
+      "tick": 603,
+      "mode": 3,
+      "weapon_handle": 5194707,
+      "weapon_model": "weapons/models/glock18/weapon_pist_glock18.vmdl",
+      "state_before": {
+        "m_iWeaponGameplayAnimState": 11,
+        "m_flWeaponGameplayAnimStateTimestamp": 2144.84375,
+        "m_nDeployTick": 137271,
+        "m_flWeaponActionPlaybackRate": 1.0
+      },
+      "state_after": {
+        "m_iWeaponGameplayAnimState": 11,
+        "m_flWeaponGameplayAnimStateTimestamp": 2144.84375,
+        "m_nDeployTick": 137271,
+        "m_flWeaponActionPlaybackRate": 1.0
+      },
+      "source_state_and_time_match": true,
+      "pawn": {
+        "world_root_distance": 0.0,
+        "root_relative_max_distance": 0.0,
+        "root_relative_median_distance": 0.0,
+        "root_relative_max_angle_degrees": 0.0
+      },
+      "server_weapon": {
+        "world_root_distance": 0.0,
+        "root_relative_max_distance": 0.0,
+        "root_relative_median_distance": 0.0,
+        "root_relative_max_angle_degrees": 0.0
+      }
+    },
+    {
+      "tick": 604,
+      "mode": 3,
+      "weapon_handle": 5194707,
+      "weapon_model": "weapons/models/glock18/weapon_pist_glock18.vmdl",
+      "state_before": {
+        "m_iWeaponGameplayAnimState": 11,
+        "m_flWeaponGameplayAnimStateTimestamp": 2144.84375,
+        "m_nDeployTick": 137271,
+        "m_flWeaponActionPlaybackRate": 1.0
+      },
+      "state_after": {
+        "m_iWeaponGameplayAnimState": 11,
+        "m_flWeaponGameplayAnimStateTimestamp": 2144.84375,
+        "m_nDeployTick": 137271,
+        "m_flWeaponActionPlaybackRate": 1.0
+      },
+      "source_state_and_time_match": true,
+      "pawn": {
+        "world_root_distance": 0.0,
+        "root_relative_max_distance": 0.0,
+        "root_relative_median_distance": 0.0,
+        "root_relative_max_angle_degrees": 1.7075472925031877e-06
+      },
+      "server_weapon": {
+        "world_root_distance": 0.0,
+        "root_relative_max_distance": 0.0,
+        "root_relative_median_distance": 0.0,
+        "root_relative_max_angle_degrees": 0.0
+      }
+    },
+    {
+      "tick": 620,
+      "mode": 3,
+      "weapon_handle": 16401314,
+      "weapon_model": "weapons/models/knife/knife_default_t/weapon_knife_default_t.vmdl",
+      "state_before": {
+        "m_iWeaponGameplayAnimState": 11,
+        "m_flWeaponGameplayAnimStateTimestamp": 2144.921875,
+        "m_nDeployTick": 137276,
+        "m_flWeaponActionPlaybackRate": 1.0
+      },
+      "state_after": {
+        "m_iWeaponGameplayAnimState": 11,
+        "m_flWeaponGameplayAnimStateTimestamp": 2144.921875,
+        "m_nDeployTick": 137276,
+        "m_flWeaponActionPlaybackRate": 1.0
+      },
+      "source_state_and_time_match": true,
+      "pawn": {
+        "world_root_distance": 0.0,
+        "root_relative_max_distance": 0.0,
+        "root_relative_median_distance": 0.0,
+        "root_relative_max_angle_degrees": 2.7901552660883233e-05
+      },
+      "server_weapon": {
+        "world_root_distance": 0.0,
+        "root_relative_max_distance": 0.0,
+        "root_relative_median_distance": 0.0,
+        "root_relative_max_angle_degrees": 0.0
+      }
+    },
+    {
+      "tick": 650,
+      "mode": 3,
+      "weapon_handle": 16401314,
+      "weapon_model": "weapons/models/knife/knife_default_t/weapon_knife_default_t.vmdl",
+      "state_before": {
+        "m_iWeaponGameplayAnimState": 11,
+        "m_flWeaponGameplayAnimStateTimestamp": 2144.921875,
+        "m_nDeployTick": 137276,
+        "m_flWeaponActionPlaybackRate": 1.0
+      },
+      "state_after": {
+        "m_iWeaponGameplayAnimState": 11,
+        "m_flWeaponGameplayAnimStateTimestamp": 2144.921875,
+        "m_nDeployTick": 137276,
+        "m_flWeaponActionPlaybackRate": 1.0
+      },
+      "source_state_and_time_match": true,
+      "pawn": {
+        "world_root_distance": 0.0,
+        "root_relative_max_distance": 0.0,
+        "root_relative_median_distance": 0.0,
+        "root_relative_max_angle_degrees": 2.4148365394514667e-06
+      },
+      "server_weapon": {
+        "world_root_distance": 0.0,
+        "root_relative_max_distance": 0.0,
+        "root_relative_median_distance": 0.0,
+        "root_relative_max_angle_degrees": 0.0
+      }
+    },
+    {
+      "tick": 651,
+      "mode": 3,
+      "weapon_handle": 16401314,
+      "weapon_model": "weapons/models/knife/knife_default_t/weapon_knife_default_t.vmdl",
+      "state_before": {
+        "m_iWeaponGameplayAnimState": 11,
+        "m_flWeaponGameplayAnimStateTimestamp": 2144.921875,
+        "m_nDeployTick": 137276,
+        "m_flWeaponActionPlaybackRate": 1.0
+      },
+      "state_after": {
+        "m_iWeaponGameplayAnimState": 11,
+        "m_flWeaponGameplayAnimStateTimestamp": 2144.921875,
+        "m_nDeployTick": 137276,
+        "m_flWeaponActionPlaybackRate": 1.0
+      },
+      "source_state_and_time_match": true,
+      "pawn": {
+        "world_root_distance": 0.0,
+        "root_relative_max_distance": 0.0,
+        "root_relative_median_distance": 0.0,
+        "root_relative_max_angle_degrees": 1.7075472925031877e-06
+      },
+      "server_weapon": {
+        "world_root_distance": 0.0,
+        "root_relative_max_distance": 0.0,
+        "root_relative_median_distance": 0.0,
+        "root_relative_max_angle_degrees": 0.0
+      }
+    }
+  ],
+  "findings": [
+    "Native active weapon, state and scalar timestamp match the intended source-built values at all14 sampled points; reset651 matches the base scalar state.",
+    "Switch603 is AK to Glock; a subsequent switch selects the default T knife. This corrects the earlier direct AK-to-knife description.",
+    "Body and third-person weapon root-relative positions are unchanged at the14 sampled points; tiny quaternion differences are reported numerically, not called bit-identical records.",
+    "First-person arm poses respond to the supplied timing. This is a causal behavior check, not original AG1 pose ground truth.",
+    "Chase-mode HUD caches and cross-space HUD anchor distances are not scored as rendered attachments.",
+    "No complete native renderer/pose phase, whole-match animation seams, grip accuracy or converted-body accuracy is established."
+  ],
+  "scope": {
+    "bounded_field_application_and_native_acceptance": true,
+    "full_source_timing_coverage": false,
+    "third_person_body_reconstruction_qualified": false,
+    "grip_accuracy_qualified": false,
+    "animation_seams_qualified": false,
+    "pixel_presentation_qualified": false,
+    "production_integration_complete": false,
+    "conversion_qualified": false,
+    "promoted": false
+  },
+  "next": [
+    "Resolve267 remaining timing gaps without donor-output seeding or invented source inputs.",
+    "Rebuild/qualify body recipes separately from viewmodel sync timing; use native bone and grip metrics.",
+    "Integrate qualified complete rules into upgrade_demo.py, validate independent old de_nuke input, and request user promotion."
+  ],
+  "retention": {
+    "plan": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\scheduled-replace-source-build-20261117-v1\\retirement-plan.json",
+      "bytes": 12048,
+      "sha256": "5D8235E32A9530653463259EB4831FD23A436D99D8F1AF140C19A369D3AB129F"
+    },
+    "results": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\scheduled-replace-source-build-20261117-v1\\retirement-results.json",
+      "bytes": 1611,
+      "sha256": "3C14E734DBFD06F9F836EDDA1C3E47C46715185B6BCCF69B332308AB8E1D954E"
+    },
+    "deleted_files": 9,
+    "deleted_bytes": 85947714,
+    "free_drive_bytes": 320457375744,
+    "historical_writer_supersession": "The CPU pilot receipt preserves the earlier writer hash. The final reviewed writer and source export are pinned separately above and reproduce the exact native-tested DEM bytes; superseded executables and duplicate DEMs are retired explicitly, not silently reidentified.",
+    "current_inputs_preserved": true,
+    "frames_generated": 0
+  }
+}
