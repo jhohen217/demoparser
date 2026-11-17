@@ -182,6 +182,9 @@ def main():
     parser.add_argument('--stationary-c4-ak-grip-control',action='store_true',help='Record stationary idle-C4 to AK switches with explicit view history')
     parser.add_argument('--stationary-view-history',type=float,nargs=4,metavar=('PITCH0','YAW0','PITCH1','YAW1'),
                         help='Bounded initial/final console view request; resulting source angles still require verification')
+    parser.add_argument('--stationary-prime-exact',action='store_true',help='Use native setang_exact for the initial orientation only; verify resulting body yaw')
+    parser.add_argument('--stationary-view-input',choices=('setang','yaw'),default='setang',help='Final view request through the server command or normal client mouse-yaw action')
+    parser.add_argument('--stationary-yaw-scale',type=float,help='Expected unchanged m_yaw*sensitivity for the normal yaw action')
     args=parser.parse_args();fresh_directory(args.out)
     weapons=selected_weapons(args.weapons)
     catalog=weapon_controls(weapons,knife_variant=args.knife_variant);controls={w['weapon']:w for w in catalog['weapons']}
@@ -189,6 +192,11 @@ def main():
     io.require(sum((args.draw_switch_control,args.action_switch_control,args.return_reload_control,args.stationary_c4_ak_grip_control))<=1,'Select one calibration mode')
     io.require((args.stationary_view_history is not None)==args.stationary_c4_ak_grip_control,
                'Stationary view history requires the explicit C4/AK grip control')
+    io.require(not args.stationary_prime_exact or args.stationary_c4_ak_grip_control,
+               'Exact orientation prime requires the stationary C4/AK control')
+    io.require((args.stationary_yaw_scale is not None)==(args.stationary_view_input=='yaw')and
+               (args.stationary_view_input=='setang'or args.stationary_c4_ak_grip_control),
+               'Client yaw input and scale require the stationary C4/AK control')
     if args.draw_switch_control or args.action_switch_control or args.return_reload_control or args.stationary_c4_ak_grip_control:
         io.require(len(weapons)==1 and controls[weapons[0]]['gear_slot']=='primary' and args.team==2 and not any((args.motion,args.redraws,args.crouched_redraws,
             args.running_redraws,args.walking_redraws,args.single_shots,args.secondary_shots,args.scope_control,
@@ -196,7 +204,9 @@ def main():
         if args.stationary_c4_ak_grip_control:
             from ..stationary_c4_ak_grip_control_v1 import plan
             io.require(args.switch_include_c4,'Stationary C4/AK control requires native spawn C4 supply')
-            switch_plan=plan(args.team,weapons[0],args.stationary_view_history,repeats=args.switch_repeats)
+            switch_plan=plan(args.team,weapons[0],args.stationary_view_history,repeats=args.switch_repeats,
+                             prime_exact=args.stationary_prime_exact,view_input=args.stationary_view_input,
+                             yaw_scale=args.stationary_yaw_scale)
             switch_plan_name='stationary_c4_ak_grip_control_v1.py'
         elif args.draw_switch_control:
             from ..draw_switch_matrix_v1 import plan
@@ -265,7 +275,10 @@ def main():
                 samples=[],refusals=[],conversion_qualified=False,native_phase_qualified=False)
     report.update(motion_requested=args.motion,motion_windows=[],requested_weapons=weapons,requested_team=args.team)
     report.update(stationary_c4_ak_grip_control_requested=args.stationary_c4_ak_grip_control,
-                  stationary_view_history_requested=args.stationary_view_history)
+                  stationary_view_history_requested=args.stationary_view_history,
+                  stationary_prime_exact_requested=args.stationary_prime_exact,
+                  stationary_view_input_requested=args.stationary_view_input,
+                  stationary_yaw_scale_requested=args.stationary_yaw_scale)
     report.update(fire_settle_seconds=args.fire_settle_seconds,normal_reload_requested=args.normal_reload)
     report['single_shots_requested']=args.single_shots
     report['secondary_shots_requested']=args.secondary_shots
@@ -339,6 +352,12 @@ def main():
         send('sv_cheats 1','mp_autoteambalance 0','mp_limitteams 0','mp_freezetime 0',
              'mp_ignore_round_win_conditions 1','mp_warmup_end','bot_kick','jointeam '+str(args.team))
         read(3);send('mp_restartgame 1');read(3)
+        if args.stationary_view_input=='yaw':
+            from ..stationary_c4_ak_grip_control_v1 import verify_yaw_scale
+            from . import owned_frame_time_2000943_v1 as console_fence
+            report['stationary_yaw_fence_producer']=io.pin(console_fence.__file__)
+            report['stationary_yaw_scale_readback']=verify_yaw_scale(send,read,args.stationary_yaw_scale)
+            save()
         if args.switch_include_c4:
             # Stationary controls otherwise trigger the server's automatic
             # spawn-AFK bomb drop, independently of weapon switching.
@@ -503,7 +522,8 @@ def main():
                         text+=read(step['seconds'])
                     else:text=read(step['seconds'])
                     if args.return_reload_control and step['role']=='fire_press':send('-attack')
-                    io.require('Unknown command' not in text,'Draw-switch selection command unavailable')
+                    io.require('Unknown command' not in text and 'Unable to process input keybinding'not in text,
+                               'Draw-switch selection or view input command unavailable')
                     point=dict(step,elapsed_seconds=time.monotonic()-began)
                     if completion_witness:
                         key='control_only_fire_completion_witness'if args.return_reload_control else'control_only_draw_completion_witness'

@@ -1,0 +1,605 @@
+{
+  "schema": "ak-world-sequence-causality-result.v1",
+  "recorded_on": "2026-11-17",
+  "producer": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\summarize_world_grip_investigation_2000943_v1.py",
+    "bytes": 10790,
+    "sha256": "2CBDF2B018D94230B3119820F419E7D9F1586CB4E3BDE9381CA9AFD37A9DDDB1"
+  },
+  "plan": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ak-world-sequence-causality-2000943-v2\\plan.json",
+    "bytes": 6568,
+    "sha256": "AA263350DA2DB56329512043EAC929D35CE817216D56EA2BAF93704489D17A93"
+  },
+  "run_receipts": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ak-world-sequence-causality-receipts-2000943-v1-a.json",
+    "bytes": 1095,
+    "sha256": "C615D608F89893BA3C58EBE878C686F78CAD6B080899C1C2818B033003C417C1"
+  },
+  "native_observations": [
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ak-world-sequence-poses-2000943-v1-baseline-a\\result.json",
+      "bytes": 1402802,
+      "sha256": "67DF27B63A22C6D4A8C900A4C6702A4F68AAFD9786CB75A581C751775EEC878C"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ak-world-sequence-poses-2000943-v1-sequence1-a\\result.json",
+      "bytes": 1402768,
+      "sha256": "2F6B73B07CC7B31CBFD8E1E34FB0487B81F0D3719051BA31CE782E90CE53EFBD"
+    }
+  ],
+  "source_and_math_tests": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\world-grip-and-view-control-tests-2000943-v1.json",
+    "bytes": 1682,
+    "sha256": "13802646217B35217595D85CE7E86891D9E3AC87A78D86425E2AAA9AAB24D572"
+  },
+  "rows": [
+    {
+      "tick": 1773,
+      "mode": 2,
+      "pose_errors": {
+        "pawn": {
+          "bones": 86,
+          "position": 0.0,
+          "angle": 2.7639067497065907e-05,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 2.7639067497065907e-05
+        },
+        "weapon": {
+          "bones": 7,
+          "position": 0.0,
+          "angle": 0.0,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 0.0
+        },
+        "hud_arms": {
+          "bones": 86,
+          "position": 0.0,
+          "angle": 2.6453208906905703e-05,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 2.6231839250190885e-05
+        },
+        "hud_weapon": {
+          "bones": 7,
+          "position": 0.0,
+          "angle": 0.0,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 0.0
+        }
+      },
+      "baseline_effective_animation": {
+        "m_nAnimationAlgorithm": 3,
+        "m_nSecondarySkeletonMasterCount": 1,
+        "m_hSequence": 0,
+        "m_flSeqStartTime": 2163.015625,
+        "m_flSeqFixedCycle": 0.0,
+        "m_flPlaybackRate": 0.0,
+        "m_nAnimLoopMode": 0,
+        "m_nSerializePoseRecipeVersionAG2": -1,
+        "m_nServerGraphInstanceIteration": 0,
+        "m_nServerSerializationContextIteration": 0,
+        "secondary_header_hex": "000000000000000000000000000000000000000000000000",
+        "secondary_u32_candidates": [],
+        "secondary_elements_semantics_qualified": false
+      },
+      "intervention_effective_animation": {
+        "m_nAnimationAlgorithm": 3,
+        "m_nSecondarySkeletonMasterCount": 1,
+        "m_hSequence": 0,
+        "m_flSeqStartTime": 2163.125,
+        "m_flSeqFixedCycle": 0.0,
+        "m_flPlaybackRate": 1.0,
+        "m_nAnimLoopMode": 2,
+        "m_nSerializePoseRecipeVersionAG2": -1,
+        "m_nServerGraphInstanceIteration": 0,
+        "m_nServerSerializationContextIteration": 0,
+        "secondary_header_hex": "000000000000000000000000000000000000000000000000",
+        "secondary_u32_candidates": [],
+        "secondary_elements_semantics_qualified": false
+      }
+    },
+    {
+      "tick": 1774,
+      "mode": 2,
+      "pose_errors": {
+        "pawn": {
+          "bones": 86,
+          "position": 0.0,
+          "angle": 2.639804052796836e-05,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 2.639804052796836e-05
+        },
+        "weapon": {
+          "bones": 7,
+          "position": 0.0,
+          "angle": 0.0,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 0.0
+        },
+        "hud_arms": {
+          "bones": 86,
+          "position": 0.0,
+          "angle": 2.9526252879164333e-05,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 2.9575586669422044e-05
+        },
+        "hud_weapon": {
+          "bones": 7,
+          "position": 0.0,
+          "angle": 0.0,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 0.0
+        }
+      },
+      "baseline_effective_animation": {
+        "m_nAnimationAlgorithm": 3,
+        "m_nSecondarySkeletonMasterCount": 1,
+        "m_hSequence": 0,
+        "m_flSeqStartTime": 2163.03125,
+        "m_flSeqFixedCycle": 0.0,
+        "m_flPlaybackRate": 0.0,
+        "m_nAnimLoopMode": 0,
+        "m_nSerializePoseRecipeVersionAG2": -1,
+        "m_nServerGraphInstanceIteration": 0,
+        "m_nServerSerializationContextIteration": 0,
+        "secondary_header_hex": "000000000000000000000000000000000000000000000000",
+        "secondary_u32_candidates": [],
+        "secondary_elements_semantics_qualified": false
+      },
+      "intervention_effective_animation": {
+        "m_nAnimationAlgorithm": 3,
+        "m_nSecondarySkeletonMasterCount": 1,
+        "m_hSequence": 0,
+        "m_flSeqStartTime": 2163.125,
+        "m_flSeqFixedCycle": 0.0,
+        "m_flPlaybackRate": 1.0,
+        "m_nAnimLoopMode": 2,
+        "m_nSerializePoseRecipeVersionAG2": -1,
+        "m_nServerGraphInstanceIteration": 0,
+        "m_nServerSerializationContextIteration": 0,
+        "secondary_header_hex": "000000000000000000000000000000000000000000000000",
+        "secondary_u32_candidates": [],
+        "secondary_elements_semantics_qualified": false
+      }
+    },
+    {
+      "tick": 1775,
+      "mode": 2,
+      "pose_errors": {
+        "pawn": {
+          "bones": 86,
+          "position": 0.0,
+          "angle": 2.258872743922554e-05,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 2.258872743922554e-05
+        },
+        "weapon": {
+          "bones": 7,
+          "position": 0.0,
+          "angle": 0.0,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 0.0
+        },
+        "hud_arms": {
+          "bones": 86,
+          "position": 0.0,
+          "angle": 2.8978038473417675e-05,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 2.8978038473417675e-05
+        },
+        "hud_weapon": {
+          "bones": 7,
+          "position": 0.0,
+          "angle": 0.0,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 0.0
+        }
+      },
+      "baseline_effective_animation": {
+        "m_nAnimationAlgorithm": 3,
+        "m_nSecondarySkeletonMasterCount": 1,
+        "m_hSequence": 0,
+        "m_flSeqStartTime": 2163.046875,
+        "m_flSeqFixedCycle": 0.0,
+        "m_flPlaybackRate": 0.0,
+        "m_nAnimLoopMode": 0,
+        "m_nSerializePoseRecipeVersionAG2": -1,
+        "m_nServerGraphInstanceIteration": 0,
+        "m_nServerSerializationContextIteration": 0,
+        "secondary_header_hex": "000000000000000000000000000000000000000000000000",
+        "secondary_u32_candidates": [],
+        "secondary_elements_semantics_qualified": false
+      },
+      "intervention_effective_animation": {
+        "m_nAnimationAlgorithm": 3,
+        "m_nSecondarySkeletonMasterCount": 1,
+        "m_hSequence": 4294967295,
+        "m_flSeqStartTime": 2163.125,
+        "m_flSeqFixedCycle": 0.0,
+        "m_flPlaybackRate": 1.0,
+        "m_nAnimLoopMode": 2,
+        "m_nSerializePoseRecipeVersionAG2": -1,
+        "m_nServerGraphInstanceIteration": 0,
+        "m_nServerSerializationContextIteration": 0,
+        "secondary_header_hex": "000000000000000000000000000000000000000000000000",
+        "secondary_u32_candidates": [],
+        "secondary_elements_semantics_qualified": false
+      }
+    },
+    {
+      "tick": 2000,
+      "mode": 2,
+      "pose_errors": {
+        "pawn": {
+          "bones": 86,
+          "position": 0.0,
+          "angle": 3.709742283361091e-05,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 3.709742283361091e-05
+        },
+        "weapon": {
+          "bones": 7,
+          "position": 0.0,
+          "angle": 0.0,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 0.0
+        },
+        "hud_arms": {
+          "bones": 86,
+          "position": 0.0,
+          "angle": 2.732075668005107e-05,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 2.7374065524263836e-05
+        },
+        "hud_weapon": {
+          "bones": 7,
+          "position": 0.0,
+          "angle": 0.0,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 0.0
+        }
+      },
+      "baseline_effective_animation": {
+        "m_nAnimationAlgorithm": 3,
+        "m_nSecondarySkeletonMasterCount": 1,
+        "m_hSequence": 0,
+        "m_flSeqStartTime": 2163.125,
+        "m_flSeqFixedCycle": 0.0,
+        "m_flPlaybackRate": 0.0,
+        "m_nAnimLoopMode": 0,
+        "m_nSerializePoseRecipeVersionAG2": -1,
+        "m_nServerGraphInstanceIteration": 0,
+        "m_nServerSerializationContextIteration": 0,
+        "secondary_header_hex": "000000000000000000000000000000000000000000000000",
+        "secondary_u32_candidates": [],
+        "secondary_elements_semantics_qualified": false
+      },
+      "intervention_effective_animation": {
+        "m_nAnimationAlgorithm": 3,
+        "m_nSecondarySkeletonMasterCount": 1,
+        "m_hSequence": 4294967295,
+        "m_flSeqStartTime": 2163.125,
+        "m_flSeqFixedCycle": 0.0,
+        "m_flPlaybackRate": 1.0,
+        "m_nAnimLoopMode": 2,
+        "m_nSerializePoseRecipeVersionAG2": -1,
+        "m_nServerGraphInstanceIteration": 0,
+        "m_nServerSerializationContextIteration": 0,
+        "secondary_header_hex": "000000000000000000000000000000000000000000000000",
+        "secondary_u32_candidates": [],
+        "secondary_elements_semantics_qualified": false
+      }
+    },
+    {
+      "tick": 1773,
+      "mode": 3,
+      "pose_errors": {
+        "pawn": {
+          "bones": 86,
+          "position": 0.0,
+          "angle": 3.0640840678340816e-05,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 3.0640840678340816e-05
+        },
+        "weapon": {
+          "bones": 7,
+          "position": 0.0,
+          "angle": 0.0,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 0.0
+        }
+      },
+      "baseline_effective_animation": {
+        "m_nAnimationAlgorithm": 3,
+        "m_nSecondarySkeletonMasterCount": 1,
+        "m_hSequence": 0,
+        "m_flSeqStartTime": 2163.015625,
+        "m_flSeqFixedCycle": 0.0,
+        "m_flPlaybackRate": 0.0,
+        "m_nAnimLoopMode": 0,
+        "m_nSerializePoseRecipeVersionAG2": -1,
+        "m_nServerGraphInstanceIteration": 0,
+        "m_nServerSerializationContextIteration": 0,
+        "secondary_header_hex": "000000000000000000000000000000000000000000000000",
+        "secondary_u32_candidates": [],
+        "secondary_elements_semantics_qualified": false
+      },
+      "intervention_effective_animation": {
+        "m_nAnimationAlgorithm": 3,
+        "m_nSecondarySkeletonMasterCount": 1,
+        "m_hSequence": 0,
+        "m_flSeqStartTime": 2163.125,
+        "m_flSeqFixedCycle": 0.0,
+        "m_flPlaybackRate": 1.0,
+        "m_nAnimLoopMode": 2,
+        "m_nSerializePoseRecipeVersionAG2": -1,
+        "m_nServerGraphInstanceIteration": 0,
+        "m_nServerSerializationContextIteration": 0,
+        "secondary_header_hex": "000000000000000000000000000000000000000000000000",
+        "secondary_u32_candidates": [],
+        "secondary_elements_semantics_qualified": false
+      }
+    },
+    {
+      "tick": 1774,
+      "mode": 3,
+      "pose_errors": {
+        "pawn": {
+          "bones": 86,
+          "position": 0.0,
+          "angle": 2.7533372779140136e-05,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 2.7533372779140136e-05
+        },
+        "weapon": {
+          "bones": 7,
+          "position": 0.0,
+          "angle": 0.0,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 0.0
+        }
+      },
+      "baseline_effective_animation": {
+        "m_nAnimationAlgorithm": 3,
+        "m_nSecondarySkeletonMasterCount": 1,
+        "m_hSequence": 0,
+        "m_flSeqStartTime": 2163.03125,
+        "m_flSeqFixedCycle": 0.0,
+        "m_flPlaybackRate": 0.0,
+        "m_nAnimLoopMode": 0,
+        "m_nSerializePoseRecipeVersionAG2": -1,
+        "m_nServerGraphInstanceIteration": 0,
+        "m_nServerSerializationContextIteration": 0,
+        "secondary_header_hex": "000000000000000000000000000000000000000000000000",
+        "secondary_u32_candidates": [],
+        "secondary_elements_semantics_qualified": false
+      },
+      "intervention_effective_animation": {
+        "m_nAnimationAlgorithm": 3,
+        "m_nSecondarySkeletonMasterCount": 1,
+        "m_hSequence": 0,
+        "m_flSeqStartTime": 2163.125,
+        "m_flSeqFixedCycle": 0.0,
+        "m_flPlaybackRate": 1.0,
+        "m_nAnimLoopMode": 2,
+        "m_nSerializePoseRecipeVersionAG2": -1,
+        "m_nServerGraphInstanceIteration": 0,
+        "m_nServerSerializationContextIteration": 0,
+        "secondary_header_hex": "000000000000000000000000000000000000000000000000",
+        "secondary_u32_candidates": [],
+        "secondary_elements_semantics_qualified": false
+      }
+    },
+    {
+      "tick": 1775,
+      "mode": 3,
+      "pose_errors": {
+        "pawn": {
+          "bones": 86,
+          "position": 0.0,
+          "angle": 2.6618028002479826e-05,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 2.6618028002479826e-05
+        },
+        "weapon": {
+          "bones": 7,
+          "position": 0.0,
+          "angle": 0.0,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 0.0
+        }
+      },
+      "baseline_effective_animation": {
+        "m_nAnimationAlgorithm": 3,
+        "m_nSecondarySkeletonMasterCount": 1,
+        "m_hSequence": 0,
+        "m_flSeqStartTime": 2163.046875,
+        "m_flSeqFixedCycle": 0.0,
+        "m_flPlaybackRate": 0.0,
+        "m_nAnimLoopMode": 0,
+        "m_nSerializePoseRecipeVersionAG2": -1,
+        "m_nServerGraphInstanceIteration": 0,
+        "m_nServerSerializationContextIteration": 0,
+        "secondary_header_hex": "000000000000000000000000000000000000000000000000",
+        "secondary_u32_candidates": [],
+        "secondary_elements_semantics_qualified": false
+      },
+      "intervention_effective_animation": {
+        "m_nAnimationAlgorithm": 3,
+        "m_nSecondarySkeletonMasterCount": 1,
+        "m_hSequence": 4294967295,
+        "m_flSeqStartTime": 2163.125,
+        "m_flSeqFixedCycle": 0.0,
+        "m_flPlaybackRate": 1.0,
+        "m_nAnimLoopMode": 2,
+        "m_nSerializePoseRecipeVersionAG2": -1,
+        "m_nServerGraphInstanceIteration": 0,
+        "m_nServerSerializationContextIteration": 0,
+        "secondary_header_hex": "000000000000000000000000000000000000000000000000",
+        "secondary_u32_candidates": [],
+        "secondary_elements_semantics_qualified": false
+      }
+    },
+    {
+      "tick": 2000,
+      "mode": 3,
+      "pose_errors": {
+        "pawn": {
+          "bones": 86,
+          "position": 0.0,
+          "angle": 3.709742283361091e-05,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 3.709742283361091e-05
+        },
+        "weapon": {
+          "bones": 7,
+          "position": 0.0,
+          "angle": 0.0,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 0.0
+        }
+      },
+      "baseline_effective_animation": {
+        "m_nAnimationAlgorithm": 3,
+        "m_nSecondarySkeletonMasterCount": 1,
+        "m_hSequence": 0,
+        "m_flSeqStartTime": 2163.125,
+        "m_flSeqFixedCycle": 0.0,
+        "m_flPlaybackRate": 0.0,
+        "m_nAnimLoopMode": 0,
+        "m_nSerializePoseRecipeVersionAG2": -1,
+        "m_nServerGraphInstanceIteration": 0,
+        "m_nServerSerializationContextIteration": 0,
+        "secondary_header_hex": "000000000000000000000000000000000000000000000000",
+        "secondary_u32_candidates": [],
+        "secondary_elements_semantics_qualified": false
+      },
+      "intervention_effective_animation": {
+        "m_nAnimationAlgorithm": 3,
+        "m_nSecondarySkeletonMasterCount": 1,
+        "m_hSequence": 4294967295,
+        "m_flSeqStartTime": 2163.125,
+        "m_flSeqFixedCycle": 0.0,
+        "m_flPlaybackRate": 1.0,
+        "m_nAnimLoopMode": 2,
+        "m_nSerializePoseRecipeVersionAG2": -1,
+        "m_nServerGraphInstanceIteration": 0,
+        "m_nServerSerializationContextIteration": 0,
+        "secondary_header_hex": "000000000000000000000000000000000000000000000000",
+        "secondary_u32_candidates": [],
+        "secondary_elements_semantics_qualified": false
+      }
+    }
+  ],
+  "unchanged_source_event_count": 768,
+  "changed_frame_count": 3,
+  "source_preservation": [
+    {
+      "tick": 1773,
+      "changed_keys": [
+        [
+          241,
+          "CAK47.CBodyComponentBaseAnimGraph.m_hSequence",
+          [
+            4,
+            9
+          ]
+        ]
+      ],
+      "all_other_field_bits_equal": true
+    },
+    {
+      "tick": 1774,
+      "changed_keys": [
+        [
+          241,
+          "CAK47.CBodyComponentBaseAnimGraph.m_hSequence",
+          [
+            4,
+            9
+          ]
+        ]
+      ],
+      "all_other_field_bits_equal": true
+    },
+    {
+      "tick": 1775,
+      "changed_keys": [
+        [
+          241,
+          "CAK47.CBodyComponentBaseAnimGraph.m_hSequence",
+          [
+            4,
+            9
+          ]
+        ]
+      ],
+      "all_other_field_bits_equal": true
+    }
+  ],
+  "canonical_candidate_unchanged": true,
+  "result": "The sequence0-to1 intervention changes native effective playback rate0-to1, but changes no cached world-weapon bone position or orientation at any of the8 samples. It is not a repair for the sampled draw offset.",
+  "initialization_history": "After restoring wire sequence0 at1775, native sequence becomes4294967295 and rate remains1 through2000, while these sampled bones remain equal. Restoring one wire value does not prove all runtime state was restored; the disposable client was closed.",
+  "limits": [
+    "One AK generation and four paused labels in both cameras; no claim of continuous or global equivalence.",
+    "Paired baseline repeatability on the same v9 draw/idle ticks was independently established earlier; no fresh full-schedule baseline-B was run for this negative pilot.",
+    "The matched genuine control still has different body orientation/history. A negative within-input causal test is not original-pose or renderer qualification."
+  ],
+  "next": "Do not add a sequence or playback-rate production override. Inspect versioned AG2 secondary-skeleton task behavior using the recorded topology/payload inputs.",
+  "retention": "The19MiB disposable DEM may be retired after this numeric audit and owned cleanup; preserve exact schedule, input/output hashes, replacement-writer pin and native observations for reconstruction.",
+  "renderer_qualified": false,
+  "production_fix": false,
+  "conversion_qualified": false,
+  "promoted": false,
+  "frames_saved": 0,
+  "all_owned_processes_closed": true,
+  "all_owned_frame_controls_restored": true
+}

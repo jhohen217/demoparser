@@ -1,0 +1,186 @@
+{
+  "schema": "stationary-yaw-and-world-grip-context.v1",
+  "recorded_on": "2026-11-17",
+  "producer": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\summarize_world_grip_investigation_2000943_v1.py",
+    "bytes": 10790,
+    "sha256": "2CBDF2B018D94230B3119820F419E7D9F1586CB4E3BDE9381CA9AFD37A9DDDB1"
+  },
+  "source_and_math_tests": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\world-grip-and-view-control-tests-2000943-v1.json",
+    "bytes": 1682,
+    "sha256": "13802646217B35217595D85CE7E86891D9E3AC87A78D86425E2AAA9AAB24D572"
+  },
+  "owned_input_diagnostics": [
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\owned-view-command-help-2000943-v1\\result.json",
+      "bytes": 6372,
+      "sha256": "743EF752DEBEFE61FB6230C04A2E46E051A03A89C96CB4E0562689F75E863E7F"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\owned-view-command-help-2000943-v2\\result.json",
+      "bytes": 40835,
+      "sha256": "70E02828DFFD0CC44C9D5698D35DEB1255A07638EFDA0F77899E65BA31B95B67"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\owned-view-command-help-2000943-v3\\result.json",
+      "bytes": 2173,
+      "sha256": "22A1083859238AD75889392A2A7EB2C1EFF16C2567484306C65DDED47561EB2B"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\owned-view-command-help-2000943-v4\\result.json",
+      "bytes": 2218,
+      "sha256": "4737E04B0E2D7614128EA9B3E1B779DAE0634468D7CFC8E7DA927101F0B4781E"
+    }
+  ],
+  "source_context_controls": [
+    {
+      "kind": "exact-prime",
+      "capture": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\stationary-c4-ak-exact-prime-control-2000943-v1\\result.json",
+        "bytes": 192029,
+        "sha256": "73477683D1215F365E9A3AE0715E103DA1786A511EB27D572539B716D51E3E5A"
+      },
+      "recorded_source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\stationary-c4-ak-exact-prime-control-2000943-v1\\source-control.dem",
+        "bytes": 932111,
+        "sha256": "3734F077DBE619A846EC4993467397D45AC04106669F96DAD85E7F04B0755A78"
+      },
+      "source_context": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\stationary-c4-ak-exact-prime-context-2000943-v1\\report.json",
+        "bytes": 20499,
+        "sha256": "E2FE7BEE3B4E6949F0FA8761DEA2E49A30D913556BF88B3A10E777BF15F72067"
+      },
+      "resulting_body_rotations": [
+        [
+          0.0,
+          -37.642242,
+          0.0
+        ],
+        [
+          0.0,
+          -37.642242,
+          0.0
+        ],
+        [
+          0.0,
+          -37.642242,
+          0.0
+        ]
+      ],
+      "requested_old_body_rotation": [
+        0.0,
+        -47.999954,
+        0.0
+      ]
+    },
+    {
+      "kind": "yaw",
+      "capture": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\stationary-c4-ak-yaw-control-2000943-v1\\result.json",
+        "bytes": 192192,
+        "sha256": "A145CF5D39762B76AE1FC65E5BB2602A1B11F3FE13EE013FE3643A2C6D4F86AA"
+      },
+      "recorded_source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\stationary-c4-ak-yaw-control-2000943-v1\\source-control.dem",
+        "bytes": 935499,
+        "sha256": "6C41B5E82FF48373B2C9CF5433EB23A89C5F7ECA047B96536BE1A25DCFFEE5DF"
+      },
+      "source_context": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\stationary-c4-ak-yaw-context-2000943-v1\\report.json",
+        "bytes": 20439,
+        "sha256": "30C69B5048D4703FA4B15FD075768785E0DF1D5EFFB037EB56FAF25FFB58110F"
+      },
+      "resulting_body_rotations": [
+        [
+          0.09681702,
+          -37.642242,
+          0.0
+        ],
+        [
+          0.09681702,
+          -37.642242,
+          0.0
+        ],
+        [
+          0.09681702,
+          -37.642242,
+          0.0
+        ]
+      ],
+      "requested_old_body_rotation": [
+        0.0,
+        -47.999954,
+        0.0
+      ]
+    }
+  ],
+  "finding": "Normal yaw input works only with an active player and requires the three-argument input-action form. Its observed scale is sensitivity*m_yaw. Both exact-prime/server-final-view and exact-prime/client-yaw controls match requested eyes but not old body rotation; neither is an accepted old-body-yaw ground truth.",
+  "grip_decomposition": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ak-world-grip-decomposition-2000943-v1.json",
+    "bytes": 11592,
+    "sha256": "2C94E5D2180C5F77F4C373B534155256FF932862644B10C07079ECEB2BB8E396"
+  },
+  "hand_to_attachment_max_position": 0.00026193173463265757,
+  "hand_to_attachment_max_angle": 4.600881536134151e-05,
+  "attachment_to_weapon_max_position": 2.85965725118226,
+  "attachment_to_weapon_max_angle": 10.06745359839165,
+  "decomposition_limit": "The primary wpn constraint can preserve hand-to-wpn geometry across different body poses. This metric splits the transform chain but does not exonerate body animation or prove a root cause.",
+  "body_recipe_context": [
+    {
+      "kind": "converted",
+      "resident_fields": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ak-body-recipe-context-2000943-v1\\converted.json",
+        "bytes": 20262,
+        "sha256": "768EDEC30722902FC5E359E682B99DC0DE0CD742933C797307B9A7C936971C26"
+      },
+      "topology": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ak-body-recipe-context-2000943-v1\\converted-parsed.json",
+        "bytes": 1155,
+        "sha256": "A100F61A454E8FB66D8508F833722529ABCFE92A573F9250D3223C8B811A3012"
+      },
+      "declared_vector_bytes": 47,
+      "task_count": 13,
+      "recipe_version": "I32(2)",
+      "graph": "U64(9785864542908430973)",
+      "secondary_slot": "String(\"active_weapon\")"
+    },
+    {
+      "kind": "genuine",
+      "resident_fields": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ak-body-recipe-context-2000943-v1\\genuine.json",
+        "bytes": 29239,
+        "sha256": "C20A7F2BE0DC5ED282CE3D2D7C09F60B8B73EFB568725F32F0F6BD85A3DB7CE0"
+      },
+      "topology": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ak-body-recipe-context-2000943-v1\\genuine-parsed.json",
+        "bytes": 1042,
+        "sha256": "AB41F49472FA629094E8316B5D23307053A2DDCDC6A2ACA076105ED5349479A9"
+      },
+      "declared_vector_bytes": 64,
+      "task_count": 11,
+      "recipe_version": "I32(65539)",
+      "graph": "U64(9785864542908430973)",
+      "secondary_slot": "String(\"active_weapon\")"
+    }
+  ],
+  "historical_task_reader_probe": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\historical-task-layout-probe-2000943-v1.json",
+    "bytes": 5558,
+    "sha256": "9819775E76088C78E442096D1203EAC373C7907D60F07A814637E12BE4FD6C5A"
+  },
+  "reader_limit": "Current control topology has11 tasks and version65539, versus13 tasks and version2 in the converted sample. Historical10-bit-clip/4-bit-mask parsing refuses the current control at a mask operation. Different histories can produce different topologies; neither size nor task-count difference alone proves a converter defect. Do not guess widths or transplant task fields.",
+  "viewer_constraint_reference": {
+    "path": "D:\\S2DVR_av\\vendor\\ValveResourceFormat\\Renderer\\Renderer\\Gameplay\\SnapWeapon.cs",
+    "bytes": 6266,
+    "sha256": "8084F65153A0D4BFF8BB38160163882C90817B66EFA74A6A7FF2C82863F66600"
+  },
+  "viewer_reference_limit": "Viewer source describes its intended snap/IK implementation; it is not independently verified current-client deserialization evidence.",
+  "next": "Inspect installed-client task deserializer/version context and secondary-skeleton binding/SnapWeapon behavior. Recover exact current serialized task fields before considering a source-driven repair. Retain source-relative body and weapon motion limitations.",
+  "retention": "The two sub1MiB original control DEMs and their compact source audits retain the independently observed failure to preserve old body yaw. No native pose run uses them as matched-pose ground truth. Retire these sources only when their reproducibility role is replaced.",
+  "frames_saved": 0,
+  "all_owned_processes_closed": true,
+  "converter_modified": false,
+  "conversion_qualified": false,
+  "promoted": false
+}

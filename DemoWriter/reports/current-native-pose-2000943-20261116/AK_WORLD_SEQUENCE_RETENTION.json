@@ -1,0 +1,18 @@
+{
+  "schema": "retired-world-sequence-diagnostic.v1",
+  "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ak-world-sequence-causality-2000943-v2\\sequence1.dem",
+  "bytes": 19017421,
+  "sha256": "634DD3DD2C144899ED709B5CA21BF1A46CB5F1A5B15EEDC218C239DE2D42EDFF",
+  "reason": "Sequence intervention measured no world-weapon bone change at all eight selected samples. Numeric audit and owned shutdown/restoration verified. Canonical v9 candidate and original source remain.",
+  "canonical_input": "D:\\demoparser\\.scratch\\demo-upgrader\\source-timing-timeline-pilot-2000943-v9\\pilot.dem",
+  "schedule": "D:\\demoparser\\.scratch\\demo-upgrader\\ak-world-sequence-causality-2000943-v2\\schedule.json",
+  "writer": "D:\\demoparser\\.scratch\\demo-upgrader\\gametick-source-build-20261116-v1\\target\\release\\schedule-entity-fields-replace.exe",
+  "reconstruction_flags": [
+    "--replace-existing-delta-writes",
+    "--allow-create-writes"
+  ],
+  "numeric_report": "D:\\demoparser\\DemoWriter\\reports\\current-native-pose-2000943-20261116\\AK_WORLD_SEQUENCE_CAUSALITY.json",
+  "retired": true,
+  "free_before": 320089751552,
+  "free_after": 320108765184
+}

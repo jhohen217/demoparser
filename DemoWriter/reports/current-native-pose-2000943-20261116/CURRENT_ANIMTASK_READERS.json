@@ -1,0 +1,72 @@
+{
+  "schema": "current-native-animtask-reader-locations.v1",
+  "recorded_on": "2026-11-17",
+  "evidence": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\current-animtask-readers-2000943-v1\\report.json",
+    "bytes": 474575,
+    "sha256": "0D873B3748C4EC102B4C77FB2659625B7E587B2549BBF3754D5489507533FE12"
+  },
+  "client": {
+    "path": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\bin\\win64\\client.dll",
+    "bytes": 39120536,
+    "sha256": "99A6720B29D8B477D55F0A2D7FD4333B5DF13F354BA723804E996BEAD1231AA8"
+  },
+  "readers": [
+    {
+      "task": "CNmSampleTask",
+      "vtable_rva": "0x1d430d0",
+      "reader_rva": "0x138ead0",
+      "runtime_fragment_end": "0x138ebad"
+    },
+    {
+      "task": "CNmBlendTask",
+      "vtable_rva": "0x1d42b80",
+      "reader_rva": "0x1391fb0",
+      "runtime_fragment_end": "0x1392010"
+    },
+    {
+      "task": "CNmAdditiveBlendTask",
+      "vtable_rva": "0x1d42c60",
+      "reader_rva": "0x1391fb0",
+      "runtime_fragment_end": "0x1392010"
+    },
+    {
+      "task": "CNmModelSpaceBlendTask",
+      "vtable_rva": "0x1d42cd8",
+      "reader_rva": "0x1391fb0",
+      "runtime_fragment_end": "0x1392010"
+    },
+    {
+      "task": "CNmAimCSTask",
+      "vtable_rva": "0x1b9a9a8",
+      "reader_rva": "0x702990",
+      "runtime_fragment_end": "0x702ece"
+    },
+    {
+      "task": "CNmSnapWeaponTask",
+      "vtable_rva": "0x1b9ab88",
+      "reader_rva": "0x702ee0",
+      "runtime_fragment_end": "0x702f50"
+    }
+  ],
+  "method": "Current PE x64 type descriptor and primary complete-object locator references identify each vtable. Slot5 writes stream bits; slot6 reads stream bits and stores task members, as verified by instruction direction. No historical RVAs were reused.",
+  "confirmed_primitives": {
+    "sample_context_pointer": "stream+0x20",
+    "sample_clip_width": "u32(context+0x208), read at client RVA138eaf9; not a build-global10-bit constant",
+    "snap_weapon": "Exactly two little-endian stream bits combined into task+0x70 at RVA702f47. Meaning of these flags remains unqualified.",
+    "blend_reader": "RVA1391fb0 calls weight reader706a20 and optional mask reader12e5540",
+    "sample_resource_table": "pointer(context+0x1f8), indexed by the read clip value; the sampled entry is checked for vnmclip resource type, so do not assume the entire table contains only clips."
+  },
+  "limitations": [
+    "Actual current serialization-context values have not been captured or proven from resource metadata.",
+    "PE unwind regions can split one logical function; runtime_fragment_end is not necessarily the full semantic function end. Cold branch targets require separate inspection.",
+    "Generic vtable slot counts in the raw inventory are an executable-pointer prefix, not a proven class ABI size.",
+    "The historical task probe refusing native bytes is a reader limitation, not proof that the engine cannot play version2 recipes."
+  ],
+  "next": "Trace graph-instance deserialize caller/context construction, verify the live bound context and resource lookup width, then decode current native recipe fields. Do not search alternative widths and promote the first plausible parse.",
+  "native_execution": false,
+  "fields_modified": false,
+  "task_layout_qualified": false,
+  "conversion_qualified": false,
+  "retention": "Current RTTI/code inventory and candidate caller fragments are bounded static-analysis inputs for this unresolved decoder task. No duplicate client.dll is retained. Retire unrelated caller excerpts once the context-construction path is identified."
+}
