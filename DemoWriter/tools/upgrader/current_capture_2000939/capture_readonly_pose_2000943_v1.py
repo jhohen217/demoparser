@@ -53,6 +53,7 @@ def main(argv=None):
     parser.add_argument('--weapon-state',action='store_true',help='Include paired schema-guarded active-weapon state reads')
     parser.add_argument('--weapon-identity',action='store_true',help='Include paired schema-guarded item definition and subclass reads')
     parser.add_argument('--hud-pose-links',action='store_true',help='Read paired actual HUD arm/weapon cached bones alongside server models')
+    parser.add_argument('--task-context',action='store_true',help='Read paired exact-build serialization context and actual resource-index width')
     parser.add_argument('--exact-seek',action='store_true',help='Rewind to checkpoint1, then seek with the engine pause flag and require the exact label')
     parser.add_argument('--observer-preroll-ticks',type=int,default=0,
                         help='Preselect pawn/camera this many ticks before the final exact seek (up to128); no rendered-phase claim')
@@ -181,6 +182,8 @@ def main(argv=None):
     if args.observer_preroll_ticks:
         report['observer_preroll_source']=io.pin(Path(__file__).with_name('observer_preroll_2000943_v1.py'))
     report['fixed_frame_time']=args.fixed_frame_time
+    if args.task_context:
+        report['task_context_source']=io.pin(Path(__file__).with_name('readonly_animtask_context_2000943_v1.py'))
     frame_controls=[]
     if args.fixed_frame_time is not None:
         report['owned_frame_time_controls']=frame_controls
@@ -378,6 +381,9 @@ def main(argv=None):
                             if args.fast and cached is None:cached=observer.actor_once(index,handle)
                             value=observer.fast_actor(cached) if args.fast else observer.actor(index,handle)
                             value['animation']=observer.animation_state(value)
+                            if args.task_context:
+                                from .readonly_animtask_context_2000943_v1 import task_context
+                                value['task_serialization_context']=task_context(observer,value)
                             if args.weapon_state:
                                 from .readonly_weapon_state_2000943_v1 import weapon_state
                                 value['native_weapon_state']=weapon_state(observer,value)
@@ -393,7 +399,8 @@ def main(argv=None):
                         except ValueError as error:
                             pose_read_refusals.append(str(error))
                             if str(error)not in ('Fast pose/frame changed across paired reads',
-                                'Transient pose/lifetime changed across paired reads') or attempt==19:raise
+                                'Transient pose/lifetime changed across paired reads',
+                                'Task serialization context/frame changed across paired reads') or attempt==19:raise
                             time.sleep(.01)
                     sample['actors'].append(value)
                 except (ValueError, OSError) as error:
@@ -564,6 +571,11 @@ def main(argv=None):
             report['frame_time_source_unchanged']=io.pin(report['frame_time_control_source']['path'])==report['frame_time_control_source']
             if not report['frame_time_source_unchanged']:
                 report['state']='failed';report['failures'].append('Frame-time control source changed during capture')
+            save()
+        if args.task_context:
+            report['task_context_source_unchanged']=io.pin(report['task_context_source']['path'])==report['task_context_source']
+            if not report['task_context_source_unchanged']:
+                report['state']='failed';report['failures'].append('Task-context reader source changed during capture')
             save()
         if args.source_weapon_plan:
             report.update(original_source_unchanged=pin_demo(source_plan['source']['path'])==source_plan['source'],

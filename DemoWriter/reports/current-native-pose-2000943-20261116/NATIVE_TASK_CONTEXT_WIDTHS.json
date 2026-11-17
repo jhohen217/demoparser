@@ -1,0 +1,219 @@
+{
+  "schema": "native-task-context-width-observation.v1",
+  "recorded_on": "2026-11-17",
+  "producer": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\summarize_native_task_context_width_2000943_v1.py",
+    "bytes": 5581,
+    "sha256": "8ECB889BA76754B0DF3FCF1D9CDE3671080DE031FBD28E79609F318735D405D6"
+  },
+  "sources": [
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_animtask_context_2000943_v1.py",
+      "bytes": 3816,
+      "sha256": "6F3BBFFA4AFD9318548198CEF8F22DA45D7B802571193F9B765C2F4D24F7AB3F"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\test_readonly_animtask_context_2000943_v1.py",
+      "bytes": 3858,
+      "sha256": "1D6B0CBD6BB6F181353ECC009603503FEDD741D78E01C0FDD21A23A6C628C6F8"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\capture_readonly_pose_2000943_v1.py",
+      "bytes": 42682,
+      "sha256": "F4CA0B7C69EED3A584C08C32652B134C91933261823BF02BA7EF607643FF0D4A"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\animtask_context_2000943.json",
+      "bytes": 2226,
+      "sha256": "B723393CE9DE904563579C6661B2C79AC2441762D72BBFF4F3596A72A999412B"
+    }
+  ],
+  "observations": [
+    {
+      "kind": "converted",
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\animtask-context-poses-2000943-v1-converted-a\\result.json",
+        "bytes": 697963,
+        "sha256": "71161B110BD07FB2EC6EFE920A917AADE768B35B2C7A22D92791100C7FF4BCF9"
+      },
+      "demo": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-timing-timeline-pilot-2000943-v9\\pilot.dem",
+        "bytes": 19017405,
+        "sha256": "A1CC8DCA2403BB6E01AD60D709EC3AB1E0BCE4616D82F207F5DCA538BDF7B968"
+      },
+      "rows": [
+        {
+          "tick": 1773,
+          "mode": 2,
+          "version": 2,
+          "version_low16": 2,
+          "version_high16": 0,
+          "resource_index_bits": 10,
+          "resource_count": 976,
+          "resource_header_hex": "d00300000000000000609ed52a0300000004000000000000",
+          "context_reads_same_frame": true,
+          "pose_and_context_same_display_frame": false,
+          "pose_and_context_same_tick_and_time": true
+        },
+        {
+          "tick": 1774,
+          "mode": 2,
+          "version": 2,
+          "version_low16": 2,
+          "version_high16": 0,
+          "resource_index_bits": 10,
+          "resource_count": 976,
+          "resource_header_hex": "d0030000000000000040b8bf2a0300000004000000000000",
+          "context_reads_same_frame": true,
+          "pose_and_context_same_display_frame": true,
+          "pose_and_context_same_tick_and_time": true
+        },
+        {
+          "tick": 1773,
+          "mode": 3,
+          "version": 2,
+          "version_low16": 2,
+          "version_high16": 0,
+          "resource_index_bits": 10,
+          "resource_count": 976,
+          "resource_header_hex": "d00300000000000000a03f1b2a0300000004000000000000",
+          "context_reads_same_frame": true,
+          "pose_and_context_same_display_frame": false,
+          "pose_and_context_same_tick_and_time": true
+        },
+        {
+          "tick": 1774,
+          "mode": 3,
+          "version": 2,
+          "version_low16": 2,
+          "version_high16": 0,
+          "resource_index_bits": 10,
+          "resource_count": 976,
+          "resource_header_hex": "d00300000000000000809ed52a0300000004000000000000",
+          "context_reads_same_frame": true,
+          "pose_and_context_same_display_frame": true,
+          "pose_and_context_same_tick_and_time": true
+        }
+      ],
+      "owned_process_closed": true,
+      "process_exit_code": 0
+    },
+    {
+      "kind": "genuine",
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\animtask-context-poses-2000943-v1-genuine-a\\result.json",
+        "bytes": 711007,
+        "sha256": "22E466EFA0C2810E81E69A5C0B10F50B5FF9D04D856DF8D916F09AB9F232FA92"
+      },
+      "demo": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\stationary-c4-ak-view-control-2000943-v1\\source-control.dem",
+        "bytes": 929225,
+        "sha256": "2C2201CE7488080C68007B7781DF0FDE76363866DD41022232113FDD88652415"
+      },
+      "rows": [
+        {
+          "tick": 1767,
+          "mode": 2,
+          "version": 65539,
+          "version_low16": 3,
+          "version_high16": 1,
+          "resource_index_bits": 11,
+          "resource_count": 1041,
+          "resource_header_hex": "110400000000000000406df7690300000008000000000000",
+          "context_reads_same_frame": true,
+          "pose_and_context_same_display_frame": false,
+          "pose_and_context_same_tick_and_time": true
+        },
+        {
+          "tick": 1768,
+          "mode": 2,
+          "version": 65539,
+          "version_low16": 3,
+          "version_high16": 1,
+          "resource_index_bits": 11,
+          "resource_count": 1041,
+          "resource_header_hex": "110400000000000000806cf7690300000008000000000000",
+          "context_reads_same_frame": true,
+          "pose_and_context_same_display_frame": true,
+          "pose_and_context_same_tick_and_time": true
+        },
+        {
+          "tick": 1767,
+          "mode": 3,
+          "version": 65539,
+          "version_low16": 3,
+          "version_high16": 1,
+          "resource_index_bits": 11,
+          "resource_count": 1041,
+          "resource_header_hex": "110400000000000000c06ff7690300000008000000000000",
+          "context_reads_same_frame": true,
+          "pose_and_context_same_display_frame": true,
+          "pose_and_context_same_tick_and_time": true
+        },
+        {
+          "tick": 1768,
+          "mode": 3,
+          "version": 65539,
+          "version_low16": 3,
+          "version_high16": 1,
+          "resource_index_bits": 11,
+          "resource_count": 1041,
+          "resource_header_hex": "110400000000000000c06df7690300000008000000000000",
+          "context_reads_same_frame": true,
+          "pose_and_context_same_display_frame": true,
+          "pose_and_context_same_tick_and_time": true
+        }
+      ],
+      "owned_process_closed": true,
+      "process_exit_code": 0
+    }
+  ],
+  "new_native_samples": 8,
+  "static_evidence": [
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\current-animtask-readers-2000943-v1\\context-flow.json",
+      "bytes": 52750,
+      "sha256": "286ED7E750995BAC427AAB89F77F794E736E433E59130F02EC32FC7959C2EA57"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\current-animtask-readers-2000943-v1\\apply-recipe.json",
+      "bytes": 36545,
+      "sha256": "6F11998337F9FB919F2AE3FD81C2B8BF1E1E64258B9CDAA9AD8FE73E019C8DD8"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\current-animtask-readers-2000943-v1\\resource-context-build.json",
+      "bytes": 48045,
+      "sha256": "83A2BBF78356FE651988A43EE8B2C221BD60CC315EB269B8A68EEC9EB95AF849"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\current-animtask-readers-2000943-v1\\mask-reader-full.json",
+      "bytes": 51493,
+      "sha256": "56B61699EDFE477D2659D3AA6F139EEEB2A5252C78A564AB6D61906A9A39EF8F"
+    }
+  ],
+  "dataflow": "Controller context at+458 is passed as argument8 to graph-instance wrapper12dcd80; task-system12f04b0 passes it to reader constructor12e2110, which stores it at stream+20. Sample deserialize138ead0 reads its resource-index width from context+208 and table from+1f8. Current resource builder12e4910 computes width=bit_length(count at+1f0).",
+  "version_dataflow": "Caller9288f6/928902 splits the32-bit recipe version into low16 and high16 and passes both to the graph/task readers. These are3/1 for65539 and2/0 for2; flag meanings are not yet qualified.",
+  "tests": {
+    "passed": 14,
+    "exit_code": 0,
+    "command": "python -B -m unittest tools.upgrader.current_capture_2000939.test_readonly_animtask_context_2000943_v1 tools.upgrader.current_capture_2000939.test_observer_preroll_2000943_v1 tools.upgrader.current_capture_2000939.test_owned_frame_time_2000943_v1"
+  },
+  "findings": [
+    "The installed client uses a976-resource10-bit context for this converted version2 recipe and a1041-resource11-bit context for the genuine version65539 control.",
+    "The historical parser failing on genuine bytes does not prove corruption in the converted demo: the client supplies different contexts and the converted10-bit encoding matches its observed context.",
+    "The resource-count headers fit the current builder/read code and observed widths. No resource-table entries were dereferenced in this capture.",
+    "Context reads are individually paired within one frame. Three pose/context pairs straddle adjacent display frames but all have the same native tick/time and exact living pawn/weapon generation; do not claim one shared display frame."
+  ],
+  "limitations": [
+    "Two adjacent draw ticks of one AK generation in each recording; no universal width or all-weapon qualification.",
+    "Mask-name and bone-index context widths and full current recipe decoding are still unresolved.",
+    "No claim of cause or repair for the third-person draw discrepancy, original pose accuracy or renderer submission."
+  ],
+  "next": "Read the current mask-index width (native mask reader uses context+1c8) and recover resource identities/mappings. Decode both task streams under their individually witnessed contexts, then compare secondary-skeleton sampling and SnapWeapon behavior.",
+  "retention": "Keep these two bounded native result files and compact code/context evidence as current format-calibration inputs. No raw frames, full field dumps or copied runtime trees are retained.",
+  "frames_saved": 0,
+  "fields_modified": false,
+  "task_layout_qualified": false,
+  "conversion_qualified": false,
+  "promoted": false
+}
