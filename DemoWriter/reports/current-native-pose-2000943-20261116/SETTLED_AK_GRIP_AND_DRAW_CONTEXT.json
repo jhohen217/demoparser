@@ -1,0 +1,686 @@
+{
+  "schema": "settled-ak-native-grip-and-draw-context.v1",
+  "recorded_on": "2026-11-17",
+  "producer": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\summarize_settled_ak_grip_2000943_v1.py",
+    "bytes": 9919,
+    "sha256": "AF29E0A11793F73469DD352D2CDB9E1353FC8784AC97627B88A0005A3FC33F26"
+  },
+  "prior_draw_diagnostic": {
+    "path": "D:\\demoparser\\DemoWriter\\reports\\current-native-pose-2000943-20261116\\MATCHED_AK_GRIP_DIAGNOSTIC.json",
+    "bytes": 8404,
+    "sha256": "E076DCAC1FDD2B203633C4DC22BF7BBCFFC1A1A557050E7B15C5DB30D7B90D4A"
+  },
+  "observations": [
+    {
+      "kind": "idle_converted",
+      "observations": [
+        {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\settled-ak-poses-2000943-v1-converted-a\\result.json",
+          "bytes": 1509476,
+          "sha256": "0185CCA3F01D72375A60408F2A3FCBE4C783D5BA4AB4A1544E42D09D65FA06A3"
+        },
+        {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\settled-ak-poses-2000943-v1-converted-b\\result.json",
+          "bytes": 1509533,
+          "sha256": "DD1D54C15BF710871C3459B8B20AE463D90072BFB5263F219E700D8F1FB6822A"
+        }
+      ],
+      "repeatability": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\settled-ak-converted-repeatability-2000943-v1.json",
+        "bytes": 24672,
+        "sha256": "FBBDBD6EE26C88D37A938D15B5C16507B2BAA2D97232DC921004ED40538B19CB"
+      },
+      "samples_per_run": 8,
+      "maximum_repeat_position": 0.0,
+      "maximum_repeat_angle": 3.709742283361091e-05,
+      "owned_settings_restored": true,
+      "owned_processes_closed": true
+    },
+    {
+      "kind": "idle_genuine",
+      "observations": [
+        {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\settled-ak-poses-2000943-v1-genuine-a\\result.json",
+          "bytes": 1440295,
+          "sha256": "09C20E913663E80C2680E656BCF01806BBD60D7DF548D5AA01234CEFC0EA8303"
+        },
+        {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\settled-ak-poses-2000943-v1-genuine-b\\result.json",
+          "bytes": 1440309,
+          "sha256": "566DD55DF76AA459B4972016DC42F8303FABC2C3FD8B11131ED4DE126368BF26"
+        }
+      ],
+      "repeatability": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\settled-ak-genuine-repeatability-2000943-v1.json",
+        "bytes": 24318,
+        "sha256": "5532E8AB36CB46E258F241E505B5C965A852B94BD36537320CB2114776994ABC"
+      },
+      "samples_per_run": 8,
+      "maximum_repeat_position": 0.0,
+      "maximum_repeat_angle": 1.7075472925031877e-06,
+      "owned_settings_restored": true,
+      "owned_processes_closed": true
+    },
+    {
+      "kind": "draw_genuine",
+      "observations": [
+        {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\idle-c4-ak-draw-poses-2000943-v1-genuine-a\\result.json",
+          "bytes": 704134,
+          "sha256": "4DA45BAE529DA3B13DF42B3284AD3ABA889DD07ACE88EBD1C1F9548227DA53D3"
+        },
+        {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\idle-c4-ak-draw-poses-2000943-v1-genuine-b\\result.json",
+          "bytes": 704070,
+          "sha256": "606E7E28F3B3E6F416A32D03D73D778182F970B5AF1E7C3153AFDD1DBE7D8A6B"
+        }
+      ],
+      "repeatability": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\idle-c4-ak-draw-repeatability-2000943-v1.json",
+        "bytes": 13042,
+        "sha256": "0C863C8674E66C536855C349DDCCC5F9BC8330C7FE0679E287FD25EE41811193"
+      },
+      "samples_per_run": 4,
+      "maximum_repeat_position": 0.0,
+      "maximum_repeat_angle": 2.4148365394514667e-06,
+      "owned_settings_restored": true,
+      "owned_processes_closed": true
+    }
+  ],
+  "new_native_samples": 40,
+  "rows": [
+    {
+      "phase": "idle",
+      "mode": 2,
+      "converted_tick": 2000,
+      "genuine_tick": 900,
+      "converted_gameplay_state_age": 2.671875,
+      "genuine_gameplay_state_age": 3.359375,
+      "right_hand_relative_weapon_root_position_error": 0.00043736144122107925,
+      "right_hand_relative_weapon_root_angle_error": 1.7329712313881676e-05,
+      "converted_relative": {
+        "position": [
+          -7.496815542687441,
+          -0.02014812202438493,
+          2.2873326960129723
+        ],
+        "quaternion": [
+          0.21799011315009745,
+          -0.09280700458606563,
+          -0.9696491412090358,
+          -0.06039630304206556
+        ]
+      },
+      "genuine_relative": {
+        "position": [
+          -7.497085128504709,
+          -0.01984043615055195,
+          2.2871779771697804
+        ],
+        "quaternion": [
+          0.2179901595108094,
+          -0.09280713701843643,
+          -0.9696491148677807,
+          -0.06039635511372046
+        ]
+      }
+    },
+    {
+      "phase": "idle",
+      "mode": 3,
+      "converted_tick": 2000,
+      "genuine_tick": 900,
+      "converted_gameplay_state_age": 2.671875,
+      "genuine_gameplay_state_age": 3.359375,
+      "right_hand_relative_weapon_root_position_error": 0.00034469470966082174,
+      "right_hand_relative_weapon_root_angle_error": 7.636383641665691e-06,
+      "converted_relative": {
+        "position": [
+          -7.496801441176305,
+          -0.02047238356258163,
+          2.2874226688476367
+        ],
+        "quaternion": [
+          -0.2179914046424621,
+          0.09280682163339307,
+          0.9696489093422996,
+          0.06039564530330649
+        ]
+      },
+      "genuine_relative": {
+        "position": [
+          -7.496916850554177,
+          -0.020166987326452224,
+          2.287312087396546
+        ],
+        "quaternion": [
+          -0.21799141045855372,
+          0.09280687949739638,
+          0.9696489045935135,
+          0.06039561163565685
+        ]
+      }
+    },
+    {
+      "phase": "idle",
+      "mode": 2,
+      "converted_tick": 2001,
+      "genuine_tick": 901,
+      "converted_gameplay_state_age": 2.6875,
+      "genuine_gameplay_state_age": 3.375,
+      "right_hand_relative_weapon_root_position_error": 0.00043736144122107925,
+      "right_hand_relative_weapon_root_angle_error": 1.7329712313881676e-05,
+      "converted_relative": {
+        "position": [
+          -7.496815542687441,
+          -0.02014812202438493,
+          2.2873326960129723
+        ],
+        "quaternion": [
+          0.21799011315009745,
+          -0.09280700458606563,
+          -0.9696491412090358,
+          -0.06039630304206556
+        ]
+      },
+      "genuine_relative": {
+        "position": [
+          -7.497085128504709,
+          -0.01984043615055195,
+          2.2871779771697804
+        ],
+        "quaternion": [
+          0.2179901595108094,
+          -0.09280713701843643,
+          -0.9696491148677807,
+          -0.06039635511372046
+        ]
+      }
+    },
+    {
+      "phase": "idle",
+      "mode": 3,
+      "converted_tick": 2001,
+      "genuine_tick": 901,
+      "converted_gameplay_state_age": 2.6875,
+      "genuine_gameplay_state_age": 3.375,
+      "right_hand_relative_weapon_root_position_error": 0.0005116283659137189,
+      "right_hand_relative_weapon_root_angle_error": 3.99726572842234e-05,
+      "converted_relative": {
+        "position": [
+          -7.496968154041054,
+          -0.02055768202829572,
+          2.2874233023246253
+        ],
+        "quaternion": [
+          -0.217991387473724,
+          0.0928066612868684,
+          0.9696489226344184,
+          0.06039574026350891
+        ]
+      },
+      "genuine_relative": {
+        "position": [
+          -7.49677915199005,
+          -0.020083216958242722,
+          2.287392893332152
+        ],
+        "quaternion": [
+          -0.21799142074960237,
+          0.09280692982705321,
+          0.9696489031835431,
+          0.06039551978912239
+        ]
+      }
+    },
+    {
+      "phase": "idle",
+      "mode": 2,
+      "converted_tick": 2200,
+      "genuine_tick": 1000,
+      "converted_gameplay_state_age": 5.796875,
+      "genuine_gameplay_state_age": 4.921875,
+      "right_hand_relative_weapon_root_position_error": 0.00043736144122107925,
+      "right_hand_relative_weapon_root_angle_error": 1.7329712313881676e-05,
+      "converted_relative": {
+        "position": [
+          -7.496815542687441,
+          -0.02014812202438493,
+          2.2873326960129723
+        ],
+        "quaternion": [
+          0.21799011315009745,
+          -0.09280700458606563,
+          -0.9696491412090358,
+          -0.06039630304206556
+        ]
+      },
+      "genuine_relative": {
+        "position": [
+          -7.497085128504709,
+          -0.01984043615055195,
+          2.2871779771697804
+        ],
+        "quaternion": [
+          0.2179901595108094,
+          -0.09280713701843643,
+          -0.9696491148677807,
+          -0.06039635511372046
+        ]
+      }
+    },
+    {
+      "phase": "idle",
+      "mode": 3,
+      "converted_tick": 2200,
+      "genuine_tick": 1000,
+      "converted_gameplay_state_age": 5.796875,
+      "genuine_gameplay_state_age": 4.921875,
+      "right_hand_relative_weapon_root_position_error": 0.0004516935084087793,
+      "right_hand_relative_weapon_root_angle_error": 2.4685724843160074e-05,
+      "converted_relative": {
+        "position": [
+          -7.496789269980793,
+          -0.020294323812462878,
+          2.287396991681032
+        ],
+        "quaternion": [
+          -0.2179915320642321,
+          0.0928067069129568,
+          0.9696488980199983,
+          0.06039554345201825
+        ]
+      },
+      "genuine_relative": {
+        "position": [
+          -7.497136236063933,
+          -0.020082079478932646,
+          2.287200538364508
+        ],
+        "quaternion": [
+          -0.21799149769500434,
+          0.09280689082997093,
+          0.9696488815727022,
+          0.06039564894899396
+        ]
+      }
+    },
+    {
+      "phase": "idle",
+      "mode": 2,
+      "converted_tick": 2201,
+      "genuine_tick": 1001,
+      "converted_gameplay_state_age": 5.8125,
+      "genuine_gameplay_state_age": 4.9375,
+      "right_hand_relative_weapon_root_position_error": 0.00043736144122107925,
+      "right_hand_relative_weapon_root_angle_error": 1.7329712313881676e-05,
+      "converted_relative": {
+        "position": [
+          -7.496815542687441,
+          -0.02014812202438493,
+          2.2873326960129723
+        ],
+        "quaternion": [
+          0.21799011315009745,
+          -0.09280700458606563,
+          -0.9696491412090358,
+          -0.06039630304206556
+        ]
+      },
+      "genuine_relative": {
+        "position": [
+          -7.497085128504709,
+          -0.01984043615055195,
+          2.2871779771697804
+        ],
+        "quaternion": [
+          0.2179901595108094,
+          -0.09280713701843643,
+          -0.9696491148677807,
+          -0.06039635511372046
+        ]
+      }
+    },
+    {
+      "phase": "idle",
+      "mode": 3,
+      "converted_tick": 2201,
+      "genuine_tick": 1001,
+      "converted_gameplay_state_age": 5.8125,
+      "genuine_gameplay_state_age": 4.9375,
+      "right_hand_relative_weapon_root_position_error": 0.00039329989374787064,
+      "right_hand_relative_weapon_root_angle_error": 3.3721357103364706e-05,
+      "converted_relative": {
+        "position": [
+          -7.496825417505169,
+          -0.02042987922858297,
+          2.287423229286898
+        ],
+        "quaternion": [
+          -0.2179916437927154,
+          0.09280680043015471,
+          0.9696488557697202,
+          0.06039567480324959
+        ]
+      },
+      "genuine_relative": {
+        "position": [
+          -7.496839139591999,
+          -0.02004862863775736,
+          2.2873276024195945
+        ],
+        "quaternion": [
+          -0.2179914234168055,
+          0.09280693632929517,
+          0.9696489005981918,
+          0.06039554167820024
+        ]
+      }
+    },
+    {
+      "phase": "draw_label_aligned",
+      "mode": 2,
+      "converted_tick": 1773,
+      "genuine_tick": 629,
+      "converted_gameplay_state_age": 0.015625,
+      "genuine_gameplay_state_age": 0.03125,
+      "right_hand_relative_weapon_root_position_error": 0.0003851715103209996,
+      "right_hand_relative_weapon_root_angle_error": 1.01019860158646e-05,
+      "converted_relative": {
+        "position": [
+          -7.2886473239762175,
+          -0.33063794691280296,
+          2.195034561470952
+        ],
+        "quaternion": [
+          0.21986833788627314,
+          -0.09511306099604415,
+          -0.9694872351936773,
+          -0.052018462295710666
+        ]
+      },
+      "genuine_relative": {
+        "position": [
+          -7.288768837707228,
+          -0.3302760430688463,
+          2.1950857192002626
+        ],
+        "quaternion": [
+          0.2198683044731562,
+          -0.09511310258505629,
+          -0.9694872423794818,
+          -0.0520183935562379
+        ]
+      }
+    },
+    {
+      "phase": "draw_label_aligned",
+      "mode": 3,
+      "converted_tick": 1773,
+      "genuine_tick": 629,
+      "converted_gameplay_state_age": 0.015625,
+      "genuine_gameplay_state_age": 0.03125,
+      "right_hand_relative_weapon_root_position_error": 1.881486759404287,
+      "right_hand_relative_weapon_root_angle_error": 7.800360754198195,
+      "converted_relative": {
+        "position": [
+          17.85368677804477,
+          -8.346197457555645,
+          6.495946592788131
+        ],
+        "quaternion": [
+          -0.6432380293212477,
+          0.570485609166303,
+          0.3122700080019352,
+          0.40407728155829425
+        ]
+      },
+      "genuine_relative": {
+        "position": [
+          17.22964427698524,
+          -8.940681740480859,
+          4.823477812798529
+        ],
+        "quaternion": [
+          -0.6136731325568368,
+          0.5489914898277031,
+          0.35398873351132804,
+          0.44351505839338107
+        ]
+      }
+    },
+    {
+      "phase": "draw_label_aligned",
+      "mode": 2,
+      "converted_tick": 1774,
+      "genuine_tick": 630,
+      "converted_gameplay_state_age": 0.03125,
+      "genuine_gameplay_state_age": 0.046875,
+      "right_hand_relative_weapon_root_position_error": 0.00047425388370482004,
+      "right_hand_relative_weapon_root_angle_error": 3.0640840678340816e-05,
+      "converted_relative": {
+        "position": [
+          -7.318185580553823,
+          -0.2978421496009564,
+          2.181456373808152
+        ],
+        "quaternion": [
+          0.22110205524623883,
+          -0.09462762457216765,
+          -0.9691926676776943,
+          -0.05315135702419091
+        ]
+      },
+      "genuine_relative": {
+        "position": [
+          -7.3182633667117445,
+          -0.29737505658807817,
+          2.181430102585011
+        ],
+        "quaternion": [
+          0.22110218059974973,
+          -0.0946277354123495,
+          -0.9691926395935095,
+          -0.05315115034062158
+        ]
+      }
+    },
+    {
+      "phase": "draw_label_aligned",
+      "mode": 3,
+      "converted_tick": 1774,
+      "genuine_tick": 630,
+      "converted_gameplay_state_age": 0.03125,
+      "genuine_gameplay_state_age": 0.046875,
+      "right_hand_relative_weapon_root_position_error": 2.746444963640479,
+      "right_hand_relative_weapon_root_angle_error": 9.548244228425476,
+      "converted_relative": {
+        "position": [
+          17.82342171642361,
+          -8.930415138049666,
+          8.15091889054229
+        ],
+        "quaternion": [
+          -0.659409655670189,
+          0.583262589270072,
+          0.28046555198466416,
+          0.3825215446439998
+        ]
+      },
+      "genuine_relative": {
+        "position": [
+          17.203558013773804,
+          -9.347201435827095,
+          5.5080004070418225
+        ],
+        "quaternion": [
+          -0.627925041367584,
+          0.557334553749115,
+          0.34071311483196215,
+          0.4230873562307135
+        ]
+      }
+    },
+    {
+      "phase": "draw_state_age_aligned",
+      "mode": 2,
+      "converted_tick": 1774,
+      "genuine_tick": 629,
+      "converted_gameplay_state_age": 0.03125,
+      "genuine_gameplay_state_age": 0.03125,
+      "right_hand_relative_weapon_root_position_error": 0.04585914588178234,
+      "right_hand_relative_weapon_root_angle_error": 0.20267522259926682,
+      "converted_relative": {
+        "position": [
+          -7.318185580553823,
+          -0.2978421496009564,
+          2.181456373808152
+        ],
+        "quaternion": [
+          0.22110205524623883,
+          -0.09462762457216765,
+          -0.9691926676776943,
+          -0.05315135702419091
+        ]
+      },
+      "genuine_relative": {
+        "position": [
+          -7.288768837707228,
+          -0.3302760430688463,
+          2.1950857192002626
+        ],
+        "quaternion": [
+          0.2198683044731562,
+          -0.09511310258505629,
+          -0.9694872423794818,
+          -0.0520183935562379
+        ]
+      }
+    },
+    {
+      "phase": "draw_state_age_aligned",
+      "mode": 3,
+      "converted_tick": 1774,
+      "genuine_tick": 629,
+      "converted_gameplay_state_age": 0.03125,
+      "genuine_gameplay_state_age": 0.03125,
+      "right_hand_relative_weapon_root_position_error": 3.3800208840431774,
+      "right_hand_relative_weapon_root_angle_error": 12.762960283823354,
+      "converted_relative": {
+        "position": [
+          17.82342171642361,
+          -8.930415138049666,
+          8.15091889054229
+        ],
+        "quaternion": [
+          -0.659409655670189,
+          0.583262589270072,
+          0.28046555198466416,
+          0.3825215446439998
+        ]
+      },
+      "genuine_relative": {
+        "position": [
+          17.22964427698524,
+          -8.940681740480859,
+          4.823477812798529
+        ],
+        "quaternion": [
+          -0.6136731325568368,
+          0.5489914898277031,
+          0.35398873351132804,
+          0.44351505839338107
+        ]
+      }
+    }
+  ],
+  "original_source_motion": [
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\settled-ak-source-motion-2000943-v1\\report.json",
+      "bytes": 17769,
+      "sha256": "5AFA3280B4962F6C050CD02EEA56E64FD6693D303ECBAE635159CDC79D80B056"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ak-switch-source-motion-2000943-v1\\report.json",
+      "bytes": 18371,
+      "sha256": "14B9F2C1B63073CE19B8D72ED96AE8A3548EB9D2E9D07BA21683A6F4D696FF8D"
+    }
+  ],
+  "settled_source_weapon_state": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\settled-ak-source-motion-2000943-v1\\weapon-state.json",
+    "bytes": 10117,
+    "sha256": "A872CC3BF94F60C0AF03F35D4105E79312512CD9830AA6065B3CA43C2776F012"
+  },
+  "genuine_outgoing_c4_state": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ak-switch-source-motion-2000943-v1\\genuine-outgoing-c4-states.json",
+    "bytes": 2440,
+    "sha256": "43E92FE35141008AAD5F8071D6A780688C8B528A39D774D46D9E8B7D632AC778"
+  },
+  "converted_timing_trace": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\legacy-r22-timing-trace-2000943-v30\\302-21.json",
+    "bytes": 602836,
+    "sha256": "D75E00F5A4D3F8D4EC9C61032032FA380507F0C744978F021E0E5E33088DF32D"
+  },
+  "converted_signals": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\legacy-r22-timing-signals-2000943-v3\\signals.json",
+    "bytes": 99537,
+    "sha256": "2FD568C5EF691FA772DB80EB5DF7580C25518BE0D08FA5BB2FF13A02FFE0DDCD"
+  },
+  "maxima": {
+    "idle": {
+      "2": {
+        "position": 0.00043736144122107925,
+        "angle_degrees": 1.7329712313881676e-05
+      },
+      "3": {
+        "position": 0.0005116283659137189,
+        "angle_degrees": 3.99726572842234e-05
+      }
+    },
+    "draw_label_aligned": {
+      "2": {
+        "position": 0.00047425388370482004,
+        "angle_degrees": 3.0640840678340816e-05
+      },
+      "3": {
+        "position": 2.746444963640479,
+        "angle_degrees": 9.548244228425476
+      }
+    },
+    "draw_state_age_aligned": {
+      "2": {
+        "position": 0.04585914588178234,
+        "angle_degrees": 0.20267522259926682
+      },
+      "3": {
+        "position": 3.3800208840431774,
+        "angle_degrees": 12.762960283823354
+      }
+    }
+  },
+  "correction": {
+    "previous_claim": "Interrupted C4 draw to AK draw",
+    "corrected_source_context": "Converted pawn302 tick1773 switches from a long-held idle C4 (source hold begins1281; built outgoing state50 at1772). Genuine tick2428 switches after8 ticks of C4 draw (native source state11 at2427). The earlier30-degree comparison did not match outgoing action phase.",
+    "new_control": "Genuine tick629 switches from idle C4 (native source state50 at628); same Phoenix model/rig and AK, both stationary/standing. Native gameplay-state ages are2/64 and3/64 at629/630 versus1/64 and2/64 at converted1773/1774. Report label-aligned rows separately from the one equal-state-age pair1774/629; equal state age is not a clip-phase proof.",
+    "unsupported_inference_withdrawn": "The earlier diagnostic does not establish a30-degree conversion error for matched C4-to-AK draw."
+  },
+  "findings": [
+    "Both independently repeated settled-idle pairs match hand-relative weapon placement closely in actual HUD and world roles.",
+    "Correcting the outgoing C4 phase reduces the label-aligned third-person draw difference to9.55degrees, but state ages differ by one tick. The equal-state-age pair is12.76degrees apart. Neither comparison qualifies draw accuracy or justifies an attachment-transform rewrite.",
+    "Both sources are stationary, grounded, standing and healthy. Converted draw eye pitch/yaw0.09681702/-37.642242 and body yaw-47.999954 differ from genuine0/-23.99997 with body yaw-23.99997.",
+    "The earlier movement confound is eliminated at these ticks; aim/body-relative orientation and exact pre-switch animation history are still unmatched."
+  ],
+  "next": "Record a source-derived stationary view/body-history control; verify resulting source angles, outgoing state and actual timing-vector phase before scoring draw accuracy. Distinguish gameplay-state timestamp from sampled clip phase. Then measure continuous transition seams and remaining weapon families; keep source semantics and unknown-state refusals.",
+  "retention": {
+    "keep": "Six new bounded numeric pose result files are the only fresh independent repeat controls for idle and the corrected outgoing-phase draw comparison; retain with original control DEM, v9 candidate and compact source audits until a broader qualified replacement exists.",
+    "no_raw_frames": true,
+    "no_runtime_tree_copies": true
+  },
+  "converter_modified": false,
+  "frames_saved": 0,
+  "renderer_qualified": false,
+  "grip_accuracy_qualified": false,
+  "conversion_qualified": false,
+  "promoted": false
+}
