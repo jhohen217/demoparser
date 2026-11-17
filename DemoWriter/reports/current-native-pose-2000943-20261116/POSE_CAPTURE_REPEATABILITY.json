@@ -1,0 +1,58 @@
+{
+  "schema": "native-paused-weapon-pose-repeatability-followup.v1",
+  "recorded_on": "2026-11-17",
+  "producer": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\summarize_weapon_pose_settle_repeat_2000943_v1.py",
+    "bytes": 4926,
+    "sha256": "CFF1650B36E6ED2D19EEC59CC2B241FE67ED84745739EA12813757820D388AD7"
+  },
+  "timing_qualification": {
+    "path": "D:\\demoparser\\DemoWriter\\reports\\current-native-pose-2000943-20261116\\RELOAD_GRENADE_SWITCH_QUALIFICATION.json",
+    "bytes": 20488,
+    "sha256": "EE07C28E3880667538327EE0ED4FBA7A549E7C9E93C9B4BD19101A4BD78D71AB"
+  },
+  "initial_comparison": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\reload-grenade-pose-baseline-comparison-2000943-v1.json",
+    "bytes": 96542,
+    "sha256": "10E99171FF233EEFD540B58BB99B9032D82A21CEC7116A08DC04FCCBFAC82856"
+  },
+  "short_control": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\weapon-pose-repeat-comparison-2000943-v1.json",
+    "bytes": 21232,
+    "sha256": "CA6C58560000A4F94F0EF6217CC87EB0B831A1EE902FBD602EDD2F38EB14CD15"
+  },
+  "settled_control": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\weapon-pose-settle-repeat-comparison-2000943-v1.json",
+    "bytes": 9900,
+    "sha256": "C713BAB6EF5766A24E814B2F628310337ADF419AC4316C2539C25DB312092252"
+  },
+  "pawn": 302,
+  "ticks": [
+    1773,
+    1774
+  ],
+  "observer_modes": [
+    2,
+    3
+  ],
+  "same_demo_unsmoothed": {
+    "maximum_weapon_angle": 70.06963374199553,
+    "maximum_weapon_position": 6.39566167680411,
+    "maximum_pawn_position": 0.0
+  },
+  "same_demo_one_second_settle": {
+    "maximum_weapon_angle": 16.9559880777988,
+    "maximum_weapon_position": 1.5253335133703214,
+    "maximum_pawn_position": 0.0
+  },
+  "facts": "Identical demo bytes, selected source pawn/weapon handles, gameplay state/timestamps, rig identities, observer modes and console labels. Independent owned processes use the same reader/capture. World weapon cached transforms still vary; body joint positions repeat exactly in these cases.",
+  "conclusion": "The paused-label/model/state gates do not establish repeatable evaluated weapon pose. The timing-rule/model qualification remains scoped; attachment/grip accuracy and continuous seams remain unqualified.",
+  "next": "Test a guarded preselected-observer/preroll capture and record evaluated weapon phase. Reuse same-candidate repeats and genuine playback before accepting a pose improvement; do not change converter fields to compensate for unqualified cached samples.",
+  "all_owned_sessions_closed_zero": true,
+  "frames_saved": 0,
+  "process_memory_writes": 0,
+  "dll_injection": false,
+  "native_pose_qualified": false,
+  "conversion_qualified": false,
+  "promoted": false
+}

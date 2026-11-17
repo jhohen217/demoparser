@@ -26,6 +26,16 @@ def advance(sequence,tick=1,**values):
 
 
 class SourceWeaponTimingSequenceTests(unittest.TestCase):
+    def test_reload_to_grenade_does_not_accept_an_unqualified_dropped_gun(self):
+        sequence,profile=fixture()
+        with patch('tools.upgrader.gun_timing_clock_v1.gun_action_profile',return_value=profile):
+            advance(sequence,seed='static_idle');advance(sequence,2,action='reload')
+            with patch('tools.upgrader.source_weapon_timing_sequence_v1.compiled_kind',return_value='grenade'):
+                with self.assertRaisesRegex(ValueError,'Outgoing gun action/draw'):
+                    advance(sequence,3,weapon_handle=124,weapon='weapon_hegrenade',seed='draw',
+                        outgoing_disposition='dropped_outgoing')
+            self.assertEqual(sequence.clock.next_tick,3)
+
     def test_c4_support_does_not_turn_reload_or_dropped_gun_contexts_into_idle(self):
         for dropped in(False,True):
             sequence,profile=fixture()

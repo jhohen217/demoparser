@@ -2,7 +2,12 @@
 from .installed_item_models_v1 import weapon_controls
 
 
-def plan(team, dwell, repeats, *, gun):
+CASE_NAMES=tuple(action+':'+target for action,targets in(
+    ('fire',('gun','knife','grenade')),('reload',('gun','knife','grenade')),
+    ('knife_primary',('gun','grenade')),('knife_secondary',('gun','grenade')))for target in targets)
+
+
+def plan(team, dwell, repeats, *, gun, requested_cases=None):
     if team != 2 or not .08 <= dwell <= .4 or type(repeats) is not int or not 3 <= repeats <= 4:
         raise ValueError('Bounded stationary T action-switch calibration required')
     knife = 'knife_t'
@@ -10,9 +15,10 @@ def plan(team, dwell, repeats, *, gun):
     weapons = {w['weapon']:dict(w) for w in inventory['weapons']}
     if weapons[gun]['gear_slot'] != 'primary': raise ValueError('One primary gun required')
     weapons['hegrenade']['select_command'] = 'slot6'
-    cases = [('fire',target) for target in ('gun','knife','grenade')]
-    cases += [('reload',target) for target in ('gun','knife')]
-    cases += [(action,target) for action in ('knife_primary','knife_secondary') for target in ('gun','grenade')]
+    if requested_cases is not None and (not isinstance(requested_cases,(list,tuple)) or not requested_cases
+        or any(name not in CASE_NAMES for name in requested_cases)or len(set(requested_cases))!=len(requested_cases)):
+        raise ValueError('Unique supported action-switch cases required')
+    cases=[tuple(name.split(':'))for name in CASE_NAMES if requested_cases is None or name in requested_cases]
     rows = []
     for repeat in range(repeats):
         for action,target in cases:

@@ -1,0 +1,50 @@
+{
+  "schema": "reload-grenade-retention-summary.v1",
+  "qualification": {
+    "path": "D:\\demoparser\\DemoWriter\\reports\\current-native-pose-2000943-20261116\\RELOAD_GRENADE_SWITCH_QUALIFICATION.json",
+    "bytes": 20488,
+    "sha256": "EE07C28E3880667538327EE0ED4FBA7A549E7C9E93C9B4BD19101A4BD78D71AB"
+  },
+  "plan": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\reload-grenade-retirement-2000943-v1\\plan.json",
+    "bytes": 13580,
+    "sha256": "FAED3E792AF38C50A31FC12E7D216CD917B0FAE1DD682DB1DE577ADD3331CE84"
+  },
+  "results": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\reload-grenade-retirement-2000943-v1\\results.json",
+    "bytes": 2909,
+    "sha256": "BBFFD71830EC7DCDEAB0C34C65A63743E1AC7D4A08A3F21C02A98E7F50A77798"
+  },
+  "metadata": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\reload-grenade-retirement-2000943-v1\\metadata.json",
+    "bytes": 16986,
+    "sha256": "58784A15F56B5336237C5BB9AABC4A2FF6E4B675478590F40FC2D5C0AF27962C"
+  },
+  "deleted_files": 25,
+  "deleted_bytes": 64083943,
+  "retained_failures": [],
+  "free_bytes": 320138272768,
+  "current_candidate": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-timing-timeline-pilot-2000943-v9\\pilot.dem",
+    "bytes": 19017405,
+    "sha256": "A1CC8DCA2403BB6E01AD60D709EC3AB1E0BCE4616D82F207F5DCA538BDF7B968"
+  },
+  "current_trace": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\legacy-r22-timing-trace-2000943-v30\\trace.json",
+    "bytes": 38815,
+    "sha256": "B1D11A27EDA9D5785F72E72C6EC6480020E31A388016A380B75E36BADAD730D2"
+  },
+  "current_signals": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\legacy-r22-timing-signals-2000943-v3\\signals.json",
+    "bytes": 99537,
+    "sha256": "2FD568C5EF691FA772DB80EB5DF7580C25518BE0D08FA5BB2FF13A02FFE0DDCD"
+  },
+  "pose_repeatability_followup": {
+    "path": "D:\\demoparser\\DemoWriter\\reports\\current-native-pose-2000943-20261116\\POSE_CAPTURE_REPEATABILITY.json",
+    "bytes": 2782,
+    "sha256": "8A956B57D47950A5FDF9240D3493572DE97D61C1789650EC0E3DC5CAC2FB5838"
+  },
+  "retained_pose_baselines": "Keep previous94/100-point sets for different sampled phases, previous86-point set because overlap poses do not repeat, current92-point set, and compact focused A/B/B +settle controls. Same-candidate paused weapon bones vary materially; these are needed to fix capture qualification.",
+  "retained_negative_fixture": "Unqualified mixed M4A4 control: source DEM, closed receipt, first bounded reference and compact tick1662 firing-return rejection. Later raw references retired; reproducible with the canonical collector.",
+  "retained_positive_inputs": "Original/public source demos, current v9/v30/v3, successful genuine controls and numeric references, canonical resources/tools and source changes. No raw images or copied runtimes generated."
+}

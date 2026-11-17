@@ -146,7 +146,7 @@ class SourceWeaponTimingSequence:
                 return self.clock.advance(tick)['payload'],'continue_gun_draw_return'
             phase=self.last['phase']
             if disposition=='owned' and (phase=='fire' and incoming_kind in('knife','grenade')
-                or phase=='reload' and incoming_kind=='knife'):
+                or phase=='reload' and incoming_kind in('knife','grenade')):
                 return self.clock.advance(tick)['payload'],'continue_owned_gun_'+phase
             if phase!='idle' and not(disposition=='owned' and incoming_kind=='gun' and phase in('fire','reload')):
                 raise ValueError('Outgoing gun action/draw phase needs native qualification')

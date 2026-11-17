@@ -171,6 +171,9 @@ def main():
     parser.add_argument('--scope-early-draw',action='store_true',help='Hold scope input across the AWP deploy cooldown boundary')
     parser.add_argument('--draw-switch-control',action='store_true',help='Record graph-family rapid draw/switch inputs for offline qualification')
     parser.add_argument('--action-switch-control',action='store_true',help='Record source fire/reload/knife-action switch calibration')
+    from ..action_switch_matrix_v1 import CASE_NAMES
+    parser.add_argument('--action-switch-cases',nargs='+',choices=CASE_NAMES,
+                        help='Optional explicit action/family subset; each requested case still needs all repeats and source verification')
     parser.add_argument('--return-reload-control',action='store_true',help='Reload at three compiled fire-return offsets, repeated independently')
     parser.add_argument('--switch-dwell',type=float,default=.125)
     parser.add_argument('--switch-repeats',type=int,default=3)
@@ -192,7 +195,7 @@ def main():
         elif args.action_switch_control:
             from ..action_switch_matrix_v1 import plan
             io.require(not args.switch_include_c4,'Action-switch calibration does not include C4')
-            switch_plan=plan(args.team,args.switch_dwell,args.switch_repeats,gun=weapons[0])
+            switch_plan=plan(args.team,args.switch_dwell,args.switch_repeats,gun=weapons[0],requested_cases=args.action_switch_cases)
             switch_plan_name='action_switch_matrix_v1.py'
         else:
             from ..return_reload_matrix_v1 import plan
@@ -201,6 +204,7 @@ def main():
             switch_plan_name='return_reload_matrix_v1.py'
     io.require(not args.switch_include_c4 or switch_plan,'C4 switch option requires draw-switch control')
     io.require(args.switch_phase=='draw'or args.draw_switch_control,'A non-default switch phase requires draw-switch control')
+    io.require(not args.action_switch_cases or args.action_switch_control,'Action-switch cases require action-switch control')
     io.require(not args.scope_control or (args.motion and weapons==['awp'] and not args.single_shots
         and not args.secondary_shots and not args.knife_deploy_control and 3<=args.scope_cycles<=5),'Scope control requires one AWP with three to five repeats and no other shot inputs')
     io.require(not args.scope_early_draw or args.scope_control,'Early scope needs the scope control')
