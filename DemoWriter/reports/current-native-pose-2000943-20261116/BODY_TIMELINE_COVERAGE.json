@@ -1,0 +1,1418 @@
+{
+  "schema": "r22-body-timeline-coverage-and-context-history.2000943.v1",
+  "source": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-timing-timeline-pilot-2000943-v9\\pilot.dem",
+    "bytes": 19017405,
+    "sha256": "A1CC8DCA2403BB6E01AD60D709EC3AB1E0BCE4616D82F207F5DCA538BDF7B968"
+  },
+  "census": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-body-recipe-census-2000943-v1\\census.json",
+    "bytes": 457668,
+    "sha256": "70BD9223C0CA7904B35A525B23FB15303F2FB990DEE04602F459A9EF4480DAAB"
+  },
+  "resident_verification": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-body-recipe-census-2000943-v1\\verification.json",
+    "bytes": 3663,
+    "sha256": "F1F20793F56E097E38627B7AEE8132B64ADEFB41710986FA3FA049D77D40D0EE"
+  },
+  "source_liveness": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-body-recipe-census-2000943-v1\\liveness.json",
+    "bytes": 2246,
+    "sha256": "18A0EE58F6CFAE078EBB1C40F5A117F1C40753CB3028400F22734678025777B1"
+  },
+  "graph_epochs": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-body-recipe-census-2000943-v1\\graph-epochs.json",
+    "bytes": 41601,
+    "sha256": "C6F35EDC3551DEB269BBF499D548E8513E9A9CFDD085B072D1F6F6895305A5EF"
+  },
+  "context_history": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-body-recipe-census-2000943-v1\\context-history-trace.json",
+    "bytes": 123327,
+    "sha256": "AA600F279E043D2B3CDD960036A5A8C3CBED1A0AD048AF969124DE58766A011A"
+  },
+  "counts": {
+    "exported_rows": 42845,
+    "empty_topology": 38,
+    "decoded": 41620,
+    "live_row": 41620,
+    "checkpoint_row": 10,
+    "empty_payload": 1187
+  },
+  "task_presence_counts": {
+    "1": 41620,
+    "5": 41620,
+    "7": 25019,
+    "8": 41590,
+    "10": 12714,
+    "14": 41620
+  },
+  "unique_topologies": 537,
+  "source_liveness_counts": {
+    "dead_empty": 1199,
+    "dead_no_export_row": 22815,
+    "live_empty": 26,
+    "live_recipe": 41620
+  },
+  "all_nonempty_recipes_decode_and_roundtrip": true,
+  "independent_resident_verification": {
+    "snapshots": 579,
+    "every_topology_sampled": true,
+    "checkpoint_neighbors_sampled": true,
+    "version_active_slot_topology_length_and_payload_bytes_equal": true
+  },
+  "source_epoch_audit": {
+    "snapshots": 65660,
+    "graph_iterations": {
+      "302": [
+        1
+      ],
+      "177": [
+        1
+      ],
+      "298": [
+        1
+      ],
+      "211": [
+        1
+      ],
+      "152": [
+        1
+      ],
+      "143": [
+        1
+      ],
+      "95": [
+        1
+      ],
+      "213": [
+        1
+      ],
+      "326": [
+        1
+      ],
+      "381": [
+        1
+      ]
+    },
+    "recipe_versions": {
+      "302": [
+        2
+      ],
+      "177": [
+        0,
+        2
+      ],
+      "298": [
+        0,
+        2
+      ],
+      "211": [
+        0,
+        2
+      ],
+      "152": [
+        0,
+        2
+      ],
+      "143": [
+        2
+      ],
+      "95": [
+        0,
+        2
+      ],
+      "213": [
+        0,
+        2
+      ],
+      "326": [
+        0,
+        2
+      ],
+      "381": [
+        0,
+        2
+      ]
+    }
+  },
+  "context_trace_counts": {
+    "live_recipes": 41620,
+    "graph_iteration_only_type_differs": 33899,
+    "alive_entry_reset_type_differs": 33342,
+    "reset_policy_ambiguous": 557
+  },
+  "actors": [
+    {
+      "actor": {
+        "controller": 4,
+        "controller_serial": 641,
+        "player": "Blind_AR",
+        "steam_id": "76561198803591222",
+        "pawn": 302,
+        "pawn_wire": 344366,
+        "team": 2
+      },
+      "counts": {
+        "live_recipes": 5286,
+        "graph_iteration_only_type_differs": 4769,
+        "alive_entry_reset_type_differs": 4769
+      },
+      "reset_policy_ambiguity_examples": [],
+      "checkpoints": [
+        {
+          "tick": 1,
+          "snapshots": {
+            "graph_iteration_only": {
+              "pawn_wire": 344366,
+              "tick": 1,
+              "context": {
+                "category": 0,
+                "type": 0
+              }
+            },
+            "alive_entry_reset": {
+              "pawn_wire": 344366,
+              "tick": 1,
+              "context": {
+                "category": 0,
+                "type": 0
+              }
+            }
+          }
+        },
+        {
+          "tick": 3841,
+          "snapshots": {
+            "graph_iteration_only": {
+              "pawn_wire": 344366,
+              "tick": 3841,
+              "context": {
+                "category": 3,
+                "type": 15
+              }
+            },
+            "alive_entry_reset": {
+              "pawn_wire": 344366,
+              "tick": 3841,
+              "context": {
+                "category": 3,
+                "type": 15
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "actor": {
+        "controller": 5,
+        "controller_serial": 492,
+        "player": "MichaelS",
+        "steam_id": "76561198150015289",
+        "pawn": 177,
+        "pawn_wire": 2228401,
+        "team": 3
+      },
+      "counts": {
+        "live_recipes": 2726,
+        "graph_iteration_only_type_differs": 1074,
+        "alive_entry_reset_type_differs": 1074
+      },
+      "reset_policy_ambiguity_examples": [],
+      "checkpoints": [
+        {
+          "tick": 1,
+          "snapshots": {
+            "graph_iteration_only": {
+              "pawn_wire": 2228401,
+              "tick": 1,
+              "context": {
+                "category": 0,
+                "type": 0
+              }
+            },
+            "alive_entry_reset": {
+              "pawn_wire": 2228401,
+              "tick": 1,
+              "context": {
+                "category": 0,
+                "type": 0
+              }
+            }
+          }
+        },
+        {
+          "tick": 3841,
+          "snapshots": {
+            "graph_iteration_only": {
+              "pawn_wire": 2228401,
+              "tick": 3841,
+              "context": {
+                "category": 3,
+                "type": 2
+              }
+            },
+            "alive_entry_reset": {
+              "pawn_wire": 2228401,
+              "tick": 3841,
+              "context": {
+                "category": 3,
+                "type": 2
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "actor": {
+        "controller": 6,
+        "controller_serial": 177,
+        "player": "tone_bone",
+        "steam_id": "76561198346649787",
+        "pawn": 298,
+        "pawn_wire": 15941930,
+        "team": 2
+      },
+      "counts": {
+        "live_recipes": 2130,
+        "graph_iteration_only_type_differs": 1712,
+        "alive_entry_reset_type_differs": 1712
+      },
+      "reset_policy_ambiguity_examples": [],
+      "checkpoints": [
+        {
+          "tick": 1,
+          "snapshots": {
+            "graph_iteration_only": {
+              "pawn_wire": 15941930,
+              "tick": 1,
+              "context": {
+                "category": 0,
+                "type": 0
+              }
+            },
+            "alive_entry_reset": {
+              "pawn_wire": 15941930,
+              "tick": 1,
+              "context": {
+                "category": 0,
+                "type": 0
+              }
+            }
+          }
+        },
+        {
+          "tick": 3841,
+          "snapshots": {
+            "graph_iteration_only": {
+              "pawn_wire": 15941930,
+              "tick": 3841,
+              "context": {
+                "category": 1,
+                "type": 15
+              }
+            },
+            "alive_entry_reset": {
+              "pawn_wire": 15941930,
+              "tick": 3841,
+              "context": {
+                "category": 1,
+                "type": 15
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "actor": {
+        "controller": 7,
+        "controller_serial": 976,
+        "player": "ezkillzx",
+        "steam_id": "76561198298492650",
+        "pawn": 211,
+        "pawn_wire": 13598931,
+        "team": 3
+      },
+      "counts": {
+        "live_recipes": 2384,
+        "graph_iteration_only_type_differs": 883,
+        "alive_entry_reset_type_differs": 883
+      },
+      "reset_policy_ambiguity_examples": [],
+      "checkpoints": [
+        {
+          "tick": 1,
+          "snapshots": {
+            "graph_iteration_only": {
+              "pawn_wire": 13598931,
+              "tick": 1,
+              "context": {
+                "category": 0,
+                "type": 0
+              }
+            },
+            "alive_entry_reset": {
+              "pawn_wire": 13598931,
+              "tick": 1,
+              "context": {
+                "category": 0,
+                "type": 0
+              }
+            }
+          }
+        },
+        {
+          "tick": 3841,
+          "snapshots": {
+            "graph_iteration_only": {
+              "pawn_wire": 13598931,
+              "tick": 3841,
+              "context": {
+                "category": 3,
+                "type": 2
+              }
+            },
+            "alive_entry_reset": {
+              "pawn_wire": 13598931,
+              "tick": 3841,
+              "context": {
+                "category": 3,
+                "type": 2
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "actor": {
+        "controller": 8,
+        "controller_serial": 444,
+        "player": "47roMAN",
+        "steam_id": "76561199390739842",
+        "pawn": 152,
+        "pawn_wire": 1654936,
+        "team": 2
+      },
+      "counts": {
+        "live_recipes": 3649,
+        "graph_iteration_only_type_differs": 3241,
+        "alive_entry_reset_type_differs": 3241
+      },
+      "reset_policy_ambiguity_examples": [],
+      "checkpoints": [
+        {
+          "tick": 1,
+          "snapshots": {
+            "graph_iteration_only": {
+              "pawn_wire": 1654936,
+              "tick": 1,
+              "context": {
+                "category": 1,
+                "type": 0
+              }
+            },
+            "alive_entry_reset": {
+              "pawn_wire": 1654936,
+              "tick": 1,
+              "context": {
+                "category": 1,
+                "type": 0
+              }
+            }
+          }
+        },
+        {
+          "tick": 3841,
+          "snapshots": {
+            "graph_iteration_only": {
+              "pawn_wire": 1654936,
+              "tick": 3841,
+              "context": {
+                "category": 3,
+                "type": 15
+              }
+            },
+            "alive_entry_reset": {
+              "pawn_wire": 1654936,
+              "tick": 3841,
+              "context": {
+                "category": 3,
+                "type": 15
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "actor": {
+        "controller": 9,
+        "controller_serial": 407,
+        "player": "m4d-_-",
+        "steam_id": "76561199048302779",
+        "pawn": 143,
+        "pawn_wire": 13877391,
+        "team": 2
+      },
+      "counts": {
+        "live_recipes": 6566,
+        "graph_iteration_only_type_differs": 6277,
+        "alive_entry_reset_type_differs": 6277
+      },
+      "reset_policy_ambiguity_examples": [],
+      "checkpoints": [
+        {
+          "tick": 1,
+          "snapshots": {
+            "graph_iteration_only": {
+              "pawn_wire": 13877391,
+              "tick": 1,
+              "context": {
+                "category": 3,
+                "type": 13
+              }
+            },
+            "alive_entry_reset": {
+              "pawn_wire": 13877391,
+              "tick": 1,
+              "context": {
+                "category": 3,
+                "type": 13
+              }
+            }
+          }
+        },
+        {
+          "tick": 3841,
+          "snapshots": {
+            "graph_iteration_only": {
+              "pawn_wire": 13877391,
+              "tick": 3841,
+              "context": {
+                "category": 2,
+                "type": 10
+              }
+            },
+            "alive_entry_reset": {
+              "pawn_wire": 13877391,
+              "tick": 3841,
+              "context": {
+                "category": 2,
+                "type": 10
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "actor": {
+        "controller": 10,
+        "controller_serial": 430,
+        "player": "JohnnyIce-",
+        "steam_id": "76561199055249021",
+        "pawn": 95,
+        "pawn_wire": 5357663,
+        "team": 3
+      },
+      "counts": {
+        "live_recipes": 6309,
+        "graph_iteration_only_type_differs": 6309,
+        "alive_entry_reset_type_differs": 6309
+      },
+      "reset_policy_ambiguity_examples": [],
+      "checkpoints": [
+        {
+          "tick": 1,
+          "snapshots": {
+            "graph_iteration_only": {
+              "pawn_wire": 5357663,
+              "tick": 1,
+              "context": {
+                "category": 3,
+                "type": 15
+              }
+            },
+            "alive_entry_reset": {
+              "pawn_wire": 5357663,
+              "tick": 1,
+              "context": {
+                "category": 3,
+                "type": 15
+              }
+            }
+          }
+        },
+        {
+          "tick": 3841,
+          "snapshots": {
+            "graph_iteration_only": {
+              "pawn_wire": 5357663,
+              "tick": 3841,
+              "context": {
+                "category": 3,
+                "type": 15
+              }
+            },
+            "alive_entry_reset": {
+              "pawn_wire": 5357663,
+              "tick": 3841,
+              "context": {
+                "category": 3,
+                "type": 15
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "actor": {
+        "controller": 11,
+        "controller_serial": 866,
+        "player": "ImASS",
+        "steam_id": "76561198982675880",
+        "pawn": 213,
+        "pawn_wire": 14975189,
+        "team": 2
+      },
+      "counts": {
+        "live_recipes": 5979,
+        "graph_iteration_only_type_differs": 5979,
+        "alive_entry_reset_type_differs": 5422,
+        "reset_policy_ambiguous": 557
+      },
+      "reset_policy_ambiguity_examples": [
+        {
+          "tick": 1281,
+          "weapon": "weapon_glock",
+          "old": {
+            "category": 2,
+            "type": 0
+          },
+          "graph_iteration_only": {
+            "category": 2,
+            "type": 15
+          },
+          "alive_entry_reset": {
+            "category": 2,
+            "type": 0
+          }
+        },
+        {
+          "tick": 1285,
+          "weapon": "weapon_glock",
+          "old": {
+            "category": 2,
+            "type": 0
+          },
+          "graph_iteration_only": {
+            "category": 2,
+            "type": 15
+          },
+          "alive_entry_reset": {
+            "category": 2,
+            "type": 0
+          }
+        },
+        {
+          "tick": 1286,
+          "weapon": "weapon_glock",
+          "old": {
+            "category": 2,
+            "type": 0
+          },
+          "graph_iteration_only": {
+            "category": 2,
+            "type": 15
+          },
+          "alive_entry_reset": {
+            "category": 2,
+            "type": 0
+          }
+        },
+        {
+          "tick": 1287,
+          "weapon": "weapon_glock",
+          "old": {
+            "category": 2,
+            "type": 0
+          },
+          "graph_iteration_only": {
+            "category": 2,
+            "type": 15
+          },
+          "alive_entry_reset": {
+            "category": 2,
+            "type": 0
+          }
+        },
+        {
+          "tick": 1288,
+          "weapon": "weapon_glock",
+          "old": {
+            "category": 2,
+            "type": 0
+          },
+          "graph_iteration_only": {
+            "category": 2,
+            "type": 15
+          },
+          "alive_entry_reset": {
+            "category": 2,
+            "type": 0
+          }
+        },
+        {
+          "tick": 1289,
+          "weapon": "weapon_glock",
+          "old": {
+            "category": 2,
+            "type": 0
+          },
+          "graph_iteration_only": {
+            "category": 2,
+            "type": 15
+          },
+          "alive_entry_reset": {
+            "category": 2,
+            "type": 0
+          }
+        },
+        {
+          "tick": 1290,
+          "weapon": "weapon_glock",
+          "old": {
+            "category": 2,
+            "type": 0
+          },
+          "graph_iteration_only": {
+            "category": 2,
+            "type": 15
+          },
+          "alive_entry_reset": {
+            "category": 2,
+            "type": 0
+          }
+        },
+        {
+          "tick": 1291,
+          "weapon": "weapon_glock",
+          "old": {
+            "category": 2,
+            "type": 0
+          },
+          "graph_iteration_only": {
+            "category": 2,
+            "type": 15
+          },
+          "alive_entry_reset": {
+            "category": 2,
+            "type": 0
+          }
+        },
+        {
+          "tick": 1292,
+          "weapon": "weapon_glock",
+          "old": {
+            "category": 2,
+            "type": 0
+          },
+          "graph_iteration_only": {
+            "category": 2,
+            "type": 15
+          },
+          "alive_entry_reset": {
+            "category": 2,
+            "type": 0
+          }
+        },
+        {
+          "tick": 1293,
+          "weapon": "weapon_glock",
+          "old": {
+            "category": 2,
+            "type": 0
+          },
+          "graph_iteration_only": {
+            "category": 2,
+            "type": 15
+          },
+          "alive_entry_reset": {
+            "category": 2,
+            "type": 0
+          }
+        },
+        {
+          "tick": 1294,
+          "weapon": "weapon_glock",
+          "old": {
+            "category": 2,
+            "type": 0
+          },
+          "graph_iteration_only": {
+            "category": 2,
+            "type": 15
+          },
+          "alive_entry_reset": {
+            "category": 2,
+            "type": 0
+          }
+        },
+        {
+          "tick": 1295,
+          "weapon": "weapon_glock",
+          "old": {
+            "category": 2,
+            "type": 0
+          },
+          "graph_iteration_only": {
+            "category": 2,
+            "type": 15
+          },
+          "alive_entry_reset": {
+            "category": 2,
+            "type": 0
+          }
+        },
+        {
+          "tick": 1296,
+          "weapon": "weapon_glock",
+          "old": {
+            "category": 2,
+            "type": 0
+          },
+          "graph_iteration_only": {
+            "category": 2,
+            "type": 15
+          },
+          "alive_entry_reset": {
+            "category": 2,
+            "type": 0
+          }
+        },
+        {
+          "tick": 1297,
+          "weapon": "weapon_glock",
+          "old": {
+            "category": 2,
+            "type": 0
+          },
+          "graph_iteration_only": {
+            "category": 2,
+            "type": 15
+          },
+          "alive_entry_reset": {
+            "category": 2,
+            "type": 0
+          }
+        },
+        {
+          "tick": 1298,
+          "weapon": "weapon_glock",
+          "old": {
+            "category": 2,
+            "type": 0
+          },
+          "graph_iteration_only": {
+            "category": 2,
+            "type": 15
+          },
+          "alive_entry_reset": {
+            "category": 2,
+            "type": 0
+          }
+        },
+        {
+          "tick": 1299,
+          "weapon": "weapon_glock",
+          "old": {
+            "category": 2,
+            "type": 0
+          },
+          "graph_iteration_only": {
+            "category": 2,
+            "type": 15
+          },
+          "alive_entry_reset": {
+            "category": 2,
+            "type": 0
+          }
+        }
+      ],
+      "checkpoints": [
+        {
+          "tick": 1,
+          "snapshots": {
+            "graph_iteration_only": {
+              "pawn_wire": 14975189,
+              "tick": 1,
+              "context": {
+                "category": 3,
+                "type": 15
+              }
+            },
+            "alive_entry_reset": {
+              "pawn_wire": 14975189,
+              "tick": 1,
+              "context": {
+                "category": 3,
+                "type": 15
+              }
+            }
+          }
+        },
+        {
+          "tick": 3841,
+          "snapshots": {
+            "graph_iteration_only": {
+              "pawn_wire": 14975189,
+              "tick": 3841,
+              "context": {
+                "category": 3,
+                "type": 15
+              }
+            },
+            "alive_entry_reset": {
+              "pawn_wire": 14975189,
+              "tick": 3841,
+              "context": {
+                "category": 3,
+                "type": 15
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "actor": {
+        "controller": 12,
+        "controller_serial": 356,
+        "player": "Srb-011",
+        "steam_id": "76561199497000432",
+        "pawn": 326,
+        "pawn_wire": 11288902,
+        "team": 3
+      },
+      "counts": {
+        "live_recipes": 4114,
+        "graph_iteration_only_type_differs": 2694,
+        "alive_entry_reset_type_differs": 2694
+      },
+      "reset_policy_ambiguity_examples": [],
+      "checkpoints": [
+        {
+          "tick": 1,
+          "snapshots": {
+            "graph_iteration_only": {
+              "pawn_wire": 11288902,
+              "tick": 1,
+              "context": {
+                "category": 0,
+                "type": 0
+              }
+            },
+            "alive_entry_reset": {
+              "pawn_wire": 11288902,
+              "tick": 1,
+              "context": {
+                "category": 0,
+                "type": 0
+              }
+            }
+          }
+        },
+        {
+          "tick": 3841,
+          "snapshots": {
+            "graph_iteration_only": {
+              "pawn_wire": 11288902,
+              "tick": 3841,
+              "context": {
+                "category": 3,
+                "type": 2
+              }
+            },
+            "alive_entry_reset": {
+              "pawn_wire": 11288902,
+              "tick": 3841,
+              "context": {
+                "category": 3,
+                "type": 2
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "actor": {
+        "controller": 13,
+        "controller_serial": 372,
+        "player": "Happybob007",
+        "steam_id": "76561198441245867",
+        "pawn": 381,
+        "pawn_wire": 9486717,
+        "team": 3
+      },
+      "counts": {
+        "live_recipes": 2477,
+        "graph_iteration_only_type_differs": 961,
+        "alive_entry_reset_type_differs": 961
+      },
+      "reset_policy_ambiguity_examples": [],
+      "checkpoints": [
+        {
+          "tick": 1,
+          "snapshots": {
+            "graph_iteration_only": {
+              "pawn_wire": 9486717,
+              "tick": 1,
+              "context": {
+                "category": 0,
+                "type": 0
+              }
+            },
+            "alive_entry_reset": {
+              "pawn_wire": 9486717,
+              "tick": 1,
+              "context": {
+                "category": 0,
+                "type": 0
+              }
+            }
+          }
+        },
+        {
+          "tick": 3841,
+          "snapshots": {
+            "graph_iteration_only": {
+              "pawn_wire": 9486717,
+              "tick": 3841,
+              "context": {
+                "category": 3,
+                "type": 2
+              }
+            },
+            "alive_entry_reset": {
+              "pawn_wire": 9486717,
+              "tick": 3841,
+              "context": {
+                "category": 3,
+                "type": 2
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "missing_live_records": [
+    {
+      "pawn": 302,
+      "tick": 1281,
+      "handle": 13631990
+    },
+    {
+      "pawn": 177,
+      "tick": 1281,
+      "handle": 12058883
+    },
+    {
+      "pawn": 177,
+      "tick": 1285,
+      "handle": 12058883
+    },
+    {
+      "pawn": 177,
+      "tick": 1286,
+      "handle": 12058883
+    },
+    {
+      "pawn": 177,
+      "tick": 1287,
+      "handle": 12058883
+    },
+    {
+      "pawn": 177,
+      "tick": 1288,
+      "handle": 12058883
+    },
+    {
+      "pawn": 177,
+      "tick": 1289,
+      "handle": 12058883
+    },
+    {
+      "pawn": 298,
+      "tick": 1281,
+      "handle": 15139264
+    },
+    {
+      "pawn": 298,
+      "tick": 1285,
+      "handle": 15139264
+    },
+    {
+      "pawn": 298,
+      "tick": 1286,
+      "handle": 15139264
+    },
+    {
+      "pawn": 298,
+      "tick": 1287,
+      "handle": 15139264
+    },
+    {
+      "pawn": 298,
+      "tick": 1288,
+      "handle": 15139264
+    },
+    {
+      "pawn": 298,
+      "tick": 1289,
+      "handle": 15139264
+    },
+    {
+      "pawn": 211,
+      "tick": 1281,
+      "handle": 13205624
+    },
+    {
+      "pawn": 211,
+      "tick": 1285,
+      "handle": 13205624
+    },
+    {
+      "pawn": 211,
+      "tick": 1286,
+      "handle": 13205624
+    },
+    {
+      "pawn": 211,
+      "tick": 1287,
+      "handle": 13205624
+    },
+    {
+      "pawn": 211,
+      "tick": 1288,
+      "handle": 13205624
+    },
+    {
+      "pawn": 211,
+      "tick": 1289,
+      "handle": 13205624
+    },
+    {
+      "pawn": 326,
+      "tick": 1281,
+      "handle": 4898929
+    },
+    {
+      "pawn": 326,
+      "tick": 1285,
+      "handle": 4898929
+    },
+    {
+      "pawn": 326,
+      "tick": 1286,
+      "handle": 4898929
+    },
+    {
+      "pawn": 326,
+      "tick": 1287,
+      "handle": 4898929
+    },
+    {
+      "pawn": 326,
+      "tick": 1288,
+      "handle": 4898929
+    },
+    {
+      "pawn": 326,
+      "tick": 1289,
+      "handle": 4898929
+    },
+    {
+      "pawn": 381,
+      "tick": 1281,
+      "handle": 16482670
+    }
+  ],
+  "findings": [
+    "All41620 nonempty source recipes use supported task kinds1,5,7,8,10,14. Unsupported FootIK is not the structural limit for this r22 candidate.",
+    "All41620 nonempty exported recipe rows map to living actors in the independent original source signals. Another26 exported live rows have no initialized recipe;1199 empty/deactivated exported rows are dead.",
+    "The full65660-snapshot resident audit finds graph iteration1 throughout, with recipe version0 on some deactivated bodies and2 on initialized bodies. Native Aim initialization can reset subtype without changing graph allocation.",
+    "The per-pawn context history preserves state across serialization checkpoints. Two respawn reset policies differ on557 Glock rows for pawn213 after source tick1281; neither policy is promoted without a boundary qualification.",
+    "Current subtype classification would change33342 or33899 source body recipes depending on that reset policy. This is expected format evolution, not a claim of a measured pose error in that many frames."
+  ],
+  "limits": [
+    "This is source coverage and semantic context tracing, not a whole-demo animation/seek/seam pass.",
+    "The pose CSV motion columns are rounded; no exact source angles are derived from them.",
+    "Source payloads reach125bytes. The high1 extension can produce129bytes, so the old128-byte pose exporter is not a sufficient output-validation oracle; use the resident-field auditor.",
+    "Action/hand-IK/recovery curves and persistent pose caches still need a full-lifetime builder and native qualification."
+  ],
+  "sources": [
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\body_aim_context_sequence_v1.py",
+      "bytes": 1773,
+      "sha256": "C2D062CD3A41659F1706FBCFFCC279E5AFA638ACF09A8A6CA9581A0A677C1A4B"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\test_body_aim_context_sequence_v1.py",
+      "bytes": 2147,
+      "sha256": "66D235BA8E8846A3F3A9EDF846A564BB628DAF6B8F77C5A5A289F358D70657A0"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\aim_weapon_context_2000943_v1.py",
+      "bytes": 3456,
+      "sha256": "A7C4A1A0E95B245BF36417CCEBC50A9314BCC2248F42EC36975CD1628A3C9C48"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\test_aim_weapon_context_2000943_v1.py",
+      "bytes": 3065,
+      "sha256": "9DCBD0EC303B44A6D52B4793D9ADCBE0E247F5BD799D7F6E1B38833940B41F61"
+    }
+  ],
+  "tests": {
+    "passed": 60,
+    "exit_code": 0
+  },
+  "retirement": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\body-context-retirement-2000943-v1.result.json",
+    "bytes": 6893,
+    "sha256": "7D4C9643B953AB3B46270558F7C2648507AA8B4502DF5DCE2CC512D027177B53"
+  },
+  "removed_bytes": 36879646,
+  "next": [
+    "Qualify Aim-node reset semantics at the pawn213 respawn boundary; preserve the distinction between graph allocation and node activation.",
+    "Handle the26 live uninitialized recipes from explicit spawn intents and resource readiness.",
+    "Compose context history with source-driven action/hand-IK/recovery values and cache preparation, then test full-timeline native seams and checkpoint seeks."
+  ],
+  "canonical_candidate_unchanged": true,
+  "DEM_written": false,
+  "new_game_launches": 0,
+  "frames_saved": 0,
+  "conversion_qualified": false,
+  "promoted": false,
+  "topology_summary": {
+    "unique_count": 537,
+    "maximum_tasks": 51,
+    "rows_by_task_kind_set": {
+      "1,5,7,8,10,14": 8924,
+      "1,5,8,10,14": 3790,
+      "1,5,8,14": 12781,
+      "1,5,7,8,14": 16095,
+      "1,5,14": 30
+    },
+    "most_frequent": [
+      {
+        "topology_hex": "f310101290e6580a",
+        "count": 10966,
+        "task_types": [
+          1,
+          1,
+          8,
+          1,
+          8,
+          14,
+          5
+        ],
+        "example": {
+          "pawn": 302,
+          "tick": 1359,
+          "payload_length": 29
+        }
+      },
+      {
+        "topology_hex": "94211c88706402a272560e",
+        "count": 5219,
+        "task_types": [
+          1,
+          1,
+          7,
+          1,
+          7,
+          1,
+          8,
+          14,
+          5
+        ],
+        "example": {
+          "pawn": 302,
+          "tick": 2575,
+          "payload_length": 32
+        }
+      },
+      {
+        "topology_hex": "f310101294e6580a",
+        "count": 3183,
+        "task_types": [
+          1,
+          1,
+          8,
+          1,
+          10,
+          14,
+          5
+        ],
+        "example": {
+          "pawn": 302,
+          "tick": 1291,
+          "payload_length": 29
+        }
+      },
+      {
+        "topology_hex": "f3100e1290e6580a",
+        "count": 3093,
+        "task_types": [
+          1,
+          1,
+          7,
+          1,
+          8,
+          14,
+          5
+        ],
+        "example": {
+          "pawn": 302,
+          "tick": 2643,
+          "payload_length": 27
+        }
+      },
+      {
+        "topology_hex": "94211c88806482a272560e",
+        "count": 1955,
+        "task_types": [
+          1,
+          1,
+          7,
+          1,
+          8,
+          1,
+          10,
+          14,
+          5
+        ],
+        "example": {
+          "pawn": 302,
+          "tick": 1285,
+          "payload_length": 33
+        }
+      },
+      {
+        "topology_hex": "d31010e25406",
+        "count": 1783,
+        "task_types": [
+          1,
+          1,
+          8,
+          14,
+          5
+        ],
+        "example": {
+          "pawn": 302,
+          "tick": 2837,
+          "payload_length": 23
+        }
+      },
+      {
+        "topology_hex": "b4211c88706402a20acace6149",
+        "count": 1498,
+        "task_types": [
+          1,
+          1,
+          7,
+          1,
+          7,
+          1,
+          8,
+          1,
+          10,
+          14,
+          5
+        ],
+        "example": {
+          "pawn": 302,
+          "tick": 2752,
+          "payload_length": 37
+        }
+      },
+      {
+        "topology_hex": "b4211c88706402a20ac8ce6149",
+        "count": 1437,
+        "task_types": [
+          1,
+          1,
+          7,
+          1,
+          7,
+          1,
+          8,
+          1,
+          8,
+          14,
+          5
+        ],
+        "example": {
+          "pawn": 302,
+          "tick": 3026,
+          "payload_length": 37
+        }
+      },
+      {
+        "topology_hex": "94211c88806402a272560e",
+        "count": 1066,
+        "task_types": [
+          1,
+          1,
+          7,
+          1,
+          8,
+          1,
+          8,
+          14,
+          5
+        ],
+        "example": {
+          "pawn": 302,
+          "tick": 2562,
+          "payload_length": 33
+        }
+      },
+      {
+        "topology_hex": "d4211c88706402a20aca2e204ca76501",
+        "count": 634,
+        "task_types": [
+          1,
+          1,
+          7,
+          1,
+          7,
+          1,
+          8,
+          1,
+          10,
+          1,
+          8,
+          14,
+          5
+        ],
+        "example": {
+          "pawn": 302,
+          "tick": 3683,
+          "payload_length": 42
+        }
+      }
+    ],
+    "full_detail": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-body-recipe-census-2000943-v1\\census.json",
+      "bytes": 457668,
+      "sha256": "70BD9223C0CA7904B35A525B23FB15303F2FB990DEE04602F459A9EF4480DAAB"
+    }
+  }
+}

@@ -1,0 +1,4119 @@
+{
+  "schema": "current-aim-weapon-context-history-result.2000943.v1",
+  "contexts": {
+    "profile": {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\aim_weapon_context_2000943_v2.json",
+      "bytes": 41525,
+      "sha256": "28CB46F3A0FCF7C7F973234DA94E6A2DDDB0DF551D7358B0F8B9046F038430B1"
+    },
+    "client": {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\bin\\win64\\client.dll",
+      "bytes": 39120536,
+      "sha256": "99A6720B29D8B477D55F0A2D7FD4333B5DF13F354BA723804E996BEAD1231AA8"
+    },
+    "vpk": {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_dir.vpk",
+      "bytes": 7714340,
+      "sha256": "50226F207F0A90B2B85C095717BD42BFA3804A801149903CB6F7262D000D6B5D"
+    },
+    "known_weapon_names": 66,
+    "animation_qualified": false
+  },
+  "qualified_native_streams": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\aim-weapon-context-qualification-2000943-v2\\result.json",
+    "bytes": 140738,
+    "sha256": "D60FCABB231B20C39403B372B7F64EFC709A334C145F64D728D0AA067BEACFB2"
+  },
+  "cold_initialization_and_inheritance": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\current-aim-context-inheritance-2000943-v1.json",
+    "bytes": 3466,
+    "sha256": "0D209AAD5480EC094E88AAC8B7E19B972B2412A25BD0326F95CDA2CEAC298F59"
+  },
+  "aim_node_activation": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\current-aim-node-reactivation-2000943-v1.json",
+    "bytes": 1217,
+    "sha256": "86F80AB849D050ECF7412A039A15A219AD94CF054C69CB14883297ABF3D443C9"
+  },
+  "current_profile_known_names": 66,
+  "knife_design_names": 23,
+  "native_weapon_names": 17,
+  "native_rows": 25314,
+  "native_mismatches": 0,
+  "qualification": [
+    {
+      "weapon": "weapon_c4",
+      "rows": 1625,
+      "mismatches": 0,
+      "recording_receipt": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\c4-draw-control-2000943-v1\\result.json",
+        "bytes": 506724,
+        "sha256": "F02BA609A06D2B73B366C1D6D7CD7CA73D56A96CAD9DDEFD40B003580962C3CD"
+      },
+      "demo": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\c4-draw-control-2000943-v1\\source-control.dem",
+        "bytes": 621424,
+        "sha256": "5E17F36C29099726AA3FEB96CCDC814185C8C68C416D682CF3C7E6B6D5849F6B"
+      },
+      "witnesses": [
+        {
+          "tick": 486,
+          "handle": 1016286,
+          "weapon": "weapon_c4",
+          "expected": {
+            "category": 5,
+            "type": 9
+          },
+          "actual": {
+            "category": 5,
+            "type": 9
+          }
+        },
+        {
+          "tick": 1313,
+          "handle": 1016286,
+          "weapon": "weapon_c4",
+          "expected": {
+            "category": 5,
+            "type": 9
+          },
+          "actual": {
+            "category": 5,
+            "type": 9
+          }
+        },
+        {
+          "tick": 2235,
+          "handle": 1016286,
+          "weapon": "weapon_c4",
+          "expected": {
+            "category": 5,
+            "type": 9
+          },
+          "actual": {
+            "category": 5,
+            "type": 9
+          }
+        }
+      ],
+      "context_history": [
+        {
+          "tick": 454,
+          "handle": 1016286,
+          "weapon": "weapon_c4",
+          "context": {
+            "category": 5,
+            "type": 9
+          }
+        },
+        {
+          "tick": 1646,
+          "handle": 7012828,
+          "weapon": "weapon_knife_t",
+          "context": {
+            "category": 1,
+            "type": 9
+          }
+        },
+        {
+          "tick": 1679,
+          "handle": 1016286,
+          "weapon": "weapon_c4",
+          "context": {
+            "category": 5,
+            "type": 9
+          }
+        },
+        {
+          "tick": 1844,
+          "handle": 7012828,
+          "weapon": "weapon_knife_t",
+          "context": {
+            "category": 1,
+            "type": 9
+          }
+        },
+        {
+          "tick": 1876,
+          "handle": 1016286,
+          "weapon": "weapon_c4",
+          "context": {
+            "category": 5,
+            "type": 9
+          }
+        },
+        {
+          "tick": 2038,
+          "handle": 7012828,
+          "weapon": "weapon_knife_t",
+          "context": {
+            "category": 1,
+            "type": 9
+          }
+        },
+        {
+          "tick": 2071,
+          "handle": 1016286,
+          "weapon": "weapon_c4",
+          "context": {
+            "category": 5,
+            "type": 9
+          }
+        }
+      ],
+      "skipped": {
+        "Unsupported task class: 0": 27
+      },
+      "recording_refusals": [
+        {
+          "weapon": "c4",
+          "attempt": 0,
+          "error": "Fast pose/frame changed across paired reads"
+        },
+        {
+          "weapon": "c4",
+          "attempt": 1,
+          "error": "Fast pose/frame changed across paired reads"
+        },
+        {
+          "weapon": "c4",
+          "attempt": 4,
+          "error": "Fast pose/frame changed across paired reads"
+        }
+      ]
+    },
+    {
+      "weapon": "weapon_awp",
+      "rows": 1923,
+      "mismatches": 0,
+      "recording_receipt": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\awp-scope-control-2000943-v1\\result.json",
+        "bytes": 661366,
+        "sha256": "A368DCACA6553996BD9F32CE14F24593EA323F84C386BCC644919E5C817F08D5"
+      },
+      "demo": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\awp-scope-control-2000943-v1\\source-control.dem",
+        "bytes": 692707,
+        "sha256": "1B7336ADD9BBAAEB10DD887D905E6DDC26057F6A2ABDF2721EA8DD2631513C48"
+      },
+      "witnesses": [
+        {
+          "tick": 627,
+          "handle": 6848990,
+          "weapon": "weapon_awp",
+          "expected": {
+            "category": 3,
+            "type": 13
+          },
+          "actual": {
+            "category": 3,
+            "type": 13
+          }
+        },
+        {
+          "tick": 1638,
+          "handle": 6848990,
+          "weapon": "weapon_awp",
+          "expected": {
+            "category": 3,
+            "type": 13
+          },
+          "actual": {
+            "category": 3,
+            "type": 13
+          }
+        },
+        {
+          "tick": 2696,
+          "handle": 6848990,
+          "weapon": "weapon_awp",
+          "expected": {
+            "category": 3,
+            "type": 13
+          },
+          "actual": {
+            "category": 3,
+            "type": 13
+          }
+        }
+      ],
+      "context_history": [
+        {
+          "tick": 519,
+          "handle": 14434781,
+          "weapon": "weapon_usp_silencer",
+          "context": {
+            "category": 2,
+            "type": 0
+          }
+        },
+        {
+          "tick": 595,
+          "handle": 6848990,
+          "weapon": "weapon_awp",
+          "context": {
+            "category": 3,
+            "type": 13
+          }
+        },
+        {
+          "tick": 2109,
+          "handle": 13369820,
+          "weapon": "weapon_knife",
+          "context": {
+            "category": 1,
+            "type": 13
+          }
+        },
+        {
+          "tick": 2141,
+          "handle": 6848990,
+          "weapon": "weapon_awp",
+          "context": {
+            "category": 3,
+            "type": 13
+          }
+        },
+        {
+          "tick": 2304,
+          "handle": 13369820,
+          "weapon": "weapon_knife",
+          "context": {
+            "category": 1,
+            "type": 13
+          }
+        },
+        {
+          "tick": 2337,
+          "handle": 6848990,
+          "weapon": "weapon_awp",
+          "context": {
+            "category": 3,
+            "type": 13
+          }
+        },
+        {
+          "tick": 2501,
+          "handle": 13369820,
+          "weapon": "weapon_knife",
+          "context": {
+            "category": 1,
+            "type": 13
+          }
+        },
+        {
+          "tick": 2533,
+          "handle": 6848990,
+          "weapon": "weapon_awp",
+          "context": {
+            "category": 3,
+            "type": 13
+          }
+        }
+      ],
+      "skipped": {
+        "Unsupported task class: 0": 50
+      },
+      "recording_refusals": [
+        {
+          "weapon": "awp",
+          "attempt": 4,
+          "error": "Fast pose/frame changed across paired reads"
+        },
+        {
+          "weapon": "awp",
+          "attempt": 5,
+          "error": "Fast pose/frame changed across paired reads"
+        }
+      ]
+    },
+    {
+      "weapon": "weapon_hegrenade",
+      "rows": 1623,
+      "mismatches": 0,
+      "recording_receipt": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\he-grenade-control-2000943-v3\\result.json",
+        "bytes": 701787,
+        "sha256": "CF12B2ECC0D7493A21439DC2C1B28C325A4240FADDD8F58B3F7888E1AC48986D"
+      },
+      "demo": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\he-grenade-control-2000943-v3\\source-control.dem",
+        "bytes": 739215,
+        "sha256": "C364575CCC2055CCCF582257E1735DDA88D8A1D7B00D7CA192BFD0CBBEE9A8BE"
+      },
+      "witnesses": [
+        {
+          "tick": 694,
+          "handle": 6078942,
+          "weapon": "weapon_hegrenade",
+          "expected": {
+            "category": 4,
+            "type": 0
+          },
+          "actual": {
+            "category": 4,
+            "type": 0
+          }
+        },
+        {
+          "tick": 1625,
+          "handle": 6078942,
+          "weapon": "weapon_hegrenade",
+          "expected": {
+            "category": 4,
+            "type": 0
+          },
+          "actual": {
+            "category": 4,
+            "type": 0
+          }
+        },
+        {
+          "tick": 2771,
+          "handle": 6078942,
+          "weapon": "weapon_hegrenade",
+          "expected": {
+            "category": 4,
+            "type": 0
+          },
+          "actual": {
+            "category": 4,
+            "type": 0
+          }
+        }
+      ],
+      "context_history": [
+        {
+          "tick": 519,
+          "handle": 3768797,
+          "weapon": "weapon_usp_silencer",
+          "context": {
+            "category": 2,
+            "type": 0
+          }
+        },
+        {
+          "tick": 662,
+          "handle": 6078942,
+          "weapon": "weapon_hegrenade",
+          "context": {
+            "category": 4,
+            "type": 0
+          }
+        },
+        {
+          "tick": 1501,
+          "handle": 8618460,
+          "weapon": "weapon_knife",
+          "context": {
+            "category": 1,
+            "type": 0
+          }
+        },
+        {
+          "tick": 1609,
+          "handle": 6078942,
+          "weapon": "weapon_hegrenade",
+          "context": {
+            "category": 4,
+            "type": 0
+          }
+        },
+        {
+          "tick": 1890,
+          "handle": 3768797,
+          "weapon": "weapon_usp_silencer",
+          "context": {
+            "category": 2,
+            "type": 0
+          }
+        },
+        {
+          "tick": 1939,
+          "handle": 8618460,
+          "weapon": "weapon_knife",
+          "context": {
+            "category": 1,
+            "type": 0
+          }
+        },
+        {
+          "tick": 2048,
+          "handle": 6078942,
+          "weapon": "weapon_hegrenade",
+          "context": {
+            "category": 4,
+            "type": 0
+          }
+        },
+        {
+          "tick": 2312,
+          "handle": 3768797,
+          "weapon": "weapon_usp_silencer",
+          "context": {
+            "category": 2,
+            "type": 0
+          }
+        },
+        {
+          "tick": 2377,
+          "handle": 8618460,
+          "weapon": "weapon_knife",
+          "context": {
+            "category": 1,
+            "type": 0
+          }
+        },
+        {
+          "tick": 2489,
+          "handle": 6078942,
+          "weapon": "weapon_hegrenade",
+          "context": {
+            "category": 4,
+            "type": 0
+          }
+        },
+        {
+          "tick": 2772,
+          "handle": 3768797,
+          "weapon": "weapon_usp_silencer",
+          "context": {
+            "category": 2,
+            "type": 0
+          }
+        }
+      ],
+      "skipped": {
+        "Unsupported task class: 0": 12
+      },
+      "recording_refusals": [
+        {
+          "weapon": "hegrenade",
+          "attempt": 0,
+          "error": "Fast pose/frame changed across paired reads"
+        },
+        {
+          "weapon": "hegrenade",
+          "attempt": 3,
+          "error": "Fast pose/frame changed across paired reads"
+        },
+        {
+          "weapon": "hegrenade",
+          "attempt": 5,
+          "error": "Fast pose/frame changed across paired reads"
+        },
+        {
+          "weapon": "hegrenade",
+          "attempt": 7,
+          "error": "Fast pose/frame changed across paired reads"
+        },
+        {
+          "weapon": "hegrenade",
+          "attempt": 8,
+          "error": "Fast pose/frame changed across paired reads"
+        }
+      ]
+    },
+    {
+      "weapon": "weapon_ak47",
+      "rows": 728,
+      "mismatches": 0,
+      "recording_receipt": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\draw-switch-control-2000943-v3\\result.json",
+        "bytes": 220369,
+        "sha256": "6DDA27AD4D632BE32011B9D8814686A5CB947AE284711B95EAD2FD37FD2B9161"
+      },
+      "demo": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\draw-switch-control-2000943-v3\\source-control.dem",
+        "bytes": 1118450,
+        "sha256": "F88F112F09AF38E23A41468C2567B8437417A532482F080F82287A1CBE5D59F3"
+      },
+      "witnesses": [
+        {
+          "tick": 602,
+          "handle": 4030943,
+          "weapon": "weapon_ak47",
+          "expected": {
+            "category": 3,
+            "type": 15
+          },
+          "actual": {
+            "category": 3,
+            "type": 15
+          }
+        },
+        {
+          "tick": 966,
+          "handle": 4030943,
+          "weapon": "weapon_ak47",
+          "expected": {
+            "category": 3,
+            "type": 15
+          },
+          "actual": {
+            "category": 3,
+            "type": 15
+          }
+        },
+        {
+          "tick": 4022,
+          "handle": 4030943,
+          "weapon": "weapon_ak47",
+          "expected": {
+            "category": 3,
+            "type": 15
+          },
+          "actual": {
+            "category": 3,
+            "type": 15
+          }
+        }
+      ],
+      "context_history": [
+        {
+          "tick": 454,
+          "handle": 15581662,
+          "weapon": "weapon_c4",
+          "context": {
+            "category": 5,
+            "type": 9
+          }
+        },
+        {
+          "tick": 570,
+          "handle": 4030943,
+          "weapon": "weapon_ak47",
+          "context": {
+            "category": 3,
+            "type": 15
+          }
+        },
+        {
+          "tick": 1016,
+          "handle": 721372,
+          "weapon": "weapon_knife_t",
+          "context": {
+            "category": 1,
+            "type": 15
+          }
+        },
+        {
+          "tick": 1122,
+          "handle": 4030943,
+          "weapon": "weapon_ak47",
+          "context": {
+            "category": 3,
+            "type": 15
+          }
+        },
+        {
+          "tick": 1131,
+          "handle": 12943841,
+          "weapon": "weapon_glock",
+          "context": {
+            "category": 2,
+            "type": 15
+          }
+        },
+        {
+          "tick": 1217,
+          "handle": 721372,
+          "weapon": "weapon_knife_t",
+          "context": {
+            "category": 1,
+            "type": 15
+          }
+        },
+        {
+          "tick": 1322,
+          "handle": 4030943,
+          "weapon": "weapon_ak47",
+          "context": {
+            "category": 3,
+            "type": 15
+          }
+        },
+        {
+          "tick": 1331,
+          "handle": 1311202,
+          "weapon": "weapon_hegrenade",
+          "context": {
+            "category": 4,
+            "type": 15
+          }
+        },
+        {
+          "tick": 1417,
+          "handle": 721372,
+          "weapon": "weapon_knife_t",
+          "context": {
+            "category": 1,
+            "type": 15
+          }
+        },
+        {
+          "tick": 1522,
+          "handle": 1311202,
+          "weapon": "weapon_hegrenade",
+          "context": {
+            "category": 4,
+            "type": 15
+          }
+        },
+        {
+          "tick": 1531,
+          "handle": 4030943,
+          "weapon": "weapon_ak47",
+          "context": {
+            "category": 3,
+            "type": 15
+          }
+        },
+        {
+          "tick": 1618,
+          "handle": 721372,
+          "weapon": "weapon_knife_t",
+          "context": {
+            "category": 1,
+            "type": 15
+          }
+        },
+        {
+          "tick": 1722,
+          "handle": 1311202,
+          "weapon": "weapon_hegrenade",
+          "context": {
+            "category": 4,
+            "type": 15
+          }
+        },
+        {
+          "tick": 1732,
+          "handle": 721372,
+          "weapon": "weapon_knife_t",
+          "context": {
+            "category": 1,
+            "type": 15
+          }
+        },
+        {
+          "tick": 1923,
+          "handle": 1311202,
+          "weapon": "weapon_hegrenade",
+          "context": {
+            "category": 4,
+            "type": 15
+          }
+        },
+        {
+          "tick": 1931,
+          "handle": 2327011,
+          "weapon": "weapon_flashbang",
+          "context": {
+            "category": 4,
+            "type": 15
+          }
+        },
+        {
+          "tick": 2018,
+          "handle": 12943841,
+          "weapon": "weapon_glock",
+          "context": {
+            "category": 2,
+            "type": 15
+          }
+        },
+        {
+          "tick": 2123,
+          "handle": 721372,
+          "weapon": "weapon_knife_t",
+          "context": {
+            "category": 1,
+            "type": 15
+          }
+        },
+        {
+          "tick": 2133,
+          "handle": 1311202,
+          "weapon": "weapon_hegrenade",
+          "context": {
+            "category": 4,
+            "type": 15
+          }
+        },
+        {
+          "tick": 2220,
+          "handle": 721372,
+          "weapon": "weapon_knife_t",
+          "context": {
+            "category": 1,
+            "type": 15
+          }
+        },
+        {
+          "tick": 2325,
+          "handle": 4030943,
+          "weapon": "weapon_ak47",
+          "context": {
+            "category": 3,
+            "type": 15
+          }
+        },
+        {
+          "tick": 2334,
+          "handle": 12943841,
+          "weapon": "weapon_glock",
+          "context": {
+            "category": 2,
+            "type": 15
+          }
+        },
+        {
+          "tick": 2420,
+          "handle": 721372,
+          "weapon": "weapon_knife_t",
+          "context": {
+            "category": 1,
+            "type": 15
+          }
+        },
+        {
+          "tick": 2525,
+          "handle": 4030943,
+          "weapon": "weapon_ak47",
+          "context": {
+            "category": 3,
+            "type": 15
+          }
+        },
+        {
+          "tick": 2534,
+          "handle": 1311202,
+          "weapon": "weapon_hegrenade",
+          "context": {
+            "category": 4,
+            "type": 15
+          }
+        },
+        {
+          "tick": 2621,
+          "handle": 721372,
+          "weapon": "weapon_knife_t",
+          "context": {
+            "category": 1,
+            "type": 15
+          }
+        },
+        {
+          "tick": 2726,
+          "handle": 1311202,
+          "weapon": "weapon_hegrenade",
+          "context": {
+            "category": 4,
+            "type": 15
+          }
+        },
+        {
+          "tick": 2735,
+          "handle": 4030943,
+          "weapon": "weapon_ak47",
+          "context": {
+            "category": 3,
+            "type": 15
+          }
+        },
+        {
+          "tick": 2821,
+          "handle": 721372,
+          "weapon": "weapon_knife_t",
+          "context": {
+            "category": 1,
+            "type": 15
+          }
+        },
+        {
+          "tick": 2925,
+          "handle": 1311202,
+          "weapon": "weapon_hegrenade",
+          "context": {
+            "category": 4,
+            "type": 15
+          }
+        },
+        {
+          "tick": 2935,
+          "handle": 721372,
+          "weapon": "weapon_knife_t",
+          "context": {
+            "category": 1,
+            "type": 15
+          }
+        },
+        {
+          "tick": 3126,
+          "handle": 1311202,
+          "weapon": "weapon_hegrenade",
+          "context": {
+            "category": 4,
+            "type": 15
+          }
+        },
+        {
+          "tick": 3135,
+          "handle": 2327011,
+          "weapon": "weapon_flashbang",
+          "context": {
+            "category": 4,
+            "type": 15
+          }
+        },
+        {
+          "tick": 3221,
+          "handle": 12943841,
+          "weapon": "weapon_glock",
+          "context": {
+            "category": 2,
+            "type": 15
+          }
+        },
+        {
+          "tick": 3326,
+          "handle": 721372,
+          "weapon": "weapon_knife_t",
+          "context": {
+            "category": 1,
+            "type": 15
+          }
+        },
+        {
+          "tick": 3335,
+          "handle": 1311202,
+          "weapon": "weapon_hegrenade",
+          "context": {
+            "category": 4,
+            "type": 15
+          }
+        },
+        {
+          "tick": 3421,
+          "handle": 721372,
+          "weapon": "weapon_knife_t",
+          "context": {
+            "category": 1,
+            "type": 15
+          }
+        },
+        {
+          "tick": 3526,
+          "handle": 4030943,
+          "weapon": "weapon_ak47",
+          "context": {
+            "category": 3,
+            "type": 15
+          }
+        },
+        {
+          "tick": 3535,
+          "handle": 12943841,
+          "weapon": "weapon_glock",
+          "context": {
+            "category": 2,
+            "type": 15
+          }
+        },
+        {
+          "tick": 3620,
+          "handle": 721372,
+          "weapon": "weapon_knife_t",
+          "context": {
+            "category": 1,
+            "type": 15
+          }
+        },
+        {
+          "tick": 3726,
+          "handle": 4030943,
+          "weapon": "weapon_ak47",
+          "context": {
+            "category": 3,
+            "type": 15
+          }
+        },
+        {
+          "tick": 3736,
+          "handle": 1311202,
+          "weapon": "weapon_hegrenade",
+          "context": {
+            "category": 4,
+            "type": 15
+          }
+        },
+        {
+          "tick": 3823,
+          "handle": 721372,
+          "weapon": "weapon_knife_t",
+          "context": {
+            "category": 1,
+            "type": 15
+          }
+        },
+        {
+          "tick": 3928,
+          "handle": 1311202,
+          "weapon": "weapon_hegrenade",
+          "context": {
+            "category": 4,
+            "type": 15
+          }
+        },
+        {
+          "tick": 3937,
+          "handle": 4030943,
+          "weapon": "weapon_ak47",
+          "context": {
+            "category": 3,
+            "type": 15
+          }
+        },
+        {
+          "tick": 4023,
+          "handle": 721372,
+          "weapon": "weapon_knife_t",
+          "context": {
+            "category": 1,
+            "type": 15
+          }
+        },
+        {
+          "tick": 4129,
+          "handle": 1311202,
+          "weapon": "weapon_hegrenade",
+          "context": {
+            "category": 4,
+            "type": 15
+          }
+        },
+        {
+          "tick": 4138,
+          "handle": 721372,
+          "weapon": "weapon_knife_t",
+          "context": {
+            "category": 1,
+            "type": 15
+          }
+        },
+        {
+          "tick": 4329,
+          "handle": 1311202,
+          "weapon": "weapon_hegrenade",
+          "context": {
+            "category": 4,
+            "type": 15
+          }
+        },
+        {
+          "tick": 4338,
+          "handle": 2327011,
+          "weapon": "weapon_flashbang",
+          "context": {
+            "category": 4,
+            "type": 15
+          }
+        },
+        {
+          "tick": 4425,
+          "handle": 12943841,
+          "weapon": "weapon_glock",
+          "context": {
+            "category": 2,
+            "type": 15
+          }
+        },
+        {
+          "tick": 4529,
+          "handle": 721372,
+          "weapon": "weapon_knife_t",
+          "context": {
+            "category": 1,
+            "type": 15
+          }
+        },
+        {
+          "tick": 4538,
+          "handle": 1311202,
+          "weapon": "weapon_hegrenade",
+          "context": {
+            "category": 4,
+            "type": 15
+          }
+        }
+      ],
+      "skipped": {},
+      "recording_refusals": [
+        {
+          "weapon": "ak47",
+          "attempt": 3,
+          "error": "Fast pose/frame changed across paired reads"
+        },
+        {
+          "weapon": "ak47",
+          "attempt": 5,
+          "error": "Fast pose/frame changed across paired reads"
+        }
+      ]
+    },
+    {
+      "weapon": "weapon_mp9",
+      "rows": 809,
+      "mismatches": 0,
+      "recording_receipt": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\draw-switch-control-2000943-v4\\result.json",
+        "bytes": 219053,
+        "sha256": "33144FC03EDFD49BBCA4D1AE875F2384B098BB4C04BA5BD887B02BC97ED7E7DD"
+      },
+      "demo": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\draw-switch-control-2000943-v4\\source-control.dem",
+        "bytes": 1162006,
+        "sha256": "1DACF1DFB1E8702769FE9AB988690D83A292BFEB15A710128E11D5108B426E78"
+      },
+      "witnesses": [
+        {
+          "tick": 600,
+          "handle": 4211167,
+          "weapon": "weapon_mp9",
+          "expected": {
+            "category": 3,
+            "type": 2
+          },
+          "actual": {
+            "category": 3,
+            "type": 2
+          }
+        },
+        {
+          "tick": 1004,
+          "handle": 4211167,
+          "weapon": "weapon_mp9",
+          "expected": {
+            "category": 3,
+            "type": 2
+          },
+          "actual": {
+            "category": 3,
+            "type": 2
+          }
+        },
+        {
+          "tick": 4206,
+          "handle": 4211167,
+          "weapon": "weapon_mp9",
+          "expected": {
+            "category": 3,
+            "type": 2
+          },
+          "actual": {
+            "category": 3,
+            "type": 2
+          }
+        }
+      ],
+      "context_history": [
+        {
+          "tick": 454,
+          "handle": 11223518,
+          "weapon": "weapon_c4",
+          "context": {
+            "category": 5,
+            "type": 9
+          }
+        },
+        {
+          "tick": 568,
+          "handle": 4211167,
+          "weapon": "weapon_mp9",
+          "context": {
+            "category": 3,
+            "type": 2
+          }
+        },
+        {
+          "tick": 1027,
+          "handle": 475612,
+          "weapon": "weapon_knife_t",
+          "context": {
+            "category": 1,
+            "type": 2
+          }
+        },
+        {
+          "tick": 1132,
+          "handle": 4211167,
+          "weapon": "weapon_mp9",
+          "context": {
+            "category": 3,
+            "type": 2
+          }
+        },
+        {
+          "tick": 1153,
+          "handle": 1065441,
+          "weapon": "weapon_glock",
+          "context": {
+            "category": 2,
+            "type": 2
+          }
+        },
+        {
+          "tick": 1239,
+          "handle": 475612,
+          "weapon": "weapon_knife_t",
+          "context": {
+            "category": 1,
+            "type": 2
+          }
+        },
+        {
+          "tick": 1345,
+          "handle": 4211167,
+          "weapon": "weapon_mp9",
+          "context": {
+            "category": 3,
+            "type": 2
+          }
+        },
+        {
+          "tick": 1366,
+          "handle": 9224674,
+          "weapon": "weapon_hegrenade",
+          "context": {
+            "category": 4,
+            "type": 2
+          }
+        },
+        {
+          "tick": 1452,
+          "handle": 475612,
+          "weapon": "weapon_knife_t",
+          "context": {
+            "category": 1,
+            "type": 2
+          }
+        },
+        {
+          "tick": 1557,
+          "handle": 9224674,
+          "weapon": "weapon_hegrenade",
+          "context": {
+            "category": 4,
+            "type": 2
+          }
+        },
+        {
+          "tick": 1578,
+          "handle": 4211167,
+          "weapon": "weapon_mp9",
+          "context": {
+            "category": 3,
+            "type": 2
+          }
+        },
+        {
+          "tick": 1664,
+          "handle": 475612,
+          "weapon": "weapon_knife_t",
+          "context": {
+            "category": 1,
+            "type": 2
+          }
+        },
+        {
+          "tick": 1769,
+          "handle": 9224674,
+          "weapon": "weapon_hegrenade",
+          "context": {
+            "category": 4,
+            "type": 2
+          }
+        },
+        {
+          "tick": 1791,
+          "handle": 475612,
+          "weapon": "weapon_knife_t",
+          "context": {
+            "category": 1,
+            "type": 2
+          }
+        },
+        {
+          "tick": 1982,
+          "handle": 9224674,
+          "weapon": "weapon_hegrenade",
+          "context": {
+            "category": 4,
+            "type": 2
+          }
+        },
+        {
+          "tick": 2002,
+          "handle": 7045604,
+          "weapon": "weapon_flashbang",
+          "context": {
+            "category": 4,
+            "type": 2
+          }
+        },
+        {
+          "tick": 2089,
+          "handle": 1065441,
+          "weapon": "weapon_glock",
+          "context": {
+            "category": 2,
+            "type": 2
+          }
+        },
+        {
+          "tick": 2193,
+          "handle": 475612,
+          "weapon": "weapon_knife_t",
+          "context": {
+            "category": 1,
+            "type": 2
+          }
+        },
+        {
+          "tick": 2214,
+          "handle": 9224674,
+          "weapon": "weapon_hegrenade",
+          "context": {
+            "category": 4,
+            "type": 2
+          }
+        },
+        {
+          "tick": 2300,
+          "handle": 475612,
+          "weapon": "weapon_knife_t",
+          "context": {
+            "category": 1,
+            "type": 2
+          }
+        },
+        {
+          "tick": 2405,
+          "handle": 4211167,
+          "weapon": "weapon_mp9",
+          "context": {
+            "category": 3,
+            "type": 2
+          }
+        },
+        {
+          "tick": 2425,
+          "handle": 1065441,
+          "weapon": "weapon_glock",
+          "context": {
+            "category": 2,
+            "type": 2
+          }
+        },
+        {
+          "tick": 2512,
+          "handle": 475612,
+          "weapon": "weapon_knife_t",
+          "context": {
+            "category": 1,
+            "type": 2
+          }
+        },
+        {
+          "tick": 2617,
+          "handle": 4211167,
+          "weapon": "weapon_mp9",
+          "context": {
+            "category": 3,
+            "type": 2
+          }
+        },
+        {
+          "tick": 2637,
+          "handle": 9224674,
+          "weapon": "weapon_hegrenade",
+          "context": {
+            "category": 4,
+            "type": 2
+          }
+        },
+        {
+          "tick": 2723,
+          "handle": 475612,
+          "weapon": "weapon_knife_t",
+          "context": {
+            "category": 1,
+            "type": 2
+          }
+        },
+        {
+          "tick": 2827,
+          "handle": 9224674,
+          "weapon": "weapon_hegrenade",
+          "context": {
+            "category": 4,
+            "type": 2
+          }
+        },
+        {
+          "tick": 2849,
+          "handle": 4211167,
+          "weapon": "weapon_mp9",
+          "context": {
+            "category": 3,
+            "type": 2
+          }
+        },
+        {
+          "tick": 2935,
+          "handle": 475612,
+          "weapon": "weapon_knife_t",
+          "context": {
+            "category": 1,
+            "type": 2
+          }
+        },
+        {
+          "tick": 3040,
+          "handle": 9224674,
+          "weapon": "weapon_hegrenade",
+          "context": {
+            "category": 4,
+            "type": 2
+          }
+        },
+        {
+          "tick": 3060,
+          "handle": 475612,
+          "weapon": "weapon_knife_t",
+          "context": {
+            "category": 1,
+            "type": 2
+          }
+        },
+        {
+          "tick": 3252,
+          "handle": 9224674,
+          "weapon": "weapon_hegrenade",
+          "context": {
+            "category": 4,
+            "type": 2
+          }
+        },
+        {
+          "tick": 3273,
+          "handle": 7045604,
+          "weapon": "weapon_flashbang",
+          "context": {
+            "category": 4,
+            "type": 2
+          }
+        },
+        {
+          "tick": 3359,
+          "handle": 1065441,
+          "weapon": "weapon_glock",
+          "context": {
+            "category": 2,
+            "type": 2
+          }
+        },
+        {
+          "tick": 3464,
+          "handle": 475612,
+          "weapon": "weapon_knife_t",
+          "context": {
+            "category": 1,
+            "type": 2
+          }
+        },
+        {
+          "tick": 3485,
+          "handle": 9224674,
+          "weapon": "weapon_hegrenade",
+          "context": {
+            "category": 4,
+            "type": 2
+          }
+        },
+        {
+          "tick": 3571,
+          "handle": 475612,
+          "weapon": "weapon_knife_t",
+          "context": {
+            "category": 1,
+            "type": 2
+          }
+        },
+        {
+          "tick": 3676,
+          "handle": 4211167,
+          "weapon": "weapon_mp9",
+          "context": {
+            "category": 3,
+            "type": 2
+          }
+        },
+        {
+          "tick": 3697,
+          "handle": 1065441,
+          "weapon": "weapon_glock",
+          "context": {
+            "category": 2,
+            "type": 2
+          }
+        },
+        {
+          "tick": 3783,
+          "handle": 475612,
+          "weapon": "weapon_knife_t",
+          "context": {
+            "category": 1,
+            "type": 2
+          }
+        },
+        {
+          "tick": 3888,
+          "handle": 4211167,
+          "weapon": "weapon_mp9",
+          "context": {
+            "category": 3,
+            "type": 2
+          }
+        },
+        {
+          "tick": 3909,
+          "handle": 9224674,
+          "weapon": "weapon_hegrenade",
+          "context": {
+            "category": 4,
+            "type": 2
+          }
+        },
+        {
+          "tick": 3995,
+          "handle": 475612,
+          "weapon": "weapon_knife_t",
+          "context": {
+            "category": 1,
+            "type": 2
+          }
+        },
+        {
+          "tick": 4100,
+          "handle": 9224674,
+          "weapon": "weapon_hegrenade",
+          "context": {
+            "category": 4,
+            "type": 2
+          }
+        },
+        {
+          "tick": 4121,
+          "handle": 4211167,
+          "weapon": "weapon_mp9",
+          "context": {
+            "category": 3,
+            "type": 2
+          }
+        },
+        {
+          "tick": 4207,
+          "handle": 475612,
+          "weapon": "weapon_knife_t",
+          "context": {
+            "category": 1,
+            "type": 2
+          }
+        },
+        {
+          "tick": 4312,
+          "handle": 9224674,
+          "weapon": "weapon_hegrenade",
+          "context": {
+            "category": 4,
+            "type": 2
+          }
+        },
+        {
+          "tick": 4332,
+          "handle": 475612,
+          "weapon": "weapon_knife_t",
+          "context": {
+            "category": 1,
+            "type": 2
+          }
+        },
+        {
+          "tick": 4523,
+          "handle": 9224674,
+          "weapon": "weapon_hegrenade",
+          "context": {
+            "category": 4,
+            "type": 2
+          }
+        },
+        {
+          "tick": 4543,
+          "handle": 7045604,
+          "weapon": "weapon_flashbang",
+          "context": {
+            "category": 4,
+            "type": 2
+          }
+        },
+        {
+          "tick": 4629,
+          "handle": 1065441,
+          "weapon": "weapon_glock",
+          "context": {
+            "category": 2,
+            "type": 2
+          }
+        },
+        {
+          "tick": 4734,
+          "handle": 475612,
+          "weapon": "weapon_knife_t",
+          "context": {
+            "category": 1,
+            "type": 2
+          }
+        },
+        {
+          "tick": 4754,
+          "handle": 9224674,
+          "weapon": "weapon_hegrenade",
+          "context": {
+            "category": 4,
+            "type": 2
+          }
+        }
+      ],
+      "skipped": {},
+      "recording_refusals": [
+        {
+          "weapon": "mp9",
+          "attempt": 1,
+          "error": "Fast pose/frame changed across paired reads"
+        },
+        {
+          "weapon": "mp9",
+          "attempt": 2,
+          "error": "Fast pose/frame changed across paired reads"
+        },
+        {
+          "weapon": "mp9",
+          "attempt": 6,
+          "error": "Fast pose/frame changed across paired reads"
+        },
+        {
+          "weapon": "mp9",
+          "attempt": 7,
+          "error": "Fast pose/frame changed across paired reads"
+        }
+      ]
+    },
+    {
+      "weapon": "weapon_knife",
+      "rows": 1566,
+      "mismatches": 0,
+      "recording_receipt": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\knife-world-control-2000943-v1\\result.json",
+        "bytes": 485110,
+        "sha256": "B73A0AAF4B616E40CE87CC829D72DC5A9A5F8CFD9A3266239CC7C6963F1B0974"
+      },
+      "demo": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\knife-world-control-2000943-v1\\source-control.dem",
+        "bytes": 625274,
+        "sha256": "5222C4F7A1E7E38E15D01061AF8AB02C616066A20DB379C8AA54B153837ACD78"
+      },
+      "witnesses": [
+        {
+          "tick": 617,
+          "handle": 11141596,
+          "weapon": "weapon_knife",
+          "expected": {
+            "category": 1,
+            "type": 0
+          },
+          "actual": {
+            "category": 1,
+            "type": 0
+          }
+        },
+        {
+          "tick": 1433,
+          "handle": 11141596,
+          "weapon": "weapon_knife",
+          "expected": {
+            "category": 1,
+            "type": 0
+          },
+          "actual": {
+            "category": 1,
+            "type": 0
+          }
+        },
+        {
+          "tick": 2215,
+          "handle": 11141596,
+          "weapon": "weapon_knife",
+          "expected": {
+            "category": 1,
+            "type": 0
+          },
+          "actual": {
+            "category": 1,
+            "type": 0
+          }
+        }
+      ],
+      "context_history": [
+        {
+          "tick": 519,
+          "handle": 6029789,
+          "weapon": "weapon_usp_silencer",
+          "context": {
+            "category": 2,
+            "type": 0
+          }
+        },
+        {
+          "tick": 585,
+          "handle": 11141596,
+          "weapon": "weapon_knife",
+          "context": {
+            "category": 1,
+            "type": 0
+          }
+        }
+      ],
+      "skipped": {
+        "Unsupported task class: 0": 31,
+        "Unsupported task class: 15": 2
+      },
+      "recording_refusals": [
+        {
+          "weapon": "knife",
+          "attempt": 0,
+          "error": "Fast pose/frame changed across paired reads"
+        },
+        {
+          "weapon": "knife",
+          "attempt": 1,
+          "error": "Fast pose/frame changed across paired reads"
+        },
+        {
+          "weapon": "knife",
+          "attempt": 4,
+          "error": "Fast pose/frame changed across paired reads"
+        },
+        {
+          "weapon": "knife",
+          "attempt": 7,
+          "error": "Fast pose/frame changed across paired reads"
+        },
+        {
+          "weapon": "knife",
+          "attempt": 8,
+          "error": "Fast pose/frame changed across paired reads"
+        }
+      ]
+    },
+    {
+      "weapon": "weapon_flashbang",
+      "rows": 1614,
+      "mismatches": 0,
+      "recording_receipt": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\flash-grenade-control-2000943-v1\\result.json",
+        "bytes": 694937,
+        "sha256": "4BB80F1332A25E95003664D0CB345B483B33816B780966A5D8E99C23DC4312F9"
+      },
+      "demo": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\flash-grenade-control-2000943-v1\\source-control.dem",
+        "bytes": 736005,
+        "sha256": "095B739A698781510ED780EC7964BC558EED66DC200A66BEA5C6A570C482121D"
+      },
+      "witnesses": [
+        {
+          "tick": 686,
+          "handle": 2310623,
+          "weapon": "weapon_flashbang",
+          "expected": {
+            "category": 4,
+            "type": 0
+          },
+          "actual": {
+            "category": 4,
+            "type": 0
+          }
+        },
+        {
+          "tick": 1623,
+          "handle": 2310623,
+          "weapon": "weapon_flashbang",
+          "expected": {
+            "category": 4,
+            "type": 0
+          },
+          "actual": {
+            "category": 4,
+            "type": 0
+          }
+        },
+        {
+          "tick": 2760,
+          "handle": 2310623,
+          "weapon": "weapon_flashbang",
+          "expected": {
+            "category": 4,
+            "type": 0
+          },
+          "actual": {
+            "category": 4,
+            "type": 0
+          }
+        }
+      ],
+      "context_history": [
+        {
+          "tick": 454,
+          "handle": 7193053,
+          "weapon": "weapon_usp_silencer",
+          "context": {
+            "category": 2,
+            "type": 0
+          }
+        },
+        {
+          "tick": 654,
+          "handle": 2310623,
+          "weapon": "weapon_flashbang",
+          "context": {
+            "category": 4,
+            "type": 0
+          }
+        },
+        {
+          "tick": 1496,
+          "handle": 10994140,
+          "weapon": "weapon_knife",
+          "context": {
+            "category": 1,
+            "type": 0
+          }
+        },
+        {
+          "tick": 1605,
+          "handle": 2310623,
+          "weapon": "weapon_flashbang",
+          "context": {
+            "category": 4,
+            "type": 0
+          }
+        },
+        {
+          "tick": 1885,
+          "handle": 7193053,
+          "weapon": "weapon_usp_silencer",
+          "context": {
+            "category": 2,
+            "type": 0
+          }
+        },
+        {
+          "tick": 1931,
+          "handle": 10994140,
+          "weapon": "weapon_knife",
+          "context": {
+            "category": 1,
+            "type": 0
+          }
+        },
+        {
+          "tick": 2040,
+          "handle": 2310623,
+          "weapon": "weapon_flashbang",
+          "context": {
+            "category": 4,
+            "type": 0
+          }
+        },
+        {
+          "tick": 2303,
+          "handle": 7193053,
+          "weapon": "weapon_usp_silencer",
+          "context": {
+            "category": 2,
+            "type": 0
+          }
+        },
+        {
+          "tick": 2369,
+          "handle": 10994140,
+          "weapon": "weapon_knife",
+          "context": {
+            "category": 1,
+            "type": 0
+          }
+        },
+        {
+          "tick": 2479,
+          "handle": 2310623,
+          "weapon": "weapon_flashbang",
+          "context": {
+            "category": 4,
+            "type": 0
+          }
+        },
+        {
+          "tick": 2761,
+          "handle": 7193053,
+          "weapon": "weapon_usp_silencer",
+          "context": {
+            "category": 2,
+            "type": 0
+          }
+        }
+      ],
+      "skipped": {
+        "Unsupported task class: 15": 9,
+        "Unsupported task class: 0": 12
+      },
+      "recording_refusals": [
+        {
+          "weapon": "flashbang",
+          "attempt": 0,
+          "error": "Fast pose/frame changed across paired reads"
+        },
+        {
+          "weapon": "flashbang",
+          "attempt": 1,
+          "error": "Fast pose/frame changed across paired reads"
+        },
+        {
+          "weapon": "flashbang",
+          "attempt": 3,
+          "error": "Fast pose/frame changed across paired reads"
+        },
+        {
+          "weapon": "flashbang",
+          "attempt": 4,
+          "error": "Fast pose/frame changed across paired reads"
+        },
+        {
+          "weapon": "flashbang",
+          "attempt": 6,
+          "error": "Fast pose/frame changed across paired reads"
+        },
+        {
+          "weapon": "flashbang",
+          "attempt": 7,
+          "error": "Fast pose/frame changed across paired reads"
+        },
+        {
+          "weapon": "flashbang",
+          "attempt": 9,
+          "error": "Fast pose/frame changed across paired reads"
+        }
+      ]
+    },
+    {
+      "weapon": "weapon_decoy",
+      "rows": 1064,
+      "mismatches": 0,
+      "recording_receipt": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\decoy-consumed-control-2000943-v1\\result.json",
+        "bytes": 721896,
+        "sha256": "72FB9A6FDB20667204B8A381E331C24487EB3B4EB606BC4AC84CE45B20C2183E"
+      },
+      "demo": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\decoy-consumed-control-2000943-v1\\source-control.dem",
+        "bytes": 738594,
+        "sha256": "DB27476B258EFA852779F77579868B44ED798349236D196ED5A436190678E60F"
+      },
+      "witnesses": [
+        {
+          "tick": 709,
+          "handle": 3408351,
+          "weapon": "weapon_decoy",
+          "expected": {
+            "category": 4,
+            "type": 0
+          },
+          "actual": {
+            "category": 4,
+            "type": 0
+          }
+        },
+        {
+          "tick": 1241,
+          "handle": 3408351,
+          "weapon": "weapon_decoy",
+          "expected": {
+            "category": 4,
+            "type": 0
+          },
+          "actual": {
+            "category": 4,
+            "type": 0
+          }
+        },
+        {
+          "tick": 1921,
+          "handle": 3408351,
+          "weapon": "weapon_decoy",
+          "expected": {
+            "category": 4,
+            "type": 0
+          },
+          "actual": {
+            "category": 4,
+            "type": 0
+          }
+        }
+      ],
+      "context_history": [
+        {
+          "tick": 454,
+          "handle": 10371549,
+          "weapon": "weapon_usp_silencer",
+          "context": {
+            "category": 2,
+            "type": 0
+          }
+        },
+        {
+          "tick": 677,
+          "handle": 3408351,
+          "weapon": "weapon_decoy",
+          "context": {
+            "category": 4,
+            "type": 0
+          }
+        },
+        {
+          "tick": 1502,
+          "handle": 14860764,
+          "weapon": "weapon_knife",
+          "context": {
+            "category": 1,
+            "type": 0
+          }
+        },
+        {
+          "tick": 1639,
+          "handle": 3408351,
+          "weapon": "weapon_decoy",
+          "context": {
+            "category": 4,
+            "type": 0
+          }
+        },
+        {
+          "tick": 1922,
+          "handle": 10371549,
+          "weapon": "weapon_usp_silencer",
+          "context": {
+            "category": 2,
+            "type": 0
+          }
+        },
+        {
+          "tick": 1969,
+          "handle": 14860764,
+          "weapon": "weapon_knife",
+          "context": {
+            "category": 1,
+            "type": 0
+          }
+        },
+        {
+          "tick": 2030,
+          "handle": 4178403,
+          "weapon": "weapon_decoy",
+          "context": {
+            "category": 4,
+            "type": 0
+          }
+        },
+        {
+          "tick": 2367,
+          "handle": 10371549,
+          "weapon": "weapon_usp_silencer",
+          "context": {
+            "category": 2,
+            "type": 0
+          }
+        },
+        {
+          "tick": 2433,
+          "handle": 14860764,
+          "weapon": "weapon_knife",
+          "context": {
+            "category": 1,
+            "type": 0
+          }
+        },
+        {
+          "tick": 2496,
+          "handle": 15663590,
+          "weapon": "weapon_decoy",
+          "context": {
+            "category": 4,
+            "type": 0
+          }
+        },
+        {
+          "tick": 2851,
+          "handle": 10371549,
+          "weapon": "weapon_usp_silencer",
+          "context": {
+            "category": 2,
+            "type": 0
+          }
+        }
+      ],
+      "skipped": {
+        "Unsupported task class: 0": 12
+      },
+      "recording_refusals": [
+        {
+          "weapon": "decoy",
+          "attempt": 4,
+          "error": "Fast pose/frame changed across paired reads"
+        }
+      ]
+    },
+    {
+      "weapon": "weapon_glock",
+      "rows": 204,
+      "mismatches": 0,
+      "recording_receipt": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\glock-ak-switch-control-2000943-v1\\result.json",
+        "bytes": 371433,
+        "sha256": "DEFA50488A125B6EA7936D8CB6967AED2F88C3B8F18BB9B3C8D33979262C3420"
+      },
+      "demo": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\glock-ak-switch-control-2000943-v1\\source-control.dem",
+        "bytes": 368405,
+        "sha256": "A167F21B0EBBCED3597AF176407484E2E60698E5C00213357328A3F9A3AFA648"
+      },
+      "witnesses": [
+        {
+          "tick": 630,
+          "handle": 12222942,
+          "weapon": "weapon_glock",
+          "expected": {
+            "category": 2,
+            "type": 0
+          },
+          "actual": {
+            "category": 2,
+            "type": 0
+          }
+        },
+        {
+          "tick": 732,
+          "handle": 12222942,
+          "weapon": "weapon_glock",
+          "expected": {
+            "category": 2,
+            "type": 0
+          },
+          "actual": {
+            "category": 2,
+            "type": 0
+          }
+        },
+        {
+          "tick": 833,
+          "handle": 12222942,
+          "weapon": "weapon_glock",
+          "expected": {
+            "category": 2,
+            "type": 0
+          },
+          "actual": {
+            "category": 2,
+            "type": 0
+          }
+        }
+      ],
+      "context_history": [
+        {
+          "tick": 519,
+          "handle": 377309,
+          "weapon": "weapon_usp_silencer",
+          "context": {
+            "category": 2,
+            "type": 0
+          }
+        },
+        {
+          "tick": 598,
+          "handle": 12222942,
+          "weapon": "weapon_glock",
+          "context": {
+            "category": 2,
+            "type": 0
+          }
+        },
+        {
+          "tick": 834,
+          "handle": 15057376,
+          "weapon": "weapon_ak47",
+          "context": {
+            "category": 3,
+            "type": 15
+          }
+        }
+      ],
+      "skipped": {},
+      "recording_refusals": [
+        {
+          "weapon": "glock",
+          "attempt": 1,
+          "error": "Fast pose/frame changed across paired reads"
+        },
+        {
+          "weapon": "glock",
+          "attempt": 2,
+          "error": "Fast pose/frame changed across paired reads"
+        },
+        {
+          "weapon": "glock",
+          "attempt": 4,
+          "error": "Fast pose/frame changed across paired reads"
+        },
+        {
+          "weapon": "ak47",
+          "attempt": 1,
+          "error": "Fast pose/frame changed across paired reads"
+        },
+        {
+          "weapon": "ak47",
+          "attempt": 2,
+          "error": "Fast pose/frame changed across paired reads"
+        },
+        {
+          "weapon": "ak47",
+          "attempt": 4,
+          "error": "Fast pose/frame changed across paired reads"
+        }
+      ]
+    },
+    {
+      "weapon": "weapon_knife_t",
+      "rows": 1556,
+      "mismatches": 0,
+      "recording_receipt": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\knife-t-actions-control-2000943-v1\\result.json",
+        "bytes": 548996,
+        "sha256": "5967B427C83630E04C7A2D7EA821C70C08B9C627B027E6E3F553464BC439A226"
+      },
+      "demo": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\knife-t-actions-control-2000943-v1\\source-control.dem",
+        "bytes": 623511,
+        "sha256": "8A2D62126DD6A3E3BD2043B7DE57AB306FF919D425F7DB50C087EED5F9457979"
+      },
+      "witnesses": [
+        {
+          "tick": 611,
+          "handle": 1163740,
+          "weapon": "weapon_knife_t",
+          "expected": {
+            "category": 1,
+            "type": 9
+          },
+          "actual": {
+            "category": 1,
+            "type": 9
+          }
+        },
+        {
+          "tick": 1417,
+          "handle": 1163740,
+          "weapon": "weapon_knife_t",
+          "expected": {
+            "category": 1,
+            "type": 9
+          },
+          "actual": {
+            "category": 1,
+            "type": 9
+          }
+        },
+        {
+          "tick": 2230,
+          "handle": 1163740,
+          "weapon": "weapon_knife_t",
+          "expected": {
+            "category": 1,
+            "type": 9
+          },
+          "actual": {
+            "category": 1,
+            "type": 9
+          }
+        }
+      ],
+      "context_history": [
+        {
+          "tick": 454,
+          "handle": 8012254,
+          "weapon": "weapon_c4",
+          "context": {
+            "category": 5,
+            "type": 9
+          }
+        },
+        {
+          "tick": 579,
+          "handle": 1163740,
+          "weapon": "weapon_knife_t",
+          "context": {
+            "category": 1,
+            "type": 9
+          }
+        }
+      ],
+      "skipped": {
+        "Unsupported task class: 0": 64
+      },
+      "recording_refusals": [
+        {
+          "weapon": "knife_t",
+          "attempt": 4,
+          "error": "Fast pose/frame changed across paired reads"
+        }
+      ]
+    },
+    {
+      "weapon": "weapon_molotov",
+      "rows": 1618,
+      "mismatches": 0,
+      "recording_receipt": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\molotov-grenade-control-2000943-v1\\result.json",
+        "bytes": 679508,
+        "sha256": "B114CE6F1C8B3C98C7581067371F41DF7D5D0BA435C26D0EE565B0F42830A50E"
+      },
+      "demo": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\molotov-grenade-control-2000943-v1\\source-control.dem",
+        "bytes": 732801,
+        "sha256": "4291DB61E07406C823D3A82FAB874006CBE7AA5BA56DE1AD34D8ED00DB711B57"
+      },
+      "witnesses": [
+        {
+          "tick": 703,
+          "handle": 14090718,
+          "weapon": "weapon_molotov",
+          "expected": {
+            "category": 4,
+            "type": 0
+          },
+          "actual": {
+            "category": 4,
+            "type": 0
+          }
+        },
+        {
+          "tick": 1636,
+          "handle": 14090718,
+          "weapon": "weapon_molotov",
+          "expected": {
+            "category": 4,
+            "type": 0
+          },
+          "actual": {
+            "category": 4,
+            "type": 0
+          }
+        },
+        {
+          "tick": 2777,
+          "handle": 14090718,
+          "weapon": "weapon_molotov",
+          "expected": {
+            "category": 4,
+            "type": 0
+          },
+          "actual": {
+            "category": 4,
+            "type": 0
+          }
+        }
+      ],
+      "context_history": [
+        {
+          "tick": 519,
+          "handle": 1262045,
+          "weapon": "weapon_usp_silencer",
+          "context": {
+            "category": 2,
+            "type": 0
+          }
+        },
+        {
+          "tick": 671,
+          "handle": 14090718,
+          "weapon": "weapon_molotov",
+          "context": {
+            "category": 4,
+            "type": 0
+          }
+        },
+        {
+          "tick": 1507,
+          "handle": 3719644,
+          "weapon": "weapon_knife",
+          "context": {
+            "category": 1,
+            "type": 0
+          }
+        },
+        {
+          "tick": 1617,
+          "handle": 14090718,
+          "weapon": "weapon_molotov",
+          "context": {
+            "category": 4,
+            "type": 0
+          }
+        },
+        {
+          "tick": 1897,
+          "handle": 1262045,
+          "weapon": "weapon_usp_silencer",
+          "context": {
+            "category": 2,
+            "type": 0
+          }
+        },
+        {
+          "tick": 1944,
+          "handle": 3719644,
+          "weapon": "weapon_knife",
+          "context": {
+            "category": 1,
+            "type": 0
+          }
+        },
+        {
+          "tick": 2055,
+          "handle": 14090718,
+          "weapon": "weapon_molotov",
+          "context": {
+            "category": 4,
+            "type": 0
+          }
+        },
+        {
+          "tick": 2319,
+          "handle": 1262045,
+          "weapon": "weapon_usp_silencer",
+          "context": {
+            "category": 2,
+            "type": 0
+          }
+        },
+        {
+          "tick": 2384,
+          "handle": 3719644,
+          "weapon": "weapon_knife",
+          "context": {
+            "category": 1,
+            "type": 0
+          }
+        },
+        {
+          "tick": 2494,
+          "handle": 14090718,
+          "weapon": "weapon_molotov",
+          "context": {
+            "category": 4,
+            "type": 0
+          }
+        },
+        {
+          "tick": 2778,
+          "handle": 1262045,
+          "weapon": "weapon_usp_silencer",
+          "context": {
+            "category": 2,
+            "type": 0
+          }
+        }
+      ],
+      "skipped": {
+        "Unsupported task class: 15": 2,
+        "Unsupported task class: 0": 12
+      },
+      "recording_refusals": [
+        {
+          "weapon": "molotov",
+          "attempt": 0,
+          "error": "Fast pose/frame changed across paired reads"
+        },
+        {
+          "weapon": "molotov",
+          "attempt": 1,
+          "error": "Fast pose/frame changed across paired reads"
+        },
+        {
+          "weapon": "molotov",
+          "attempt": 2,
+          "error": "Fast pose/frame changed across paired reads"
+        },
+        {
+          "weapon": "molotov",
+          "attempt": 6,
+          "error": "Fast pose/frame changed across paired reads"
+        }
+      ]
+    },
+    {
+      "weapon": "weapon_tec9",
+      "rows": 2311,
+      "mismatches": 0,
+      "recording_receipt": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\tec9-ammo-timing-control-2000943-v2\\result.json",
+        "bytes": 709158,
+        "sha256": "BA287F859AB9EE6A021C2CCF2B862869DE987E90D664EA5E77DD0A6FF9A5ECE7"
+      },
+      "demo": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\tec9-ammo-timing-control-2000943-v2\\source-control.dem",
+        "bytes": 769307,
+        "sha256": "A29E7A032314351F9F28D5E407DD9C0A0E1C3BA09D7CBDCDD682052E4D1B7270"
+      },
+      "witnesses": [
+        {
+          "tick": 615,
+          "handle": 2933214,
+          "weapon": "weapon_tec9",
+          "expected": {
+            "category": 2,
+            "type": 10
+          },
+          "actual": {
+            "category": 2,
+            "type": 10
+          }
+        },
+        {
+          "tick": 1843,
+          "handle": 2933214,
+          "weapon": "weapon_tec9",
+          "expected": {
+            "category": 2,
+            "type": 10
+          },
+          "actual": {
+            "category": 2,
+            "type": 10
+          }
+        },
+        {
+          "tick": 2998,
+          "handle": 2933214,
+          "weapon": "weapon_tec9",
+          "expected": {
+            "category": 2,
+            "type": 10
+          },
+          "actual": {
+            "category": 2,
+            "type": 10
+          }
+        }
+      ],
+      "context_history": [
+        {
+          "tick": 519,
+          "handle": 7291357,
+          "weapon": "weapon_usp_silencer",
+          "context": {
+            "category": 2,
+            "type": 0
+          }
+        },
+        {
+          "tick": 583,
+          "handle": 2933214,
+          "weapon": "weapon_tec9",
+          "context": {
+            "category": 2,
+            "type": 10
+          }
+        }
+      ],
+      "skipped": {
+        "Unsupported task class: 15": 42,
+        "Unsupported task class: 0": 31
+      },
+      "recording_refusals": [
+        {
+          "weapon": "tec9",
+          "attempt": 0,
+          "error": "Fast pose/frame changed across paired reads"
+        },
+        {
+          "weapon": "tec9",
+          "attempt": 1,
+          "error": "Fast pose/frame changed across paired reads"
+        },
+        {
+          "weapon": "tec9",
+          "attempt": 2,
+          "error": "Fast pose/frame changed across paired reads"
+        },
+        {
+          "weapon": "tec9",
+          "attempt": 4,
+          "error": "Fast pose/frame changed across paired reads"
+        },
+        {
+          "weapon": "tec9",
+          "attempt": 5,
+          "error": "Fast pose/frame changed across paired reads"
+        },
+        {
+          "weapon": "tec9",
+          "attempt": 8,
+          "error": "Fast pose/frame changed across paired reads"
+        }
+      ]
+    },
+    {
+      "weapon": "weapon_hkp2000",
+      "rows": 968,
+      "mismatches": 0,
+      "recording_receipt": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\knife-idle-timing-control-2000943-v1\\result.json",
+        "bytes": 831516,
+        "sha256": "DFA70F9B27D479AA4B1BCFAF537BA0EC557C981191D3736F356792A4D77DC52E"
+      },
+      "demo": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\knife-idle-timing-control-2000943-v1\\source-control.dem",
+        "bytes": 700526,
+        "sha256": "19ECF78C3920C79C2E7C137EBEE66603983F4A05C43E5D3CE8B49A9479EBD72C"
+      },
+      "witnesses": [
+        {
+          "tick": 614,
+          "handle": 12386782,
+          "weapon": "weapon_hkp2000",
+          "expected": {
+            "category": 2,
+            "type": 0
+          },
+          "actual": {
+            "category": 2,
+            "type": 0
+          }
+        },
+        {
+          "tick": 1098,
+          "handle": 12386782,
+          "weapon": "weapon_hkp2000",
+          "expected": {
+            "category": 2,
+            "type": 0
+          },
+          "actual": {
+            "category": 2,
+            "type": 0
+          }
+        },
+        {
+          "tick": 1628,
+          "handle": 12386782,
+          "weapon": "weapon_hkp2000",
+          "expected": {
+            "category": 2,
+            "type": 0
+          },
+          "actual": {
+            "category": 2,
+            "type": 0
+          }
+        }
+      ],
+      "context_history": [
+        {
+          "tick": 454,
+          "handle": 8798685,
+          "weapon": "weapon_usp_silencer",
+          "context": {
+            "category": 2,
+            "type": 0
+          }
+        },
+        {
+          "tick": 582,
+          "handle": 12386782,
+          "weapon": "weapon_hkp2000",
+          "context": {
+            "category": 2,
+            "type": 0
+          }
+        },
+        {
+          "tick": 1629,
+          "handle": 2245084,
+          "weapon": "weapon_knife",
+          "context": {
+            "category": 1,
+            "type": 0
+          }
+        }
+      ],
+      "skipped": {
+        "Unsupported task class: 15": 35,
+        "Unsupported task class: 0": 12
+      },
+      "recording_refusals": [
+        {
+          "weapon": "hkp2000",
+          "attempt": 2,
+          "error": "Fast pose/frame changed across paired reads"
+        },
+        {
+          "weapon": "hkp2000",
+          "attempt": 5,
+          "error": "Fast pose/frame changed across paired reads"
+        }
+      ]
+    },
+    {
+      "weapon": "weapon_incgrenade",
+      "rows": 1056,
+      "mismatches": 0,
+      "recording_receipt": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\incgrenade-consumed-control-2000943-v4\\result.json",
+        "bytes": 718744,
+        "sha256": "4914F6B4FBA934318CD3127ECBF3753C534E6CDC23FA6DDC5FBCB919B6968CA4"
+      },
+      "demo": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\incgrenade-consumed-control-2000943-v4\\source-control.dem",
+        "bytes": 755559,
+        "sha256": "801206FFB37089D8A1F5ABB6EE2BA6C9615437AF8B3A9E9FFC7D2E04C31363A4"
+      },
+      "witnesses": [
+        {
+          "tick": 736,
+          "handle": 7504350,
+          "weapon": "weapon_incgrenade",
+          "expected": {
+            "category": 4,
+            "type": 0
+          },
+          "actual": {
+            "category": 4,
+            "type": 0
+          }
+        },
+        {
+          "tick": 1264,
+          "handle": 7504350,
+          "weapon": "weapon_incgrenade",
+          "expected": {
+            "category": 4,
+            "type": 0
+          },
+          "actual": {
+            "category": 4,
+            "type": 0
+          }
+        },
+        {
+          "tick": 1939,
+          "handle": 7504350,
+          "weapon": "weapon_incgrenade",
+          "expected": {
+            "category": 4,
+            "type": 0
+          },
+          "actual": {
+            "category": 4,
+            "type": 0
+          }
+        }
+      ],
+      "context_history": [
+        {
+          "tick": 519,
+          "handle": 2228701,
+          "weapon": "weapon_usp_silencer",
+          "context": {
+            "category": 2,
+            "type": 0
+          }
+        },
+        {
+          "tick": 704,
+          "handle": 7504350,
+          "weapon": "weapon_incgrenade",
+          "context": {
+            "category": 4,
+            "type": 0
+          }
+        },
+        {
+          "tick": 1524,
+          "handle": 7586268,
+          "weapon": "weapon_knife",
+          "context": {
+            "category": 1,
+            "type": 0
+          }
+        },
+        {
+          "tick": 1660,
+          "handle": 7504350,
+          "weapon": "weapon_incgrenade",
+          "context": {
+            "category": 4,
+            "type": 0
+          }
+        },
+        {
+          "tick": 1940,
+          "handle": 2228701,
+          "weapon": "weapon_usp_silencer",
+          "context": {
+            "category": 2,
+            "type": 0
+          }
+        },
+        {
+          "tick": 1988,
+          "handle": 7586268,
+          "weapon": "weapon_knife",
+          "context": {
+            "category": 1,
+            "type": 0
+          }
+        },
+        {
+          "tick": 2050,
+          "handle": 2474468,
+          "weapon": "weapon_incgrenade",
+          "context": {
+            "category": 4,
+            "type": 0
+          }
+        },
+        {
+          "tick": 2387,
+          "handle": 2228701,
+          "weapon": "weapon_usp_silencer",
+          "context": {
+            "category": 2,
+            "type": 0
+          }
+        },
+        {
+          "tick": 2452,
+          "handle": 7586268,
+          "weapon": "weapon_knife",
+          "context": {
+            "category": 1,
+            "type": 0
+          }
+        },
+        {
+          "tick": 2514,
+          "handle": 13500904,
+          "weapon": "weapon_incgrenade",
+          "context": {
+            "category": 4,
+            "type": 0
+          }
+        },
+        {
+          "tick": 2871,
+          "handle": 2228701,
+          "weapon": "weapon_usp_silencer",
+          "context": {
+            "category": 2,
+            "type": 0
+          }
+        }
+      ],
+      "skipped": {
+        "Unsupported task class: 0": 12
+      },
+      "recording_refusals": [
+        {
+          "weapon": "incgrenade",
+          "attempt": 1,
+          "error": "Fast pose/frame changed across paired reads"
+        },
+        {
+          "weapon": "incgrenade",
+          "attempt": 4,
+          "error": "Fast pose/frame changed across paired reads"
+        }
+      ]
+    },
+    {
+      "weapon": "weapon_fiveseven",
+      "rows": 683,
+      "mismatches": 0,
+      "recording_receipt": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\fiveseven-native-draw-control-2000943-v1\\result.json",
+        "bytes": 284021,
+        "sha256": "FD5C515226A1D3C9F5C5AED7F3D3FF01744AAC128356E142A5D5F254C950BAF9"
+      },
+      "demo": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\fiveseven-native-draw-control-2000943-v1\\source-control.dem",
+        "bytes": 437205,
+        "sha256": "044F3A710CBFC9685AB018E6911A1EA0B963B8C38111D73C8F5628D16C6C1DF1"
+      },
+      "witnesses": [
+        {
+          "tick": 617,
+          "handle": 15335902,
+          "weapon": "weapon_fiveseven",
+          "expected": {
+            "category": 2,
+            "type": 0
+          },
+          "actual": {
+            "category": 2,
+            "type": 0
+          }
+        },
+        {
+          "tick": 992,
+          "handle": 15335902,
+          "weapon": "weapon_fiveseven",
+          "expected": {
+            "category": 2,
+            "type": 0
+          },
+          "actual": {
+            "category": 2,
+            "type": 0
+          }
+        },
+        {
+          "tick": 1399,
+          "handle": 15335902,
+          "weapon": "weapon_fiveseven",
+          "expected": {
+            "category": 2,
+            "type": 0
+          },
+          "actual": {
+            "category": 2,
+            "type": 0
+          }
+        }
+      ],
+      "context_history": [
+        {
+          "tick": 519,
+          "handle": 10633693,
+          "weapon": "weapon_usp_silencer",
+          "context": {
+            "category": 2,
+            "type": 0
+          }
+        },
+        {
+          "tick": 585,
+          "handle": 15335902,
+          "weapon": "weapon_fiveseven",
+          "context": {
+            "category": 2,
+            "type": 0
+          }
+        },
+        {
+          "tick": 817,
+          "handle": 11583964,
+          "weapon": "weapon_knife",
+          "context": {
+            "category": 1,
+            "type": 0
+          }
+        },
+        {
+          "tick": 851,
+          "handle": 15335902,
+          "weapon": "weapon_fiveseven",
+          "context": {
+            "category": 2,
+            "type": 0
+          }
+        },
+        {
+          "tick": 1011,
+          "handle": 11583964,
+          "weapon": "weapon_knife",
+          "context": {
+            "category": 1,
+            "type": 0
+          }
+        },
+        {
+          "tick": 1044,
+          "handle": 15335902,
+          "weapon": "weapon_fiveseven",
+          "context": {
+            "category": 2,
+            "type": 0
+          }
+        },
+        {
+          "tick": 1205,
+          "handle": 11583964,
+          "weapon": "weapon_knife",
+          "context": {
+            "category": 1,
+            "type": 0
+          }
+        },
+        {
+          "tick": 1238,
+          "handle": 15335902,
+          "weapon": "weapon_fiveseven",
+          "context": {
+            "category": 2,
+            "type": 0
+          }
+        }
+      ],
+      "skipped": {},
+      "recording_refusals": [
+        {
+          "weapon": "fiveseven",
+          "attempt": 1,
+          "error": "Fast pose/frame changed across paired reads"
+        },
+        {
+          "weapon": "fiveseven",
+          "attempt": 3,
+          "error": "Fast pose/frame changed across paired reads"
+        }
+      ]
+    },
+    {
+      "weapon": "weapon_smokegrenade",
+      "rows": 1063,
+      "mismatches": 0,
+      "recording_receipt": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\smokegrenade-consumed-control-2000943-v1\\result.json",
+        "bytes": 710455,
+        "sha256": "124068AEEE929366E80E0ACDC8446225029B89B0F98B76BC36303BEDFEF36EAA"
+      },
+      "demo": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\smokegrenade-consumed-control-2000943-v1\\source-control.dem",
+        "bytes": 759922,
+        "sha256": "A6C84DAD94A74C205161BFBD9F06A96E3F6A6A053273F001CB17FF36EA26BEA6"
+      },
+      "witnesses": [
+        {
+          "tick": 725,
+          "handle": 7881182,
+          "weapon": "weapon_smokegrenade",
+          "expected": {
+            "category": 4,
+            "type": 0
+          },
+          "actual": {
+            "category": 4,
+            "type": 0
+          }
+        },
+        {
+          "tick": 1262,
+          "handle": 7881182,
+          "weapon": "weapon_smokegrenade",
+          "expected": {
+            "category": 4,
+            "type": 0
+          },
+          "actual": {
+            "category": 4,
+            "type": 0
+          }
+        },
+        {
+          "tick": 1939,
+          "handle": 7881182,
+          "weapon": "weapon_smokegrenade",
+          "expected": {
+            "category": 4,
+            "type": 0
+          },
+          "actual": {
+            "category": 4,
+            "type": 0
+          }
+        }
+      ],
+      "context_history": [
+        {
+          "tick": 519,
+          "handle": 4653533,
+          "weapon": "weapon_usp_silencer",
+          "context": {
+            "category": 2,
+            "type": 0
+          }
+        },
+        {
+          "tick": 693,
+          "handle": 7881182,
+          "weapon": "weapon_smokegrenade",
+          "context": {
+            "category": 4,
+            "type": 0
+          }
+        },
+        {
+          "tick": 1525,
+          "handle": 14483932,
+          "weapon": "weapon_knife",
+          "context": {
+            "category": 1,
+            "type": 0
+          }
+        },
+        {
+          "tick": 1659,
+          "handle": 7881182,
+          "weapon": "weapon_smokegrenade",
+          "context": {
+            "category": 4,
+            "type": 0
+          }
+        },
+        {
+          "tick": 1940,
+          "handle": 4653533,
+          "weapon": "weapon_usp_silencer",
+          "context": {
+            "category": 2,
+            "type": 0
+          }
+        },
+        {
+          "tick": 1990,
+          "handle": 14483932,
+          "weapon": "weapon_knife",
+          "context": {
+            "category": 1,
+            "type": 0
+          }
+        },
+        {
+          "tick": 2052,
+          "handle": 15499747,
+          "weapon": "weapon_smokegrenade",
+          "context": {
+            "category": 4,
+            "type": 0
+          }
+        },
+        {
+          "tick": 2388,
+          "handle": 4653533,
+          "weapon": "weapon_usp_silencer",
+          "context": {
+            "category": 2,
+            "type": 0
+          }
+        },
+        {
+          "tick": 2453,
+          "handle": 14483932,
+          "weapon": "weapon_knife",
+          "context": {
+            "category": 1,
+            "type": 0
+          }
+        },
+        {
+          "tick": 2514,
+          "handle": 1671654,
+          "weapon": "weapon_smokegrenade",
+          "context": {
+            "category": 4,
+            "type": 0
+          }
+        },
+        {
+          "tick": 2869,
+          "handle": 4653533,
+          "weapon": "weapon_usp_silencer",
+          "context": {
+            "category": 2,
+            "type": 0
+          }
+        }
+      ],
+      "skipped": {
+        "Unsupported task class: 15": 6,
+        "Unsupported task class: 0": 12
+      },
+      "recording_refusals": [
+        {
+          "weapon": "smokegrenade",
+          "attempt": 2,
+          "error": "Fast pose/frame changed across paired reads"
+        },
+        {
+          "weapon": "smokegrenade",
+          "attempt": 5,
+          "error": "Fast pose/frame changed across paired reads"
+        }
+      ]
+    },
+    {
+      "weapon": "weapon_m4a1",
+      "rows": 4903,
+      "mismatches": 0,
+      "recording_receipt": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\reload-grenade-action-heldout-control-2000943-v1\\result.json",
+        "bytes": 314794,
+        "sha256": "985E60E55BEEF3E45C7BF9E8AD6FF85F611D542B266ECBE8FC2664D65EFE851C"
+      },
+      "demo": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\reload-grenade-action-heldout-control-2000943-v1\\source-control.dem",
+        "bytes": 2860948,
+        "sha256": "0B2B06886F7956E6D6A0BEEEF52B75772BB1B796C5BC46BE2DA54C4DE994945C"
+      },
+      "witnesses": [
+        {
+          "tick": 603,
+          "handle": 15745503,
+          "weapon": "weapon_m4a1",
+          "expected": {
+            "category": 3,
+            "type": 16
+          },
+          "actual": {
+            "category": 3,
+            "type": 16
+          }
+        },
+        {
+          "tick": 6426,
+          "handle": 15745503,
+          "weapon": "weapon_m4a1",
+          "expected": {
+            "category": 3,
+            "type": 16
+          },
+          "actual": {
+            "category": 3,
+            "type": 16
+          }
+        },
+        {
+          "tick": 12899,
+          "handle": 15745503,
+          "weapon": "weapon_m4a1",
+          "expected": {
+            "category": 3,
+            "type": 16
+          },
+          "actual": {
+            "category": 3,
+            "type": 16
+          }
+        }
+      ],
+      "context_history": [
+        {
+          "tick": 454,
+          "handle": 557534,
+          "weapon": "weapon_c4",
+          "context": {
+            "category": 5,
+            "type": 9
+          }
+        },
+        {
+          "tick": 571,
+          "handle": 15745503,
+          "weapon": "weapon_m4a1",
+          "context": {
+            "category": 3,
+            "type": 16
+          }
+        },
+        {
+          "tick": 1037,
+          "handle": 16155100,
+          "weapon": "weapon_knife_t",
+          "context": {
+            "category": 1,
+            "type": 16
+          }
+        },
+        {
+          "tick": 1156,
+          "handle": 15745503,
+          "weapon": "weapon_m4a1",
+          "context": {
+            "category": 3,
+            "type": 16
+          }
+        },
+        {
+          "tick": 1298,
+          "handle": 10076641,
+          "weapon": "weapon_glock",
+          "context": {
+            "category": 2,
+            "type": 16
+          }
+        },
+        {
+          "tick": 1403,
+          "handle": 16155100,
+          "weapon": "weapon_knife_t",
+          "context": {
+            "category": 1,
+            "type": 16
+          }
+        },
+        {
+          "tick": 1521,
+          "handle": 15745503,
+          "weapon": "weapon_m4a1",
+          "context": {
+            "category": 3,
+            "type": 16
+          }
+        },
+        {
+          "tick": 1662,
+          "handle": 16155100,
+          "weapon": "weapon_knife_t",
+          "context": {
+            "category": 1,
+            "type": 16
+          }
+        },
+        {
+          "tick": 1886,
+          "handle": 15745503,
+          "weapon": "weapon_m4a1",
+          "context": {
+            "category": 3,
+            "type": 16
+          }
+        },
+        {
+          "tick": 2025,
+          "handle": 15057379,
+          "weapon": "weapon_hegrenade",
+          "context": {
+            "category": 4,
+            "type": 16
+          }
+        },
+        {
+          "tick": 2129,
+          "handle": 16155100,
+          "weapon": "weapon_knife_t",
+          "context": {
+            "category": 1,
+            "type": 16
+          }
+        },
+        {
+          "tick": 2247,
+          "handle": 15745503,
+          "weapon": "weapon_m4a1",
+          "context": {
+            "category": 3,
+            "type": 16
+          }
+        },
+        {
+          "tick": 2534,
+          "handle": 10076641,
+          "weapon": "weapon_glock",
+          "context": {
+            "category": 2,
+            "type": 16
+          }
+        },
+        {
+          "tick": 2639,
+          "handle": 16155100,
+          "weapon": "weapon_knife_t",
+          "context": {
+            "category": 1,
+            "type": 16
+          }
+        },
+        {
+          "tick": 2757,
+          "handle": 15745503,
+          "weapon": "weapon_m4a1",
+          "context": {
+            "category": 3,
+            "type": 16
+          }
+        },
+        {
+          "tick": 3044,
+          "handle": 16155100,
+          "weapon": "weapon_knife_t",
+          "context": {
+            "category": 1,
+            "type": 16
+          }
+        },
+        {
+          "tick": 3268,
+          "handle": 15745503,
+          "weapon": "weapon_m4a1",
+          "context": {
+            "category": 3,
+            "type": 16
+          }
+        },
+        {
+          "tick": 3554,
+          "handle": 15057379,
+          "weapon": "weapon_hegrenade",
+          "context": {
+            "category": 4,
+            "type": 16
+          }
+        },
+        {
+          "tick": 3660,
+          "handle": 10076641,
+          "weapon": "weapon_glock",
+          "context": {
+            "category": 2,
+            "type": 16
+          }
+        },
+        {
+          "tick": 3779,
+          "handle": 16155100,
+          "weapon": "weapon_knife_t",
+          "context": {
+            "category": 1,
+            "type": 16
+          }
+        },
+        {
+          "tick": 3920,
+          "handle": 15745503,
+          "weapon": "weapon_m4a1",
+          "context": {
+            "category": 3,
+            "type": 16
+          }
+        },
+        {
+          "tick": 4025,
+          "handle": 10076641,
+          "weapon": "weapon_glock",
+          "context": {
+            "category": 2,
+            "type": 16
+          }
+        },
+        {
+          "tick": 4144,
+          "handle": 16155100,
+          "weapon": "weapon_knife_t",
+          "context": {
+            "category": 1,
+            "type": 16
+          }
+        },
+        {
+          "tick": 4284,
+          "handle": 15057379,
+          "weapon": "weapon_hegrenade",
+          "context": {
+            "category": 4,
+            "type": 16
+          }
+        },
+        {
+          "tick": 4389,
+          "handle": 10076641,
+          "weapon": "weapon_glock",
+          "context": {
+            "category": 2,
+            "type": 16
+          }
+        },
+        {
+          "tick": 4506,
+          "handle": 16155100,
+          "weapon": "weapon_knife_t",
+          "context": {
+            "category": 1,
+            "type": 16
+          }
+        },
+        {
+          "tick": 4645,
+          "handle": 15745503,
+          "weapon": "weapon_m4a1",
+          "context": {
+            "category": 3,
+            "type": 16
+          }
+        },
+        {
+          "tick": 4750,
+          "handle": 10076641,
+          "weapon": "weapon_glock",
+          "context": {
+            "category": 2,
+            "type": 16
+          }
+        },
+        {
+          "tick": 4868,
+          "handle": 16155100,
+          "weapon": "weapon_knife_t",
+          "context": {
+            "category": 1,
+            "type": 16
+          }
+        },
+        {
+          "tick": 5007,
+          "handle": 15057379,
+          "weapon": "weapon_hegrenade",
+          "context": {
+            "category": 4,
+            "type": 16
+          }
+        },
+        {
+          "tick": 5113,
+          "handle": 16155100,
+          "weapon": "weapon_knife_t",
+          "context": {
+            "category": 1,
+            "type": 16
+          }
+        },
+        {
+          "tick": 5231,
+          "handle": 15745503,
+          "weapon": "weapon_m4a1",
+          "context": {
+            "category": 3,
+            "type": 16
+          }
+        },
+        {
+          "tick": 5372,
+          "handle": 10076641,
+          "weapon": "weapon_glock",
+          "context": {
+            "category": 2,
+            "type": 16
+          }
+        },
+        {
+          "tick": 5478,
+          "handle": 16155100,
+          "weapon": "weapon_knife_t",
+          "context": {
+            "category": 1,
+            "type": 16
+          }
+        },
+        {
+          "tick": 5596,
+          "handle": 15745503,
+          "weapon": "weapon_m4a1",
+          "context": {
+            "category": 3,
+            "type": 16
+          }
+        },
+        {
+          "tick": 5736,
+          "handle": 16155100,
+          "weapon": "weapon_knife_t",
+          "context": {
+            "category": 1,
+            "type": 16
+          }
+        },
+        {
+          "tick": 5959,
+          "handle": 15745503,
+          "weapon": "weapon_m4a1",
+          "context": {
+            "category": 3,
+            "type": 16
+          }
+        },
+        {
+          "tick": 6098,
+          "handle": 15057379,
+          "weapon": "weapon_hegrenade",
+          "context": {
+            "category": 4,
+            "type": 16
+          }
+        },
+        {
+          "tick": 6203,
+          "handle": 16155100,
+          "weapon": "weapon_knife_t",
+          "context": {
+            "category": 1,
+            "type": 16
+          }
+        },
+        {
+          "tick": 6321,
+          "handle": 15745503,
+          "weapon": "weapon_m4a1",
+          "context": {
+            "category": 3,
+            "type": 16
+          }
+        },
+        {
+          "tick": 6608,
+          "handle": 10076641,
+          "weapon": "weapon_glock",
+          "context": {
+            "category": 2,
+            "type": 16
+          }
+        },
+        {
+          "tick": 6713,
+          "handle": 16155100,
+          "weapon": "weapon_knife_t",
+          "context": {
+            "category": 1,
+            "type": 16
+          }
+        },
+        {
+          "tick": 6832,
+          "handle": 15745503,
+          "weapon": "weapon_m4a1",
+          "context": {
+            "category": 3,
+            "type": 16
+          }
+        },
+        {
+          "tick": 7118,
+          "handle": 16155100,
+          "weapon": "weapon_knife_t",
+          "context": {
+            "category": 1,
+            "type": 16
+          }
+        },
+        {
+          "tick": 7342,
+          "handle": 15745503,
+          "weapon": "weapon_m4a1",
+          "context": {
+            "category": 3,
+            "type": 16
+          }
+        },
+        {
+          "tick": 7626,
+          "handle": 15057379,
+          "weapon": "weapon_hegrenade",
+          "context": {
+            "category": 4,
+            "type": 16
+          }
+        },
+        {
+          "tick": 7732,
+          "handle": 10076641,
+          "weapon": "weapon_glock",
+          "context": {
+            "category": 2,
+            "type": 16
+          }
+        },
+        {
+          "tick": 7850,
+          "handle": 16155100,
+          "weapon": "weapon_knife_t",
+          "context": {
+            "category": 1,
+            "type": 16
+          }
+        },
+        {
+          "tick": 7989,
+          "handle": 15745503,
+          "weapon": "weapon_m4a1",
+          "context": {
+            "category": 3,
+            "type": 16
+          }
+        },
+        {
+          "tick": 8095,
+          "handle": 10076641,
+          "weapon": "weapon_glock",
+          "context": {
+            "category": 2,
+            "type": 16
+          }
+        },
+        {
+          "tick": 8214,
+          "handle": 16155100,
+          "weapon": "weapon_knife_t",
+          "context": {
+            "category": 1,
+            "type": 16
+          }
+        },
+        {
+          "tick": 8353,
+          "handle": 15057379,
+          "weapon": "weapon_hegrenade",
+          "context": {
+            "category": 4,
+            "type": 16
+          }
+        },
+        {
+          "tick": 8458,
+          "handle": 10076641,
+          "weapon": "weapon_glock",
+          "context": {
+            "category": 2,
+            "type": 16
+          }
+        },
+        {
+          "tick": 8577,
+          "handle": 16155100,
+          "weapon": "weapon_knife_t",
+          "context": {
+            "category": 1,
+            "type": 16
+          }
+        },
+        {
+          "tick": 8717,
+          "handle": 15745503,
+          "weapon": "weapon_m4a1",
+          "context": {
+            "category": 3,
+            "type": 16
+          }
+        },
+        {
+          "tick": 8822,
+          "handle": 10076641,
+          "weapon": "weapon_glock",
+          "context": {
+            "category": 2,
+            "type": 16
+          }
+        },
+        {
+          "tick": 8940,
+          "handle": 16155100,
+          "weapon": "weapon_knife_t",
+          "context": {
+            "category": 1,
+            "type": 16
+          }
+        },
+        {
+          "tick": 9080,
+          "handle": 15057379,
+          "weapon": "weapon_hegrenade",
+          "context": {
+            "category": 4,
+            "type": 16
+          }
+        },
+        {
+          "tick": 9186,
+          "handle": 16155100,
+          "weapon": "weapon_knife_t",
+          "context": {
+            "category": 1,
+            "type": 16
+          }
+        },
+        {
+          "tick": 9303,
+          "handle": 15745503,
+          "weapon": "weapon_m4a1",
+          "context": {
+            "category": 3,
+            "type": 16
+          }
+        },
+        {
+          "tick": 9444,
+          "handle": 10076641,
+          "weapon": "weapon_glock",
+          "context": {
+            "category": 2,
+            "type": 16
+          }
+        },
+        {
+          "tick": 9550,
+          "handle": 16155100,
+          "weapon": "weapon_knife_t",
+          "context": {
+            "category": 1,
+            "type": 16
+          }
+        },
+        {
+          "tick": 9668,
+          "handle": 15745503,
+          "weapon": "weapon_m4a1",
+          "context": {
+            "category": 3,
+            "type": 16
+          }
+        },
+        {
+          "tick": 9809,
+          "handle": 16155100,
+          "weapon": "weapon_knife_t",
+          "context": {
+            "category": 1,
+            "type": 16
+          }
+        },
+        {
+          "tick": 10033,
+          "handle": 15745503,
+          "weapon": "weapon_m4a1",
+          "context": {
+            "category": 3,
+            "type": 16
+          }
+        },
+        {
+          "tick": 10173,
+          "handle": 15057379,
+          "weapon": "weapon_hegrenade",
+          "context": {
+            "category": 4,
+            "type": 16
+          }
+        },
+        {
+          "tick": 10278,
+          "handle": 16155100,
+          "weapon": "weapon_knife_t",
+          "context": {
+            "category": 1,
+            "type": 16
+          }
+        },
+        {
+          "tick": 10397,
+          "handle": 15745503,
+          "weapon": "weapon_m4a1",
+          "context": {
+            "category": 3,
+            "type": 16
+          }
+        },
+        {
+          "tick": 10684,
+          "handle": 10076641,
+          "weapon": "weapon_glock",
+          "context": {
+            "category": 2,
+            "type": 16
+          }
+        },
+        {
+          "tick": 10789,
+          "handle": 16155100,
+          "weapon": "weapon_knife_t",
+          "context": {
+            "category": 1,
+            "type": 16
+          }
+        },
+        {
+          "tick": 10908,
+          "handle": 15745503,
+          "weapon": "weapon_m4a1",
+          "context": {
+            "category": 3,
+            "type": 16
+          }
+        },
+        {
+          "tick": 11195,
+          "handle": 16155100,
+          "weapon": "weapon_knife_t",
+          "context": {
+            "category": 1,
+            "type": 16
+          }
+        },
+        {
+          "tick": 11419,
+          "handle": 15745503,
+          "weapon": "weapon_m4a1",
+          "context": {
+            "category": 3,
+            "type": 16
+          }
+        },
+        {
+          "tick": 11703,
+          "handle": 15057379,
+          "weapon": "weapon_hegrenade",
+          "context": {
+            "category": 4,
+            "type": 16
+          }
+        },
+        {
+          "tick": 11808,
+          "handle": 10076641,
+          "weapon": "weapon_glock",
+          "context": {
+            "category": 2,
+            "type": 16
+          }
+        },
+        {
+          "tick": 11926,
+          "handle": 16155100,
+          "weapon": "weapon_knife_t",
+          "context": {
+            "category": 1,
+            "type": 16
+          }
+        },
+        {
+          "tick": 12066,
+          "handle": 15745503,
+          "weapon": "weapon_m4a1",
+          "context": {
+            "category": 3,
+            "type": 16
+          }
+        },
+        {
+          "tick": 12170,
+          "handle": 10076641,
+          "weapon": "weapon_glock",
+          "context": {
+            "category": 2,
+            "type": 16
+          }
+        },
+        {
+          "tick": 12289,
+          "handle": 16155100,
+          "weapon": "weapon_knife_t",
+          "context": {
+            "category": 1,
+            "type": 16
+          }
+        },
+        {
+          "tick": 12430,
+          "handle": 15057379,
+          "weapon": "weapon_hegrenade",
+          "context": {
+            "category": 4,
+            "type": 16
+          }
+        },
+        {
+          "tick": 12536,
+          "handle": 10076641,
+          "weapon": "weapon_glock",
+          "context": {
+            "category": 2,
+            "type": 16
+          }
+        },
+        {
+          "tick": 12655,
+          "handle": 16155100,
+          "weapon": "weapon_knife_t",
+          "context": {
+            "category": 1,
+            "type": 16
+          }
+        },
+        {
+          "tick": 12795,
+          "handle": 15745503,
+          "weapon": "weapon_m4a1",
+          "context": {
+            "category": 3,
+            "type": 16
+          }
+        },
+        {
+          "tick": 12900,
+          "handle": 10076641,
+          "weapon": "weapon_glock",
+          "context": {
+            "category": 2,
+            "type": 16
+          }
+        },
+        {
+          "tick": 13019,
+          "handle": 16155100,
+          "weapon": "weapon_knife_t",
+          "context": {
+            "category": 1,
+            "type": 16
+          }
+        },
+        {
+          "tick": 13158,
+          "handle": 15057379,
+          "weapon": "weapon_hegrenade",
+          "context": {
+            "category": 4,
+            "type": 16
+          }
+        }
+      ],
+      "skipped": {},
+      "recording_refusals": [
+        {
+          "weapon": "m4a1",
+          "attempt": 0,
+          "error": "Fast pose/frame changed across paired reads"
+        },
+        {
+          "weapon": "m4a1",
+          "attempt": 1,
+          "error": "Fast pose/frame changed across paired reads"
+        },
+        {
+          "weapon": "m4a1",
+          "attempt": 4,
+          "error": "Fast pose/frame changed across paired reads"
+        },
+        {
+          "weapon": "m4a1",
+          "attempt": 5,
+          "error": "Fast pose/frame changed across paired reads"
+        },
+        {
+          "weapon": "m4a1",
+          "attempt": 7,
+          "error": "Fast pose/frame changed across paired reads"
+        },
+        {
+          "weapon": "m4a1",
+          "attempt": 8,
+          "error": "Fast pose/frame changed across paired reads"
+        }
+      ]
+    }
+  ],
+  "findings": [
+    "The native classifier is a partial update. It writes subtype for selected gun families and C4, and preserves the prior subtype on42 other weapon names.",
+    "A stateless zero-default proposal failed1556 T-knife rows: after C4 the actual knife subtype is9, not0. Replaying preceding item-bound holds resolves every mismatch without reading target Aim fields into the predictor.",
+    "The current profile is derived from compiled VData categories and native comparison branches, including shared firearm groups and23 knife designs; it does not require a separate manually authored recipe for each weapon.",
+    "Both constructor and explicit node initialization clear category/subtype. Callers must retain per-pawn history and provide a justified reset signal; graph iteration alone is insufficient."
+  ],
+  "scope": "First32 ticks per held generation and unsupported task classes are excluded from this settled-encoding audit and counted. This does not qualify weapon transition timing, pose caches or animation accuracy.",
+  "limitations": [
+    "Native enum encoding on17 weapon names is not full animation qualification for all66 names.",
+    "Settled rows exclude the first32 ticks of each held generation. Transition timing, action overlays, bones, seams and lifecycle resets are independent gates.",
+    "Transient refusals from the original numeric recorders remain visible in the qualification evidence; they are not converted into pose-accuracy passes."
+  ],
+  "source_files": [
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\aim_weapon_context_2000943_v1.py",
+      "bytes": 3456,
+      "sha256": "A7C4A1A0E95B245BF36417CCEBC50A9314BCC2248F42EC36975CD1628A3C9C48"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\test_aim_weapon_context_2000943_v1.py",
+      "bytes": 3065,
+      "sha256": "9DCBD0EC303B44A6D52B4793D9ADCBE0E247F5BD799D7F6E1B38833940B41F61"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\body_aim_context_sequence_v1.py",
+      "bytes": 1773,
+      "sha256": "C2D062CD3A41659F1706FBCFFCC279E5AFA638ACF09A8A6CA9581A0A677C1A4B"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\test_body_aim_context_sequence_v1.py",
+      "bytes": 2147,
+      "sha256": "66D235BA8E8846A3F3A9EDF846A564BB628DAF6B8F77C5A5A289F358D70657A0"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\aim_weapon_context_2000943_v2.json",
+      "bytes": 41525,
+      "sha256": "28CB46F3A0FCF7C7F973234DA94E6A2DDDB0DF551D7358B0F8B9046F038430B1"
+    }
+  ],
+  "rejected_stateless_proposal": {
+    "retired_original": {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\aim_weapon_context_2000943.json",
+      "bytes": 39057,
+      "sha256": "7B36942EBB83DFA40B3FAB39AE1F581D7ECDEC2AF5F9D5A4C0908C746430ACCC"
+    },
+    "archive": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\aim-weapon-context-qualification-2000943-v1\\rejected-stateless-profile.json",
+      "bytes": 39057,
+      "sha256": "7B36942EBB83DFA40B3FAB39AE1F581D7ECDEC2AF5F9D5A4C0908C746430ACCC"
+    },
+    "prior_failed_qualification": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\aim-weapon-context-qualification-2000943-v1\\result.json",
+      "bytes": 66611,
+      "sha256": "DED718684F7A8E0D969403BAD083EFE8CD513F12E0C54AE9E0A4464E8574FFBE"
+    }
+  },
+  "retirement": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\body-context-retirement-2000943-v1.result.json",
+    "bytes": 6893,
+    "sha256": "7D4C9643B953AB3B46270558F7C2648507AA8B4502DF5DCE2CC512D027177B53"
+  },
+  "tests": {
+    "passed": 60,
+    "exit_code": 0
+  },
+  "new_game_launches": 0,
+  "engine_function_calls": 0,
+  "process_memory_writes": 0,
+  "frames_saved": 0,
+  "conversion_qualified": false,
+  "promoted": false
+}
