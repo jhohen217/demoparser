@@ -1,0 +1,254 @@
+"""Build an all-player timing diagnostic with explicit resets at every gap.
+
+This preserves the public upgrader's body recipes. Unknown timing intervals
+remain explicit base-data fallbacks and cannot qualify a complete conversion.
+"""
+import argparse
+import bisect
+import collections
+import json
+import mmap
+from pathlib import Path
+import subprocess
+
+from .current_capture_2000938 import destination_dockcase_v1 as io
+from .current_toolset_v1 import Toolset
+from .demo_file_io_v1 import pin_demo
+from .dockcase_output_path_v1 import fresh_directory
+from .extract_legacy_action_intents_v1 import scalar, path_map
+from .external_cs2_upgrader_v1 import wire, source_weapon_events
+from .plan_source_weapon_probes_v1 import class_and_packet_index
+from .prove_source_draw_timing_v1 import timing_field
+from .build_viewmodel_draw_timing_v1 import f32
+from .timing_signal_deltas_v1 import expand_signals
+from .stream_entity_audit_v1 import run as stream_audit
+
+
+def timeline(actor, ticks):
+    """Expand only observed packets; never carry a constructed row into a gap."""
+    spans = actor['spans']; records = actor['recipes']
+    starts = [s['start'] for s in spans]; times = [r['tick'] for r in records]
+    io.require(starts == sorted(set(starts)) and times == sorted(set(times)), 'Ordered trace required')
+    io.require(all(a['end']+1 == b['start'] for a,b in zip(spans,spans[1:])), 'Contiguous trace spans required')
+    io.require(ticks == sorted(set(ticks)), 'Ordered source packets required')
+    for t in ticks:
+        at = bisect.bisect_right(starts,t)-1
+        io.require(at >= 0 and t <= spans[at]['end'], 'Packet outside source trace')
+        span = spans[at]
+        if span['status'] == 'built_pending_native':
+            ri = bisect.bisect_right(times,t)-1
+            io.require(ri >= 0 and records[ri]['tick'] >= span['start'], 'No recipe seed after gap')
+            yield dict(records[ri], tick=t, status=span['status'], reason=None)
+        else:
+            io.require(span['status'] in ('gap','not_required_dead'), 'Unknown trace status')
+            yield dict(tick=t, status=span['status'], reason=span['reason'])
+
+
+class Lifetimes:
+    def __init__(self, events):
+        self.rows = collections.defaultdict(list)
+        self.checkpoints = collections.defaultdict(set)
+        for r in events:
+            identity = (r['entity'],r['class_id'],r['serial'])
+            if r['checkpoint']:
+                if r['kind'] == 'create': self.checkpoints[r['tick']].add(identity)
+            else: self.rows[r['entity']].append(r)
+
+    def present(self, tick, identity):
+        if tick in self.checkpoints and identity not in self.checkpoints[tick]: return False
+        rows = [r for r in self.rows[identity[0]] if r['tick'] <= tick]
+        if not rows: return False
+        last = rows[-1]
+        return last['kind'] == 'create' and (last['entity'],last['class_id'],last['serial']) == identity
+
+
+def main(argv=None):
+    p=argparse.ArgumentParser(description=__doc__,allow_abbrev=False)
+    for key in ('trace','writer','out'): p.add_argument('--'+key,type=Path,required=True)
+    p.add_argument('--writer-sha256',required=True)
+    a=p.parse_args(argv); fresh_directory(a.out)
+    tr, trace = io.document(a.trace)
+    io.require(trace['producer'] == io.pin(Path(__file__).with_name('build_legacy_timing_trace_v1.py')), 'Current trace producer required')
+    for ref in trace['clock_sources']: io.require(io.pin(ref['path']) == ref, 'Changed trace source')
+    sr, signals = io.document(trace['signals']['path'])
+    io.require(sr == trace['signals'] and signals['source'] == trace['source'] and
+        pin_demo(trace['source']['path']) == trace['source'], 'Original source binding changed')
+    ir, intents = io.document(signals['intents']['path'])
+    io.require(ir == signals['intents'], 'Intents changed')
+    base = intents['candidate']; io.require(pin_demo(base['path']) == base, 'Base changed')
+    writer = io.pin(a.writer); io.require(writer['sha256'] == a.writer_sha256.upper(), 'Exact reviewed writer required')
+    tools = Toolset(); classes, _ = class_and_packet_index(base['path'])
+    pc, timing = timing_field(base['path']); checkpoints = set(signals['checkpoints'])
+    life = Lifetimes(json.loads(subprocess.check_output([str(tools.tool('inspect-entity-events')),base['path']],timeout=60)))
+    ticks = signals['observed_ticks']; io.require(ticks[0] == 1 and len(ticks) <= 10000, 'Bounded original timeline required')
+    a.out.mkdir(); qp = a.out/'audit-query.json'; audit_count = 0; duplicate_rows = 0
+
+    def query(t, identity, paths):
+        return dict(tick=t,entity_id=identity[0],class_id=identity[1],serial=identity[2],field_paths=paths)
+
+    def audit(demo, queries, batch=2048):
+        nonlocal audit_count,duplicate_rows
+        for start in range(0,len(queries),batch):
+            qp.write_text(json.dumps(dict(queries=queries[start:start+batch])))
+            audit_count += 1
+            if audit_count % 8 == 0: print('Streaming audit batch:',audit_count,flush=True)
+            seen={}
+            for row in stream_audit([str(tools.tool('audit-entity-fields')),str(demo),str(qp)],a.out/'audit-stderr.log'):
+                key=(row['tick'],row['entity_id'],row['class_id'],row['serial'],tuple(row['field_path']))
+                if key in seen:
+                    # The inspector reports both sequential and checkpoint
+                    # copies at shared labels. Both must have the same value.
+                    io.require(row==seen[key], 'Sequential/checkpoint resident values disagree: '+str(key))
+                    duplicate_rows+=1
+                else:
+                    seen[key]=row;yield row
+
+    actors=[]; handles={}; guard_queries=[]
+    for entry in trace['actors']:
+        ar, actor = io.document(entry['trace']['path']); io.require(ar == entry['trace'], 'Actor changed')
+        rr, source = io.document(actor['source_signals']['path']); io.require(rr == actor['source_signals'], 'Signals changed')
+        pawn = actor['actor']; identity=(pawn['pawn'],pc,pawn['pawn_wire']>>14)
+        rows=list(timeline(actor,ticks)); observations={r['tick']:r for r in expand_signals(source['changes'],ticks)}
+        io.require(all(life.present(t,identity) for t in [0]+ticks), 'Target pawn lifetime/checkpoint missing')
+        discovered=list(audit(base['path'],[query(1,identity,[])]))
+        active=path_map(discovered,('m_hActiveWeapon',))['m_hActiveWeapon']
+        for row in rows:
+            t=row['tick']; guard_queries.append(query(t,identity,[timing,active]))
+            if row['status'] != 'built_pending_native': continue
+            obs=observations[t]
+            io.require(obs['handle'] == row['handle'] and obs['pawn']['m_iHealth'] > 0 and
+                obs['pawn']['m_lifeState'] == 0, 'Source active/alive binding changed')
+            for h in (row['handle'],row['outgoing_handle']):
+                if h is None: continue
+                g=signals['weapon_generations'][str(h)]; wi=(g['entity'],classes[g['class_name']],g['serial'])
+                io.require(h == g['entity'] | g['serial']<<14 and life.present(t,wi), 'Target weapon lifetime/checkpoint missing')
+                handles.setdefault(h,dict(identity=wi,first=t))
+        actors.append(dict(actor=actor,identity=identity,rows=rows,observations=observations,active_path=active))
+    lookup={d['identity'][0]:d for d in actors}; roots_checked=0; active_checked=0
+    # This diagnostic uses a base with no viewmodel timing writes. Verify that
+    # precondition for every observed pawn snapshot before emitting sparse bytes.
+    for r in audit(base['path'],guard_queries):
+        d=lookup[r['entity_id']]
+        if r['field_path'] == timing:
+            io.require(r['value'] == '<absent/default>', 'Base contains timing data; sparse diagnostic is not applicable')
+            roots_checked+=1
+        else:
+            io.require(scalar(r['value']) == d['observations'][r['tick']]['handle'], 'Target/source active handle differs')
+            active_checked+=1
+    io.require(roots_checked == active_checked == len(actors)*len(ticks), 'Missing source guards')
+    wanted=('m_iWeaponGameplayAnimState','m_flWeaponGameplayAnimStateTimestamp','m_hOwnerEntity','m_hParent')
+    for h,g in handles.items():
+        fields=list(audit(base['path'],[query(g['first'],g['identity'],[])]))
+        paths=path_map(fields,wanted)
+        io.require(set(wanted[:2]) <= set(paths), 'Target gameplay schema incomplete')
+        g['paths']=paths
+    owner_checks=[]; owners={}
+    for d in actors:
+        for row in d['rows']:
+            if row['status']!='built_pending_native':continue
+            g=handles[row['handle']];paths=[g['paths'][k] for k in wanted[2:] if k in g['paths']]
+            io.require(paths, 'Target ownership schema incomplete')
+            owner_checks.append(query(row['tick'],g['identity'],paths))
+            owners[row['tick'],g['identity'][0]]=d['actor']['actor']['pawn_wire']
+    owner_values=collections.defaultdict(list)
+    for r in audit(base['path'],owner_checks):owner_values[r['tick'],r['entity_id']].append(scalar(r['value']))
+    io.require(set(owners)==set(owner_values) and all(owners[k] in owner_values[k] for k in owners), 'Target weapon ownership differs from source pawn')
+
+    writes=[]; expected={}; changed_paths=collections.defaultdict(set); reset_queries=[]; resets=[]
+    def write(t,identity,path,kind,value):
+        key=(t,*identity,tuple(path)); io.require(key not in expected, 'Conflicting planned field')
+        io.require(life.present(t,identity), 'Write outside exact live/checkpoint generation')
+        expected[key]=value
+        writes.append(dict(tick=t,entity_index=identity[0],class_id=identity[1],serial=identity[2],
+            field_path=path,value=dict(type=kind,value=value)))
+        changed_paths[identity].add(tuple(path))
+
+    reductions=[]; built=0
+    for d in actors:
+        identity=d['identity']; previous=b''; touched=set(); overridden=False
+        first=d['rows'][0]
+        initial=bytes.fromhex(first['hex']) if first['status']=='built_pending_native' else b''
+        for t,payload,force in [(0,initial,True)]+[(r['tick'],bytes.fromhex(r['hex']) if r['status']=='built_pending_native' else b'',r['tick'] in checkpoints) for r in d['rows']]:
+            if force or len(payload)!=len(previous): write(t,identity,timing,'u32',len(payload))
+            for i,byte in enumerate(payload):
+                if force or i>=len(previous) or byte!=previous[i]: write(t,identity,timing+[i],'u32',byte)
+            if len(payload)<len(previous): reductions.append(query(t,identity,[timing+[i] for i in range(len(payload),len(previous))]))
+            previous=payload
+        for row in [dict(first,tick=0)]+d['rows']:
+            t=row['tick']
+            if row['status']=='built_pending_native':
+                built+=t!=0; overridden=True
+                for h,state in [(row['handle'],row['state'])]+([(row['outgoing_handle'],row['outgoing_state'])] if row['outgoing_handle'] is not None else []):
+                    g=handles[h]; paths=g['paths']; touched.add(h)
+                    write(t,g['identity'],paths[wanted[0]],'u32',state)
+                    write(t,g['identity'],paths[wanted[1]],'f32',f32(row['timestamp']))
+            elif overridden:
+                reset_handles=[]
+                for h in sorted(touched):
+                    g=handles[h]
+                    if life.present(t,g['identity']):
+                        reset_queries.append(query(t,g['identity'],[g['paths'][k] for k in wanted[:2]]))
+                        reset_handles.append(h)
+                resets.append(dict(pawn=identity[0],tick=t,status=row['status'],reason=row['reason'],restored_handles=reset_handles))
+                touched=set(); overridden=False
+    for r in audit(base['path'],reset_queries):
+        value=scalar(r['value']); kind='f32' if r['schema_type']=='GameTime_t' else 'u32'
+        write(r['tick'],(r['entity_id'],r['class_id'],r['serial']),r['field_path'],kind,f32(value) if kind=='f32' else value)
+    # Every touched field and every constructed observed vector are checked.
+    schedule=a.out/'schedule.json'; schedule.write_text(json.dumps(dict(writes=writes),separators=(',',':'))+'\n')
+    io.require(schedule.stat().st_size <= 64*1024**2, 'Bounded temporary schedule required')
+    output=a.out/'pilot.dem'
+    done=subprocess.run([str(a.writer),'--replace-existing-delta-writes','--allow-create-writes',base['path'],str(schedule),str(output)],capture_output=True,text=True,timeout=600)
+    io.require(done.returncode == 0, 'Timeline application failed: '+done.stderr[-2000:])
+    checks=collections.defaultdict(list)
+    for t,e,c,n,path in expected: checks[t,e,c,n].append(list(path))
+    verified=0
+    for r in audit(output,[query(t,(e,c,n),paths) for (t,e,c,n),paths in sorted(checks.items())]):
+        key=(r['tick'],r['entity_id'],r['class_id'],r['serial'],tuple(r['field_path']))
+        target=expected[key]; actual=scalar(r['value']); actual=f32(actual) if type(target) is float else actual
+        io.require(actual == target, 'Written resident field differs: '+str(key)); verified+=1
+    io.require(verified == len(expected), 'Missing write readback')
+    vector_queries=[]; vector_targets={}
+    for d in actors:
+        for row in d['rows']:
+            payload=bytes.fromhex(row['hex']) if row['status']=='built_pending_native' else b''
+            vector_queries.append(query(row['tick'],d['identity'],[timing]+[timing+[i] for i in range(len(payload))]))
+            vector_targets[row['tick'],d['identity'][0]]=payload
+    vector_fields=0
+    for r in audit(output,vector_queries):
+        payload=vector_targets[r['tick'],r['entity_id']]
+        target=len(payload) if r['field_path']==timing else payload[r['field_path'][-1]]
+        io.require(scalar(r['value'])==target, 'Complete resident vector differs from source trace')
+        vector_fields+=1
+    pruned=0
+    for r in audit(output,reductions):
+        io.require(r['value']=='<absent/default>', 'Stale vector descendant after shrink'); pruned+=1
+    events=source_weapon_events.read_events(Path(base['path']))
+    io.require(source_weapon_events.read_events(output)==events, 'Original events changed')
+    changed=[]
+    with Path(base['path']).open('rb') as b,output.open('rb') as o,mmap.mmap(b.fileno(),0,access=mmap.ACCESS_READ) as bm,mmap.mmap(o.fileno(),0,access=mmap.ACCESS_READ) as om:
+        before=list(wire.frames(bm)); after=list(wire.frames(om))
+        io.require(len(before)==len(after), 'Packet count changed')
+        for x,y in zip(before,after):
+            io.require((x[1]&~64,x[2])==(y[1]&~64,y[2]), 'Packet order/clock changed')
+            if x[4]!=y[4]:
+                io.require(x[1]&~64 in (7,13), 'Non-entity packet changed')
+                changed.append(x[2])
+    tools.check_unchanged()
+    io.require(pin_demo(base['path'])==base and io.pin(a.writer)==writer, 'Input changed')
+    report=dict(schema='source-built-timing-timeline-pilot.v1',producer=io.pin(__file__),trace=tr,source=trace['source'],base=base,
+        output=pin_demo(output),writer=writer,toolset=tools.receipt(),schedule=io.pin(schedule),
+        actors=len(actors),observed_built_actor_ticks=built,logical_counts=trace['counts'],gap_reasons=trace['gap_reasons'],
+        explicit_resets=resets,base_absent_vector_checks=roots_checked,source_active_checks=active_checked,
+        resident_written_fields_verified=verified,pruned_descendants_verified=pruned,audit_batches=audit_count,
+        complete_observed_vectors_verified=len(vector_queries),resident_vector_fields_verified=vector_fields,
+        base_active_ownership_checks=len(owners),identical_sequential_checkpoint_rows_verified=duplicate_rows,
+        changed_packet_count=len(changed),original_events_unchanged=True,original_event_count=len(events),
+        source_packet_gaps=trace['source_packet_gaps'],frames_saved=0,body_recipes_changed=False,models_changed=False,
+        reset_policy='Empty base timing vector; exact base scalar fields restored only for still-present exact generations at each gap/death entry.',
+        fallback_ticks_qualified=False,native_qualified=False,usable_whole_match=False,conversion_qualified=False,promoted=False)
+    (a.out/'pilot.json').write_text(json.dumps(report,indent=2)+'\n')
+    print(json.dumps({k:report[k] for k in ('output','actors','observed_built_actor_ticks','resident_written_fields_verified','original_event_count')}))
+
+
+if __name__=='__main__': main()

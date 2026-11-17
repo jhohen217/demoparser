@@ -60,7 +60,7 @@ def main(argv=None):
     if args.source_weapon_plan:
         io.require(not any((args.weapon_probe_plan,args.control_recording,args.map_model_receipt,
                             args.demo,args.sha256,args.only_pawn,args.follow_player,args.run_seconds,
-                            args.observer_probes,args.probe_classes)),
+                            args.observer_probes)),
                    'Source-wide plan supplies the complete demo, roster and observation schedule')
         args.weapon_probe_plan=args.source_weapon_plan
     io.require(not args.probe_classes or args.weapon_probe_plan,'Probe classes require a source weapon plan')
@@ -268,15 +268,14 @@ def main(argv=None):
                         raise ValueError('Missing seek acknowledgement '+str(destination))
                 send('demo_pause');read(.3)
                 if args.follow_player:
-                    send('spec_player "'+args.follow_player+'"');read(.1)
-                    send('spec_mode '+str(mode));read(.1)
                     if len(actors)==1:
-                        expected=next(iter(actors.values()));deadline=time.monotonic()+3
-                        while True:
-                            witness=observer.observer_target()
-                            if witness.get('mode')==mode and witness.get('target_wire_handle')==expected:break
-                            io.require(time.monotonic()<deadline,'Followed player did not settle to the selected pawn')
-                            read(.1)
+                        from .follow_observer_target_v1 import follow
+                        follow_selection=follow(send,read,observer.observer_target,player=args.follow_player,
+                            mode=mode,wire=next(iter(actors.values())),trace=report.setdefault('follow_attempts',[]))
+                        report['follow_selector']=io.pin(Path(__file__).with_name('follow_observer_target_v1.py'))
+                    else:
+                        send('spec_player "'+args.follow_player+'"');read(.1)
+                        send('spec_mode '+str(mode));read(.1)
                 # Camera changes settle while network playback is already frozen.
                 read(.1)
                 if args.settle:
@@ -291,6 +290,7 @@ def main(argv=None):
             sample = dict(requested_tick=target, actual_paused_console_label=actual,
                           requested_observer_mode=mode,before_clock=before, actors=[], scene_metadata=[], scene_errors=[], errors=[])
             if point:sample['source_weapon_probe']=point
+            if args.follow_player and len(actors)==1:sample['follow_selection']=follow_selection
             sample['seek_attempt_labels']=seek_labels
             if observer_probes:
                 sample['observer_models']=[];sample['observer_model_errors']=[]
