@@ -1,0 +1,1041 @@
+{
+  "schema": "source-switch-phase-qualification.v1",
+  "recorded_on": "2026-11-17",
+  "evidence_auditor": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\summarize_switch_phase_2000943_v1.py",
+    "bytes": 8739,
+    "sha256": "ADAC5EC05B359E803884CE8774B961FF5461B61467C32E12E4768BDC2FE5C86A"
+  },
+  "sources": [
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\source_weapon_timing_sequence_v1.py",
+      "bytes": 16656,
+      "sha256": "34D8A9BE64A93282A5E73A657ECEC0F02C6FE1EAE334425779C3621E862F3D74"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\draw_switch_matrix_v1.py",
+      "bytes": 2699,
+      "sha256": "97B13BB62DC7C31C6E1BF61B3F487E9B4582F0FF08A3D1BA0C4E556C977CD2C8"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\prove_draw_switch_sequence_v1.py",
+      "bytes": 10145,
+      "sha256": "610EB22541AB99E06E2DC300FB669F47F94D16569B2C0C896A9F467896BD59D3"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\capture_mp9_native_control_2000943_v1.py",
+      "bytes": 49945,
+      "sha256": "AD9F3AA774FEEE58D9E1E4AFE6ADCC86F7816E2E5217AB856EC6D4E4516151A6"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\test_source_weapon_timing_sequence_v1.py",
+      "bytes": 5614,
+      "sha256": "8DD04E4FBBB81A3CD85DA3B21B09A5E979B3DFE6B7859599ECA372DE3D388A7B"
+    }
+  ],
+  "proofs": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\switch-phase-clock-proofs-2000943-v1.json",
+    "bytes": 80694,
+    "sha256": "C2B5C58A3A4555B7AEB4159528029B18F5CB79413E4825A0E32BD883FC1C2796"
+  },
+  "prior_regression": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\switch-phase-prior-regression-2000943-v1.json",
+    "bytes": 312030,
+    "sha256": "EFAD2203F5BDD30564256332CF5EB29E081A45AEA6C7CA6CF19CDF12DE5C2A4A"
+  },
+  "additional_prior_regression": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\switch-phase-extra-regression-2000943-v1.json",
+    "bytes": 54287,
+    "sha256": "CB7B6F9423F9030EA1C0F9C3B76253E3BD603E7D7AFF5EC0423DFFE80A44997C"
+  },
+  "tests": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\switch-phase-tests-2000943-v2.json",
+    "bytes": 6216,
+    "sha256": "D2D33D4177D39810B40B54C40CA890B74788F72E0C9811CA3E8FD9222D303656"
+  },
+  "previous_unique_control_ticks": 82601,
+  "new_unique_control_ticks": 21953,
+  "total_unique_vector_state_control_ticks": 104554,
+  "new_current_and_outgoing_timestamp_checks": 22172,
+  "independent_native_controls": [
+    {
+      "capture": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\c4-draw-switch-control-2000943-v1\\result.json",
+        "bytes": 241342,
+        "sha256": "722E865B91422C55A22B4FA81D175EFF94D0033D40AE30D577409545208B7894"
+      },
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\c4-draw-switch-control-2000943-v1\\source-control.dem",
+        "bytes": 1463964,
+        "sha256": "53BF49D7ED13014176E5A3C6EE4591BB598064C35432556B9FAAC15A272BF091"
+      },
+      "phase": "draw",
+      "exact_ticks": 5411,
+      "timestamp_checks": 5484,
+      "phase_pairs": [
+        {
+          "outgoing": "c4",
+          "incoming": "grenade",
+          "count": 3
+        },
+        {
+          "outgoing": "c4",
+          "incoming": "gun",
+          "count": 3
+        },
+        {
+          "outgoing": "grenade",
+          "incoming": "grenade",
+          "count": 3
+        },
+        {
+          "outgoing": "grenade",
+          "incoming": "gun",
+          "count": 3
+        },
+        {
+          "outgoing": "grenade",
+          "incoming": "knife",
+          "count": 3
+        },
+        {
+          "outgoing": "gun",
+          "incoming": "c4",
+          "count": 3
+        },
+        {
+          "outgoing": "gun",
+          "incoming": "grenade",
+          "count": 3
+        },
+        {
+          "outgoing": "gun",
+          "incoming": "gun",
+          "count": 3
+        },
+        {
+          "outgoing": "knife",
+          "incoming": "grenade",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "capture": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\c4-return-switch-control-2000943-v2\\result.json",
+        "bytes": 257293,
+        "sha256": "73E257B3CE9A47DEC0F5E5C5FD0D2584730AF742DDBF518668EF8E4267FE4617"
+      },
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\c4-return-switch-control-2000943-v2\\source-control.dem",
+        "bytes": 1779177,
+        "sha256": "DB32B3A99EA625C458B75AD9F36CCAAB560FECADE47EBF833B1AC1764DFE030F"
+      },
+      "phase": "return",
+      "exact_ticks": 7028,
+      "timestamp_checks": 7101,
+      "phase_pairs": [
+        {
+          "outgoing": "c4",
+          "incoming": "grenade",
+          "count": 3
+        },
+        {
+          "outgoing": "c4",
+          "incoming": "gun",
+          "count": 3
+        },
+        {
+          "outgoing": "grenade",
+          "incoming": "grenade",
+          "count": 3
+        },
+        {
+          "outgoing": "grenade",
+          "incoming": "gun",
+          "count": 3
+        },
+        {
+          "outgoing": "grenade",
+          "incoming": "knife",
+          "count": 3
+        },
+        {
+          "outgoing": "gun",
+          "incoming": "c4",
+          "count": 3
+        },
+        {
+          "outgoing": "gun",
+          "incoming": "grenade",
+          "count": 3
+        },
+        {
+          "outgoing": "gun",
+          "incoming": "gun",
+          "count": 3
+        },
+        {
+          "outgoing": "gun",
+          "incoming": "knife",
+          "count": 6
+        },
+        {
+          "outgoing": "knife",
+          "incoming": "grenade",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "capture": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\c4-idle-switch-control-2000943-v1\\result.json",
+        "bytes": 240661,
+        "sha256": "D2B6A4336680034818C535AF92D87DAFE334FB2E7D6DE8562D68C24066B40357"
+      },
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\c4-idle-switch-control-2000943-v1\\source-control.dem",
+        "bytes": 2234210,
+        "sha256": "430146A8CCA58AD5C71C7683C427808456F24439D754A0E73ADC41CBAF87CDF9"
+      },
+      "phase": "idle",
+      "exact_ticks": 9514,
+      "timestamp_checks": 9587,
+      "phase_pairs": [
+        {
+          "outgoing": "c4",
+          "incoming": "grenade",
+          "count": 3
+        },
+        {
+          "outgoing": "c4",
+          "incoming": "gun",
+          "count": 3
+        },
+        {
+          "outgoing": "c4",
+          "incoming": "knife",
+          "count": 3
+        },
+        {
+          "outgoing": "grenade",
+          "incoming": "grenade",
+          "count": 3
+        },
+        {
+          "outgoing": "grenade",
+          "incoming": "gun",
+          "count": 6
+        },
+        {
+          "outgoing": "grenade",
+          "incoming": "knife",
+          "count": 11
+        },
+        {
+          "outgoing": "gun",
+          "incoming": "c4",
+          "count": 3
+        },
+        {
+          "outgoing": "gun",
+          "incoming": "grenade",
+          "count": 3
+        },
+        {
+          "outgoing": "gun",
+          "incoming": "gun",
+          "count": 3
+        },
+        {
+          "outgoing": "gun",
+          "incoming": "knife",
+          "count": 7
+        },
+        {
+          "outgoing": "knife",
+          "incoming": "c4",
+          "count": 6
+        },
+        {
+          "outgoing": "knife",
+          "incoming": "grenade",
+          "count": 12
+        },
+        {
+          "outgoing": "knife",
+          "incoming": "gun",
+          "count": 9
+        }
+      ]
+    }
+  ],
+  "c4_control_setup_fix": "AFK spawn bomb-drop removed C4 from the inventory in the old incomplete matrix. Set and read back sv_spawn_afk_bomb_drop_time=9999; use native spawn C4 rather than giving a duplicate. Three new complete matrices, all family pairs at least3 times per requested phase, passed.",
+  "completion_witness": "Return control waits for actual selected-model GP11-to50, then0.04s. Only normal input scheduling consumes this observation; predictors use source signals and resource clocks. Exact paired-state read races retry for at most6s; all other identity guards remain.",
+  "legacy_trace": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\legacy-r22-timing-trace-2000943-v29\\trace.json",
+    "bytes": 38903,
+    "sha256": "5010B6B14D03BEB2CE27D491CBED0C3D71431124E679B48BFA1440E924DC0A36"
+  },
+  "legacy_counts": {
+    "not_required_dead": 24021,
+    "built_pending_native": 41522,
+    "gap": 157
+  },
+  "remaining_gap_reasons": {
+    "unknown_outgoing_context": 7,
+    "opening_knife_phase": 95,
+    "opening_transient": 55
+  },
+  "legacy_comparison": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\switch-phase-trace-comparison-2000943-v1.json",
+    "bytes": 5017,
+    "sha256": "5A183C3CF76C3D6C5E2429EC2CFC6F175EE356DB91F8FA45654E4DBE8D9E656B"
+  },
+  "newly_constructed_source_ticks": 8,
+  "previous_constructed_observations_unchanged": 41480,
+  "intentional_existing_correction": [
+    {
+      "pawn": 143,
+      "tick": 5812,
+      "changes": {
+        "hex": [
+          "000000003e0300012e000000000000040217008019000000",
+          "000000003e0300012e000000000000000217008019000000"
+        ]
+      }
+    }
+  ],
+  "correction_reason": "Idle gun to C4 continues the outgoing idle clock rather than restarting its draw. Native settled AWP matrix disproved the prior rule; source pawn143 tick5812 outgoing sampler changes0.015625 to0.",
+  "full_timeline_cpu": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-timing-timeline-pilot-2000943-v8\\pilot.json",
+    "bytes": 18019,
+    "sha256": "50588BA3DB5969A2EFAE987F73EAE5D9010DEBDDCF242531BD1A1D9F6AC03CAA"
+  },
+  "packet_impact": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\switch-phase-packet-impact-2000943-v1.json",
+    "bytes": 1583,
+    "sha256": "B1F1EB836C66E53EB88782657AE5779C9A9EE85C95D07037DD1A44E6C0E752C5"
+  },
+  "native_playback": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\switch-phase-full-playback-2000943-v1\\result.json",
+    "bytes": 68103,
+    "sha256": "2C1ADC56AF3B38765E060E62A9E47EBE63EAB3051F8FF80E74E49D7F86009734"
+  },
+  "native_probe": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\switch-phase-native-probes-2000943-v1\\result.json",
+    "bytes": 15320139,
+    "sha256": "7B7026D5CE5C9027412CDC9F9BC18B0D6E9F71E478422A98A85DA86797352296"
+  },
+  "model_audit": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\switch-phase-native-probe-plan-2000943-v1\\native-audit.json",
+    "bytes": 135696,
+    "sha256": "F46DD72AFC48FFD5CB3C405381084AE6B23709C2EA0DBD514E35236E534DA65C"
+  },
+  "native_source_state_and_timestamp_checks": [
+    {
+      "pawn": 302,
+      "tick": 1526,
+      "mode": 2,
+      "handle": 13631990,
+      "state": 50,
+      "timestamp": 2156.5625
+    },
+    {
+      "pawn": 213,
+      "tick": 1560,
+      "mode": 2,
+      "handle": 5161294,
+      "state": 50,
+      "timestamp": 2156.328125
+    },
+    {
+      "pawn": 211,
+      "tick": 1666,
+      "mode": 2,
+      "handle": 13205624,
+      "state": 50,
+      "timestamp": 2156.328125
+    },
+    {
+      "pawn": 381,
+      "tick": 1735,
+      "mode": 2,
+      "handle": 16613569,
+      "state": 50,
+      "timestamp": 2156.96875
+    },
+    {
+      "pawn": 143,
+      "tick": 1999,
+      "mode": 2,
+      "handle": 16269497,
+      "state": 50,
+      "timestamp": 2160.671875
+    },
+    {
+      "pawn": 298,
+      "tick": 2462,
+      "mode": 2,
+      "handle": 12174322,
+      "state": 50,
+      "timestamp": 2173.359375
+    },
+    {
+      "pawn": 177,
+      "tick": 2762,
+      "mode": 2,
+      "handle": 3539150,
+      "state": 50,
+      "timestamp": 2171.796875
+    },
+    {
+      "pawn": 152,
+      "tick": 2790,
+      "mode": 2,
+      "handle": 14795202,
+      "state": 50,
+      "timestamp": 2178.9375
+    },
+    {
+      "pawn": 298,
+      "tick": 2833,
+      "mode": 2,
+      "handle": 15827031,
+      "state": 50,
+      "timestamp": 2176.046875
+    },
+    {
+      "pawn": 143,
+      "tick": 2850,
+      "mode": 2,
+      "handle": 2687139,
+      "state": 50,
+      "timestamp": 2178.96875
+    },
+    {
+      "pawn": 213,
+      "tick": 2921,
+      "mode": 2,
+      "handle": 6078971,
+      "state": 50,
+      "timestamp": 2179.625
+    },
+    {
+      "pawn": 95,
+      "tick": 3158,
+      "mode": 2,
+      "handle": 5128550,
+      "state": 50,
+      "timestamp": 2184.15625
+    },
+    {
+      "pawn": 326,
+      "tick": 4868,
+      "mode": 2,
+      "handle": 15335547,
+      "state": 50,
+      "timestamp": 2206.875
+    },
+    {
+      "pawn": 143,
+      "tick": 5079,
+      "mode": 2,
+      "handle": 1541042,
+      "state": 50,
+      "timestamp": 2210.65625
+    },
+    {
+      "pawn": 302,
+      "tick": 5268,
+      "mode": 2,
+      "handle": 934129,
+      "state": 50,
+      "timestamp": 2215.625
+    },
+    {
+      "pawn": 143,
+      "tick": 5527,
+      "mode": 2,
+      "handle": 1015929,
+      "state": 50,
+      "timestamp": 2221.609375
+    },
+    {
+      "pawn": 143,
+      "tick": 6226,
+      "mode": 2,
+      "handle": 14107372,
+      "state": 50,
+      "timestamp": 2231.75
+    },
+    {
+      "pawn": 302,
+      "tick": 1772,
+      "mode": 2,
+      "handle": 13631990,
+      "state": 50,
+      "timestamp": 2156.5625
+    },
+    {
+      "pawn": 302,
+      "tick": 1773,
+      "mode": 2,
+      "handle": 934129,
+      "state": 11,
+      "timestamp": 2163.125
+    },
+    {
+      "pawn": 302,
+      "tick": 1774,
+      "mode": 2,
+      "handle": 934129,
+      "state": 11,
+      "timestamp": 2163.125
+    },
+    {
+      "pawn": 143,
+      "tick": 3372,
+      "mode": 2,
+      "handle": 14107372,
+      "state": 11,
+      "timestamp": 2187.46875
+    },
+    {
+      "pawn": 143,
+      "tick": 3373,
+      "mode": 2,
+      "handle": 13631990,
+      "state": 11,
+      "timestamp": 2188.125
+    },
+    {
+      "pawn": 143,
+      "tick": 3374,
+      "mode": 2,
+      "handle": 13631990,
+      "state": 11,
+      "timestamp": 2188.125
+    },
+    {
+      "pawn": 143,
+      "tick": 3380,
+      "mode": 2,
+      "handle": 13631990,
+      "state": 11,
+      "timestamp": 2188.125
+    },
+    {
+      "pawn": 143,
+      "tick": 3381,
+      "mode": 2,
+      "handle": 1015929,
+      "state": 11,
+      "timestamp": 2188.25
+    },
+    {
+      "pawn": 143,
+      "tick": 3382,
+      "mode": 2,
+      "handle": 1015929,
+      "state": 11,
+      "timestamp": 2188.25
+    },
+    {
+      "pawn": 143,
+      "tick": 5462,
+      "mode": 2,
+      "handle": 14107372,
+      "state": 11,
+      "timestamp": 2219.8125
+    },
+    {
+      "pawn": 143,
+      "tick": 5463,
+      "mode": 2,
+      "handle": 13631990,
+      "state": 11,
+      "timestamp": 2220.78125
+    },
+    {
+      "pawn": 143,
+      "tick": 5464,
+      "mode": 2,
+      "handle": 13631990,
+      "state": 11,
+      "timestamp": 2220.78125
+    },
+    {
+      "pawn": 143,
+      "tick": 5465,
+      "mode": 2,
+      "handle": 1015929,
+      "state": 11,
+      "timestamp": 2220.8125
+    },
+    {
+      "pawn": 143,
+      "tick": 5466,
+      "mode": 2,
+      "handle": 1015929,
+      "state": 11,
+      "timestamp": 2220.8125
+    },
+    {
+      "pawn": 143,
+      "tick": 5811,
+      "mode": 2,
+      "handle": 1541042,
+      "state": 50,
+      "timestamp": 2223.671875
+    },
+    {
+      "pawn": 143,
+      "tick": 5812,
+      "mode": 2,
+      "handle": 13631990,
+      "state": 11,
+      "timestamp": 2226.234375
+    },
+    {
+      "pawn": 143,
+      "tick": 5813,
+      "mode": 2,
+      "handle": 13631990,
+      "state": 11,
+      "timestamp": 2226.234375
+    },
+    {
+      "pawn": 95,
+      "tick": 2652,
+      "mode": 2,
+      "handle": 12025934,
+      "state": 50,
+      "timestamp": 2176.765625
+    },
+    {
+      "pawn": 95,
+      "tick": 2653,
+      "mode": 2,
+      "handle": 65726,
+      "state": 11,
+      "timestamp": 2176.875
+    },
+    {
+      "pawn": 95,
+      "tick": 2654,
+      "mode": 2,
+      "handle": 65726,
+      "state": 11,
+      "timestamp": 2176.875
+    },
+    {
+      "pawn": 95,
+      "tick": 2763,
+      "mode": 2,
+      "handle": 12025934,
+      "state": 50,
+      "timestamp": 2178.078125
+    },
+    {
+      "pawn": 95,
+      "tick": 2764,
+      "mode": 2,
+      "handle": 65726,
+      "state": 11,
+      "timestamp": 2178.609375
+    },
+    {
+      "pawn": 95,
+      "tick": 2765,
+      "mode": 2,
+      "handle": 65726,
+      "state": 11,
+      "timestamp": 2178.609375
+    },
+    {
+      "pawn": 213,
+      "tick": 669,
+      "mode": 2,
+      "handle": 16401314,
+      "state": 50,
+      "timestamp": 2145.71875
+    },
+    {
+      "pawn": 213,
+      "tick": 670,
+      "mode": 2,
+      "handle": 6193924,
+      "state": 11,
+      "timestamp": 2145.890625
+    },
+    {
+      "pawn": 213,
+      "tick": 671,
+      "mode": 2,
+      "handle": 6193924,
+      "state": 11,
+      "timestamp": 2145.890625
+    },
+    {
+      "pawn": 302,
+      "tick": 1526,
+      "mode": 3,
+      "handle": 13631990,
+      "state": 50,
+      "timestamp": 2156.5625
+    },
+    {
+      "pawn": 213,
+      "tick": 1560,
+      "mode": 3,
+      "handle": 5161294,
+      "state": 50,
+      "timestamp": 2156.328125
+    },
+    {
+      "pawn": 211,
+      "tick": 1666,
+      "mode": 3,
+      "handle": 13205624,
+      "state": 50,
+      "timestamp": 2156.328125
+    },
+    {
+      "pawn": 381,
+      "tick": 1735,
+      "mode": 3,
+      "handle": 16613569,
+      "state": 50,
+      "timestamp": 2156.96875
+    },
+    {
+      "pawn": 143,
+      "tick": 1999,
+      "mode": 3,
+      "handle": 16269497,
+      "state": 50,
+      "timestamp": 2160.671875
+    },
+    {
+      "pawn": 298,
+      "tick": 2462,
+      "mode": 3,
+      "handle": 12174322,
+      "state": 50,
+      "timestamp": 2173.359375
+    },
+    {
+      "pawn": 177,
+      "tick": 2762,
+      "mode": 3,
+      "handle": 3539150,
+      "state": 50,
+      "timestamp": 2171.796875
+    },
+    {
+      "pawn": 152,
+      "tick": 2790,
+      "mode": 3,
+      "handle": 14795202,
+      "state": 50,
+      "timestamp": 2178.9375
+    },
+    {
+      "pawn": 298,
+      "tick": 2833,
+      "mode": 3,
+      "handle": 15827031,
+      "state": 50,
+      "timestamp": 2176.046875
+    },
+    {
+      "pawn": 143,
+      "tick": 2850,
+      "mode": 3,
+      "handle": 2687139,
+      "state": 50,
+      "timestamp": 2178.96875
+    },
+    {
+      "pawn": 213,
+      "tick": 2921,
+      "mode": 3,
+      "handle": 6078971,
+      "state": 50,
+      "timestamp": 2179.625
+    },
+    {
+      "pawn": 95,
+      "tick": 3158,
+      "mode": 3,
+      "handle": 5128550,
+      "state": 50,
+      "timestamp": 2184.15625
+    },
+    {
+      "pawn": 326,
+      "tick": 4868,
+      "mode": 3,
+      "handle": 15335547,
+      "state": 50,
+      "timestamp": 2206.875
+    },
+    {
+      "pawn": 143,
+      "tick": 5079,
+      "mode": 3,
+      "handle": 1541042,
+      "state": 50,
+      "timestamp": 2210.65625
+    },
+    {
+      "pawn": 302,
+      "tick": 5268,
+      "mode": 3,
+      "handle": 934129,
+      "state": 50,
+      "timestamp": 2215.625
+    },
+    {
+      "pawn": 143,
+      "tick": 5527,
+      "mode": 3,
+      "handle": 1015929,
+      "state": 50,
+      "timestamp": 2221.609375
+    },
+    {
+      "pawn": 143,
+      "tick": 6226,
+      "mode": 3,
+      "handle": 14107372,
+      "state": 50,
+      "timestamp": 2231.75
+    },
+    {
+      "pawn": 302,
+      "tick": 1772,
+      "mode": 3,
+      "handle": 13631990,
+      "state": 50,
+      "timestamp": 2156.5625
+    },
+    {
+      "pawn": 302,
+      "tick": 1773,
+      "mode": 3,
+      "handle": 934129,
+      "state": 11,
+      "timestamp": 2163.125
+    },
+    {
+      "pawn": 302,
+      "tick": 1774,
+      "mode": 3,
+      "handle": 934129,
+      "state": 11,
+      "timestamp": 2163.125
+    },
+    {
+      "pawn": 143,
+      "tick": 3372,
+      "mode": 3,
+      "handle": 14107372,
+      "state": 11,
+      "timestamp": 2187.46875
+    },
+    {
+      "pawn": 143,
+      "tick": 3373,
+      "mode": 3,
+      "handle": 13631990,
+      "state": 11,
+      "timestamp": 2188.125
+    },
+    {
+      "pawn": 143,
+      "tick": 3374,
+      "mode": 3,
+      "handle": 13631990,
+      "state": 11,
+      "timestamp": 2188.125
+    },
+    {
+      "pawn": 143,
+      "tick": 3380,
+      "mode": 3,
+      "handle": 13631990,
+      "state": 11,
+      "timestamp": 2188.125
+    },
+    {
+      "pawn": 143,
+      "tick": 3381,
+      "mode": 3,
+      "handle": 1015929,
+      "state": 11,
+      "timestamp": 2188.25
+    },
+    {
+      "pawn": 143,
+      "tick": 3382,
+      "mode": 3,
+      "handle": 1015929,
+      "state": 11,
+      "timestamp": 2188.25
+    },
+    {
+      "pawn": 143,
+      "tick": 5462,
+      "mode": 3,
+      "handle": 14107372,
+      "state": 11,
+      "timestamp": 2219.8125
+    },
+    {
+      "pawn": 143,
+      "tick": 5463,
+      "mode": 3,
+      "handle": 13631990,
+      "state": 11,
+      "timestamp": 2220.78125
+    },
+    {
+      "pawn": 143,
+      "tick": 5464,
+      "mode": 3,
+      "handle": 13631990,
+      "state": 11,
+      "timestamp": 2220.78125
+    },
+    {
+      "pawn": 143,
+      "tick": 5465,
+      "mode": 3,
+      "handle": 1015929,
+      "state": 11,
+      "timestamp": 2220.8125
+    },
+    {
+      "pawn": 143,
+      "tick": 5466,
+      "mode": 3,
+      "handle": 1015929,
+      "state": 11,
+      "timestamp": 2220.8125
+    },
+    {
+      "pawn": 143,
+      "tick": 5811,
+      "mode": 3,
+      "handle": 1541042,
+      "state": 50,
+      "timestamp": 2223.671875
+    },
+    {
+      "pawn": 143,
+      "tick": 5812,
+      "mode": 3,
+      "handle": 13631990,
+      "state": 11,
+      "timestamp": 2226.234375
+    },
+    {
+      "pawn": 143,
+      "tick": 5813,
+      "mode": 3,
+      "handle": 13631990,
+      "state": 11,
+      "timestamp": 2226.234375
+    },
+    {
+      "pawn": 95,
+      "tick": 2652,
+      "mode": 3,
+      "handle": 12025934,
+      "state": 50,
+      "timestamp": 2176.765625
+    },
+    {
+      "pawn": 95,
+      "tick": 2653,
+      "mode": 3,
+      "handle": 65726,
+      "state": 11,
+      "timestamp": 2176.875
+    },
+    {
+      "pawn": 95,
+      "tick": 2654,
+      "mode": 3,
+      "handle": 65726,
+      "state": 11,
+      "timestamp": 2176.875
+    },
+    {
+      "pawn": 95,
+      "tick": 2763,
+      "mode": 3,
+      "handle": 12025934,
+      "state": 50,
+      "timestamp": 2178.078125
+    },
+    {
+      "pawn": 95,
+      "tick": 2764,
+      "mode": 3,
+      "handle": 65726,
+      "state": 11,
+      "timestamp": 2178.609375
+    },
+    {
+      "pawn": 95,
+      "tick": 2765,
+      "mode": 3,
+      "handle": 65726,
+      "state": 11,
+      "timestamp": 2178.609375
+    },
+    {
+      "pawn": 213,
+      "tick": 669,
+      "mode": 3,
+      "handle": 16401314,
+      "state": 50,
+      "timestamp": 2145.71875
+    },
+    {
+      "pawn": 213,
+      "tick": 670,
+      "mode": 3,
+      "handle": 6193924,
+      "state": 11,
+      "timestamp": 2145.890625
+    },
+    {
+      "pawn": 213,
+      "tick": 671,
+      "mode": 3,
+      "handle": 6193924,
+      "state": 11,
+      "timestamp": 2145.890625
+    }
+  ],
+  "native_model_samples": 86,
+  "native_model_groups": 17,
+  "both_elbows_nearly_straight": 0,
+  "limits": {
+    "clock_kind": "Viewmodel synchronization/scalar gameplay timing, not body CNmTaskSystem recipes.",
+    "all_source_timing_covered": false,
+    "continuous_body_grip_seams_qualified": false,
+    "rendered_presentation_qualified": false,
+    "production_integration_complete": false,
+    "conversion_qualified": false,
+    "promoted": false
+  },
+  "next": [
+    "Resolve remaining7 outgoing,95 opening-knife and55 opening-transient source ticks.",
+    "Complete continuous body/grip/seam and presentation qualification, independent-family/full-match coverage, and production integration."
+  ]
+}

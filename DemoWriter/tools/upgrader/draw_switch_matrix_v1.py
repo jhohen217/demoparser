@@ -11,8 +11,9 @@ PAIRS = (('gun','gun'), ('gun','grenade'), ('gun','c4'),
          ('c4','gun'), ('c4','grenade'), ('knife','grenade'))
 
 
-def plan(team, dwell, repeats, *, include_c4=False, gun='ak47'):
-    if team not in (2,3) or not .08 <= dwell <= .4 or type(repeats) is not int or not 3 <= repeats <= 4:
+def plan(team, dwell, repeats, *, include_c4=False, gun='ak47',phase='draw'):
+    if (team not in (2,3) or not .08 <= dwell <= .4 or type(repeats) is not int or not 3 <= repeats <= 4
+        or phase not in('draw','return','idle')):
         raise ValueError('Bounded draw-switch calibration requires three or four repeats')
     knife = 'knife_t' if team == 2 else 'knife'
     inventory = weapon_controls([gun,'glock',knife,'hegrenade','flashbang']+(['c4'] if include_c4 else []))
@@ -31,11 +32,14 @@ def plan(team, dwell, repeats, *, include_c4=False, gun='ak47'):
             new = ('glock' if incoming == outgoing == 'gun' else
                    'flashbang' if incoming == outgoing == 'grenade' else representative[incoming])
             anchor = 'glock' if outgoing == 'knife' else knife
-            for role, name, seconds in (('anchor',anchor,1.6),('outgoing',old,dwell),('incoming',new,1.3)):
+            outgoing_seconds=dwell if phase=='draw' else .04 if phase=='return' else 2.5
+            for role, name, seconds in (('anchor',anchor,1.6),('outgoing',old,outgoing_seconds),('incoming',new,1.3)):
                 rows.append(dict(repeat=repeat, pair=[outgoing,incoming], role=role,
                     seconds=seconds, weapon=name, item_def_index=weapons[name]['item_def_index'],
                     model=weapons[name]['model'], command=weapons[name]['select_command']))
-    return dict(schema='native-draw-switch-matrix-plan.v1',inventory=inventory,
+    result=dict(schema='native-draw-switch-matrix-plan.v1',inventory=inventory,
         includes_c4=include_c4,
         dedicated_grenade_slots_require_source_verification=True, rows=rows,
         source_tick_and_phase_verification_required=True)
+    if phase!='draw':result['outgoing_phase']=phase
+    return result

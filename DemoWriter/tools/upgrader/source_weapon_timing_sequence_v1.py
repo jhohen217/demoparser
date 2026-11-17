@@ -114,7 +114,8 @@ class SourceWeaponTimingSequence:
             return self.clock.advance(tick,strength=0)['payload'],'continue_deleted_grenade_throw'
         if disposition not in ('owned','dropped_outgoing'):raise ValueError('Source departure role required')
         if (disposition=='owned' and self.last['phase']=='draw'
-            and self.kind in ('gun','knife','grenade') and incoming_kind in ('gun','knife','grenade')):
+            and self.kind in ('gun','knife','grenade') and (incoming_kind in ('gun','knife','grenade')
+                or self.kind=='gun'and incoming_kind=='c4')):
             # On an interrupted draw the outgoing action sampler restarts.
             # Guns retain their previous evaluated time; synchronized knife
             # and grenade nodes restart both times. Continue-versus-reset was
@@ -133,11 +134,15 @@ class SourceWeaponTimingSequence:
                   'restart_owned_'+self.kind+'_draw')
             return data,mode
         if self.kind=='c4':
-            if disposition!='owned' or incoming_kind!='knife' or self.last['phase']!='idle':
+            if (disposition!='owned' or incoming_kind not in('gun','knife','grenade')
+                or self.last['phase']not in('draw','draw_return','idle')):
                 raise ValueError('Outgoing C4 phase/ownership needs native qualification')
-            return self.clock.advance(tick)['payload'],'leave_embedded_c4_idle'
+            # Embedded C4 contributes no referenced child to the composed
+            # vector. Advance its source clock once; the incoming graph owns
+            # the root clock. Keep ownership/scalar handling explicit.
+            return self.clock.advance(tick)['payload'],'leave_embedded_c4_'+self.last['phase']
         if self.kind=='gun':
-            if self.last['phase']=='draw_return' and incoming_kind in ('gun','knife','grenade'):
+            if self.last['phase']=='draw_return' and incoming_kind in ('gun','knife','grenade','c4'):
                 return self.clock.advance(tick)['payload'],'continue_gun_draw_return'
             phase=self.last['phase']
             if disposition=='owned' and (phase=='fire' and incoming_kind in('knife','grenade')
@@ -145,7 +150,7 @@ class SourceWeaponTimingSequence:
                 return self.clock.advance(tick)['payload'],'continue_owned_gun_'+phase
             if phase!='idle' and not(disposition=='owned' and incoming_kind=='gun' and phase in('fire','reload')):
                 raise ValueError('Outgoing gun action/draw phase needs native qualification')
-            if incoming_kind in ('knife','grenade'):
+            if incoming_kind in ('knife','grenade','c4'):
                 if disposition!='owned':raise ValueError('Dropped-gun-to-knife transition is not qualified')
                 return self.clock.advance(tick)['payload'],'continue_owned_idle_gun'
             reset=draw_clock(self.bank,self.weapon,self.kind,tick=tick,interval=self.interval,action_scale=self.scale)
@@ -156,17 +161,20 @@ class SourceWeaponTimingSequence:
                 data=pack_tree(tree)
             return data,'restart_gun_draw_'+disposition
         if self.kind=='grenade':
-            if disposition!='owned' or incoming_kind not in ('gun','knife') or self.last['phase'] not in ('idle','throw'):
+            if (disposition=='owned'and incoming_kind=='grenade'and self.last['phase']in('transition','idle')):
+                reset=GrenadeTimingClock(self.bank,self.weapon,first_tick=tick,interval=self.interval,action_scale=self.scale)
+                return reset.advance(tick,strength=0 if incoming_strength is None else incoming_strength)['payload'],'restart_owned_grenade_'+self.last['phase']
+            if disposition!='owned' or incoming_kind not in ('gun','knife') or self.last['phase'] not in ('idle','throw','transition'):
                 raise ValueError('Outgoing grenade phase/ownership needs native qualification')
             # The incoming non-grenade supplies a zero throw-strength input
             # while the outgoing reference is evaluated on the switch tick.
             return self.clock.advance(tick,strength=0 if incoming_strength is None else incoming_strength)['payload'],'continue_grenade_'+self.last['phase']
         if (self.last['phase']=='attack' and disposition=='owned' and incoming_kind in('gun','grenade')):
             return self.clock.advance(tick,server_tick=server_tick)['payload'],'continue_owned_knife_attack'
-        if incoming_kind in ('grenade','gun') and disposition=='owned' and self.last['phase']=='idle':
+        if incoming_kind in ('grenade','gun','c4') and disposition=='owned' and self.last['phase']=='idle':
             return self.clock.advance(tick,server_tick=server_tick)['payload'],'continue_owned_idle_knife'
-        if incoming_kind=='c4' and disposition=='owned' and self.last['phase']=='transition':
-            return self.clock.advance(tick,server_tick=server_tick)['payload'],'continue_knife_draw_return_to_c4'
+        if incoming_kind in('c4','gun','grenade') and disposition=='owned' and self.last['phase']=='transition':
+            return self.clock.advance(tick,server_tick=server_tick)['payload'],'continue_knife_draw_return_to_'+incoming_kind
         if incoming_kind not in ('gun','c4') or disposition!='owned' or self.last['phase']!='draw':
             raise ValueError('Outgoing knife idle/action or same-family switch needs native qualification')
         reset=draw_clock(self.bank,self.weapon,self.kind,tick=tick,interval=self.interval,action_scale=self.scale)

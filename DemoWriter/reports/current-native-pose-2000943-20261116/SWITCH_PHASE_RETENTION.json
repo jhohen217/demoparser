@@ -1,0 +1,39 @@
+{
+  "schema": "switch-phase-retention-summary.v1",
+  "plan": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\switch-phase-retirement-2000943-v1\\plan.json",
+    "bytes": 14238,
+    "sha256": "31FEDEE87E6E83CA6EBF09F01E3F6734A71A04EF9DC0D1AA8F37D5E66ED7F179"
+  },
+  "results": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\switch-phase-retirement-2000943-v1\\results.json",
+    "bytes": 3292,
+    "sha256": "5924A61B2E7609053F822E6A45F394ACB0D1EAF346F5C29BCDD8F458C27F1BB1"
+  },
+  "metadata": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\switch-phase-retirement-2000943-v1\\metadata.json",
+    "bytes": 41055,
+    "sha256": "FA99AC2F0A89DB5C1FA8AA29DAF1AF94A12357DF2111D9E8FAF1110BF175E2FB"
+  },
+  "deleted_files": 31,
+  "deleted_bytes": 62265894,
+  "retained_failures": [],
+  "free_bytes": 320186212352,
+  "current_candidate": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-timing-timeline-pilot-2000943-v8\\pilot.dem",
+    "bytes": 19017374,
+    "sha256": "3FBF85AB5AC486FF3C7536B5A5629E230442CCDA8FA30C4E550CE8126971F31E"
+  },
+  "current_trace": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\legacy-r22-timing-trace-2000943-v29\\trace.json",
+    "bytes": 38903,
+    "sha256": "5010B6B14D03BEB2CE27D491CBED0C3D71431124E679B48BFA1440E924DC0A36"
+  },
+  "current_signals": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\legacy-r22-timing-signals-2000943-v3\\signals.json",
+    "bytes": 99537,
+    "sha256": "2FD568C5EF691FA772DB80EB5DF7580C25518BE0D08FA5BB2FF13A02FFE0DDCD"
+  },
+  "retained_prior_pose_baseline_reason": "Previous94-point and100-point numeric baselines sample different phases than current86points; keep until continuous body/grip/seam validation is complete.",
+  "source_control_retention": "Three new complete matrices and their numeric references reproduce104554 total unique exact vector/state controlticks; originals, current resource/tool inputs and prior qualified control sources are preserved."
+}

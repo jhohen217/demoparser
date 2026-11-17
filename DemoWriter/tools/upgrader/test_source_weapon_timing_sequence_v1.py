@@ -26,6 +26,19 @@ def advance(sequence,tick=1,**values):
 
 
 class SourceWeaponTimingSequenceTests(unittest.TestCase):
+    def test_c4_support_does_not_turn_reload_or_dropped_gun_contexts_into_idle(self):
+        for dropped in(False,True):
+            sequence,profile=fixture()
+            with patch('tools.upgrader.gun_timing_clock_v1.gun_action_profile',return_value=profile):
+                advance(sequence,seed='static_idle')
+                tick=2
+                if not dropped:
+                    advance(sequence,2,action='reload');tick=3
+                with self.assertRaises(ValueError):
+                    advance(sequence,tick,weapon_handle=124,weapon='weapon_c4',seed='draw',
+                        outgoing_disposition='dropped_outgoing'if dropped else'owned')
+                self.assertEqual(sequence.clock.next_tick,tick)
+
     def test_deleted_departure_requires_an_existing_handle_and_an_actual_switch(self):
         sequence,profile=fixture()
         with self.assertRaisesRegex(ValueError,'observed exact-handle switch'):

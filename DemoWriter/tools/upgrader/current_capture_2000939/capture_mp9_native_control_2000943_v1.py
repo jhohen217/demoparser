@@ -174,7 +174,8 @@ def main():
     parser.add_argument('--return-reload-control',action='store_true',help='Reload at three compiled fire-return offsets, repeated independently')
     parser.add_argument('--switch-dwell',type=float,default=.125)
     parser.add_argument('--switch-repeats',type=int,default=3)
-    parser.add_argument('--switch-include-c4',action='store_true',help='Separate diagnostic: C4 may leave inventory on rapid switch')
+    parser.add_argument('--switch-include-c4',action='store_true',help='Include embedded C4 in stationary draw-switch calibration')
+    parser.add_argument('--switch-phase',choices=('draw','return','idle'),default='draw',help='Source-verified outgoing draw, draw-return or settled-idle phase')
     args=parser.parse_args();fresh_directory(args.out)
     weapons=selected_weapons(args.weapons)
     catalog=weapon_controls(weapons,knife_variant=args.knife_variant);controls={w['weapon']:w for w in catalog['weapons']}
@@ -186,7 +187,7 @@ def main():
             args.grenade_control,args.c4_control,args.knife_variant)), 'Draw-switch control needs a stationary T with one initial primary gun')
         if args.draw_switch_control:
             from ..draw_switch_matrix_v1 import plan
-            switch_plan=plan(args.team,args.switch_dwell,args.switch_repeats,include_c4=args.switch_include_c4,gun=weapons[0])
+            switch_plan=plan(args.team,args.switch_dwell,args.switch_repeats,include_c4=args.switch_include_c4,gun=weapons[0],phase=args.switch_phase)
             switch_plan_name='draw_switch_matrix_v1.py'
         elif args.action_switch_control:
             from ..action_switch_matrix_v1 import plan
@@ -199,6 +200,7 @@ def main():
             switch_plan=plan(args.team,args.switch_repeats,gun=weapons[0])
             switch_plan_name='return_reload_matrix_v1.py'
     io.require(not args.switch_include_c4 or switch_plan,'C4 switch option requires draw-switch control')
+    io.require(args.switch_phase=='draw'or args.draw_switch_control,'A non-default switch phase requires draw-switch control')
     io.require(not args.scope_control or (args.motion and weapons==['awp'] and not args.single_shots
         and not args.secondary_shots and not args.knife_deploy_control and 3<=args.scope_cycles<=5),'Scope control requires one AWP with three to five repeats and no other shot inputs')
     io.require(not args.scope_early_draw or args.scope_control,'Early scope needs the scope control')
@@ -321,6 +323,15 @@ def main():
         send('sv_cheats 1','mp_autoteambalance 0','mp_limitteams 0','mp_freezetime 0',
              'mp_ignore_round_win_conditions 1','mp_warmup_end','bot_kick','jointeam '+str(args.team))
         read(3);send('mp_restartgame 1');read(3)
+        if args.switch_include_c4:
+            # Stationary controls otherwise trigger the server's automatic
+            # spawn-AFK bomb drop, independently of weapon switching.
+            send('sv_spawn_afk_bomb_drop_time 9999');read(.2)
+            send('sv_spawn_afk_bomb_drop_time');response=read(.3)
+            io.require(re.search(r'\bsv_spawn_afk_bomb_drop_time\s*=\s*9999(?:\.0+)?\b',response)is not None,
+                'Stationary C4 control AFK-drop timeout was not confirmed')
+            report['matrix_spawn_afk_bomb_drop_seconds']=9999
+            report['matrix_spawn_afk_bomb_drop_readback']=response.splitlines()
         if args.grenade_control:
             send('ff_damage_reduction_grenade_self 0','inferno_damage 0','inferno_damage_ct 0');text=read(.3)
             io.require('Unknown command' not in text,'Grenade self-damage control is unavailable')
@@ -440,6 +451,7 @@ def main():
                     send('echo DRAW_SWITCH_STEP_'+str(step_index),step['command'])
                     began=time.monotonic()
                     completion_witness=None
+                    completion_refusals=[]
                     if args.return_reload_control and step['role']=='fire_release':
                         from .readonly_weapon_state_2000943_v1 import weapon_state
                         # Use gameplay-state feedback to schedule the control,
@@ -455,11 +467,32 @@ def main():
                             io.require(time.monotonic()<deadline,'Missing accepted fire/completion edge for reload control')
                             text+=read(.005)
                         text+=read(step['return_offset'])
+                    elif args.draw_switch_control and args.switch_phase=='return'and step['role']=='outgoing':
+                        from .readonly_weapon_state_2000943_v1 import weapon_state
+                        deadline=time.monotonic()+6;saw_draw=False;text=''
+                        while True:
+                            try:
+                                current_actor=observer.actor_once(index,wire)
+                                if current_actor['weapon']['model_name']==step['model']:
+                                    current=weapon_state(observer,current_actor)
+                                    state=current['values']['m_iWeaponGameplayAnimState']
+                                    if state==11:saw_draw=True
+                                    if saw_draw and state==50:
+                                        completion_witness=current;break
+                            except ValueError as error:
+                                if str(error)!='Native weapon state changed across paired reads':raise
+                                completion_refusals.append(str(error))
+                            io.require(time.monotonic()<deadline,'Missing source-control draw completion for return switch')
+                            text+=read(.005)
+                        text+=read(step['seconds'])
                     else:text=read(step['seconds'])
                     if args.return_reload_control and step['role']=='fire_press':send('-attack')
                     io.require('Unknown command' not in text,'Draw-switch selection command unavailable')
                     point=dict(step,elapsed_seconds=time.monotonic()-began)
-                    if completion_witness:point['control_only_fire_completion_witness']=completion_witness
+                    if completion_witness:
+                        key='control_only_fire_completion_witness'if args.return_reload_control else'control_only_draw_completion_witness'
+                        point[key]=completion_witness
+                        if completion_refusals:point['control_only_completion_read_refusals']=completion_refusals
                     if step['role']in('anchor','incoming','settled'):
                         observed=observer.actor_once(index,wire)
                         point.update(actual_weapon_model=observed['weapon']['model_name'],

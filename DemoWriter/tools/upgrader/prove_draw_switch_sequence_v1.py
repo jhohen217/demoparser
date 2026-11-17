@@ -99,15 +99,22 @@ def prove(references, bank):
         previous = h
     counts = collections.Counter((s['outgoing'],s['incoming']) for s in switches if s['phase'] == 'draw')
     expected = {tuple(s['pair']) for s in capture['draw_switch_plan']['rows']}
-    io.require(expected <= set(counts) and all(counts[k] >= 3 for k in expected),
-        'Three actual source-observed draw interruptions per requested family pair required')
+    phase=capture['draw_switch_plan'].get('outgoing_phase','draw')
+    io.require(phase in('draw','return','idle'),'Known requested switch phase required')
+    phases={'draw':{'draw'},'return':{'draw_return','transition'},'idle':{'idle'}}[phase]
+    phase_counts=collections.Counter((s['outgoing'],s['incoming'])for s in switches if s['phase']in phases)
+    io.require(expected <= set(phase_counts) and all(phase_counts[k] >= 3 for k in expected),
+        'Three actual source-observed '+phase+' interruptions per requested family pair required')
     io.require(not bad, 'Source-built complete draw-switch timeline differs: '+str(bad[:10]))
     io.require(pin_demo(source['path']) == source, 'Source changed during scoring')
-    return dict(source=source,capture=capture_ref,references=[r for r,_ in docs],item_catalog=catalog,
+    result=dict(source=source,capture=capture_ref,references=[r for r,_ in docs],item_catalog=catalog,
         opening=opening,window=[ticks[0],ticks[-1]],ticks=len(ticks),full_vectors_exact=len(ticks),
         gameplay_states_exact=len(ticks),timestamp_checks=timestamp_checks,switches=switches,
         draw_pairs=[dict(outgoing=a,incoming=b,count=n) for (a,b),n in sorted(counts.items())],
         native_gameplay_state_used_as_input=False,native_recipe_used_as_input=False,frames_saved=0)
+    if phase!='draw':result.update(requested_outgoing_phase=phase,
+        qualified_phase_pairs=[dict(outgoing=a,incoming=b,count=n)for(a,b),n in sorted(phase_counts.items())])
+    return result
 
 
 def main(argv=None):
