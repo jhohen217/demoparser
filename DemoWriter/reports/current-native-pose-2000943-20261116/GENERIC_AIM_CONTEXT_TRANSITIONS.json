@@ -1,0 +1,176 @@
+{
+  "schema": "generic-aim-context-transition.2000943.v1",
+  "qualification": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\aim-lifecycle-curves-2000943-v1\\generic-context-qualification.json",
+    "bytes": 3174,
+    "sha256": "60836D5960DBA4D29A124932E3B77E8994284163EEFBD8E2388303698A4C8AC6"
+  },
+  "static_native_inputs": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\aim-lifecycle-curves-2000943-v1\\blend-static-inputs.json",
+    "bytes": 11721,
+    "sha256": "B2DF724CE05BAD95A17E1C064D51E7B360364816F2D7B894C3EF23E3FF769B21"
+  },
+  "curves_reproduction": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\aim-lifecycle-curves-reproduction-2000943-v1\\verification.json",
+    "bytes": 3296,
+    "sha256": "BF4CC0254D9C10EA332DBEED3FEF1365FD6025609C531D5B500027120D1A92DB"
+  },
+  "reproducer": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\extract_native_aim_lifecycle_curves_2000943_v1.py",
+    "bytes": 2445,
+    "sha256": "4F62AB36AD32FD55B800626EE8690103E61C9A52251F1EAFDADD4F4F49ECF96D"
+  },
+  "mixed_action_witnesses": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\aim-lifecycle-curves-2000943-v1\\mixed-action-samplers.json",
+    "bytes": 21783,
+    "sha256": "62C39F9B32BFE892D77AC2F306BF948FB5A5DDF468941344AC63302256384DCC"
+  },
+  "sources": [
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\source_aim_context_transition_v1.py",
+      "bytes": 1878,
+      "sha256": "1C713DEFE0E390CEC68EDE6D03BA64B30988D670F844555614BF19609290200E"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\test_source_aim_context_transition_v1.py",
+      "bytes": 1749,
+      "sha256": "EF5649EBC39738C4E5A408B2BCBBDBC3F93D7553D601FA758FCF6EA256D0FF1A"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\source_aim_values_v1.py",
+      "bytes": 5140,
+      "sha256": "CA39BB4A9C21BEBA4283A57D1E02E51FE83F2D11D40733FC5B55F359A9A1571B"
+    }
+  ],
+  "observations": {
+    "updates": 1329,
+    "fields": 3990,
+    "rows": 1330,
+    "live": 1329,
+    "held": 1,
+    "dead": 1
+  },
+  "current_context_entries": [
+    {
+      "tick": 520,
+      "context": {
+        "category": 2,
+        "type": 0
+      }
+    },
+    {
+      "tick": 588,
+      "context": {
+        "category": 3,
+        "type": 13
+      }
+    },
+    {
+      "tick": 1014,
+      "context": {
+        "category": 1,
+        "type": 13
+      }
+    },
+    {
+      "tick": 1235,
+      "context": {
+        "category": 2,
+        "type": 13
+      }
+    },
+    {
+      "tick": 1407,
+      "context": {
+        "category": 1,
+        "type": 13
+      }
+    },
+    {
+      "tick": 1492,
+      "context": {
+        "category": 3,
+        "type": 13
+      }
+    },
+    {
+      "tick": 1616,
+      "context": {
+        "category": 1,
+        "type": 13
+      }
+    },
+    {
+      "tick": 1941,
+      "context": {
+        "category": 2,
+        "type": 13
+      }
+    },
+    {
+      "tick": 1945,
+      "context": {
+        "category": 1,
+        "type": 13
+      }
+    }
+  ],
+  "previous_draw_groups": [
+    {
+      "kind": "reference",
+      "draws": 4,
+      "fields": 1064,
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\stationary-c4-ak-view-control-2000943-v1\\source-control.dem",
+        "bytes": 929225,
+        "sha256": "2C2201CE7488080C68007B7781DF0FDE76363866DD41022232113FDD88652415"
+      }
+    },
+    {
+      "kind": "heldout",
+      "draws": 4,
+      "fields": 1064,
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\stationary-c4-ak-exact-prime-control-2000943-v1\\source-control.dem",
+        "bytes": 932111,
+        "sha256": "3734F077DBE619A846EC4993467397D45AC04106669F96DAD85E7F04B0755A78"
+      }
+    }
+  ],
+  "exact_current_control_fields": 3990,
+  "exact_existing_draw_scalar_fields": 2128,
+  "findings": [
+    "The generic task-local context transition reproduces previous-context category, subtype and transition weight on all1330 observed rows:1329 actual updates and one held/dead row.",
+    "An interrupted switch captures the last current grip, resets the blend and progresses from there; it does not retain an older switch context.",
+    "The source draw pilot now consumes this shared component; its2128 scalar outputs across eight draws in two independent recordings remain exact.",
+    "Native recovery has a separate0.1-second falling blend on a context change and0.35-second rising blend at a rifle action-ending event. That recovery generalization has not been implemented or qualified here.",
+    "Several valid recipes contain multiple simultaneous draw samplers. Action events must be selected with source action/contribution evidence; a sampler name or presence alone is insufficient."
+  ],
+  "tests": {
+    "focused_python_passed": 32
+  },
+  "new_cs2_launches": 0,
+  "frames_saved": 0,
+  "temporary_exports_retirement_pending": false,
+  "limits": "Current category/subtype and the actual graph-update clock are supplied as recorded inputs for the lifecycle score. This score does not prove source inventory alignment, unseen weapon/action histories, cache initialization, continuous bone seams or restored original pose accuracy.",
+  "next": [
+    "Use source-bound context histories to supply the shared transition state continuously, preserving graph-update and checkpoint semantics.",
+    "Derive active action and hand-IK inputs using the compact clip/event catalog and qualified source action/contribution rules; implement the native recovery duration reversal.",
+    "Build the complete lifetime output, validate native actions/cache/seams and presentation, then finish public pipeline qualification."
+  ],
+  "conversion_qualified": false,
+  "promoted": false,
+  "retention": {
+    "result": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\clip-event-context-retirement-2000943-v1.result.json",
+      "bytes": 1212,
+      "sha256": "123FDA8EE89647DEC8A1B2B6235A51D011369BBC0BBF60E99A507433E6B16728"
+    },
+    "canonical_curves": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\aim-lifecycle-curves-2000943-v1\\curves.json",
+      "bytes": 133343,
+      "sha256": "0C933F99487E144283F9B5871729900C2BE8494DC939BDDAA161BF430121D8CD"
+    },
+    "keep_reason": "Compact133KB per-update Aim/scalar/sampler observations support the next action/recovery qualification. Full raw CSVs and duplicate curve export removed."
+  }
+}

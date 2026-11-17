@@ -1,0 +1,139 @@
+{
+  "schema": "body-clip-event-catalog-qualification.2000943.v1",
+  "catalog": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\body-clip-event-catalog-2000943-v1\\catalog.json",
+    "bytes": 9820,
+    "sha256": "C4C853B29740CF1017B86DEC6601EF9D053B4076F84E27F2E666C34B36A29509"
+  },
+  "prior_metadata_parity": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\body-clip-event-catalog-2000943-v1\\parity.json",
+    "bytes": 8318,
+    "sha256": "F26AAE38E788E972ED0C3A1011BFB60E8A5482C0FCCB85C6A58AF35675D6F656"
+  },
+  "graph_hand_ik_events": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\body-clip-event-catalog-2000943-v1\\graph-hand-ik-events.json",
+    "bytes": 39019,
+    "sha256": "258C3BA27CFF68B7711352929E3D8ECE7753EA1E28D63836E7A31B67E0F3324D"
+  },
+  "counts": {
+    "clips": 981,
+    "events": 485,
+    "context_2": 910,
+    "context_65539": 975
+  },
+  "event_ids": {
+    "WPN_IK_ACTION_ENDING": 287,
+    "WPN_C4_ALLOW_TURN": 2,
+    "WPN_DISABLE_HAND_IK": 4,
+    "KnifeSwingBack": 6,
+    "USE_CROSSLEG": 30,
+    "RinFront": 25,
+    "CNmOrientationWarpEvent": 12,
+    "Reload": 1,
+    "CNmParticleEvent": 78,
+    "WPN_RELOAD_INTRO": 12,
+    "WPN_RELOAD_LOOP": 12,
+    "WPN_RELOAD_OUTRO": 12,
+    "WPN_SHOW_BULLETS": 4
+  },
+  "skeletons": {
+    "animation/skeletons/characters/worldmodel.vnmskel": 981
+  },
+  "retained_catalog_bytes": 1321082,
+  "sources": [
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\build_body_clip_event_catalog_v1.py",
+      "bytes": 4343,
+      "sha256": "876BE70490A60A76BDD7760C78F09227F97E19C0ECFD78BFCD46016AAB919214"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\clip_metadata_stream_v1.py",
+      "bytes": 3083,
+      "sha256": "3442D6EFCF4F84ABD88EC04459799651062BDF9810D522196FB94FD7BDE9C2C3"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\test_clip_metadata_stream_v1.py",
+      "bytes": 2290,
+      "sha256": "48EF2142A91CD0DCF0F729E3B1D644F07A4663456A5C7F85CCE00C39C7E6B6A7"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\vrf_clip_metadata\\Program.cs",
+      "bytes": 3509,
+      "sha256": "8280E1BE9B097E13ACC181BEC7A08ADDA1DC6309C453895DF518B8E1708AF97E"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\vrf_clip_metadata\\ClipMetadata.csproj",
+      "bytes": 650,
+      "sha256": "645A57B7526E8EA832EF83EB0564F584F694FC964E93330A224C442BEDE92714"
+    }
+  ],
+  "exporter": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\clip-metadata-build-2000943-v1\\bin\\ClipMetadata\\release\\ClipMetadata.dll",
+    "bytes": 11264,
+    "sha256": "278C0416BFD0A18A47F73ED598A73994807F8D6DF5ABD328D8BB54B627424D9D"
+  },
+  "libraries": [
+    {
+      "path": "D:\\S2DVR_av\\vendor\\ValveResourceFormat\\CLI\\bin\\Release\\ValveResourceFormat.dll",
+      "bytes": 2848256,
+      "sha256": "EEA22A414E8FCA8D00726B5B694BA883B82083BC4BCA8BBDCCD933C1FBF1544D"
+    },
+    {
+      "path": "D:\\S2DVR_av\\vendor\\ValveResourceFormat\\CLI\\bin\\Release\\ValveKeyValue.dll",
+      "bytes": 125440,
+      "sha256": "F4E08321402B6434EA09F83A29FE340606E445ACC83CECF3B060DDF76A3D3476"
+    }
+  ],
+  "helper_runtime": [
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\clip-metadata-build-2000943-v1\\bin\\ClipMetadata\\release\\ClipMetadata.deps.json",
+      "bytes": 430,
+      "sha256": "5250F87256A1CDE93D90F499CE973DA02D128B807BD4569A3EC5CF775605001A"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\clip-metadata-build-2000943-v1\\bin\\ClipMetadata\\release\\ClipMetadata.runtimeconfig.json",
+      "bytes": 342,
+      "sha256": "C230A317A54DD960BCBEB5F347F52E18DC665A26F7EFDA2159FCED9A5AC7E097"
+    }
+  ],
+  "build_log": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\clip-metadata-build-2000943-v1\\build.log",
+    "bytes": 351,
+    "sha256": "7EBF7974E9B990EFED0A61C0AA2A5A2C71C9F7FC11E4DE7B3226CC738328F221"
+  },
+  "findings": [
+    "The two native resource contexts select981 unique installed body clips:910 in version2 and975 in version65539. All were read and CRC-checked directly from their VPK archives.",
+    "All981 clips use the worldmodel skeleton. The catalog retains485 raw events and complete sync/timing metadata, not compressed bone poses.",
+    "Existing independently retained AK draw metadata matches exactly for both overlapping clips.",
+    "The existing complete body-graph metadata bank contains127 WPN_DISABLE_HAND_IK timed state rules, each using0.30000001192092896seconds. Rules retain exact graph and state paths; no whole graph is executed."
+  ],
+  "build_command": [
+    "dotnet",
+    "build",
+    "DemoWriter/tools/upgrader/vrf_clip_metadata/ClipMetadata.csproj",
+    "--artifacts-path",
+    "D:/demoparser/.scratch/demo-upgrader/clip-metadata-build-2000943-v1",
+    "--configuration",
+    "Release",
+    "-p:VrfReferenceDirectory=D:/S2DVR_av/vendor/ValveResourceFormat/CLI/bin/Release"
+  ],
+  "tests": {
+    "metadata_reader": 3,
+    "shared_aim_and_resource_regression_suite": 32,
+    "dotnet_build_errors": 0,
+    "dotnet_build_warnings": 0
+  },
+  "compiled_clip_files_written": 0,
+  "pose_dumps_written": 0,
+  "frames_saved": 0,
+  "new_cs2_launches": 0,
+  "retention": "Keep this1.32MB compact catalog as the canonical current action-event input. No per-clip compiled files or copied DLL trees were created; only the small metadata helper/runtime configuration and source are needed.",
+  "limits": "This completes discovery of metadata selected by the mapped body resource tables. It does not select active animation events from mixed/blended samplers, reproduce state machines, qualify action timings or prove native poses.",
+  "conversion_qualified": false,
+  "promoted": false,
+  "temporary_helper_symbols_retired": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\clip-event-context-retirement-2000943-v1.result.json",
+    "bytes": 1212,
+    "sha256": "123FDA8EE89647DEC8A1B2B6235A51D011369BBC0BBF60E99A507433E6B16728"
+  }
+}

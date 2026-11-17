@@ -85,11 +85,13 @@ class StandingC4AKDraw:
                  disable_until,action_ending_at,recovery_seconds):
         self.hand=Blend(hand_ik_seconds,True)
         self.action=Blend(action_seconds,False,quad=True)
-        self.transition=Blend(transition_seconds,False)
+        from .source_aim_context_transition_v1 import AimContextTransition
+        self.transition=AimContextTransition(transition_seconds=transition_seconds,
+                                             initial_context=dict(category=5,type=9))
         self.recovery=Blend(recovery_seconds,False)
         self.disable_until=finite(disable_until,0,60)
         self.action_ending_at=finite(action_ending_at,0,60)
-        self.age=0.;self.previous_context=(5,9);self.current_context=(3,15)
+        self.age=0.;self.current_context=dict(category=3,type=15)
         self.recovery_started=False
 
     def step(self,seconds):
@@ -97,9 +99,7 @@ class StandingC4AKDraw:
         ending=self.age>=self.action_ending_at
         self.hand.update(seconds,self.age>self.disable_until)
         self.action.update(seconds,not ending)
-        changed=self.previous_context!=self.current_context
-        self.transition.update(seconds,changed)
-        if self.transition.mode not in(1,2):self.previous_context=self.current_context
+        grip=self.transition.step(seconds,self.current_context)
         if ending and not self.recovery_started:
             self.recovery.update(0,True);self.recovery_started=True
         if self.recovery.mode in(1,2):self.recovery.update(seconds,self.recovery.mode==2)
@@ -107,8 +107,8 @@ class StandingC4AKDraw:
             'member80.raw8':quantized_unit(self.hand.weight(),8),
             'member84.raw8':quantized_unit(self.action.weight(),8),
             'member8c.raw8':quantized_unit(self.recovery.weight(),8),
-            'member90.raw8':quantized_unit(self.transition.weight(),8),
-            'member95.raw3':self.previous_context[0],
-            'member96.raw5':self.previous_context[1],
+            'member90.raw8':grip['member90_raw8'],
+            'member95.raw3':grip['member95_raw3'],
+            'member96.raw5':grip['member96_raw5'],
             'member94.raw1':int(self.hand.mode==2),
         }
