@@ -102,6 +102,25 @@ class SourceWeaponTimingSequence:
 
     def _outgoing(self,tick,incoming_kind,disposition,server_tick,incoming_strength):
         if disposition not in ('owned','dropped_outgoing'):raise ValueError('Source departure role required')
+        if (disposition=='owned' and self.last['phase']=='draw'
+            and self.kind in ('gun','knife','grenade') and incoming_kind in ('gun','knife','grenade')):
+            # On an interrupted draw the outgoing action sampler restarts.
+            # Guns retain their previous evaluated time; synchronized knife
+            # and grenade nodes restart both times. Continue-versus-reset was
+            # checked on complete native vectors, not fitted packed bytes.
+            if self.kind=='grenade':
+                reset=GrenadeTimingClock(self.bank,self.weapon,first_tick=tick,interval=self.interval,action_scale=self.scale)
+                data=reset.advance(tick,strength=0 if incoming_strength is None else incoming_strength)['payload']
+            else:
+                reset=draw_clock(self.bank,self.weapon,self.kind,tick=tick,interval=self.interval,action_scale=self.scale)
+                data=reset.advance(tick)
+                if self.kind=='gun':
+                    tree=decode(data)['root'];tree['children'][0]['node']['a']=fraction_time(self.last['current_time'])
+                    data=pack_tree(tree)
+            mode=('restart_drawing_gun_to_knife' if self.kind=='gun' and incoming_kind=='knife' else
+                  'restart_drawing_knife' if self.kind=='knife' and incoming_kind=='gun' else
+                  'restart_owned_'+self.kind+'_draw')
+            return data,mode
         if self.kind=='c4':
             if disposition!='owned' or incoming_kind!='knife' or self.last['phase']!='idle':
                 raise ValueError('Outgoing C4 phase/ownership needs native qualification')
@@ -109,11 +128,6 @@ class SourceWeaponTimingSequence:
         if self.kind=='gun':
             if self.last['phase']=='draw_return' and incoming_kind in ('gun','knife','grenade'):
                 return self.clock.advance(tick)['payload'],'continue_gun_draw_return'
-            if self.last['phase']=='draw' and incoming_kind=='knife' and disposition=='owned':
-                reset=draw_clock(self.bank,self.weapon,self.kind,tick=tick,interval=self.interval,action_scale=self.scale)
-                tree=decode(reset.advance(tick))['root']
-                tree['children'][0]['node']['a']=fraction_time(self.last['current_time'])
-                return pack_tree(tree),'restart_drawing_gun_to_knife'
             if self.last['phase']!='idle':raise ValueError('Outgoing gun action/draw phase needs native qualification')
             if incoming_kind in ('knife','grenade'):
                 if disposition!='owned':raise ValueError('Dropped-gun-to-knife transition is not qualified')

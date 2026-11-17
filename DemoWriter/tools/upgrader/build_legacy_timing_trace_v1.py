@@ -238,11 +238,22 @@ def main(argv=None):
                             except (ValueError,KeyError) as recovery_error:
                                 sequence=None;row=None;reason=error_code(recovery_error)
                                 examples.setdefault(reason,str(recovery_error))
+            if (status=='gap' and reason=='unknown_outgoing_context' and row is not None and seed=='draw'):
+                # The incoming draw clock is known even though the outgoing
+                # branch prevents emitting this switch tick. Preserve its
+                # observed start for the next tick; do not shift it forward
+                # merely because last_record is empty across the gap.
+                try:
+                    timestamps[state['handle']]=state_timestamp(kind,None,server_tick=signals['origin']+tick,
+                        interval=signals['interval'],fields=fields,deploy=True)
+                except(ValueError,KeyError)as error:
+                    reason='gameplay_timestamp';examples.setdefault(reason,str(error));sequence=None
             if status=='built_pending_native':
                 try:
                     if scope_input and row['phase']not in('idle','draw_return'):
                         raise ValueError('Scope input interrupts unqualified source phase: '+row['phase'])
-                    if action or seed or scope_input or not last_record or last_record.get('state')!=row['gameplay_state']:
+                    if (action or seed or scope_input or state['handle']not in timestamps
+                        or last_record is not None and last_record.get('state')!=row['gameplay_state']):
                         data=action_data.get(weapon)
                         if scope_input:
                             _,profile=calibrated_scope_profile();data=dict(data,scope_cooldown_seconds=profile['scope_cooldown_seconds'])

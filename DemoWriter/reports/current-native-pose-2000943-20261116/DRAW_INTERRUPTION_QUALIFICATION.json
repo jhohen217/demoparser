@@ -1,0 +1,430 @@
+{
+  "schema": "draw-interruption-and-recovery-qualification.v1",
+  "recorded_on": "2026-11-17",
+  "evidence_auditor": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\summarize_draw_switches_2000943_v1.py",
+    "bytes": 7058,
+    "sha256": "1168D005D2B360EF6EDC4162FBFBAEEC4E2545CAF5DC3B705733E878949CB4FE"
+  },
+  "sources": [
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\source_weapon_timing_sequence_v1.py",
+      "bytes": 14108,
+      "sha256": "D0EAEF4737F01F9CD7E4277C3A1F7196157CDFCCB7BB5E63CF14C909463663BC"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\build_legacy_timing_trace_v1.py",
+      "bytes": 21434,
+      "sha256": "D6D7EDB9FD7E338B23C49169AFB3B6BBEF5C3AAB08EDCDD2955B7D6535ACDD55"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\draw_switch_matrix_v1.py",
+      "bytes": 2466,
+      "sha256": "CA01CEB485CBD752DA0D26B8DC28E91BCC8304D6C05BE806B98530A75D5CEADC"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\prove_draw_switch_sequence_v1.py",
+      "bytes": 9578,
+      "sha256": "303E84B11985682112C313B8F9BF392C24717C01996CDD0B623399FF9B9D68C7"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\capture_mp9_native_control_2000943_v1.py",
+      "bytes": 40943,
+      "sha256": "F35C0B2D68A321F1CC86C1E5831CCD2B52685C0ECB7F1D1FC5A25CFDE9B7FE47"
+    }
+  ],
+  "calibration": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\draw-switch-sequence-proof-2000943-v2\\proof.json",
+    "bytes": 23216,
+    "sha256": "CF8692C3D568BAD07F6D75BF8B9CE242B72452BDC334726B1F8E1D16D38F927B"
+  },
+  "held_out": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\draw-switch-heldout-proof-2000943-v1\\proof.json",
+    "bytes": 23459,
+    "sha256": "6D2992231C858E501E3576060257F949926F0D68F5956ECCE8F80352391589B9"
+  },
+  "held_out_changed_primary_weapon_and_dwell": true,
+  "exact_new_control_ticks": 8127,
+  "native_scalar_timestamp_checks": 7524,
+  "regression": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\draw-switch-regression-2000943-v1.json",
+    "bytes": 184877,
+    "sha256": "3B46611A6183BA996CC58C1D1ACFE8A5C129325D220B32056925798D01CA93C3"
+  },
+  "prior_control_ticks_unchanged": 36762,
+  "total_current_exact_control_ticks": 44889,
+  "tests": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\draw-switch-tests-2000943-v1.json",
+    "bytes": 6006,
+    "sha256": "2D387BFDE506FB46A59220046530D065ADA1319A1F3BD10C71E0DFE5655823C0"
+  },
+  "native_sessions": [
+    {
+      "receipt": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\draw-switch-control-2000943-v1\\result.json",
+        "bytes": 220715,
+        "sha256": "E1BB9179B7A3FE38EE12188107DA47629D554256290FE356B6988893C7C3BE35"
+      },
+      "state": "failed",
+      "steps": 35,
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\draw-switch-control-2000943-v1\\source-control.dem",
+        "bytes": 867568,
+        "sha256": "8FD361A8FC19183737170D9FECF938C40BE92C0DD26E5C03958C1AFE4D7F36FF"
+      },
+      "owned_closed_zero": true
+    },
+    {
+      "receipt": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\draw-switch-control-2000943-v2\\result.json",
+        "bytes": 221154,
+        "sha256": "FBD1B1FE3AAF0ECD7E0DDA81F4B12580B8DFA279A74C9841982B929A0057769C"
+      },
+      "state": "failed",
+      "steps": 35,
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\draw-switch-control-2000943-v2\\source-control.dem",
+        "bytes": 846490,
+        "sha256": "52D2DA8821DE1E75051027CB3274E379EAC6012F2E519A64C4D9E0B7277C12A7"
+      },
+      "owned_closed_zero": true
+    },
+    {
+      "receipt": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\draw-switch-control-2000943-v3\\result.json",
+        "bytes": 220369,
+        "sha256": "6DDA27AD4D632BE32011B9D8814686A5CB947AE284711B95EAD2FD37FD2B9161"
+      },
+      "state": "observations_collected",
+      "steps": 54,
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\draw-switch-control-2000943-v3\\source-control.dem",
+        "bytes": 1118450,
+        "sha256": "F88F112F09AF38E23A41468C2567B8437417A532482F080F82287A1CBE5D59F3"
+      },
+      "owned_closed_zero": true
+    },
+    {
+      "receipt": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\draw-switch-control-2000943-v4\\result.json",
+        "bytes": 219053,
+        "sha256": "33144FC03EDFD49BBCA4D1AE875F2384B098BB4C04BA5BD887B02BC97ED7E7DD"
+      },
+      "state": "observations_collected",
+      "steps": 54,
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\draw-switch-control-2000943-v4\\source-control.dem",
+        "bytes": 1162006,
+        "sha256": "1DACF1DFB1E8702769FE9AB988690D83A292BFEB15A710128E11D5108B426E78"
+      },
+      "owned_closed_zero": true
+    }
+  ],
+  "rules": {
+    "phase": "draw",
+    "ownership": "owned",
+    "families": [
+      "gun",
+      "knife",
+      "grenade"
+    ],
+    "outgoing_clock": "Restart draw sampler; gun retains previous evaluated time, synchronized knife/grenade restart both times.",
+    "no_native_recipe_or_gameplay_state_input": true,
+    "all_packed_fields_compared": true,
+    "disposition_and_other_phase_guards_preserved": true
+  },
+  "legacy": {
+    "before": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\legacy-r22-timing-trace-2000943-v19\\trace.json",
+      "bytes": 33002,
+      "sha256": "2A29E0C78B9A61CF833EA808BF4602640F7951766E261EA0661BEC080249D0A1"
+    },
+    "after": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\legacy-r22-timing-trace-2000943-v21\\trace.json",
+      "bytes": 33000,
+      "sha256": "40A0B05F1D464EF9538699ED68C173949D2361D7914C5BF0D45F5882518AC504"
+    },
+    "counts": {
+      "not_required_dead": 24021,
+      "built_pending_native": 41456,
+      "gap": 223
+    },
+    "gap_reasons": {
+      "unknown_outgoing_context": 44,
+      "opening_knife_phase": 95,
+      "reload_interrupt": 1,
+      "opening_state": 28,
+      "opening_transient": 55
+    },
+    "newly_constructed": [
+      {
+        "pawn": 177,
+        "tick": 3274
+      },
+      {
+        "pawn": 152,
+        "tick": 2694
+      },
+      {
+        "pawn": 152,
+        "tick": 2734
+      },
+      {
+        "pawn": 143,
+        "tick": 953
+      },
+      {
+        "pawn": 143,
+        "tick": 2733
+      },
+      {
+        "pawn": 143,
+        "tick": 2736
+      },
+      {
+        "pawn": 143,
+        "tick": 3404
+      },
+      {
+        "pawn": 143,
+        "tick": 4758
+      },
+      {
+        "pawn": 95,
+        "tick": 2558
+      },
+      {
+        "pawn": 95,
+        "tick": 2568
+      },
+      {
+        "pawn": 95,
+        "tick": 2576
+      },
+      {
+        "pawn": 95,
+        "tick": 2586
+      },
+      {
+        "pawn": 95,
+        "tick": 2595
+      },
+      {
+        "pawn": 95,
+        "tick": 2662
+      },
+      {
+        "pawn": 95,
+        "tick": 2671
+      },
+      {
+        "pawn": 95,
+        "tick": 2679
+      },
+      {
+        "pawn": 95,
+        "tick": 2776
+      },
+      {
+        "pawn": 95,
+        "tick": 2784
+      },
+      {
+        "pawn": 95,
+        "tick": 2801
+      },
+      {
+        "pawn": 95,
+        "tick": 3050
+      },
+      {
+        "pawn": 95,
+        "tick": 3059
+      },
+      {
+        "pawn": 95,
+        "tick": 3068
+      },
+      {
+        "pawn": 95,
+        "tick": 3607
+      },
+      {
+        "pawn": 95,
+        "tick": 3615
+      },
+      {
+        "pawn": 95,
+        "tick": 3623
+      },
+      {
+        "pawn": 95,
+        "tick": 3657
+      },
+      {
+        "pawn": 95,
+        "tick": 4084
+      },
+      {
+        "pawn": 95,
+        "tick": 4093
+      },
+      {
+        "pawn": 213,
+        "tick": 1852
+      },
+      {
+        "pawn": 213,
+        "tick": 2168
+      },
+      {
+        "pawn": 213,
+        "tick": 2193
+      },
+      {
+        "pawn": 213,
+        "tick": 2197
+      },
+      {
+        "pawn": 213,
+        "tick": 2224
+      },
+      {
+        "pawn": 213,
+        "tick": 3069
+      },
+      {
+        "pawn": 213,
+        "tick": 3884
+      },
+      {
+        "pawn": 213,
+        "tick": 4704
+      },
+      {
+        "pawn": 213,
+        "tick": 5522
+      },
+      {
+        "pawn": 326,
+        "tick": 1503
+      },
+      {
+        "pawn": 326,
+        "tick": 1756
+      },
+      {
+        "pawn": 326,
+        "tick": 1794
+      },
+      {
+        "pawn": 326,
+        "tick": 3007
+      },
+      {
+        "pawn": 326,
+        "tick": 3014
+      },
+      {
+        "pawn": 381,
+        "tick": 2188
+      },
+      {
+        "pawn": 381,
+        "tick": 2458
+      }
+    ],
+    "impact_on_previously_constructed": {
+      "previous_built": 41412,
+      "changed_hex": 0,
+      "changed_state": 0,
+      "changed_timestamp": 2972,
+      "changed_outgoing_state": 0,
+      "changed_outgoing_handle": 0
+    },
+    "source_deploy_timestamp_policy_audit": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\draw-recovery-timestamp-audit-2000943-v1.json",
+      "bytes": 4392,
+      "sha256": "D3404998B1522F77AC71694855B687A69F1115C8AA311DA4CCEBAF9A3E5FAF4C"
+    },
+    "recovered_draw_start_is_preserved_without_emitting_unknown_outgoing_tick": true,
+    "original_input_subtick_recovered": false,
+    "native_conversion_qualified": false
+  },
+  "prefix_regression": {
+    "proof": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-timing-prefix-pilot-2000943-v3\\pilot.json",
+      "bytes": 41086,
+      "sha256": "C1C359470E47D1D14FC49ED107A90202513D9E8B84EABF0EB1F231C70F728282"
+    },
+    "byte_identical_to_native_tested_candidate": true,
+    "prior_native_evidence": {
+      "path": "D:\\demoparser\\DemoWriter\\reports\\current-native-pose-2000943-20261116\\LEGACY_TIMING_PREFIX_NATIVE.json",
+      "bytes": 26300,
+      "sha256": "31E292E21790497E4A566A3A540FE64B78E6284D533ECA7F1FB24C35A058ECED"
+    }
+  },
+  "c4_rapid_switch": [
+    {
+      "receipt": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\draw-switch-control-2000943-v1\\result.json",
+        "bytes": 220715,
+        "sha256": "E1BB9179B7A3FE38EE12188107DA47629D554256290FE356B6988893C7C3BE35"
+      },
+      "bomb_creates": 2,
+      "bomb_drop_ticks": [
+        1896
+      ],
+      "failure": "Draw-switch control selected another weapon: c4",
+      "cause_qualified": false
+    },
+    {
+      "receipt": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\draw-switch-control-2000943-v2\\result.json",
+        "bytes": 221154,
+        "sha256": "FBD1B1FE3AAF0ECD7E0DDA81F4B12580B8DFA279A74C9841982B929A0057769C"
+      },
+      "bomb_creates": 1,
+      "bomb_drop_ticks": [
+        1831
+      ],
+      "failure": "Draw-switch control selected another weapon: c4; actual=weapons/models/ak47/weapon_rif_ak47.vmdl",
+      "cause_qualified": false
+    }
+  ],
+  "c4_conclusion": "Both attempts drop C4, including the single-bomb inventory attempt. Removing duplicate give did not resolve it. The cause and rapid C4 transitions remain unqualified; do not generalize the owned draw rule to C4.",
+  "scope": {
+    "full_old_demo_timing_coverage": false,
+    "full_body_pose_and_grip_qualification": false,
+    "full_animation_seam_qualification": false,
+    "production_integration_complete": false,
+    "conversion_qualified": false,
+    "promoted": false
+  },
+  "next": [
+    "Qualify remaining firing/reload/knife-action and deleted-predecessor switches.",
+    "Reconstruct source opening transients and the interrupted reload without inventing missing inputs.",
+    "Finish body/grip/seam/presentation and independent end-to-end pipeline validation before user promotion."
+  ],
+  "retention": {
+    "plan": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\draw-interruption-retirement-2000943-v1.json",
+      "bytes": 13153,
+      "sha256": "5073A29CDAC0669D0798A49995DB5AB958EA13563870F8DA16C07EF10EB596C8"
+    },
+    "results": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\draw-interruption-retirement-results-2000943-v1.json",
+      "bytes": 3580,
+      "sha256": "DABEFACAAAAFFD8961B233DF1128C51DFE46B4DCB2F200FB4F4DC6B17E9351C0"
+    },
+    "deleted_files": 22,
+    "deleted_bytes": 27830765,
+    "free_drive_bytes": 320435474432,
+    "canonical_native_tested_prefix": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-timing-prefix-pilot-2000943-v2\\pilot.dem",
+      "bytes": 13877284,
+      "sha256": "58F3952E14B9F32015B1E5FA0A5620A5DF55A7EBB5810D114212160158B2F48B"
+    },
+    "current_inputs_preserved": true
+  }
+}
