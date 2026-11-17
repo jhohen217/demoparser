@@ -1,0 +1,2075 @@
+{
+  "schema": "source-aim-hybrid-native-admission-result.2000943.v1",
+  "recorded_on": "2026-11-17",
+  "producer": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\summarize_source_aim_hybrid_gate_2000943_v1.py",
+    "bytes": 7841,
+    "sha256": "D4ABF40FF8902B805A04682409C84F572EB3C962CE2C282147D3D4BBAAF756A7"
+  },
+  "plan": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-aim-hybrid-gate-2000943-v1\\plan.json",
+    "bytes": 77779,
+    "sha256": "9833209B11DA634A5C18E2F98EF9B04C3C6CE103DD444427D476BB9A11DA8FAF"
+  },
+  "wire_bit_audit": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-aim-hybrid-gate-2000943-v1\\bits.json",
+    "bytes": 2762,
+    "sha256": "7E2122DCF47782388B039594DFD0988CE91C135225B36B7415885373FFFE9B21"
+  },
+  "receipts": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-aim-hybrid-gate-2000943-v1\\receipts.json",
+    "bytes": 1303,
+    "sha256": "F72542E8538A4F763DAB3636B557FA1DCFFD5131FACC5E1FA9B9AE5DCA5A4944"
+  },
+  "native_observations": [
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-aim-hybrid-poses-2000943-v1-baseline-a\\result.json",
+      "bytes": 4577632,
+      "sha256": "0AD1D3DAB2BA4692A62BB5F41623231E9E5CD5D04B504EE4ECB19FB2372C912D"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-aim-hybrid-poses-2000943-v1-hybrid-a\\result.json",
+      "bytes": 4576587,
+      "sha256": "34CB93CA09A0A06F0D43B464544702DE2EAA93280979C43B47B3C59ABF6825D7"
+    }
+  ],
+  "genuine_draw": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\stationary-c4-ak-view-poses-2000943-v1-a\\result.json",
+    "bytes": 704217,
+    "sha256": "53104B21FCB3DCD69D22970F90264FF334A00A41AFD492AF04E159516FA0651B"
+  },
+  "contexts": [
+    {
+      "tick": 1773,
+      "mode": 2,
+      "version": 65538,
+      "resource_bits": 10,
+      "resource_count": 976,
+      "mask_bits": 4,
+      "mask_count": 12,
+      "same_tick_time_as_pose": true,
+      "context_paired_same_frame": true
+    },
+    {
+      "tick": 1774,
+      "mode": 2,
+      "version": 65538,
+      "resource_bits": 10,
+      "resource_count": 976,
+      "mask_bits": 4,
+      "mask_count": 12,
+      "same_tick_time_as_pose": true,
+      "context_paired_same_frame": true
+    },
+    {
+      "tick": 1791,
+      "mode": 2,
+      "version": 65538,
+      "resource_bits": 10,
+      "resource_count": 976,
+      "mask_bits": 4,
+      "mask_count": 12,
+      "same_tick_time_as_pose": true,
+      "context_paired_same_frame": true
+    },
+    {
+      "tick": 1792,
+      "mode": 2,
+      "version": 65538,
+      "resource_bits": 10,
+      "resource_count": 976,
+      "mask_bits": 4,
+      "mask_count": 12,
+      "same_tick_time_as_pose": true,
+      "context_paired_same_frame": true
+    },
+    {
+      "tick": 1793,
+      "mode": 2,
+      "version": 65538,
+      "resource_bits": 10,
+      "resource_count": 976,
+      "mask_bits": 4,
+      "mask_count": 12,
+      "same_tick_time_as_pose": true,
+      "context_paired_same_frame": true
+    },
+    {
+      "tick": 1799,
+      "mode": 2,
+      "version": 65538,
+      "resource_bits": 10,
+      "resource_count": 976,
+      "mask_bits": 4,
+      "mask_count": 12,
+      "same_tick_time_as_pose": true,
+      "context_paired_same_frame": true
+    },
+    {
+      "tick": 1800,
+      "mode": 2,
+      "version": 65538,
+      "resource_bits": 10,
+      "resource_count": 976,
+      "mask_bits": 4,
+      "mask_count": 12,
+      "same_tick_time_as_pose": true,
+      "context_paired_same_frame": true
+    },
+    {
+      "tick": 1803,
+      "mode": 2,
+      "version": 65538,
+      "resource_bits": 10,
+      "resource_count": 976,
+      "mask_bits": 4,
+      "mask_count": 12,
+      "same_tick_time_as_pose": true,
+      "context_paired_same_frame": true
+    },
+    {
+      "tick": 1806,
+      "mode": 2,
+      "version": 65538,
+      "resource_bits": 10,
+      "resource_count": 976,
+      "mask_bits": 4,
+      "mask_count": 12,
+      "same_tick_time_as_pose": true,
+      "context_paired_same_frame": true
+    },
+    {
+      "tick": 1836,
+      "mode": 2,
+      "version": 65538,
+      "resource_bits": 10,
+      "resource_count": 976,
+      "mask_bits": 4,
+      "mask_count": 12,
+      "same_tick_time_as_pose": true,
+      "context_paired_same_frame": true
+    },
+    {
+      "tick": 1873,
+      "mode": 2,
+      "version": 65538,
+      "resource_bits": 10,
+      "resource_count": 976,
+      "mask_bits": 4,
+      "mask_count": 12,
+      "same_tick_time_as_pose": true,
+      "context_paired_same_frame": true
+    },
+    {
+      "tick": 1874,
+      "mode": 2,
+      "version": 2,
+      "resource_bits": 10,
+      "resource_count": 976,
+      "mask_bits": 4,
+      "mask_count": 12,
+      "same_tick_time_as_pose": true,
+      "context_paired_same_frame": true
+    },
+    {
+      "tick": 2000,
+      "mode": 2,
+      "version": 2,
+      "resource_bits": 10,
+      "resource_count": 976,
+      "mask_bits": 4,
+      "mask_count": 12,
+      "same_tick_time_as_pose": true,
+      "context_paired_same_frame": true
+    },
+    {
+      "tick": 1773,
+      "mode": 3,
+      "version": 65538,
+      "resource_bits": 10,
+      "resource_count": 976,
+      "mask_bits": 4,
+      "mask_count": 12,
+      "same_tick_time_as_pose": true,
+      "context_paired_same_frame": true
+    },
+    {
+      "tick": 1774,
+      "mode": 3,
+      "version": 65538,
+      "resource_bits": 10,
+      "resource_count": 976,
+      "mask_bits": 4,
+      "mask_count": 12,
+      "same_tick_time_as_pose": true,
+      "context_paired_same_frame": true
+    },
+    {
+      "tick": 1791,
+      "mode": 3,
+      "version": 65538,
+      "resource_bits": 10,
+      "resource_count": 976,
+      "mask_bits": 4,
+      "mask_count": 12,
+      "same_tick_time_as_pose": true,
+      "context_paired_same_frame": true
+    },
+    {
+      "tick": 1792,
+      "mode": 3,
+      "version": 65538,
+      "resource_bits": 10,
+      "resource_count": 976,
+      "mask_bits": 4,
+      "mask_count": 12,
+      "same_tick_time_as_pose": true,
+      "context_paired_same_frame": true
+    },
+    {
+      "tick": 1793,
+      "mode": 3,
+      "version": 65538,
+      "resource_bits": 10,
+      "resource_count": 976,
+      "mask_bits": 4,
+      "mask_count": 12,
+      "same_tick_time_as_pose": true,
+      "context_paired_same_frame": true
+    },
+    {
+      "tick": 1799,
+      "mode": 3,
+      "version": 65538,
+      "resource_bits": 10,
+      "resource_count": 976,
+      "mask_bits": 4,
+      "mask_count": 12,
+      "same_tick_time_as_pose": true,
+      "context_paired_same_frame": true
+    },
+    {
+      "tick": 1800,
+      "mode": 3,
+      "version": 65538,
+      "resource_bits": 10,
+      "resource_count": 976,
+      "mask_bits": 4,
+      "mask_count": 12,
+      "same_tick_time_as_pose": true,
+      "context_paired_same_frame": true
+    },
+    {
+      "tick": 1803,
+      "mode": 3,
+      "version": 65538,
+      "resource_bits": 10,
+      "resource_count": 976,
+      "mask_bits": 4,
+      "mask_count": 12,
+      "same_tick_time_as_pose": true,
+      "context_paired_same_frame": true
+    },
+    {
+      "tick": 1806,
+      "mode": 3,
+      "version": 65538,
+      "resource_bits": 10,
+      "resource_count": 976,
+      "mask_bits": 4,
+      "mask_count": 12,
+      "same_tick_time_as_pose": true,
+      "context_paired_same_frame": true
+    },
+    {
+      "tick": 1836,
+      "mode": 3,
+      "version": 65538,
+      "resource_bits": 10,
+      "resource_count": 976,
+      "mask_bits": 4,
+      "mask_count": 12,
+      "same_tick_time_as_pose": true,
+      "context_paired_same_frame": true
+    },
+    {
+      "tick": 1873,
+      "mode": 3,
+      "version": 65538,
+      "resource_bits": 10,
+      "resource_count": 976,
+      "mask_bits": 4,
+      "mask_count": 12,
+      "same_tick_time_as_pose": true,
+      "context_paired_same_frame": true
+    },
+    {
+      "tick": 1874,
+      "mode": 3,
+      "version": 2,
+      "resource_bits": 10,
+      "resource_count": 976,
+      "mask_bits": 4,
+      "mask_count": 12,
+      "same_tick_time_as_pose": true,
+      "context_paired_same_frame": true
+    },
+    {
+      "tick": 2000,
+      "mode": 3,
+      "version": 2,
+      "resource_bits": 10,
+      "resource_count": 976,
+      "mask_bits": 4,
+      "mask_count": 12,
+      "same_tick_time_as_pose": true,
+      "context_paired_same_frame": true
+    }
+  ],
+  "rows": [
+    {
+      "tick": 1773,
+      "mode": 2,
+      "pose_errors": {
+        "pawn": {
+          "bones": 86,
+          "position": 24.045126676520002,
+          "angle": 80.51051677543276,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 24.045126676520002,
+          "own_root_angle": 80.51051677543276
+        },
+        "weapon": {
+          "bones": 7,
+          "position": 0.0010451992059116262,
+          "angle": 0.0,
+          "root_position": 0.0010451992059044334,
+          "root_angle": 0.0,
+          "own_root_position": 0.001045199205853351,
+          "own_root_angle": 0.0
+        },
+        "hud_arms": {
+          "bones": 86,
+          "position": 0.0,
+          "angle": 2.6453208906905703e-05,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 2.6231839250190885e-05
+        },
+        "hud_weapon": {
+          "bones": 7,
+          "position": 0.0,
+          "angle": 0.0,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 0.0
+        }
+      }
+    },
+    {
+      "tick": 1774,
+      "mode": 2,
+      "pose_errors": {
+        "pawn": {
+          "bones": 86,
+          "position": 19.079581782655968,
+          "angle": 65.224376408141,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 19.079581782655968,
+          "own_root_angle": 65.224376408141
+        },
+        "weapon": {
+          "bones": 7,
+          "position": 0.0012806479039633445,
+          "angle": 0.0,
+          "root_position": 0.0012806479039633445,
+          "root_angle": 0.0,
+          "own_root_position": 0.0012806479040901322,
+          "own_root_angle": 0.0
+        },
+        "hud_arms": {
+          "bones": 86,
+          "position": 0.0,
+          "angle": 0.0,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 2.4148365394514667e-06
+        },
+        "hud_weapon": {
+          "bones": 7,
+          "position": 0.0,
+          "angle": 0.0,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 0.0
+        }
+      }
+    },
+    {
+      "tick": 1791,
+      "mode": 2,
+      "pose_errors": {
+        "pawn": {
+          "bones": 86,
+          "position": 0.48111660241776405,
+          "angle": 6.258946728068742,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.48111660241776405,
+          "own_root_angle": 6.258946728068742
+        },
+        "weapon": {
+          "bones": 7,
+          "position": 0.0005493164062495868,
+          "angle": 0.0027942398016765633,
+          "root_position": 0.00038602022218821845,
+          "root_angle": 0.0027942398016765633,
+          "own_root_position": 0.08589860684628038,
+          "own_root_angle": 0.002794240323413724
+        },
+        "hud_arms": {
+          "bones": 86,
+          "position": 0.0,
+          "angle": 2.5952471976040744e-05,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 2.5952471976040744e-05
+        },
+        "hud_weapon": {
+          "bones": 7,
+          "position": 0.0,
+          "angle": 0.0,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 0.0
+        }
+      }
+    },
+    {
+      "tick": 1792,
+      "mode": 2,
+      "pose_errors": {
+        "pawn": {
+          "bones": 86,
+          "position": 1.036288254697378,
+          "angle": 5.028017790157367,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 1.036288254697378,
+          "own_root_angle": 5.028017790157367
+        },
+        "weapon": {
+          "bones": 7,
+          "position": 0.9179496032665997,
+          "angle": 2.94816163439619,
+          "root_position": 0.6301471636020406,
+          "root_angle": 2.9481609499977335,
+          "own_root_position": 49.92118581913797,
+          "own_root_angle": 2.948160949997239
+        },
+        "hud_arms": {
+          "bones": 86,
+          "position": 0.0,
+          "angle": 3.495262135835538e-05,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 3.4910886870207484e-05
+        },
+        "hud_weapon": {
+          "bones": 7,
+          "position": 0.0,
+          "angle": 0.0,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 0.0
+        }
+      }
+    },
+    {
+      "tick": 1793,
+      "mode": 2,
+      "pose_errors": {
+        "pawn": {
+          "bones": 86,
+          "position": 0.4560602144890656,
+          "angle": 3.97190463223723,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.4560602144890656,
+          "own_root_angle": 3.97190463223723
+        },
+        "weapon": {
+          "bones": 7,
+          "position": 0.4242225747348785,
+          "angle": 1.3884474807177964,
+          "root_position": 0.288790297575909,
+          "root_angle": 1.3884474807177964,
+          "own_root_position": 23.33632275286995,
+          "own_root_angle": 1.3884474807177964
+        },
+        "hud_arms": {
+          "bones": 86,
+          "position": 0.0,
+          "angle": 2.5952471976040744e-05,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 2.5952471976040744e-05
+        },
+        "hud_weapon": {
+          "bones": 7,
+          "position": 0.0,
+          "angle": 0.0,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 0.0
+        }
+      }
+    },
+    {
+      "tick": 1799,
+      "mode": 2,
+      "pose_errors": {
+        "pawn": {
+          "bones": 86,
+          "position": 0.17819428152712538,
+          "angle": 2.6210249681264357,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.17819428152712538,
+          "own_root_angle": 2.6210249681264357
+        },
+        "weapon": {
+          "bones": 7,
+          "position": 0.009796332716953056,
+          "angle": 0.028756597998663015,
+          "root_position": 0.009376795914613385,
+          "root_angle": 0.028756597998663015,
+          "own_root_position": 1.0722558010477887,
+          "own_root_angle": 0.028756597897270014
+        },
+        "hud_arms": {
+          "bones": 86,
+          "position": 0.0,
+          "angle": 3.4065461496091986e-05,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 3.4065461496091986e-05
+        },
+        "hud_weapon": {
+          "bones": 7,
+          "position": 0.0,
+          "angle": 0.0,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 0.0
+        }
+      }
+    },
+    {
+      "tick": 1800,
+      "mode": 2,
+      "pose_errors": {
+        "pawn": {
+          "bones": 86,
+          "position": 0.2047548129695911,
+          "angle": 3.045987426696673,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.2047548129695911,
+          "own_root_angle": 3.045987426696673
+        },
+        "weapon": {
+          "bones": 7,
+          "position": 0.014405492959229596,
+          "angle": 0.03079117017238529,
+          "root_position": 0.012064135554210056,
+          "root_angle": 0.030790886233189128,
+          "own_root_position": 1.13571859959609,
+          "own_root_angle": 0.030790886233189128
+        },
+        "hud_arms": {
+          "bones": 86,
+          "position": 0.0,
+          "angle": 2.942733718113295e-05,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 2.942733718113295e-05
+        },
+        "hud_weapon": {
+          "bones": 7,
+          "position": 0.0,
+          "angle": 0.0,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 0.0
+        }
+      }
+    },
+    {
+      "tick": 1803,
+      "mode": 2,
+      "pose_errors": {
+        "pawn": {
+          "bones": 86,
+          "position": 0.28431282988266254,
+          "angle": 3.873610214010137,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.28431282988266254,
+          "own_root_angle": 3.873610214010137
+        },
+        "weapon": {
+          "bones": 7,
+          "position": 0.28515986218188977,
+          "angle": 0.7734003666288823,
+          "root_position": 0.2077786096207756,
+          "root_angle": 0.7734003666288823,
+          "own_root_position": 21.49038174231395,
+          "own_root_angle": 0.7734003666307674
+        },
+        "hud_arms": {
+          "bones": 86,
+          "position": 0.0,
+          "angle": 2.567006452828869e-05,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 2.567006452828869e-05
+        },
+        "hud_weapon": {
+          "bones": 7,
+          "position": 0.0,
+          "angle": 0.0,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 0.0
+        }
+      }
+    },
+    {
+      "tick": 1806,
+      "mode": 2,
+      "pose_errors": {
+        "pawn": {
+          "bones": 86,
+          "position": 0.7883572779003724,
+          "angle": 4.437728841497686,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.7883572779003724,
+          "own_root_angle": 4.437728841497686
+        },
+        "weapon": {
+          "bones": 7,
+          "position": 1.0491355821847765,
+          "angle": 2.980684937356265,
+          "root_position": 0.7512439089449282,
+          "root_angle": 2.980684937356265,
+          "own_root_position": 74.91901739255246,
+          "own_root_angle": 2.9806849373567545
+        },
+        "hud_arms": {
+          "bones": 86,
+          "position": 0.0,
+          "angle": 3.167028430738245e-05,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 3.167028430738245e-05
+        },
+        "hud_weapon": {
+          "bones": 7,
+          "position": 0.0,
+          "angle": 0.0,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 0.0
+        }
+      }
+    },
+    {
+      "tick": 1836,
+      "mode": 2,
+      "pose_errors": {
+        "pawn": {
+          "bones": 86,
+          "position": 0.0,
+          "angle": 2.5153742327560134e-05,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 2.5153742327560134e-05
+        },
+        "weapon": {
+          "bones": 7,
+          "position": 0.0,
+          "angle": 0.0,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 0.0
+        },
+        "hud_arms": {
+          "bones": 86,
+          "position": 0.0,
+          "angle": 3.068838274056813e-05,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 3.073585126505747e-05
+        },
+        "hud_weapon": {
+          "bones": 7,
+          "position": 0.0,
+          "angle": 0.0,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 0.0
+        }
+      }
+    },
+    {
+      "tick": 1873,
+      "mode": 2,
+      "pose_errors": {
+        "pawn": {
+          "bones": 86,
+          "position": 0.0,
+          "angle": 3.129985888245113e-05,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 3.129985888245113e-05
+        },
+        "weapon": {
+          "bones": 7,
+          "position": 0.0,
+          "angle": 0.0,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 0.0
+        },
+        "hud_arms": {
+          "bones": 86,
+          "position": 0.0,
+          "angle": 3.068838274056813e-05,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 3.073585126505747e-05
+        },
+        "hud_weapon": {
+          "bones": 7,
+          "position": 0.0,
+          "angle": 0.0,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 0.0
+        }
+      }
+    },
+    {
+      "tick": 1874,
+      "mode": 2,
+      "pose_errors": {
+        "pawn": {
+          "bones": 86,
+          "position": 0.0,
+          "angle": 2.6781832797797937e-05,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 2.6781832797797937e-05
+        },
+        "weapon": {
+          "bones": 7,
+          "position": 0.0,
+          "angle": 0.0,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 0.0
+        },
+        "hud_arms": {
+          "bones": 86,
+          "position": 0.0,
+          "angle": 3.068838274056813e-05,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 3.073585126505747e-05
+        },
+        "hud_weapon": {
+          "bones": 7,
+          "position": 0.0,
+          "angle": 0.0,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 0.0
+        }
+      }
+    },
+    {
+      "tick": 2000,
+      "mode": 2,
+      "pose_errors": {
+        "pawn": {
+          "bones": 86,
+          "position": 0.0,
+          "angle": 3.199088827155914e-05,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 3.199088827155914e-05
+        },
+        "weapon": {
+          "bones": 7,
+          "position": 0.0,
+          "angle": 0.0,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 0.0
+        },
+        "hud_arms": {
+          "bones": 86,
+          "position": 0.0,
+          "angle": 3.650319184062801e-05,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 3.6543107863314335e-05
+        },
+        "hud_weapon": {
+          "bones": 7,
+          "position": 0.0,
+          "angle": 0.0,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 0.0
+        }
+      }
+    },
+    {
+      "tick": 1773,
+      "mode": 3,
+      "pose_errors": {
+        "pawn": {
+          "bones": 86,
+          "position": 24.045126676520002,
+          "angle": 80.51051677543276,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 24.045126676520002,
+          "own_root_angle": 80.51051677543276
+        },
+        "weapon": {
+          "bones": 7,
+          "position": 0.0010451992059116262,
+          "angle": 0.0,
+          "root_position": 0.0010451992059044334,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 0.0
+        },
+        "hud_arms": {
+          "bones": 86,
+          "position": 0.0,
+          "angle": 2.90784825821284e-05,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 2.902830397255427e-05
+        },
+        "hud_weapon": {
+          "bones": 7,
+          "position": 0.0,
+          "angle": 0.0,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 1.7075472925031877e-06
+        }
+      },
+      "genuine_comparison": {
+        "baseline": {
+          "root_to_hand": {
+            "position_error": 2.566143156338966,
+            "angle_error_degrees": 11.44217065181882,
+            "left": {
+              "position": [
+                10.278371068580263,
+                -6.088717055316279,
+                47.249999999999986
+              ],
+              "quaternion": [
+                0.009977714194584812,
+                -0.0770266364112617,
+                -0.9811062962110458,
+                0.1771941817263251
+              ]
+            },
+            "right": {
+              "position": [
+                8.047202752309444,
+                -7.321709160089978,
+                47.544464111328125
+              ],
+              "quaternion": [
+                -0.007998634785558652,
+                -0.0017864897136871793,
+                -0.9932954065323834,
+                0.11531290325777721
+              ]
+            }
+          },
+          "root_to_attachment": {
+            "position_error": 2.440415180421831,
+            "angle_error_degrees": 11.442206295610701,
+            "left": {
+              "position": [
+                7.871118156554967,
+                -6.224986875116732,
+                45.44326782226562
+              ],
+              "quaternion": [
+                -0.09992955508968952,
+                0.5353284832437623,
+                0.1548819534719083,
+                -0.8242870128397239
+              ]
+            },
+            "right": {
+              "position": [
+                5.56690318271651,
+                -6.89455678986678,
+                45.88812255859375
+              ],
+              "quaternion": [
+                -0.12086343644725601,
+                0.5061287149769034,
+                0.24773348832076925,
+                -0.8172232695967557
+              ]
+            }
+          },
+          "hand_to_attachment": {
+            "position_error": 0.00023033921858160464,
+            "angle_error_degrees": 4.600881536134151e-05,
+            "left": {
+              "position": [
+                2.28925222515041,
+                -0.9866511362335377,
+                -1.6922059547574206
+              ],
+              "quaternion": [
+                -0.5227665450507882,
+                -0.06513111130377851,
+                -0.7789131142718131,
+                -0.3402461434482137
+              ]
+            },
+            "right": {
+              "position": [
+                2.2891793987231743,
+                -0.9868696582686312,
+                -1.692205188407973
+              ],
+              "quaternion": [
+                -0.5227665385982847,
+                -0.06513141535681398,
+                -0.7789129919978303,
+                -0.34024637507631783
+              ]
+            }
+          },
+          "attachment_to_weapon": {
+            "position_error": 1.9974777055240436,
+            "angle_error_degrees": 8.501280153151548,
+            "left": {
+              "position": [
+                -1.5503694442040858,
+                2.1467977332821366,
+                18.879830540228568
+              ],
+              "quaternion": [
+                0.006077113374556048,
+                -0.8320583758538687,
+                0.5486180264354659,
+                -0.08160998060598701
+              ]
+            },
+            "right": {
+              "position": [
+                -3.026380144194147,
+                1.9841114823207708,
+                17.54385045754448
+              ],
+              "quaternion": [
+                0.03948455352349936,
+                -0.8188428367256403,
+                0.5536539912351206,
+                -0.14630323566338876
+              ]
+            }
+          },
+          "hand_to_weapon": {
+            "position_error": 1.9975478993703606,
+            "angle_error_degrees": 8.501238774674956,
+            "left": {
+              "position": [
+                17.85368677804477,
+                -8.346197457555645,
+                6.495946592788131
+              ],
+              "quaternion": [
+                -0.6432380293212477,
+                0.570485609166303,
+                0.3122700080019352,
+                0.40407728155829425
+              ]
+            },
+            "right": {
+              "position": [
+                17.109080402896044,
+                -8.765930138033065,
+                4.69051494542342
+              ],
+              "quaternion": [
+                -0.6108196321114504,
+                0.5468139926195681,
+                0.3562140477320294,
+                0.44833624290374163
+              ]
+            }
+          }
+        },
+        "hybrid": {
+          "root_to_hand": {
+            "position_error": 14.963536262754879,
+            "angle_error_degrees": 79.39057965231106,
+            "left": {
+              "position": [
+                -0.09165000809714474,
+                -19.48435808472618,
+                44.42413330078124
+              ],
+              "quaternion": [
+                -0.5613004748514836,
+                -0.2565988351418843,
+                -0.7808773787829002,
+                -0.09658847778319113
+              ]
+            },
+            "right": {
+              "position": [
+                8.047202752309444,
+                -7.321709160089978,
+                47.544464111328125
+              ],
+              "quaternion": [
+                -0.007998634785558652,
+                -0.0017864897136871793,
+                -0.9932954065323834,
+                0.11531290325777721
+              ]
+            }
+          },
+          "root_to_attachment": {
+            "position_error": 13.902087187285549,
+            "angle_error_degrees": 79.39059144190423,
+            "left": {
+              "position": [
+                -2.598450555038622,
+                -18.135918160330114,
+                45.41186523437499
+              ],
+              "quaternion": [
+                0.3904822244343252,
+                0.06460999511914894,
+                0.24334154971071614,
+                -0.8855134505561798
+              ]
+            },
+            "right": {
+              "position": [
+                5.56690318271651,
+                -6.89455678986678,
+                45.88812255859375
+              ],
+              "quaternion": [
+                -0.12086343644725601,
+                0.5061287149769034,
+                0.24773348832076925,
+                -0.8172232695967557
+              ]
+            }
+          },
+          "hand_to_attachment": {
+            "position_error": 0.00016750851086642108,
+            "angle_error_degrees": 2.4328804008734184e-05,
+            "left": {
+              "position": [
+                2.289187050207211,
+                -0.9867406551980742,
+                -1.6923117659093116
+              ],
+              "quaternion": [
+                -0.5227665293784918,
+                -0.06513129251945321,
+                -0.7789130750082012,
+                -0.34024622272345717
+              ]
+            },
+            "right": {
+              "position": [
+                2.2891793987231743,
+                -0.9868696582686312,
+                -1.692205188407973
+              ],
+              "quaternion": [
+                -0.5227665385982847,
+                -0.06513141535681398,
+                -0.7789129919978303,
+                -0.34024637507631783
+              ]
+            }
+          },
+          "attachment_to_weapon": {
+            "position_error": 7.231674112117301,
+            "angle_error_degrees": 81.68808924593284,
+            "left": {
+              "position": [
+                -9.50581112792703,
+                0.27762293751860323,
+                14.823192184741947
+              ],
+              "quaternion": [
+                -0.34951721476985587,
+                -0.8996160940884822,
+                -0.008364052788925741,
+                -0.2616460251130326
+              ]
+            },
+            "right": {
+              "position": [
+                -3.026380144194147,
+                1.9841114823207708,
+                17.54385045754448
+              ],
+              "quaternion": [
+                0.03948455352349936,
+                -0.8188428367256403,
+                0.5536539912351206,
+                -0.14630323566338876
+              ]
+            }
+          },
+          "hand_to_weapon": {
+            "position_error": 7.231743461665918,
+            "angle_error_degrees": 81.68807942402591,
+            "left": {
+              "position": [
+                16.998920724705847,
+                -10.652721545541924,
+                -2.2898859402850453
+              ],
+              "quaternion": [
+                -0.4444762800281987,
+                0.5910034033897105,
+                0.6541700226764673,
+                -0.15879985864459617
+              ]
+            },
+            "right": {
+              "position": [
+                17.109080402896044,
+                -8.765930138033065,
+                4.69051494542342
+              ],
+              "quaternion": [
+                -0.6108196321114504,
+                0.5468139926195681,
+                0.3562140477320294,
+                0.44833624290374163
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "tick": 1774,
+      "mode": 3,
+      "pose_errors": {
+        "pawn": {
+          "bones": 86,
+          "position": 19.079581782655968,
+          "angle": 65.224376408141,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 19.079581782655968,
+          "own_root_angle": 65.224376408141
+        },
+        "weapon": {
+          "bones": 7,
+          "position": 0.0012806479039633445,
+          "angle": 0.0,
+          "root_position": 0.0012806479039633445,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 0.0
+        },
+        "hud_arms": {
+          "bones": 86,
+          "position": 0.0,
+          "angle": 0.0,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 0.0
+        },
+        "hud_weapon": {
+          "bones": 7,
+          "position": 0.0,
+          "angle": 0.0,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 0.0
+        }
+      },
+      "genuine_comparison": {
+        "baseline": {
+          "root_to_hand": {
+            "position_error": 2.738192662451814,
+            "angle_error_degrees": 13.550421436281688,
+            "left": {
+              "position": [
+                10.856044132240939,
+                -6.633496320234487,
+                46.93917846679687
+              ],
+              "quaternion": [
+                0.0254732753641,
+                -0.11741571904929257,
+                -0.9758757280627959,
+                0.1822943349099753
+              ]
+            },
+            "right": {
+              "position": [
+                8.310550176994777,
+                -7.518641115368194,
+                47.423614501953125
+              ],
+              "quaternion": [
+                -0.0028230606343374823,
+                -0.025301563876402276,
+                -0.992919010336166,
+                0.11603318537001336
+              ]
+            }
+          },
+          "root_to_attachment": {
+            "position_error": 2.9955106665332543,
+            "angle_error_degrees": 13.550417930282205,
+            "left": {
+              "position": [
+                6.886202320968868,
+                -7.344294150110098,
+                42.67120361328124
+              ],
+              "quaternion": [
+                -0.25639499439833785,
+                0.39736991517623177,
+                0.26310717662601063,
+                -0.8409122254838493
+              ]
+            },
+            "right": {
+              "position": [
+                4.025291621956249,
+                -6.924128763519824,
+                43.45333862304687
+              ],
+              "quaternion": [
+                -0.2918923944727633,
+                0.35779247607602227,
+                0.3637171150658054,
+                -0.8090075613494312
+              ]
+            }
+          },
+          "hand_to_attachment": {
+            "position_error": 0.00026193173463265757,
+            "angle_error_degrees": 2.779685603401525e-05,
+            "left": {
+              "position": [
+                3.9874811373711303,
+                -1.762451681989341,
+                -3.9337317091387787
+              ],
+              "quaternion": [
+                -0.38220930325358804,
+                -0.2698054794819117,
+                -0.7526803931506504,
+                -0.4632421370239596
+              ]
+            },
+            "right": {
+              "position": [
+                3.9873249564758724,
+                -1.7626619559240049,
+                -3.933730912919542
+              ],
+              "quaternion": [
+                -0.3822094211466343,
+                -0.26980565870357687,
+                -0.7526803278166143,
+                -0.463242041524901
+              ]
+            }
+          },
+          "attachment_to_weapon": {
+            "position_error": 2.85965725118226,
+            "angle_error_degrees": 10.06745359839165,
+            "left": {
+              "position": [
+                -6.399976521467493,
+                5.440667942064204,
+                17.84071648784654
+              ],
+              "quaternion": [
+                0.08833045885427834,
+                -0.7705066616226248,
+                0.5588337311301551,
+                -0.29363595724110547
+              ]
+            },
+            "right": {
+              "position": [
+                -7.351580177274359,
+                3.8095384516418918,
+                15.693274599932238
+              ],
+              "quaternion": [
+                0.1280498259426205,
+                -0.7431047040878029,
+                0.5455168495060012,
+                -0.3658005026564214
+              ]
+            }
+          },
+          "hand_to_weapon": {
+            "position_error": 2.859718631424897,
+            "angle_error_degrees": 10.06745106340003,
+            "left": {
+              "position": [
+                17.82342171642361,
+                -8.930415138049666,
+                8.15091889054229
+              ],
+              "quaternion": [
+                -0.659409655670189,
+                0.583262589270072,
+                0.28046555198466416,
+                0.3825215446439998
+              ]
+            },
+            "right": {
+              "position": [
+                17.11712669960151,
+                -9.208648857790863,
+                5.393796478074912
+              ],
+              "quaternion": [
+                -0.6260094896008512,
+                0.5550534800697788,
+                0.3411946896395925,
+                0.4285019684363791
+              ]
+            }
+          }
+        },
+        "hybrid": {
+          "root_to_hand": {
+            "position_error": 11.5277359438821,
+            "angle_error_degrees": 63.40725867724044,
+            "left": {
+              "position": [
+                2.1040131287497044,
+                -16.907183334325268,
+                44.92904663085937
+              ],
+              "quaternion": [
+                -0.46028346568724254,
+                -0.23774165977597517,
+                -0.854336052841273,
+                -0.04156853662926918
+              ]
+            },
+            "right": {
+              "position": [
+                8.310550176994777,
+                -7.518641115368194,
+                47.423614501953125
+              ],
+              "quaternion": [
+                -0.0028230606343374823,
+                -0.025301563876402276,
+                -0.992919010336166,
+                0.11603318537001336
+              ]
+            }
+          },
+          "root_to_attachment": {
+            "position_error": 11.748919487015474,
+            "angle_error_degrees": 63.40728613187233,
+            "left": {
+              "position": [
+                -3.6121545326743085,
+                -15.641495516010155,
+                45.380523681640625
+              ],
+              "quaternion": [
+                0.1775494590724297,
+                0.10143616537927547,
+                0.46037234903078256,
+                -0.86385426675112
+              ]
+            },
+            "right": {
+              "position": [
+                4.025291621956249,
+                -6.924128763519824,
+                43.45333862304687
+              ],
+              "quaternion": [
+                -0.2918923944727633,
+                0.35779247607602227,
+                0.3637171150658054,
+                -0.8090075613494312
+              ]
+            }
+          },
+          "hand_to_attachment": {
+            "position_error": 0.00011129175247809205,
+            "angle_error_degrees": 3.465942462776345e-05,
+            "left": {
+              "position": [
+                3.987402761861065,
+                -1.7625826622327874,
+                -3.9337375977335114
+              ],
+              "quaternion": [
+                -0.38220919371381845,
+                -0.269805576408493,
+                -0.7526803626854416,
+                -0.46324222044976165
+              ]
+            },
+            "right": {
+              "position": [
+                3.9873249564758724,
+                -1.7626619559240049,
+                -3.933730912919542
+              ],
+              "quaternion": [
+                -0.3822094211466343,
+                -0.26980565870357687,
+                -0.7526803278166143,
+                -0.463242041524901
+              ]
+            }
+          },
+          "attachment_to_weapon": {
+            "position_error": 6.4045636728456445,
+            "angle_error_degrees": 65.23600386944815,
+            "left": {
+              "position": [
+                -10.351033039145465,
+                -0.16671588649847946,
+                11.666971108220864
+              ],
+              "quaternion": [
+                -0.08368582323885282,
+                -0.910592578515211,
+                0.054289246056163754,
+                -0.4010866698165222
+              ]
+            },
+            "right": {
+              "position": [
+                -7.351580177274359,
+                3.8095384516418918,
+                15.693274599932238
+              ],
+              "quaternion": [
+                0.1280498259426205,
+                -0.7431047040878029,
+                0.5455168495060012,
+                -0.3658005026564214
+              ]
+            }
+          },
+          "hand_to_weapon": {
+            "position_error": 6.404540665030017,
+            "angle_error_degrees": 65.23597481632719,
+            "left": {
+              "position": [
+                16.582687334340903,
+                -10.437597317929605,
+                -0.8689666004077461
+              ],
+              "quaternion": [
+                -0.5079668743232003,
+                0.6137788728855771,
+                0.602198942676103,
+                -0.051005717614912904
+              ]
+            },
+            "right": {
+              "position": [
+                17.11712669960151,
+                -9.208648857790863,
+                5.393796478074912
+              ],
+              "quaternion": [
+                -0.6260094896008512,
+                0.5550534800697788,
+                0.3411946896395925,
+                0.4285019684363791
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "tick": 1791,
+      "mode": 3,
+      "pose_errors": {
+        "pawn": {
+          "bones": 86,
+          "position": 0.48111660241776405,
+          "angle": 6.258946728068742,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.48111660241776405,
+          "own_root_angle": 6.258946728068742
+        },
+        "weapon": {
+          "bones": 7,
+          "position": 0.0005493164062495868,
+          "angle": 0.0027942398016765633,
+          "root_position": 0.00038602022218821845,
+          "root_angle": 0.0027942398016765633,
+          "own_root_position": 0.00010373031756469665,
+          "own_root_angle": 0.0
+        },
+        "hud_arms": {
+          "bones": 86,
+          "position": 0.0,
+          "angle": 0.0,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 0.0
+        },
+        "hud_weapon": {
+          "bones": 7,
+          "position": 0.0,
+          "angle": 0.0,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 0.0
+        }
+      }
+    },
+    {
+      "tick": 1792,
+      "mode": 3,
+      "pose_errors": {
+        "pawn": {
+          "bones": 86,
+          "position": 1.036288254697378,
+          "angle": 5.028017790157367,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 1.036288254697378,
+          "own_root_angle": 5.028017790157367
+        },
+        "weapon": {
+          "bones": 7,
+          "position": 0.9179496032665997,
+          "angle": 2.94816163439619,
+          "root_position": 0.6301471636020406,
+          "root_angle": 2.9481609499977335,
+          "own_root_position": 7.82500051558747e-05,
+          "own_root_angle": 0.0
+        },
+        "hud_arms": {
+          "bones": 86,
+          "position": 0.0,
+          "angle": 0.0,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 0.0
+        },
+        "hud_weapon": {
+          "bones": 7,
+          "position": 0.0,
+          "angle": 0.0,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 0.0
+        }
+      }
+    },
+    {
+      "tick": 1793,
+      "mode": 3,
+      "pose_errors": {
+        "pawn": {
+          "bones": 86,
+          "position": 0.4560602144890656,
+          "angle": 3.97190463223723,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.4560602144890656,
+          "own_root_angle": 3.97190463223723
+        },
+        "weapon": {
+          "bones": 7,
+          "position": 0.4242225747348785,
+          "angle": 1.3884474807177964,
+          "root_position": 0.288790297575909,
+          "root_angle": 1.3884474807177964,
+          "own_root_position": 0.0001045730092029916,
+          "own_root_angle": 0.0
+        },
+        "hud_arms": {
+          "bones": 86,
+          "position": 0.0,
+          "angle": 0.0,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 0.0
+        },
+        "hud_weapon": {
+          "bones": 7,
+          "position": 0.0,
+          "angle": 0.0,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 0.0
+        }
+      }
+    },
+    {
+      "tick": 1799,
+      "mode": 3,
+      "pose_errors": {
+        "pawn": {
+          "bones": 86,
+          "position": 0.17819428152712538,
+          "angle": 2.6210249681264357,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.17819428152712538,
+          "own_root_angle": 2.6210249681264357
+        },
+        "weapon": {
+          "bones": 7,
+          "position": 0.011162635944325754,
+          "angle": 0.028756597998663015,
+          "root_position": 0.009376795914613385,
+          "root_angle": 0.028756597998663015,
+          "own_root_position": 9.425826943309331e-05,
+          "own_root_angle": 0.0
+        },
+        "hud_arms": {
+          "bones": 86,
+          "position": 0.0,
+          "angle": 0.0,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 0.0
+        },
+        "hud_weapon": {
+          "bones": 7,
+          "position": 0.0,
+          "angle": 0.0,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 0.0
+        }
+      }
+    },
+    {
+      "tick": 1800,
+      "mode": 3,
+      "pose_errors": {
+        "pawn": {
+          "bones": 86,
+          "position": 0.2047548129695911,
+          "angle": 3.045987426696673,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.2047548129695911,
+          "own_root_angle": 3.045987426696673
+        },
+        "weapon": {
+          "bones": 7,
+          "position": 0.014405492959229596,
+          "angle": 0.03079117017238529,
+          "root_position": 0.012064135554210056,
+          "root_angle": 0.030790886233189128,
+          "own_root_position": 6.269768295472392e-05,
+          "own_root_angle": 0.0
+        },
+        "hud_arms": {
+          "bones": 86,
+          "position": 0.0,
+          "angle": 0.0,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 0.0
+        },
+        "hud_weapon": {
+          "bones": 7,
+          "position": 0.0,
+          "angle": 0.0,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 0.0
+        }
+      }
+    },
+    {
+      "tick": 1803,
+      "mode": 3,
+      "pose_errors": {
+        "pawn": {
+          "bones": 86,
+          "position": 0.28431282988266254,
+          "angle": 3.873610214010137,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.28431282988266254,
+          "own_root_angle": 3.873610214010137
+        },
+        "weapon": {
+          "bones": 7,
+          "position": 0.28515986218188977,
+          "angle": 0.7734003666288823,
+          "root_position": 0.2077786096207756,
+          "root_angle": 0.7734003666288823,
+          "own_root_position": 0.00010214118610555291,
+          "own_root_angle": 0.0
+        },
+        "hud_arms": {
+          "bones": 86,
+          "position": 0.0,
+          "angle": 0.0,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 0.0
+        },
+        "hud_weapon": {
+          "bones": 7,
+          "position": 0.0,
+          "angle": 0.0,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 0.0
+        }
+      }
+    },
+    {
+      "tick": 1806,
+      "mode": 3,
+      "pose_errors": {
+        "pawn": {
+          "bones": 86,
+          "position": 0.7883572779003724,
+          "angle": 4.437728841497686,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.7883572779003724,
+          "own_root_angle": 4.437728841497686
+        },
+        "weapon": {
+          "bones": 7,
+          "position": 1.0491355821847765,
+          "angle": 2.980684937356265,
+          "root_position": 0.7512439089449282,
+          "root_angle": 2.980684937356265,
+          "own_root_position": 6.157341221689667e-05,
+          "own_root_angle": 0.0
+        },
+        "hud_arms": {
+          "bones": 86,
+          "position": 0.0,
+          "angle": 0.0,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 0.0
+        },
+        "hud_weapon": {
+          "bones": 7,
+          "position": 0.0,
+          "angle": 0.0,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 0.0
+        }
+      }
+    },
+    {
+      "tick": 1836,
+      "mode": 3,
+      "pose_errors": {
+        "pawn": {
+          "bones": 86,
+          "position": 0.0,
+          "angle": 2.5153742327560134e-05,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 2.5153742327560134e-05
+        },
+        "weapon": {
+          "bones": 7,
+          "position": 0.0,
+          "angle": 0.0,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 0.0
+        },
+        "hud_arms": {
+          "bones": 86,
+          "position": 0.0,
+          "angle": 0.0,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 0.0
+        },
+        "hud_weapon": {
+          "bones": 7,
+          "position": 0.0,
+          "angle": 0.0,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 0.0
+        }
+      }
+    },
+    {
+      "tick": 1873,
+      "mode": 3,
+      "pose_errors": {
+        "pawn": {
+          "bones": 86,
+          "position": 0.0,
+          "angle": 3.129985888245113e-05,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 3.129985888245113e-05
+        },
+        "weapon": {
+          "bones": 7,
+          "position": 0.0,
+          "angle": 0.0,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 0.0
+        },
+        "hud_arms": {
+          "bones": 86,
+          "position": 0.0,
+          "angle": 0.0,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 0.0
+        },
+        "hud_weapon": {
+          "bones": 7,
+          "position": 0.0,
+          "angle": 0.0,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 0.0
+        }
+      }
+    },
+    {
+      "tick": 1874,
+      "mode": 3,
+      "pose_errors": {
+        "pawn": {
+          "bones": 86,
+          "position": 0.0,
+          "angle": 2.578339869758786e-05,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 2.578339869758786e-05
+        },
+        "weapon": {
+          "bones": 7,
+          "position": 0.0,
+          "angle": 0.0,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 0.0
+        },
+        "hud_arms": {
+          "bones": 86,
+          "position": 0.0,
+          "angle": 0.0,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 0.0
+        },
+        "hud_weapon": {
+          "bones": 7,
+          "position": 0.0,
+          "angle": 0.0,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 0.0
+        }
+      }
+    },
+    {
+      "tick": 2000,
+      "mode": 3,
+      "pose_errors": {
+        "pawn": {
+          "bones": 86,
+          "position": 0.0,
+          "angle": 3.709742283361091e-05,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 3.709742283361091e-05
+        },
+        "weapon": {
+          "bones": 7,
+          "position": 0.0,
+          "angle": 0.0,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 0.0
+        },
+        "hud_arms": {
+          "bones": 86,
+          "position": 0.0,
+          "angle": 0.0,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 0.0
+        },
+        "hud_weapon": {
+          "bones": 7,
+          "position": 0.0,
+          "angle": 0.0,
+          "root_position": 0.0,
+          "root_angle": 0.0,
+          "own_root_position": 0.0,
+          "own_root_angle": 0.0
+        }
+      }
+    }
+  ],
+  "native_samples": 52,
+  "modified_interval_ticks": 101,
+  "all_generated_vectors_roundtripped": 102,
+  "events_preserved": 768,
+  "codec_sources": [
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\animtask_context_codec_2000943_v1.py",
+      "bytes": 6394,
+      "sha256": "91F49132804C937BF865B9AC3503BDC5664D4C4985295A9D9B5E66B056E7C811"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\test_animtask_context_codec_2000943_v1.py",
+      "bytes": 5045,
+      "sha256": "A61D0470FE69EE56B3DB597CA7DCF7F969F0E79109B1988AA1828545D0DE81FA"
+    }
+  ],
+  "admission": "Observed pass for this diagnostic: the current client accepts low2/high1 version65538, retains976 entries/10-bit resources and12 entries/4-bit masks, and plays all13 requested labels in both cameras without parser failure. Both processes close0 and frame controls/aliases are restored.",
+  "pose_result": "Rejected as a repair. Current generated Aim values on the unchanged legacy clip/blend recipe worsen early body pose and hand-relative world-weapon agreement. Native hand-relative angular errors grow from8.50/10.07deg to81.69/65.24deg at the two genuine-comparison ticks. Later settled/restored positions return to the baseline.",
+  "interpretation": "Byte-exact scalar generation and native format admission are independent gates from animation correctness. Remaining recipe/resource/secondary-pose differences must be resolved; this test does not identify a single unique cause or qualify a full-format forward conversion.",
+  "limitations": [
+    "The genuine source still differs in body yaw/history and buy-versus-reequip, but the large regression is sufficient to reject this diagnostic; no pose-accuracy pass is claimed.",
+    "One AK generation and101 edited ticks with13 sampled labels; no continuous seam or all-weapon qualification.",
+    "Native observations read context metadata and cached bones, not allocated task-object member values.",
+    "The codec admits65538 structurally only for its supported task types. FootIK and other unsupported tasks/resource-order mappings remain open."
+  ],
+  "next": "Do not apply the Aim-only hybrid in production. Recover actual clip-resource identities and secondary-pose bindings for both contexts, then build a matched complete recipe from source intents and current assets/templates. Preserve the independently verified source angle mapping.",
+  "tests": {
+    "passed": 27,
+    "exit_code": 0,
+    "command": "python -B -m unittest tools.upgrader.test_source_aim_values_v1 tools.upgrader.test_animtask_context_codec_2000943_v1 tools.upgrader.current_capture_2000939.test_readonly_animtask_context_2000943_v1 tools.upgrader.current_capture_2000939.test_observer_preroll_2000943_v1 tools.upgrader.current_capture_2000939.test_owned_frame_time_2000943_v1"
+  },
+  "retention": "Retire the19MiB rejected diagnostic after this audit, keeping exact schedule/writer/source/output hashes and selected numeric evidence. No frames/full raw dumps/runtime copies accumulated.",
+  "all_owned_processes_closed": true,
+  "all_owned_controls_restored": true,
+  "canonical_candidate_unchanged": true,
+  "frames_saved": 0,
+  "format_admission_observed": true,
+  "production_change": false,
+  "conversion_qualified": false,
+  "promoted": false
+}

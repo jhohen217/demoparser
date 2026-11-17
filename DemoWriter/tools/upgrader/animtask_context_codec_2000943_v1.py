@@ -3,6 +3,8 @@
 The observed classes are sampled, blended, aimed and snapped. Unknown tasks
 refuse decoding. Native context supplies resource and mask widths. AimCS adds
 31 bits when its high16 version is1, as shown by the installed deserializer.
+Versions2,65538 and65539 have bound native context observations. Acceptance of
+the65538 diagnostic does not establish correct animation or conversion.
 Opaque trailing bits are preserved verbatim, not interpreted or synthesized.
 This codec alone does not qualify task meaning, original poses or conversion.
 """
@@ -51,11 +53,11 @@ def encode_fields(stream):
 def decode(topology,payload,context):
     resource_bits=context['resource_index_bits'];mask_bits=context['mask_index_bits']
     version=context['recipe_version']
-    if (type(version)is not int or version not in(2,65539)
+    if (type(version)is not int or version not in(2,65538,65539)
         or type(resource_bits)is not int or not 1<=resource_bits<=16
         or type(mask_bits)is not int or not 1<=mask_bits<=16):
         raise ValueError('Explicit supported task version and observed context widths required')
-    low,high=version&0xffff,(version>>16)&0xffff
+    high=(version>>16)&0xffff
     for name,width in(('resource_count',resource_bits),('mask_count',mask_bits)):
         if name in context and(type(context[name])is not int or not 1<=context[name]<(1<<width)):
             raise ValueError('Context table count outside its declared width')

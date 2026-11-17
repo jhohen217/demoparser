@@ -1,0 +1,53 @@
+{
+  "schema": "source-aim-hybrid-retention.v1",
+  "retired": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-aim-hybrid-gate-2000943-v1\\retirement.json",
+    "bytes": 577,
+    "sha256": "6E23C253ED55B6037CBE9290AE11A42BE982C14754E740FD7151B1E647DD2497"
+  },
+  "native_evidence": {
+    "path": "D:\\demoparser\\DemoWriter\\reports\\current-native-pose-2000943-20261116\\SOURCE_AIM_HYBRID_GATE.json",
+    "bytes": 61933,
+    "sha256": "4EF442972BDBD998994B598076BADF542C734695D43F8C2B37F74EC2B1656536"
+  },
+  "plan": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-aim-hybrid-gate-2000943-v1\\plan.json",
+    "bytes": 77779,
+    "sha256": "9833209B11DA634A5C18E2F98EF9B04C3C6CE103DD444427D476BB9A11DA8FAF"
+  },
+  "canonical": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-timing-timeline-pilot-2000943-v9\\pilot.dem",
+    "bytes": 19017405,
+    "sha256": "A1CC8DCA2403BB6E01AD60D709EC3AB1E0BCE4616D82F207F5DCA538BDF7B968"
+  },
+  "removed_bytes": 19030989,
+  "retained_inputs": [
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-aim-hybrid-gate-2000943-v1\\schedule.json",
+      "bytes": 943822,
+      "sha256": "5905C7A65D3CC3C0A00DD024A315FDF5F397D106A69704552F1089202F6B4E6D"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\gametick-source-build-20261116-v1\\target\\release\\schedule-entity-fields-replace.exe",
+      "bytes": 3652096,
+      "sha256": "C1D700942C13AE680458E9B4AB9038AAECB72DC4B31CC16C744F0A7130756C9A"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\reports\\current-native-pose-2000943-20261116\\SOURCE_AIM_DRAW_VALUES.json",
+      "bytes": 328116,
+      "sha256": "1D62A615223CECFB3665BEE23339D8FB19C57FB4C6704DEC1925BED3B783BAF0"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\prepare_source_aim_hybrid_gate_2000943_v1.py",
+      "bytes": 9571,
+      "sha256": "C597D00643D8FDA7D94154DAD6D1F1E6D8C8B59DD936F7D7A571CAC54709889C"
+    }
+  ],
+  "reconstruction": "Use the preserved writer with --replace-existing-delta-writes SOURCE SCHEDULE FRESH_OUTPUT; verify SHA6ED661D7A6E4B8C498519602E731F994C970F7794CA37D4D3FFF5D2E28B413F8. The original preparer requires its historical output directory not to exist; do not rerun it in-place.",
+  "next": "Recover clip-resource index identities and matching secondary-pose recipe structure. Keep the source value builder, but do not apply the rejected Aim-only layout conversion in production.",
+  "native_processes_closed": true,
+  "canonical_candidate_unchanged": true,
+  "frames_saved": 0,
+  "conversion_qualified": false,
+  "promoted": false
+}

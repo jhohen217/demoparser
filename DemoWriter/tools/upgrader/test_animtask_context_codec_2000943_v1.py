@@ -11,12 +11,28 @@ GENUINE=('b421841382604238658ace6149',
     '6f070000820200300a00c0e6000028fc1f00808822560004f700204091730000221400c01140f90000c03d808626000000000000000000000000000000000000')
 OLD=dict(recipe_version=2,resource_index_bits=10,mask_index_bits=4,resource_count=976,mask_count=12)
 NEW=dict(recipe_version=65539,resource_index_bits=11,mask_index_bits=4,resource_count=1041,mask_count=12)
+HYBRID=(CONVERTED[0],
+    'c81c0200490000f00500f01c000085ff03001051440040701d00c17500042850e41c00806876d77104503e00407a0fa0a10900')
+HYBRID_CONTEXT=dict(OLD,recipe_version=65538)
 
 
 def fixture(pair,context):return decode(*(bytes.fromhex(s)for s in pair),context)
 
 
 class TaskContextCodecTests(unittest.TestCase):
+    def test_native_admitted_low2_high1_keeps_old_resource_indices(self):
+        old=fixture(CONVERTED,OLD);hybrid=fixture(HYBRID,HYBRID_CONTEXT)
+        self.assertEqual(hybrid['context']['recipe_version'],65538)
+        self.assertEqual(hybrid['payload']['consumed_bits'],406)
+        self.assertEqual(hybrid['payload']['opaque_tail_bits'],2)
+        for suffix in ('sample.resource_index','sample.normalized_time_raw16'):
+            values=lambda d:[f['raw']for f in d['payload']['fields']if f['name'].endswith(suffix)]
+            self.assertEqual(values(old),values(hybrid))
+        aim={f['name'].split('.aim.',1)[1]:f['raw']for f in hybrid['payload']['fields']if '.aim.'in f['name']}
+        self.assertEqual((aim['member95.raw3'],aim['member96.raw5'],aim['member90.raw8']),(5,9,13))
+        self.assertEqual(encode_fields(hybrid['payload']).hex(),HYBRID[1])
+        self.assertFalse(hybrid['conversion_qualified'])
+
     def test_both_native_scoped_streams_reconstruct_every_byte(self):
         for pair,context,end,tail in((CONVERTED,OLD,375,1),(GENUINE,NEW,376,136)):
             with self.subTest(version=context['recipe_version']):
