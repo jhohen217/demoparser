@@ -16,11 +16,24 @@ def state_timestamp(kind,action,*,server_tick,interval,fields,action_data=None,d
         # active-handle edge defines the new template's start; old attack
         # cooldowns may remain stale during freeze-time inventory changes.
         return f32(server_tick*interval)
-    if not deploy and kind=='gun'and action=='fire':
+    if not deploy and (kind=='gun'and action=='fire' or kind=='knife'and action in('primary_miss','primary_hit','primary_backstab')):
         shot=fields.get('m_fLastShotTime')
         if type(shot)not in(int,float)or not math.isfinite(shot)or not 0<f32(shot)<=f32((server_tick+1)*interval):
             raise ValueError('Recorded source shot time required for fire-state timestamp')
         return f32(shot)
+    if kind=='knife'and action in('secondary_miss','secondary_hit','secondary_backstab'):
+        duration=1.0 if action=='secondary_miss'else 1.1
+        ends=[]
+        for side in('Primary','Secondary'):
+            tick=fields.get('m_nNext'+side+'AttackTick');ratio=fields.get('m_flNext'+side+'AttackTickRatio')
+            if type(tick)is not int or type(ratio)not in(int,float)or not math.isfinite(ratio)or not 0<=ratio<1:
+                raise ValueError('Typed source knife attack cooldowns required')
+            ends.append(tick+f32(ratio))
+        if abs(ends[0]-ends[1])>1e-4:raise ValueError('Knife attack cooldowns disagree')
+        value=f32(ends[0]*interval-f32(duration))
+        if not f32((server_tick-1)*interval)<=value<=f32((server_tick+1)*interval):
+            raise ValueError('Knife source accepted-input clock differs from the qualified cooldown')
+        return value
     if kind=='gun'and action=='reload':
         duration=(action_data or {}).get('m_flDisallowAttackAfterReloadStartDuration')
         tick=fields.get('m_nNextPrimaryAttackTick');ratio=fields.get('m_flNextPrimaryAttackTickRatio')

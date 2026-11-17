@@ -67,12 +67,12 @@ class SourceWeaponTimingSequenceTests(unittest.TestCase):
                 advance(sequence,seed='static_idle')
                 with self.assertRaises(ValueError):advance(sequence,**update)
 
-    def test_an_unqualified_outgoing_shot_is_a_gap_instead_of_an_idle_substitute(self):
+    def test_shot_to_embedded_c4_remains_a_gap_instead_of_an_idle_substitute(self):
         sequence,profile=fixture()
         with patch('tools.upgrader.gun_timing_clock_v1.gun_action_profile',return_value=profile):
             advance(sequence,seed='static_idle');advance(sequence,2,action='fire')
             with self.assertRaisesRegex(ValueError,'Outgoing gun action/draw'):
-                advance(sequence,3,weapon_handle=124,seed='draw')
+                advance(sequence,3,weapon_handle=124,weapon='weapon_c4',seed='draw')
             with self.assertRaises(ValueError):sequence.snapshot(tick=2,identity=(421,45,671))
 
 

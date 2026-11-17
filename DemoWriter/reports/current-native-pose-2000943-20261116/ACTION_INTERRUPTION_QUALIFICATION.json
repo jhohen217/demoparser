@@ -1,0 +1,255 @@
+{
+  "schema": "action-interruption-and-accepted-time-qualification.v1",
+  "recorded_on": "2026-11-17",
+  "evidence_auditor": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\summarize_action_switches_2000943_v1.py",
+    "bytes": 6734,
+    "sha256": "1DE6B1CCC67712A5D9A50B3A77C22CAD56306370D409D8300962D3AFA5E9C115"
+  },
+  "sources": [
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\source_weapon_timing_sequence_v1.py",
+      "bytes": 14695,
+      "sha256": "D82F4B0469F583D4627A9572B88DBA2A658559FCFCAE670FF0F0E6650D1924C9"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\source_gameplay_timestamp_v1.py",
+      "bytes": 3986,
+      "sha256": "49FAEE7BB0A077D5B1EB63946856810B690C6457B8CA7487ABC2953978D34479"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\action_switch_matrix_v1.py",
+      "bytes": 2443,
+      "sha256": "60D76805F63D420C88BD86820770A42A5C75EA5B739872AF16F91DF5F4DCD740"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\prove_action_switch_sequence_v1.py",
+      "bytes": 12472,
+      "sha256": "DA1E54FC756E510D49501346A2BEF27DF65902F377B9C3DC554C92D620BE2761"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\capture_mp9_native_control_2000943_v1.py",
+      "bytes": 41969,
+      "sha256": "5A5FDB39A764AB0DBED3856428F7F382D064703B471D2A335EAB6F3EC69DF52C"
+    }
+  ],
+  "calibration": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\action-switch-sequence-proof-2000943-v1\\proof.json",
+    "bytes": 32236,
+    "sha256": "3BC217DB6D00DCB3F6167EE8ACE25A8D4746EAFF078DAB69ED67C67DBFA40B02"
+  },
+  "held_out": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\action-switch-heldout-proof-2000943-v1\\proof.json",
+    "bytes": 32651,
+    "sha256": "F44E5770CBCDECAFDF336B3013C624A92AF51E071B4627BEF6C6054D83756C1F"
+  },
+  "held_out_changed_primary_weapon_and_dwell": true,
+  "exact_new_control_ticks": 21926,
+  "native_scalar_timestamp_checks": 21401,
+  "regression": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\action-switch-regression-2000943-v1.json",
+    "bytes": 228646,
+    "sha256": "6DF274F5343CD70E60CD1EFA0FEC065E0CC6C868F069B5B00157ACC4E2E14C38"
+  },
+  "prior_control_ticks_unchanged": 44889,
+  "total_current_exact_control_ticks": 66815,
+  "tests": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\action-switch-tests-2000943-v1.json",
+    "bytes": 5993,
+    "sha256": "C38765DCDB0E5173EBCC60C79C5035DB339143F418C4516A2204106FE592E074"
+  },
+  "knife_timestamp_audit": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\knife-accepted-time-audit-2000943-v1.json",
+    "bytes": 25942,
+    "sha256": "937A387730403301AB5D3BFA70332F79CF75DB474A5C7738487ECEC4DDDE8F54"
+  },
+  "knife_timestamp_cases_by_action": {
+    "primary_backstab": 3,
+    "secondary_backstab": 3,
+    "primary_hit": 6,
+    "secondary_hit": 6,
+    "primary_miss": 14,
+    "secondary_miss": 8
+  },
+  "native_sessions": [
+    {
+      "receipt": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\action-switch-control-2000943-v1\\result.json",
+        "bytes": 297535,
+        "sha256": "B279659560E5F7375B48646E3EEB4E4ED5F949F625D5840CB87232EA3F2C8C88"
+      },
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\action-switch-control-2000943-v1\\source-control.dem",
+        "bytes": 2488208,
+        "sha256": "0B5D6D64F1DBCEBA0C4EDAA8BB76FE34C8979C8646A01401FCBC0A7FE3CD5986"
+      },
+      "owned_closed_zero": true,
+      "frames_saved": 0
+    },
+    {
+      "receipt": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\action-switch-control-2000943-v2\\result.json",
+        "bytes": 295990,
+        "sha256": "A9E0E7D9346F609936CB5E3EB502A322DF0941205EFE08D4BF491F1236D08CAD"
+      },
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\action-switch-control-2000943-v2\\source-control.dem",
+        "bytes": 2577479,
+        "sha256": "E35D0772B9321F32AAAA7048156E524AFF65D164DDCB9874A1C3327D53BF649B"
+      },
+      "owned_closed_zero": true,
+      "frames_saved": 0
+    }
+  ],
+  "rules": {
+    "ownership": "owned",
+    "continue_outgoing": [
+      "gun fire to knife or grenade",
+      "gun reload to knife",
+      "knife attack to gun or grenade"
+    ],
+    "restart_outgoing_draw_retaining_previous_evaluated_time": [
+      "gun fire or reload to gun"
+    ],
+    "primary_knife_timestamp": "Recorded source m_fLastShotTime, same as primary gun fire.",
+    "secondary_knife_timestamp": "Invert matching typed primary/secondary cooldowns with independently classified miss/contact delay; refuse mismatches.",
+    "no_native_recipe_or_gameplay_state_input": true,
+    "other_phase_disposition_and_c4_guards_preserved": true
+  },
+  "legacy": {
+    "before": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\legacy-r22-timing-trace-2000943-v21\\trace.json",
+      "bytes": 33000,
+      "sha256": "40A0B05F1D464EF9538699ED68C173949D2361D7914C5BF0D45F5882518AC504"
+    },
+    "after": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\legacy-r22-timing-trace-2000943-v22\\trace.json",
+      "bytes": 33000,
+      "sha256": "15352853AA055B4736F1B37BA35F8E24009DE6667C6157F78AB82EC352DE2314"
+    },
+    "counts": {
+      "not_required_dead": 24021,
+      "built_pending_native": 41475,
+      "gap": 204
+    },
+    "gap_reasons": {
+      "unknown_outgoing_context": 25,
+      "opening_knife_phase": 95,
+      "reload_interrupt": 1,
+      "opening_state": 28,
+      "opening_transient": 55
+    },
+    "newly_constructed": [
+      {
+        "pawn": 302,
+        "tick": 4117
+      },
+      {
+        "pawn": 302,
+        "tick": 4195
+      },
+      {
+        "pawn": 302,
+        "tick": 6343
+      },
+      {
+        "pawn": 302,
+        "tick": 6549
+      },
+      {
+        "pawn": 152,
+        "tick": 409
+      },
+      {
+        "pawn": 152,
+        "tick": 3031
+      },
+      {
+        "pawn": 143,
+        "tick": 80
+      },
+      {
+        "pawn": 143,
+        "tick": 173
+      },
+      {
+        "pawn": 143,
+        "tick": 274
+      },
+      {
+        "pawn": 143,
+        "tick": 624
+      },
+      {
+        "pawn": 143,
+        "tick": 888
+      },
+      {
+        "pawn": 143,
+        "tick": 2624
+      },
+      {
+        "pawn": 95,
+        "tick": 3592
+      },
+      {
+        "pawn": 213,
+        "tick": 3882
+      },
+      {
+        "pawn": 213,
+        "tick": 5518
+      },
+      {
+        "pawn": 326,
+        "tick": 2997
+      },
+      {
+        "pawn": 326,
+        "tick": 3305
+      },
+      {
+        "pawn": 326,
+        "tick": 3796
+      },
+      {
+        "pawn": 326,
+        "tick": 5234
+      }
+    ],
+    "impact_on_previously_constructed": {
+      "previous_built": 41456,
+      "changed_hex": 0,
+      "changed_state": 0,
+      "changed_timestamp": 1119,
+      "changed_outgoing_state": 0,
+      "changed_outgoing_handle": 0
+    },
+    "native_conversion_qualified": false
+  },
+  "opening_knife_source_evidence": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\legacy-knife-event-tags-2000943-v1.json",
+    "bytes": 16329,
+    "sha256": "52414AAD7A63041928EE70008A28FFAF2A7A405B17736E8B9D0B69FB21D3F86E"
+  },
+  "opening_clock_candidates": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\opening-transient-clock-candidates-2000943-v1.json",
+    "bytes": 14122,
+    "sha256": "39A5768E33F88742D57FDE6F2C6E738AF2D567218503FB0E707895B92E19EC0E"
+  },
+  "opening_knife_caution": "Old fire-event tags distinguish primary from secondary but not miss from contact. Opening secondary phase remains ambiguous; no miss substitute is used.",
+  "scope": {
+    "new_old_demo_native_test": false,
+    "full_old_demo_timing_coverage": false,
+    "full_body_pose_and_grip_qualification": false,
+    "full_animation_seam_qualification": false,
+    "production_integration_complete": false,
+    "conversion_qualified": false,
+    "promoted": false
+  },
+  "next": [
+    "Qualify the remaining opening, deleted-predecessor, C4 and interrupted-reload cases.",
+    "Build a full-timeline diagnostic with explicit gap resets and exact entity lifetime checks.",
+    "Finish native body/grip/seam/presentation and independent end-to-end qualification before promotion."
+  ]
+}

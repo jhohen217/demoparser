@@ -168,19 +168,28 @@ def main():
     parser.add_argument('--scope-cycles',type=int,default=3,help='Three to five AWP scope/shot repeats')
     parser.add_argument('--scope-early-draw',action='store_true',help='Hold scope input across the AWP deploy cooldown boundary')
     parser.add_argument('--draw-switch-control',action='store_true',help='Record graph-family rapid draw/switch inputs for offline qualification')
+    parser.add_argument('--action-switch-control',action='store_true',help='Record source fire/reload/knife-action switch calibration')
     parser.add_argument('--switch-dwell',type=float,default=.125)
     parser.add_argument('--switch-repeats',type=int,default=3)
     parser.add_argument('--switch-include-c4',action='store_true',help='Separate diagnostic: C4 may leave inventory on rapid switch')
     args=parser.parse_args();fresh_directory(args.out)
     weapons=selected_weapons(args.weapons)
     catalog=weapon_controls(weapons,knife_variant=args.knife_variant);controls={w['weapon']:w for w in catalog['weapons']}
-    switch_plan=None
-    if args.draw_switch_control:
-        from ..draw_switch_matrix_v1 import plan
+    switch_plan=None;switch_plan_name=None
+    io.require(not(args.draw_switch_control and args.action_switch_control),'Select one switch calibration mode')
+    if args.draw_switch_control or args.action_switch_control:
         io.require(len(weapons)==1 and controls[weapons[0]]['gear_slot']=='primary' and args.team==2 and not any((args.motion,args.redraws,args.crouched_redraws,
             args.running_redraws,args.walking_redraws,args.single_shots,args.secondary_shots,args.scope_control,
             args.grenade_control,args.c4_control,args.knife_variant)), 'Draw-switch control needs a stationary T with one initial primary gun')
-        switch_plan=plan(args.team,args.switch_dwell,args.switch_repeats,include_c4=args.switch_include_c4,gun=weapons[0])
+        if args.draw_switch_control:
+            from ..draw_switch_matrix_v1 import plan
+            switch_plan=plan(args.team,args.switch_dwell,args.switch_repeats,include_c4=args.switch_include_c4,gun=weapons[0])
+            switch_plan_name='draw_switch_matrix_v1.py'
+        else:
+            from ..action_switch_matrix_v1 import plan
+            io.require(not args.switch_include_c4,'Action-switch calibration does not include C4')
+            switch_plan=plan(args.team,args.switch_dwell,args.switch_repeats,gun=weapons[0])
+            switch_plan_name='action_switch_matrix_v1.py'
     io.require(not args.switch_include_c4 or switch_plan,'C4 switch option requires draw-switch control')
     io.require(not args.scope_control or (args.motion and weapons==['awp'] and not args.single_shots
         and not args.secondary_shots and not args.knife_deploy_control and 3<=args.scope_cycles<=5),'Scope control requires one AWP with three to five repeats and no other shot inputs')
@@ -244,7 +253,8 @@ def main():
     report['scope_early_draw_requested']=args.scope_early_draw
     if switch_plan:
         report.update(draw_switch_plan=switch_plan,draw_switch_steps=[],
-            draw_switch_plan_producer=io.pin(Path(__file__).parents[1]/'draw_switch_matrix_v1.py'))
+            action_switch_control_requested=args.action_switch_control,
+            draw_switch_plan_producer=io.pin(Path(__file__).parents[1]/switch_plan_name))
     report.update(redraws_requested=args.redraws,redraw_after_shot=args.redraw_after_shot)
     report.update(stance_transitions_requested=args.stance_transitions,crouched_redraws_requested=args.crouched_redraws)
     report['running_redraws_requested']=args.running_redraws
@@ -391,13 +401,16 @@ def main():
                     # intended single-generation control inventory.
                     if item['weapon'] not in (weapons[0],'knife_t','c4'):send('give weapon_'+item['weapon']);read(.3)
                 report['matrix_c4_supply_policy']='Reuse the native T spawn bomb; no duplicate give'
+                send('help slot5','help slot3')
+                report['matrix_slot_command_help']=read(.2).splitlines()
+                if args.action_switch_control:send('-attack','-attack2','-reload','setang -80 0 0')
                 send('slot1');read(2)
                 for step_index,step in enumerate(switch_plan['rows']):
                     send('echo DRAW_SWITCH_STEP_'+str(step_index),step['command'])
                     began=time.monotonic();text=read(step['seconds'])
                     io.require('Unknown command' not in text,'Draw-switch selection command unavailable')
                     point=dict(step,elapsed_seconds=time.monotonic()-began)
-                    if step['role']!='outgoing':
+                    if step['role']in('anchor','incoming','settled'):
                         observed=observer.actor_once(index,wire)
                         point.update(actual_weapon_model=observed['weapon']['model_name'],
                             actual_weapon_handle=observed['active_weapon_wire_handle'])

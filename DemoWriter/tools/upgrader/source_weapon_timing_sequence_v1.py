@@ -128,7 +128,12 @@ class SourceWeaponTimingSequence:
         if self.kind=='gun':
             if self.last['phase']=='draw_return' and incoming_kind in ('gun','knife','grenade'):
                 return self.clock.advance(tick)['payload'],'continue_gun_draw_return'
-            if self.last['phase']!='idle':raise ValueError('Outgoing gun action/draw phase needs native qualification')
+            phase=self.last['phase']
+            if disposition=='owned' and (phase=='fire' and incoming_kind in('knife','grenade')
+                or phase=='reload' and incoming_kind=='knife'):
+                return self.clock.advance(tick)['payload'],'continue_owned_gun_'+phase
+            if phase!='idle' and not(disposition=='owned' and incoming_kind=='gun' and phase in('fire','reload')):
+                raise ValueError('Outgoing gun action/draw phase needs native qualification')
             if incoming_kind in ('knife','grenade'):
                 if disposition!='owned':raise ValueError('Dropped-gun-to-knife transition is not qualified')
                 return self.clock.advance(tick)['payload'],'continue_owned_idle_gun'
@@ -145,6 +150,8 @@ class SourceWeaponTimingSequence:
             # The incoming non-grenade supplies a zero throw-strength input
             # while the outgoing reference is evaluated on the switch tick.
             return self.clock.advance(tick,strength=0 if incoming_strength is None else incoming_strength)['payload'],'continue_grenade_'+self.last['phase']
+        if (self.last['phase']=='attack' and disposition=='owned' and incoming_kind in('gun','grenade')):
+            return self.clock.advance(tick,server_tick=server_tick)['payload'],'continue_owned_knife_attack'
         if incoming_kind in ('grenade','gun') and disposition=='owned' and self.last['phase']=='idle':
             return self.clock.advance(tick,server_tick=server_tick)['payload'],'continue_owned_idle_knife'
         if incoming_kind=='c4' and disposition=='owned' and self.last['phase']=='transition':

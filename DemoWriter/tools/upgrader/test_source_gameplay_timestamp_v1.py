@@ -4,12 +4,33 @@ from .source_gameplay_timestamp_v1 import state_timestamp
 
 
 class SourceGameplayTimestampTests(unittest.TestCase):
-    def test_gun_fire_uses_shot_clock_while_other_transitions_use_server_clock(self):
+    def test_primary_attacks_use_shot_clock_while_other_transitions_use_server_clock(self):
         fields=dict(m_fLastShotTime=9.984375,m_flWeaponGameplayAnimStateTimestamp=999)
         args=dict(server_tick=640,interval=1/64,fields=fields)
         self.assertEqual(state_timestamp('gun','fire',**args),9.984375)
         self.assertEqual(state_timestamp('gun',None,**args),10)
-        self.assertEqual(state_timestamp('knife','primary_miss',**args),10)
+        self.assertEqual(state_timestamp('knife','primary_miss',**args),9.984375)
+
+    def test_native_knife_input_fixtures_keep_the_accepted_time_not_the_published_tick(self):
+        # Fixed values from native miss/contact recordings. In each fixture
+        # the gameplay timestamp precedes the published tick by one update.
+        cases=(('primary_miss',1704,26.609375,26.609375,1728,.6000004),
+               ('secondary_miss',2055,32.09375,31.265625,2118,0.0),
+               ('secondary_hit',2584,40.359375,35.78125,2653,.4000001))
+        for action,server_tick,expected,shot,end,ratio in cases:
+            fields=dict(m_fLastShotTime=shot,m_nNextPrimaryAttackTick=end,
+                m_flNextPrimaryAttackTickRatio=ratio,m_nNextSecondaryAttackTick=end,
+                m_flNextSecondaryAttackTickRatio=ratio)
+            self.assertEqual(state_timestamp('knife',action,server_tick=server_tick,
+                interval=1/64,fields=fields),expected)
+
+    def test_knife_cooldown_inverse_refuses_a_convenient_miss_or_disagreeing_clocks(self):
+        fields=dict(m_nNextPrimaryAttackTick=2653,m_flNextPrimaryAttackTickRatio=.4000001,
+            m_nNextSecondaryAttackTick=2653,m_flNextSecondaryAttackTickRatio=.4000001)
+        args=dict(server_tick=2584,interval=1/64)
+        with self.assertRaises(ValueError):state_timestamp('knife','secondary_miss',fields=fields,**args)
+        fields['m_nNextSecondaryAttackTick']+=1
+        with self.assertRaises(ValueError):state_timestamp('knife','secondary_hit',fields=fields,**args)
 
     def test_f32_text_roundtrip_does_not_make_a_valid_shot_future_or_use_output_state(self):
         value=state_timestamp('gun','fire',server_tick=142750,interval=1/64,fields=dict(m_fLastShotTime=2230.4688))
