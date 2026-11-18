@@ -22,7 +22,7 @@ def main(argv=None):
     a=p.parse_args(argv);pr,plan=io.document(a.plan);nr,native=document(a.native)
     io.require(a.out.is_absolute()and a.out.is_relative_to(io.SCRATCH)and not a.out.exists(),'Fresh Dockcase audit required')
     io.ordinary_path(a.out.parent,(io.SCRATCH,))
-    io.require(native['schema']=='owned-readonly-body-lifecycle.2000943.v1'and native['state']=='observations_collected'and
+    io.require(native['schema'] in {'owned-readonly-body-lifecycle.'+v+'.v1' for v in ('2000943','2000945')}and native['state']=='observations_collected'and
         not native['failures']and native['process_exit_code']==0 and not native['owned_shutdown']['forced_termination']and
         all(native.get(k)is True for k in ('owned_process_closed','source_unchanged','runtime_unchanged','alias_removed',
             'body_lifecycle_source_unchanged','fps_limit_controls_restored','fps_limit_source_unchanged','shutdown_control_source_unchanged')),

@@ -1,0 +1,20 @@
+{
+  "schema": "current-continuity-retention.2000945.v1",
+  "plan": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuity-progress-retirement-2000945-v1.plan.json",
+    "bytes": 11402,
+    "sha256": "050B5A0033E92D6047B395C24C3773E6F7EBB9BE166C4A6AEC40507C2FEE704D"
+  },
+  "result": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuity-progress-retirement-2000945-v1.result.json",
+    "bytes": 5205,
+    "sha256": "BEDE08B04C3DED4AD87E291B31C78083311384E478160CF43FB981E75CC620D3"
+  },
+  "removed_bytes": 3536902.0,
+  "retained_failures": [],
+  "drive_free_bytes": 320698015744,
+  "current_work_preserved": true,
+  "originals_preserved": true,
+  "retained_reason": "Keep v5 genuine Phoenix motion control, v10 failed Balkan setup reproducible input, all compact numeric reports, canonical candidates, source inputs and original demo. No frames generated.",
+  "historical_receipt_paths_not_rewritten": true
+}

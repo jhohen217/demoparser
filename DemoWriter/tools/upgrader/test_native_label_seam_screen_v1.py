@@ -1,6 +1,6 @@
 import copy
 import unittest
-from .native_label_seam_screen_v1 import wrapped_step,context,calibrate,classify,boundary_rows,same_capture
+from .native_label_seam_screen_v1 import wrapped_step,context,calibrate,classify,boundary_rows,same_capture,focus_gate
 
 
 class NativeLabelSeamScreenTests(unittest.TestCase):
@@ -95,6 +95,30 @@ class NativeLabelSeamScreenTests(unittest.TestCase):
         self.assertIsNone(reason);self.assertIn('|crouch_enter|',key)
         row['source_kinematics']=None
         self.assertEqual(context(row,row,rules)[1],'missing_source_stance_delta')
+
+    def test_all_bone_outlier_cannot_hide_behind_small_named_joint_error(self):
+        rule=dict(minimum_pairs_per_group=12,position_floor_units=.01,angle_floor_degrees=.05,limit_factor=1.1,
+                  metric_limits={'root_relative_max_joint_step':dict(factor=1.1,absolute_allowance=.001),
+                                 'root_relative_max_angle_degrees':dict(factor=1.1,absolute_allowance=.01)})
+        metrics=dict(self.row['label_boundary'],root_relative_max_angle_degrees=20)
+        row=dict(group='g',exclusion=None,metrics=metrics)
+        groups=calibrate([row]*12,rule)
+        self.assertEqual(classify(row,groups),'within_genuine_reference_envelope')
+        outlier=copy.deepcopy(row);outlier['metrics']['root_relative_max_angle_degrees']=23
+        self.assertEqual(classify(outlier,groups),'outside_genuine_reference_envelope')
+        self.assertAlmostEqual(groups['g']['metric_limits']['root_relative_max_angle_degrees']['limit'],22.01)
+
+    def test_required_entry_pair_cannot_be_replaced_by_many_other_passes(self):
+        capture=dict(focus_labels=[625,656],minimum_focus_pairs=30,required_focus_pairs=[[634,635]])
+        rows=[dict(demo_label=t,previous_demo_label=t-1,group='g',
+                   classification='within_genuine_reference_envelope')for t in range(625,657)]
+        self.assertTrue(focus_gate(rows,capture)['passed'])
+        rows[10]['classification']='uncovered_reference_group'
+        gate=focus_gate(rows,capture)
+        self.assertFalse(gate['passed']);self.assertEqual(gate['required_pairs_missing'],[])
+        self.assertEqual(gate['required_pairs_not_passed'],[[634,635]])
+        rows.pop(10)
+        self.assertEqual(focus_gate(rows,capture)['required_pairs_missing'],[[634,635]])
 
 
 if __name__=='__main__':unittest.main()

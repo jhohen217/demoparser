@@ -43,7 +43,7 @@ def retryable_pose_error(error):
 
 def main(argv=None, *, reader_class=OwnedReader, observer_validator=validate_observer_modes,
          capture_family='2000943', adapter_source=None, adapter_dependencies=(),
-         task_readers=None, task_inventory=None):
+         task_readers=None, task_inventory=None, lifecycle_module=None):
     import importlib
     task_defaults={
         'context':('readonly_animtask_context_2000943_v1','task_context'),
@@ -244,7 +244,9 @@ def main(argv=None, *, reader_class=OwnedReader, observer_validator=validate_obs
     if map_models:
         report.update(schema='owned-readonly-map-models.2000943.v1',map_before=args.map_before)
     if args.body_lifecycle:
-        report.update(schema='owned-readonly-body-lifecycle.2000943.v1',body_lifecycle_source=io.pin(Path(__file__).with_name('readonly_body_lifecycle_2000943_v1.py')))
+        if lifecycle_module is None:
+            from . import readonly_body_lifecycle_2000943_v1 as lifecycle_module
+        report.update(schema='owned-readonly-body-lifecycle.'+capture_family+'.v1',body_lifecycle_source=io.pin(lifecycle_module.__file__))
         report['body_lifecycle_dependencies']=([io.pin(Path(__file__).with_name('readonly_task_factory_2000943_v1.py')),
             io.pin(Path(__file__).parents[1]/'profiles/task_factory_2000943.json')]if args.task_factory else [])
     report.update(follow_player=args.follow_player,selected_pawns=list(actors),paused_settle_seconds=args.settle,
@@ -477,7 +479,7 @@ def main(argv=None, *, reader_class=OwnedReader, observer_validator=validate_obs
                 sample['observer_read_error'] = str(error)
             for index, handle in sorted(actors.items()):
                 if args.body_lifecycle:
-                    from .readonly_body_lifecycle_2000943_v1 import snapshot
+                    snapshot=lifecycle_module.snapshot
                     sample.setdefault('body_lifecycle',[]).append(snapshot(observer,index,handle,read_factory=args.task_factory))
                     continue
                 try:
@@ -589,7 +591,7 @@ def main(argv=None, *, reader_class=OwnedReader, observer_validator=validate_obs
                 io.require(len(sample.get('body_lifecycle',[]))==len(actors)and sample['console_label_stable'],
                            'Complete exact paused lifecycle metadata required')
             if args.run_seconds and args.body_lifecycle:
-                from .readonly_body_lifecycle_2000943_v1 import running
+                running=lifecycle_module.running
                 window=dict(requested_tick=target,paused_start_label=actual,rows=[],timescale=args.run_timescale,
                             wall_seconds=args.run_seconds,sample_limit=args.run_sample_limit)
                 report['running_windows'].append(window)

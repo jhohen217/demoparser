@@ -1,0 +1,41 @@
+{
+  "schema": "native-body-lifecycle-plan.2000945.v1",
+  "source_candidate": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\seven-pawn-one-pass-body-2000945-v1\\candidate.dem",
+    "bytes": 21893336,
+    "sha256": "81B18013361FD54F3D248435B849557515061D1099582F7EA29DF6FF88C21414"
+  },
+  "original_signals": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\legacy-r22-timing-signals-2000943-v3\\213-914.json",
+    "bytes": 100265,
+    "sha256": "2C6E542A250E31E5C3115F246355C298D2082B11382E3098E97E07391AA09D0B"
+  },
+  "actor": {
+    "controller": 11,
+    "controller_serial": 866,
+    "player": "ImASS",
+    "steam_id": "76561198982675880",
+    "pawn": 213,
+    "pawn_wire": 14975189,
+    "team": 2
+  },
+  "paused_tick": 680,
+  "timescale": 0.5,
+  "running_seconds": 22,
+  "sample_limit": 1500,
+  "fps_limit": 120,
+  "expected_dead_interval": [
+    693,
+    1280
+  ],
+  "minimum_living_rows_each_side": 10,
+  "minimum_accepted_dead_rows": 500,
+  "death_and_respawn_neighbor_max_label_distance": 1,
+  "scope": "Uninterrupted death, inactive gap and respawn metadata. Does not score corpse-to-living pose discontinuity as a seam or establish renderer/source pose accuracy.",
+  "predecessor_plan": {
+    "path": "D:\\demoparser\\DemoWriter\\reports\\current-native-pose-2000945-20261117\\DEATH_RESPAWN_LIFECYCLE_PLAN.json",
+    "bytes": 1192,
+    "sha256": "80BA480CBA9F071F667E24E94BE54A0F150D44D22B9237EC50A1A6FBD347824D"
+  },
+  "predecessor_refusal": "42-second request refused before launch by the shared 30-second running-window bound. Equivalent source coverage uses22 seconds at0.5 without relaxing that bound."
+}

@@ -1,0 +1,247 @@
+{
+  "schema": "current-continuity-and-respawn-progress.2000945.v1",
+  "references": {
+    "lifecycle_audit": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\pawn213-death-respawn-lifecycle-2000945-v2.audit.json",
+      "bytes": 80393,
+      "sha256": "2967A838EE8755BFC91E61610C2CB98EF25392AA44F5D24FAEA1EC4014312C9A"
+    },
+    "lifecycle_native": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\pawn213-death-respawn-lifecycle-2000945-v2\\result.json",
+      "bytes": 2982493,
+      "sha256": "C9B40F498343E33967663DE8E255C11BAFC38FEEA915BD50F88D10EF9C6A35FD"
+    },
+    "respawn_only_native": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\pawn213-respawn-lifecycle-2000945-v1\\result.json",
+      "bytes": 328454,
+      "sha256": "A80C6E25DEF26CB47CA14C5D8FF7574A5055EF2B5D67AB0757EBAE59344B8AAE"
+    },
+    "phoenix_calibration": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\genuine-running-knife-playback-2000945-v1.calibration.json",
+      "bytes": 640221,
+      "sha256": "DB711B5B6E00162DB74F32ED9DFBCE4AA09833390700CDB94738E040F2B00280"
+    },
+    "uncovered_seam_screen": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\pawn213-cutover-running-2000945-v2.seam.json",
+      "bytes": 85690,
+      "sha256": "185275D4186A163034709F8FB723C1CC35D9CB39BE7222ED1297245C3134055D"
+    },
+    "full_window_weapon_audit": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\pawn213-cutover-running-2000945-v2.audit.json",
+      "bytes": 795706,
+      "sha256": "9A6AE6FE3D9FE49B116FFFC7656604FF983B405CB5AC4F6BCCDF21905FB3E8F4"
+    },
+    "focus_weapon_audit": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\pawn213-cutover-running-2000945-v2.focus-audit.json",
+      "bytes": 416885,
+      "sha256": "AEE560E52DE8BED3FACC8C1319CC774C0BAD016A9EF27E3DAFB4B79BD1779E38"
+    },
+    "genuine_playback_audit": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\genuine-running-knife-playback-2000945-v1.audit.json",
+      "bytes": 3030465,
+      "sha256": "DB84545CD8DB54BD9CB9A10FF7D1B00E66D64B3190345DEE5A8A27C1013B4E02"
+    },
+    "failed_model_control": {
+      "path": "D:\\demoparser\\DemoWriter\\reports\\current-native-pose-2000945-20261117\\FAILED_AGENT_MODEL_CONTROL.json",
+      "bytes": 2804,
+      "sha256": "F1A9415B495583E4E7FC553B65454894DDA134F42E35307A085D64297A9BFBB9"
+    },
+    "lifecycle_plan": {
+      "path": "D:\\demoparser\\DemoWriter\\reports\\current-native-pose-2000945-20261117\\DEATH_RESPAWN_LIFECYCLE_PLAN_V3.json",
+      "bytes": 1704,
+      "sha256": "01EE73B2CC57DEFD434AB6E9F642EDCCB460D3B3B9E585D6CB16B5C8B7FDCFAB"
+    },
+    "seam_plan": {
+      "path": "D:\\demoparser\\DemoWriter\\reports\\current-native-pose-2000945-20261117\\KNIFE_CUTOVER_SEAM_PLAN.json",
+      "bytes": 3592,
+      "sha256": "F1F94D394F4CAC197760807888D4C810A92EBA4D4900EDD039C23C2C46FD1059"
+    }
+  },
+  "current_candidate": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\seven-pawn-one-pass-body-2000945-v1\\candidate.dem",
+    "bytes": 21893336,
+    "sha256": "81B18013361FD54F3D248435B849557515061D1099582F7EA29DF6FF88C21414"
+  },
+  "lifecycle": {
+    "passed": true,
+    "accepted_rows": 646,
+    "phases": {
+      "before": {
+        "rows": 13,
+        "first": 680,
+        "last": 692,
+        "native_versions": {
+          "65538": 13
+        },
+        "graph_instances": [
+          5474408291328
+        ],
+        "task_systems": [
+          5473749606400
+        ],
+        "pose_pools": [
+          5473749606424
+        ],
+        "serialization_validity_counts": {
+          "16": 13
+        },
+        "cache_ids": [
+          0,
+          64
+        ]
+      },
+      "dead": {
+        "rows": 566,
+        "first": 693,
+        "last": 1280,
+        "native_versions": {
+          "0": 566
+        },
+        "graph_instances": [
+          5474408291328
+        ],
+        "task_systems": [
+          5473749606400
+        ],
+        "pose_pools": [
+          5473749606424
+        ],
+        "serialization_validity_counts": {
+          "0": 566
+        },
+        "cache_ids": [
+          0,
+          64
+        ]
+      },
+      "after": {
+        "rows": 67,
+        "first": 1281,
+        "last": 1351,
+        "native_versions": {
+          "65538": 67
+        },
+        "graph_instances": [
+          5474408291328
+        ],
+        "task_systems": [
+          5473749606400
+        ],
+        "pose_pools": [
+          5473749606424
+        ],
+        "serialization_validity_counts": {
+          "0": 1,
+          "16": 66
+        },
+        "cache_ids": [
+          0,
+          64
+        ]
+      }
+    },
+    "coverage": {
+      "before": true,
+      "dead": true,
+      "after": true,
+      "boundary_neighbors": true
+    },
+    "boundary_distances": {
+      "last_alive_to_death": 1,
+      "first_dead_from_death": 0,
+      "last_dead_to_spawn": 1,
+      "first_alive_from_spawn": 0
+    },
+    "source_or_resident_failures": [],
+    "context_ready_observations": [
+      {
+        "first_living_label": 1281,
+        "first_living_validity": 16,
+        "first_valid_context_label": 1281,
+        "last_observed_label": 1324
+      },
+      {
+        "first_living_label": 1281,
+        "first_living_validity": 0,
+        "first_valid_context_label": 1282,
+        "last_observed_label": 1351
+      }
+    ],
+    "scope": "Uninterrupted metadata only: all source health/life and resident version/vector-length checks pass. Context ready by1282 in both observed runs. Not body-pose, renderer, new-allocation or overlay-reset qualification."
+  },
+  "seam": {
+    "passed": false,
+    "reason": "Uncovered physical rig: genuine Phoenix bone order differs from candidate Balkan. All32 focus pairs are uncovered; no joint/bone threshold comparison is claimed.",
+    "classifications": {
+      "uncovered_reference_group": 32
+    },
+    "calibration_covered_pairs": 260,
+    "reference_model": "agents/models/tm_phoenix/tm_phoenix.vmdl",
+    "candidate_model": "agents/models/tm_balkan/tm_balkan_variantg.vmdl",
+    "frozen_before_fresh_candidate": true,
+    "focus_accepted_frames": 124,
+    "focus_unique_labels": 37,
+    "full_window_identity_offsets": {
+      "-2": {
+        "match": 235,
+        "mismatch": 3
+      },
+      "-1": {
+        "match": 238
+      },
+      "0": {
+        "match": 235,
+        "mismatch": 3
+      },
+      "1": {
+        "match": 229,
+        "mismatch": 9
+      },
+      "2": {
+        "match": 224,
+        "mismatch": 12,
+        "missing": 2
+      }
+    },
+    "outside_focus_mismatches": [
+      {
+        "demo_label": 669,
+        "source_snapshot_label": 670,
+        "client_tick": 137337,
+        "observed_weapon": 16401314,
+        "expected_weapon": 6193924
+      },
+      {
+        "demo_label": 692,
+        "source_snapshot_label": 693,
+        "client_tick": 137360,
+        "observed_weapon": 6193924,
+        "expected_weapon": 16777215
+      },
+      {
+        "demo_label": 692,
+        "source_snapshot_label": 693,
+        "client_tick": 137360,
+        "observed_weapon": 6193924,
+        "expected_weapon": 16777215
+      }
+    ],
+    "phase_limitation": "Three full-window source-global joins disagree at669/692 around weapon-switch/death boundaries. All124 observations in620..656 match. No clock offset was fitted or applied; broad animation/network phase remains unqualified."
+  },
+  "tests": {
+    "focused_unit_tests": 40,
+    "passed": true
+  },
+  "frames_saved": 0,
+  "dll_injection": false,
+  "process_memory_writes": 0,
+  "engine_function_calls": 0,
+  "converter_qualified": false,
+  "promoted": false,
+  "next": [
+    "Resolve the normal-console Balkan agent setup, or obtain a genuine current Balkan control. Current direct SetModel method records a null model handle and refuses. Retained v10 SourceTV and compiled payload proof support diagnosis.",
+    "Freeze a new same-rig calibration using the same four metrics and coverage floors, then collect a new candidate process after sealing and require the634->635 entry pair.",
+    "Qualify source/network/animation phases around the669/670 weapon switch and692/693 death; preserve the full-window mismatch evidence.",
+    "Continue all-player opening-history/150unknown rows/six outgoing FP gaps, opaque fields/body clip timing, presentation and production integration; seeNEXT.md."
+  ]
+}

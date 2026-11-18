@@ -1,0 +1,73 @@
+{
+  "schema": "failed-agent-model-console-diagnostic.2000945.v1",
+  "control": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\genuine-running-knife-control-2000945-v10\\result.json",
+    "bytes": 178711,
+    "sha256": "CCE803AFBB5FC79E8B57AE15BDE9078EC67E8322296B49DD185C0EED324EE4E0"
+  },
+  "source_demo": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\genuine-running-knife-control-2000945-v10\\source-control.dem",
+    "bytes": 413135,
+    "sha256": "0721FC9FB3B6275F4D9F2640F3391277449CAA15322E0842599191E0127EA8B2"
+  },
+  "reader": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\pose-baseline-source-build-20261117-v1\\target\\release\\audit-entity-fields.exe",
+    "bytes": 3640320,
+    "sha256": "41369F6775B42E73FC594CEB311542D3F88EB5438B82030BDAFC123443E1745B"
+  },
+  "model_fields": [
+    {
+      "tick": 500,
+      "entity_id": 421,
+      "class_id": 45,
+      "serial": 1015,
+      "field_path": [
+        9,
+        15
+      ],
+      "field_name": "CCSPlayerPawn.CBodyComponentBaseAnimGraph.m_hModel",
+      "schema_type": "CStrongHandle< InfoForResourceTypeCModel >",
+      "value": "U64(16117112829760262417)"
+    },
+    {
+      "tick": 1299,
+      "entity_id": 421,
+      "class_id": 45,
+      "serial": 1015,
+      "field_path": [
+        9,
+        15
+      ],
+      "field_name": "CCSPlayerPawn.CBodyComponentBaseAnimGraph.m_hModel",
+      "schema_type": "CStrongHandle< InfoForResourceTypeCModel >",
+      "value": "U64(0)"
+    }
+  ],
+  "installed_vpk": {
+    "path": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_dir.vpk",
+    "bytes": 8182245,
+    "sha256": "C0E1624A60DD628EBEDF45ADE8D0BB03A5A4211D795FE744310DA5F725A01638"
+  },
+  "requested_model": {
+    "path": "agents/models/tm_balkan/tm_balkan_variantg.vmdl_c",
+    "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_366.vpk",
+    "offset": 57149440,
+    "archive_bytes": 934522,
+    "preload_bytes": 0,
+    "crc32": "78680560",
+    "sha256": "E8A0C059824C4200A3BF054DB8EAA2BF89124494B6CC7943622DDBB5EDB8618A"
+  },
+  "model_setup": {
+    "before": "agents/models/tm_phoenix/tm_phoenix.vmdl",
+    "requested": "agents/models/tm_balkan/tm_balkan_variantg.vmdl",
+    "precache_reply": "\n",
+    "reply": "\n",
+    "refusals": {
+      "pawn pose: Invalid metadata pointer field=object pointer slot=0x33c68ea3660 value=0x0": 24
+    }
+  },
+  "owned_process_closed": true,
+  "exit_code": 0,
+  "meaning": "The requested compiled Balkan model is present with a valid payload CRC. Ordinary SetModel leaves the recorded pawn model handle zero. This agent-switch method is not qualified, and no Balkan seam reference was collected. No inference about the converted candidate follows.",
+  "converter_qualified": false
+}

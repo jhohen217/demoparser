@@ -1,0 +1,111 @@
+{
+  "schema": "current-knife-cutover-continuity-plan.2000945.v1",
+  "candidate": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\seven-pawn-one-pass-body-2000945-v1\\candidate.dem",
+    "bytes": 21893336,
+    "sha256": "81B18013361FD54F3D248435B849557515061D1099582F7EA29DF6FF88C21414"
+  },
+  "genuine_recording": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\genuine-running-knife-control-2000945-v5\\source-control.dem",
+    "bytes": 589516,
+    "sha256": "5AF2F0F29CF294D063A9387DBB1C871322C1EACD3E5FA442B5039413458971BB"
+  },
+  "genuine_control": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\genuine-running-knife-control-2000945-v5\\result.json",
+    "bytes": 357934,
+    "sha256": "428A75B6287A1F9D50A524A98B6055822E21E2ACD504C59860D1298EB0E769DD"
+  },
+  "capture": {
+    "reference_starts": [
+      1161,
+      1534,
+      1911
+    ],
+    "candidate_start": 620,
+    "focus_labels": [
+      625,
+      656
+    ],
+    "required_focus_pairs": [
+      [
+        633,
+        634
+      ],
+      [
+        634,
+        635
+      ],
+      [
+        635,
+        636
+      ]
+    ],
+    "minimum_focus_pairs": 30,
+    "candidate_observation": "D:\\demoparser\\.scratch\\demo-upgrader\\pawn213-cutover-running-2000945-v2\\result.json",
+    "camera_mode": 3,
+    "run_timescale": 0.25,
+    "run_seconds": 6,
+    "fps_limit": 120,
+    "source_clock_kind": "native_global_tick_via_recorded_packet_tick"
+  },
+  "eligibility": {
+    "weapon_class": "CKnife",
+    "state_pairs": [
+      [
+        11,
+        11
+      ],
+      [
+        11,
+        50
+      ],
+      [
+        50,
+        50
+      ]
+    ],
+    "maximum_eye_angle_step_degrees": 5,
+    "maximum_duck_amount_change": 0.01,
+    "standing_duck_maximum": 0.01,
+    "crouched_duck_minimum": 0.99,
+    "root_step_bins": [
+      3.5,
+      4.5
+    ],
+    "movement_clock": "source_packet_origins",
+    "seek_warmup_labels": 4,
+    "source_angle_jump_lookback_labels": 4
+  },
+  "calibration": {
+    "minimum_pairs_per_group": 30,
+    "minimum_total_covered_pairs": 80,
+    "position_floor_units": 0,
+    "angle_floor_degrees": 0,
+    "limit_factor": 1.1,
+    "metric_limits": {
+      "root_relative_max_bone_step": {
+        "factor": 1.1,
+        "absolute_allowance": 0.001
+      },
+      "root_relative_max_angle_degrees": {
+        "factor": 1.1,
+        "absolute_allowance": 0.01
+      },
+      "root_relative_max_joint_step": {
+        "factor": 1.1,
+        "absolute_allowance": 0.001
+      },
+      "root_relative_max_joint_angle_degrees": {
+        "factor": 1.1,
+        "absolute_allowance": 0.01
+      }
+    }
+  },
+  "limitations": [
+    "Continuity screen only; not source pose accuracy, renderer submission, first-person or whole-converter qualification.",
+    "The earlier candidate v1 running capture exists. Its joint/bone seam values were not used to choose these limits. A fresh v2 candidate capture must start after calibration is frozen.",
+    "Reference is three genuine T Phoenix, level standing, forward-running Glock-to-Tknife draws, primed by AK. Native input clocks are preliminary labels; eligibility uses exact recorded packet clocks and source motion/state.",
+    "Root-relative bone/joint distances and rotations are scored separately from world travel. Candidate labels625..656 contain no source weapon switch or death.",
+    "Each matched group needs30 genuine adjacent-label pairs; at least80 covered reference pairs total. All sampled focus pairs must be within the frozen four-metric envelope, at least30 must pass and all three required entry pairs must be observed."
+  ]
+}

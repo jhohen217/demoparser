@@ -114,6 +114,8 @@ def main(argv=None):
     parser.add_argument('--reader',type=Path,help='Explicit historical reader override; otherwise use the reviewed current toolset')
     parser.add_argument('--motion-fields',action='store_true',help='Join exact source eye angles, flags, duck amount and health where resident')
     parser.add_argument('--kinematic-fields',action='store_true',help='With motion fields, derive movement from recorded body origins and packet tick intervals')
+    parser.add_argument('--label-range',type=int,nargs=2,metavar=('FIRST','LAST'),
+                        help='Audit only this explicit inclusive playback-label interval; retain excluded sample counts')
     parser.add_argument('--out',type=Path,required=True)
     args=parser.parse_args(argv)
     io.require(not args.kinematic_fields or args.motion_fields,'Kinematic fields require source motion fields')
@@ -126,10 +128,17 @@ def main(argv=None):
                'Successful closed owned playback required')
     roster_ref,roster=io.document(observation['source_roster']['path'])
     io.require(roster_ref==observation['source_roster'],'Source roster/recording changed')
-    source=roster['recorded_demo'] if observation['schema']=='owned-readonly-genuine-control-playback.2000943.v1' else roster['source']
+    genuine_schemas={'owned-readonly-genuine-control-playback.'+version+'.v1'
+                     for version in ('2000943','2000945')}
+    source=roster['recorded_demo'] if observation['schema'] in genuine_schemas else roster['source']
     io.require(pin_demo(source['path'])==source and pin_demo(observation['demo']['path'])==observation['demo'],
                'Source or candidate changed')
     samples=[row for window in observation['running_windows'] for row in window['rows']]
+    all_sample_count=len(samples)
+    if args.label_range:
+        low,high=args.label_range
+        io.require(2<=low<=high,'Ordered positive audit label range required')
+        samples=[row for row in samples if low<=row['demo_label']<=high]
     io.require(samples and all(window['paused_end_clock_matches_console'] for window in observation['running_windows']),
                'Running samples with console-calibrated ending clocks required')
     handles={(row['pawn'],row['pawn_wire_handle']) for row in samples}
@@ -270,6 +279,8 @@ def main(argv=None):
                 frames_saved=0,native_animation_phase_qualified=False,renderer_submission_qualified=False,
                 conversion_qualified=False,promoted=False,
                 limitations='Sampled cached poses. Offset scores do not establish packet/animation phase. Gameplay state age is not clip time; no automatic seam threshold or full-demo pose pass is implied.')
+    report.update(audited_label_range=args.label_range,total_observation_frames=all_sample_count,
+                  excluded_observation_frames=all_sample_count-len(samples))
     if args.motion_fields:report.update(source_motion_field_paths=motion_paths,missing_source_motion_fields=missing_motion)
     if args.kinematic_fields:report['source_kinematics_method']='Recorded CBodyComponent cell*512-16384+offset; differences divided by explicit source CSVCMsg_Tick intervals. Not a renderer pose-phase measurement.'
     args.out.write_text(json.dumps(report,indent=2)+'\n',encoding='utf8')

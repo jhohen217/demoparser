@@ -14,7 +14,7 @@ class CurrentCaptureAdmission(unittest.TestCase):
             self.assertFalse(retryable_pose_error(ValueError(message)))
 
     def test_old_abi_modes_refused(self):
-        for flag in ('--body-lifecycle','--weapon-state','--hud-pose-links',
+        for flag in ('--fixed-frame-time','--weapon-state','--hud-pose-links',
                      '--paired-owner-inventory','--task-factory','--observer-probes'):
             with self.subTest(flag=flag),self.assertRaises(ValueError):
                 checked_arguments(['--skip-owner-inventory',flag])
@@ -35,6 +35,12 @@ class CurrentCaptureAdmission(unittest.TestCase):
         args=['--skip-owner-inventory','--task-context','--task-wire-state','--task-wire-data',
               '--task-resources','--task-mask-bindings','--task-pose-cache','--weapon-identity']
         self.assertEqual(checked_arguments(args),args)
+
+    def test_current_running_pose_and_lifecycle_modes_admitted(self):
+        for flags in (['--run-seconds','3','--label-boundaries','--follow-player','ImASS'],
+                      ['--body-lifecycle','--run-seconds','4','--only-pawn','213']):
+            args=['--skip-owner-inventory','--exact-seek',*flags]
+            self.assertEqual(checked_arguments(args),args)
 
 
 if __name__=='__main__':unittest.main()

@@ -128,7 +128,7 @@ def scope_actions(cycles=3,early_draw=False):
 
 
 def main(argv=None, *, reader_class=OwnedReader, capture_family='2000943',
-         lifecycle_runner=None, adapter_source=None):
+         lifecycle_runner=None, adapter_source=None, control_runner=None):
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--out',type=Path,required=True)
     parser.add_argument('--motion',action='store_true',help='Record genuine MP9 movement, aim, fire and reload controls')
@@ -285,6 +285,7 @@ def main(argv=None, *, reader_class=OwnedReader, capture_family='2000943',
             from .aim_lifecycle_control_2000943_v1 import run as lifecycle_runner
         report['aim_lifecycle_source']=io.pin(inspect.getfile(lifecycle_runner))
     report['adapter_source']=io.pin(adapter_source)if adapter_source is not None else None
+    report['custom_control_source']=io.pin(inspect.getfile(control_runner))if control_runner is not None else None
     report['shutdown_source']=io.pin(Path(__file__).with_name('owned_netcon_shutdown_2000943_v1.py'))
     report.update(motion_requested=args.motion,motion_windows=[],requested_weapons=weapons,requested_team=args.team)
     report.update(stationary_c4_ak_grip_control_requested=args.stationary_c4_ak_grip_control,
@@ -693,6 +694,10 @@ def main(argv=None, *, reader_class=OwnedReader, capture_family='2000943',
             lifecycle_runner(observer,send,read,report,save)
             io.require(io.pin(report['aim_lifecycle_source']['path'])==report['aim_lifecycle_source'],
                        'Aim lifecycle helper changed during recording')
+        if control_runner is not None:
+            control_runner(observer,send,read,report,save)
+            io.require(io.pin(report['custom_control_source']['path'])==report['custom_control_source'],
+                       'Custom genuine control changed during recording')
         send('tv_stoprecord');read(.5);report['state']='observations_collected'
     except Exception as error:
         report['state']='failed';report['error']=str(error)
@@ -723,6 +728,7 @@ def main(argv=None, *, reader_class=OwnedReader, capture_family='2000943',
                       process_exit_code=process.returncode if process else None,elapsed_seconds=round(time.monotonic()-run_started,2),
                       runtime_unchanged=io.pin(exe)==exe_ref,recorded_demo=io.pin(recorded) if recorded.exists() else None)
         refs=[report['reader'],report['shutdown_source']]+([report['adapter_source']]if report['adapter_source']else[])
+        if report['custom_control_source']is not None:refs.append(report['custom_control_source'])
         report['sources_unchanged']=all(io.pin(r['path'])==r for r in refs)
         if not report['sources_unchanged']or process is not None and process.returncode!=0:
             report['state']='failed';report['closure_error']='Reader/adapter/shutdown changed or native exit was not0'
