@@ -1,0 +1,257 @@
+{
+  "schema": "scoped-component-identity-validation.2000946.v2",
+  "producer": {
+    "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\qualify_component_identity_epoch_v2.py",
+    "bytes": 11893,
+    "sha256": "D449F7114059A4B3933DD54A39EC0DE718428CE0C00ACF4951E4834350A004A4"
+  },
+  "mode": "independent-control",
+  "design": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-identity-validation-2000946-v2.design.json",
+    "bytes": 6206,
+    "sha256": "F6A60018FCF6A8430BFDE400E4B440AB51E7C176F1E333460D31394884DC9FA0"
+  },
+  "observation": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\normal-step-identity-heldout-2000946-v2\\result.json",
+    "bytes": 14260939,
+    "sha256": "42DA81ED9F7DCE95471A633B8F43C27E60DAA78CF0C421F5811883B6692B45C5"
+  },
+  "recipe_epochs": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\normal-step-identity-heldout-2000946-v2.epochs.json",
+    "bytes": 902219,
+    "sha256": "74E79292168E02F0D396753543952BE8ECD9AD3235AF9D69F65ABD557B26A3E2"
+  },
+  "component_state": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\normal-step-identity-heldout-2000946-v2.component-state.json",
+    "bytes": 699038,
+    "sha256": "76976534F194C37BB5A8B5D06EB4BC5B43CB807CA8842FB67631BCF06BBFA8A2"
+  },
+  "primitive_type_proof": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\normal-step-identity-heldout-2000946-v2\\schema-primitive-types.json",
+    "bytes": 3730,
+    "sha256": "9938F74563FC0C416C58EC76C453AA0ED4568DCC7A360BEA8F4EA178BF85FD3B"
+  },
+  "independent_control_result": null,
+  "scoped_identity_timing_passed": true,
+  "accepted_frames": 1298,
+  "exact_recipe_frames": 1298,
+  "typed_component_identity_frames": 1298,
+  "component_identity_mismatches": 0,
+  "coverage": [
+    {
+      "start": 997,
+      "accepted_frames": 218,
+      "focus_span": [
+        999,
+        1027
+      ],
+      "required_labels": 29,
+      "observed_required_labels": 29,
+      "missing_labels": []
+    },
+    {
+      "start": 1254,
+      "accepted_frames": 218,
+      "focus_span": [
+        1256,
+        1284
+      ],
+      "required_labels": 29,
+      "observed_required_labels": 29,
+      "missing_labels": []
+    },
+    {
+      "start": 1510,
+      "accepted_frames": 212,
+      "focus_span": [
+        1512,
+        1540
+      ],
+      "required_labels": 29,
+      "observed_required_labels": 29,
+      "missing_labels": []
+    },
+    {
+      "start": 1777,
+      "accepted_frames": 217,
+      "focus_span": [
+        1779,
+        1807
+      ],
+      "required_labels": 29,
+      "observed_required_labels": 29,
+      "missing_labels": []
+    },
+    {
+      "start": 2076,
+      "accepted_frames": 221,
+      "focus_span": [
+        2078,
+        2106
+      ],
+      "required_labels": 29,
+      "observed_required_labels": 29,
+      "missing_labels": []
+    },
+    {
+      "start": 2374,
+      "accepted_frames": 212,
+      "focus_span": [
+        2376,
+        2404
+      ],
+      "required_labels": 29,
+      "observed_required_labels": 29,
+      "missing_labels": []
+    }
+  ],
+  "normal_preroll": [
+    {
+      "target": 997,
+      "source": {
+        "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\normal_step_preroll_2000946_v1.py",
+        "bytes": 3448,
+        "sha256": "778F1F9278EA51C6C238A6025CBFE5B45511C11F4CECEF22FFBE8E47E40575EE"
+      },
+      "observed_labels": [
+        995,
+        996,
+        997
+      ],
+      "measurement_label_changed": false
+    },
+    {
+      "target": 1254,
+      "source": {
+        "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\normal_step_preroll_2000946_v1.py",
+        "bytes": 3448,
+        "sha256": "778F1F9278EA51C6C238A6025CBFE5B45511C11F4CECEF22FFBE8E47E40575EE"
+      },
+      "observed_labels": [
+        1252,
+        1253,
+        1254
+      ],
+      "measurement_label_changed": false
+    },
+    {
+      "target": 1510,
+      "source": {
+        "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\normal_step_preroll_2000946_v1.py",
+        "bytes": 3448,
+        "sha256": "778F1F9278EA51C6C238A6025CBFE5B45511C11F4CECEF22FFBE8E47E40575EE"
+      },
+      "observed_labels": [
+        1508,
+        1509,
+        1510
+      ],
+      "measurement_label_changed": false
+    },
+    {
+      "target": 1777,
+      "source": {
+        "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\normal_step_preroll_2000946_v1.py",
+        "bytes": 3448,
+        "sha256": "778F1F9278EA51C6C238A6025CBFE5B45511C11F4CECEF22FFBE8E47E40575EE"
+      },
+      "observed_labels": [
+        1775,
+        1776,
+        1777
+      ],
+      "measurement_label_changed": false
+    },
+    {
+      "target": 2076,
+      "source": {
+        "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\normal_step_preroll_2000946_v1.py",
+        "bytes": 3448,
+        "sha256": "778F1F9278EA51C6C238A6025CBFE5B45511C11F4CECEF22FFBE8E47E40575EE"
+      },
+      "observed_labels": [
+        2074,
+        2075,
+        2076
+      ],
+      "measurement_label_changed": false
+    },
+    {
+      "target": 2374,
+      "source": {
+        "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\normal_step_preroll_2000946_v1.py",
+        "bytes": 3448,
+        "sha256": "778F1F9278EA51C6C238A6025CBFE5B45511C11F4CECEF22FFBE8E47E40575EE"
+      },
+      "observed_labels": [
+        2372,
+        2373,
+        2374
+      ],
+      "measurement_label_changed": false
+    }
+  ],
+  "real_source_switches": [
+    {
+      "case": "fresh_fast_switch",
+      "repeat": 0,
+      "switch_ticks": [
+        1000,
+        1005,
+        1011,
+        1017
+      ]
+    },
+    {
+      "case": "fresh_fast_switch",
+      "repeat": 1,
+      "switch_ticks": [
+        1257,
+        1262,
+        1269,
+        1274
+      ]
+    },
+    {
+      "case": "fresh_fast_switch",
+      "repeat": 2,
+      "switch_ticks": [
+        1513,
+        1518,
+        1525,
+        1530
+      ]
+    },
+    {
+      "case": "fresh_slow_switch",
+      "repeat": 0,
+      "switch_ticks": [
+        1785,
+        1801
+      ]
+    },
+    {
+      "case": "fresh_slow_switch",
+      "repeat": 1,
+      "switch_ticks": [
+        2084,
+        2099
+      ]
+    },
+    {
+      "case": "fresh_slow_switch",
+      "repeat": 2,
+      "switch_ticks": [
+        2382,
+        2399
+      ]
+    }
+  ],
+  "offset_fitted": false,
+  "scope": "Only the explicit stationary SAS/CT-knife/AK recordings and old r22 window on the pinned2000946installation. Separate body-recipe packet and live entity epochs;no global timestamp replacement.",
+  "production_join_qualified": false,
+  "bone_evaluation_timestamp_qualified": false,
+  "renderer_qualified": false,
+  "converter_qualified": false,
+  "promoted": false
+}

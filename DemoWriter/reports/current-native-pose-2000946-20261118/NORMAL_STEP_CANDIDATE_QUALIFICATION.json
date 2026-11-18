@@ -1,0 +1,81 @@
+{
+  "schema": "scoped-component-identity-validation.2000946.v2",
+  "producer": {
+    "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\qualify_component_identity_epoch_v2.py",
+    "bytes": 11893,
+    "sha256": "D449F7114059A4B3933DD54A39EC0DE718428CE0C00ACF4951E4834350A004A4"
+  },
+  "mode": "candidate",
+  "design": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-identity-validation-2000946-v2.design.json",
+    "bytes": 6206,
+    "sha256": "F6A60018FCF6A8430BFDE400E4B440AB51E7C176F1E333460D31394884DC9FA0"
+  },
+  "observation": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\normal-step-identity-current-pawn95-2000946-v2\\result.json",
+    "bytes": 2402095,
+    "sha256": "55D0CF1180EE6285FAD22BC6FC74EDD9609F952A04296141922B737FC7921694"
+  },
+  "recipe_epochs": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\normal-step-identity-current-pawn95-2000946-v2.epochs.json",
+    "bytes": 152950,
+    "sha256": "FAC2B38503565C93EDCBB864F0102521644968ED05BC8F7E650ED83E81FDE231"
+  },
+  "component_state": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\normal-step-identity-current-pawn95-2000946-v2.component-state.json",
+    "bytes": 120866,
+    "sha256": "3126F10B94DF2ABE73FA3024D932A77BF6825800B031FB9952709C30AD3B12E1"
+  },
+  "primitive_type_proof": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\normal-step-identity-current-pawn95-2000946-v2\\schema-primitive-types.json",
+    "bytes": 3730,
+    "sha256": "FB496F11D7E1E0CFCA4A513FD990DD053CDE396D423E02E3287CD37CDB13F064"
+  },
+  "independent_control_result": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\normal-step-identity-heldout-2000946-v2.qualification.json",
+    "bytes": 6821,
+    "sha256": "6721100E071C63DB6A6539379B495DDB48FC2818ABEF226E899132EB8ABEDA90"
+  },
+  "scoped_identity_timing_passed": true,
+  "accepted_frames": 216,
+  "exact_recipe_frames": 216,
+  "typed_component_identity_frames": 216,
+  "component_identity_mismatches": 0,
+  "coverage": [
+    {
+      "start": 1680,
+      "accepted_frames": 216,
+      "focus_span": [
+        1682,
+        1710
+      ],
+      "required_labels": 29,
+      "observed_required_labels": 29,
+      "missing_labels": []
+    }
+  ],
+  "normal_preroll": [
+    {
+      "target": 1680,
+      "source": {
+        "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\normal_step_preroll_2000946_v1.py",
+        "bytes": 3448,
+        "sha256": "778F1F9278EA51C6C238A6025CBFE5B45511C11F4CECEF22FFBE8E47E40575EE"
+      },
+      "observed_labels": [
+        1678,
+        1679,
+        1680
+      ],
+      "measurement_label_changed": false
+    }
+  ],
+  "real_source_switches": [],
+  "offset_fitted": false,
+  "scope": "Only the explicit stationary SAS/CT-knife/AK recordings and old r22 window on the pinned2000946installation. Separate body-recipe packet and live entity epochs;no global timestamp replacement.",
+  "production_join_qualified": false,
+  "bone_evaluation_timestamp_qualified": false,
+  "renderer_qualified": false,
+  "converter_qualified": false,
+  "promoted": false
+}

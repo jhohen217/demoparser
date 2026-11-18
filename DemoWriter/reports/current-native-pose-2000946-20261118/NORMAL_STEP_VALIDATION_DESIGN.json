@@ -1,0 +1,166 @@
+{
+  "schema": "component-identity-validation-design.2000946.v2",
+  "sealed_at_unix_ns": 1795010484891410100,
+  "capture_wrapper": {
+    "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\capture_readonly_pose_2000946_v8.py",
+    "bytes": 3474,
+    "sha256": "85CE82C84CADCE5CEBDA5D60D8A17D812D9F1A3C53B0D6904DF6BB733DC2DFC5"
+  },
+  "type_inspector": {
+    "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\qualify_simulation_primitive_types_2000946_v1.py",
+    "bytes": 6114,
+    "sha256": "3EEA134870C3735AC0C5A9F64A0E75AD6C13923DBECE3A111131D8EDF6BDF583"
+  },
+  "recipe_auditor": {
+    "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\audit_native_recipe_epochs_v1.py",
+    "bytes": 10255,
+    "sha256": "117B9FD86836248FE82473405AEA6B9F0CAE16BCCF67C5080611EE70F466D102"
+  },
+  "component_auditor": {
+    "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\audit_component_state_epochs_v1.py",
+    "bytes": 8601,
+    "sha256": "D97A5D10A4968EFE8EFAB8F9981437A075D97C1277200D3DA343C617FA08711F"
+  },
+  "qualifier": {
+    "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\qualify_component_identity_epoch_v2.py",
+    "bytes": 11893,
+    "sha256": "D449F7114059A4B3933DD54A39EC0DE718428CE0C00ACF4951E4834350A004A4"
+  },
+  "schema_module": {
+    "path": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\bin\\win64\\schemasystem.dll",
+    "bytes": 445592,
+    "sha256": "FDDB9D8A70C752AE913DA3E7E80DC2392EE4502E678E56FF3EE831E63529CD2D"
+  },
+  "typed_reader": {
+    "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_typed_component_epochs_2000946_v1.py",
+    "bytes": 1154,
+    "sha256": "A59A1E72196D0A8387151A61052D53C527649791E852E57CD81D404EE3EA4545"
+  },
+  "training_recordings": [
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\stationary-ct-fast-switch-control-2000946-v1\\source-control.dem",
+      "bytes": 601282,
+      "sha256": "AE1A4AAC92B3B06D3A022CCFCEB09AC01E93474E3EBB4C3FB1189A3345BA9E3A"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-ct-component-control-2000946-v1\\source-control.dem",
+      "bytes": 664962,
+      "sha256": "B4B07D5916304C759B4551424F90AFB3DF91ADC018A7B83C2E053F5BCCD106B2"
+    }
+  ],
+  "independent_control": {
+    "control": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\fresh-ct-normal-step-control-2000946-v1\\result.json",
+      "bytes": 410769,
+      "sha256": "999BFE06079197AA1E3C3DC11FAAA3EFEB38E91E1361E99F936B0CF1F77385BD"
+    },
+    "demo": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\fresh-ct-normal-step-control-2000946-v1\\source-control.dem",
+      "bytes": 674187,
+      "sha256": "1F450979E451AA4B6F71B353164615DEE533215B51E735B9F0C72A08E338F842"
+    },
+    "timeline": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\fresh-ct-normal-step-control-2000946-v1.timeline.json",
+      "bytes": 182962,
+      "sha256": "677E949A1BEEA8374B7E466E84F092BCA82BE1E1C02552772A34BFA6E2B11E98"
+    },
+    "starts": [
+      997,
+      1254,
+      1510,
+      1777,
+      2076,
+      2374
+    ],
+    "focus_spans": [
+      [
+        999,
+        1027
+      ],
+      [
+        1256,
+        1284
+      ],
+      [
+        1512,
+        1540
+      ],
+      [
+        1779,
+        1807
+      ],
+      [
+        2078,
+        2106
+      ],
+      [
+        2376,
+        2404
+      ]
+    ],
+    "observation": "D:\\demoparser\\.scratch\\demo-upgrader\\normal-step-identity-heldout-2000946-v2\\result.json",
+    "recipe_epochs": "D:\\demoparser\\.scratch\\demo-upgrader\\normal-step-identity-heldout-2000946-v2.epochs.json",
+    "component_state": "D:\\demoparser\\.scratch\\demo-upgrader\\normal-step-identity-heldout-2000946-v2.component-state.json"
+  },
+  "candidate": {
+    "demo": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\opening-history-body-cohort-2000946-v1\\candidate.dem",
+      "bytes": 23549277,
+      "sha256": "B32E2A5F1A98E294B2D849AAC093197D0748BB67D101DBA9DB8B9B9489671A14"
+    },
+    "starts": [
+      1680
+    ],
+    "focus_spans": [
+      [
+        1682,
+        1710
+      ]
+    ],
+    "observation": "D:\\demoparser\\.scratch\\demo-upgrader\\normal-step-identity-current-pawn95-2000946-v2\\result.json",
+    "recipe_epochs": "D:\\demoparser\\.scratch\\demo-upgrader\\normal-step-identity-current-pawn95-2000946-v2.epochs.json",
+    "component_state": "D:\\demoparser\\.scratch\\demo-upgrader\\normal-step-identity-current-pawn95-2000946-v2.component-state.json"
+  },
+  "fps_limit": 30,
+  "timescale": 0.125,
+  "run_seconds": 4,
+  "requirements": {
+    "minimum_frames_per_window": 64,
+    "minimum_source_switches_per_control_window": 2,
+    "all_accepted_frames_must_match": true,
+    "all_planned_focus_labels_required": true,
+    "maximum_component_identity_mismatches": 0,
+    "maximum_float32_tick_uncertainty": 0.0625,
+    "source_clocks_fitted": false
+  },
+  "limitations": "Scoped stationary SAS knife/AK identity timing only. No bone completion timestamp,render submission,seam tolerance,full converter qualification or promotion.",
+  "preroll_rate": 0.125,
+  "observer_preroll_ticks": 2,
+  "capture_host": {
+    "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\capture_readonly_pose_step_2000946_v1.py",
+    "bytes": 58892,
+    "sha256": "CA23ECB1CE4188C6D6EF283E2A754402824CB39F8D1AFD48E082657DB102A09B"
+  },
+  "normal_step": {
+    "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\normal_step_preroll_2000946_v1.py",
+    "bytes": 3448,
+    "sha256": "778F1F9278EA51C6C238A6025CBFE5B45511C11F4CECEF22FFBE8E47E40575EE"
+  },
+  "previous_failed_design": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-identity-validation-2000946-v1.design.json",
+    "bytes": 4869,
+    "sha256": "50BF7361192CC5FA865F0B35735541305876B4BC21CF449ECF2A133D02E9F857"
+  },
+  "recording_setup_pose_refusals": [
+    {
+      "weapon": "ak47",
+      "attempt": 0,
+      "error": "Fast pose/frame changed across paired reads"
+    },
+    {
+      "weapon": "ak47",
+      "attempt": 3,
+      "error": "Fast pose/frame changed across paired reads"
+    }
+  ]
+}
