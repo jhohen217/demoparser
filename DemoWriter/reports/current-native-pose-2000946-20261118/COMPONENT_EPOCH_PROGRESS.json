@@ -1,0 +1,339 @@
+{
+  "schema": "component-epoch-progress.2000946.v1",
+  "producer": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\checkpoint-component-epochs-2000946-v1.py",
+    "bytes": 11974,
+    "sha256": "5D88C06DF3EA2BD3FF837807C06A78ECEE456FAE7D1E44E148DB4B6ED0A471F2"
+  },
+  "plan": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-epoch-diagnostic-2000946-v1.plan.json",
+    "bytes": 2413,
+    "sha256": "142D43199E09AF8D6DA8E84986FB6A962B221D99A20BC32097FE9718D8303777"
+  },
+  "scopes": [
+    {
+      "native": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-epoch-current-pawn95-2000946-v1\\result.json",
+        "bytes": 2367367,
+        "sha256": "10DFED33EE4988A4AAFC0635725BA62E801BDEAB3DCC827CDA884A5230DBE63E"
+      },
+      "recipe_epochs": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-epoch-current-pawn95-2000946-v1.epochs.json",
+        "bytes": 159842,
+        "sha256": "46CED7D78B98DF8CCF90FB5A19A6C55DB7FA9C135BA318FA9B9211712D02CA12"
+      },
+      "component_state_test": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-epoch-current-pawn95-2000946-v1.component-state.json",
+        "bytes": 126286,
+        "sha256": "169EDF5CCD99BDF62D21D464AEA072F26478DAFD835E45D56A9EE7594A3453DA"
+      },
+      "accepted_frames": 226,
+      "exact_packet_recipe_frames": 226,
+      "component_identity_matches": 226,
+      "component_identity_mismatches": 0,
+      "recipe_packet_identity_disagreements": 0,
+      "previous_update_deltas": [
+        {
+          "previous_minus_global": -1,
+          "previous_minus_recipe_server": 0,
+          "frames": 113
+        },
+        {
+          "previous_minus_global": -1,
+          "previous_minus_recipe_server": 1,
+          "frames": 4
+        },
+        {
+          "previous_minus_global": 0,
+          "previous_minus_recipe_server": 0,
+          "frames": 108
+        },
+        {
+          "previous_minus_global": 0,
+          "previous_minus_recipe_server": 1,
+          "frames": 1
+        }
+      ],
+      "simulation_deltas": [
+        {
+          "pawn_minus_recipe_server": 0,
+          "weapon_minus_recipe_server": 0,
+          "frames": 226
+        }
+      ],
+      "pawn_simulation_tick_raw_candidates": [
+        -1
+      ],
+      "component_declarations": {
+        "m_nSimulationTick": {
+          "schema_class": "C_BaseEntity",
+          "field": "m_nSimulationTick",
+          "offset": 912,
+          "field_record_rva": "0x21e79b0",
+          "type_word_hex": "0xf00000000000000a",
+          "loaded_type_word_hex": "0x7ffdc58e3300",
+          "static_type_word_matches_loaded": false,
+          "read_width_bytes": 4,
+          "read_width_semantics_qualified": false
+        },
+        "m_flAnimTime": {
+          "schema_class": "C_BaseEntity",
+          "field": "m_flAnimTime",
+          "offset": 948,
+          "field_record_rva": "0x21e7a30",
+          "type_word_hex": "0xf00000000000000e",
+          "loaded_type_word_hex": "0x7ffdc58e33a0",
+          "static_type_word_matches_loaded": false,
+          "read_width_bytes": 4,
+          "read_width_semantics_qualified": false
+        },
+        "m_flSimulationTime": {
+          "schema_class": "C_BaseEntity",
+          "field": "m_flSimulationTime",
+          "offset": 952,
+          "field_record_rva": "0x21e7a50",
+          "type_word_hex": "0xf00000000000000e",
+          "loaded_type_word_hex": "0x7ffdc58e33a0",
+          "static_type_word_matches_loaded": false,
+          "read_width_bytes": 4,
+          "read_width_semantics_qualified": false
+        },
+        "m_nPrevAnimUpdateTick": {
+          "schema_class": "CBaseAnimGraphController",
+          "field": "m_nPrevAnimUpdateTick",
+          "offset": 212,
+          "field_record_rva": "0x21ea9a0",
+          "type_word_hex": "0x0",
+          "loaded_type_word_hex": "0x35c011deb30",
+          "static_type_word_matches_loaded": false,
+          "read_width_bytes": 4,
+          "read_width_semantics_qualified": false
+        }
+      }
+    },
+    {
+      "native": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-epoch-ct-switch-reference-2000946-v1\\result.json",
+        "bytes": 2277494,
+        "sha256": "76901E6987733221D957AFEF714EA672E58ECE108F0E606417E54D2CCD12D36D"
+      },
+      "recipe_epochs": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-epoch-ct-switch-reference-2000946-v1.epochs.json",
+        "bytes": 154043,
+        "sha256": "E489150B1C9341F693C750565494B87E0895C96626B912096EB8CB79420FA7CB"
+      },
+      "component_state_test": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-epoch-ct-switch-reference-2000946-v1.component-state.json",
+        "bytes": 120072,
+        "sha256": "01ACBFE23124FB2B28ECF05507A918B1F9D4AA33767198AB1991ACBE54B5F00C"
+      },
+      "accepted_frames": 217,
+      "exact_packet_recipe_frames": 217,
+      "component_identity_matches": 217,
+      "component_identity_mismatches": 0,
+      "recipe_packet_identity_disagreements": 27,
+      "previous_update_deltas": [
+        {
+          "previous_minus_global": -1,
+          "previous_minus_recipe_server": 0,
+          "frames": 4
+        },
+        {
+          "previous_minus_global": -1,
+          "previous_minus_recipe_server": 1,
+          "frames": 3
+        },
+        {
+          "previous_minus_global": 0,
+          "previous_minus_recipe_server": 0,
+          "frames": 3
+        },
+        {
+          "previous_minus_global": 0,
+          "previous_minus_recipe_server": 1,
+          "frames": 106
+        },
+        {
+          "previous_minus_global": 1,
+          "previous_minus_recipe_server": 1,
+          "frames": 101
+        }
+      ],
+      "simulation_deltas": [
+        {
+          "pawn_minus_recipe_server": 0,
+          "weapon_minus_recipe_server": 0,
+          "frames": 7
+        },
+        {
+          "pawn_minus_recipe_server": 1,
+          "weapon_minus_recipe_server": 1,
+          "frames": 207
+        },
+        {
+          "pawn_minus_recipe_server": 2,
+          "weapon_minus_recipe_server": 2,
+          "frames": 3
+        }
+      ],
+      "pawn_simulation_tick_raw_candidates": [
+        1181,
+        1182,
+        1183,
+        1184,
+        1185,
+        1186,
+        1187,
+        1188,
+        1189,
+        1190,
+        1191,
+        1192,
+        1193,
+        1194,
+        1195,
+        1196,
+        1197,
+        1198,
+        1199,
+        1200,
+        1201,
+        1202,
+        1203,
+        1204,
+        1205,
+        1206,
+        1207,
+        1208,
+        1209,
+        1210,
+        1211
+      ],
+      "component_declarations": {
+        "m_nSimulationTick": {
+          "schema_class": "C_BaseEntity",
+          "field": "m_nSimulationTick",
+          "offset": 912,
+          "field_record_rva": "0x21e79b0",
+          "type_word_hex": "0xf00000000000000a",
+          "loaded_type_word_hex": "0x7ffdc30e3300",
+          "static_type_word_matches_loaded": false,
+          "read_width_bytes": 4,
+          "read_width_semantics_qualified": false
+        },
+        "m_flAnimTime": {
+          "schema_class": "C_BaseEntity",
+          "field": "m_flAnimTime",
+          "offset": 948,
+          "field_record_rva": "0x21e7a30",
+          "type_word_hex": "0xf00000000000000e",
+          "loaded_type_word_hex": "0x7ffdc30e33a0",
+          "static_type_word_matches_loaded": false,
+          "read_width_bytes": 4,
+          "read_width_semantics_qualified": false
+        },
+        "m_flSimulationTime": {
+          "schema_class": "C_BaseEntity",
+          "field": "m_flSimulationTime",
+          "offset": 952,
+          "field_record_rva": "0x21e7a50",
+          "type_word_hex": "0xf00000000000000e",
+          "loaded_type_word_hex": "0x7ffdc30e33a0",
+          "static_type_word_matches_loaded": false,
+          "read_width_bytes": 4,
+          "read_width_semantics_qualified": false
+        },
+        "m_nPrevAnimUpdateTick": {
+          "schema_class": "CBaseAnimGraphController",
+          "field": "m_nPrevAnimUpdateTick",
+          "offset": 212,
+          "field_record_rva": "0x21ea9a0",
+          "type_word_hex": "0x0",
+          "loaded_type_word_hex": "0x2ec191deb10",
+          "static_type_word_matches_loaded": false,
+          "read_width_bytes": 4,
+          "read_width_semantics_qualified": false
+        }
+      }
+    }
+  ],
+  "owned_sessions": [
+    {
+      "report": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-epoch-current-pawn95-2000946-v1\\result.json",
+        "bytes": 2367367,
+        "sha256": "10DFED33EE4988A4AAFC0635725BA62E801BDEAB3DCC827CDA884A5230DBE63E"
+      },
+      "exit_code": 0,
+      "paused_actors": 1,
+      "running_frames": 226,
+      "source_runtime_controls_restored": true,
+      "alias_removed": true,
+      "forced_termination": false
+    },
+    {
+      "report": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-epoch-ct-switch-reference-2000946-v1\\result.json",
+        "bytes": 2277494,
+        "sha256": "76901E6987733221D957AFEF714EA672E58ECE108F0E606417E54D2CCD12D36D"
+      },
+      "exit_code": 0,
+      "paused_actors": 1,
+      "running_frames": 217,
+      "source_runtime_controls_restored": true,
+      "alias_removed": true,
+      "forced_termination": false
+    }
+  ],
+  "previous_animation_tick_access": {
+    "path": "D:\\demoparser\\DemoWriter\\reports\\current-native-pose-2000946-20261118\\PREVIOUS_ANIMATION_TICK_ACCESS.json",
+    "bytes": 13597,
+    "sha256": "5123845221E1B0A418EBD614B9B0C21C208239BEBF8D30A66A6847F2E40DA82C"
+  },
+  "broad_static_scan": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-update-tick-code-candidates-2000946-v1.json",
+    "bytes": 74281,
+    "sha256": "FBFABA726BA36FB9E98EAE1A3C515D2F02615E2484C771C8C6149F52C2C87A1D"
+  },
+  "packet_header_comparison": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-epoch-packet-clock-headers-2000946-v1.json",
+    "bytes": 21135,
+    "sha256": "5B89DE83C6EB2D7A37BF2638C1C5E6E66E659B76C2E04C574A3B63D798B4F502"
+  },
+  "recorded_server_interval": 0.015625,
+  "total_component_identity_frames": 443,
+  "total_component_identity_mismatches": 0,
+  "findings": [
+    "All226converted and217genuine running samples retain a coherent raw component/pose/recipe bracket and exact recipe-to-readhead packet matching.",
+    "Interpreting schema-bound pawn simulation-time bytes as float32and dividing by the DEMs explicit ServerInfo interval names a recorded packet whose held handle matches the native handle in443/443samples. No offset,match search or mismatch filtering is applied.",
+    "In the converted window,pawn and weapon simulation-time candidates coincide with the recipe packet in226/226frames. In the genuine window,they are one packet ahead in207/217frames,the same in7,and two ahead in3. The27genuine recipe-packet/live-handle disagreements remain in the separate recipe report;the component lookup matches them without changing body labels.",
+    "The converted pawn simulation-tick raw candidate is-1throughout;the genuine raw candidates are[1181, 1182, 1183, 1184, 1185, 1186, 1187, 1188, 1189, 1190, 1191, 1192, 1193, 1194, 1195, 1196, 1197, 1198, 1199, 1200, 1201, 1202, 1203, 1204, 1205, 1206, 1207, 1208, 1209, 1210, 1211]. Neither is admitted as a fresh packet/bone timestamp.",
+    "RTTI-bound constructor and vtable methods establish four-byte accesses at graph member0xd4. Slot11writes it before further graph work. The raw previous-update value varies relative to client global tick and is not a completed-bone-cache fence.",
+    "Both demos have identical NET tick and PacketEntities.server_tick values in all35selected packet headers each. A shifted entity-message header does not explain these observations.",
+    "Static schema type words resolve to runtime pointers. Both forms are recorded;their inequality is not interpreted as a schema-layout failure. Native float interpretation still needs independent type/semantic admission and held-out qualification before any production source join changes."
+  ],
+  "tests": {
+    "passed": 21,
+    "command": "python -B -m unittest tools.upgrader.test_audit_component_state_epochs_v1 tools.upgrader.current_capture_2000939.test_readonly_component_epochs_2000946_v1 tools.upgrader.test_audit_native_recipe_epochs_v1 tools.upgrader.current_capture_2000939.test_readonly_recipe_epoch_2000946_v1 tools.upgrader.current_capture_2000939.test_readonly_clocked_pose_2000946_v1 tools.upgrader.current_capture_2000939.test_streaming_pose_host_2000946_v1 tools.upgrader.test_readonly_pose_metrics_v1"
+  },
+  "next": [
+    "Qualify the loaded simulation-time type/layout and freeze independent per-component timing validation. Use a distinct held-out genuine recording and fresh candidate observations;do not use current diagnostic agreement as production qualification.",
+    "Preserve exact recipe epochs for body provenance and a separate independently qualified entity clock for held-weapon identity. Do not replace either with a fitted global/readhead offset or use previous-animation-update tick as a cache-completion fence.",
+    "Complete three entry seams and prepared Phoenix AK/AWP controls,then remaining openings,source clip/time/opaque generation,actions/lifecycle,first-person/HUD/weapons/skins/materials/maps,production integration and independent old-match validation."
+  ],
+  "retention_reason": "Current paired443frame component observations,exact recipe lookups and component-state audits are active reproducible inputs to the timing qualification. Canonical DEMs,source/plans and compact static code proof remain. All temporary field query files were removed normally. No frames,full raw field dump files or runtime/DLL copies were generated.",
+  "candidate_unchanged": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\opening-history-body-cohort-2000946-v1\\candidate.dem",
+    "bytes": 23549277,
+    "sha256": "B32E2A5F1A98E294B2D849AAC093197D0748BB67D101DBA9DB8B9B9489671A14"
+  },
+  "frames_saved": 0,
+  "dll_injection": false,
+  "process_memory_writes": 0,
+  "engine_function_calls": 0,
+  "production_join_qualified": false,
+  "bone_evaluation_timestamp_qualified": false,
+  "new_entry_seams_qualified": false,
+  "full_converter_qualified": false,
+  "promoted": false
+}
