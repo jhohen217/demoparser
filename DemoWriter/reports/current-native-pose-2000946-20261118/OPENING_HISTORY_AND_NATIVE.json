@@ -1,0 +1,294 @@
+{
+  "schema": "opening-body-history-native-progress.2000946.v1",
+  "producer": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\finalize-opening-history-progress-2000946-v1.py",
+    "bytes": 11043,
+    "sha256": "544B1DE9FF28FE3C54BEAD3A8E8F4192E9F13DEC785BDAF9CF24A846E334F0B2"
+  },
+  "qualification": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\opening-body-history-2000946-v2\\result.json",
+    "bytes": 27931,
+    "sha256": "CFDB9A9E079A28FE995990B12D1EB7E5DA1D375FEB60415C4C61A32FA8C89D12"
+  },
+  "construction": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\opening-history-body-cohort-2000946-v1\\result.json",
+    "bytes": 6090,
+    "sha256": "70C068A1A13BC665DA3753ACE034F5B2A95C634A2069BB911A626968A04B9450"
+  },
+  "one_pass_composition": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ten-pawn-one-pass-body-2000946-v1\\result.json",
+    "bytes": 2222,
+    "sha256": "2909204B015C34165CF7907D9711C1BBDE48941337F2E3DB314570472C63BEC4"
+  },
+  "natural_eof_and_seeks": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\opening-history-body-playback-2000946-v1\\result.json",
+    "bytes": 73278,
+    "sha256": "7962C8A86CE9C19BA57AAB918A1505EA957611F65AD60BA55CFF8B4A3D910A5B"
+  },
+  "all_pawn_native_audit": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\opening-history-all-pawn-native-2000946-v2.audit.json",
+    "bytes": 23487,
+    "sha256": "0D2E0ABD35EF2BE7297514B6C97B0ADD3848B6B8238B3F28804A24E3FCF758EE"
+  },
+  "cutover_native_audits": [
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\opening-history-pawn152-cutover-native-2000946-v1.audit.json",
+      "bytes": 5056,
+      "sha256": "F2869AE948A589C9EBBBAAA8FE80FFFADEAD2DB8D08E5170B1D0C92A7381853E"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\opening-history-pawn143-cutover-native-2000946-v1.audit.json",
+      "bytes": 5048,
+      "sha256": "A7EB582777A8AC42CCA1A5E9EA4ED29C8A9214424F0AD685727E8C86E339D2BB"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\opening-history-pawn95-cutover-native-2000946-v1.audit.json",
+      "bytes": 5703,
+      "sha256": "06F7A34E96DA1D5FC168094DD38D7B7FBA3BFEF7C5B6833799CF8989A4BBD8D0"
+    }
+  ],
+  "current_candidate": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\opening-history-body-cohort-2000946-v1\\candidate.dem",
+    "bytes": 23549277,
+    "sha256": "B32E2A5F1A98E294B2D849AAC093197D0748BB67D101DBA9DB8B9B9489671A14"
+  },
+  "reference_seven_pawn_candidate": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\seven-pawn-one-pass-body-2000945-v1\\candidate.dem",
+    "bytes": 21893336,
+    "sha256": "81B18013361FD54F3D248435B849557515061D1099582F7EA29DF6FF88C21414"
+  },
+  "admitted_scalar_body_rows": 38781,
+  "new_scalar_body_rows": 14293,
+  "scopes": [
+    [
+      152,
+      450,
+      3653
+    ],
+    [
+      143,
+      89,
+      6570
+    ],
+    [
+      95,
+      1699,
+      6313
+    ]
+  ],
+  "remaining_living_prefixes": [
+    {
+      "pawn": 152,
+      "first": 1,
+      "last": 449,
+      "living_rows_unmodified": 449,
+      "unknown_source_phase_rows": 95
+    },
+    {
+      "pawn": 143,
+      "first": 1,
+      "last": 88,
+      "living_rows_unmodified": 88,
+      "unknown_source_phase_rows": 3
+    },
+    {
+      "pawn": 95,
+      "first": 1,
+      "last": 1698,
+      "living_rows_unmodified": 1694,
+      "unknown_source_phase_rows": 52
+    },
+    {
+      "pawn": 213,
+      "first": 1,
+      "last": 634,
+      "living_rows_unmodified": 634,
+      "unknown_source_phase_rows": 0
+    }
+  ],
+  "untouched_living_prefix_rows": 2865,
+  "unknown_source_phase_rows": 150,
+  "forgetting_method": "All256packed current contexts and arbitrary bounded blend progress. Persistent hand/action targets saturate,constant known grip gets a conservative two-direction settling bound,and recovery requires a certain context change followed by a trigger-free out-duration. Count only distinct published body headers. No warmup is inferred from demo duration alone.",
+  "earliest_forgetting_witnesses": [
+    {
+      "pawn": 152,
+      "first_known_source_tick": 96,
+      "first_modeled_update": 96,
+      "admit_from": 450,
+      "certificate": {
+        "required_published_updates": {
+          "hand": 20,
+          "action": 26,
+          "grip": 42,
+          "recovery": 7
+        },
+        "known_at": {
+          "hand": 115,
+          "action": 121,
+          "context": 409,
+          "recovery": 415,
+          "grip": 450
+        },
+        "published_updates": 355,
+        "last_tick": 450,
+        "ready": true,
+        "possible_contexts": [
+          {
+            "category": 3,
+            "type": 15
+          }
+        ],
+        "certain_context_changes": [
+          409
+        ],
+        "recovery_reset_tick": null,
+        "initial_state_scope": "All256packed current contexts,any valid previous grip context,all blend directions and every bounded progress value. Persistent hand/action targets saturate; known constant grip settles through both possible directions. Recovery requires a certain context change followed by a trigger-free out-duration.",
+        "native_graph_initialization_qualified": false,
+        "source_pose_accuracy_qualified": false
+      }
+    },
+    {
+      "pawn": 143,
+      "first_known_source_tick": 4,
+      "first_modeled_update": 4,
+      "admit_from": 89,
+      "certificate": {
+        "required_published_updates": {
+          "hand": 20,
+          "action": 26,
+          "grip": 42,
+          "recovery": 7
+        },
+        "known_at": {
+          "context": 4,
+          "hand": 23,
+          "action": 29,
+          "grip": 45,
+          "recovery": 89
+        },
+        "published_updates": 86,
+        "last_tick": 89,
+        "ready": true,
+        "possible_contexts": [
+          {
+            "category": 3,
+            "type": 13
+          }
+        ],
+        "certain_context_changes": [
+          80,
+          83
+        ],
+        "recovery_reset_tick": 83,
+        "initial_state_scope": "All256packed current contexts,any valid previous grip context,all blend directions and every bounded progress value. Persistent hand/action targets saturate; known constant grip settles through both possible directions. Recovery requires a certain context change followed by a trigger-free out-duration.",
+        "native_graph_initialization_qualified": false,
+        "source_pose_accuracy_qualified": false
+      }
+    },
+    {
+      "pawn": 95,
+      "first_known_source_tick": 53,
+      "first_modeled_update": 53,
+      "admit_from": 1699,
+      "certificate": {
+        "required_published_updates": {
+          "hand": 20,
+          "action": 26,
+          "grip": 42,
+          "recovery": 7
+        },
+        "known_at": {
+          "context": 53,
+          "hand": 72,
+          "action": 78,
+          "grip": 94,
+          "recovery": 1699
+        },
+        "published_updates": 1643,
+        "last_tick": 1699,
+        "ready": true,
+        "possible_contexts": [
+          {
+            "category": 1,
+            "type": 15
+          }
+        ],
+        "certain_context_changes": [
+          1684,
+          1690,
+          1693
+        ],
+        "recovery_reset_tick": 1693,
+        "initial_state_scope": "All256packed current contexts,any valid previous grip context,all blend directions and every bounded progress value. Persistent hand/action targets saturate; known constant grip settles through both possible directions. Recovery requires a certain context change followed by a trigger-free out-duration.",
+        "native_graph_initialization_qualified": false,
+        "source_pose_accuracy_qualified": false
+      }
+    }
+  ],
+  "complete_new_resident_body_bytes_slots_topologies": true,
+  "complementary_fields_and_wire_bits": {
+    "sha256": "273DE82D72D0D25E80B70409C3B74658FC00150C488417303E25C91FD7EF5127",
+    "field_keys": 1520358,
+    "field_writes": 1520765,
+    "packet_tick_blocks": 6567
+  },
+  "events_preserved": 768,
+  "one_pass_byte_identity": true,
+  "native_observations": 39,
+  "newly_rebuilt_native_observations": 14,
+  "post_cutover_primary_cache_poses": 6,
+  "post_cutover_primary_cache_bones": 75,
+  "post_cutover_primary_equals_reference": false,
+  "distinct_physical_rigs": [
+    [
+      "agents/models/ctm_sas/ctm_sas.vmdl",
+      94
+    ],
+    [
+      "agents/models/tm_phoenix/tm_phoenix.vmdl",
+      86
+    ]
+  ],
+  "natural_eof": true,
+  "seek_acknowledgements": [
+    1,
+    88,
+    89,
+    449,
+    450,
+    1698,
+    1699,
+    3841,
+    6480,
+    1000
+  ],
+  "focused_tests": {
+    "count": 66,
+    "result": "pass",
+    "new_soundness_tests": 8,
+    "adversarial_validation": "Real modeled primitives from all256packed initial contexts,covering all four blend directions and partial progress,agree after admission. Refusal tests cover inherited knife subtype,idle rifle recovery,intervening ending triggers,tick gaps,oscillating inputs and post-death versus living gaps."
+  },
+  "existing_schedule_archive": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\opening-history-body-cohort-2000946-v1\\schedule-archive.json",
+    "bytes": 774,
+    "sha256": "B4788E5B56DE054204154FE7EF0016C3A2F581C420CA5CD18CE06554FB15D875"
+  },
+  "precheck_findings": [
+    "The first phase precheck included dead rows; the corrected rule constrains the declared living episode and continues to refuse missing living phases.",
+    "The first all-pawn request correctly refuses the single-actor pose-cache mode before any CS2launch. The successful30-observation run uses paired physical poses;three separate single-pawn runs add the75-bone primary cache. No guard was relaxed."
+  ],
+  "limitations": [
+    "38781is conditional scalar body-row coverage,not a full-converter completion percentage. Body clips,times,topologies,common and opaque fields remain explicit existing inputs.",
+    "All2865unresolved living prefix rows remain byte-for-byte input. Source phase is unknown on150of those. No private graph reset,source pre-demo history or exact original pose is invented.",
+    "Paused finite physical bones and animated primary caches do not qualify renderer visibility,weapon alignment,first-person/HUD/skins,black props/lighting or continuous seams.",
+    "The prior pawn213aim-conditioned seam pass belongs to the previous exact candidate. This new candidate needs refreshed continuity checks,including the three new cutovers,against independently matched controls. Source/readhead/client/body component-clock discrepancies remain open.",
+    "Full source clip/time/opaque-field rules,six outgoing FP gaps,lifecycle/presentation ports where needed,production pipeline integration and independent full old-match validation remain required. No promotion is implied; user decision remains required."
+  ],
+  "frames_saved": 0,
+  "process_memory_writes": 0,
+  "engine_function_calls": 0,
+  "dll_injection": false,
+  "goal_active": true,
+  "full_converter_qualified": false,
+  "promoted": false
+}

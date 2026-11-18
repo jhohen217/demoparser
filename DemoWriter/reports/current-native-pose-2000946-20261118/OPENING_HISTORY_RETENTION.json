@@ -1,0 +1,34 @@
+{
+  "schema": "opening-history-retention.2000946.v1",
+  "plan": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\opening-history-progress-retirement-2000946-v1.plan.json",
+    "bytes": 8866,
+    "sha256": "84255139A5DBF2720512102CEAB85F444DDD5A79362611A170A1A48B80174EFC"
+  },
+  "result": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\opening-history-progress-retirement-2000946-v1.result.json",
+    "bytes": 5119,
+    "sha256": "D6E6CB38AAA4546496FFD2C875DB912D518AAC6487E08F837DC840389A07AA18"
+  },
+  "removed_files": 12,
+  "removed_bytes": 392365812,
+  "retained_refusals": 0,
+  "drive_free_bytes": 320584581120,
+  "preserved_native_tested_candidate": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\opening-history-body-cohort-2000946-v1\\candidate.dem",
+    "bytes": 23549277,
+    "sha256": "B32E2A5F1A98E294B2D849AAC093197D0748BB67D101DBA9DB8B9B9489671A14"
+  },
+  "preserved_reference_candidate": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\seven-pawn-one-pass-body-2000945-v1\\candidate.dem",
+    "bytes": 21893336,
+    "sha256": "81B18013361FD54F3D248435B849557515061D1099582F7EA29DF6FF88C21414"
+  },
+  "preserved_unique_schedule_archive": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\opening-history-body-cohort-2000946-v1\\schedule.json.gz",
+    "bytes": 2287010,
+    "sha256": "2935E867EE3DAFB14C01D3616A2ADD3480BED8F6D3352D01653FB2DCF0EC1669"
+  },
+  "restoration": "Current source/plans/profiles/compact proofs and original demos remain. Decompress archived schedules to fresh explicit Dockcase paths and check original size/SHA. Reproduce temporary per-pawn CSVs from the exact preserved seven-pawn baseline using the pinned pose exporter and original entity/range options,then verify the recorded CSV size/SHA. Historical receipts are unchanged.",
+  "retention_reason": "The new native-tested candidate and previous qualified baseline are both needed for independent cutover/seam and source comparisons. The unique2.29MBgzip is the current additional14,293-row schedule. Native numeric observations are current required source/pose evidence. No raw frames,field dumps,runtime copies or duplicate final DEMs remain from this run."
+}
