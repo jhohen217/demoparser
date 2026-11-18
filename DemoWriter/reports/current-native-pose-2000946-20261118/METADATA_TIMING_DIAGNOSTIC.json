@@ -1,0 +1,416 @@
+{
+  "schema": "metadata-timing-diagnostic-progress.v1",
+  "plan": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\metadata-native-timing-matrix-2000946-v1.plan.json",
+    "bytes": 4553,
+    "sha256": "76DFE7DD2B70F7AB0EF8C15A2EC36FB0EE5438B4AB101C07E2F6E5CB1E2025DA"
+  },
+  "cases": [
+    {
+      "name": "baseline",
+      "native": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\metadata-timing-native-baseline-2000946-v1\\result.json",
+        "bytes": 2521332,
+        "sha256": "DA4F9AD7C267EF5FBE59CDF0F0D9370ECFCBD68D986AF1A5FFCEED82076132BB"
+      },
+      "audits": {
+        "epochs": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\metadata-timing-native-baseline-2000946-v1.epochs.json",
+          "bytes": 159479,
+          "sha256": "85CA2A596B1639521FDBE1CB8EE5E389A2D0BDDA3180F99100E328ECEBF3A0B2"
+        },
+        "component-state": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\metadata-timing-native-baseline-2000946-v1.component-state.json",
+          "bytes": 125910,
+          "sha256": "12CBF8BC52EA427FF8D3D81A8404D7D0E22815D20D7486A5962D23678B6AB1A6"
+        },
+        "seam-audit": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\metadata-timing-native-baseline-2000946-v1.seam-audit.json",
+          "bytes": 2558630,
+          "sha256": "67A0FE3959DBA34800538B0ECC8D7C264E3657B8F3E205C93F383B9F3E6F13C3"
+        },
+        "aim-motion": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\metadata-timing-native-baseline-2000946-v1.aim-motion.json",
+          "bytes": 27635,
+          "sha256": "ADE556B398F99F1B38D8707DF38F3841ADF99CB1060A2698FF20537085392E76"
+        },
+        "simulation-type": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\metadata-timing-native-baseline-2000946-v1.simulation-type.json",
+          "bytes": 1455,
+          "sha256": "C3016A5F20F18C9235E636D86FBC6B630A39EDAE3423345866B752EF350C308A"
+        }
+      },
+      "candidate": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\opening-known-prefix-cohort-2000946-v4\\candidate.dem",
+        "bytes": 23748977,
+        "sha256": "1C464A1A2795338993C74CCCBD1DD5D19C79C7C6FAD4A61CB2EFD13C43E505D3"
+      },
+      "accepted_samples": 226,
+      "unique_labels": 32,
+      "simulation_tick_counts": {
+        "-1": 226
+      },
+      "first_sample": {
+        "label": 428,
+        "client_tick": 137095,
+        "fields": {
+          "m_nSimulationTick": -1,
+          "m_flAnimTime": 2142.109375,
+          "m_flSimulationTime": 2142.109375,
+          "m_nPrevAnimUpdateTick": 137095
+        }
+      },
+      "aim_input_summary": {
+        "rows": 32,
+        "yaw_range": [
+          3.223163195239195,
+          48.69901579308768
+        ],
+        "maximum_source_yaw_raw_difference": 1,
+        "maximum_source_pitch_raw_difference": 577
+      },
+      "all_recipe_component_identity_checks_pass": true,
+      "zero_filtered_samples": true,
+      "closed_restored": true
+    },
+    {
+      "name": "listen-role",
+      "native": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\metadata-timing-native-listen-role-2000946-v1\\result.json",
+        "bytes": 2620264,
+        "sha256": "AB14754AA60B750F645E046DFA8CD3224183AF7D3D582B98BFE5C203A87FB146"
+      },
+      "audits": {
+        "epochs": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\metadata-timing-native-listen-role-2000946-v1.epochs.json",
+          "bytes": 165652,
+          "sha256": "4F7A3AF964C22C883EDE2E5EC3056B9ED9783EA58CE13FCF43158C0D8A540E62"
+        },
+        "component-state": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\metadata-timing-native-listen-role-2000946-v1.component-state.json",
+          "bytes": 130776,
+          "sha256": "63201AA83F80F2EFE0FA10F19A13C1FBC63F28D491ECC5E1C71D5F7E45711A3A"
+        },
+        "seam-audit": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\metadata-timing-native-listen-role-2000946-v1.seam-audit.json",
+          "bytes": 2659864,
+          "sha256": "DD54C9BA30D89510ABF01960905C23FD4E4FE3713A1696C09290E54043C8CA10"
+        },
+        "aim-motion": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\metadata-timing-native-listen-role-2000946-v1.aim-motion.json",
+          "bytes": 27641,
+          "sha256": "C8B64BAB0D8669894CE3793BF687A5CAB9DE0EEB5DD68848CCFA92C0FD0934E1"
+        },
+        "simulation-type": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\metadata-timing-native-listen-role-2000946-v1.simulation-type.json",
+          "bytes": 1461,
+          "sha256": "D64C6DC7C595D171050B3D2DBC7822B284E44A584DEE251D64E47BDF6AB9D7AE"
+        }
+      },
+      "candidate": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\metadata-timing-listen-role-2000946-v1\\candidate.dem",
+        "bytes": 23748977,
+        "sha256": "CC360EA919E7E0A868CCF76E73DD802E9ACCC4E0F90E72FC3595F03F3CD37DA6"
+      },
+      "accepted_samples": 235,
+      "unique_labels": 32,
+      "simulation_tick_counts": {
+        "-1": 235
+      },
+      "first_sample": {
+        "label": 428,
+        "client_tick": 137095,
+        "fields": {
+          "m_nSimulationTick": -1,
+          "m_flAnimTime": 2142.109375,
+          "m_flSimulationTime": 2142.109375,
+          "m_nPrevAnimUpdateTick": 137095
+        }
+      },
+      "aim_input_summary": {
+        "rows": 32,
+        "yaw_range": [
+          3.223163195239195,
+          48.69901579308768
+        ],
+        "maximum_source_yaw_raw_difference": 1,
+        "maximum_source_pitch_raw_difference": 577
+      },
+      "all_recipe_component_identity_checks_pass": true,
+      "zero_filtered_samples": true,
+      "closed_restored": true
+    },
+    {
+      "name": "server-protocol",
+      "native": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\metadata-timing-native-server-protocol-2000946-v1\\result.json",
+        "bytes": 2501485,
+        "sha256": "A25EDD36C7D1F07BFFC9392BEF0FB7C1F00359BFBCC99345558D766BEE3F49FA"
+      },
+      "audits": {
+        "epochs": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\metadata-timing-native-server-protocol-2000946-v1.epochs.json",
+          "bytes": 158107,
+          "sha256": "7F1E57C4E4EA659C37D1AB7BE910EBC769E31EB669892B5B40AD91B041CDAE4B"
+        },
+        "component-state": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\metadata-timing-native-server-protocol-2000946-v1.component-state.json",
+          "bytes": 124848,
+          "sha256": "82108AAA14B7226820B7BFB7B869398E8435702D38C69F6B69AE4730A7FDD633"
+        },
+        "seam-audit": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\metadata-timing-native-server-protocol-2000946-v1.seam-audit.json",
+          "bytes": 2537723,
+          "sha256": "7350B819530E3C7FB022396DF9D52517EE8670DD24B0CD7D7CC497FFB72CBCBA"
+        },
+        "aim-motion": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\metadata-timing-native-server-protocol-2000946-v1.aim-motion.json",
+          "bytes": 27649,
+          "sha256": "A8FDF57222D209733C4ABC9379C979A0AB6DE4BD23F3A969CA0D7CCEBC03EB9A"
+        },
+        "simulation-type": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\metadata-timing-native-server-protocol-2000946-v1.simulation-type.json",
+          "bytes": 1469,
+          "sha256": "3478198C6531872186F16CA633359429B27C0F091D1AD1676CF36EE33002AA6B"
+        }
+      },
+      "candidate": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\metadata-timing-server-protocol-2000946-v1\\candidate.dem",
+        "bytes": 23748977,
+        "sha256": "DA92A729CE8ABD5A03B578727BB1FEB706E09881A764F1080F411CB49EB5D9FC"
+      },
+      "accepted_samples": 224,
+      "unique_labels": 32,
+      "simulation_tick_counts": {
+        "-1": 224
+      },
+      "first_sample": {
+        "label": 428,
+        "client_tick": 137095,
+        "fields": {
+          "m_nSimulationTick": -1,
+          "m_flAnimTime": 2142.109375,
+          "m_flSimulationTime": 2142.109375,
+          "m_nPrevAnimUpdateTick": 137095
+        }
+      },
+      "aim_input_summary": {
+        "rows": 32,
+        "yaw_range": [
+          3.223163195239195,
+          48.69901579308768
+        ],
+        "maximum_source_yaw_raw_difference": 1,
+        "maximum_source_pitch_raw_difference": 577
+      },
+      "all_recipe_component_identity_checks_pass": true,
+      "zero_filtered_samples": true,
+      "closed_restored": true
+    },
+    {
+      "name": "header-protocol",
+      "native": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\metadata-timing-native-header-protocol-2000946-v1\\result.json",
+        "bytes": 2660360,
+        "sha256": "65BFFC0653FE69C1B9FFCC792BACF5DB77D10C734BFE8839212B8AE8A4DDE775"
+      },
+      "audits": {
+        "epochs": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\metadata-timing-native-header-protocol-2000946-v1.epochs.json",
+          "bytes": 167729,
+          "sha256": "3E7474F77FBCC798DCFBCCB54AB526E96D579736C70225692C953C173ABC650B"
+        },
+        "component-state": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\metadata-timing-native-header-protocol-2000946-v1.component-state.json",
+          "bytes": 132408,
+          "sha256": "FDB92F2C7F55AA14F134061A74802B424D4A16015E0447B25B4D78703BD0D08D"
+        },
+        "seam-audit": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\metadata-timing-native-header-protocol-2000946-v1.seam-audit.json",
+          "bytes": 2703883,
+          "sha256": "92388005ED0D98DF0B9DA470C128630B784A176B27293B4210C9153EB01A7148"
+        },
+        "aim-motion": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\metadata-timing-native-header-protocol-2000946-v1.aim-motion.json",
+          "bytes": 27649,
+          "sha256": "AC279F5B5863B615C2C750BFF822638893422888DD82C6EC6F241791A9E07241"
+        },
+        "simulation-type": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\metadata-timing-native-header-protocol-2000946-v1.simulation-type.json",
+          "bytes": 2010,
+          "sha256": "FC735E394B44972B0F7313662BA1A3291A0397A1639E71773983106DA8182AEB"
+        }
+      },
+      "candidate": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\metadata-timing-header-protocol-2000946-v1\\candidate.dem",
+        "bytes": 23748977,
+        "sha256": "75762C1EC03EAE98F7B2B3570002D18749854DAA0B0349E9DD9184AEB9E2AF47"
+      },
+      "accepted_samples": 238,
+      "unique_labels": 32,
+      "simulation_tick_counts": {
+        "137099": 5,
+        "137100": 7,
+        "137101": 7,
+        "137102": 7,
+        "137103": 7,
+        "137104": 8,
+        "137105": 8,
+        "137106": 7,
+        "137107": 7,
+        "137108": 7,
+        "137109": 8,
+        "137110": 8,
+        "137111": 8,
+        "137112": 8,
+        "137113": 8,
+        "137114": 8,
+        "137115": 8,
+        "137116": 7,
+        "137117": 8,
+        "137118": 8,
+        "137119": 7,
+        "137120": 6,
+        "137121": 8,
+        "137122": 8,
+        "137123": 8,
+        "137124": 7,
+        "137125": 8,
+        "137126": 8,
+        "137127": 8,
+        "137128": 7,
+        "137129": 7,
+        "137130": 7
+      },
+      "first_sample": {
+        "label": 428,
+        "client_tick": 137095,
+        "fields": {
+          "m_nSimulationTick": 137099,
+          "m_flAnimTime": 2142.078125,
+          "m_flSimulationTime": 2142.1875,
+          "m_nPrevAnimUpdateTick": 137100
+        }
+      },
+      "aim_input_summary": {
+        "rows": 32,
+        "yaw_range": [
+          3.223163195239195,
+          48.69901579308768
+        ],
+        "maximum_source_yaw_raw_difference": 1,
+        "maximum_source_pitch_raw_difference": 577
+      },
+      "all_recipe_component_identity_checks_pass": true,
+      "zero_filtered_samples": true,
+      "closed_restored": true
+    },
+    {
+      "name": "both-protocols",
+      "native": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\metadata-timing-native-both-protocols-2000946-v1\\result.json",
+        "bytes": 2663471,
+        "sha256": "BA20D79657197DEDA942C56CB77148E92742A18853A304B604DA29DA6E325861"
+      },
+      "audits": {
+        "epochs": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\metadata-timing-native-both-protocols-2000946-v1.epochs.json",
+          "bytes": 167737,
+          "sha256": "EA73545C96E06EC92A313923288516A80DCA754D95D59FB75926DD59AFFD07F3"
+        },
+        "component-state": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\metadata-timing-native-both-protocols-2000946-v1.component-state.json",
+          "bytes": 132405,
+          "sha256": "8528D92F507E876BCAF86414DA3AD10F6057C40C92E5A4D76476C5749146BF9F"
+        },
+        "seam-audit": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\metadata-timing-native-both-protocols-2000946-v1.seam-audit.json",
+          "bytes": 2704530,
+          "sha256": "DFCE51BF8370D27B19B01E118CA7447497546EC11A0A145E30F951D238C7D6DC"
+        },
+        "aim-motion": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\metadata-timing-native-both-protocols-2000946-v1.aim-motion.json",
+          "bytes": 27647,
+          "sha256": "EE4462643FBA844549205F3AFF4F36FBAFDF6F6A0603851E54A4FE5D7B66DA6E"
+        },
+        "simulation-type": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\metadata-timing-native-both-protocols-2000946-v1.simulation-type.json",
+          "bytes": 2008,
+          "sha256": "7A3F0A94A2E3709BC2A2E8E4B76D2DDB619E9571FEB73AB5BE168DA572D5A330"
+        }
+      },
+      "candidate": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\metadata-timing-both-protocols-2000946-v1\\candidate.dem",
+        "bytes": 23748977,
+        "sha256": "969FCC89E215A390E9406059AF12699E61CB3AE6EE4CCAD42E7722D6048778C7"
+      },
+      "accepted_samples": 238,
+      "unique_labels": 32,
+      "simulation_tick_counts": {
+        "137099": 6,
+        "137100": 8,
+        "137101": 8,
+        "137102": 7,
+        "137103": 6,
+        "137104": 7,
+        "137105": 6,
+        "137106": 8,
+        "137107": 7,
+        "137108": 8,
+        "137109": 8,
+        "137110": 7,
+        "137111": 7,
+        "137112": 7,
+        "137113": 6,
+        "137114": 8,
+        "137115": 8,
+        "137116": 8,
+        "137117": 8,
+        "137118": 6,
+        "137119": 8,
+        "137120": 8,
+        "137121": 8,
+        "137122": 8,
+        "137123": 7,
+        "137124": 8,
+        "137125": 8,
+        "137126": 8,
+        "137127": 8,
+        "137128": 8,
+        "137129": 8,
+        "137130": 7
+      },
+      "first_sample": {
+        "label": 428,
+        "client_tick": 137095,
+        "fields": {
+          "m_nSimulationTick": 137099,
+          "m_flAnimTime": 2142.078125,
+          "m_flSimulationTime": 2142.1875,
+          "m_nPrevAnimUpdateTick": 137100
+        }
+      },
+      "aim_input_summary": {
+        "rows": 32,
+        "yaw_range": [
+          3.223163195239195,
+          48.69901579308768
+        ],
+        "maximum_source_yaw_raw_difference": 1,
+        "maximum_source_pitch_raw_difference": 577
+      },
+      "all_recipe_component_identity_checks_pass": true,
+      "zero_filtered_samples": true,
+      "closed_restored": true
+    }
+  ],
+  "findings": [
+    "ServerInfo dedicated role and protocol changes leave the observed simulation-tick sentinel unchanged.",
+    "The demo-file-header protocol selects nonnegative simulation ticks, but at first label 428 they lead the client tick by four. Float simulation time leads by five; this is not a pose-timing fix.",
+    "All five cases preserve source entity/animation/event bytes. No pose qualification or production metadata change follows from these diagnostics."
+  ],
+  "next": "Test exact clip and skeleton-mask retargeting to installed context 65539 without changing task topology,timing or Aim scalar values.",
+  "frames_saved": 0,
+  "conversion_qualified": false,
+  "promoted": false
+}

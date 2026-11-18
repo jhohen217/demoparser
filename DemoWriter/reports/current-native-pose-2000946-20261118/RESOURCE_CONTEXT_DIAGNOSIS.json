@@ -1,0 +1,375 @@
+{
+  "schema": "resource-context-native-diagnosis.v1",
+  "matrix_plan": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\context-native-timing-matrix-2000946-v1.plan.json",
+    "bytes": 7380,
+    "sha256": "8AFD35B919D5E2FA9F714B46608B4A1D76BC2CAA59F3A456ACA2C6D99C6835A9"
+  },
+  "retarget_build": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\context3-pawn152-body-2000946-v1\\result.json",
+    "bytes": 30177,
+    "sha256": "438CD9B69A6C8B0639A33A5EEC0C20E2AAFC29BF978ABB3A115FA9B944B652C4"
+  },
+  "retargeted_rows": 3200,
+  "preserved_events": 768,
+  "retargeted_candidate": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\context3-pawn152-body-2000946-v1\\candidate.dem",
+    "bytes": 23767563,
+    "sha256": "5D25A7345399301B2131587DC7688006F5A4CC19EEDA0DC8E173391C098F4759"
+  },
+  "successful_legacy_cases": [
+    {
+      "name": "legacy",
+      "native": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\context-timing-native-legacy-2000946-v1\\result.json",
+        "bytes": 5404081,
+        "sha256": "8E19DAF5ED493FA28C7404D87757816743BA19CAEB043EDC8FF7B1EE166F78FA"
+      },
+      "audits": {
+        "epochs": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\context-timing-native-legacy-2000946-v1.epochs.json",
+          "bytes": 338493,
+          "sha256": "E5EDF3ED699C6B0EE9D4AEB23A4B39A0FF0B2F2EF7EA2A5CF8973ABAA7D71C57"
+        },
+        "component-state": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\context-timing-native-legacy-2000946-v1.component-state.json",
+          "bytes": 265224,
+          "sha256": "8AB517F59ABA5277AC4CB3B25C4A52AEAE36CFA00813998FA8F380BC5DB8ABCE"
+        },
+        "seam-audit": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\context-timing-native-legacy-2000946-v1.seam-audit.json",
+          "bytes": 5461319,
+          "sha256": "6050C07E9F696ECFB64377D9A0E51171C3E3C78FAF73E057635B1292E4035CE5"
+        },
+        "aim-motion": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\context-timing-native-legacy-2000946-v1.aim-motion.json",
+          "bytes": 57412,
+          "sha256": "102B541E361CBFE77535A21DBADFC87986C6A7EDBBA651B038E63A13B5E5D751"
+        },
+        "simulation-type": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\context-timing-native-legacy-2000946-v1.simulation-type.json",
+          "bytes": 1449,
+          "sha256": "4219F970E4AE4179E0498F082107868C8D0C5C5C4C7C645638162E1CC37E892E"
+        }
+      },
+      "accepted_samples": 484,
+      "unique_labels": 62,
+      "source_input_summary": {
+        "rows": 62,
+        "yaw_range": [
+          -0.30350194552528365,
+          6.11810482948043
+        ],
+        "maximum_source_yaw_raw_difference": 1,
+        "maximum_source_pitch_raw_difference": 1
+      },
+      "simulation_tick_counts": {
+        "-1": 484
+      }
+    },
+    {
+      "name": "legacy-header",
+      "native": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\context-timing-native-legacy-header-2000946-v1\\result.json",
+        "bytes": 5085970,
+        "sha256": "DFC566224277CE92267F816DDCEF4CE7849537967A1F8A4C047F7C373207FFE7"
+      },
+      "audits": {
+        "epochs": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\context-timing-native-legacy-header-2000946-v1.epochs.json",
+          "bytes": 316408,
+          "sha256": "2722EC265DCDBA6CABA5A361397B41B9FAAD85AD6B046B13AA3515A7DA8FC7FF"
+        },
+        "component-state": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\context-timing-native-legacy-header-2000946-v1.component-state.json",
+          "bytes": 247962,
+          "sha256": "65A0BE587A590E203230C1D203FD4C3788767B2B0EDE76F849D76E57F52629D7"
+        },
+        "seam-audit": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\context-timing-native-legacy-header-2000946-v1.seam-audit.json",
+          "bytes": 5128224,
+          "sha256": "569D3426390420265632A749136BABBB0A338C901996DE08A0A2705B772B96DF"
+        },
+        "aim-motion": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\context-timing-native-legacy-header-2000946-v1.aim-motion.json",
+          "bytes": 57426,
+          "sha256": "019D92188FEC56880E1DAD7FDB81BA4273AF7A87E31224F1204AFEEE5DEC27E5"
+        },
+        "simulation-type": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\context-timing-native-legacy-header-2000946-v1.simulation-type.json",
+          "bytes": 2516,
+          "sha256": "0870C7D910DEF65CAA58D50DFA95A69A2B6B537A1F9C5C519C0F3B5385F296E1"
+        }
+      },
+      "accepted_samples": 452,
+      "unique_labels": 62,
+      "source_input_summary": {
+        "rows": 62,
+        "yaw_range": [
+          -0.30350194552528365,
+          6.11810482948043
+        ],
+        "maximum_source_yaw_raw_difference": 1,
+        "maximum_source_pitch_raw_difference": 1
+      },
+      "simulation_tick_counts": {
+        "137121": 7,
+        "137122": 8,
+        "137123": 7,
+        "137124": 8,
+        "137125": 7,
+        "137126": 7,
+        "137127": 8,
+        "137128": 7,
+        "137129": 8,
+        "137130": 3,
+        "137131": 7,
+        "137132": 7,
+        "137133": 8,
+        "137134": 7,
+        "137135": 8,
+        "137136": 5,
+        "137137": 8,
+        "137138": 8,
+        "137139": 7,
+        "137140": 7,
+        "137141": 7,
+        "137142": 6,
+        "137143": 8,
+        "137144": 7,
+        "137145": 8,
+        "137146": 8,
+        "137147": 8,
+        "137148": 8,
+        "137149": 7,
+        "137150": 5,
+        "137151": 14,
+        "137152": 15,
+        "137153": 7,
+        "137154": 5,
+        "137155": 7,
+        "137156": 8,
+        "137157": 7,
+        "137158": 7,
+        "137159": 7,
+        "137160": 8,
+        "137161": 7,
+        "137162": 8,
+        "137163": 6,
+        "137164": 8,
+        "137165": 8,
+        "137166": 7,
+        "137167": 7,
+        "137168": 7,
+        "137169": 8,
+        "137170": 7,
+        "137171": 8,
+        "137172": 7,
+        "137173": 8,
+        "137174": 5,
+        "137175": 6,
+        "137176": 7,
+        "137177": 3,
+        "137178": 5,
+        "137179": 8,
+        "137180": 8,
+        "137181": 8,
+        "137182": 7
+      }
+    }
+  ],
+  "failed_retarget_case": {
+    "native": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\context-timing-native-current-2000946-v1\\result.json",
+      "bytes": 14738,
+      "sha256": "A728F544B2D7C1F9840880E6EC3D1CC26C65337B35F1EA997A706C839F3F0F92"
+    },
+    "console": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\context-timing-native-current-2000946-v1\\netcon.private.log",
+      "bytes": 54436,
+      "sha256": "2122BD24832614904789D8BFCB442CAC11549BA30AFB141C294597CA5141AD12"
+    },
+    "process_log": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\context-timing-native-current-2000946-v1\\process.private.log",
+      "bytes": 690,
+      "sha256": "1C20960E71338D3D6A43B8D971C9178961A23685852DF349DD0BAABEA512E0E8"
+    },
+    "assertion": "CNmBoneMaskTaskList::GenerateBoneMask(): nSourceMaskBufferIdx != nTargetMaskBufferIdx",
+    "accepted_pose_samples": 0,
+    "crash_dump": {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\bin\\win64\\cs2_2026_1118_133308_0_error.mdmp",
+      "bytes": 2196726,
+      "sha256": "2F86F7813D04E19F870E61496BFE05AA09CBC66DE9A26BA303CF1589DA1B103A"
+    },
+    "dump_retention_reason": "Small current diagnostic failure; retained while exact context-reader failure is investigated."
+  },
+  "not_run": [
+    "current-header"
+  ],
+  "postfailure_positive_control": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\context-timing-postfailure-legacy-2000946-v1\\result.json",
+    "bytes": 155758,
+    "sha256": "692BA3D1D260FABA5DE9210705042DE392C111A75A2FB122FE0F83332489D9AF"
+  },
+  "fps_recovery": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\context-diagnostic-fps-recovery-2000946-v1\\result.json",
+    "bytes": 83761,
+    "sha256": "0DF3F430E730790BC232B1BD6594B91B0D9DE4C69947084D83993980ABA31774"
+  },
+  "fps_restored_to": 120,
+  "version_only_probe": {
+    "build": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\recipe-lowword-only-2000946-v1\\result.json",
+      "bytes": 2096,
+      "sha256": "E69876CEA218373B246DC90091ABE2BAB18E98A9EFF70FB94166A7EA6D67F4B6"
+    },
+    "native_plan": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\recipe-lowword-only-native-2000946-v1.plan.json",
+      "bytes": 1309,
+      "sha256": "E351FBDBC88D304C16F22837037EEB3F3249C2D22CE713ACA1BEE30E4156474B"
+    },
+    "native": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\recipe-lowword-only-native-2000946-v1\\result.json",
+      "bytes": 98978,
+      "sha256": "5BB07CF17ADE5E32B23C1804BA7543547E10E43871F9DD8A7AC3C8F0507DD9FF"
+    },
+    "actual_recipe_version": 65539,
+    "actual_resource_count": 976,
+    "actual_resource_index_bits": 10,
+    "pose_cache_primary_bones": 75
+  },
+  "asset_binding_audits": [
+    {
+      "report": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\legacy-asset-context-2000946-v1.json",
+        "bytes": 2658,
+        "sha256": "404865AA935212D4BD7CD49FB6D4B776DD329E2E513ACC1F690EAC13E3D2098B"
+      },
+      "rows": [
+        {
+          "label": 450,
+          "pawn": 152,
+          "recipe_version": 65538,
+          "resource_count": 976,
+          "resource_index_bits": 10,
+          "resource_map_context": 2,
+          "asset_table_index": 0,
+          "graph_userdata_bytes": 67073,
+          "graph_userdata_sha256": "5A547011D170D9C66C1562DF5021818E1C3694624646BA8A0B7AF2926E3FFB7F",
+          "layout": {
+            "format_version": 1,
+            "count": 976,
+            "names_end": 67073,
+            "opaque_suffix_bytes": 0,
+            "opaque_suffix_sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+          },
+          "every_ordered_resource_name_matches": true
+        },
+        {
+          "label": 480,
+          "pawn": 152,
+          "recipe_version": 65538,
+          "resource_count": 976,
+          "resource_index_bits": 10,
+          "resource_map_context": 2,
+          "asset_table_index": 0,
+          "graph_userdata_bytes": 67073,
+          "graph_userdata_sha256": "5A547011D170D9C66C1562DF5021818E1C3694624646BA8A0B7AF2926E3FFB7F",
+          "layout": {
+            "format_version": 1,
+            "count": 976,
+            "names_end": 67073,
+            "opaque_suffix_bytes": 0,
+            "opaque_suffix_sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+          },
+          "every_ordered_resource_name_matches": true
+        }
+      ]
+    },
+    {
+      "report": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\genuine-asset-context-2000946-v1.json",
+        "bytes": 2046,
+        "sha256": "267CFD3FA80FBFC6692E5C635EC65C482E51D94BD9FFD4509B5D0A02F4677CB9"
+      },
+      "rows": [
+        {
+          "label": 1051,
+          "pawn": 421,
+          "recipe_version": 65539,
+          "resource_count": 1041,
+          "resource_index_bits": 11,
+          "resource_map_context": 65539,
+          "asset_table_index": 0,
+          "graph_userdata_bytes": 71706,
+          "graph_userdata_sha256": "6B4AA5E5195A24B2403CDB168F5E20A2971B2A9D77381576D150A0BC7FDA5216",
+          "layout": {
+            "format_version": 1,
+            "count": 1041,
+            "names_end": 71706,
+            "opaque_suffix_bytes": 0,
+            "opaque_suffix_sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+          },
+          "every_ordered_resource_name_matches": true
+        }
+      ]
+    },
+    {
+      "report": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\recipe-lowword-only-asset-context-2000946-v1.json",
+        "bytes": 2013,
+        "sha256": "77EA30356F5E207CCD889F504EA403AB65077BF1B313B83F9F5D7B75A910D6D4"
+      },
+      "rows": [
+        {
+          "label": 480,
+          "pawn": 152,
+          "recipe_version": 65539,
+          "resource_count": 976,
+          "resource_index_bits": 10,
+          "resource_map_context": 2,
+          "asset_table_index": 0,
+          "graph_userdata_bytes": 67073,
+          "graph_userdata_sha256": "5A547011D170D9C66C1562DF5021818E1C3694624646BA8A0B7AF2926E3FFB7F",
+          "layout": {
+            "format_version": 1,
+            "count": 976,
+            "names_end": 67073,
+            "opaque_suffix_bytes": 0,
+            "opaque_suffix_sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+          },
+          "every_ordered_resource_name_matches": true
+        }
+      ]
+    }
+  ],
+  "findings": [
+    "Changing the entity recipe low word to 3 does not switch its bound resource table. The controlled native probe remains 976 entries/10 bits with original payload bytes.",
+    "Recorded AnimAssetData worldmodel graph userdata lists exactly the ordered 976 names observed in the legacy native context. Genuine current userdata lists the ordered 1041 names observed in its 11-bit native context. Every index matches the corresponding pinned resource map.",
+    "Retargeted 11-bit payloads were loaded into a demo still carrying the legacy graph table. This mismatch explains why isolated per-pawn index translation is insufficient; do not promote that diagnostic.",
+    "The installed client can run the original legacy-context AG2 stream. A complete current-table migration would need the recorded asset table and every consuming recipe to agree; it is not established as necessary to solve the separate presentation-timing issue.",
+    "Keep the cohort baseline unchanged while tracing header-dependent simulation/presentation timing. Neither this experiment nor a positive simulation tick qualifies seams,original poses or whole-match fidelity."
+  ],
+  "focused_tests_passed": 19,
+  "frames_saved": 0,
+  "process_memory_writes": false,
+  "dll_injection": false,
+  "all_owned_sessions_closed": true,
+  "conversion_qualified": false,
+  "promoted": false,
+  "scratch_retirement": {
+    "plan": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\context-diagnostic-retirement-2000946-v1.plan.json",
+      "bytes": 1889,
+      "sha256": "E4ABB77C2AA9FDA0942641429CAD0467B0A73C27A0982F09B5CF05EC3517D849"
+    },
+    "result": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\context-diagnostic-retirement-2000946-v1.result.json",
+      "bytes": 1315,
+      "sha256": "C4A96702421C766E340E8D0C1A858BFD280E764EB46A6E83E4EEFBC41B626DC0"
+    },
+    "bytes_retired": 38691095,
+    "all_removed": true,
+    "free_bytes": 319289212928
+  }
+}
