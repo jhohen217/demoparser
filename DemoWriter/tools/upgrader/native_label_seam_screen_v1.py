@@ -142,6 +142,8 @@ def same_capture(reference,observation):
     io.require(reference.get('fps_limit')==observation.get('fps_limit')and
                reference.get('fps_limit_control_source')==observation.get('fps_limit_control_source'),
                'Same owned FPS limit and control producer required')
+    io.require(reference.get('shutdown_control_source')==observation.get('shutdown_control_source'),
+               'Same owned shutdown control required')
     io.require(all(reference.get(k)==observation.get(k)for k in('observer_preroll_source','frame_time_control_source')),
                'Same observation-control producers required')
 

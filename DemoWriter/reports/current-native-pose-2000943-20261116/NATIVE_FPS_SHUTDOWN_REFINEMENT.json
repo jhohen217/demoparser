@@ -1,0 +1,160 @@
+{
+  "schema": "owned-fps-shutdown-refinement.2000943.v1",
+  "producer": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\summarize_genuine_c4_continuity_2000943_v1.py",
+    "bytes": 5258,
+    "sha256": "AE6DF48591238E4D8107C658F829493FBBAC1C65386F2AED1EE983E3E66358F7"
+  },
+  "attempts": [
+    {
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-birth-genuine-c4-native-2000943-v1\\result.json",
+        "bytes": 475785,
+        "sha256": "05FD18ECCA1A89CF6495E6A59F7F2F7737B1AF8196C8EE955F89D620A5F1D000"
+      },
+      "state": "failed",
+      "exit_code": 1,
+      "failures": [
+        "Owned native client exit code: 1"
+      ],
+      "shutdown": {
+        "quit_sent": true,
+        "forced_termination": true,
+        "error": "Command '['D:\\\\SteamLibrary\\\\steamapps\\\\common\\\\Counter-Strike Global Offensive\\\\game\\\\bin\\\\win64\\\\cs2.exe', '-insecure', '-novid', '-nojoy', '-nosound', '-windowed', '-w', '1136', '-h', '640', '-console', '-netconport', '31397']' timed out after 20 seconds"
+      },
+      "fps_restored": true,
+      "frame_time_restored": true,
+      "source_unchanged": true,
+      "runtime_unchanged": true,
+      "alias_removed": true
+    },
+    {
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-birth-genuine-c4-native-2000943-v2\\result.json",
+        "bytes": 471399,
+        "sha256": "DC300C1F9597A63F3AA8F3FF4C7F63688C57483FCA134DEFBAC7FB1354EB2C17"
+      },
+      "state": "failed",
+      "exit_code": 1,
+      "failures": [
+        "Owned shutdown: Command '['D:\\\\SteamLibrary\\\\steamapps\\\\common\\\\Counter-Strike Global Offensive\\\\game\\\\bin\\\\win64\\\\cs2.exe', '-insecure', '-novid', '-nojoy', '-nosound', '-windowed', '-w', '1136', '-h', '640', '-console', '-netconport', '31397']' timed out after 20 seconds",
+        "Owned native client exit code: 1"
+      ],
+      "shutdown": {
+        "quit_sent": true,
+        "forced_termination": true,
+        "netcon_bytes_drained": 3105,
+        "netcon_eof": true,
+        "error": "Command '['D:\\\\SteamLibrary\\\\steamapps\\\\common\\\\Counter-Strike Global Offensive\\\\game\\\\bin\\\\win64\\\\cs2.exe', '-insecure', '-novid', '-nojoy', '-nosound', '-windowed', '-w', '1136', '-h', '640', '-console', '-netconport', '31397']' timed out after 20 seconds"
+      },
+      "fps_restored": true,
+      "frame_time_restored": true,
+      "source_unchanged": true,
+      "runtime_unchanged": true,
+      "alias_removed": true
+    },
+    {
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-birth-genuine-c4-native-2000943-v3\\result.json",
+        "bytes": 464265,
+        "sha256": "102DAEE8ECEA348F5BB6AB9C76C48153E7EAE60DDCECC8B4A51A6981A8D4541C"
+      },
+      "state": "failed",
+      "exit_code": 1,
+      "failures": [
+        "Owned shutdown: Command '['D:\\\\SteamLibrary\\\\steamapps\\\\common\\\\Counter-Strike Global Offensive\\\\game\\\\bin\\\\win64\\\\cs2.exe', '-insecure', '-novid', '-nojoy', '-nosound', '-windowed', '-w', '1136', '-h', '640', '-console', '-netconport', '31397']' timed out after 60 seconds",
+        "Owned native client exit code: 1"
+      ],
+      "shutdown": {
+        "quit_sent": true,
+        "forced_termination": true,
+        "netcon_bytes_drained": 3100,
+        "netcon_eof": true,
+        "timeout_seconds": 60,
+        "wait_seconds": 60.0,
+        "error": "Command '['D:\\\\SteamLibrary\\\\steamapps\\\\common\\\\Counter-Strike Global Offensive\\\\game\\\\bin\\\\win64\\\\cs2.exe', '-insecure', '-novid', '-nojoy', '-nosound', '-windowed', '-w', '1136', '-h', '640', '-console', '-netconport', '31397']' timed out after 60 seconds"
+      },
+      "fps_restored": true,
+      "frame_time_restored": true,
+      "source_unchanged": true,
+      "runtime_unchanged": true,
+      "alias_removed": true
+    },
+    {
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-birth-genuine-c4-native-2000943-v4\\result.json",
+        "bytes": 468364,
+        "sha256": "6930D48851C5D930A4D3062D3B4C20B414EC878A7B7C74F82B9E36F7EC71DB0A"
+      },
+      "state": "observations_collected",
+      "exit_code": 0,
+      "failures": [],
+      "shutdown": {
+        "quit_sent": true,
+        "forced_termination": false,
+        "netcon_bytes_drained": 22230,
+        "netcon_eof": true,
+        "timeout_seconds": 20,
+        "wait_seconds": 1.703
+      },
+      "fps_restored": true,
+      "frame_time_restored": true,
+      "source_unchanged": true,
+      "runtime_unchanged": true,
+      "alias_removed": true
+    }
+  ],
+  "fresh_candidate": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-birth-candidate-c4-native-2000943-v1\\result.json",
+    "bytes": 438662,
+    "sha256": "DF41DA3A0A456780DCD833F9DC115ABDB385E61ADB5A986F6242D69EA85D89A2"
+  },
+  "fresh_candidate_shutdown": {
+    "quit_sent": true,
+    "forced_termination": false,
+    "netcon_bytes_drained": 16683,
+    "netcon_eof": true,
+    "timeout_seconds": 20,
+    "wait_seconds": 1.235
+  },
+  "current_sources": [
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\capture_readonly_pose_2000943_v1.py",
+      "bytes": 52512,
+      "sha256": "A2DF02C043FD7B9B9BA2E61ADE92CB1483A9B237331708E5262115D123FB4BDE"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\owned_netcon_shutdown_2000943_v1.py",
+      "bytes": 1614,
+      "sha256": "C5F00F36212E2E28BE560DF45651B9E752CF3713A24BB278D844303787BC5AC2"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\test_owned_netcon_shutdown_2000943_v1.py",
+      "bytes": 1946,
+      "sha256": "EF1793422AD97C39C60D6405B2784E0CF09A703E6648B467754E8E0D39F4DC6D"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\native_pose_repeatability_v1.py",
+      "bytes": 9325,
+      "sha256": "00BB429778F9A7C659714542E1FBEF9D47DA25E895DF8C2B915B67A244B31970"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\native_label_seam_screen_v1.py",
+      "bytes": 14911,
+      "sha256": "551CBEBABD6ECAFA223FA304EA52FCF46BBF1AFB5EFDE287DA4AFB50BC3D34E5"
+    }
+  ],
+  "focused_test_count": 69,
+  "focused_tests_passed": true,
+  "observations": [
+    "Reading NetCon during shutdown exposed engine shutdown completion but did not alone clear the process hang.",
+    "A60second wait also failed; the current timeout remains20seconds.",
+    "Resuming playback briefly after restoring time mode, then allowing2seconds after disconnect, produced natural zero exits in a fresh genuine and converted run.",
+    "Resume and menu-settle changed together; the runs do not isolate which part prevents the hang.",
+    "Nonzero exit, forced termination or changed shutdown helper are rejected rather than counted as a successful capture."
+  ],
+  "all_runs_settings_restored": true,
+  "renderer_qualified": false,
+  "conversion_qualified": false,
+  "promoted": false
+}

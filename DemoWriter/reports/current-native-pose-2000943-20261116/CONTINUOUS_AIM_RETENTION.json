@@ -1,0 +1,51 @@
+{
+  "schema": "continuous-aim-retention-summary.v1",
+  "plan": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-aim-retirement-2000943-v1\\plan.json",
+    "bytes": 3283,
+    "sha256": "9FB90EC74B1D4B475D26DAFDEC484DDC0D70F7E9E363B7AFC7EF6ADAA083B3B4"
+  },
+  "result": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-aim-retirement-2000943-v1\\result.json",
+    "bytes": 938,
+    "sha256": "B538526692366F2FAD196307CB0F0AD7B5A5971AB466597F50D2779896715DE6"
+  },
+  "deleted_bytes": 19223800.0,
+  "deleted": [
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-aim-cache-warmup-2000943-v1\\cache-warm.dem",
+      "bytes": 19032705,
+      "sha256": "ADE3AB2C871C4AF259D01766E952D1889F4BAB3C73CE41AA3A316F42797D6207"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-c4-ak-source-inspection-2000943-v1\\temporary.csv",
+      "bytes": 191095,
+      "sha256": "920EBBF766C10D91A8FEC2044F992159EE578357D8BA9123001695ED7C16D199"
+    }
+  ],
+  "reproduction": [
+    "D:\\demoparser\\.scratch\\demo-upgrader\\pose-baseline-source-build-20261117-v1\\target\\release\\demo-writer.exe",
+    "pose",
+    "D:\\demoparser\\.scratch\\demo-upgrader\\source-timing-timeline-pilot-2000943-v9\\pilot.dem",
+    "--entity",
+    "302",
+    "--from",
+    "1281",
+    "--to",
+    "1874",
+    "--output",
+    "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-c4-ak-source-inspection-2000943-v1\\temporary.csv"
+  ],
+  "candidate_retention_reason": "Current19MiB continuous-prefix.dem and2.44MiB schedule are active native/action/lifetime diagnostic inputs; not promoted. Replace or retire after their successor is audited.",
+  "failed_shutdown_source_archive": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\owned-shutdown-failure-source-2000943-v1\\manifest.json",
+    "bytes": 1230,
+    "sha256": "F3FC9EBA95A8556B093F8D5FA280A3BFEF4111DD19547568BB054658D5C99296"
+  },
+  "preserved": "Original demos, source, v9, current birth-prefix candidate, exact schedules/plans, genuine controls, native JSON measurements and compact reports.",
+  "no_native_processes_at_cleanup": true,
+  "free_drive_bytes": 319293149184,
+  "frames_saved": 0,
+  "conversion_qualified": false,
+  "promoted": false
+}

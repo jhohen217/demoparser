@@ -1,0 +1,77 @@
+{
+  "schema": "continuous-birth-native-playback-summary.2000943.v1",
+  "candidate": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-c4-ak-aim-2000943-v1\\continuous-prefix.dem",
+    "bytes": 19094338,
+    "sha256": "130C84BB8BB5AC68FC04A3F978C97B40AD706386E49C0577269AA8E0D84B2675"
+  },
+  "full_playback": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-birth-full-playback-2000943-v1\\result.json",
+    "bytes": 64523,
+    "sha256": "96B7551B0CE396FAD1D324D8FD57EFE025D7EB347AF520702B6237644D25DF47"
+  },
+  "exact_seek_gate": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-birth-exact-seeks-2000943-v1\\result.json",
+    "bytes": 28774,
+    "sha256": "4DF2FF1C251823ADFBBA1C2DA9F2848457D2488992A8BC22B962E91DCBB7E791"
+  },
+  "natural_eof_observed": true,
+  "acknowledged_seeks": [
+    1,
+    1281,
+    1285,
+    1760,
+    1773,
+    1874,
+    3841,
+    6200,
+    1000
+  ],
+  "exact_paused_seeks": [
+    {
+      "target": 1281,
+      "actual": 1281,
+      "stable": true
+    },
+    {
+      "target": 1285,
+      "actual": 1285,
+      "stable": true
+    },
+    {
+      "target": 1760,
+      "actual": 1760,
+      "stable": true
+    },
+    {
+      "target": 1773,
+      "actual": 1773,
+      "stable": true
+    },
+    {
+      "target": 1874,
+      "actual": 1874,
+      "stable": true
+    },
+    {
+      "target": 6200,
+      "actual": 6200,
+      "stable": true
+    },
+    {
+      "target": 1281,
+      "actual": 1281,
+      "stable": true
+    }
+  ],
+  "both_processes_closed_naturally_zero": true,
+  "unchanged_source_runtime_and_version": true,
+  "both_owned_aliases_retired": true,
+  "frames_saved": 0,
+  "dll_injection": false,
+  "process_memory_writes": 0,
+  "engine_function_calls": 0,
+  "scope": "Native file traversal and exact paused labels only. One pawn has a diagnostic590-update Aim/cache prefix and a1874 restoration. Full animation/seam/presentation qualification and production integration remain incomplete.",
+  "conversion_qualified": false,
+  "promoted": false
+}

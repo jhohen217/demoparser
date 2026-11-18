@@ -231,6 +231,7 @@ def main(argv=None):
         io.require(len(actors)==1,'Task pose-cache requires one explicit actor')
         report['task_pose_cache_source']=io.pin(Path(__file__).with_name('readonly_task_pose_cache_2000943_v1.py'))
     frame_controls=[]
+    report['shutdown_control_source']=io.pin(Path(__file__).with_name('owned_netcon_shutdown_2000943_v1.py'))
     fps_controls=[]
     if args.fps_limit is not None:
         report['owned_fps_limit_controls']=fps_controls
@@ -618,8 +619,10 @@ def main(argv=None):
                            'Owned client unavailable for FPS limit restoration')
                 # Measurements are complete. Leave playback after restoring its
                 # time mode, then verify the original client FPS setting.
+                send('demo_resume');read(.5)
+                report['demo_resumed_for_cleanup']=True
                 cleanup_disconnect=True
-                send('disconnect');read(.5)
+                send('disconnect');read(2)
                 report['demo_disconnected_for_fps_restore']=True
                 from .owned_fps_limit_2000943_v1 import restore as restore_fps_limit
                 restore_fps_limit(send,read,fps_controls)
@@ -629,12 +632,11 @@ def main(argv=None):
         if process and process.poll() is None:
             report['owned_shutdown']=dict(quit_sent=False,forced_termination=False)
             try:
-                if connection:
-                    send('quit')
-                    report['owned_shutdown']['quit_sent']=True
-                process.wait(timeout=20)
+                from .owned_netcon_shutdown_2000943_v1 import quit_and_wait
+                quit_and_wait(process,connection,send,log,report['owned_shutdown'])
             except Exception as error:
                 report['owned_shutdown'].update(forced_termination=True,error=str(error))
+                report['state']='failed';report['failures'].append('Owned shutdown: '+str(error))
                 process.terminate(); process.wait(timeout=20)
         if connection:
             connection.close()
@@ -646,6 +648,9 @@ def main(argv=None):
         if process is not None and process.returncode!=0:
             report['state']='failed'
             report['failures'].append('Owned native client exit code: '+str(process.returncode))
+        report['shutdown_control_source_unchanged']=io.pin(report['shutdown_control_source']['path'])==report['shutdown_control_source']
+        if not report['shutdown_control_source_unchanged']:
+            report['state']='failed';report['failures'].append('Owned shutdown control changed during capture')
         if alias.exists() and os.path.samefile(alias, demo) and pin_demo(alias)['sha256'] == expected_sha:
             subprocess.run(['powershell.exe', '-NoProfile', '-Command',
                             'Remove-Item -LiteralPath $env:POSE_OWNED_ALIAS -ErrorAction Stop'],

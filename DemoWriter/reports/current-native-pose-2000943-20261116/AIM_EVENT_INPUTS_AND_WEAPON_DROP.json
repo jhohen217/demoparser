@@ -1,0 +1,71 @@
+{
+  "schema": "aim-event-inputs-and-weapon-drop-summary.2000943.v1",
+  "event_catalog_qualification": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\aim-event-catalog-validation-2000943-v1\\qualification.json",
+    "bytes": 2937,
+    "sha256": "CADE0638B77FABE7E97571CA1E0A33499406E94C77F25F4C25B4B65535D4C489"
+  },
+  "static_binding": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\aim-weapon-drop-binding-2000943-v1\\evidence.json",
+    "bytes": 12451,
+    "sha256": "7A5946378BD58098EAC719E1C18C4866978B2F838D472846DACB543B8A01243F"
+  },
+  "client": {
+    "path": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\bin\\win64\\client.dll",
+    "bytes": 39120536,
+    "sha256": "99A6720B29D8B477D55F0A2D7FD4333B5DF13F354BA723804E996BEAD1231AA8"
+  },
+  "source_action_filter": [
+    "action_deploy",
+    "action_reload",
+    "action_reload_silent",
+    "action_silencer_attach",
+    "action_silencer_detach"
+  ],
+  "catalog_clips": 981,
+  "event_windows": {
+    "WPN_IK_ACTION_ENDING": 287,
+    "WPN_DISABLE_HAND_IK": 4
+  },
+  "all_9310_deployment_lifecycle_fields_exact": true,
+  "weapon_drop": {
+    "control": "weapon_drop_amount",
+    "definition_index": 38,
+    "node_pointer_member": "0x68",
+    "constructor_input_offset": "0x18",
+    "task_member": "0x7c",
+    "range": [
+      -10,
+      10
+    ],
+    "wire_bits": 8
+  },
+  "crouch": {
+    "control": "move_crouch_amount_eased",
+    "definition_index": 64,
+    "node_pointer_member": "0x58",
+    "constructor_input_offset": "0x10",
+    "task_member": "0x88",
+    "range": [
+      0,
+      1
+    ],
+    "wire_bits": 8
+  },
+  "sources": [
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\body_aim_event_inputs_v1.py",
+      "bytes": 3619,
+      "sha256": "F3A9F8B70B515433F7FD56338C1CB945A7930AE5AFE2BD99ACDFEA55D06A7D60"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\test_body_aim_event_inputs_v1.py",
+      "bytes": 2138,
+      "sha256": "EA03127C8FFBB1CB2F8F6A75B52E8C3A9D5BBAF9EFBF2D7F6B73626A2D4F7055"
+    }
+  ],
+  "scope": "Generic event inputs accept explicit source action IDs across weapon classes. Native reload/silencer/throw controls and source action-ID reconstruction remain to be qualified. Weapon drop and crouch are now statically distinguished; legacy common fields remain preserved.",
+  "native_other_actions_qualified": false,
+  "conversion_qualified": false,
+  "promoted": false
+}

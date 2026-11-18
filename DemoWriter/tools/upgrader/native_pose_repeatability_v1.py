@@ -51,6 +51,10 @@ def samples(report):
     if report.get('fps_limit')is not None:
         io.require(report.get('fps_limit_controls_restored')is True and report.get('fps_limit_source_unchanged')is True,
                    'Unchanged and restored owned FPS limit required')
+    if report.get('shutdown_control_source'):
+        io.require(report.get('shutdown_control_source_unchanged')is True,'Unchanged owned shutdown control required')
+    io.require(not report.get('owned_shutdown',{}).get('forced_termination',False),
+               'Natural owned client shutdown required')
     result={}
     for s in report['samples']:
         io.require(not s['errors']and not s.get('scene_errors')and len(s['actors'])==1 and
@@ -80,6 +84,7 @@ def compare(left,right):
         left.get('fixed_frame_time')==right.get('fixed_frame_time')and
         left.get('fps_limit')==right.get('fps_limit')and
         left.get('fps_limit_control_source')==right.get('fps_limit_control_source')and
+        left.get('shutdown_control_source')==right.get('shutdown_control_source')and
         left.get('frame_time_control_source')==right.get('frame_time_control_source'),
         'Same candidate, capture/reader, runtime, cameras and observation settings required')
     a,b=samples(left),samples(right);io.require(set(a)==set(b),'Same complete repeat schedule required')
