@@ -1,0 +1,3840 @@
+{
+  "schema": "entry-control-motion-progress.2000946.v1",
+  "controls": [
+    {
+      "role": "Active backward Phoenix/AK reference input",
+      "recording": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\backward-aim-control-2000946-v2\\source-control.dem",
+        "bytes": 1463328,
+        "sha256": "16598A01091FBD718F699C7A6B4BE4CA4CEDC2EC607B695BF37D556D12437FE2"
+      },
+      "control": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\backward-aim-control-2000946-v2\\result.json",
+        "bytes": 614541,
+        "sha256": "9E17CF91633407E53B3FEB48CC8DC6D7E74173FE5B9753C4D3CF2708592DB998"
+      },
+      "plan": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\backward_aim-control-2000946-v1.plan.json",
+        "bytes": 2608,
+        "sha256": "F8E5F9F12041D229467B115F9BDA126406DD1BA4C85098F97E50CE21DF5F4E7F"
+      },
+      "timeline": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\backward-aim-control-2000946-v2.timeline.json",
+        "bytes": 321413,
+        "sha256": "299F24D30D2797127D4CC54F792CCE12634E1150BBCA371C55A831867C338511"
+      },
+      "motion": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\backward-aim-control-2000946-v2.motion.json",
+        "bytes": 2553480,
+        "sha256": "91191E3B4FB7162B7EDBB37A352C62463E701527BD86B3B899D35A87A35E013F"
+      },
+      "closed_and_restored": true,
+      "windows": [
+        {
+          "case": "backward_aim_amp_1_25",
+          "repeat": 0,
+          "recorded_packet_rows": 100,
+          "transitions": [
+            {
+              "tick": 1027,
+              "server_tick": 1183,
+              "active_wire_handle": 10027487,
+              "class_name": "CAK47",
+              "item": 7,
+              "gameplay_state": 50,
+              "opening_observation": true
+            }
+          ],
+          "median_planar_step_per_server_tick": 3.3159875301956228
+        },
+        {
+          "case": "backward_aim_amp_1_25",
+          "repeat": 1,
+          "recorded_packet_rows": 104,
+          "transitions": [
+            {
+              "tick": 1368,
+              "server_tick": 1524,
+              "active_wire_handle": 10027487,
+              "class_name": "CAK47",
+              "item": 7,
+              "gameplay_state": 50,
+              "opening_observation": true
+            }
+          ],
+          "median_planar_step_per_server_tick": 3.316055783695976
+        },
+        {
+          "case": "backward_aim_amp_1_25",
+          "repeat": 2,
+          "recorded_packet_rows": 100,
+          "transitions": [
+            {
+              "tick": 1713,
+              "server_tick": 1869,
+              "active_wire_handle": 10027487,
+              "class_name": "CAK47",
+              "item": 7,
+              "gameplay_state": 50,
+              "opening_observation": true
+            }
+          ],
+          "median_planar_step_per_server_tick": 3.294864399507456
+        },
+        {
+          "case": "backward_aim_amp_1_25",
+          "repeat": 3,
+          "recorded_packet_rows": 102,
+          "transitions": [
+            {
+              "tick": 2055,
+              "server_tick": 2211,
+              "active_wire_handle": 10027487,
+              "class_name": "CAK47",
+              "item": 7,
+              "gameplay_state": 50,
+              "opening_observation": true
+            }
+          ],
+          "median_planar_step_per_server_tick": 3.3156953188519593
+        },
+        {
+          "case": "backward_aim_amp_1_25",
+          "repeat": 4,
+          "recorded_packet_rows": 102,
+          "transitions": [
+            {
+              "tick": 2397,
+              "server_tick": 2553,
+              "active_wire_handle": 10027487,
+              "class_name": "CAK47",
+              "item": 7,
+              "gameplay_state": 50,
+              "opening_observation": true
+            }
+          ],
+          "median_planar_step_per_server_tick": 3.3160102473838915
+        },
+        {
+          "case": "backward_aim_amp_2_5",
+          "repeat": 0,
+          "recorded_packet_rows": 103,
+          "transitions": [
+            {
+              "tick": 2740,
+              "server_tick": 2896,
+              "active_wire_handle": 10027487,
+              "class_name": "CAK47",
+              "item": 7,
+              "gameplay_state": 50,
+              "opening_observation": true
+            }
+          ],
+          "median_planar_step_per_server_tick": 3.325476125087332
+        },
+        {
+          "case": "backward_aim_amp_2_5",
+          "repeat": 1,
+          "recorded_packet_rows": 102,
+          "transitions": [
+            {
+              "tick": 3084,
+              "server_tick": 3240,
+              "active_wire_handle": 10027487,
+              "class_name": "CAK47",
+              "item": 7,
+              "gameplay_state": 50,
+              "opening_observation": true
+            }
+          ],
+          "median_planar_step_per_server_tick": 3.314905934855232
+        },
+        {
+          "case": "backward_aim_amp_2_5",
+          "repeat": 2,
+          "recorded_packet_rows": 104,
+          "transitions": [
+            {
+              "tick": 3427,
+              "server_tick": 3583,
+              "active_wire_handle": 10027487,
+              "class_name": "CAK47",
+              "item": 7,
+              "gameplay_state": 50,
+              "opening_observation": true
+            }
+          ],
+          "median_planar_step_per_server_tick": 3.3152244502780013
+        },
+        {
+          "case": "backward_aim_amp_2_5",
+          "repeat": 3,
+          "recorded_packet_rows": 102,
+          "transitions": [
+            {
+              "tick": 3772,
+              "server_tick": 3928,
+              "active_wire_handle": 10027487,
+              "class_name": "CAK47",
+              "item": 7,
+              "gameplay_state": 50,
+              "opening_observation": true
+            }
+          ],
+          "median_planar_step_per_server_tick": 3.314521961570704
+        },
+        {
+          "case": "backward_aim_amp_2_5",
+          "repeat": 4,
+          "recorded_packet_rows": 101,
+          "transitions": [
+            {
+              "tick": 4117,
+              "server_tick": 4273,
+              "active_wire_handle": 10027487,
+              "class_name": "CAK47",
+              "item": 7,
+              "gameplay_state": 50,
+              "opening_observation": true
+            }
+          ],
+          "median_planar_step_per_server_tick": 3.325589415396267
+        },
+        {
+          "case": "backward_aim_amp_5_0",
+          "repeat": 0,
+          "recorded_packet_rows": 103,
+          "transitions": [
+            {
+              "tick": 4461,
+              "server_tick": 4617,
+              "active_wire_handle": 10027487,
+              "class_name": "CAK47",
+              "item": 7,
+              "gameplay_state": 50,
+              "opening_observation": true
+            }
+          ],
+          "median_planar_step_per_server_tick": 3.3210355604841206
+        },
+        {
+          "case": "backward_aim_amp_5_0",
+          "repeat": 1,
+          "recorded_packet_rows": 101,
+          "transitions": [
+            {
+              "tick": 4807,
+              "server_tick": 4963,
+              "active_wire_handle": 10027487,
+              "class_name": "CAK47",
+              "item": 7,
+              "gameplay_state": 50,
+              "opening_observation": true
+            }
+          ],
+          "median_planar_step_per_server_tick": 3.3022900990221906
+        },
+        {
+          "case": "backward_aim_amp_5_0",
+          "repeat": 2,
+          "recorded_packet_rows": 102,
+          "transitions": [
+            {
+              "tick": 5149,
+              "server_tick": 5305,
+              "active_wire_handle": 10027487,
+              "class_name": "CAK47",
+              "item": 7,
+              "gameplay_state": 50,
+              "opening_observation": true
+            }
+          ],
+          "median_planar_step_per_server_tick": 3.331036571711944
+        },
+        {
+          "case": "backward_aim_amp_5_0",
+          "repeat": 3,
+          "recorded_packet_rows": 101,
+          "transitions": [
+            {
+              "tick": 5494,
+              "server_tick": 5650,
+              "active_wire_handle": 10027487,
+              "class_name": "CAK47",
+              "item": 7,
+              "gameplay_state": 50,
+              "opening_observation": true
+            }
+          ],
+          "median_planar_step_per_server_tick": 3.3205641138215287
+        },
+        {
+          "case": "backward_aim_amp_5_0",
+          "repeat": 4,
+          "recorded_packet_rows": 102,
+          "transitions": [
+            {
+              "tick": 5837,
+              "server_tick": 5993,
+              "active_wire_handle": 10027487,
+              "class_name": "CAK47",
+              "item": 7,
+              "gameplay_state": 50,
+              "opening_observation": true
+            }
+          ],
+          "median_planar_step_per_server_tick": 3.3307890499448876
+        }
+      ],
+      "native_reference_qualified": false,
+      "retention_reason": "Untouched canonical input and complete source-motion context for the stated role. No raw frames/runtime copies. Current reference calibration and independent admission are pending."
+    },
+    {
+      "role": "Wall-limited baseline and pinned follow-up-plan evidence;retire raw numeric output after replacement native reference qualification",
+      "recording": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\early-draw-strafe-aim-control-2000946-v2\\source-control.dem",
+        "bytes": 1380027,
+        "sha256": "D8B364DC2B84B32EA2142351955F8135A4D241B1C34EAE24EB7C1E23CFE4AC3C"
+      },
+      "control": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\early-draw-strafe-aim-control-2000946-v2\\result.json",
+        "bytes": 561800,
+        "sha256": "E4A3E7628C29DCEA25CC7F6E0469704C7809A622B6C6198E221BDDEC0601CB5D"
+      },
+      "plan": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\early_draw_strafe_aim-control-2000946-v1.plan.json",
+        "bytes": 3978,
+        "sha256": "725F493AC2B8A9814B45BA51E31D5B46F55F918845A36E0B6A9CCEB7B12215B3"
+      },
+      "timeline": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\early-draw-strafe-aim-control-2000946-v2.timeline.json",
+        "bytes": 221363,
+        "sha256": "B3B307226D89D513D4B5B18DD67C554202C48904CD41EC8842C9678538646992"
+      },
+      "motion": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\early-draw-strafe-aim-control-2000946-v2.motion.json",
+        "bytes": 1597066,
+        "sha256": "9F7A1ADD98D2AA83CBB0340216555E5A3E2538BAB5CF4909EBAA5980264FF739"
+      },
+      "closed_and_restored": true,
+      "windows": [
+        {
+          "case": "early_draw_strafe_aim_amp_1_25",
+          "repeat": 0,
+          "recorded_packet_rows": 64,
+          "transitions": [
+            {
+              "tick": 1014,
+              "server_tick": 1173,
+              "active_wire_handle": 9060831,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 50,
+              "opening_observation": true
+            },
+            {
+              "tick": 1031,
+              "server_tick": 1190,
+              "active_wire_handle": 9060831,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 100,
+              "opening_observation": false
+            },
+            {
+              "tick": 1037,
+              "server_tick": 1196,
+              "active_wire_handle": 7209436,
+              "class_name": "CKnife",
+              "item": 59,
+              "gameplay_state": 11,
+              "opening_observation": false
+            },
+            {
+              "tick": 1040,
+              "server_tick": 1199,
+              "active_wire_handle": 9060831,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 11,
+              "opening_observation": false
+            }
+          ],
+          "median_planar_step_per_server_tick": 0.010499999999979082,
+          "six_tick_after_draw_label": 1046,
+          "six_tick_motion": {
+            "origin": [
+              -1946.28259,
+              -964.295837,
+              -415.96875
+            ],
+            "previous_origin": [
+              -1946.652954,
+              -964.65924,
+              -415.96875
+            ],
+            "elapsed_server_ticks": 1,
+            "eye_angle_max_step_per_server_tick": 0.8891900000000135,
+            "body_yaw_change_degrees": -0.38281999999998106,
+            "eye_yaw_change_degrees": -0.8891900000000135,
+            "duck_amount_change": 0.0,
+            "planar_step_per_server_tick": 0.5188749684701264,
+            "world_step_per_server_tick": 0.5188749684701264,
+            "movement_relative_body_degrees": -90.73132942716808,
+            "movement_relative_eye_degrees": -89.11359942716805
+          },
+          "grounded_six_tick": true,
+          "firing_state_transition_count": 1
+        },
+        {
+          "case": "early_draw_strafe_aim_amp_1_25",
+          "repeat": 1,
+          "recorded_packet_rows": 64,
+          "transitions": [
+            {
+              "tick": 1319,
+              "server_tick": 1478,
+              "active_wire_handle": 9060831,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 50,
+              "opening_observation": true
+            },
+            {
+              "tick": 1337,
+              "server_tick": 1496,
+              "active_wire_handle": 9060831,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 100,
+              "opening_observation": false
+            },
+            {
+              "tick": 1342,
+              "server_tick": 1501,
+              "active_wire_handle": 7209436,
+              "class_name": "CKnife",
+              "item": 59,
+              "gameplay_state": 11,
+              "opening_observation": false
+            },
+            {
+              "tick": 1345,
+              "server_tick": 1504,
+              "active_wire_handle": 9060831,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 11,
+              "opening_observation": false
+            }
+          ],
+          "median_planar_step_per_server_tick": 0.011169499999937216,
+          "six_tick_after_draw_label": 1351,
+          "six_tick_motion": {
+            "origin": [
+              -1945.7930900000001,
+              -963.815735,
+              -415.96875
+            ],
+            "previous_origin": [
+              -1946.28259,
+              -964.295837,
+              -415.96875
+            ],
+            "elapsed_server_ticks": 1,
+            "eye_angle_max_step_per_server_tick": 0.878200000000021,
+            "body_yaw_change_degrees": -0.8874800000000107,
+            "eye_yaw_change_degrees": -0.878200000000021,
+            "duck_amount_change": 0.0,
+            "planar_step_per_server_tick": 0.6856443541690529,
+            "world_step_per_server_tick": 0.6856443541690529,
+            "movement_relative_body_degrees": -89.29018978929402,
+            "movement_relative_eye_degrees": -89.12539978929401
+          },
+          "grounded_six_tick": true,
+          "firing_state_transition_count": 1
+        },
+        {
+          "case": "early_draw_strafe_aim_amp_1_25",
+          "repeat": 2,
+          "recorded_packet_rows": 64,
+          "transitions": [
+            {
+              "tick": 1624,
+              "server_tick": 1783,
+              "active_wire_handle": 9060831,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 50,
+              "opening_observation": true
+            },
+            {
+              "tick": 1642,
+              "server_tick": 1801,
+              "active_wire_handle": 9060831,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 100,
+              "opening_observation": false
+            },
+            {
+              "tick": 1646,
+              "server_tick": 1805,
+              "active_wire_handle": 7209436,
+              "class_name": "CKnife",
+              "item": 59,
+              "gameplay_state": 11,
+              "opening_observation": false
+            },
+            {
+              "tick": 1651,
+              "server_tick": 1810,
+              "active_wire_handle": 9060831,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 11,
+              "opening_observation": false
+            }
+          ],
+          "median_planar_step_per_server_tick": 0.011474000000021078,
+          "six_tick_after_draw_label": 1657,
+          "six_tick_motion": {
+            "origin": [
+              -1945.27698,
+              -963.17871,
+              -415.96875
+            ],
+            "previous_origin": [
+              -1945.7930900000001,
+              -963.815735,
+              -415.96875
+            ],
+            "elapsed_server_ticks": 1,
+            "eye_angle_max_step_per_server_tick": 0.0,
+            "body_yaw_change_degrees": -0.09304000000000201,
+            "eye_yaw_change_degrees": 0.0,
+            "duck_amount_change": 0.0,
+            "planar_step_per_server_tick": 0.8198599775114159,
+            "world_step_per_server_tick": 0.8198599775114159,
+            "movement_relative_body_degrees": -83.71426557363299,
+            "movement_relative_eye_degrees": -82.58404557363298
+          },
+          "grounded_six_tick": true,
+          "firing_state_transition_count": 1
+        },
+        {
+          "case": "early_draw_strafe_aim_amp_1_25",
+          "repeat": 3,
+          "recorded_packet_rows": 65,
+          "transitions": [
+            {
+              "tick": 1932,
+              "server_tick": 2091,
+              "active_wire_handle": 9060831,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 50,
+              "opening_observation": true
+            },
+            {
+              "tick": 1949,
+              "server_tick": 2108,
+              "active_wire_handle": 9060831,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 100,
+              "opening_observation": false
+            },
+            {
+              "tick": 1956,
+              "server_tick": 2115,
+              "active_wire_handle": 7209436,
+              "class_name": "CKnife",
+              "item": 59,
+              "gameplay_state": 11,
+              "opening_observation": false
+            },
+            {
+              "tick": 1959,
+              "server_tick": 2118,
+              "active_wire_handle": 9060831,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 11,
+              "opening_observation": false
+            }
+          ],
+          "median_planar_step_per_server_tick": 0.010375000000067303,
+          "six_tick_after_draw_label": 1965,
+          "six_tick_motion": {
+            "origin": [
+              -1946.28027,
+              -964.298462,
+              -415.96875
+            ],
+            "previous_origin": [
+              -1946.651855,
+              -964.660706,
+              -415.96875
+            ],
+            "elapsed_server_ticks": 1,
+            "eye_angle_max_step_per_server_tick": 0.695920000000001,
+            "body_yaw_change_degrees": -0.594300000000004,
+            "eye_yaw_change_degrees": -0.695920000000001,
+            "duck_amount_change": 0.0,
+            "planar_step_per_server_tick": 0.5189374988966344,
+            "world_step_per_server_tick": 0.5189374988966344,
+            "movement_relative_body_degrees": -87.83026566872556,
+            "movement_relative_eye_degrees": -89.29935566872555
+          },
+          "grounded_six_tick": true,
+          "firing_state_transition_count": 1
+        },
+        {
+          "case": "early_draw_strafe_aim_amp_1_25",
+          "repeat": 4,
+          "recorded_packet_rows": 65,
+          "transitions": [
+            {
+              "tick": 2240,
+              "server_tick": 2399,
+              "active_wire_handle": 9060831,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 50,
+              "opening_observation": true
+            },
+            {
+              "tick": 2257,
+              "server_tick": 2416,
+              "active_wire_handle": 9060831,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 100,
+              "opening_observation": false
+            },
+            {
+              "tick": 2263,
+              "server_tick": 2422,
+              "active_wire_handle": 7209436,
+              "class_name": "CKnife",
+              "item": 59,
+              "gameplay_state": 11,
+              "opening_observation": false
+            },
+            {
+              "tick": 2268,
+              "server_tick": 2427,
+              "active_wire_handle": 9060831,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 11,
+              "opening_observation": false
+            }
+          ],
+          "median_planar_step_per_server_tick": 0.01086499999996704,
+          "six_tick_after_draw_label": 2274,
+          "six_tick_motion": {
+            "origin": [
+              -1944.54968,
+              -962.462708,
+              -415.96875
+            ],
+            "previous_origin": [
+              -1945.18494,
+              -963.21692,
+              -415.96875
+            ],
+            "elapsed_server_ticks": 1,
+            "eye_angle_max_step_per_server_tick": 0.24957000000000562,
+            "body_yaw_change_degrees": 0.1977600000000166,
+            "eye_yaw_change_degrees": 0.24957000000000562,
+            "duck_amount_change": 0.0,
+            "planar_step_per_server_tick": 0.9860988837555433,
+            "world_step_per_server_tick": 0.9860988837555433,
+            "movement_relative_body_degrees": -84.5761077211626,
+            "movement_relative_eye_degrees": -83.92650772116258
+          },
+          "grounded_six_tick": true,
+          "firing_state_transition_count": 1
+        },
+        {
+          "case": "early_draw_strafe_aim_amp_2_5",
+          "repeat": 0,
+          "recorded_packet_rows": 65,
+          "transitions": [
+            {
+              "tick": 2548,
+              "server_tick": 2707,
+              "active_wire_handle": 9060831,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 801,
+              "opening_observation": true
+            },
+            {
+              "tick": 2570,
+              "server_tick": 2729,
+              "active_wire_handle": 7209436,
+              "class_name": "CKnife",
+              "item": 59,
+              "gameplay_state": 11,
+              "opening_observation": false
+            },
+            {
+              "tick": 2574,
+              "server_tick": 2733,
+              "active_wire_handle": 9060831,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 11,
+              "opening_observation": false
+            }
+          ],
+          "median_planar_step_per_server_tick": 0.0140360000000328,
+          "six_tick_after_draw_label": 2580,
+          "six_tick_motion": {
+            "origin": [
+              -1945.21167,
+              -963.190613,
+              -415.96875
+            ],
+            "previous_origin": [
+              -1945.81433,
+              -963.794434,
+              -415.96875
+            ],
+            "elapsed_server_ticks": 1,
+            "eye_angle_max_step_per_server_tick": 0.9784500000000094,
+            "body_yaw_change_degrees": -0.9784500000000094,
+            "eye_yaw_change_degrees": -0.9784500000000094,
+            "duck_amount_change": 0.0,
+            "planar_step_per_server_tick": 0.8531112914743683,
+            "world_step_per_server_tick": 0.8531112914743683,
+            "movement_relative_body_degrees": -88.51493413007506,
+            "movement_relative_eye_degrees": -88.51493413007506
+          },
+          "grounded_six_tick": true,
+          "firing_state_transition_count": 0
+        },
+        {
+          "case": "early_draw_strafe_aim_amp_2_5",
+          "repeat": 1,
+          "recorded_packet_rows": 64,
+          "transitions": [
+            {
+              "tick": 2856,
+              "server_tick": 3015,
+              "active_wire_handle": 9060831,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 50,
+              "opening_observation": true
+            },
+            {
+              "tick": 2873,
+              "server_tick": 3032,
+              "active_wire_handle": 9060831,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 100,
+              "opening_observation": false
+            },
+            {
+              "tick": 2880,
+              "server_tick": 3039,
+              "active_wire_handle": 7209436,
+              "class_name": "CKnife",
+              "item": 59,
+              "gameplay_state": 11,
+              "opening_observation": false
+            },
+            {
+              "tick": 2882,
+              "server_tick": 3041,
+              "active_wire_handle": 9060831,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 11,
+              "opening_observation": false
+            }
+          ],
+          "median_planar_step_per_server_tick": 0.014830063024779214,
+          "six_tick_after_draw_label": 2888,
+          "six_tick_motion": {
+            "origin": [
+              -1944.59021,
+              -962.42157,
+              -415.96875
+            ],
+            "previous_origin": [
+              -1945.2168,
+              -963.184998,
+              -415.96875
+            ],
+            "elapsed_server_ticks": 1,
+            "eye_angle_max_step_per_server_tick": 0.0,
+            "body_yaw_change_degrees": -0.24718999999998914,
+            "eye_yaw_change_degrees": 0.0,
+            "duck_amount_change": 0.0,
+            "planar_step_per_server_tick": 0.9876423134332475,
+            "world_step_per_server_tick": 0.9876423134332475,
+            "movement_relative_body_degrees": -83.7638679784983,
+            "movement_relative_eye_degrees": -82.94779797849827
+          },
+          "grounded_six_tick": true,
+          "firing_state_transition_count": 1
+        },
+        {
+          "case": "early_draw_strafe_aim_amp_2_5",
+          "repeat": 2,
+          "recorded_packet_rows": 64,
+          "transitions": [
+            {
+              "tick": 3163,
+              "server_tick": 3322,
+              "active_wire_handle": 9060831,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 50,
+              "opening_observation": true
+            },
+            {
+              "tick": 3180,
+              "server_tick": 3339,
+              "active_wire_handle": 9060831,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 100,
+              "opening_observation": false
+            },
+            {
+              "tick": 3186,
+              "server_tick": 3345,
+              "active_wire_handle": 7209436,
+              "class_name": "CKnife",
+              "item": 59,
+              "gameplay_state": 11,
+              "opening_observation": false
+            },
+            {
+              "tick": 3189,
+              "server_tick": 3348,
+              "active_wire_handle": 9060831,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 11,
+              "opening_observation": false
+            }
+          ],
+          "median_planar_step_per_server_tick": 0.014039064102296819,
+          "six_tick_after_draw_label": 3195,
+          "six_tick_motion": {
+            "origin": [
+              -1946.29358,
+              -964.28473,
+              -415.96875
+            ],
+            "previous_origin": [
+              -1946.6582,
+              -964.65393,
+              -415.96875
+            ],
+            "elapsed_server_ticks": 1,
+            "eye_angle_max_step_per_server_tick": 1.7787500000000023,
+            "body_yaw_change_degrees": -1.100340000000017,
+            "eye_yaw_change_degrees": -1.7787500000000023,
+            "duck_amount_change": 0.0,
+            "planar_step_per_server_tick": 0.5188992044704124,
+            "world_step_per_server_tick": 0.5188992044704124,
+            "movement_relative_body_degrees": -86.82270377356929,
+            "movement_relative_eye_degrees": -88.21247377356929
+          },
+          "grounded_six_tick": true,
+          "firing_state_transition_count": 1
+        },
+        {
+          "case": "early_draw_strafe_aim_amp_2_5",
+          "repeat": 3,
+          "recorded_packet_rows": 65,
+          "transitions": [
+            {
+              "tick": 3469,
+              "server_tick": 3628,
+              "active_wire_handle": 9060831,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 50,
+              "opening_observation": true
+            },
+            {
+              "tick": 3487,
+              "server_tick": 3646,
+              "active_wire_handle": 9060831,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 100,
+              "opening_observation": false
+            },
+            {
+              "tick": 3491,
+              "server_tick": 3650,
+              "active_wire_handle": 7209436,
+              "class_name": "CKnife",
+              "item": 59,
+              "gameplay_state": 11,
+              "opening_observation": false
+            },
+            {
+              "tick": 3496,
+              "server_tick": 3655,
+              "active_wire_handle": 9060831,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 11,
+              "opening_observation": false
+            }
+          ],
+          "median_planar_step_per_server_tick": 0.0,
+          "six_tick_after_draw_label": 3502,
+          "six_tick_motion": {
+            "origin": [
+              -1945.3023699999999,
+              -963.151733,
+              -415.96875
+            ],
+            "previous_origin": [
+              -1945.81079,
+              -963.796997,
+              -415.96875
+            ],
+            "elapsed_server_ticks": 1,
+            "eye_angle_max_step_per_server_tick": 0.0,
+            "body_yaw_change_degrees": -0.5421200000000113,
+            "eye_yaw_change_degrees": 0.0,
+            "duck_amount_change": 0.0,
+            "planar_step_per_server_tick": 0.8214965161801437,
+            "world_step_per_server_tick": 0.8214965161801437,
+            "movement_relative_body_degrees": -81.481078676276,
+            "movement_relative_eye_degrees": -81.80554867627599
+          },
+          "grounded_six_tick": true,
+          "firing_state_transition_count": 1
+        },
+        {
+          "case": "early_draw_strafe_aim_amp_2_5",
+          "repeat": 4,
+          "recorded_packet_rows": 65,
+          "transitions": [
+            {
+              "tick": 3775,
+              "server_tick": 3934,
+              "active_wire_handle": 9060831,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 50,
+              "opening_observation": true
+            },
+            {
+              "tick": 3793,
+              "server_tick": 3952,
+              "active_wire_handle": 9060831,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 100,
+              "opening_observation": false
+            },
+            {
+              "tick": 3798,
+              "server_tick": 3957,
+              "active_wire_handle": 7209436,
+              "class_name": "CKnife",
+              "item": 59,
+              "gameplay_state": 11,
+              "opening_observation": false
+            },
+            {
+              "tick": 3801,
+              "server_tick": 3960,
+              "active_wire_handle": 9060831,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 11,
+              "opening_observation": false
+            }
+          ],
+          "median_planar_step_per_server_tick": 0.012449999999944339,
+          "six_tick_after_draw_label": 3807,
+          "six_tick_motion": {
+            "origin": [
+              -1946.2930900000001,
+              -964.28485,
+              -415.96875
+            ],
+            "previous_origin": [
+              -1946.6582,
+              -964.654053,
+              -415.96875
+            ],
+            "elapsed_server_ticks": 1,
+            "eye_angle_max_step_per_server_tick": 1.756430000000023,
+            "body_yaw_change_degrees": -0.8548899999999833,
+            "eye_yaw_change_degrees": -1.756430000000023,
+            "duck_amount_change": 0.0,
+            "planar_step_per_server_tick": 0.5192457677333038,
+            "world_step_per_server_tick": 0.5192457677333038,
+            "movement_relative_body_degrees": -89.39637136553864,
+            "movement_relative_eye_degrees": -88.25071136553862
+          },
+          "grounded_six_tick": true,
+          "firing_state_transition_count": 1
+        },
+        {
+          "case": "early_draw_strafe_aim_amp_5_0",
+          "repeat": 0,
+          "recorded_packet_rows": 65,
+          "transitions": [
+            {
+              "tick": 4083,
+              "server_tick": 4242,
+              "active_wire_handle": 9060831,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 50,
+              "opening_observation": true
+            },
+            {
+              "tick": 4100,
+              "server_tick": 4259,
+              "active_wire_handle": 9060831,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 100,
+              "opening_observation": false
+            },
+            {
+              "tick": 4107,
+              "server_tick": 4266,
+              "active_wire_handle": 7209436,
+              "class_name": "CKnife",
+              "item": 59,
+              "gameplay_state": 11,
+              "opening_observation": false
+            },
+            {
+              "tick": 4109,
+              "server_tick": 4268,
+              "active_wire_handle": 9060831,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 11,
+              "opening_observation": false
+            }
+          ],
+          "median_planar_step_per_server_tick": 0.02172999999993408,
+          "six_tick_after_draw_label": 4115,
+          "six_tick_motion": {
+            "origin": [
+              -1945.274536,
+              -963.132446,
+              -415.96875
+            ],
+            "previous_origin": [
+              -1945.85913,
+              -963.75287,
+              -415.96875
+            ],
+            "elapsed_server_ticks": 1,
+            "eye_angle_max_step_per_server_tick": 1.8989300000000071,
+            "body_yaw_change_degrees": -1.2338900000000024,
+            "eye_yaw_change_degrees": -1.8989300000000071,
+            "duck_amount_change": 0.0,
+            "planar_step_per_server_tick": 0.8524529808806264,
+            "world_step_per_server_tick": 0.8524529808806264,
+            "movement_relative_body_degrees": -89.01921934006734,
+            "movement_relative_eye_degrees": -86.86693934006732
+          },
+          "grounded_six_tick": true,
+          "firing_state_transition_count": 1
+        },
+        {
+          "case": "early_draw_strafe_aim_amp_5_0",
+          "repeat": 1,
+          "recorded_packet_rows": 65,
+          "transitions": [
+            {
+              "tick": 4391,
+              "server_tick": 4550,
+              "active_wire_handle": 9060831,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 801,
+              "opening_observation": true
+            },
+            {
+              "tick": 4415,
+              "server_tick": 4574,
+              "active_wire_handle": 7209436,
+              "class_name": "CKnife",
+              "item": 59,
+              "gameplay_state": 11,
+              "opening_observation": false
+            },
+            {
+              "tick": 4417,
+              "server_tick": 4576,
+              "active_wire_handle": 9060831,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 11,
+              "opening_observation": false
+            }
+          ],
+          "median_planar_step_per_server_tick": 0.0,
+          "six_tick_after_draw_label": 4423,
+          "six_tick_motion": {
+            "origin": [
+              -1946.664185,
+              -964.6484370000001,
+              -415.96875
+            ],
+            "previous_origin": [
+              -1946.90723,
+              -964.902893,
+              -415.96875
+            ],
+            "elapsed_server_ticks": 1,
+            "eye_angle_max_step_per_server_tick": 2.7318100000000243,
+            "body_yaw_change_degrees": -0.9668000000000063,
+            "eye_yaw_change_degrees": -2.7318100000000243,
+            "duck_amount_change": 0.0,
+            "planar_step_per_server_tick": 0.3518788540974216,
+            "world_step_per_server_tick": 0.3518788540974216,
+            "movement_relative_body_degrees": -87.25612787039341,
+            "movement_relative_eye_degrees": -87.25612787039341
+          },
+          "grounded_six_tick": true,
+          "firing_state_transition_count": 0
+        },
+        {
+          "case": "early_draw_strafe_aim_amp_5_0",
+          "repeat": 2,
+          "recorded_packet_rows": 65,
+          "transitions": [
+            {
+              "tick": 4697,
+              "server_tick": 4856,
+              "active_wire_handle": 9060831,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 50,
+              "opening_observation": true
+            },
+            {
+              "tick": 4716,
+              "server_tick": 4875,
+              "active_wire_handle": 9060831,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 100,
+              "opening_observation": false
+            },
+            {
+              "tick": 4721,
+              "server_tick": 4880,
+              "active_wire_handle": 7209436,
+              "class_name": "CKnife",
+              "item": 59,
+              "gameplay_state": 11,
+              "opening_observation": false
+            },
+            {
+              "tick": 4723,
+              "server_tick": 4882,
+              "active_wire_handle": 9060831,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 11,
+              "opening_observation": false
+            }
+          ],
+          "median_planar_step_per_server_tick": 0.018796095764878437,
+          "six_tick_after_draw_label": 4729,
+          "six_tick_motion": {
+            "origin": [
+              -1946.66882,
+              -964.643982,
+              -415.96875
+            ],
+            "previous_origin": [
+              -1946.90857,
+              -964.901672,
+              -415.96875
+            ],
+            "elapsed_server_ticks": 1,
+            "eye_angle_max_step_per_server_tick": 0.0,
+            "body_yaw_change_degrees": 1.0337499999999977,
+            "eye_yaw_change_degrees": 0.0,
+            "duck_amount_change": 0.0,
+            "planar_step_per_server_tick": 0.3519718718874198,
+            "world_step_per_server_tick": 0.3519718718874198,
+            "movement_relative_body_degrees": -88.50516288212228,
+            "movement_relative_eye_degrees": -90.01782288212229
+          },
+          "grounded_six_tick": true,
+          "firing_state_transition_count": 1
+        },
+        {
+          "case": "early_draw_strafe_aim_amp_5_0",
+          "repeat": 3,
+          "recorded_packet_rows": 64,
+          "transitions": [
+            {
+              "tick": 5005,
+              "server_tick": 5164,
+              "active_wire_handle": 9060831,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 50,
+              "opening_observation": true
+            },
+            {
+              "tick": 5022,
+              "server_tick": 5181,
+              "active_wire_handle": 9060831,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 100,
+              "opening_observation": false
+            },
+            {
+              "tick": 5026,
+              "server_tick": 5185,
+              "active_wire_handle": 7209436,
+              "class_name": "CKnife",
+              "item": 59,
+              "gameplay_state": 11,
+              "opening_observation": false
+            },
+            {
+              "tick": 5030,
+              "server_tick": 5189,
+              "active_wire_handle": 9060831,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 11,
+              "opening_observation": false
+            }
+          ],
+          "median_planar_step_per_server_tick": 0.019165053814747413,
+          "six_tick_after_draw_label": 5036,
+          "six_tick_motion": {
+            "origin": [
+              -1946.315674,
+              -964.262634,
+              -415.96875
+            ],
+            "previous_origin": [
+              -1946.66907,
+              -964.643433,
+              -415.96875
+            ],
+            "elapsed_server_ticks": 1,
+            "eye_angle_max_step_per_server_tick": 3.5574900000000014,
+            "body_yaw_change_degrees": 0.03533999999999082,
+            "eye_yaw_change_degrees": -3.5574900000000014,
+            "duck_amount_change": 0.0,
+            "planar_step_per_server_tick": 0.5195157468421092,
+            "world_step_per_server_tick": 0.5195157468421092,
+            "movement_relative_body_degrees": -88.60199187385373,
+            "movement_relative_eye_degrees": -86.43256187385373
+          },
+          "grounded_six_tick": true,
+          "firing_state_transition_count": 1
+        },
+        {
+          "case": "early_draw_strafe_aim_amp_5_0",
+          "repeat": 4,
+          "recorded_packet_rows": 66,
+          "transitions": [
+            {
+              "tick": 5310,
+              "server_tick": 5469,
+              "active_wire_handle": 9060831,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 50,
+              "opening_observation": true
+            },
+            {
+              "tick": 5328,
+              "server_tick": 5487,
+              "active_wire_handle": 9060831,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 100,
+              "opening_observation": false
+            },
+            {
+              "tick": 5335,
+              "server_tick": 5494,
+              "active_wire_handle": 7209436,
+              "class_name": "CKnife",
+              "item": 59,
+              "gameplay_state": 11,
+              "opening_observation": false
+            },
+            {
+              "tick": 5338,
+              "server_tick": 5497,
+              "active_wire_handle": 9060831,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 11,
+              "opening_observation": false
+            }
+          ],
+          "median_planar_step_per_server_tick": 0.019345044422454025,
+          "six_tick_after_draw_label": 5344,
+          "six_tick_motion": {
+            "origin": [
+              -1944.571045,
+              -962.394592,
+              -415.96875
+            ],
+            "previous_origin": [
+              -1945.274536,
+              -963.132446,
+              -415.96875
+            ],
+            "elapsed_server_ticks": 1,
+            "eye_angle_max_step_per_server_tick": 1.8989300000000071,
+            "body_yaw_change_degrees": -1.3004700000000184,
+            "eye_yaw_change_degrees": -1.8989300000000071,
+            "duck_amount_change": 0.0,
+            "planar_step_per_server_tick": 1.0194744294963634,
+            "world_step_per_server_tick": 1.0194744294963634,
+            "movement_relative_body_degrees": -86.90600425570253,
+            "movement_relative_eye_degrees": -87.20434425570252
+          },
+          "grounded_six_tick": true,
+          "firing_state_transition_count": 1
+        }
+      ],
+      "native_reference_qualified": false,
+      "retention_reason": "Untouched canonical input and complete source-motion context for the stated role. No raw frames/runtime copies. Current reference calibration and independent admission are pending."
+    },
+    {
+      "role": "Valid opposite-side strafe recording for explicit side comparisons and later broad locomotion coverage",
+      "recording": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\early-draw-strafe-aim-control-2000946-v5\\source-control.dem",
+        "bytes": 1603103,
+        "sha256": "052BD6BF99F73E9E8530BB86D6F89398FA13A284DDCE442D71ABBF5A2BE615C6"
+      },
+      "control": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\early-draw-strafe-aim-control-2000946-v5\\result.json",
+        "bytes": 781223,
+        "sha256": "719AE23BD3416367FCB20DC1BCD400FE0C2355B33FE9FD7916B1F7575A3DDBAF"
+      },
+      "plan": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\early-draw-strafe-aim-control-2000946-v3.plan.json",
+        "bytes": 5426,
+        "sha256": "312C65E5D0DEFE5D547CEF3FE455820851CFDF80EF01C6FBAC1B2B40F75FE86C"
+      },
+      "timeline": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\early-draw-strafe-aim-control-2000946-v5.timeline.json",
+        "bytes": 424065,
+        "sha256": "181D2A091F54DDC04237279A6AB04F6DC69754ED7DB0366E5AEF5320CABCEED1"
+      },
+      "motion": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\early-draw-strafe-aim-control-2000946-v5.motion.json",
+        "bytes": 3241389,
+        "sha256": "4C3492624BAF65C845D0065FAFF86E0BF0EC84E040F833D70F06A36F437535C3"
+      },
+      "closed_and_restored": true,
+      "windows": [
+        {
+          "case": "early_draw_strafe_aim_amp_1_25",
+          "repeat": 0,
+          "recorded_packet_rows": 129,
+          "transitions": [
+            {
+              "tick": 1062,
+              "server_tick": 1212,
+              "active_wire_handle": 7356895,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 50,
+              "opening_observation": true
+            },
+            {
+              "tick": 1080,
+              "server_tick": 1230,
+              "active_wire_handle": 7356895,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 100,
+              "opening_observation": false
+            },
+            {
+              "tick": 1083,
+              "server_tick": 1233,
+              "active_wire_handle": 967132,
+              "class_name": "CKnife",
+              "item": 59,
+              "gameplay_state": 11,
+              "opening_observation": false
+            },
+            {
+              "tick": 1085,
+              "server_tick": 1235,
+              "active_wire_handle": 7356895,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 11,
+              "opening_observation": false
+            },
+            {
+              "tick": 1159,
+              "server_tick": 1309,
+              "active_wire_handle": 7356895,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 50,
+              "opening_observation": false
+            }
+          ],
+          "median_planar_step_per_server_tick": 3.1248722933425404,
+          "six_tick_after_draw_label": 1091,
+          "six_tick_motion": {
+            "origin": [
+              -1945.43884,
+              -978.200317,
+              -415.96875
+            ],
+            "previous_origin": [
+              -1946.05664,
+              -976.444824,
+              -415.96875
+            ],
+            "elapsed_server_ticks": 1,
+            "eye_angle_max_step_per_server_tick": 0.40032959999999207,
+            "body_yaw_change_degrees": 0.4356689699999947,
+            "eye_yaw_change_degrees": 0.40032959999999207,
+            "duck_amount_change": 0.0,
+            "planar_step_per_server_tick": 1.8610299602771017,
+            "world_step_per_server_tick": 1.8610299602771017,
+            "movement_relative_body_degrees": -70.5242545165166,
+            "movement_relative_eye_degrees": -71.5013663465166
+          },
+          "grounded_six_tick": true,
+          "firing_state_transition_count": 1
+        },
+        {
+          "case": "early_draw_strafe_aim_amp_1_25",
+          "repeat": 1,
+          "recorded_packet_rows": 128,
+          "transitions": [
+            {
+              "tick": 1425,
+              "server_tick": 1575,
+              "active_wire_handle": 7356895,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 50,
+              "opening_observation": true
+            },
+            {
+              "tick": 1443,
+              "server_tick": 1593,
+              "active_wire_handle": 7356895,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 100,
+              "opening_observation": false
+            },
+            {
+              "tick": 1444,
+              "server_tick": 1594,
+              "active_wire_handle": 967132,
+              "class_name": "CKnife",
+              "item": 59,
+              "gameplay_state": 11,
+              "opening_observation": false
+            },
+            {
+              "tick": 1448,
+              "server_tick": 1598,
+              "active_wire_handle": 7356895,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 11,
+              "opening_observation": false
+            },
+            {
+              "tick": 1522,
+              "server_tick": 1672,
+              "active_wire_handle": 7356895,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 50,
+              "opening_observation": false
+            }
+          ],
+          "median_planar_step_per_server_tick": 3.1248652400198758,
+          "six_tick_after_draw_label": 1454,
+          "six_tick_motion": {
+            "origin": [
+              -1944.68164,
+              -978.927063,
+              -415.96875
+            ],
+            "previous_origin": [
+              -1945.44177,
+              -977.1475829999999,
+              -415.96875
+            ],
+            "elapsed_server_ticks": 1,
+            "eye_angle_max_step_per_server_tick": 0.34194945999999504,
+            "body_yaw_change_degrees": 0.39756775999998695,
+            "eye_yaw_change_degrees": 0.34194945999999504,
+            "duck_amount_change": 0.0,
+            "planar_step_per_server_tick": 1.9350314434912828,
+            "world_step_per_server_tick": 1.9350314434912828,
+            "movement_relative_body_degrees": -66.72262311619056,
+            "movement_relative_eye_degrees": -67.90777325619055
+          },
+          "grounded_six_tick": true,
+          "firing_state_transition_count": 1
+        },
+        {
+          "case": "early_draw_strafe_aim_amp_1_25",
+          "repeat": 2,
+          "recorded_packet_rows": 129,
+          "transitions": [
+            {
+              "tick": 1787,
+              "server_tick": 1937,
+              "active_wire_handle": 7356895,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 50,
+              "opening_observation": true
+            },
+            {
+              "tick": 1804,
+              "server_tick": 1954,
+              "active_wire_handle": 7356895,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 100,
+              "opening_observation": false
+            },
+            {
+              "tick": 1806,
+              "server_tick": 1956,
+              "active_wire_handle": 967132,
+              "class_name": "CKnife",
+              "item": 59,
+              "gameplay_state": 11,
+              "opening_observation": false
+            },
+            {
+              "tick": 1809,
+              "server_tick": 1959,
+              "active_wire_handle": 7356895,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 11,
+              "opening_observation": false
+            },
+            {
+              "tick": 1883,
+              "server_tick": 2033,
+              "active_wire_handle": 7356895,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 50,
+              "opening_observation": false
+            }
+          ],
+          "median_planar_step_per_server_tick": 3.124872575225976,
+          "six_tick_after_draw_label": 1815,
+          "six_tick_motion": {
+            "origin": [
+              -1945.4294399999999,
+              -978.687805,
+              -415.96875
+            ],
+            "previous_origin": [
+              -1946.048096,
+              -976.889587,
+              -415.96875
+            ],
+            "elapsed_server_ticks": 1,
+            "eye_angle_max_step_per_server_tick": 0.34194945999999504,
+            "body_yaw_change_degrees": 0.3848724407000077,
+            "eye_yaw_change_degrees": 0.34194945999999504,
+            "duck_amount_change": 0.0,
+            "planar_step_per_server_tick": 1.9016632777282618,
+            "world_step_per_server_tick": 1.9016632777282618,
+            "movement_relative_body_degrees": -71.01997432642257,
+            "movement_relative_eye_degrees": -72.05302485572257
+          },
+          "grounded_six_tick": true,
+          "firing_state_transition_count": 1
+        },
+        {
+          "case": "early_draw_strafe_aim_amp_1_25",
+          "repeat": 3,
+          "recorded_packet_rows": 128,
+          "transitions": [
+            {
+              "tick": 2150,
+              "server_tick": 2300,
+              "active_wire_handle": 7356895,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 50,
+              "opening_observation": true
+            },
+            {
+              "tick": 2167,
+              "server_tick": 2317,
+              "active_wire_handle": 7356895,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 100,
+              "opening_observation": false
+            },
+            {
+              "tick": 2169,
+              "server_tick": 2319,
+              "active_wire_handle": 967132,
+              "class_name": "CKnife",
+              "item": 59,
+              "gameplay_state": 11,
+              "opening_observation": false
+            },
+            {
+              "tick": 2172,
+              "server_tick": 2322,
+              "active_wire_handle": 7356895,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 11,
+              "opening_observation": false
+            },
+            {
+              "tick": 2246,
+              "server_tick": 2396,
+              "active_wire_handle": 7356895,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 50,
+              "opening_observation": false
+            }
+          ],
+          "median_planar_step_per_server_tick": 3.124859387084137,
+          "six_tick_after_draw_label": 2178,
+          "six_tick_motion": {
+            "origin": [
+              -1945.4397,
+              -978.687805,
+              -415.96875
+            ],
+            "previous_origin": [
+              -1946.05786,
+              -976.890076,
+              -415.96875
+            ],
+            "elapsed_server_ticks": 1,
+            "eye_angle_max_step_per_server_tick": 0.0,
+            "body_yaw_change_degrees": -0.030212400000010575,
+            "eye_yaw_change_degrees": 0.0,
+            "duck_amount_change": 0.0,
+            "planar_step_per_server_tick": 1.9010395427347113,
+            "world_step_per_server_tick": 1.9010395427347113,
+            "movement_relative_body_degrees": -72.53169586476209,
+            "movement_relative_eye_degrees": -71.7204166047621
+          },
+          "grounded_six_tick": true,
+          "firing_state_transition_count": 1
+        },
+        {
+          "case": "early_draw_strafe_aim_amp_1_25",
+          "repeat": 4,
+          "recorded_packet_rows": 129,
+          "transitions": [
+            {
+              "tick": 2511,
+              "server_tick": 2661,
+              "active_wire_handle": 7356895,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 50,
+              "opening_observation": true
+            },
+            {
+              "tick": 2529,
+              "server_tick": 2679,
+              "active_wire_handle": 7356895,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 100,
+              "opening_observation": false
+            },
+            {
+              "tick": 2532,
+              "server_tick": 2682,
+              "active_wire_handle": 967132,
+              "class_name": "CKnife",
+              "item": 59,
+              "gameplay_state": 11,
+              "opening_observation": false
+            },
+            {
+              "tick": 2534,
+              "server_tick": 2684,
+              "active_wire_handle": 7356895,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 11,
+              "opening_observation": false
+            },
+            {
+              "tick": 2608,
+              "server_tick": 2758,
+              "active_wire_handle": 7356895,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 50,
+              "opening_observation": false
+            },
+            {
+              "tick": 2622,
+              "server_tick": 2772,
+              "active_wire_handle": 7356895,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 800,
+              "opening_observation": false
+            }
+          ],
+          "median_planar_step_per_server_tick": 3.124888930250246,
+          "six_tick_after_draw_label": 2540,
+          "six_tick_motion": {
+            "origin": [
+              -1946.040405,
+              -978.451294,
+              -415.96875
+            ],
+            "previous_origin": [
+              -1946.50549,
+              -976.630676,
+              -415.96875
+            ],
+            "elapsed_server_ticks": 1,
+            "eye_angle_max_step_per_server_tick": 0.0,
+            "body_yaw_change_degrees": -0.03913879999998926,
+            "eye_yaw_change_degrees": 0.0,
+            "duck_amount_change": 0.0,
+            "planar_step_per_server_tick": 1.8790832762676921,
+            "world_step_per_server_tick": 1.8790832762676921,
+            "movement_relative_body_degrees": -77.15452920877198,
+            "movement_relative_eye_degrees": -76.14482460877197
+          },
+          "grounded_six_tick": true,
+          "firing_state_transition_count": 1
+        },
+        {
+          "case": "early_draw_strafe_aim_amp_2_5",
+          "repeat": 0,
+          "recorded_packet_rows": 129,
+          "transitions": [
+            {
+              "tick": 2874,
+              "server_tick": 3024,
+              "active_wire_handle": 7356895,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 50,
+              "opening_observation": true
+            },
+            {
+              "tick": 2891,
+              "server_tick": 3041,
+              "active_wire_handle": 7356895,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 100,
+              "opening_observation": false
+            },
+            {
+              "tick": 2894,
+              "server_tick": 3044,
+              "active_wire_handle": 967132,
+              "class_name": "CKnife",
+              "item": 59,
+              "gameplay_state": 11,
+              "opening_observation": false
+            },
+            {
+              "tick": 2896,
+              "server_tick": 3046,
+              "active_wire_handle": 7356895,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 11,
+              "opening_observation": false
+            },
+            {
+              "tick": 2970,
+              "server_tick": 3120,
+              "active_wire_handle": 7356895,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 50,
+              "opening_observation": false
+            }
+          ],
+          "median_planar_step_per_server_tick": 3.1248834613311023,
+          "six_tick_after_draw_label": 2902,
+          "six_tick_motion": {
+            "origin": [
+              -1945.28943,
+              -978.202393,
+              -415.96875
+            ],
+            "previous_origin": [
+              -1945.92297,
+              -976.44629,
+              -415.96875
+            ],
+            "elapsed_server_ticks": 1,
+            "eye_angle_max_step_per_server_tick": 0.442901599999999,
+            "body_yaw_change_degrees": 0.4782562299999995,
+            "eye_yaw_change_degrees": 0.442901599999999,
+            "duck_amount_change": 0.0,
+            "planar_step_per_server_tick": 1.8668879661643425,
+            "world_step_per_server_tick": 1.8668879661643425,
+            "movement_relative_body_degrees": -70.57674323804,
+            "movement_relative_eye_degrees": -71.55452643804
+          },
+          "grounded_six_tick": true,
+          "firing_state_transition_count": 1
+        },
+        {
+          "case": "early_draw_strafe_aim_amp_2_5",
+          "repeat": 1,
+          "recorded_packet_rows": 128,
+          "transitions": [
+            {
+              "tick": 3236,
+              "server_tick": 3386,
+              "active_wire_handle": 7356895,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 50,
+              "opening_observation": true
+            },
+            {
+              "tick": 3254,
+              "server_tick": 3404,
+              "active_wire_handle": 7356895,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 100,
+              "opening_observation": false
+            },
+            {
+              "tick": 3256,
+              "server_tick": 3406,
+              "active_wire_handle": 967132,
+              "class_name": "CKnife",
+              "item": 59,
+              "gameplay_state": 11,
+              "opening_observation": false
+            },
+            {
+              "tick": 3259,
+              "server_tick": 3409,
+              "active_wire_handle": 7356895,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 11,
+              "opening_observation": false
+            },
+            {
+              "tick": 3333,
+              "server_tick": 3483,
+              "active_wire_handle": 7356895,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 50,
+              "opening_observation": false
+            }
+          ],
+          "median_planar_step_per_server_tick": 3.1248613628356816,
+          "six_tick_after_draw_label": 3265,
+          "six_tick_motion": {
+            "origin": [
+              -1945.296875,
+              -978.680725,
+              -415.96875
+            ],
+            "previous_origin": [
+              -1945.93396,
+              -976.885986,
+              -415.96875
+            ],
+            "elapsed_server_ticks": 1,
+            "eye_angle_max_step_per_server_tick": 0.3865662000000043,
+            "body_yaw_change_degrees": 0.39070129999998926,
+            "eye_yaw_change_degrees": 0.3865662000000043,
+            "duck_amount_change": 0.0,
+            "planar_step_per_server_tick": 1.904459339378572,
+            "world_step_per_server_tick": 1.904459339378572,
+            "movement_relative_body_degrees": -72.10580247782639,
+            "movement_relative_eye_degrees": -72.2352275778264
+          },
+          "grounded_six_tick": true,
+          "firing_state_transition_count": 1
+        },
+        {
+          "case": "early_draw_strafe_aim_amp_2_5",
+          "repeat": 2,
+          "recorded_packet_rows": 129,
+          "transitions": [
+            {
+              "tick": 3599,
+              "server_tick": 3749,
+              "active_wire_handle": 7356895,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 50,
+              "opening_observation": true
+            },
+            {
+              "tick": 3617,
+              "server_tick": 3767,
+              "active_wire_handle": 7356895,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 100,
+              "opening_observation": false
+            },
+            {
+              "tick": 3619,
+              "server_tick": 3769,
+              "active_wire_handle": 967132,
+              "class_name": "CKnife",
+              "item": 59,
+              "gameplay_state": 11,
+              "opening_observation": false
+            },
+            {
+              "tick": 3622,
+              "server_tick": 3772,
+              "active_wire_handle": 7356895,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 11,
+              "opening_observation": false
+            },
+            {
+              "tick": 3696,
+              "server_tick": 3846,
+              "active_wire_handle": 7356895,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 50,
+              "opening_observation": false
+            }
+          ],
+          "median_planar_step_per_server_tick": 3.124882501535232,
+          "six_tick_after_draw_label": 3628,
+          "six_tick_motion": {
+            "origin": [
+              -1945.299194,
+              -978.682617,
+              -415.96875
+            ],
+            "previous_origin": [
+              -1945.93579,
+              -976.88745,
+              -415.96875
+            ],
+            "elapsed_server_ticks": 1,
+            "eye_angle_max_step_per_server_tick": 0.3865662000000043,
+            "body_yaw_change_degrees": 0.325134300000002,
+            "eye_yaw_change_degrees": 0.3865662000000043,
+            "duck_amount_change": 0.0,
+            "planar_step_per_server_tick": 1.9046991954388621,
+            "world_step_per_server_tick": 1.9046991954388621,
+            "movement_relative_body_degrees": -74.13446976765329,
+            "movement_relative_eye_degrees": -72.25339676765329
+          },
+          "grounded_six_tick": true,
+          "firing_state_transition_count": 1
+        },
+        {
+          "case": "early_draw_strafe_aim_amp_2_5",
+          "repeat": 3,
+          "recorded_packet_rows": 128,
+          "transitions": [
+            {
+              "tick": 3962,
+              "server_tick": 4112,
+              "active_wire_handle": 7356895,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 50,
+              "opening_observation": true
+            },
+            {
+              "tick": 3980,
+              "server_tick": 4130,
+              "active_wire_handle": 7356895,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 100,
+              "opening_observation": false
+            },
+            {
+              "tick": 3982,
+              "server_tick": 4132,
+              "active_wire_handle": 967132,
+              "class_name": "CKnife",
+              "item": 59,
+              "gameplay_state": 11,
+              "opening_observation": false
+            },
+            {
+              "tick": 3985,
+              "server_tick": 4135,
+              "active_wire_handle": 7356895,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 11,
+              "opening_observation": false
+            },
+            {
+              "tick": 4059,
+              "server_tick": 4209,
+              "active_wire_handle": 7356895,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 50,
+              "opening_observation": false
+            }
+          ],
+          "median_planar_step_per_server_tick": 3.124924466894107,
+          "six_tick_after_draw_label": 3991,
+          "six_tick_motion": {
+            "origin": [
+              -1945.30127,
+              -978.682556,
+              -415.96875
+            ],
+            "previous_origin": [
+              -1945.93787,
+              -976.88739,
+              -415.96875
+            ],
+            "elapsed_server_ticks": 1,
+            "eye_angle_max_step_per_server_tick": 0.0,
+            "body_yaw_change_degrees": 0.03433226000001355,
+            "eye_yaw_change_degrees": 0.0,
+            "duck_amount_change": 0.0,
+            "planar_step_per_server_tick": 1.9046995898450856,
+            "world_step_per_server_tick": 1.9046995898450856,
+            "movement_relative_body_degrees": -71.09217096814935,
+            "movement_relative_eye_degrees": -71.86670710814934
+          },
+          "grounded_six_tick": true,
+          "firing_state_transition_count": 1
+        },
+        {
+          "case": "early_draw_strafe_aim_amp_2_5",
+          "repeat": 4,
+          "recorded_packet_rows": 129,
+          "transitions": [
+            {
+              "tick": 4325,
+              "server_tick": 4475,
+              "active_wire_handle": 7356895,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 50,
+              "opening_observation": true
+            },
+            {
+              "tick": 4344,
+              "server_tick": 4494,
+              "active_wire_handle": 7356895,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 100,
+              "opening_observation": false
+            },
+            {
+              "tick": 4345,
+              "server_tick": 4495,
+              "active_wire_handle": 967132,
+              "class_name": "CKnife",
+              "item": 59,
+              "gameplay_state": 11,
+              "opening_observation": false
+            },
+            {
+              "tick": 4348,
+              "server_tick": 4498,
+              "active_wire_handle": 7356895,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 11,
+              "opening_observation": false
+            },
+            {
+              "tick": 4422,
+              "server_tick": 4572,
+              "active_wire_handle": 7356895,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 50,
+              "opening_observation": false
+            },
+            {
+              "tick": 4437,
+              "server_tick": 4587,
+              "active_wire_handle": 7356895,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 800,
+              "opening_observation": false
+            }
+          ],
+          "median_planar_step_per_server_tick": 3.1249110493579355,
+          "six_tick_after_draw_label": 4354,
+          "six_tick_motion": {
+            "origin": [
+              -1945.871826,
+              -977.08423,
+              -415.96875
+            ],
+            "previous_origin": [
+              -1946.36328,
+              -975.336365,
+              -415.96875
+            ],
+            "elapsed_server_ticks": 1,
+            "eye_angle_max_step_per_server_tick": 0.0,
+            "body_yaw_change_degrees": -0.048065199999996366,
+            "eye_yaw_change_degrees": 0.0,
+            "duck_amount_change": 0.0,
+            "planar_step_per_server_tick": 1.8156428867872507,
+            "world_step_per_server_tick": 1.8156428867872507,
+            "movement_relative_body_degrees": -77.30257501162218,
+            "movement_relative_eye_degrees": -75.68758481162217
+          },
+          "grounded_six_tick": true,
+          "firing_state_transition_count": 1
+        },
+        {
+          "case": "early_draw_strafe_aim_amp_5_0",
+          "repeat": 0,
+          "recorded_packet_rows": 127,
+          "transitions": [
+            {
+              "tick": 4688,
+              "server_tick": 4838,
+              "active_wire_handle": 7356895,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 50,
+              "opening_observation": true
+            },
+            {
+              "tick": 4705,
+              "server_tick": 4855,
+              "active_wire_handle": 7356895,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 100,
+              "opening_observation": false
+            },
+            {
+              "tick": 4706,
+              "server_tick": 4856,
+              "active_wire_handle": 967132,
+              "class_name": "CKnife",
+              "item": 59,
+              "gameplay_state": 11,
+              "opening_observation": false
+            },
+            {
+              "tick": 4710,
+              "server_tick": 4860,
+              "active_wire_handle": 7356895,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 11,
+              "opening_observation": false
+            },
+            {
+              "tick": 4784,
+              "server_tick": 4934,
+              "active_wire_handle": 7356895,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 50,
+              "opening_observation": false
+            }
+          ],
+          "median_planar_step_per_server_tick": 3.124895885129503,
+          "six_tick_after_draw_label": 4716,
+          "six_tick_motion": {
+            "origin": [
+              -1944.9198,
+              -979.1958,
+              -415.96875
+            ],
+            "previous_origin": [
+              -1945.60742,
+              -977.37256,
+              -415.96875
+            ],
+            "elapsed_server_ticks": 1,
+            "eye_angle_max_step_per_server_tick": 0.7731628999999884,
+            "body_yaw_change_degrees": 0.7673340000000053,
+            "eye_yaw_change_degrees": 0.7731628999999884,
+            "duck_amount_change": 0.0,
+            "planar_step_per_server_tick": 1.9485957410401973,
+            "world_step_per_server_tick": 1.9485957410401973,
+            "movement_relative_body_degrees": -73.09892601710656,
+            "movement_relative_eye_degrees": -72.89395471710657
+          },
+          "grounded_six_tick": true,
+          "firing_state_transition_count": 1
+        },
+        {
+          "case": "early_draw_strafe_aim_amp_5_0",
+          "repeat": 1,
+          "recorded_packet_rows": 128,
+          "transitions": [
+            {
+              "tick": 5053,
+              "server_tick": 5203,
+              "active_wire_handle": 7356895,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 50,
+              "opening_observation": true
+            },
+            {
+              "tick": 5071,
+              "server_tick": 5221,
+              "active_wire_handle": 7356895,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 100,
+              "opening_observation": false
+            },
+            {
+              "tick": 5073,
+              "server_tick": 5223,
+              "active_wire_handle": 967132,
+              "class_name": "CKnife",
+              "item": 59,
+              "gameplay_state": 11,
+              "opening_observation": false
+            },
+            {
+              "tick": 5076,
+              "server_tick": 5226,
+              "active_wire_handle": 7356895,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 11,
+              "opening_observation": false
+            },
+            {
+              "tick": 5150,
+              "server_tick": 5300,
+              "active_wire_handle": 7356895,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 50,
+              "opening_observation": false
+            }
+          ],
+          "median_planar_step_per_server_tick": 3.124886048778529,
+          "six_tick_after_draw_label": 5082,
+          "six_tick_motion": {
+            "origin": [
+              -1944.96228,
+              -978.643982,
+              -415.96875
+            ],
+            "previous_origin": [
+              -1945.648315,
+              -976.863342,
+              -415.96875
+            ],
+            "elapsed_server_ticks": 1,
+            "eye_angle_max_step_per_server_tick": 0.0,
+            "body_yaw_change_degrees": 0.04292290000000776,
+            "eye_yaw_change_degrees": 0.0,
+            "duck_amount_change": 0.0,
+            "planar_step_per_server_tick": 1.9082250472166926,
+            "world_step_per_server_tick": 1.9082250472166926,
+            "movement_relative_body_degrees": -72.691734177471,
+            "movement_relative_eye_degrees": -72.487113877471
+          },
+          "grounded_six_tick": true,
+          "firing_state_transition_count": 1
+        },
+        {
+          "case": "early_draw_strafe_aim_amp_5_0",
+          "repeat": 2,
+          "recorded_packet_rows": 128,
+          "transitions": [
+            {
+              "tick": 5415,
+              "server_tick": 5565,
+              "active_wire_handle": 7356895,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 50,
+              "opening_observation": true
+            },
+            {
+              "tick": 5432,
+              "server_tick": 5582,
+              "active_wire_handle": 7356895,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 100,
+              "opening_observation": false
+            },
+            {
+              "tick": 5434,
+              "server_tick": 5584,
+              "active_wire_handle": 967132,
+              "class_name": "CKnife",
+              "item": 59,
+              "gameplay_state": 11,
+              "opening_observation": false
+            },
+            {
+              "tick": 5437,
+              "server_tick": 5587,
+              "active_wire_handle": 7356895,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 11,
+              "opening_observation": false
+            },
+            {
+              "tick": 5511,
+              "server_tick": 5661,
+              "active_wire_handle": 7356895,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 50,
+              "opening_observation": false
+            }
+          ],
+          "median_planar_step_per_server_tick": 3.124873712421477,
+          "six_tick_after_draw_label": 5443,
+          "six_tick_motion": {
+            "origin": [
+              -1944.98889,
+              -978.657837,
+              -415.96875
+            ],
+            "previous_origin": [
+              -1945.6680900000001,
+              -976.871582,
+              -415.96875
+            ],
+            "elapsed_server_ticks": 1,
+            "eye_angle_max_step_per_server_tick": 1.6005706999999916,
+            "body_yaw_change_degrees": 1.6098326999999983,
+            "eye_yaw_change_degrees": 1.6005706999999916,
+            "duck_amount_change": 0.0,
+            "planar_step_per_server_tick": 1.9110257886865338,
+            "world_step_per_server_tick": 1.9110257886865338,
+            "movement_relative_body_degrees": -72.43193082162222,
+            "movement_relative_eye_degrees": -72.73886142162222
+          },
+          "grounded_six_tick": true,
+          "firing_state_transition_count": 1
+        },
+        {
+          "case": "early_draw_strafe_aim_amp_5_0",
+          "repeat": 3,
+          "recorded_packet_rows": 128,
+          "transitions": [
+            {
+              "tick": 5780,
+              "server_tick": 5930,
+              "active_wire_handle": 7356895,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 50,
+              "opening_observation": true
+            },
+            {
+              "tick": 5798,
+              "server_tick": 5948,
+              "active_wire_handle": 7356895,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 100,
+              "opening_observation": false
+            },
+            {
+              "tick": 5800,
+              "server_tick": 5950,
+              "active_wire_handle": 967132,
+              "class_name": "CKnife",
+              "item": 59,
+              "gameplay_state": 11,
+              "opening_observation": false
+            },
+            {
+              "tick": 5803,
+              "server_tick": 5953,
+              "active_wire_handle": 7356895,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 11,
+              "opening_observation": false
+            },
+            {
+              "tick": 5877,
+              "server_tick": 6027,
+              "active_wire_handle": 7356895,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 50,
+              "opening_observation": false
+            }
+          ],
+          "median_planar_step_per_server_tick": 3.1248865033627924,
+          "six_tick_after_draw_label": 5809,
+          "six_tick_motion": {
+            "origin": [
+              -1944.21741,
+              -978.34027,
+              -415.96875
+            ],
+            "previous_origin": [
+              -1945.03589,
+              -976.617615,
+              -415.96875
+            ],
+            "elapsed_server_ticks": 1,
+            "eye_angle_max_step_per_server_tick": 0.6396180000000129,
+            "body_yaw_change_degrees": 0.593597299999999,
+            "eye_yaw_change_degrees": 0.6396180000000129,
+            "duck_amount_change": 0.0,
+            "planar_step_per_server_tick": 1.9072099410986016,
+            "world_step_per_server_tick": 1.9072099410986016,
+            "movement_relative_body_degrees": -70.24018150595006,
+            "movement_relative_eye_degrees": -68.73917450595006
+          },
+          "grounded_six_tick": true,
+          "firing_state_transition_count": 1
+        },
+        {
+          "case": "early_draw_strafe_aim_amp_5_0",
+          "repeat": 4,
+          "recorded_packet_rows": 130,
+          "transitions": [
+            {
+              "tick": 6141,
+              "server_tick": 6291,
+              "active_wire_handle": 7356895,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 50,
+              "opening_observation": true
+            },
+            {
+              "tick": 6159,
+              "server_tick": 6309,
+              "active_wire_handle": 7356895,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 100,
+              "opening_observation": false
+            },
+            {
+              "tick": 6162,
+              "server_tick": 6312,
+              "active_wire_handle": 967132,
+              "class_name": "CKnife",
+              "item": 59,
+              "gameplay_state": 11,
+              "opening_observation": false
+            },
+            {
+              "tick": 6164,
+              "server_tick": 6314,
+              "active_wire_handle": 7356895,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 11,
+              "opening_observation": false
+            },
+            {
+              "tick": 6238,
+              "server_tick": 6388,
+              "active_wire_handle": 7356895,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 50,
+              "opening_observation": false
+            }
+          ],
+          "median_planar_step_per_server_tick": 3.1249031186419467,
+          "six_tick_after_draw_label": 6170,
+          "six_tick_motion": {
+            "origin": [
+              -1944.434326,
+              -977.87433,
+              -415.96875
+            ],
+            "previous_origin": [
+              -1945.2305900000001,
+              -976.18695,
+              -415.96875
+            ],
+            "elapsed_server_ticks": 1,
+            "eye_angle_max_step_per_server_tick": 0.0,
+            "body_yaw_change_degrees": 0.06420897999998942,
+            "eye_yaw_change_degrees": 0.0,
+            "duck_amount_change": 0.0,
+            "planar_step_per_server_tick": 1.8658208976469244,
+            "world_step_per_server_tick": 1.8658208976469244,
+            "movement_relative_body_degrees": -65.14279119895382,
+            "movement_relative_eye_degrees": -67.52201784895381
+          },
+          "grounded_six_tick": true,
+          "firing_state_transition_count": 1
+        }
+      ],
+      "native_reference_qualified": false,
+      "retention_reason": "Untouched canonical input and complete source-motion context for the stated role. No raw frames/runtime copies. Current reference calibration and independent admission are pending."
+    },
+    {
+      "role": "Active matching-side Phoenix/AWP reference input",
+      "recording": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\early-draw-strafe-aim-control-2000946-v6\\source-control.dem",
+        "bytes": 1597123,
+        "sha256": "D0DB059F56E9E90BB6228B98A8D5FAF88D0B27494A2B2255549BFC5504A1A135"
+      },
+      "control": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\early-draw-strafe-aim-control-2000946-v6\\result.json",
+        "bytes": 785090,
+        "sha256": "EEAEAA3DD64ED84C41B484DB9662FDDAE44D34C4E63C61DBA52F9C018EBED7BA"
+      },
+      "plan": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\early-draw-strafe-aim-control-2000946-v4.plan.json",
+        "bytes": 5620,
+        "sha256": "F1465A9A3E442AB4600153476851C1E6B2D70C4C9EAC6325051B7E1CD67B4619"
+      },
+      "timeline": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\early-draw-strafe-aim-control-2000946-v6.timeline.json",
+        "bytes": 423081,
+        "sha256": "F0A6ECCE173251DBCACA4253B8E8941E8999F6F35D638ED95043C4B45CAD7513"
+      },
+      "motion": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\early-draw-strafe-aim-control-2000946-v6.motion.json",
+        "bytes": 3230265,
+        "sha256": "DE877DDC22F0AC38BACBC944A6998AD6FFCE2711376EE2AEB5664365D658B2A6"
+      },
+      "closed_and_restored": true,
+      "windows": [
+        {
+          "case": "early_draw_strafe_aim_amp_1_25",
+          "repeat": 0,
+          "recorded_packet_rows": 127,
+          "transitions": [
+            {
+              "tick": 1100,
+              "server_tick": 1272,
+              "active_wire_handle": 3097055,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 50,
+              "opening_observation": true
+            },
+            {
+              "tick": 1118,
+              "server_tick": 1290,
+              "active_wire_handle": 3097055,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 100,
+              "opening_observation": false
+            },
+            {
+              "tick": 1119,
+              "server_tick": 1291,
+              "active_wire_handle": 4833756,
+              "class_name": "CKnife",
+              "item": 59,
+              "gameplay_state": 11,
+              "opening_observation": false
+            },
+            {
+              "tick": 1122,
+              "server_tick": 1294,
+              "active_wire_handle": 3097055,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 11,
+              "opening_observation": false
+            },
+            {
+              "tick": 1196,
+              "server_tick": 1368,
+              "active_wire_handle": 3097055,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 50,
+              "opening_observation": false
+            }
+          ],
+          "median_planar_step_per_server_tick": 2.6035173257778252,
+          "six_tick_after_draw_label": 1128,
+          "six_tick_motion": {
+            "origin": [
+              -1948.276245,
+              -976.847107,
+              -415.96875
+            ],
+            "previous_origin": [
+              -1947.6969,
+              -975.155273,
+              -415.96875
+            ],
+            "elapsed_server_ticks": 1,
+            "eye_angle_max_step_per_server_tick": 0.0,
+            "body_yaw_change_degrees": -0.003430000000008704,
+            "eye_yaw_change_degrees": 0.0,
+            "duck_amount_change": 0.0,
+            "planar_step_per_server_tick": 1.7882793161532144,
+            "world_step_per_server_tick": 1.7882793161532144,
+            "movement_relative_body_degrees": 70.2056759548041,
+            "movement_relative_eye_degrees": 70.40068595480409
+          },
+          "grounded_six_tick": true,
+          "firing_state_transition_count": 1
+        },
+        {
+          "case": "early_draw_strafe_aim_amp_1_25",
+          "repeat": 1,
+          "recorded_packet_rows": 128,
+          "transitions": [
+            {
+              "tick": 1462,
+              "server_tick": 1634,
+              "active_wire_handle": 3097055,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 50,
+              "opening_observation": true
+            },
+            {
+              "tick": 1479,
+              "server_tick": 1651,
+              "active_wire_handle": 3097055,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 100,
+              "opening_observation": false
+            },
+            {
+              "tick": 1483,
+              "server_tick": 1655,
+              "active_wire_handle": 4833756,
+              "class_name": "CKnife",
+              "item": 59,
+              "gameplay_state": 11,
+              "opening_observation": false
+            },
+            {
+              "tick": 1485,
+              "server_tick": 1657,
+              "active_wire_handle": 3097055,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 11,
+              "opening_observation": false
+            },
+            {
+              "tick": 1559,
+              "server_tick": 1731,
+              "active_wire_handle": 3097055,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 50,
+              "opening_observation": false
+            }
+          ],
+          "median_planar_step_per_server_tick": 2.521840747698937,
+          "six_tick_after_draw_label": 1491,
+          "six_tick_motion": {
+            "origin": [
+              -1948.28552,
+              -980.184753,
+              -415.96875
+            ],
+            "previous_origin": [
+              -1947.70532,
+              -978.31903,
+              -415.96875
+            ],
+            "elapsed_server_ticks": 1,
+            "eye_angle_max_step_per_server_tick": 0.4147399999999948,
+            "body_yaw_change_degrees": 0.4984999999999786,
+            "eye_yaw_change_degrees": 0.4147399999999948,
+            "duck_amount_change": 0.0,
+            "planar_step_per_server_tick": 1.953856277398332,
+            "world_step_per_server_tick": 1.953856277398332,
+            "movement_relative_body_degrees": 74.07915214663029,
+            "movement_relative_eye_degrees": 71.83586214663029
+          },
+          "grounded_six_tick": true,
+          "firing_state_transition_count": 1
+        },
+        {
+          "case": "early_draw_strafe_aim_amp_1_25",
+          "repeat": 2,
+          "recorded_packet_rows": 128,
+          "transitions": [
+            {
+              "tick": 1825,
+              "server_tick": 1997,
+              "active_wire_handle": 3097055,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 50,
+              "opening_observation": true
+            },
+            {
+              "tick": 1842,
+              "server_tick": 2014,
+              "active_wire_handle": 3097055,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 100,
+              "opening_observation": false
+            },
+            {
+              "tick": 1845,
+              "server_tick": 2017,
+              "active_wire_handle": 4833756,
+              "class_name": "CKnife",
+              "item": 59,
+              "gameplay_state": 11,
+              "opening_observation": false
+            },
+            {
+              "tick": 1848,
+              "server_tick": 2020,
+              "active_wire_handle": 3097055,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 11,
+              "opening_observation": false
+            },
+            {
+              "tick": 1922,
+              "server_tick": 2094,
+              "active_wire_handle": 3097055,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 50,
+              "opening_observation": false
+            }
+          ],
+          "median_planar_step_per_server_tick": 2.478252475998107,
+          "six_tick_after_draw_label": 1854,
+          "six_tick_motion": {
+            "origin": [
+              -1948.266846,
+              -980.66742,
+              -415.96875
+            ],
+            "previous_origin": [
+              -1947.68848,
+              -978.759583,
+              -415.96875
+            ],
+            "elapsed_server_ticks": 1,
+            "eye_angle_max_step_per_server_tick": 0.0,
+            "body_yaw_change_degrees": 0.031619999999975335,
+            "eye_yaw_change_degrees": 0.0,
+            "duck_amount_change": 0.0,
+            "planar_step_per_server_tick": 1.9935769983938036,
+            "world_step_per_server_tick": 1.9935769983938036,
+            "movement_relative_body_degrees": 73.13584671651756,
+            "movement_relative_eye_degrees": 72.43891671651753
+          },
+          "grounded_six_tick": true,
+          "firing_state_transition_count": 1
+        },
+        {
+          "case": "early_draw_strafe_aim_amp_1_25",
+          "repeat": 3,
+          "recorded_packet_rows": 127,
+          "transitions": [
+            {
+              "tick": 2188,
+              "server_tick": 2360,
+              "active_wire_handle": 3097055,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 50,
+              "opening_observation": true
+            },
+            {
+              "tick": 2205,
+              "server_tick": 2377,
+              "active_wire_handle": 3097055,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 100,
+              "opening_observation": false
+            },
+            {
+              "tick": 2206,
+              "server_tick": 2378,
+              "active_wire_handle": 4833756,
+              "class_name": "CKnife",
+              "item": 59,
+              "gameplay_state": 11,
+              "opening_observation": false
+            },
+            {
+              "tick": 2209,
+              "server_tick": 2381,
+              "active_wire_handle": 3097055,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 11,
+              "opening_observation": false
+            },
+            {
+              "tick": 2283,
+              "server_tick": 2455,
+              "active_wire_handle": 3097055,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 50,
+              "opening_observation": false
+            }
+          ],
+          "median_planar_step_per_server_tick": 2.602761380926173,
+          "six_tick_after_draw_label": 2215,
+          "six_tick_motion": {
+            "origin": [
+              -1948.2843,
+              -976.84857,
+              -415.96875
+            ],
+            "previous_origin": [
+              -1947.70447,
+              -975.15625,
+              -415.96875
+            ],
+            "elapsed_server_ticks": 1,
+            "eye_angle_max_step_per_server_tick": 0.0,
+            "body_yaw_change_degrees": -0.022310000000004493,
+            "eye_yaw_change_degrees": 0.0,
+            "duck_amount_change": 0.0,
+            "planar_step_per_server_tick": 1.7888962550411172,
+            "world_step_per_server_tick": 1.7888962550411172,
+            "movement_relative_body_degrees": 69.6182027166725,
+            "movement_relative_eye_degrees": 70.3910327166725
+          },
+          "grounded_six_tick": true,
+          "firing_state_transition_count": 1
+        },
+        {
+          "case": "early_draw_strafe_aim_amp_1_25",
+          "repeat": 4,
+          "recorded_packet_rows": 131,
+          "transitions": [
+            {
+              "tick": 2549,
+              "server_tick": 2721,
+              "active_wire_handle": 3097055,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 50,
+              "opening_observation": true
+            },
+            {
+              "tick": 2566,
+              "server_tick": 2738,
+              "active_wire_handle": 3097055,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 100,
+              "opening_observation": false
+            },
+            {
+              "tick": 2568,
+              "server_tick": 2740,
+              "active_wire_handle": 4833756,
+              "class_name": "CKnife",
+              "item": 59,
+              "gameplay_state": 11,
+              "opening_observation": false
+            },
+            {
+              "tick": 2572,
+              "server_tick": 2744,
+              "active_wire_handle": 3097055,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 11,
+              "opening_observation": false
+            },
+            {
+              "tick": 2646,
+              "server_tick": 2818,
+              "active_wire_handle": 3097055,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 50,
+              "opening_observation": false
+            },
+            {
+              "tick": 2659,
+              "server_tick": 2831,
+              "active_wire_handle": 3097055,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 800,
+              "opening_observation": false
+            }
+          ],
+          "median_planar_step_per_server_tick": 2.40048553684984,
+          "six_tick_after_draw_label": 2578,
+          "six_tick_motion": {
+            "origin": [
+              -1948.23291,
+              -981.19464,
+              -415.96875
+            ],
+            "previous_origin": [
+              -1947.656494,
+              -979.247375,
+              -415.96875
+            ],
+            "elapsed_server_ticks": 1,
+            "eye_angle_max_step_per_server_tick": 0.2214400000000012,
+            "body_yaw_change_degrees": 0.2609199999999987,
+            "eye_yaw_change_degrees": 0.2214400000000012,
+            "duck_amount_change": 0.0,
+            "planar_step_per_server_tick": 2.0307871344089525,
+            "world_step_per_server_tick": 2.0307871344089525,
+            "movement_relative_body_degrees": 73.83123481146703,
+            "movement_relative_eye_degrees": 72.81429481146705
+          },
+          "grounded_six_tick": true,
+          "firing_state_transition_count": 1
+        },
+        {
+          "case": "early_draw_strafe_aim_amp_2_5",
+          "repeat": 0,
+          "recorded_packet_rows": 128,
+          "transitions": [
+            {
+              "tick": 2911,
+              "server_tick": 3083,
+              "active_wire_handle": 3097055,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 50,
+              "opening_observation": true
+            },
+            {
+              "tick": 2929,
+              "server_tick": 3101,
+              "active_wire_handle": 3097055,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 100,
+              "opening_observation": false
+            },
+            {
+              "tick": 2930,
+              "server_tick": 3102,
+              "active_wire_handle": 4833756,
+              "class_name": "CKnife",
+              "item": 59,
+              "gameplay_state": 11,
+              "opening_observation": false
+            },
+            {
+              "tick": 2934,
+              "server_tick": 3106,
+              "active_wire_handle": 3097055,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 11,
+              "opening_observation": false
+            },
+            {
+              "tick": 3008,
+              "server_tick": 3180,
+              "active_wire_handle": 3097055,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 50,
+              "opening_observation": false
+            }
+          ],
+          "median_planar_step_per_server_tick": 2.540860722851152,
+          "six_tick_after_draw_label": 2940,
+          "six_tick_motion": {
+            "origin": [
+              -1948.826904,
+              -978.9489140000001,
+              -415.96875
+            ],
+            "previous_origin": [
+              -1948.128296,
+              -977.1557,
+              -415.96875
+            ],
+            "elapsed_server_ticks": 1,
+            "eye_angle_max_step_per_server_tick": 0.6842400000000168,
+            "body_yaw_change_degrees": 0.6996800000000007,
+            "eye_yaw_change_degrees": 0.6842400000000168,
+            "duck_amount_change": 0.0,
+            "planar_step_per_server_tick": 1.9244920336182259,
+            "world_step_per_server_tick": 1.9244920336182259,
+            "movement_relative_body_degrees": 67.04738329900147,
+            "movement_relative_eye_degrees": 66.63847329900148
+          },
+          "grounded_six_tick": true,
+          "firing_state_transition_count": 1
+        },
+        {
+          "case": "early_draw_strafe_aim_amp_2_5",
+          "repeat": 1,
+          "recorded_packet_rows": 128,
+          "transitions": [
+            {
+              "tick": 3273,
+              "server_tick": 3445,
+              "active_wire_handle": 3097055,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 50,
+              "opening_observation": true
+            },
+            {
+              "tick": 3291,
+              "server_tick": 3463,
+              "active_wire_handle": 3097055,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 100,
+              "opening_observation": false
+            },
+            {
+              "tick": 3293,
+              "server_tick": 3465,
+              "active_wire_handle": 4833756,
+              "class_name": "CKnife",
+              "item": 59,
+              "gameplay_state": 11,
+              "opening_observation": false
+            },
+            {
+              "tick": 3295,
+              "server_tick": 3467,
+              "active_wire_handle": 3097055,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 11,
+              "opening_observation": false
+            },
+            {
+              "tick": 3369,
+              "server_tick": 3541,
+              "active_wire_handle": 3097055,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 50,
+              "opening_observation": false
+            }
+          ],
+          "median_planar_step_per_server_tick": 2.557307452330769,
+          "six_tick_after_draw_label": 3301,
+          "six_tick_motion": {
+            "origin": [
+              -1948.16333,
+              -976.335327,
+              -415.96875
+            ],
+            "previous_origin": [
+              -1947.598145,
+              -974.690186,
+              -415.96875
+            ],
+            "elapsed_server_ticks": 1,
+            "eye_angle_max_step_per_server_tick": 0.8929899999999975,
+            "body_yaw_change_degrees": 0.8572900000000061,
+            "eye_yaw_change_degrees": 0.8929899999999975,
+            "duck_amount_change": 0.0,
+            "planar_step_per_server_tick": 1.7395180350045432,
+            "world_step_per_server_tick": 1.7395180350045432,
+            "movement_relative_body_degrees": 67.64310039770442,
+            "movement_relative_eye_degrees": 69.64776039770442
+          },
+          "grounded_six_tick": true,
+          "firing_state_transition_count": 1
+        },
+        {
+          "case": "early_draw_strafe_aim_amp_2_5",
+          "repeat": 2,
+          "recorded_packet_rows": 127,
+          "transitions": [
+            {
+              "tick": 3635,
+              "server_tick": 3807,
+              "active_wire_handle": 3097055,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 50,
+              "opening_observation": true
+            },
+            {
+              "tick": 3653,
+              "server_tick": 3825,
+              "active_wire_handle": 3097055,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 100,
+              "opening_observation": false
+            },
+            {
+              "tick": 3655,
+              "server_tick": 3827,
+              "active_wire_handle": 4833756,
+              "class_name": "CKnife",
+              "item": 59,
+              "gameplay_state": 11,
+              "opening_observation": false
+            },
+            {
+              "tick": 3658,
+              "server_tick": 3830,
+              "active_wire_handle": 3097055,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 11,
+              "opening_observation": false
+            },
+            {
+              "tick": 3732,
+              "server_tick": 3904,
+              "active_wire_handle": 3097055,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 50,
+              "opening_observation": false
+            }
+          ],
+          "median_planar_step_per_server_tick": 2.586371962098431,
+          "six_tick_after_draw_label": 3664,
+          "six_tick_motion": {
+            "origin": [
+              -1948.12732,
+              -978.69989,
+              -415.96875
+            ],
+            "previous_origin": [
+              -1947.56787,
+              -976.894043,
+              -415.96875
+            ],
+            "elapsed_server_ticks": 1,
+            "eye_angle_max_step_per_server_tick": 0.3865700000000061,
+            "body_yaw_change_degrees": 0.4524900000000116,
+            "eye_yaw_change_degrees": 0.3865700000000061,
+            "duck_amount_change": 0.0,
+            "planar_step_per_server_tick": 1.890520481219091,
+            "world_step_per_server_tick": 1.890520481219091,
+            "movement_relative_body_degrees": 72.61505942711435,
+            "movement_relative_eye_degrees": 71.00830942711434
+          },
+          "grounded_six_tick": true,
+          "firing_state_transition_count": 1
+        },
+        {
+          "case": "early_draw_strafe_aim_amp_2_5",
+          "repeat": 3,
+          "recorded_packet_rows": 130,
+          "transitions": [
+            {
+              "tick": 3999,
+              "server_tick": 4171,
+              "active_wire_handle": 3097055,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 50,
+              "opening_observation": true
+            },
+            {
+              "tick": 4016,
+              "server_tick": 4188,
+              "active_wire_handle": 3097055,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 100,
+              "opening_observation": false
+            },
+            {
+              "tick": 4018,
+              "server_tick": 4190,
+              "active_wire_handle": 4833756,
+              "class_name": "CKnife",
+              "item": 59,
+              "gameplay_state": 11,
+              "opening_observation": false
+            },
+            {
+              "tick": 4022,
+              "server_tick": 4194,
+              "active_wire_handle": 3097055,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 11,
+              "opening_observation": false
+            },
+            {
+              "tick": 4096,
+              "server_tick": 4268,
+              "active_wire_handle": 3097055,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 50,
+              "opening_observation": false
+            }
+          ],
+          "median_planar_step_per_server_tick": 2.433737789113146,
+          "six_tick_after_draw_label": 4028,
+          "six_tick_motion": {
+            "origin": [
+              -1948.03345,
+              -981.20282,
+              -415.96875
+            ],
+            "previous_origin": [
+              -1947.48572,
+              -979.24939,
+              -415.96875
+            ],
+            "elapsed_server_ticks": 1,
+            "eye_angle_max_step_per_server_tick": 0.6842400000000168,
+            "body_yaw_change_degrees": 0.7178900000000112,
+            "eye_yaw_change_degrees": 0.6842400000000168,
+            "duck_amount_change": 0.0,
+            "planar_step_per_server_tick": 2.028767339494626,
+            "world_step_per_server_tick": 2.028767339494626,
+            "movement_relative_body_degrees": 72.83615372166037,
+            "movement_relative_eye_degrees": 72.26040372166034
+          },
+          "grounded_six_tick": true,
+          "firing_state_transition_count": 1
+        },
+        {
+          "case": "early_draw_strafe_aim_amp_2_5",
+          "repeat": 4,
+          "recorded_packet_rows": 129,
+          "transitions": [
+            {
+              "tick": 4361,
+              "server_tick": 4533,
+              "active_wire_handle": 3097055,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 50,
+              "opening_observation": true
+            },
+            {
+              "tick": 4380,
+              "server_tick": 4552,
+              "active_wire_handle": 3097055,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 100,
+              "opening_observation": false
+            },
+            {
+              "tick": 4382,
+              "server_tick": 4554,
+              "active_wire_handle": 4833756,
+              "class_name": "CKnife",
+              "item": 59,
+              "gameplay_state": 11,
+              "opening_observation": false
+            },
+            {
+              "tick": 4386,
+              "server_tick": 4558,
+              "active_wire_handle": 3097055,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 11,
+              "opening_observation": false
+            },
+            {
+              "tick": 4460,
+              "server_tick": 4632,
+              "active_wire_handle": 3097055,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 50,
+              "opening_observation": false
+            },
+            {
+              "tick": 4473,
+              "server_tick": 4645,
+              "active_wire_handle": 3097055,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 800,
+              "opening_observation": false
+            }
+          ],
+          "median_planar_step_per_server_tick": 2.56304900619337,
+          "six_tick_after_draw_label": 4392,
+          "six_tick_motion": {
+            "origin": [
+              -1949.7168,
+              -980.539734,
+              -415.96875
+            ],
+            "previous_origin": [
+              -1948.8830600000001,
+              -978.6980599999999,
+              -415.96875
+            ],
+            "elapsed_server_ticks": 1,
+            "eye_angle_max_step_per_server_tick": 0.0,
+            "body_yaw_change_degrees": -0.0408599999999808,
+            "eye_yaw_change_degrees": 0.0,
+            "duck_amount_change": 0.0,
+            "planar_step_per_server_tick": 2.021604686845507,
+            "world_step_per_server_tick": 2.021604686845507,
+            "movement_relative_body_degrees": 62.78796114026653,
+            "movement_relative_eye_degrees": 63.5669511402665
+          },
+          "grounded_six_tick": true,
+          "firing_state_transition_count": 1
+        },
+        {
+          "case": "early_draw_strafe_aim_amp_5_0",
+          "repeat": 0,
+          "recorded_packet_rows": 128,
+          "transitions": [
+            {
+              "tick": 4725,
+              "server_tick": 4897,
+              "active_wire_handle": 3097055,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 50,
+              "opening_observation": true
+            },
+            {
+              "tick": 4742,
+              "server_tick": 4914,
+              "active_wire_handle": 3097055,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 100,
+              "opening_observation": false
+            },
+            {
+              "tick": 4744,
+              "server_tick": 4916,
+              "active_wire_handle": 4833756,
+              "class_name": "CKnife",
+              "item": 59,
+              "gameplay_state": 11,
+              "opening_observation": false
+            },
+            {
+              "tick": 4747,
+              "server_tick": 4919,
+              "active_wire_handle": 3097055,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 11,
+              "opening_observation": false
+            },
+            {
+              "tick": 4821,
+              "server_tick": 4993,
+              "active_wire_handle": 3097055,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 50,
+              "opening_observation": false
+            }
+          ],
+          "median_planar_step_per_server_tick": 2.49518365268956,
+          "six_tick_after_draw_label": 4753,
+          "six_tick_motion": {
+            "origin": [
+              -1947.81714,
+              -978.697998,
+              -415.96875
+            ],
+            "previous_origin": [
+              -1947.300415,
+              -976.88745,
+              -415.96875
+            ],
+            "elapsed_server_ticks": 1,
+            "eye_angle_max_step_per_server_tick": 1.6005700000000047,
+            "body_yaw_change_degrees": 1.5672800000000109,
+            "eye_yaw_change_degrees": 1.6005700000000047,
+            "duck_amount_change": 0.0,
+            "planar_step_per_server_tick": 1.882840616177941,
+            "world_step_per_server_tick": 1.882840616177941,
+            "movement_relative_body_degrees": 69.58555168029682,
+            "movement_relative_eye_degrees": 70.51390168029684
+          },
+          "grounded_six_tick": true,
+          "firing_state_transition_count": 1
+        },
+        {
+          "case": "early_draw_strafe_aim_amp_5_0",
+          "repeat": 1,
+          "recorded_packet_rows": 128,
+          "transitions": [
+            {
+              "tick": 5088,
+              "server_tick": 5260,
+              "active_wire_handle": 3097055,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 50,
+              "opening_observation": true
+            },
+            {
+              "tick": 5105,
+              "server_tick": 5277,
+              "active_wire_handle": 3097055,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 100,
+              "opening_observation": false
+            },
+            {
+              "tick": 5107,
+              "server_tick": 5279,
+              "active_wire_handle": 4833756,
+              "class_name": "CKnife",
+              "item": 59,
+              "gameplay_state": 11,
+              "opening_observation": false
+            },
+            {
+              "tick": 5110,
+              "server_tick": 5282,
+              "active_wire_handle": 3097055,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 11,
+              "opening_observation": false
+            },
+            {
+              "tick": 5184,
+              "server_tick": 5356,
+              "active_wire_handle": 3097055,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 50,
+              "opening_observation": false
+            }
+          ],
+          "median_planar_step_per_server_tick": 2.4950418015358786,
+          "six_tick_after_draw_label": 5116,
+          "six_tick_motion": {
+            "origin": [
+              -1947.82483,
+              -978.697083,
+              -415.96875
+            ],
+            "previous_origin": [
+              -1947.30762,
+              -976.886536,
+              -415.96875
+            ],
+            "elapsed_server_ticks": 1,
+            "eye_angle_max_step_per_server_tick": 1.6005700000000047,
+            "body_yaw_change_degrees": 1.5655500000000018,
+            "eye_yaw_change_degrees": 1.6005700000000047,
+            "duck_amount_change": 0.0,
+            "planar_step_per_server_tick": 1.8829728153399161,
+            "world_step_per_server_tick": 1.8829728153399161,
+            "movement_relative_body_degrees": 69.69426220507268,
+            "movement_relative_eye_degrees": 70.49970220507268
+          },
+          "grounded_six_tick": true,
+          "firing_state_transition_count": 1
+        },
+        {
+          "case": "early_draw_strafe_aim_amp_5_0",
+          "repeat": 2,
+          "recorded_packet_rows": 127,
+          "transitions": [
+            {
+              "tick": 5451,
+              "server_tick": 5623,
+              "active_wire_handle": 3097055,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 50,
+              "opening_observation": true
+            },
+            {
+              "tick": 5468,
+              "server_tick": 5640,
+              "active_wire_handle": 3097055,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 100,
+              "opening_observation": false
+            },
+            {
+              "tick": 5470,
+              "server_tick": 5642,
+              "active_wire_handle": 4833756,
+              "class_name": "CKnife",
+              "item": 59,
+              "gameplay_state": 11,
+              "opening_observation": false
+            },
+            {
+              "tick": 5473,
+              "server_tick": 5645,
+              "active_wire_handle": 3097055,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 11,
+              "opening_observation": false
+            },
+            {
+              "tick": 5547,
+              "server_tick": 5719,
+              "active_wire_handle": 3097055,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 50,
+              "opening_observation": false
+            }
+          ],
+          "median_planar_step_per_server_tick": 2.526048327400088,
+          "six_tick_after_draw_label": 5479,
+          "six_tick_motion": {
+            "origin": [
+              -1947.69568,
+              -978.70172,
+              -415.96875
+            ],
+            "previous_origin": [
+              -1947.194214,
+              -976.88684,
+              -415.96875
+            ],
+            "elapsed_server_ticks": 1,
+            "eye_angle_max_step_per_server_tick": 0.6396200000000078,
+            "body_yaw_change_degrees": 0.7202800000000025,
+            "eye_yaw_change_degrees": 0.6396200000000078,
+            "duck_amount_change": 0.0,
+            "planar_step_per_server_tick": 1.8828854355897484,
+            "world_step_per_server_tick": 1.8828854355897484,
+            "movement_relative_body_degrees": 71.37733426160548,
+            "movement_relative_eye_degrees": 70.40126426160549
+          },
+          "grounded_six_tick": true,
+          "firing_state_transition_count": 1
+        },
+        {
+          "case": "early_draw_strafe_aim_amp_5_0",
+          "repeat": 3,
+          "recorded_packet_rows": 128,
+          "transitions": [
+            {
+              "tick": 5814,
+              "server_tick": 5986,
+              "active_wire_handle": 3097055,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 50,
+              "opening_observation": true
+            },
+            {
+              "tick": 5832,
+              "server_tick": 6004,
+              "active_wire_handle": 3097055,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 100,
+              "opening_observation": false
+            },
+            {
+              "tick": 5834,
+              "server_tick": 6006,
+              "active_wire_handle": 4833756,
+              "class_name": "CKnife",
+              "item": 59,
+              "gameplay_state": 11,
+              "opening_observation": false
+            },
+            {
+              "tick": 5836,
+              "server_tick": 6008,
+              "active_wire_handle": 3097055,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 11,
+              "opening_observation": false
+            },
+            {
+              "tick": 5910,
+              "server_tick": 6082,
+              "active_wire_handle": 3097055,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 50,
+              "opening_observation": false
+            }
+          ],
+          "median_planar_step_per_server_tick": 2.5395804045592683,
+          "six_tick_after_draw_label": 5842,
+          "six_tick_motion": {
+            "origin": [
+              -1947.2876,
+              -976.57544,
+              -415.96875
+            ],
+            "previous_origin": [
+              -1946.9259,
+              -974.86383,
+              -415.96875
+            ],
+            "elapsed_server_ticks": 1,
+            "eye_angle_max_step_per_server_tick": 0.0,
+            "body_yaw_change_degrees": 0.025740000000013197,
+            "eye_yaw_change_degrees": 0.0,
+            "duck_amount_change": 0.0,
+            "planar_step_per_server_tick": 1.7494100954607366,
+            "world_step_per_server_tick": 1.7494100954607366,
+            "movement_relative_body_degrees": 76.09259163593356,
+            "movement_relative_eye_degrees": 75.28337163593358
+          },
+          "grounded_six_tick": true,
+          "firing_state_transition_count": 1
+        },
+        {
+          "case": "early_draw_strafe_aim_amp_5_0",
+          "repeat": 4,
+          "recorded_packet_rows": 128,
+          "transitions": [
+            {
+              "tick": 6177,
+              "server_tick": 6349,
+              "active_wire_handle": 3097055,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 50,
+              "opening_observation": true
+            },
+            {
+              "tick": 6194,
+              "server_tick": 6366,
+              "active_wire_handle": 3097055,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 100,
+              "opening_observation": false
+            },
+            {
+              "tick": 6196,
+              "server_tick": 6368,
+              "active_wire_handle": 4833756,
+              "class_name": "CKnife",
+              "item": 59,
+              "gameplay_state": 11,
+              "opening_observation": false
+            },
+            {
+              "tick": 6199,
+              "server_tick": 6371,
+              "active_wire_handle": 3097055,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 11,
+              "opening_observation": false
+            },
+            {
+              "tick": 6273,
+              "server_tick": 6445,
+              "active_wire_handle": 3097055,
+              "class_name": "CWeaponAWP",
+              "item": 9,
+              "gameplay_state": 50,
+              "opening_observation": false
+            }
+          ],
+          "median_planar_step_per_server_tick": 2.527467914719577,
+          "six_tick_after_draw_label": 6205,
+          "six_tick_motion": {
+            "origin": [
+              -1947.83911,
+              -978.695923,
+              -415.96875
+            ],
+            "previous_origin": [
+              -1947.31909,
+              -976.8869,
+              -415.96875
+            ],
+            "elapsed_server_ticks": 1,
+            "eye_angle_max_step_per_server_tick": 0.0,
+            "body_yaw_change_degrees": 0.07245000000000346,
+            "eye_yaw_change_degrees": 0.0,
+            "duck_amount_change": 0.0,
+            "planar_step_per_server_tick": 1.8822818638368213,
+            "world_step_per_server_tick": 1.8822818638368213,
+            "movement_relative_body_degrees": 68.6822548180902,
+            "movement_relative_eye_degrees": 71.17787481809017
+          },
+          "grounded_six_tick": true,
+          "firing_state_transition_count": 1
+        }
+      ],
+      "native_reference_qualified": false,
+      "retention_reason": "Untouched canonical input and complete source-motion context for the stated role. No raw frames/runtime copies. Current reference calibration and independent admission are pending."
+    }
+  ],
+  "failures": [
+    {
+      "control": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\early-draw-strafe-aim-control-2000946-v3\\result.json",
+        "bytes": 183518,
+        "sha256": "755E825D8F1F2626F30E9B0FBCD7D1A2C6B3B9CA225B1379137E745BA8FDC2A6"
+      },
+      "error": "All prescribed commands must be sent",
+      "partial_recording_retired": true,
+      "restored": true
+    },
+    {
+      "control": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\early-draw-strafe-aim-control-2000946-v4\\result.json",
+        "bytes": 184469,
+        "sha256": "DECA748D5AB7ED1F704B39CEEE785D1E98B30DB9C9A42F6CE339018B7F14A818"
+      },
+      "error": "Sufficient unchanged-agent numeric observations required",
+      "partial_recording_retired": true,
+      "restored": true
+    }
+  ],
+  "all_owned_runs_closed": true,
+  "tests_passed": 34,
+  "frames_saved": 0,
+  "dll_injection": false,
+  "process_memory_writes": 0,
+  "engine_function_calls": 0,
+  "native_reference_qualified": false,
+  "new_entry_seams_qualified": false,
+  "full_converter_qualified": false,
+  "promoted": false,
+  "failed_source_archive": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\early-draw-strafe-aim-control-2000946-v4\\source-repair-archive.json",
+    "bytes": 1462,
+    "sha256": "67DDC8642F58AA295C8632649D64BFEECD0C4FF8F91962117F79E07C7E92F5DD"
+  },
+  "retirement": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\planned-control-failed-dem-retirement-2000946-v1.json",
+    "bytes": 1016,
+    "sha256": "23C573939754A336B236A6573E0371DA43B01A0D2BBC2D2DE153A61131D3CF77"
+  },
+  "retired_failed_partial_dem_bytes": 815999,
+  "checkpoint_duplicate_diagnosis": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\backward-aim-control-2000946-v2.timeline-failure.json",
+    "bytes": 3623,
+    "sha256": "F0BA4E7659764383E2AB7CD12A5F5EA02F41161ACDF5FB9DC0E241CD2FFCD98F"
+  },
+  "auditor_sources": [
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\audit_planned_control_timeline_2000946_v2.py",
+      "bytes": 7860,
+      "sha256": "7862499AF901F734266F5392B1E6DB3DAB374AE23417311E03A55CFF090C40C4"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\audit_planned_control_motion_2000946_v1.py",
+      "bytes": 7362,
+      "sha256": "B916025507847F36B845C095402B8148B7455AA048D62D90CD4390CB3EC88007"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_control_trace_2000946_v1.py",
+      "bytes": 2123,
+      "sha256": "1867DD1838BF82541CC7FC4569F0A20C859925BC156E8871DDBA44044FC514DE"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\planned_weapon_control_2000946_v3.py",
+      "bytes": 8904,
+      "sha256": "490FDABB53DDEABBB858DE3920DE246D6C46D589BF1DD61719E88D56385C0656"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\capture_planned_weapon_control_2000946_v3.py",
+      "bytes": 1300,
+      "sha256": "80B7A337663751DAAD887E267172139099F2B5846286FF5795885C3D924773C8"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\checkpoint_field_observations_v1.py",
+      "bytes": 1116,
+      "sha256": "B14C96DAF825C1765C467A4D1F195D15850986FE3B448435438532A4E386A1DC"
+    }
+  ],
+  "findings": [
+    "The initial AK timeline refusal was one identical duplicate held field at full checkpoint3841,not missing or conflicting state. New reconciliation preserves repeated-field evidence and refuses conflicts or duplicates outside full checkpoints. The frozen v1 auditor and timing gate stay unchanged.",
+    "All15AK windows have exact-source AK item7/state50. Source motion confirms backward movement,with median planar steps3.2949...3.3311units per server tick. Direction/speed/history matching to pawn152still needs explicit reference admission.",
+    "The initial AWP baseline has wall-limited motion and two windows without state100. No reference pass is claimed.",
+    "A0.125second warmup exposes delayed commands when the v2 runner reads full poses during the timed loop. The v3 runner retains full initial validation outside timing and uses paired identity/model/root hints without bone reads inside timing. Actual command execution is still determined only from the DEM.",
+    "The first lightweight trace incorrectly required object alignment for a model-name string pointer. That failed producer was archived byte-for-byte before correcting the read to the existing unsigned pointer-value primitive. Tests cover unaligned string names and generation changes.",
+    "The corrected v5 recording completes15shot/knife/AWP cycles but strafes on the opposite relative side. It is not used as matching-side evidence.",
+    "The v6 recording completes15firing-state transitions and knife/AWP returns. At return+6every sample is grounded,planar steps range1.740...2.031,and relative-eye directions63.57...75.28degrees. Old pawn143at89has1.761units and64.64degrees. This is comparable source context,not exact replay or native pose qualification."
+  ],
+  "next": [
+    "Use the corrected typed normal-step collector with --label-boundaries for fresh Phoenix/AK,Phoenix/AWP,and SAS/CT-knife reference observations. The timing-only receipts do not retain running bone arrays or boundary metrics and cannot be repurposed as an already-passed seam test.",
+    "Keep body recipe packet provenance separate from typed live-component identity. The old seam comparer hard-requires its historical native-global source join;extend a successor with explicit recipe/component proofs before applying it to these new controls. Do not silently change the frozen earlier gates or fit offsets.",
+    "Preserve the four metric families,1.1factor,dimensional allowances,30/80coverage floors,all required cutover pairs and real-action exclusions. Freeze calibration before independent genuine and converted-demo processes.",
+    "Then finish opening/unknown histories,source clip/time/common/opaque payload generation,first-person/presentation checks,production upgrade_demo.py integration and independent full-match qualification."
+  ],
+  "candidate": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\opening-history-body-cohort-2000946-v1\\candidate.dem",
+    "bytes": 23549277,
+    "sha256": "B32E2A5F1A98E294B2D849AAC093197D0748BB67D101DBA9DB8B9B9489671A14"
+  }
+}

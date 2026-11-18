@@ -27,3 +27,4 @@ native_label_seam_screen_v1.py text eol=lf
 prove_shared_agent_assets_v1.py text eol=lf
 qualify_derived_agent_reference_v1.py text eol=lf
 qualify_derived_agent_reference_v2.py text eol=lf
+checkpoint_field_observations_v1.py text eol=lf
