@@ -1,0 +1,1114 @@
+{
+  "schema": "three-cutover-control-progress.2000946.v1",
+  "producer": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\checkpoint-three-cutover-controls-2000946-v1.py",
+    "bytes": 9576,
+    "sha256": "A9E47925B6C789D7C26D0FE278525458BF36172F865B6F6C0070711FFE656BAD"
+  },
+  "source_motion": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\three-cutover-source-motion-2000946-v1.json",
+    "bytes": 226742,
+    "sha256": "31043F5C48D88EAEA2CF8FF85CD6FEA3CF027BCD82E164C360849EC77BCB5D27"
+  },
+  "findings": [
+    {
+      "actor": {
+        "controller": 8,
+        "controller_serial": 444,
+        "player": "47roMAN",
+        "steam_id": "76561199390739842",
+        "pawn": 152,
+        "pawn_wire": 1654936,
+        "team": 2
+      },
+      "entry_tick": 450,
+      "source_planar_step_per_server_tick_range": [
+        0.0,
+        3.1257861417196637
+      ],
+      "source_switches": [],
+      "entry_neighborhood": [
+        {
+          "tick": 449,
+          "previous_packet_label": 448,
+          "server_tick": 137116,
+          "previous_server_tick": 137115,
+          "source_motion": {
+            "m_angEyeAngles": [
+              -0.4751587,
+              149.04535,
+              0.0
+            ],
+            "m_fFlags": 65665,
+            "m_iHealth": 81,
+            "m_cellX": 36,
+            "m_cellY": 26,
+            "m_cellZ": 30,
+            "m_vecX": 36.010254,
+            "m_vecY": 864.4302,
+            "m_vecZ": 608.03125,
+            "m_angRotation": [
+              0.0,
+              143.02963,
+              0.0
+            ],
+            "m_flDuckAmount": 0.0
+          },
+          "source_kinematics": {
+            "origin": [
+              2084.010254,
+              -2207.5698,
+              -415.96875
+            ],
+            "previous_origin": [
+              2080.98291,
+              -2207.03784,
+              -415.96875
+            ],
+            "elapsed_server_ticks": 1,
+            "eye_angle_max_step_per_server_tick": 0.8446100000000172,
+            "body_yaw_change_degrees": 0.5534299999999917,
+            "eye_yaw_change_degrees": 0.8446100000000172,
+            "duck_amount_change": 0.0,
+            "planar_step_per_server_tick": 3.0737262623620256,
+            "world_step_per_server_tick": 3.0737262623620256,
+            "movement_relative_body_degrees": -152.99580800364737,
+            "movement_relative_eye_degrees": -159.01152800364738
+          },
+          "active_wire_handle": 3736465,
+          "item": 7,
+          "subclass": 2242710103,
+          "weapon_changed": false,
+          "source_scoped": false,
+          "source_reload": false
+        },
+        {
+          "tick": 450,
+          "previous_packet_label": 449,
+          "server_tick": 137117,
+          "previous_server_tick": 137116,
+          "source_motion": {
+            "m_angEyeAngles": [
+              -0.7917023,
+              149.67911,
+              0.0
+            ],
+            "m_fFlags": 65665,
+            "m_iHealth": 81,
+            "m_cellX": 36,
+            "m_cellY": 26,
+            "m_cellZ": 30,
+            "m_vecX": 39.050537,
+            "m_vecY": 863.8972,
+            "m_vecZ": 608.03125,
+            "m_angRotation": [
+              0.0,
+              143.58649,
+              0.0
+            ],
+            "m_flDuckAmount": 0.0
+          },
+          "source_kinematics": {
+            "origin": [
+              2087.050537,
+              -2208.1028,
+              -415.96875
+            ],
+            "previous_origin": [
+              2084.010254,
+              -2207.5698,
+              -415.96875
+            ],
+            "elapsed_server_ticks": 1,
+            "eye_angle_max_step_per_server_tick": 0.6337599999999952,
+            "body_yaw_change_degrees": 0.5568600000000004,
+            "eye_yaw_change_degrees": 0.6337599999999952,
+            "duck_amount_change": 0.0,
+            "planar_step_per_server_tick": 3.0866502425915625,
+            "world_step_per_server_tick": 3.0866502425915625,
+            "movement_relative_body_degrees": -153.53011453852352,
+            "movement_relative_eye_degrees": -159.62273453852353
+          },
+          "active_wire_handle": 3736465,
+          "item": 7,
+          "subclass": 2242710103,
+          "weapon_changed": false,
+          "source_scoped": false,
+          "source_reload": false
+        },
+        {
+          "tick": 451,
+          "previous_packet_label": 450,
+          "server_tick": 137118,
+          "previous_server_tick": 137117,
+          "source_motion": {
+            "m_angEyeAngles": [
+              -0.9503174,
+              150.26001,
+              0.0
+            ],
+            "m_fFlags": 65665,
+            "m_iHealth": 81,
+            "m_cellX": 36,
+            "m_cellY": 26,
+            "m_cellZ": 30,
+            "m_vecX": 42.100586,
+            "m_vecY": 863.3611,
+            "m_vecZ": 608.03125,
+            "m_angRotation": [
+              0.0,
+              144.14441,
+              0.0
+            ],
+            "m_flDuckAmount": 0.0
+          },
+          "source_kinematics": {
+            "origin": [
+              2090.100586,
+              -2208.6389,
+              -415.96875
+            ],
+            "previous_origin": [
+              2087.050537,
+              -2208.1028,
+              -415.96875
+            ],
+            "elapsed_server_ticks": 1,
+            "eye_angle_max_step_per_server_tick": 0.5808999999999855,
+            "body_yaw_change_degrees": 0.5579199999999958,
+            "eye_yaw_change_degrees": 0.5808999999999855,
+            "duck_amount_change": 0.0,
+            "planar_step_per_server_tick": 3.0968051460174975,
+            "world_step_per_server_tick": 3.0968051460174975,
+            "movement_relative_body_degrees": -154.1133270850194,
+            "movement_relative_eye_degrees": -160.2289270850194
+          },
+          "active_wire_handle": 3736465,
+          "item": 7,
+          "subclass": 2242710103,
+          "weapon_changed": false,
+          "source_scoped": false,
+          "source_reload": false
+        }
+      ],
+      "control_needed": "Phoenix/AK backward movement with changing aim"
+    },
+    {
+      "actor": {
+        "controller": 9,
+        "controller_serial": 407,
+        "player": "m4d-_-",
+        "steam_id": "76561199048302779",
+        "pawn": 143,
+        "pawn_wire": 13877391,
+        "team": 2
+      },
+      "entry_tick": 89,
+      "source_planar_step_per_server_tick_range": [
+        0.08938386655319074,
+        2.929436346091173
+      ],
+      "source_switches": [
+        {
+          "tick": 80,
+          "item": 59,
+          "wire_handle": 16269497
+        },
+        {
+          "tick": 83,
+          "item": 9,
+          "wire_handle": 14107372
+        }
+      ],
+      "entry_neighborhood": [
+        {
+          "tick": 88,
+          "previous_packet_label": 87,
+          "server_tick": 136755,
+          "previous_server_tick": 136754,
+          "source_motion": {
+            "m_angEyeAngles": [
+              -1.2706299,
+              133.01697,
+              0.0
+            ],
+            "m_fFlags": 65665,
+            "m_iHealth": 75,
+            "m_cellX": 32,
+            "m_cellY": 28,
+            "m_cellZ": 30,
+            "m_vecX": 636.0492,
+            "m_vecY": 840.6118,
+            "m_vecZ": 608.03125,
+            "m_angRotation": [
+              0.0,
+              125.5188,
+              0.0
+            ],
+            "m_flDuckAmount": 0.0
+          },
+          "source_kinematics": {
+            "origin": [
+              636.0492,
+              -1207.3881999999999,
+              -415.96875
+            ],
+            "previous_origin": [
+              637.57794,
+              -1206.7822,
+              -415.96875
+            ],
+            "elapsed_server_ticks": 1,
+            "eye_angle_max_step_per_server_tick": 0.2770699999999806,
+            "body_yaw_change_degrees": 0.5888099999999952,
+            "eye_yaw_change_degrees": 0.2770699999999806,
+            "duck_amount_change": 0.0,
+            "planar_step_per_server_tick": 1.6444701236567443,
+            "world_step_per_server_tick": 1.6444701236567443,
+            "movement_relative_body_degrees": 76.10481631726805,
+            "movement_relative_eye_degrees": 68.60664631726809
+          },
+          "active_wire_handle": 14107372,
+          "item": 9,
+          "subclass": 2473296462,
+          "weapon_changed": false,
+          "source_scoped": false,
+          "source_reload": false
+        },
+        {
+          "tick": 89,
+          "previous_packet_label": 88,
+          "server_tick": 136756,
+          "previous_server_tick": 136755,
+          "source_motion": {
+            "m_angEyeAngles": [
+              -1.201294,
+              133.57144,
+              0.0
+            ],
+            "m_fFlags": 65665,
+            "m_iHealth": 75,
+            "m_cellX": 32,
+            "m_cellY": 28,
+            "m_cellZ": 30,
+            "m_vecX": 634.37634,
+            "m_vecY": 840.0615,
+            "m_vecZ": 608.03125,
+            "m_angRotation": [
+              0.0,
+              126.10794,
+              0.0
+            ],
+            "m_flDuckAmount": 0.0
+          },
+          "source_kinematics": {
+            "origin": [
+              634.37634,
+              -1207.9385,
+              -415.96875
+            ],
+            "previous_origin": [
+              636.0492,
+              -1207.3881999999999,
+              -415.96875
+            ],
+            "elapsed_server_ticks": 1,
+            "eye_angle_max_step_per_server_tick": 0.5544700000000091,
+            "body_yaw_change_degrees": 0.5891399999999862,
+            "eye_yaw_change_degrees": 0.5544700000000091,
+            "duck_amount_change": 0.0,
+            "planar_step_per_server_tick": 1.7610481735603274,
+            "world_step_per_server_tick": 1.7610481735603274,
+            "movement_relative_body_degrees": 72.1010731237468,
+            "movement_relative_eye_degrees": 64.63757312374679
+          },
+          "active_wire_handle": 14107372,
+          "item": 9,
+          "subclass": 2473296462,
+          "weapon_changed": false,
+          "source_scoped": false,
+          "source_reload": false
+        },
+        {
+          "tick": 90,
+          "previous_packet_label": 89,
+          "server_tick": 136757,
+          "previous_server_tick": 136756,
+          "source_motion": {
+            "m_angEyeAngles": [
+              -1.0625916,
+              134.26425,
+              0.0
+            ],
+            "m_fFlags": 65665,
+            "m_iHealth": 75,
+            "m_cellX": 32,
+            "m_cellY": 28,
+            "m_cellZ": 30,
+            "m_vecX": 632.5711,
+            "m_vecY": 839.5596,
+            "m_vecZ": 608.03125,
+            "m_angRotation": [
+              0.0,
+              126.70291,
+              0.0
+            ],
+            "m_flDuckAmount": 0.0
+          },
+          "source_kinematics": {
+            "origin": [
+              632.5711,
+              -1208.4404,
+              -415.96875
+            ],
+            "previous_origin": [
+              634.37634,
+              -1207.9385,
+              -415.96875
+            ],
+            "elapsed_server_ticks": 1,
+            "eye_angle_max_step_per_server_tick": 0.6928100000000086,
+            "body_yaw_change_degrees": 0.5949699999999893,
+            "eye_yaw_change_degrees": 0.6928100000000086,
+            "duck_amount_change": 0.0,
+            "planar_step_per_server_tick": 1.8737115753498648,
+            "world_step_per_server_tick": 1.8737115753498648,
+            "movement_relative_body_degrees": 68.83429574550149,
+            "movement_relative_eye_degrees": 61.27295574550146
+          },
+          "active_wire_handle": 14107372,
+          "item": 9,
+          "subclass": 2473296462,
+          "weapon_changed": false,
+          "source_scoped": false,
+          "source_reload": false
+        }
+      ],
+      "control_needed": "Phoenix/AWP early redraw after a shot,knife and AWP switch,with lateral acceleration"
+    },
+    {
+      "actor": {
+        "controller": 10,
+        "controller_serial": 430,
+        "player": "JohnnyIce-",
+        "steam_id": "76561199055249021",
+        "pawn": 95,
+        "pawn_wire": 5357663,
+        "team": 3
+      },
+      "entry_tick": 1699,
+      "source_planar_step_per_server_tick_range": [
+        0.0,
+        0.0
+      ],
+      "source_switches": [
+        {
+          "tick": 1684,
+          "item": 42,
+          "wire_handle": 8635339
+        },
+        {
+          "tick": 1690,
+          "item": 7,
+          "wire_handle": 2409432
+        },
+        {
+          "tick": 1693,
+          "item": 42,
+          "wire_handle": 8635339
+        },
+        {
+          "tick": 1700,
+          "item": 7,
+          "wire_handle": 2409432
+        },
+        {
+          "tick": 1702,
+          "item": 42,
+          "wire_handle": 8635339
+        },
+        {
+          "tick": 1711,
+          "item": 7,
+          "wire_handle": 2409432
+        }
+      ],
+      "entry_neighborhood": [
+        {
+          "tick": 1698,
+          "previous_packet_label": 1697,
+          "server_tick": 138365,
+          "previous_server_tick": 138364,
+          "source_motion": {
+            "m_angEyeAngles": [
+              -0.6578064,
+              -168.54332,
+              0.0
+            ],
+            "m_fFlags": 65665,
+            "m_iHealth": 100,
+            "m_cellX": 36,
+            "m_cellY": 30,
+            "m_cellZ": 30,
+            "m_vecX": 456.0,
+            "m_vecY": 680.0,
+            "m_vecZ": 672.03125,
+            "m_angRotation": [
+              0.0,
+              -175.61475,
+              0.0
+            ],
+            "m_flDuckAmount": 0.0
+          },
+          "source_kinematics": {
+            "origin": [
+              2504.0,
+              -344.0,
+              -351.96875
+            ],
+            "previous_origin": [
+              2504.0,
+              -344.0,
+              -351.96875
+            ],
+            "elapsed_server_ticks": 1,
+            "eye_angle_max_step_per_server_tick": 0.0,
+            "body_yaw_change_degrees": 0.0,
+            "eye_yaw_change_degrees": 0.0,
+            "duck_amount_change": 0.0,
+            "planar_step_per_server_tick": 0.0,
+            "world_step_per_server_tick": 0.0,
+            "movement_relative_body_degrees": null,
+            "movement_relative_eye_degrees": null
+          },
+          "active_wire_handle": 8635339,
+          "item": 42,
+          "subclass": 294910436,
+          "weapon_changed": false,
+          "source_scoped": false,
+          "source_reload": false
+        },
+        {
+          "tick": 1699,
+          "previous_packet_label": 1698,
+          "server_tick": 138366,
+          "previous_server_tick": 138365,
+          "source_motion": {
+            "m_angEyeAngles": [
+              -0.6578064,
+              -168.54332,
+              0.0
+            ],
+            "m_fFlags": 65665,
+            "m_iHealth": 100,
+            "m_cellX": 36,
+            "m_cellY": 30,
+            "m_cellZ": 30,
+            "m_vecX": 456.0,
+            "m_vecY": 680.0,
+            "m_vecZ": 672.03125,
+            "m_angRotation": [
+              0.0,
+              -175.61475,
+              0.0
+            ],
+            "m_flDuckAmount": 0.0
+          },
+          "source_kinematics": {
+            "origin": [
+              2504.0,
+              -344.0,
+              -351.96875
+            ],
+            "previous_origin": [
+              2504.0,
+              -344.0,
+              -351.96875
+            ],
+            "elapsed_server_ticks": 1,
+            "eye_angle_max_step_per_server_tick": 0.0,
+            "body_yaw_change_degrees": 0.0,
+            "eye_yaw_change_degrees": 0.0,
+            "duck_amount_change": 0.0,
+            "planar_step_per_server_tick": 0.0,
+            "world_step_per_server_tick": 0.0,
+            "movement_relative_body_degrees": null,
+            "movement_relative_eye_degrees": null
+          },
+          "active_wire_handle": 8635339,
+          "item": 42,
+          "subclass": 294910436,
+          "weapon_changed": false,
+          "source_scoped": false,
+          "source_reload": false
+        },
+        {
+          "tick": 1700,
+          "previous_packet_label": 1699,
+          "server_tick": 138367,
+          "previous_server_tick": 138366,
+          "source_motion": {
+            "m_angEyeAngles": [
+              -0.6578064,
+              -168.54332,
+              0.0
+            ],
+            "m_fFlags": 65665,
+            "m_iHealth": 100,
+            "m_cellX": 36,
+            "m_cellY": 30,
+            "m_cellZ": 30,
+            "m_vecX": 456.0,
+            "m_vecY": 680.0,
+            "m_vecZ": 672.03125,
+            "m_angRotation": [
+              0.0,
+              -175.61475,
+              0.0
+            ],
+            "m_flDuckAmount": 0.0
+          },
+          "source_kinematics": {
+            "origin": [
+              2504.0,
+              -344.0,
+              -351.96875
+            ],
+            "previous_origin": [
+              2504.0,
+              -344.0,
+              -351.96875
+            ],
+            "elapsed_server_ticks": 1,
+            "eye_angle_max_step_per_server_tick": 0.0,
+            "body_yaw_change_degrees": 0.0,
+            "eye_yaw_change_degrees": 0.0,
+            "duck_amount_change": 0.0,
+            "planar_step_per_server_tick": 0.0,
+            "world_step_per_server_tick": 0.0,
+            "movement_relative_body_degrees": null,
+            "movement_relative_eye_degrees": null
+          },
+          "active_wire_handle": 2409432,
+          "item": 7,
+          "subclass": 2242710103,
+          "weapon_changed": true,
+          "source_scoped": false,
+          "source_reload": false
+        }
+      ],
+      "control_needed": "SAS/default CT knife stationary fast knife/AK switches"
+    }
+  ],
+  "control_capture": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\stationary-ct-fast-switch-control-2000946-v1\\result.json",
+    "bytes": 347378,
+    "sha256": "BCD6151A6199761B2C85DFC927D2B842A0E6C51F0B5C5DBF6A331F7D7BE9AE5C"
+  },
+  "genuine_demo": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\stationary-ct-fast-switch-control-2000946-v1\\source-control.dem",
+    "bytes": 601282,
+    "sha256": "AE1A4AAC92B3B06D3A022CCFCEB09AC01E93474E3EBB4C3FB1189A3345BA9E3A"
+  },
+  "recorded_timeline": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\stationary-ct-fast-switch-control-2000946-v1.timeline.json",
+    "bytes": 135165,
+    "sha256": "9B6159C168418292D11998866C14FB5D17B6D4EA37EFC7DD1A36B90B3C7EB9C3"
+  },
+  "recorded_switch_sequences": [
+    {
+      "repeat": 0,
+      "transitions": [
+        {
+          "tick": 938,
+          "server_tick": 1121,
+          "active_wire_handle": 13631968,
+          "class_name": "CAK47",
+          "item": 7,
+          "gameplay_state": 50,
+          "opening_observation": true
+        },
+        {
+          "tick": 954,
+          "server_tick": 1137,
+          "active_wire_handle": 15745500,
+          "class_name": "CKnife",
+          "item": 42,
+          "gameplay_state": 11,
+          "opening_observation": false
+        },
+        {
+          "tick": 1002,
+          "server_tick": 1185,
+          "active_wire_handle": 13631968,
+          "class_name": "CAK47",
+          "item": 7,
+          "gameplay_state": 11,
+          "opening_observation": false
+        },
+        {
+          "tick": 1007,
+          "server_tick": 1190,
+          "active_wire_handle": 15745500,
+          "class_name": "CKnife",
+          "item": 42,
+          "gameplay_state": 11,
+          "opening_observation": false
+        },
+        {
+          "tick": 1015,
+          "server_tick": 1198,
+          "active_wire_handle": 13631968,
+          "class_name": "CAK47",
+          "item": 7,
+          "gameplay_state": 11,
+          "opening_observation": false
+        },
+        {
+          "tick": 1019,
+          "server_tick": 1202,
+          "active_wire_handle": 15745500,
+          "class_name": "CKnife",
+          "item": 42,
+          "gameplay_state": 11,
+          "opening_observation": false
+        },
+        {
+          "tick": 1026,
+          "server_tick": 1209,
+          "active_wire_handle": 13631968,
+          "class_name": "CAK47",
+          "item": 7,
+          "gameplay_state": 11,
+          "opening_observation": false
+        }
+      ]
+    },
+    {
+      "repeat": 1,
+      "transitions": [
+        {
+          "tick": 1184,
+          "server_tick": 1367,
+          "active_wire_handle": 15565282,
+          "class_name": "CAK47",
+          "item": 7,
+          "gameplay_state": 50,
+          "opening_observation": true
+        },
+        {
+          "tick": 1201,
+          "server_tick": 1384,
+          "active_wire_handle": 15745500,
+          "class_name": "CKnife",
+          "item": 42,
+          "gameplay_state": 11,
+          "opening_observation": false
+        },
+        {
+          "tick": 1249,
+          "server_tick": 1432,
+          "active_wire_handle": 15565282,
+          "class_name": "CAK47",
+          "item": 7,
+          "gameplay_state": 11,
+          "opening_observation": false
+        },
+        {
+          "tick": 1252,
+          "server_tick": 1435,
+          "active_wire_handle": 15745500,
+          "class_name": "CKnife",
+          "item": 42,
+          "gameplay_state": 11,
+          "opening_observation": false
+        },
+        {
+          "tick": 1260,
+          "server_tick": 1443,
+          "active_wire_handle": 15565282,
+          "class_name": "CAK47",
+          "item": 7,
+          "gameplay_state": 11,
+          "opening_observation": false
+        },
+        {
+          "tick": 1262,
+          "server_tick": 1445,
+          "active_wire_handle": 15745500,
+          "class_name": "CKnife",
+          "item": 42,
+          "gameplay_state": 11,
+          "opening_observation": false
+        },
+        {
+          "tick": 1272,
+          "server_tick": 1455,
+          "active_wire_handle": 15565282,
+          "class_name": "CAK47",
+          "item": 7,
+          "gameplay_state": 11,
+          "opening_observation": false
+        }
+      ]
+    },
+    {
+      "repeat": 2,
+      "transitions": [
+        {
+          "tick": 1430,
+          "server_tick": 1613,
+          "active_wire_handle": 8487395,
+          "class_name": "CAK47",
+          "item": 7,
+          "gameplay_state": 50,
+          "opening_observation": true
+        },
+        {
+          "tick": 1446,
+          "server_tick": 1629,
+          "active_wire_handle": 15745500,
+          "class_name": "CKnife",
+          "item": 42,
+          "gameplay_state": 11,
+          "opening_observation": false
+        },
+        {
+          "tick": 1494,
+          "server_tick": 1677,
+          "active_wire_handle": 8487395,
+          "class_name": "CAK47",
+          "item": 7,
+          "gameplay_state": 11,
+          "opening_observation": false
+        },
+        {
+          "tick": 1499,
+          "server_tick": 1682,
+          "active_wire_handle": 15745500,
+          "class_name": "CKnife",
+          "item": 42,
+          "gameplay_state": 11,
+          "opening_observation": false
+        },
+        {
+          "tick": 1507,
+          "server_tick": 1690,
+          "active_wire_handle": 8487395,
+          "class_name": "CAK47",
+          "item": 7,
+          "gameplay_state": 11,
+          "opening_observation": false
+        },
+        {
+          "tick": 1508,
+          "server_tick": 1691,
+          "active_wire_handle": 15745500,
+          "class_name": "CKnife",
+          "item": 42,
+          "gameplay_state": 11,
+          "opening_observation": false
+        },
+        {
+          "tick": 1519,
+          "server_tick": 1702,
+          "active_wire_handle": 8487395,
+          "class_name": "CAK47",
+          "item": 7,
+          "gameplay_state": 11,
+          "opening_observation": false
+        }
+      ]
+    },
+    {
+      "repeat": 3,
+      "transitions": [
+        {
+          "tick": 1678,
+          "server_tick": 1861,
+          "active_wire_handle": 13828580,
+          "class_name": "CAK47",
+          "item": 7,
+          "gameplay_state": 50,
+          "opening_observation": true
+        },
+        {
+          "tick": 1694,
+          "server_tick": 1877,
+          "active_wire_handle": 15745500,
+          "class_name": "CKnife",
+          "item": 42,
+          "gameplay_state": 11,
+          "opening_observation": false
+        },
+        {
+          "tick": 1743,
+          "server_tick": 1926,
+          "active_wire_handle": 13828580,
+          "class_name": "CAK47",
+          "item": 7,
+          "gameplay_state": 11,
+          "opening_observation": false
+        },
+        {
+          "tick": 1744,
+          "server_tick": 1927,
+          "active_wire_handle": 15745500,
+          "class_name": "CKnife",
+          "item": 42,
+          "gameplay_state": 11,
+          "opening_observation": false
+        },
+        {
+          "tick": 1754,
+          "server_tick": 1937,
+          "active_wire_handle": 13828580,
+          "class_name": "CAK47",
+          "item": 7,
+          "gameplay_state": 11,
+          "opening_observation": false
+        },
+        {
+          "tick": 1755,
+          "server_tick": 1938,
+          "active_wire_handle": 15745500,
+          "class_name": "CKnife",
+          "item": 42,
+          "gameplay_state": 11,
+          "opening_observation": false
+        },
+        {
+          "tick": 1766,
+          "server_tick": 1949,
+          "active_wire_handle": 13828580,
+          "class_name": "CAK47",
+          "item": 7,
+          "gameplay_state": 11,
+          "opening_observation": false
+        }
+      ]
+    },
+    {
+      "repeat": 4,
+      "transitions": [
+        {
+          "tick": 1925,
+          "server_tick": 2108,
+          "active_wire_handle": 393701,
+          "class_name": "CAK47",
+          "item": 7,
+          "gameplay_state": 50,
+          "opening_observation": true
+        },
+        {
+          "tick": 1942,
+          "server_tick": 2125,
+          "active_wire_handle": 15745500,
+          "class_name": "CKnife",
+          "item": 42,
+          "gameplay_state": 11,
+          "opening_observation": false
+        },
+        {
+          "tick": 1991,
+          "server_tick": 2174,
+          "active_wire_handle": 393701,
+          "class_name": "CAK47",
+          "item": 7,
+          "gameplay_state": 11,
+          "opening_observation": false
+        },
+        {
+          "tick": 1993,
+          "server_tick": 2176,
+          "active_wire_handle": 15745500,
+          "class_name": "CKnife",
+          "item": 42,
+          "gameplay_state": 11,
+          "opening_observation": false
+        },
+        {
+          "tick": 2001,
+          "server_tick": 2184,
+          "active_wire_handle": 393701,
+          "class_name": "CAK47",
+          "item": 7,
+          "gameplay_state": 11,
+          "opening_observation": false
+        },
+        {
+          "tick": 2002,
+          "server_tick": 2185,
+          "active_wire_handle": 15745500,
+          "class_name": "CKnife",
+          "item": 42,
+          "gameplay_state": 11,
+          "opening_observation": false
+        },
+        {
+          "tick": 2012,
+          "server_tick": 2195,
+          "active_wire_handle": 393701,
+          "class_name": "CAK47",
+          "item": 7,
+          "gameplay_state": 11,
+          "opening_observation": false
+        }
+      ]
+    }
+  ],
+  "control_is_exact_old_input_replay": false,
+  "native_observations": [
+    {
+      "report": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\stationary-ct-cutover-current-2000946-v1\\result.json",
+        "bytes": 2015965,
+        "sha256": "A16267655006F26BE3EDD521C12A3ED06D900FDF141DA9932C2D9ECAF55C5121"
+      },
+      "accepted_frames": 445,
+      "exit_code": 0,
+      "source_runtime_controls_aliases_restored": true
+    },
+    {
+      "report": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\stationary-ct-fast-switch-reference-2000946-v1\\result.json",
+        "bytes": 7401576,
+        "sha256": "E7D6793FDC225A9422CFAA5F43B53AF61995D3EB15B8C0A7D68B46372F240A62"
+      },
+      "accepted_frames": 1080,
+      "exit_code": 0,
+      "source_runtime_controls_aliases_restored": true
+    }
+  ],
+  "source_clock_comparison": [
+    {
+      "recording": "stationary-ct-cutover-current",
+      "mode": "global",
+      "audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\stationary-ct-cutover-current-2000946-v1.global-audit.json",
+        "bytes": 779099,
+        "sha256": "E01FD44C071CF0C87827528199C7F25D07AC7FAC456FCBFA1C91B85351D9FB28"
+      },
+      "accepted_frames": 210,
+      "matching_frames": 190,
+      "mismatching_frames": 20,
+      "source_clock": "native_global_tick_via_recorded_packet_tick",
+      "mismatch_packet_labels": [
+        1689,
+        1692,
+        1699,
+        1701,
+        1710
+      ],
+      "offset_fitted": false
+    },
+    {
+      "recording": "stationary-ct-cutover-current",
+      "mode": "readhead",
+      "audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\stationary-ct-cutover-current-2000946-v1.readhead-audit.json",
+        "bytes": 782954,
+        "sha256": "E028EF0BB91C614A8EDFBD546697C80A78CDFA365D723939C9CA3DA4A96877F7"
+      },
+      "accepted_frames": 210,
+      "matching_frames": 210,
+      "mismatching_frames": 0,
+      "source_clock": "demo_readhead_provider_label",
+      "mismatch_packet_labels": [],
+      "offset_fitted": false
+    },
+    {
+      "recording": "stationary-ct-fast-switch-reference",
+      "mode": "global",
+      "audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\stationary-ct-fast-switch-reference-2000946-v1.global-audit.json",
+        "bytes": 4008985,
+        "sha256": "374B701E931DFE8FFEA1E3D251CFFF62D07E25365CB142A37E926727DC73DECA"
+      },
+      "accepted_frames": 1080,
+      "matching_frames": 1076,
+      "mismatching_frames": 4,
+      "source_clock": "native_global_tick_via_recorded_packet_tick",
+      "mismatch_packet_labels": [
+        1259,
+        1261,
+        1271,
+        1753
+      ],
+      "offset_fitted": false
+    },
+    {
+      "recording": "stationary-ct-fast-switch-reference",
+      "mode": "readhead",
+      "audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\stationary-ct-fast-switch-reference-2000946-v1.readhead-audit.json",
+        "bytes": 3991484,
+        "sha256": "7681391BE3F66CFFA1F6B1A2E9A5022C6C9067D2533FB61DEB49319D06202B0D"
+      },
+      "accepted_frames": 1080,
+      "matching_frames": 985,
+      "mismatching_frames": 95,
+      "source_clock": "demo_readhead_provider_label",
+      "mismatch_packet_labels": [
+        1001,
+        1006,
+        1014,
+        1018,
+        1025,
+        1248,
+        1251,
+        1259,
+        1261,
+        1271,
+        1493,
+        1498,
+        1506,
+        1507,
+        1518,
+        1742,
+        1743,
+        1753,
+        1754,
+        1765,
+        1990,
+        1992,
+        2000,
+        2001,
+        2011
+      ],
+      "offset_fitted": false
+    }
+  ],
+  "prepared_only": [
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\backward_aim-control-2000946-v1.plan.json",
+      "bytes": 2608,
+      "sha256": "F8E5F9F12041D229467B115F9BDA126406DD1BA4C85098F97E50CE21DF5F4E7F"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\early_draw_strafe_aim-control-2000946-v1.plan.json",
+      "bytes": 3978,
+      "sha256": "725F493AC2B8A9814B45BA51E31D5B46F55F918845A36E0B6A9CCEB7B12215B3"
+    }
+  ],
+  "tests": {
+    "passed": 26,
+    "command": "python -B -m unittest tools.upgrader.current_capture_2000939.test_planned_weapon_control_2000946_v1 tools.upgrader.test_inspect_source_motion_windows_v1 tools.upgrader.test_audit_running_pose_v1 tools.upgrader.current_capture_2000939.test_streaming_pose_host_2000946_v1 tools.upgrader.test_observer_time_source_context_v1 tools.upgrader.test_compare_observer_time_seams_v1 tools.upgrader.test_observer_time_seam_metrics_v1 tools.upgrader.test_calibrate_observer_time_seams_v1"
+  },
+  "next": [
+    "Establish source/entity/recipe/evaluated-pose epoch correspondence near true equips. Preserve both explicit source joins; no universal offset or zeroed mismatch policy.",
+    "Qualify stable source-state coverage for the SAS/CT-knife cutover with a frozen calibration, distinct held-out control recording and fresh candidate run. Current exploratory data are not a gate pass.",
+    "Run and audit the prepared Phoenix backward-AK and early-draw lateral-AWP plans. Verify actual movement/direction/stance and recorded event timing before using them as matched references.",
+    "Continue remaining openings,full source animation generation,first-person/HUD/weapons/skins/materials/maps,production integration and independent full old-match validation."
+  ],
+  "retention_reason": "The untouched601282byte SourceTV control,347378byte live numeric receipt,actual recorded timeline,source-motion inspection and current native/raw source-join audits are active reproducible inputs to the unresolved equip-phase investigation. No raw frames,full field dump files or runtime/DLL copies were created. Per-call field query files were normally deleted. Do not retire these active measurements until a qualified replacement exists.",
+  "frames_saved": 0,
+  "candidate_unchanged": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\opening-history-body-cohort-2000946-v1\\candidate.dem",
+    "bytes": 23549277,
+    "sha256": "B32E2A5F1A98E294B2D849AAC093197D0748BB67D101DBA9DB8B9B9489671A14"
+  },
+  "new_three_cutover_seams_qualified": false,
+  "full_converter_qualified": false,
+  "promoted": false
+}
