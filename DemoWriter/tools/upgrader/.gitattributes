@@ -62,3 +62,11 @@ component_seam_epoch_proof_v3.py text eol=lf
 test_component_seam_epoch_proof_v3.py text eol=lf
 audit_running_pose_components_v3.py text eol=lf
 component_seam_dataset_v2.py text eol=lf
+
+calibrate_component_observer_seams_v2.py text eol=lf
+compare_component_observer_seams_v2.py text eol=lf
+test_calibrate_component_observer_seams_v2.py text eol=lf
+test_compare_component_observer_seams_v2.py text eol=lf
+inspect_draw_control_coverage_v1.py text eol=lf
+diagnose_component_aim_conditioning_v1.py text eol=lf
+test_diagnose_component_aim_conditioning_v1.py text eol=lf

@@ -1,0 +1,541 @@
+{
+  "schema": "prediction-matched-draw-seam-progress.v1",
+  "status": "INDEPENDENT_CONTROL_PASSED_CANDIDATE_SCOPE_FAILED",
+  "candidate": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\opening-known-prefix-cohort-2000946-v4\\candidate.dem",
+    "bytes": 23748977,
+    "sha256": "1C464A1A2795338993C74CCCBD1DD5D19C79C7C6FAD4A61CB2EFD13C43E505D3"
+  },
+  "design": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\prediction-matched-ak-draw-seam-2000946-v1.design.json",
+    "bytes": 10862,
+    "sha256": "1BCDE07323666ACC611B155FCCDEBE58A2520C1B3D9FFBBF63D76FF94CF350BA"
+  },
+  "calibration": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\prediction-matched-ak-draw-seam-2000946-v1.calibration.json",
+    "bytes": 44014,
+    "sha256": "9D1D5FD1BB4E201A109C762CC6B003D9C67E528579BB37E7211DE720344E371A"
+  },
+  "independent_comparison": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\prediction-matched-ak-draw-seam-2000946-v1.independent.json",
+    "bytes": 977569,
+    "sha256": "9FEBDE95E7779F6196610A3C447AD19E5D21C1B47F609720DF9EE8876908F3E7"
+  },
+  "candidate_comparison": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\prediction-matched-ak-draw-seam-2000946-v1.candidate.json",
+    "bytes": 108988,
+    "sha256": "2231C57BE441194E0724EF5AEC702EFDB72E7E961AEFE873AB5C3488D31748F6"
+  },
+  "outlier_analysis": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\prediction-matched-draw-outlier-analysis-2000946-v2.json",
+    "bytes": 29085,
+    "sha256": "3368FB6A50194B628EB0DC52FD3F4F7DBEA71AD5606DC144476FA28047307B45"
+  },
+  "training": [
+    {
+      "audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ordinary-turn-network-recipe-training-2000946-v1.seam-audit.json",
+        "bytes": 14427748,
+        "sha256": "2C97672739C29D7C6589147A3D2DE6743092EA817FE4BCDB558C594C454DBCF9"
+      },
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ordinary-turn-network-recipe-training-2000946-v1\\result.json",
+        "bytes": 14336257,
+        "sha256": "7A6E04F92B7EF961AEE3C3003E599C2ED8AEBC831C6A4DAC8E9388ACD3166987"
+      },
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\open-ordinary-turn-backward-draw-control-2000946-v1\\source-control.dem",
+        "bytes": 680828,
+        "sha256": "40A467E3C97DE522DA53B45801B8BC1FD254D8D41ACDCD92CAA2CB05A4C07E28"
+      },
+      "accepted_frames": 1192,
+      "starts": [
+        1051,
+        1392,
+        1737,
+        2079,
+        2421
+      ]
+    },
+    {
+      "audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\relative-yaw-network-recipe-training-2000946-v1-batch0.seam-audit.json",
+        "bytes": 14550274,
+        "sha256": "73974E44705E3772A7899E1162641885E4A7FD2A3D857DAFE11C0423472FF773"
+      },
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\relative-yaw-network-recipe-training-2000946-v1-batch0\\result.json",
+        "bytes": 14435346,
+        "sha256": "D5D8798C36D6B65CA88ED95BF5AF2A9A9D6945D02DDD7225F6351B39CBAB54FA"
+      },
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\relative-yaw-axis-training-source-2000946-v2\\source-control.dem",
+        "bytes": 1309512,
+        "sha256": "650F7538C1E46184B78E0E21AF06F6161009957548DD71CDAF2D3EDB22FE7E45"
+      },
+      "accepted_frames": 1200,
+      "starts": [
+        1069,
+        1361,
+        1655,
+        1951,
+        2246
+      ]
+    },
+    {
+      "audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\relative-yaw-network-recipe-training-2000946-v1-batch1.seam-audit.json",
+        "bytes": 14537044,
+        "sha256": "85313A136A323CD60A48BBFB99148A48A03DCF245D51F937D111EE0B4CFB4FC6"
+      },
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\relative-yaw-network-recipe-training-2000946-v1-batch1\\result.json",
+        "bytes": 14425796,
+        "sha256": "18A7542ACE7696342BD62B08C366344BB39AF3B74A7B8B7DFD104A4FE4B39363"
+      },
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\relative-yaw-axis-training-source-2000946-v2\\source-control.dem",
+        "bytes": 1309512,
+        "sha256": "650F7538C1E46184B78E0E21AF06F6161009957548DD71CDAF2D3EDB22FE7E45"
+      },
+      "accepted_frames": 1199,
+      "starts": [
+        2541,
+        2837,
+        3132,
+        3428,
+        3726
+      ]
+    },
+    {
+      "audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\relative-yaw-network-recipe-training-2000946-v1-batch2.seam-audit.json",
+        "bytes": 14681394,
+        "sha256": "890693E543D2BE9838A8BAF2924A19C30BC224BDAECD2D6AC4CD4F6E4EFED64A"
+      },
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\relative-yaw-network-recipe-training-2000946-v1-batch2\\result.json",
+        "bytes": 14559903,
+        "sha256": "5A80BBD246C652EC10B1F475558C98FF561046E839C5DF253E35537FB1888E6B"
+      },
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\relative-yaw-axis-training-source-2000946-v2\\source-control.dem",
+        "bytes": 1309512,
+        "sha256": "650F7538C1E46184B78E0E21AF06F6161009957548DD71CDAF2D3EDB22FE7E45"
+      },
+      "accepted_frames": 1211,
+      "starts": [
+        4023,
+        4320,
+        4617,
+        4913,
+        5210
+      ]
+    }
+  ],
+  "training_samples": 4802,
+  "new_training_samples": 3610,
+  "covered_reference_pairs": 515,
+  "covered_reference_groups": {
+    "agents/models/tm_phoenix/tm_phoenix.vmdl|weapons/models/ak47/weapon_rif_ak47.vmdl|FB4C9DDB3F4A7E65C4D2BBFB687CC94C9289564D827D5CD129800470EE725DE8|standing|0|state:11>11|eye_step:0|direction:backward": {
+      "pairs": 325,
+      "covered": true
+    },
+    "agents/models/tm_phoenix/tm_phoenix.vmdl|weapons/models/ak47/weapon_rif_ak47.vmdl|FB4C9DDB3F4A7E65C4D2BBFB687CC94C9289564D827D5CD129800470EE725DE8|standing|0|state:11>11|eye_step:1|direction:backward": {
+      "pairs": 64,
+      "covered": true
+    },
+    "agents/models/tm_phoenix/tm_phoenix.vmdl|weapons/models/ak47/weapon_rif_ak47.vmdl|FB4C9DDB3F4A7E65C4D2BBFB687CC94C9289564D827D5CD129800470EE725DE8|standing|0|state:11>11|eye_step:1|direction:left": {
+      "pairs": 3,
+      "covered": false
+    },
+    "agents/models/tm_phoenix/tm_phoenix.vmdl|weapons/models/ak47/weapon_rif_ak47.vmdl|FB4C9DDB3F4A7E65C4D2BBFB687CC94C9289564D827D5CD129800470EE725DE8|standing|0|state:11>11|eye_step:0|direction:left": {
+      "pairs": 16,
+      "covered": false
+    },
+    "agents/models/tm_phoenix/tm_phoenix.vmdl|weapons/models/ak47/weapon_rif_ak47.vmdl|FB4C9DDB3F4A7E65C4D2BBFB687CC94C9289564D827D5CD129800470EE725DE8|standing|0|state:11>11|eye_step:2|direction:backward": {
+      "pairs": 60,
+      "covered": true
+    },
+    "agents/models/tm_phoenix/tm_phoenix.vmdl|weapons/models/ak47/weapon_rif_ak47.vmdl|FB4C9DDB3F4A7E65C4D2BBFB687CC94C9289564D827D5CD129800470EE725DE8|standing|0|state:11>11|eye_step:3|direction:backward": {
+      "pairs": 66,
+      "covered": true
+    },
+    "agents/models/tm_phoenix/tm_phoenix.vmdl|weapons/models/ak47/weapon_rif_ak47.vmdl|FB4C9DDB3F4A7E65C4D2BBFB687CC94C9289564D827D5CD129800470EE725DE8|standing|0|state:11>11|eye_step:2|direction:left": {
+      "pairs": 2,
+      "covered": false
+    },
+    "agents/models/tm_phoenix/tm_phoenix.vmdl|weapons/models/ak47/weapon_rif_ak47.vmdl|FB4C9DDB3F4A7E65C4D2BBFB687CC94C9289564D827D5CD129800470EE725DE8|standing|0|state:11>11|eye_step:3|direction:left": {
+      "pairs": 4,
+      "covered": false
+    }
+  },
+  "independent_focus_gate": {
+    "expected_pairs": 207,
+    "observed_pairs": 207,
+    "within_envelope": 207,
+    "missing_pairs": [],
+    "not_passed_pairs": [],
+    "duplicate_pairs": [],
+    "required_pairs_not_passed": [],
+    "passed": true
+  },
+  "independent_classifications": {
+    "excluded": 36,
+    "within_observer_time_envelope": 234,
+    "uncovered_reference_group": 9
+  },
+  "candidate_focus_gate": {
+    "expected_pairs": 19,
+    "observed_pairs": 19,
+    "within_envelope": 13,
+    "missing_pairs": [],
+    "not_passed_pairs": [
+      [
+        436,
+        437
+      ],
+      [
+        437,
+        438
+      ],
+      [
+        438,
+        439
+      ],
+      [
+        439,
+        440
+      ],
+      [
+        440,
+        441
+      ],
+      [
+        446,
+        447
+      ]
+    ],
+    "duplicate_pairs": [],
+    "required_pairs_not_passed": [],
+    "passed": false
+  },
+  "candidate_classifications": {
+    "excluded": 5,
+    "uncovered_reference_group": 5,
+    "outside_observer_time_envelope": 7,
+    "within_observer_time_envelope": 14
+  },
+  "critical_cutover_pairs": [
+    [
+      448,
+      449
+    ],
+    [
+      449,
+      450
+    ],
+    [
+      450,
+      451
+    ]
+  ],
+  "all_critical_pairs_passed": true,
+  "scheduler_fix": {
+    "producer": {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\planned_command_phase_2000946_v1.py",
+      "bytes": 2819,
+      "sha256": "E76042AAD703B226355D9B15A7B31FD188D8C416F9D1C9E1ABEBDE456F9D2012"
+    },
+    "control": {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\planned_weapon_control_2000946_v9.py",
+      "bytes": 8295,
+      "sha256": "8C628CB5F2D9ABE7E2D335611307916B7DAB20A684351F7E2A1368002AC09ED4"
+    },
+    "reason": "A diagnostic read crossed phase end before the last due input. The successor dispatches due inputs before ending the phase,records actual lateness and refuses overruns beyond250ms.",
+    "successful_training_recording": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\relative-yaw-axis-training-source-2000946-v2\\result.json",
+      "bytes": 1171959,
+      "sha256": "5BBEE743B27C5D3B8ED2BCD2ED6C5D41F2FB880C06FDB947190B674D9D85592D"
+    },
+    "sent_commands": 735,
+    "commands_after_phase_boundary": 0,
+    "failed_original": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\relative-yaw-axis-training-source-2000946-v1\\result.json",
+      "bytes": 571371,
+      "sha256": "B79E8CF0465D5C8ADDDE029F41A4D1D51B90EB4C30D1C9F2B6543EF9C43F44AB"
+    }
+  },
+  "targeted_next_control": {
+    "receipt": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\relative-aim-counterturn-source-2000946-v1\\result.json",
+      "bytes": 1464563,
+      "sha256": "D8C422A5411F18614C888177DCC8B8F7B2C1D7BD1C83E4432C00F32753343044"
+    },
+    "recorded_demo": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\relative-aim-counterturn-source-2000946-v1\\source-control.dem",
+      "bytes": 1638690,
+      "sha256": "8342DF29970F0223381C8A1E4561F94BE37F27C6C53F806187C68C309343F52E"
+    },
+    "plan": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\relative-aim-counterturn-source-2000946-v1.plan.json",
+      "bytes": 24333,
+      "sha256": "6E3D9345DD9721563EE408606C4225993C1BABE2C4DBE1D66CE75ADAF9F99726"
+    },
+    "timeline": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\relative-aim-counterturn-source-2000946-v1.timeline.json",
+      "bytes": 691019,
+      "sha256": "0F5B19B5FE0F3765DC77D007DE8495A05C0A6D65E92F7C0B6403A06A78C06458"
+    },
+    "motion": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\relative-aim-counterturn-source-2000946-v1.motion.json",
+      "bytes": 5452350,
+      "sha256": "F60AE3A52244C452AF3DB40F426B0E353B88D1052F22DC4B768F1BFFC2BA8DE2"
+    },
+    "source_window_selection": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\relative-aim-counterturn-source-2000946-v1.coverage.json",
+      "bytes": 15275,
+      "sha256": "EC28B7EC71E62CF1E5D5FAD62CF6078EB9FD0FD294DBEF9381B87B59E5CB8A33"
+    },
+    "relative_aim_forecast": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\relative-aim-counterturn-source-2000946-v1.relative-aim-coverage.json",
+      "bytes": 23923,
+      "sha256": "C0D7BCB490950D3703901EC82BC93F8F2FC2409DC1D027892B370697870532B9"
+    },
+    "source_only_groups": {
+      "relative_aim_step:4|direction:backward": 165,
+      "relative_aim_step:5|direction:backward": 64,
+      "relative_aim_step:0|direction:backward": 138,
+      "relative_aim_step:0|direction:left": 46,
+      "relative_aim_step:0|direction:forward": 2,
+      "relative_aim_step:2|direction:backward": 21,
+      "relative_aim_step:1|direction:left": 6,
+      "relative_aim_step:2|direction:left": 10,
+      "relative_aim_step:4|direction:left": 2,
+      "relative_aim_step:3|direction:left": 1,
+      "relative_aim_step:3|direction:backward": 82,
+      "relative_aim_step:1|direction:backward": 3
+    },
+    "native_capture_started": false,
+    "native_reference_qualified": false
+  },
+  "hand_spike_context": {
+    "pair": [
+      446,
+      447
+    ],
+    "maximum_joint": "hand_R",
+    "pre_full_grip_history": true,
+    "full_grip_history_admission": 450,
+    "construction": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\opening-known-prefix-cohort-2000946-v4\\result.json",
+      "bytes": 10284,
+      "sha256": "8F2858B399D67BA94A78E8F3FD9C6BEA69CC353FA9D133F435F6428CD5BF8672"
+    },
+    "builder": {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\build_opening_known_prefix_v3.py",
+      "bytes": 11784,
+      "sha256": "1532C3F63AB4FC8AF509095428971F73B3C7700A34703FF1A60F320C9EF57FB0"
+    },
+    "cause_proven": false
+  },
+  "findings": [
+    "The original eye-step-only draw gate now has complete reference coverage and a207/207independent pass;all7,198native reference,control and candidate samples pass full recipe/component auditing.",
+    "Candidate13/19focus pairs pass,including all3critical cutover pairs. Six earlier outliers keep the full gate failed.",
+    "The five early helper outliers combine constant eyes with faster source body turns than the admitted group0controls. Fixed preceding-label source-relative Aim chords differ from the observed raw eye-target steps by0.155..0.683units;this is diagnostic evidence,not a new fitted offset or pose-accuracy proof.",
+    "At436>437an ankle metric also exceeds the envelope;446>447exceeds hand joint distance/angle limits. Preserve these actual-joint questions separately.",
+    "The targeted source-only control records all20repetitions and provides64backward high-relative-Aim labels. It has not supplied admitted native reference poses or a replacement calibration."
+  ],
+  "next_steps": [
+    "Implement and test a versioned source-relative Aim conditioning policy;preserve the old eye-step-only design,calibration,independent pass and candidate failure. Do not widen thresholds,drop eye_target or fit a label offset.",
+    "Capture all20targeted control windows with capture_readonly_pose_2000946_v10,prediction0,in4batches of5 using coverage.starts;run complete recipe,component and seam audits and a cold dataset reload.",
+    "Freeze a new design/calibration only after source-conditioned native coverage is sufficient. Use a genuinely distinct held-out recording and fresh native control/candidate processes after that seal. Keep the current437..455focus and3critical pairs.",
+    "Inspect full draw/grip history at446>447,where common known fields are emitted but full grip is not yet admitted;do not invent initial state. Then finish AWP/SAS-knife gates,unresolved full recipes,first-person/HUD,weapon/economy/skin/map/material/audio/grip/rendering rules,integration and independent old-match validation."
+  ],
+  "new_owned_sessions": [
+    {
+      "name": "relative-yaw-axis-training-source-2000946-v2",
+      "receipt": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\relative-yaw-axis-training-source-2000946-v2\\result.json",
+        "bytes": 1171959,
+        "sha256": "5BBEE743B27C5D3B8ED2BCD2ED6C5D41F2FB880C06FDB947190B674D9D85592D"
+      },
+      "pid": 19252,
+      "owned_process_closed": true,
+      "exit_code": 0,
+      "prediction_control": null
+    },
+    {
+      "name": "relative-yaw-network-recipe-training-2000946-v1-batch0",
+      "receipt": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\relative-yaw-network-recipe-training-2000946-v1-batch0\\result.json",
+        "bytes": 14435346,
+        "sha256": "D5D8798C36D6B65CA88ED95BF5AF2A9A9D6945D02DDD7225F6351B39CBAB54FA"
+      },
+      "pid": 8548,
+      "owned_process_closed": true,
+      "exit_code": 0,
+      "prediction_control": {
+        "readbacks": [
+          "\ncl_demo_predict = 1\r\n",
+          "\ncl_demo_predict = 0\r\n",
+          "\ncl_demo_predict = 1\r\n"
+        ],
+        "name": "cl_demo_predict",
+        "original": 1,
+        "requested": 0,
+        "attempted": true,
+        "restored": true,
+        "actual": 0,
+        "restored_value": 1
+      }
+    },
+    {
+      "name": "relative-yaw-network-recipe-training-2000946-v1-batch1",
+      "receipt": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\relative-yaw-network-recipe-training-2000946-v1-batch1\\result.json",
+        "bytes": 14425796,
+        "sha256": "18A7542ACE7696342BD62B08C366344BB39AF3B74A7B8B7DFD104A4FE4B39363"
+      },
+      "pid": 5052,
+      "owned_process_closed": true,
+      "exit_code": 0,
+      "prediction_control": {
+        "readbacks": [
+          "\ncl_demo_predict = 1\r\n",
+          "\ncl_demo_predict = 0\r\n",
+          "\ncl_demo_predict = 1\r\n"
+        ],
+        "name": "cl_demo_predict",
+        "original": 1,
+        "requested": 0,
+        "attempted": true,
+        "restored": true,
+        "actual": 0,
+        "restored_value": 1
+      }
+    },
+    {
+      "name": "relative-yaw-network-recipe-training-2000946-v1-batch2",
+      "receipt": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\relative-yaw-network-recipe-training-2000946-v1-batch2\\result.json",
+        "bytes": 14559903,
+        "sha256": "5A80BBD246C652EC10B1F475558C98FF561046E839C5DF253E35537FB1888E6B"
+      },
+      "pid": 19680,
+      "owned_process_closed": true,
+      "exit_code": 0,
+      "prediction_control": {
+        "readbacks": [
+          "\ncl_demo_predict = 1\r\n",
+          "\ncl_demo_predict = 0\r\n",
+          "\ncl_demo_predict = 1\r\n"
+        ],
+        "name": "cl_demo_predict",
+        "original": 1,
+        "requested": 0,
+        "attempted": true,
+        "restored": true,
+        "actual": 0,
+        "restored_value": 1
+      }
+    },
+    {
+      "name": "relative-yaw-axis-independent-source-2000946-v1",
+      "receipt": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\relative-yaw-axis-independent-source-2000946-v1\\result.json",
+        "bytes": 810398,
+        "sha256": "8109343EB08E2794BD7B3440779FC3077381A285964F3CFECA4CBE4F022425FF"
+      },
+      "pid": 5188,
+      "owned_process_closed": true,
+      "exit_code": 0,
+      "prediction_control": null
+    },
+    {
+      "name": "relative-yaw-network-recipe-independent-2000946-v1",
+      "receipt": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\relative-yaw-network-recipe-independent-2000946-v1\\result.json",
+        "bytes": 25847978,
+        "sha256": "C94556F40E10ABF8B783520B5BE7E1C9240E323B86E9EF11095F0E7F705DC124"
+      },
+      "pid": 12580,
+      "owned_process_closed": true,
+      "exit_code": 0,
+      "prediction_control": {
+        "readbacks": [
+          "\ncl_demo_predict = 1\r\n",
+          "\ncl_demo_predict = 0\r\n",
+          "\ncl_demo_predict = 1\r\n"
+        ],
+        "name": "cl_demo_predict",
+        "original": 1,
+        "requested": 0,
+        "attempted": true,
+        "restored": true,
+        "actual": 0,
+        "restored_value": 1
+      }
+    },
+    {
+      "name": "prediction-matched-draw-candidate-2000946-v1",
+      "receipt": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\prediction-matched-draw-candidate-2000946-v1\\result.json",
+        "bytes": 2939762,
+        "sha256": "7C8750C769D8367E0C7B9F6625CB3644C6DBD9D4A0F66D28921B6A89D1482F2A"
+      },
+      "pid": 10756,
+      "owned_process_closed": true,
+      "exit_code": 0,
+      "prediction_control": {
+        "readbacks": [
+          "\ncl_demo_predict = 1\r\n",
+          "\ncl_demo_predict = 1\r\n",
+          "\ncl_demo_predict = 1\r\n"
+        ],
+        "name": "cl_demo_predict",
+        "original": 1,
+        "requested": null,
+        "attempted": false,
+        "restored": true,
+        "actual": 1,
+        "restored_value": 1
+      }
+    },
+    {
+      "name": "relative-aim-counterturn-source-2000946-v1",
+      "receipt": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\relative-aim-counterturn-source-2000946-v1\\result.json",
+        "bytes": 1464563,
+        "sha256": "D8C422A5411F18614C888177DCC8B8F7B2C1D7BD1C83E4432C00F32753343044"
+      },
+      "pid": 22772,
+      "owned_process_closed": true,
+      "exit_code": 0,
+      "prediction_control": null
+    }
+  ],
+  "focused_tests_passed": 13,
+  "thresholds_changed": false,
+  "source_demo_or_candidate_bytes_changed": false,
+  "frames_saved": 0,
+  "dll_injection": false,
+  "process_memory_writes": false,
+  "cleanup": {
+    "retired_partial_generated_demo_bytes": 756359,
+    "receipt": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\relative-yaw-axis-training-source-2000946-v1\\source-retirement.json",
+      "bytes": 772,
+      "sha256": "11DA03C8B31FAE4244BEE42966929C7672FC12A531DA58D01B13D2F2890E3AB8"
+    },
+    "retained_artifacts_reason": "Current genuine SourceTV inputs,native parents and compact audits are hash-bound reproduction inputs for the frozen calibration and its failed/passed gates. The new targeted source is needed for the next feature/reference qualification. Pilot and failed-run receipts remain historical evidence;no raw frames or runtime copies were produced."
+  },
+  "superseded_oneoff_diagnostic": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\prediction-matched-draw-outlier-analysis-2000946-v1.json",
+    "reason": "Its first finding overstates the last contemporaneous body-turn comparison. Use v2,which retains every focus pair and both fixed chord lags without that claim."
+  },
+  "goal_active": true,
+  "converter_qualified": false,
+  "renderer_qualified": false,
+  "promoted": false
+}
