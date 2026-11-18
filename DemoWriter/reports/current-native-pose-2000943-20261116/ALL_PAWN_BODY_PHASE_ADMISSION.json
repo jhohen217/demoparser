@@ -1,0 +1,599 @@
+{
+  "schema": "source-body-all-pawn-action-admission.v1",
+  "evidence": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-body-phase-admission-r22-2000943-v1.json",
+    "bytes": 14910,
+    "sha256": "3ABC655AA450802F32206A03EFC093D108D33A5627C9D5FF2E6EC023F9A9FFB4"
+  },
+  "source_trace": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-current-body-actions-r22-all-2000943-v1\\trace.json",
+    "bytes": 41803,
+    "sha256": "B411D951D02FBFC4698EBDE48FCD39EE031611FA8BF2ED6066DDAEEB8B72AB1F"
+  },
+  "canonical_weapon_trace": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\legacy-r22-timing-trace-2000943-v30\\trace.json",
+    "bytes": 38815,
+    "sha256": "B1D11A27EDA9D5785F72E72C6EC6480020E31A388016A380B75E36BADAD730D2"
+  },
+  "counts": {
+    "observed_rows": 65660,
+    "dead_rows": 24014,
+    "living_rows": 41646,
+    "known_current_phases": 41496,
+    "known_current_with_outgoing_gap": 6,
+    "missing_current_phases": 150
+  },
+  "actors": [
+    {
+      "actor": {
+        "controller": 4,
+        "controller_serial": 641,
+        "player": "Blind_AR",
+        "steam_id": "76561198803591222",
+        "pawn": 302,
+        "pawn_wire": 344366,
+        "team": 2
+      },
+      "actions": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-current-body-actions-r22-all-2000943-v1\\302-21-body-actions.json",
+        "bytes": 22744,
+        "sha256": "FDF9CAF30253B0F9BA0EF5A36B0CA257FCB5F184A386CD0B5BC8A2F4CFC87EB0"
+      },
+      "signals": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\legacy-r22-timing-signals-2000943-v3\\302-21.json",
+        "bytes": 34114,
+        "sha256": "990B6389D36FBC2CA5761B451884C0E73CA0E8733350C0694FF4BEAA7BE3EAD9"
+      },
+      "counts": {
+        "observed_rows": 6566,
+        "dead_rows": 1279,
+        "living_rows": 5287,
+        "known_current_phases": 5287,
+        "known_current_with_outgoing_gap": 1
+      },
+      "living_episodes": [
+        {
+          "first": 1281,
+          "last": 6570,
+          "already_alive_at_demo_opening": false
+        }
+      ],
+      "missing_current_phase_spans": [],
+      "source_phase_complete": true,
+      "graph_allocation_or_death_policy_qualified": false
+    },
+    {
+      "actor": {
+        "controller": 5,
+        "controller_serial": 492,
+        "player": "MichaelS",
+        "steam_id": "76561198150015289",
+        "pawn": 177,
+        "pawn_wire": 2228401,
+        "team": 3
+      },
+      "actions": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-current-body-actions-r22-all-2000943-v1\\177-136-body-actions.json",
+        "bytes": 15749,
+        "sha256": "2696CCF21654DB009E1CE9EF302F7E3189885C3C08B181B7BCDDB8190C08DE63"
+      },
+      "signals": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\legacy-r22-timing-signals-2000943-v3\\177-136.json",
+        "bytes": 22289,
+        "sha256": "3D7A860B915D80F72C35115DB5F830971E998CDF7FB5E9E0A7E19C95BE6B962B"
+      },
+      "counts": {
+        "observed_rows": 6566,
+        "dead_rows": 3834,
+        "living_rows": 2732,
+        "known_current_phases": 2732,
+        "known_current_with_outgoing_gap": 1
+      },
+      "living_episodes": [
+        {
+          "first": 1281,
+          "last": 4015,
+          "already_alive_at_demo_opening": false
+        }
+      ],
+      "missing_current_phase_spans": [],
+      "source_phase_complete": true,
+      "graph_allocation_or_death_policy_qualified": false
+    },
+    {
+      "actor": {
+        "controller": 6,
+        "controller_serial": 177,
+        "player": "tone_bone",
+        "steam_id": "76561198346649787",
+        "pawn": 298,
+        "pawn_wire": 15941930,
+        "team": 2
+      },
+      "actions": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-current-body-actions-r22-all-2000943-v1\\298-973-body-actions.json",
+        "bytes": 10772,
+        "sha256": "E5C1B60AE48A26F31909C7D989DA5469D9112924261000B1AC93412F2BB76797"
+      },
+      "signals": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\legacy-r22-timing-signals-2000943-v3\\298-973.json",
+        "bytes": 17055,
+        "sha256": "CB146B920170EA4D24234B749A69A99349C8FD784A2FC6CFF56FE4A4787FAD11"
+      },
+      "counts": {
+        "observed_rows": 6566,
+        "dead_rows": 4430,
+        "living_rows": 2136,
+        "known_current_phases": 2136
+      },
+      "living_episodes": [
+        {
+          "first": 1281,
+          "last": 3419,
+          "already_alive_at_demo_opening": false
+        }
+      ],
+      "missing_current_phase_spans": [],
+      "source_phase_complete": true,
+      "graph_allocation_or_death_policy_qualified": false
+    },
+    {
+      "actor": {
+        "controller": 7,
+        "controller_serial": 976,
+        "player": "ezkillzx",
+        "steam_id": "76561198298492650",
+        "pawn": 211,
+        "pawn_wire": 13598931,
+        "team": 3
+      },
+      "actions": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-current-body-actions-r22-all-2000943-v1\\211-830-body-actions.json",
+        "bytes": 11535,
+        "sha256": "A890A74EB7DF27E6BA52B37B3CFAA1554E08EC16D1AC15612A69C6D0611187AC"
+      },
+      "signals": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\legacy-r22-timing-signals-2000943-v3\\211-830.json",
+        "bytes": 23177,
+        "sha256": "1FF57284147DBAA52DD37FE9442EB5BE37688C5A20AE8ACD5688A890B48FB724"
+      },
+      "counts": {
+        "observed_rows": 6566,
+        "dead_rows": 4176,
+        "living_rows": 2390,
+        "known_current_phases": 2390,
+        "known_current_with_outgoing_gap": 1
+      },
+      "living_episodes": [
+        {
+          "first": 1281,
+          "last": 3673,
+          "already_alive_at_demo_opening": false
+        }
+      ],
+      "missing_current_phase_spans": [],
+      "source_phase_complete": true,
+      "graph_allocation_or_death_policy_qualified": false
+    },
+    {
+      "actor": {
+        "controller": 8,
+        "controller_serial": 444,
+        "player": "47roMAN",
+        "steam_id": "76561199390739842",
+        "pawn": 152,
+        "pawn_wire": 1654936,
+        "team": 2
+      },
+      "actions": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-current-body-actions-r22-all-2000943-v1\\152-101-body-actions.json",
+        "bytes": 17079,
+        "sha256": "A381896D8F161F0DD60AD5BF00B477AE575EB8CC652F0674CB80C7DA81F3AE39"
+      },
+      "signals": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\legacy-r22-timing-signals-2000943-v3\\152-101.json",
+        "bytes": 32694,
+        "sha256": "20AA505E9E6210A460B682AD58ED2458F5E2C6AA357DCDC2B97139FE481A84E6"
+      },
+      "counts": {
+        "observed_rows": 6566,
+        "living_rows": 3649,
+        "missing_current_phases": 95,
+        "known_current_phases": 3554,
+        "dead_rows": 2917
+      },
+      "living_episodes": [
+        {
+          "first": 1,
+          "last": 3653,
+          "already_alive_at_demo_opening": true
+        }
+      ],
+      "missing_current_phase_spans": [
+        {
+          "start": 1,
+          "end": 95,
+          "reason": "opening_knife_phase",
+          "observed_rows": 95
+        }
+      ],
+      "source_phase_complete": false,
+      "graph_allocation_or_death_policy_qualified": false
+    },
+    {
+      "actor": {
+        "controller": 9,
+        "controller_serial": 407,
+        "player": "m4d-_-",
+        "steam_id": "76561199048302779",
+        "pawn": 143,
+        "pawn_wire": 13877391,
+        "team": 2
+      },
+      "actions": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-current-body-actions-r22-all-2000943-v1\\143-847-body-actions.json",
+        "bytes": 52329,
+        "sha256": "2A8741F39FAF9BF41185E7DC4242CBC890E7F8B1B8F7D2E1360F9309E81D88BD"
+      },
+      "signals": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\legacy-r22-timing-signals-2000943-v3\\143-847.json",
+        "bytes": 163776,
+        "sha256": "579C39E591F9151F1DBFC7171B0AED5E2BD689DF07EB11E5A60C35F87D75FA85"
+      },
+      "counts": {
+        "observed_rows": 6566,
+        "living_rows": 6566,
+        "missing_current_phases": 3,
+        "known_current_phases": 6563,
+        "known_current_with_outgoing_gap": 1
+      },
+      "living_episodes": [
+        {
+          "first": 1,
+          "last": 6570,
+          "already_alive_at_demo_opening": true
+        }
+      ],
+      "missing_current_phase_spans": [
+        {
+          "start": 1,
+          "end": 3,
+          "reason": "opening_transient",
+          "observed_rows": 3
+        }
+      ],
+      "source_phase_complete": false,
+      "graph_allocation_or_death_policy_qualified": false
+    },
+    {
+      "actor": {
+        "controller": 10,
+        "controller_serial": 430,
+        "player": "JohnnyIce-",
+        "steam_id": "76561199055249021",
+        "pawn": 95,
+        "pawn_wire": 5357663,
+        "team": 3
+      },
+      "actions": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-current-body-actions-r22-all-2000943-v1\\95-327-body-actions.json",
+        "bytes": 28412,
+        "sha256": "49322CAF08CE6A055902EF2E30656CF72821C1CCCCFA8DEC8C91E25C31475026"
+      },
+      "signals": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\legacy-r22-timing-signals-2000943-v3\\95-327.json",
+        "bytes": 110755,
+        "sha256": "02D521F5D04E154AF6F3FF4281F89331A84C423AD11E4D98CEFB4886EBA70BE8"
+      },
+      "counts": {
+        "observed_rows": 6566,
+        "living_rows": 6309,
+        "missing_current_phases": 52,
+        "known_current_phases": 6257,
+        "dead_rows": 257
+      },
+      "living_episodes": [
+        {
+          "first": 1,
+          "last": 6313,
+          "already_alive_at_demo_opening": true
+        }
+      ],
+      "missing_current_phase_spans": [
+        {
+          "start": 1,
+          "end": 52,
+          "reason": "opening_transient",
+          "observed_rows": 52
+        }
+      ],
+      "source_phase_complete": false,
+      "graph_allocation_or_death_policy_qualified": false
+    },
+    {
+      "actor": {
+        "controller": 11,
+        "controller_serial": 866,
+        "player": "ImASS",
+        "steam_id": "76561198982675880",
+        "pawn": 213,
+        "pawn_wire": 14975189,
+        "team": 2
+      },
+      "actions": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-current-body-actions-r22-all-2000943-v1\\213-914-body-actions.json",
+        "bytes": 32518,
+        "sha256": "1594D7D4CD81A4EF27CE5FABD1293EC02FF5124F10AF2358D15C899282C13EE2"
+      },
+      "signals": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\legacy-r22-timing-signals-2000943-v3\\213-914.json",
+        "bytes": 100265,
+        "sha256": "2C6E542A250E31E5C3115F246355C298D2082B11382E3098E97E07391AA09D0B"
+      },
+      "counts": {
+        "observed_rows": 6566,
+        "living_rows": 5979,
+        "known_current_phases": 5979,
+        "dead_rows": 587
+      },
+      "living_episodes": [
+        {
+          "first": 1,
+          "last": 692,
+          "already_alive_at_demo_opening": true
+        },
+        {
+          "first": 1281,
+          "last": 6570,
+          "already_alive_at_demo_opening": false
+        }
+      ],
+      "missing_current_phase_spans": [],
+      "source_phase_complete": true,
+      "graph_allocation_or_death_policy_qualified": false
+    },
+    {
+      "actor": {
+        "controller": 12,
+        "controller_serial": 356,
+        "player": "Srb-011",
+        "steam_id": "76561199497000432",
+        "pawn": 326,
+        "pawn_wire": 11288902,
+        "team": 3
+      },
+      "actions": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-current-body-actions-r22-all-2000943-v1\\326-689-body-actions.json",
+        "bytes": 37715,
+        "sha256": "5E19C379AADCABBE3CFEC1661AB0F554F6F76D6AE8934B39B2DCA51EB348F993"
+      },
+      "signals": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\legacy-r22-timing-signals-2000943-v3\\326-689.json",
+        "bytes": 109057,
+        "sha256": "787D4A0F74BFEDD1B321B290756835CDA0526329DB7BF32F606FE38BA29D7D9F"
+      },
+      "counts": {
+        "observed_rows": 6566,
+        "dead_rows": 2446,
+        "living_rows": 4120,
+        "known_current_phases": 4120,
+        "known_current_with_outgoing_gap": 1
+      },
+      "living_episodes": [
+        {
+          "first": 1281,
+          "last": 5403,
+          "already_alive_at_demo_opening": false
+        }
+      ],
+      "missing_current_phase_spans": [],
+      "source_phase_complete": true,
+      "graph_allocation_or_death_policy_qualified": false
+    },
+    {
+      "actor": {
+        "controller": 13,
+        "controller_serial": 372,
+        "player": "Happybob007",
+        "steam_id": "76561198441245867",
+        "pawn": 381,
+        "pawn_wire": 9486717,
+        "team": 3
+      },
+      "actions": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-current-body-actions-r22-all-2000943-v1\\381-579-body-actions.json",
+        "bytes": 15530,
+        "sha256": "8B4F50B388B2C7E980F131756B50C6516E9AF52DC7B312C8EFE59D2EC093737E"
+      },
+      "signals": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\legacy-r22-timing-signals-2000943-v3\\381-579.json",
+        "bytes": 30226,
+        "sha256": "DFA107EF7CD2CCBD646AE9C108A7E917C751283860E1619E6661AA25CE028583"
+      },
+      "counts": {
+        "observed_rows": 6566,
+        "dead_rows": 4088,
+        "living_rows": 2478,
+        "known_current_phases": 2478,
+        "known_current_with_outgoing_gap": 1
+      },
+      "living_episodes": [
+        {
+          "first": 1281,
+          "last": 3761,
+          "already_alive_at_demo_opening": false
+        }
+      ],
+      "missing_current_phase_spans": [],
+      "source_phase_complete": true,
+      "graph_allocation_or_death_policy_qualified": false
+    }
+  ],
+  "complete_current_phase_pawns": [
+    302,
+    177,
+    298,
+    211,
+    213,
+    326,
+    381
+  ],
+  "outgoing_FP_graft_gap_count": 6,
+  "next_native_lifecycle_case": {
+    "pawn": 213,
+    "wire": 14975189,
+    "lives": [
+      [
+        1,
+        692
+      ],
+      [
+        1281,
+        6570
+      ]
+    ],
+    "reason": "Same entity generation spans death and respawn; native graph allocation and cache/weapon context carry policy must be measured, not assumed cold each life."
+  },
+  "gaps_explicit": true,
+  "source_recipe_trace_duplicates": {
+    "retained_canonical": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\legacy-r22-timing-trace-2000943-v30\\trace.json",
+      "bytes": 38815,
+      "sha256": "B1D11A27EDA9D5785F72E72C6EC6480020E31A388016A380B75E36BADAD730D2"
+    },
+    "retired": [
+      {
+        "retire": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-current-body-actions-r22-all-2000943-v1\\302-21.json",
+          "bytes": 602836,
+          "sha256": "D75E00F5A4D3F8D4EC9C61032032FA380507F0C744978F021E0E5E33088DF32D"
+        },
+        "canonical": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\legacy-r22-timing-trace-2000943-v30\\302-21.json",
+          "bytes": 602836,
+          "sha256": "D75E00F5A4D3F8D4EC9C61032032FA380507F0C744978F021E0E5E33088DF32D"
+        }
+      },
+      {
+        "retire": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-current-body-actions-r22-all-2000943-v1\\177-136.json",
+          "bytes": 496980,
+          "sha256": "C555DFCB828E6CDAAE6C3B485B1528990348989B35212557A789CBB04131F7F2"
+        },
+        "canonical": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\legacy-r22-timing-trace-2000943-v30\\177-136.json",
+          "bytes": 496980,
+          "sha256": "C555DFCB828E6CDAAE6C3B485B1528990348989B35212557A789CBB04131F7F2"
+        }
+      },
+      {
+        "retire": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-current-body-actions-r22-all-2000943-v1\\298-973.json",
+          "bytes": 344826,
+          "sha256": "1032B7A878852608F42DAE60F36CBB9598ACF478CF51E4751DCF1AC3084CD133"
+        },
+        "canonical": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\legacy-r22-timing-trace-2000943-v30\\298-973.json",
+          "bytes": 344826,
+          "sha256": "1032B7A878852608F42DAE60F36CBB9598ACF478CF51E4751DCF1AC3084CD133"
+        }
+      },
+      {
+        "retire": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-current-body-actions-r22-all-2000943-v1\\211-830.json",
+          "bytes": 291930,
+          "sha256": "8600CC07CFB405B958B17850168E6529D023AB0E6B6231B81E7EC0A27AF5CDF7"
+        },
+        "canonical": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\legacy-r22-timing-trace-2000943-v30\\211-830.json",
+          "bytes": 291930,
+          "sha256": "8600CC07CFB405B958B17850168E6529D023AB0E6B6231B81E7EC0A27AF5CDF7"
+        }
+      },
+      {
+        "retire": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-current-body-actions-r22-all-2000943-v1\\152-101.json",
+          "bytes": 333521,
+          "sha256": "41C6C518024ED2EAB7C11077C26C489E9EF343C595D00A87FAD91960B9B4D553"
+        },
+        "canonical": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\legacy-r22-timing-trace-2000943-v30\\152-101.json",
+          "bytes": 333521,
+          "sha256": "41C6C518024ED2EAB7C11077C26C489E9EF343C595D00A87FAD91960B9B4D553"
+        }
+      },
+      {
+        "retire": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-current-body-actions-r22-all-2000943-v1\\143-847.json",
+          "bytes": 1159714,
+          "sha256": "22F0E8AB6A18FC2FACA690BF5293517648FFE80D2AD2758C1ADC7E216BACBF7F"
+        },
+        "canonical": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\legacy-r22-timing-trace-2000943-v30\\143-847.json",
+          "bytes": 1159714,
+          "sha256": "22F0E8AB6A18FC2FACA690BF5293517648FFE80D2AD2758C1ADC7E216BACBF7F"
+        }
+      },
+      {
+        "retire": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-current-body-actions-r22-all-2000943-v1\\95-327.json",
+          "bytes": 503174,
+          "sha256": "781B2A98EB6559AE31481D7237159317CD2908641FE05CFA8452E1B9B1EF86F9"
+        },
+        "canonical": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\legacy-r22-timing-trace-2000943-v30\\95-327.json",
+          "bytes": 503174,
+          "sha256": "781B2A98EB6559AE31481D7237159317CD2908641FE05CFA8452E1B9B1EF86F9"
+        }
+      },
+      {
+        "retire": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-current-body-actions-r22-all-2000943-v1\\213-914.json",
+          "bytes": 897596,
+          "sha256": "FBEAE91CAD7712EDB9FC19341FD84E91BD6246403DD97F0E8864AD4A0C19E59B"
+        },
+        "canonical": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\legacy-r22-timing-trace-2000943-v30\\213-914.json",
+          "bytes": 897596,
+          "sha256": "FBEAE91CAD7712EDB9FC19341FD84E91BD6246403DD97F0E8864AD4A0C19E59B"
+        }
+      },
+      {
+        "retire": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-current-body-actions-r22-all-2000943-v1\\326-689.json",
+          "bytes": 851764,
+          "sha256": "B356F5EEF21AE6FAEE54D4C5E2DA469867AAE1625563B05481031BEDEE52EF23"
+        },
+        "canonical": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\legacy-r22-timing-trace-2000943-v30\\326-689.json",
+          "bytes": 851764,
+          "sha256": "B356F5EEF21AE6FAEE54D4C5E2DA469867AAE1625563B05481031BEDEE52EF23"
+        }
+      },
+      {
+        "retire": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-current-body-actions-r22-all-2000943-v1\\381-579.json",
+          "bytes": 517449,
+          "sha256": "C310D01C148FF20ED46A5FAF6F10F9E5BE718B0408B773DBFB8E5D770CB947A9"
+        },
+        "canonical": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\legacy-r22-timing-trace-2000943-v30\\381-579.json",
+          "bytes": 517449,
+          "sha256": "C310D01C148FF20ED46A5FAF6F10F9E5BE718B0408B773DBFB8E5D770CB947A9"
+        }
+      }
+    ],
+    "retirement_result": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\all-pawn-body-actions-retirement-2000943-v1.result.json",
+      "bytes": 5724,
+      "sha256": "5D17F8919B906CC4E9FD2E09EBC1E0015DFE29CEB4CCAF751A520A3E8C6C348E"
+    },
+    "removed_bytes": 5999790.0,
+    "retained": [],
+    "historical_pinned_paths_rewritten": false
+  },
+  "limitations": "Current phase admission only. Known incoming phases do not close outgoing FP gaps. No native body, graph/cache birth/death, original pose accuracy or production graft admission is implied.",
+  "DEM_written": false,
+  "conversion_qualified": false,
+  "promoted": false
+}
