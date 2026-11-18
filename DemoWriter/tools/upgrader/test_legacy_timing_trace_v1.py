@@ -1,10 +1,20 @@
 import unittest
 
-from .build_legacy_timing_trace_v1 import append_span,feature_gap,error_code,knife_cooldown_without_fire
+from .build_legacy_timing_trace_v1 import append_span,feature_gap,error_code,knife_cooldown_without_fire,body_action_snapshot
 from .extract_legacy_timing_signals_v1 import role
 
 
 class LegacyTimingTraceTests(unittest.TestCase):
+    def test_known_incoming_phase_does_not_promote_an_unqualified_outgoing_recipe(self):
+        row=dict(phase='draw')
+        result=body_action_snapshot(row,'gap','unknown_outgoing_context',seed='draw',
+            weapon='weapon_ak47',kind='gun',handle=123)
+        self.assertTrue(result['current_phase_available']);self.assertTrue(result['outgoing_unqualified'])
+        self.assertFalse(result['complete_weapon_recipe_available'])
+        for reason,seed in (('gameplay_timestamp','draw'),('scope','draw'),('unknown_outgoing_context',None)):
+            result=body_action_snapshot(row,'gap',reason,seed=seed,weapon='weapon_ak47',kind='gun',handle=123)
+            self.assertFalse(result['current_phase_available']);self.assertIsNone(result['phase'])
+
     def test_eventless_knife_cooldown_is_not_silently_treated_as_idle(self):
         before=dict(m_fLastShotTime=10,m_nNextPrimaryAttackTick=1030,m_nNextSecondaryAttackTick=1030)
         after=dict(before,m_nNextPrimaryAttackTick=1114,m_nNextSecondaryAttackTick=1114)

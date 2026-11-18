@@ -67,9 +67,21 @@ def error_code(error):
     return 'clock_template'
 
 
+def body_action_snapshot(row,status,reason,*,seed,weapon,kind,handle):
+    """Expose a proved incoming phase without admitting an outgoing graft gap."""
+    partial=(status=='gap'and reason=='unknown_outgoing_context'and seed=='draw'and row is not None)
+    known=row is not None and (status=='built_pending_native'or partial)
+    return dict(current_phase_available=known,weapon=weapon if known else None,kind=kind if known else None,
+                phase=row['phase']if known else None,handle=handle if known else None,
+                complete_weapon_recipe_available=status=='built_pending_native',
+                outgoing_unqualified=partial,source_status=status,source_gap_reason=reason)
+
+
 def main(argv=None):
     p=argparse.ArgumentParser(description=__doc__,allow_abbrev=False)
     for key in ('signals','resource-bank','exporter','vrf-library','out'):p.add_argument('--'+key,type=Path,required=True)
+    p.add_argument('--only-pawn',type=int,help='Construct one explicitly selected source pawn')
+    p.add_argument('--emit-body-action-intents',action='store_true',help='Separately export known current phases, retaining all outgoing graft gaps')
     args=p.parse_args(argv);fresh_directory(args.out)
     signals_ref,signals=io.document(args.signals);_,intents=io.document(signals['intents']['path'])
     io.require(signals['schema']=='legacy-timing-signals.v1' and signals['sparse_roundtrip_exact']
@@ -90,6 +102,8 @@ def main(argv=None):
             if row.get('weapon',{}):
                 item=row['weapon'].get('m_iItemDefinitionIndex')
                 if item:items.add(item)
+    if args.only_pawn is not None:
+        io.require(any(entry['actor']['pawn']==args.only_pawn for entry,_ in loaded),'Selected source pawn is absent')
     catalog=item_models(sorted(items));names={r['item_def_index']:r['name'] for r in catalog['items']}
     all_actions=collections.defaultdict(list)
     for action in intents['actions']:all_actions[action['pawn_wire'],action['tick']].append(action)
@@ -137,11 +151,13 @@ def main(argv=None):
             allow_scope=scope_allowed(weapon),**ready_cache[weapon])
     for entry,actor_data in loaded:
         actor=entry['actor'];wire=actor['pawn_wire'];identity=(actor['pawn'],pawn_class,wire>>14)
+        if args.only_pawn is not None and actor['pawn']!=args.only_pawn:continue
         changes={r['tick']:r for r in actor_data['changes']};knife_actions=[]
         stream=iter(expand_signals(actor_data['changes'],signals['observed_ticks']))
         next_observed=next(stream);state=None;previous=None;sequence=None;hold_at=0
         spans=[];records=[];last_record=None;timestamps={};digest=hashlib.sha256();counts=collections.Counter()
         lost_handle=loss_reason=None
+        body_actions=[];last_body_action=None;body_counts=collections.Counter()
         def new_sequence():
             return SourceWeaponTimingSequence(bank,pawn_index=actor['pawn'],class_id=pawn_class,serial=wire>>14,
                 interval=signals['interval'],action_scale=1,empty_overlay_tracks=True)
@@ -288,6 +304,14 @@ def main(argv=None):
                     records.append(dict(sample,checkpoint=tick in signals['checkpoints']))
                 last_record=comparable
             else:last_record=None
+            if args.emit_body_action_intents and tick in observed:
+                current=body_action_snapshot(row,status,reason,seed=seed,
+                    weapon=weapon if row is not None else None,kind=kind if row is not None else None,handle=state['handle'])
+                body_counts['observed_rows']+=1
+                if current['current_phase_available']:body_counts['known_current_phases']+=1
+                if current['outgoing_unqualified']:body_counts['known_current_with_outgoing_gap']+=1
+                if current!=last_body_action:
+                    body_actions.append(dict(tick=tick,**current));last_body_action=current
             append_span(spans,tick,status,reason);counts[status]+=1;totals[status]+=1
             if reason:
                 reasons[reason]+=1;lost_handle=state['handle'];loss_reason=reason
@@ -300,6 +324,13 @@ def main(argv=None):
         path=args.out/(str(actor['pawn'])+'-'+str(wire>>14)+'.json');path.write_bytes(raw)
         outputs.append(dict(actor=actor,trace=io.pin(path),counts=dict(counts),recipe_records=len(records),
             inferred_knife_actions=len(knife_actions)))
+        if args.emit_body_action_intents:
+            action_path=args.out/(str(actor['pawn'])+'-'+str(wire>>14)+'-body-actions.json')
+            action_path.write_text(json.dumps(dict(schema='source-current-body-action-intents.v1',actor=actor,
+                producer=io.pin(__file__),source_signals=entry['signals'],observed_ticks_source=signals_ref,
+                changes=body_actions,counts=dict(body_counts),native_recipes_used_as_inputs=False,
+                outgoing_graft_gaps_preserved=True,conversion_qualified=False),indent=2)+'\n',encoding='utf8')
+            outputs[-1]['body_action_intents']=io.pin(action_path)
     io.require(pin_demo(signals['source']['path'])==signals['source'],'Original changed during construction')
     deletion_tools.check_unchanged()
     result=dict(schema='legacy-built-timing-trace.v1',producer=io.pin(__file__),signals=signals_ref,

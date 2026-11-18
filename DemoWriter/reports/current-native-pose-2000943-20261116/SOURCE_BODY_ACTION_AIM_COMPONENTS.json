@@ -1,0 +1,69 @@
+{
+  "schema": "source-body-action-aim-components.2000943.v1",
+  "proofs": [
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-body-aim-values-calibration-2000943-v1\\proof.json",
+      "bytes": 9969,
+      "sha256": "216A0E06EEA9EF96382C3E0F735A4BC8FD0AB198D106ECF1C804ECD76669A771"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-body-aim-values-heldout-2000943-v1\\proof.json",
+      "bytes": 7627,
+      "sha256": "BB889FC7EEF1380270D89BB7EB6E42A384C755E250B70311496702A93E449068"
+    }
+  ],
+  "exact_scalar_fields": 121491,
+  "exact_published_updates": 13499,
+  "outputs": 9,
+  "source_actions_and_current_grip_context_predicted": true,
+  "native_scalar_outputs_used_as_seeds": false,
+  "native_body_clip_samplers_still_inputs": true,
+  "incoming_phase_export": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-current-body-actions-r22-302-2000943-v1\\302-21-body-actions.json",
+    "bytes": 22744,
+    "sha256": "FDF9CAF30253B0F9BA0EF5A36B0CA257FCB5F184A386CD0B5BC8A2F4CFC87EB0"
+  },
+  "incoming_phase_counts": {
+    "observed_rows": 6566,
+    "known_current_phases": 5287,
+    "known_current_with_outgoing_gap": 1
+  },
+  "prior_weapon_trace": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\legacy-r22-timing-trace-2000943-v30\\302-21.json",
+    "bytes": 602836,
+    "sha256": "D75E00F5A4D3F8D4EC9C61032032FA380507F0C744978F021E0E5E33088DF32D"
+  },
+  "export_weapon_trace": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-current-body-actions-r22-302-2000943-v1\\302-21.json",
+    "bytes": 602836,
+    "sha256": "D75E00F5A4D3F8D4EC9C61032032FA380507F0C744978F021E0E5E33088DF32D"
+  },
+  "prior_weapon_trace_byte_identical": true,
+  "full_pawn_probe": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\full-pawn302-source-body-aim-values-2000943-v1\\probe.json",
+    "bytes": 16790,
+    "sha256": "52AFFC154E237F598C0A6E38F4B3826AB998CE7A6EAB830FE90ED1533E05FD54"
+  },
+  "full_pawn_updates_constructible": 5287,
+  "prior_prefix_payload_mismatches": 13,
+  "c4_followup": "At1347..1359, the source first-person draw phase outlives the completed1second C4 body clip. Compare genuine native C4 Aim fields before accepting either the old prefix assumption or the new phase mapping. No new DEM emitted.",
+  "sources": [
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\source_body_aim_values_v1.py",
+      "bytes": 3489,
+      "sha256": "431E54449ADE197A0DB29CE4FA8564568AFFDCD1621948B1EEF6726331AC54C1"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\prove_source_body_aim_values_v1.py",
+      "bytes": 8463,
+      "sha256": "85258F53E5C7E13DDB481799373C31A35FB653B52CDF42E597400DDD121224F3"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\build_legacy_timing_trace_v1.py",
+      "bytes": 25394,
+      "sha256": "D2AB148589A1D5FA32031B91D6E00250121BC79FA1A4475D882C78536E5264C8"
+    }
+  ],
+  "conversion_qualified": false,
+  "promoted": false
+}
