@@ -1,0 +1,625 @@
+{
+  "schema": "source-relative-aim-seam-progress.v1",
+  "status": "INDEPENDENT_CONTROL_FAILED_NO_NEW_CANDIDATE_TEST",
+  "candidate": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\opening-known-prefix-cohort-2000946-v4\\candidate.dem",
+    "bytes": 23748977,
+    "sha256": "1C464A1A2795338993C74CCCBD1DD5D19C79C7C6FAD4A61CB2EFD13C43E505D3"
+  },
+  "design": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\relative-aim-draw-seam-2000946-v1.design.json",
+    "bytes": 18357,
+    "sha256": "77858CC80A6F7BDFAC2374AD85805773D743DA04D5D9C46C868D95F7E393D130"
+  },
+  "calibration": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\relative-aim-draw-seam-2000946-v1.calibration.json",
+    "bytes": 85541,
+    "sha256": "40B7A48EA8E7B92362E7B66562682D088E4AAFC80CBAF20D2D3222F4BA05BECE"
+  },
+  "training": [
+    {
+      "audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ordinary-turn-network-recipe-training-2000946-v1.seam-audit.json",
+        "bytes": 14427748,
+        "sha256": "2C97672739C29D7C6589147A3D2DE6743092EA817FE4BCDB558C594C454DBCF9"
+      },
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ordinary-turn-network-recipe-training-2000946-v1\\result.json",
+        "bytes": 14336257,
+        "sha256": "7A6E04F92B7EF961AEE3C3003E599C2ED8AEBC831C6A4DAC8E9388ACD3166987"
+      },
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\open-ordinary-turn-backward-draw-control-2000946-v1\\source-control.dem",
+        "bytes": 680828,
+        "sha256": "40A467E3C97DE522DA53B45801B8BC1FD254D8D41ACDCD92CAA2CB05A4C07E28"
+      },
+      "frames": 1192,
+      "starts": [
+        1051,
+        1392,
+        1737,
+        2079,
+        2421
+      ],
+      "producer": {
+        "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\capture_readonly_pose_step_2000946_v3.py",
+        "bytes": 60038,
+        "sha256": "4868F4765983967E87CF55569BD2416193B6951D49DE10B203C867131B57C396"
+      },
+      "reader": {
+        "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\capture_readonly_pose_2000946_v10.py",
+        "bytes": 4148,
+        "sha256": "46730C6596D1932EF2DB5FECD5E42142633E1140DD41D3948CBF545C6D4DC249"
+      }
+    },
+    {
+      "audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\relative-yaw-network-recipe-training-2000946-v1-batch0.seam-audit.json",
+        "bytes": 14550274,
+        "sha256": "73974E44705E3772A7899E1162641885E4A7FD2A3D857DAFE11C0423472FF773"
+      },
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\relative-yaw-network-recipe-training-2000946-v1-batch0\\result.json",
+        "bytes": 14435346,
+        "sha256": "D5D8798C36D6B65CA88ED95BF5AF2A9A9D6945D02DDD7225F6351B39CBAB54FA"
+      },
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\relative-yaw-axis-training-source-2000946-v2\\source-control.dem",
+        "bytes": 1309512,
+        "sha256": "650F7538C1E46184B78E0E21AF06F6161009957548DD71CDAF2D3EDB22FE7E45"
+      },
+      "frames": 1200,
+      "starts": [
+        1069,
+        1361,
+        1655,
+        1951,
+        2246
+      ],
+      "producer": {
+        "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\capture_readonly_pose_step_2000946_v3.py",
+        "bytes": 60038,
+        "sha256": "4868F4765983967E87CF55569BD2416193B6951D49DE10B203C867131B57C396"
+      },
+      "reader": {
+        "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\capture_readonly_pose_2000946_v10.py",
+        "bytes": 4148,
+        "sha256": "46730C6596D1932EF2DB5FECD5E42142633E1140DD41D3948CBF545C6D4DC249"
+      }
+    },
+    {
+      "audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\relative-yaw-network-recipe-training-2000946-v1-batch1.seam-audit.json",
+        "bytes": 14537044,
+        "sha256": "85313A136A323CD60A48BBFB99148A48A03DCF245D51F937D111EE0B4CFB4FC6"
+      },
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\relative-yaw-network-recipe-training-2000946-v1-batch1\\result.json",
+        "bytes": 14425796,
+        "sha256": "18A7542ACE7696342BD62B08C366344BB39AF3B74A7B8B7DFD104A4FE4B39363"
+      },
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\relative-yaw-axis-training-source-2000946-v2\\source-control.dem",
+        "bytes": 1309512,
+        "sha256": "650F7538C1E46184B78E0E21AF06F6161009957548DD71CDAF2D3EDB22FE7E45"
+      },
+      "frames": 1199,
+      "starts": [
+        2541,
+        2837,
+        3132,
+        3428,
+        3726
+      ],
+      "producer": {
+        "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\capture_readonly_pose_step_2000946_v3.py",
+        "bytes": 60038,
+        "sha256": "4868F4765983967E87CF55569BD2416193B6951D49DE10B203C867131B57C396"
+      },
+      "reader": {
+        "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\capture_readonly_pose_2000946_v10.py",
+        "bytes": 4148,
+        "sha256": "46730C6596D1932EF2DB5FECD5E42142633E1140DD41D3948CBF545C6D4DC249"
+      }
+    },
+    {
+      "audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\relative-yaw-network-recipe-training-2000946-v1-batch2.seam-audit.json",
+        "bytes": 14681394,
+        "sha256": "890693E543D2BE9838A8BAF2924A19C30BC224BDAECD2D6AC4CD4F6E4EFED64A"
+      },
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\relative-yaw-network-recipe-training-2000946-v1-batch2\\result.json",
+        "bytes": 14559903,
+        "sha256": "5A80BBD246C652EC10B1F475558C98FF561046E839C5DF253E35537FB1888E6B"
+      },
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\relative-yaw-axis-training-source-2000946-v2\\source-control.dem",
+        "bytes": 1309512,
+        "sha256": "650F7538C1E46184B78E0E21AF06F6161009957548DD71CDAF2D3EDB22FE7E45"
+      },
+      "frames": 1211,
+      "starts": [
+        4023,
+        4320,
+        4617,
+        4913,
+        5210
+      ],
+      "producer": {
+        "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\capture_readonly_pose_step_2000946_v3.py",
+        "bytes": 60038,
+        "sha256": "4868F4765983967E87CF55569BD2416193B6951D49DE10B203C867131B57C396"
+      },
+      "reader": {
+        "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\capture_readonly_pose_2000946_v10.py",
+        "bytes": 4148,
+        "sha256": "46730C6596D1932EF2DB5FECD5E42142633E1140DD41D3948CBF545C6D4DC249"
+      }
+    },
+    {
+      "audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\relative-aim-network-training-2000946-v1-batch0.seam-audit.json",
+        "bytes": 14241883,
+        "sha256": "402FD2C00074AE3C8AF12024849ADCFBBA05CFA69305C8F9A00B4AF7EE7B9C95"
+      },
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\relative-aim-network-training-2000946-v1-batch0\\result.json",
+        "bytes": 14136323,
+        "sha256": "B27159B9904FE2FF5C1BA292EC5AEDF30DC94B5AEDF64E7E8E4CFB824AB2EFD1"
+      },
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\relative-aim-counterturn-source-2000946-v1\\source-control.dem",
+        "bytes": 1638690,
+        "sha256": "8342DF29970F0223381C8A1E4561F94BE37F27C6C53F806187C68C309343F52E"
+      },
+      "frames": 1175,
+      "starts": [
+        1085,
+        1379,
+        1674,
+        1969,
+        2265
+      ],
+      "producer": {
+        "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\capture_readonly_pose_step_2000946_v3.py",
+        "bytes": 60038,
+        "sha256": "4868F4765983967E87CF55569BD2416193B6951D49DE10B203C867131B57C396"
+      },
+      "reader": {
+        "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\capture_readonly_pose_2000946_v10.py",
+        "bytes": 4148,
+        "sha256": "46730C6596D1932EF2DB5FECD5E42142633E1140DD41D3948CBF545C6D4DC249"
+      }
+    },
+    {
+      "audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\relative-aim-network-training-2000946-v1-batch1.seam-audit.json",
+        "bytes": 14171672,
+        "sha256": "D8D16E18D285F7FEF2395B2261506F108B4D2291213CC2AA190ED31D5B5CAA8B"
+      },
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\relative-aim-network-training-2000946-v1-batch1\\result.json",
+        "bytes": 14017070,
+        "sha256": "CB13FD93577275A84A01CF024F402277F89CCC61749AA8D0EDF46A87F60109A8"
+      },
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\relative-aim-counterturn-source-2000946-v1\\source-control.dem",
+        "bytes": 1638690,
+        "sha256": "8342DF29970F0223381C8A1E4561F94BE37F27C6C53F806187C68C309343F52E"
+      },
+      "frames": 1169,
+      "starts": [
+        2558,
+        2854,
+        3149,
+        3445,
+        3743
+      ],
+      "producer": {
+        "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\capture_readonly_pose_step_2000946_v3.py",
+        "bytes": 60038,
+        "sha256": "4868F4765983967E87CF55569BD2416193B6951D49DE10B203C867131B57C396"
+      },
+      "reader": {
+        "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\capture_readonly_pose_2000946_v10.py",
+        "bytes": 4148,
+        "sha256": "46730C6596D1932EF2DB5FECD5E42142633E1140DD41D3948CBF545C6D4DC249"
+      }
+    },
+    {
+      "audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\relative-aim-network-training-2000946-v1-batch2.seam-audit.json",
+        "bytes": 14520947,
+        "sha256": "9B8C0183BA26C789C0A66035A59F5733B93124CA7B831D04BBCB17BEA5CED803"
+      },
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\relative-aim-network-training-2000946-v1-batch2\\result.json",
+        "bytes": 14403691,
+        "sha256": "35D3FDDB34405F0DA187ECC09F086DE9324B496AFFD98EA32D11669A2EFA2A89"
+      },
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\relative-aim-counterturn-source-2000946-v1\\source-control.dem",
+        "bytes": 1638690,
+        "sha256": "8342DF29970F0223381C8A1E4561F94BE37F27C6C53F806187C68C309343F52E"
+      },
+      "frames": 1198,
+      "starts": [
+        4038,
+        4336,
+        4633,
+        4929,
+        5227
+      ],
+      "producer": {
+        "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\capture_readonly_pose_step_2000946_v3.py",
+        "bytes": 60038,
+        "sha256": "4868F4765983967E87CF55569BD2416193B6951D49DE10B203C867131B57C396"
+      },
+      "reader": {
+        "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\capture_readonly_pose_2000946_v10.py",
+        "bytes": 4148,
+        "sha256": "46730C6596D1932EF2DB5FECD5E42142633E1140DD41D3948CBF545C6D4DC249"
+      }
+    },
+    {
+      "audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\relative-aim-network-training-2000946-v1-batch3.seam-audit.json",
+        "bytes": 14666649,
+        "sha256": "90FB273FF137676C7718A5F14A55FC2D1370C34EDDE38A2FB779BE6CDD404366"
+      },
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\relative-aim-network-training-2000946-v1-batch3\\result.json",
+        "bytes": 14542563,
+        "sha256": "2DB49F0AC7C6EDD13CD44DE375795A7B1EBFDA2A5B971D88872CA2A7DE3F5C68"
+      },
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\relative-aim-counterturn-source-2000946-v1\\source-control.dem",
+        "bytes": 1638690,
+        "sha256": "8342DF29970F0223381C8A1E4561F94BE37F27C6C53F806187C68C309343F52E"
+      },
+      "frames": 1210,
+      "starts": [
+        5524,
+        5822,
+        6120,
+        6418,
+        6717
+      ],
+      "producer": {
+        "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\capture_readonly_pose_step_2000946_v4.py",
+        "bytes": 60084,
+        "sha256": "018FB1BBBE56F6013DEF5BE3BBE70274EB650D8CDA8E8A787CB59A88CF8EAAAE"
+      },
+      "reader": {
+        "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\capture_readonly_pose_2000946_v11.py",
+        "bytes": 4148,
+        "sha256": "5FEB93735CDA0D58E96185628AA08BE7AE180FD46E90EEB36D0383EFE3CB324D"
+      }
+    },
+    {
+      "audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\small-relative-aim-native-2000946-v1-batch0.seam-audit.json",
+        "bytes": 13906191,
+        "sha256": "4287C60849DEE4C715082D77600415D2396F0163C34C045B477945A980190531"
+      },
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\small-relative-aim-native-2000946-v1-batch0\\result.json",
+        "bytes": 13811414,
+        "sha256": "E72E3881C9B1E19681D6265A4002527C7A788AF8AD0516AD62F0EB1DD1293304"
+      },
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\small-relative-aim-source-2000946-v1\\source-control.dem",
+        "bytes": 996828,
+        "sha256": "C712C1266A283EAA13EE7458FE4A1023F94F8A0EDC8F498245F9EF02C8C07215"
+      },
+      "frames": 1147,
+      "starts": [
+        1059,
+        1352,
+        1647,
+        1941,
+        2236
+      ],
+      "producer": {
+        "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\capture_readonly_pose_step_2000946_v4.py",
+        "bytes": 60084,
+        "sha256": "018FB1BBBE56F6013DEF5BE3BBE70274EB650D8CDA8E8A787CB59A88CF8EAAAE"
+      },
+      "reader": {
+        "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\capture_readonly_pose_2000946_v11.py",
+        "bytes": 4148,
+        "sha256": "5FEB93735CDA0D58E96185628AA08BE7AE180FD46E90EEB36D0383EFE3CB324D"
+      }
+    },
+    {
+      "audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\small-relative-aim-native-2000946-v1-batch1.seam-audit.json",
+        "bytes": 14376423,
+        "sha256": "8403356F5C5AB1C66EA4A834871A5BF4923907F005B6184B3596574B559EFC07"
+      },
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\small-relative-aim-native-2000946-v1-batch1\\result.json",
+        "bytes": 14258058,
+        "sha256": "8F1EB3D7ABA898174D3F590C6BAB2F6C52DE13CA7ADD5CD8437BDC9F9D762F98"
+      },
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\small-relative-aim-source-2000946-v1\\source-control.dem",
+        "bytes": 996828,
+        "sha256": "C712C1266A283EAA13EE7458FE4A1023F94F8A0EDC8F498245F9EF02C8C07215"
+      },
+      "frames": 1186,
+      "starts": [
+        2531,
+        2825,
+        3120,
+        3416,
+        3713
+      ],
+      "producer": {
+        "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\capture_readonly_pose_step_2000946_v4.py",
+        "bytes": 60084,
+        "sha256": "018FB1BBBE56F6013DEF5BE3BBE70274EB650D8CDA8E8A787CB59A88CF8EAAAE"
+      },
+      "reader": {
+        "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\capture_readonly_pose_2000946_v11.py",
+        "bytes": 4148,
+        "sha256": "5FEB93735CDA0D58E96185628AA08BE7AE180FD46E90EEB36D0383EFE3CB324D"
+      }
+    }
+  ],
+  "training_windows": 50,
+  "training_samples": 11887,
+  "new_training_samples": 7085,
+  "new_independent_samples": 2183,
+  "new_total_audited_samples": 9268,
+  "covered_reference_pairs": 1290,
+  "independent_comparison": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\relative-aim-draw-seam-2000946-v1.independent.json",
+    "bytes": 1166266,
+    "sha256": "C0FEE7FF21339B1CEE2058B69BD158150126458D7F8734EC4260968243B50A7B"
+  },
+  "independent_gate": {
+    "expected_pairs": 207,
+    "observed_pairs": 207,
+    "within_envelope": 205,
+    "missing_pairs": [],
+    "not_passed_pairs": [
+      [
+        3120,
+        3121
+      ],
+      [
+        3408,
+        3409
+      ]
+    ],
+    "duplicate_pairs": [],
+    "required_pairs_not_passed": [],
+    "passed": false
+  },
+  "independent_classifications": {
+    "excluded": 37,
+    "within_observer_time_envelope": 241,
+    "outside_observer_time_envelope": 1
+  },
+  "failure_analysis": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\relative-aim-independent-failure-analysis-2000946-v1.json",
+    "bytes": 7412,
+    "sha256": "A92F5AA5C9C5BA5D539EC7412C960A2587DB6949355555F8C27E7AC324A2B1E1"
+  },
+  "source_preflight_negative_case": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\relative-aim-independent-source-2000946-v1.source-eligibility-v2.json",
+    "bytes": 9127,
+    "sha256": "5EC4E5CC4099137A61DBFAEB8F7D9DEBC198A771CD47AF4DAA1D8E3C1EBC7F2E"
+  },
+  "source_preflight_positive_case": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\relative-yaw-axis-independent-source-2000946-v1.source-eligibility-v2.json",
+    "bytes": 8324,
+    "sha256": "FAC5F5C359FFC56FCA0F53504E780EBD1E477860C0BE6626B9F97EC6D54BA848"
+  },
+  "source_preflight": {
+    "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\inspect_draw_control_coverage_v2.py",
+    "bytes": 7177,
+    "sha256": "527AA65171AC3FFF57532811D8C4038E196C9EDEEC8819A322BC71818E7377F7"
+  },
+  "previous_failed_candidate": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\prediction-matched-ak-draw-seam-2000946-v1.candidate.json",
+    "bytes": 108988,
+    "sha256": "2231C57BE441194E0724EF5AEC702EFDB72E7E961AEFE873AB5C3488D31748F6"
+  },
+  "capture_extension": {
+    "proof": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\long-control-capture-equivalence-2000946-v1.json",
+      "bytes": 1731,
+      "sha256": "A21B2EC3C6B6EF145493E8EF96643D8C3718E14D488CD890CFF0505E7534C574"
+    },
+    "current_sources": [
+      {
+        "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\capture_readonly_pose_step_2000946_v3.py",
+        "bytes": 60038,
+        "sha256": "4868F4765983967E87CF55569BD2416193B6951D49DE10B203C867131B57C396"
+      },
+      {
+        "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\capture_readonly_pose_step_2000946_v4.py",
+        "bytes": 60084,
+        "sha256": "018FB1BBBE56F6013DEF5BE3BBE70274EB650D8CDA8E8A787CB59A88CF8EAAAE"
+      },
+      {
+        "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\capture_readonly_pose_2000946_v10.py",
+        "bytes": 4148,
+        "sha256": "46730C6596D1932EF2DB5FECD5E42142633E1140DD41D3948CBF545C6D4DC249"
+      },
+      {
+        "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\capture_readonly_pose_2000946_v11.py",
+        "bytes": 4148,
+        "sha256": "5FEB93735CDA0D58E96185628AA08BE7AE180FD46E90EEB36D0383EFE3CB324D"
+      }
+    ],
+    "new_wrapper": {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\capture_readonly_pose_2000946_v11.py",
+      "bytes": 4148,
+      "sha256": "5FEB93735CDA0D58E96185628AA08BE7AE180FD46E90EEB36D0383EFE3CB324D"
+    },
+    "new_host": {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\capture_readonly_pose_step_2000946_v4.py",
+      "bytes": 60084,
+      "sha256": "018FB1BBBE56F6013DEF5BE3BBE70274EB650D8CDA8E8A787CB59A88CF8EAAAE"
+    },
+    "old_refusal": "The v10 host refused the five-window schedule because6717exceeds6500,before creating an output or launching CS2.",
+    "admitted_change": "Control receipts permit labels up to8192;unwrapped r22 input still has6500limit. All other host bytes and all wrapper bytes except the host name are exactly equal.",
+    "native_extended_window": 6717,
+    "measurement_algorithm_changed": false
+  },
+  "source_grip_diagnostics": {
+    "resident_fields": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\opening-grip-last-weapon-2000946-v1.json",
+      "bytes": 6620,
+      "sha256": "7CF947D171C221836AF50E832246EBE717E64184E9D15683968EC685E38C37F0"
+    },
+    "declarations": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\opening-grip-last-weapon-declarations-2000946-v1.json",
+      "bytes": 820,
+      "sha256": "D0D9B044DD9767D03EDA3D680D522C0CE6BFC5CE2E65DEE9BBA4C2DBC0701046"
+    },
+    "name_presence": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\opening-grip-last-weapon-schema-2000946-v1.json",
+      "bytes": 955,
+      "sha256": "B5D837BA7839C51B8101BEDEFA8CF5B4846C747ED152E5EE70D1C8C5AA53858B"
+    },
+    "findings": "Original source declares CCSPlayer_WeaponServices@0.m_hLastWeapon at ordinal5,but no resident last/previous-weapon value was present at labels2,96,409. Inventory membership does not establish prior held context. No initial grip seed was inferred."
+  },
+  "findings": [
+    "Relative source eye/body Aim conditioning preserves every original sample,all four metrics,source joins,clock bounds and exclusions. Source packet gaps refuse conditioning.",
+    "All50training windows and11887samples are admitted with full recipe/component/prediction/type proofs. The newly ported input bound is demonstrated by literal source equivalence and a successful6717capture.",
+    "All2183new independent native samples match original recipes and held identities. The full207-pair control gate passes205and fails2.",
+    "Pair3120>3121has current relative Aim step0.7826degrees but cached eye_targetstep69.432units. Current-source chord13.659misses by55.773;preceding-source chord69.275misses by0.157. This is evidence of publication/evaluation timing,not a fitted production offset or a converter pose failure.",
+    "Pair3408>3409is excluded by the existing recent eye-angle jump lookback. The source-only v2preflight identifies that same exclusion. Its prior207/207positive control has no source focus exclusions.",
+    "Do not run or claim a candidate qualification from this failed independent control. C1bytes and its previous13/19focus result remain unchanged."
+  ],
+  "next_steps": [
+    "Trace the actual writer/publication path for the cached bone array at scene+0x1c0. Use the pinned2000946client and existing task-cache profiles;the pre-graph marker0x929306is not a completion fence. Seek a post-evaluation timestamp/generation tied to actual cached bones before choosing a source epoch.",
+    "Use the existing paired raw observations to test that phase correspondence on genuine controls,including abrupt mixed inputs. Preserve the failed207-pair gate;do not drop its two pairs,raise limits,merge bins or apply a fitted label offset.",
+    "Use inspect_draw_control_coverage_v2 before sealing the next source/control design. It carries the original eye-jump lookback into source-only preflight;do not reinterpret an excluded focus pair as a pass.",
+    "After timing and source preflight are proved,freeze replacement calibration and collect fresh independent/candidate processes. Then continue the pre-admission grip/history problem,AWP/SAS-knife entry gates,full recipe construction,first-person/HUD/weapons/economy/skins/map/material/audio/renderer rules,integration and independent old matches."
+  ],
+  "new_sessions": [
+    {
+      "name": "relative-aim-network-training-2000946-v1-batch0",
+      "receipt": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\relative-aim-network-training-2000946-v1-batch0\\result.json",
+        "bytes": 14136323,
+        "sha256": "B27159B9904FE2FF5C1BA292EC5AEDF30DC94B5AEDF64E7E8E4CFB824AB2EFD1"
+      },
+      "pid": 8708,
+      "closed": true,
+      "exit_code": 0
+    },
+    {
+      "name": "relative-aim-network-training-2000946-v1-batch1",
+      "receipt": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\relative-aim-network-training-2000946-v1-batch1\\result.json",
+        "bytes": 14017070,
+        "sha256": "CB13FD93577275A84A01CF024F402277F89CCC61749AA8D0EDF46A87F60109A8"
+      },
+      "pid": 3296,
+      "closed": true,
+      "exit_code": 0
+    },
+    {
+      "name": "relative-aim-network-training-2000946-v1-batch2",
+      "receipt": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\relative-aim-network-training-2000946-v1-batch2\\result.json",
+        "bytes": 14403691,
+        "sha256": "35D3FDDB34405F0DA187ECC09F086DE9324B496AFFD98EA32D11669A2EFA2A89"
+      },
+      "pid": 4164,
+      "closed": true,
+      "exit_code": 0
+    },
+    {
+      "name": "relative-aim-network-training-2000946-v1-batch3",
+      "receipt": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\relative-aim-network-training-2000946-v1-batch3\\result.json",
+        "bytes": 14542563,
+        "sha256": "2DB49F0AC7C6EDD13CD44DE375795A7B1EBFDA2A5B971D88872CA2A7DE3F5C68"
+      },
+      "pid": 6016,
+      "closed": true,
+      "exit_code": 0
+    },
+    {
+      "name": "small-relative-aim-source-2000946-v1",
+      "receipt": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\small-relative-aim-source-2000946-v1\\result.json",
+        "bytes": 814626,
+        "sha256": "191CF1DEDFD65638199D5595A6F098D245332702E502A7BBB4F4CE0328DE0AFE"
+      },
+      "pid": 18188,
+      "closed": true,
+      "exit_code": 0
+    },
+    {
+      "name": "small-relative-aim-native-2000946-v1-batch0",
+      "receipt": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\small-relative-aim-native-2000946-v1-batch0\\result.json",
+        "bytes": 13811414,
+        "sha256": "E72E3881C9B1E19681D6265A4002527C7A788AF8AD0516AD62F0EB1DD1293304"
+      },
+      "pid": 23124,
+      "closed": true,
+      "exit_code": 0
+    },
+    {
+      "name": "small-relative-aim-native-2000946-v1-batch1",
+      "receipt": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\small-relative-aim-native-2000946-v1-batch1\\result.json",
+        "bytes": 14258058,
+        "sha256": "8F1EB3D7ABA898174D3F590C6BAB2F6C52DE13CA7ADD5CD8437BDC9F9D762F98"
+      },
+      "pid": 17780,
+      "closed": true,
+      "exit_code": 0
+    },
+    {
+      "name": "relative-aim-independent-source-2000946-v1",
+      "receipt": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\relative-aim-independent-source-2000946-v1\\result.json",
+        "bytes": 752526,
+        "sha256": "49E4F2AC1933F55411525EF2760BF22EC550E269DEE56ADE527FBA6E255B2FAF"
+      },
+      "pid": 16320,
+      "closed": true,
+      "exit_code": 0
+    },
+    {
+      "name": "relative-aim-network-independent-2000946-v1",
+      "receipt": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\relative-aim-network-independent-2000946-v1\\result.json",
+        "bytes": 26217838,
+        "sha256": "83A2DE6B04EC634EA06165581840805706426579CA2284F6A26E90DEDB41A51B"
+      },
+      "pid": 9828,
+      "closed": true,
+      "exit_code": 0
+    }
+  ],
+  "focused_unit_tests_passed": 12,
+  "source_preflight_integration_cases": 2,
+  "source_label_offset_applied": 0,
+  "thresholds_changed": false,
+  "grouping_changed_from_absolute_eye_to_relative_aim": true,
+  "original_demo_or_candidate_changed": false,
+  "frames_saved": 0,
+  "dll_injection": false,
+  "direct_engine_calls": false,
+  "process_memory_writes": false,
+  "retained_artifact_reason": "Current native parents,original SourceTV controls and compact audits are hash-bound inputs for both frozen failed calibration gates and timing diagnosis. No frames,full raw field exports,runtime copies or compiler products were created. Source query files were deleted after numeric auditing.",
+  "superseded_derivative_note": "The first source-eligibility derivative used an overbroad temporal field name. Use the explicit source-eligibility-v2artifacts;their flag only claims that jump lookback is included.",
+  "candidate_test_run": false,
+  "goal_active": true,
+  "source_pose_accuracy_qualified": false,
+  "renderer_qualified": false,
+  "converter_qualified": false,
+  "promoted": false
+}
