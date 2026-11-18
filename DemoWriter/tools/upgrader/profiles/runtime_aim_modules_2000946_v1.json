@@ -1,0 +1,211 @@
+{
+  "schema": "runtime-aim-task-modules.2000946.v1",
+  "producer": {
+    "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\port\\prove_runtime_aim_modules_2000946_v1.py",
+    "bytes": 2335,
+    "sha256": "DD250542B56DC6BCA92425D079E0E5338D71A81ADC6662BA79811559FEC6D2AD"
+  },
+  "modules": [
+    {
+      "module": {
+        "path": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\bin\\win64\\client.dll",
+        "bytes": 39141528,
+        "sha256": "39DE4A6D1881EBF9726A43FFCB1E05CE12D007750053AFC52EED5A97B7D21C7D"
+      },
+      "image_size": 43569152,
+      "aim_vtable": 28953704,
+      "aim_deserializer": 7353040,
+      "spans": [
+        {
+          "rva": "0x7032f1",
+          "bytes": "e8aa3d0000f30f5905a62d3d01488bcbf30f5c05972d3d01f30f114774e88d3d0000f30f5905892d3d01488bcbf30f5c057a2d3d01f30f114778",
+          "instructions": [
+            {
+              "rva": "0x7032f1",
+              "bytes": "e8aa3d0000",
+              "mnemonic": "call",
+              "operands": "0x1807070a0",
+              "target_rva": "0x7070a0"
+            },
+            {
+              "rva": "0x7032f6",
+              "bytes": "f30f5905a62d3d01",
+              "mnemonic": "mulss",
+              "operands": "xmm0, dword ptr [rip + 0x13d2da6]",
+              "rip_rvas": [
+                "0x1ad60a4"
+              ]
+            },
+            {
+              "rva": "0x7032fe",
+              "bytes": "488bcb",
+              "mnemonic": "mov",
+              "operands": "rcx, rbx"
+            },
+            {
+              "rva": "0x703301",
+              "bytes": "f30f5c05972d3d01",
+              "mnemonic": "subss",
+              "operands": "xmm0, dword ptr [rip + 0x13d2d97]",
+              "rip_rvas": [
+                "0x1ad60a0"
+              ]
+            },
+            {
+              "rva": "0x703309",
+              "bytes": "f30f114774",
+              "mnemonic": "movss",
+              "operands": "dword ptr [rdi + 0x74], xmm0"
+            },
+            {
+              "rva": "0x70330e",
+              "bytes": "e88d3d0000",
+              "mnemonic": "call",
+              "operands": "0x1807070a0",
+              "target_rva": "0x7070a0"
+            },
+            {
+              "rva": "0x703313",
+              "bytes": "f30f5905892d3d01",
+              "mnemonic": "mulss",
+              "operands": "xmm0, dword ptr [rip + 0x13d2d89]",
+              "rip_rvas": [
+                "0x1ad60a4"
+              ]
+            },
+            {
+              "rva": "0x70331b",
+              "bytes": "488bcb",
+              "mnemonic": "mov",
+              "operands": "rcx, rbx"
+            },
+            {
+              "rva": "0x70331e",
+              "bytes": "f30f5c057a2d3d01",
+              "mnemonic": "subss",
+              "operands": "xmm0, dword ptr [rip + 0x13d2d7a]",
+              "rip_rvas": [
+                "0x1ad60a0"
+              ]
+            },
+            {
+              "rva": "0x703326",
+              "bytes": "f30f114778",
+              "mnemonic": "movss",
+              "operands": "dword ptr [rdi + 0x78], xmm0"
+            }
+          ]
+        },
+        {
+          "rva": "0x1ad60a4",
+          "bytes": "00003443"
+        },
+        {
+          "rva": "0x1ad60a0",
+          "bytes": "0000b442"
+        }
+      ]
+    },
+    {
+      "module": {
+        "path": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\bin\\win64\\server.dll",
+        "bytes": 34545816,
+        "sha256": "49BE21E8C22A1EBC7DA09BAA77568CF69D229EAE0C434C1AEF5E405910D6FDDD"
+      },
+      "image_size": 39182336,
+      "aim_vtable": 25814232,
+      "aim_deserializer": 9049568,
+      "spans": [
+        {
+          "rva": "0x8a1601",
+          "bytes": "e85a3c0000f30f5905fef3ed00488bcbf30f5c05cb1df000f30f114774e83d3c0000f30f5905e1f3ed00488bcbf30f5c05ae1df000f30f114778",
+          "instructions": [
+            {
+              "rva": "0x8a1601",
+              "bytes": "e85a3c0000",
+              "mnemonic": "call",
+              "operands": "0x1808a5260",
+              "target_rva": "0x8a5260"
+            },
+            {
+              "rva": "0x8a1606",
+              "bytes": "f30f5905fef3ed00",
+              "mnemonic": "mulss",
+              "operands": "xmm0, dword ptr [rip + 0xedf3fe]",
+              "rip_rvas": [
+                "0x1780a0c"
+              ]
+            },
+            {
+              "rva": "0x8a160e",
+              "bytes": "488bcb",
+              "mnemonic": "mov",
+              "operands": "rcx, rbx"
+            },
+            {
+              "rva": "0x8a1611",
+              "bytes": "f30f5c05cb1df000",
+              "mnemonic": "subss",
+              "operands": "xmm0, dword ptr [rip + 0xf01dcb]",
+              "rip_rvas": [
+                "0x17a33e4"
+              ]
+            },
+            {
+              "rva": "0x8a1619",
+              "bytes": "f30f114774",
+              "mnemonic": "movss",
+              "operands": "dword ptr [rdi + 0x74], xmm0"
+            },
+            {
+              "rva": "0x8a161e",
+              "bytes": "e83d3c0000",
+              "mnemonic": "call",
+              "operands": "0x1808a5260",
+              "target_rva": "0x8a5260"
+            },
+            {
+              "rva": "0x8a1623",
+              "bytes": "f30f5905e1f3ed00",
+              "mnemonic": "mulss",
+              "operands": "xmm0, dword ptr [rip + 0xedf3e1]",
+              "rip_rvas": [
+                "0x1780a0c"
+              ]
+            },
+            {
+              "rva": "0x8a162b",
+              "bytes": "488bcb",
+              "mnemonic": "mov",
+              "operands": "rcx, rbx"
+            },
+            {
+              "rva": "0x8a162e",
+              "bytes": "f30f5c05ae1df000",
+              "mnemonic": "subss",
+              "operands": "xmm0, dword ptr [rip + 0xf01dae]",
+              "rip_rvas": [
+                "0x17a33e4"
+              ]
+            },
+            {
+              "rva": "0x8a1636",
+              "bytes": "f30f114778",
+              "mnemonic": "movss",
+              "operands": "dword ptr [rdi + 0x78], xmm0"
+            }
+          ]
+        },
+        {
+          "rva": "0x1780a0c",
+          "bytes": "00003443"
+        },
+        {
+          "rva": "0x17a33e4",
+          "bytes": "0000b442"
+        }
+      ]
+    }
+  ],
+  "execution_or_bone_epoch_qualified": false
+}

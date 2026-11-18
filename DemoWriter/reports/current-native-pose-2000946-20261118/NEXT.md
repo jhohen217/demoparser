@@ -1,5 +1,17 @@
 # Installed target 2000946
 
+## Actual runtime Aim inputs: current packet; bone publication still unqualified
+
+`RUNTIME_TASK_INPUT_PROGRESS.json` is the latest checkpoint. Two fresh genuine-control captures retain 464 coherent snapshots (250 + 214). All recipes and typed held-state checks match exactly. The actual Aim tasks use the loaded **server** implementation in this listen-runtime recording; both client/server deserializer fields, vtables and loaded code are verified. Every live yaw/pitch matches the current packet. 310 snapshots uniquely identify it; repeated-input ambiguities remain explicit. No offset, metric, threshold or candidate bytes were changed.
+
+Both runs reproduce the 3120>3121 physical-cache boundary at about 69.17/69.30 units while the live task inputs uniquely match packet 3121. Current Aim direction predicts 13.66 units, the preceding direction 69.28. The status extension captures all 2,354 task execution/skip bytes as 1. Current code proves Execute stores 1 and dispatch skips nonzero; static constructor paths clear it. These are useful execution clues, **not a qualified bone completion timestamp**. Actual context creator entries, loaded reset instructions and final-task-output-to-physical-cache transfer remain to be bound. The earlier pre-graph marker cannot provide that fence.
+
+Initial pilot failed before actor collection because a new attribute shadowed the base reader's runtime-profile method/cache; the versioned replacement uses distinct names. Another pilot has 253 exact recipe/component matches but no recognized client Aim task, leading to the verified server implementation. Results and sources remain intact. Use diagnostic wrapper **v15 / runtime reader v4** for status, or v14/v3 for the preceding input-only capture. These wrappers are not admitted by frozen seam qualification producers. Thirteen focused safety/audit tests pass.
+
+**Next:** bind live factory creator/reset lifetime, then trace the final task pose-buffer output through local pose transfer, interpolation/postprocessing and the physical cache at `scene+0x1c0`. Prove presentation correspondence on genuine mixed-input controls before sealing a replacement gate. Preserve failed 205/207 independent control, unchanged C1's 13/19 focus result, all metrics and full 207/19 scopes. Continue the remaining upgrader requirements below; no promotion.
+
+All four owned sessions closed normally (exit 0), restoring FPS 120 and prediction 1. No process remains. No frames, injection, engine calls, memory writes or runtime copies were produced. Selected code evidence and current numeric parents remain on Dockcase; superseded 15.8 MB raw scan removed after exact-hash, no-reparse, exclusive-handle and process checks. Goal active; converter unqualified.
+
 ## Source-relative Aim: independent control still fails on timing
 
 `SOURCE_RELATIVE_AIM_PROGRESS.json` is the latest checkpoint. The v3 dataset now groups by the angular change of recorded relative eye/body Aim, retaining all source fields, metrics, clock rules and exclusions. It refuses nonconsecutive source recipe packets. The v3 calibrator/comparer pins its dependencies and exact producers. Twelve focused unit tests pass; two source-preflight integration cases reproduce the intended positive and negative outcomes.

@@ -1,0 +1,123 @@
+{
+  "schema": "runtime-task-status-witnesses.2000946.v1",
+  "producer": {
+    "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\port\\prove_runtime_task_status_2000946_v1.py",
+    "bytes": 1775,
+    "sha256": "99B8FD076130948979E54A475B444D9B6FC668AC460584BE5B8AA3A94271A0E1"
+  },
+  "modules": [
+    {
+      "name": "client.dll",
+      "module": {
+        "path": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\bin\\win64\\client.dll",
+        "bytes": 39141528,
+        "sha256": "39DE4A6D1881EBF9726A43FFCB1E05CE12D007750053AFC52EED5A97B7D21C7D"
+      },
+      "witnesses": [
+        {
+          "name": "task_skip_flag",
+          "rva": "0x12f4730",
+          "bytes": "488b04c1807813000f85b7000000",
+          "instructions": [
+            {
+              "rva": "0x12f4730",
+              "bytes": "488b04c1",
+              "mnemonic": "mov",
+              "operands": "rax, qword ptr [rcx + rax*8]"
+            },
+            {
+              "rva": "0x12f4734",
+              "bytes": "80781300",
+              "mnemonic": "cmp",
+              "operands": "byte ptr [rax + 0x13], 0"
+            },
+            {
+              "rva": "0x12f4738",
+              "bytes": "0f85b7000000",
+              "mnemonic": "jne",
+              "operands": "0x1812f47f5",
+              "target_rva": "0x12f47f5"
+            }
+          ]
+        },
+        {
+          "name": "execute_dispatch",
+          "rva": "0x12f47e0",
+          "bytes": "498b4608498d96404700004a8b0c28488b01ff5010",
+          "instructions": [
+            {
+              "rva": "0x12f47e0",
+              "bytes": "498b4608",
+              "mnemonic": "mov",
+              "operands": "rax, qword ptr [r14 + 8]"
+            },
+            {
+              "rva": "0x12f47e4",
+              "bytes": "498d9640470000",
+              "mnemonic": "lea",
+              "operands": "rdx, [r14 + 0x4740]"
+            },
+            {
+              "rva": "0x12f47eb",
+              "bytes": "4a8b0c28",
+              "mnemonic": "mov",
+              "operands": "rcx, qword ptr [rax + r13]"
+            },
+            {
+              "rva": "0x12f47ef",
+              "bytes": "488b01",
+              "mnemonic": "mov",
+              "operands": "rax, qword ptr [rcx]"
+            },
+            {
+              "rva": "0x12f47f2",
+              "bytes": "ff5010",
+              "mnemonic": "call",
+              "operands": "qword ptr [rax + 0x10]"
+            }
+          ]
+        },
+        {
+          "name": "aim_execute_flag_store",
+          "rva": "0x704458",
+          "bytes": "c6431301",
+          "instructions": [
+            {
+              "rva": "0x704458",
+              "bytes": "c6431301",
+              "mnemonic": "mov",
+              "operands": "byte ptr [rbx + 0x13], 1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "server.dll",
+      "module": {
+        "path": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\bin\\win64\\server.dll",
+        "bytes": 34545816,
+        "sha256": "49BE21E8C22A1EBC7DA09BAA77568CF69D229EAE0C434C1AEF5E405910D6FDDD"
+      },
+      "witnesses": [
+        {
+          "name": "aim_execute_flag_store",
+          "rva": "0x8a2768",
+          "bytes": "c6431301",
+          "instructions": [
+            {
+              "rva": "0x8a2768",
+              "bytes": "c6431301",
+              "mnemonic": "mov",
+              "operands": "byte ptr [rbx + 0x13], 1"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "header_bytes": 24,
+  "flag_offset": 19,
+  "reset_qualified": false,
+  "bone_epoch_qualified": false
+}
