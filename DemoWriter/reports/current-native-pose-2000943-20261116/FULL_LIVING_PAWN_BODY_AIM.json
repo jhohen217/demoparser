@@ -1,0 +1,379 @@
+{
+  "schema": "full-living-pawn-body-aim-qualification.v1",
+  "status": "ONE_CONTINUOUS_LIVING_PAWN_DIAGNOSTIC_PASSES_DECLARED_GATES",
+  "evidence": {
+    "construction": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\full-living-pawn302-body-aim-2000943-v2\\result.json",
+      "bytes": 4925,
+      "sha256": "7EAE658CFA378755E2D770D4FC2304E25552E876906504BF7AC8E18EC9902D6A"
+    },
+    "native_audit": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\full-living-pawn302-native-audit-2000943-v1.json",
+      "bytes": 9804,
+      "sha256": "39C1DA17D9ED32129D21CCC83B420F4A230222011FD0F37A6616CFEE7124AF8E"
+    },
+    "full_playback": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\full-living-pawn302-full-playback-2000943-v2\\result.json",
+      "bytes": 65821,
+      "sha256": "872BFE4C42A1DF4625CF066D145B1806D4114233A8B9E6F78264B3AABF05BA26"
+    },
+    "exact_seeks": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\full-living-pawn302-exact-seeks-2000943-v1\\result.json",
+      "bytes": 27361,
+      "sha256": "51BDCA256AFEDE5DBE966135665A68E8D8FF71984B1F267D7C5ECAB510CEC781"
+    },
+    "checkpoint_failure": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\full-living-pawn302-checkpoint-failure-2000943-v1\\failure.json",
+      "bytes": 1199,
+      "sha256": "6DDFB5916513346E5AC7AFD65BB4D8AFB2FC06396A577161BDF51AFC204DD197"
+    },
+    "failed_playback": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\full-living-pawn302-full-playback-2000943-v1\\result.json",
+      "bytes": 66904,
+      "sha256": "41CF4324119BA4A876CF0AF69AFA97A3CC102D4A0A2810836EA94D57650A4A46"
+    }
+  },
+  "candidate": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\full-living-pawn302-body-aim-2000943-v2\\candidate.dem",
+    "bytes": 19656136,
+    "sha256": "BE8AF0101F72B81BEAFDCFCE147D1EC725EDA4B4ECCCE10EE289ABAC15385902"
+  },
+  "construction_counts": {
+    "updates": 5287,
+    "prefix_parity": 590,
+    "rows": 5287
+  },
+  "source_range": [
+    1281,
+    6570
+  ],
+  "restoration_tick": null,
+  "events_preserved": 768,
+  "non_target_value_and_wire_bits": {
+    "sha256": "2BD3D10458CC94F3D12743C2223BF6CC2F77D473BF730B670C72434203F19928",
+    "field_keys": 940580,
+    "field_writes": 940905,
+    "packet_tick_blocks": 6567
+  },
+  "matching_checkpoint_creates_patched": true,
+  "full_native_eof": true,
+  "acknowledged_seeks": [
+    1,
+    1281,
+    1773,
+    1874,
+    2739,
+    3841,
+    6200,
+    6480,
+    1000
+  ],
+  "exact_paused_labels": [
+    1281,
+    1874,
+    2739,
+    3841,
+    6200,
+    6480,
+    1281
+  ],
+  "native_rows": [
+    {
+      "tick": 1770,
+      "item": 49,
+      "checks": {
+        "source_health": true,
+        "source_handle": true,
+        "source_item": true,
+        "source_subclass": true,
+        "source_model": true,
+        "weapon_parent": true,
+        "native_vector": true,
+        "native_context": true,
+        "cache": true,
+        "finite_physical_poses": true
+      },
+      "physical_bones": 86,
+      "weapon_model": "weapons/models/c4/weapon_c4.vmdl",
+      "native_payload_bytes": 33,
+      "slot": "U32(3)",
+      "primary_cached_bones": 75
+    },
+    {
+      "tick": 1773,
+      "item": 7,
+      "checks": {
+        "source_health": true,
+        "source_handle": true,
+        "source_item": true,
+        "source_subclass": true,
+        "source_model": true,
+        "weapon_parent": true,
+        "native_vector": true,
+        "native_context": true,
+        "cache": true,
+        "finite_physical_poses": true
+      },
+      "physical_bones": 86,
+      "weapon_model": "weapons/models/ak47/weapon_rif_ak47.vmdl",
+      "native_payload_bytes": 51,
+      "slot": "U32(4)",
+      "primary_cached_bones": 75
+    },
+    {
+      "tick": 1874,
+      "item": 7,
+      "checks": {
+        "source_health": true,
+        "source_handle": true,
+        "source_item": true,
+        "source_subclass": true,
+        "source_model": true,
+        "weapon_parent": true,
+        "native_vector": true,
+        "native_context": true,
+        "cache": true,
+        "finite_physical_poses": true
+      },
+      "physical_bones": 86,
+      "weapon_model": "weapons/models/ak47/weapon_rif_ak47.vmdl",
+      "native_payload_bytes": 33,
+      "slot": "U32(3)",
+      "primary_cached_bones": 75
+    },
+    {
+      "tick": 2738,
+      "item": 49,
+      "checks": {
+        "source_health": true,
+        "source_handle": true,
+        "source_item": true,
+        "source_subclass": true,
+        "source_model": true,
+        "weapon_parent": true,
+        "native_vector": true,
+        "native_context": true,
+        "cache": true,
+        "finite_physical_poses": true
+      },
+      "physical_bones": 86,
+      "weapon_model": "weapons/models/c4/weapon_c4.vmdl",
+      "native_payload_bytes": 33,
+      "slot": "U32(0)",
+      "primary_cached_bones": 75
+    },
+    {
+      "tick": 2739,
+      "item": 7,
+      "checks": {
+        "source_health": true,
+        "source_handle": true,
+        "source_item": true,
+        "source_subclass": true,
+        "source_model": true,
+        "weapon_parent": true,
+        "native_vector": true,
+        "native_context": true,
+        "cache": true,
+        "finite_physical_poses": true
+      },
+      "physical_bones": 86,
+      "weapon_model": "weapons/models/ak47/weapon_rif_ak47.vmdl",
+      "native_payload_bytes": 64,
+      "slot": "U32(14)",
+      "primary_cached_bones": 75
+    },
+    {
+      "tick": 2740,
+      "item": 7,
+      "checks": {
+        "source_health": true,
+        "source_handle": true,
+        "source_item": true,
+        "source_subclass": true,
+        "source_model": true,
+        "weapon_parent": true,
+        "native_vector": true,
+        "native_context": true,
+        "cache": true,
+        "finite_physical_poses": true
+      },
+      "physical_bones": 86,
+      "weapon_model": "weapons/models/ak47/weapon_rif_ak47.vmdl",
+      "native_payload_bytes": 60,
+      "slot": "U32(15)",
+      "primary_cached_bones": 75
+    },
+    {
+      "tick": 3350,
+      "item": 59,
+      "checks": {
+        "source_health": true,
+        "source_handle": true,
+        "source_item": true,
+        "source_subclass": true,
+        "source_model": true,
+        "weapon_parent": true,
+        "native_vector": true,
+        "native_context": true,
+        "cache": true,
+        "finite_physical_poses": true
+      },
+      "physical_bones": 86,
+      "weapon_model": "weapons/models/knife/knife_default_t/weapon_knife_default_t.vmdl",
+      "native_payload_bytes": 57,
+      "slot": "U32(1)",
+      "primary_cached_bones": 75
+    },
+    {
+      "tick": 3841,
+      "item": 7,
+      "checks": {
+        "source_health": true,
+        "source_handle": true,
+        "source_item": true,
+        "source_subclass": true,
+        "source_model": true,
+        "weapon_parent": true,
+        "native_vector": true,
+        "native_context": true,
+        "cache": true,
+        "finite_physical_poses": true
+      },
+      "physical_bones": 86,
+      "weapon_model": "weapons/models/ak47/weapon_rif_ak47.vmdl",
+      "native_payload_bytes": 46,
+      "slot": "U32(8)",
+      "primary_cached_bones": 75
+    },
+    {
+      "tick": 4430,
+      "item": 7,
+      "checks": {
+        "source_health": true,
+        "source_handle": true,
+        "source_item": true,
+        "source_subclass": true,
+        "source_model": true,
+        "weapon_parent": true,
+        "native_vector": true,
+        "native_context": true,
+        "cache": true,
+        "finite_physical_poses": true
+      },
+      "physical_bones": 86,
+      "weapon_model": "weapons/models/ak47/weapon_rif_ak47.vmdl",
+      "native_payload_bytes": 36,
+      "slot": "U32(4)",
+      "primary_cached_bones": 75
+    },
+    {
+      "tick": 6200,
+      "item": 7,
+      "checks": {
+        "source_health": true,
+        "source_handle": true,
+        "source_item": true,
+        "source_subclass": true,
+        "source_model": true,
+        "weapon_parent": true,
+        "native_vector": true,
+        "native_context": true,
+        "cache": true,
+        "finite_physical_poses": true
+      },
+      "physical_bones": 86,
+      "weapon_model": "weapons/models/ak47/weapon_rif_ak47.vmdl",
+      "native_payload_bytes": 36,
+      "slot": "U32(0)",
+      "primary_cached_bones": 75
+    },
+    {
+      "tick": 6480,
+      "item": 59,
+      "checks": {
+        "source_health": true,
+        "source_handle": true,
+        "source_item": true,
+        "source_subclass": true,
+        "source_model": true,
+        "weapon_parent": true,
+        "native_vector": true,
+        "native_context": true,
+        "cache": true,
+        "finite_physical_poses": true
+      },
+      "physical_bones": 86,
+      "weapon_model": "weapons/models/knife/knife_default_t/weapon_knife_default_t.vmdl",
+      "native_payload_bytes": 37,
+      "slot": "U32(7)",
+      "primary_cached_bones": 75
+    }
+  ],
+  "prefix_overlap_pose_comparisons": [
+    {
+      "tick": 1770,
+      "role": "pawn",
+      "bones": 86,
+      "position": 0.0,
+      "angle": 3.068838274056813e-05,
+      "root_position": 0.0,
+      "root_angle": 0.0,
+      "own_root_position": 0.0,
+      "own_root_angle": 3.068838274056813e-05
+    },
+    {
+      "tick": 1770,
+      "role": "weapon",
+      "bones": 5,
+      "position": 0.0,
+      "angle": 0.0,
+      "root_position": 0.0,
+      "root_angle": 0.0,
+      "own_root_position": 0.0,
+      "own_root_angle": 0.0
+    },
+    {
+      "tick": 1773,
+      "role": "pawn",
+      "bones": 86,
+      "position": 0.0,
+      "angle": 3.040201520779157e-05,
+      "root_position": 0.0,
+      "root_angle": 0.0,
+      "own_root_position": 0.0,
+      "own_root_angle": 3.040201520779157e-05
+    },
+    {
+      "tick": 1773,
+      "role": "weapon",
+      "bones": 7,
+      "position": 0.0,
+      "angle": 0.0,
+      "root_position": 0.0,
+      "root_angle": 0.0,
+      "own_root_position": 0.0,
+      "own_root_angle": 0.0
+    }
+  ],
+  "failures": [],
+  "capture_frames_saved": 0,
+  "owned_native_sessions_closed_naturally": true,
+  "tests": {
+    "command": "python -B -m unittest tools.upgrader.test_native_playback_verdict_v1 tools.upgrader.test_audit_body_aim_wire_bits_v1 tools.upgrader.test_source_body_aim_values_v1 tools.upgrader.test_body_draw_event_inputs_v1 tools.upgrader.test_body_aim_event_inputs_v1 tools.upgrader.test_body_aim_context_sequence_v1 tools.upgrader.test_body_aim_lifetime_sequence_v1 tools.upgrader.test_source_aim_overlay_values_v1 tools.upgrader.test_native_fixed_window_seam_v1 tools.upgrader.test_native_pose_repeatability_v1 tools.upgrader.test_animtask_context_codec_2000943_v1",
+    "passed": 44
+  },
+  "corrections": [
+    "Full checkpoint3841 restores version2 unless matching create snapshots are patched, in addition to delta writes. The first candidate was refused offline and never loaded.",
+    "First native traversal reached EOF; an unpaused late seek6480 ran off EOF before the backward1000 request. Native validator now pauses at each destination and bounds resumed observation to one quarter of the remaining source time. Fresh EOF/seeks and separate exact-seek gates passed."
+  ],
+  "remaining": [
+    "Other nine pawns and dead/version0 graph/cache lifecycle.",
+    "Outgoing FP timing gap2739 remains unqualified despite matching incoming active weapon/body.",
+    "Complete body clip/time generation and original pose accuracy.",
+    "All-action continuous seams, root/clock identity and automated presentation/renderer coverage.",
+    "Production upgrade_demo.py integration, independent old demos/full matches and user promotion."
+  ],
+  "conversion_qualified": false,
+  "promoted": false
+}

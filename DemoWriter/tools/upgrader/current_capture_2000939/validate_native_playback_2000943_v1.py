@@ -38,6 +38,12 @@ def sha(path):
         return hashlib.file_digest(f, 'sha256').hexdigest().upper()
 
 
+def seek_observation_seconds(tick, last_tick):
+    """Leave headroom before EOF so a following backward seek remains possible."""
+    io.require(0 <= tick <= last_tick, 'Seek must be inside the demo')
+    return min(2., (last_tick - tick) / 256.)
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument('--demo', type=Path, required=True)
@@ -193,7 +199,9 @@ def main():
                                            stable_paused_label=stable,attempt_labels=attempts));save()
                 io.require(actual==tick and stable,'Exact paused seek label differs from request')
                 continue
-            send('demo_gototick ' + str(tick), 'demo_resume')
+            # Pause at the destination before the acknowledgement is collected.
+            # An unpaused late seek can reach EOF during the console read.
+            send('demo_goto ' + str(tick) + ' 0 1')
             text = ''; deadline = time.monotonic() + 30
             while time.monotonic() < deadline:
                 text += read(.5)
@@ -201,11 +209,15 @@ def main():
                     break
             else:
                 raise RuntimeError('Missing seek acknowledgement ' + str(tick) + ': ' + text[-2000:])
-            send('demo_marktick', 'demo_timescale 1', 'demo_resume')
-            text += read(2)
+            seconds=seek_observation_seconds(tick,a.last_tick)
+            send('demo_marktick', 'demo_timescale 1')
+            if seconds:
+                send('demo_resume')
+                text += read(seconds)
             send('demo_pause')
             text += read(.3)
-            report['seeks'].append(dict(target=tick, acknowledged=True, diagnostics=text[-3000:]))
+            report['seeks'].append(dict(target=tick, acknowledged=True,
+                                       resumed_observation_seconds=seconds,diagnostics=text[-3000:]))
             save()
         report['state'] = 'completed_observations'
     except Exception as e:

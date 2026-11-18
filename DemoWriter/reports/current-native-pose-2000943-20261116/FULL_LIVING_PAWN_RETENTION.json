@@ -1,0 +1,62 @@
+{
+  "schema": "full-living-pawn-retention.v1",
+  "plan": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\full-living-pawn302-retirement-2000943-v1.plan.json",
+    "bytes": 2745,
+    "sha256": "F801167E68F829A6639323E19DED598D9B0637CFC26C95803895C2921BCF3E72"
+  },
+  "result": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\full-living-pawn302-retirement-2000943-v1.result.json",
+    "bytes": 2379,
+    "sha256": "16ACDD1EAA0F81C283433F84FFFFF6933F13942A3805FF0A4CAA6EB6BB0B54AA"
+  },
+  "removed": [
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\full-living-pawn302-body-aim-2000943-v1\\candidate.dem",
+      "bytes": 19656116,
+      "sha256": "03A6ADE64910E037CE6D74075BE21B94AE09180EAEA012F6FBB27458F68942B2"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\full-living-pawn302-body-aim-2000943-v1\\schedule.json",
+      "bytes": 25035350,
+      "sha256": "1A9B5DEA1931FD1233E8FC88DD913D545B5FFC822EF4850D97144E3FAB4F4DEC"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\full-living-pawn302-body-aim-2000943-v1\\temporary-body.csv",
+      "bytes": 2292517,
+      "sha256": "77AD28EEED04AEB1678A66B0CB6A24332229ABCBE241ED44D088A4C4DE2CADF9"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\full-living-pawn302-body-aim-2000943-v1\\temporary-query.json",
+      "bytes": 100328,
+      "sha256": "60F7232872D1525A9935F856C25E2A7B8DBAE08F64E00F0A030C00E18AA4016A"
+    }
+  ],
+  "removed_bytes": 47084311.0,
+  "retained": [],
+  "drive_free_bytes": 319213993984,
+  "preserved": [
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\full-living-pawn302-checkpoint-failure-2000943-v1\\failure.json",
+      "bytes": 1199,
+      "sha256": "6DDFB5916513346E5AC7AFD65BB4D8AFB2FC06396A577161BDF51AFC204DD197"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\full-living-pawn302-checkpoint-failure-2000943-v1\\build_full_living_body_aim_pilot_v1.py",
+      "bytes": 11014,
+      "sha256": "7ABDD2621421A94E1744E1372D2213D4E810774D40854222600D28643533FCBD"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\full-living-pawn302-body-aim-2000943-v2\\candidate.dem",
+      "bytes": 19656136,
+      "sha256": "BE8AF0101F72B81BEAFDCFCE147D1EC725EDA4B4ECCCE10EE289ABAC15385902"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\full-living-pawn302-body-aim-2000943-v2\\schedule.json",
+      "bytes": 25035350,
+      "sha256": "1A9B5DEA1931FD1233E8FC88DD913D545B5FFC822EF4850D97144E3FAB4F4DEC"
+    }
+  ],
+  "reason": "Superseded offline-refused checkpoint attempt. Current v2 candidate, canonical schedule, source demos, builder snapshot, compact failure and all numeric native evidence remain.",
+  "active_candidate_retention": "Current v2 DEM/schedule are the canonical whole-living-pawn native/action inputs. Keep the older prefix as a local running seam reference until the full-living candidate replaces that evidence too. Never stage generated DEMs/CSVs/schedules/build caches in Git."
+}

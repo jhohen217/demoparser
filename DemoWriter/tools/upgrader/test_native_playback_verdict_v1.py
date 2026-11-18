@@ -1,9 +1,15 @@
 import copy
 import unittest
-from .current_capture_2000939.validate_native_playback_2000943_v1 import passed
+from .current_capture_2000939.validate_native_playback_2000943_v1 import passed,seek_observation_seconds
 
 
 class PlaybackVerdictTests(unittest.TestCase):
+    def test_late_seek_leaves_room_for_following_backward_seek(self):
+        self.assertEqual(seek_observation_seconds(1000,6570),2)
+        self.assertLess(seek_observation_seconds(6480,6570),(6570-6480)/64)
+        self.assertEqual(seek_observation_seconds(6570,6570),0)
+        with self.assertRaises(Exception):seek_observation_seconds(6571,6570)
+
     def test_no_fatal_messages_does_not_substitute_for_observed_eof_or_owned_cleanup(self):
         report=dict(state='completed_observations',natural_end_observed=True,fatal_lines=[],
                     owned_process_closed=True,process_exit_code=0,source_unchanged=True,
