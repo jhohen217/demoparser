@@ -1,0 +1,366 @@
+{
+  "schema": "native-body-pose-history-progress.2000946.v1",
+  "previous": {
+    "path": "D:\\demoparser\\DemoWriter\\reports\\current-native-pose-2000946-20261118\\QANGLE_REPLAY_VALIDATION_PROGRESS.json",
+    "bytes": 19977,
+    "sha256": "4F8446783FCCFCFEFF8871BF033B211B1097408DB8C4FE39B50E11CD971BBC29"
+  },
+  "candidate": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\opening-known-prefix-cohort-2000946-v4\\candidate.dem",
+    "bytes": 23748977,
+    "sha256": "1C464A1A2795338993C74CCCBD1DD5D19C79C7C6FAD4A61CB2EFD13C43E505D3"
+  },
+  "independent_validation": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\body-pose-history-independent-2000946-v1.validation.json",
+    "bytes": 4346,
+    "sha256": "AA7535A9229D7185E239CF772C9A45E226F7558A304451FB788C4DDD1D9ED195"
+  },
+  "independent_summary": {
+    "windows": 9,
+    "samples": 1476,
+    "bit_exact_replay_rows": 1476,
+    "classifications": {
+      "native_two_snapshot_blend": 1443,
+      "exact_history_endpoint": 33
+    },
+    "observed_modes": {
+      "0": 1476
+    },
+    "source_history_tick_matches": 18688,
+    "maximum_component_error": 0.0,
+    "wrong_bits": 0,
+    "missing_labels": 0
+  },
+  "baseline_summary": {
+    "samples": 357,
+    "windows": 2,
+    "all_labels_observed": 64,
+    "bit_exact_replay_rows": 357,
+    "maximum_component_error": 0.0,
+    "source_history_tick_matches": 4519
+  },
+  "native_runs": [
+    {
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\body-pose-history-2000946-v1\\result.json",
+        "bytes": 44632,
+        "sha256": "0699BC15770A9F7FBB934D9E70172634127ABBBD0A36BB98AF814C9215FA7D9B"
+      },
+      "state": "failed",
+      "failures": [
+        "Running window needs accepted poses and a console-calibrated ending playhead"
+      ],
+      "rows": 0,
+      "windows": [
+        3120
+      ]
+    },
+    {
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\body-pose-history-2000946-v2\\result.json",
+        "bytes": 158254,
+        "sha256": "3B010F547BEE6F58D53B81294C226AE26AFD91993882A149D4BE9B43CBEBCF67"
+      },
+      "state": "failed",
+      "failures": [
+        "Running window needs accepted poses and a console-calibrated ending playhead"
+      ],
+      "rows": 0,
+      "windows": [
+        3120
+      ]
+    },
+    {
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\body-pose-history-2000946-v4\\result.json",
+        "bytes": 25248469,
+        "sha256": "EC538F3A0D3B0BB775FABAE14F7E6F78425EB4D0801997809DA39894B548E922"
+      },
+      "state": "observations_collected",
+      "failures": [],
+      "rows": 357,
+      "windows": [
+        3120,
+        3408
+      ],
+      "recipe_epochs": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\body-pose-history-2000946-v4.epochs.json",
+        "bytes": 250621,
+        "sha256": "59084F4F39E1255EB632535F97337EBC79F9129EBF7E2714BFD34091A0BC84B5"
+      },
+      "components": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\body-pose-history-2000946-v4.component-state.json",
+        "bytes": 194845,
+        "sha256": "FF5613A8537974955FB9C700C415FA72C98D71A79FF9DFF710E2757411B8F8FC"
+      },
+      "history_audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\body-pose-history-2000946-v4.history-audit.json",
+        "bytes": 7659081,
+        "sha256": "DD4BC4C3AE688EE274B16376B4331376E0B71DD78C36E23A68225040C8B6FD2C"
+      }
+    },
+    {
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\body-pose-history-independent-2000946-v1-batch0\\result.json",
+        "bytes": 60349773,
+        "sha256": "360753F08D182DA15598F0A5B7452A4BB6BE3AA72948EAB2042876230AA8A6E5"
+      },
+      "state": "observations_collected",
+      "failures": [],
+      "rows": 853,
+      "windows": [
+        1084,
+        1378,
+        1673,
+        1967,
+        2261
+      ],
+      "recipe_epochs": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\body-pose-history-independent-2000946-v1-batch0.epochs-v3.json",
+        "bytes": 595535,
+        "sha256": "E2E972F100882BDFE5CB3B97FA548A886570466A028B6DB1118057DEB41B8515"
+      },
+      "components": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\body-pose-history-independent-2000946-v1-batch0.component-state-v3.json",
+        "bytes": 461957,
+        "sha256": "70083C44754C1995C543010C2E8AF46A54B6B132BB7B6C54499AFD783327A2CE"
+      },
+      "history_audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\body-pose-history-independent-2000946-v1-batch0.history-audit-v3.json",
+        "bytes": 18309159,
+        "sha256": "5905A62D39A62E868F0ED318E2456079A151BCDE80C7C707F15298868ACB632C"
+      }
+    },
+    {
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\body-pose-history-independent-2000946-v1-batch1\\result.json",
+        "bytes": 44144420,
+        "sha256": "EB20A2508CA43A3C1B962BAE24C8944D9794BD0DD48B1841A45D701C8F7566A1"
+      },
+      "state": "observations_collected",
+      "failures": [],
+      "rows": 623,
+      "windows": [
+        2555,
+        2849,
+        3147,
+        3443
+      ],
+      "recipe_epochs": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\body-pose-history-independent-2000946-v1-batch1.epochs-v3.json",
+        "bytes": 436125,
+        "sha256": "ADED9A00D07583D237F5ABDB240141155ED3595643361A38F27D037A210267B7"
+      },
+      "components": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\body-pose-history-independent-2000946-v1-batch1.component-state-v3.json",
+        "bytes": 338447,
+        "sha256": "9FA261CADCF1525AACFB5B0B6C860F2A553FF6D28E690A894C44237AA4EEB086"
+      },
+      "history_audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\body-pose-history-independent-2000946-v1-batch1.history-audit-v3.json",
+        "bytes": 13375212,
+        "sha256": "6F0B2CB8C4309F11E17DE9C43DC4EFE3BEF66B15A45C5E0B8A4C3F4810BFACA2"
+      }
+    }
+  ],
+  "retired_initial_diagnostic": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\body-pose-history-2000946-v3.retired-summary.json",
+    "bytes": 275266,
+    "sha256": "EE5F899A5DDBA9FFB4472FEC3E85DFA6FDD990A314470F3C8B414B367E06996E"
+  },
+  "retained_initial_compact_audit": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\body-pose-history-2000946-v3.history-audit.json",
+    "bytes": 1510619,
+    "sha256": "C525852180691FF783EAA67E3A04D241FAC5B7E39AC02BA866B2B0BDAB3579A7"
+  },
+  "plans": [
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\body-pose-history-argument-replay-2000946-v1.plan.json",
+      "bytes": 1775,
+      "sha256": "63842861E7A31A07DADF80EBA195CA7F28084DEFCC0C27DE7B096CDCCD0769F5"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\body-pose-history-independent-2000946-v1.plan.json",
+      "bytes": 2764,
+      "sha256": "F1B792D142C981D3BF194A2A938A2E52D58093BB38D5AECC4D2963C07F70F111"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\body-pose-history-independent-2000946-v1-batch0.plan.json",
+      "bytes": 2782,
+      "sha256": "847A1C82B1DDF7D16BF4DE1A6350C144ECABC02037A9E6DA730DCAE491B38B7A"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\body-pose-history-independent-2000946-v1-batch1.plan.json",
+      "bytes": 2730,
+      "sha256": "443F56D507FBF1B5F90F3C10132A36AEC39ABA7C58CE2226B2BB9CFC649A8ED2"
+    }
+  ],
+  "profiles": [
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\body_pose_history_2000946_v1.json",
+      "bytes": 169599,
+      "sha256": "60B4976CC5ECE60D0C4E16850CDDDB2A524809613BE50D28CAE386EF67262B32"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\body_pose_history_2000946_v2.json",
+      "bytes": 131668,
+      "sha256": "3E8FACA3C6070F9DD8586602D0831B0E09B860A13CC0EF09301C71BB68951CC5"
+    }
+  ],
+  "sources": [
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\audit_body_pose_history_v1.py",
+      "bytes": 11103,
+      "sha256": "BB5D3A48B014B11A3D1F47432AB2BFA9F19149B0F79082D409053FDC9FE2BB62"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\audit_body_pose_history_v2.py",
+      "bytes": 15073,
+      "sha256": "04A700538CE8C0A9240E787DE1E399AA9D3335090441ED8441CB497F21B8B043"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\audit_body_pose_history_v3.py",
+      "bytes": 15073,
+      "sha256": "16A049995A13B4CD0994B3BD44577A7CCE0A96071CA2F09097E1308E90736818"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\audit_native_recipe_epochs_v3.py",
+      "bytes": 10841,
+      "sha256": "7B720BA215F4FB6B882A365A02551FBE3C1F2641E2F8FADC33BA47AFBC2D238D"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\audit_component_state_epochs_v3.py",
+      "bytes": 9194,
+      "sha256": "F3BB60BC7A9A3EFC1EB3B0FD5390711308EF4D8E4CE046BF41805E3ABB65AF08"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\numeric_report_io_v2.py",
+      "bytes": 734,
+      "sha256": "B8D64CB65BE6B74B18FC2DE95A507127C42114C2A2F411294994865C2E8016CA"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\replay_body_pose_history_v1.py",
+      "bytes": 3247,
+      "sha256": "EADDD94056CC973C2547703B26B45E1A6CB649248F03EA3F9FC713C3952C18ED"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\verify_body_pose_history_v1.py",
+      "bytes": 7141,
+      "sha256": "C78AD14BC96215AAE043F138BC6EB27C98D963A01E0977D544F560394F2F865D"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\test_replay_body_pose_history_v1.py",
+      "bytes": 1094,
+      "sha256": "3E9B8C825958D29A6288EC5799C12CC7E2DF0ABDA8236239E8C0E77659D6933B"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\test_audit_body_pose_history_v1.py",
+      "bytes": 1398,
+      "sha256": "565453FFB344F68B78C211B163029A568DDBC38F8B9F39CC01892CC6FF50F421"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\test_numeric_report_io_v2.py",
+      "bytes": 1279,
+      "sha256": "3D5714F1B550A695509CEEDD1BD2B433CE3D5AB672B9ACD060C06CAC6B750D4D"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\test_full_pose_audit_reader_equivalence_v1.py",
+      "bytes": 1134,
+      "sha256": "A8F45FF61F139717523482EA0BEC960465F764B481B31576AF29FF5A35CB722D"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\port\\prove_body_pose_history_2000946_v1.py",
+      "bytes": 2641,
+      "sha256": "66A917EFA830ED65D98BEDD5E74BA3023C35024574EA6B5B10FEF09DDB2B4800"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\port\\prove_body_pose_history_2000946_v2.py",
+      "bytes": 2944,
+      "sha256": "7C1AE9BFA494685DE0CE409B8FC054C0896F967B9F504C8D43C192F14D481F8C"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\capture_readonly_pose_2000946_v24.py",
+      "bytes": 4548,
+      "sha256": "A18EF2FBD82EEB4DE06BC3CAD205E2410BA9900D7F69D606D832C44880509980"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\capture_readonly_pose_2000946_v25.py",
+      "bytes": 4548,
+      "sha256": "A01189380961C3BE12A1A8B972FA6421C5CFBBD56CEA4E8EEABD19E508048168"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\capture_readonly_pose_2000946_v26.py",
+      "bytes": 4548,
+      "sha256": "983AEC5DB7F6610D67C5988A485923E1E1BD2302B75D0E25C1012C7F6EA2546B"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\capture_readonly_pose_2000946_v27.py",
+      "bytes": 4662,
+      "sha256": "1CB20143E4F1C35AF81F706609F73E0364EB5C8B3F603B0F6CC8D95711F0B464"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_body_pose_history_2000946_v1.py",
+      "bytes": 7364,
+      "sha256": "3F6CA3D817F89C70ACC665DC7C39314FE398611EAF59E1FB143893BE24A9D28D"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_body_pose_history_2000946_v2.py",
+      "bytes": 8230,
+      "sha256": "E725246D341B50414A0FC7FE244C987D80D392DA56675208C51FE30B1988A2CF"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_body_pose_history_2000946_v3.py",
+      "bytes": 8786,
+      "sha256": "147458F7FECE148D2661AE27FC84856C49BA6A5764671887802CB23E9F28551B"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_body_pose_history_2000946_v4.py",
+      "bytes": 3495,
+      "sha256": "25E540EFBA938005C23FDA6D4FEFF0C2CD04146F501C9F4908FDA9D582AF191D"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\test_body_pose_history_2000946_v1.py",
+      "bytes": 1244,
+      "sha256": "60E1195CC8D852AC1FA5340061BF721EDE94E86A9F65EB4E0E49D8BBF368D630"
+    }
+  ],
+  "findings": [
+    "The actual CSkeletonInstance contains a CInterpolatedVarProcedural<InterpolatedAnimGraph2State_t> at scene+0x338. Its ring values are 64-byte model-pose descriptors. The native source callback latches scene input; the native setter copies interpolated output back into that same input buffer. Current task output and scene input are therefore different publication stages.",
+    "The actual pawn interpolation virtual method forwards the call time to the variable loop, which stores it at pawn+0x2e8+phase*4. The loop stores phase-1 in the interpolator selector and dispatches its sampler with delay bypass zero. These argument stores happen before evaluation; they are not used as a completion fence.",
+    "The first full-history and reduced-buffer probes failed to retain running snapshots under the nested runtime-task observer. The successor keeps full recipe, typed-component, prediction and two-pass clock/pose coherence, but removes unrelated runtime-task-vector scanning. It retains every active ring record and only two newest transform buffers per mode, explicitly marking unsampled buffers.",
+    "The initial light probe collected 441 samples with exact cache-to-scene-input equality and 5602 original explicit server-tick matches. The argument-bearing replacement covers the same complete 64 labels, adding recorded call arguments and physical bone data. Its 357 rows replay every local transform byte exactly.",
+    "The replay model implements the binary-derived float32 CTransform blend, shortest-path quaternion nlerp and explicit endpoint-copy cases. A plan was sealed before native capture. No lag, angle tolerance, pose budget or seam metric was fitted to these results.",
+    "The independent recording is distinct and includes pitch up/down, body turns, reversals and stops. All 1476 rows across nine windows and all 288 requested labels exactly replay the interpolation output and scene input: 1443 blends and 33 endpoint copies, zero wrong bits. Every observed endpoint pair differs, so this is not only a constant-pose test. All recipes and typed held states match.",
+    "Across the baseline and independent repeat, 1833 argument-bearing snapshots and 23207 active native history timestamps are checked. Only mode0, prediction0, the current 2000946 build, the tested Phoenix rig and equal snapshot epochs are exercised. Unobserved modes, epoch changes and outside-observed-buffer branches are not admitted.",
+    "Every observed working/input difference is eye_target at index27. Full paused/running physical parent-relative comparisons are retained. Child translations differ by at most 0.002449 units in the independent repeat, while twist-bone rotations differ by as much as 83.8681 degrees after native postprocessing. These are comparisons between different native stages, not evidence that the converter introduced a twist defect. They do not qualify standalone physical-pose reproduction.",
+    "The first independent raw report is 60.35 MB and exceeded the old 32 MiB numeric reader before auditing. Versioned 64 MiB numeric/audit successors preserve all source logic except the reader import; an AST-equivalence test enforces that. Existing small-document and historical numeric readers are unchanged. All windows and rows are retained.",
+    "The old independent 205/207 failure, exclusion at3409, C1 13/19 result, all four raw metric families and full207/19scopes remain intact. No candidate bytes, gate limits or qualification producer were changed. The ERROR model fix remains integrated; broad renderer/black-prop lighting checks are still open."
+  ],
+  "next_steps": [
+    "Use the now-observed interpolation mode/time and verified body snapshot replay together with the independently verified eye-history sampler to correct source-phase conditioning in the seam validator. Keep every raw metric and the entire207/19focus; do not replace missing timestamps with a fixed packet lag.",
+    "Collect the combined body/eye phase inputs needed by calibration and held-out tests with a light paired reader. Use native physical bones for seam comparisons; do not make standalone reimplementation of all twist postprocessing a prerequisite unless a concrete qualification failure requires it. Preserve all measured physical-stage differences.",
+    "Seal and independently validate the corrected seam policy on genuine source controls before a fresh C1 run. Then finish AWP/SAS-knife grips/entry, unresolved histories and full recipe generation, first-person/HUD/weapons/economy/skins/maps/material/audio/rendering, upgrade_demo.py integration and independent old matches. User decides promotion."
+  ],
+  "tests": {
+    "passed": 54,
+    "total": 54
+  },
+  "retention_reason": "Keep the baseline argument-bearing native parent and two independent native parents, their compact audits, original small control DEMs, plans and current source profiles for cold replay. The earlier 28,164,005-byte partial-history raw result was retired after complete same-label replacement and independent exact replay; its metadata, paused observations and numeric audit remain. Tiny failed-attempt receipts remain. No frames, full field exports, runtime copies or build caches were generated.",
+  "retired_bytes": 28164005,
+  "frames_saved": 0,
+  "process_memory_writes": 0,
+  "engine_function_calls": 0,
+  "dll_injection": false,
+  "all_owned_sessions_closed": true,
+  "source_label_offset_applied": false,
+  "seam_limits_changed": false,
+  "candidate_run": false,
+  "observed_mode0_history_to_scene_input_replay_verified": true,
+  "completion_fence_qualified": false,
+  "full_physical_pose_reproduction_qualified": false,
+  "source_body_pose_accuracy_qualified": false,
+  "new_seam_gate_qualified": false,
+  "conversion_qualified": false,
+  "promoted": false,
+  "goal_status": "active"
+}
