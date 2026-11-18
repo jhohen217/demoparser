@@ -4,6 +4,16 @@ from .native_label_seam_screen_v1 import wrapped_step,context,calibrate,classify
 
 
 class NativeLabelSeamScreenTests(unittest.TestCase):
+    def test_source_aim_step_changes_reference_group_without_changing_pose_metrics(self):
+        rules=dict(self.rules,eye_step_bins=[.1,.35,.7,1.4,2.8])
+        row=copy.deepcopy(self.row);row['source_kinematics']=dict(eye_angle_max_step_per_server_tick=.25)
+        first,reason=context(row,row,rules);self.assertIsNone(reason);self.assertTrue(first.endswith('|eye_step:1'))
+        row['source_kinematics']['eye_angle_max_step_per_server_tick']=.9
+        second,reason=context(row,row,rules);self.assertIsNone(reason);self.assertTrue(second.endswith('|eye_step:3'))
+        self.assertNotEqual(first,second)
+        row['source_kinematics']={}
+        self.assertEqual(context(row,row,rules)[1],'missing_source_eye_step')
+
     def test_derived_reference_cannot_masquerade_as_untouched_genuine(self):
         observation=dict(schema='owned-readonly-derived-control-playback.2000946.v1')
         with self.assertRaisesRegex(ValueError,'untouched genuine'):

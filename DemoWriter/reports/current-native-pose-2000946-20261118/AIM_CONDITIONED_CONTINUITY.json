@@ -1,0 +1,607 @@
+{
+  "schema": "aim-conditioned-continuity-progress.2000946.v1",
+  "evidence": {
+    "high_source": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\genuine-running-knife-aim-control-2000946-v1\\result.json",
+      "bytes": 942706,
+      "sha256": "A4B2522F0393F50384C5F17B8927C091C099A41C524BCD525775A4DAA63104C5"
+    },
+    "low_source": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\genuine-running-knife-low-aim-control-2000946-v1\\result.json",
+      "bytes": 588268,
+      "sha256": "DDBC2FAA6F91127FC9D43271F051A12091E9BB73AF9479A36BD02ADFB227F602"
+    },
+    "high_derivation": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\aim-derived-balkan-control-2000946-v2\\result.json",
+      "bytes": 8016,
+      "sha256": "C61756739D16313C62CAD2B5B563B7938E7DC145CF25582F412B09811E8C7B37"
+    },
+    "low_derivation": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\low-aim-derived-balkan-control-2000946-v1\\result.json",
+      "bytes": 7206,
+      "sha256": "D6FDBCFFDD54CA071B2D4EA3B1EC02AB11C0212D6ADD78004B78B9CC6466B971"
+    },
+    "high_native": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\aim-derived-balkan-running-reference-2000946-v1\\result.json",
+      "bytes": 13430083,
+      "sha256": "BE0705A9A0B48EB9C21DD546D997BBA338DCE183913148FCF2E0B0AC6F4BBDDC"
+    },
+    "low_native": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\low-aim-derived-balkan-running-reference-2000946-v1\\result.json",
+      "bytes": 7664694,
+      "sha256": "7233F94ECD78294283F5705F03D3EDBF6EDBE68A6E29C87A8DAE60FAD47ED6A2"
+    },
+    "high_source_audit": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\aim-derived-balkan-running-reference-2000946-v1.audit.json",
+      "bytes": 8334388,
+      "sha256": "3619C8904CB170F4E31266F9B832CE2055C6B100A08236527AEBE1341FD4D29F"
+    },
+    "low_source_audit": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\low-aim-derived-balkan-running-reference-2000946-v1.audit.json",
+      "bytes": 4973185,
+      "sha256": "A216AD9F490993C30D5704FCBC348188DE0E8531751037E95875C5135AB1FADA"
+    },
+    "high_native_qualification": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\aim-derived-balkan-reference-qualification-2000946-v1.json",
+      "bytes": 6793,
+      "sha256": "7A33DA558E3BBC59CAE001855D7FAF88216CD0A232CD676A901EE6074F0672E3"
+    },
+    "low_native_qualification": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\low-aim-derived-balkan-reference-qualification-2000946-v1.json",
+      "bytes": 4977,
+      "sha256": "1D1AA79DA5CD134BFFF384B58685095EB04B8862C45543809240163BBDA8753D"
+    },
+    "flat_source_audit": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\flat-derived-balkan-reference-eye-features-2000946-v1.audit.json",
+      "bytes": 3066871,
+      "sha256": "72C9C503A3CE4E12B4268A823BB0E17CB1BEC3C10FE7797A2CDB37970B34D84C"
+    },
+    "flat_native_qualification": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\flat-derived-balkan-reference-eye-features-2000946-v1.qualification.json",
+      "bytes": 4038,
+      "sha256": "A4C1EBA54AD0C61992D9F5D52F2811F11892E38349420D17E9EE9E936DE5E8C6"
+    },
+    "plan": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\aim-matched-knife-cutover-seam-plan-2000946-v2.json",
+      "bytes": 7296,
+      "sha256": "8AA15E05BCAD2C7303902B5232FEA55C8A281C42AA0475A94B3F7F8F24A5B2BE"
+    },
+    "calibration": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\aim-matched-balkan-seam-calibration-2000946-v2.json",
+      "bytes": 3643568,
+      "sha256": "35CD6863EA952B2278C3950E589FB749208C74CA25C5807A5DD83178E6A1F956"
+    },
+    "candidate_observation": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\pawn213-cutover-aim-matched-running-2000946-v2\\result.json",
+      "bytes": 1351504,
+      "sha256": "A101039F26997EE6D194BD856864CEB449F4FA6BB1666D8ECEC78987A7F6F142"
+    },
+    "candidate_focus_source_audit": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\pawn213-cutover-aim-matched-running-2000946-v2.focus-audit.json",
+      "bytes": 412282,
+      "sha256": "F561E3ADDDC9E696B08EF28BDB3E9BBA363A05BFD328395BD7494102036FEDC6"
+    },
+    "seam": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\pawn213-cutover-aim-matched-running-2000946-v2.seam.json",
+      "bytes": 89325,
+      "sha256": "C0CE65DA07B128BB6FEF5D60A942FB619CF8FABEC1D3B5691F3B6C3445FDA67B"
+    },
+    "partial_plan": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\aim-matched-knife-cutover-seam-plan-2000946-v1.json",
+      "bytes": 5819,
+      "sha256": "C961F7F47DDE5E7E5F001F1007F80FC5300EF6D6F1DF72AF73F94170CE42E395"
+    },
+    "failed_checkpoint_attempt": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\aim-derived-balkan-control-2000946-v1\\result.json",
+      "bytes": 5054,
+      "sha256": "CAA28EB6BD09B5BB40B94041B564CAF367CD1BF18F18341A7EB8C109A93D8CC2"
+    }
+  },
+  "candidate": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\seven-pawn-one-pass-body-2000945-v1\\candidate.dem",
+    "bytes": 21893336,
+    "sha256": "81B18013361FD54F3D248435B849557515061D1099582F7EA29DF6FF88C21414"
+  },
+  "candidate_bytes_changed": false,
+  "current_source_controls": {
+    "aim_sweep_windows": 9,
+    "low_rate_windows": 5,
+    "flat_windows": 3,
+    "high_paired_observations": 2466,
+    "low_paired_observations": 1471,
+    "flat_paired_observations": 913,
+    "all_reference_observations_match_source_held_weapon": true
+  },
+  "model_only_derivation": {
+    "high_model_assignments": 2,
+    "low_model_assignments": 1,
+    "high_complementary_raw_field_writes": 81014,
+    "low_complementary_raw_field_writes": 46817,
+    "high_stages": [
+      {
+        "kind": "delta",
+        "mode": "--replace-existing-delta-writes",
+        "writes": 1
+      },
+      {
+        "kind": "create",
+        "mode": "--create-only",
+        "writes": 1
+      }
+    ],
+    "checkpoint_duplicate_caught_before_native_use": true
+  },
+  "coverage": {
+    "eye_step_bins": [
+      0.1,
+      0.35,
+      0.7,
+      1.4,
+      2.8
+    ],
+    "clock": "Explicit recorded source packet interval",
+    "covered_pairs": 1234,
+    "covered_groups": {
+      "11>11|eye_step:0": 546,
+      "11>11|eye_step:3": 59,
+      "11>11|eye_step:2": 43,
+      "11>11|eye_step:1": 78,
+      "50>50|eye_step:1": 72,
+      "50>50|eye_step:0": 365,
+      "50>50|eye_step:3": 35,
+      "50>50|eye_step:2": 36
+    },
+    "minimum_per_group": 30,
+    "minimum_total": 80,
+    "partial_calibration": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\aim-matched-balkan-seam-calibration-2000946-v1.json",
+      "bytes": 2488413,
+      "sha256": "CFD97F72C65E2D09699E658ED8D978F16E9BBF50C182004898FDE3CE85CA5F4F"
+    },
+    "partial_groups": {
+      "11>11|eye_step:0": {
+        "pairs": 389,
+        "covered": true,
+        "metric_limits": {
+          "root_relative_max_bone_step": {
+            "reference_maximum": 16.767193427946477,
+            "reference_p95": 11.026571924517164,
+            "limit": 18.444912770741126
+          },
+          "root_relative_max_angle_degrees": {
+            "reference_maximum": 112.39322902880004,
+            "reference_p95": 48.34161698530516,
+            "limit": 123.64255193168006
+          },
+          "root_relative_max_joint_step": {
+            "reference_maximum": 4.547309436886878,
+            "reference_p95": 3.64501459602998,
+            "limit": 5.003040380575567
+          },
+          "root_relative_max_joint_angle_degrees": {
+            "reference_maximum": 26.16350145840149,
+            "reference_p95": 16.390285879969547,
+            "limit": 28.789851604241644
+          }
+        }
+      },
+      "11>11|eye_step:3": {
+        "pairs": 59,
+        "covered": true,
+        "metric_limits": {
+          "root_relative_max_bone_step": {
+            "reference_maximum": 11.887071422844254,
+            "reference_p95": 4.595671770772716,
+            "limit": 13.07677856512868
+          },
+          "root_relative_max_angle_degrees": {
+            "reference_maximum": 33.46548421621021,
+            "reference_p95": 31.498868378212915,
+            "limit": 36.82203263783123
+          },
+          "root_relative_max_joint_step": {
+            "reference_maximum": 3.749525008697523,
+            "reference_p95": 3.6502200425420095,
+            "limit": 4.1254775095672755
+          },
+          "root_relative_max_joint_angle_degrees": {
+            "reference_maximum": 20.89994454464706,
+            "reference_p95": 15.156174715296366,
+            "limit": 22.99993899911177
+          }
+        }
+      },
+      "11>11|eye_step:2": {
+        "pairs": 30,
+        "covered": true,
+        "metric_limits": {
+          "root_relative_max_bone_step": {
+            "reference_maximum": 14.634333634816253,
+            "reference_p95": 13.742185924665558,
+            "limit": 16.09876699829788
+          },
+          "root_relative_max_angle_degrees": {
+            "reference_maximum": 50.159513454503234,
+            "reference_p95": 47.44713776307742,
+            "limit": 55.18546479995356
+          },
+          "root_relative_max_joint_step": {
+            "reference_maximum": 4.130829004321969,
+            "reference_p95": 3.9526697021766957,
+            "limit": 4.544911904754167
+          },
+          "root_relative_max_joint_angle_degrees": {
+            "reference_maximum": 25.66276309999317,
+            "reference_p95": 20.742317859928335,
+            "limit": 28.239039409992493
+          }
+        }
+      },
+      "11>11|eye_step:1": {
+        "pairs": 20,
+        "covered": false,
+        "metric_limits": {
+          "root_relative_max_bone_step": {
+            "reference_maximum": 18.958329452074633,
+            "reference_p95": 16.407482052644674,
+            "limit": 20.8551623972821
+          },
+          "root_relative_max_angle_degrees": {
+            "reference_maximum": 52.14638206531829,
+            "reference_p95": 28.47999120643806,
+            "limit": 57.37102027185012
+          },
+          "root_relative_max_joint_step": {
+            "reference_maximum": 3.3625499857456895,
+            "reference_p95": 3.2207796146557226,
+            "limit": 3.6998049843202585
+          },
+          "root_relative_max_joint_angle_degrees": {
+            "reference_maximum": 18.149595633761578,
+            "reference_p95": 16.75584621988524,
+            "limit": 19.97455519713774
+          }
+        }
+      },
+      "11>50|eye_step:0": {
+        "pairs": 7,
+        "covered": false,
+        "metric_limits": {
+          "root_relative_max_bone_step": {
+            "reference_maximum": 11.69150921944674,
+            "reference_p95": 11.69150921944674,
+            "limit": 12.861660141391415
+          },
+          "root_relative_max_angle_degrees": {
+            "reference_maximum": 5.522873371175707,
+            "reference_p95": 5.522873371175707,
+            "limit": 6.0851607082932775
+          },
+          "root_relative_max_joint_step": {
+            "reference_maximum": 1.6036441368139478,
+            "reference_p95": 1.6036441368139478,
+            "limit": 1.7650085504953426
+          },
+          "root_relative_max_joint_angle_degrees": {
+            "reference_maximum": 5.522873371175707,
+            "reference_p95": 5.522873371175707,
+            "limit": 6.0851607082932775
+          }
+        }
+      },
+      "50>50|eye_step:1": {
+        "pairs": 26,
+        "covered": false,
+        "metric_limits": {
+          "root_relative_max_bone_step": {
+            "reference_maximum": 13.929695635129468,
+            "reference_p95": 13.014817631317708,
+            "limit": 15.323665198642415
+          },
+          "root_relative_max_angle_degrees": {
+            "reference_maximum": 16.673522104627125,
+            "reference_p95": 15.567687872964926,
+            "limit": 18.35087431508984
+          },
+          "root_relative_max_joint_step": {
+            "reference_maximum": 3.4379914228087234,
+            "reference_p95": 3.316003782520625,
+            "limit": 3.782790565089596
+          },
+          "root_relative_max_joint_angle_degrees": {
+            "reference_maximum": 12.212040000121252,
+            "reference_p95": 11.988488666909792,
+            "limit": 13.443244000133378
+          }
+        }
+      },
+      "50>50|eye_step:0": {
+        "pairs": 257,
+        "covered": true,
+        "metric_limits": {
+          "root_relative_max_bone_step": {
+            "reference_maximum": 18.74119646614459,
+            "reference_p95": 11.291078191136403,
+            "limit": 20.61631611275905
+          },
+          "root_relative_max_angle_degrees": {
+            "reference_maximum": 20.93289872413367,
+            "reference_p95": 14.644139556005317,
+            "limit": 23.03618859654704
+          },
+          "root_relative_max_joint_step": {
+            "reference_maximum": 5.577008619150587,
+            "reference_p95": 3.689628280854491,
+            "limit": 6.135709481065646
+          },
+          "root_relative_max_joint_angle_degrees": {
+            "reference_maximum": 15.260701808841944,
+            "reference_p95": 12.02786267054821,
+            "limit": 16.796771989726142
+          }
+        }
+      },
+      "50>50|eye_step:3": {
+        "pairs": 35,
+        "covered": true,
+        "metric_limits": {
+          "root_relative_max_bone_step": {
+            "reference_maximum": 18.05399556002719,
+            "reference_p95": 16.773396669148507,
+            "limit": 19.86039511602991
+          },
+          "root_relative_max_angle_degrees": {
+            "reference_maximum": 15.713386134429852,
+            "reference_p95": 15.689007134214878,
+            "limit": 17.29472474787284
+          },
+          "root_relative_max_joint_step": {
+            "reference_maximum": 3.7608551839985584,
+            "reference_p95": 3.750509193002268,
+            "limit": 4.137940702398415
+          },
+          "root_relative_max_joint_angle_degrees": {
+            "reference_maximum": 12.385505404255884,
+            "reference_p95": 12.097914533181477,
+            "limit": 13.634055944681473
+          }
+        }
+      },
+      "50>50|eye_step:2": {
+        "pairs": 32,
+        "covered": true,
+        "metric_limits": {
+          "root_relative_max_bone_step": {
+            "reference_maximum": 11.115324224894739,
+            "reference_p95": 10.656406585500344,
+            "limit": 12.227856647384213
+          },
+          "root_relative_max_angle_degrees": {
+            "reference_maximum": 14.491693144188988,
+            "reference_p95": 13.88164580793862,
+            "limit": 15.950862458607887
+          },
+          "root_relative_max_joint_step": {
+            "reference_maximum": 3.6864836499528093,
+            "reference_p95": 3.651987248760276,
+            "limit": 4.056132014948091
+          },
+          "root_relative_max_joint_angle_degrees": {
+            "reference_maximum": 12.228789233944436,
+            "reference_p95": 10.616791477698246,
+            "limit": 13.461668157338881
+          }
+        }
+      },
+      "11>11|eye_step:4": {
+        "pairs": 26,
+        "covered": false,
+        "metric_limits": {
+          "root_relative_max_bone_step": {
+            "reference_maximum": 4.835405531373047,
+            "reference_p95": 3.8502018013499004,
+            "limit": 5.319946084510352
+          },
+          "root_relative_max_angle_degrees": {
+            "reference_maximum": 31.7141618313733,
+            "reference_p95": 28.862656797226894,
+            "limit": 34.89557801451063
+          },
+          "root_relative_max_joint_step": {
+            "reference_maximum": 3.6781823680751082,
+            "reference_p95": 3.3466670353810657,
+            "limit": 4.04700060488262
+          },
+          "root_relative_max_joint_angle_degrees": {
+            "reference_maximum": 20.807064278147454,
+            "reference_p95": 13.476482960080585,
+            "limit": 22.897770705962202
+          }
+        }
+      },
+      "11>50|eye_step:2": {
+        "pairs": 1,
+        "covered": false,
+        "metric_limits": {
+          "root_relative_max_bone_step": {
+            "reference_maximum": 10.519511171995523,
+            "reference_p95": 10.519511171995523,
+            "limit": 11.572462289195077
+          },
+          "root_relative_max_angle_degrees": {
+            "reference_maximum": 5.178121231800786,
+            "reference_p95": 5.178121231800786,
+            "limit": 5.705933354980864
+          },
+          "root_relative_max_joint_step": {
+            "reference_maximum": 1.5561233396353154,
+            "reference_p95": 1.5561233396353154,
+            "limit": 1.7127356735988468
+          },
+          "root_relative_max_joint_angle_degrees": {
+            "reference_maximum": 5.178121231800786,
+            "reference_p95": 5.178121231800786,
+            "limit": 5.705933354980864
+          }
+        }
+      },
+      "11>50|eye_step:4": {
+        "pairs": 1,
+        "covered": false,
+        "metric_limits": {
+          "root_relative_max_bone_step": {
+            "reference_maximum": 1.3324232020165985,
+            "reference_p95": 1.3324232020165985,
+            "limit": 1.4666655222182583
+          },
+          "root_relative_max_angle_degrees": {
+            "reference_maximum": 4.199805141162413,
+            "reference_p95": 4.199805141162413,
+            "limit": 4.6297856552786545
+          },
+          "root_relative_max_joint_step": {
+            "reference_maximum": 1.1492941330919884,
+            "reference_p95": 1.1492941330919884,
+            "limit": 1.2652235464011872
+          },
+          "root_relative_max_joint_angle_degrees": {
+            "reference_maximum": 4.199805141162413,
+            "reference_p95": 4.199805141162413,
+            "limit": 4.6297856552786545
+          }
+        }
+      },
+      "50>50|eye_step:4": {
+        "pairs": 16,
+        "covered": false,
+        "metric_limits": {
+          "root_relative_max_bone_step": {
+            "reference_maximum": 3.681483775860041,
+            "reference_p95": 3.681483775860041,
+            "limit": 4.050632153446046
+          },
+          "root_relative_max_angle_degrees": {
+            "reference_maximum": 16.091956129059515,
+            "reference_p95": 16.091956129059515,
+            "limit": 17.71115174196547
+          },
+          "root_relative_max_joint_step": {
+            "reference_maximum": 3.558201020072895,
+            "reference_p95": 3.558201020072895,
+            "limit": 3.9150211220801845
+          },
+          "root_relative_max_joint_angle_degrees": {
+            "reference_maximum": 11.864147450100196,
+            "reference_p95": 11.864147450100196,
+            "limit": 13.060562195110217
+          }
+        }
+      },
+      "11>11|eye_step:5": {
+        "pairs": 3,
+        "covered": false,
+        "metric_limits": {
+          "root_relative_max_bone_step": {
+            "reference_maximum": 3.805725137590441,
+            "reference_p95": 3.805725137590441,
+            "limit": 4.1872976513494855
+          },
+          "root_relative_max_angle_degrees": {
+            "reference_maximum": 13.685262387411061,
+            "reference_p95": 13.685262387411061,
+            "limit": 15.063788626152169
+          },
+          "root_relative_max_joint_step": {
+            "reference_maximum": 3.5186973260931462,
+            "reference_p95": 3.5186973260931462,
+            "limit": 3.871567058702461
+          },
+          "root_relative_max_joint_angle_degrees": {
+            "reference_maximum": 13.20772621583085,
+            "reference_p95": 13.20772621583085,
+            "limit": 14.538498837413934
+          }
+        }
+      },
+      "50>50|eye_step:5": {
+        "pairs": 4,
+        "covered": false,
+        "metric_limits": {
+          "root_relative_max_bone_step": {
+            "reference_maximum": 3.7420796722993352,
+            "reference_p95": 3.7420796722993352,
+            "limit": 4.11728763952927
+          },
+          "root_relative_max_angle_degrees": {
+            "reference_maximum": 12.451461435968243,
+            "reference_p95": 12.451461435968243,
+            "limit": 13.706607579565068
+          },
+          "root_relative_max_joint_step": {
+            "reference_maximum": 3.65409592825821,
+            "reference_p95": 3.65409592825821,
+            "limit": 4.020505521084032
+          },
+          "root_relative_max_joint_angle_degrees": {
+            "reference_maximum": 11.698921297670948,
+            "reference_p95": 11.698921297670948,
+            "limit": 12.878813427438043
+          }
+        }
+      }
+    }
+  },
+  "focus_gate": {
+    "required_pairs_missing": [],
+    "required_pairs_not_passed": [],
+    "within_envelope": 32,
+    "eligible_pairs": 32,
+    "passed": true
+  },
+  "focused_unit_tests_passed": 73,
+  "rule_policy": {
+    "all_bone_and_joint_position_and_angle_metrics_preserved": true,
+    "limit_factor": 1.1,
+    "position_allowance": 0.001,
+    "angle_allowance": 0.01,
+    "focus": [
+      625,
+      656
+    ],
+    "required_pairs": [
+      [
+        633,
+        634
+      ],
+      [
+        634,
+        635
+      ],
+      [
+        635,
+        636
+      ]
+    ],
+    "numeric_reference_maxima_and_limits_recomputed": true
+  },
+  "findings": [
+    "The fresh candidate process starts after frozen aim-conditioned calibration. Every one of32focus pairs and all three required entry pairs passes. All120scoped source-handle checks pass.",
+    "The previous flat-view failure and earlier-body control outliers remain historical failures. No bone was dropped and no candidate packet was edited to obtain this continuity result. Reference maxima/numeric limits were recalibrated from real aim-varying source-engine data; multipliers,allowances,coverage floors and required pairs remain fixed.",
+    "The current source recording crosses checkpoint3841. A first combined-mode writer attempt inserts an extra duplicate model assignment and fails exact field-count preservation. Corrected v2 uses an ordinary-delta stage and a create-only stage,then proves complete raw field values/bits/order,event and envelope conservation before native use.",
+    "Both current genuine source recordings are explicitly model-only derived before matching-rig playback. Native checks across all14newpoints verify exact Balkan rig,1041resources,12masks,animated75-bone primary cache and source-resident recipe bytes. They are never relabelled untouched genuine Balkan recordings."
+  ],
+  "limitations": [
+    "This clears the current pawn213knife cutover continuity screen625..656only. It does not qualify all actions,pawns,lives,source pose accuracy,renderer visibility or first-person presentation.",
+    "Eye-step groups describe instantaneous recorded packet motion; hidden gaze history and component timing are not identified. Natural reference variation supplies observed bounds,not a complete procedural gaze model.",
+    "The explicit historical global/packet state join is retained without any fitted offset. Prior readhead/client/body timing discrepancies outside this focus remain open.",
+    "The production current resource/classifier environment still needs publication/rebuild qualification. Opening/unknown histories,sixFPgaps,clip/time/opaque fields,materials/maps/skins and pipeline integration/full-match validation remain required."
+  ],
+  "next_work": "Publish and independently qualify the2000946production classifier/resource environment,then rebuild the current source-only body pipeline. Continue lifecycle,remaining histories/actions/presentation and independent full-match validation; preserve this scoped pass and all prior failures.",
+  "frames_saved": 0,
+  "process_memory_writes": 0,
+  "engine_calls": 0,
+  "dll_injection": false,
+  "goal_active": true,
+  "full_converter_qualified": false,
+  "promoted": false
+}

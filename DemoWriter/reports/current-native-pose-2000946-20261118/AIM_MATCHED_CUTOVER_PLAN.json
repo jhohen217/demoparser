@@ -1,0 +1,193 @@
+{
+  "schema": "aim-conditioned-knife-cutover-continuity-plan.2000946.v1",
+  "candidate": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\seven-pawn-one-pass-body-2000945-v1\\candidate.dem",
+    "bytes": 21893336,
+    "sha256": "81B18013361FD54F3D248435B849557515061D1099582F7EA29DF6FF88C21414"
+  },
+  "capture": {
+    "reference_starts": [
+      1126,
+      1472,
+      1817,
+      2164,
+      2510,
+      2857,
+      3202,
+      3549,
+      3896
+    ],
+    "candidate_start": 620,
+    "focus_labels": [
+      625,
+      656
+    ],
+    "required_focus_pairs": [
+      [
+        633,
+        634
+      ],
+      [
+        634,
+        635
+      ],
+      [
+        635,
+        636
+      ]
+    ],
+    "minimum_focus_pairs": 30,
+    "candidate_observation": "D:\\demoparser\\.scratch\\demo-upgrader\\pawn213-cutover-aim-matched-running-2000946-v2\\result.json",
+    "camera_mode": 3,
+    "run_timescale": 0.25,
+    "run_seconds": 6,
+    "fps_limit": 120,
+    "source_clock_kind": "native_global_tick_via_recorded_packet_tick",
+    "within_reference_classification": "within_reference_envelope"
+  },
+  "eligibility": {
+    "weapon_class": "CKnife",
+    "state_pairs": [
+      [
+        11,
+        11
+      ],
+      [
+        11,
+        50
+      ],
+      [
+        50,
+        50
+      ]
+    ],
+    "maximum_eye_angle_step_degrees": 5,
+    "maximum_duck_amount_change": 0.01,
+    "standing_duck_maximum": 0.01,
+    "crouched_duck_minimum": 0.99,
+    "root_step_bins": [
+      3.5,
+      4.5
+    ],
+    "movement_clock": "source_packet_origins",
+    "seek_warmup_labels": 4,
+    "source_angle_jump_lookback_labels": 4,
+    "eye_step_bins": [
+      0.1,
+      0.35,
+      0.7,
+      1.4,
+      2.8
+    ]
+  },
+  "calibration": {
+    "minimum_pairs_per_group": 30,
+    "minimum_total_covered_pairs": 80,
+    "position_floor_units": 0,
+    "angle_floor_degrees": 0,
+    "limit_factor": 1.1,
+    "metric_limits": {
+      "root_relative_max_bone_step": {
+        "factor": 1.1,
+        "absolute_allowance": 0.001
+      },
+      "root_relative_max_angle_degrees": {
+        "factor": 1.1,
+        "absolute_allowance": 0.01
+      },
+      "root_relative_max_joint_step": {
+        "factor": 1.1,
+        "absolute_allowance": 0.001
+      },
+      "root_relative_max_joint_angle_degrees": {
+        "factor": 1.1,
+        "absolute_allowance": 0.01
+      }
+    }
+  },
+  "limitations": [
+    "Retain the previous failed flat-view plan and both current/prior-body outlier results. This new plan adds measured current genuine aim variation, rather than dropping eye_target or changing any metric multiplier,allowance,coverage floor,focus label or required pair.",
+    "Source eye-step bins0.1/0.35/0.7/1.4/2.8degrees per explicit source server tick are predeclared from prescribed yaw maxima0.245/0.491/0.982degrees per tick and command quantization headroom. They are independent of candidate pose residuals. Missing/sparse groups remain uncovered.",
+    "Current reference is nine genuine source-engine aim-sweep draws, then an explicitly conserved model-only derivation,including the3841checkpoint. Flat-view derived reference supplies zero-turn coverage. Their compiler versions and native qualification receipts remain distinct.",
+    "The same four root-relative all-bone/joint distance/angle metrics,factors1.1and absolute allowances0.001units/0.01degrees apply. Every focus625..656pair must be within its matched group; at least30must pass and633to634/634to635/635to636must be present and within.",
+    "Calibration must be frozen before the fresh candidate process. No source clock offset is fitted or applied. Existing component-clock discrepancies remain a separate unresolved requirement.",
+    "Continuity only; original source-pose accuracy,renderer submission,first-person presentation and whole-converter qualification remain open.",
+    "The partial first calibration leaves20low-rate draw pairs below the30pair floor. Five independently prescribed low-rate draws add coverage; no bin,threshold,factor,floor,focus or required pair is changed. A new candidate path/process follows this calibration."
+  ],
+  "prior_rules": {
+    "path": "D:\\demoparser\\DemoWriter\\reports\\current-native-pose-2000945-20261117\\KNIFE_CUTOVER_SEAM_PLAN.json",
+    "bytes": 3592,
+    "sha256": "F1F94D394F4CAC197760807888D4C810A92EBA4D4900EDD039C23C2C46FD1059"
+  },
+  "reference_kind": "derived_model_only",
+  "reference_recording": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\aim-derived-balkan-control-2000946-v2\\candidate.dem",
+    "bytes": 1168715,
+    "sha256": "8B61619085FBAFB6E8DB38FC8F9AAFC126584DE9B882BB763A2D12E44BF1ADC8"
+  },
+  "reference_qualification": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\aim-derived-balkan-reference-qualification-2000946-v1.json",
+    "bytes": 6793,
+    "sha256": "7A33DA558E3BBC59CAE001855D7FAF88216CD0A232CD676A901EE6074F0672E3"
+  },
+  "prior_failed_plan": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\knife-cutover-seam-plan-2000946-v1.json",
+    "bytes": 4447,
+    "sha256": "7D640E3904C544381D1718857597F6A17777B31EF54B9678D44D9F2C2E052D3D"
+  },
+  "additional_references": [
+    {
+      "reference_kind": "derived_model_only",
+      "reference_recording": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\balkan-derived-control-2000946-v4\\candidate.dem",
+        "bytes": 592374,
+        "sha256": "20E182BC71678C790F8584D475E70C8B7D39AD1A3B34D01A6974ACD06D00F822"
+      },
+      "reference_qualification": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\flat-derived-balkan-reference-eye-features-2000946-v1.qualification.json",
+        "bytes": 4038,
+        "sha256": "A4C1EBA54AD0C61992D9F5D52F2811F11892E38349420D17E9EE9E936DE5E8C6"
+      },
+      "audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\flat-derived-balkan-reference-eye-features-2000946-v1.audit.json",
+        "bytes": 3066871,
+        "sha256": "72C9C503A3CE4E12B4268A823BB0E17CB1BEC3C10FE7797A2CDB37970B34D84C"
+      },
+      "starts": [
+        1161,
+        1534,
+        1911
+      ]
+    },
+    {
+      "reference_kind": "derived_model_only",
+      "reference_recording": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\low-aim-derived-balkan-control-2000946-v1\\candidate.dem",
+        "bytes": 749960,
+        "sha256": "C57D82276B299F22A10995F319C4D0B3DED5095A51E01816E3B22A189CFD9B21"
+      },
+      "reference_qualification": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\low-aim-derived-balkan-reference-qualification-2000946-v1.json",
+        "bytes": 4977,
+        "sha256": "1D1AA79DA5CD134BFFF384B58685095EB04B8862C45543809240163BBDA8753D"
+      },
+      "audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\low-aim-derived-balkan-running-reference-2000946-v1.audit.json",
+        "bytes": 4973185,
+        "sha256": "A216AD9F490993C30D5704FCBC348188DE0E8531751037E95875C5135AB1FADA"
+      },
+      "starts": [
+        1127,
+        1473,
+        1821,
+        2168,
+        2513
+      ]
+    }
+  ],
+  "previous_partial_calibration_plan": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\aim-matched-knife-cutover-seam-plan-2000946-v1.json",
+    "bytes": 5819,
+    "sha256": "C961F7F47DDE5E7E5F001F1007F80FC5300EF6D6F1DF72AF73F94170CE42E395"
+  }
+}

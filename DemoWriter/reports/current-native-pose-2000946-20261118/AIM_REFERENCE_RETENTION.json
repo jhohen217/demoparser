@@ -1,0 +1,51 @@
+{
+  "schema": "current-aim-reference-retention.v1",
+  "plan": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\aim-reference-progress-retirement-2000946-v1.plan.json",
+    "bytes": 6458,
+    "sha256": "A199BB49AA3AD035AC84E48CAE21DCDA71DB95350962A15A5A0DDD28DB4EC14F"
+  },
+  "result": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\aim-reference-progress-retirement-2000946-v1.result.json",
+    "bytes": 2835,
+    "sha256": "BED7DE114BC56A0686E87D4D9E169BD76E8CBA7666CF10CBF4E46430F139D845"
+  },
+  "retired_bytes": 4777897.0,
+  "retained_refusals": [],
+  "partial_calibration_archive": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\aim-reference-partial-calibration-archive-2000946-v1.json",
+    "bytes": 900,
+    "sha256": "E3820872FD0A5FEFC6A20EEE6BEEFCBAA046F6AADB9218E68CAA8C3BE4AC7477"
+  },
+  "archived_report": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\aim-matched-balkan-seam-calibration-2000946-v1.json",
+    "bytes": 2488413,
+    "sha256": "CFD97F72C65E2D09699E658ED8D978F16E9BBF50C182004898FDE3CE85CA5F4F"
+  },
+  "archive": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\aim-matched-balkan-seam-calibration-2000946-v1.json.gz",
+    "bytes": 170309,
+    "sha256": "841F59AC45EB1AF4CDEE2BA009B7D4E23FC98A0A9E6DBA763AF6F51B70A57C95"
+  },
+  "failed_checkpoint_model_write_counts": {
+    "source": {
+      "519": 1,
+      "3841": 1
+    },
+    "failed": {
+      "519": 1,
+      "3841": 2
+    }
+  },
+  "original_demos_preserved": true,
+  "current_source_recordings_preserved": true,
+  "current_qualified_derived_controls_preserved": true,
+  "current_candidate_preserved": true,
+  "current_calibration_and_observations_preserved": true,
+  "historical_references_rewritten": false,
+  "retained_numeric_report_reason": "The current9window and5window native numeric reports support all4850reference source checks,current resource/cache/source-residency qualification and the frozen successful aim-conditioned calibration. They are current inputs; no full raw field dumps,frames or per-attempt runtime trees were saved.",
+  "frames_saved": 0,
+  "full_raw_field_exports_saved": 0,
+  "per_attempt_runtime_copies": 0,
+  "dockcase_free_bytes": 320624312320
+}

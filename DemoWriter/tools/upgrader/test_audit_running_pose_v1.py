@@ -60,6 +60,12 @@ class RunningPoseAuditTests(unittest.TestCase):
         self.assertEqual(value['movement_relative_eye_degrees'],179)
         with self.assertRaises(ValueError):source_kinematics(current,previous,0)
 
+    def test_source_eye_step_wraps_and_uses_the_explicit_packet_interval(self):
+        base=dict(m_cellX=32,m_cellY=32,m_cellZ=32,m_vecX=0.,m_vecY=0.,m_vecZ=0.,
+                  m_angRotation=[0,0,0],m_angEyeAngles=[0,179,0],m_flDuckAmount=0)
+        value=source_kinematics(dict(base,m_angEyeAngles=[0,-179,0]),base,2)
+        self.assertEqual(value['eye_angle_max_step_per_server_tick'],1)
+
     def frame(self,label,server_tick,full=False):
         tick=wire.encvar(8)+wire.encvar(server_tick);bits=int2ba(4,length=6,endian='little')
         bits.frombytes(wire.encvar(len(tick)));bits.frombytes(tick);data=bits.tobytes()

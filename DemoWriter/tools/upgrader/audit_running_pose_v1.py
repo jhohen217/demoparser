@@ -109,6 +109,8 @@ def source_kinematics(current,previous,elapsed_ticks):
     now,before=origin(current),origin(previous);delta=[x-y for x,y in zip(now,before)]
     horizontal=math.hypot(*delta[:2]);heading=math.degrees(math.atan2(delta[1],delta[0]))
     return dict(origin=now,previous_origin=before,elapsed_server_ticks=elapsed_ticks,
+        eye_angle_max_step_per_server_tick=max(abs((a-b+180)%360-180)for a,b in
+            zip(current['m_angEyeAngles'][:2],previous['m_angEyeAngles'][:2]))/elapsed_ticks,
         body_yaw_change_degrees=(current['m_angRotation'][1]-previous['m_angRotation'][1]+180)%360-180,
         eye_yaw_change_degrees=(current['m_angEyeAngles'][1]-previous['m_angEyeAngles'][1]+180)%360-180,
         duck_amount_change=current['m_flDuckAmount']-previous['m_flDuckAmount']

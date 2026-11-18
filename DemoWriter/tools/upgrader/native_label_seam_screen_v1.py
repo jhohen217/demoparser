@@ -44,7 +44,10 @@ def validate_reference(plan,audit_ref,audit,observation):
         'Derived reference qualification or provenance differs')
     current,derivation=io.document(provenance['derivation']['path'])
     io.require(current==provenance['derivation'],'Derived control receipt changed')
-    from .current_capture_2000939.validate_recorded_reference_2000946_v1 import validate
+    if derivation['schema']=='model-only-derived-agent-control.v2':
+        from .current_capture_2000939.validate_recorded_reference_2000946_v2 import validate
+    else:
+        from .current_capture_2000939.validate_recorded_reference_2000946_v1 import validate
     validated=validate(derivation,current)
     normalized=dict(provenance)
     normalized['actors']={int(k):v for k,v in provenance['actors'].items()}
@@ -96,6 +99,13 @@ def context(row,previous,rules):
     else:speed=bisect.bisect_left(rules['root_step_bins'],boundary['world_root_step'])
     key='|'.join([row['pawn_model'],row['weapon_model'],row['bone_order_sha256'],stance,str(speed)])
     if allowed is not None:key+='|state:'+str(states[0])+'>'+str(states[1])
+    if rules.get('eye_step_bins')is not None:
+        bins=rules['eye_step_bins']
+        io.require(isinstance(bins,list)and bins and all(type(v)in(int,float)and 0<=v<=5 for v in bins)and
+            bins==sorted(set(bins)),'Strict bounded eye-step bins required')
+        motion=row.get('source_kinematics')or{};step=motion.get('eye_angle_max_step_per_server_tick')
+        if step is None:return None,'missing_source_eye_step'
+        key+='|eye_step:'+str(bisect.bisect_left(bins,step))
     return key,None
 
 
@@ -243,10 +253,9 @@ def main(argv=None):
         io.require(isinstance(extra,list) and len(extra)<=8,'Bounded additional genuine references required')
         for entry in extra:
             ref,extra_audit,extra_observation=load_audit(Path(entry['audit']['path']))
-            io.require(ref==entry['audit'] and extra_audit['candidate']==entry['genuine_recording'],
-                       'Additional planned genuine reference changed')
-            io.require(extra_observation['schema'] in GENUINE_SCHEMAS and
-                       extra_audit['source']==extra_audit['candidate'],'Additional reference must be genuine playback')
+            io.require(ref==entry['audit'] and extra_audit['candidate']==reference_recording(entry),
+                       'Additional planned reference changed')
+            validate_reference(entry,ref,extra_audit,extra_observation)
             io.require(extra_audit.get('source_clock_kind')==audit.get('source_clock_kind') and
                        extra_audit.get('source_clock_added_offset')==0,
                        'Additional reference source-state clock differs')
@@ -288,9 +297,10 @@ def main(argv=None):
         io.require(calibration.get('additional_reference_audits',[])==
                    [entry['audit'] for entry in plan.get('additional_references',[])],
                    'Calibration additional references differ from plan')
-        for ref in calibration.get('additional_reference_audits',[]):
-            current,_,extra_observation=load_audit(Path(ref['path']))
+        for entry,ref in zip(plan.get('additional_references',[]),calibration.get('additional_reference_audits',[])):
+            current,extra_audit,extra_observation=load_audit(Path(ref['path']))
             io.require(current==ref,'Additional calibration audit changed')
+            validate_reference(entry,current,extra_audit,extra_observation)
             same_capture(extra_observation,observation)
         io.require(audit['observation']['path']==plan['capture']['candidate_observation'] and
                    (observation['process_birth_filetime']-116444736000000000)*100>calibration['sealed_at_unix_ns'],
