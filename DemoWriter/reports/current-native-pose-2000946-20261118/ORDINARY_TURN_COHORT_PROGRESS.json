@@ -1,0 +1,475 @@
+{
+  "schema": "ordinary-turn-and-known-prefix-cohort-progress.2000946.v1",
+  "producer": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\finalize-ordinary-turn-cohort-progress-2000946-v1.py",
+    "bytes": 7660,
+    "sha256": "E1972CEDDF6834F7C30B9EB55AB34AADC2F62B1E8346F66CEF8C464DB577623D"
+  },
+  "current_diagnostic_candidate": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\opening-known-prefix-cohort-2000946-v4\\candidate.dem",
+    "bytes": 23748977,
+    "sha256": "1C464A1A2795338993C74CCCBD1DD5D19C79C7C6FAD4A61CB2EFD13C43E505D3"
+  },
+  "construction": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\opening-known-prefix-cohort-2000946-v4\\result.json",
+    "bytes": 10284,
+    "sha256": "8F2858B399D67BA94A78E8F3FD9C6BEA69CC353FA9D133F435F6428CD5BF8672"
+  },
+  "actors": [
+    {
+      "pawn": 152,
+      "first": 115,
+      "last": 449,
+      "rows": 335,
+      "source_actions": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-current-body-actions-r22-all-2000943-v1\\152-101-body-actions.json",
+        "bytes": 17079,
+        "sha256": "A381896D8F161F0DD60AD5BF00B477AE575EB8CC652F0674CB80C7DA81F3AE39"
+      },
+      "unrecorded_integer_labels": [],
+      "synthetic_rows_added": 0,
+      "full_history_admission_unchanged": 450,
+      "witness": {
+        "required_published_updates": {
+          "hand": 20,
+          "action": 26,
+          "grip": 42,
+          "recovery": 7
+        },
+        "known_at": {
+          "hand": 115,
+          "action": 121,
+          "context": 409,
+          "recovery": 415,
+          "grip": 450
+        },
+        "published_updates": 355,
+        "last_tick": 450,
+        "ready": true,
+        "possible_contexts": [
+          {
+            "category": 3,
+            "type": 15
+          }
+        ],
+        "certain_context_changes": [
+          409
+        ],
+        "recovery_reset_tick": null,
+        "initial_state_scope": "All256packed current contexts,any valid previous grip context,all blend directions and every bounded progress value. Persistent hand/action targets saturate; known constant grip settles through both possible directions. Recovery requires a certain context change followed by a trigger-free out-duration.",
+        "native_graph_initialization_qualified": false,
+        "source_pose_accuracy_qualified": false
+      }
+    },
+    {
+      "pawn": 143,
+      "first": 4,
+      "last": 88,
+      "rows": 85,
+      "source_actions": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-current-body-actions-r22-all-2000943-v1\\143-847-body-actions.json",
+        "bytes": 52329,
+        "sha256": "2A8741F39FAF9BF41185E7DC4242CBC890E7F8B1B8F7D2E1360F9309E81D88BD"
+      },
+      "unrecorded_integer_labels": [],
+      "synthetic_rows_added": 0,
+      "full_history_admission_unchanged": 89,
+      "witness": {
+        "required_published_updates": {
+          "hand": 20,
+          "action": 26,
+          "grip": 42,
+          "recovery": 7
+        },
+        "known_at": {
+          "context": 4,
+          "hand": 23,
+          "action": 29,
+          "grip": 45,
+          "recovery": 89
+        },
+        "published_updates": 86,
+        "last_tick": 89,
+        "ready": true,
+        "possible_contexts": [
+          {
+            "category": 3,
+            "type": 13
+          }
+        ],
+        "certain_context_changes": [
+          80,
+          83
+        ],
+        "recovery_reset_tick": 83,
+        "initial_state_scope": "All256packed current contexts,any valid previous grip context,all blend directions and every bounded progress value. Persistent hand/action targets saturate; known constant grip settles through both possible directions. Recovery requires a certain context change followed by a trigger-free out-duration.",
+        "native_graph_initialization_qualified": false,
+        "source_pose_accuracy_qualified": false
+      }
+    },
+    {
+      "pawn": 95,
+      "first": 53,
+      "last": 1698,
+      "rows": 1642,
+      "source_actions": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-current-body-actions-r22-all-2000943-v1\\95-327-body-actions.json",
+        "bytes": 28412,
+        "sha256": "49322CAF08CE6A055902EF2E30656CF72821C1CCCCFA8DEC8C91E25C31475026"
+      },
+      "unrecorded_integer_labels": [
+        834,
+        1282,
+        1283,
+        1284
+      ],
+      "synthetic_rows_added": 0,
+      "full_history_admission_unchanged": 1699,
+      "witness": {
+        "required_published_updates": {
+          "hand": 20,
+          "action": 26,
+          "grip": 42,
+          "recovery": 7
+        },
+        "known_at": {
+          "context": 53,
+          "hand": 72,
+          "action": 78,
+          "grip": 94,
+          "recovery": 1699
+        },
+        "published_updates": 1643,
+        "last_tick": 1699,
+        "ready": true,
+        "possible_contexts": [
+          {
+            "category": 1,
+            "type": 15
+          }
+        ],
+        "certain_context_changes": [
+          1684,
+          1690,
+          1693
+        ],
+        "recovery_reset_tick": 1693,
+        "initial_state_scope": "All256packed current contexts,any valid previous grip context,all blend directions and every bounded progress value. Persistent hand/action targets saturate; known constant grip settles through both possible directions. Recovery requires a certain context change followed by a trigger-free out-duration.",
+        "native_graph_initialization_qualified": false,
+        "source_pose_accuracy_qualified": false
+      }
+    }
+  ],
+  "known_common_prefix_rows": 2062,
+  "full_body_coverage_increased": false,
+  "events_preserved": 768,
+  "natural_playback": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\opening-known-prefix-cohort-full-playback-2000946-v4\\result.json",
+    "bytes": 105204,
+    "sha256": "4E2F75CFCA4118E6BB4825B2ADA448377919CD693AF09744F4D7F8560CC65853"
+  },
+  "natural_eof": true,
+  "seek_acknowledgements": [
+    1,
+    3,
+    4,
+    22,
+    23,
+    28,
+    29,
+    52,
+    53,
+    71,
+    72,
+    77,
+    78,
+    88,
+    89,
+    114,
+    115,
+    120,
+    121,
+    408,
+    409,
+    449,
+    450,
+    1698,
+    1699,
+    3841,
+    6480,
+    1000
+  ],
+  "exact_paused_seek_gate_on_new_candidate_qualified": false,
+  "single_actor_v2_full_playback": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\opening-known-prefix-full-playback-2000946-v2\\result.json",
+    "bytes": 70921,
+    "sha256": "1D1AF84685515586E5EF61E70F1278D18061C917A344D4B63E12E3BA0407DB9B"
+  },
+  "source_locator": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\local-demo-header-census-20261118-v1.json",
+    "bytes": 370731,
+    "sha256": "9941F8C9703EFD8BD2FCA6F9C7B3D81F6ABA0E00C9E4713074EA50FB8B3BA975"
+  },
+  "ordinary_turn_controls": [
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ordinary-turn-backward-draw-control-2000946-v1\\result.json",
+      "bytes": 326175,
+      "sha256": "F65641CC402443DC2487CD6A3EB29B0298E02329C0DC811FC24F5FE8CABD49B9"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\open-ordinary-turn-backward-draw-control-2000946-v1\\result.json",
+      "bytes": 441909,
+      "sha256": "FE8F608BD6B249A0C187FAE06CC624719A108CD1A3EE1AFA8583248D0B246B9E"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ordinary-turn-pulse-reference-control-2000946-v1\\result.json",
+      "bytes": 1160288,
+      "sha256": "5EACB13C0FE4F0B33AB58C899B11038C8041EB2ED6E9B81A16E393ACF3179E8E"
+    }
+  ],
+  "source_motion": [
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ordinary-turn-backward-draw-control-2000946-v1.motion.json",
+      "bytes": 503522,
+      "sha256": "EEA8B3D781B801D97D8DFBD8B20EF29240D2935B2DB63D3E3CD9ADAC96273842"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\open-ordinary-turn-backward-draw-control-2000946-v1.motion.json",
+      "bytes": 844379,
+      "sha256": "762A4A793069432B4E012E036799983A96430A3AFA126A80DC65CE834CDC8CE9"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ordinary-turn-pulse-reference-control-2000946-v1.motion.json",
+      "bytes": 2520288,
+      "sha256": "23219110D2F1DB0F493271D5F67BF68CDBB183004C613D229D2CF16339817D47"
+    }
+  ],
+  "native_turn_references": [
+    {
+      "recipe": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ordinary-turn-seam-reference-2000946-v1.epochs.json",
+        "bytes": 790396,
+        "sha256": "AE2597A8BD1C382A6D72FC96D49139A3859CE841F6657D3F760F99A5BD15E6F1"
+      },
+      "component": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ordinary-turn-seam-reference-2000946-v1.component-state.json",
+        "bytes": 613378,
+        "sha256": "7E3421B1D0A422AC9ADBABB850E140F5F46AAA8BEC26C7FABA80997CCA3E17F0"
+      },
+      "audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ordinary-turn-seam-reference-2000946-v1.seam-audit.json",
+        "bytes": 12948951,
+        "sha256": "000C1C1D9C2DF8096C45D304EC7576419557AEAB0A26B4151463913573F52CDA"
+      },
+      "aim_inputs": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ordinary-turn-seam-reference-2000946-v1.aim-motion.json",
+        "bytes": 142831,
+        "sha256": "C751A0F8198BCDF22B031F7DB8CEAADC275BF40118B7930480EBDC6D7DD71FDA"
+      },
+      "samples": 1135
+    },
+    {
+      "recipe": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ordinary-turn-pulse-seam-reference-2000946-v1.part-0.epochs.json",
+        "bytes": 487692,
+        "sha256": "3CAEA844166445A68E23E755C0E0108660B6A95B63EA94D4870F474A6AA77B7C"
+      },
+      "component": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ordinary-turn-pulse-seam-reference-2000946-v1.part-0.component-state.json",
+        "bytes": 378637,
+        "sha256": "8A6329D41E5C3464D02B4E7302A5279BD14AF5AF0F1F678B325040D9A85874B2"
+      },
+      "audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ordinary-turn-pulse-seam-reference-2000946-v1.part-0.seam-audit.json",
+        "bytes": 7995882,
+        "sha256": "E6A22B6F261DB288EB028513B6E14E7DF6BB9D061EC196148C735BDCAA1785E0"
+      },
+      "aim_inputs": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ordinary-turn-pulse-seam-reference-2000946-v1.part-0.aim-motion.json",
+        "bytes": 86272,
+        "sha256": "CA3FA766D356C33612BC83CC543623CA73873E592C3A3A13A445B4C4B92CF84B"
+      },
+      "samples": 700
+    },
+    {
+      "recipe": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ordinary-turn-pulse-seam-reference-2000946-v1.part-1.epochs.json",
+        "bytes": 484247,
+        "sha256": "A7F3479478C1F00243A3370CC7B8BCE996F3B842199BB67F7978A933C54D26AC"
+      },
+      "component": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ordinary-turn-pulse-seam-reference-2000946-v1.part-1.component-state.json",
+        "bytes": 375962,
+        "sha256": "8EE09F4C809C764FF035B78D477BAFCCF0D5E6BA69C6D8EA418242FE12E0CA89"
+      },
+      "audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ordinary-turn-pulse-seam-reference-2000946-v1.part-1.seam-audit.json",
+        "bytes": 7941507,
+        "sha256": "E35836882674E2F130BA6C96ECC8BB0E64AFCBE59EA97905EC4850258966297B"
+      },
+      "aim_inputs": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ordinary-turn-pulse-seam-reference-2000946-v1.part-1.aim-motion.json",
+        "bytes": 86386,
+        "sha256": "3FABB527624A034AA07AEE85A5D20681C9882DD97AA2D0677186A979E53C9C04"
+      },
+      "samples": 695
+    },
+    {
+      "recipe": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ordinary-turn-pulse-seam-reference-2000946-v1.part-2.epochs.json",
+        "bytes": 533242,
+        "sha256": "17650062A9D25589615E7F131666DF16E28FF4AF5D113BE8F6A4C89CCF226131"
+      },
+      "component": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ordinary-turn-pulse-seam-reference-2000946-v1.part-2.component-state.json",
+        "bytes": 379707,
+        "sha256": "CC3B91F40C0541DE6C7411070895B48D665FCEC6E11F64702CC78F74BD4A9D46"
+      },
+      "audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ordinary-turn-pulse-seam-reference-2000946-v1.part-2.seam-audit.json",
+        "bytes": 8020655,
+        "sha256": "72073E5D1B1830BB3E1F9EA560DAFF03FA76BA3D131A942EEE99D6B1A5BFB6AF"
+      },
+      "aim_inputs": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ordinary-turn-pulse-seam-reference-2000946-v1.part-2.aim-motion.json",
+        "bytes": 86404,
+        "sha256": "2AF972F7E8F6899FBA7AF0933CD95FE875A58EF64919C53F3B66A60076FEDD04"
+      },
+      "samples": 702
+    },
+    {
+      "recipe": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ordinary-turn-pulse-seam-reference-2000946-v1.part-3.epochs.json",
+        "bytes": 489759,
+        "sha256": "CFD1197333E5C2064F32F3CBB2B67D2C00DC4DDB6E694601075B996C4D53582C"
+      },
+      "component": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ordinary-turn-pulse-seam-reference-2000946-v1.part-3.component-state.json",
+        "bytes": 380242,
+        "sha256": "A4D56CC3238783337825337360A17CCE94D8E17A0642D677842D8B2C68E1D6FA"
+      },
+      "audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ordinary-turn-pulse-seam-reference-2000946-v1.part-3.seam-audit.json",
+        "bytes": 8033301,
+        "sha256": "971B79F933FAE27B12AAF78F73FA7E0E79CAF332DEED9F73AF444BDFC1C7488B"
+      },
+      "aim_inputs": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ordinary-turn-pulse-seam-reference-2000946-v1.part-3.aim-motion.json",
+        "bytes": 86662,
+        "sha256": "C810CB715F7E3B3661A38C7ABAEDBD3F6EECAB279A481F0819459B46B69F6849"
+      },
+      "samples": 703
+    },
+    {
+      "recipe": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ordinary-turn-pulse-seam-reference-2000946-v1.part-4.epochs.json",
+        "bytes": 482869,
+        "sha256": "BC348CBF29AB21EBBA34F0836346452A0F437557D5582C7B21C4DFCA5D7D9874"
+      },
+      "component": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ordinary-turn-pulse-seam-reference-2000946-v1.part-4.component-state.json",
+        "bytes": 374892,
+        "sha256": "74910AAA34612B6F88E9DF0E17392B359E73FFC8EE58AE08D116EA5F4E0C9B62"
+      },
+      "audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ordinary-turn-pulse-seam-reference-2000946-v1.part-4.seam-audit.json",
+        "bytes": 7922983,
+        "sha256": "5EF4156E5E6945E51C038A6DA6747B4CDDE46779C3A639FC974DCFAC05C26005"
+      },
+      "aim_inputs": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ordinary-turn-pulse-seam-reference-2000946-v1.part-4.aim-motion.json",
+        "bytes": 86859,
+        "sha256": "6C7CFD1D6917C626A06E4ED9685D6430EF590EE37E13CBB53C9F85152E04ADF9"
+      },
+      "samples": 693
+    }
+  ],
+  "native_reference_samples": 4628,
+  "all_native_recipe_and_component_matches": true,
+  "decoded_source_input_contexts": 640,
+  "pulse_parent_partition": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ordinary-turn-pulse-seam-reference-2000946-v1.partitions\\manifest.json",
+    "bytes": 5034,
+    "sha256": "B65C4017E76701517D62D7A569AA28870AFA046C6FB36A541B485B77C2FE88F2"
+  },
+  "genuine_old_policy_diagnosis": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ordinary-turn-genuine-old-envelope-diagnosis-2000946-v1.json",
+    "bytes": 542182,
+    "sha256": "E67179D80408F1514367CDA198780A4CF67EB19515EAD2202E4B50D11C653C9F"
+  },
+  "old_policy_genuine_failures": 77,
+  "old_policy_genuine_passes": 58,
+  "old_policy_postseek_exclusions": 20,
+  "eye_target_geometry_and_lag": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\eye-target-chord-lag-diagnostic-2000946-v1.json",
+    "bytes": 7300,
+    "sha256": "CEDF61B9BA9167409D3ACEBEDF21E96EF2112CF49E47246638EFAF5B45C534F2"
+  },
+  "loaded_int32_proofs": [
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ordinary-turn-native-simulation-tick-int32-2000946-v1.json",
+      "bytes": 3839,
+      "sha256": "8DD144DFFABC78138991ABC649086AEDC09B9BC29C387D082AF3DBDC3AA8FDFD"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\known-prefix-pawn152-native-simulation-tick-int32-2000946-v1.json",
+      "bytes": 1463,
+      "sha256": "C3446903950959B928FE52CB09E3CC66FF29E84D1C58E528BFD182F7F02767A3"
+    }
+  ],
+  "network_tick_metadata": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\packet-entities-server-tick-comparison-2000946-v1.json",
+    "bytes": 1472873,
+    "sha256": "C780CE88E1EB45561FB097A50FD03E855282B5B60778534EAC14CD2802BFD6C5"
+  },
+  "resident_network_field_inventory": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\genuine-candidate-simulation-network-fields-2000946-v1.json",
+    "bytes": 3258,
+    "sha256": "15287357CFC6EC37CA14571EF2E459EAA4BDE2326ECEB6108812CEDA64A47018"
+  },
+  "timing_findings": [
+    "The eye_target helper is1000units from head_0 in all five genuine paused observations and the candidate paused observation. Large helper displacement during body turns is therefore not by itself a body-pop measurement.",
+    "Fixed-lag chord diagnostics favour unshifted genuine input(mean absolute error0.706units)and one-label-lagged candidate input(0.643units versus6.858unshifted). Head translation and interpolated pose phase are not modelled; no lag is applied or qualified.",
+    "Loaded builtin type identity to the independent int32health control qualifies m_nSimulationTick representation:1135genuine samples are nonnegative,240candidate samples are-1. This does not identify a missing replicated field or bone completion time.",
+    "Both files already carry PacketEntities.server_tick equal to their explicit CSVCMsg_Tick in every entity packet,and their32-bit recipe headers equal those packet server ticks. Adding that field or changing recipe headers is unsupported by these findings.",
+    "Reference ServerInfo/header protocol is14198/10955 and listen-server role; candidate is14155/10772 and dedicated-server role. These factors and context versions differ together. Read the native interpolation/update path or run controlled role/protocol diagnostics before assigning a cause or changing any metadata."
+  ],
+  "focused_tests": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ordinary-turn-cohort-focused-tests-2000946-v1.log",
+    "bytes": 174,
+    "sha256": "2DD8E46D5298ED948AFE2E980BAC8A2BD569E50074D4D95FBF588704DCD2BB8A"
+  },
+  "tests_passed": 75,
+  "failed_experiments": [
+    {
+      "control": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ordinary-turn-rate-reference-control-2000946-v1\\result.json",
+        "bytes": 179674,
+        "sha256": "C3E6BEEE4DE84F2DAE6242343225F4EDD0C8E4D1E978EC722F88372203798A26"
+      },
+      "reason": "No cl_yawspeed value was returned between exact console fences. No window or turn-speed mutation occurred. Failed authored code is preserved in the verified archive; active controls use ordinary button timing."
+    }
+  ],
+  "retirement": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ordinary-turn-unused-retirement-2000946-v1.result.json",
+    "bytes": 1116,
+    "sha256": "11A2CF3DB1FF55ABC8AA2894C5DF71EC53697693EC0B3A9E7660F5B07852B18F"
+  },
+  "retention": "Keep the small untouched turn recordings,all twenty native windows,the pulse parent and verified projections while current verifiers require exact parent bytes. Temporary queries/topology exports and803490bytes of failed/superseded scratch were retired; failed source is preserved in5945bytes. No frames or runtime/DLL copies.",
+  "next_steps": [
+    "Resolve the observed source/task versus cached-pose presentation correspondence using the genuine impulse data and native implementation. Do not apply a fitted offset or treat m_nPrevAnimUpdateTick as a completion fence.",
+    "Freeze a source-conditioned relative-aim/body-turn continuity policy before new independent validation and candidate runs. Preserve all four metric families,raw all-bone maxima,failed gates and sparse-context refusals.",
+    "Run exact paused/native source-item-model-cache checks and fresh continuous entry checks on the exact three-actor1C464A...candidate; no old6BEF/B32Epose result qualifies it by byte identity.",
+    "Finish AWP/SAS-knife seams,unresolved openings/full source clip-time-topology-opaque generation,six FP gaps and the remaining weapon/HUD/skin/map/material/audio/renderer rules; integrate into upgrade_demo.py and validate independent old matches. User promotion remains required."
+  ],
+  "frames_saved": 0,
+  "dll_injection": false,
+  "process_memory_writes": false,
+  "all_owned_native_sessions_closed": true,
+  "original_failed_gates_or_limits_changed": false,
+  "bone_evaluation_time_qualified": false,
+  "renderer_qualified": false,
+  "goal_active": true,
+  "conversion_qualified": false,
+  "promoted": false
+}
