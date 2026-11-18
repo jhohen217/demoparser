@@ -28,7 +28,8 @@ BOUNDARIES_SHA = '67ACEDECE8BBE5962BD8361F4D7833B776B2F708E3442D9857EA6ACD5C67C9
 PORT = 31397
 
 
-def main(argv=None):
+def main(argv=None, *, reader_class=OwnedReader, observer_validator=validate_observer_modes,
+         capture_family='2000943', adapter_source=None, adapter_dependencies=()):
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--ticks', type=int, nargs='+', default=[1500, 2000])
@@ -198,11 +199,15 @@ def main(argv=None):
     alias.hardlink_to(demo)
     process = None; connection = None; observer = None
     started = time.monotonic()
-    report = dict(schema='owned-readonly-r22-poses.2000943.v1', demo=demo_ref, runtime=exe_ref,
-                  producer=io.pin(__file__), reader=io.pin(Path(__file__).with_name('readonly_pose_2000943_v1.py')),
+    import inspect
+    report = dict(schema='owned-readonly-r22-poses.'+capture_family+'.v1', demo=demo_ref, runtime=exe_ref,
+                  producer=io.pin(__file__), reader=io.pin(inspect.getfile(reader_class)),
                   source_roster=boundary_ref, state='starting', frames_saved=0, process_memory_writes=0,
                   engine_function_calls=0, dll_injection=False, samples=[], failures=[],
                   native_pose_qualified=False, conversion_qualified=False, promoted=False)
+    report['adapter_sources']=[io.pin(inspect.getfile(observer_validator))]
+    if adapter_source is not None:report['adapter_sources'].append(io.pin(adapter_source))
+    report['adapter_sources'].extend(io.pin(p) for p in adapter_dependencies)
     if args.control_recording:
         report['schema']='owned-readonly-genuine-control-playback.2000943.v1'
     if args.source_weapon_plan:
@@ -335,8 +340,8 @@ def main(argv=None):
                 break
         else:
             raise ValueError('Nuke load was not observed')
-        observer = OwnedReader(process)
-        report['observer_mode_witness']=validate_observer_modes(observer)
+        observer = reader_class(process)
+        report['observer_mode_witness']=observer_validator(observer)
         if observer_probes:
             io.require(observer.modules['client.dll']['sha256']==observer_probes['client_sha256'],
                        'Named observer model profile differs from the loaded client')
@@ -681,6 +686,9 @@ def main(argv=None):
             report['state']='failed'
             report['failures'].append('Owned native client exit code: '+str(process.returncode))
         report['shutdown_control_source_unchanged']=io.pin(report['shutdown_control_source']['path'])==report['shutdown_control_source']
+        report['adapter_sources_unchanged']=all(io.pin(r['path'])==r for r in [report['reader'],*report['adapter_sources']])
+        if not report['adapter_sources_unchanged']:
+            report['state']='failed';report['failures'].append('Native reader or adapter changed during capture')
         if not report['shutdown_control_source_unchanged']:
             report['state']='failed';report['failures'].append('Owned shutdown control changed during capture')
         if args.body_lifecycle:

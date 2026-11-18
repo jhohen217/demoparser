@@ -1,0 +1,210 @@
+{
+  "schema": "indexed-body-cohort-and-current-cache-gates.v1",
+  "installed_client": 2000945,
+  "candidate": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\schedule-index-source-build-20261117-v1\\cohort-throughput.dem",
+    "bytes": 21270510,
+    "sha256": "77AB0AC5096315A57FE2CFC911A156C51BC252A1A8A03F0CB1D3E8314159DE99"
+  },
+  "writer": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\schedule-index-source-build-20261117-v1\\target\\release\\schedule-entity-fields-indexed.exe",
+    "bytes": 3677184,
+    "sha256": "F6240F78A18E74FB95AE603A6503E9204EFE7DAFA9E0EDD1F59B7C466D4A8D2F"
+  },
+  "writer_build": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\schedule-index-source-build-20261117-v1\\source.json",
+    "bytes": 17511,
+    "sha256": "27040845724C24DECD9EE874CC412E17BBC00873C0C9FB83D54CCE3A3795FFE6"
+  },
+  "parity": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\schedule-index-source-build-20261117-v1\\parity.json",
+    "bytes": 1747,
+    "sha256": "1D2B7F0E2783C08F93EC151D646A137097AF863A92D2E4D9A15C4F6FFB0844D8"
+  },
+  "throughput": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\schedule-index-source-build-20261117-v1\\cohort-throughput.json",
+    "bytes": 1530,
+    "sha256": "2D18276B483E3FC26AC787E929AA29D953F5EE8CE4E758D588649B0C9DF53629"
+  },
+  "old_timeout_seconds": 180,
+  "indexed_seconds": 3.60999999998603,
+  "library_tests": "77 passed;1 ignored real-input gate",
+  "cli_tests_passed": 2,
+  "focused_python_tests_passed": 73,
+  "target_rows": 19143,
+  "scheduled_scalars": 737736,
+  "complete_resident_audit": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\cohort-resident-audit-2000945-v1\\result.json",
+    "bytes": 5571,
+    "sha256": "40F85E9A3D01EF40E69214EDAA6A899BFCBA4E71486674D802AC51159F77B64D"
+  },
+  "actors": [
+    {
+      "pawn": 177,
+      "rows": 2732,
+      "target_digest": "05F5C5AE533F53D9F626E68658E8F757750529EE0E137F564AE0DDA617904EE2"
+    },
+    {
+      "pawn": 211,
+      "rows": 2390,
+      "target_digest": "E569F74B8A2A1A5D94434F1B4F61FC0BB820A5CE0B4389619B5762BC16106DFC"
+    },
+    {
+      "pawn": 298,
+      "rows": 2136,
+      "target_digest": "735CBF14171544F900A5CF5BD91A59C2A53E0CEC9BBAEA04F2CEC6B6BEF30A4F"
+    },
+    {
+      "pawn": 302,
+      "rows": 5287,
+      "target_digest": "B02F862AFB76BAC2131DC28DF88CC97E01B8F92C275F91CBE7EEFFDA481D02F3"
+    },
+    {
+      "pawn": 326,
+      "rows": 4120,
+      "target_digest": "6F4C34A460B3EAFF80FEA4A6A3615F27A7E5B824B6B0BCA69553E804A600B9B4"
+    },
+    {
+      "pawn": 381,
+      "rows": 2478,
+      "target_digest": "4416806EEE084EFC4730DFE5A626057545303E58DCFE9FD571E55865286AE440"
+    }
+  ],
+  "non_target_wire_audit": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\schedule-index-source-build-20261117-v1\\cohort-wire-proof.json",
+    "bytes": 1258,
+    "sha256": "779238FCE44F874B7B95FE660A3BA4B3E7BC39DBDFB23B2298B1DB2EF088A738"
+  },
+  "non_target_fields": {
+    "sha256": "5F92CDFA0E74624765E8284D9E2C2840D0274B7B4FEC5073763AE664B4C58279",
+    "field_keys": 816651,
+    "field_writes": 816942,
+    "packet_tick_blocks": 6567
+  },
+  "preserved_events": 768,
+  "all_packet_order_clocks_and_roundtrip_preserved": true,
+  "eof_and_nine_seeks": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\cohort-current2000945-playback-v1\\result.json",
+    "bytes": 69121,
+    "sha256": "72A87DCB4926BE3AA1ED751A8CE7A7CC80D4155D21AEC20A6A10CBD269092893"
+  },
+  "current_native_cache_gate": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\current2000945-pawn302-cache-gate-v2\\result.json",
+    "bytes": 323979,
+    "sha256": "FF9EEA423A05783E50BF4E3BD53E3866199F3CFAF2B7EE0DC4049CB32851AB95"
+  },
+  "original_signals": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\legacy-r22-timing-signals-2000943-v3\\302-21.json",
+    "bytes": 34114,
+    "sha256": "990B6389D36FBC2CA5761B451884C0E73CA0E8733350C0694FF4BEAA7BE3EAD9"
+  },
+  "current_native_samples": [
+    {
+      "tick": 1770,
+      "health": 100,
+      "active_weapon_wire": 13631990,
+      "models": {
+        "pawn": "agents/models/tm_phoenix/tm_phoenix.vmdl",
+        "weapon": "weapons/models/c4/weapon_c4.vmdl"
+      },
+      "bone_counts": {
+        "pawn": 86,
+        "weapon": 5
+      },
+      "body_recipe_version": 65538,
+      "active_body_slot": 3,
+      "source_health_and_active_weapon_exact": true,
+      "paired_pose_and_inventory_stable": true,
+      "readonly_clock_matches_console": true
+    },
+    {
+      "tick": 1773,
+      "health": 100,
+      "active_weapon_wire": 934129,
+      "models": {
+        "pawn": "agents/models/tm_phoenix/tm_phoenix.vmdl",
+        "weapon": "weapons/models/ak47/weapon_rif_ak47.vmdl"
+      },
+      "bone_counts": {
+        "pawn": 86,
+        "weapon": 7
+      },
+      "body_recipe_version": 65538,
+      "active_body_slot": 4,
+      "source_health_and_active_weapon_exact": true,
+      "paired_pose_and_inventory_stable": true,
+      "readonly_clock_matches_console": true
+    },
+    {
+      "tick": 2739,
+      "health": 100,
+      "active_weapon_wire": 934129,
+      "models": {
+        "pawn": "agents/models/tm_phoenix/tm_phoenix.vmdl",
+        "weapon": "weapons/models/ak47/weapon_rif_ak47.vmdl"
+      },
+      "bone_counts": {
+        "pawn": 86,
+        "weapon": 7
+      },
+      "body_recipe_version": 65538,
+      "active_body_slot": 14,
+      "source_health_and_active_weapon_exact": true,
+      "paired_pose_and_inventory_stable": true,
+      "readonly_clock_matches_console": true
+    },
+    {
+      "tick": 3841,
+      "health": 100,
+      "active_weapon_wire": 934129,
+      "models": {
+        "pawn": "agents/models/tm_phoenix/tm_phoenix.vmdl",
+        "weapon": "weapons/models/ak47/weapon_rif_ak47.vmdl"
+      },
+      "bone_counts": {
+        "pawn": 86,
+        "weapon": 7
+      },
+      "body_recipe_version": 65538,
+      "active_body_slot": 8,
+      "source_health_and_active_weapon_exact": true,
+      "paired_pose_and_inventory_stable": true,
+      "readonly_clock_matches_console": true
+    },
+    {
+      "tick": 6480,
+      "health": 64,
+      "active_weapon_wire": 16630064,
+      "models": {
+        "pawn": "agents/models/tm_phoenix/tm_phoenix.vmdl",
+        "weapon": "weapons/models/knife/knife_default_t/weapon_knife_default_t.vmdl"
+      },
+      "bone_counts": {
+        "pawn": 86,
+        "weapon": 3
+      },
+      "body_recipe_version": 65538,
+      "active_body_slot": 7,
+      "source_health_and_active_weapon_exact": true,
+      "paired_pose_and_inventory_stable": true,
+      "readonly_clock_matches_console": true
+    }
+  ],
+  "initial_scene_inventory_refusal": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\current2000945-pawn302-cache-gate-v1\\result.json",
+    "bytes": 212747,
+    "sha256": "1B53814F018C33D93524BCEE74D3F9D42BBAB22E886BFFB8919D25F986F88C8F"
+  },
+  "frames_saved": 0,
+  "dll_injection": false,
+  "engine_calls": 0,
+  "process_memory_writes": 0,
+  "conversion_qualified": false,
+  "promoted": false,
+  "limitations": [
+    "The six-pawn schedule is exact2000943-intent data, not a newly calibrated2000945body builder.",
+    "Fresh native checks cover pawn302 at five source-selected points. They prove stable cached bones, live scene/model binding and exact source health/active handles, not source pose accuracy, actual renderer submission or all-pawn/action seams.",
+    "No broad latest-build ERROR-model regression claim follows from these selected pawn/held-weapon observations.",
+    "Original clips/times/common fields and opaque tails remain input. Genuine Aim state reset/carry, full resource/context requalification, outgoing/opening FP gaps, production integration and independent demos remain required."
+  ]
+}

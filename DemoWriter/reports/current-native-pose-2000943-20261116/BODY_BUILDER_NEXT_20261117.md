@@ -1,6 +1,6 @@
 # Body builder continuation
 
-The full upgrader goal remains active and unpromoted. The installed target is client2000943 / protocol14197 / header10955; this does not assert current Steam availability. The ERROR-model repair is already integrated. Body accuracy, continuous seams, complete presentation and production integration remain required.
+The full upgrader goal remains active and unpromoted. This page records client2000943 / protocol14197 / header10955 evidence. The installed target later updated to2000945; continue from [the current-build notes](../current-native-pose-2000945-20261117/NEXT.md). The ERROR-model repair is already integrated. Body accuracy, continuous seams, complete presentation and production integration remain required.
 
 The latest continuation below, **Full living pawn emitted and natively checked**, supersedes the old instruction to emit that diagnostic. Its current candidate is the full-living v2 file; the older prefix remains a retained comparison control.
 

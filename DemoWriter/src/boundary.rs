@@ -2206,6 +2206,7 @@ pub struct EntityEditor<'a> {
     /// Slot-stream mode: the slot table as last written for the seeded pawn.
     pose_slots_written: Option<Vec<Vec<u8>>>,
     scheduled_applied: BTreeSet<usize>,
+    scheduled_by_tick_entity: BTreeMap<i32, BTreeMap<i32, Vec<usize>>>,
     clips: BTreeMap<i32, ClipCredit>,
     /// The pose recipe as it stands for each entity whose overlay is being frozen.
     poses: BTreeMap<i32, crate::poserecipe::PoseTracker>,
@@ -2271,8 +2272,39 @@ enum PoseWrite {
     Active { slot: u32 },
 }
 
+fn index_scheduled_writes(writes: &[ScheduledFieldWrite]) -> BTreeMap<i32, BTreeMap<i32, Vec<usize>>> {
+    let mut index: BTreeMap<i32, BTreeMap<i32, Vec<usize>>> = BTreeMap::new();
+    for (position, write) in writes.iter().enumerate() {
+        index.entry(write.tick).or_default().entry(write.entity_id).or_default().push(position);
+    }
+    index
+}
+
+#[cfg(test)]
+mod scheduled_index_tests {
+    use super::*;
+
+    #[test]
+    fn indexing_retains_input_positions_for_interleaved_ticks_and_entities() {
+        let make = |tick, entity_id, offset| ScheduledFieldWrite {
+            tick, entity_id, class_id: 38, serial: 21,
+            field_path: vec![9, 33, offset], value: ScheduledScalar::U32(offset as u32),
+        };
+        let writes = vec![make(20, 177, 0), make(10, 302, 1), make(20, 302, 2), make(20, 177, 3)];
+        let index = index_scheduled_writes(&writes);
+        assert_eq!(index[&20][&177], vec![0, 3]);
+        assert_eq!(index[&20][&302], vec![2]);
+        assert_eq!(index[&10][&302], vec![1]);
+        assert!(!index.contains_key(&30));
+        let mut positions = index[&20].values().flatten().copied().collect::<Vec<_>>();
+        positions.sort_unstable();
+        assert_eq!(positions, vec![0, 2, 3]);
+    }
+}
+
 impl<'a> EntityEditor<'a> {
     pub fn new(builder: &'a BoundaryBuilder, edit: EntityEdit) -> Self {
+        let scheduled_by_tick_entity = index_scheduled_writes(&edit.scheduled_writes);
         Self {
             state: State {
                 classes: &builder.classes,
@@ -2288,6 +2320,7 @@ impl<'a> EntityEditor<'a> {
             edit,
             model_handles: BTreeMap::new(),
             scheduled_applied: BTreeSet::new(),
+            scheduled_by_tick_entity,
             clips: BTreeMap::new(),
             poses: BTreeMap::new(),
             append_base: BTreeMap::new(),
@@ -3039,7 +3072,7 @@ impl<'a> EntityEditor<'a> {
         let class_bits = (self.state.classes.len() as f32).log2().ceil() as u32;
         let mut dropped = 0usize;
         let mut entries: Vec<RewrittenEntity> = Vec::with_capacity(
-            msg.updated_entries() as usize + self.edit.scheduled_writes.len(),
+            msg.updated_entries() as usize + self.scheduled_by_tick_entity.get(&tick).map_or(0, BTreeMap::len),
         );
 
         for _ in 0..msg.updated_entries() {
@@ -3092,7 +3125,10 @@ impl<'a> EntityEditor<'a> {
             }
 
             let mut scheduled_for_entity = Vec::new();
-            for (schedule_index, scheduled) in self.edit.scheduled_writes.iter().enumerate() {
+            let indices = self.scheduled_by_tick_entity.get(&tick)
+                .and_then(|entities| entities.get(&id)).map(Vec::as_slice).unwrap_or(&[]);
+            for &schedule_index in indices {
+                let scheduled = &self.edit.scheduled_writes[schedule_index];
                 let create_only = self.edit.create_only_scheduled_writes;
                 let create_copy = (self.edit.allow_scheduled_create_writes || create_only)
                     && command == 2;
@@ -3895,10 +3931,13 @@ impl<'a> EntityEditor<'a> {
 
         // A scheduled delta can name an entity that had no entry in this packet. Keep the
         // entity command stream sorted and let the same encoder rebuild all index gaps below.
-        let remaining = self.edit.scheduled_writes.iter().enumerate()
-            .filter(|(index, write)| write.tick == tick && !self.scheduled_applied.contains(index))
-            .map(|(index, write)| (index, write.clone()))
-            .collect::<Vec<_>>();
+        let mut remaining_indices = self.scheduled_by_tick_entity.get(&tick).into_iter()
+            .flat_map(|entities| entities.values()).flatten().copied()
+            .filter(|index| !self.scheduled_applied.contains(index)).collect::<Vec<_>>();
+        // Preserve the caller's order, including interleaved entity schedules.
+        remaining_indices.sort_unstable();
+        let remaining = remaining_indices.into_iter()
+            .map(|index| (index, self.edit.scheduled_writes[index].clone())).collect::<Vec<_>>();
         let mut synthetic: BTreeMap<i32, RewrittenEntity> = BTreeMap::new();
         for (schedule_index, scheduled) in remaining.into_iter().filter(|_| {
             last_entity_message && !self.edit.create_only_scheduled_writes

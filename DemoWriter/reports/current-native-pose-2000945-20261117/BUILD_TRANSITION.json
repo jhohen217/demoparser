@@ -1,0 +1,61 @@
+{
+  "schema": "installed-body-build-transition-summary.v1",
+  "installed_build": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\installed-build-transition-2000945-20261117-v1.json",
+    "bytes": 2180,
+    "sha256": "632EA105F4BB629952577E51045C3398EB3C95DDCD28AF0D1A0A875AC34773F6"
+  },
+  "assets": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\body-animation-assets-2000945-transition-v1.json",
+    "bytes": 2125,
+    "sha256": "F5C8AD8DB993F02E8C17DE1D0C9AB6C12D5891FD880B91121B7DE98BF52E7667"
+  },
+  "graph": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\worldmodel-graph-transition-2000945-v1.json",
+    "bytes": 2329,
+    "sha256": "440191FBFC70E478BA7BA62EAA7429C34CF931774806C47C931985E0C170D234"
+  },
+  "graph_changes": [
+    {
+      "path": "/m_nodes/67/m_nCrouchWeightNodeIdx",
+      "before": 64,
+      "after": 17
+    }
+  ],
+  "ordered_resources_unchanged": true,
+  "original_crouch_quantization": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\cohort-source-crouch-exact-2000945-v1.json",
+    "bytes": 1169,
+    "sha256": "8D8F19354A15D3CC8AC2FB91B12F739A6C42DDDF15599E001E6AA9296C1A0A32"
+  },
+  "static_adapter": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\readonly-family-static-adaptation-2000945-v2.json",
+    "bytes": 61065,
+    "sha256": "D830289094814272004D3633579A0FFBE5319A7A5CD300F6BAB4AABE8474835D"
+  },
+  "static_schema_field_checks": 425,
+  "pose_candidates": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\readonly-pose-candidates-2000945-v1.json",
+    "bytes": 110438,
+    "sha256": "8592821332726C767770097E4A038F34A836AC4E89484ADC1C169A0AC3E50910"
+  },
+  "runtime_candidates": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\readonly-runtime-candidates-2000945-v1.json",
+    "bytes": 8434,
+    "sha256": "2D9587D2C838D285484B3A1D89288F5142907162D7A67E9797E01228C1E9E5BA"
+  },
+  "current_native_gate": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\current2000945-pawn302-cache-gate-v2\\result.json",
+    "bytes": 323979,
+    "sha256": "FF9EEA423A05783E50BF4E3BD53E3866199F3CFAF2B7EE0DC4049CB32851AB95"
+  },
+  "findings": [
+    "1047 of1048selected compiled animation assets are identical; only the root worldmodel graph changed.",
+    "Aim node67now uses direct move_crouch_amount node17instead of its0.2second eased node64. All19143existing member88values already exactly match the original field93/5using the established8bit unit quantizer; no invented crouch patch was applied.",
+    "Client globals, schema-record addresses, RTTI/enum records and engine singleton/code witnesses were independently relocated. Native paused clock reads match actual console labels at all five selected points.",
+    "Old2000943resource/context/cache profiles retain their historical hashes and continue to refuse current modules. They must be independently ported before advanced current-body qualification."
+  ],
+  "complete_current_body_qualification": false,
+  "conversion_qualified": false,
+  "promoted": false
+}

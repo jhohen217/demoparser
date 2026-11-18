@@ -1,0 +1,26 @@
+{
+  "schema": "indexed-cohort-progress-retention.v1",
+  "plan": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\cohort-progress-retirement-2000945-v1.plan.json",
+    "bytes": 6738,
+    "sha256": "ABC45EF471F246B5809ECFAB789F987E234D734E676281CB0960FC7E8C025057"
+  },
+  "result": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\cohort-progress-retirement-2000945-v1.result.json",
+    "bytes": 4816,
+    "sha256": "10E980476B2009B1A26FE553DD710A87F7916C9A56592AE826044DD02CF24576"
+  },
+  "removed_bytes": 114752396.0,
+  "removed_files": 11,
+  "retained_refusals": [],
+  "drive_free_bytes": 320791158784,
+  "archive_receipt": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\single-life-body-cohort-2000943-v1\\schedule-archive.json",
+    "bytes": 877,
+    "sha256": "1E1A3D1FE0ECE8BA7B4E8D554BF685EF2EFD670F92E7D2FADC1E020FCD1DF87A"
+  },
+  "current_candidate_preserved": true,
+  "original_demos_preserved": true,
+  "source_and_current_build_inputs_preserved": true,
+  "notes": "The plain schedule is explicitly retired in favor of exact verified gzip. Historical pins remain unchanged; raw query/CSV and redundant parity output are reproducible temporary files. Keep active candidate, canonical one-pawn candidate, original v9input, sources, canonical vendor/build inputs and compact evidence."
+}

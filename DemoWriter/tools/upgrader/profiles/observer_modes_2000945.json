@@ -1,0 +1,62 @@
+{
+  "schema": "native-observer-modes.2000945.v1",
+  "client": {
+    "path": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\bin\\win64\\client.dll",
+    "bytes": 39141016,
+    "sha256": "47F5FE52F555B4E8A928740B9FB5CE6AB32BDA9E3A960494A5E39903311AE13C"
+  },
+  "entries": [
+    {
+      "name": "OBS_MODE_NONE",
+      "value": 0,
+      "name_rva": "0x1c33fe0",
+      "record_rva": "0x1c33f20"
+    },
+    {
+      "name": "OBS_MODE_FIXED",
+      "value": 1,
+      "name_rva": "0x1c33ff0",
+      "record_rva": "0x1c33f40"
+    },
+    {
+      "name": "OBS_MODE_IN_EYE",
+      "value": 2,
+      "name_rva": "0x1c34000",
+      "record_rva": "0x1c33f60"
+    },
+    {
+      "name": "OBS_MODE_CHASE",
+      "value": 3,
+      "name_rva": "0x1c34010",
+      "record_rva": "0x1c33f80"
+    },
+    {
+      "name": "OBS_MODE_ROAMING",
+      "value": 4,
+      "name_rva": "0x1c34020",
+      "record_rva": "0x1c33fa0"
+    },
+    {
+      "name": "NUM_OBSERVER_MODES",
+      "value": 5,
+      "name_rva": "0x1c34038",
+      "record_rva": "0x1c33fc0"
+    }
+  ],
+  "observer_fields": [
+    {
+      "name": "m_iObserverMode",
+      "offset": 72,
+      "hex": "0x48",
+      "field_record_rva": "0x221e860",
+      "raw_record": "6841c3810100000007000000000000f048000000000000000000000000000000"
+    },
+    {
+      "name": "m_hObserverTarget",
+      "offset": 76,
+      "hex": "0x4c",
+      "field_record_rva": "0x221e880",
+      "raw_record": "7841c3810100000000000000000000004c000000000000000000000000000000"
+    }
+  ]
+}
