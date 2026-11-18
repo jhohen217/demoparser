@@ -1,0 +1,194 @@
+{
+  "schema": "current-production-environment-body-rebuild.2000946.v1",
+  "producer": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\finalize-current-environment-2000946-v1.py",
+    "bytes": 9787,
+    "sha256": "086F650E00D6FFCEE4196E1262FD92DEA292006235B0C11D2D6BDE5C1C0E7D0D"
+  },
+  "classifier_equivalence": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\current-aim-classifier-equivalence-2000946-v1.json",
+    "bytes": 24818,
+    "sha256": "F4D612CD058CD76ED9CD0BCC0525DDCC3F85A4C9C3A1866F4C1327FEAB719B8C"
+  },
+  "classifier_profile": {
+    "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\aim_weapon_context_2000946_v1.json",
+    "bytes": 40230,
+    "sha256": "0EED64191B55E6DF6F2984EA42126B7120C6BD34B624A7C6F6015C0FDCFD7238"
+  },
+  "modeled_weapons": 66,
+  "classifier_instructions": 123,
+  "classifier_branches": 32,
+  "named_token_loads": 32,
+  "compiled_vdata_roots": 67,
+  "resource_profile": {
+    "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\task_resource_indices_2000946.json",
+    "bytes": 223016,
+    "sha256": "53A1589E7426E187CB5477727899053941D9A0471FDCAFDAAC9EEA1C7B4AE2F8"
+  },
+  "resource_contexts": {
+    "2": {
+      "resource_count": 976,
+      "resource_index_bits": 10,
+      "mask_count": 12,
+      "mask_index_bits": 4
+    },
+    "65539": {
+      "resource_count": 1041,
+      "resource_index_bits": 11,
+      "mask_count": 12,
+      "mask_index_bits": 4
+    }
+  },
+  "resource_native_snapshot_counts": {
+    "2": 2,
+    "65539": 3
+  },
+  "unique_resource_identities": 1047,
+  "exact_compiled_asset_qualification": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\body-animation-assets-2000946-v1.json",
+    "bytes": 9702,
+    "sha256": "F8FAB9E64016D0422995CC86E4F65BE8446F34A39118B5C55E0D72AEDD15B99E"
+  },
+  "compiled_assets": 1048,
+  "compiled_asset_bytes_read": 13714052,
+  "six_pawn_build": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\single-life-body-cohort-2000946-v1\\result.json",
+    "bytes": 12524,
+    "sha256": "AFE23E90FC38FACC871CE4ACA53D980FFE9EDD514EA918B487AF2988FED0D74E"
+  },
+  "history_convergence": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\pawn213-history-convergence-2000946-v1\\result.json",
+    "bytes": 33047,
+    "sha256": "71ECEE98E24B5C1E60D21DF494B19C4118CE0F9E7C580C088F780FE6EA3E4A17"
+  },
+  "history_build": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\pawn213-history-body-aim-2000946-v1\\result.json",
+    "bytes": 4368,
+    "sha256": "25CBBD727D9A6E1029E1B0F48E69C79FA9009A8C6B1EFE5374FAB3FD307E020A"
+  },
+  "one_pass_build": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\seven-pawn-one-pass-body-2000946-v1\\result.json",
+    "bytes": 2200,
+    "sha256": "067F5C33B0452FD94AB7C0E2BB715C2FAC638318A04FC0DE9547AA4C09ECA97A"
+  },
+  "six_pawn_rows": 19143,
+  "history_rows": 5345,
+  "admitted_body_rows": 24488,
+  "exact_target_bytes_slots_topologies": true,
+  "all_complementary_fields_and_wire_bits_preserved": true,
+  "events_preserved": 768,
+  "unchanged_six_pawn_candidate": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\single-life-body-cohort-2000945-v1\\candidate.dem",
+    "bytes": 21270510,
+    "sha256": "77AB0AC5096315A57FE2CFC911A156C51BC252A1A8A03F0CB1D3E8314159DE99"
+  },
+  "unchanged_current_candidate": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\seven-pawn-one-pass-body-2000945-v1\\candidate.dem",
+    "bytes": 21893336,
+    "sha256": "81B18013361FD54F3D248435B849557515061D1099582F7EA29DF6FF88C21414"
+  },
+  "schedule_archival_equivalence": [
+    {
+      "current": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\single-life-body-cohort-2000946-v1\\schedule.json",
+        "bytes": 85874198,
+        "sha256": "FF02F60AD605A6DBCE29B48220972E114F559CD7332C5AEE93704A12B3899DF6"
+      },
+      "existing_archive_receipt": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\single-life-body-cohort-2000943-v1\\schedule-archive.json",
+        "bytes": 877,
+        "sha256": "1E1A3D1FE0ECE8BA7B4E8D554BF685EF2EFD670F92E7D2FADC1E020FCD1DF87A"
+      },
+      "archive": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\single-life-body-cohort-2000943-v1\\schedule.json.gz",
+        "bytes": 3127977,
+        "sha256": "5D3C52B8B5B14684B2BEB610E8CB7B4B2B079C41D05678AF13B314F4A7BEFDD2"
+      },
+      "decompressed_bytes_verified": 85874198,
+      "restored_sha256": "FF02F60AD605A6DBCE29B48220972E114F559CD7332C5AEE93704A12B3899DF6"
+    },
+    {
+      "current": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\pawn213-history-body-aim-2000946-v1\\schedule.json",
+        "bytes": 26049800,
+        "sha256": "AA0D5B7B9228974C10BE103118DE14B3CC8FE358870A07E0521C480E5C98490F"
+      },
+      "existing_archive_receipt": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\pawn213-history-body-aim-2000945-v1\\schedule-archive.json",
+        "bytes": 791,
+        "sha256": "29DF5C96C2E768EB31B6B3B4D4A0E71F593AC8E0251A11267D9640DF6FD130C9"
+      },
+      "archive": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\pawn213-history-body-aim-2000945-v1\\schedule.json.gz",
+        "bytes": 845617,
+        "sha256": "8ABDB480A5E31CAEEDC8816CFC23EDE94FF64D461C21509980BC21B4FF5658D7"
+      },
+      "decompressed_bytes_verified": 26049800,
+      "restored_sha256": "AA0D5B7B9228974C10BE103118DE14B3CC8FE358870A07E0521C480E5C98490F"
+    },
+    {
+      "current": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\seven-pawn-one-pass-body-2000946-v1\\schedule.json",
+        "bytes": 111923984,
+        "sha256": "F42A5B12CBB02BB35BD5588E133EFAF57485250F6015418E6968EE8E7AA9A80D"
+      },
+      "existing_archive_receipt": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\seven-pawn-one-pass-body-2000945-v1\\schedule-archive.json",
+        "bytes": 794,
+        "sha256": "112F5D0D0E5614FD9EDF5C6825330BDA1C23368BB57779B944232D3EBD5B10D3"
+      },
+      "archive": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\seven-pawn-one-pass-body-2000945-v1\\schedule.json.gz",
+        "bytes": 3742634,
+        "sha256": "C50A8FA9E1390A42F705D033F26F05B3B1A8AA6313C27AA979DF0193FA3FA624"
+      },
+      "decompressed_bytes_verified": 111923984,
+      "restored_sha256": "F42A5B12CBB02BB35BD5588E133EFAF57485250F6015418E6968EE8E7AA9A80D"
+    }
+  ],
+  "transferred_current_native_evidence": [
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\seven-pawn-body-playback-2000946-v1\\result.json",
+      "bytes": 69153,
+      "sha256": "12855BB291337A60AB5893B60BD00310975CBC57DE0EB88F01A40907AE8D2151"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\current2000946-cutover-cache-gate-v1.audit.json",
+      "bytes": 2318,
+      "sha256": "95E822924EEBFC3AAB93622F39D35554345A01AFE2A35094FE1C25A8AB4595DD"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\pawn213-cutover-aim-matched-running-2000946-v2.seam.json",
+      "bytes": 89325,
+      "sha256": "C0CE65DA07B128BB6FEF5D60A942FB619CF8FABEC1D3B5691F3B6C3445FDA67B"
+    }
+  ],
+  "native_transfer_basis": "Exact bytes and unchanged installed2000946environment only. Preserve all original test scopes, failed gates and source/component-clock qualifications. No new native session was needed or claimed.",
+  "focused_tests": {
+    "count": 58,
+    "result": "pass",
+    "command": "python -B -m unittest tools.upgrader.test_aim_weapon_context_2000943_v1 tools.upgrader.test_task_resource_index_map_v1 tools.upgrader.current_capture_2000939.test_publish_resource_map_2000946_v1 tools.upgrader.test_body_aim_lifetime_sequence_v1 tools.upgrader.test_body_aim_event_inputs_v1 tools.upgrader.test_body_aim_context_sequence_v1 tools.upgrader.test_source_body_aim_values_v1 tools.upgrader.test_merge_body_aim_schedules_v1 tools.upgrader.test_audit_running_pose_v1 tools.upgrader.test_native_label_seam_screen_v1 tools.upgrader.test_derive_agent_control_v1 tools.upgrader.test_derive_agent_control_v2"
+  },
+  "reproduction": [
+    "Set the documented PYTHONPATH and PYTHONDONTWRITEBYTECODE; use the committed current2000946source and unchanged installed client/assets.",
+    "Current classifier/resource/asset/history qualifier modules record exact byte identities. Existing immutable proof/profile files are preserved; their fresh-output commands deliberately refuse overwrites.",
+    "build_single_life_body_cohort_v1 --plan single-life-body-cohort-2000946-v1.plan.json --out <fresh-Dscratch-dir>. The complete recorded plan is retained.",
+    "qualify_body_history_2000946_v1 produces the68-seed current convergence receipt; its fixed output is intentionally non-overwriting.",
+    "build_history_body_aim_pilot_v1 --plan pawn213-history-body-aim-2000946-v1.plan.json --out <fresh-Dscratch-dir>. To replay the unchanged recorded plan after cleanup, restore its intermediate cohort DEM by copying the preserved canonical six-pawn DEM to the exact recorded path and verify its recorded size/SHA first. Do not rewrite historical receipts.",
+    "merge_body_aim_schedules_v1 with the original v9source, both freshly generated schedules, the pinned indexed writer and --parity-candidate. For recorded schedule paths, decompress each retained gzip to its exact fresh path and verify size/SHA before use."
+  ],
+  "limitations": [
+    "24488admitted body rows is not a full-converter coverage percentage. Existing source clips/times/topologies/common and opaque fields are still inputs.",
+    "Exact current classifier/VData/resource/input equivalence does not prove complete source pose accuracy, original action timing, cache/recipe/held-weapon clock alignment, or rendering.",
+    "Opening/unknown histories,remaining player/action coverage,six outgoing FP gaps,first-person/HUD/weapons/skins,black props/materials/maps/lighting,production integration and independent full old matches remain required.",
+    "The narrow ERROR weapon-model repair remains integrated. No broad renderer/ERROR regression pass is newly claimed. User promotion decision remains required."
+  ],
+  "frames_saved": 0,
+  "engine_function_calls": 0,
+  "process_memory_writes": 0,
+  "dll_injection": false,
+  "new_native_sessions": 0,
+  "goal_active": true,
+  "full_converter_qualified": false,
+  "promoted": false
+}

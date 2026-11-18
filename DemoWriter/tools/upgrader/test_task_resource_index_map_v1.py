@@ -14,8 +14,10 @@ def fixture():
 
 class IndexMapTests(unittest.TestCase):
     def test_current_family_keeps_complete_index_guards(self):
-        value=fixture();value['schema']='task-resource-index-map.2000945.v1'
-        self.assertEqual(ResourceIndexMap(value).translate_sample(0,2,65539),1)
+        value=fixture()
+        for build in ('2000945','2000946'):
+            value['schema']=f'task-resource-index-map.{build}.v1'
+            self.assertEqual(ResourceIndexMap(value).translate_sample(0,2,65539),1)
         value['schema']='task-resource-index-map.unobserved.v1'
         with self.assertRaisesRegex(ValueError,'index map required'):ResourceIndexMap(value)
 

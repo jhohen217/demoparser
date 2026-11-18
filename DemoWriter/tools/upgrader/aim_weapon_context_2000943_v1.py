@@ -9,8 +9,8 @@ from pathlib import Path
 
 from .current_capture_2000938 import destination_dockcase_v1 as io
 
-PROFILE=Path(__file__).parent/'profiles/aim_weapon_context_2000945_v1.json'
-PROFILE_SHA='7E5EDBB2C938A7E701E6E5F64ABFB475CFD9EC0DCEEF4A5C3FA669B199E88E3E'
+PROFILE=Path(__file__).parent/'profiles/aim_weapon_context_2000946_v1.json'
+PROFILE_SHA='0EED64191B55E6DF6F2984EA42126B7120C6BD34B624A7C6F6015C0FDCFD7238'
 
 
 class AimWeaponContexts:
@@ -29,7 +29,7 @@ class AimWeaponContexts:
     @classmethod
     def current(cls):
         ref,p=io.document(PROFILE)
-        io.require(ref['sha256']==PROFILE_SHA and p['schema']=='current-aim-weapon-context-profile.2000945.v1',
+        io.require(ref['sha256']==PROFILE_SHA and p['schema']=='current-aim-weapon-context-profile.2000946.v1',
                    'Exact current Aim weapon-context profile required')
         client=io.pin(io.GAME/'csgo/bin/win64/client.dll');vpk=io.pin(io.GAME/'csgo/pak01_dir.vpk')
         for actual,expected in((client,p['client']),(vpk,p['vpk'])):

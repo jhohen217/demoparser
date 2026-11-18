@@ -1,0 +1,33 @@
+{
+  "schema": "current-environment-rebuild-retention.2000946.v1",
+  "plan": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\current-environment-rebuild-retirement-2000946-v1.plan.json",
+    "bytes": 7973,
+    "sha256": "B344ED77531B541E76DB4CE310FE11712088772137D8F06E4C8AD4B14072F063"
+  },
+  "result": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\current-environment-rebuild-retirement-2000946-v1.result.json",
+    "bytes": 4550,
+    "sha256": "EEA434818EB0028902046DF398154013C424F5332CD9414CD7718D4F18DFBF5A"
+  },
+  "removed_bytes": 294500683,
+  "removed_files": 9,
+  "retained_refusals": 0,
+  "canonical_candidates": [
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\single-life-body-cohort-2000945-v1\\candidate.dem",
+      "bytes": 21270510,
+      "sha256": "77AB0AC5096315A57FE2CFC911A156C51BC252A1A8A03F0CB1D3E8314159DE99"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\seven-pawn-one-pass-body-2000945-v1\\candidate.dem",
+      "bytes": 21893336,
+      "sha256": "81B18013361FD54F3D248435B849557515061D1099582F7EA29DF6FF88C21414"
+    }
+  ],
+  "preserved_current_source_and_original_demos": true,
+  "frames_saved": 0,
+  "drive_free_bytes": 320613949440,
+  "restore": "The exact existing gzip archives were independently decompressed and checked against every fresh schedule. Canonical six- and seven-pawn DEMs replace byte-identical diagnostic outputs. Copy or decompress only to explicit fresh Dockcase paths and check the recorded size/SHA before reproduction; historical receipts are unchanged.",
+  "current_evidence_retention": "Current qualifier proofs,profiles,source,all plans,compact resident/history/wire reports,original inputs and qualified native reference observations remain necessary for the current pipeline. No additional raw dumps,runtime trees or archive copies were retained."
+}

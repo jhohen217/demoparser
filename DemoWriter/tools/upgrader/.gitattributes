@@ -1,4 +1,6 @@
 # Pinned current evidence must survive Windows checkouts byte-for-byte.
+aim_weapon_context_2000943_v1.py text eol=lf
+task_resource_index_map_v1.py text eol=lf
 audit_body_aim_wire_bits_v1.py text eol=lf
 audit_running_pose_v1.py text eol=lf
 derive_agent_control_v1.py text eol=lf
