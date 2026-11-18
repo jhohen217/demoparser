@@ -1,4 +1,6 @@
-# Current installed target: 2000945
+# Historical installed target: 2000945
+
+The installed target is now 2000946. Continue from `../current-native-pose-2000946-20261118/NEXT.md`. The results below remain historical 2000945 evidence.
 
 The upgrader goal remains active and unpromoted. Steam updated the installed client during the six-player work from2000943to2000945 /1.41.9.8. Historical2000943results remain historical evidence; their ABI/resource profiles have not been relabelled.
 

@@ -1,0 +1,106 @@
+{
+  "schema": "current-build-and-basic-native-progress.2000946.v1",
+  "evidence": {
+    "installed_transition": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\installed-build-transition-2000946-20261118-v1.json",
+      "bytes": 3880,
+      "sha256": "C5F2C6C5AA0FB390E3F0569B724E02A80C1CFB75D3C3635B9D7C318BCB1D5BF5"
+    },
+    "pose_static": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\readonly-pose-candidates-2000946-v1.json",
+      "bytes": 110438,
+      "sha256": "D3DC78AC3E8D5553E85A43C152BF15866A581B360C4222B1176DF0850828846D"
+    },
+    "runtime_static": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\readonly-runtime-candidates-2000946-v1.json",
+      "bytes": 8434,
+      "sha256": "3D35D53A2BF6EA11C9822C611714A48CEA2AF8D354D343DA74A4C22807BCBBF7"
+    },
+    "adaptation": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\readonly-family-static-adaptation-2000946-v1.json",
+      "bytes": 60619,
+      "sha256": "B3A121B54C00C9427191F78F44DC190BD2A9E33DC38DBA14FDA460C0418BEF07"
+    },
+    "dedicated_startup": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\dedicated-startup-2000946-v1\\result.json",
+      "bytes": 10628,
+      "sha256": "0CEDC11975116D74F74CF64255EBF4E4A1D9EF98F89F11BC8AB1EFE887FAD53B"
+    },
+    "remote_full_metadata_failure": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\remote-knife-control-2000946-v1\\result.json",
+      "bytes": 10720,
+      "sha256": "CD0394778897C96F98685815AFB05A2094954DC9F7DD4457DD1C8D56837BD429"
+    },
+    "remote_command_permission_failure": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\remote-knife-control-2000946-v3\\result.json",
+      "bytes": 11451,
+      "sha256": "ED3EB949353C47B8F716EBA8C021359D8970E98ECC4A72C3A409559CC9C217E6"
+    },
+    "base_config_failure": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\genuine-running-knife-control-2000946-v1\\result.json",
+      "bytes": 6862,
+      "sha256": "7EF4A98CCCC97451AD931F235FB50219C23F585164D573F8A683D0A1392D096C"
+    },
+    "base_config_restoration": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\genuine-running-knife-control-2000946-v1-base-config\\restoration.json",
+      "bytes": 556,
+      "sha256": "8A8C8F0647C0BBD8500607B8D4C98E8BFA0148D50C176E2A2E46A6837A50A1B6"
+    },
+    "candidate_basic_native": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\current2000946-cutover-cache-gate-v1\\result.json",
+      "bytes": 225841,
+      "sha256": "81C58C6866D743DB2EB749521B2ECAC3A9A1145CDB7353B7FD3200FC42E4181F"
+    },
+    "candidate_basic_source_audit": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\current2000946-cutover-cache-gate-v1.audit.json",
+      "bytes": 2318,
+      "sha256": "95E822924EEBFC3AAB93622F39D35554345A01AFE2A35094FE1C25A8AB4595DD"
+    },
+    "identity_static_adaptation": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\weapon-identity-static-adaptation-2000946-v1.json",
+      "bytes": 4077,
+      "sha256": "A0E7BF74C402FB1B8330EFFD0A9917A06BE2AB9812A29331803F8724A5F14FED"
+    }
+  },
+  "candidate": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\seven-pawn-one-pass-body-2000945-v1\\candidate.dem",
+    "bytes": 21893336,
+    "sha256": "81B18013361FD54F3D248435B849557515061D1099582F7EA29DF6FF88C21414"
+  },
+  "current_build": 2000946,
+  "client_sha256": "39DE4A6D1881EBF9726A43FFCB1E05CE12D007750053AFC52EED5A97B7D21C7D",
+  "schema_offsets_checked": 425,
+  "clock_unique_votes": 16,
+  "entity_globals": {
+    "system": "0x23ad148",
+    "chunks": "0x23612e0",
+    "clock": "0x2223ad0",
+    "witness": "0x15b4bff"
+  },
+  "headless_process_private_bytes": 799711232,
+  "focused_tests_passed": 56,
+  "frames_saved": 0,
+  "new_demo_recordings": 0,
+  "temporary_config_restored": true,
+  "all_owned_processes_closed": true,
+  "findings": [
+    "The prelaunch guard refused2000945before execution because steam.inf changed. Exact installed2000946also changes client.dll; the selected engine/server/animation/resource DLLs and VPK directory are unchanged. Asset payloads have not all been requalified.",
+    "Fresh independent scans find one entity witness and16agreeing clock votes. All425checked registered field offsets are unchanged. Historical2000945readers/profiles/reports remain pinned to2000945.",
+    "An owned headless one-slot Nuke server starts and closes0. Its private memory is about0.745GiB; the subsequent two-process run confirms a network client can connect. No DLL injection or external engine call was used.",
+    "Remote run1fails full-pose frame equality74times. Run3uses the established cached paired reader, observes Phoenix, and fails requested Balkan model selection. The server explicitly rejects remote ent_create/setmodel/ent_fire because FCVAR_CLIENT_CAN_EXECUTE is absent. No requested recording is claimed.",
+    "A temporary loose complete stock gamemodes.txt changes only the Nuke T model list; full parsed-tree comparison proves no other value changed. Native settings still list the five Phoenix models and the sampled pawn remains Phoenix. The experiment does not prove an effective stock-base override. The exact unchanged owned file was removed after normal shutdown; original absent state restored.",
+    "The unchanged one-pass candidate passes exact paused labels634,635,636,1290on2000946with matching independently read provider labels, original health/held handles, expected installed weapon models and paired86-bone Balkan physical poses. This is a basic selected-point gate, not advanced task-reader, renderer, live-seam or full-conversion qualification."
+  ],
+  "next_work": [
+    "Obtain an independent recorded Balkan control. Failed remote-command and loose-base methods must not be blindly repeated. A model-only derived genuine control is an alternative only with independent asset/graph compatibility and complete animation/input conservation, explicitly labelled derived.",
+    "Port the current advanced task/context/cache/lifecycle/classifier readers and current production resource environment independently before selecting them on2000946. Basic wrapper explicitly refuses these modes.",
+    "Freeze the matching reference limits before a fresh candidate run. Preserve four seam metrics, coverage floors, required634to635pair and separate source/network phase checks.",
+    "Continue source opening histories,150unknown-phase rows,sixFPgaps,clip/time/opaque qualification,presentation and production integration,then independent full-match qualification and user promotion decision."
+  ],
+  "scratch_retention": "Only source/profiles, compact reports/logs and current canonical inputs remain. No new frames, full field exports, per-attempt runtime/DLL trees or DEMs were generated. Failed native diagnostic reports and compact transition evidence remain; no current input was retired.",
+  "goal_active": true,
+  "advanced_task_readers_qualified": false,
+  "matched_playback_reference_qualified": false,
+  "full_converter_qualified": false,
+  "promoted": false
+}
