@@ -43,7 +43,7 @@ def retryable_pose_error(error):
 
 def main(argv=None, *, reader_class=OwnedReader, observer_validator=validate_observer_modes,
          capture_family='2000943', adapter_source=None, adapter_dependencies=(),
-         task_readers=None, task_inventory=None, lifecycle_module=None):
+         task_readers=None, task_inventory=None, lifecycle_module=None,recording_validator=None):
     import importlib
     task_defaults={
         'context':('readonly_animtask_context_2000943_v1','task_context'),
@@ -145,7 +145,7 @@ def main(argv=None, *, reader_class=OwnedReader, observer_validator=validate_obs
     io.require(args.observer_modes==[CHASE] or args.follow_player or args.weapon_probe_plan,'Explicit follow player required for camera comparisons')
     io.require(args.follow_player is None or re.fullmatch(r'[A-Za-z0-9_. -]{1,64}',args.follow_player),
                'Simple exact player name required')
-    map_models=None
+    map_models=None;recording_provenance=None
     io.require(not args.map_before or args.map_model_receipt,'Map-before requires a map receipt')
     if args.map_model_receipt:
         io.require(args.control_recording is None and args.demo is None and args.sha256 is None and
@@ -163,11 +163,17 @@ def main(argv=None, *, reader_class=OwnedReader, observer_validator=validate_obs
     elif args.control_recording:
         io.require(args.demo is None and args.sha256 is None,'Control receipt supplies the recorded demo identity')
         boundary_ref, control = io.document(args.control_recording)
-        io.require(control['schema']=='native-weapon-idle-control.'+capture_family+'.v1' and control['state']=='observations_collected' and
-                   control['owned_process_closed'] and control['runtime_unchanged'] and control['recorded_demo'],
-                   'Closed successful genuine control recording required')
-        demo=Path(control['recorded_demo']['path']);expected_sha=control['recorded_demo']['sha256']
-        actors={control['local_player']['pawn_index']:control['local_player']['pawn_wire_handle']}
+        if recording_validator is None:
+            io.require(control['schema']=='native-weapon-idle-control.'+capture_family+'.v1' and control['state']=='observations_collected' and
+                       control['owned_process_closed'] and control['runtime_unchanged'] and control['recorded_demo'],
+                       'Closed successful genuine control recording required')
+            demo=Path(control['recorded_demo']['path']);expected_sha=control['recorded_demo']['sha256']
+            actors={control['local_player']['pawn_index']:control['local_player']['pawn_wire_handle']}
+        else:
+            recording_provenance=recording_validator(control,boundary_ref)
+            io.require(recording_provenance['kind']in('genuine','derived_model_only'),'Explicit recording provenance required')
+            demo=Path(recording_provenance['demo']['path']);expected_sha=recording_provenance['demo']['sha256']
+            actors=recording_provenance['actors']
     else:
         io.require((args.demo is None) == (args.sha256 is None), '--demo and --sha256 must be supplied together')
         expected_sha = DEMO_SHA if args.sha256 is None else args.sha256.upper()
@@ -237,7 +243,9 @@ def main(argv=None, *, reader_class=OwnedReader, observer_validator=validate_obs
     if adapter_source is not None:report['adapter_sources'].append(io.pin(adapter_source))
     report['adapter_sources'].extend(io.pin(p) for p in adapter_dependencies)
     if args.control_recording:
-        report['schema']='owned-readonly-genuine-control-playback.'+capture_family+'.v1'
+        kind='derived'if recording_provenance and recording_provenance['kind']=='derived_model_only'else'genuine'
+        report['schema']='owned-readonly-'+kind+'-control-playback.'+capture_family+'.v1'
+        if recording_provenance is not None:report['recording_provenance']=recording_provenance
     if args.source_weapon_plan:
         report['schema']='owned-readonly-source-weapon-probes.2000943.v1'
         report['source_packet_extent']=source_maximum_tick

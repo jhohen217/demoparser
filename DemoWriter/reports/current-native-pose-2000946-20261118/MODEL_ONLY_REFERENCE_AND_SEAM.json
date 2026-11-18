@@ -1,0 +1,173 @@
+{
+  "schema": "model-derived-reference-and-current-seam-progress.2000946.v1",
+  "evidence": {
+    "derivation": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\balkan-derived-control-2000946-v4\\result.json",
+      "bytes": 6414,
+      "sha256": "6D0B6C7A7C9214EB97B5217CE6E2A0D721625A388ADCBB889D10B01D56BED5FE"
+    },
+    "assets": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\balkan-derived-control-2000946-v4\\assets.json",
+      "bytes": 22729,
+      "sha256": "4E83F210021B07760613F68B2D77133118970409182DF1620901363AE6B75924"
+    },
+    "native_qualification": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\derived-balkan-reference-qualification-2000946-v2.json",
+      "bytes": 4010,
+      "sha256": "4B6B75BF0178515919770ECF127F7E2BC7AB41C2E926772A46075D429980E3A7"
+    },
+    "native_reference": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\derived-balkan-running-reference-2000946-v1\\result.json",
+      "bytes": 4665694,
+      "sha256": "DEA5E53B74BE65636D563D8B53CEB247A382855DDE131E849EB51DD9B7A0AE7A"
+    },
+    "reference_source_audit": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\derived-balkan-running-reference-2000946-v1.audit.json",
+      "bytes": 3019348,
+      "sha256": "5AA894021DAA1C1C5B912E06D7AA524D588EB8854ED029DD36A7E08912615F56"
+    },
+    "calibration": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\derived-balkan-seam-calibration-2000946-v1.json",
+      "bytes": 625532,
+      "sha256": "9CF82F4873F8A8CD95C2B82013951F5F77B27EF550E5942A2106487CE452BB79"
+    },
+    "plan": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\knife-cutover-seam-plan-2000946-v1.json",
+      "bytes": 4447,
+      "sha256": "7D640E3904C544381D1718857597F6A17777B31EF54B9678D44D9F2C2E052D3D"
+    },
+    "candidate_observation": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\pawn213-cutover-running-2000946-v1\\result.json",
+      "bytes": 1360926,
+      "sha256": "15523DB800A76B0F4D11F69F102F62AEA9765F7105E6785A3681C8CD4F169DA5"
+    },
+    "candidate_full_source_audit": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\pawn213-cutover-running-2000946-v1.audit.json",
+      "bytes": 785961,
+      "sha256": "701EB3DA985FEE607E09F86056F46073631BF10B537C3AD248182A272AB8CC26"
+    },
+    "candidate_focus_source_audit": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\pawn213-cutover-running-2000946-v1.focus-audit.json",
+      "bytes": 404585,
+      "sha256": "8CC7B39170272235E1B34B14215B951E65C55B645059A3AD7A93E4D758B2C3E5"
+    },
+    "seam": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\pawn213-cutover-running-2000946-v1.seam.json",
+      "bytes": 86461,
+      "sha256": "CF52D2AE7515AFAA4391694AC3A6824F9F32F7DECB0DB8C80BF71343D7746E90"
+    },
+    "component_clock": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\native-component-clock-comparison-2000946-v1.json",
+      "bytes": 5694,
+      "sha256": "84FB07665AAC4562B2CDD483C2B29FCCB396C1DE2D73FDA38A4CC282A89CE5B9"
+    },
+    "task_relocation": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\task-reader-static-candidates-2000946-v1.json",
+      "bytes": 15453,
+      "sha256": "D59A1FB2D8FFFE93C2327EEDE1FA3D07788A64015E29617CAA7D23C126473F7F"
+    },
+    "task_preparation": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\task-reader-family-preparation-2000946-v1.json",
+      "bytes": 4896,
+      "sha256": "04DCDEC32C3FD86077DDF58EE97638CA01377532B25A029A67165ECCCD7A1944"
+    },
+    "eof_and_nine_seeks": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\seven-pawn-body-playback-2000946-v1\\result.json",
+      "bytes": 69153,
+      "sha256": "12855BB291337A60AB5893B60BD00310975CBC57DE0EB88F01A40907AE8D2151"
+    }
+  },
+  "candidate": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\seven-pawn-one-pass-body-2000945-v1\\candidate.dem",
+    "bytes": 21893336,
+    "sha256": "81B18013361FD54F3D248435B849557515061D1099582F7EA29DF6FF88C21414"
+  },
+  "reference": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\balkan-derived-control-2000946-v4\\candidate.dem",
+    "bytes": 592374,
+    "sha256": "20E182BC71678C790F8584D475E70C8B7D39AD1A3B34D01A6974ACD06D00F822"
+  },
+  "mutation": {
+    "typed_model_writes": 1,
+    "complementary_field_writes": 30978,
+    "ordered_field_writes_sha256": "2EFA04E473172C7AF4545F43E5C7B6F61709E6A9622BF98E17DB55FE46B32865",
+    "entity_lifecycle_events": 821,
+    "unchanged_frames": 2129,
+    "total_frames": 2130
+  },
+  "asset_mapping": {
+    "physical_names": 86,
+    "identical_named_parents": true,
+    "identical_order": false,
+    "shared_primary_skeleton_bones": 75,
+    "named_primary_overlap": 64,
+    "same_unmapped_primary_names": [
+      "wpnHand_L",
+      "wpnHand_R",
+      "wpnTip",
+      "wpnEnd",
+      "attachHand_L",
+      "attachHand_R",
+      "attachFoot_L",
+      "attachFoot_R",
+      "wpnAimIntent",
+      "attachWorld",
+      "camera"
+    ],
+    "bind_differences_preserved": true
+  },
+  "task_reader_static_witnesses": 29,
+  "reference_paired_observations": 913,
+  "reference_exact_source_handle_matches": 913,
+  "covered_reference_pairs": 244,
+  "current_eof_nine_seek_acknowledgements_passed": true,
+  "focused_unit_tests_passed": 68,
+  "seam_focus_pairs": 32,
+  "seam_within_envelope": 30,
+  "all_three_required_entry_pairs_passed": true,
+  "seam_passed": false,
+  "outliers": [
+    {
+      "previous": 640,
+      "current": 641,
+      "bone": "eye_target",
+      "exceeded": {
+        "root_relative_max_bone_step": {
+          "measured": 6.744345457241487,
+          "limit": 6.051499507374075
+        }
+      }
+    },
+    {
+      "previous": 655,
+      "current": 656,
+      "bone": "eye_target",
+      "exceeded": {
+        "root_relative_max_bone_step": {
+          "measured": 13.141449332723493,
+          "limit": 6.051499507374075
+        }
+      }
+    }
+  ],
+  "frames_saved": 0,
+  "engine_calls": 0,
+  "process_memory_writes": 0,
+  "dll_injection": false,
+  "next_work": [
+    "Investigate the two eye_target distance outliers using current genuine aim-varying controls, then a fully conserved model-only derivation. Keep this failed frozen-plan result; do not drop the eye bone or raise its threshold.",
+    "Separate source packet/readhead, client global clock, held-weapon state, body recipe residency and evaluated pose timing. Readhead mode fixes prior candidate held joins but fails four reference joins; no universal clock rule is qualified and no fitted offset is applied.",
+    "Publish independently qualified current resource/classifier environment for production rebuilding; port lifecycle/factory/HUD/weapon-state readers separately where needed. Native task/resource/cache/wire/item reads are now current-qualified at selected points for both resource widths.",
+    "Complete unknown/opening histories, six outgoing FP gaps, source clip/time/opaque fields, body/weapon/HUD/skins/material/map presentation, pipeline integration and independent full-match checks. User promotion decision remains required."
+  ],
+  "limitations": [
+    "The reference is derived, never an untouched genuine Balkan recording. Physical order and bind transforms differ; static complete shared-graph/skeleton bindings, conserved data and native execution are distinct proofs.",
+    "Three paused points have exact source-resident task bytes at the independently confirmed readhead,1041resources/11bits,12masks and an animated75-bone primary cache. The source-clock lead is retained; no observed primary graph-definition binding is invented.",
+    "All32focus pairs have matching rig/context coverage, but two fail the all-bone distance threshold at eye_target. Every required cutover pair passes. This is an outlier screen, not a demonstrated visible defect or source-pose accuracy proof.",
+    "The reference holds its view steady; the candidate turns gradually near the outliers. Insufficient aim coverage is a hypothesis to test, not a reason to reclassify or erase the failed gate.",
+    "Natural EOF and nine seek acknowledgements are current-client playback evidence; exact paused labels and native poses are separate selected-point checks. Broad ERROR/rendering and black props/lighting remain open."
+  ],
+  "goal_active": true,
+  "full_converter_qualified": false,
+  "promoted": false
+}

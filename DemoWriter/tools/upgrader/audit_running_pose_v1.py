@@ -54,6 +54,17 @@ def snapshot_label(ticks,label):
     return ticks[at] if at>=0 else None
 
 
+def source_state_label(row,ticks,packet_clock,mode,offset=0):
+    """Select an explicit recorded clock; offsets are diagnostic only."""
+    if mode=='demo-readhead':
+        label=row['demo_label']+offset
+        return snapshot_label(ticks,label)if ticks[0]<=label<=ticks[-1]else None
+    io.require(mode=='native-global','Explicit source-state clock required')
+    server_ticks=sorted(packet_clock);tick=row['client_tick']+offset
+    if tick<server_ticks[0]or tick>server_ticks[-1]:return None
+    return snapshot_label(ticks,packet_clock[snapshot_label(server_ticks,tick)])
+
+
 def packet_server_clock(data,labels):
     """Map explicit recorded CSVCMsg_Tick values, not a fitted clock offset."""
     selected=set(labels);result={}
@@ -114,6 +125,8 @@ def main(argv=None):
     parser.add_argument('--reader',type=Path,help='Explicit historical reader override; otherwise use the reviewed current toolset')
     parser.add_argument('--motion-fields',action='store_true',help='Join exact source eye angles, flags, duck amount and health where resident')
     parser.add_argument('--kinematic-fields',action='store_true',help='With motion fields, derive movement from recorded body origins and packet tick intervals')
+    parser.add_argument('--state-clock',choices=['native-global','demo-readhead'],default='native-global',
+                        help='Explicit source-state join; preserve the historical global-clock default and fit no offset')
     parser.add_argument('--label-range',type=int,nargs=2,metavar=('FIRST','LAST'),
                         help='Audit only this explicit inclusive playback-label interval; retain excluded sample counts')
     parser.add_argument('--out',type=Path,required=True)
@@ -129,7 +142,7 @@ def main(argv=None):
     roster_ref,roster=io.document(observation['source_roster']['path'])
     io.require(roster_ref==observation['source_roster'],'Source roster/recording changed')
     genuine_schemas={'owned-readonly-genuine-control-playback.'+version+'.v1'
-                     for version in ('2000943','2000945')}
+                     for version in ('2000943','2000945','2000946')}
     source=roster['recorded_demo'] if observation['schema'] in genuine_schemas else roster['source']
     io.require(pin_demo(source['path'])==source and pin_demo(observation['demo']['path'])==observation['demo'],
                'Source or candidate changed')
@@ -191,11 +204,9 @@ def main(argv=None):
     events=json.loads(subprocess.check_output([str(toolset.tool('inspect-entity-events')),action_demo['path']],timeout=120))
     classes=observed_weapon_classes(events,weapon_handles)
     action_data=data if action_demo==source else Path(action_demo['path']).read_bytes()
-    packet_clock=packet_server_clock(action_data,ticks);server_ticks=sorted(packet_clock)
-    def state_label(client_tick):
-        if client_tick<server_ticks[0] or client_tick>server_ticks[-1]:return None
-        packet_label=packet_clock[snapshot_label(server_ticks,client_tick)]
-        return snapshot_label(ticks,packet_label)
+    packet_clock=packet_server_clock(action_data,ticks)
+    def state_label(row,offset=0):
+        return source_state_label(row,ticks,packet_clock,args.state_clock,offset)
     for h,(cls,name) in sorted(classes.items()):
         first=snapshot_label(ticks,min(r['demo_label'] for r in samples if r['active_weapon_wire_handle']==h))
         io.require(first is not None,'Observed weapon has no preceding source packet snapshot')
@@ -209,7 +220,7 @@ def main(argv=None):
     phase=state_phases(active,states)
     motion={};motion_paths={};missing_motion=[];kinematics={}
     if args.motion_fields:
-        labels={state_label(r['client_tick']) for r in samples}
+        labels={state_label(r) for r in samples}
         io.require(None not in labels,'A source snapshot must precede every observed label')
         labels=sorted(labels)
         seed=raw_audit([dict(tick=labels[0],entity_id=pawn,serial=handle>>14,class_id=pawn_class,field_paths=[])])
@@ -241,7 +252,7 @@ def main(argv=None):
     for offset in range(-2,3):
         counts=collections.Counter();presentation=collections.Counter()
         for row in samples:
-            expected=active.get(state_label(row['client_tick']+offset))
+            expected=active.get(state_label(row,offset))
             counts['missing' if expected is None else 'match' if expected==row['active_weapon_wire_handle'] else 'mismatch']+=1
             expected=active.get(snapshot_label(ticks,row['demo_label']+offset))
             presentation['missing' if expected is None else 'match' if expected==row['active_weapon_wire_handle'] else 'mismatch']+=1
@@ -249,7 +260,7 @@ def main(argv=None):
         presentation_offsets[str(offset)]=dict(presentation)
     annotated=[]
     for row in samples:
-        tick=row['demo_label'];snapshot=state_label(row['client_tick']);expected=active.get(snapshot)
+        tick=row['demo_label'];snapshot=state_label(row);expected=active.get(snapshot)
         result=dict(row,source_active_weapon_wire_handle=expected,
                     source_snapshot_label=snapshot,
                     source_active_weapon_matches=expected==row['active_weapon_wire_handle'])
@@ -273,8 +284,10 @@ def main(argv=None):
                     class_name=classes[active[t]][1],state=state) for t,(state,start) in sorted(phase.items()) if t==start],
                 accepted_frames=len(samples),unique_labels=len({r['demo_label'] for r in samples}),
                 identity_offset_scores=offsets,observer_target_bracketed_frames=sum(bool(r.get('observer_target_bracketed')) for r in samples),
-                source_state_join='Native global tick candidate mapped through explicit recorded CSVCMsg_Tick values; console labels retained unchanged.',
-                source_clock_kind='native_global_tick_via_recorded_packet_tick',
+                source_state_join=('Stable read-only demo-player provider label, bracketed around each paired pose read; console-calibrated running endpoints. No client-clock offset is fitted.'if args.state_clock=='demo-readhead'else
+                    'Native global tick candidate mapped through explicit recorded CSVCMsg_Tick values; console labels retained unchanged.'),
+                source_clock_kind=('demo_readhead_provider_label'if args.state_clock=='demo-readhead'else'native_global_tick_via_recorded_packet_tick'),
+                diagnostic_offset_clock=args.state_clock,
                 source_clock_added_offset=0,presentation_label_offset_scores=presentation_offsets,
                 frames_saved=0,native_animation_phase_qualified=False,renderer_submission_qualified=False,
                 conversion_qualified=False,promoted=False,

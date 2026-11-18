@@ -1,11 +1,19 @@
 import unittest
-from .audit_running_pose_v1 import resident_path, observed_weapon_classes, state_phases,motion_value,snapshot_label,packet_server_clock,source_kinematics
+from .audit_running_pose_v1 import resident_path, observed_weapon_classes, state_phases,motion_value,snapshot_label,packet_server_clock,source_kinematics,source_state_label
 from .external_cs2_upgrader_v1 import wire
 from bitarray import bitarray
 from bitarray.util import int2ba
 
 
 class RunningPoseAuditTests(unittest.TestCase):
+    def test_readhead_and_global_clock_are_distinct_without_an_offset_fit(self):
+        row=dict(demo_label=692,client_tick=102)
+        ticks=[691,692,693];clock={100:691,101:692,102:693}
+        self.assertEqual(source_state_label(row,ticks,clock,'demo-readhead'),692)
+        self.assertEqual(source_state_label(row,ticks,clock,'native-global'),693)
+        self.assertEqual(row,dict(demo_label=692,client_tick=102))
+        with self.assertRaises(ValueError):source_state_label(row,ticks,clock,'best-fit')
+
     def test_resident_paths_keep_actual_schema_indices_and_reject_ambiguity(self):
         rows=[dict(field_name='CCSPlayerPawn.WeaponServices.m_hActiveWeapon',field_path=[11,4])]
         self.assertEqual(resident_path(rows,'m_hActiveWeapon'),[11,4])

@@ -225,11 +225,11 @@ def main():
     finally:
         if process and process.poll() is None:
             try:
-                if sock:
-                    send('quit')
-                process.wait(timeout=20)
-            except Exception:
-                process.terminate(); process.wait(timeout=20)
+                from .owned_netcon_shutdown_2000943_v1 import quit_and_wait
+                report['owned_shutdown']={}
+                quit_and_wait(process,sock,send,log,report['owned_shutdown'])
+            except Exception as error:
+                report.update(state='failed',shutdown_error=str(error))
         if sock:
             sock.close()
         log.close()

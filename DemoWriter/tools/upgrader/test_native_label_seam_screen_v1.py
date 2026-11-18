@@ -1,9 +1,26 @@
 import copy
 import unittest
-from .native_label_seam_screen_v1 import wrapped_step,context,calibrate,classify,boundary_rows,same_capture,focus_gate
+from .native_label_seam_screen_v1 import wrapped_step,context,calibrate,classify,boundary_rows,same_capture,focus_gate,validate_reference
 
 
 class NativeLabelSeamScreenTests(unittest.TestCase):
+    def test_derived_reference_cannot_masquerade_as_untouched_genuine(self):
+        observation=dict(schema='owned-readonly-derived-control-playback.2000946.v1')
+        with self.assertRaisesRegex(ValueError,'untouched genuine'):
+            validate_reference({},None,dict(source='original',candidate='derived'),observation)
+        with self.assertRaisesRegex(ValueError,'Explicit qualified'):
+            validate_reference(dict(reference_kind='unreviewed'),None,{},observation)
+
+    def test_derived_classification_still_requires_every_focused_pair(self):
+        capture=dict(focus_labels=[634,635],minimum_focus_pairs=2,required_focus_pairs=[[634,635]],
+            within_reference_classification='within_reference_envelope')
+        rows=[dict(demo_label=t,previous_demo_label=t-1,group='g',classification='within_reference_envelope')
+            for t in (634,635)]
+        self.assertTrue(focus_gate(rows,capture)['passed'])
+        rows[-1]['classification']='outside_reference_envelope'
+        self.assertFalse(focus_gate(rows,capture)['passed'])
+        with self.assertRaises(ValueError):focus_gate(rows,dict(capture,within_reference_classification='outside_reference_envelope'))
+
     def setUp(self):
         self.rules=dict(weapon_class='CAK47',gameplay_state=50,previous_gameplay_state=50,
             maximum_eye_angle_step_degrees=5,maximum_duck_amount_change=.05,

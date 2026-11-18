@@ -1,0 +1,35 @@
+{
+  "schema": "current-derived-reference-retention.v1",
+  "plan": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\derived-reference-progress-retirement-2000946-v1.plan.json",
+    "bytes": 6228,
+    "sha256": "F843F9E3AAAFFC8A97E0C774CF79D9F236EA062CF8AF11CAB468DA00C823EFA4"
+  },
+  "result": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\derived-reference-progress-retirement-2000946-v1.result.json",
+    "bytes": 2211,
+    "sha256": "B7E643FC40716A86D6831C5B0FCE74F074481E7CF0B7337C26AFA2BBCFD050E5"
+  },
+  "retired_bytes": 1188359.0,
+  "retained_refusals": [],
+  "current_reference": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\balkan-derived-control-2000946-v4\\candidate.dem",
+    "bytes": 592374,
+    "sha256": "20E182BC71678C790F8584D475E70C8B7D39AD1A3B34D01A6974ACD06D00F822"
+  },
+  "current_derivation": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\balkan-derived-control-2000946-v4\\result.json",
+    "bytes": 6414,
+    "sha256": "6D0B6C7A7C9214EB97B5217CE6E2A0D721625A388ADCBB889D10B01D56BED5FE"
+  },
+  "original_demos_preserved": true,
+  "current_candidate_preserved": true,
+  "current_native_calibration_inputs_preserved": true,
+  "historical_references_rewritten": false,
+  "historical_reproduction": "Retired v1/v3 DEMs are exact copies of canonical v4. Copying the bytes back permits inspection of old receipts; current capture admission also requires the newer ordered-field proof. Reproduce with the current v4 receipt or re-derive under a fresh receipt, rather than editing a historical report.",
+  "retained_numeric_report_reason": "The 4.7MB current reference report supplies the exact1041-entry resource table/current native witnesses, three canonical paused pose samples and913running rows used by the frozen calibration. It is a current reproducible input, not a raw field dump. No raw frames or runtime copies were made.",
+  "frames_saved": 0,
+  "full_raw_field_exports_saved": 0,
+  "per_attempt_runtime_copies": 0,
+  "dockcase_free_bytes": 320675545088
+}

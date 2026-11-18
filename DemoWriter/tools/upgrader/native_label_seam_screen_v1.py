@@ -14,7 +14,42 @@ from .numeric_report_io_v1 import document as numeric_document
 from .demo_file_io_v1 import pin_demo
 
 GENUINE_SCHEMAS={'owned-readonly-genuine-control-playback.'+version+'.v1'
-                 for version in ('2000943','2000945')}
+                 for version in ('2000943','2000945','2000946')}
+
+
+def reference_recording(plan):
+    if 'reference_recording'in plan:return plan['reference_recording']
+    return plan['genuine_recording']
+
+
+def validate_reference(plan,audit_ref,audit,observation):
+    """Keep derived references distinct and require their independent native proof."""
+    if plan.get('reference_kind','genuine')=='genuine':
+        io.require(observation['schema']in GENUINE_SCHEMAS and audit['source']==audit['candidate'],
+            'Genuine calibration requires untouched genuine playback')
+        return None
+    io.require(plan['reference_kind']=='derived_model_only'and
+        observation['schema']=='owned-readonly-derived-control-playback.2000946.v1',
+        'Explicit qualified derived playback reference required')
+    provenance=observation['recording_provenance']
+    ref,qualification=io.document(plan['reference_qualification']['path'])
+    io.require(ref==plan['reference_qualification']and
+        qualification['schema']=='model-only-reference-native-qualification.2000946.v1'and
+        qualification['native_model_resource_cache_checks_passed']and
+        qualification['all_source_weapon_handles_match']and
+        qualification['observation']==audit['observation']and qualification['source_weapon_audit']==audit_ref and
+        qualification['derivation']==provenance['derivation']and
+        qualification['reference']==audit['candidate']==reference_recording(plan)and
+        qualification['parent_source']==audit['source']==provenance['parent_source'],
+        'Derived reference qualification or provenance differs')
+    current,derivation=io.document(provenance['derivation']['path'])
+    io.require(current==provenance['derivation'],'Derived control receipt changed')
+    from .current_capture_2000939.validate_recorded_reference_2000946_v1 import validate
+    validated=validate(derivation,current)
+    normalized=dict(provenance)
+    normalized['actors']={int(k):v for k,v in provenance['actors'].items()}
+    io.require(validated==normalized,'Derived control admission changed')
+    return ref
 
 
 def wrapped_step(a,b):
@@ -134,7 +169,10 @@ def classify(row,groups):
 def focus_gate(rows,capture):
     lo,hi=capture['focus_labels']
     focus=[r for r in rows if lo<=r['demo_label']<=hi]
-    passed=[r for r in focus if r['classification']=='within_genuine_reference_envelope']
+    accepted_label=capture.get('within_reference_classification','within_genuine_reference_envelope')
+    io.require(accepted_label in ('within_reference_envelope','within_genuine_reference_envelope'),
+        'An explicit within-reference classification is required')
+    passed=[r for r in focus if r['classification']==accepted_label]
     observed={(r['previous_demo_label'],r['demo_label'])for r in focus}
     accepted={(r['previous_demo_label'],r['demo_label'])for r in passed}
     missing=[pair for pair in capture['required_focus_pairs']if tuple(pair)not in observed]
@@ -142,7 +180,7 @@ def focus_gate(rows,capture):
     return dict(required_pairs_missing=missing,required_pairs_not_passed=not_passed,
         within_envelope=len(passed),eligible_pairs=sum(r['group']is not None for r in focus),
         passed=not not_passed and len(passed)>=capture['minimum_focus_pairs']and
-               all(r['classification']=='within_genuine_reference_envelope'for r in focus))
+               all(r['classification']==accepted_label for r in focus))
 
 
 def load_audit(path):
@@ -223,9 +261,10 @@ def main(argv=None):
                 phase_qualified=False,renderer_qualified=False,conversion_qualified=False,promoted=False,frames_saved=0,
                 limitations=plan['limitations'])
     if args.mode=='calibrate':
-        io.require(args.calibration is None and audit['candidate']==plan['genuine_recording'],'Planned genuine calibration required')
-        io.require(observation['schema'] in GENUINE_SCHEMAS and
-                   audit['source']==audit['candidate'],'Calibration must use genuine playback')
+        io.require(args.calibration is None and audit['candidate']==reference_recording(plan),'Planned reference calibration required')
+        qualification=validate_reference(plan,audit_ref,audit,observation)
+        result['reference_kind']=plan.get('reference_kind','genuine')
+        result['reference_qualification']=qualification
         result['groups']=calibrate(rows,plan['calibration'])
         io.require(any(g['covered'] for g in result['groups'].values()),'No reference group has enough pairs')
         io.require(sum(g['pairs'] for g in result['groups'].values() if g['covered'])>=
@@ -239,7 +278,13 @@ def main(argv=None):
         io.require(args.calibration is not None and audit['candidate']==plan['candidate'],'Planned candidate and calibration required')
         calibration_ref,calibration=numeric_document(args.calibration)
         io.require(calibration['mode']=='calibrate' and calibration['plan']==plan_ref,'Calibration plan differs')
-        _,_,reference=load_audit(Path(calibration['audit']['path']))
+        reference_ref,reference_audit,reference=load_audit(Path(calibration['audit']['path']))
+        qualification=validate_reference(plan,reference_ref,reference_audit,reference)
+        io.require(qualification==calibration.get('reference_qualification')and
+            calibration.get('reference_kind','genuine')==plan.get('reference_kind','genuine'),
+            'Frozen reference provenance changed')
+        result['reference_kind']=plan.get('reference_kind','genuine')
+        result['reference_qualification']=qualification
         io.require(calibration.get('additional_reference_audits',[])==
                    [entry['audit'] for entry in plan.get('additional_references',[])],
                    'Calibration additional references differ from plan')
@@ -252,7 +297,10 @@ def main(argv=None):
                    'Owned candidate process must start after the frozen calibration')
         same_capture(reference,observation)
         result['calibration']=calibration_ref
-        for row in rows:row['classification']=classify(row,calibration['groups'])
+        for row in rows:
+            row['classification']=classify(row,calibration['groups'])
+            if plan.get('reference_kind')=='derived_model_only':
+                row['classification']=row['classification'].replace('_genuine_reference_envelope','_reference_envelope')
         result['classifications']=dict(collections.Counter(r['classification'] for r in rows))
         lo,hi=plan['capture']['focus_labels']
         result['focus_classifications']=dict(collections.Counter(r['classification'] for r in rows if lo<=r['demo_label']<=hi))

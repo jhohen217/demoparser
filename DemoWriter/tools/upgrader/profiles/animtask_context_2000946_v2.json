@@ -1,0 +1,76 @@
+{
+  "schema": "readonly-animtask-context-profile.2000946.v2",
+  "client": {
+    "path": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\bin\\win64\\client.dll",
+    "bytes": 39141528,
+    "sha256": "39DE4A6D1881EBF9726A43FFCB1E05CE12D007750053AFC52EED5A97B7D21C7D"
+  },
+  "controller_in_body_component": 1296,
+  "context_in_controller": 1112,
+  "resource_width_in_context": 520,
+  "resource_table_in_context": 504,
+  "resource_header_in_context": 496,
+  "validity_count_in_context": 160,
+  "witnesses": [
+    {
+      "name": "controller_context_base",
+      "rva": "0x928db5",
+      "bytes": "4c8da358040000"
+    },
+    {
+      "name": "controller_passes_context_and_split_version",
+      "rva": "0x929370",
+      "bytes": "488b8b500400004c89642438448954243048895424280fb793fc0300004489442420440fb783fe030000e881689b00"
+    },
+    {
+      "name": "graph_wrapper_passes_context",
+      "rva": "0x12dfc86",
+      "bytes": "488b8424a80000004c897424404c8bb6080100004885c07508488bcee899370000896c24384c8bc848895c2430450fb7c4897c2428410fb7d5498bce4c897c2420e884360100"
+    },
+    {
+      "name": "task_system_passes_context_to_reader",
+      "rva": "0x12f3379",
+      "bytes": "4d8bd1448b4d6f410fb7f04c8b4567440fb7fa894424284c8bf1488b4577488d4db7498bd24889442420e8081cffff"
+    },
+    {
+      "name": "reader_stores_context_at20",
+      "rva": "0x12e4fd4",
+      "bytes": "488bda488b542450418bf9488969084c8bf14889691089298969184088691ce878290100498d4e3049895e20"
+    },
+    {
+      "name": "sample_reads_context_width208",
+      "rva": "0x139198a",
+      "bytes": "4c8b722033f6488bda488be9448bd6418b8608020000"
+    },
+    {
+      "name": "sample_indexes_resource_table1f8",
+      "rva": "0x13919ec",
+      "bytes": "498b86f80100004963ca488b3cc8"
+    },
+    {
+      "name": "context_validity_predicate",
+      "rva": "0x12e80e0",
+      "bytes": "48833900740c83b9a0000000007403b001c332c0c3cccccc"
+    },
+    {
+      "name": "mask_reads_context_width1c8",
+      "rva": "0x12e8908",
+      "bytes": "488b4320458bd58b88c801000085c9"
+    },
+    {
+      "name": "mask_indexes_table1b8",
+      "rva": "0x12e894e",
+      "bytes": "488b53204963ca488b82b8010000488b04c8"
+    }
+  ],
+  "scope": "Exact current-client code-flow witnesses for bounded read-only observations. Does not by itself qualify complete task payload layout or resource-table container semantics.",
+  "graph_instance_value_in_controller": 1104,
+  "mask_width_in_context": 456,
+  "mask_header_in_context": 432,
+  "mask_table_in_context": 440,
+  "relocation_evidence": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\task-reader-static-candidates-2000946-v1.json",
+    "bytes": 15453,
+    "sha256": "D59A1FB2D8FFFE93C2327EEDE1FA3D07788A64015E29617CAA7D23C126473F7F"
+  }
+}

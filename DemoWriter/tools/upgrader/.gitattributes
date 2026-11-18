@@ -1,0 +1,7 @@
+# Pinned current evidence must survive Windows checkouts byte-for-byte.
+audit_body_aim_wire_bits_v1.py text eol=lf
+audit_running_pose_v1.py text eol=lf
+derive_agent_control_v1.py text eol=lf
+native_label_seam_screen_v1.py text eol=lf
+prove_shared_agent_assets_v1.py text eol=lf
+qualify_derived_agent_reference_v1.py text eol=lf

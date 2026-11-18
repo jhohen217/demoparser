@@ -1,0 +1,72 @@
+{
+  "schema": "prior-body-control-progress.2000946.v1",
+  "diagnostic": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\pawn213-prior-body-control-running-2000946-v1.diagnostic.json",
+    "bytes": 8009,
+    "sha256": "B41EC5E407AF71A1C20E0DCFEF84B4B40205F1322CCD8FD98719612E0849DDC6"
+  },
+  "control_observation": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\pawn213-prior-body-control-running-2000946-v1\\result.json",
+    "bytes": 1341775,
+    "sha256": "D263CB8DDE33A32D66B97A7CDE8F9A454BD439CFC15F194A6738A9C2F80257A3"
+  },
+  "control_source_audit": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\pawn213-prior-body-control-running-2000946-v1.focus-audit.json",
+    "bytes": 391842,
+    "sha256": "0F43C8E3D38AF88ADCEE1DD72121977C3C094694A6CF1BB0A1FDEE95035BF81B"
+  },
+  "control_candidate": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\single-life-body-cohort-2000945-v1\\candidate.dem",
+    "bytes": 21270510,
+    "sha256": "77AB0AC5096315A57FE2CFC911A156C51BC252A1A8A03F0CB1D3E8314159DE99"
+  },
+  "original_candidate": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\seven-pawn-one-pass-body-2000945-v1\\candidate.dem",
+    "bytes": 21893336,
+    "sha256": "81B18013361FD54F3D248435B849557515061D1099582F7EA29DF6FF88C21414"
+  },
+  "original_failed_seam": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\pawn213-cutover-running-2000946-v1.seam.json",
+    "bytes": 86461,
+    "sha256": "CF52D2AE7515AFAA4391694AC3A6824F9F32F7DECB0DB8C80BF71343D7746E90"
+  },
+  "classifications": {
+    "within_reference_envelope": 30,
+    "outside_reference_envelope": 2
+  },
+  "outliers": [
+    {
+      "previous": 640,
+      "current": 641,
+      "classification": "outside_reference_envelope",
+      "maximum_distance_bone": "eye_target",
+      "exceeded": {
+        "root_relative_max_bone_step": {
+          "measured": 7.959876901306911,
+          "limit": 6.051499507374075
+        }
+      }
+    },
+    {
+      "previous": 655,
+      "current": 656,
+      "classification": "outside_reference_envelope",
+      "maximum_distance_bone": "eye_target",
+      "exceeded": {
+        "root_relative_max_bone_step": {
+          "measured": 13.130479036984536,
+          "limit": 6.051499507374075
+        }
+      }
+    }
+  ],
+  "source_handle_matches": 116,
+  "new_body_interval_is_not_sole_cause_of_eye_outliers": true,
+  "stronger_causal_or_visibility_claim": false,
+  "failed_gate_reclassified": false,
+  "thresholds_changed": false,
+  "next_step": "Current genuine aim-varying control, then a separately qualified model-only derivation and a new predeclared calibration/candidate pair. Keep prior failed frozen results.",
+  "original_source_pose_accuracy_qualified": false,
+  "full_converter_qualified": false,
+  "promoted": false
+}
