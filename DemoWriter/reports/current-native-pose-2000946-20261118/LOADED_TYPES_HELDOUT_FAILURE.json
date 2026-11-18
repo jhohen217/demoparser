@@ -1,0 +1,447 @@
+{
+  "schema": "loaded-types-and-heldout-timing-progress.2000946.v1",
+  "producer": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\checkpoint-loaded-types-heldout-2000946-v1.py",
+    "bytes": 11330,
+    "sha256": "C2B9CE66C09C6D07A32A5E6EE66DAB5B440620FEF1C5A7FEAEDFECA7074E2978"
+  },
+  "frozen_design": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-identity-validation-2000946-v1.design.json",
+    "bytes": 4869,
+    "sha256": "50BF7361192CC5FA865F0B35735541305876B4BC21CF449ECF2A133D02E9F857"
+  },
+  "independent_recording_control": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-ct-component-control-2000946-v1\\result.json",
+    "bytes": 402429,
+    "sha256": "9D6E2FB14EB2B6F01934FD036C6CA2B45A489F2CAA01DD449C6BB59EEC2FC6E3"
+  },
+  "independent_recording": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-ct-component-control-2000946-v1\\source-control.dem",
+    "bytes": 664962,
+    "sha256": "B4B07D5916304C759B4551424F90AFB3DF91ADC018A7B83C2E053F5BCCD106B2"
+  },
+  "recorded_source_timeline": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-ct-component-control-2000946-v1.timeline.json",
+    "bytes": 180183,
+    "sha256": "5929110EEA9865594558745393C911ACEBF002D357E7EBA40FAE69290D02ED32"
+  },
+  "native_playback": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\typed-identity-heldout-2000946-v1\\result.json",
+    "bytes": 15042887,
+    "sha256": "BD204DB3215BE7BB98CF303C19A1CE9A493DF92ED6EC76DF86AF763530E657E8"
+  },
+  "exact_recipe_audit": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\typed-identity-heldout-2000946-v1.epochs.json",
+    "bytes": 939084,
+    "sha256": "6C26677617DC5FA9255351EBE0FF1A2682E9A5112266D8D9D7549F9518BCD362"
+  },
+  "component_audit": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\typed-identity-heldout-2000946-v1.component-state.json",
+    "bytes": 727676,
+    "sha256": "55A810E9FE1FA955A7F19AB9140EFC79487651C94CADCA772AD50725646D1A72"
+  },
+  "loaded_type_proof": {
+    "path": "D:\\demoparser\\DemoWriter\\reports\\current-native-pose-2000946-20261118\\LOADED_SIMULATION_PRIMITIVES.json",
+    "bytes": 3730,
+    "sha256": "C794B99B1DF3635B0777F877B8DA7B52FAFAF55A04B90C8278B7FCDA2ACC3559"
+  },
+  "playback_loaded_type_proof": {
+    "path": "D:\\demoparser\\DemoWriter\\reports\\current-native-pose-2000946-20261118\\HELDOUT_LOADED_SIMULATION_PRIMITIVES.json",
+    "bytes": 3730,
+    "sha256": "C899B9423886297641F53C9173F28EA3C4B2F7D737B57BCBB2254669445DB517"
+  },
+  "loaded_primitive_representation_verified": true,
+  "recording_differs_from_training": true,
+  "all_six_case_repetitions_completed": true,
+  "one_primary_handle_reused_across_repeats": true,
+  "coverage": [
+    {
+      "start": 989,
+      "frames": 221,
+      "required_focus": [
+        991,
+        1019
+      ],
+      "required_labels": 29,
+      "missing_labels": []
+    },
+    {
+      "start": 1246,
+      "frames": 225,
+      "required_focus": [
+        1248,
+        1276
+      ],
+      "required_labels": 29,
+      "missing_labels": []
+    },
+    {
+      "start": 1503,
+      "frames": 224,
+      "required_focus": [
+        1505,
+        1533
+      ],
+      "required_labels": 29,
+      "missing_labels": []
+    },
+    {
+      "start": 1770,
+      "frames": 224,
+      "required_focus": [
+        1772,
+        1800
+      ],
+      "required_labels": 29,
+      "missing_labels": []
+    },
+    {
+      "start": 2056,
+      "frames": 232,
+      "required_focus": [
+        2058,
+        2086
+      ],
+      "required_labels": 29,
+      "missing_labels": []
+    },
+    {
+      "start": 2337,
+      "frames": 225,
+      "required_focus": [
+        2339,
+        2367
+      ],
+      "required_labels": 29,
+      "missing_labels": []
+    }
+  ],
+  "total_accepted_frames": 1351,
+  "exact_unique_readhead_recipes": 1351,
+  "component_identity_matches": 1346,
+  "component_identity_mismatches": 5,
+  "independent_timing_gate_passed": false,
+  "failed_gate_reason": "Fixed producers,zero fitted offsets and zero component identity mismatches required",
+  "failed_samples": [
+    {
+      "source_state_comparison": {
+        "demo_label": 1246,
+        "recipe_packet_label": 1246,
+        "recipe_packet_server_tick": 1407,
+        "pawn_simulation_tick_candidate": 1409,
+        "weapon_simulation_tick_candidate": 1409,
+        "pawn_and_weapon_simulation_candidates_equal": true,
+        "entity_packet_label_candidate": 1248,
+        "source_active_wire_handle": 6324702,
+        "native_active_wire_handle": 10928604,
+        "source_component_identity_matches": false,
+        "offset_fitted": false,
+        "previous_animation_update_tick_candidate": 1408
+      },
+      "native_clock": {
+        "schema": "paired-observation-global-clock.2000946.v1",
+        "before": {
+          "pointer": 3282965889168,
+          "frame_candidate": 958,
+          "tick_candidate": 1408,
+          "time_candidate": 22.006027221679688
+        },
+        "after": {
+          "pointer": 3282965889168,
+          "frame_candidate": 958,
+          "tick_candidate": 1408,
+          "time_candidate": 22.006027221679688
+        },
+        "native_graph_member": false,
+        "bone_evaluation_timestamp_qualified": false
+      },
+      "native_weapon_model": "weapons/models/knife/knife_default_ct/weapon_knife_default_ct.vmdl",
+      "native_recipe": {
+        "schema": "paired-resident-recipe-observation.2000946.v1",
+        "native_graph_member": false,
+        "version": 65539,
+        "active_slot": 7,
+        "bytes": 64,
+        "data_hex": "7f050000540300b81f00c0ff0080d9ffe5ff00000084f8fb070000cc0380c8030000300fe0730f00da03000f10fe01f60001030000140000200018081c14ff04",
+        "sha256": "233BFF92C49A81857B4EF346DAD88DDB50F3B8C4C71E667018917F0CBE862A26",
+        "full_recipe_and_pose_bracket_equal": true,
+        "bone_evaluation_epoch_qualified": false,
+        "dynamic_container_layout_qualified": false
+      },
+      "typed_primitive_binding": {
+        "schema": "loaded-simulation-time-primitive-binding.2000946.v1",
+        "native_graph_member": false,
+        "proof": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\typed-identity-heldout-2000946-v1\\schema-primitive-types.json",
+          "bytes": 3730,
+          "sha256": "C899B9423886297641F53C9173F28EA3C4B2F7D737B57BCBB2254669445DB517"
+        },
+        "type_name": "float32",
+        "read_width_bytes": 4,
+        "primitive_representation_qualified": true,
+        "bone_evaluation_timestamp_qualified": false
+      }
+    },
+    {
+      "source_state_comparison": {
+        "demo_label": 1246,
+        "recipe_packet_label": 1246,
+        "recipe_packet_server_tick": 1407,
+        "pawn_simulation_tick_candidate": 1409,
+        "weapon_simulation_tick_candidate": 1409,
+        "pawn_and_weapon_simulation_candidates_equal": true,
+        "entity_packet_label_candidate": 1248,
+        "source_active_wire_handle": 6324702,
+        "native_active_wire_handle": 10928604,
+        "source_component_identity_matches": false,
+        "offset_fitted": false,
+        "previous_animation_update_tick_candidate": 1408
+      },
+      "native_clock": {
+        "schema": "paired-observation-global-clock.2000946.v1",
+        "before": {
+          "pointer": 3282965889168,
+          "frame_candidate": 959,
+          "tick_candidate": 1409,
+          "time_candidate": 22.007980346679688
+        },
+        "after": {
+          "pointer": 3282965889168,
+          "frame_candidate": 959,
+          "tick_candidate": 1409,
+          "time_candidate": 22.007980346679688
+        },
+        "native_graph_member": false,
+        "bone_evaluation_timestamp_qualified": false
+      },
+      "native_weapon_model": "weapons/models/knife/knife_default_ct/weapon_knife_default_ct.vmdl",
+      "native_recipe": {
+        "schema": "paired-resident-recipe-observation.2000946.v1",
+        "native_graph_member": false,
+        "version": 65539,
+        "active_slot": 7,
+        "bytes": 64,
+        "data_hex": "7f050000540300b81f00c0ff0080d9ffe5ff00000084f8fb070000cc0380c8030000300fe0730f00da03000f10fe01f60001030000140000200018081c14ff04",
+        "sha256": "233BFF92C49A81857B4EF346DAD88DDB50F3B8C4C71E667018917F0CBE862A26",
+        "full_recipe_and_pose_bracket_equal": true,
+        "bone_evaluation_epoch_qualified": false,
+        "dynamic_container_layout_qualified": false
+      },
+      "typed_primitive_binding": {
+        "schema": "loaded-simulation-time-primitive-binding.2000946.v1",
+        "native_graph_member": false,
+        "proof": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\typed-identity-heldout-2000946-v1\\schema-primitive-types.json",
+          "bytes": 3730,
+          "sha256": "C899B9423886297641F53C9173F28EA3C4B2F7D737B57BCBB2254669445DB517"
+        },
+        "type_name": "float32",
+        "read_width_bytes": 4,
+        "primitive_representation_qualified": true,
+        "bone_evaluation_timestamp_qualified": false
+      }
+    },
+    {
+      "source_state_comparison": {
+        "demo_label": 1246,
+        "recipe_packet_label": 1246,
+        "recipe_packet_server_tick": 1407,
+        "pawn_simulation_tick_candidate": 1409,
+        "weapon_simulation_tick_candidate": 1409,
+        "pawn_and_weapon_simulation_candidates_equal": true,
+        "entity_packet_label_candidate": 1248,
+        "source_active_wire_handle": 6324702,
+        "native_active_wire_handle": 10928604,
+        "source_component_identity_matches": false,
+        "offset_fitted": false,
+        "previous_animation_update_tick_candidate": 1408
+      },
+      "native_clock": {
+        "schema": "paired-observation-global-clock.2000946.v1",
+        "before": {
+          "pointer": 3282965889168,
+          "frame_candidate": 960,
+          "tick_candidate": 1409,
+          "time_candidate": 22.009933471679688
+        },
+        "after": {
+          "pointer": 3282965889168,
+          "frame_candidate": 960,
+          "tick_candidate": 1409,
+          "time_candidate": 22.009933471679688
+        },
+        "native_graph_member": false,
+        "bone_evaluation_timestamp_qualified": false
+      },
+      "native_weapon_model": "weapons/models/knife/knife_default_ct/weapon_knife_default_ct.vmdl",
+      "native_recipe": {
+        "schema": "paired-resident-recipe-observation.2000946.v1",
+        "native_graph_member": false,
+        "version": 65539,
+        "active_slot": 7,
+        "bytes": 64,
+        "data_hex": "7f050000540300b81f00c0ff0080d9ffe5ff00000084f8fb070000cc0380c8030000300fe0730f00da03000f10fe01f60001030000140000200018081c14ff04",
+        "sha256": "233BFF92C49A81857B4EF346DAD88DDB50F3B8C4C71E667018917F0CBE862A26",
+        "full_recipe_and_pose_bracket_equal": true,
+        "bone_evaluation_epoch_qualified": false,
+        "dynamic_container_layout_qualified": false
+      },
+      "typed_primitive_binding": {
+        "schema": "loaded-simulation-time-primitive-binding.2000946.v1",
+        "native_graph_member": false,
+        "proof": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\typed-identity-heldout-2000946-v1\\schema-primitive-types.json",
+          "bytes": 3730,
+          "sha256": "C899B9423886297641F53C9173F28EA3C4B2F7D737B57BCBB2254669445DB517"
+        },
+        "type_name": "float32",
+        "read_width_bytes": 4,
+        "primitive_representation_qualified": true,
+        "bone_evaluation_timestamp_qualified": false
+      }
+    },
+    {
+      "source_state_comparison": {
+        "demo_label": 1246,
+        "recipe_packet_label": 1246,
+        "recipe_packet_server_tick": 1407,
+        "pawn_simulation_tick_candidate": 1409,
+        "weapon_simulation_tick_candidate": 1409,
+        "pawn_and_weapon_simulation_candidates_equal": true,
+        "entity_packet_label_candidate": 1248,
+        "source_active_wire_handle": 6324702,
+        "native_active_wire_handle": 10928604,
+        "source_component_identity_matches": false,
+        "offset_fitted": false,
+        "previous_animation_update_tick_candidate": 1408
+      },
+      "native_clock": {
+        "schema": "paired-observation-global-clock.2000946.v1",
+        "before": {
+          "pointer": 3282965889168,
+          "frame_candidate": 961,
+          "tick_candidate": 1409,
+          "time_candidate": 22.011886596679688
+        },
+        "after": {
+          "pointer": 3282965889168,
+          "frame_candidate": 961,
+          "tick_candidate": 1409,
+          "time_candidate": 22.011886596679688
+        },
+        "native_graph_member": false,
+        "bone_evaluation_timestamp_qualified": false
+      },
+      "native_weapon_model": "weapons/models/knife/knife_default_ct/weapon_knife_default_ct.vmdl",
+      "native_recipe": {
+        "schema": "paired-resident-recipe-observation.2000946.v1",
+        "native_graph_member": false,
+        "version": 65539,
+        "active_slot": 7,
+        "bytes": 64,
+        "data_hex": "7f050000540300b81f00c0ff0080d9ffe5ff00000084f8fb070000cc0380c8030000300fe0730f00da03000f10fe01f60001030000140000200018081c14ff04",
+        "sha256": "233BFF92C49A81857B4EF346DAD88DDB50F3B8C4C71E667018917F0CBE862A26",
+        "full_recipe_and_pose_bracket_equal": true,
+        "bone_evaluation_epoch_qualified": false,
+        "dynamic_container_layout_qualified": false
+      },
+      "typed_primitive_binding": {
+        "schema": "loaded-simulation-time-primitive-binding.2000946.v1",
+        "native_graph_member": false,
+        "proof": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\typed-identity-heldout-2000946-v1\\schema-primitive-types.json",
+          "bytes": 3730,
+          "sha256": "C899B9423886297641F53C9173F28EA3C4B2F7D737B57BCBB2254669445DB517"
+        },
+        "type_name": "float32",
+        "read_width_bytes": 4,
+        "primitive_representation_qualified": true,
+        "bone_evaluation_timestamp_qualified": false
+      }
+    },
+    {
+      "source_state_comparison": {
+        "demo_label": 1246,
+        "recipe_packet_label": 1246,
+        "recipe_packet_server_tick": 1407,
+        "pawn_simulation_tick_candidate": 1409,
+        "weapon_simulation_tick_candidate": 1409,
+        "pawn_and_weapon_simulation_candidates_equal": true,
+        "entity_packet_label_candidate": 1248,
+        "source_active_wire_handle": 6324702,
+        "native_active_wire_handle": 10928604,
+        "source_component_identity_matches": false,
+        "offset_fitted": false,
+        "previous_animation_update_tick_candidate": 1408
+      },
+      "native_clock": {
+        "schema": "paired-observation-global-clock.2000946.v1",
+        "before": {
+          "pointer": 3282965889168,
+          "frame_candidate": 962,
+          "tick_candidate": 1409,
+          "time_candidate": 22.013839721679688
+        },
+        "after": {
+          "pointer": 3282965889168,
+          "frame_candidate": 962,
+          "tick_candidate": 1409,
+          "time_candidate": 22.013839721679688
+        },
+        "native_graph_member": false,
+        "bone_evaluation_timestamp_qualified": false
+      },
+      "native_weapon_model": "weapons/models/knife/knife_default_ct/weapon_knife_default_ct.vmdl",
+      "native_recipe": {
+        "schema": "paired-resident-recipe-observation.2000946.v1",
+        "native_graph_member": false,
+        "version": 65539,
+        "active_slot": 7,
+        "bytes": 64,
+        "data_hex": "7f050000540300b81f00c0ff0080d9ffe5ff00000084f8fb070000cc0380c8030000300fe0730f00da03000f10fe01f60001030000140000200018081c14ff04",
+        "sha256": "233BFF92C49A81857B4EF346DAD88DDB50F3B8C4C71E667018917F0CBE862A26",
+        "full_recipe_and_pose_bracket_equal": true,
+        "bone_evaluation_epoch_qualified": false,
+        "dynamic_container_layout_qualified": false
+      },
+      "typed_primitive_binding": {
+        "schema": "loaded-simulation-time-primitive-binding.2000946.v1",
+        "native_graph_member": false,
+        "proof": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\typed-identity-heldout-2000946-v1\\schema-primitive-types.json",
+          "bytes": 3730,
+          "sha256": "C899B9423886297641F53C9173F28EA3C4B2F7D737B57BCBB2254669445DB517"
+        },
+        "type_name": "float32",
+        "read_width_bytes": 4,
+        "primitive_representation_qualified": true,
+        "bone_evaluation_timestamp_qualified": false
+      }
+    }
+  ],
+  "candidate_validation_not_run": true,
+  "findings": [
+    "Loaded schema objects name m_flSimulationTime and m_flAnimTime as float32and m_iHealth as a distinct int32positive control. All share builtin-type RTTI verified against the actual installed schemasystem.dll. The playback process independently repeats that proof.",
+    "The new untouched recording uses fast and slow cadences,three repetitions each,with no per-repeat primary spawning. It is distinct from the training DEM. All1351native recipes match one unchanged readhead packet.",
+    "The frozen identity gate correctly fails:five samples at the first label1246of the second seek compare the knife against a future AK packet selected by simulation time1409. The next packet1247has simulation time1408and the correct knife. No other sample mismatches.",
+    "All174required focus labels are present,but the original gate requires every accepted sample to match,so no pass is claimed and the fresh candidate stage has not run. No threshold,offset or row filter was changed.",
+    "Next test actual normal playback before the desired measurement label. The current engine embeds demo_step_tick with help Play for N ticks (default=1) and then pause. A bounded normal-step preroll may initialize state without another fast seek;its native semantics must be tested. Preserve every measurement label and all source/identity guards."
+  ],
+  "tests": {
+    "passed": 31,
+    "scope": "Loaded primitive positive/negative controls,unchanged single-primary runner,typed-reader failure cleanup and metadata immutability,float32precision,mandatory focus coverage,recipe/clock/component guards and existing pose metrics."
+  },
+  "retention_reason": "The failed independent capture and complete1351-row audits remain active regression evidence for the seek-initialization investigation. Keep the exact new control DEM,source/designs,type proofs and five complete failing samples. No raw frames,full field dump files or runtime/DLL copies were produced;temporary source query files were removed normally.",
+  "candidate_unchanged": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\opening-history-body-cohort-2000946-v1\\candidate.dem",
+    "bytes": 23549277,
+    "sha256": "B32E2A5F1A98E294B2D849AAC093197D0748BB67D101DBA9DB8B9B9489671A14"
+  },
+  "frames_saved": 0,
+  "engine_function_calls": 0,
+  "process_memory_writes": 0,
+  "dll_injection": false,
+  "all_owned_processes_closed": true,
+  "full_converter_qualified": false,
+  "promoted": false
+}

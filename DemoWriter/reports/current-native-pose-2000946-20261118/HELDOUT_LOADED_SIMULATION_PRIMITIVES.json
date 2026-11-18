@@ -1,0 +1,98 @@
+{
+  "schema": "loaded-simulation-primitive-types.2000946.v1",
+  "producer": {
+    "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\qualify_simulation_primitive_types_2000946_v1.py",
+    "bytes": 6114,
+    "sha256": "3EEA134870C3735AC0C5A9F64A0E75AD6C13923DBECE3A111131D8EDF6BDF583"
+  },
+  "client": {
+    "base": 140725043789824,
+    "image_size": 43569152,
+    "path": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\bin\\win64\\client.dll",
+    "bytes": 39141528,
+    "sha256": "39DE4A6D1881EBF9726A43FFCB1E05CE12D007750053AFC52EED5A97B7D21C7D"
+  },
+  "owned_process_birth_filetime": 134394824247739273,
+  "fields": [
+    {
+      "schema_class": "C_BaseEntity",
+      "field": "m_iHealth",
+      "offset": 844,
+      "field_record_rva": "0x21e7770",
+      "type_object": 140727940559616,
+      "type_name": "int32",
+      "type_object_raw32_hex": "c089e6c6fd7f0000f0101a88fb020000d030e8c6fd7f00000005000000000000",
+      "vtable": 140727940450752,
+      "owner_module": {
+        "name": "schemasystem.dll",
+        "base": 140727940087808,
+        "image_size": 520192,
+        "path": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\bin\\win64\\schemasystem.dll",
+        "bytes": 445592,
+        "sha256": "FDDB9D8A70C752AE913DA3E7E80DC2392EE4502E678E56FF3EE831E63529CD2D"
+      },
+      "type_rtti": {
+        "name": ".?AVCSchemaType_Builtin@@",
+        "locator_rva": 374928,
+        "locator_hex": "010000000000000000000000405d060030bb050090b80500",
+        "type_descriptor_rva": 417088,
+        "file_matches_loaded": true
+      }
+    },
+    {
+      "schema_class": "C_BaseEntity",
+      "field": "m_flAnimTime",
+      "offset": 948,
+      "field_record_rva": "0x21e7a30",
+      "type_object": 140727940559776,
+      "type_name": "float32",
+      "type_object_raw32_hex": "c089e6c6fd7f0000b0181a88fb020000d030e8c6fd7f00000005000000000000",
+      "vtable": 140727940450752,
+      "owner_module": {
+        "name": "schemasystem.dll",
+        "base": 140727940087808,
+        "image_size": 520192,
+        "path": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\bin\\win64\\schemasystem.dll",
+        "bytes": 445592,
+        "sha256": "FDDB9D8A70C752AE913DA3E7E80DC2392EE4502E678E56FF3EE831E63529CD2D"
+      },
+      "type_rtti": {
+        "name": ".?AVCSchemaType_Builtin@@",
+        "locator_rva": 374928,
+        "locator_hex": "010000000000000000000000405d060030bb050090b80500",
+        "type_descriptor_rva": 417088,
+        "file_matches_loaded": true
+      }
+    },
+    {
+      "schema_class": "C_BaseEntity",
+      "field": "m_flSimulationTime",
+      "offset": 952,
+      "field_record_rva": "0x21e7a50",
+      "type_object": 140727940559776,
+      "type_name": "float32",
+      "type_object_raw32_hex": "c089e6c6fd7f0000b0181a88fb020000d030e8c6fd7f00000005000000000000",
+      "vtable": 140727940450752,
+      "owner_module": {
+        "name": "schemasystem.dll",
+        "base": 140727940087808,
+        "image_size": 520192,
+        "path": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\bin\\win64\\schemasystem.dll",
+        "bytes": 445592,
+        "sha256": "FDDB9D8A70C752AE913DA3E7E80DC2392EE4502E678E56FF3EE831E63529CD2D"
+      },
+      "type_rtti": {
+        "name": ".?AVCSchemaType_Builtin@@",
+        "locator_rva": 374928,
+        "locator_hex": "010000000000000000000000405d060030bb050090b80500",
+        "type_descriptor_rva": 417088,
+        "file_matches_loaded": true
+      }
+    }
+  ],
+  "qualified": true,
+  "engine_calls": 0,
+  "process_memory_writes": 0,
+  "bone_evaluation_timestamp_qualified": false,
+  "producer_unchanged": true
+}

@@ -5,6 +5,7 @@ source_body_history_admission_v1.py text eol=lf
 inspect_source_motion_windows_v1.py text eol=lf
 audit_native_recipe_epochs_v1.py text eol=lf
 audit_component_state_epochs_v1.py text eol=lf
+qualify_component_identity_epoch_v1.py text eol=lf
 qualify_opening_body_history_v1.py text eol=lf
 build_opening_history_body_cohort_v1.py text eol=lf
 audit_opening_history_native_v1.py text eol=lf

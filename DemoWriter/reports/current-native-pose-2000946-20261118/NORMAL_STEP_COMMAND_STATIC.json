@@ -1,0 +1,14 @@
+{
+  "schema": "normal-demo-step-command-static.2000946.v1",
+  "engine": {
+    "path": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\bin\\win64\\engine2.dll",
+    "bytes": 7457432,
+    "sha256": "604E3D5420023826991C7C0AC575229B39E505912F7AE0D5EA5B82900970F79E"
+  },
+  "command": "demo_step_tick",
+  "help": "Play for N ticks (default=1) and then pause.",
+  "command_file_offset": 6046512,
+  "help_file_offset": 6046464,
+  "native_command_semantics_qualified": false,
+  "qualification": "Current installed binary command/help strings only;actual command availability and native step behavior have not yet been tested."
+}
