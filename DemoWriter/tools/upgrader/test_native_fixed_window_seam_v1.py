@@ -1,6 +1,6 @@
 import copy
 import unittest
-from .native_fixed_window_seam_v1 import select_window,calibrate,compare,METRICS
+from .native_fixed_window_seam_v1 import select_window,calibrate,compare,METRICS,observed_label_rate
 
 
 class FixedWindowSeamTests(unittest.TestCase):
@@ -44,6 +44,16 @@ class FixedWindowSeamTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'lead-in'):self.select(window=dict(self.window,labels=[20,29]))
         with self.assertRaisesRegex(ValueError,'coverage'):
             calibrate(self.select(window=dict(self.window,minimum_pairs=11)),self.envelope)
+
+    def test_native_startup_spike_cannot_turn_into_a_permissive_envelope(self):
+        rule=dict(self.envelope,maximum_genuine_metrics={k:1 for k in METRICS})
+        window=self.select();window['rows'][0]['metrics']['root_relative_max_angle_degrees']=27
+        with self.assertRaisesRegex(ValueError,'sanity ceilings'):calibrate(window,rule)
+
+    def test_measured_playback_rate_uses_source_labels_and_wall_time(self):
+        observation=dict(running_windows=[dict(rows=[dict(demo_label=100,elapsed_wall_seconds=.1),
+            dict(demo_label=164,elapsed_wall_seconds=1.1)])])
+        self.assertEqual(observed_label_rate(observation),64)
 
 
 if __name__=='__main__':unittest.main()

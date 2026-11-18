@@ -47,13 +47,20 @@ class SourceBodyAimValues:
         # Validate all external selections before mutating either state machine.
         action=source_action(kind,phase,silent_reload=silent_reload)
         flags=self.events.derive(action,samples)
+        deploy_samples=[time for name,time in samples if name in self.events.deploy]
+        body_deploy_completed=action=='action_deploy'and bool(deploy_samples)and all(t==65535 for t in deploy_samples)
+        if body_deploy_completed:
+            # A body deployment can finish before the viewmodel draw phase.
+            # Do not restart the action blend after its ending event expires.
+            action='';flags=self.events.derive(action,samples)
         self.context.contexts.get(weapon,previous=self.context.snapshot()['context'])
         current=self.context.advance(tick,pawn_wire=pawn_wire,weapon=weapon)
         fields=self.overlay.step(self.interval,current,
             **{k:flags[k]for k in ('hand_enabled','action_active','action_ending')})
         fields.update({'member97.raw3':current['category'],'member98.raw5':current['type']})
         self.last=dict(tick=tick,pawn_wire=pawn_wire,weapon=weapon,kind=kind,phase=phase,
-                       source_action=action,fields=fields,event_inputs=flags,context=current)
+                       source_action=action,fields=fields,event_inputs=flags,context=current,
+                       body_deploy_completed=body_deploy_completed)
         return copy.deepcopy(self.last)
 
     def snapshot(self):

@@ -46,5 +46,13 @@ class SourceBodyAimTests(unittest.TestCase):
             with self.assertRaises(ValueError):b.advance(10,samples=[(name,1000)],**kwargs)
             self.assertEqual(b.snapshot(),before)
 
+    def test_completed_body_draw_cannot_restart_a_longer_viewmodel_draw(self):
+        b,name=self.model();b.events.deploy[name]=dict(disable_until_seconds=.3)
+        b.advance(10,pawn_wire=123,weapon='weapon_ak47',kind='gun',phase='draw',samples=[(name,40000)])
+        row=b.advance(11,pawn_wire=123,weapon='weapon_ak47',kind='gun',phase='draw',samples=[(name,65535)])
+        self.assertTrue(row['body_deploy_completed']);self.assertEqual(row['fields']['member84.raw8'],0)
+        row=b.advance(12,pawn_wire=123,weapon='weapon_ak47',kind='gun',phase='draw',samples=[(name,65535),(name,1000)])
+        self.assertFalse(row['body_deploy_completed']);self.assertGreater(row['fields']['member84.raw8'],0)
+
 
 if __name__=='__main__':unittest.main()

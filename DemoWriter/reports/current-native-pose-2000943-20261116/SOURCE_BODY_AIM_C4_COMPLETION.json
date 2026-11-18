@@ -1,0 +1,60 @@
+{
+  "schema": "source-body-aim-c4-completion-summary.2000943.v1",
+  "source": {
+    "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\source_body_aim_values_v1.py",
+    "bytes": 4012,
+    "sha256": "AEB9543983BDA568F28763CE5972D0088C3FF46336395FE8FCB8E0FBE0B0C1DE"
+  },
+  "native_c4_draw_proof": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\native-c4-body-action-completion-2000943-v2\\probe.json",
+    "bytes": 28467,
+    "sha256": "B6FB8CEC457D4CB59C19DAB5AD5F3A03393FD45DE133C8B9A797C6C7FEF98216"
+  },
+  "native_c4_field84_checks": 111,
+  "native_c4_field84_mismatches": 0,
+  "original_phase_mapping_mismatches": 19,
+  "rule": "When every sampled deployment template has completed, the body action finishes even if the source viewmodel draw phase continues. A fresh active draw alongside a completed one remains active.",
+  "other_control_proofs": [
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-body-aim-values-calibration-2000943-v2\\proof.json",
+      "bytes": 9969,
+      "sha256": "32A8621EE033D7A7F9FD42DFCE4D0EF46BBA66199E1338B83C8423D0991794C3"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-body-aim-values-heldout-2000943-v2\\proof.json",
+      "bytes": 7627,
+      "sha256": "19C5B86D63342CB5DFA6051E8854935E0F2D5972AB4FB47851A7FCDE263CDA32"
+    }
+  ],
+  "other_exact_fields": 121491,
+  "other_exact_published_updates": 13499,
+  "whole_living_pawn_probe": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\full-pawn302-source-body-aim-values-2000943-v2\\probe.json",
+    "bytes": 7783,
+    "sha256": "783F2D35DDCC3DA87F85FD1810858F82FA2FC445B78F7B1D729DBF7132C27420"
+  },
+  "whole_living_pawn_updates": 5287,
+  "old_prefix_identical_payloads": 590,
+  "source_phase_export": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-current-body-actions-r22-302-2000943-v1\\302-21-body-actions.json",
+    "bytes": 22744,
+    "sha256": "FDF9CAF30253B0F9BA0EF5A36B0CA257FCB5F184A386CD0B5BC8A2F4CFC87EB0"
+  },
+  "known_current_phase_with_outgoing_graft_gap": 1,
+  "current_scalar_trace_constructible": true,
+  "whole_timeline_demo_emitted": false,
+  "limitations": [
+    "Source actions/current grip contexts are predicted; existing body clips,times,topologies and other common fields remain inputs.",
+    "The incoming phase is available at2739 while the outgoing C4 clock remains unqualified; no outgoing weapon graft gap was waived.",
+    "The complete living302 timeline has no dead/version0 reset. Other pawn death/allocation policies remain to be tested.",
+    "Current codec refuses task0 in a later genuine C4 idle recipe at1390, outside the111tick draw proof; extend only from verified current native layout before scoring that wider control.",
+    "Full pawn demo emission/resident-bit audits/native validation and full production integration remain required."
+  ],
+  "producer": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\summarize_warmed_seam_and_c4_2000943_v1.py",
+    "bytes": 5602,
+    "sha256": "3CD089EA071379BF3D6CFA91B627982FC351BF15E81A15ECAE73AB678615048B"
+  },
+  "conversion_qualified": false,
+  "promoted": false
+}

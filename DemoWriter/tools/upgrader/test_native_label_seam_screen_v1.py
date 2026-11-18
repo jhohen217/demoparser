@@ -74,6 +74,8 @@ class NativeLabelSeamScreenTests(unittest.TestCase):
         baseline=dict(producer='capture',reader='reader',runtime='runtime',running_metrics='metrics',
                       requested_observer_modes=[3],fast_mode=True)
         same_capture(baseline,baseline)
+        with self.assertRaisesRegex(ValueError,'observation budget'):
+            same_capture(baseline,dict(baseline,run_sample_limit=2500))
         for key,value in [('requested_observer_modes',[2]),('fast_mode',False),('reader','different')]:
             with self.subTest(key=key):
                 with self.assertRaisesRegex(ValueError,'Same capture'):same_capture(baseline,dict(baseline,**{key:value}))

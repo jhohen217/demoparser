@@ -23,6 +23,15 @@ METRICS={
 }
 
 
+def observed_label_rate(observation):
+    rows=observation['running_windows'][0]['rows']
+    io.require(len(rows)>=2,'Running rate needs multiple observations')
+    elapsed=rows[-1]['elapsed_wall_seconds']-rows[0]['elapsed_wall_seconds']
+    delta=rows[-1]['demo_label']-rows[0]['demo_label']
+    io.require(elapsed>0 and delta>0,'Positive observed running span required')
+    return delta/elapsed
+
+
 def select_window(audit,rules,window,start):
     lo,hi=window['labels']
     io.require(type(lo)is int and type(hi)is int and start+rules['seek_warmup_labels']<lo<=hi,
@@ -62,6 +71,9 @@ def calibrate(window,rule):
     result={}
     for key,values in groups.items():
         maxima={k:max(r[k]for r in values)for k in METRICS}
+        if rule.get('maximum_genuine_metrics'):
+            io.require(all(maxima[k]<=rule['maximum_genuine_metrics'][k]for k in METRICS),
+                       'Genuine reference exceeds predeclared sanity ceilings')
         result[key]=dict(pairs=len(values),covered=len(values)>=rule['minimum_pairs_per_group'],
                          genuine_maxima=maxima,
                          limits={k:rule['multiplier']*v+rule[METRICS[k]]for k,v in maxima.items()})
@@ -99,21 +111,28 @@ def main(argv=None):
     from .native_pose_repeatability_v1 import samples
     samples(observation)
     capture=plan['capture']
+    mode='reference'if a.mode=='calibrate'else'candidate'
+    section=plan[mode]
+    label_rate=observed_label_rate(observation)
+    if capture.get('maximum_demo_labels_per_second')is not None:
+        io.require(label_rate<=capture['maximum_demo_labels_per_second'],
+                   'Playback did not meet the planned slower observation rate')
     io.require(observation['requested_observer_modes']==[capture['camera']]and
                observation['fixed_frame_time']==capture['frame_time']and observation['fps_limit']==capture['fps_limit']and
                observation['observer_preroll_ticks']==capture['observer_preroll_ticks']and
                len(observation['running_windows'])==1 and
                observation['running_windows'][0]['timescale']==capture['run_timescale']and
-               observation['running_windows'][0]['wall_seconds']==capture['run_seconds'],
+               observation['running_windows'][0]['wall_seconds']==section.get('run_seconds',capture['run_seconds']),
                'Capture settings differ from the predeclared plan')
-    mode='reference'if a.mode=='calibrate'else'candidate'
-    section=plan[mode]
+    io.require(observation['running_windows'][0]['sample_limit']==capture.get('sample_limit',1000),
+               'Running observation budget differs from the plan')
     io.require(audit['candidate']==section['demo']and
                observation['running_windows'][0]['requested_tick']==section['start'],
                'Observed demo/start differs from the plan')
     window=select_window(audit,plan['eligibility'],section['window'],section['start'])
     result=dict(schema='fixed-window-source-conditioned-native-seam-screen.v1',mode=a.mode,
                 producer=io.pin(__file__),plan=pr,audit=ar,window=window,metrics=list(METRICS),
+                observed_demo_labels_per_second=label_rate,
                 conversion_qualified=False,renderer_qualified=False,promoted=False,limitations=plan['limitations'])
     if a.mode=='calibrate':
         io.require(a.calibration is None and observation['schema']=='owned-readonly-genuine-control-playback.2000943.v1'and

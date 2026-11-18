@@ -49,6 +49,7 @@ def main(argv=None):
     parser.add_argument('--map-before', action='store_true', help='Observe that receipt original for a missing-model control')
     parser.add_argument('--run-seconds', type=float, default=0, help='Bounded running numeric window after each paused sample')
     parser.add_argument('--run-timescale', type=float, default=.25)
+    parser.add_argument('--run-sample-limit',type=int,default=1000,help='Bounded numeric observations per running window (1..6000)')
     parser.add_argument('--label-boundaries',action='store_true',help='Measure first accepted poses across running demo labels')
     parser.add_argument('--seek-timescale',type=float,default=1,help='Playback rate after seek until the paused observation')
     parser.add_argument('--observer-modes',type=int,nargs='+',choices=[IN_EYE,CHASE],default=[CHASE],help='Requested modes: 2=in-eye, 3=chase')
@@ -98,6 +99,7 @@ def main(argv=None):
     io.require(0 <= args.settle <= 5, 'Bounded paused rendering interval required')
     io.require(0 <= args.run_seconds <= 30 and .1 <= args.run_timescale <= 1,
                'Bounded running window and playback rate required')
+    io.require(1<=args.run_sample_limit<=6000,'Bounded running sample count required')
     io.require(.001<=args.seek_timescale<=1 and len(args.observer_modes)==len(set(args.observer_modes)),
                'Bounded seek rate and unique observer modes required')
     io.require(args.observer_modes==[CHASE] or args.follow_player or args.weapon_probe_plan,'Explicit follow player required for camera comparisons')
@@ -205,6 +207,7 @@ def main(argv=None):
     if args.observer_preroll_ticks:
         report['observer_preroll_source']=io.pin(Path(__file__).with_name('observer_preroll_2000943_v1.py'))
     report['fixed_frame_time']=args.fixed_frame_time
+    report['run_sample_limit']=args.run_sample_limit
     report['fps_limit']=args.fps_limit
     if fps_recovery_ref:report['fps_limit_recovery_source']=fps_recovery_ref
     task_resource_names=None
@@ -545,7 +548,7 @@ def main(argv=None):
                 label_tracker=LabelPoseTracker()
                 refused=collections.Counter();send('demo_timescale '+str(args.run_timescale),'demo_resume')
                 begin=time.monotonic();deadline=begin+args.run_seconds
-                while time.monotonic()<deadline and len(window['rows'])<1000:
+                while time.monotonic()<deadline and len(window['rows'])<args.run_sample_limit:
                     try:
                         clock_before=observer.demo_clock()
                         follow_before=observer.observer_target(local);local=follow_before['local']
@@ -589,8 +592,8 @@ def main(argv=None):
                 end_labels=re.findall(r'Marked tick (\d+) in',end_text)
                 window.update(refusals=dict(refused),paused_end_clock_before=end_before,paused_end_clock_after=end_after,
                               paused_end_console_labels=[int(x) for x in end_labels],
-                              actual_wall_seconds=round(time.monotonic()-begin,6),sample_limit=1000,
-                              sample_limit_reached=len(window['rows'])>=1000,
+                              actual_wall_seconds=round(time.monotonic()-begin,6),sample_limit=args.run_sample_limit,
+                              sample_limit_reached=len(window['rows'])>=args.run_sample_limit,
                               paused_end_clock_matches_console=len(end_labels)==1 and
                               end_before['normalized_tick_readonly_candidate']==int(end_labels[0])==
                               end_after['normalized_tick_readonly_candidate'])

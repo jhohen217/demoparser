@@ -1,0 +1,148 @@
+{
+  "schema": "warmed-c4-cutover-screen-summary.2000943.v1",
+  "plan": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-birth-genuine-c4-screen-2000943-v7\\plan.json",
+    "bytes": 4782,
+    "sha256": "DCD4475085BCDB3F9E3BB5238229F5C5A8A3EBD646FA6383EE8062D10ECFDD0D"
+  },
+  "calibration": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-birth-genuine-c4-screen-2000943-v7\\calibration.json",
+    "bytes": 200112,
+    "sha256": "0426F38435A43173709CF01684BDCB2943CEAF937EFED4975DCF889C337C1702"
+  },
+  "comparison": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-birth-genuine-c4-screen-2000943-v7\\comparison.json",
+    "bytes": 48681,
+    "sha256": "F53581991B53262E2E7B2A56A93591DD99121E6F1A45F7AD8033373913448AEE"
+  },
+  "genuine_pairs": 88,
+  "candidate_pairs": 10,
+  "all_four_metrics_within_frozen_limits": true,
+  "candidate_maxima": {
+    "root_relative_max_joint_step": 0.023027428812090498,
+    "root_relative_max_joint_angle_degrees": 0.09898738438093421,
+    "root_relative_max_bone_step": 0.026364944503889442,
+    "root_relative_max_angle_degrees": 0.09899215459112509
+  },
+  "genuine_groups": {
+    "agents/models/tm_phoenix/tm_phoenix.vmdl|weapons/models/c4/weapon_c4.vmdl|FB4C9DDB3F4A7E65C4D2BBFB687CC94C9289564D827D5CD129800470EE725DE8|standing|0": {
+      "pairs": 88,
+      "covered": true,
+      "genuine_maxima": {
+        "root_relative_max_joint_step": 0.04429184658029073,
+        "root_relative_max_joint_angle_degrees": 0.29021255877128443,
+        "root_relative_max_bone_step": 0.054101813484463225,
+        "root_relative_max_angle_degrees": 0.2902181866232527
+      },
+      "limits": {
+        "root_relative_max_joint_step": 0.04660643890930527,
+        "root_relative_max_joint_angle_degrees": 0.30572318670984866,
+        "root_relative_max_bone_step": 0.05690690415868639,
+        "root_relative_max_angle_degrees": 0.3057290959544154
+      }
+    }
+  },
+  "reference_rate": 6.378986866791745,
+  "candidate_rate": 6.399799221985193,
+  "failed_fixed_clock_attempts": [
+    {
+      "comparison": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-birth-genuine-c4-screen-2000943-v2\\comparison.json",
+        "bytes": 43605,
+        "sha256": "D59B7C8038DDDF373B40D484ED9501530863263B475E930637F93C2A6D5EFA7A"
+      },
+      "passed": false,
+      "coverage": false,
+      "eligible_pairs": 8,
+      "missing": [
+        1758
+      ],
+      "classes": {
+        "excluded": 1,
+        "within_genuine_envelope": 8
+      }
+    },
+    {
+      "comparison": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-birth-genuine-c4-screen-2000943-v3\\comparison.json",
+        "bytes": 43597,
+        "sha256": "1D3F645372BBD92F21C60F33347E650411588DFE18300BC508910950EBFD9EA0"
+      },
+      "passed": false,
+      "coverage": false,
+      "eligible_pairs": 8,
+      "missing": [
+        1766
+      ],
+      "classes": {
+        "within_genuine_envelope": 8,
+        "excluded": 1
+      }
+    },
+    {
+      "comparison": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-birth-genuine-c4-screen-2000943-v4\\comparison.json",
+        "bytes": 43602,
+        "sha256": "C751AF689B5E643212CF1E38A221DC94E2706F2411BC820C2BD0FA8146866EBE"
+      },
+      "passed": false,
+      "coverage": false,
+      "eligible_pairs": 8,
+      "missing": [
+        1760
+      ],
+      "classes": {
+        "within_genuine_envelope": 8,
+        "excluded": 1
+      }
+    }
+  ],
+  "earlier_unscored_switch_identity_audit": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-birth-slow-candidate-c4-native-2000943-v2\\source-audit.json",
+    "bytes": 4441832,
+    "sha256": "E456FEDE2E61DCDA9805841D9A139B50B3DB694A195D5DF3080E373455D329C6"
+  },
+  "earlier_unscored_switch_identity_mismatches": [
+    {
+      "label": 1772,
+      "source": 934129,
+      "native": 13631990
+    },
+    {
+      "label": 1772,
+      "source": 934129,
+      "native": 13631990
+    },
+    {
+      "label": 1772,
+      "source": 934129,
+      "native": 13631990
+    }
+  ],
+  "settings": {
+    "fixed_frame_time": null,
+    "fps_limit": 32,
+    "run_timescale": 0.1,
+    "running_lead_in_source_labels": 32,
+    "reference_seconds": 24,
+    "candidate_seconds": 8,
+    "sample_limit": 2500
+  },
+  "exclusions_retained": true,
+  "frames_saved": 0,
+  "scope": "Local stationary C4 cutover only, source-conditioned current model/rig and all joint/all-bone metrics. Normal-time slow playback; not a generalization of fixed-clock absolute-pose repeatability.",
+  "limits": [
+    "Limits were frozen before the fresh candidate process; no candidate value fits them.",
+    "Three fixed-clock attempts failed coverage, not measured metric limits. A1000sample normal-time run also ended early.",
+    "A later C4-to-AK switch has3 identity mismatches in the longer collection; retain that action-clock issue for broader qualification.",
+    "World motion is taken from recorded source origins, separate from native skeletal root movement.",
+    "No full original-pose, all-pawn, action/seam, visibility, lighting or renderer qualification."
+  ],
+  "producer": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\summarize_warmed_seam_and_c4_2000943_v1.py",
+    "bytes": 5602,
+    "sha256": "3CD089EA071379BF3D6CFA91B627982FC351BF15E81A15ECAE73AB678615048B"
+  },
+  "conversion_qualified": false,
+  "promoted": false
+}

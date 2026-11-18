@@ -132,6 +132,8 @@ def load_audit(path):
 
 
 def same_capture(reference,observation):
+    io.require(reference.get('run_sample_limit',1000)==observation.get('run_sample_limit',1000),
+               'Same running observation budget required')
     io.require(all(reference[k]==observation[k] for k in
                    ('producer','reader','runtime','running_metrics','requested_observer_modes','fast_mode')),
                'Same capture program, metrics, camera, read mode and runtime required')

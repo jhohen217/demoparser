@@ -1,0 +1,128 @@
+{
+  "schema": "warmed-seam-source-body-retention-summary.v1",
+  "plan": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\warmed-seam-source-body-retirement-2000943-v1\\plan.json",
+    "bytes": 6356,
+    "sha256": "36970E90FF79E4B588DE1FD43A70E2E678C12E82AD0609744D602DFE0703D68F"
+  },
+  "result": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\warmed-seam-source-body-retirement-2000943-v1\\result.json",
+    "bytes": 969,
+    "sha256": "E25468E9ECA63FB4B92DCCB009530F43D4DCD0F7305D6D80A8E39E0D6F581D14"
+  },
+  "deleted_bytes": 5022747.0,
+  "deleted": [
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-action-aim-overlay-probe-2000943-v1\\temporary-body.csv",
+      "bytes": 4419911,
+      "sha256": "084F8DC9FAFD0E1C98B02EF6D4AA0A21ECB4024FA3BF4758F6CF85F5DCA651CB"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-current-body-actions-r22-302-2000943-v1\\302-21.json",
+      "bytes": 602836,
+      "sha256": "D75E00F5A4D3F8D4EC9C61032032FA380507F0C744978F021E0E5E33088DF32D"
+    }
+  ],
+  "automatically_retired_exports": [
+    {
+      "evidence": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-body-aim-values-calibration-2000943-v1\\proof.json",
+        "bytes": 9969,
+        "sha256": "216A0E06EEA9EF96382C3E0F735A4BC8FD0AB198D106ECF1C804ECD76669A771"
+      },
+      "retired_raw_export": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-body-aim-values-calibration-2000943-v1\\temporary-body.csv",
+        "bytes": 4419911,
+        "sha256": "084F8DC9FAFD0E1C98B02EF6D4AA0A21ECB4024FA3BF4758F6CF85F5DCA651CB"
+      }
+    },
+    {
+      "evidence": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-body-aim-values-heldout-2000943-v1\\proof.json",
+        "bytes": 7627,
+        "sha256": "BB889FC7EEF1380270D89BB7EB6E42A384C755E250B70311496702A93E449068"
+      },
+      "retired_raw_export": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-body-aim-values-heldout-2000943-v1\\temporary-body.csv",
+        "bytes": 519428,
+        "sha256": "5C1458395502F0FE2BD8E3A311BCD80179EF1C2861FB5F08BCD5C331C6661919"
+      }
+    },
+    {
+      "evidence": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-body-aim-values-calibration-2000943-v2\\proof.json",
+        "bytes": 9969,
+        "sha256": "32A8621EE033D7A7F9FD42DFCE4D0EF46BBA66199E1338B83C8423D0991794C3"
+      },
+      "retired_raw_export": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-body-aim-values-calibration-2000943-v2\\temporary-body.csv",
+        "bytes": 4419911,
+        "sha256": "084F8DC9FAFD0E1C98B02EF6D4AA0A21ECB4024FA3BF4758F6CF85F5DCA651CB"
+      }
+    },
+    {
+      "evidence": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-body-aim-values-heldout-2000943-v2\\proof.json",
+        "bytes": 7627,
+        "sha256": "19C5B86D63342CB5DFA6051E8854935E0F2D5972AB4FB47851A7FCDE263CDA32"
+      },
+      "retired_raw_export": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-body-aim-values-heldout-2000943-v2\\temporary-body.csv",
+        "bytes": 519428,
+        "sha256": "5C1458395502F0FE2BD8E3A311BCD80179EF1C2861FB5F08BCD5C331C6661919"
+      }
+    },
+    {
+      "evidence": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\full-pawn302-source-body-aim-values-2000943-v1\\probe.json",
+        "bytes": 16790,
+        "sha256": "52AFFC154E237F598C0A6E38F4B3826AB998CE7A6EAB830FE90ED1533E05FD54"
+      },
+      "retired_raw_export": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\full-pawn302-source-body-aim-values-2000943-v1\\temporary-body.csv",
+        "bytes": 2292517,
+        "sha256": "77AD28EEED04AEB1678A66B0CB6A24332229ABCBE241ED44D088A4C4DE2CADF9"
+      }
+    },
+    {
+      "evidence": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\full-pawn302-source-body-aim-values-2000943-v2\\probe.json",
+        "bytes": 7783,
+        "sha256": "783F2D35DDCC3DA87F85FD1810858F82FA2FC445B78F7B1D729DBF7132C27420"
+      },
+      "retired_raw_export": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\full-pawn302-source-body-aim-values-2000943-v2\\temporary-body.csv",
+        "bytes": 2292517,
+        "sha256": "77AD28EEED04AEB1678A66B0CB6A24332229ABCBE241ED44D088A4C4DE2CADF9"
+      }
+    },
+    {
+      "evidence": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\native-c4-body-action-completion-2000943-v1\\probe.json",
+        "bytes": 24111,
+        "sha256": "8F804C4861DAD97E5ED72F5BFE882BC48397B52A5C585891403CEA821BA1E44F"
+      },
+      "retired_raw_export": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\native-c4-body-action-completion-2000943-v1\\temporary-body.csv",
+        "bytes": 419477,
+        "sha256": "C786679F5CD46D109C6AA2DE981C030C95D78774A6E38B185117D94CA598361C"
+      }
+    },
+    {
+      "evidence": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\native-c4-body-action-completion-2000943-v2\\probe.json",
+        "bytes": 28467,
+        "sha256": "B6FB8CEC457D4CB59C19DAB5AD5F3A03393FD45DE133C8B9A797C6C7FEF98216"
+      },
+      "retired_raw_export": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\native-c4-body-action-completion-2000943-v2\\temporary-body.csv",
+        "bytes": 419477,
+        "sha256": "C786679F5CD46D109C6AA2DE981C030C95D78774A6E38B185117D94CA598361C"
+      }
+    }
+  ],
+  "keep_reason": "Keep successful slow genuine/candidate native reports and audits, frozen calibration, source phase22KB export, current19MiB prefix/schedule, originals, source and compact failures. Full pawn scalar construction is now ready; no replacement DEM yet exists.",
+  "free_drive_bytes": 319261827072,
+  "frames_saved": 0,
+  "source_and_current_inputs_preserved": true
+}
