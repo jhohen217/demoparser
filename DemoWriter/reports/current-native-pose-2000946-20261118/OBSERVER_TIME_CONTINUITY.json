@@ -1,0 +1,481 @@
+{
+  "schema": "observer-time-continuity-progress.2000946.v1",
+  "producer": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\finalize-observer-time-progress-2000946-v1.py",
+    "bytes": 12550,
+    "sha256": "CD69F13172C294711EFF9D4F49D76DBFB13B65BB6B73BFC4AE801C9FDEA86B7E"
+  },
+  "preserved_raw_step_failure": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ten-pawn-pawn213-cutover-running-2000946-v1.seam.json",
+    "bytes": 89728,
+    "sha256": "9A069E93FD876EA5B2400003C6005FB11F19F593EBAC65AD971C598486B6D936"
+  },
+  "raw_failed_pair": [
+    655,
+    656
+  ],
+  "raw_passes": 31,
+  "raw_expected_pairs": 32,
+  "sampling_diagnostic": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\paired-clock-sampling-diagnostic-2000946-v1.json",
+    "bytes": 182643,
+    "sha256": "5B968F66040BDB95C9118AAD8ED30A0081276A3743F0A5325F52F0E0458DF549"
+  },
+  "paired_clock_interval_ratios": [
+    {
+      "tag": "candidate1",
+      "relative_to": "baseline1",
+      "native_elapsed_ratio": 1.619047619047619,
+      "wall_elapsed_ratio": 1.3404255319148928,
+      "raw_metric_ratios": {
+        "world_root_step": 1.619010695327821,
+        "root_relative_max_bone_step": 1.6126063174046634,
+        "root_relative_max_angle_degrees": 1.6191780213485416,
+        "root_relative_max_joint_step": 1.618763462749922,
+        "root_relative_max_joint_angle_degrees": 1.6191780213485416
+      }
+    },
+    {
+      "tag": "baseline1",
+      "relative_to": "baseline1",
+      "native_elapsed_ratio": 1.0,
+      "wall_elapsed_ratio": 1.0,
+      "raw_metric_ratios": {
+        "world_root_step": 1.0,
+        "root_relative_max_bone_step": 1.0,
+        "root_relative_max_angle_degrees": 1.0,
+        "root_relative_max_joint_step": 1.0,
+        "root_relative_max_joint_angle_degrees": 1.0
+      }
+    },
+    {
+      "tag": "candidate2",
+      "relative_to": "baseline1",
+      "native_elapsed_ratio": 1.619047619047619,
+      "wall_elapsed_ratio": 1.3404255319148835,
+      "raw_metric_ratios": {
+        "world_root_step": 1.6190072192711658,
+        "root_relative_max_bone_step": 1.617044478394142,
+        "root_relative_max_angle_degrees": 1.618867486520366,
+        "root_relative_max_joint_step": 1.6193187083111213,
+        "root_relative_max_joint_angle_degrees": 1.618867486520366
+      }
+    },
+    {
+      "tag": "baseline2",
+      "relative_to": "baseline1",
+      "native_elapsed_ratio": 1.6428571428571428,
+      "wall_elapsed_ratio": 1.3404255319148928,
+      "raw_metric_ratios": {
+        "world_root_step": 1.6428252099427183,
+        "root_relative_max_bone_step": 1.6417329111206271,
+        "root_relative_max_angle_degrees": 1.6425950332629236,
+        "root_relative_max_joint_step": 1.6434323703647142,
+        "root_relative_max_joint_angle_degrees": 1.6425950332629236
+      }
+    }
+  ],
+  "scientific_finding": "First-accepted adjacent labels do not imply equal elapsed time. At655to656two replays of the identical older input have1.643xobserved global elapsed time and1.642xeye-target movement. The newer input follows the same interval relationship. This explains raw-step test sensitivity;it does not prove exact bone-evaluation timestamps or complete source animation accuracy.",
+  "source_metric_diagnostic_helpers": [
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\paired_clock_sampling_diagnostic_v1.py",
+      "bytes": 7952,
+      "sha256": "B115F377CBA178F2BC12DDAA963E9614459C78F99189AB0D8E259C60A742F39C"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\observer_time_seam_metrics_v1.py",
+      "bytes": 3583,
+      "sha256": "963A68E5A12D04C3DA4340D10E18A0797568B0435F4674219B176074E9FA41CF"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\calibrate_observer_time_seams_v2.py",
+      "bytes": 8348,
+      "sha256": "036C9180C53F245B422159B19A9AA09A6CC95C8FAA9CB42183727D126E079B54"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\compare_observer_time_seams_v2.py",
+      "bytes": 7462,
+      "sha256": "3130ACD321B4ECB14BA3A75D7A18A8C1B4D05DBCAC655F32814C03BAB2D1B3EF"
+    }
+  ],
+  "first_independent_control_failure": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\observer-time-flat-holdout-2000946-v1.seam.json",
+    "bytes": 955157,
+    "sha256": "4772BA7177D168459D5063CA2B906EDCBD119386CC433B42BF5ED50D2E332038"
+  },
+  "first_control_expected": 96,
+  "first_control_observed": 92,
+  "first_control_within": 92,
+  "missing_samples_are_present_in_source_packets": true,
+  "capture_host_transition": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\streaming-pose-host-source-transition-2000946-v1.json",
+    "bytes": 1766,
+    "sha256": "DAED578262722B6689760345FE0C21E5CE8F222FD6E2E65B9F79DD8CAFBBC83B"
+  },
+  "host_native_read_guards_and_raw_metric_code_unchanged": true,
+  "host_fix": "Faster2msbounded polling;defer JSON checkpoint serialization until the engine is paused. No in-loop save. Full window and cleanup reports remain.",
+  "frozen_design": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\observer-time-knife-seam-validation-2000946-v4.design.json",
+    "bytes": 13155,
+    "sha256": "9B3EC31959EA23D1FCAED57B3C6F5683B4372A7F7EAFAAE389E59A5A6857A775"
+  },
+  "frozen_calibration": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\observer-time-streamed-knife-seam-calibration-2000946-v1.json",
+    "bytes": 84274,
+    "sha256": "A538E2CC8925070B113FED822EF4B62320363D3E7ACED2184732C769CCDCF75E"
+  },
+  "training_windows": 14,
+  "covered_reference_pairs": 1170,
+  "training_raw_frames": 9977,
+  "training_admitted_knife_frames": 9145,
+  "training_paused_model_resource_cache_checks": 14,
+  "independent_control": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\observer-time-streamed-flat-holdout-2000946-v1.seam.json",
+    "bytes": 1002454,
+    "sha256": "2D326A92A870CE6956E5967DC192CD1E2D1DC1A42CE5168C4BF0E3DDEEC6A418"
+  },
+  "independent_control_recording_distinct_from_training": true,
+  "independent_control_focus_pairs": 96,
+  "current_candidate_comparison": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\observer-time-streamed-current-pawn213-2000946-v1.seam.json",
+    "bytes": 126583,
+    "sha256": "B9603506E7899E07CBFB5DC852A83C2CF666B13C09ABADB6EAF25C75C7131824"
+  },
+  "current_candidate": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\opening-history-body-cohort-2000946-v1\\candidate.dem",
+    "bytes": 23549277,
+    "sha256": "B32E2A5F1A98E294B2D849AAC093197D0748BB67D101DBA9DB8B9B9489671A14"
+  },
+  "current_focus_pairs": 32,
+  "required_pairs": [
+    [
+      633,
+      634
+    ],
+    [
+      634,
+      635
+    ],
+    [
+      635,
+      636
+    ]
+  ],
+  "all_required_pairs_pass": true,
+  "scoped_observer_time_continuity_passed": true,
+  "raw_failed_gate_relabelled": false,
+  "all_four_raw_metric_families_and_eye_target_preserved": true,
+  "changed_metric_units_and_numeric_limits": true,
+  "observer_time_policy": {
+    "seconds_per_nominal_tick": 0.015625,
+    "minimum_elapsed_nominal_ticks": 0.25,
+    "maximum_elapsed_nominal_ticks": 2,
+    "maximum_clock_quantization_fraction": 0.05
+  },
+  "source_class_domain_admission": [
+    {
+      "audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\streamed-aim-balkan-reference-2000946-v1.knife-audit.json",
+        "bytes": 22108233,
+        "sha256": "D3509669BC7B94172A25FD6BBCD8B51828302BEBA6B5B15A0ED7EC09F150F9C3"
+      },
+      "source_domain": {
+        "producer": {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\filter_source_class_audit_v1.py",
+          "bytes": 4765,
+          "sha256": "44EF5A47FCDF0363BC98EA1CB7B8A9A288664FD6059CB20FF6D34EF0D40AB936"
+        },
+        "full_scope_audit": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\streamed-aim-balkan-reference-2000946-v1.audit.json",
+          "bytes": 24769244,
+          "sha256": "59193324143549AB62B1AA70688C3DFF16CBDE0D5368CA0FBF892CAF149ED482"
+        },
+        "design": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\observer-time-knife-seam-validation-2000946-v3.collection.json",
+          "bytes": 12623,
+          "sha256": "3530347D464CACBF28C27459FE0162334D59ACF21B8414F83427902606293A98"
+        },
+        "allowed_source_class": "CKnife",
+        "excluded_by_source_class": {
+          "CWeaponGlock": 532
+        },
+        "raw_scope_source_mismatches": 8,
+        "retained_source_mismatches": 0,
+        "selection_uses_identity_match_flag": false,
+        "selection_uses_pose_error": false,
+        "original_eligible_pairs": 779,
+        "eligible_pair_content_sha256": "2A74BF3D299BC13EA17AADC34FD874219C97D1151E1260A787884928217CCA67",
+        "all_original_eligible_pairs_unchanged": true,
+        "eligibility_context_requires_full_scope_audit": true,
+        "scope": "Class-specific reference calibration only. The complete raw audit retains equip-clock disagreements outside this source class. No general source/client/body clock alignment is inferred."
+      },
+      "admitted_identity_frames": 5882
+    },
+    {
+      "audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\streamed-low-aim-balkan-reference-2000946-v1.knife-audit.json",
+        "bytes": 12273668,
+        "sha256": "994F020F577B85E9E1396C1C8556D50AEEE5A7D035ABBBD059471B1F2C417374"
+      },
+      "source_domain": {
+        "producer": {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\filter_source_class_audit_v1.py",
+          "bytes": 4765,
+          "sha256": "44EF5A47FCDF0363BC98EA1CB7B8A9A288664FD6059CB20FF6D34EF0D40AB936"
+        },
+        "full_scope_audit": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\streamed-low-aim-balkan-reference-2000946-v1.audit.json",
+          "bytes": 13766088,
+          "sha256": "84DD845DF0169882CE691E9A454728B38B92B71BF08C6A2A8CBC663B9C11BC27"
+        },
+        "design": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\observer-time-knife-seam-validation-2000946-v3.collection.json",
+          "bytes": 12623,
+          "sha256": "3530347D464CACBF28C27459FE0162334D59ACF21B8414F83427902606293A98"
+        },
+        "allowed_source_class": "CKnife",
+        "excluded_by_source_class": {
+          "CWeaponGlock": 300
+        },
+        "raw_scope_source_mismatches": 2,
+        "retained_source_mismatches": 0,
+        "selection_uses_identity_match_flag": false,
+        "selection_uses_pose_error": false,
+        "original_eligible_pairs": 432,
+        "eligible_pair_content_sha256": "FFEE4C60C6DF9EA07777149F42F43616FEA7BF5B32BED2ADB72ECA3FDCA56B4B",
+        "all_original_eligible_pairs_unchanged": true,
+        "eligibility_context_requires_full_scope_audit": true,
+        "scope": "Class-specific reference calibration only. The complete raw audit retains equip-clock disagreements outside this source class. No general source/client/body clock alignment is inferred."
+      },
+      "admitted_identity_frames": 3263
+    },
+    {
+      "audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\streamed-flat-balkan-holdout-2000946-v1.knife-audit.json",
+        "bytes": 7342899,
+        "sha256": "65A04AD2F0096B04D7CC532F736EE96320CB1FCF54F0E3A398165A07DC4CC073"
+      },
+      "source_domain": {
+        "producer": {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\filter_source_class_audit_v2.py",
+          "bytes": 4862,
+          "sha256": "99FDA37B469ABAF69BC9D8A0E0E4A4D595C84B55C5FA3BE277AF1270047F54F0"
+        },
+        "full_scope_audit": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\streamed-flat-balkan-holdout-2000946-v1.audit.json",
+          "bytes": 8202637,
+          "sha256": "3C10C8D8F3548B72B875AF7E7BD1370561D4F9497CAD1C9CA50BA4120BA75AE5"
+        },
+        "design": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\observer-time-knife-seam-validation-2000946-v4.design.json",
+          "bytes": 13155,
+          "sha256": "9B3EC31959EA23D1FCAED57B3C6F5683B4372A7F7EAFAAE389E59A5A6857A775"
+        },
+        "allowed_source_class": "CKnife",
+        "excluded_by_source_class": {
+          "CWeaponGlock": 171
+        },
+        "raw_scope_source_mismatches": 2,
+        "retained_source_mismatches": 0,
+        "selection_uses_identity_match_flag": false,
+        "selection_uses_pose_error": false,
+        "original_eligible_pairs": 259,
+        "eligible_pair_content_sha256": "550AFEDA06FC37543E26AE256A3B6B52A84284BDB1CE173F3EC21F1763D6AC5D",
+        "all_original_eligible_pairs_unchanged": true,
+        "eligibility_context_requires_full_scope_audit": true,
+        "scope": "Class-specific reference calibration only. The complete raw audit retains equip-clock disagreements outside this source class. No general source/client/body clock alignment is inferred."
+      },
+      "admitted_identity_frames": 1966
+    }
+  ],
+  "source_class_scope": "The high/low/control full audits retain8/2/2early equip-clock mismatches. Original-source CKnife domain admission uses source handle/class only,not match flags or pose residuals. All retained identities match. Every previously eligible pose pair and its content remain unchanged;full raw motion context is retained so excluded Glock history cannot erase angle-jump lookback. General component phase alignment remains unqualified.",
+  "owned_sessions": [
+    {
+      "report": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ten-pawn-pawn213-cutover-running-2000946-v1\\result.json",
+        "bytes": 1349746,
+        "sha256": "FC45168BDEB58E870D7B03EADE6920544FD1DB4016C2CF0240AE77832978B927"
+      },
+      "state": "observations_collected",
+      "pid": 31740,
+      "exit_code": 0,
+      "source_runtime_controls_restored": true,
+      "accepted_frames": 229
+    },
+    {
+      "report": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\clock-diagnostic-candidate1-2000946-v1\\result.json",
+        "bytes": 12253,
+        "sha256": "465476AA1005B8D80CA4CA4CE7C5F2BD9DC2E2E7C00125D004B17C425535CFF6"
+      },
+      "state": "failed",
+      "pid": 7124,
+      "exit_code": 0,
+      "source_runtime_controls_restored": true,
+      "accepted_frames": 0
+    },
+    {
+      "report": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\clock-diagnostic-candidate1-2000946-v2\\result.json",
+        "bytes": 1506593,
+        "sha256": "D160C913C876B931EADD97AE76FB98A3C457BFA7E6855CDEB8EA5AEE952C16A5"
+      },
+      "state": "observations_collected",
+      "pid": 18192,
+      "exit_code": 0,
+      "source_runtime_controls_restored": true,
+      "accepted_frames": 229
+    },
+    {
+      "report": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\clock-diagnostic-baseline1-2000946-v2\\result.json",
+        "bytes": 1508552,
+        "sha256": "FCB96D08A2490871FF4DCE592763BE0354120D177070774C6DFF9836C010C679"
+      },
+      "state": "observations_collected",
+      "pid": 31852,
+      "exit_code": 0,
+      "source_runtime_controls_restored": true,
+      "accepted_frames": 230
+    },
+    {
+      "report": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\clock-diagnostic-candidate2-2000946-v2\\result.json",
+        "bytes": 1509117,
+        "sha256": "A004565CA9681FE2A9F45FCEE452AEBA5298FEDEA3CD1C423B8CB1D2D79ADCAF"
+      },
+      "state": "observations_collected",
+      "pid": 31068,
+      "exit_code": 0,
+      "source_runtime_controls_restored": true,
+      "accepted_frames": 230
+    },
+    {
+      "report": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\clock-diagnostic-baseline2-2000946-v2\\result.json",
+        "bytes": 1531099,
+        "sha256": "06AE3E0BF1282435D53BA3E4B80A5ABDC8440770FA1FCB918D5ED93B2DC165E0"
+      },
+      "state": "observations_collected",
+      "pid": 32496,
+      "exit_code": 0,
+      "source_runtime_controls_restored": true,
+      "accepted_frames": 239
+    },
+    {
+      "report": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\clocked-aim-balkan-reference-2000946-v1\\result.json",
+        "bytes": 14906859,
+        "sha256": "AFE68080978446FDE12406837E0F87A6492845BB4DBA47CE08183115CBCBE87F"
+      },
+      "state": "observations_collected",
+      "pid": 32380,
+      "exit_code": 0,
+      "source_runtime_controls_restored": true,
+      "accepted_frames": 2391
+    },
+    {
+      "report": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\clocked-low-aim-balkan-reference-2000946-v1\\result.json",
+        "bytes": 8509830,
+        "sha256": "265C161826A8FD7A8FD232026A094765F87AD3A48D4B3DCEC7B33BED02F07A2C"
+      },
+      "state": "observations_collected",
+      "pid": 33904,
+      "exit_code": 0,
+      "source_runtime_controls_restored": true,
+      "accepted_frames": 1410
+    },
+    {
+      "report": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\clocked-flat-balkan-holdout-2000946-v1\\result.json",
+        "bytes": 5189022,
+        "sha256": "EABD975E626B6D2D50E81F6D991139E3695BA538A3C24DC6A7F63EAD5CD13825"
+      },
+      "state": "observations_collected",
+      "pid": 9012,
+      "exit_code": 0,
+      "source_runtime_controls_restored": true,
+      "accepted_frames": 875
+    },
+    {
+      "report": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\streamed-aim-balkan-reference-2000946-v1\\result.json",
+        "bytes": 24876655,
+        "sha256": "8E4EE560EE61928B55500F3D9B5B66886E6650FC91BDE907F183F01E50909BE8"
+      },
+      "state": "observations_collected",
+      "pid": 33984,
+      "exit_code": 0,
+      "source_runtime_controls_restored": true,
+      "accepted_frames": 6414
+    },
+    {
+      "report": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\streamed-low-aim-balkan-reference-2000946-v1\\result.json",
+        "bytes": 13823138,
+        "sha256": "206F87822DB843D014602FB8896848012AD701F7DA1B15B2980331382CBE6CF5"
+      },
+      "state": "observations_collected",
+      "pid": 11496,
+      "exit_code": 0,
+      "source_runtime_controls_restored": true,
+      "accepted_frames": 3563
+    },
+    {
+      "report": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\streamed-flat-balkan-holdout-2000946-v1\\result.json",
+        "bytes": 8290774,
+        "sha256": "E732E1F9033EB4893685A0FB66DA9451446A3A807690535953659F5BD0C5BD6A"
+      },
+      "state": "observations_collected",
+      "pid": 34804,
+      "exit_code": 0,
+      "source_runtime_controls_restored": true,
+      "accepted_frames": 2137
+    },
+    {
+      "report": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\observer-time-streamed-current-pawn213-2000946-v1\\result.json",
+        "bytes": 2248267,
+        "sha256": "8E99B4DD41210912E809011C173102260359EB0B6093ADA24B26E49F5BDAF543"
+      },
+      "state": "observations_collected",
+      "pid": 30456,
+      "exit_code": 0,
+      "source_runtime_controls_restored": true,
+      "accepted_frames": 533
+    }
+  ],
+  "owned_sessions_closed": 13,
+  "successful_capture_sessions": 12,
+  "failed_adapter_attempt_preserved": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\clock-diagnostic-candidate1-2000946-v1\\source-archive.json",
+    "bytes": 912,
+    "sha256": "8184A099CA82D7A30EF20D3B737EB1EACD63A7A6AEEC01620FFD157BFED3FE33"
+  },
+  "old_unqualified_prototype_preserved": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\observer-time-prototype-source-archive-2000946-v1.json",
+    "bytes": 831,
+    "sha256": "6B268B39C0CC92CB7F98A30269C511A277AF80784701D4C2A7A3288269ACA9EA"
+  },
+  "focused_tests": {
+    "count": 92,
+    "result": "pass",
+    "coverage": "Existing body/context/codec/history/seam guards plus paired-clock contract,unequal interval diagnostics,raw-metric retention,float32precision,large-gap refusal,all-family coverage,all focused pairs,stream-host exact source delta,no in-loop save,and retained outside-class motion context."
+  },
+  "limitations": [
+    "This validates the scoped pawn213625..656observer-time screen on the exact ten-player candidate. It does not qualify all players,actions,lives,source poses,bone timestamps,renderer submission or original motion reproduction.",
+    "The original raw-step failure and earlier92/96control coverage failure remain failed historical results. The new metric units and learned numeric limits differ;only the four families,1.1factor,allowances and30/80floors are inherited policy.",
+    "Source/readhead/client/body clock alignment near actual weapon equips remains open. No offset is fitted. Class-specific identity admission cannot be used as general clock qualification.",
+    "The new pawn152/143/95cutovers still need matched Phoenix/SAS and AK/AWP/CTknife reference coverage and continuous seam gates. The current Balkan/Tknife pool is not a substitute.",
+    "2865living prefixes,150unknown action rows,six outgoing FP gaps,complete source clip/time/opaque-field generation,remaining lifecycle/first-person/HUD/weapons/skins/material/map/black-lighting work,production integration and independent full old matches remain required. No whole-converter coverage percentage or promotion is claimed."
+  ],
+  "frames_saved": 0,
+  "engine_function_calls": 0,
+  "process_memory_writes": 0,
+  "dll_injection": false,
+  "goal_active": true,
+  "full_converter_qualified": false,
+  "promoted": false
+}

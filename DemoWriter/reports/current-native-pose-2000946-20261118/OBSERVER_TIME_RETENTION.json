@@ -1,0 +1,31 @@
+{
+  "schema": "observer-time-retention.2000946.v1",
+  "plan": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\observer-time-progress-retirement-2000946-v1.plan.json",
+    "bytes": 16380,
+    "sha256": "987D2537189839498E0F35BD74BCF5BEF5C1BEF067DF12661B19D1AD438C40F3"
+  },
+  "result": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\observer-time-progress-retirement-2000946-v1.result.json",
+    "bytes": 9087,
+    "sha256": "369F8627F121DA96190E2FD12EEF6D85C84B472C44EF6041A606A9936F383245"
+  },
+  "exact_archives": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\observer-time-superseded-reports-archive-2000946-v1.json",
+    "bytes": 10708,
+    "sha256": "E2CCD1F5C96A875D864E783686FB7CB351FDF523FCD055A0BC7BCA3BADB61CC3"
+  },
+  "removed_bytes": 58878356,
+  "retained_refusals": 0,
+  "compressed_archive_bytes": 4148710,
+  "drive_free_bytes": 320435793920,
+  "preserved_candidate": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\opening-history-body-cohort-2000946-v1\\candidate.dem",
+    "bytes": 23549277,
+    "sha256": "B32E2A5F1A98E294B2D849AAC093197D0748BB67D101DBA9DB8B9B9489671A14"
+  },
+  "retention_reason": "Current dense native measurements, full raw source-motion audits and source-class admitted audits remain necessary to reproduce the frozen calibration, full motion lookback and independent control/current-candidate comparisons. Preserve current calibration, plans, originals, derived controls, source, compact failed results and scoped pass reports. Older superseded observations and audits are retained as exact verified gzip archives; temporary resident queries are retired. No frames or copied runtime trees were generated.",
+  "restore": "Decompress the selected exact archive to a fresh Dockcase path and verify its recorded uncompressed size/SHA. Historical evidence references are not rewritten.",
+  "full_converter_qualified": false,
+  "promoted": false
+}

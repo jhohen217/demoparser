@@ -1,5 +1,7 @@
 # These current adapters and producers have literal byte identities in evidence.
 *_2000946_v1.py text eol=lf
 *_2000946_v2.py text eol=lf
+*_2000946_v3.py text eol=lf
+*_2000946_v4.py text eol=lf
 capture_readonly_pose_2000943_v1.py text eol=lf
 validate_native_playback_2000943_v1.py text eol=lf

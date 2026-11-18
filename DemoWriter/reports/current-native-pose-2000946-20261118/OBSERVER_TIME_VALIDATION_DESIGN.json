@@ -1,0 +1,313 @@
+{
+  "schema": "observer-time-knife-seam-validation-design.2000946.v1",
+  "prior_raw_policy": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\aim-matched-knife-cutover-seam-plan-2000946-v2.json",
+    "bytes": 7296,
+    "sha256": "8AA15E05BCAD2C7303902B5232FEA55C8A281C42AA0475A94B3F7F8F24A5B2BE"
+  },
+  "preserved_raw_failure": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ten-pawn-pawn213-cutover-running-2000946-v1.seam.json",
+    "bytes": 89728,
+    "sha256": "9A069E93FD876EA5B2400003C6005FB11F19F593EBAC65AD971C598486B6D936"
+  },
+  "sampling_diagnostic": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\paired-clock-sampling-diagnostic-2000946-v1.json",
+    "bytes": 182643,
+    "sha256": "5B968F66040BDB95C9118AAD8ED30A0081276A3743F0A5325F52F0E0458DF549"
+  },
+  "candidate": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\opening-history-body-cohort-2000946-v1\\candidate.dem",
+    "bytes": 23549277,
+    "sha256": "B32E2A5F1A98E294B2D849AAC093197D0748BB67D101DBA9DB8B9B9489671A14"
+  },
+  "metrics": {
+    "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\observer_time_seam_metrics_v1.py",
+    "bytes": 3583,
+    "sha256": "963A68E5A12D04C3DA4340D10E18A0797568B0435F4674219B176074E9FA41CF"
+  },
+  "clock_reader": {
+    "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_clocked_pose_2000946_v1.py",
+    "bytes": 1690,
+    "sha256": "A94694A6192709D86890A7D3C0C4A1695B5691EA7FE53E7090250A5568F65ED9"
+  },
+  "capture_wrapper": {
+    "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\capture_readonly_pose_2000946_v4.py",
+    "bytes": 2972,
+    "sha256": "CE3092CF8EA52E21FD28BB1268FE46F8E14C8A5D63DA61BF3E07CD46EE0082F3"
+  },
+  "clock_policy": {
+    "seconds_per_nominal_tick": 0.015625,
+    "minimum_elapsed_nominal_ticks": 0.25,
+    "maximum_elapsed_nominal_ticks": 2,
+    "maximum_clock_quantization_fraction": 0.05
+  },
+  "eligibility": {
+    "weapon_class": "CKnife",
+    "state_pairs": [
+      [
+        11,
+        11
+      ],
+      [
+        11,
+        50
+      ],
+      [
+        50,
+        50
+      ]
+    ],
+    "maximum_eye_angle_step_degrees": 5,
+    "maximum_duck_amount_change": 0.01,
+    "standing_duck_maximum": 0.01,
+    "crouched_duck_minimum": 0.99,
+    "root_step_bins": [
+      3.5,
+      4.5
+    ],
+    "movement_clock": "source_packet_origins",
+    "seek_warmup_labels": 4,
+    "source_angle_jump_lookback_labels": 4,
+    "eye_step_bins": [
+      0.1,
+      0.35,
+      0.7,
+      1.4,
+      2.8
+    ]
+  },
+  "calibration": {
+    "minimum_pairs_per_group": 30,
+    "minimum_total_covered_pairs": 80,
+    "position_floor_units": 0,
+    "angle_floor_degrees": 0,
+    "limit_factor": 1.1,
+    "metric_limits": {
+      "root_relative_max_bone_step_per_observer_tick": {
+        "factor": 1.1,
+        "absolute_allowance": 0.001
+      },
+      "root_relative_max_angle_degrees_per_observer_tick": {
+        "factor": 1.1,
+        "absolute_allowance": 0.01
+      },
+      "root_relative_max_joint_step_per_observer_tick": {
+        "factor": 1.1,
+        "absolute_allowance": 0.001
+      },
+      "root_relative_max_joint_angle_degrees_per_observer_tick": {
+        "factor": 1.1,
+        "absolute_allowance": 0.01
+      }
+    }
+  },
+  "training": [
+    {
+      "name": "aim",
+      "derivation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\aim-derived-balkan-control-2000946-v2\\result.json",
+        "bytes": 8016,
+        "sha256": "C61756739D16313C62CAD2B5B563B7938E7DC145CF25582F412B09811E8C7B37"
+      },
+      "demo": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\aim-derived-balkan-control-2000946-v2\\candidate.dem",
+        "bytes": 1168715,
+        "sha256": "8B61619085FBAFB6E8DB38FC8F9AAFC126584DE9B882BB763A2D12E44BF1ADC8"
+      },
+      "starts": [
+        1126,
+        1472,
+        1817,
+        2164,
+        2510,
+        2857,
+        3202,
+        3549,
+        3896
+      ],
+      "observation": "D:\\demoparser\\.scratch\\demo-upgrader\\streamed-aim-balkan-reference-2000946-v1\\result.json",
+      "reference_kind": "derived_model_only",
+      "reference_recording": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\aim-derived-balkan-control-2000946-v2\\candidate.dem",
+        "bytes": 1168715,
+        "sha256": "8B61619085FBAFB6E8DB38FC8F9AAFC126584DE9B882BB763A2D12E44BF1ADC8"
+      },
+      "audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\streamed-aim-balkan-reference-2000946-v1.knife-audit.json",
+        "bytes": 22108233,
+        "sha256": "D3509669BC7B94172A25FD6BBCD8B51828302BEBA6B5B15A0ED7EC09F150F9C3"
+      },
+      "reference_qualification": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\streamed-aim-balkan-reference-qualification-2000946-v1.json",
+        "bytes": 6787,
+        "sha256": "0030C948A1DD4EFFCA9381D6075CEB7A7E1FBAC0F6428F4F9E04486E17B21898"
+      }
+    },
+    {
+      "name": "low_aim",
+      "derivation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\low-aim-derived-balkan-control-2000946-v1\\result.json",
+        "bytes": 7206,
+        "sha256": "D6FDBCFFDD54CA071B2D4EA3B1EC02AB11C0212D6ADD78004B78B9CC6466B971"
+      },
+      "demo": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\low-aim-derived-balkan-control-2000946-v1\\candidate.dem",
+        "bytes": 749960,
+        "sha256": "C57D82276B299F22A10995F319C4D0B3DED5095A51E01816E3B22A189CFD9B21"
+      },
+      "starts": [
+        1127,
+        1473,
+        1821,
+        2168,
+        2513
+      ],
+      "observation": "D:\\demoparser\\.scratch\\demo-upgrader\\streamed-low-aim-balkan-reference-2000946-v1\\result.json",
+      "reference_kind": "derived_model_only",
+      "reference_recording": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\low-aim-derived-balkan-control-2000946-v1\\candidate.dem",
+        "bytes": 749960,
+        "sha256": "C57D82276B299F22A10995F319C4D0B3DED5095A51E01816E3B22A189CFD9B21"
+      },
+      "audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\streamed-low-aim-balkan-reference-2000946-v1.knife-audit.json",
+        "bytes": 12273668,
+        "sha256": "994F020F577B85E9E1396C1C8556D50AEEE5A7D035ABBBD059471B1F2C417374"
+      },
+      "reference_qualification": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\streamed-low-aim-balkan-reference-qualification-2000946-v1.json",
+        "bytes": 4972,
+        "sha256": "42B4BC1B510A1A586FCD62EC10908D14664839843F258D3C3E5ECAEF27ED4BEE"
+      }
+    }
+  ],
+  "independent_control": {
+    "name": "flat",
+    "derivation": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\balkan-derived-control-2000946-v4\\result.json",
+      "bytes": 6414,
+      "sha256": "6D0B6C7A7C9214EB97B5217CE6E2A0D721625A388ADCBB889D10B01D56BED5FE"
+    },
+    "demo": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\balkan-derived-control-2000946-v4\\candidate.dem",
+      "bytes": 592374,
+      "sha256": "20E182BC71678C790F8584D475E70C8B7D39AD1A3B34D01A6974ACD06D00F822"
+    },
+    "starts": [
+      1161,
+      1534,
+      1911
+    ],
+    "focus_spans": [
+      [
+        1181,
+        1212
+      ],
+      [
+        1554,
+        1585
+      ],
+      [
+        1931,
+        1962
+      ]
+    ],
+    "observation": "D:\\demoparser\\.scratch\\demo-upgrader\\streamed-flat-balkan-holdout-2000946-v1\\result.json",
+    "require_fresh_process_after_calibration": true,
+    "require_distinct_parent_source_recording": true,
+    "reference_kind": "derived_model_only",
+    "reference_recording": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\balkan-derived-control-2000946-v4\\candidate.dem",
+      "bytes": 592374,
+      "sha256": "20E182BC71678C790F8584D475E70C8B7D39AD1A3B34D01A6974ACD06D00F822"
+    },
+    "future_native_qualification": "D:\\demoparser\\.scratch\\demo-upgrader\\streamed-flat-balkan-holdout-qualification-2000946-v1.json"
+  },
+  "candidate_capture": {
+    "reference_starts": [
+      1126,
+      1472,
+      1817,
+      2164,
+      2510,
+      2857,
+      3202,
+      3549,
+      3896
+    ],
+    "candidate_start": 620,
+    "focus_labels": [
+      625,
+      656
+    ],
+    "required_focus_pairs": [
+      [
+        633,
+        634
+      ],
+      [
+        634,
+        635
+      ],
+      [
+        635,
+        636
+      ]
+    ],
+    "minimum_focus_pairs": 30,
+    "candidate_observation": "D:\\demoparser\\.scratch\\demo-upgrader\\observer-time-streamed-current-pawn213-2000946-v1\\result.json",
+    "camera_mode": 3,
+    "run_timescale": 0.25,
+    "run_seconds": 6,
+    "fps_limit": 120,
+    "source_clock_kind": "native_global_tick_via_recorded_packet_tick",
+    "within_reference_classification": "within_reference_envelope"
+  },
+  "rules": [
+    "Reference recordings and their native/provenance checks remain explicitly model-only derived. Never label them untouched genuine Balkan demos.",
+    "Replay nine high/medium and five low-aim windows with paired global timestamps. Calibrate only those14windows. The separate flat-source recording is held out,not used to choose limits.",
+    "Freeze exact calibrated groups/limits before both fresh independent-control and candidate processes. Refuse missing clocks,nonpositive or excessive intervals and overly coarse float32timestamps.",
+    "Preserve all four raw distance/angle metric families and eye_target. Proposed rates divide only by observed native global elapsed time,not pose/world displacement. Global time is not a proved bone-evaluation timestamp.",
+    "Retain multiplier1.1and allowances0.001units/0.01degrees per nominal tick,30pairs per group and80total covered pairs. Numeric limits and units differ from the failed raw-step gate and require independent validation.",
+    "Candidate625..656must have all32adjacent pairs within covered groups and633to634/634to635/635to636must pass. Independent control must cover all96predeclared focus pairs and pass them.",
+    "The original31/32raw-stepfailure remains a failure. No new production gate or conversion promotion is admitted by the proposed metric code or this collection design."
+  ],
+  "frames_saved": 0,
+  "production_gate_qualified": false,
+  "conversion_qualified": false,
+  "promoted": false,
+  "supersedes": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\observer-time-knife-seam-validation-2000946-v3.collection.json",
+    "bytes": 12623,
+    "sha256": "3530347D464CACBF28C27459FE0162334D59ACF21B8414F83427902606293A98"
+  },
+  "prototype_source_archive": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\observer-time-prototype-source-archive-2000946-v1.json",
+    "bytes": 831,
+    "sha256": "6B268B39C0CC92CB7F98A30269C511A277AF80784701D4C2A7A3288269ACA9EA"
+  },
+  "prototype_revision": "The wall timer can repeat at platform resolution;it remains a recorded diagnostic,not the independent native-time denominator. Native timestamp,frame,pointer,positive-duration,span and float32precision guards are preserved. No pose residual or source-world displacement is used as a denominator.",
+  "calibration_producer": {
+    "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\calibrate_observer_time_seams_v2.py",
+    "bytes": 8348,
+    "sha256": "036C9180C53F245B422159B19A9AA09A6CC95C8FAA9CB42183727D126E079B54"
+  },
+  "failed_independent_control": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\observer-time-flat-holdout-2000946-v1.seam.json",
+    "bytes": 955157,
+    "sha256": "4772BA7177D168459D5063CA2B906EDCBD119386CC433B42BF5ED50D2E332038"
+  },
+  "sampling_host_transition": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\streaming-pose-host-source-transition-2000946-v1.json",
+    "bytes": 1766,
+    "sha256": "DAED578262722B6689760345FE0C21E5CE8F222FD6E2E65B9F79DD8CAFBBC83B"
+  },
+  "reference_collection_paths": {
+    "aim": "D:\\demoparser\\.scratch\\demo-upgrader\\streamed-aim-balkan-reference-2000946-v1\\result.json",
+    "low_aim": "D:\\demoparser\\.scratch\\demo-upgrader\\streamed-low-aim-balkan-reference-2000946-v1\\result.json"
+  },
+  "future_independent_control_observation": "D:\\demoparser\\.scratch\\demo-upgrader\\streamed-flat-balkan-holdout-2000946-v1\\result.json",
+  "future_candidate_observation": "D:\\demoparser\\.scratch\\demo-upgrader\\observer-time-streamed-current-pawn213-2000946-v1\\result.json",
+  "sampling_revision": "Two actual source labels were not sampled by the prior host. Its96-pair control fails coverage with92within and no outliers. Preserve that failure. Recollect all14training windows with the source-proved streaming host,freeze new numeric groups,and require all96control and32candidate pairs again. No missing pair is waived.",
+  "calibration_context_revision": "Dense frames expose early equip-clock disagreements outside the declared original-source CKnife domain. Keep complete raw audits. Restrict source identity admission by independently bound original source class only,not match flags or pose errors;require all retained identities to match. Prove every formerly eligible pair remains unchanged,and retain complete raw source-motion context for angle-jump lookback. General component-clock alignment remains open."
+}
