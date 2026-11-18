@@ -1,0 +1,334 @@
+{
+  "schema": "component-observer-time-seam-validation-design.2000946.v1",
+  "sealed_at_unix_ns": 1795015452119407200,
+  "prior_policy": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\observer-time-knife-seam-validation-2000946-v4.design.json",
+    "bytes": 13155,
+    "sha256": "9B3EC31959EA23D1FCAED57B3C6F5683B4372A7F7EAFAAE389E59A5A6857A775"
+  },
+  "preserved_raw_failure": null,
+  "candidate": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\opening-history-body-cohort-2000946-v1\\candidate.dem",
+    "bytes": 23549277,
+    "sha256": "B32E2A5F1A98E294B2D849AAC093197D0748BB67D101DBA9DB8B9B9489671A14"
+  },
+  "metrics": {
+    "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\observer_time_seam_metrics_v1.py",
+    "bytes": 3583,
+    "sha256": "963A68E5A12D04C3DA4340D10E18A0797568B0435F4674219B176074E9FA41CF"
+  },
+  "dataset": {
+    "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\component_seam_dataset_v1.py",
+    "bytes": 5727,
+    "sha256": "10B059E5DB9CCCEE7F714BCD854AB31601E5B7811E89C8682141397A1A2FBB70"
+  },
+  "capture_wrapper": {
+    "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\capture_readonly_pose_2000946_v9.py",
+    "bytes": 3474,
+    "sha256": "0F1CA445EE3DA14D395380DFFA436DE2718FDE1F7ECC17545891189117DD9806"
+  },
+  "calibrator": {
+    "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\calibrate_component_observer_seams_v1.py",
+    "bytes": 7451,
+    "sha256": "9A068DE6BF9946191011BC97356225EC72502550523CEB97B84B0DD26BE6AB53"
+  },
+  "comparer": {
+    "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\compare_component_observer_seams_v1.py",
+    "bytes": 8111,
+    "sha256": "699B85B7C28DAB3D386E4086963F452158B279A68AF7C43CF54BE31770C6764F"
+  },
+  "clock_policy": {
+    "seconds_per_nominal_tick": 0.015625,
+    "minimum_elapsed_nominal_ticks": 0.25,
+    "maximum_elapsed_nominal_ticks": 2,
+    "maximum_clock_quantization_fraction": 0.05
+  },
+  "eligibility": {
+    "weapon_class": "CAK47",
+    "state_pairs": [
+      [
+        50,
+        50
+      ]
+    ],
+    "maximum_eye_angle_step_degrees": 5,
+    "maximum_duck_amount_change": 0.01,
+    "standing_duck_maximum": 0.01,
+    "crouched_duck_minimum": 0.99,
+    "root_step_bins": [
+      3.5,
+      4.5
+    ],
+    "movement_clock": "source_packet_origins",
+    "seek_warmup_labels": 4,
+    "source_angle_jump_lookback_labels": 4,
+    "eye_step_bins": [
+      0.1,
+      0.35,
+      0.7,
+      1.4,
+      2.8
+    ],
+    "motion_direction_sectors": true
+  },
+  "calibration": {
+    "minimum_pairs_per_group": 30,
+    "minimum_total_covered_pairs": 80,
+    "position_floor_units": 0,
+    "angle_floor_degrees": 0,
+    "limit_factor": 1.1,
+    "metric_limits": {
+      "root_relative_max_bone_step_per_observer_tick": {
+        "factor": 1.1,
+        "absolute_allowance": 0.001
+      },
+      "root_relative_max_angle_degrees_per_observer_tick": {
+        "factor": 1.1,
+        "absolute_allowance": 0.01
+      },
+      "root_relative_max_joint_step_per_observer_tick": {
+        "factor": 1.1,
+        "absolute_allowance": 0.001
+      },
+      "root_relative_max_joint_angle_degrees_per_observer_tick": {
+        "factor": 1.1,
+        "absolute_allowance": 0.01
+      }
+    }
+  },
+  "minimum_frames_per_window": 64,
+  "training": [
+    {
+      "name": "component-seam-ak-training-2000946-v2.part-0",
+      "reference_kind": "genuine",
+      "reference_recording": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\backward-aim-control-2000946-v2\\source-control.dem",
+        "bytes": 1463328,
+        "sha256": "16598A01091FBD718F699C7A6B4BE4CA4CEDC2EC607B695BF37D556D12437FE2"
+      },
+      "reference_qualification": null,
+      "audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-ak-training-2000946-v2.part-0.seam-audit.json",
+        "bytes": 7771685,
+        "sha256": "8EF1E44CB25D0D46108CDCC2C3B04C3E102BCA703CECBFAF66D124D0CC35342F"
+      },
+      "starts": [
+        1075,
+        1418,
+        1762
+      ]
+    },
+    {
+      "name": "component-seam-ak-training-2000946-v2.part-1",
+      "reference_kind": "genuine",
+      "reference_recording": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\backward-aim-control-2000946-v2\\source-control.dem",
+        "bytes": 1463328,
+        "sha256": "16598A01091FBD718F699C7A6B4BE4CA4CEDC2EC607B695BF37D556D12437FE2"
+      },
+      "reference_qualification": null,
+      "audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-ak-training-2000946-v2.part-1.seam-audit.json",
+        "bytes": 7692502,
+        "sha256": "9A5F2B11F88F026E1E235EFE74523D853014987265AD1338C359BF2E80C9A000"
+      },
+      "starts": [
+        2105,
+        2447,
+        2789
+      ]
+    },
+    {
+      "name": "component-seam-ak-training-2000946-v2.part-2",
+      "reference_kind": "genuine",
+      "reference_recording": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\backward-aim-control-2000946-v2\\source-control.dem",
+        "bytes": 1463328,
+        "sha256": "16598A01091FBD718F699C7A6B4BE4CA4CEDC2EC607B695BF37D556D12437FE2"
+      },
+      "reference_qualification": null,
+      "audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-ak-training-2000946-v2.part-2.seam-audit.json",
+        "bytes": 7719892,
+        "sha256": "F8D47E3965711284C6C4CB1D6996D3D77FC04944D9668730BA724040A7C1C189"
+      },
+      "starts": [
+        3134,
+        3477,
+        3822
+      ]
+    },
+    {
+      "name": "component-seam-ak-training-2000946-v2.part-3",
+      "reference_kind": "genuine",
+      "reference_recording": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\backward-aim-control-2000946-v2\\source-control.dem",
+        "bytes": 1463328,
+        "sha256": "16598A01091FBD718F699C7A6B4BE4CA4CEDC2EC607B695BF37D556D12437FE2"
+      },
+      "reference_qualification": null,
+      "audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-ak-training-2000946-v2.part-3.seam-audit.json",
+        "bytes": 7651533,
+        "sha256": "1F43C769C6CD15AC9AE8C49B3D39C75F063FAE7D1BAD1055A36456B777F971CB"
+      },
+      "starts": [
+        4166,
+        4511,
+        4856
+      ]
+    },
+    {
+      "name": "component-seam-ak-training-2000946-v2.part-4",
+      "reference_kind": "genuine",
+      "reference_recording": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\backward-aim-control-2000946-v2\\source-control.dem",
+        "bytes": 1463328,
+        "sha256": "16598A01091FBD718F699C7A6B4BE4CA4CEDC2EC607B695BF37D556D12437FE2"
+      },
+      "reference_qualification": null,
+      "audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-ak-training-2000946-v2.part-4.seam-audit.json",
+        "bytes": 7608741,
+        "sha256": "1FF401024412FD6F24714064BC61E3B84B76F33DDDB33C1DCED97CD106968107"
+      },
+      "starts": [
+        5198,
+        5543,
+        5886
+      ]
+    },
+    {
+      "name": "component-seam-ak-high-training-2000946-v2",
+      "reference_kind": "genuine",
+      "reference_recording": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\backward-high-aim-control-2000946-v1\\source-control.dem",
+        "bytes": 724737,
+        "sha256": "63F2985049C4F5B343C40F9EC07DBE02C0FFAC3C97090B7E398D489D33F8EA1F"
+      },
+      "reference_qualification": null,
+      "audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-ak-high-training-2000946-v2.seam-audit.json",
+        "bytes": 12889049,
+        "sha256": "12CA16B3F2E5018D865CE9480E7D4EEABB47DB391A48ED6586405FF80EC4B6A4"
+      },
+      "starts": [
+        1091,
+        1434,
+        1776,
+        2119,
+        2461
+      ]
+    }
+  ],
+  "independent_control": {
+    "name": "independent_backward_aim",
+    "reference_kind": "genuine",
+    "reference_recording": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-backward-aim-control-2000946-v1\\source-control.dem",
+      "bytes": 1043425,
+      "sha256": "DC7F2E4C6808F09F99D83BD878B5770CD5057B50A04833FB75FD32A6FCD43D36"
+    },
+    "control": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-backward-aim-control-2000946-v1\\result.json",
+      "bytes": 642796,
+      "sha256": "3F713367E03E8CDE00234C25D07CC0569E4FC5B4547241C04D97B1B336939CEA"
+    },
+    "source_motion": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-backward-aim-control-2000946-v1.motion.json",
+      "bytes": 1528043,
+      "sha256": "1CB8E3A5B03B8CC56C44207E35CC66FEE7E787A81F3318431F05225296AB312E"
+    },
+    "starts": [
+      1047,
+      1389,
+      1733,
+      2075,
+      2417,
+      2760,
+      3104,
+      3447,
+      3789
+    ],
+    "focus_spans": [
+      [
+        1052,
+        1077
+      ],
+      [
+        1394,
+        1419
+      ],
+      [
+        1738,
+        1763
+      ],
+      [
+        2080,
+        2105
+      ],
+      [
+        2422,
+        2447
+      ],
+      [
+        2765,
+        2790
+      ],
+      [
+        3109,
+        3134
+      ],
+      [
+        3452,
+        3477
+      ],
+      [
+        3794,
+        3819
+      ]
+    ],
+    "observation": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-ak-independent-2000946-v1\\result.json",
+    "require_fresh_process_after_calibration": true,
+    "require_distinct_parent_source_recording": true
+  },
+  "candidate_capture": {
+    "candidate_start": 428,
+    "focus_labels": [
+      437,
+      455
+    ],
+    "required_focus_pairs": [
+      [
+        448,
+        449
+      ],
+      [
+        449,
+        450
+      ],
+      [
+        450,
+        451
+      ]
+    ],
+    "minimum_focus_pairs": 19,
+    "candidate_observation": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-current-pawn152-2000946-v1\\result.json",
+    "camera_mode": 3,
+    "run_timescale": 0.125,
+    "run_seconds": 4,
+    "fps_limit": 30,
+    "run_sample_limit": 1500,
+    "observer_preroll_ticks": 2,
+    "seek_timescale": 0.125,
+    "source_clock_kind": "exact_recipe_body_and_typed_component_identity"
+  },
+  "source_focus_reason": "Before any new candidate pose measurement:source pawn152has continuous backward movement over437..455around cutover450. The wider434..466region contains rightward motion before436and deceleration/side changes after455;those source contexts lack matching calibration and remain separately unqualified. Capture428..459in full,retain every accepted sample and classify outside-focus data explicitly.",
+  "source_focus_evidence": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\three-cutover-source-motion-2000946-v1.json",
+    "bytes": 226742,
+    "sha256": "31043F5C48D88EAEA2CF8FF85CD6FEA3CF027BCD82E164C360849EC77BCB5D27"
+  },
+  "global_converter_qualified": false,
+  "promoted": false
+}

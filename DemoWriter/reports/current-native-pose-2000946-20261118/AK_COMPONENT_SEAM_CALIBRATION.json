@@ -1,0 +1,815 @@
+{
+  "schema": "component-observer-time-native-seam-calibration.2000946.v1",
+  "producer": {
+    "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\calibrate_component_observer_seams_v1.py",
+    "bytes": 7451,
+    "sha256": "9A068DE6BF9946191011BC97356225EC72502550523CEB97B84B0DD26BE6AB53"
+  },
+  "dataset_producer": {
+    "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\component_seam_dataset_v1.py",
+    "bytes": 5727,
+    "sha256": "10B059E5DB9CCCEE7F714BCD854AB31601E5B7811E89C8682141397A1A2FBB70"
+  },
+  "metric_producer": {
+    "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\observer_time_seam_metrics_v1.py",
+    "bytes": 3583,
+    "sha256": "963A68E5A12D04C3DA4340D10E18A0797568B0435F4674219B176074E9FA41CF"
+  },
+  "legacy_eligibility_producer": {
+    "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\native_label_seam_screen_v1.py",
+    "bytes": 20892,
+    "sha256": "6D470369ABDD95615EA425F698502A1EE7552ED4F5474EDD5054203F7F35B212"
+  },
+  "design": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-observer-time-ak-entry-seam-2000946-v1.design.json",
+    "bytes": 10790,
+    "sha256": "CD3444A2CD16831339E9B31F90EB96F6E724B8E88D5C561CAFD1DB1BFA95D0A5"
+  },
+  "references": [
+    {
+      "audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-ak-training-2000946-v2.part-0.seam-audit.json",
+        "bytes": 7771685,
+        "sha256": "8EF1E44CB25D0D46108CDCC2C3B04C3E102BCA703CECBFAF66D124D0CC35342F"
+      },
+      "qualification": null,
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\backward-aim-control-2000946-v2\\source-control.dem",
+        "bytes": 1463328,
+        "sha256": "16598A01091FBD718F699C7A6B4BE4CA4CEDC2EC607B695BF37D556D12437FE2"
+      },
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-ak-training-2000946-v2.partitions\\part-0.json",
+        "bytes": 7505955,
+        "sha256": "926F492569C4680A716EDB6A2AF1DA15A21E5253C54D7513913C2377039D3C6A"
+      },
+      "recording": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\backward-aim-control-2000946-v2\\source-control.dem",
+        "bytes": 1463328,
+        "sha256": "16598A01091FBD718F699C7A6B4BE4CA4CEDC2EC607B695BF37D556D12437FE2"
+      },
+      "starts": [
+        1075,
+        1418,
+        1762
+      ]
+    },
+    {
+      "audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-ak-training-2000946-v2.part-1.seam-audit.json",
+        "bytes": 7692502,
+        "sha256": "9A5F2B11F88F026E1E235EFE74523D853014987265AD1338C359BF2E80C9A000"
+      },
+      "qualification": null,
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\backward-aim-control-2000946-v2\\source-control.dem",
+        "bytes": 1463328,
+        "sha256": "16598A01091FBD718F699C7A6B4BE4CA4CEDC2EC607B695BF37D556D12437FE2"
+      },
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-ak-training-2000946-v2.partitions\\part-1.json",
+        "bytes": 7434223,
+        "sha256": "25C296C0E3BB715543079FB4FEFDE12B74E2ADC113CFDE860A70F107F22CA6BC"
+      },
+      "recording": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\backward-aim-control-2000946-v2\\source-control.dem",
+        "bytes": 1463328,
+        "sha256": "16598A01091FBD718F699C7A6B4BE4CA4CEDC2EC607B695BF37D556D12437FE2"
+      },
+      "starts": [
+        2105,
+        2447,
+        2789
+      ]
+    },
+    {
+      "audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-ak-training-2000946-v2.part-2.seam-audit.json",
+        "bytes": 7719892,
+        "sha256": "F8D47E3965711284C6C4CB1D6996D3D77FC04944D9668730BA724040A7C1C189"
+      },
+      "qualification": null,
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\backward-aim-control-2000946-v2\\source-control.dem",
+        "bytes": 1463328,
+        "sha256": "16598A01091FBD718F699C7A6B4BE4CA4CEDC2EC607B695BF37D556D12437FE2"
+      },
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-ak-training-2000946-v2.partitions\\part-2.json",
+        "bytes": 7452596,
+        "sha256": "A18BF7BFF9CA8E7871DB5B0F2F08A244DCD79BD1070AE308EDAA6A0149365323"
+      },
+      "recording": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\backward-aim-control-2000946-v2\\source-control.dem",
+        "bytes": 1463328,
+        "sha256": "16598A01091FBD718F699C7A6B4BE4CA4CEDC2EC607B695BF37D556D12437FE2"
+      },
+      "starts": [
+        3134,
+        3477,
+        3822
+      ]
+    },
+    {
+      "audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-ak-training-2000946-v2.part-3.seam-audit.json",
+        "bytes": 7651533,
+        "sha256": "1F43C769C6CD15AC9AE8C49B3D39C75F063FAE7D1BAD1055A36456B777F971CB"
+      },
+      "qualification": null,
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\backward-aim-control-2000946-v2\\source-control.dem",
+        "bytes": 1463328,
+        "sha256": "16598A01091FBD718F699C7A6B4BE4CA4CEDC2EC607B695BF37D556D12437FE2"
+      },
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-ak-training-2000946-v2.partitions\\part-3.json",
+        "bytes": 7299147,
+        "sha256": "9E006F5620DC7491C3689EF7497DDDCF4569C59AAD6F69545BFA4730C3ACB0E2"
+      },
+      "recording": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\backward-aim-control-2000946-v2\\source-control.dem",
+        "bytes": 1463328,
+        "sha256": "16598A01091FBD718F699C7A6B4BE4CA4CEDC2EC607B695BF37D556D12437FE2"
+      },
+      "starts": [
+        4166,
+        4511,
+        4856
+      ]
+    },
+    {
+      "audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-ak-training-2000946-v2.part-4.seam-audit.json",
+        "bytes": 7608741,
+        "sha256": "1FF401024412FD6F24714064BC61E3B84B76F33DDDB33C1DCED97CD106968107"
+      },
+      "qualification": null,
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\backward-aim-control-2000946-v2\\source-control.dem",
+        "bytes": 1463328,
+        "sha256": "16598A01091FBD718F699C7A6B4BE4CA4CEDC2EC607B695BF37D556D12437FE2"
+      },
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-ak-training-2000946-v2.partitions\\part-4.json",
+        "bytes": 7350081,
+        "sha256": "BFB6098F68948D7296AF92CE8CCB5CF5E4DEA06B8BBA21D4D1938A9A0380C467"
+      },
+      "recording": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\backward-aim-control-2000946-v2\\source-control.dem",
+        "bytes": 1463328,
+        "sha256": "16598A01091FBD718F699C7A6B4BE4CA4CEDC2EC607B695BF37D556D12437FE2"
+      },
+      "starts": [
+        5198,
+        5543,
+        5886
+      ]
+    },
+    {
+      "audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-ak-high-training-2000946-v2.seam-audit.json",
+        "bytes": 12889049,
+        "sha256": "12CA16B3F2E5018D865CE9480E7D4EEABB47DB391A48ED6586405FF80EC4B6A4"
+      },
+      "qualification": null,
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\backward-high-aim-control-2000946-v1\\source-control.dem",
+        "bytes": 724737,
+        "sha256": "63F2985049C4F5B343C40F9EC07DBE02C0FFAC3C97090B7E398D489D33F8EA1F"
+      },
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-ak-high-training-2000946-v2\\result.json",
+        "bytes": 12696324,
+        "sha256": "1F897BE023F1D7AB52CFBA4C4AC85174266FAF8B0E7A50D3012F6BE5AB207C77"
+      },
+      "recording": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\backward-high-aim-control-2000946-v1\\source-control.dem",
+        "bytes": 724737,
+        "sha256": "63F2985049C4F5B343C40F9EC07DBE02C0FFAC3C97090B7E398D489D33F8EA1F"
+      },
+      "starts": [
+        1091,
+        1434,
+        1776,
+        2119,
+        2461
+      ]
+    }
+  ],
+  "groups": {
+    "agents/models/tm_phoenix/tm_phoenix.vmdl|weapons/models/ak47/weapon_rif_ak47.vmdl|FB4C9DDB3F4A7E65C4D2BBFB687CC94C9289564D827D5CD129800470EE725DE8|standing|0|state:50>50|eye_step:1|direction:backward": {
+      "pairs": 51,
+      "covered": true,
+      "metric_limits": {
+        "root_relative_max_bone_step_per_observer_tick": {
+          "reference_maximum": 4.430878139704001,
+          "reference_p95": 4.388097755593898,
+          "limit": 4.874965953674402,
+          "maximum_witness": {
+            "reference_audit": {
+              "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-ak-training-2000946-v2.part-1.seam-audit.json",
+              "bytes": 7692502,
+              "sha256": "9A5F2B11F88F026E1E235EFE74523D853014987265AD1338C359BF2E80C9A000"
+            },
+            "demo_label": 2467,
+            "previous_demo_label": 2466,
+            "raw_metrics": {
+              "root_relative_max_bone_step": 4.438450441212284,
+              "root_relative_max_angle_degrees": 6.6905543074395935,
+              "root_relative_max_joint_step": 2.028880965247655,
+              "root_relative_max_joint_angle_degrees": 6.6905543074395935
+            },
+            "elapsed_global_seconds": 0.015651702880859375,
+            "elapsed_nominal_ticks": 1.001708984375,
+            "maximum_bone": "eye_target"
+          }
+        },
+        "root_relative_max_angle_degrees_per_observer_tick": {
+          "reference_maximum": 10.54357906424821,
+          "reference_p95": 10.30141229434049,
+          "limit": 11.607936970673032,
+          "maximum_witness": {
+            "reference_audit": {
+              "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-ak-high-training-2000946-v2.seam-audit.json",
+              "bytes": 12889049,
+              "sha256": "12CA16B3F2E5018D865CE9480E7D4EEABB47DB391A48ED6586405FF80EC4B6A4"
+            },
+            "demo_label": 1099,
+            "previous_demo_label": 1098,
+            "raw_metrics": {
+              "root_relative_max_bone_step": 2.1815051425606757,
+              "root_relative_max_angle_degrees": 10.546153180230693,
+              "root_relative_max_joint_step": 1.661375019792744,
+              "root_relative_max_joint_angle_degrees": 10.546153180230693
+            },
+            "elapsed_global_seconds": 0.015628814697265625,
+            "elapsed_nominal_ticks": 1.000244140625,
+            "maximum_bone": "ball_R"
+          }
+        },
+        "root_relative_max_joint_step_per_observer_tick": {
+          "reference_maximum": 3.777487985442815,
+          "reference_p95": 3.439594948015337,
+          "limit": 4.156236783987097,
+          "maximum_witness": {
+            "reference_audit": {
+              "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-ak-training-2000946-v2.part-0.seam-audit.json",
+              "bytes": 7771685,
+              "sha256": "8EF1E44CB25D0D46108CDCC2C3B04C3E102BCA703CECBFAF66D124D0CC35342F"
+            },
+            "demo_label": 1434,
+            "previous_demo_label": 1433,
+            "raw_metrics": {
+              "root_relative_max_bone_step": 4.4030961365944625,
+              "root_relative_max_angle_degrees": 9.721304731411122,
+              "root_relative_max_joint_step": 3.7903993213305593,
+              "root_relative_max_joint_angle_degrees": 9.721304731411122
+            },
+            "elapsed_global_seconds": 0.01567840576171875,
+            "elapsed_nominal_ticks": 1.00341796875,
+            "maximum_bone": "ball_L"
+          }
+        },
+        "root_relative_max_joint_angle_degrees_per_observer_tick": {
+          "reference_maximum": 10.54357906424821,
+          "reference_p95": 10.30141229434049,
+          "limit": 11.607936970673032,
+          "maximum_witness": {
+            "reference_audit": {
+              "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-ak-high-training-2000946-v2.seam-audit.json",
+              "bytes": 12889049,
+              "sha256": "12CA16B3F2E5018D865CE9480E7D4EEABB47DB391A48ED6586405FF80EC4B6A4"
+            },
+            "demo_label": 1099,
+            "previous_demo_label": 1098,
+            "raw_metrics": {
+              "root_relative_max_bone_step": 2.1815051425606757,
+              "root_relative_max_angle_degrees": 10.546153180230693,
+              "root_relative_max_joint_step": 1.661375019792744,
+              "root_relative_max_joint_angle_degrees": 10.546153180230693
+            },
+            "elapsed_global_seconds": 0.015628814697265625,
+            "elapsed_nominal_ticks": 1.000244140625,
+            "maximum_bone": "ball_R"
+          }
+        }
+      }
+    },
+    "agents/models/tm_phoenix/tm_phoenix.vmdl|weapons/models/ak47/weapon_rif_ak47.vmdl|FB4C9DDB3F4A7E65C4D2BBFB687CC94C9289564D827D5CD129800470EE725DE8|standing|0|state:50>50|eye_step:0|direction:backward": {
+      "pairs": 288,
+      "covered": true,
+      "metric_limits": {
+        "root_relative_max_bone_step_per_observer_tick": {
+          "reference_maximum": 7.682168898681324,
+          "reference_p95": 4.56666992512489,
+          "limit": 8.451385788549457,
+          "maximum_witness": {
+            "reference_audit": {
+              "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-ak-training-2000946-v2.part-3.seam-audit.json",
+              "bytes": 7651533,
+              "sha256": "1F43C769C6CD15AC9AE8C49B3D39C75F063FAE7D1BAD1055A36456B777F971CB"
+            },
+            "demo_label": 4183,
+            "previous_demo_label": 4182,
+            "raw_metrics": {
+              "root_relative_max_bone_step": 7.689671016746442,
+              "root_relative_max_angle_degrees": 8.056521899995495,
+              "root_relative_max_joint_step": 3.4630864348560526,
+              "root_relative_max_joint_angle_degrees": 8.056521899995495
+            },
+            "elapsed_global_seconds": 0.0156402587890625,
+            "elapsed_nominal_ticks": 1.0009765625,
+            "maximum_bone": "eye_target"
+          }
+        },
+        "root_relative_max_angle_degrees_per_observer_tick": {
+          "reference_maximum": 11.26974597890935,
+          "reference_p95": 10.314273710876346,
+          "limit": 12.406720576800286,
+          "maximum_witness": {
+            "reference_audit": {
+              "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-ak-high-training-2000946-v2.seam-audit.json",
+              "bytes": 12889049,
+              "sha256": "12CA16B3F2E5018D865CE9480E7D4EEABB47DB391A48ED6586405FF80EC4B6A4"
+            },
+            "demo_label": 1105,
+            "previous_demo_label": 1104,
+            "raw_metrics": {
+              "root_relative_max_bone_step": 4.703082083155379,
+              "root_relative_max_angle_degrees": 11.3082656184857,
+              "root_relative_max_joint_step": 3.9245741814642,
+              "root_relative_max_joint_angle_degrees": 11.3082656184857
+            },
+            "elapsed_global_seconds": 0.01567840576171875,
+            "elapsed_nominal_ticks": 1.00341796875,
+            "maximum_bone": "ball_L"
+          }
+        },
+        "root_relative_max_joint_step_per_observer_tick": {
+          "reference_maximum": 4.203475181139521,
+          "reference_p95": 3.6898634700401933,
+          "limit": 4.624822699253474,
+          "maximum_witness": {
+            "reference_audit": {
+              "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-ak-high-training-2000946-v2.seam-audit.json",
+              "bytes": 12889049,
+              "sha256": "12CA16B3F2E5018D865CE9480E7D4EEABB47DB391A48ED6586405FF80EC4B6A4"
+            },
+            "demo_label": 2477,
+            "previous_demo_label": 2476,
+            "raw_metrics": {
+              "root_relative_max_bone_step": 4.920126076809902,
+              "root_relative_max_angle_degrees": 10.78942410671824,
+              "root_relative_max_joint_step": 4.221947484181638,
+              "root_relative_max_joint_angle_degrees": 10.78942410671824
+            },
+            "elapsed_global_seconds": 0.01569366455078125,
+            "elapsed_nominal_ticks": 1.00439453125,
+            "maximum_bone": "ball_L"
+          }
+        },
+        "root_relative_max_joint_angle_degrees_per_observer_tick": {
+          "reference_maximum": 11.26974597890935,
+          "reference_p95": 10.314273710876346,
+          "limit": 12.406720576800286,
+          "maximum_witness": {
+            "reference_audit": {
+              "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-ak-high-training-2000946-v2.seam-audit.json",
+              "bytes": 12889049,
+              "sha256": "12CA16B3F2E5018D865CE9480E7D4EEABB47DB391A48ED6586405FF80EC4B6A4"
+            },
+            "demo_label": 1105,
+            "previous_demo_label": 1104,
+            "raw_metrics": {
+              "root_relative_max_bone_step": 4.703082083155379,
+              "root_relative_max_angle_degrees": 11.3082656184857,
+              "root_relative_max_joint_step": 3.9245741814642,
+              "root_relative_max_joint_angle_degrees": 11.3082656184857
+            },
+            "elapsed_global_seconds": 0.01567840576171875,
+            "elapsed_nominal_ticks": 1.00341796875,
+            "maximum_bone": "ball_L"
+          }
+        }
+      }
+    },
+    "agents/models/tm_phoenix/tm_phoenix.vmdl|weapons/models/ak47/weapon_rif_ak47.vmdl|FB4C9DDB3F4A7E65C4D2BBFB687CC94C9289564D827D5CD129800470EE725DE8|standing|0|state:50>50|eye_step:2|direction:backward": {
+      "pairs": 52,
+      "covered": true,
+      "metric_limits": {
+        "root_relative_max_bone_step_per_observer_tick": {
+          "reference_maximum": 4.462064021836878,
+          "reference_p95": 4.3732894201052925,
+          "limit": 4.9092704240205665,
+          "maximum_witness": {
+            "reference_audit": {
+              "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-ak-training-2000946-v2.part-1.seam-audit.json",
+              "bytes": 7692502,
+              "sha256": "9A5F2B11F88F026E1E235EFE74523D853014987265AD1338C359BF2E80C9A000"
+            },
+            "demo_label": 2815,
+            "previous_demo_label": 2814,
+            "raw_metrics": {
+              "root_relative_max_bone_step": 4.476225846124934,
+              "root_relative_max_angle_degrees": 4.0128093344921645,
+              "root_relative_max_joint_step": 0.7872014261700879,
+              "root_relative_max_joint_angle_degrees": 2.404997371473261
+            },
+            "elapsed_global_seconds": 0.015674591064453125,
+            "elapsed_nominal_ticks": 1.003173828125,
+            "maximum_bone": "eye_target"
+          }
+        },
+        "root_relative_max_angle_degrees_per_observer_tick": {
+          "reference_maximum": 10.334681283151282,
+          "reference_p95": 10.257412380653514,
+          "limit": 11.37814941146641,
+          "maximum_witness": {
+            "reference_audit": {
+              "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-ak-training-2000946-v2.part-0.seam-audit.json",
+              "bytes": 7771685,
+              "sha256": "8EF1E44CB25D0D46108CDCC2C3B04C3E102BCA703CECBFAF66D124D0CC35342F"
+            },
+            "demo_label": 1083,
+            "previous_demo_label": 1082,
+            "raw_metrics": {
+              "root_relative_max_bone_step": 1.989541837659898,
+              "root_relative_max_angle_degrees": 10.361173996401547,
+              "root_relative_max_joint_step": 1.5983112962651502,
+              "root_relative_max_joint_angle_degrees": 10.361173996401547
+            },
+            "elapsed_global_seconds": 0.015665054321289062,
+            "elapsed_nominal_ticks": 1.0025634765625,
+            "maximum_bone": "ball_R"
+          }
+        },
+        "root_relative_max_joint_step_per_observer_tick": {
+          "reference_maximum": 3.747099231958485,
+          "reference_p95": 3.6785611009047487,
+          "limit": 4.122809155154334,
+          "maximum_witness": {
+            "reference_audit": {
+              "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-ak-training-2000946-v2.part-0.seam-audit.json",
+              "bytes": 7771685,
+              "sha256": "8EF1E44CB25D0D46108CDCC2C3B04C3E102BCA703CECBFAF66D124D0CC35342F"
+            },
+            "demo_label": 1091,
+            "previous_demo_label": 1090,
+            "raw_metrics": {
+              "root_relative_max_bone_step": 4.3522012202686,
+              "root_relative_max_angle_degrees": 9.603445267015676,
+              "root_relative_max_joint_step": 3.748014051106912,
+              "root_relative_max_joint_angle_degrees": 9.603445267015676
+            },
+            "elapsed_global_seconds": 0.015628814697265625,
+            "elapsed_nominal_ticks": 1.000244140625,
+            "maximum_bone": "ball_L"
+          }
+        },
+        "root_relative_max_joint_angle_degrees_per_observer_tick": {
+          "reference_maximum": 10.334681283151282,
+          "reference_p95": 10.257412380653514,
+          "limit": 11.37814941146641,
+          "maximum_witness": {
+            "reference_audit": {
+              "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-ak-training-2000946-v2.part-0.seam-audit.json",
+              "bytes": 7771685,
+              "sha256": "8EF1E44CB25D0D46108CDCC2C3B04C3E102BCA703CECBFAF66D124D0CC35342F"
+            },
+            "demo_label": 1083,
+            "previous_demo_label": 1082,
+            "raw_metrics": {
+              "root_relative_max_bone_step": 1.989541837659898,
+              "root_relative_max_angle_degrees": 10.361173996401547,
+              "root_relative_max_joint_step": 1.5983112962651502,
+              "root_relative_max_joint_angle_degrees": 10.361173996401547
+            },
+            "elapsed_global_seconds": 0.015665054321289062,
+            "elapsed_nominal_ticks": 1.0025634765625,
+            "maximum_bone": "ball_R"
+          }
+        }
+      }
+    },
+    "agents/models/tm_phoenix/tm_phoenix.vmdl|weapons/models/ak47/weapon_rif_ak47.vmdl|FB4C9DDB3F4A7E65C4D2BBFB687CC94C9289564D827D5CD129800470EE725DE8|standing|0|state:50>50|eye_step:3|direction:backward": {
+      "pairs": 62,
+      "covered": true,
+      "metric_limits": {
+        "root_relative_max_bone_step_per_observer_tick": {
+          "reference_maximum": 4.645197335311274,
+          "reference_p95": 4.393265479441301,
+          "limit": 5.110717068842402,
+          "maximum_witness": {
+            "reference_audit": {
+              "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-ak-training-2000946-v2.part-3.seam-audit.json",
+              "bytes": 7651533,
+              "sha256": "1F43C769C6CD15AC9AE8C49B3D39C75F063FAE7D1BAD1055A36456B777F971CB"
+            },
+            "demo_label": 4526,
+            "previous_demo_label": 4525,
+            "raw_metrics": {
+              "root_relative_max_bone_step": 4.6565381491181865,
+              "root_relative_max_angle_degrees": 10.094930633513787,
+              "root_relative_max_joint_step": 3.6796116395607035,
+              "root_relative_max_joint_angle_degrees": 10.094930633513787
+            },
+            "elapsed_global_seconds": 0.01566314697265625,
+            "elapsed_nominal_ticks": 1.00244140625,
+            "maximum_bone": "eye_target"
+          }
+        },
+        "root_relative_max_angle_degrees_per_observer_tick": {
+          "reference_maximum": 11.017087844039143,
+          "reference_p95": 10.53666646500415,
+          "limit": 12.128796628443057,
+          "maximum_witness": {
+            "reference_audit": {
+              "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-ak-training-2000946-v2.part-4.seam-audit.json",
+              "bytes": 7608741,
+              "sha256": "1FF401024412FD6F24714064BC61E3B84B76F33DDDB33C1DCED97CD106968107"
+            },
+            "demo_label": 5212,
+            "previous_demo_label": 5211,
+            "raw_metrics": {
+              "root_relative_max_bone_step": 4.651271443496759,
+              "root_relative_max_angle_degrees": 11.11929715509224,
+              "root_relative_max_joint_step": 3.8782688027868595,
+              "root_relative_max_joint_angle_degrees": 11.11929715509224
+            },
+            "elapsed_global_seconds": 0.01576995849609375,
+            "elapsed_nominal_ticks": 1.00927734375,
+            "maximum_bone": "ball_L"
+          }
+        },
+        "root_relative_max_joint_step_per_observer_tick": {
+          "reference_maximum": 3.895111701447302,
+          "reference_p95": 3.6920671201876956,
+          "limit": 4.285622871592033,
+          "maximum_witness": {
+            "reference_audit": {
+              "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-ak-training-2000946-v2.part-2.seam-audit.json",
+              "bytes": 7719892,
+              "sha256": "F8D47E3965711284C6C4CB1D6996D3D77FC04944D9668730BA724040A7C1C189"
+            },
+            "demo_label": 3837,
+            "previous_demo_label": 3836,
+            "raw_metrics": {
+              "root_relative_max_bone_step": 4.657458256020077,
+              "root_relative_max_angle_degrees": 10.750345686155033,
+              "root_relative_max_joint_step": 3.9112779365363166,
+              "root_relative_max_joint_angle_degrees": 10.750345686155033
+            },
+            "elapsed_global_seconds": 0.015689849853515625,
+            "elapsed_nominal_ticks": 1.004150390625,
+            "maximum_bone": "ball_L"
+          }
+        },
+        "root_relative_max_joint_angle_degrees_per_observer_tick": {
+          "reference_maximum": 11.017087844039143,
+          "reference_p95": 10.53666646500415,
+          "limit": 12.128796628443057,
+          "maximum_witness": {
+            "reference_audit": {
+              "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-ak-training-2000946-v2.part-4.seam-audit.json",
+              "bytes": 7608741,
+              "sha256": "1FF401024412FD6F24714064BC61E3B84B76F33DDDB33C1DCED97CD106968107"
+            },
+            "demo_label": 5212,
+            "previous_demo_label": 5211,
+            "raw_metrics": {
+              "root_relative_max_bone_step": 4.651271443496759,
+              "root_relative_max_angle_degrees": 11.11929715509224,
+              "root_relative_max_joint_step": 3.8782688027868595,
+              "root_relative_max_joint_angle_degrees": 11.11929715509224
+            },
+            "elapsed_global_seconds": 0.01576995849609375,
+            "elapsed_nominal_ticks": 1.00927734375,
+            "maximum_bone": "ball_L"
+          }
+        }
+      }
+    },
+    "agents/models/tm_phoenix/tm_phoenix.vmdl|weapons/models/ak47/weapon_rif_ak47.vmdl|FB4C9DDB3F4A7E65C4D2BBFB687CC94C9289564D827D5CD129800470EE725DE8|standing|0|state:50>50|eye_step:4|direction:backward": {
+      "pairs": 54,
+      "covered": true,
+      "metric_limits": {
+        "root_relative_max_bone_step_per_observer_tick": {
+          "reference_maximum": 4.62138977553832,
+          "reference_p95": 4.483034575546712,
+          "limit": 5.084528753092153,
+          "maximum_witness": {
+            "reference_audit": {
+              "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-ak-training-2000946-v2.part-4.seam-audit.json",
+              "bytes": 7608741,
+              "sha256": "1FF401024412FD6F24714064BC61E3B84B76F33DDDB33C1DCED97CD106968107"
+            },
+            "demo_label": 5562,
+            "previous_demo_label": 5561,
+            "raw_metrics": {
+              "root_relative_max_bone_step": 4.62138977553832,
+              "root_relative_max_angle_degrees": 9.705162817107176,
+              "root_relative_max_joint_step": 3.4828454459167437,
+              "root_relative_max_joint_angle_degrees": 9.705162817107176
+            },
+            "elapsed_global_seconds": 0.015625,
+            "elapsed_nominal_ticks": 1.0,
+            "maximum_bone": "eye_target"
+          }
+        },
+        "root_relative_max_angle_degrees_per_observer_tick": {
+          "reference_maximum": 10.786304992512465,
+          "reference_p95": 10.29165372905144,
+          "limit": 11.874935491763711,
+          "maximum_witness": {
+            "reference_audit": {
+              "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-ak-training-2000946-v2.part-4.seam-audit.json",
+              "bytes": 7608741,
+              "sha256": "1FF401024412FD6F24714064BC61E3B84B76F33DDDB33C1DCED97CD106968107"
+            },
+            "demo_label": 5557,
+            "previous_demo_label": 5556,
+            "raw_metrics": {
+              "root_relative_max_bone_step": 3.9226552536033727,
+              "root_relative_max_angle_degrees": 9.438016868448406,
+              "root_relative_max_joint_step": 3.270799968988506,
+              "root_relative_max_joint_angle_degrees": 9.438016868448406
+            },
+            "elapsed_global_seconds": 0.013671875,
+            "elapsed_nominal_ticks": 0.875,
+            "maximum_bone": "ball_L"
+          }
+        },
+        "root_relative_max_joint_step_per_observer_tick": {
+          "reference_maximum": 3.8855902443965746,
+          "reference_p95": 3.776457359551519,
+          "limit": 4.275149268836233,
+          "maximum_witness": {
+            "reference_audit": {
+              "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-ak-high-training-2000946-v2.seam-audit.json",
+              "bytes": 12889049,
+              "sha256": "12CA16B3F2E5018D865CE9480E7D4EEABB47DB391A48ED6586405FF80EC4B6A4"
+            },
+            "demo_label": 1791,
+            "previous_demo_label": 1790,
+            "raw_metrics": {
+              "root_relative_max_bone_step": 5.168280844279562,
+              "root_relative_max_angle_degrees": 11.711240721579232,
+              "root_relative_max_joint_step": 4.3831469053306575,
+              "root_relative_max_joint_angle_degrees": 11.711240721579232
+            },
+            "elapsed_global_seconds": 0.017625808715820312,
+            "elapsed_nominal_ticks": 1.1280517578125,
+            "maximum_bone": "ball_L"
+          }
+        },
+        "root_relative_max_joint_angle_degrees_per_observer_tick": {
+          "reference_maximum": 10.786304992512465,
+          "reference_p95": 10.29165372905144,
+          "limit": 11.874935491763711,
+          "maximum_witness": {
+            "reference_audit": {
+              "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-ak-training-2000946-v2.part-4.seam-audit.json",
+              "bytes": 7608741,
+              "sha256": "1FF401024412FD6F24714064BC61E3B84B76F33DDDB33C1DCED97CD106968107"
+            },
+            "demo_label": 5557,
+            "previous_demo_label": 5556,
+            "raw_metrics": {
+              "root_relative_max_bone_step": 3.9226552536033727,
+              "root_relative_max_angle_degrees": 9.438016868448406,
+              "root_relative_max_joint_step": 3.270799968988506,
+              "root_relative_max_joint_angle_degrees": 9.438016868448406
+            },
+            "elapsed_global_seconds": 0.013671875,
+            "elapsed_nominal_ticks": 0.875,
+            "maximum_bone": "ball_L"
+          }
+        }
+      }
+    },
+    "agents/models/tm_phoenix/tm_phoenix.vmdl|weapons/models/ak47/weapon_rif_ak47.vmdl|FB4C9DDB3F4A7E65C4D2BBFB687CC94C9289564D827D5CD129800470EE725DE8|standing|0|state:50>50|eye_step:5|direction:backward": {
+      "pairs": 12,
+      "covered": false,
+      "metric_limits": {
+        "root_relative_max_bone_step_per_observer_tick": {
+          "reference_maximum": 4.973370594640757,
+          "reference_p95": 4.973370594640757,
+          "limit": 5.471707654104834,
+          "maximum_witness": {
+            "reference_audit": {
+              "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-ak-high-training-2000946-v2.seam-audit.json",
+              "bytes": 12889049,
+              "sha256": "12CA16B3F2E5018D865CE9480E7D4EEABB47DB391A48ED6586405FF80EC4B6A4"
+            },
+            "demo_label": 1449,
+            "previous_demo_label": 1448,
+            "raw_metrics": {
+              "root_relative_max_bone_step": 4.9879410163047435,
+              "root_relative_max_angle_degrees": 11.294942484919277,
+              "root_relative_max_joint_step": 4.215794049409564,
+              "root_relative_max_joint_angle_degrees": 11.294942484919277
+            },
+            "elapsed_global_seconds": 0.0156707763671875,
+            "elapsed_nominal_ticks": 1.0029296875,
+            "maximum_bone": "ball_L"
+          }
+        },
+        "root_relative_max_angle_degrees_per_observer_tick": {
+          "reference_maximum": 11.26466820067368,
+          "reference_p95": 11.26466820067368,
+          "limit": 12.40113502074105,
+          "maximum_witness": {
+            "reference_audit": {
+              "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-ak-high-training-2000946-v2.seam-audit.json",
+              "bytes": 12889049,
+              "sha256": "12CA16B3F2E5018D865CE9480E7D4EEABB47DB391A48ED6586405FF80EC4B6A4"
+            },
+            "demo_label": 2476,
+            "previous_demo_label": 2475,
+            "raw_metrics": {
+              "root_relative_max_bone_step": 4.991066965334304,
+              "root_relative_max_angle_degrees": 11.314171137102422,
+              "root_relative_max_joint_step": 4.216569109566586,
+              "root_relative_max_joint_angle_degrees": 11.314171137102422
+            },
+            "elapsed_global_seconds": 0.01569366455078125,
+            "elapsed_nominal_ticks": 1.00439453125,
+            "maximum_bone": "ball_L"
+          }
+        },
+        "root_relative_max_joint_step_per_observer_tick": {
+          "reference_maximum": 4.203479169031542,
+          "reference_p95": 4.203479169031542,
+          "limit": 4.624827085934697,
+          "maximum_witness": {
+            "reference_audit": {
+              "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-ak-high-training-2000946-v2.seam-audit.json",
+              "bytes": 12889049,
+              "sha256": "12CA16B3F2E5018D865CE9480E7D4EEABB47DB391A48ED6586405FF80EC4B6A4"
+            },
+            "demo_label": 1449,
+            "previous_demo_label": 1448,
+            "raw_metrics": {
+              "root_relative_max_bone_step": 4.9879410163047435,
+              "root_relative_max_angle_degrees": 11.294942484919277,
+              "root_relative_max_joint_step": 4.215794049409564,
+              "root_relative_max_joint_angle_degrees": 11.294942484919277
+            },
+            "elapsed_global_seconds": 0.0156707763671875,
+            "elapsed_nominal_ticks": 1.0029296875,
+            "maximum_bone": "ball_L"
+          }
+        },
+        "root_relative_max_joint_angle_degrees_per_observer_tick": {
+          "reference_maximum": 11.26466820067368,
+          "reference_p95": 11.26466820067368,
+          "limit": 12.40113502074105,
+          "maximum_witness": {
+            "reference_audit": {
+              "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-ak-high-training-2000946-v2.seam-audit.json",
+              "bytes": 12889049,
+              "sha256": "12CA16B3F2E5018D865CE9480E7D4EEABB47DB391A48ED6586405FF80EC4B6A4"
+            },
+            "demo_label": 2476,
+            "previous_demo_label": 2475,
+            "raw_metrics": {
+              "root_relative_max_bone_step": 4.991066965334304,
+              "root_relative_max_angle_degrees": 11.314171137102422,
+              "root_relative_max_joint_step": 4.216569109566586,
+              "root_relative_max_joint_angle_degrees": 11.314171137102422
+            },
+            "elapsed_global_seconds": 0.01569366455078125,
+            "elapsed_nominal_ticks": 1.00439453125,
+            "maximum_bone": "ball_L"
+          }
+        }
+      }
+    }
+  },
+  "covered_pairs": 507,
+  "excluded": {
+    "post_seek_settling": 80,
+    "recent_eye_angle_jump": 21
+  },
+  "clock_refusals": {},
+  "total_boundary_pairs": 620,
+  "clock_policy": {
+    "seconds_per_nominal_tick": 0.015625,
+    "minimum_elapsed_nominal_ticks": 0.25,
+    "maximum_elapsed_nominal_ticks": 2,
+    "maximum_clock_quantization_fraction": 0.05
+  },
+  "all_four_raw_metrics_retained": true,
+  "unit": "Distance units or angle degrees per one nominal source-tick duration of observed native global elapsed time. This is not an exact bone-evaluation timestamp.",
+  "raw_failed_gate": null,
+  "numeric_limits_differ_from_raw_step_gate": true,
+  "frozen_before_independent_control_and_candidate": true,
+  "sealed_at_unix_ns": 1795015482903329000,
+  "independent_control_qualified": false,
+  "candidate_seam_qualified": false,
+  "production_gate_qualified": false,
+  "frames_saved": 0,
+  "conversion_qualified": false,
+  "promoted": false
+}

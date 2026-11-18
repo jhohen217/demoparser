@@ -1,0 +1,796 @@
+{
+  "schema": "component-clock-seam-progress.2000946.v1",
+  "capture_version": "v9",
+  "clock_and_recipe_audits": [
+    {
+      "recipe_audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-ak-training-2000946-v2.part-0.epochs.json",
+        "bytes": 478002,
+        "sha256": "8AB985A02D79DF475E2788584916FB4E9C709E024CD5AD0581C65128AF37561C"
+      },
+      "component_audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-ak-training-2000946-v2.part-0.component-state.json",
+        "bytes": 371404,
+        "sha256": "4855E50CE78A1B7128F9A2E59C877B4365A1390D35CD8DA6722EA19998B49D51"
+      },
+      "seam_audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-ak-training-2000946-v2.part-0.seam-audit.json",
+        "bytes": 7771685,
+        "sha256": "8EF1E44CB25D0D46108CDCC2C3B04C3E102BCA703CECBFAF66D124D0CC35342F"
+      },
+      "frames": 684,
+      "source_identity_mismatches": 0,
+      "unique_exact_readhead_recipes": 684,
+      "live_held_vs_recipe_disagreements": 0
+    },
+    {
+      "recipe_audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-ak-training-2000946-v2.part-1.epochs.json",
+        "bytes": 473165,
+        "sha256": "F67AAC9A87CB655FC80CC5D6C1E5030BE93F9A07D28B6C624DBC291FAAF14928"
+      },
+      "component_audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-ak-training-2000946-v2.part-1.component-state.json",
+        "bytes": 367645,
+        "sha256": "70A64EEFF6004F644C226B1C32EDBFF8AE4BE3D8E9DAD0AC64215B012E4CB645"
+      },
+      "seam_audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-ak-training-2000946-v2.part-1.seam-audit.json",
+        "bytes": 7692502,
+        "sha256": "9A5F2B11F88F026E1E235EFE74523D853014987265AD1338C359BF2E80C9A000"
+      },
+      "frames": 677,
+      "source_identity_mismatches": 0,
+      "unique_exact_readhead_recipes": 677,
+      "live_held_vs_recipe_disagreements": 0
+    },
+    {
+      "recipe_audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-ak-training-2000946-v2.part-2.epochs.json",
+        "bytes": 504464,
+        "sha256": "F6E5C094B7DEB89D910C5EF996C4A4BBD2621A03F0237D93691175120953E78A"
+      },
+      "component_audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-ak-training-2000946-v2.part-2.component-state.json",
+        "bytes": 369131,
+        "sha256": "A27AF21B2BA1C5F096F0A93B50EF13D3BC79BED116BEE10A51A6D23067EF78EA"
+      },
+      "seam_audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-ak-training-2000946-v2.part-2.seam-audit.json",
+        "bytes": 7719892,
+        "sha256": "F8D47E3965711284C6C4CB1D6996D3D77FC04944D9668730BA724040A7C1C189"
+      },
+      "frames": 679,
+      "source_identity_mismatches": 0,
+      "unique_exact_readhead_recipes": 679,
+      "live_held_vs_recipe_disagreements": 0
+    },
+    {
+      "recipe_audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-ak-training-2000946-v2.part-3.epochs.json",
+        "bytes": 471783,
+        "sha256": "5233737D2D1F32ED479660AFD879F85D3EA2F5D81400C595BC76EDC7C2A00E76"
+      },
+      "component_audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-ak-training-2000946-v2.part-3.component-state.json",
+        "bytes": 366571,
+        "sha256": "4D4BCA7AC457D9B1E2AF826423979084D1D6DB27F86F6AC5A0D42C61DF5A3B0B"
+      },
+      "seam_audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-ak-training-2000946-v2.part-3.seam-audit.json",
+        "bytes": 7651533,
+        "sha256": "1F43C769C6CD15AC9AE8C49B3D39C75F063FAE7D1BAD1055A36456B777F971CB"
+      },
+      "frames": 675,
+      "source_identity_mismatches": 0,
+      "unique_exact_readhead_recipes": 675,
+      "live_held_vs_recipe_disagreements": 0
+    },
+    {
+      "recipe_audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-ak-training-2000946-v2.part-4.epochs.json",
+        "bytes": 469019,
+        "sha256": "1445F2690A131FBAA0785C7FB89301BFD58AEF254A3254036F59D335DE9A30B9"
+      },
+      "component_audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-ak-training-2000946-v2.part-4.component-state.json",
+        "bytes": 364423,
+        "sha256": "9FFE5728E12E958A370636FBACCBCCF20448D6675F6A169AF5458B9FA00CBC7E"
+      },
+      "seam_audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-ak-training-2000946-v2.part-4.seam-audit.json",
+        "bytes": 7608741,
+        "sha256": "1FF401024412FD6F24714064BC61E3B84B76F33DDDB33C1DCED97CD106968107"
+      },
+      "frames": 671,
+      "source_identity_mismatches": 0,
+      "unique_exact_readhead_recipes": 671,
+      "live_held_vs_recipe_disagreements": 0
+    },
+    {
+      "recipe_audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-ak-high-training-2000946-v2.epochs.json",
+        "bytes": 787425,
+        "sha256": "38D9FFABF63BB58A9D34AC48E91B1BBE4562AF1CD636B62B916B4C8B65468AE8"
+      },
+      "component_audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-ak-high-training-2000946-v2.component-state.json",
+        "bytes": 610564,
+        "sha256": "837A9CA0F09AE1F49254BFF7C754C648D40CF5F5B70E52FF98A7167F14B4D39C"
+      },
+      "seam_audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-ak-high-training-2000946-v2.seam-audit.json",
+        "bytes": 12889049,
+        "sha256": "12CA16B3F2E5018D865CE9480E7D4EEABB47DB391A48ED6586405FF80EC4B6A4"
+      },
+      "frames": 1134,
+      "source_identity_mismatches": 0,
+      "unique_exact_readhead_recipes": 1134,
+      "live_held_vs_recipe_disagreements": 0
+    },
+    {
+      "recipe_audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-awp-training-2000946-v2-batch-0.epochs.json",
+        "bytes": 783117,
+        "sha256": "1967347B4F290C94802D9F04C25BD0751330863F327E5BEFDD44D7782086AE93"
+      },
+      "component_audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-awp-training-2000946-v2-batch-0.component-state.json",
+        "bytes": 606832,
+        "sha256": "959C081A2DBD23131ACB6C7A908CDACEFCEED0527730CBC3685926811882E956"
+      },
+      "seam_audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-awp-training-2000946-v2-batch-0.seam-audit.json",
+        "bytes": 12892981,
+        "sha256": "FB3C0BE313B821FF0483411495F8512A89A6C0E22BCF9EE52BBDE0B7F6FFF0A3"
+      },
+      "frames": 1127,
+      "source_identity_mismatches": 0,
+      "unique_exact_readhead_recipes": 1127,
+      "live_held_vs_recipe_disagreements": 51
+    },
+    {
+      "recipe_audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-awp-training-2000946-v2-batch-1.epochs.json",
+        "bytes": 775421,
+        "sha256": "28CE0559D5F019CD69D613C343BC7B4854309EEE582396DFAF6DF43B8C82ED37"
+      },
+      "component_audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-awp-training-2000946-v2-batch-1.component-state.json",
+        "bytes": 600947,
+        "sha256": "CB6D169BCA0C1E0A5E85386C5315AF3DE84AFDB3667ABD89A2D5ECEEB64BF331"
+      },
+      "seam_audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-awp-training-2000946-v2-batch-1.seam-audit.json",
+        "bytes": 12773533,
+        "sha256": "9322CBD1416BDA0AB0BC2298BD255662F8251E11DCC37E51373B16A89FD27A2F"
+      },
+      "frames": 1116,
+      "source_identity_mismatches": 0,
+      "unique_exact_readhead_recipes": 1116,
+      "live_held_vs_recipe_disagreements": 38
+    },
+    {
+      "recipe_audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-awp-training-2000946-v2-batch-2.epochs.json",
+        "bytes": 776934,
+        "sha256": "CEA6DA77B9FBCE7CE998108E4CC4DE256C862393A152A1F249DA0E7940E756C7"
+      },
+      "component_audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-awp-training-2000946-v2-batch-2.component-state.json",
+        "bytes": 602017,
+        "sha256": "12AC07993EC889E26C328408DDB7E8DA1155C837C24354C952DC1565451107F2"
+      },
+      "seam_audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-awp-training-2000946-v2-batch-2.seam-audit.json",
+        "bytes": 12797785,
+        "sha256": "8DBB39036F24778F522BD6A28049E9DDD5191B5DC783995E307B53EF6849421F"
+      },
+      "frames": 1118,
+      "source_identity_mismatches": 0,
+      "unique_exact_readhead_recipes": 1118,
+      "live_held_vs_recipe_disagreements": 53
+    },
+    {
+      "recipe_audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-ak-independent-2000946-v1.epochs.json",
+        "bytes": 1436322,
+        "sha256": "EED526346D95A2E4E2AC11E69B73CBCD60FF5ADF8938AE89D4439BA3D4BC53A7"
+      },
+      "component_audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-ak-independent-2000946-v1.component-state.json",
+        "bytes": 1113858,
+        "sha256": "30060480EE72C49FCBFA85CF6B7017906E985C3086353CCED834561855A79138"
+      },
+      "seam_audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-ak-independent-2000946-v1.seam-audit.json",
+        "bytes": 23485634,
+        "sha256": "420830A761810BDD533D0047B586403BC61F1B6A0CC2727BB0A0F42B2E3CD9A5"
+      },
+      "frames": 2067,
+      "source_identity_mismatches": 0,
+      "unique_exact_readhead_recipes": 2067,
+      "live_held_vs_recipe_disagreements": 0
+    },
+    {
+      "recipe_audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-current-pawn152-2000946-v1.epochs.json",
+        "bytes": 164277,
+        "sha256": "ED164B4429ADD9E703CDC69A12491BDED3CCFC9BE84A61B997259D814429DC0B"
+      },
+      "component_audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-current-pawn152-2000946-v1.component-state.json",
+        "bytes": 129688,
+        "sha256": "82FB3428EBE4D148990E528823DD43233699B4BFCE1D80D59D8189B2A583E111"
+      },
+      "seam_audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-current-pawn152-2000946-v1.seam-audit.json",
+        "bytes": 2635795,
+        "sha256": "86B1933A683DB385D0CAA4BAB656F9937539091CC26226F6CAE569AEA13FA351"
+      },
+      "frames": 233,
+      "source_identity_mismatches": 0,
+      "unique_exact_readhead_recipes": 233,
+      "live_held_vs_recipe_disagreements": 0
+    }
+  ],
+  "initialization_refusals": [
+    {
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-ak-training-2000946-v2\\result.json",
+        "bytes": 37749029,
+        "sha256": "178B58834A273666388C4CD1152EF37227909BA3283A5FDEFE08D8AC4C6D70E9"
+      },
+      "target": 4166,
+      "mode": 3,
+      "attempt": 0,
+      "witness": {
+        "stage": "normal_step_ending",
+        "start": 4164,
+        "target": 4166,
+        "before": {
+          "packet_label_candidate": 0,
+          "label_remap_candidate": -3690,
+          "pending_target_candidate": -1,
+          "semantics_qualified": false,
+          "packet_label_member_invalidated": true,
+          "limitation": "Member0x22c stays zero was invalid on2000943; current semantics require calibration. Do not use it as a playhead.",
+          "tick_provider": {
+            "service": 140727872977648,
+            "vtable": 140727869172088,
+            "target": 140727864743088
+          },
+          "provider_tick_raw": 477,
+          "provider_member_offset": 144,
+          "normalized_tick_readonly_candidate": 4167,
+          "tick_method_evaluated_by_reads_only": true
+        },
+        "after": {
+          "packet_label_candidate": 0,
+          "label_remap_candidate": -3690,
+          "pending_target_candidate": -1,
+          "semantics_qualified": false,
+          "packet_label_member_invalidated": true,
+          "limitation": "Member0x22c stays zero was invalid on2000943; current semantics require calibration. Do not use it as a playhead.",
+          "tick_provider": {
+            "service": 140727872977648,
+            "vtable": 140727869172088,
+            "target": 140727864743088
+          },
+          "provider_tick_raw": 477,
+          "provider_member_offset": 144,
+          "normalized_tick_readonly_candidate": 4167,
+          "tick_method_evaluated_by_reads_only": true
+        },
+        "console_labels": [
+          "4167"
+        ],
+        "observed_labels": [
+          4164,
+          4165,
+          4166
+        ]
+      }
+    },
+    {
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-ak-high-training-2000946-v2\\result.json",
+        "bytes": 12696324,
+        "sha256": "1F897BE023F1D7AB52CFBA4C4AC85174266FAF8B0E7A50D3012F6BE5AB207C77"
+      },
+      "target": 2119,
+      "mode": 3,
+      "attempt": 0,
+      "witness": {
+        "stage": "normal_step_ending",
+        "start": 2117,
+        "target": 2119,
+        "before": {
+          "packet_label_candidate": 0,
+          "label_remap_candidate": -1836,
+          "pending_target_candidate": -1,
+          "semantics_qualified": false,
+          "packet_label_member_invalidated": true,
+          "limitation": "Member0x22c stays zero was invalid on2000943; current semantics require calibration. Do not use it as a playhead.",
+          "tick_provider": {
+            "service": 140727872977648,
+            "vtable": 140727869172088,
+            "target": 140727864743088
+          },
+          "provider_tick_raw": 284,
+          "provider_member_offset": 144,
+          "normalized_tick_readonly_candidate": 2120,
+          "tick_method_evaluated_by_reads_only": true
+        },
+        "after": {
+          "packet_label_candidate": 0,
+          "label_remap_candidate": -1836,
+          "pending_target_candidate": -1,
+          "semantics_qualified": false,
+          "packet_label_member_invalidated": true,
+          "limitation": "Member0x22c stays zero was invalid on2000943; current semantics require calibration. Do not use it as a playhead.",
+          "tick_provider": {
+            "service": 140727872977648,
+            "vtable": 140727869172088,
+            "target": 140727864743088
+          },
+          "provider_tick_raw": 284,
+          "provider_member_offset": 144,
+          "normalized_tick_readonly_candidate": 2120,
+          "tick_method_evaluated_by_reads_only": true
+        },
+        "console_labels": [
+          "2120"
+        ],
+        "observed_labels": [
+          2117,
+          2118,
+          2119
+        ]
+      }
+    },
+    {
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-awp-training-2000946-v2-batch-0\\result.json",
+        "bytes": 12690772,
+        "sha256": "3709E5B51BE484C3B9E5FA71E56103C75B41575272D20E73B183B16FF8D69F5B"
+      },
+      "target": 1118,
+      "mode": 3,
+      "attempt": 0,
+      "witness": {
+        "stage": "normal_step_ending",
+        "start": 1116,
+        "target": 1118,
+        "before": {
+          "packet_label_candidate": 0,
+          "label_remap_candidate": -943,
+          "pending_target_candidate": -1,
+          "semantics_qualified": false,
+          "packet_label_member_invalidated": true,
+          "limitation": "Member0x22c stays zero was invalid on2000943; current semantics require calibration. Do not use it as a playhead.",
+          "tick_provider": {
+            "service": 140727872977648,
+            "vtable": 140727869172088,
+            "target": 140727864743088
+          },
+          "provider_tick_raw": 176,
+          "provider_member_offset": 144,
+          "normalized_tick_readonly_candidate": 1119,
+          "tick_method_evaluated_by_reads_only": true
+        },
+        "after": {
+          "packet_label_candidate": 0,
+          "label_remap_candidate": -943,
+          "pending_target_candidate": -1,
+          "semantics_qualified": false,
+          "packet_label_member_invalidated": true,
+          "limitation": "Member0x22c stays zero was invalid on2000943; current semantics require calibration. Do not use it as a playhead.",
+          "tick_provider": {
+            "service": 140727872977648,
+            "vtable": 140727869172088,
+            "target": 140727864743088
+          },
+          "provider_tick_raw": 176,
+          "provider_member_offset": 144,
+          "normalized_tick_readonly_candidate": 1119,
+          "tick_method_evaluated_by_reads_only": true
+        },
+        "console_labels": [
+          "1119"
+        ],
+        "observed_labels": [
+          1116,
+          1117,
+          1118
+        ]
+      }
+    },
+    {
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-awp-training-2000946-v2-batch-0\\result.json",
+        "bytes": 12690772,
+        "sha256": "3709E5B51BE484C3B9E5FA71E56103C75B41575272D20E73B183B16FF8D69F5B"
+      },
+      "target": 1481,
+      "mode": 3,
+      "attempt": 0,
+      "witness": {
+        "stage": "normal_step_ending",
+        "start": 1479,
+        "target": 1481,
+        "before": {
+          "packet_label_candidate": 0,
+          "label_remap_candidate": -1269,
+          "pending_target_candidate": -1,
+          "semantics_qualified": false,
+          "packet_label_member_invalidated": true,
+          "limitation": "Member0x22c stays zero was invalid on2000943; current semantics require calibration. Do not use it as a playhead.",
+          "tick_provider": {
+            "service": 140727872977648,
+            "vtable": 140727869172088,
+            "target": 140727864743088
+          },
+          "provider_tick_raw": 213,
+          "provider_member_offset": 144,
+          "normalized_tick_readonly_candidate": 1482,
+          "tick_method_evaluated_by_reads_only": true
+        },
+        "after": {
+          "packet_label_candidate": 0,
+          "label_remap_candidate": -1269,
+          "pending_target_candidate": -1,
+          "semantics_qualified": false,
+          "packet_label_member_invalidated": true,
+          "limitation": "Member0x22c stays zero was invalid on2000943; current semantics require calibration. Do not use it as a playhead.",
+          "tick_provider": {
+            "service": 140727872977648,
+            "vtable": 140727869172088,
+            "target": 140727864743088
+          },
+          "provider_tick_raw": 213,
+          "provider_member_offset": 144,
+          "normalized_tick_readonly_candidate": 1482,
+          "tick_method_evaluated_by_reads_only": true
+        },
+        "console_labels": [
+          "1482"
+        ],
+        "observed_labels": [
+          1479,
+          1480,
+          1481
+        ]
+      }
+    },
+    {
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-awp-training-2000946-v2-batch-1\\result.json",
+        "bytes": 12527200,
+        "sha256": "6317BFB0AE0EA3A319925D1CF204773BAC9061F7EFD45CBC9FA310702CCDD5F0"
+      },
+      "target": 2930,
+      "mode": 3,
+      "attempt": 0,
+      "witness": {
+        "requested": 2928,
+        "before": {
+          "packet_label_candidate": 0,
+          "label_remap_candidate": -2773,
+          "pending_target_candidate": -1,
+          "semantics_qualified": false,
+          "packet_label_member_invalidated": true,
+          "limitation": "Member0x22c stays zero was invalid on2000943; current semantics require calibration. Do not use it as a playhead.",
+          "tick_provider": {
+            "service": 140727872977648,
+            "vtable": 140727869172088,
+            "target": 140727864743088,
+            "code_hex": "8b8190000000c3cccccccccccccccccc48895c2418554883ec20488b0d475d55"
+          },
+          "provider_tick_raw": 156,
+          "provider_member_offset": 144,
+          "normalized_tick_readonly_candidate": 2929,
+          "tick_method_evaluated_by_reads_only": true
+        },
+        "after": {
+          "packet_label_candidate": 0,
+          "label_remap_candidate": -2773,
+          "pending_target_candidate": -1,
+          "semantics_qualified": false,
+          "packet_label_member_invalidated": true,
+          "limitation": "Member0x22c stays zero was invalid on2000943; current semantics require calibration. Do not use it as a playhead.",
+          "tick_provider": {
+            "service": 140727872977648,
+            "vtable": 140727869172088,
+            "target": 140727864743088
+          },
+          "provider_tick_raw": 156,
+          "provider_member_offset": 144,
+          "normalized_tick_readonly_candidate": 2929,
+          "tick_method_evaluated_by_reads_only": true
+        },
+        "labels": [
+          "2929"
+        ]
+      }
+    },
+    {
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-awp-training-2000946-v2-batch-1\\result.json",
+        "bytes": 12527200,
+        "sha256": "6317BFB0AE0EA3A319925D1CF204773BAC9061F7EFD45CBC9FA310702CCDD5F0"
+      },
+      "target": 4018,
+      "mode": 3,
+      "attempt": 0,
+      "witness": {
+        "stage": "normal_step_ending",
+        "start": 4016,
+        "target": 4018,
+        "before": {
+          "packet_label_candidate": 0,
+          "label_remap_candidate": -3758,
+          "pending_target_candidate": -1,
+          "semantics_qualified": false,
+          "packet_label_member_invalidated": true,
+          "limitation": "Member0x22c stays zero was invalid on2000943; current semantics require calibration. Do not use it as a playhead.",
+          "tick_provider": {
+            "service": 140727872977648,
+            "vtable": 140727869172088,
+            "target": 140727864743088
+          },
+          "provider_tick_raw": 261,
+          "provider_member_offset": 144,
+          "normalized_tick_readonly_candidate": 4019,
+          "tick_method_evaluated_by_reads_only": true
+        },
+        "after": {
+          "packet_label_candidate": 0,
+          "label_remap_candidate": -3758,
+          "pending_target_candidate": -1,
+          "semantics_qualified": false,
+          "packet_label_member_invalidated": true,
+          "limitation": "Member0x22c stays zero was invalid on2000943; current semantics require calibration. Do not use it as a playhead.",
+          "tick_provider": {
+            "service": 140727872977648,
+            "vtable": 140727869172088,
+            "target": 140727864743088
+          },
+          "provider_tick_raw": 261,
+          "provider_member_offset": 144,
+          "normalized_tick_readonly_candidate": 4019,
+          "tick_method_evaluated_by_reads_only": true
+        },
+        "console_labels": [
+          "4019"
+        ],
+        "observed_labels": [
+          4016,
+          4017,
+          4018
+        ]
+      }
+    },
+    {
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-ak-independent-2000946-v1\\result.json",
+        "bytes": 23071034,
+        "sha256": "1E1298F4E466D334659DCAB4E287A4520C82B0D4B1B21A6F735B3B6608067961"
+      },
+      "target": 1389,
+      "mode": 3,
+      "attempt": 0,
+      "witness": {
+        "stage": "normal_step_ending",
+        "start": 1387,
+        "target": 1389,
+        "before": {
+          "packet_label_candidate": 0,
+          "label_remap_candidate": -1179,
+          "pending_target_candidate": -1,
+          "semantics_qualified": false,
+          "packet_label_member_invalidated": true,
+          "limitation": "Member0x22c stays zero was invalid on2000943; current semantics require calibration. Do not use it as a playhead.",
+          "tick_provider": {
+            "service": 140727927175920,
+            "vtable": 140727923370360,
+            "target": 140727918941360
+          },
+          "provider_tick_raw": 211,
+          "provider_member_offset": 144,
+          "normalized_tick_readonly_candidate": 1390,
+          "tick_method_evaluated_by_reads_only": true
+        },
+        "after": {
+          "packet_label_candidate": 0,
+          "label_remap_candidate": -1179,
+          "pending_target_candidate": -1,
+          "semantics_qualified": false,
+          "packet_label_member_invalidated": true,
+          "limitation": "Member0x22c stays zero was invalid on2000943; current semantics require calibration. Do not use it as a playhead.",
+          "tick_provider": {
+            "service": 140727927175920,
+            "vtable": 140727923370360,
+            "target": 140727918941360
+          },
+          "provider_tick_raw": 211,
+          "provider_member_offset": 144,
+          "normalized_tick_readonly_candidate": 1390,
+          "tick_method_evaluated_by_reads_only": true
+        },
+        "console_labels": [
+          "1390"
+        ],
+        "observed_labels": [
+          1387,
+          1388,
+          1389
+        ]
+      }
+    },
+    {
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-current-pawn152-2000946-v1\\result.json",
+        "bytes": 2549508,
+        "sha256": "E8583298BAB232E401D4F0A01A4AEDA35D5F860252D3988C0997E8F9C4370AEA"
+      },
+      "target": 428,
+      "mode": 3,
+      "attempt": 0,
+      "witness": {
+        "requested": 426,
+        "before": {
+          "packet_label_candidate": 0,
+          "label_remap_candidate": -246,
+          "pending_target_candidate": -1,
+          "semantics_qualified": false,
+          "packet_label_member_invalidated": true,
+          "limitation": "Member0x22c stays zero was invalid on2000943; current semantics require calibration. Do not use it as a playhead.",
+          "tick_provider": {
+            "service": 140727927175920,
+            "vtable": 140727923370360,
+            "target": 140727918941360,
+            "code_hex": "8b8190000000c3cccccccccccccccccc48895c2418554883ec20488b0d475d55"
+          },
+          "provider_tick_raw": 181,
+          "provider_member_offset": 144,
+          "normalized_tick_readonly_candidate": 427,
+          "tick_method_evaluated_by_reads_only": true
+        },
+        "after": {
+          "packet_label_candidate": 0,
+          "label_remap_candidate": -246,
+          "pending_target_candidate": -1,
+          "semantics_qualified": false,
+          "packet_label_member_invalidated": true,
+          "limitation": "Member0x22c stays zero was invalid on2000943; current semantics require calibration. Do not use it as a playhead.",
+          "tick_provider": {
+            "service": 140727927175920,
+            "vtable": 140727923370360,
+            "target": 140727918941360
+          },
+          "provider_tick_raw": 181,
+          "provider_member_offset": 144,
+          "normalized_tick_readonly_candidate": 427,
+          "tick_method_evaluated_by_reads_only": true
+        },
+        "labels": [
+          "427"
+        ]
+      }
+    }
+  ],
+  "new_seams_qualified": false,
+  "full_converter_qualified": false,
+  "promoted": false,
+  "tests_passed": 42,
+  "frames_saved": 0,
+  "dll_injection": false,
+  "process_memory_writes": 0,
+  "engine_function_calls": 0,
+  "total_current_accepted_frames": 10181,
+  "selected_seven_playback_sessions_closed_and_restored": true,
+  "frozen_ak_design": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-observer-time-ak-entry-seam-2000946-v1.design.json",
+    "bytes": 10790,
+    "sha256": "CD3444A2CD16831339E9B31F90EB96F6E724B8E88D5C561CAFD1DB1BFA95D0A5"
+  },
+  "ak_calibration": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-observer-time-ak-entry-seam-2000946-v1.calibration.json",
+    "bytes": 36811,
+    "sha256": "E99126194C481D90449E065EE17B8669BDC5B3CCB2E4FCA503129BA63B4F3B3A"
+  },
+  "ak_reference_covered_pairs": 507,
+  "independent_ak_test": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-ak-independent-2000946-v1.comparison.json",
+    "bytes": 980135,
+    "sha256": "01231BBB83E8F61D38779A9E67D0379AB0CF0981E8BE2C6C3F447CB60DE4A732"
+  },
+  "independent_ak_required_pairs_passed": 234,
+  "candidate_ak_test": {
+    "comparison": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-current-pawn152-2000946-v1.comparison.json",
+      "bytes": 68956,
+      "sha256": "0E75FD4AF83AE4ED560328870454DCA389A48F4DC5620687D23859C1D8C43099"
+    },
+    "focus": [
+      437,
+      455
+    ],
+    "required_pairs": 19,
+    "pairs_numerically_scored": 0,
+    "gate_passed": false,
+    "reason": "Candidate is in encoded draw state11;the frozen reference policy admits idle50. This is a context mismatch,not19proven pose errors.",
+    "all_observed_action_states": [
+      11
+    ],
+    "encoded_equip_start": 409,
+    "cutover_age_ticks": 41,
+    "original14055_animation_ground_truth_claimed": false
+  },
+  "bounded_observation_partition": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-ak-training-2000946-v2.partitions\\manifest.json",
+    "bytes": 4986,
+    "sha256": "DD4456EB4774296834FC168ECE43FDCC0F69DBF2E1705A337B57E66E2C5245B6"
+  },
+  "partition_reader_limits_unchanged": true,
+  "all_parent_windows_and_errors_preserved": true,
+  "preliminary_retirement": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-ak-preliminary-retirement-2000946-v1.result.json",
+    "bytes": 6664,
+    "sha256": "5F528EC37F5CB4D43589FFD9FA9F75A739D5AC28C0F1B9C0E4CD69EF271FF91A"
+  },
+  "preliminary_retirement_plan": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-ak-preliminary-retirement-2000946-v1.plan.json",
+    "bytes": 6469,
+    "sha256": "4C33D4618B4C0411BCBD74CDEC1EF33DB7E416565828C7D913F0DD98DBA46DC2"
+  },
+  "exact_archived_preliminary_observation": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-ak-training-2000946-v1\\result.json.gz",
+    "bytes": 951722,
+    "sha256": "9548BFC6C5CFE1180667953A7CD983FB1B5A20D745ADAA306F395E59ABF29034"
+  },
+  "retired_preliminary_bytes": 118189002,
+  "exact_archive_bytes": 951722,
+  "failures_retained": [
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-awp-training-2000946-v1-batch-0\\result.json",
+      "bytes": 7693591,
+      "sha256": "98E2BFC8014A84D785563A494153D8A4F028A352F1BA93AD55D9FDE5467699DF"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-ak-high-training-2000946-v1\\result.json",
+      "bytes": 2563417,
+      "sha256": "7EE5A8245C38C5CF742E411DABF56C45FFFD4121A70967BA628F12F926026711"
+    }
+  ],
+  "next_plans": [
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\backward-draw-aim-control-2000946-v1.plan.json",
+      "bytes": 3903,
+      "sha256": "9130E8D7B8495807A3C43E5395EEC26F53CFEFAEA3A0DC6AFDA1C6BC6D5624D3"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\backward-draw-high-aim-control-2000946-v1.plan.json",
+      "bytes": 2378,
+      "sha256": "9A874BE7F33F03E400A92C0F861FB6EBA3F803D40BD7DBB7688EC84F71EEB577"
+    }
+  ],
+  "next": [
+    "Before further native collection,systematically inspect encoded candidate weapon class,state and state/equip age alongside original source motion for all three entry windows. The old source lacks the modern gameplay-state enum,so keep this candidate-derived context explicit.",
+    "Run the two prepared Phoenix/AK draw-control plans with capture_planned_weapon_control_2000946_v3. Audit recorded draw-state intervals and their durations before selecting new native reference windows around equip age41. If current genuine draw timing differs,fix converter timing instead of forcing reference labels.",
+    "Collect all new draw-state references with capture_readonly_pose_2000946_v9 and --label-boundaries. Keep the idle calibration,independent234/234pass and current failed19-paircandidate gate intact. Freeze a successor policy with real matching-state references and unchanged metric/floor rules,then use new independent and candidate processes.",
+    "Finish the Phoenix/AWP89and SAS/CTknife1699entry checks. The three current AWP reference batches have3361fully audited samples but no calibration/held-out seam qualification yet.",
+    "Complete opening/unknown histories,source clip/time/common/opaque fields,first-person/weapon/presentation rules,production integration and independent full-match qualification. User promotion decision still required."
+  ],
+  "retention_reasons": [
+    "Current v9raw observations,bounded projections,audits,source DEMs and type proofs are reproducible current reference inputs. The parent observation is required to verify each projection;keep it until safely archived with a supported verification path.",
+    "The preliminary v8AKparent is an exact951722byte gzip. Its redundant projections and recomputable audits were retired only after replacement identity/recipe audits and frozen calibration. Original source recordings and current v9inputs stay untouched.",
+    "The two failed initialization receipts,console logs and type proofs remain active regressions. No raw images,runtime/DLLcopies or full field-query exports were kept."
+  ],
+  "candidate": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\opening-history-body-cohort-2000946-v1\\candidate.dem",
+    "bytes": 23549277,
+    "sha256": "B32E2A5F1A98E294B2D849AAC093197D0748BB67D101DBA9DB8B9B9489671A14"
+  }
+}
