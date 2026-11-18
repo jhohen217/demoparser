@@ -1,0 +1,518 @@
+{
+  "schema": "qangle-independent-replay-progress.2000946.v1",
+  "previous": {
+    "path": "D:\\demoparser\\DemoWriter\\reports\\current-native-pose-2000946-20261118\\QANGLE_HISTORY_PROGRESS.json",
+    "bytes": 118052,
+    "sha256": "9D916D72D8D2895846348F6ECFDC66552694687DE1962F9A714C37CF62421498"
+  },
+  "validation": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\qangle-independent-replay-2000946-v2.validation.json",
+    "bytes": 4047,
+    "sha256": "516B9C2C651CC03D8C7DA28F47CCB4E2C5346BE5AF2DB9E5D1AD5E00CAECD06F"
+  },
+  "summary": {
+    "windows": 9,
+    "samples": 952,
+    "source_history_points": 6362,
+    "classifications": {
+      "native_delay_bracketed_blend": 768,
+      "native_after_newest_hold": 184
+    },
+    "maximum_angle_error_degrees": 3.0517578125e-05,
+    "allowance_degrees": 0.0001220703125,
+    "missing_label_count": 8
+  },
+  "missing_labels": [
+    {
+      "start": 1084,
+      "missing_labels": []
+    },
+    {
+      "start": 1378,
+      "missing_labels": [
+        1383
+      ]
+    },
+    {
+      "start": 1673,
+      "missing_labels": []
+    },
+    {
+      "start": 1967,
+      "missing_labels": []
+    },
+    {
+      "start": 2261,
+      "missing_labels": []
+    },
+    {
+      "start": 2555,
+      "missing_labels": [
+        2582,
+        2583,
+        2585,
+        2586
+      ]
+    },
+    {
+      "start": 2849,
+      "missing_labels": []
+    },
+    {
+      "start": 3147,
+      "missing_labels": []
+    },
+    {
+      "start": 3443,
+      "missing_labels": [
+        3469,
+        3470,
+        3473
+      ]
+    }
+  ],
+  "runs": [
+    {
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\qangle-independent-replay-2000946-v1-batch0\\result.json",
+        "bytes": 17795965,
+        "sha256": "5F132515CC0F7B0409873A6553B60414EAA6B87F4AD01FFC787250AE9533935F"
+      },
+      "initial_audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\qangle-independent-replay-2000946-v1-batch0.history-audit.json",
+        "bytes": 3356752,
+        "sha256": "90A8BBF777D0AB8C8EAC28501DF42BE1CC707C7497AD3B04BC313E9C18652D40"
+      },
+      "final_audit": null,
+      "component": null,
+      "recipe_epochs": null
+    },
+    {
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\qangle-independent-replay-2000946-v1-batch1\\result.json",
+        "bytes": 18898049,
+        "sha256": "37A40B1CF96B21EF4A37F1F4786863101FB48DEB639188EAB80F93C60F992B39"
+      },
+      "initial_audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\qangle-independent-replay-2000946-v1-batch1.history-audit.json",
+        "bytes": 3556317,
+        "sha256": "13F24A4C20BF7C5C6C93DFC8A741467B2FD3B32B266748733AE94248CEC7C170"
+      },
+      "final_audit": null,
+      "component": null,
+      "recipe_epochs": null
+    },
+    {
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\qangle-independent-replay-2000946-v2-batch0\\result.json",
+        "bytes": 19237470,
+        "sha256": "8C0735242B662EDDAE96DDF11050D2035BF0BF869BE57FE5BD07806933F4A4B4"
+      },
+      "initial_audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\qangle-independent-replay-2000946-v2-batch0.history-audit.json",
+        "bytes": 3954444,
+        "sha256": "FB2B6A39ED127F99F1E902B2E81EDEAEFA3D531CCEC3904C87C5033799071DCC"
+      },
+      "final_audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\qangle-independent-replay-2000946-v2-batch0.history-audit-v4.json",
+        "bytes": 3954570,
+        "sha256": "6A5CF0DFEDCE33892A8847F00D7ED65A86B39320A748A8DD6AE86FBDBAE2B882"
+      },
+      "component": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\qangle-independent-replay-2000946-v2-batch0.component-state.json",
+        "bytes": 273996,
+        "sha256": "2611BA84FF00816425747F48C3D50E13C6D64B3309CE1AA8532B8777116D61D1"
+      },
+      "recipe_epochs": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\qangle-independent-replay-2000946-v2-batch0.epochs.json",
+        "bytes": 353681,
+        "sha256": "FD3D735F34B97D312E1121D22F511CDC6EEC65BD1FF626A20BC3FD951842F2C6"
+      }
+    },
+    {
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\qangle-independent-replay-2000946-v2-batch1\\result.json",
+        "bytes": 17111641,
+        "sha256": "21000545D4381B43297D8818B57AC7B30204DF2DFA3B3B309A88388A24BD1CE2"
+      },
+      "initial_audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\qangle-independent-replay-2000946-v2-batch1.history-audit.json",
+        "bytes": 3488305,
+        "sha256": "A3ECDD3C8603CF0B89563A9B38950D1C0D2BDFFC76FD4126F458306C055A835B"
+      },
+      "final_audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\qangle-independent-replay-2000946-v2-batch1.history-audit-v4.json",
+        "bytes": 3489698,
+        "sha256": "8A24283CFD69A21BBFACB986970A1B1158B58761297BBAB45A66435AA803B497"
+      },
+      "component": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\qangle-independent-replay-2000946-v2-batch1.component-state.json",
+        "bytes": 244998,
+        "sha256": "2E0D82643636A99ECB9F0F2B8D7DD1440BB500E9DB37677994D138B287BBC19A"
+      },
+      "recipe_epochs": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\qangle-independent-replay-2000946-v2-batch1.epochs.json",
+        "bytes": 315867,
+        "sha256": "5C78CD5E3BE72040E3357A75E97CD0E034481DFDFA3E10142DAAEE05340E97AB"
+      }
+    }
+  ],
+  "source_recording": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\qangle-independent-pitch-hold-source-2000946-v1\\result.json",
+    "bytes": 694927,
+    "sha256": "3D4E9249A0F659DAB3B55EA7894DE75DBBF42C5C4BBFBBC7C745FC1390E4D5C5"
+  },
+  "source_demo": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\qangle-independent-pitch-hold-source-2000946-v1\\source-control.dem",
+    "bytes": 894987,
+    "sha256": "0F79E96A83A8F09A177E16A5B0303D1580C7F5B46D091AE1BB1EF8AF9B534B7B"
+  },
+  "source_plan": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\qangle-independent-pitch-hold-source-2000946-v1.plan.json",
+    "bytes": 13985,
+    "sha256": "0859A0A9F23325C6E932FEE515BC42F76A1BC5CC0F33D31D763DD5765B2AA2D0"
+  },
+  "source_timeline": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\qangle-independent-pitch-hold-source-2000946-v1.timeline.json",
+    "bytes": 276812,
+    "sha256": "D83067EF513875A818C64A0B99AF1BE66803AC5A05C2947B425292E6F060EF22"
+  },
+  "capture_selection": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\qangle-independent-replay-2000946-v1.capture-plan.json",
+    "bytes": 2213,
+    "sha256": "4A00429DEA9CBD547CADFB452A32E0AB0BD6A83707FAE5E4E22AC2CF87DD2305"
+  },
+  "designs": [
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\qangle-independent-replay-2000946-v1.design.json",
+      "bytes": 1706,
+      "sha256": "6AA0BAD6554F85C5FE4077E851DDC7D29660B634DAA9AD61D0F55E693D5D46C8"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\qangle-independent-replay-2000946-v2.design.json",
+      "bytes": 2279,
+      "sha256": "B480C5B616627EDCB1D87ABA0904898476BD47EFDD3830B69DD9950F3C454F11"
+    }
+  ],
+  "static_branch_trace": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\qangle-three-point-branch-cfg-2000946-v1.json",
+    "bytes": 4380,
+    "sha256": "2EB03DBCEA9CC85B8ACD4B8BEC1296738ECC35DFE76374A89953197D4EB79159"
+  },
+  "profiles": [
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\qangle_history_2000946_v3.json",
+      "bytes": 50849,
+      "sha256": "2F561B1D2909F4C997763A2F94FF1278EA25B8D1E5D39F19390A7256AC558233"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\qangle_history_2000946_v4.json",
+      "bytes": 61739,
+      "sha256": "A50AB62694FC917FB8738C4B6CF93E54F1B03B477FD6A89F26F93183BCAFF626"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\task_pose_transfer_2000946_v2.json",
+      "bytes": 60102,
+      "sha256": "0CD7D57EEFBC842204719661ECA0059429FD34906222CBEB8F19C2CC7BB8FFAA"
+    }
+  ],
+  "sources": [
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\audit_qangle_history_v2.py",
+      "bytes": 9423,
+      "sha256": "1D3F332A1FA35D5F14F0868238D9BD74D55E4FB4328AA0DFCEF059CE870336FF"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\audit_qangle_history_v3.py",
+      "bytes": 9423,
+      "sha256": "939C0E001E01B84452AA9543FD8C7667B6655BFE0F56A9BB48F64DFED0A9F11A"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\audit_qangle_history_v4.py",
+      "bytes": 10120,
+      "sha256": "5F21421210EB8410823E31989FA63BEADD4BB5BBAA80AEFBDA72281EC34737FB"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\qangle_replay_policy_v2.py",
+      "bytes": 1479,
+      "sha256": "7292571AF6A50F75BF1EDA07BCCA3DEDFBBB90CAEF10B4CE118CB1ABC85F1B7C"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\qangle_replay_policy_v3.py",
+      "bytes": 1531,
+      "sha256": "038BDB9A784F16C789AA879D06D29289E5E2603DA72B7A207B463430D38EE6D3"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\verify_qangle_replay_validation_v1.py",
+      "bytes": 9180,
+      "sha256": "03068DEFFDB419F61B4B22B5081086CE3C07373A613185F741031D884531F413"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\test_qangle_replay_policy_v3.py",
+      "bytes": 2211,
+      "sha256": "DA1B20BB08F1F7E5A9668E40B2D2AD4A85AEEA2064E7CC3DCD3D0ABF0AEAA48F"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\test_verify_qangle_replay_validation_v1.py",
+      "bytes": 1043,
+      "sha256": "9DFA852948E3FC62AC7E6E00D0CDA874276C19E35AF52F18E199E8294121EF42"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\port\\prove_qangle_history_2000946_v3.py",
+      "bytes": 2004,
+      "sha256": "CE3D141B62A378D4545F16CA1E1F3DD78B8BBD02549D6576D93D4376DD4A0A96"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\port\\prove_qangle_history_2000946_v4.py",
+      "bytes": 1593,
+      "sha256": "B3EB63FDAF908E31E1593B5E5D51FF396731A5D665F9AEBD5E7B7EEB7C931990"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\port\\prove_task_pose_transfer_2000946_v2.py",
+      "bytes": 2005,
+      "sha256": "219A948957CEC13620FF8A7CD48A8CA4614809F9F1435B338F245A37C351355D"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\capture_readonly_pose_2000946_v21.py",
+      "bytes": 5019,
+      "sha256": "2A0C8277902F8BF38598B2B792718DB31A25A128FBF8A128413FEC1B65CDBCFC"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\capture_readonly_pose_2000946_v22.py",
+      "bytes": 5127,
+      "sha256": "A73AEBCEAF9A567DB233BFEDCDF31D6722B6CA2B311E9556E56E4B882AD91A16"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\capture_readonly_pose_2000946_v23.py",
+      "bytes": 4669,
+      "sha256": "37ACD841873069264401C6286A61BF1FD8BEDAC9F75F3E5483BD00A49D3548BE"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_qangle_history_2000946_v3.py",
+      "bytes": 1621,
+      "sha256": "6C6651324AEB818915D3A06F5F28B823C108DFD2C8E0603BE6D6FDE9DD7999E2"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_qangle_history_2000946_v4.py",
+      "bytes": 1316,
+      "sha256": "EDC75B25AA02AD91850708F19BFDE6E70BE18F7DCE875AB72DF62958FF4CCA4E"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_task_pose_transfer_2000946_v2.py",
+      "bytes": 7144,
+      "sha256": "58531475DE54583D520CA7FD2DD073600363D5395F8B829682F56C9CD4B53314"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\test_task_pose_transfer_2000946_v2.py",
+      "bytes": 1385,
+      "sha256": "57CAF61CBDA6F246591F6A15E16F6C31EC41AF660C6D0D8F76E04538BF04C26C"
+    }
+  ],
+  "ordered_output_diagnostic": {
+    "observation": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\task-all-output-transfer-2000946-v1\\result.json",
+      "bytes": 143654,
+      "sha256": "E50A13ABD8DC8BB4E3F138C5F2D0935BAA3B4662BE0AC7B677FBFEB9AF507CDE"
+    },
+    "state": "failed",
+    "failures": [
+      "Running window needs accepted poses and a console-calibrated ending playhead"
+    ],
+    "paused_label": 3120,
+    "coherent_paused_samples": 1,
+    "running_samples": 0,
+    "groups": [
+      {
+        "index": 0,
+        "bones": 75,
+        "mapped_to_body": true
+      },
+      {
+        "index": 1,
+        "bones": 8,
+        "mapped_to_body": false
+      }
+    ],
+    "ordered_comparison": {
+      "mapped_bones": 64,
+      "overwrites": [],
+      "final_owners": {
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0,
+        "7": 0,
+        "8": 0,
+        "9": 0,
+        "10": 0,
+        "11": 0,
+        "12": 0,
+        "13": 0,
+        "14": 0,
+        "15": 0,
+        "17": 0,
+        "18": 0,
+        "19": 0,
+        "20": 0,
+        "21": 0,
+        "22": 0,
+        "23": 0,
+        "24": 0,
+        "28": 0,
+        "29": 0,
+        "30": 0,
+        "31": 0,
+        "32": 0,
+        "33": 0,
+        "34": 0,
+        "35": 0,
+        "36": 0,
+        "37": 0,
+        "38": 0,
+        "39": 0,
+        "40": 0,
+        "41": 0,
+        "42": 0,
+        "43": 0,
+        "44": 0,
+        "45": 0,
+        "46": 0,
+        "51": 0,
+        "52": 0,
+        "53": 0,
+        "54": 0,
+        "55": 0,
+        "56": 0,
+        "57": 0,
+        "58": 0,
+        "59": 0,
+        "60": 0,
+        "61": 0,
+        "62": 0,
+        "63": 0,
+        "64": 0,
+        "65": 0,
+        "66": 0,
+        "67": 0,
+        "68": 0,
+        "69": 0,
+        "74": 0,
+        "77": 0
+      },
+      "input_task_difference_indices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        74,
+        77
+      ]
+    },
+    "running_refusals": {
+      "Runtime tasks/pose changed across paired reads": 105,
+      "Recipe/pose frame/clock changed across paired reads": 15,
+      "Component time/pose bracket changed across paired reads": 47,
+      "Task wire-state changed across paired reads": 67,
+      "Prediction state/pose changed across paired reads": 10,
+      "Runtime task header changed across paired reads": 3,
+      "Runtime task vector changed across paired reads": 1,
+      "Task and scene pose buffers changed across paired reads": 6
+    },
+    "source_pose_or_publication_timing_qualified": false
+  },
+  "findings": [
+    "The installed QAngle after-newest path selects fraction one when observed extrapolation is disabled. The concrete QAngle three-point routine uses the same two endpoints and quaternion blend, ignoring the extra point. These are binary-derived branches, not fitted angle encodings.",
+    "The first sealed policy conservatively refused the enabled generic three-point selector. Preserve both failed pilot audits. Static concrete-type proof motivated a versioned design amendment; no independent angle prediction error selected that amendment. Both final native processes started after the amended design seal.",
+    "The frozen component angle allowance remains 0.0001220703125 degrees. All 952 samples from nine distinct selected windows replay within 0.000030517578125 degrees: 768 bounded blends and 184 observed holds. All 6362 active history points match original explicit server ticks and float32 eye angles, with zero offset; all direct source inputs, cache timestamps, recipes and typed held-state checks pass.",
+    "A source-catalog lookup initially missed 14 references to an angle retained for 49 ticks. The successor queries the exact observed history ticks in the original DEM instead of assuming an eight-tick history bound. Preserve the incomplete audit and its corrected successor.",
+    "Eight labels are unsampled across three windows. The validation checks every collected row and all nine cases, but it does not qualify complete per-label seams, body source accuracy or the final task-to-scene presentation phase. Previous unobserved branch flags are not retroactively invented for old captures.",
+    "The full group-copy routine also processes initialized secondary outputs. The new all-group reader verifies that ordering and channel-zero offset against loaded code. At one coherent paused label, the 75-bone primary maps to 64 body bones; the eight-bone secondary has no body-model mapping, so no secondary overwrite explains the 63 differing task/input transforms.",
+    "The heavier ordered-output running probe accepted no rows because paired observations changed across reads. Its failed result, refusal counts and one coherent paused observation remain intact. It closed normally and restored settings; no continuous-pose pass is claimed.",
+    "The previous independent 205/207 failure, source-jump exclusion at 3409, C1 13/19 result and all four metric families/scopes remain unchanged. No candidate run, new seam gate, conversion qualification or promotion occurred."
+  ],
+  "next_steps": [
+    "Trace how scene input is updated after the verified direct task copy, including any actual native pose history/interpolation. Bind the live publication branch and its time inputs; do not infer a fixed lag from neighboring labels.",
+    "Optimize the heavy observer by removing redundant reads while retaining complete paired coherence, or use a smaller diagnostic sufficient for the specific next hypothesis. The failed all-group running probe is not evidence of correct continuous timing.",
+    "Seal a complete phase-aware seam policy only after genuine mixed-input controls support it; independently validate every required boundary before unchanged C1 qualification. Preserve full 207/19 focus, all raw metrics, failures and exclusions.",
+    "Continue AWP/SAS-knife grips and entry seams, unresolved opening histories/full clip-time-topology-opaque recipe generation, first-person/HUD/weapons/economy/skins/maps/material/audio/rendering rules, production integration into upgrade_demo.py and independent old-match checks. User decides promotion."
+  ],
+  "tests": {
+    "passed": 40,
+    "total": 40
+  },
+  "retention_reason": "Keep original small control DEMs, sealed plans/designs, compact source/audit catalogs and current numeric parent captures needed for raw verification. Preserve failed policy and observation attempts to distinguish unsupported branches and sampling failures. No raw frames, full field dumps, copied runtime trees or build caches were produced; all new scratch stays on Dockcase.",
+  "frames_saved": 0,
+  "engine_function_calls": 0,
+  "process_memory_writes": 0,
+  "dll_injection": false,
+  "all_owned_sessions_closed": true,
+  "thresholds_changed": false,
+  "source_label_offset_applied": false,
+  "candidate_run": false,
+  "scoped_component_replay_check_pass": true,
+  "complete_per_label_seams_qualified": false,
+  "full_presentation_phase_qualified": false,
+  "conversion_qualified": false,
+  "promoted": false,
+  "goal_status": "active"
+}
