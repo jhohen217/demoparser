@@ -1,5 +1,17 @@
 # Installed target 2000946
 
+## Native eye history matches recorded server ticks; edge policy remains open
+
+`QANGLE_HISTORY_PROGRESS.json` is the latest checkpoint. Two new genuine captures retain 228 and 210 coherent snapshots, all with exact recipe and typed component/held-state matches. **All 2,919 observed history entries match the original DEM's explicit server ticks and float32 eye angles, with zero offset, missing ticks or mismatches.** Native ring record bytes, packed-header bounds and active order are retained and cold-checked against their parent observations and source catalog.
+
+The first capture lacks the delay-bypass argument, so all 228 predictions remain unavailable. The successor observes bypass off in every sample and a native 1/64-second delay. For 197 bracketed samples, requested time minus that actual delay and the binary-derived quaternion blend coefficients reproduce cached angles within 0.000031 degrees. This establishes the tested source-history/cache relationship without fitting a packet shift. **Thirteen after-newest cases remain unmodelled**: cached/direct angles equal the newest entry, but hold/extrapolation policy is not yet admitted. Every case is preserved.
+
+The new 210-sample procedural audit again confirms exact direct source angles and current cache timestamps. This process predicts 62 helper boundary steps within 0.0204 units; the earlier separate-process 0.0074 result remains unchanged. Standard offline trig is used, not bit-exact native trig. Body-pose source accuracy and final task-output-to-scene-input interpolation remain unqualified. The old 205/207 failure, exclusion at 3409, C1's 13/19 result and all raw metrics/scopes are intact.
+
+**Next:** bind the after-newest native controls/selection path for the 13 edge cases, then independently validate history replay on a different eligible recording with additional pitch/body-turn inputs. Trace the separate final-task-to-scene-input pose interpolation. Only then seal and independently validate a corrected phase/seam policy before candidate qualification. No fixed lag, widened limits or omitted helpers; preserve all four raw metric families and full 207/19 focus. All original remaining upgrader requirements still apply.
+
+Use diagnostic wrapper **v20 / history reader v2** for the observed delay argument, v19/v1 for the initial ring capture. Neither is admitted by frozen seam producers. Thirty-five focused tests pass. Both owned clients close normally, restore FPS 120/prediction 1 and leave no process. No frames, injection, engine calls, process writes, runtime copies or build caches. Temporary query files removed; keep current numeric parents, active history bytes, source control and selected traces on Dockcase. Goal active, converter unqualified, nothing promoted.
+
 ## Procedural eye-target input identified; full presentation phase still open
 
 `PROCEDURAL_EYE_PROGRESS.json` is the latest checkpoint. The heavy three-buffer probe binds the actual Aim factory to the loaded server constructor/reset path and reads the final task pose through its real model mapping. The Phoenix physical rig has 86 bones, with 64 mapped from the 75-bone primary task skeleton. **eye_target is unmapped (index 27).** In all ten coherent snapshots it is the only difference between scene input and working local poses. The mapped task/input buffers still differ; their interpolation correspondence remains open.

@@ -1,0 +1,3624 @@
+{
+  "schema": "qangle-history-progress.2000946.v1",
+  "previous": {
+    "path": "D:\\demoparser\\DemoWriter\\reports\\current-native-pose-2000946-20261118\\PROCEDURAL_EYE_PROGRESS.json",
+    "bytes": 25308,
+    "sha256": "1451A1935FB6A0621ECBA958DE93E05D9B44075660CD9A2E56C3353AF3409496"
+  },
+  "candidate": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\opening-known-prefix-cohort-2000946-v4\\candidate.dem",
+    "bytes": 23748977,
+    "sha256": "1C464A1A2795338993C74CCCBD1DD5D19C79C7C6FAD4A61CB2EFD13C43E505D3"
+  },
+  "runs": [
+    {
+      "version": 1,
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\qangle-history-pilot-2000946-v1\\result.json",
+        "bytes": 8516009,
+        "sha256": "4D7A005E30A402770EF390B574182614AB2C1AEDCBA047F168A621E46896B6F0"
+      },
+      "history_audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\qangle-history-pilot-2000946-v1.history-audit.json",
+        "bytes": 1478095,
+        "sha256": "3CDAF281027E435CF445F7CAD42212FDAE5CEAB2C9AC9D20CF030CF85621C690"
+      },
+      "history_summary": {
+        "rows": 228,
+        "history_points": 1521,
+        "source_tick_value_exact": 1521,
+        "missing_source_tick": 0,
+        "source_mismatches": 0,
+        "prediction_classifications": {
+          "delay_bypass_not_observed": 228
+        },
+        "maximum_bracketed_angle_error": null,
+        "outside_history_cached_equals_newest": 0
+      },
+      "component_audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\qangle-history-pilot-2000946-v1.component-state.json",
+        "bytes": 125835,
+        "sha256": "CE360176BA8E4ED1BDEDB732422AB023A30CEDB9081601C81D5E84A0FA57DCD7"
+      },
+      "recipe_audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\qangle-history-pilot-2000946-v1.epochs.json",
+        "bytes": 161742,
+        "sha256": "E9566E5ADD90391AB06E0F3F7E31407F4F199289BA87CADA33836B9C6B3ECA0F"
+      },
+      "fps": [
+        {
+          "name": "fps_max",
+          "original": 120.0,
+          "observed_before": 120.0,
+          "requested": 30,
+          "restored": true,
+          "actual": 30.0,
+          "restoration_readbacks": [
+            120.0
+          ],
+          "restoration_replies": [
+            "\n",
+            "\nfps_max = 120\r\n"
+          ],
+          "restored_value": 120.0
+        }
+      ],
+      "prediction": {
+        "readbacks": [
+          "\ncl_demo_predict = 1\r\n",
+          "\ncl_demo_predict = 0\r\n",
+          "\ncl_demo_predict = 1\r\n"
+        ],
+        "name": "cl_demo_predict",
+        "original": 1,
+        "requested": 0,
+        "attempted": true,
+        "restored": true,
+        "actual": 0,
+        "restored_value": 1
+      },
+      "closed": true,
+      "exit_code": 0,
+      "windows": [
+        {
+          "start": 3108,
+          "samples": 123,
+          "refusals": {
+            "Runtime tasks/pose changed across paired reads": 110,
+            "Demo label changed across running pose observation": 12,
+            "Runtime task header changed across paired reads": 1,
+            "Prediction state/pose changed across paired reads": 6,
+            "Recipe/pose frame/clock changed across paired reads": 1,
+            "Component time/pose bracket changed across paired reads": 1
+          }
+        },
+        {
+          "start": 3404,
+          "samples": 105,
+          "refusals": {
+            "Recipe/pose frame/clock changed across paired reads": 1,
+            "Runtime tasks/pose changed across paired reads": 133,
+            "Runtime task header changed across paired reads": 1,
+            "Demo label changed across running pose observation": 8,
+            "Task wire-state changed across paired reads": 1,
+            "Prediction state/pose changed across paired reads": 2,
+            "Component time/pose bracket changed across paired reads": 3
+          }
+        }
+      ]
+    },
+    {
+      "version": 2,
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\qangle-history-pilot-2000946-v2\\result.json",
+        "bytes": 7948540,
+        "sha256": "E6BD735CD57F40BBF52B3CF72C078D4C5103F0B67E17BE256F5AB040F67B8F9C"
+      },
+      "history_audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\qangle-history-pilot-2000946-v2.history-audit.json",
+        "bytes": 1515630,
+        "sha256": "36192B673522B9C73CD42DAC14FA1535D0EF43ACA2889E308312C135AFB15F8A"
+      },
+      "history_summary": {
+        "rows": 210,
+        "history_points": 1398,
+        "source_tick_value_exact": 1398,
+        "missing_source_tick": 0,
+        "source_mismatches": 0,
+        "prediction_classifications": {
+          "native_delay_bracketed_blend": 197,
+          "outside_bracketed_history": 13
+        },
+        "maximum_bracketed_angle_error": 3.0517578125e-05,
+        "outside_history_cached_equals_newest": 13
+      },
+      "component_audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\qangle-history-pilot-2000946-v2.component-state.json",
+        "bytes": 116205,
+        "sha256": "3DC0E51EABF1CCED4CFF1FEF43A575D038E9EA4944EC69A3CA94E9B720B4901B"
+      },
+      "recipe_audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\qangle-history-pilot-2000946-v2.epochs.json",
+        "bytes": 149340,
+        "sha256": "34E0C63B09FE71E2570D4E241BC9BC0E324EF00FA76BBD4B21D6814C4517FF21"
+      },
+      "fps": [
+        {
+          "name": "fps_max",
+          "original": 120.0,
+          "observed_before": 120.0,
+          "requested": 30,
+          "restored": true,
+          "actual": 30.0,
+          "restoration_readbacks": [
+            120.0
+          ],
+          "restoration_replies": [
+            "\n",
+            "\nfps_max = 120\r\n"
+          ],
+          "restored_value": 120.0
+        }
+      ],
+      "prediction": {
+        "readbacks": [
+          "\ncl_demo_predict = 1\r\n",
+          "\ncl_demo_predict = 0\r\n",
+          "\ncl_demo_predict = 1\r\n"
+        ],
+        "name": "cl_demo_predict",
+        "original": 1,
+        "requested": 0,
+        "attempted": true,
+        "restored": true,
+        "actual": 0,
+        "restored_value": 1
+      },
+      "closed": true,
+      "exit_code": 0,
+      "windows": [
+        {
+          "start": 3108,
+          "samples": 96,
+          "refusals": {
+            "Task wire-state changed across paired reads": 1,
+            "Runtime tasks/pose changed across paired reads": 140,
+            "Runtime task vector changed across paired reads": 2,
+            "Component time/pose bracket changed across paired reads": 4,
+            "Demo label changed across running pose observation": 8,
+            "Prediction state/pose changed across paired reads": 2,
+            "Runtime task header changed across paired reads": 1
+          }
+        },
+        {
+          "start": 3404,
+          "samples": 114,
+          "refusals": {
+            "Runtime tasks/pose changed across paired reads": 125,
+            "Runtime task header changed across paired reads": 1,
+            "Demo label changed across running pose observation": 6,
+            "Prediction state/pose changed across paired reads": 2,
+            "Component time/pose bracket changed across paired reads": 3,
+            "Fast pose/frame changed across paired reads": 1,
+            "Recipe/pose frame/clock changed across paired reads": 1,
+            "Task wire-state changed across paired reads": 1
+          }
+        }
+      ],
+      "geometry_audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\qangle-history-pilot-2000946-v2.geometry.json",
+        "bytes": 1615715,
+        "sha256": "3EF00B5B214CC25A3FE63D723D836EF7B430FA71A13172D7B5D220A89CD5669D"
+      },
+      "geometry_verification": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\qangle-history-pilot-2000946-v2.geometry-verified.json",
+        "bytes": 1563,
+        "sha256": "1E70382843097385D2373C77737D21547C54843E45D35F88FBD51CB7D3C5FA2D"
+      },
+      "delay_bypass_observed_values": [
+        0
+      ],
+      "delay_seconds_values": [
+        0.015625
+      ],
+      "edge_cases": [
+        {
+          "demo_label": 3123,
+          "client_tick": 3277,
+          "history": {
+            "profile": {
+              "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\qangle_history_2000946_v1.json",
+              "bytes": 16242,
+              "sha256": "B5101D7D5525F188C1C66D64DC40A31326A41313C9D29D86F1CA7CB3232673DF"
+            },
+            "interpolator": 5990392432232,
+            "mode": 0,
+            "available": true,
+            "contexts": 5991458871608,
+            "context": 5991458871608,
+            "header_hex": "20130b227205000047f0401080ffffffcc0c0000010000000000803c00000000",
+            "layout": {
+              "data": 5987755561760,
+              "packed": 272691271,
+              "head": 7,
+              "elements": 1,
+              "count": 7,
+              "capacity": 8,
+              "bytes": 160,
+              "delay_seconds": 0.015625
+            },
+            "entries": [
+              {
+                "logical_index": 0,
+                "physical_index": 7,
+                "tick": 3276,
+                "seconds": 51.1875,
+                "value_slot": 2,
+                "record_hex": "cc0c000002000000",
+                "value_hex": "009799bf30af2ec300000000",
+                "angles": [
+                  -1.199920654296875,
+                  -174.684326171875,
+                  0.0
+                ]
+              },
+              {
+                "logical_index": 1,
+                "physical_index": 0,
+                "tick": 3275,
+                "seconds": 51.171875,
+                "value_slot": 1,
+                "record_hex": "cb0c000001000000",
+                "value_hex": "009799bf30af2ec300000000",
+                "angles": [
+                  -1.199920654296875,
+                  -174.684326171875,
+                  0.0
+                ]
+              },
+              {
+                "logical_index": 2,
+                "physical_index": 1,
+                "tick": 3274,
+                "seconds": 51.15625,
+                "value_slot": 0,
+                "record_hex": "ca0c000000000000",
+                "value_hex": "009799bf8aea2fc300000000",
+                "angles": [
+                  -1.199920654296875,
+                  -175.91616821289062,
+                  0.0
+                ]
+              },
+              {
+                "logical_index": 3,
+                "physical_index": 2,
+                "tick": 3273,
+                "seconds": 51.140625,
+                "value_slot": 6,
+                "record_hex": "c90c000006000000",
+                "value_hex": "009799bff6f12dc300000000",
+                "angles": [
+                  -1.199920654296875,
+                  -173.94515991210938,
+                  0.0
+                ]
+              },
+              {
+                "logical_index": 4,
+                "physical_index": 3,
+                "tick": 3272,
+                "seconds": 51.125,
+                "value_slot": 5,
+                "record_hex": "c80c000005000000",
+                "value_hex": "009799bff6f12dc300000000",
+                "angles": [
+                  -1.199920654296875,
+                  -173.94515991210938,
+                  0.0
+                ]
+              },
+              {
+                "logical_index": 5,
+                "physical_index": 4,
+                "tick": 3271,
+                "seconds": 51.109375,
+                "value_slot": 4,
+                "record_hex": "c70c000004000000",
+                "value_hex": "009799bf502d2fc300000000",
+                "angles": [
+                  -1.199920654296875,
+                  -175.177001953125,
+                  0.0
+                ]
+              },
+              {
+                "logical_index": 6,
+                "physical_index": 5,
+                "tick": 3270,
+                "seconds": 51.09375,
+                "value_slot": 3,
+                "record_hex": "c60c000003000000",
+                "value_hex": "009799bf502d2fc300000000",
+                "angles": [
+                  -1.199920654296875,
+                  -175.177001953125,
+                  0.0
+                ]
+              }
+            ],
+            "active_entries_two_pass_equal": true,
+            "unused_storage_retained": false,
+            "source_time_correspondence_qualified": false,
+            "delay_profile": {
+              "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\qangle_history_2000946_v2.json",
+              "bytes": 38410,
+              "sha256": "9CC82CA458C6EFCC108997907490B398FD46FB696BBE58BE88DBA74D83281173"
+            },
+            "delay_bypass_raw": 0,
+            "delay_bypassed": false
+          },
+          "source_matches": [
+            {
+              "history_tick": 3276,
+              "packet_label": 3122,
+              "f32_bit_exact": true,
+              "native_angles": [
+                -1.199920654296875,
+                -174.684326171875,
+                0.0
+              ],
+              "source_angles": [
+                -1.1999207,
+                -174.68433,
+                0.0
+              ],
+              "source_tick_offset": 0
+            },
+            {
+              "history_tick": 3275,
+              "packet_label": 3121,
+              "f32_bit_exact": true,
+              "native_angles": [
+                -1.199920654296875,
+                -174.684326171875,
+                0.0
+              ],
+              "source_angles": [
+                -1.1999207,
+                -174.68433,
+                0.0
+              ],
+              "source_tick_offset": 0
+            },
+            {
+              "history_tick": 3274,
+              "packet_label": 3120,
+              "f32_bit_exact": true,
+              "native_angles": [
+                -1.199920654296875,
+                -175.91616821289062,
+                0.0
+              ],
+              "source_angles": [
+                -1.1999207,
+                -175.91617,
+                0.0
+              ],
+              "source_tick_offset": 0
+            },
+            {
+              "history_tick": 3273,
+              "packet_label": 3119,
+              "f32_bit_exact": true,
+              "native_angles": [
+                -1.199920654296875,
+                -173.94515991210938,
+                0.0
+              ],
+              "source_angles": [
+                -1.1999207,
+                -173.94516,
+                0.0
+              ],
+              "source_tick_offset": 0
+            },
+            {
+              "history_tick": 3272,
+              "packet_label": 3118,
+              "f32_bit_exact": true,
+              "native_angles": [
+                -1.199920654296875,
+                -173.94515991210938,
+                0.0
+              ],
+              "source_angles": [
+                -1.1999207,
+                -173.94516,
+                0.0
+              ],
+              "source_tick_offset": 0
+            },
+            {
+              "history_tick": 3271,
+              "packet_label": 3117,
+              "f32_bit_exact": true,
+              "native_angles": [
+                -1.199920654296875,
+                -175.177001953125,
+                0.0
+              ],
+              "source_angles": [
+                -1.1999207,
+                -175.177,
+                0.0
+              ],
+              "source_tick_offset": 0
+            },
+            {
+              "history_tick": 3270,
+              "packet_label": 3116,
+              "f32_bit_exact": true,
+              "native_angles": [
+                -1.199920654296875,
+                -175.177001953125,
+                0.0
+              ],
+              "source_angles": [
+                -1.1999207,
+                -175.177,
+                0.0
+              ],
+              "source_tick_offset": 0
+            }
+          ],
+          "prediction": {
+            "classification": "outside_bracketed_history",
+            "effective_time": 51.187530517578125,
+            "cached_equals_newest": true
+          }
+        },
+        {
+          "demo_label": 3123,
+          "client_tick": 3278,
+          "history": {
+            "profile": {
+              "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\qangle_history_2000946_v1.json",
+              "bytes": 16242,
+              "sha256": "B5101D7D5525F188C1C66D64DC40A31326A41313C9D29D86F1CA7CB3232673DF"
+            },
+            "interpolator": 5990392432232,
+            "mode": 0,
+            "available": true,
+            "contexts": 5991458871608,
+            "context": 5991458871608,
+            "header_hex": "20130b227205000047f0401080ffffffcc0c0000010000000000803c00000000",
+            "layout": {
+              "data": 5987755561760,
+              "packed": 272691271,
+              "head": 7,
+              "elements": 1,
+              "count": 7,
+              "capacity": 8,
+              "bytes": 160,
+              "delay_seconds": 0.015625
+            },
+            "entries": [
+              {
+                "logical_index": 0,
+                "physical_index": 7,
+                "tick": 3276,
+                "seconds": 51.1875,
+                "value_slot": 2,
+                "record_hex": "cc0c000002000000",
+                "value_hex": "009799bf30af2ec300000000",
+                "angles": [
+                  -1.199920654296875,
+                  -174.684326171875,
+                  0.0
+                ]
+              },
+              {
+                "logical_index": 1,
+                "physical_index": 0,
+                "tick": 3275,
+                "seconds": 51.171875,
+                "value_slot": 1,
+                "record_hex": "cb0c000001000000",
+                "value_hex": "009799bf30af2ec300000000",
+                "angles": [
+                  -1.199920654296875,
+                  -174.684326171875,
+                  0.0
+                ]
+              },
+              {
+                "logical_index": 2,
+                "physical_index": 1,
+                "tick": 3274,
+                "seconds": 51.15625,
+                "value_slot": 0,
+                "record_hex": "ca0c000000000000",
+                "value_hex": "009799bf8aea2fc300000000",
+                "angles": [
+                  -1.199920654296875,
+                  -175.91616821289062,
+                  0.0
+                ]
+              },
+              {
+                "logical_index": 3,
+                "physical_index": 2,
+                "tick": 3273,
+                "seconds": 51.140625,
+                "value_slot": 6,
+                "record_hex": "c90c000006000000",
+                "value_hex": "009799bff6f12dc300000000",
+                "angles": [
+                  -1.199920654296875,
+                  -173.94515991210938,
+                  0.0
+                ]
+              },
+              {
+                "logical_index": 4,
+                "physical_index": 3,
+                "tick": 3272,
+                "seconds": 51.125,
+                "value_slot": 5,
+                "record_hex": "c80c000005000000",
+                "value_hex": "009799bff6f12dc300000000",
+                "angles": [
+                  -1.199920654296875,
+                  -173.94515991210938,
+                  0.0
+                ]
+              },
+              {
+                "logical_index": 5,
+                "physical_index": 4,
+                "tick": 3271,
+                "seconds": 51.109375,
+                "value_slot": 4,
+                "record_hex": "c70c000004000000",
+                "value_hex": "009799bf502d2fc300000000",
+                "angles": [
+                  -1.199920654296875,
+                  -175.177001953125,
+                  0.0
+                ]
+              },
+              {
+                "logical_index": 6,
+                "physical_index": 5,
+                "tick": 3270,
+                "seconds": 51.09375,
+                "value_slot": 3,
+                "record_hex": "c60c000003000000",
+                "value_hex": "009799bf502d2fc300000000",
+                "angles": [
+                  -1.199920654296875,
+                  -175.177001953125,
+                  0.0
+                ]
+              }
+            ],
+            "active_entries_two_pass_equal": true,
+            "unused_storage_retained": false,
+            "source_time_correspondence_qualified": false,
+            "delay_profile": {
+              "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\qangle_history_2000946_v2.json",
+              "bytes": 38410,
+              "sha256": "9CC82CA458C6EFCC108997907490B398FD46FB696BBE58BE88DBA74D83281173"
+            },
+            "delay_bypass_raw": 0,
+            "delay_bypassed": false
+          },
+          "source_matches": [
+            {
+              "history_tick": 3276,
+              "packet_label": 3122,
+              "f32_bit_exact": true,
+              "native_angles": [
+                -1.199920654296875,
+                -174.684326171875,
+                0.0
+              ],
+              "source_angles": [
+                -1.1999207,
+                -174.68433,
+                0.0
+              ],
+              "source_tick_offset": 0
+            },
+            {
+              "history_tick": 3275,
+              "packet_label": 3121,
+              "f32_bit_exact": true,
+              "native_angles": [
+                -1.199920654296875,
+                -174.684326171875,
+                0.0
+              ],
+              "source_angles": [
+                -1.1999207,
+                -174.68433,
+                0.0
+              ],
+              "source_tick_offset": 0
+            },
+            {
+              "history_tick": 3274,
+              "packet_label": 3120,
+              "f32_bit_exact": true,
+              "native_angles": [
+                -1.199920654296875,
+                -175.91616821289062,
+                0.0
+              ],
+              "source_angles": [
+                -1.1999207,
+                -175.91617,
+                0.0
+              ],
+              "source_tick_offset": 0
+            },
+            {
+              "history_tick": 3273,
+              "packet_label": 3119,
+              "f32_bit_exact": true,
+              "native_angles": [
+                -1.199920654296875,
+                -173.94515991210938,
+                0.0
+              ],
+              "source_angles": [
+                -1.1999207,
+                -173.94516,
+                0.0
+              ],
+              "source_tick_offset": 0
+            },
+            {
+              "history_tick": 3272,
+              "packet_label": 3118,
+              "f32_bit_exact": true,
+              "native_angles": [
+                -1.199920654296875,
+                -173.94515991210938,
+                0.0
+              ],
+              "source_angles": [
+                -1.1999207,
+                -173.94516,
+                0.0
+              ],
+              "source_tick_offset": 0
+            },
+            {
+              "history_tick": 3271,
+              "packet_label": 3117,
+              "f32_bit_exact": true,
+              "native_angles": [
+                -1.199920654296875,
+                -175.177001953125,
+                0.0
+              ],
+              "source_angles": [
+                -1.1999207,
+                -175.177,
+                0.0
+              ],
+              "source_tick_offset": 0
+            },
+            {
+              "history_tick": 3270,
+              "packet_label": 3116,
+              "f32_bit_exact": true,
+              "native_angles": [
+                -1.199920654296875,
+                -175.177001953125,
+                0.0
+              ],
+              "source_angles": [
+                -1.1999207,
+                -175.177,
+                0.0
+              ],
+              "source_tick_offset": 0
+            }
+          ],
+          "prediction": {
+            "classification": "outside_bracketed_history",
+            "effective_time": 51.195343017578125,
+            "cached_equals_newest": true
+          }
+        },
+        {
+          "demo_label": 3123,
+          "client_tick": 3278,
+          "history": {
+            "profile": {
+              "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\qangle_history_2000946_v1.json",
+              "bytes": 16242,
+              "sha256": "B5101D7D5525F188C1C66D64DC40A31326A41313C9D29D86F1CA7CB3232673DF"
+            },
+            "interpolator": 5990392432232,
+            "mode": 0,
+            "available": true,
+            "contexts": 5991458871608,
+            "context": 5991458871608,
+            "header_hex": "20130b227205000047f0401080ffffffcc0c0000010000000000803c00000000",
+            "layout": {
+              "data": 5987755561760,
+              "packed": 272691271,
+              "head": 7,
+              "elements": 1,
+              "count": 7,
+              "capacity": 8,
+              "bytes": 160,
+              "delay_seconds": 0.015625
+            },
+            "entries": [
+              {
+                "logical_index": 0,
+                "physical_index": 7,
+                "tick": 3276,
+                "seconds": 51.1875,
+                "value_slot": 2,
+                "record_hex": "cc0c000002000000",
+                "value_hex": "009799bf30af2ec300000000",
+                "angles": [
+                  -1.199920654296875,
+                  -174.684326171875,
+                  0.0
+                ]
+              },
+              {
+                "logical_index": 1,
+                "physical_index": 0,
+                "tick": 3275,
+                "seconds": 51.171875,
+                "value_slot": 1,
+                "record_hex": "cb0c000001000000",
+                "value_hex": "009799bf30af2ec300000000",
+                "angles": [
+                  -1.199920654296875,
+                  -174.684326171875,
+                  0.0
+                ]
+              },
+              {
+                "logical_index": 2,
+                "physical_index": 1,
+                "tick": 3274,
+                "seconds": 51.15625,
+                "value_slot": 0,
+                "record_hex": "ca0c000000000000",
+                "value_hex": "009799bf8aea2fc300000000",
+                "angles": [
+                  -1.199920654296875,
+                  -175.91616821289062,
+                  0.0
+                ]
+              },
+              {
+                "logical_index": 3,
+                "physical_index": 2,
+                "tick": 3273,
+                "seconds": 51.140625,
+                "value_slot": 6,
+                "record_hex": "c90c000006000000",
+                "value_hex": "009799bff6f12dc300000000",
+                "angles": [
+                  -1.199920654296875,
+                  -173.94515991210938,
+                  0.0
+                ]
+              },
+              {
+                "logical_index": 4,
+                "physical_index": 3,
+                "tick": 3272,
+                "seconds": 51.125,
+                "value_slot": 5,
+                "record_hex": "c80c000005000000",
+                "value_hex": "009799bff6f12dc300000000",
+                "angles": [
+                  -1.199920654296875,
+                  -173.94515991210938,
+                  0.0
+                ]
+              },
+              {
+                "logical_index": 5,
+                "physical_index": 4,
+                "tick": 3271,
+                "seconds": 51.109375,
+                "value_slot": 4,
+                "record_hex": "c70c000004000000",
+                "value_hex": "009799bf502d2fc300000000",
+                "angles": [
+                  -1.199920654296875,
+                  -175.177001953125,
+                  0.0
+                ]
+              },
+              {
+                "logical_index": 6,
+                "physical_index": 5,
+                "tick": 3270,
+                "seconds": 51.09375,
+                "value_slot": 3,
+                "record_hex": "c60c000003000000",
+                "value_hex": "009799bf502d2fc300000000",
+                "angles": [
+                  -1.199920654296875,
+                  -175.177001953125,
+                  0.0
+                ]
+              }
+            ],
+            "active_entries_two_pass_equal": true,
+            "unused_storage_retained": false,
+            "source_time_correspondence_qualified": false,
+            "delay_profile": {
+              "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\qangle_history_2000946_v2.json",
+              "bytes": 38410,
+              "sha256": "9CC82CA458C6EFCC108997907490B398FD46FB696BBE58BE88DBA74D83281173"
+            },
+            "delay_bypass_raw": 0,
+            "delay_bypassed": false
+          },
+          "source_matches": [
+            {
+              "history_tick": 3276,
+              "packet_label": 3122,
+              "f32_bit_exact": true,
+              "native_angles": [
+                -1.199920654296875,
+                -174.684326171875,
+                0.0
+              ],
+              "source_angles": [
+                -1.1999207,
+                -174.68433,
+                0.0
+              ],
+              "source_tick_offset": 0
+            },
+            {
+              "history_tick": 3275,
+              "packet_label": 3121,
+              "f32_bit_exact": true,
+              "native_angles": [
+                -1.199920654296875,
+                -174.684326171875,
+                0.0
+              ],
+              "source_angles": [
+                -1.1999207,
+                -174.68433,
+                0.0
+              ],
+              "source_tick_offset": 0
+            },
+            {
+              "history_tick": 3274,
+              "packet_label": 3120,
+              "f32_bit_exact": true,
+              "native_angles": [
+                -1.199920654296875,
+                -175.91616821289062,
+                0.0
+              ],
+              "source_angles": [
+                -1.1999207,
+                -175.91617,
+                0.0
+              ],
+              "source_tick_offset": 0
+            },
+            {
+              "history_tick": 3273,
+              "packet_label": 3119,
+              "f32_bit_exact": true,
+              "native_angles": [
+                -1.199920654296875,
+                -173.94515991210938,
+                0.0
+              ],
+              "source_angles": [
+                -1.1999207,
+                -173.94516,
+                0.0
+              ],
+              "source_tick_offset": 0
+            },
+            {
+              "history_tick": 3272,
+              "packet_label": 3118,
+              "f32_bit_exact": true,
+              "native_angles": [
+                -1.199920654296875,
+                -173.94515991210938,
+                0.0
+              ],
+              "source_angles": [
+                -1.1999207,
+                -173.94516,
+                0.0
+              ],
+              "source_tick_offset": 0
+            },
+            {
+              "history_tick": 3271,
+              "packet_label": 3117,
+              "f32_bit_exact": true,
+              "native_angles": [
+                -1.199920654296875,
+                -175.177001953125,
+                0.0
+              ],
+              "source_angles": [
+                -1.1999207,
+                -175.177,
+                0.0
+              ],
+              "source_tick_offset": 0
+            },
+            {
+              "history_tick": 3270,
+              "packet_label": 3116,
+              "f32_bit_exact": true,
+              "native_angles": [
+                -1.199920654296875,
+                -175.177001953125,
+                0.0
+              ],
+              "source_angles": [
+                -1.1999207,
+                -175.177,
+                0.0
+              ],
+              "source_tick_offset": 0
+            }
+          ],
+          "prediction": {
+            "classification": "outside_bracketed_history",
+            "effective_time": 51.199249267578125,
+            "cached_equals_newest": true
+          }
+        },
+        {
+          "demo_label": 3131,
+          "client_tick": 3285,
+          "history": {
+            "profile": {
+              "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\qangle_history_2000946_v1.json",
+              "bytes": 16242,
+              "sha256": "B5101D7D5525F188C1C66D64DC40A31326A41313C9D29D86F1CA7CB3232673DF"
+            },
+            "interpolator": 5990392432232,
+            "mode": 0,
+            "available": true,
+            "contexts": 5991458871608,
+            "context": 5991458871608,
+            "header_hex": "20130b227205000047f0401080ffffffd40c0000010000000000803c00000000",
+            "layout": {
+              "data": 5987755561760,
+              "packed": 272691271,
+              "head": 7,
+              "elements": 1,
+              "count": 7,
+              "capacity": 8,
+              "bytes": 160,
+              "delay_seconds": 0.015625
+            },
+            "entries": [
+              {
+                "logical_index": 0,
+                "physical_index": 7,
+                "tick": 3284,
+                "seconds": 51.3125,
+                "value_slot": 3,
+                "record_hex": "d40c000003000000",
+                "value_hex": "009799bfaa5d33c300000000",
+                "angles": [
+                  -1.199920654296875,
+                  -179.36587524414062,
+                  0.0
+                ]
+              },
+              {
+                "logical_index": 1,
+                "physical_index": 0,
+                "tick": 3283,
+                "seconds": 51.296875,
+                "value_slot": 2,
+                "record_hex": "d30c000002000000",
+                "value_hex": "009799bfaa5d33c300000000",
+                "angles": [
+                  -1.199920654296875,
+                  -179.36587524414062,
+                  0.0
+                ]
+              },
+              {
+                "logical_index": 2,
+                "physical_index": 1,
+                "tick": 3282,
+                "seconds": 51.28125,
+                "value_slot": 1,
+                "record_hex": "d20c000001000000",
+                "value_hex": "009799bf006531c300000000",
+                "angles": [
+                  -1.199920654296875,
+                  -177.39453125,
+                  0.0
+                ]
+              },
+              {
+                "logical_index": 3,
+                "physical_index": 2,
+                "tick": 3281,
+                "seconds": 51.265625,
+                "value_slot": 0,
+                "record_hex": "d10c000000000000",
+                "value_hex": "009799bf6b6c2fc300000000",
+                "angles": [
+                  -1.199920654296875,
+                  -175.4235076904297,
+                  0.0
+                ]
+              },
+              {
+                "logical_index": 4,
+                "physical_index": 3,
+                "tick": 3280,
+                "seconds": 51.25,
+                "value_slot": 6,
+                "record_hex": "d00c000006000000",
+                "value_hex": "009799bf6b6c2fc300000000",
+                "angles": [
+                  -1.199920654296875,
+                  -175.4235076904297,
+                  0.0
+                ]
+              },
+              {
+                "logical_index": 5,
+                "physical_index": 4,
+                "tick": 3279,
+                "seconds": 51.234375,
+                "value_slot": 5,
+                "record_hex": "cf0c000005000000",
+                "value_hex": "009799bfc5a730c300000000",
+                "angles": [
+                  -1.199920654296875,
+                  -176.6553497314453,
+                  0.0
+                ]
+              },
+              {
+                "logical_index": 6,
+                "physical_index": 5,
+                "tick": 3278,
+                "seconds": 51.21875,
+                "value_slot": 4,
+                "record_hex": "ce0c000004000000",
+                "value_hex": "009799bfc5a730c300000000",
+                "angles": [
+                  -1.199920654296875,
+                  -176.6553497314453,
+                  0.0
+                ]
+              }
+            ],
+            "active_entries_two_pass_equal": true,
+            "unused_storage_retained": false,
+            "source_time_correspondence_qualified": false,
+            "delay_profile": {
+              "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\qangle_history_2000946_v2.json",
+              "bytes": 38410,
+              "sha256": "9CC82CA458C6EFCC108997907490B398FD46FB696BBE58BE88DBA74D83281173"
+            },
+            "delay_bypass_raw": 0,
+            "delay_bypassed": false
+          },
+          "source_matches": [
+            {
+              "history_tick": 3284,
+              "packet_label": 3130,
+              "f32_bit_exact": true,
+              "native_angles": [
+                -1.199920654296875,
+                -179.36587524414062,
+                0.0
+              ],
+              "source_angles": [
+                -1.1999207,
+                -179.36588,
+                0.0
+              ],
+              "source_tick_offset": 0
+            },
+            {
+              "history_tick": 3283,
+              "packet_label": 3129,
+              "f32_bit_exact": true,
+              "native_angles": [
+                -1.199920654296875,
+                -179.36587524414062,
+                0.0
+              ],
+              "source_angles": [
+                -1.1999207,
+                -179.36588,
+                0.0
+              ],
+              "source_tick_offset": 0
+            },
+            {
+              "history_tick": 3282,
+              "packet_label": 3128,
+              "f32_bit_exact": true,
+              "native_angles": [
+                -1.199920654296875,
+                -177.39453125,
+                0.0
+              ],
+              "source_angles": [
+                -1.1999207,
+                -177.39453,
+                0.0
+              ],
+              "source_tick_offset": 0
+            },
+            {
+              "history_tick": 3281,
+              "packet_label": 3127,
+              "f32_bit_exact": true,
+              "native_angles": [
+                -1.199920654296875,
+                -175.4235076904297,
+                0.0
+              ],
+              "source_angles": [
+                -1.1999207,
+                -175.42351,
+                0.0
+              ],
+              "source_tick_offset": 0
+            },
+            {
+              "history_tick": 3280,
+              "packet_label": 3126,
+              "f32_bit_exact": true,
+              "native_angles": [
+                -1.199920654296875,
+                -175.4235076904297,
+                0.0
+              ],
+              "source_angles": [
+                -1.1999207,
+                -175.42351,
+                0.0
+              ],
+              "source_tick_offset": 0
+            },
+            {
+              "history_tick": 3279,
+              "packet_label": 3125,
+              "f32_bit_exact": true,
+              "native_angles": [
+                -1.199920654296875,
+                -176.6553497314453,
+                0.0
+              ],
+              "source_angles": [
+                -1.1999207,
+                -176.65535,
+                0.0
+              ],
+              "source_tick_offset": 0
+            },
+            {
+              "history_tick": 3278,
+              "packet_label": 3124,
+              "f32_bit_exact": true,
+              "native_angles": [
+                -1.199920654296875,
+                -176.6553497314453,
+                0.0
+              ],
+              "source_angles": [
+                -1.1999207,
+                -176.65535,
+                0.0
+              ],
+              "source_tick_offset": 0
+            }
+          ],
+          "prediction": {
+            "classification": "outside_bracketed_history",
+            "effective_time": 51.31255340576172,
+            "cached_equals_newest": true
+          }
+        },
+        {
+          "demo_label": 3131,
+          "client_tick": 3285,
+          "history": {
+            "profile": {
+              "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\qangle_history_2000946_v1.json",
+              "bytes": 16242,
+              "sha256": "B5101D7D5525F188C1C66D64DC40A31326A41313C9D29D86F1CA7CB3232673DF"
+            },
+            "interpolator": 5990392432232,
+            "mode": 0,
+            "available": true,
+            "contexts": 5991458871608,
+            "context": 5991458871608,
+            "header_hex": "20130b227205000047f0401080ffffffd40c0000010000000000803c00000000",
+            "layout": {
+              "data": 5987755561760,
+              "packed": 272691271,
+              "head": 7,
+              "elements": 1,
+              "count": 7,
+              "capacity": 8,
+              "bytes": 160,
+              "delay_seconds": 0.015625
+            },
+            "entries": [
+              {
+                "logical_index": 0,
+                "physical_index": 7,
+                "tick": 3284,
+                "seconds": 51.3125,
+                "value_slot": 3,
+                "record_hex": "d40c000003000000",
+                "value_hex": "009799bfaa5d33c300000000",
+                "angles": [
+                  -1.199920654296875,
+                  -179.36587524414062,
+                  0.0
+                ]
+              },
+              {
+                "logical_index": 1,
+                "physical_index": 0,
+                "tick": 3283,
+                "seconds": 51.296875,
+                "value_slot": 2,
+                "record_hex": "d30c000002000000",
+                "value_hex": "009799bfaa5d33c300000000",
+                "angles": [
+                  -1.199920654296875,
+                  -179.36587524414062,
+                  0.0
+                ]
+              },
+              {
+                "logical_index": 2,
+                "physical_index": 1,
+                "tick": 3282,
+                "seconds": 51.28125,
+                "value_slot": 1,
+                "record_hex": "d20c000001000000",
+                "value_hex": "009799bf006531c300000000",
+                "angles": [
+                  -1.199920654296875,
+                  -177.39453125,
+                  0.0
+                ]
+              },
+              {
+                "logical_index": 3,
+                "physical_index": 2,
+                "tick": 3281,
+                "seconds": 51.265625,
+                "value_slot": 0,
+                "record_hex": "d10c000000000000",
+                "value_hex": "009799bf6b6c2fc300000000",
+                "angles": [
+                  -1.199920654296875,
+                  -175.4235076904297,
+                  0.0
+                ]
+              },
+              {
+                "logical_index": 4,
+                "physical_index": 3,
+                "tick": 3280,
+                "seconds": 51.25,
+                "value_slot": 6,
+                "record_hex": "d00c000006000000",
+                "value_hex": "009799bf6b6c2fc300000000",
+                "angles": [
+                  -1.199920654296875,
+                  -175.4235076904297,
+                  0.0
+                ]
+              },
+              {
+                "logical_index": 5,
+                "physical_index": 4,
+                "tick": 3279,
+                "seconds": 51.234375,
+                "value_slot": 5,
+                "record_hex": "cf0c000005000000",
+                "value_hex": "009799bfc5a730c300000000",
+                "angles": [
+                  -1.199920654296875,
+                  -176.6553497314453,
+                  0.0
+                ]
+              },
+              {
+                "logical_index": 6,
+                "physical_index": 5,
+                "tick": 3278,
+                "seconds": 51.21875,
+                "value_slot": 4,
+                "record_hex": "ce0c000004000000",
+                "value_hex": "009799bfc5a730c300000000",
+                "angles": [
+                  -1.199920654296875,
+                  -176.6553497314453,
+                  0.0
+                ]
+              }
+            ],
+            "active_entries_two_pass_equal": true,
+            "unused_storage_retained": false,
+            "source_time_correspondence_qualified": false,
+            "delay_profile": {
+              "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\qangle_history_2000946_v2.json",
+              "bytes": 38410,
+              "sha256": "9CC82CA458C6EFCC108997907490B398FD46FB696BBE58BE88DBA74D83281173"
+            },
+            "delay_bypass_raw": 0,
+            "delay_bypassed": false
+          },
+          "source_matches": [
+            {
+              "history_tick": 3284,
+              "packet_label": 3130,
+              "f32_bit_exact": true,
+              "native_angles": [
+                -1.199920654296875,
+                -179.36587524414062,
+                0.0
+              ],
+              "source_angles": [
+                -1.1999207,
+                -179.36588,
+                0.0
+              ],
+              "source_tick_offset": 0
+            },
+            {
+              "history_tick": 3283,
+              "packet_label": 3129,
+              "f32_bit_exact": true,
+              "native_angles": [
+                -1.199920654296875,
+                -179.36587524414062,
+                0.0
+              ],
+              "source_angles": [
+                -1.1999207,
+                -179.36588,
+                0.0
+              ],
+              "source_tick_offset": 0
+            },
+            {
+              "history_tick": 3282,
+              "packet_label": 3128,
+              "f32_bit_exact": true,
+              "native_angles": [
+                -1.199920654296875,
+                -177.39453125,
+                0.0
+              ],
+              "source_angles": [
+                -1.1999207,
+                -177.39453,
+                0.0
+              ],
+              "source_tick_offset": 0
+            },
+            {
+              "history_tick": 3281,
+              "packet_label": 3127,
+              "f32_bit_exact": true,
+              "native_angles": [
+                -1.199920654296875,
+                -175.4235076904297,
+                0.0
+              ],
+              "source_angles": [
+                -1.1999207,
+                -175.42351,
+                0.0
+              ],
+              "source_tick_offset": 0
+            },
+            {
+              "history_tick": 3280,
+              "packet_label": 3126,
+              "f32_bit_exact": true,
+              "native_angles": [
+                -1.199920654296875,
+                -175.4235076904297,
+                0.0
+              ],
+              "source_angles": [
+                -1.1999207,
+                -175.42351,
+                0.0
+              ],
+              "source_tick_offset": 0
+            },
+            {
+              "history_tick": 3279,
+              "packet_label": 3125,
+              "f32_bit_exact": true,
+              "native_angles": [
+                -1.199920654296875,
+                -176.6553497314453,
+                0.0
+              ],
+              "source_angles": [
+                -1.1999207,
+                -176.65535,
+                0.0
+              ],
+              "source_tick_offset": 0
+            },
+            {
+              "history_tick": 3278,
+              "packet_label": 3124,
+              "f32_bit_exact": true,
+              "native_angles": [
+                -1.199920654296875,
+                -176.6553497314453,
+                0.0
+              ],
+              "source_angles": [
+                -1.1999207,
+                -176.65535,
+                0.0
+              ],
+              "source_tick_offset": 0
+            }
+          ],
+          "prediction": {
+            "classification": "outside_bracketed_history",
+            "effective_time": 51.31844711303711,
+            "cached_equals_newest": true
+          }
+        },
+        {
+          "demo_label": 3132,
+          "client_tick": 3286,
+          "history": {
+            "profile": {
+              "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\qangle_history_2000946_v1.json",
+              "bytes": 16242,
+              "sha256": "B5101D7D5525F188C1C66D64DC40A31326A41313C9D29D86F1CA7CB3232673DF"
+            },
+            "interpolator": 5990392432232,
+            "mode": 0,
+            "available": true,
+            "contexts": 5991458871608,
+            "context": 5991458871608,
+            "header_hex": "20130b227205000047f0401080ffffffd40c0000010000000000803c00000000",
+            "layout": {
+              "data": 5987755561760,
+              "packed": 272691271,
+              "head": 7,
+              "elements": 1,
+              "count": 7,
+              "capacity": 8,
+              "bytes": 160,
+              "delay_seconds": 0.015625
+            },
+            "entries": [
+              {
+                "logical_index": 0,
+                "physical_index": 7,
+                "tick": 3284,
+                "seconds": 51.3125,
+                "value_slot": 3,
+                "record_hex": "d40c000003000000",
+                "value_hex": "009799bfaa5d33c300000000",
+                "angles": [
+                  -1.199920654296875,
+                  -179.36587524414062,
+                  0.0
+                ]
+              },
+              {
+                "logical_index": 1,
+                "physical_index": 0,
+                "tick": 3283,
+                "seconds": 51.296875,
+                "value_slot": 2,
+                "record_hex": "d30c000002000000",
+                "value_hex": "009799bfaa5d33c300000000",
+                "angles": [
+                  -1.199920654296875,
+                  -179.36587524414062,
+                  0.0
+                ]
+              },
+              {
+                "logical_index": 2,
+                "physical_index": 1,
+                "tick": 3282,
+                "seconds": 51.28125,
+                "value_slot": 1,
+                "record_hex": "d20c000001000000",
+                "value_hex": "009799bf006531c300000000",
+                "angles": [
+                  -1.199920654296875,
+                  -177.39453125,
+                  0.0
+                ]
+              },
+              {
+                "logical_index": 3,
+                "physical_index": 2,
+                "tick": 3281,
+                "seconds": 51.265625,
+                "value_slot": 0,
+                "record_hex": "d10c000000000000",
+                "value_hex": "009799bf6b6c2fc300000000",
+                "angles": [
+                  -1.199920654296875,
+                  -175.4235076904297,
+                  0.0
+                ]
+              },
+              {
+                "logical_index": 4,
+                "physical_index": 3,
+                "tick": 3280,
+                "seconds": 51.25,
+                "value_slot": 6,
+                "record_hex": "d00c000006000000",
+                "value_hex": "009799bf6b6c2fc300000000",
+                "angles": [
+                  -1.199920654296875,
+                  -175.4235076904297,
+                  0.0
+                ]
+              },
+              {
+                "logical_index": 5,
+                "physical_index": 4,
+                "tick": 3279,
+                "seconds": 51.234375,
+                "value_slot": 5,
+                "record_hex": "cf0c000005000000",
+                "value_hex": "009799bfc5a730c300000000",
+                "angles": [
+                  -1.199920654296875,
+                  -176.6553497314453,
+                  0.0
+                ]
+              },
+              {
+                "logical_index": 6,
+                "physical_index": 5,
+                "tick": 3278,
+                "seconds": 51.21875,
+                "value_slot": 4,
+                "record_hex": "ce0c000004000000",
+                "value_hex": "009799bfc5a730c300000000",
+                "angles": [
+                  -1.199920654296875,
+                  -176.6553497314453,
+                  0.0
+                ]
+              }
+            ],
+            "active_entries_two_pass_equal": true,
+            "unused_storage_retained": false,
+            "source_time_correspondence_qualified": false,
+            "delay_profile": {
+              "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\qangle_history_2000946_v2.json",
+              "bytes": 38410,
+              "sha256": "9CC82CA458C6EFCC108997907490B398FD46FB696BBE58BE88DBA74D83281173"
+            },
+            "delay_bypass_raw": 0,
+            "delay_bypassed": false
+          },
+          "source_matches": [
+            {
+              "history_tick": 3284,
+              "packet_label": 3130,
+              "f32_bit_exact": true,
+              "native_angles": [
+                -1.199920654296875,
+                -179.36587524414062,
+                0.0
+              ],
+              "source_angles": [
+                -1.1999207,
+                -179.36588,
+                0.0
+              ],
+              "source_tick_offset": 0
+            },
+            {
+              "history_tick": 3283,
+              "packet_label": 3129,
+              "f32_bit_exact": true,
+              "native_angles": [
+                -1.199920654296875,
+                -179.36587524414062,
+                0.0
+              ],
+              "source_angles": [
+                -1.1999207,
+                -179.36588,
+                0.0
+              ],
+              "source_tick_offset": 0
+            },
+            {
+              "history_tick": 3282,
+              "packet_label": 3128,
+              "f32_bit_exact": true,
+              "native_angles": [
+                -1.199920654296875,
+                -177.39453125,
+                0.0
+              ],
+              "source_angles": [
+                -1.1999207,
+                -177.39453,
+                0.0
+              ],
+              "source_tick_offset": 0
+            },
+            {
+              "history_tick": 3281,
+              "packet_label": 3127,
+              "f32_bit_exact": true,
+              "native_angles": [
+                -1.199920654296875,
+                -175.4235076904297,
+                0.0
+              ],
+              "source_angles": [
+                -1.1999207,
+                -175.42351,
+                0.0
+              ],
+              "source_tick_offset": 0
+            },
+            {
+              "history_tick": 3280,
+              "packet_label": 3126,
+              "f32_bit_exact": true,
+              "native_angles": [
+                -1.199920654296875,
+                -175.4235076904297,
+                0.0
+              ],
+              "source_angles": [
+                -1.1999207,
+                -175.42351,
+                0.0
+              ],
+              "source_tick_offset": 0
+            },
+            {
+              "history_tick": 3279,
+              "packet_label": 3125,
+              "f32_bit_exact": true,
+              "native_angles": [
+                -1.199920654296875,
+                -176.6553497314453,
+                0.0
+              ],
+              "source_angles": [
+                -1.1999207,
+                -176.65535,
+                0.0
+              ],
+              "source_tick_offset": 0
+            },
+            {
+              "history_tick": 3278,
+              "packet_label": 3124,
+              "f32_bit_exact": true,
+              "native_angles": [
+                -1.199920654296875,
+                -176.6553497314453,
+                0.0
+              ],
+              "source_angles": [
+                -1.1999207,
+                -176.65535,
+                0.0
+              ],
+              "source_tick_offset": 0
+            }
+          ],
+          "prediction": {
+            "classification": "outside_bracketed_history",
+            "effective_time": 51.328216552734375,
+            "cached_equals_newest": true
+          }
+        },
+        {
+          "demo_label": 3132,
+          "client_tick": 3286,
+          "history": {
+            "profile": {
+              "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\qangle_history_2000946_v1.json",
+              "bytes": 16242,
+              "sha256": "B5101D7D5525F188C1C66D64DC40A31326A41313C9D29D86F1CA7CB3232673DF"
+            },
+            "interpolator": 5990392432232,
+            "mode": 0,
+            "available": true,
+            "contexts": 5991458871608,
+            "context": 5991458871608,
+            "header_hex": "20130b227205000047f0401080ffffffd40c0000010000000000803c00000000",
+            "layout": {
+              "data": 5987755561760,
+              "packed": 272691271,
+              "head": 7,
+              "elements": 1,
+              "count": 7,
+              "capacity": 8,
+              "bytes": 160,
+              "delay_seconds": 0.015625
+            },
+            "entries": [
+              {
+                "logical_index": 0,
+                "physical_index": 7,
+                "tick": 3284,
+                "seconds": 51.3125,
+                "value_slot": 3,
+                "record_hex": "d40c000003000000",
+                "value_hex": "009799bfaa5d33c300000000",
+                "angles": [
+                  -1.199920654296875,
+                  -179.36587524414062,
+                  0.0
+                ]
+              },
+              {
+                "logical_index": 1,
+                "physical_index": 0,
+                "tick": 3283,
+                "seconds": 51.296875,
+                "value_slot": 2,
+                "record_hex": "d30c000002000000",
+                "value_hex": "009799bfaa5d33c300000000",
+                "angles": [
+                  -1.199920654296875,
+                  -179.36587524414062,
+                  0.0
+                ]
+              },
+              {
+                "logical_index": 2,
+                "physical_index": 1,
+                "tick": 3282,
+                "seconds": 51.28125,
+                "value_slot": 1,
+                "record_hex": "d20c000001000000",
+                "value_hex": "009799bf006531c300000000",
+                "angles": [
+                  -1.199920654296875,
+                  -177.39453125,
+                  0.0
+                ]
+              },
+              {
+                "logical_index": 3,
+                "physical_index": 2,
+                "tick": 3281,
+                "seconds": 51.265625,
+                "value_slot": 0,
+                "record_hex": "d10c000000000000",
+                "value_hex": "009799bf6b6c2fc300000000",
+                "angles": [
+                  -1.199920654296875,
+                  -175.4235076904297,
+                  0.0
+                ]
+              },
+              {
+                "logical_index": 4,
+                "physical_index": 3,
+                "tick": 3280,
+                "seconds": 51.25,
+                "value_slot": 6,
+                "record_hex": "d00c000006000000",
+                "value_hex": "009799bf6b6c2fc300000000",
+                "angles": [
+                  -1.199920654296875,
+                  -175.4235076904297,
+                  0.0
+                ]
+              },
+              {
+                "logical_index": 5,
+                "physical_index": 4,
+                "tick": 3279,
+                "seconds": 51.234375,
+                "value_slot": 5,
+                "record_hex": "cf0c000005000000",
+                "value_hex": "009799bfc5a730c300000000",
+                "angles": [
+                  -1.199920654296875,
+                  -176.6553497314453,
+                  0.0
+                ]
+              },
+              {
+                "logical_index": 6,
+                "physical_index": 5,
+                "tick": 3278,
+                "seconds": 51.21875,
+                "value_slot": 4,
+                "record_hex": "ce0c000004000000",
+                "value_hex": "009799bfc5a730c300000000",
+                "angles": [
+                  -1.199920654296875,
+                  -176.6553497314453,
+                  0.0
+                ]
+              }
+            ],
+            "active_entries_two_pass_equal": true,
+            "unused_storage_retained": false,
+            "source_time_correspondence_qualified": false,
+            "delay_profile": {
+              "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\qangle_history_2000946_v2.json",
+              "bytes": 38410,
+              "sha256": "9CC82CA458C6EFCC108997907490B398FD46FB696BBE58BE88DBA74D83281173"
+            },
+            "delay_bypass_raw": 0,
+            "delay_bypassed": false
+          },
+          "source_matches": [
+            {
+              "history_tick": 3284,
+              "packet_label": 3130,
+              "f32_bit_exact": true,
+              "native_angles": [
+                -1.199920654296875,
+                -179.36587524414062,
+                0.0
+              ],
+              "source_angles": [
+                -1.1999207,
+                -179.36588,
+                0.0
+              ],
+              "source_tick_offset": 0
+            },
+            {
+              "history_tick": 3283,
+              "packet_label": 3129,
+              "f32_bit_exact": true,
+              "native_angles": [
+                -1.199920654296875,
+                -179.36587524414062,
+                0.0
+              ],
+              "source_angles": [
+                -1.1999207,
+                -179.36588,
+                0.0
+              ],
+              "source_tick_offset": 0
+            },
+            {
+              "history_tick": 3282,
+              "packet_label": 3128,
+              "f32_bit_exact": true,
+              "native_angles": [
+                -1.199920654296875,
+                -177.39453125,
+                0.0
+              ],
+              "source_angles": [
+                -1.1999207,
+                -177.39453,
+                0.0
+              ],
+              "source_tick_offset": 0
+            },
+            {
+              "history_tick": 3281,
+              "packet_label": 3127,
+              "f32_bit_exact": true,
+              "native_angles": [
+                -1.199920654296875,
+                -175.4235076904297,
+                0.0
+              ],
+              "source_angles": [
+                -1.1999207,
+                -175.42351,
+                0.0
+              ],
+              "source_tick_offset": 0
+            },
+            {
+              "history_tick": 3280,
+              "packet_label": 3126,
+              "f32_bit_exact": true,
+              "native_angles": [
+                -1.199920654296875,
+                -175.4235076904297,
+                0.0
+              ],
+              "source_angles": [
+                -1.1999207,
+                -175.42351,
+                0.0
+              ],
+              "source_tick_offset": 0
+            },
+            {
+              "history_tick": 3279,
+              "packet_label": 3125,
+              "f32_bit_exact": true,
+              "native_angles": [
+                -1.199920654296875,
+                -176.6553497314453,
+                0.0
+              ],
+              "source_angles": [
+                -1.1999207,
+                -176.65535,
+                0.0
+              ],
+              "source_tick_offset": 0
+            },
+            {
+              "history_tick": 3278,
+              "packet_label": 3124,
+              "f32_bit_exact": true,
+              "native_angles": [
+                -1.199920654296875,
+                -176.6553497314453,
+                0.0
+              ],
+              "source_angles": [
+                -1.1999207,
+                -176.65535,
+                0.0
+              ],
+              "source_tick_offset": 0
+            }
+          ],
+          "prediction": {
+            "classification": "outside_bracketed_history",
+            "effective_time": 51.33407211303711,
+            "cached_equals_newest": true
+          }
+        },
+        {
+          "demo_label": 3139,
+          "client_tick": 3293,
+          "history": {
+            "profile": {
+              "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\qangle_history_2000946_v1.json",
+              "bytes": 16242,
+              "sha256": "B5101D7D5525F188C1C66D64DC40A31326A41313C9D29D86F1CA7CB3232673DF"
+            },
+            "interpolator": 5990392432232,
+            "mode": 0,
+            "available": true,
+            "contexts": 5991458871608,
+            "context": 5991458871608,
+            "header_hex": "20130b227205000047f0401080ffffffdc0c0000010000000000803c00000000",
+            "layout": {
+              "data": 5987755561760,
+              "packed": 272691271,
+              "head": 7,
+              "elements": 1,
+              "count": 7,
+              "capacity": 8,
+              "bytes": 160,
+              "delay_seconds": 0.015625
+            },
+            "entries": [
+              {
+                "logical_index": 0,
+                "physical_index": 7,
+                "tick": 3292,
+                "seconds": 51.4375,
+                "value_slot": 4,
+                "record_hex": "dc0c000004000000",
+                "value_hex": "009799bfe027334300000000",
+                "angles": [
+                  -1.199920654296875,
+                  179.15576171875,
+                  0.0
+                ]
+              },
+              {
+                "logical_index": 1,
+                "physical_index": 0,
+                "tick": 3291,
+                "seconds": 51.421875,
+                "value_slot": 3,
+                "record_hex": "db0c000003000000",
+                "value_hex": "009799bfe027334300000000",
+                "angles": [
+                  -1.199920654296875,
+                  179.15576171875,
+                  0.0
+                ]
+              },
+              {
+                "logical_index": 2,
+                "physical_index": 1,
+                "tick": 3290,
+                "seconds": 51.40625,
+                "value_slot": 2,
+                "record_hex": "da0c000002000000",
+                "value_hex": "009799bf8bdf32c300000000",
+                "angles": [
+                  -1.199920654296875,
+                  -178.8732147216797,
+                  0.0
+                ]
+              },
+              {
+                "logical_index": 3,
+                "physical_index": 2,
+                "tick": 3289,
+                "seconds": 51.390625,
+                "value_slot": 1,
+                "record_hex": "d90c000001000000",
+                "value_hex": "009799bf1ce5334300000000",
+                "angles": [
+                  -1.199920654296875,
+                  179.89495849609375,
+                  0.0
+                ]
+              },
+              {
+                "logical_index": 4,
+                "physical_index": 3,
+                "tick": 3288,
+                "seconds": 51.375,
+                "value_slot": 0,
+                "record_hex": "d80c000000000000",
+                "value_hex": "009799bf502232c300000000",
+                "angles": [
+                  -1.199920654296875,
+                  -178.134033203125,
+                  0.0
+                ]
+              },
+              {
+                "logical_index": 5,
+                "physical_index": 4,
+                "tick": 3287,
+                "seconds": 51.359375,
+                "value_slot": 6,
+                "record_hex": "d70c000006000000",
+                "value_hex": "009799bf502232c300000000",
+                "angles": [
+                  -1.199920654296875,
+                  -178.134033203125,
+                  0.0
+                ]
+              },
+              {
+                "logical_index": 6,
+                "physical_index": 5,
+                "tick": 3286,
+                "seconds": 51.34375,
+                "value_slot": 5,
+                "record_hex": "d60c000005000000",
+                "value_hex": "009799bfaa5d33c300000000",
+                "angles": [
+                  -1.199920654296875,
+                  -179.36587524414062,
+                  0.0
+                ]
+              }
+            ],
+            "active_entries_two_pass_equal": true,
+            "unused_storage_retained": false,
+            "source_time_correspondence_qualified": false,
+            "delay_profile": {
+              "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\qangle_history_2000946_v2.json",
+              "bytes": 38410,
+              "sha256": "9CC82CA458C6EFCC108997907490B398FD46FB696BBE58BE88DBA74D83281173"
+            },
+            "delay_bypass_raw": 0,
+            "delay_bypassed": false
+          },
+          "source_matches": [
+            {
+              "history_tick": 3292,
+              "packet_label": 3138,
+              "f32_bit_exact": true,
+              "native_angles": [
+                -1.199920654296875,
+                179.15576171875,
+                0.0
+              ],
+              "source_angles": [
+                -1.1999207,
+                179.15576,
+                0.0
+              ],
+              "source_tick_offset": 0
+            },
+            {
+              "history_tick": 3291,
+              "packet_label": 3137,
+              "f32_bit_exact": true,
+              "native_angles": [
+                -1.199920654296875,
+                179.15576171875,
+                0.0
+              ],
+              "source_angles": [
+                -1.1999207,
+                179.15576,
+                0.0
+              ],
+              "source_tick_offset": 0
+            },
+            {
+              "history_tick": 3290,
+              "packet_label": 3136,
+              "f32_bit_exact": true,
+              "native_angles": [
+                -1.199920654296875,
+                -178.8732147216797,
+                0.0
+              ],
+              "source_angles": [
+                -1.1999207,
+                -178.87321,
+                0.0
+              ],
+              "source_tick_offset": 0
+            },
+            {
+              "history_tick": 3289,
+              "packet_label": 3135,
+              "f32_bit_exact": true,
+              "native_angles": [
+                -1.199920654296875,
+                179.89495849609375,
+                0.0
+              ],
+              "source_angles": [
+                -1.1999207,
+                179.89496,
+                0.0
+              ],
+              "source_tick_offset": 0
+            },
+            {
+              "history_tick": 3288,
+              "packet_label": 3134,
+              "f32_bit_exact": true,
+              "native_angles": [
+                -1.199920654296875,
+                -178.134033203125,
+                0.0
+              ],
+              "source_angles": [
+                -1.1999207,
+                -178.13403,
+                0.0
+              ],
+              "source_tick_offset": 0
+            },
+            {
+              "history_tick": 3287,
+              "packet_label": 3133,
+              "f32_bit_exact": true,
+              "native_angles": [
+                -1.199920654296875,
+                -178.134033203125,
+                0.0
+              ],
+              "source_angles": [
+                -1.1999207,
+                -178.13403,
+                0.0
+              ],
+              "source_tick_offset": 0
+            },
+            {
+              "history_tick": 3286,
+              "packet_label": 3132,
+              "f32_bit_exact": true,
+              "native_angles": [
+                -1.199920654296875,
+                -179.36587524414062,
+                0.0
+              ],
+              "source_angles": [
+                -1.1999207,
+                -179.36588,
+                0.0
+              ],
+              "source_tick_offset": 0
+            }
+          ],
+          "prediction": {
+            "classification": "outside_bracketed_history",
+            "effective_time": 51.437599182128906,
+            "cached_equals_newest": true
+          }
+        },
+        {
+          "demo_label": 3139,
+          "client_tick": 3294,
+          "history": {
+            "profile": {
+              "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\qangle_history_2000946_v1.json",
+              "bytes": 16242,
+              "sha256": "B5101D7D5525F188C1C66D64DC40A31326A41313C9D29D86F1CA7CB3232673DF"
+            },
+            "interpolator": 5990392432232,
+            "mode": 0,
+            "available": true,
+            "contexts": 5991458871608,
+            "context": 5991458871608,
+            "header_hex": "20130b227205000047f0401080ffffffdc0c0000010000000000803c00000000",
+            "layout": {
+              "data": 5987755561760,
+              "packed": 272691271,
+              "head": 7,
+              "elements": 1,
+              "count": 7,
+              "capacity": 8,
+              "bytes": 160,
+              "delay_seconds": 0.015625
+            },
+            "entries": [
+              {
+                "logical_index": 0,
+                "physical_index": 7,
+                "tick": 3292,
+                "seconds": 51.4375,
+                "value_slot": 4,
+                "record_hex": "dc0c000004000000",
+                "value_hex": "009799bfe027334300000000",
+                "angles": [
+                  -1.199920654296875,
+                  179.15576171875,
+                  0.0
+                ]
+              },
+              {
+                "logical_index": 1,
+                "physical_index": 0,
+                "tick": 3291,
+                "seconds": 51.421875,
+                "value_slot": 3,
+                "record_hex": "db0c000003000000",
+                "value_hex": "009799bfe027334300000000",
+                "angles": [
+                  -1.199920654296875,
+                  179.15576171875,
+                  0.0
+                ]
+              },
+              {
+                "logical_index": 2,
+                "physical_index": 1,
+                "tick": 3290,
+                "seconds": 51.40625,
+                "value_slot": 2,
+                "record_hex": "da0c000002000000",
+                "value_hex": "009799bf8bdf32c300000000",
+                "angles": [
+                  -1.199920654296875,
+                  -178.8732147216797,
+                  0.0
+                ]
+              },
+              {
+                "logical_index": 3,
+                "physical_index": 2,
+                "tick": 3289,
+                "seconds": 51.390625,
+                "value_slot": 1,
+                "record_hex": "d90c000001000000",
+                "value_hex": "009799bf1ce5334300000000",
+                "angles": [
+                  -1.199920654296875,
+                  179.89495849609375,
+                  0.0
+                ]
+              },
+              {
+                "logical_index": 4,
+                "physical_index": 3,
+                "tick": 3288,
+                "seconds": 51.375,
+                "value_slot": 0,
+                "record_hex": "d80c000000000000",
+                "value_hex": "009799bf502232c300000000",
+                "angles": [
+                  -1.199920654296875,
+                  -178.134033203125,
+                  0.0
+                ]
+              },
+              {
+                "logical_index": 5,
+                "physical_index": 4,
+                "tick": 3287,
+                "seconds": 51.359375,
+                "value_slot": 6,
+                "record_hex": "d70c000006000000",
+                "value_hex": "009799bf502232c300000000",
+                "angles": [
+                  -1.199920654296875,
+                  -178.134033203125,
+                  0.0
+                ]
+              },
+              {
+                "logical_index": 6,
+                "physical_index": 5,
+                "tick": 3286,
+                "seconds": 51.34375,
+                "value_slot": 5,
+                "record_hex": "d60c000005000000",
+                "value_hex": "009799bfaa5d33c300000000",
+                "angles": [
+                  -1.199920654296875,
+                  -179.36587524414062,
+                  0.0
+                ]
+              }
+            ],
+            "active_entries_two_pass_equal": true,
+            "unused_storage_retained": false,
+            "source_time_correspondence_qualified": false,
+            "delay_profile": {
+              "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\qangle_history_2000946_v2.json",
+              "bytes": 38410,
+              "sha256": "9CC82CA458C6EFCC108997907490B398FD46FB696BBE58BE88DBA74D83281173"
+            },
+            "delay_bypass_raw": 0,
+            "delay_bypassed": false
+          },
+          "source_matches": [
+            {
+              "history_tick": 3292,
+              "packet_label": 3138,
+              "f32_bit_exact": true,
+              "native_angles": [
+                -1.199920654296875,
+                179.15576171875,
+                0.0
+              ],
+              "source_angles": [
+                -1.1999207,
+                179.15576,
+                0.0
+              ],
+              "source_tick_offset": 0
+            },
+            {
+              "history_tick": 3291,
+              "packet_label": 3137,
+              "f32_bit_exact": true,
+              "native_angles": [
+                -1.199920654296875,
+                179.15576171875,
+                0.0
+              ],
+              "source_angles": [
+                -1.1999207,
+                179.15576,
+                0.0
+              ],
+              "source_tick_offset": 0
+            },
+            {
+              "history_tick": 3290,
+              "packet_label": 3136,
+              "f32_bit_exact": true,
+              "native_angles": [
+                -1.199920654296875,
+                -178.8732147216797,
+                0.0
+              ],
+              "source_angles": [
+                -1.1999207,
+                -178.87321,
+                0.0
+              ],
+              "source_tick_offset": 0
+            },
+            {
+              "history_tick": 3289,
+              "packet_label": 3135,
+              "f32_bit_exact": true,
+              "native_angles": [
+                -1.199920654296875,
+                179.89495849609375,
+                0.0
+              ],
+              "source_angles": [
+                -1.1999207,
+                179.89496,
+                0.0
+              ],
+              "source_tick_offset": 0
+            },
+            {
+              "history_tick": 3288,
+              "packet_label": 3134,
+              "f32_bit_exact": true,
+              "native_angles": [
+                -1.199920654296875,
+                -178.134033203125,
+                0.0
+              ],
+              "source_angles": [
+                -1.1999207,
+                -178.13403,
+                0.0
+              ],
+              "source_tick_offset": 0
+            },
+            {
+              "history_tick": 3287,
+              "packet_label": 3133,
+              "f32_bit_exact": true,
+              "native_angles": [
+                -1.199920654296875,
+                -178.134033203125,
+                0.0
+              ],
+              "source_angles": [
+                -1.1999207,
+                -178.13403,
+                0.0
+              ],
+              "source_tick_offset": 0
+            },
+            {
+              "history_tick": 3286,
+              "packet_label": 3132,
+              "f32_bit_exact": true,
+              "native_angles": [
+                -1.199920654296875,
+                -179.36587524414062,
+                0.0
+              ],
+              "source_angles": [
+                -1.1999207,
+                -179.36588,
+                0.0
+              ],
+              "source_tick_offset": 0
+            }
+          ],
+          "prediction": {
+            "classification": "outside_bracketed_history",
+            "effective_time": 51.447364807128906,
+            "cached_equals_newest": true
+          }
+        },
+        {
+          "demo_label": 3428,
+          "client_tick": 3582,
+          "history": {
+            "profile": {
+              "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\qangle_history_2000946_v1.json",
+              "bytes": 16242,
+              "sha256": "B5101D7D5525F188C1C66D64DC40A31326A41313C9D29D86F1CA7CB3232673DF"
+            },
+            "interpolator": 5990392288872,
+            "mode": 0,
+            "available": true,
+            "contexts": 5991462419368,
+            "context": 5991462419368,
+            "header_hex": "004b19ba7205000046f0409080fffffffd0d0000010000000000803c73050000",
+            "layout": {
+              "data": 5990306630400,
+              "packed": 2420174918,
+              "head": 6,
+              "elements": 1,
+              "count": 7,
+              "capacity": 8,
+              "bytes": 160,
+              "delay_seconds": 0.015625
+            },
+            "entries": [
+              {
+                "logical_index": 0,
+                "physical_index": 6,
+                "tick": 3581,
+                "seconds": 55.953125,
+                "value_slot": 4,
+                "record_hex": "fd0d000004000000",
+                "value_hex": "009799bf9abf2dc300000000",
+                "angles": [
+                  -1.199920654296875,
+                  -173.74844360351562,
+                  0.0
+                ]
+              },
+              {
+                "logical_index": 1,
+                "physical_index": 7,
+                "tick": 3580,
+                "seconds": 55.9375,
+                "value_slot": 3,
+                "record_hex": "fc0d000003000000",
+                "value_hex": "009799bf9abf2dc300000000",
+                "angles": [
+                  -1.199920654296875,
+                  -173.74844360351562,
+                  0.0
+                ]
+              },
+              {
+                "logical_index": 2,
+                "physical_index": 0,
+                "tick": 3579,
+                "seconds": 55.921875,
+                "value_slot": 2,
+                "record_hex": "fb0d000002000000",
+                "value_hex": "009799bf05c72bc300000000",
+                "angles": [
+                  -1.199920654296875,
+                  -171.7774200439453,
+                  0.0
+                ]
+              },
+              {
+                "logical_index": 3,
+                "physical_index": 1,
+                "tick": 3578,
+                "seconds": 55.90625,
+                "value_slot": 1,
+                "record_hex": "fa0d000001000000",
+                "value_hex": "009799bf05c72bc300000000",
+                "angles": [
+                  -1.199920654296875,
+                  -171.7774200439453,
+                  0.0
+                ]
+              },
+              {
+                "logical_index": 4,
+                "physical_index": 2,
+                "tick": 3577,
+                "seconds": 55.890625,
+                "value_slot": 0,
+                "record_hex": "f90d000000000000",
+                "value_hex": "009799bf5ace29c300000000",
+                "angles": [
+                  -1.199920654296875,
+                  -169.80606079101562,
+                  0.0
+                ]
+              },
+              {
+                "logical_index": 5,
+                "physical_index": 3,
+                "tick": 3576,
+                "seconds": 55.875,
+                "value_slot": 6,
+                "record_hex": "f80d000006000000",
+                "value_hex": "009799bf5ace29c300000000",
+                "angles": [
+                  -1.199920654296875,
+                  -169.80606079101562,
+                  0.0
+                ]
+              },
+              {
+                "logical_index": 6,
+                "physical_index": 4,
+                "tick": 3575,
+                "seconds": 55.859375,
+                "value_slot": 5,
+                "record_hex": "f70d000005000000",
+                "value_hex": "009799bfca092bc300000000",
+                "angles": [
+                  -1.199920654296875,
+                  -171.03823852539062,
+                  0.0
+                ]
+              }
+            ],
+            "active_entries_two_pass_equal": true,
+            "unused_storage_retained": false,
+            "source_time_correspondence_qualified": false,
+            "delay_profile": {
+              "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\qangle_history_2000946_v2.json",
+              "bytes": 38410,
+              "sha256": "9CC82CA458C6EFCC108997907490B398FD46FB696BBE58BE88DBA74D83281173"
+            },
+            "delay_bypass_raw": 0,
+            "delay_bypassed": false
+          },
+          "source_matches": [
+            {
+              "history_tick": 3581,
+              "packet_label": 3427,
+              "f32_bit_exact": true,
+              "native_angles": [
+                -1.199920654296875,
+                -173.74844360351562,
+                0.0
+              ],
+              "source_angles": [
+                -1.1999207,
+                -173.74844,
+                0.0
+              ],
+              "source_tick_offset": 0
+            },
+            {
+              "history_tick": 3580,
+              "packet_label": 3426,
+              "f32_bit_exact": true,
+              "native_angles": [
+                -1.199920654296875,
+                -173.74844360351562,
+                0.0
+              ],
+              "source_angles": [
+                -1.1999207,
+                -173.74844,
+                0.0
+              ],
+              "source_tick_offset": 0
+            },
+            {
+              "history_tick": 3579,
+              "packet_label": 3425,
+              "f32_bit_exact": true,
+              "native_angles": [
+                -1.199920654296875,
+                -171.7774200439453,
+                0.0
+              ],
+              "source_angles": [
+                -1.1999207,
+                -171.77742,
+                0.0
+              ],
+              "source_tick_offset": 0
+            },
+            {
+              "history_tick": 3578,
+              "packet_label": 3424,
+              "f32_bit_exact": true,
+              "native_angles": [
+                -1.199920654296875,
+                -171.7774200439453,
+                0.0
+              ],
+              "source_angles": [
+                -1.1999207,
+                -171.77742,
+                0.0
+              ],
+              "source_tick_offset": 0
+            },
+            {
+              "history_tick": 3577,
+              "packet_label": 3423,
+              "f32_bit_exact": true,
+              "native_angles": [
+                -1.199920654296875,
+                -169.80606079101562,
+                0.0
+              ],
+              "source_angles": [
+                -1.1999207,
+                -169.80606,
+                0.0
+              ],
+              "source_tick_offset": 0
+            },
+            {
+              "history_tick": 3576,
+              "packet_label": 3422,
+              "f32_bit_exact": true,
+              "native_angles": [
+                -1.199920654296875,
+                -169.80606079101562,
+                0.0
+              ],
+              "source_angles": [
+                -1.1999207,
+                -169.80606,
+                0.0
+              ],
+              "source_tick_offset": 0
+            },
+            {
+              "history_tick": 3575,
+              "packet_label": 3421,
+              "f32_bit_exact": true,
+              "native_angles": [
+                -1.199920654296875,
+                -171.03823852539062,
+                0.0
+              ],
+              "source_angles": [
+                -1.1999207,
+                -171.03824,
+                0.0
+              ],
+              "source_tick_offset": 0
+            }
+          ],
+          "prediction": {
+            "classification": "outside_bracketed_history",
+            "effective_time": 55.95346450805664,
+            "cached_equals_newest": true
+          }
+        },
+        {
+          "demo_label": 3428,
+          "client_tick": 3582,
+          "history": {
+            "profile": {
+              "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\qangle_history_2000946_v1.json",
+              "bytes": 16242,
+              "sha256": "B5101D7D5525F188C1C66D64DC40A31326A41313C9D29D86F1CA7CB3232673DF"
+            },
+            "interpolator": 5990392288872,
+            "mode": 0,
+            "available": true,
+            "contexts": 5991462419368,
+            "context": 5991462419368,
+            "header_hex": "004b19ba7205000046f0409080fffffffd0d0000010000000000803c73050000",
+            "layout": {
+              "data": 5990306630400,
+              "packed": 2420174918,
+              "head": 6,
+              "elements": 1,
+              "count": 7,
+              "capacity": 8,
+              "bytes": 160,
+              "delay_seconds": 0.015625
+            },
+            "entries": [
+              {
+                "logical_index": 0,
+                "physical_index": 6,
+                "tick": 3581,
+                "seconds": 55.953125,
+                "value_slot": 4,
+                "record_hex": "fd0d000004000000",
+                "value_hex": "009799bf9abf2dc300000000",
+                "angles": [
+                  -1.199920654296875,
+                  -173.74844360351562,
+                  0.0
+                ]
+              },
+              {
+                "logical_index": 1,
+                "physical_index": 7,
+                "tick": 3580,
+                "seconds": 55.9375,
+                "value_slot": 3,
+                "record_hex": "fc0d000003000000",
+                "value_hex": "009799bf9abf2dc300000000",
+                "angles": [
+                  -1.199920654296875,
+                  -173.74844360351562,
+                  0.0
+                ]
+              },
+              {
+                "logical_index": 2,
+                "physical_index": 0,
+                "tick": 3579,
+                "seconds": 55.921875,
+                "value_slot": 2,
+                "record_hex": "fb0d000002000000",
+                "value_hex": "009799bf05c72bc300000000",
+                "angles": [
+                  -1.199920654296875,
+                  -171.7774200439453,
+                  0.0
+                ]
+              },
+              {
+                "logical_index": 3,
+                "physical_index": 1,
+                "tick": 3578,
+                "seconds": 55.90625,
+                "value_slot": 1,
+                "record_hex": "fa0d000001000000",
+                "value_hex": "009799bf05c72bc300000000",
+                "angles": [
+                  -1.199920654296875,
+                  -171.7774200439453,
+                  0.0
+                ]
+              },
+              {
+                "logical_index": 4,
+                "physical_index": 2,
+                "tick": 3577,
+                "seconds": 55.890625,
+                "value_slot": 0,
+                "record_hex": "f90d000000000000",
+                "value_hex": "009799bf5ace29c300000000",
+                "angles": [
+                  -1.199920654296875,
+                  -169.80606079101562,
+                  0.0
+                ]
+              },
+              {
+                "logical_index": 5,
+                "physical_index": 3,
+                "tick": 3576,
+                "seconds": 55.875,
+                "value_slot": 6,
+                "record_hex": "f80d000006000000",
+                "value_hex": "009799bf5ace29c300000000",
+                "angles": [
+                  -1.199920654296875,
+                  -169.80606079101562,
+                  0.0
+                ]
+              },
+              {
+                "logical_index": 6,
+                "physical_index": 4,
+                "tick": 3575,
+                "seconds": 55.859375,
+                "value_slot": 5,
+                "record_hex": "f70d000005000000",
+                "value_hex": "009799bfca092bc300000000",
+                "angles": [
+                  -1.199920654296875,
+                  -171.03823852539062,
+                  0.0
+                ]
+              }
+            ],
+            "active_entries_two_pass_equal": true,
+            "unused_storage_retained": false,
+            "source_time_correspondence_qualified": false,
+            "delay_profile": {
+              "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\qangle_history_2000946_v2.json",
+              "bytes": 38410,
+              "sha256": "9CC82CA458C6EFCC108997907490B398FD46FB696BBE58BE88DBA74D83281173"
+            },
+            "delay_bypass_raw": 0,
+            "delay_bypassed": false
+          },
+          "source_matches": [
+            {
+              "history_tick": 3581,
+              "packet_label": 3427,
+              "f32_bit_exact": true,
+              "native_angles": [
+                -1.199920654296875,
+                -173.74844360351562,
+                0.0
+              ],
+              "source_angles": [
+                -1.1999207,
+                -173.74844,
+                0.0
+              ],
+              "source_tick_offset": 0
+            },
+            {
+              "history_tick": 3580,
+              "packet_label": 3426,
+              "f32_bit_exact": true,
+              "native_angles": [
+                -1.199920654296875,
+                -173.74844360351562,
+                0.0
+              ],
+              "source_angles": [
+                -1.1999207,
+                -173.74844,
+                0.0
+              ],
+              "source_tick_offset": 0
+            },
+            {
+              "history_tick": 3579,
+              "packet_label": 3425,
+              "f32_bit_exact": true,
+              "native_angles": [
+                -1.199920654296875,
+                -171.7774200439453,
+                0.0
+              ],
+              "source_angles": [
+                -1.1999207,
+                -171.77742,
+                0.0
+              ],
+              "source_tick_offset": 0
+            },
+            {
+              "history_tick": 3578,
+              "packet_label": 3424,
+              "f32_bit_exact": true,
+              "native_angles": [
+                -1.199920654296875,
+                -171.7774200439453,
+                0.0
+              ],
+              "source_angles": [
+                -1.1999207,
+                -171.77742,
+                0.0
+              ],
+              "source_tick_offset": 0
+            },
+            {
+              "history_tick": 3577,
+              "packet_label": 3423,
+              "f32_bit_exact": true,
+              "native_angles": [
+                -1.199920654296875,
+                -169.80606079101562,
+                0.0
+              ],
+              "source_angles": [
+                -1.1999207,
+                -169.80606,
+                0.0
+              ],
+              "source_tick_offset": 0
+            },
+            {
+              "history_tick": 3576,
+              "packet_label": 3422,
+              "f32_bit_exact": true,
+              "native_angles": [
+                -1.199920654296875,
+                -169.80606079101562,
+                0.0
+              ],
+              "source_angles": [
+                -1.1999207,
+                -169.80606,
+                0.0
+              ],
+              "source_tick_offset": 0
+            },
+            {
+              "history_tick": 3575,
+              "packet_label": 3421,
+              "f32_bit_exact": true,
+              "native_angles": [
+                -1.199920654296875,
+                -171.03823852539062,
+                0.0
+              ],
+              "source_angles": [
+                -1.1999207,
+                -171.03824,
+                0.0
+              ],
+              "source_tick_offset": 0
+            }
+          ],
+          "prediction": {
+            "classification": "outside_bracketed_history",
+            "effective_time": 55.95737075805664,
+            "cached_equals_newest": true
+          }
+        },
+        {
+          "demo_label": 3428,
+          "client_tick": 3582,
+          "history": {
+            "profile": {
+              "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\qangle_history_2000946_v1.json",
+              "bytes": 16242,
+              "sha256": "B5101D7D5525F188C1C66D64DC40A31326A41313C9D29D86F1CA7CB3232673DF"
+            },
+            "interpolator": 5990392288872,
+            "mode": 0,
+            "available": true,
+            "contexts": 5991462419368,
+            "context": 5991462419368,
+            "header_hex": "004b19ba7205000046f0409080fffffffd0d0000010000000000803c73050000",
+            "layout": {
+              "data": 5990306630400,
+              "packed": 2420174918,
+              "head": 6,
+              "elements": 1,
+              "count": 7,
+              "capacity": 8,
+              "bytes": 160,
+              "delay_seconds": 0.015625
+            },
+            "entries": [
+              {
+                "logical_index": 0,
+                "physical_index": 6,
+                "tick": 3581,
+                "seconds": 55.953125,
+                "value_slot": 4,
+                "record_hex": "fd0d000004000000",
+                "value_hex": "009799bf9abf2dc300000000",
+                "angles": [
+                  -1.199920654296875,
+                  -173.74844360351562,
+                  0.0
+                ]
+              },
+              {
+                "logical_index": 1,
+                "physical_index": 7,
+                "tick": 3580,
+                "seconds": 55.9375,
+                "value_slot": 3,
+                "record_hex": "fc0d000003000000",
+                "value_hex": "009799bf9abf2dc300000000",
+                "angles": [
+                  -1.199920654296875,
+                  -173.74844360351562,
+                  0.0
+                ]
+              },
+              {
+                "logical_index": 2,
+                "physical_index": 0,
+                "tick": 3579,
+                "seconds": 55.921875,
+                "value_slot": 2,
+                "record_hex": "fb0d000002000000",
+                "value_hex": "009799bf05c72bc300000000",
+                "angles": [
+                  -1.199920654296875,
+                  -171.7774200439453,
+                  0.0
+                ]
+              },
+              {
+                "logical_index": 3,
+                "physical_index": 1,
+                "tick": 3578,
+                "seconds": 55.90625,
+                "value_slot": 1,
+                "record_hex": "fa0d000001000000",
+                "value_hex": "009799bf05c72bc300000000",
+                "angles": [
+                  -1.199920654296875,
+                  -171.7774200439453,
+                  0.0
+                ]
+              },
+              {
+                "logical_index": 4,
+                "physical_index": 2,
+                "tick": 3577,
+                "seconds": 55.890625,
+                "value_slot": 0,
+                "record_hex": "f90d000000000000",
+                "value_hex": "009799bf5ace29c300000000",
+                "angles": [
+                  -1.199920654296875,
+                  -169.80606079101562,
+                  0.0
+                ]
+              },
+              {
+                "logical_index": 5,
+                "physical_index": 3,
+                "tick": 3576,
+                "seconds": 55.875,
+                "value_slot": 6,
+                "record_hex": "f80d000006000000",
+                "value_hex": "009799bf5ace29c300000000",
+                "angles": [
+                  -1.199920654296875,
+                  -169.80606079101562,
+                  0.0
+                ]
+              },
+              {
+                "logical_index": 6,
+                "physical_index": 4,
+                "tick": 3575,
+                "seconds": 55.859375,
+                "value_slot": 5,
+                "record_hex": "f70d000005000000",
+                "value_hex": "009799bfca092bc300000000",
+                "angles": [
+                  -1.199920654296875,
+                  -171.03823852539062,
+                  0.0
+                ]
+              }
+            ],
+            "active_entries_two_pass_equal": true,
+            "unused_storage_retained": false,
+            "source_time_correspondence_qualified": false,
+            "delay_profile": {
+              "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\qangle_history_2000946_v2.json",
+              "bytes": 38410,
+              "sha256": "9CC82CA458C6EFCC108997907490B398FD46FB696BBE58BE88DBA74D83281173"
+            },
+            "delay_bypass_raw": 0,
+            "delay_bypassed": false
+          },
+          "source_matches": [
+            {
+              "history_tick": 3581,
+              "packet_label": 3427,
+              "f32_bit_exact": true,
+              "native_angles": [
+                -1.199920654296875,
+                -173.74844360351562,
+                0.0
+              ],
+              "source_angles": [
+                -1.1999207,
+                -173.74844,
+                0.0
+              ],
+              "source_tick_offset": 0
+            },
+            {
+              "history_tick": 3580,
+              "packet_label": 3426,
+              "f32_bit_exact": true,
+              "native_angles": [
+                -1.199920654296875,
+                -173.74844360351562,
+                0.0
+              ],
+              "source_angles": [
+                -1.1999207,
+                -173.74844,
+                0.0
+              ],
+              "source_tick_offset": 0
+            },
+            {
+              "history_tick": 3579,
+              "packet_label": 3425,
+              "f32_bit_exact": true,
+              "native_angles": [
+                -1.199920654296875,
+                -171.7774200439453,
+                0.0
+              ],
+              "source_angles": [
+                -1.1999207,
+                -171.77742,
+                0.0
+              ],
+              "source_tick_offset": 0
+            },
+            {
+              "history_tick": 3578,
+              "packet_label": 3424,
+              "f32_bit_exact": true,
+              "native_angles": [
+                -1.199920654296875,
+                -171.7774200439453,
+                0.0
+              ],
+              "source_angles": [
+                -1.1999207,
+                -171.77742,
+                0.0
+              ],
+              "source_tick_offset": 0
+            },
+            {
+              "history_tick": 3577,
+              "packet_label": 3423,
+              "f32_bit_exact": true,
+              "native_angles": [
+                -1.199920654296875,
+                -169.80606079101562,
+                0.0
+              ],
+              "source_angles": [
+                -1.1999207,
+                -169.80606,
+                0.0
+              ],
+              "source_tick_offset": 0
+            },
+            {
+              "history_tick": 3576,
+              "packet_label": 3422,
+              "f32_bit_exact": true,
+              "native_angles": [
+                -1.199920654296875,
+                -169.80606079101562,
+                0.0
+              ],
+              "source_angles": [
+                -1.1999207,
+                -169.80606,
+                0.0
+              ],
+              "source_tick_offset": 0
+            },
+            {
+              "history_tick": 3575,
+              "packet_label": 3421,
+              "f32_bit_exact": true,
+              "native_angles": [
+                -1.199920654296875,
+                -171.03823852539062,
+                0.0
+              ],
+              "source_angles": [
+                -1.1999207,
+                -171.03824,
+                0.0
+              ],
+              "source_tick_offset": 0
+            }
+          ],
+          "prediction": {
+            "classification": "outside_bracketed_history",
+            "effective_time": 55.95932388305664,
+            "cached_equals_newest": true
+          }
+        },
+        {
+          "demo_label": 3428,
+          "client_tick": 3583,
+          "history": {
+            "profile": {
+              "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\qangle_history_2000946_v1.json",
+              "bytes": 16242,
+              "sha256": "B5101D7D5525F188C1C66D64DC40A31326A41313C9D29D86F1CA7CB3232673DF"
+            },
+            "interpolator": 5990392288872,
+            "mode": 0,
+            "available": true,
+            "contexts": 5991462419368,
+            "context": 5991462419368,
+            "header_hex": "004b19ba7205000046f0409080fffffffd0d0000010000000000803c73050000",
+            "layout": {
+              "data": 5990306630400,
+              "packed": 2420174918,
+              "head": 6,
+              "elements": 1,
+              "count": 7,
+              "capacity": 8,
+              "bytes": 160,
+              "delay_seconds": 0.015625
+            },
+            "entries": [
+              {
+                "logical_index": 0,
+                "physical_index": 6,
+                "tick": 3581,
+                "seconds": 55.953125,
+                "value_slot": 4,
+                "record_hex": "fd0d000004000000",
+                "value_hex": "009799bf9abf2dc300000000",
+                "angles": [
+                  -1.199920654296875,
+                  -173.74844360351562,
+                  0.0
+                ]
+              },
+              {
+                "logical_index": 1,
+                "physical_index": 7,
+                "tick": 3580,
+                "seconds": 55.9375,
+                "value_slot": 3,
+                "record_hex": "fc0d000003000000",
+                "value_hex": "009799bf9abf2dc300000000",
+                "angles": [
+                  -1.199920654296875,
+                  -173.74844360351562,
+                  0.0
+                ]
+              },
+              {
+                "logical_index": 2,
+                "physical_index": 0,
+                "tick": 3579,
+                "seconds": 55.921875,
+                "value_slot": 2,
+                "record_hex": "fb0d000002000000",
+                "value_hex": "009799bf05c72bc300000000",
+                "angles": [
+                  -1.199920654296875,
+                  -171.7774200439453,
+                  0.0
+                ]
+              },
+              {
+                "logical_index": 3,
+                "physical_index": 1,
+                "tick": 3578,
+                "seconds": 55.90625,
+                "value_slot": 1,
+                "record_hex": "fa0d000001000000",
+                "value_hex": "009799bf05c72bc300000000",
+                "angles": [
+                  -1.199920654296875,
+                  -171.7774200439453,
+                  0.0
+                ]
+              },
+              {
+                "logical_index": 4,
+                "physical_index": 2,
+                "tick": 3577,
+                "seconds": 55.890625,
+                "value_slot": 0,
+                "record_hex": "f90d000000000000",
+                "value_hex": "009799bf5ace29c300000000",
+                "angles": [
+                  -1.199920654296875,
+                  -169.80606079101562,
+                  0.0
+                ]
+              },
+              {
+                "logical_index": 5,
+                "physical_index": 3,
+                "tick": 3576,
+                "seconds": 55.875,
+                "value_slot": 6,
+                "record_hex": "f80d000006000000",
+                "value_hex": "009799bf5ace29c300000000",
+                "angles": [
+                  -1.199920654296875,
+                  -169.80606079101562,
+                  0.0
+                ]
+              },
+              {
+                "logical_index": 6,
+                "physical_index": 4,
+                "tick": 3575,
+                "seconds": 55.859375,
+                "value_slot": 5,
+                "record_hex": "f70d000005000000",
+                "value_hex": "009799bfca092bc300000000",
+                "angles": [
+                  -1.199920654296875,
+                  -171.03823852539062,
+                  0.0
+                ]
+              }
+            ],
+            "active_entries_two_pass_equal": true,
+            "unused_storage_retained": false,
+            "source_time_correspondence_qualified": false,
+            "delay_profile": {
+              "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\qangle_history_2000946_v2.json",
+              "bytes": 38410,
+              "sha256": "9CC82CA458C6EFCC108997907490B398FD46FB696BBE58BE88DBA74D83281173"
+            },
+            "delay_bypass_raw": 0,
+            "delay_bypassed": false
+          },
+          "source_matches": [
+            {
+              "history_tick": 3581,
+              "packet_label": 3427,
+              "f32_bit_exact": true,
+              "native_angles": [
+                -1.199920654296875,
+                -173.74844360351562,
+                0.0
+              ],
+              "source_angles": [
+                -1.1999207,
+                -173.74844,
+                0.0
+              ],
+              "source_tick_offset": 0
+            },
+            {
+              "history_tick": 3580,
+              "packet_label": 3426,
+              "f32_bit_exact": true,
+              "native_angles": [
+                -1.199920654296875,
+                -173.74844360351562,
+                0.0
+              ],
+              "source_angles": [
+                -1.1999207,
+                -173.74844,
+                0.0
+              ],
+              "source_tick_offset": 0
+            },
+            {
+              "history_tick": 3579,
+              "packet_label": 3425,
+              "f32_bit_exact": true,
+              "native_angles": [
+                -1.199920654296875,
+                -171.7774200439453,
+                0.0
+              ],
+              "source_angles": [
+                -1.1999207,
+                -171.77742,
+                0.0
+              ],
+              "source_tick_offset": 0
+            },
+            {
+              "history_tick": 3578,
+              "packet_label": 3424,
+              "f32_bit_exact": true,
+              "native_angles": [
+                -1.199920654296875,
+                -171.7774200439453,
+                0.0
+              ],
+              "source_angles": [
+                -1.1999207,
+                -171.77742,
+                0.0
+              ],
+              "source_tick_offset": 0
+            },
+            {
+              "history_tick": 3577,
+              "packet_label": 3423,
+              "f32_bit_exact": true,
+              "native_angles": [
+                -1.199920654296875,
+                -169.80606079101562,
+                0.0
+              ],
+              "source_angles": [
+                -1.1999207,
+                -169.80606,
+                0.0
+              ],
+              "source_tick_offset": 0
+            },
+            {
+              "history_tick": 3576,
+              "packet_label": 3422,
+              "f32_bit_exact": true,
+              "native_angles": [
+                -1.199920654296875,
+                -169.80606079101562,
+                0.0
+              ],
+              "source_angles": [
+                -1.1999207,
+                -169.80606,
+                0.0
+              ],
+              "source_tick_offset": 0
+            },
+            {
+              "history_tick": 3575,
+              "packet_label": 3421,
+              "f32_bit_exact": true,
+              "native_angles": [
+                -1.199920654296875,
+                -171.03823852539062,
+                0.0
+              ],
+              "source_angles": [
+                -1.1999207,
+                -171.03824,
+                0.0
+              ],
+              "source_tick_offset": 0
+            }
+          ],
+          "prediction": {
+            "classification": "outside_bracketed_history",
+            "effective_time": 55.96518325805664,
+            "cached_equals_newest": true
+          }
+        }
+      ]
+    }
+  ],
+  "static_evidence": [
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\qangle-history-methods-cfg-2000946-v1.json",
+      "bytes": 78897,
+      "sha256": "575F2D36B12C24C43707909347D1A149628E60AFE316E3B3C9C689DCD28DF0DA"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\qangle-history-interpolate-cfg-2000946-v1.json",
+      "bytes": 96328,
+      "sha256": "A0BD5C7D6999796B1C4893E355018C8CBFFF4FB99940BCC49F9EACAC658CACC3"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\qangle-interpolation-dispatch-cfg-2000946-v1.json",
+      "bytes": 9841,
+      "sha256": "BE303C0329BB3705B2D236E3F03AFE34775AE0929E5E9ECE927AA41A1B5CCE93"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\qangle-rotation-blend-cfg-2000946-v1.json",
+      "bytes": 10951,
+      "sha256": "104951D41CC3918763A79176E0A784A1C8EB5E536717A57B7EE7BAF7AE1A939D"
+    }
+  ],
+  "profiles": [
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\qangle_history_2000946_v1.json",
+      "bytes": 16242,
+      "sha256": "B5101D7D5525F188C1C66D64DC40A31326A41313C9D29D86F1CA7CB3232673DF"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\qangle_history_2000946_v2.json",
+      "bytes": 38410,
+      "sha256": "9CC82CA458C6EFCC108997907490B398FD46FB696BBE58BE88DBA74D83281173"
+    }
+  ],
+  "findings": [
+    "The concrete CInterpolatedVar<QAngle>ring is bound to current RTTI and loaded code. Its packed header identifies head,count,capacity and scalar value slots;original tick/value record bytes are retained. Only active entries are interpreted;no native sampler/getter or allocator is invoked.",
+    "Two separate restored genuine captures supply228and210coherent samples. All438recipes and typed component/held-state audits pass. All2919observed history entries(1521+1398)match explicit original DEM packet server ticks andfloat32anglevalues. There are zero missing timestamps and zero source mismatches;no source offset is applied.",
+    "The first capture did not observe the delay-bypass argument;all228blend predictions remain classified as delay_bypass_not_observed. The versioned successor observes0inall210samples,and native per-mode delay is1/64second. Effective sampling uses the observed requested time minus that delay,not a fitted packet lag.",
+    "The current installed quaternion blend uses a dot-product polynomial correction followed by normalized interpolation. Coefficients are read from the pinned binary. Standard trig/Euler maps are used offline,so bit-exact native trig is not claimed.",
+    "For197bracketed samples,the native-delay endpoints and binary-derived blend reproduce cached angles with maximum3.0517578125e-5degrees error. Thirteen samples lie after newest history time;their cached and direct angles equal the newest entry. These13are explicitly unmodelled edge cases,not silently clamped or counted as proved interpolation.",
+    "The new210sample geometry audit independently retains210float32-exact direct source inputs and210requested/cache time matches. It reproduces62helper boundaries with maximum0.020307units error in this separate process. Original0.007324result remains intact;sampling-specific error is not rewritten.",
+    "The full-parent cold check verifies every history row against its native parent,all active-entry counts/order,exact retained angle bytes and source packet-clock bindings. Query files are retired;compact reports and original source remain.",
+    "No frozen source-relative gate or candidate is changed. The independent205/207failure,source-jump exclusion3409,C1 13/19result,full207/19focus and four raw metric families remain required. There is no fresh candidate run or converter qualification."
+  ],
+  "next_steps": [
+    "Prove after-newest holding/extrapolation and any native interpolation branch flags. The13edge cases remain included. Bind the actual runtime controls or exact selection path before admitting their replay policy.",
+    "Validate the source-history/cache correspondence against a different eligible genuine recording and additional pitch/body-turn inputs;current captures use the same preserved independent source. No full interpolation policy is yet qualified.",
+    "Keep final-task-output-to-scene-input pose interpolation separate from the now-explained procedural helper input. Derive its native history and publication relationship before claiming body pose timing.",
+    "Freeze and independently validate corrected input-phase/seam rules while preservingall metrics,failures and207/19scopes.Then test unchanged C1 and continue grip/AWP/SAS-knife,unresolved body generation,first-person/HUD,weapon/economy/skin/map/material/audio/rendering,integration and independent old matches;promotion requires user decision."
+  ],
+  "tests": {
+    "passed": 35,
+    "total": 35
+  },
+  "retention_reason": "Keep two small numeric parents,active history record bytes,compact source catalogs/audits,selected static traces and original genuine control to reproduce timing. Temporary source queries removed. No frames,raw full field dumps,build caches or runtime copies created.",
+  "all_owned_sessions_closed": true,
+  "frames_saved": 0,
+  "process_memory_writes": 0,
+  "engine_function_calls": 0,
+  "dll_injection": false,
+  "source_label_offset_applied": false,
+  "thresholds_changed": false,
+  "candidate_run": false,
+  "outside_history_policy_qualified": false,
+  "full_presentation_phase_qualified": false,
+  "conversion_qualified": false,
+  "promoted": false,
+  "goal_status": "active"
+}
