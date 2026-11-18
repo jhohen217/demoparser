@@ -1,0 +1,166 @@
+{
+  "schema": "source-native-body-death-respawn-qualification.v1",
+  "status": "CONVERTED_NETWORKED_TASK_LIFECYCLE_METADATA_MATCHES_SOURCE",
+  "evidence": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\pawn213-native-lifecycle-audit-2000943-v2.json",
+    "bytes": 67114,
+    "sha256": "443F82DDB389732FDEB129D2BC89D2E08965CD6D49744917082D9B5204203EF9"
+  },
+  "plan": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\pawn213-native-lifecycle-2000943-v2.plan.json",
+    "bytes": 2435,
+    "sha256": "7134FB34CEC3543E17C6E8E0EB4ADFC9454E18B35BED781D92321464A0BC6D0A"
+  },
+  "native": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\pawn213-native-lifecycle-2000943-v2\\result.json",
+    "bytes": 4366962,
+    "sha256": "B1110702BC1A8E6DC4C355882FF8601A6315C8DBA032C218475D9E1DE81270AF"
+  },
+  "source_signals": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\legacy-r22-timing-signals-2000943-v3\\213-914.json",
+    "bytes": 100265,
+    "sha256": "2C6E542A250E31E5C3115F246355C298D2082B11382E3098E97E07391AA09D0B"
+  },
+  "accepted_rows": 928,
+  "phases": {
+    "before": {
+      "rows": 42,
+      "first": 650,
+      "last": 692,
+      "native_versions": {
+        "2": 42
+      },
+      "graph_instances": [
+        4380913149952
+      ],
+      "task_systems": [
+        4380932116480
+      ],
+      "pose_pools": [
+        4380932116504
+      ],
+      "serialization_validity_counts": {
+        "16": 42
+      },
+      "cache_ids": [
+        0,
+        64
+      ]
+    },
+    "dead": {
+      "rows": 547,
+      "first": 694,
+      "last": 1280,
+      "native_versions": {
+        "0": 547
+      },
+      "graph_instances": [
+        4380913149952
+      ],
+      "task_systems": [
+        4380932116480
+      ],
+      "pose_pools": [
+        4380932116504
+      ],
+      "serialization_validity_counts": {
+        "0": 547
+      },
+      "cache_ids": [
+        0,
+        64
+      ]
+    },
+    "after": {
+      "rows": 339,
+      "first": 1281,
+      "last": 1670,
+      "native_versions": {
+        "2": 339
+      },
+      "graph_instances": [
+        4380913149952
+      ],
+      "task_systems": [
+        4380932116480
+      ],
+      "pose_pools": [
+        4380932116504
+      ],
+      "serialization_validity_counts": {
+        "0": 1,
+        "16": 338
+      },
+      "cache_ids": [
+        0,
+        64
+      ]
+    }
+  },
+  "coverage": {
+    "before": true,
+    "dead": true,
+    "after": true,
+    "boundary_neighbors": true
+  },
+  "boundary_distances": {
+    "last_alive_to_death": 1,
+    "first_dead_from_death": 1,
+    "last_dead_to_spawn": 1,
+    "first_alive_from_spawn": 0
+  },
+  "observed_graph_address_constant": true,
+  "held_packet_label_mappings": [
+    {
+      "native_label": 1284,
+      "resident_packet_label": 1281
+    }
+  ],
+  "resident_label_refusal": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\pawn213-native-lifecycle-resident-label-refusal-2000943-v1.json",
+    "bytes": 976,
+    "sha256": "DB94C33D95CB1B7BAB03BDB163F21D32705A696B5F9B84C50BC300B50AA929BA"
+  },
+  "exploratory_summary": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\pawn213-native-lifecycle-exploratory-summary-2000943-v1.json",
+    "bytes": 1631,
+    "sha256": "E2AB90161BDCA12AAB0ABDB568B50B65EE25C72D346738094D7C0C5CBAC23B43"
+  },
+  "findings": [
+    "One uninterrupted window passes original health/life state and resident recipe version/dynamic length at928accepted labels. Both death and respawn have observed neighbors within one tick.",
+    "Graph/task-system/pose-pool addresses and cache ID0storage remain present at every accepted observation through version0/death; dynamic payload is empty and serialization validity count is0during that interval.",
+    "At the first accepted respawn label1281version2has returned but serialization validity is still0; later accepted labels have16. Source wire state, usable serialization state and rendered phase are distinct.",
+    "No evidence here justifies resetting all Aim state or clearing/reallocating the slot pool on every life boundary. Pointer equality does not exclude internal destruction/reuse or node reinitialization."
+  ],
+  "next": [
+    "Read the current cached-pose task0layout so genuine idle/control vectors can be decoded without skipping fields.",
+    "Use a genuine current-game death/respawn control to qualify Aim node initialization/context carry separately from converted-demo object/cache persistence.",
+    "Extend the one-pass body builder across fully admitted pawns/lifetimes with explicit graph epochs and native all-byte/identity/seam gates."
+  ],
+  "tests_passed": 57,
+  "failures": [],
+  "limitations": "Uninterrupted converted-demo metadata only. Pointer equality cannot exclude destruction/reuse between observations, and does not prove Aim state-reset policy. Serialization validity, pose-cache storage and graph object lifetime are separate. No original pose accuracy, genuine-game death/rebirth semantics or full converter qualification.",
+  "frames_saved": 0,
+  "injection": false,
+  "process_memory_writes": 0,
+  "conversion_qualified": false,
+  "promoted": false,
+  "retention": {
+    "result": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\pawn213-native-lifecycle-retirement-2000943-v1.result.json",
+      "bytes": 630,
+      "sha256": "740EF3478CCD4EAA229FE1E7C648BFDB654AD8A1D62B56141EE4EA5DE66D421B"
+    },
+    "removed": [
+      {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\pawn213-native-lifecycle-2000943-v1\\result.json",
+        "bytes": 4393581,
+        "sha256": "D0504E3B4B2D3AEA3C46056CBCF3446787D81C8EC68F7800E7F11D6278DB0F7D"
+      }
+    ],
+    "removed_bytes": 4393581.0,
+    "drive_free_bytes": 319208804352,
+    "historical_pinned_paths_rewritten": false,
+    "active_numeric_reference_retention": "Retain the v2uninterrupted metadata report for graph/cache validity and source-to-native comparisons until replaced by qualified genuine-game and multi-life body evidence. Compact exploratory summary and original inputs remain; no per-attempt runtime/DLL trees or raw fields are retained."
+  }
+}

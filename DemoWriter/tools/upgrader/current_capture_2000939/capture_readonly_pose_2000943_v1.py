@@ -36,6 +36,7 @@ def main(argv=None):
     parser.add_argument('--sha256', help='Required exact SHA-256 with --demo')
     parser.add_argument('--follow-player', help='Follow this exact player name before observing')
     parser.add_argument('--only-pawn', type=int, help='Restrict observations to one member of the source roster')
+    parser.add_argument('--body-lifecycle',action='store_true',help='Separate graph/cache metadata mode, including dead source pawns; no pose or weapon claims')
     parser.add_argument('--settle', type=float, default=0, help='Additional paused rendering seconds after the seek')
     parser.add_argument('--fixed-frame-time',type=float,
                         help='Optional host_framerate frame-time control in seconds (.001 to.05), read back and restored before close')
@@ -71,6 +72,13 @@ def main(argv=None):
     parser.add_argument('--source-weapon-plan',type=Path,help='Source-wide plan supplying its demo, exact roster and larger tick extent')
     parser.add_argument('--probe-classes',nargs='+',help='Explicit diagnostic subset of weapon classes from --weapon-probe-plan')
     args = parser.parse_args(argv)
+    if args.body_lifecycle:
+        io.require(args.only_pawn is not None and args.skip_owner_inventory and args.exact_seek and
+            not any((args.follow_player,args.control_recording,args.map_model_receipt,args.observer_probes,
+                args.weapon_probe_plan,args.source_weapon_plan,args.hud_pose_links,args.weapon_state,args.weapon_identity,
+                args.task_context,args.task_wire_state,args.task_wire_data,args.task_pose_cache,args.task_resources,
+                args.task_mask_bindings,args.observer_preroll_ticks,args.paired_owner_inventory,args.label_boundaries)),
+            'Lifecycle metadata requires one selected source pawn, exact seeks, no pose/weapon/observer selection and skipped inventory')
     io.require(not args.task_resources or args.task_context,'Task resources require the bound task context')
     io.require(not args.task_resource_indices or args.task_resources,'Resource indices require task resources')
     io.require(not args.task_mask_bindings or args.task_context,'Task masks require the bound task context')
@@ -199,6 +207,8 @@ def main(argv=None):
         report['source_packet_extent']=source_maximum_tick
     if map_models:
         report.update(schema='owned-readonly-map-models.2000943.v1',map_before=args.map_before)
+    if args.body_lifecycle:
+        report.update(schema='owned-readonly-body-lifecycle.2000943.v1',body_lifecycle_source=io.pin(Path(__file__).with_name('readonly_body_lifecycle_2000943_v1.py')))
     report.update(follow_player=args.follow_player,selected_pawns=list(actors),paused_settle_seconds=args.settle,
                   fast_mode=args.fast,seek_timescale=args.seek_timescale,requested_observer_modes=args.observer_modes,
                   exact_seek=args.exact_seek,label_boundaries=args.label_boundaries,paired_owner_inventory=args.paired_owner_inventory,
@@ -248,7 +258,7 @@ def main(argv=None):
                       requested_probe_classes=args.probe_classes,
                       weapon_probe_scheduler=io.pin(Path(__file__).with_name('weapon_probe_schedule_2000943_v1.py')))
     if args.run_seconds:
-        io.require(len(actors)==1 and args.follow_player, 'Running windows require one explicitly followed pawn')
+        io.require(len(actors)==1 and (args.follow_player or args.body_lifecycle), 'Running windows require one explicitly followed pawn or source lifecycle selection')
         report.update(running_windows=[],running_metrics=io.pin(Path(__file__).parents[1]/'readonly_pose_metrics_v1.py'))
     log = (args.out/'netcon.private.log').open('w', encoding='utf8')
 
@@ -428,6 +438,10 @@ def main(argv=None):
             except (ValueError,OSError) as error:
                 sample['observer_read_error'] = str(error)
             for index, handle in sorted(actors.items()):
+                if args.body_lifecycle:
+                    from .readonly_body_lifecycle_2000943_v1 import snapshot
+                    sample.setdefault('body_lifecycle',[]).append(snapshot(observer,index,handle))
+                    continue
                 try:
                     first = observer.actor_scenes(index, handle)
                     second = observer.actor_scenes(index, handle)
@@ -535,6 +549,16 @@ def main(argv=None):
             if args.follow_player:
                 io.require(sample.get('observer_target',{}).get('mode')==mode,
                            'Requested observer mode was not observed')
+            if args.body_lifecycle:
+                io.require(len(sample.get('body_lifecycle',[]))==len(actors)and sample['console_label_stable'],
+                           'Complete exact paused lifecycle metadata required')
+            if args.run_seconds and args.body_lifecycle:
+                from .readonly_body_lifecycle_2000943_v1 import running
+                window=dict(requested_tick=target,paused_start_label=actual,rows=[],timescale=args.run_timescale,
+                            wall_seconds=args.run_seconds,sample_limit=args.run_sample_limit)
+                report['running_windows'].append(window)
+                running(observer,actors,send,read,window,save)
+                continue
             if args.run_seconds:
                 io.require(sample.get('demo_player_before',{}).get('normalized_tick_readonly_candidate')==actual==
                            sample.get('demo_player_after',{}).get('normalized_tick_readonly_candidate') and
@@ -654,6 +678,10 @@ def main(argv=None):
         report['shutdown_control_source_unchanged']=io.pin(report['shutdown_control_source']['path'])==report['shutdown_control_source']
         if not report['shutdown_control_source_unchanged']:
             report['state']='failed';report['failures'].append('Owned shutdown control changed during capture')
+        if args.body_lifecycle:
+            report['body_lifecycle_source_unchanged']=io.pin(report['body_lifecycle_source']['path'])==report['body_lifecycle_source']
+            if not report['body_lifecycle_source_unchanged']:
+                report['state']='failed';report['failures'].append('Body lifecycle reader changed during capture')
         if alias.exists() and os.path.samefile(alias, demo) and pin_demo(alias)['sha256'] == expected_sha:
             subprocess.run(['powershell.exe', '-NoProfile', '-Command',
                             'Remove-Item -LiteralPath $env:POSE_OWNED_ALIAS -ErrorAction Stop'],
@@ -710,7 +738,7 @@ def main(argv=None):
                           model_observations=sum(len(s.get('map_models',[])) for s in report['samples']),
                           observer_model_observations=sum(len(s.get('observer_models',[])) for s in report['samples']),
                           report=str(args.out/'result.json'), owned_process_closed=report['owned_process_closed'])))
-    accepted=any(s['actors'] or s.get('map_models') or s.get('observer_models') for s in report['samples']) or any(w['rows'] for w in report.get('running_windows',[]))
+    accepted=any(s['actors'] or s.get('map_models') or s.get('observer_models')or s.get('body_lifecycle') for s in report['samples']) or any(w['rows'] for w in report.get('running_windows',[]))
     return 0 if report['state']=='observations_collected' and accepted else 1
 
 
