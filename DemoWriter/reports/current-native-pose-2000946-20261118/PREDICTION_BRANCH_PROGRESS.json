@@ -1,0 +1,378 @@
+{
+  "schema": "prediction-matched-reference-progress.v1",
+  "profile": {
+    "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\demo_prediction_2000946_v1.json",
+    "bytes": 33997,
+    "sha256": "6FC009C16FA1C939A73C415EC8115795F0CFD458B4BA9AD6C6E7F7279AE2AC26"
+  },
+  "matrix_plan": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\prediction-native-context-matrix-2000946-v1.plan.json",
+    "bytes": 8778,
+    "sha256": "04486D48F1DAA622CBB73875E25EBE848C9B4AE93BDE691ABCC9EACAB4187E76"
+  },
+  "diagnostic": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\prediction-branch-pose-timing-2000946-v2.json",
+    "bytes": 22577,
+    "sha256": "FFA5DF106DB1FBFFB53474C58ECFEC2AE150A3411BC5AD2C60E5040413ED2226"
+  },
+  "cases": [
+    {
+      "name": "legacy-default",
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\prediction-context-legacy-default-2000946-v1\\result.json",
+        "bytes": 2799846,
+        "sha256": "61CDCA52D7B34AB9C9D5B3032C33C52DE12A1540475B2985B1299D18243DB84C"
+      },
+      "audits": {
+        "epochs": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\prediction-context-legacy-default-2000946-v1.epochs.json",
+          "bytes": 164966,
+          "sha256": "EC3B78C2EFB40E5FF98E92D61850F98EC8EFFDCC710865AAF2E6D7943865F029"
+        },
+        "component_state": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\prediction-context-legacy-default-2000946-v1.component-state.json",
+          "bytes": 130234,
+          "sha256": "BAC704834EFB471FD5F6477D4C60C8D0B6727703439571E4A56B280A0B1A118C"
+        }
+      },
+      "samples": 234,
+      "registered_values": {
+        "1": 234
+      },
+      "predictable_flags": {
+        "0": 234
+      },
+      "simulation_tick_range": [
+        -1,
+        -1
+      ],
+      "geometry_diagnostic": {
+        "common_pairs": 25,
+        "unshifted": {
+          "pairs": 25,
+          "mean_absolute_error": 6.478630084196081,
+          "median_absolute_error": 3.7258894400162204,
+          "maximum_absolute_error": 41.98567526389033,
+          "p95_absolute_error": 22.62606474522981
+        },
+        "one_label": {
+          "pairs": 25,
+          "mean_absolute_error": 0.606288263960727,
+          "median_absolute_error": 0.41459324285847643,
+          "maximum_absolute_error": 2.0771865529642355,
+          "p95_absolute_error": 1.7512189451146731
+        }
+      },
+      "paused_errors": [
+        []
+      ]
+    },
+    {
+      "name": "header-default",
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\prediction-context-header-default-2000946-v1\\result.json",
+        "bytes": 2635989,
+        "sha256": "F7666B3208D386E35CC6D9BBF8BF982D56AAC47345AD99812B90882924B46048"
+      },
+      "audits": {
+        "epochs": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\prediction-context-header-default-2000946-v1.epochs.json",
+          "bytes": 154650,
+          "sha256": "134F149E956016889030D91F5F5F0579222EE68D79258905A76FF1AE357AAFF5"
+        },
+        "component_state": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\prediction-context-header-default-2000946-v1.component-state.json",
+          "bytes": 122138,
+          "sha256": "85ED180CF7BD3D70D6A51ABF6E5F4FC8FD21CC17FA34C9069FBC8215502F1B83"
+        }
+      },
+      "samples": 219,
+      "registered_values": {
+        "1": 219
+      },
+      "predictable_flags": {
+        "1": 219
+      },
+      "simulation_tick_range": [
+        137099,
+        137130
+      ],
+      "geometry_diagnostic": {
+        "common_pairs": 19,
+        "unshifted": {
+          "pairs": 19,
+          "mean_absolute_error": 32.223549792545505,
+          "median_absolute_error": 7.721003470460175,
+          "maximum_absolute_error": 452.6537917795303,
+          "p95_absolute_error": 66.69380056764027
+        },
+        "one_label": {
+          "pairs": 19,
+          "mean_absolute_error": 36.61721576157003,
+          "median_absolute_error": 11.327191132945025,
+          "maximum_absolute_error": 450.7903047799214,
+          "p95_absolute_error": 83.65724730830377
+        }
+      },
+      "paused_errors": [
+        []
+      ]
+    },
+    {
+      "name": "header-off",
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\prediction-context-header-off-2000946-v1\\result.json",
+        "bytes": 2707573,
+        "sha256": "E61186CB37444858B5DA6B661555A4791E2C1F4047A3B9AA173B37E7F4A2F039"
+      },
+      "audits": {
+        "epochs": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\prediction-context-header-off-2000946-v1.epochs.json",
+          "bytes": 159469,
+          "sha256": "027A84E5A95A15368EEE117267040A46E7C2E10EF3CAC07B6F526974C8C5CA98"
+        },
+        "component_state": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\prediction-context-header-off-2000946-v1.component-state.json",
+          "bytes": 125910,
+          "sha256": "C89A0312F155ABCDD1B48D91D450DBD14137E38A51882EFF8D99190CB5656247"
+        }
+      },
+      "samples": 226,
+      "registered_values": {
+        "0": 226
+      },
+      "predictable_flags": {
+        "0": 226
+      },
+      "simulation_tick_range": [
+        -1,
+        -1
+      ],
+      "geometry_diagnostic": {
+        "common_pairs": 25,
+        "unshifted": {
+          "pairs": 25,
+          "mean_absolute_error": 6.400439055508687,
+          "median_absolute_error": 2.9257140483322477,
+          "maximum_absolute_error": 41.98567526389033,
+          "p95_absolute_error": 18.831403760968314
+        },
+        "one_label": {
+          "pairs": 25,
+          "mean_absolute_error": 1.7069410420975417,
+          "median_absolute_error": 0.4858080323005609,
+          "maximum_absolute_error": 9.022952257138144,
+          "p95_absolute_error": 8.055885640980227
+        }
+      },
+      "paused_errors": [
+        []
+      ]
+    },
+    {
+      "name": "genuine-default",
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\prediction-context-genuine-default-2000946-v1\\result.json",
+        "bytes": 2808666,
+        "sha256": "47AC97971E7BDAD8B145509808F5E55A5D6B3CBA10E9CCF94E7BD1BD7C114066"
+      },
+      "audits": {
+        "epochs": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\prediction-context-genuine-default-2000946-v1.epochs.json",
+          "bytes": 167268,
+          "sha256": "2CEB4D009EB9F294CA1A2527D196ABEED7D17EA52982F946976BEEDAE1F19413"
+        },
+        "component_state": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\prediction-context-genuine-default-2000946-v1.component-state.json",
+          "bytes": 130624,
+          "sha256": "03E35F1FD9042BAD56E587B10C5AC580C0E9A4B0242B5BEB758B8CD042317F3A"
+        }
+      },
+      "samples": 236,
+      "registered_values": {
+        "1": 236
+      },
+      "predictable_flags": {
+        "1": 236
+      },
+      "simulation_tick_range": [
+        1203,
+        1234
+      ],
+      "geometry_diagnostic": {
+        "common_pairs": 16,
+        "unshifted": {
+          "pairs": 16,
+          "mean_absolute_error": 0.9012102039942389,
+          "median_absolute_error": 0.4327416660505925,
+          "maximum_absolute_error": 4.915457379504517,
+          "p95_absolute_error": 4.297929264735049
+        },
+        "one_label": {
+          "pairs": 16,
+          "mean_absolute_error": 1.5774277631914042,
+          "median_absolute_error": 0.6159933242499207,
+          "maximum_absolute_error": 9.17554099348542,
+          "p95_absolute_error": 6.124236884729143
+        }
+      },
+      "paused_errors": [
+        [
+          {
+            "index": 421,
+            "source_wire_handle": 6570405,
+            "error": "Fast pose/frame changed across paired reads"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "genuine-off",
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\prediction-context-genuine-off-2000946-v1\\result.json",
+        "bytes": 2871420,
+        "sha256": "8BEADCE527E64772478336BC3B05B9824868118B8C4F66118A56CFA63B5B3AA9"
+      },
+      "audits": {
+        "epochs": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\prediction-context-genuine-off-2000946-v1.epochs.json",
+          "bytes": 168646,
+          "sha256": "BB7C39859E0286091CB48539915EC053D307FCEF8752AEC7A9BCAE177252B518"
+        },
+        "component_state": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\prediction-context-genuine-off-2000946-v1.component-state.json",
+          "bytes": 131690,
+          "sha256": "2920D1E8F2B01304B9F03C642D9526562441E2FF577275B7C173576D16BAAFC2"
+        }
+      },
+      "samples": 238,
+      "registered_values": {
+        "0": 238
+      },
+      "predictable_flags": {
+        "0": 238
+      },
+      "simulation_tick_range": [
+        -1,
+        -1
+      ],
+      "geometry_diagnostic": {
+        "common_pairs": 17,
+        "unshifted": {
+          "pairs": 17,
+          "mean_absolute_error": 2.228988768143212,
+          "median_absolute_error": 0.10676238716017394,
+          "maximum_absolute_error": 27.92746223471032,
+          "p95_absolute_error": 12.365677747912935
+        },
+        "one_label": {
+          "pairs": 17,
+          "mean_absolute_error": 0.12439466983443444,
+          "median_absolute_error": 0.09482415339049055,
+          "maximum_absolute_error": 0.3486042673860581,
+          "p95_absolute_error": 0.2701368255196811
+        }
+      },
+      "paused_errors": [
+        []
+      ]
+    }
+  ],
+  "all_matrix_samples": 1153,
+  "core_findings": [
+    "The normal default cl_demo_predict1 uses matching demo versions. Header-only 14155->14198 enables the named predictable flag in this controlled candidate. Explicit console0 removes it while leaving all demo bytes unchanged.",
+    "Current network recipe application code stamps its marker then skips this path when the named pawn m_bPredictable byte is set. Raw network recipe identity is not proof of consumption in that branch.",
+    "Genuine unchanged 14198 playback with prediction0 also keeps m_nSimulationTick=-1. The earlier sentinel comparison was a branch mismatch, not evidence that a required entity field was missing.",
+    "The unchanged candidate and genuine prediction-off control both favour the preceding source Aim change in the fixed-lag chord diagnostic. This does not qualify a global offset,bone timestamp,source-pose accuracy or seam.",
+    "Use observed nonpredictable reference and candidate states for the next network-recipe seam design. Keep all original failed gates and raw four-family metrics."
+  ],
+  "training": {
+    "plan": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ordinary-turn-network-recipe-training-2000946-v1.plan.json",
+      "bytes": 2713,
+      "sha256": "0B6EF58DD4664EEE2E631536275788B4CB1CA5C508BAD619635B9B5916547D5F"
+    },
+    "observation": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ordinary-turn-network-recipe-training-2000946-v1\\result.json",
+      "bytes": 14336257,
+      "sha256": "7A6E04F92B7EF961AEE3C3003E599C2ED8AEBC831C6A4DAC8E9388ACD3166987"
+    },
+    "recipe_epochs": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ordinary-turn-network-recipe-training-2000946-v1.epochs.json",
+      "bytes": 829792,
+      "sha256": "91022B2918A89AB4A6D2C732DC6076DEDCE0CCE0FCCE6B075F2D519C3A385341"
+    },
+    "component_state": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ordinary-turn-network-recipe-training-2000946-v1.component-state.json",
+      "bytes": 644005,
+      "sha256": "0FC52058D29BAC14BD4F187FC34FB741D56E7DF173E0942A834B76DE16765734"
+    },
+    "seam_audit": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ordinary-turn-network-recipe-training-2000946-v1.seam-audit.json",
+      "bytes": 14427748,
+      "sha256": "2C97672739C29D7C6589147A3D2DE6743092EA817FE4BCDB558C594C454DBCF9"
+    },
+    "windows": 5,
+    "accepted_samples": 1192,
+    "unique_source_labels": 160,
+    "all_recipe_identity_and_named_branch_checks_pass": true,
+    "cold_dataset_revalidation_passed": true,
+    "role": "Calibration only; no independent validation captured yet."
+  },
+  "new_producers": [
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\component_seam_epoch_proof_v3.py",
+      "bytes": 5501,
+      "sha256": "8E57C8EBA29076011A89001F3284CD16387DFED5976298C5C5E5892B4CD31C55"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\audit_running_pose_components_v3.py",
+      "bytes": 22068,
+      "sha256": "2848F879E224B280E149B511B336635AC42A5568EF002240BA78FDB278FFC38F"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\component_seam_dataset_v2.py",
+      "bytes": 5516,
+      "sha256": "D489D93842D1EF58BDDC8FF22A5443007DB4F3F56EDF89F9267E4BC8F7610788"
+    }
+  ],
+  "invalid_analysis_archive": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\invalid-adjacent-frame-chord-analysis-2000946-v1\\manifest.json",
+    "bytes": 1645,
+    "sha256": "20C78D8D61E6E924DAA334B86EF924279147C771A5287B43551E942A6C92735D"
+  },
+  "invalid_analysis_correction": "The superseded v1 diagnostic used outer adjacent-render metrics. V2 uses original nested label_boundary metrics, with identical source-pair coverage at every fixed lag. Raw captures were never edited.",
+  "focused_tests_passed": 7,
+  "all_owned_sessions_closed": true,
+  "prediction_and_fps_restored": true,
+  "frames_saved": 0,
+  "process_memory_writes": false,
+  "dll_injection": false,
+  "working_candidate_unchanged": true,
+  "next": [
+    "Fill source-verified eye-step bins1,2,3 for the actual candidate draw/backward context. The current five-window training covers135 pairs in bin0 but only6/19candidate focus pairs; do not widen limits or merge bins.",
+    "Check that training covers each actual candidate state,speed and movement direction. Collect additional genuine prediction-off controls where it does not.",
+    "Seal calibration before fresh independent recording playback and candidate captures,then re-run the Phoenix/AK entry gate.",
+    "Continue AWP/SAS-knife seams,unresolved recipes,first-person/HUD/economy/skins/map/material/audio/grip/rendering,production integration and independent old matches."
+  ],
+  "conversion_qualified": false,
+  "promoted": false,
+  "reference_context_coverage": {
+    "report": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\prediction-matched-draw-reference-coverage-2000946-v1.json",
+      "bytes": 2999,
+      "sha256": "28114AD30915F9116BB5381B4A761332575CE71F5A0CE5BDA5769F7530370506"
+    },
+    "candidate_focus_pairs": 19,
+    "training_covered_focus_pairs": 6,
+    "uncovered_focus_pairs": 13,
+    "training_pairs_in_eye_step_bin0": 135,
+    "uncovered_eye_step_bins": [
+      1,
+      2,
+      3
+    ],
+    "original_eligibility_unchanged": true,
+    "limits_calculated": false
+  }
+}
