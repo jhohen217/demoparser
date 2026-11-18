@@ -1,14 +1,16 @@
-"""Experimental matched-agent setup plus ordinary running knife controls.
+"""Matched-agent setup through the built-in setmodel command and normal input.
 
-Current agent switching is unqualified: refuse before collecting a reference
-unless the requested Balkan rig is actually observed through paired reads.
+Refuse before collecting a reference unless the requested Balkan rig is
+actually observed through paired reads. The console IO SetModel input takes
+a typed resource, unlike the built-in single-player setmodel filename command.
 """
 import collections
 import math
 import time
 from ..current_capture_2000938 import destination_dockcase_v1 as io
 from ..readonly_pose_metrics_v1 import compact_pose
-from ..readonly_scene_metadata_v1 import number
+from ..readonly_scene_metadata_v1 import number,pointer,resolve
+from .readonly_pose_2000945_v1 import CHUNKS,projected_handle
 from .readonly_weapon_identity_2000945_v1 import weapon_identity
 from .owned_frame_time_2000943_v1 import exchange
 from .owned_fps_limit_2000943_v1 import apply,restore
@@ -16,7 +18,9 @@ from .owned_fps_limit_2000943_v1 import apply,restore
 RUNWAY=(-1947,-965,-400)
 
 
-def run(observer,send,read,report,save):
+def prepare_agent(observer,send,read,report,save,*,model_method='builtin'):
+    io.require('recording_command_path'not in report,'Agent setup must precede recording')
+    io.require(model_method in ('builtin','resource-literal'),'Explicit model setup method required')
     controls=[];windows=[]
     result=dict(schema='genuine-running-knife-draw-control.2000945.v1',fps_controls=controls,
         windows=windows,runway=RUNWAY,repeats=3,settings_restored=False,
@@ -34,8 +38,12 @@ def run(observer,send,read,report,save):
         result['model_setup']['precache_reply']=exchange(send,read,[
             'ent_create prop_dynamic { "model" "'+expected_model+'" "targetname" "codex_seam_agent_precache" }'])
         read(1.)
-        result['model_setup']['setmodel_argument']=expected_model
-        result['model_setup']['reply']=exchange(send,read,['ent_fire !player SetModel '+expected_model])
+        # The current built-in command adds models/ and .vmdl. Request the
+        # installed agent by relative resource path, then verify its name.
+        command=('setmodel ../agents/models/tm_balkan/tm_balkan_variantg'if model_method=='builtin'else
+                 'ent_fire !player SetModel resource:"'+expected_model+'"')
+        result['model_setup'].update(method=model_method,console_command=command)
+        result['model_setup']['reply']=exchange(send,read,[command])
         refusals=collections.Counter();deadline=time.monotonic()+5;actor=None
         while time.monotonic()<deadline:
             read(.2)
@@ -47,6 +55,62 @@ def run(observer,send,read,report,save):
         io.require(actor is not None,'No paired pawn pose after requested agent model load')
         result['model_setup']['observed']=actor['pawn']['model_name'];save()
         io.require(actor['pawn']['model_name']==expected_model,'Matching Balkan agent model was not observed')
+        result['prepared_before_recording']=True;save()
+        return result
+    finally:
+        send('ent_fire codex_seam_agent_precache Kill');read(.2)
+        restore(send,read,controls);result['settings_restored']=all(c['restored']for c in controls);save()
+
+
+def prepare_agent_resource_literal(observer,send,read,report,save):
+    return prepare_agent(observer,send,read,report,save,model_method='resource-literal')
+
+
+def prepare_agent_from_map(observer,send,read,report,save):
+    from .owned_nuke_agent_config_2000945_v1 import CONFIG
+    local=observer.local_player();actor=observer.actor_once(local['pawn_index'],local['pawn_wire_handle'])
+    expected='agents/models/tm_balkan/tm_balkan_variantg.vmdl'
+    result=dict(schema='genuine-running-knife-draw-control.2000945.v1',fps_controls=[],windows=[],
+        runway=RUNWAY,repeats=3,settings_restored=True,conversion_qualified=False,
+        observed_team=number(observer,actor['pawn_entity']+observer.field('C_BaseEntity','m_iTeamNum'),'B'),
+        model_setup=dict(method='map-default',requested=expected,observed=actor['pawn']['model_name'],config=io.pin(CONFIG)))
+    report['running_knife_control']=result;save()
+    if actor['pawn']['model_name']!=expected:
+        # Distinguish inventory-selected human agents from map-default bots.
+        # This is a bounded diagnostic, not a substitute reference actor.
+        result['bot_probe_reply']=exchange(send,read,['bot_add_t expert']);read(1.5)
+        chunks=pointer(observer,observer.client+CHUNKS);chunk=pointer(observer,chunks)
+        profile=observer.runtime_profile();probes=[];refusals=[]
+        for index in range(1,65):
+            record=chunk+112*index;entity=number(observer,record,'Q')
+            if not entity or pointer(observer,entity)!=observer.client+profile['controller_vtable_rva']:
+                continue
+            if number(observer,entity+0x790,'B'):continue
+            full=number(observer,record+16,'I')
+            io.require(resolve(observer,chunks,full)==(entity,record),'Probe controller generation changed')
+            pawn=number(observer,entity+0x6bc,'I')
+            if not 0<pawn<0xfffffffe:continue
+            try:
+                bound=observer.actor_once(pawn&0x7fff,projected_handle(pawn))
+                probes.append(dict(index=bound['index'],source_wire_handle=bound['source_wire_handle'],
+                    health=bound['health'],model=bound['pawn']['model_name'],
+                    bone_order_sha256=bound['pawn']['bone_order_sha256']))
+            except(ValueError,OSError)as error:refusals.append(str(error))
+        result.update(bot_model_probes=probes,bot_probe_refusals=refusals);save()
+    io.require(result['observed_team']==2 and actor['pawn']['model_name']==expected,
+               'Server map defaults did not select the requested Balkan agent')
+    result['prepared_before_recording']=True;save()
+
+
+def run(observer,send,read,report,save):
+    result=report['running_knife_control'];controls=result['fps_controls'];windows=result['windows']
+    io.require(result.get('prepared_before_recording')and not windows,'Fresh prepared Balkan control required')
+    try:
+        result['settings_restored']=False;apply(send,read,120,controls);save()
+        local=observer.local_player();actor=observer.actor_once(local['pawn_index'],local['pawn_wire_handle'])
+        result['post_record_model']=actor['pawn']['model_name'];save()
+        io.require(result['post_record_model']==result['model_setup']['requested'],
+                   'Recording did not retain the prepared Balkan model')
         exchange(send,read,['ent_fire weapon_hkp2000 kill','ent_fire weapon_usp_silencer kill',
             'ent_fire weapon_glock kill','ent_fire weapon_knife kill','ent_fire weapon_knife_t kill'])
         read(.4);exchange(send,read,['give weapon_knife_t']);read(.4)

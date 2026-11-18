@@ -128,7 +128,13 @@ def scope_actions(cycles=3,early_draw=False):
 
 
 def main(argv=None, *, reader_class=OwnedReader, capture_family='2000943',
-         lifecycle_runner=None, adapter_source=None, control_runner=None):
+         lifecycle_runner=None, adapter_source=None, control_runner=None, maxplayers=None,
+         recording_kind='sourcetv', prepare_runner=None):
+    io.require(maxplayers is None or type(maxplayers)is int and 1<=maxplayers<=64,
+               'One to64 owned-server slots required')
+    io.require(recording_kind in ('sourcetv','client'),'Explicit owned recording kind required')
+    record_start='tv_record'if recording_kind=='sourcetv'else'record'
+    record_stop='tv_stoprecord'if recording_kind=='sourcetv'else'stop'
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--out',type=Path,required=True)
     parser.add_argument('--motion',action='store_true',help='Record genuine MP9 movement, aim, fire and reload controls')
@@ -286,6 +292,7 @@ def main(argv=None, *, reader_class=OwnedReader, capture_family='2000943',
         report['aim_lifecycle_source']=io.pin(inspect.getfile(lifecycle_runner))
     report['adapter_source']=io.pin(adapter_source)if adapter_source is not None else None
     report['custom_control_source']=io.pin(inspect.getfile(control_runner))if control_runner is not None else None
+    report['custom_prepare_source']=io.pin(inspect.getfile(prepare_runner))if prepare_runner is not None else None
     report['shutdown_source']=io.pin(Path(__file__).with_name('owned_netcon_shutdown_2000943_v1.py'))
     report.update(motion_requested=args.motion,motion_windows=[],requested_weapons=weapons,requested_team=args.team)
     report.update(stationary_c4_ak_grip_control_requested=args.stationary_c4_ak_grip_control,
@@ -341,6 +348,9 @@ def main(argv=None, *, reader_class=OwnedReader, capture_family='2000943',
     try:
         startup=subprocess.STARTUPINFO();startup.dwFlags=subprocess.STARTF_USESHOWWINDOW;startup.wShowWindow=0
         launch=[str(exe),'-insecure','-novid','-nojoy','-nosound','-windowed','-w','1136','-h','640','-console','-netconport',str(PORT)]
+        if maxplayers is not None:
+            launch+=['-maxplayers',str(maxplayers)]
+            report['maxplayers_setup']=dict(requested=maxplayers,method='command_line')
         with (args.out/'process.private.log').open('wb') as output:
             process=subprocess.Popen(launch,cwd=exe.parent,stdout=output,stderr=subprocess.STDOUT,startupinfo=startup)
         report.update(pid=process.pid,launch=launch);save()
@@ -418,7 +428,17 @@ def main(argv=None, *, reader_class=OwnedReader, capture_family='2000943',
             send(*removal);read(.6)
             report['knife_return_setup']=dict(dropped_model=pistol['weapon']['model_name'],commands=['slot2']+removal)
             send(controls[weapons[0]]['select_command']);read(.6)
-        send('tv_record '+record_name);report['recording_command_path']=record_name;read(.5)
+        if prepare_runner is not None:
+            prepare_runner(observer,send,read,report,save)
+            io.require(io.pin(report['custom_prepare_source']['path'])==report['custom_prepare_source'],
+                       'Custom genuine preparation changed before recording')
+        send(record_start+' '+record_name);report.update(recording_command_path=record_name,recording_kind=recording_kind);read(.5)
+        if recording_kind=='client':
+            send('sv_fullupdate');response=read(.6)
+            report['client_record_fullupdate_reply']=response;save()
+            io.require('Unknown command'not in response,'Owned server full-update command unavailable')
+            send('unpause','hideconsole','gameui_hide')
+            report['client_record_resume_reply']=read(.5);save()
         index,wire=local['pawn_index'],local['pawn_wire_handle']
         runway=(-1947,-965,-400,0)
         if args.verify_runway:
@@ -698,14 +718,14 @@ def main(argv=None, *, reader_class=OwnedReader, capture_family='2000943',
             control_runner(observer,send,read,report,save)
             io.require(io.pin(report['custom_control_source']['path'])==report['custom_control_source'],
                        'Custom genuine control changed during recording')
-        send('tv_stoprecord');read(.5);report['state']='observations_collected'
+        send(record_stop);read(.5);report['state']='observations_collected'
     except Exception as error:
         report['state']='failed';report['error']=str(error)
     finally:
         if observer:report['process_memory_reads']=observer.read_count;observer.close()
         if process and process.poll() is None:
             try:
-                if connection:send('-attack','-attack2','-reload','-forward','-back','-left','-right','-duck','-sprint','tv_stoprecord')
+                if connection:send('-attack','-attack2','-reload','-forward','-back','-left','-right','-duck','-sprint',record_stop)
                 from .owned_netcon_shutdown_2000943_v1 import quit_and_wait
                 report['owned_shutdown']={}
                 quit_and_wait(process,connection,send,log,report['owned_shutdown'])
@@ -729,7 +749,10 @@ def main(argv=None, *, reader_class=OwnedReader, capture_family='2000943',
                       runtime_unchanged=io.pin(exe)==exe_ref,recorded_demo=io.pin(recorded) if recorded.exists() else None)
         refs=[report['reader'],report['shutdown_source']]+([report['adapter_source']]if report['adapter_source']else[])
         if report['custom_control_source']is not None:refs.append(report['custom_control_source'])
+        if report['custom_prepare_source']is not None:refs.append(report['custom_prepare_source'])
         report['sources_unchanged']=all(io.pin(r['path'])==r for r in refs)
+        if report['state']=='observations_collected'and report['recorded_demo']is None:
+            report['state']='failed';report['error']='Owned requested recording was not produced'
         if not report['sources_unchanged']or process is not None and process.returncode!=0:
             report['state']='failed';report['closure_error']='Reader/adapter/shutdown changed or native exit was not0'
         save()

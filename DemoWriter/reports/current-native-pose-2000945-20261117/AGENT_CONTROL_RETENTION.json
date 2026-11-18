@@ -1,0 +1,20 @@
+{
+  "schema": "agent-control-retention.2000945.v1",
+  "plan": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\agent-control-progress-retirement-2000945-v1.plan.json",
+    "bytes": 5885,
+    "sha256": "8B1FCDBF702AE04F167EAC85C3EA99CDB5A60CC7CB4610E78DAD581666AA091D"
+  },
+  "result": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\agent-control-progress-retirement-2000945-v1.result.json",
+    "bytes": 771,
+    "sha256": "CBB7CBE89B89F55C05EAB5660610C75585596AFE6A75B404BE3AA0D67002B459"
+  },
+  "removed_bytes": 419943.0,
+  "current_work_preserved": true,
+  "originals_preserved": true,
+  "drive_free_bytes": 320694673408,
+  "frames_generated": 0,
+  "temporary_game_config_absent": true,
+  "retained_reason": "Keep typed-model diagnostic v10, genuine Phoenix recording v5, the canonical six/seven-pawn candidates and v9 input. Paired numeric/control refusal reports and static model-input proof are compact active evidence. Historical receipt paths are not rewritten."
+}

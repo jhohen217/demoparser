@@ -1,0 +1,327 @@
+{
+  "schema": "current-agent-control-and-recording-progress.2000945.v1",
+  "static_paths": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\model-input-paths-static-2000945-v3.json",
+    "bytes": 54560,
+    "sha256": "70CB1EEA6B2672E8CD06A3E2B18B5C3F1AEBE6C96E98686CE520E5DF4849A228"
+  },
+  "attempt_reports": {
+    "12": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\genuine-running-knife-control-2000945-v12\\result.json",
+      "bytes": 178743,
+      "sha256": "9B69825C17BCC21952843597D2F1C567040FAB2A49D80364625129A36EB4390F"
+    },
+    "13": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\genuine-running-knife-control-2000945-v13\\result.json",
+      "bytes": 4641,
+      "sha256": "64BD4813961325A3E0E43768F78C20EC2701AA96758614DBD81935774BA0173E"
+    },
+    "14": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\genuine-running-knife-control-2000945-v14\\result.json",
+      "bytes": 368013,
+      "sha256": "A2F36F20FA1728ABBEED4C65AADFC9A1034BE7C66F95F6E7819AA5D60221AA8E"
+    },
+    "15": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\genuine-running-knife-control-2000945-v15\\result.json",
+      "bytes": 178250,
+      "sha256": "8925ABCFA2A2202D625757A23E7CD85BD08971D76B12890C6E05A28AC871CA8D"
+    },
+    "16": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\genuine-running-knife-control-2000945-v16\\result.json",
+      "bytes": 179883,
+      "sha256": "DE62AACFA452BEFF66541D4CBA5694E0D44D00573C3D39E6F9D81F1B0257BB48"
+    },
+    "17": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\genuine-running-knife-control-2000945-v17\\result.json",
+      "bytes": 180080,
+      "sha256": "7E9773A693F6C150CDFD523349B98C9E5DF11DE04BD7ACF854A64EA61C1000B7"
+    },
+    "18": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\genuine-running-knife-control-2000945-v18\\result.json",
+      "bytes": 7431,
+      "sha256": "E900FD533B5E259EE0D10DA76545D244556D91B4C96AFC0C154C64546A005D40"
+    },
+    "19": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\genuine-running-knife-control-2000945-v19\\result.json",
+      "bytes": 186246,
+      "sha256": "54CDA10A0AE145EB2A3DA31FC69B6E0C34E8531EF485BB097B5FEE31508F1A1C"
+    },
+    "20": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\genuine-running-knife-control-2000945-v20\\result.json",
+      "bytes": 191115,
+      "sha256": "8993D36E9C46AB485BB9EF30470784247F5CF04F3E75136118F372D92AC05887"
+    },
+    "21": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\genuine-running-knife-control-2000945-v21\\result.json",
+      "bytes": 376085,
+      "sha256": "DDCE377B27C473EAD0FA6E2ED37D5CBC6CEB0B19ED69823AF6CAEBDCEBA3C6E9"
+    },
+    "22": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\genuine-running-knife-control-2000945-v22\\result.json",
+      "bytes": 6868,
+      "sha256": "1F6C781B10A335C6F10A2123AD53BBA09FFB187A47B269B2B0744C2BA47414D8"
+    },
+    "23": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\genuine-running-knife-control-2000945-v23\\result.json",
+      "bytes": 7010,
+      "sha256": "51C4181F372920F18E4A26C4DC636ACC5B79A79B99BB97584D95882FF628EE68"
+    },
+    "24": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\genuine-running-knife-control-2000945-v24\\result.json",
+      "bytes": 7421,
+      "sha256": "F721FA45E53C8A4A15EA44BAE36E6B34FE5FAB0851BB726E56F75119F8DD4C39"
+    }
+  },
+  "attempts": [
+    {
+      "attempt": 12,
+      "state": "failed",
+      "error": "Matching Balkan agent model was not observed",
+      "recorded_demo": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\genuine-running-knife-control-2000945-v12\\source-control.dem",
+        "bytes": 419943,
+        "sha256": "15C95230278B01A311C73D9AAEEFD02B718F1766592F5CC71FFD27DC2827DE58"
+      },
+      "method": "public_script_SetModel_filename",
+      "observed_model": "agents/models/tm_phoenix/tm_phoenix.vmdl",
+      "post_record_model": null,
+      "motion_windows": 0,
+      "bot_models": null,
+      "recording_kind": null
+    },
+    {
+      "attempt": 13,
+      "state": "failed",
+      "error": "Owned maxplayers command unavailable",
+      "recorded_demo": null,
+      "method": null,
+      "observed_model": null,
+      "post_record_model": null,
+      "motion_windows": 0,
+      "bot_models": null,
+      "recording_kind": null
+    },
+    {
+      "attempt": 14,
+      "state": "observations_collected",
+      "error": null,
+      "recorded_demo": null,
+      "method": "builtin_setmodel_filename",
+      "observed_model": "agents/models/tm_balkan/tm_balkan_variantg.vmdl",
+      "post_record_model": null,
+      "motion_windows": 3,
+      "bot_models": null,
+      "recording_kind": null
+    },
+    {
+      "attempt": 15,
+      "state": "failed",
+      "error": "Matching Balkan agent model was not observed",
+      "recorded_demo": null,
+      "method": "builtin_setmodel_filename",
+      "observed_model": "agents/models/tm_phoenix/tm_phoenix.vmdl",
+      "post_record_model": null,
+      "motion_windows": 0,
+      "bot_models": null,
+      "recording_kind": "client"
+    },
+    {
+      "attempt": 16,
+      "state": "failed",
+      "error": "Expected Glock before running knife draw",
+      "recorded_demo": null,
+      "method": "builtin_setmodel_filename",
+      "observed_model": "agents/models/tm_balkan/tm_balkan_variantg.vmdl",
+      "post_record_model": "agents/models/tm_balkan/tm_balkan_variantg.vmdl",
+      "motion_windows": 0,
+      "bot_models": null,
+      "recording_kind": "client"
+    },
+    {
+      "attempt": 17,
+      "state": "failed",
+      "error": "Expected Glock before running knife draw",
+      "recorded_demo": null,
+      "method": "builtin_setmodel_filename",
+      "observed_model": "agents/models/tm_balkan/tm_balkan_variantg.vmdl",
+      "post_record_model": "agents/models/tm_balkan/tm_balkan_variantg.vmdl",
+      "motion_windows": 0,
+      "bot_models": null,
+      "recording_kind": "client"
+    },
+    {
+      "attempt": 18,
+      "state": "failed",
+      "error": "No paired pawn pose after requested agent model load",
+      "recorded_demo": null,
+      "method": "resource-literal",
+      "observed_model": null,
+      "post_record_model": null,
+      "motion_windows": 0,
+      "bot_models": null,
+      "recording_kind": null
+    },
+    {
+      "attempt": 19,
+      "state": "failed",
+      "error": "Expected Glock before running knife draw",
+      "recorded_demo": null,
+      "method": "builtin",
+      "observed_model": "agents/models/tm_balkan/tm_balkan_variantg.vmdl",
+      "post_record_model": "agents/models/tm_balkan/tm_balkan_variantg.vmdl",
+      "motion_windows": 0,
+      "bot_models": null,
+      "recording_kind": "client"
+    },
+    {
+      "attempt": 20,
+      "state": "failed",
+      "error": "Expected Glock before running knife draw",
+      "recorded_demo": null,
+      "method": "builtin",
+      "observed_model": "agents/models/tm_balkan/tm_balkan_variantg.vmdl",
+      "post_record_model": "agents/models/tm_balkan/tm_balkan_variantg.vmdl",
+      "motion_windows": 0,
+      "bot_models": null,
+      "recording_kind": "client"
+    },
+    {
+      "attempt": 21,
+      "state": "failed",
+      "error": "Owned requested recording was not produced",
+      "recorded_demo": null,
+      "method": "builtin",
+      "observed_model": "agents/models/tm_balkan/tm_balkan_variantg.vmdl",
+      "post_record_model": "agents/models/tm_balkan/tm_balkan_variantg.vmdl",
+      "motion_windows": 3,
+      "bot_models": null,
+      "recording_kind": "sourcetv"
+    },
+    {
+      "attempt": 22,
+      "state": "failed",
+      "error": "Server map defaults did not select the requested Balkan agent",
+      "recorded_demo": null,
+      "method": "map-default",
+      "observed_model": "agents/models/tm_phoenix/tm_phoenix.vmdl",
+      "post_record_model": null,
+      "motion_windows": 0,
+      "bot_models": null,
+      "recording_kind": null
+    },
+    {
+      "attempt": 23,
+      "state": "failed",
+      "error": "Server map defaults did not select the requested Balkan agent",
+      "recorded_demo": null,
+      "method": "map-default",
+      "observed_model": "agents/models/tm_phoenix/tm_phoenix.vmdl",
+      "post_record_model": null,
+      "motion_windows": 0,
+      "bot_models": [],
+      "recording_kind": null
+    },
+    {
+      "attempt": 24,
+      "state": "failed",
+      "error": "Server map defaults did not select the requested Balkan agent",
+      "recorded_demo": null,
+      "method": "map-default",
+      "observed_model": "agents/models/tm_phoenix/tm_phoenix.vmdl",
+      "post_record_model": null,
+      "motion_windows": 0,
+      "bot_models": [
+        {
+          "index": 481,
+          "source_wire_handle": 426465,
+          "health": 100,
+          "model": "agents/models/tm_phoenix/tm_phoenix.vmdl",
+          "bone_order_sha256": "FB4C9DDB3F4A7E65C4D2BBFB687CC94C9289564D827D5CD129800470EE725DE8"
+        }
+      ],
+      "recording_kind": null
+    }
+  ],
+  "positive_native_motion": {
+    "reference": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\genuine-running-knife-control-2000945-v21\\result.json",
+      "bytes": 376085,
+      "sha256": "DDCE377B27C473EAD0FA6E2ED37D5CBC6CEB0B19ED69823AF6CAEBDCEBA3C6E9"
+    },
+    "scope": "Paired live model/motion only, not a recorded playback reference.",
+    "body_model": "agents/models/tm_balkan/tm_balkan_variantg.vmdl",
+    "bone_order_sha256": "B3D7046B278C307F6B36A87B48EC9B61412891D9EB561C8CB767912DBEC359E2",
+    "accepted_knife_rows": 105,
+    "windows": [
+      {
+        "repeat": 0,
+        "native_knife_rows": 35,
+        "observed_knife_displacement": 458.1740731598469,
+        "vertical_span": 0.0
+      },
+      {
+        "repeat": 1,
+        "native_knife_rows": 31,
+        "observed_knife_displacement": 478.9138192970142,
+        "vertical_span": 0.0
+      },
+      {
+        "repeat": 2,
+        "native_knife_rows": 39,
+        "observed_knife_displacement": 476.42382905605706,
+        "vertical_span": 0.0
+      }
+    ],
+    "algorithms": {
+      "2": 105
+    },
+    "recipe_versions": {
+      "65539": 105
+    },
+    "all_sampled_body_names_and_orders_match_candidate": true,
+    "controls_restored": true
+  },
+  "recording_qualified": false,
+  "seam_qualified": false,
+  "conversion_qualified": false,
+  "promoted": false,
+  "findings": [
+    "The named IO API accepts an already resolved vmdl resource; its callback explicitly clears a failed type check. Its script wrapper accepts a filename, but the script console command was unavailable in the native attempt.",
+    "The registered setmodel command constructs models/%s.vmdl and calls the filename resolver. -maxplayers1 plus setmodel ../agents/models/tm_balkan/tm_balkan_variantg selects the actual installed Balkan model. Canonical source reproduces105 valid live knife rows over3 windows.",
+    "A one-slot SourceTV setup reports SourceTV client not found and produces no recording. The host now refuses to report recording success when the requested file is absent, even if motion observations are valid.",
+    "Client recording waits for a full update, then prints repeated prediction-time clamps; later requested Glock/position changes were not observed. sv_fullupdate and unpause/hideconsole/gameui_hide did not yield a recording in the tested setup. These attempts establish a failed method, not that client recording is impossible.",
+    "The server map override is loaded additively: original Phoenix model keys remain alongside Balkan. The tested human and bot both bind Phoenix. No claim is made that a replacement list or different agent-selection route cannot work."
+  ],
+  "temporary_map_settings_restorations": [
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\genuine-running-knife-control-2000945-v22-map-config\\restoration.json",
+      "bytes": 559,
+      "sha256": "BABDB6BA967D2117524EF9EB4F72C00803C0112DAF8FFA36F7D4FE12F95A07F8"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\genuine-running-knife-control-2000945-v23-map-config\\restoration.json",
+      "bytes": 559,
+      "sha256": "0D23249885759E8AA29881E805D67E88E84977BA290AE8FFA135E2154ECA801C"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\genuine-running-knife-control-2000945-v24-map-config\\restoration.json",
+      "bytes": 559,
+      "sha256": "90DE95B422BA9C2859C9C5B61DF77B52547CC93BF1DC4C4B719EDAAC7A59FBCA"
+    }
+  ],
+  "current_runtime_map_settings_absent": true,
+  "tests": {
+    "focused_tests": 46,
+    "passed": true
+  },
+  "frames_saved": 0,
+  "dll_injection": false,
+  "external_native_calls": 0,
+  "process_memory_writes": 0,
+  "next": [
+    "Obtain an independent matched-agent recorded playback control. Preserve the one-slot/live-only and client-recording failures; do not reuse them as a passed seam reference.",
+    "A genuinely recorded current Balkan demo is suitable. A model-only retargeted genuine control is another possible diagnostic, but would need independent asset/graph compatibility proof, strict model-only wire conservation and explicit derived-control provenance; never label it untouched genuine.",
+    "Freeze fresh same-rig limits and collect a new candidate process afterward. Keep the original four metrics, coverage floors and required634->635pair.",
+    "Continue source/network/animation phase checks and remaining player histories, FP gaps, presentation and production integration; current candidate remains unchanged and unpromoted."
+  ]
+}
