@@ -33,7 +33,7 @@ def profiles(observer):
     return observer._body_lifecycle_profiles
 
 
-def snapshot(observer,index,wire):
+def snapshot(observer,index,wire,*,read_factory=False):
     refs,p,c=profiles(observer)
     def take():
         presence=observer.source_generation_presence(index,wire)
@@ -59,6 +59,9 @@ def snapshot(observer,index,wire):
             dynamic_bytes=count,dynamic_payload_hex=read(observer,data,count).hex()if count else '',
             graph_instance=instance,context_root=number(observer,context,'Q'),
             context_validity_count=number(observer,context+p['validity_count_in_context'],'i'))
+        if read_factory:
+            from .readonly_task_factory_2000943_v1 import task_factory
+            value['task_factory']=task_factory(observer,context)
         if not instance:return value
         io.require(instance>=0x10000 and instance%8==0,'Aligned lifecycle graph instance required')
         system=number(observer,instance+c['task_system_in_graph_instance'],'Q');value['task_system']=system

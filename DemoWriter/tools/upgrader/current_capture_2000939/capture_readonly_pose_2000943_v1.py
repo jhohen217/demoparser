@@ -37,6 +37,7 @@ def main(argv=None):
     parser.add_argument('--follow-player', help='Follow this exact player name before observing')
     parser.add_argument('--only-pawn', type=int, help='Restrict observations to one member of the source roster')
     parser.add_argument('--body-lifecycle',action='store_true',help='Separate graph/cache metadata mode, including dead source pawns; no pose or weapon claims')
+    parser.add_argument('--task-factory',action='store_true',help='Add paired factory descriptors and exact loaded-module creator witnesses to paused lifecycle metadata')
     parser.add_argument('--settle', type=float, default=0, help='Additional paused rendering seconds after the seek')
     parser.add_argument('--fixed-frame-time',type=float,
                         help='Optional host_framerate frame-time control in seconds (.001 to.05), read back and restored before close')
@@ -72,6 +73,8 @@ def main(argv=None):
     parser.add_argument('--source-weapon-plan',type=Path,help='Source-wide plan supplying its demo, exact roster and larger tick extent')
     parser.add_argument('--probe-classes',nargs='+',help='Explicit diagnostic subset of weapon classes from --weapon-probe-plan')
     args = parser.parse_args(argv)
+    io.require(not args.task_factory or args.body_lifecycle and not args.run_seconds,
+               'Task factory inspection requires paused lifecycle metadata only')
     if args.body_lifecycle:
         io.require(args.only_pawn is not None and args.skip_owner_inventory and args.exact_seek and
             not any((args.follow_player,args.control_recording,args.map_model_receipt,args.observer_probes,
@@ -209,6 +212,8 @@ def main(argv=None):
         report.update(schema='owned-readonly-map-models.2000943.v1',map_before=args.map_before)
     if args.body_lifecycle:
         report.update(schema='owned-readonly-body-lifecycle.2000943.v1',body_lifecycle_source=io.pin(Path(__file__).with_name('readonly_body_lifecycle_2000943_v1.py')))
+        report['body_lifecycle_dependencies']=([io.pin(Path(__file__).with_name('readonly_task_factory_2000943_v1.py')),
+            io.pin(Path(__file__).parents[1]/'profiles/task_factory_2000943.json')]if args.task_factory else [])
     report.update(follow_player=args.follow_player,selected_pawns=list(actors),paused_settle_seconds=args.settle,
                   fast_mode=args.fast,seek_timescale=args.seek_timescale,requested_observer_modes=args.observer_modes,
                   exact_seek=args.exact_seek,label_boundaries=args.label_boundaries,paired_owner_inventory=args.paired_owner_inventory,
@@ -440,7 +445,7 @@ def main(argv=None):
             for index, handle in sorted(actors.items()):
                 if args.body_lifecycle:
                     from .readonly_body_lifecycle_2000943_v1 import snapshot
-                    sample.setdefault('body_lifecycle',[]).append(snapshot(observer,index,handle))
+                    sample.setdefault('body_lifecycle',[]).append(snapshot(observer,index,handle,read_factory=args.task_factory))
                     continue
                 try:
                     first = observer.actor_scenes(index, handle)
@@ -680,6 +685,9 @@ def main(argv=None):
             report['state']='failed';report['failures'].append('Owned shutdown control changed during capture')
         if args.body_lifecycle:
             report['body_lifecycle_source_unchanged']=io.pin(report['body_lifecycle_source']['path'])==report['body_lifecycle_source']
+            report['body_lifecycle_dependencies_unchanged']=all(io.pin(r['path'])==r for r in report['body_lifecycle_dependencies'])
+            if not report['body_lifecycle_dependencies_unchanged']:
+                report['state']='failed';report['failures'].append('Body lifecycle dependency changed during capture')
             if not report['body_lifecycle_source_unchanged']:
                 report['state']='failed';report['failures'].append('Body lifecycle reader changed during capture')
         if alias.exists() and os.path.samefile(alias, demo) and pin_demo(alias)['sha256'] == expected_sha:

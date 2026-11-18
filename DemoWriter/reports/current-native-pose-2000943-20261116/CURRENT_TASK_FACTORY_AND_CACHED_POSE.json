@@ -1,0 +1,938 @@
+{
+  "schema": "current-native-task-factory-and-cached-pose-codec.v1",
+  "native": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\current-task-factory-native-2000943-v5\\result.json",
+    "bytes": 26294,
+    "sha256": "8F0E0B32577D5E47F9FA46E210230323CA4CAB33CECF52C1107CD8AC54AA764B"
+  },
+  "type_bindings": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\current-task-factory-bindings-2000943-v2.json",
+    "bytes": 550306,
+    "sha256": "17BEDA45C4A5C9014D0D465CA9AE1FFFA5DD833CD8FE2B7643A1C8DF882440AD"
+  },
+  "types": [
+    {
+      "type_id": 0,
+      "name": "CNmCachedPoseWriteTask",
+      "dependencies": 1,
+      "module": {
+        "path": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\bin\\win64\\animationsystem.dll",
+        "bytes": 9328792,
+        "sha256": "766E37DB084FE5E867251120EE5493B2C3E6DC8D28E92E4AC6F9B8D15076552B"
+      },
+      "creator_rva": "0x3fe5b0",
+      "constructor_rva": "0x3fe6d0",
+      "vtable_rva": "0x69e088",
+      "reader_rva": "0x43cd70",
+      "primary_vtable_installation": {
+        "load_rva": "0x3fe739",
+        "store_rva": "0x3fe740"
+      }
+    },
+    {
+      "type_id": 1,
+      "name": "CNmSampleTask",
+      "dependencies": 0,
+      "module": {
+        "path": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\bin\\win64\\animationsystem.dll",
+        "bytes": 9328792,
+        "sha256": "766E37DB084FE5E867251120EE5493B2C3E6DC8D28E92E4AC6F9B8D15076552B"
+      },
+      "creator_rva": "0x3ff2b0",
+      "constructor_rva": "0x3ff340",
+      "vtable_rva": "0x69e3e0",
+      "reader_rva": "0x437810",
+      "primary_vtable_installation": {
+        "load_rva": "0x3ff3aa",
+        "store_rva": "0x3ff3b1"
+      }
+    },
+    {
+      "type_id": 2,
+      "name": "CNmScaleTask",
+      "dependencies": 1,
+      "module": {
+        "path": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\bin\\win64\\animationsystem.dll",
+        "bytes": 9328792,
+        "sha256": "766E37DB084FE5E867251120EE5493B2C3E6DC8D28E92E4AC6F9B8D15076552B"
+      },
+      "creator_rva": "0x3ff420",
+      "constructor_rva": "0x3ff4b0",
+      "vtable_rva": "0x69e460",
+      "reader_rva": "0x457ff0",
+      "primary_vtable_installation": {
+        "load_rva": "0x3ff51a",
+        "store_rva": "0x3ff521"
+      }
+    },
+    {
+      "type_id": 3,
+      "name": "CNmReferencePoseTask",
+      "dependencies": 0,
+      "module": {
+        "path": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\bin\\win64\\animationsystem.dll",
+        "bytes": 9328792,
+        "sha256": "766E37DB084FE5E867251120EE5493B2C3E6DC8D28E92E4AC6F9B8D15076552B"
+      },
+      "creator_rva": "0x3fede0",
+      "constructor_rva": null,
+      "vtable_rva": "0x6964f0",
+      "reader_rva": "0x219e0",
+      "primary_vtable_installation": {
+        "load_rva": "0x3fef05",
+        "store_rva": "0x3fef0c"
+      }
+    },
+    {
+      "type_id": 4,
+      "name": "CNmTwoBoneIKTask",
+      "dependencies": 1,
+      "module": {
+        "path": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\bin\\win64\\animationsystem.dll",
+        "bytes": 9328792,
+        "sha256": "766E37DB084FE5E867251120EE5493B2C3E6DC8D28E92E4AC6F9B8D15076552B"
+      },
+      "creator_rva": "0x3ff6a0",
+      "constructor_rva": "0x3ff730",
+      "vtable_rva": "0x69e540",
+      "reader_rva": "0x4584c0",
+      "primary_vtable_installation": {
+        "load_rva": "0x3ff7a2",
+        "store_rva": "0x3ff7a9"
+      }
+    },
+    {
+      "type_id": 5,
+      "name": "CNmSnapWeaponTask",
+      "dependencies": 1,
+      "module": {
+        "path": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\bin\\win64\\server.dll",
+        "bytes": 34539672,
+        "sha256": "84D596644AD574AC70F427777C89F9006A8023F493C46F4C215F40BCEEF13CBB"
+      },
+      "creator_rva": "0x89a730",
+      "constructor_rva": "0x89a88f",
+      "vtable_rva": "0x189d420",
+      "reader_rva": "0x8a0950",
+      "primary_vtable_installation": {
+        "load_rva": "0x89a89f",
+        "store_rva": "0x89a8a6"
+      }
+    },
+    {
+      "type_id": 6,
+      "name": "CNmCachedPoseReadTask",
+      "dependencies": 0,
+      "module": {
+        "path": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\bin\\win64\\animationsystem.dll",
+        "bytes": 9328792,
+        "sha256": "766E37DB084FE5E867251120EE5493B2C3E6DC8D28E92E4AC6F9B8D15076552B"
+      },
+      "creator_rva": "0x3fe520",
+      "constructor_rva": "0x3fe640",
+      "vtable_rva": "0x69e108",
+      "reader_rva": "0x43cd70",
+      "primary_vtable_installation": {
+        "load_rva": "0x3fe6a9",
+        "store_rva": "0x3fe6b0"
+      }
+    },
+    {
+      "type_id": 7,
+      "name": "CNmBlendTask",
+      "dependencies": 2,
+      "module": {
+        "path": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\bin\\win64\\animationsystem.dll",
+        "bytes": 9328792,
+        "sha256": "766E37DB084FE5E867251120EE5493B2C3E6DC8D28E92E4AC6F9B8D15076552B"
+      },
+      "creator_rva": "0x3fdc70",
+      "constructor_rva": "0x3fdff0",
+      "vtable_rva": "0x69de80",
+      "reader_rva": "0x43af30",
+      "primary_vtable_installation": {
+        "load_rva": "0x3fe061",
+        "store_rva": "0x3fe090"
+      }
+    },
+    {
+      "type_id": 8,
+      "name": "CNmAdditiveBlendTask",
+      "dependencies": 2,
+      "module": {
+        "path": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\bin\\win64\\animationsystem.dll",
+        "bytes": 9328792,
+        "sha256": "766E37DB084FE5E867251120EE5493B2C3E6DC8D28E92E4AC6F9B8D15076552B"
+      },
+      "creator_rva": "0x3fddd0",
+      "constructor_rva": "0x3fdf30",
+      "vtable_rva": "0x69df60",
+      "reader_rva": "0x43af30",
+      "primary_vtable_installation": {
+        "load_rva": "0x3fdfa1",
+        "store_rva": "0x3fdfd0"
+      }
+    },
+    {
+      "type_id": 9,
+      "name": "CNmOverlayBlendTask",
+      "dependencies": 2,
+      "module": {
+        "path": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\bin\\win64\\animationsystem.dll",
+        "bytes": 9328792,
+        "sha256": "766E37DB084FE5E867251120EE5493B2C3E6DC8D28E92E4AC6F9B8D15076552B"
+      },
+      "creator_rva": "0x3fdd20",
+      "constructor_rva": "0x3fe170",
+      "vtable_rva": "0x69dee8",
+      "reader_rva": "0x43af30",
+      "primary_vtable_installation": {
+        "load_rva": "0x3fe1e1",
+        "store_rva": "0x3fe210"
+      }
+    },
+    {
+      "type_id": 10,
+      "name": "CNmModelSpaceBlendTask",
+      "dependencies": 2,
+      "module": {
+        "path": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\bin\\win64\\animationsystem.dll",
+        "bytes": 9328792,
+        "sha256": "766E37DB084FE5E867251120EE5493B2C3E6DC8D28E92E4AC6F9B8D15076552B"
+      },
+      "creator_rva": "0x3fde80",
+      "constructor_rva": "0x3fe0b0",
+      "vtable_rva": "0x69dfd8",
+      "reader_rva": "0x43af30",
+      "primary_vtable_installation": {
+        "load_rva": "0x3fe121",
+        "store_rva": "0x3fe150"
+      }
+    },
+    {
+      "type_id": 11,
+      "name": "CNmChainLookatTask",
+      "dependencies": 1,
+      "module": {
+        "path": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\bin\\win64\\animationsystem.dll",
+        "bytes": 9328792,
+        "sha256": "766E37DB084FE5E867251120EE5493B2C3E6DC8D28E92E4AC6F9B8D15076552B"
+      },
+      "creator_rva": "0x3fe8c0",
+      "constructor_rva": "0x3fe950",
+      "vtable_rva": "0x69e1a0",
+      "reader_rva": "0x453bc0",
+      "primary_vtable_installation": {
+        "load_rva": "0x3fe9c6",
+        "store_rva": "0x3fe9cd"
+      }
+    },
+    {
+      "type_id": 12,
+      "name": "CNmFollowBoneTask",
+      "dependencies": 1,
+      "module": {
+        "path": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\bin\\win64\\animationsystem.dll",
+        "bytes": 9328792,
+        "sha256": "766E37DB084FE5E867251120EE5493B2C3E6DC8D28E92E4AC6F9B8D15076552B"
+      },
+      "creator_rva": "0x3b5280",
+      "constructor_rva": "0x3b5320",
+      "vtable_rva": "0x697720",
+      "reader_rva": "0x442dd0",
+      "primary_vtable_installation": {
+        "load_rva": "0x3b538a",
+        "store_rva": "0x3b5398"
+      }
+    },
+    {
+      "type_id": 13,
+      "name": "CNmZeroPoseTask",
+      "dependencies": 0,
+      "module": {
+        "path": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\bin\\win64\\animationsystem.dll",
+        "bytes": 9328792,
+        "sha256": "766E37DB084FE5E867251120EE5493B2C3E6DC8D28E92E4AC6F9B8D15076552B"
+      },
+      "creator_rva": "0x3fec90",
+      "constructor_rva": null,
+      "vtable_rva": "0x696c60",
+      "reader_rva": "0x219e0",
+      "primary_vtable_installation": {
+        "load_rva": "0x3fedb5",
+        "store_rva": "0x3fedbc"
+      }
+    },
+    {
+      "type_id": 14,
+      "name": "CNmAimCSTask",
+      "dependencies": 1,
+      "module": {
+        "path": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\bin\\win64\\server.dll",
+        "bytes": 34539672,
+        "sha256": "84D596644AD574AC70F427777C89F9006A8023F493C46F4C215F40BCEEF13CBB"
+      },
+      "creator_rva": "0x89a070",
+      "constructor_rva": "0x89b300",
+      "vtable_rva": "0x189d240",
+      "reader_rva": "0x8a0400",
+      "primary_vtable_installation": {
+        "load_rva": "0x89b37e",
+        "store_rva": "0x89b385"
+      }
+    },
+    {
+      "type_id": 15,
+      "name": "CNmFootIKTask",
+      "dependencies": 1,
+      "module": {
+        "path": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\bin\\win64\\animationsystem.dll",
+        "bytes": 9328792,
+        "sha256": "766E37DB084FE5E867251120EE5493B2C3E6DC8D28E92E4AC6F9B8D15076552B"
+      },
+      "creator_rva": "0x3fef30",
+      "constructor_rva": "0x3ff080",
+      "vtable_rva": "0x69e360",
+      "reader_rva": "0x4563b0",
+      "primary_vtable_installation": {
+        "load_rva": "0x3ff0f2",
+        "store_rva": "0x3ff0f9"
+      }
+    }
+  ],
+  "registry_profile": {
+    "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\task_factory_2000943.json",
+    "bytes": 1481,
+    "sha256": "F4B70D3CC1182326F0E893E34AA95CFE2DC28E4B225CFFF511419067BD970B9C"
+  },
+  "cached_pose_reader": {
+    "module": {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\bin\\win64\\animationsystem.dll",
+      "bytes": 9328792,
+      "sha256": "766E37DB084FE5E867251120EE5493B2C3E6DC8D28E92E4AC6F9B8D15076552B"
+    },
+    "reader_rva": "0x43cd70",
+    "instructions": [
+      {
+        "rva": "0x43cd70",
+        "bytes": "48895c2408",
+        "mnemonic": "mov",
+        "operands": "qword ptr [rsp + 8], rbx"
+      },
+      {
+        "rva": "0x43cd75",
+        "bytes": "4889742410",
+        "mnemonic": "mov",
+        "operands": "qword ptr [rsp + 0x10], rsi"
+      },
+      {
+        "rva": "0x43cd7a",
+        "bytes": "48897c2418",
+        "mnemonic": "mov",
+        "operands": "qword ptr [rsp + 0x18], rdi"
+      },
+      {
+        "rva": "0x43cd7f",
+        "bytes": "4c634218",
+        "mnemonic": "movsxd",
+        "operands": "r8, dword ptr [rdx + 0x18]"
+      },
+      {
+        "rva": "0x43cd83",
+        "bytes": "488bf1",
+        "mnemonic": "mov",
+        "operands": "rsi, rcx"
+      },
+      {
+        "rva": "0x43cd86",
+        "bytes": "488b7a08",
+        "mnemonic": "mov",
+        "operands": "rdi, qword ptr [rdx + 8]"
+      },
+      {
+        "rva": "0x43cd8a",
+        "bytes": "498bc0",
+        "mnemonic": "mov",
+        "operands": "rax, r8"
+      },
+      {
+        "rva": "0x43cd8d",
+        "bytes": "48c1f803",
+        "mnemonic": "sar",
+        "operands": "rax, 3"
+      },
+      {
+        "rva": "0x43cd91",
+        "bytes": "418bc8",
+        "mnemonic": "mov",
+        "operands": "ecx, r8d"
+      },
+      {
+        "rva": "0x43cd94",
+        "bytes": "83e107",
+        "mnemonic": "and",
+        "operands": "ecx, 7"
+      },
+      {
+        "rva": "0x43cd97",
+        "bytes": "bb01000000",
+        "mnemonic": "mov",
+        "operands": "ebx, 1"
+      },
+      {
+        "rva": "0x43cd9c",
+        "bytes": "458d4001",
+        "mnemonic": "lea",
+        "operands": "r8d, [r8 + 1]"
+      },
+      {
+        "rva": "0x43cda0",
+        "bytes": "4c8bda",
+        "mnemonic": "mov",
+        "operands": "r11, rdx"
+      },
+      {
+        "rva": "0x43cda3",
+        "bytes": "448bcb",
+        "mnemonic": "mov",
+        "operands": "r9d, ebx"
+      },
+      {
+        "rva": "0x43cda6",
+        "bytes": "41ba00000000",
+        "mnemonic": "mov",
+        "operands": "r10d, 0"
+      },
+      {
+        "rva": "0x43cdac",
+        "bytes": "41d3e1",
+        "mnemonic": "shl",
+        "operands": "r9d, cl"
+      },
+      {
+        "rva": "0x43cdaf",
+        "bytes": "0fb60c38",
+        "mnemonic": "movzx",
+        "operands": "ecx, byte ptr [rax + rdi]"
+      },
+      {
+        "rva": "0x43cdb3",
+        "bytes": "4423c9",
+        "mnemonic": "and",
+        "operands": "r9d, ecx"
+      },
+      {
+        "rva": "0x43cdb6",
+        "bytes": "44894218",
+        "mnemonic": "mov",
+        "operands": "dword ptr [rdx + 0x18], r8d"
+      },
+      {
+        "rva": "0x43cdba",
+        "bytes": "4963c0",
+        "mnemonic": "movsxd",
+        "operands": "rax, r8d"
+      },
+      {
+        "rva": "0x43cdbd",
+        "bytes": "418bc8",
+        "mnemonic": "mov",
+        "operands": "ecx, r8d"
+      },
+      {
+        "rva": "0x43cdc0",
+        "bytes": "410f95c2",
+        "mnemonic": "setne",
+        "operands": "r10b"
+      },
+      {
+        "rva": "0x43cdc4",
+        "bytes": "8bd3",
+        "mnemonic": "mov",
+        "operands": "edx, ebx"
+      },
+      {
+        "rva": "0x43cdc6",
+        "bytes": "83e107",
+        "mnemonic": "and",
+        "operands": "ecx, 7"
+      },
+      {
+        "rva": "0x43cdc9",
+        "bytes": "48c1f803",
+        "mnemonic": "sar",
+        "operands": "rax, 3"
+      },
+      {
+        "rva": "0x43cdcd",
+        "bytes": "d3e2",
+        "mnemonic": "shl",
+        "operands": "edx, cl"
+      },
+      {
+        "rva": "0x43cdcf",
+        "bytes": "841438",
+        "mnemonic": "test",
+        "operands": "byte ptr [rax + rdi], dl"
+      },
+      {
+        "rva": "0x43cdd2",
+        "bytes": "740e",
+        "mnemonic": "je",
+        "operands": "0x18043cde2"
+      },
+      {
+        "rva": "0x43cdd4",
+        "bytes": "4533d2",
+        "mnemonic": "xor",
+        "operands": "r10d, r10d"
+      },
+      {
+        "rva": "0x43cdd7",
+        "bytes": "4585c9",
+        "mnemonic": "test",
+        "operands": "r9d, r9d"
+      },
+      {
+        "rva": "0x43cdda",
+        "bytes": "410f95c2",
+        "mnemonic": "setne",
+        "operands": "r10b"
+      },
+      {
+        "rva": "0x43cdde",
+        "bytes": "4183c202",
+        "mnemonic": "add",
+        "operands": "r10d, 2"
+      },
+      {
+        "rva": "0x43cde2",
+        "bytes": "41ffc0",
+        "mnemonic": "inc",
+        "operands": "r8d"
+      },
+      {
+        "rva": "0x43cde5",
+        "bytes": "458bca",
+        "mnemonic": "mov",
+        "operands": "r9d, r10d"
+      },
+      {
+        "rva": "0x43cde8",
+        "bytes": "45894318",
+        "mnemonic": "mov",
+        "operands": "dword ptr [r11 + 0x18], r8d"
+      },
+      {
+        "rva": "0x43cdec",
+        "bytes": "4183c904",
+        "mnemonic": "or",
+        "operands": "r9d, 4"
+      },
+      {
+        "rva": "0x43cdf0",
+        "bytes": "4963c0",
+        "mnemonic": "movsxd",
+        "operands": "rax, r8d"
+      },
+      {
+        "rva": "0x43cdf3",
+        "bytes": "418bc8",
+        "mnemonic": "mov",
+        "operands": "ecx, r8d"
+      },
+      {
+        "rva": "0x43cdf6",
+        "bytes": "48c1f803",
+        "mnemonic": "sar",
+        "operands": "rax, 3"
+      },
+      {
+        "rva": "0x43cdfa",
+        "bytes": "83e107",
+        "mnemonic": "and",
+        "operands": "ecx, 7"
+      },
+      {
+        "rva": "0x43cdfd",
+        "bytes": "8bd3",
+        "mnemonic": "mov",
+        "operands": "edx, ebx"
+      },
+      {
+        "rva": "0x43cdff",
+        "bytes": "d3e2",
+        "mnemonic": "shl",
+        "operands": "edx, cl"
+      },
+      {
+        "rva": "0x43ce01",
+        "bytes": "221438",
+        "mnemonic": "and",
+        "operands": "dl, byte ptr [rax + rdi]"
+      },
+      {
+        "rva": "0x43ce04",
+        "bytes": "84d2",
+        "mnemonic": "test",
+        "operands": "dl, dl"
+      },
+      {
+        "rva": "0x43ce06",
+        "bytes": "8bd3",
+        "mnemonic": "mov",
+        "operands": "edx, ebx"
+      },
+      {
+        "rva": "0x43ce08",
+        "bytes": "450f44ca",
+        "mnemonic": "cmove",
+        "operands": "r9d, r10d"
+      },
+      {
+        "rva": "0x43ce0c",
+        "bytes": "41ffc0",
+        "mnemonic": "inc",
+        "operands": "r8d"
+      },
+      {
+        "rva": "0x43ce0f",
+        "bytes": "45894318",
+        "mnemonic": "mov",
+        "operands": "dword ptr [r11 + 0x18], r8d"
+      },
+      {
+        "rva": "0x43ce13",
+        "bytes": "458bd1",
+        "mnemonic": "mov",
+        "operands": "r10d, r9d"
+      },
+      {
+        "rva": "0x43ce16",
+        "bytes": "4183ca08",
+        "mnemonic": "or",
+        "operands": "r10d, 8"
+      },
+      {
+        "rva": "0x43ce1a",
+        "bytes": "4963c0",
+        "mnemonic": "movsxd",
+        "operands": "rax, r8d"
+      },
+      {
+        "rva": "0x43ce1d",
+        "bytes": "48c1f803",
+        "mnemonic": "sar",
+        "operands": "rax, 3"
+      },
+      {
+        "rva": "0x43ce21",
+        "bytes": "418bc8",
+        "mnemonic": "mov",
+        "operands": "ecx, r8d"
+      },
+      {
+        "rva": "0x43ce24",
+        "bytes": "83e107",
+        "mnemonic": "and",
+        "operands": "ecx, 7"
+      },
+      {
+        "rva": "0x43ce27",
+        "bytes": "d3e2",
+        "mnemonic": "shl",
+        "operands": "edx, cl"
+      },
+      {
+        "rva": "0x43ce29",
+        "bytes": "221438",
+        "mnemonic": "and",
+        "operands": "dl, byte ptr [rax + rdi]"
+      },
+      {
+        "rva": "0x43ce2c",
+        "bytes": "84d2",
+        "mnemonic": "test",
+        "operands": "dl, dl"
+      },
+      {
+        "rva": "0x43ce2e",
+        "bytes": "8bd3",
+        "mnemonic": "mov",
+        "operands": "edx, ebx"
+      },
+      {
+        "rva": "0x43ce30",
+        "bytes": "450f44d1",
+        "mnemonic": "cmove",
+        "operands": "r10d, r9d"
+      },
+      {
+        "rva": "0x43ce34",
+        "bytes": "41ffc0",
+        "mnemonic": "inc",
+        "operands": "r8d"
+      },
+      {
+        "rva": "0x43ce37",
+        "bytes": "45894318",
+        "mnemonic": "mov",
+        "operands": "dword ptr [r11 + 0x18], r8d"
+      },
+      {
+        "rva": "0x43ce3b",
+        "bytes": "418bc8",
+        "mnemonic": "mov",
+        "operands": "ecx, r8d"
+      },
+      {
+        "rva": "0x43ce3e",
+        "bytes": "83e107",
+        "mnemonic": "and",
+        "operands": "ecx, 7"
+      },
+      {
+        "rva": "0x43ce41",
+        "bytes": "4963c0",
+        "mnemonic": "movsxd",
+        "operands": "rax, r8d"
+      },
+      {
+        "rva": "0x43ce44",
+        "bytes": "48c1f803",
+        "mnemonic": "sar",
+        "operands": "rax, 3"
+      },
+      {
+        "rva": "0x43ce48",
+        "bytes": "458bca",
+        "mnemonic": "mov",
+        "operands": "r9d, r10d"
+      },
+      {
+        "rva": "0x43ce4b",
+        "bytes": "d3e2",
+        "mnemonic": "shl",
+        "operands": "edx, cl"
+      },
+      {
+        "rva": "0x43ce4d",
+        "bytes": "4183c910",
+        "mnemonic": "or",
+        "operands": "r9d, 0x10"
+      },
+      {
+        "rva": "0x43ce51",
+        "bytes": "418d4801",
+        "mnemonic": "lea",
+        "operands": "ecx, [r8 + 1]"
+      },
+      {
+        "rva": "0x43ce55",
+        "bytes": "221438",
+        "mnemonic": "and",
+        "operands": "dl, byte ptr [rax + rdi]"
+      },
+      {
+        "rva": "0x43ce58",
+        "bytes": "41894b18",
+        "mnemonic": "mov",
+        "operands": "dword ptr [r11 + 0x18], ecx"
+      },
+      {
+        "rva": "0x43ce5c",
+        "bytes": "84d2",
+        "mnemonic": "test",
+        "operands": "dl, dl"
+      },
+      {
+        "rva": "0x43ce5e",
+        "bytes": "4863c1",
+        "mnemonic": "movsxd",
+        "operands": "rax, ecx"
+      },
+      {
+        "rva": "0x43ce61",
+        "bytes": "450f44ca",
+        "mnemonic": "cmove",
+        "operands": "r9d, r10d"
+      },
+      {
+        "rva": "0x43ce65",
+        "bytes": "48c1f803",
+        "mnemonic": "sar",
+        "operands": "rax, 3"
+      },
+      {
+        "rva": "0x43ce69",
+        "bytes": "0fb61438",
+        "mnemonic": "movzx",
+        "operands": "edx, byte ptr [rax + rdi]"
+      },
+      {
+        "rva": "0x43ce6d",
+        "bytes": "8d4101",
+        "mnemonic": "lea",
+        "operands": "eax, [rcx + 1]"
+      },
+      {
+        "rva": "0x43ce70",
+        "bytes": "488b7c2418",
+        "mnemonic": "mov",
+        "operands": "rdi, qword ptr [rsp + 0x18]"
+      },
+      {
+        "rva": "0x43ce75",
+        "bytes": "83e107",
+        "mnemonic": "and",
+        "operands": "ecx, 7"
+      },
+      {
+        "rva": "0x43ce78",
+        "bytes": "41894318",
+        "mnemonic": "mov",
+        "operands": "dword ptr [r11 + 0x18], eax"
+      },
+      {
+        "rva": "0x43ce7c",
+        "bytes": "410fb6c1",
+        "mnemonic": "movzx",
+        "operands": "eax, r9b"
+      },
+      {
+        "rva": "0x43ce80",
+        "bytes": "d3e3",
+        "mnemonic": "shl",
+        "operands": "ebx, cl"
+      },
+      {
+        "rva": "0x43ce82",
+        "bytes": "0c20",
+        "mnemonic": "or",
+        "operands": "al, 0x20"
+      },
+      {
+        "rva": "0x43ce84",
+        "bytes": "0fb6c8",
+        "mnemonic": "movzx",
+        "operands": "ecx, al"
+      },
+      {
+        "rva": "0x43ce87",
+        "bytes": "84da",
+        "mnemonic": "test",
+        "operands": "dl, bl"
+      },
+      {
+        "rva": "0x43ce89",
+        "bytes": "488b5c2408",
+        "mnemonic": "mov",
+        "operands": "rbx, qword ptr [rsp + 8]"
+      },
+      {
+        "rva": "0x43ce8e",
+        "bytes": "410fb6c1",
+        "mnemonic": "movzx",
+        "operands": "eax, r9b"
+      },
+      {
+        "rva": "0x43ce92",
+        "bytes": "0f44c8",
+        "mnemonic": "cmove",
+        "operands": "ecx, eax"
+      },
+      {
+        "rva": "0x43ce95",
+        "bytes": "c6467101",
+        "mnemonic": "mov",
+        "operands": "byte ptr [rsi + 0x71], 1"
+      },
+      {
+        "rva": "0x43ce99",
+        "bytes": "884e70",
+        "mnemonic": "mov",
+        "operands": "byte ptr [rsi + 0x70], cl"
+      },
+      {
+        "rva": "0x43ce9c",
+        "bytes": "488b742410",
+        "mnemonic": "mov",
+        "operands": "rsi, qword ptr [rsp + 0x10]"
+      },
+      {
+        "rva": "0x43cea1",
+        "bytes": "c3",
+        "mnemonic": "ret",
+        "operands": ""
+      }
+    ],
+    "stream_cursor_writes": 6,
+    "wire_bits": 6,
+    "cache_id_member_offset": "0x70",
+    "reader_internal_initialized_flag": "task+0x71 is set to1 internally; consumes no additional wire bit"
+  },
+  "codec_proof": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\cached-pose-native-idle-codec-2000943-v1\\result.json",
+    "bytes": 2209,
+    "sha256": "5B75D673B13D71A2D3604850283D4E7BFE071069CE02BCDDFA9AA0B342476B2F"
+  },
+  "codec_counts": {
+    "rows": 502,
+    "cached_fields": 12
+  },
+  "genuine_range": [
+    1272,
+    1773
+  ],
+  "golden_fixture": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\cached-pose-native-idle-codec-2000943-v1\\fixture.json",
+    "bytes": 11085,
+    "sha256": "C150412D9D5525C8CE64857F59188463406514B574354F28EC0537D52D64BBDD"
+  },
+  "findings": [
+    "Context+a0 is the registered task-factory count, not a bone count or an Aim-state epoch. The old validity predicate tests whether this registry is populated.",
+    "Entries contain reflection type descriptors. The actual creator pointer is descriptor+0x68. The first three probes refused an incorrect client-only callback assumption and closed naturally; no callback was invoked.",
+    "In both observed sessions standard creators come from animationsystem.dll; AimCS/SnapWeapon creators come from server.dll. Constructor primary-vtable stores and RTTI are bound in those exact modules. This does not assert universal module provenance for every loading order.",
+    "Type0cached-write and type6cached-read have6wire bits and1/0dependencies. Empty reference/zero pose types3/13consume no task payload.",
+    "New Python support accounts for those known fields. Type15is FootIK and remains refused; its complete branch-dependent payload has not been implemented. Opaque suffixes stay preserved, not synthesized or claimed understood."
+  ],
+  "descriptor_refusal": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\task-factory-descriptor-correction-2000943-v1.json",
+    "bytes": 823,
+    "sha256": "3AEF78DA9F93D7ED5DF3FCE72299CECE88089A9380A5C4807486DC9134366959"
+  },
+  "tests_passed": 60,
+  "frames_saved": 0,
+  "native_callbacks_invoked": 0,
+  "process_memory_writes": 0,
+  "all_task_payloads_qualified": false,
+  "conversion_qualified": false,
+  "promoted": false,
+  "retention": {
+    "result": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\cached-pose-codec-retirement-2000943-v1.result.json",
+      "bytes": 1123,
+      "sha256": "AE173A5DE114CEE829E7DAADDDEC1821BCD616E4E47B438CDD697FCA47AB8917"
+    },
+    "removed": [
+      {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\cached-pose-native-idle-codec-2000943-v1\\temporary-window.csv",
+        "bytes": 159728,
+        "sha256": "55C378CD410305EDD28CEBA8D3EA432ED6526EA8A51A6CC0B08CF7FDF01783A2"
+      },
+      {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\cached-pose-native-idle-codec-2000943-v1\\temporary-version-query.json",
+        "bytes": 45695,
+        "sha256": "E6794AC19E1E0CBFC9146CA43CCFA72CD1DB39F863E76BD633CFB8C323F7FDC9"
+      },
+      {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\cached-pose-native-idle-codec-2000943-v1\\temporary-body.csv",
+        "bytes": 973,
+        "sha256": "E7B0430643BD83E95D2467DB91C154896C2862870647E25160171CFA4884EABB"
+      }
+    ],
+    "removed_bytes": 206396.0,
+    "drive_free_bytes": 319206842368,
+    "active_evidence_reason": "Retain exact current native factory descriptors/module references, static constructor/reader binding, golden fixture and502recipe summary as reproducible decoder and genuine-control inputs. Temporary CSV/query exports are deleted. No duplicate DLLs/runtime trees or frames were generated."
+  }
+}

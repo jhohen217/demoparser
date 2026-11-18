@@ -9,7 +9,7 @@ Opaque trailing bits are preserved verbatim, not interpreted or synthesized.
 This codec alone does not qualify task meaning, original poses or conversion.
 """
 
-DEPENDENCIES={1:0,5:1,7:2,8:2,10:2,14:1}
+DEPENDENCIES={0:1,1:0,3:0,5:1,6:0,7:2,8:2,10:2,13:0,14:1}
 
 
 class Reader:
@@ -78,7 +78,11 @@ def decode(topology,payload,context):
     for task in tasks:
         i=task['index'];kind=task['type_id'];start=p.at
         def take(name,width):return p.take(f'task{i}.'+name,width)
-        if kind==1:
+        if kind in (0,6):
+            # Bound native registry: cached-pose write/read share a six-bit
+            # ID reader. The reader also sets task+0x71 internally (no wire bit).
+            take('cached_pose.cache_id_raw6',6)
+        elif kind==1:
             index=take('sample.resource_index',resource_bits)
             if 'resource_count'in context and not index<context['resource_count']:
                 raise ValueError('Sample resource index exceeds supplied context table')

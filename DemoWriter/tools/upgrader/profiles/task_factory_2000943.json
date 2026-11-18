@@ -1,0 +1,33 @@
+{
+  "schema": "readonly-task-factory-profile.2000943.v1",
+  "client": {
+    "path": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\bin\\win64\\client.dll",
+    "bytes": 39120536,
+    "sha256": "99A6720B29D8B477D55F0A2D7FD4333B5DF13F354BA723804E996BEAD1231AA8"
+  },
+  "context_count_offset": 160,
+  "context_capacity_offset": 164,
+  "context_entries_offset": 168,
+  "inline_capacity": 10,
+  "entry_stride": 16,
+  "witnesses": [
+    {
+      "name": "task_factory_index_and_dispatch",
+      "rva": "0x12e37d0",
+      "bytes": "0fb6c24c8bc13b81a00000007c0333c0c38b89a400000081e1ffffff7f750433c0eb0f498d80a800000083f90a7603488b000fb6ca4803c9488b4cc808e9ee6c6900"
+    },
+    {
+      "name": "topology_factory_call",
+      "rva": "0x12f0697",
+      "bytes": "0fb6d0488bcfe82e31ffff"
+    },
+    {
+      "name": "reflection_descriptor_creator_dispatch",
+      "rva": "0x197a500",
+      "bytes": "40534883ec20488bd98b49608bc125020300003d0001000075404c8b4b684d85c97457f643200f0fb6432875043c10eb023c080f96c084c07508c1e90ff6c10174284533c033d2b90200000041ffd14885c074264883c4205bc3"
+    }
+  ],
+  "scope": "Actual factory entries are observed as raw IDs/pointers, never invoked. Creator-to-vtable binding must be established statically from the same client. Context+a0 is registered task-factory count, also tested by the serialization-context validity predicate.",
+  "descriptor_in_entry": 8,
+  "creator_in_descriptor": 104
+}

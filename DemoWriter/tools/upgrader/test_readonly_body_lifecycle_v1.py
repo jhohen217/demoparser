@@ -5,6 +5,13 @@ from .current_capture_2000939.capture_readonly_pose_2000943_v1 import main
 
 
 class BodyLifecycleTests(unittest.TestCase):
+    def test_factory_inspection_cannot_slow_a_running_lifecycle_window(self):
+        with patch('subprocess.Popen')as launch,self.assertRaisesRegex(ValueError,'paused lifecycle'):
+            main(['--out',r'D:\demoparser\.scratch\demo-upgrader\never-created-factory-test',
+                '--body-lifecycle','--task-factory','--only-pawn','213','--skip-owner-inventory',
+                '--exact-seek','--run-seconds','1'])
+        launch.assert_not_called()
+
     def test_absent_source_generation_is_explicit_without_object_dereference(self):
         reader=Mock();reader.clock.return_value=dict(pointer=1,tick_candidate=10,time_candidate=1.)
         reader.source_generation_presence.return_value=dict(index=213,source_generation_present=False)

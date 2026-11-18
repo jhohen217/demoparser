@@ -14,12 +14,31 @@ NEW=dict(recipe_version=65539,resource_index_bits=11,mask_index_bits=4,resource_
 HYBRID=(CONVERTED[0],
     'c81c0200490000f00500f01c000085ff03001051440040701d00c17500042850e41c00806876d77104503e00407a0fa0a10900')
 HYBRID_CONTEXT=dict(OLD,recipe_version=65538)
+C4_IDLE=('a401403821010d0554e6ae20',
+    'f6050000825a6c0804050040c1280000ff03601eaf1dff0306007004f01f0000b00900a00910260080264000a826000000000000000000000000000000000000')
 
 
 def fixture(pair,context):return decode(*(bytes.fromhex(s)for s in pair),context)
 
 
 class TaskContextCodecTests(unittest.TestCase):
+    def test_native_c4_idle_cached_write_has_six_bits_before_following_sampler(self):
+        d=fixture(C4_IDLE,NEW);cache=next(t for t in d['tasks']if t['type_id']==0)
+        self.assertEqual((cache['dependencies'],cache['payload_start'],cache['payload_end']),([0],59,65))
+        fields={f['name']:f['raw']for f in d['payload']['fields']}
+        self.assertEqual(fields['task1.cached_pose.cache_id_raw6'],1)
+        self.assertEqual(fields['task2.sample.resource_index'],642)
+        self.assertEqual((fields['task8.aim.member97.raw3'],fields['task8.aim.member98.raw5']),(5,9))
+        self.assertEqual(d['payload']['consumed_bits'],302)
+        self.assertEqual(encode_fields(d['payload']).hex(),C4_IDLE[1])
+        p=copy.deepcopy(d['payload']);next(f for f in p['fields']if f['name']=='task1.cached_pose.cache_id_raw6')['raw']=63
+        changed=encode_fields(p);old=bytes.fromhex(C4_IDLE[1])
+        self.assertEqual([(i,a^b)for i,(a,b)in enumerate(zip(old,changed))if a!=b],[(7,240),(8,1)])
+
+    def test_registered_foot_ik_is_still_refused_without_its_full_payload_layout(self):
+        with self.assertRaisesRegex(ValueError,'Unsupported task class: 15'):
+            decode(bytes.fromhex('f101'),bytes(4),NEW)
+
     def test_native_admitted_low2_high1_keeps_old_resource_indices(self):
         old=fixture(CONVERTED,OLD);hybrid=fixture(HYBRID,HYBRID_CONTEXT)
         self.assertEqual(hybrid['context']['recipe_version'],65538)
