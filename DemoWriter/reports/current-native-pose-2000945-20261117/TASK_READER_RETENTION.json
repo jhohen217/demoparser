@@ -1,0 +1,16 @@
+{
+  "result": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\task-reader-genuine-retirement-2000945-v1.result.json",
+    "bytes": 1099,
+    "sha256": "D3F45DFD7A9027931DF52F3A04DBE886E9DEBADA12339FAD732E22E4894A99E1"
+  },
+  "plan": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\task-reader-genuine-retirement-2000945-v1.plan.json",
+    "bytes": 2560,
+    "sha256": "C11040F7B5C7C0AA2F7A1CC1EFD77EDA251C5B827A7655EBA9B1D22F031E52CB"
+  },
+  "removed_bytes": 792565.0,
+  "removed_files": 2,
+  "preserved": "Original demos, current converted native inputs, genuine SourceTV demo, qualified native table/cache reports, source/profile changes and compact source audit.",
+  "drive_free_bytes": 320782946304
+}

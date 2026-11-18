@@ -4,14 +4,14 @@ from .capture_readonly_pose_2000945_v1 import checked_arguments
 
 class CurrentCaptureAdmission(unittest.TestCase):
     def test_old_abi_modes_refused(self):
-        for flag in ('--task-context','--body-lifecycle','--task-pose-cache','--weapon-identity',
-                     '--paired-owner-inventory','--control-recording','--task-resources'):
+        for flag in ('--body-lifecycle','--weapon-state','--hud-pose-links',
+                     '--paired-owner-inventory','--task-factory','--observer-probes'):
             with self.subTest(flag=flag),self.assertRaises(ValueError):
                 checked_arguments(['--skip-owner-inventory',flag])
 
     def test_option_assignment_cannot_bypass_admission(self):
         with self.assertRaises(ValueError):
-            checked_arguments(['--skip-owner-inventory','--task-resource-indices=1'])
+            checked_arguments(['--skip-owner-inventory','--hud-pose-links=true'])
 
     def test_inventory_requires_separate_qualification(self):
         with self.assertRaises(ValueError):checked_arguments(['--ticks','1500'])
@@ -19,6 +19,11 @@ class CurrentCaptureAdmission(unittest.TestCase):
     def test_basic_exact_pose_arguments_admitted(self):
         args=['--out','D:/capture','--ticks','1773','3841','--only-pawn','302',
               '--skip-owner-inventory','--exact-seek']
+        self.assertEqual(checked_arguments(args),args)
+
+    def test_explicitly_ported_task_modes_admitted(self):
+        args=['--skip-owner-inventory','--task-context','--task-wire-state','--task-wire-data',
+              '--task-resources','--task-mask-bindings','--task-pose-cache','--weapon-identity']
         self.assertEqual(checked_arguments(args),args)
 
 

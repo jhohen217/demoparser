@@ -29,7 +29,22 @@ PORT = 31397
 
 
 def main(argv=None, *, reader_class=OwnedReader, observer_validator=validate_observer_modes,
-         capture_family='2000943', adapter_source=None, adapter_dependencies=()):
+         capture_family='2000943', adapter_source=None, adapter_dependencies=(),
+         task_readers=None, task_inventory=None):
+    import importlib
+    task_defaults={
+        'context':('readonly_animtask_context_2000943_v1','task_context'),
+        'wire':('readonly_task_wire_state_2000943_v1','task_wire_state'),
+        'resources':('readonly_task_resources_2000943_v1','task_resources'),
+        'masks':('readonly_task_masks_2000943_v1','task_masks'),
+        'cache':('readonly_task_pose_cache_2000943_v1','task_pose_cache'),
+        'identity':('readonly_weapon_identity_2000943_v1','weapon_identity')}
+    def selected_task_reader(name):
+        if task_readers is not None:
+            io.require(name in task_readers,'Unported selected native reader: '+name)
+            return task_readers[name]
+        module,method=task_defaults[name]
+        return getattr(importlib.import_module('.'+module,__package__),method)
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--ticks', type=int, nargs='+', default=[1500, 2000])
@@ -135,7 +150,7 @@ def main(argv=None, *, reader_class=OwnedReader, observer_validator=validate_obs
     elif args.control_recording:
         io.require(args.demo is None and args.sha256 is None,'Control receipt supplies the recorded demo identity')
         boundary_ref, control = io.document(args.control_recording)
-        io.require(control['schema']=='native-weapon-idle-control.2000943.v1' and control['state']=='observations_collected' and
+        io.require(control['schema']=='native-weapon-idle-control.'+capture_family+'.v1' and control['state']=='observations_collected' and
                    control['owned_process_closed'] and control['runtime_unchanged'] and control['recorded_demo'],
                    'Closed successful genuine control recording required')
         demo=Path(control['recorded_demo']['path']);expected_sha=control['recorded_demo']['sha256']
@@ -209,7 +224,7 @@ def main(argv=None, *, reader_class=OwnedReader, observer_validator=validate_obs
     if adapter_source is not None:report['adapter_sources'].append(io.pin(adapter_source))
     report['adapter_sources'].extend(io.pin(p) for p in adapter_dependencies)
     if args.control_recording:
-        report['schema']='owned-readonly-genuine-control-playback.2000943.v1'
+        report['schema']='owned-readonly-genuine-control-playback.'+capture_family+'.v1'
     if args.source_weapon_plan:
         report['schema']='owned-readonly-source-weapon-probes.2000943.v1'
         report['source_packet_extent']=source_maximum_tick
@@ -233,7 +248,7 @@ def main(argv=None, *, reader_class=OwnedReader, observer_validator=validate_obs
     task_resource_names=None
     if args.task_resources:
         io.require(len(actors)==1,'Task-resource metadata requires one explicit actor')
-        resource_names_ref,resource_inventory=io.document(io.SCRATCH/'current-installed-animation-names-2000943-v1.json')
+        resource_names_ref,resource_inventory=io.document(task_inventory or io.SCRATCH/'current-installed-animation-names-2000943-v1.json')
         io.require(resource_inventory['schema']=='installed-animation-name-index.v1'and
                    io.pin(resource_inventory['vpk']['path'])==resource_inventory['vpk'],
                    'Task-resource name inventory belongs to another installed VPK')
@@ -241,18 +256,18 @@ def main(argv=None, *, reader_class=OwnedReader, observer_validator=validate_obs
         io.require(len(task_resource_names)==len(resource_inventory['names']),
                    'Unique installed animation names required')
         report['task_resource_names_source']=resource_names_ref
-        report['task_resource_reader_source']=io.pin(Path(__file__).with_name('readonly_task_resources_2000943_v1.py'))
+        report['task_resource_reader_source']=io.pin(inspect.getfile(selected_task_reader('resources')))
         report['requested_task_resource_indices']=args.task_resource_indices
     if args.task_context:
-        report['task_context_source']=io.pin(Path(__file__).with_name('readonly_animtask_context_2000943_v1.py'))
+        report['task_context_source']=io.pin(inspect.getfile(selected_task_reader('context')))
     if args.task_wire_state:
-        report['task_wire_state_source']=io.pin(Path(__file__).with_name('readonly_task_wire_state_2000943_v1.py'))
+        report['task_wire_state_source']=io.pin(inspect.getfile(selected_task_reader('wire')))
     if args.task_mask_bindings:
         io.require(len(actors)==1,'Task-mask metadata requires one explicit actor')
-        report['task_mask_reader_source']=io.pin(Path(__file__).with_name('readonly_task_masks_2000943_v1.py'))
+        report['task_mask_reader_source']=io.pin(inspect.getfile(selected_task_reader('masks')))
     if args.task_pose_cache:
         io.require(len(actors)==1,'Task pose-cache requires one explicit actor')
-        report['task_pose_cache_source']=io.pin(Path(__file__).with_name('readonly_task_pose_cache_2000943_v1.py'))
+        report['task_pose_cache_source']=io.pin(inspect.getfile(selected_task_reader('cache')))
     frame_controls=[]
     report['shutdown_control_source']=io.pin(Path(__file__).with_name('owned_netcon_shutdown_2000943_v1.py'))
     fps_controls=[]
@@ -466,26 +481,26 @@ def main(argv=None, *, reader_class=OwnedReader, observer_validator=validate_obs
                             value=observer.fast_actor(cached) if args.fast else observer.actor(index,handle)
                             value['animation']=observer.animation_state(value)
                             if args.task_wire_state:
-                                from .readonly_task_wire_state_2000943_v1 import task_wire_state
+                                task_wire_state=selected_task_reader('wire')
                                 value['task_wire_state']=task_wire_state(observer,value,read_data=args.task_wire_data)
                             if args.task_context:
-                                from .readonly_animtask_context_2000943_v1 import task_context
+                                task_context=selected_task_reader('context')
                                 value['task_serialization_context']=task_context(observer,value)
                                 if args.task_pose_cache:
-                                    from .readonly_task_pose_cache_2000943_v1 import task_pose_cache
+                                    task_pose_cache=selected_task_reader('cache')
                                     value['task_pose_cache']=task_pose_cache(observer,value,value['task_serialization_context'])
                                 if args.task_mask_bindings:
-                                    from .readonly_task_masks_2000943_v1 import task_masks
+                                    task_masks=selected_task_reader('masks')
                                     value['task_mask_bindings']=task_masks(observer,value,value['task_serialization_context'])
                                 if args.task_resources:
-                                    from .readonly_task_resources_2000943_v1 import task_resources
+                                    task_resources=selected_task_reader('resources')
                                     value['task_resources']=task_resources(observer,value,value['task_serialization_context'],
                                         task_resource_names,args.task_resource_indices)
                             if args.weapon_state:
                                 from .readonly_weapon_state_2000943_v1 import weapon_state
                                 value['native_weapon_state']=weapon_state(observer,value)
                             if args.weapon_identity:
-                                from .readonly_weapon_identity_2000943_v1 import weapon_identity
+                                weapon_identity=selected_task_reader('identity')
                                 value['native_weapon_identity']=weapon_identity(observer,value)
                             if point:
                                 from .weapon_probe_schedule_2000943_v1 import require_probe_actor
@@ -497,7 +512,12 @@ def main(argv=None, *, reader_class=OwnedReader, observer_validator=validate_obs
                             pose_read_refusals.append(str(error))
                             if str(error)not in ('Fast pose/frame changed across paired reads',
                                 'Transient pose/lifetime changed across paired reads',
-                                'Task serialization context/frame changed across paired reads') or attempt==19:raise
+                                'Task serialization context/frame changed across paired reads',
+                                'Task pose-cache changed across paired reads',
+                                'Task pose-cache belongs to another tick/time',
+                                'Task masks belong to another pose tick/time',
+                                'Task resources belong to another pose tick/time',
+                                'Task context belongs to another pose tick/time') or attempt==19:raise
                             time.sleep(.01)
                     sample['actors'].append(value)
                 except (ValueError, OSError) as error:

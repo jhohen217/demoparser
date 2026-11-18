@@ -10,12 +10,13 @@ import re
 from .current_capture_2000938 import destination_dockcase_v1 as io
 from .current_graph_resource_bank_v1 import compiled_name
 
-DEFAULT_PROFILE=Path(__file__).parent/'profiles/task_resource_indices_2000943.json'
+DEFAULT_PROFILE=Path(__file__).parent/'profiles/task_resource_indices_2000945.json'
 
 
 class ResourceIndexMap:
     def __init__(self,document):
-        io.require(document['schema']=='task-resource-index-map.2000943.v1','Current resource index map required')
+        io.require(document['schema']in('task-resource-index-map.2000943.v1','task-resource-index-map.2000945.v1'),
+                   'Current resource index map required')
         self.document=document;self.reference=None;self.contexts={}
         io.require(set(document['contexts'])=={'2','65539'},'Exactly native-observed resource contexts required')
         for key,c in document['contexts'].items():

@@ -1,0 +1,2 @@
+# Preserve compact evidence identities across Windows checkouts.
+*.json text eol=lf

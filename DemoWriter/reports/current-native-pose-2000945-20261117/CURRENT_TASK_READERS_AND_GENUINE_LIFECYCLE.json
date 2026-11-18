@@ -1,0 +1,204 @@
+{
+  "schema": "current-task-readers-and-genuine-lifecycle.2000945.v1",
+  "preparation": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\task-reader-family-preparation-2000945-v1.json",
+    "bytes": 5357,
+    "sha256": "2BE805DFEEBA0B727F7242E5FE387F29D58C1BD163E1C4B988F440A37CF3F150"
+  },
+  "instruction_relocation": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\task-reader-static-candidates-2000945-v3.json",
+    "bytes": 16148,
+    "sha256": "FC87C43325501DB24A10B115396817F2D4D97758AC02BA1D8DEC67F554FAA0E5"
+  },
+  "static_witnesses": 29,
+  "native_current": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\current2000945-task-readers-native-v2\\result.json",
+    "bytes": 2649480,
+    "sha256": "895BDEC37D2E3A6A96D547B097A942559DE4E8A9B480969ADEBD93068A83DC7B"
+  },
+  "native_genuine": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\genuine-current2000945-task-readers-native-v3\\result.json",
+    "bytes": 939116,
+    "sha256": "5082B1CC419565BDE278D8FB3757188918B5F737428AAF17D65C6A561B74D582"
+  },
+  "successful_samples": [
+    {
+      "kind": "converted",
+      "tick": 1770,
+      "pawn": 302,
+      "version": 65538,
+      "resource_count": 976,
+      "resource_bits": 10,
+      "mask_count": 12,
+      "mask_bits": 4,
+      "item": 49,
+      "primary_cache_bones": 75,
+      "primary_cache_is_reference": false,
+      "native_primary_graph_binding_present": false,
+      "retries": 6,
+      "retry_reasons": [
+        "Transient pose/lifetime changed across paired reads",
+        "Transient pose/lifetime changed across paired reads",
+        "Transient pose/lifetime changed across paired reads",
+        "Transient pose/lifetime changed across paired reads",
+        "Transient pose/lifetime changed across paired reads",
+        "Task masks belong to another pose tick/time"
+      ]
+    },
+    {
+      "kind": "converted",
+      "tick": 1773,
+      "pawn": 302,
+      "version": 65538,
+      "resource_count": 976,
+      "resource_bits": 10,
+      "mask_count": 12,
+      "mask_bits": 4,
+      "item": 7,
+      "primary_cache_bones": 75,
+      "primary_cache_is_reference": false,
+      "native_primary_graph_binding_present": false,
+      "retries": 2,
+      "retry_reasons": [
+        "Task pose-cache belongs to another tick/time",
+        "Task pose-cache belongs to another tick/time"
+      ]
+    },
+    {
+      "kind": "converted",
+      "tick": 6480,
+      "pawn": 302,
+      "version": 65538,
+      "resource_count": 976,
+      "resource_bits": 10,
+      "mask_count": 12,
+      "mask_bits": 4,
+      "item": 59,
+      "primary_cache_bones": 75,
+      "primary_cache_is_reference": false,
+      "native_primary_graph_binding_present": false,
+      "retries": 1,
+      "retry_reasons": [
+        "Task serialization context/frame changed across paired reads"
+      ]
+    },
+    {
+      "kind": "genuine",
+      "tick": 1000,
+      "pawn": 421,
+      "version": 65539,
+      "resource_count": 1041,
+      "resource_bits": 11,
+      "mask_count": 12,
+      "mask_bits": 4,
+      "item": 42,
+      "primary_cache_bones": 75,
+      "primary_cache_is_reference": false,
+      "native_primary_graph_binding_present": false,
+      "retries": 0,
+      "retry_reasons": []
+    }
+  ],
+  "prior_attempts": [
+    {
+      "report": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\current2000945-task-readers-native-v1\\result.json",
+        "bytes": 902915,
+        "sha256": "EB316CA423189135CEFF18E4A4CE8DB3624D67EEFB1A52D2430C1844079ED939"
+      },
+      "state": "failed",
+      "failures": [
+        "Requested native weapon-state witness was not collected: [{'index': 302, 'source_wire_handle': 344366, 'error': 'Task pose-cache belongs to another tick/time'}]"
+      ],
+      "owned_session_closed": true,
+      "exit_code": 0
+    },
+    {
+      "report": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\genuine-current2000945-task-readers-native-v1\\result.json",
+        "bytes": 11457,
+        "sha256": "89662BCAE544CAF082DDFB5DE555DBE288CB12E1D68B15D5FC07BB99AC6AA1A8"
+      },
+      "state": "failed",
+      "failures": [
+        "Requested native weapon-state witness was not collected: [{'index': 421, 'source_wire_handle': 5112229, 'error': 'Selected source pawn is not alive'}]"
+      ],
+      "owned_session_closed": true,
+      "exit_code": 0
+    },
+    {
+      "report": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\genuine-current2000945-task-readers-native-v2\\result.json",
+        "bytes": 25254,
+        "sha256": "937C4E0EE1A85C1E994C1006FE90FD6C06D861905D7DF48ACC3044800275B334"
+      },
+      "state": "failed",
+      "failures": [
+        "Requested native weapon-state witness was not collected: [{'index': 421, 'source_wire_handle': 5112229, 'error': 'Task pose-cache changed across paired reads'}]"
+      ],
+      "owned_session_closed": true,
+      "exit_code": 0
+    }
+  ],
+  "resource_map": {
+    "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\task_resource_indices_2000945.json",
+    "bytes": 222614,
+    "sha256": "8A0FD5689AEBBD05B9EC1CCA0416D15C402596A2809F67A6B12659690DD1FD17"
+  },
+  "resource_union": 1047,
+  "exact_resource_order_matches_previous": {
+    "2": 976,
+    "65539": 1041
+  },
+  "genuine_recording": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\genuine-aim-lifecycle-2000945-v1\\result.json",
+    "bytes": 235637,
+    "sha256": "3B761C4FB8C7E6CD59EDB2F2ABFD1BE2DC5DDDDC6CC348CD3821C3E9EDBF45BE"
+  },
+  "genuine_demo": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\genuine-aim-lifecycle-2000945-v1\\source-control.dem",
+    "bytes": 587400,
+    "sha256": "B8EA9CB362383DCD0FDDCB553D34BD70F7E578A51053A7E3453FC11D747A2CE3"
+  },
+  "genuine_source_audit": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\genuine-aim-lifecycle-2000945-v1\\source-audit.json",
+    "bytes": 10968,
+    "sha256": "311A2D7288C88DECF356505797D449E7E6B9A3F87245FD1CDCF4556D4F903E3C"
+  },
+  "source_counts": {
+    "resident_version_I32(65539)": 1998,
+    "roundtrip_rows": 1998,
+    "no_aim_task": 454,
+    "aim_rows": 1544,
+    "source_crouch_rows": 1544,
+    "intermediate_crouch_rows": 22
+  },
+  "genuine_net_clock_origin": 154,
+  "same_generation_knife_subtype_carry_across_restart_and_respawn": true,
+  "phase_join_limitations": [
+    "This records observable type13carry after AWP and through default pistol/knife states on one same-generation CT pawn. It does not prove all private node initialization or graph allocation cases.",
+    "Native local clock to source phase joins remain labelled candidates; the source NET clock/origin and serialized fields are exact. Settled observations are joined within two source labels.",
+    "Opening inactive pawn state is not used as an initialization control. Source-only clip/time generation, all-action accuracy/seams and full conversion remain unqualified."
+  ],
+  "focused_tests_passed": 50,
+  "findings": [
+    "Read-only current context/resource/mask/cache/wire/item-identity readers are ported with exact static and loaded witnesses. All paired checks pass on the closed converted and genuine sessions.",
+    "Native current recipe65538uses976resources/10bits; genuine65539uses1041/11bits. Both use12masks/4bits and map to the same12skeleton definitions. Every current name/id/index pair agrees with the previous tables.",
+    "Cache0has an animated75-bone primary graph pose in each selected sample; the physical agent skeleton remains a separate86-bone rig. Finite/non-reference caches do not establish renderer submission or source pose accuracy.",
+    "The context primary-graph slot is null in these sessions. The map retains the previous logical resource-name ID; it does not claim an observed current instance root binding.",
+    "The genuine SourceTV recording is protocol14198/header10955Nuke. All1998recipes roundtrip; all1544Aim rows agree exactly with the direct source crouch quantizer, including22intermediate rows.",
+    "Knife subtype13inherited after AWP survives restart and death/respawn on the same pawn generation; default pistol/knife does not overwrite it. Do not reset context merely on a lifeStateedge or round reset. This is not proof for new node allocations, every overlay or other generations.",
+    "The initial genuine playback point128was inactive and refused. The explicit living point1000passed all readers; bounded transient cache/time equality retries succeeded atfps30. No equality check was weakened."
+  ],
+  "remaining": [
+    "Requalify the all-weapon Aim classifier and current VData; the old AimWeaponContexts.current()still correctly refuses2000945.",
+    "Apply source-backed graph epochs and carry policy to multi-life actors; qualify overlay/time behavior separately, then rebuild current-cohort bodies.",
+    "Finish source clip/time generation, opening/outgoing FP gaps, action/seam accuracy, renderer/presentation coverage, independent-demo tests and production integration."
+  ],
+  "frames_saved": 0,
+  "engine_calls": 0,
+  "dll_injection": false,
+  "process_memory_writes": 0,
+  "conversion_qualified": false,
+  "promoted": false
+}

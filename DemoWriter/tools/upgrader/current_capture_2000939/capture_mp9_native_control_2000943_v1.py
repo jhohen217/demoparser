@@ -127,7 +127,8 @@ def scope_actions(cycles=3,early_draw=False):
     return actions
 
 
-def main():
+def main(argv=None, *, reader_class=OwnedReader, capture_family='2000943',
+         lifecycle_runner=None, adapter_source=None):
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--out',type=Path,required=True)
     parser.add_argument('--motion',action='store_true',help='Record genuine MP9 movement, aim, fire and reload controls')
@@ -186,7 +187,7 @@ def main():
     parser.add_argument('--stationary-prime-exact',action='store_true',help='Use native setang_exact for the initial orientation only; verify resulting body yaw')
     parser.add_argument('--stationary-view-input',choices=('setang','yaw'),default='setang',help='Final view request through the server command or normal client mouse-yaw action')
     parser.add_argument('--stationary-yaw-scale',type=float,help='Expected unchanged m_yaw*sensitivity for the normal yaw action')
-    args=parser.parse_args();fresh_directory(args.out)
+    args=parser.parse_args(argv);fresh_directory(args.out)
     weapons=selected_weapons(args.weapons)
     io.require(not args.aim_lifecycle_control or (weapons==['awp']and args.team==3 and not any((args.motion,
         args.draw_switch_control,args.action_switch_control,args.return_reload_control,args.stationary_c4_ak_grip_control,
@@ -274,12 +275,17 @@ def main():
     staged_record=io.GAME/'csgo'/(record_name+'.dem')
     io.require(not staged_record.exists(),'Fresh owned relative recorder filename required')
     record_path=args.out/'source-control';process=None;connection=None;observer=None
-    report=dict(schema='native-weapon-idle-control.2000943.v1',producer=io.pin(__file__),runtime=exe_ref,
-                reader=io.pin(Path(__file__).with_name('readonly_pose_2000943_v1.py')),state='starting',
+    import inspect
+    report=dict(schema='native-weapon-idle-control.'+capture_family+'.v1',producer=io.pin(__file__),runtime=exe_ref,
+                reader=io.pin(inspect.getfile(reader_class)),state='starting',
                 frames_saved=0,dll_injection=False,process_memory_writes=0,engine_function_calls=0,
                 samples=[],refusals=[],conversion_qualified=False,native_phase_qualified=False)
     if args.aim_lifecycle_control:
-        report['aim_lifecycle_source']=io.pin(Path(__file__).with_name('aim_lifecycle_control_2000943_v1.py'))
+        if lifecycle_runner is None:
+            from .aim_lifecycle_control_2000943_v1 import run as lifecycle_runner
+        report['aim_lifecycle_source']=io.pin(inspect.getfile(lifecycle_runner))
+    report['adapter_source']=io.pin(adapter_source)if adapter_source is not None else None
+    report['shutdown_source']=io.pin(Path(__file__).with_name('owned_netcon_shutdown_2000943_v1.py'))
     report.update(motion_requested=args.motion,motion_windows=[],requested_weapons=weapons,requested_team=args.team)
     report.update(stationary_c4_ak_grip_control_requested=args.stationary_c4_ak_grip_control,
                   stationary_view_history_requested=args.stationary_view_history,
@@ -397,7 +403,7 @@ def main():
             send('+use','+forward');read(.3);send('-use','-forward');read(.3)
         else:send('give weapon_'+weapons[0]);read(.4)
         send(controls[weapons[0]]['select_command'],'thirdperson');read(2)
-        observer=OwnedReader(process);local=observer.local_player()
+        observer=reader_class(process);local=observer.local_player()
         report.update(local_player=local,runtime_candidates=observer.runtime_ref,modules=observer.modules,state='observing')
         if args.grenade_knife_only:
             send('slot2');read(.4)
@@ -684,8 +690,7 @@ def main():
                     io.require(window['observed_root_displacement']>60,'Moving redraw control was obstructed')
                 if redraw_kind in ('crouched_moving','running','walking'):send('-forward','-duck','-sprint');read(.3)
         if args.aim_lifecycle_control:
-            from .aim_lifecycle_control_2000943_v1 import run as run_aim_lifecycle
-            run_aim_lifecycle(observer,send,read,report,save)
+            lifecycle_runner(observer,send,read,report,save)
             io.require(io.pin(report['aim_lifecycle_source']['path'])==report['aim_lifecycle_source'],
                        'Aim lifecycle helper changed during recording')
         send('tv_stoprecord');read(.5);report['state']='observations_collected'
@@ -695,9 +700,12 @@ def main():
         if observer:report['process_memory_reads']=observer.read_count;observer.close()
         if process and process.poll() is None:
             try:
-                if connection:send('-attack','-attack2','-reload','-forward','-back','-left','-right','-duck','-sprint','tv_stoprecord','quit')
-                process.wait(timeout=20)
-            except Exception:
+                if connection:send('-attack','-attack2','-reload','-forward','-back','-left','-right','-duck','-sprint','tv_stoprecord')
+                from .owned_netcon_shutdown_2000943_v1 import quit_and_wait
+                report['owned_shutdown']={}
+                quit_and_wait(process,connection,send,log,report['owned_shutdown'])
+            except Exception as error:
+                report['state']='failed';report['shutdown_error']=str(error)
                 process.terminate();process.wait(timeout=20)
         if connection:connection.close()
         log.close()
@@ -714,6 +722,10 @@ def main():
         report.update(owned_process_closed=not process or process.poll() is not None,
                       process_exit_code=process.returncode if process else None,elapsed_seconds=round(time.monotonic()-run_started,2),
                       runtime_unchanged=io.pin(exe)==exe_ref,recorded_demo=io.pin(recorded) if recorded.exists() else None)
+        refs=[report['reader'],report['shutdown_source']]+([report['adapter_source']]if report['adapter_source']else[])
+        report['sources_unchanged']=all(io.pin(r['path'])==r for r in refs)
+        if not report['sources_unchanged']or process is not None and process.returncode!=0:
+            report['state']='failed';report['closure_error']='Reader/adapter/shutdown changed or native exit was not0'
         save()
     if args.grenade_control and report.get('recorded_demo'):
         from ..external_cs2_upgrader_v1 import source_weapon_events
