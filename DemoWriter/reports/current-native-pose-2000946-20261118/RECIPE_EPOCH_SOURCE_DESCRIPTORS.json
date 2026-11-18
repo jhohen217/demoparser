@@ -1,0 +1,742 @@
+{
+  "schema": "compact-source-recipe-descriptor-comparison.2000946.v1",
+  "inputs": {
+    "candidate": {
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\opening-history-body-cohort-2000946-v1\\candidate.dem",
+        "bytes": 23549277,
+        "sha256": "B32E2A5F1A98E294B2D849AAC093197D0748BB67D101DBA9DB8B9B9489671A14"
+      },
+      "fields": [
+        {
+          "serializer": "CBodyComponentBaseAnimGraph",
+          "serializer_version": 0,
+          "field": "m_SerializePoseRecipeAG2Dynamic",
+          "descriptor": [
+            [
+              1,
+              0,
+              "CNetworkUtlVectorBase< uint8 >"
+            ],
+            [
+              2,
+              0,
+              "m_SerializePoseRecipeAG2Dynamic"
+            ],
+            [
+              9,
+              0,
+              "m_animationController"
+            ]
+          ]
+        },
+        {
+          "serializer": "CBodyComponentBaseAnimGraph",
+          "serializer_version": 0,
+          "field": "m_nSerializePoseRecipeAG2ActiveSlot",
+          "descriptor": [
+            [
+              1,
+              0,
+              "uint32"
+            ],
+            [
+              2,
+              0,
+              "m_nSerializePoseRecipeAG2ActiveSlot"
+            ],
+            [
+              9,
+              0,
+              "m_animationController"
+            ]
+          ]
+        },
+        {
+          "serializer": "CBodyComponentBaseAnimGraph",
+          "serializer_version": 0,
+          "field": "m_nSerializePoseRecipeVersionAG2",
+          "descriptor": [
+            [
+              1,
+              0,
+              "int32"
+            ],
+            [
+              2,
+              0,
+              "m_nSerializePoseRecipeVersionAG2"
+            ],
+            [
+              9,
+              0,
+              "m_animationController"
+            ]
+          ]
+        },
+        {
+          "serializer": "CBodyComponentBaseAnimGraph",
+          "serializer_version": 1,
+          "field": "m_SerializePoseRecipeAG2Dynamic",
+          "descriptor": [
+            [
+              1,
+              0,
+              "CNetworkUtlVectorBase< uint8 >"
+            ],
+            [
+              2,
+              0,
+              "m_SerializePoseRecipeAG2Dynamic"
+            ],
+            [
+              9,
+              0,
+              "m_animationController"
+            ]
+          ]
+        },
+        {
+          "serializer": "CBodyComponentBaseAnimGraph",
+          "serializer_version": 1,
+          "field": "m_nSerializePoseRecipeAG2ActiveSlot",
+          "descriptor": [
+            [
+              1,
+              0,
+              "uint32"
+            ],
+            [
+              2,
+              0,
+              "m_nSerializePoseRecipeAG2ActiveSlot"
+            ],
+            [
+              9,
+              0,
+              "m_animationController"
+            ]
+          ]
+        },
+        {
+          "serializer": "CBodyComponentBaseAnimGraph",
+          "serializer_version": 1,
+          "field": "m_nSerializePoseRecipeVersionAG2",
+          "descriptor": [
+            [
+              1,
+              0,
+              "int32"
+            ],
+            [
+              2,
+              0,
+              "m_nSerializePoseRecipeVersionAG2"
+            ],
+            [
+              9,
+              0,
+              "m_animationController"
+            ]
+          ]
+        },
+        {
+          "serializer": "CBodyComponentBaseAnimGraph",
+          "serializer_version": 2,
+          "field": "m_SerializePoseRecipeAG2Dynamic",
+          "descriptor": [
+            [
+              1,
+              0,
+              "CNetworkUtlVectorBase< uint8 >"
+            ],
+            [
+              2,
+              0,
+              "m_SerializePoseRecipeAG2Dynamic"
+            ],
+            [
+              9,
+              0,
+              "m_animationController"
+            ]
+          ]
+        },
+        {
+          "serializer": "CBodyComponentBaseAnimGraph",
+          "serializer_version": 2,
+          "field": "m_nSerializePoseRecipeAG2ActiveSlot",
+          "descriptor": [
+            [
+              1,
+              0,
+              "uint32"
+            ],
+            [
+              2,
+              0,
+              "m_nSerializePoseRecipeAG2ActiveSlot"
+            ],
+            [
+              9,
+              0,
+              "m_animationController"
+            ]
+          ]
+        },
+        {
+          "serializer": "CBodyComponentBaseAnimGraph",
+          "serializer_version": 2,
+          "field": "m_nSerializePoseRecipeVersionAG2",
+          "descriptor": [
+            [
+              1,
+              0,
+              "int32"
+            ],
+            [
+              2,
+              0,
+              "m_nSerializePoseRecipeVersionAG2"
+            ],
+            [
+              9,
+              0,
+              "m_animationController"
+            ]
+          ]
+        },
+        {
+          "serializer": "CBodyComponentBaseAnimGraph",
+          "serializer_version": 3,
+          "field": "m_SerializePoseRecipeAG2Dynamic",
+          "descriptor": [
+            [
+              1,
+              0,
+              "CNetworkUtlVectorBase< uint8 >"
+            ],
+            [
+              2,
+              0,
+              "m_SerializePoseRecipeAG2Dynamic"
+            ],
+            [
+              9,
+              0,
+              "m_animationController"
+            ]
+          ]
+        },
+        {
+          "serializer": "CBodyComponentBaseAnimGraph",
+          "serializer_version": 3,
+          "field": "m_nSerializePoseRecipeAG2ActiveSlot",
+          "descriptor": [
+            [
+              1,
+              0,
+              "uint32"
+            ],
+            [
+              2,
+              0,
+              "m_nSerializePoseRecipeAG2ActiveSlot"
+            ],
+            [
+              9,
+              0,
+              "m_animationController"
+            ]
+          ]
+        },
+        {
+          "serializer": "CBodyComponentBaseAnimGraph",
+          "serializer_version": 3,
+          "field": "m_nSerializePoseRecipeVersionAG2",
+          "descriptor": [
+            [
+              1,
+              0,
+              "int32"
+            ],
+            [
+              2,
+              0,
+              "m_nSerializePoseRecipeVersionAG2"
+            ],
+            [
+              9,
+              0,
+              "m_animationController"
+            ]
+          ]
+        },
+        {
+          "serializer": "CCSPlayer_WeaponServices",
+          "serializer_version": 0,
+          "field": "m_hActiveWeapon",
+          "descriptor": [
+            [
+              1,
+              0,
+              "CHandle< CBasePlayerWeapon >"
+            ],
+            [
+              2,
+              0,
+              "m_hActiveWeapon"
+            ],
+            [
+              9,
+              0,
+              ""
+            ],
+            [
+              12,
+              0,
+              "ehandle"
+            ]
+          ]
+        },
+        {
+          "serializer": "CBodyComponentBaseAnimGraph",
+          "serializer_version": 4,
+          "field": "m_SerializePoseRecipeAG2Dynamic",
+          "descriptor": [
+            [
+              1,
+              0,
+              "CNetworkUtlVectorBase< uint8 >"
+            ],
+            [
+              2,
+              0,
+              "m_SerializePoseRecipeAG2Dynamic"
+            ],
+            [
+              9,
+              0,
+              "m_animationController"
+            ]
+          ]
+        },
+        {
+          "serializer": "CBodyComponentBaseAnimGraph",
+          "serializer_version": 4,
+          "field": "m_nSerializePoseRecipeAG2ActiveSlot",
+          "descriptor": [
+            [
+              1,
+              0,
+              "uint32"
+            ],
+            [
+              2,
+              0,
+              "m_nSerializePoseRecipeAG2ActiveSlot"
+            ],
+            [
+              9,
+              0,
+              "m_animationController"
+            ]
+          ]
+        },
+        {
+          "serializer": "CBodyComponentBaseAnimGraph",
+          "serializer_version": 4,
+          "field": "m_nSerializePoseRecipeVersionAG2",
+          "descriptor": [
+            [
+              1,
+              0,
+              "int32"
+            ],
+            [
+              2,
+              0,
+              "m_nSerializePoseRecipeVersionAG2"
+            ],
+            [
+              9,
+              0,
+              "m_animationController"
+            ]
+          ]
+        }
+      ]
+    },
+    "genuine": {
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\stationary-ct-fast-switch-control-2000946-v1\\source-control.dem",
+        "bytes": 601282,
+        "sha256": "AE1A4AAC92B3B06D3A022CCFCEB09AC01E93474E3EBB4C3FB1189A3345BA9E3A"
+      },
+      "fields": [
+        {
+          "serializer": "CBodyComponentBaseAnimGraph",
+          "serializer_version": 0,
+          "field": "m_SerializePoseRecipeAG2Dynamic",
+          "descriptor": [
+            [
+              1,
+              0,
+              "CNetworkUtlVectorBase< uint8 >"
+            ],
+            [
+              2,
+              0,
+              "m_SerializePoseRecipeAG2Dynamic"
+            ],
+            [
+              9,
+              0,
+              "m_animationController"
+            ],
+            [
+              10,
+              0,
+              "fixed8"
+            ]
+          ]
+        },
+        {
+          "serializer": "CBodyComponentBaseAnimGraph",
+          "serializer_version": 0,
+          "field": "m_nSerializePoseRecipeAG2ActiveSlot",
+          "descriptor": [
+            [
+              1,
+              0,
+              "uint32"
+            ],
+            [
+              2,
+              0,
+              "m_nSerializePoseRecipeAG2ActiveSlot"
+            ],
+            [
+              9,
+              0,
+              "m_animationController"
+            ]
+          ]
+        },
+        {
+          "serializer": "CBodyComponentBaseAnimGraph",
+          "serializer_version": 0,
+          "field": "m_nSerializePoseRecipeVersionAG2",
+          "descriptor": [
+            [
+              1,
+              0,
+              "int32"
+            ],
+            [
+              2,
+              0,
+              "m_nSerializePoseRecipeVersionAG2"
+            ],
+            [
+              9,
+              0,
+              "m_animationController"
+            ]
+          ]
+        },
+        {
+          "serializer": "CBodyComponentBaseAnimGraph",
+          "serializer_version": 1,
+          "field": "m_SerializePoseRecipeAG2Dynamic",
+          "descriptor": [
+            [
+              1,
+              0,
+              "CNetworkUtlVectorBase< uint8 >"
+            ],
+            [
+              2,
+              0,
+              "m_SerializePoseRecipeAG2Dynamic"
+            ],
+            [
+              9,
+              0,
+              "m_animationController"
+            ],
+            [
+              10,
+              0,
+              "fixed8"
+            ]
+          ]
+        },
+        {
+          "serializer": "CBodyComponentBaseAnimGraph",
+          "serializer_version": 1,
+          "field": "m_nSerializePoseRecipeAG2ActiveSlot",
+          "descriptor": [
+            [
+              1,
+              0,
+              "uint32"
+            ],
+            [
+              2,
+              0,
+              "m_nSerializePoseRecipeAG2ActiveSlot"
+            ],
+            [
+              9,
+              0,
+              "m_animationController"
+            ]
+          ]
+        },
+        {
+          "serializer": "CBodyComponentBaseAnimGraph",
+          "serializer_version": 1,
+          "field": "m_nSerializePoseRecipeVersionAG2",
+          "descriptor": [
+            [
+              1,
+              0,
+              "int32"
+            ],
+            [
+              2,
+              0,
+              "m_nSerializePoseRecipeVersionAG2"
+            ],
+            [
+              9,
+              0,
+              "m_animationController"
+            ]
+          ]
+        },
+        {
+          "serializer": "CBodyComponentBaseAnimGraph",
+          "serializer_version": 2,
+          "field": "m_SerializePoseRecipeAG2Dynamic",
+          "descriptor": [
+            [
+              1,
+              0,
+              "CNetworkUtlVectorBase< uint8 >"
+            ],
+            [
+              2,
+              0,
+              "m_SerializePoseRecipeAG2Dynamic"
+            ],
+            [
+              9,
+              0,
+              "m_animationController"
+            ],
+            [
+              10,
+              0,
+              "fixed8"
+            ]
+          ]
+        },
+        {
+          "serializer": "CBodyComponentBaseAnimGraph",
+          "serializer_version": 2,
+          "field": "m_nSerializePoseRecipeAG2ActiveSlot",
+          "descriptor": [
+            [
+              1,
+              0,
+              "uint32"
+            ],
+            [
+              2,
+              0,
+              "m_nSerializePoseRecipeAG2ActiveSlot"
+            ],
+            [
+              9,
+              0,
+              "m_animationController"
+            ]
+          ]
+        },
+        {
+          "serializer": "CBodyComponentBaseAnimGraph",
+          "serializer_version": 2,
+          "field": "m_nSerializePoseRecipeVersionAG2",
+          "descriptor": [
+            [
+              1,
+              0,
+              "int32"
+            ],
+            [
+              2,
+              0,
+              "m_nSerializePoseRecipeVersionAG2"
+            ],
+            [
+              9,
+              0,
+              "m_animationController"
+            ]
+          ]
+        },
+        {
+          "serializer": "CBodyComponentBaseAnimGraph",
+          "serializer_version": 3,
+          "field": "m_SerializePoseRecipeAG2Dynamic",
+          "descriptor": [
+            [
+              1,
+              0,
+              "CNetworkUtlVectorBase< uint8 >"
+            ],
+            [
+              2,
+              0,
+              "m_SerializePoseRecipeAG2Dynamic"
+            ],
+            [
+              9,
+              0,
+              "m_animationController"
+            ],
+            [
+              10,
+              0,
+              "fixed8"
+            ]
+          ]
+        },
+        {
+          "serializer": "CBodyComponentBaseAnimGraph",
+          "serializer_version": 3,
+          "field": "m_nSerializePoseRecipeAG2ActiveSlot",
+          "descriptor": [
+            [
+              1,
+              0,
+              "uint32"
+            ],
+            [
+              2,
+              0,
+              "m_nSerializePoseRecipeAG2ActiveSlot"
+            ],
+            [
+              9,
+              0,
+              "m_animationController"
+            ]
+          ]
+        },
+        {
+          "serializer": "CBodyComponentBaseAnimGraph",
+          "serializer_version": 3,
+          "field": "m_nSerializePoseRecipeVersionAG2",
+          "descriptor": [
+            [
+              1,
+              0,
+              "int32"
+            ],
+            [
+              2,
+              0,
+              "m_nSerializePoseRecipeVersionAG2"
+            ],
+            [
+              9,
+              0,
+              "m_animationController"
+            ]
+          ]
+        },
+        {
+          "serializer": "CCSPlayer_WeaponServices",
+          "serializer_version": 0,
+          "field": "m_hActiveWeapon",
+          "descriptor": [
+            [
+              1,
+              0,
+              "CHandle< CBasePlayerWeapon >"
+            ],
+            [
+              2,
+              0,
+              "m_hActiveWeapon"
+            ],
+            [
+              9,
+              0,
+              ""
+            ],
+            [
+              12,
+              0,
+              "ehandle"
+            ]
+          ]
+        }
+      ]
+    },
+    "original": {
+      "source": {
+        "path": "D:\\_codex_migration\\demo-upgrader-20261028\\portable\\drive-D\\December24\\1-000c7846-8d63-4884-9805-223186f7018d_r22.dem",
+        "bytes": 21434325,
+        "sha256": "0B21DFAEBA3FE50AB26F3F548D6D6B2DB8639627BEAE370D9930A628B8B180E8"
+      },
+      "fields": [
+        {
+          "serializer": "CCSPlayer_WeaponServices",
+          "serializer_version": 0,
+          "field": "m_hActiveWeapon",
+          "descriptor": [
+            [
+              1,
+              0,
+              "CHandle< CBasePlayerWeapon >"
+            ],
+            [
+              2,
+              0,
+              "m_hActiveWeapon"
+            ],
+            [
+              9,
+              0,
+              ""
+            ],
+            [
+              12,
+              0,
+              "ehandle"
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "original_full_report": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\recipe-epoch-source-descriptors-2000946-v1.json",
+    "bytes": 659718,
+    "sha256": "EECB7B4FC81DC2DEF9043227E67FB1C7AE662E434FC4F9B285E272B58FC10EDD"
+  },
+  "exact_full_report_archive": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\recipe-epoch-source-descriptors-2000946-v1.json.gz",
+    "bytes": 11013,
+    "sha256": "D7A0ED5A370356DA45387FC603085759533CBA34098A88934EE4BEC8F35C1390"
+  },
+  "archive_restore_verified": true,
+  "findings": [
+    "The selected active-weapon descriptor is exactly identical in the original old demo,current candidate and genuine recording.",
+    "The genuine current AG2 dynamic-vector descriptor declares fixed8;the converted candidate uses the default encoder. Exact native-to-recorded byte matches demonstrate successful decoding in these observed windows. No causal interpolation/prediction claim follows from this static difference."
+  ]
+}

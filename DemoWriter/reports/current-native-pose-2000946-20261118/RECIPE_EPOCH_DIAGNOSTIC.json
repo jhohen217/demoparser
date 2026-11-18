@@ -1,0 +1,315 @@
+{
+  "schema": "native-recipe-epoch-progress.2000946.v1",
+  "producer": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\checkpoint-recipe-epochs-2000946-v1.py",
+    "bytes": 8909,
+    "sha256": "64B1A079D0CCA403A286B5101A6403444AD893B57A9E65E0DE95F6A6DB29957C"
+  },
+  "plan": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\native-recipe-epoch-diagnostic-2000946-v4.plan.json",
+    "bytes": 4213,
+    "sha256": "FA1F65C7F8E0DEF962CD2C941D7C4C4ED6EE3B3FE92740E25CCF5314E86BF557"
+  },
+  "prototype_source_archive": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\recipe-epoch-current-pawn95-2000946-v1\\source-repair-archive.json",
+    "bytes": 1598,
+    "sha256": "595E17E24492A8A0610FF3D532330314D215ED72C3C89E3C634E7C4F61E58FAC"
+  },
+  "owned_runs": [
+    {
+      "report": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\recipe-epoch-current-pawn95-2000946-v1\\result.json",
+        "bytes": 44577,
+        "sha256": "FF7CB4F7F34F7D53975E45D1F6726E0557F410425BB69E32272061C8DB765F8F"
+      },
+      "state": "failed",
+      "failures": [
+        "Requested native weapon-state witness was not collected: [{'index': 95, 'source_wire_handle': 5357663, 'error': 'Recipe/pose observation crossed a native frame or clock'}]"
+      ],
+      "exit_code": 0,
+      "accepted_paused_actors": 0,
+      "paused_errors": [
+        {
+          "tick": 1675,
+          "errors": [
+            {
+              "index": 95,
+              "source_wire_handle": 5357663,
+              "error": "Recipe/pose observation crossed a native frame or clock"
+            }
+          ]
+        }
+      ],
+      "accepted_running_frames": 0,
+      "source_runtime_controls_restored": true,
+      "alias_removed": true,
+      "forced_termination": false
+    },
+    {
+      "report": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\recipe-epoch-current-pawn95-2000946-v2\\result.json",
+        "bytes": 44572,
+        "sha256": "EFCB96474F65D253F7D9A6218A2A91E69A2C93046DD75633418540CED4B09885"
+      },
+      "state": "failed",
+      "failures": [
+        "Requested native weapon-state witness was not collected: [{'index': 95, 'source_wire_handle': 5357663, 'error': 'Fast pose/frame changed across paired reads'}]"
+      ],
+      "exit_code": 0,
+      "accepted_paused_actors": 0,
+      "paused_errors": [
+        {
+          "tick": 1675,
+          "errors": [
+            {
+              "index": 95,
+              "source_wire_handle": 5357663,
+              "error": "Fast pose/frame changed across paired reads"
+            }
+          ]
+        }
+      ],
+      "accepted_running_frames": 0,
+      "source_runtime_controls_restored": true,
+      "alias_removed": true,
+      "forced_termination": false
+    },
+    {
+      "report": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\recipe-epoch-current-pawn95-2000946-v3\\result.json",
+        "bytes": 2262075,
+        "sha256": "79DC73580F7CF6C65824754ED77C310BE3F0E561F61C8803C45ABD261E08F9FA"
+      },
+      "state": "observations_collected",
+      "failures": [],
+      "exit_code": 0,
+      "accepted_paused_actors": 1,
+      "paused_errors": [],
+      "accepted_running_frames": 431,
+      "source_runtime_controls_restored": true,
+      "alias_removed": true,
+      "forced_termination": false
+    },
+    {
+      "report": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\recipe-epoch-ct-switch-reference-2000946-v3\\result.json",
+        "bytes": 32727,
+        "sha256": "C923248DC84CFA37A769ACA37CF6A4338B94A17FE98887A5665EB73C56D7E690"
+      },
+      "state": "failed",
+      "failures": [
+        "Requested native weapon-state witness was not collected: [{'index': 421, 'source_wire_handle': 8323493, 'error': 'Task wire-state changed across paired reads'}]"
+      ],
+      "exit_code": 0,
+      "accepted_paused_actors": 0,
+      "paused_errors": [
+        {
+          "tick": 999,
+          "errors": [
+            {
+              "index": 421,
+              "source_wire_handle": 8323493,
+              "error": "Task wire-state changed across paired reads"
+            }
+          ]
+        }
+      ],
+      "accepted_running_frames": 0,
+      "source_runtime_controls_restored": true,
+      "alias_removed": true,
+      "forced_termination": false
+    },
+    {
+      "report": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\recipe-epoch-ct-switch-reference-2000946-v4\\result.json",
+        "bytes": 3305613,
+        "sha256": "E9F6FBEE18EF01FEA9540DADA63DCF642B7C2A416FD0C488BD6415FDBD16CDF5"
+      },
+      "state": "observations_collected",
+      "failures": [],
+      "exit_code": 0,
+      "accepted_paused_actors": 0,
+      "paused_errors": [
+        {
+          "tick": 999,
+          "errors": [
+            {
+              "index": 421,
+              "source_wire_handle": 8323493,
+              "error": "Task wire-state changed across paired reads"
+            }
+          ]
+        },
+        {
+          "tick": 1244,
+          "errors": [
+            {
+              "index": 421,
+              "source_wire_handle": 8323493,
+              "error": "Fast pose/frame changed across paired reads"
+            }
+          ]
+        },
+        {
+          "tick": 1491,
+          "errors": [
+            {
+              "index": 421,
+              "source_wire_handle": 8323493,
+              "error": "Fast pose/frame changed across paired reads"
+            }
+          ]
+        },
+        {
+          "tick": 1736,
+          "errors": [
+            {
+              "index": 421,
+              "source_wire_handle": 8323493,
+              "error": "Recipe/pose frame/clock changed across paired reads"
+            }
+          ]
+        },
+        {
+          "tick": 1985,
+          "errors": [
+            {
+              "index": 421,
+              "source_wire_handle": 8323493,
+              "error": "Task wire-state changed across paired reads"
+            }
+          ]
+        }
+      ],
+      "accepted_running_frames": 991,
+      "source_runtime_controls_restored": true,
+      "alias_removed": true,
+      "forced_termination": false
+    }
+  ],
+  "exact_packet_recipe_lookups": [
+    {
+      "report": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\recipe-epoch-current-pawn95-2000946-v3.epochs.json",
+        "bytes": 147626,
+        "sha256": "5554F3B72126E5771246E453A1341947F8AFD91AB6892BD84ADCB8A50889AD74"
+      },
+      "accepted_frames": 208,
+      "classifications": {
+        "exact_recipe_single_packet": 208
+      },
+      "unambiguous_resident_identity_frames": 208,
+      "exact_unique_readhead_recipe_frames": 208,
+      "native_version_counts": {
+        "2": 72,
+        "65538": 136
+      },
+      "joint_counts": [
+        {
+          "classification": "exact_recipe_single_packet",
+          "recipe_minus_demo_readhead": 0,
+          "native_global_minus_packet_server_tick": 0,
+          "frames": 104
+        },
+        {
+          "classification": "exact_recipe_single_packet",
+          "recipe_minus_demo_readhead": 0,
+          "native_global_minus_packet_server_tick": 1,
+          "frames": 104
+        }
+      ]
+    },
+    {
+      "report": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\recipe-epoch-ct-switch-reference-2000946-v4.epochs.json",
+        "bytes": 691181,
+        "sha256": "0BFF7B436566826A3DBE17047572891C76118C7B13CA6DC0638EA388F6F4891A"
+      },
+      "accepted_frames": 991,
+      "classifications": {
+        "exact_recipe_single_packet": 868,
+        "exact_recipe_native_held_disagrees": 123
+      },
+      "unambiguous_resident_identity_frames": 868,
+      "exact_unique_readhead_recipe_frames": 991,
+      "native_version_counts": {
+        "65539": 991
+      },
+      "joint_counts": [
+        {
+          "classification": "exact_recipe_native_held_disagrees",
+          "recipe_minus_demo_readhead": 0,
+          "native_global_minus_packet_server_tick": 0,
+          "frames": 47
+        },
+        {
+          "classification": "exact_recipe_native_held_disagrees",
+          "recipe_minus_demo_readhead": 0,
+          "native_global_minus_packet_server_tick": 1,
+          "frames": 76
+        },
+        {
+          "classification": "exact_recipe_single_packet",
+          "recipe_minus_demo_readhead": 0,
+          "native_global_minus_packet_server_tick": 0,
+          "frames": 457
+        },
+        {
+          "classification": "exact_recipe_single_packet",
+          "recipe_minus_demo_readhead": 0,
+          "native_global_minus_packet_server_tick": 1,
+          "frames": 407
+        },
+        {
+          "classification": "exact_recipe_single_packet",
+          "recipe_minus_demo_readhead": 0,
+          "native_global_minus_packet_server_tick": 2,
+          "frames": 4
+        }
+      ]
+    }
+  ],
+  "all1199recipes_match_exactly_one_readhead_packet": true,
+  "source_descriptor_comparison": {
+    "path": "D:\\demoparser\\DemoWriter\\reports\\current-native-pose-2000946-20261118\\RECIPE_EPOCH_SOURCE_DESCRIPTORS.json",
+    "bytes": 17816,
+    "sha256": "663F5F70BF264BC4C6C31FFBE6FF96B6F1EBCAEC23C43FCF6F68CDF79EDA8C3A"
+  },
+  "earlier_independent_reference_model_cache_observation": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\stationary-ct-fast-switch-reference-2000946-v1\\result.json",
+    "bytes": 7401576,
+    "sha256": "E7D6793FDC225A9422CFAA5F43B53AF61995D3EB15B8C0A7D68B46372F240A62"
+  },
+  "findings": [
+    "Complete native recipe bytes,version and active slot identify one recorded packet at the unchanged demo readhead in all208candidate focus rows and991genuine-control rows.",
+    "All208candidate rows have the held identity from that exact recipe packet. In the genuine recording123of991rows expose a different live held identity despite exact recipe matching. No row is removed and no clock offset is fitted.",
+    "This separates current resident recipe state from the live held-weapon observation. Cached bone evaluation/interpolation time remains unqualified. The native genuine disagreement is not evidence that every converter weapon mismatch is harmless.",
+    "The first two candidate diagnostics and first reference diagnostic collected zero running poses and remain failed. Existing temporal retries and a30FPS/one-eighth playback collection policy permitted stable accepted running brackets.",
+    "The successful genuine recipe study accepted991running brackets but zero paused actor snapshots;all five paused errors remain recorded. It is not a paused pose/cache qualification. The earlier exact same genuine DEM has a separate five-point SAS/resource/cache check.",
+    "No candidate DEM bytes,source model,body synthesis rule,metric tolerance or production gate was changed."
+  ],
+  "tests": {
+    "passed": 17,
+    "command": "python -B -m unittest tools.upgrader.test_audit_native_recipe_epochs_v1 tools.upgrader.current_capture_2000939.test_readonly_recipe_epoch_2000946_v1 tools.upgrader.current_capture_2000939.test_readonly_clocked_pose_2000946_v1 tools.upgrader.current_capture_2000939.test_streaming_pose_host_2000946_v1 tools.upgrader.test_readonly_pose_metrics_v1"
+  },
+  "next": [
+    "Inspect independently schema-bound simulation,animation and previous-update tick fields. Existing current schema candidates include C_BaseEntity.m_nSimulationTick(0x390),m_flAnimTime(0x3b4),m_flSimulationTime(0x3b8),and CBaseAnimGraphController.m_nPrevAnimUpdateTick(0xd4). Their native types,semantics and relationship to cached poses must be established before treating them as an evaluation timestamp.",
+    "Use exact recipe epochs to preserve packet provenance in future body diagnostics;keep live held identity as a separate unresolved check rather than shifting labels or discarding mismatches.",
+    "Complete three entry seams using distinct held-out recordings and fresh candidate runs under frozen qualified timing rules. Prepared Phoenix AK/AWP control plans remain unrun.",
+    "Finish original full-upgrader requirements:openings,source clip/time/opaque generation,actions/lifecycle,first-person/HUD/weapon/skins/material/map rules,production integration,independent full old matches and user promotion decision."
+  ],
+  "retention_reason": "Current431/991frame recipe-bearing observations and compact byte-epoch lookup reports are active reproducible evidence for the equip-phase investigation. Three failed run receipts and the exact old reader/matcher source archive preserve failure provenance. Full repeated static descriptors are superseded by a compact comparison and verified exact gzip. Temporary per-query field files were removed normally;no full raw field dump files,frames or runtime copies were retained.",
+  "candidate_unchanged": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\opening-history-body-cohort-2000946-v1\\candidate.dem",
+    "bytes": 23549277,
+    "sha256": "B32E2A5F1A98E294B2D849AAC093197D0748BB67D101DBA9DB8B9B9489671A14"
+  },
+  "frames_saved": 0,
+  "dll_injection": false,
+  "process_memory_writes": 0,
+  "engine_function_calls": 0,
+  "bone_evaluation_epoch_qualified": false,
+  "new_three_entry_seams_qualified": false,
+  "full_converter_qualified": false,
+  "promoted": false
+}

@@ -1,0 +1,18 @@
+{
+  "schema": "native-recipe-epoch-retention.2000946.v1",
+  "plan": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\recipe-epoch-descriptor-retirement-2000946-v1.plan.json",
+    "bytes": 890,
+    "sha256": "CE8CB7145607F4A1AC18B02819E0AA30EE122B31E0857BBE15A7A4F32B819185"
+  },
+  "result": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\recipe-epoch-descriptor-retirement-2000946-v1.result.json",
+    "bytes": 775,
+    "sha256": "7D62E974A143451803782151E8997202A44F096E836306E9A8F8C651A7F4CC0C"
+  },
+  "retired_bytes": 659718,
+  "verified_exact_archive_bytes": 11013,
+  "drive_free_bytes": 320400396288,
+  "retention_reason": "Preserve current recipe-bearing native observations,byte lookup reports,genuine SourceTV,canonical candidate,current source/plans and failed-run provenance for component-time work. Temporary source-field query files were deleted normally. The redundant repeated descriptor report is preserved as a verified exact gzip plus a compact source comparison. No frames or runtime trees were generated.",
+  "originals_and_active_work_preserved": true
+}
