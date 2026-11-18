@@ -1,0 +1,229 @@
+{
+  "schema": "draw-context-and-known-prefix-progress.2000946.v1",
+  "producer": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\finalize-draw-context-progress-2000946-v1.py",
+    "bytes": 6106,
+    "sha256": "68716C5EC53FC8EF1C70E1696472D415EC2B723ADF493F315BAADB35CFA34265"
+  },
+  "context_inspection": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\three-entry-encoded-action-contexts-2000946-v1.json",
+    "bytes": 45286,
+    "sha256": "7E557370D81E011DF2CD73E1225E7F741D034B5660EC972D2EC4396DDD7748D4"
+  },
+  "source_capture_plans": [
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-ak-draw-training-2000946-v1.plan.json",
+      "bytes": 2260,
+      "sha256": "06B7D9E27C9ACA655D9E30DCAEA7A6C0A5AD4AEAE16367E51C36677014E5E6BC"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-ak-draw-high-training-2000946-v1.plan.json",
+      "bytes": 2178,
+      "sha256": "DFA7E05E86D42FAC25B1B08E2862E98A45496C3574DC443774E3E4D50ECE6823"
+    }
+  ],
+  "calibration": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-observer-time-ak-draw-entry-seam-2000946-v1.calibration.json",
+    "bytes": 37083,
+    "sha256": "D5C061BBFF7C4529EFABA522CFA67BC2AAA8362C144023DC0D1CB54E08BBA55D"
+  },
+  "design": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-observer-time-ak-draw-entry-seam-2000946-v1.design.json",
+    "bytes": 11937,
+    "sha256": "EDD7723E529896FC169464402BBC474ED760EB92A59E254641AD612FEF72552C"
+  },
+  "covered_training_pairs": 492,
+  "reference_native_samples": 4432,
+  "independent_control": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-ak-draw-independent-2000946-v1.comparison.json",
+    "bytes": 980965,
+    "sha256": "6FDB0C3F4CED85469FE69E0B4813FB67231CB7AD3F2A36D64B155E0961087169"
+  },
+  "independent_required_pairs": 234,
+  "independent_passed_pairs": 234,
+  "independent_native_samples": 2034,
+  "original_candidate_gate": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-current-pawn152-draw-2000946-v1.comparison.json",
+    "bytes": 109965,
+    "sha256": "ED45F6F5C47CE5793D59B04B35314FBCA5F9F4267AFEE078701D9AEE9CD4FCF7"
+  },
+  "controlled_ablation": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\pawn152-aim-extension-cutover-diagnosis-2000946-v1.json",
+    "bytes": 357225,
+    "sha256": "F9CEEEC49EF2DBCC69643D878C128AB24A0B3AD34C32049D8FC4F0573E5BF055"
+  },
+  "context_only_gate": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-known-context-pawn152-2000946-v1.comparison.json",
+    "bytes": 109903,
+    "sha256": "767A83151AEE540A1EDD5AEE08114E4EFAF7DC925351C58DA827CD76695B4E3D"
+  },
+  "known_prefix_gate": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-known-prefix-pawn152-2000946-v2.comparison.json",
+    "bytes": 109851,
+    "sha256": "F54AA8A7299A08C955DFD7B221F8717447D2AD47062473A0E748A787C12675BC"
+  },
+  "known_prefix_construction": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\opening-known-scalar-prefix-2000946-v2\\result.json",
+    "bytes": 6550,
+    "sha256": "E77FDF71C707B5BC6022BBE3134E8DFE27E18DBC7FA3527F0E778ED16B19C1A5"
+  },
+  "revised_candidate": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\opening-known-scalar-prefix-2000946-v2\\candidate.dem",
+    "bytes": 23580909,
+    "sha256": "6BEF28C503E2535F499B0D9B73846E549A3708DDFB3A6E5EB4EAB6F53796D72C"
+  },
+  "prior_candidate": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\opening-history-body-cohort-2000946-v1\\candidate.dem",
+    "bytes": 23549277,
+    "sha256": "B32E2A5F1A98E294B2D849AAC093197D0748BB67D101DBA9DB8B9B9489671A14"
+  },
+  "tick451_original_raw_metrics": {
+    "root_relative_max_bone_step": 8.039833445145053,
+    "root_relative_max_angle_degrees": 41.51134470847704,
+    "root_relative_max_joint_step": 7.63782923494556,
+    "root_relative_max_joint_angle_degrees": 41.51134470847704
+  },
+  "tick451_revised_raw_metrics": {
+    "root_relative_max_bone_step": 5.294059594608447,
+    "root_relative_max_angle_degrees": 18.060071527997124,
+    "root_relative_max_joint_step": 1.7345123708988086,
+    "root_relative_max_joint_angle_degrees": 9.000312396787402
+  },
+  "known_field_first_emission": {
+    "hand": 115,
+    "action": 121,
+    "context": 409,
+    "full_extension": 450
+  },
+  "rebuilt_prefix_rows": 335,
+  "events_preserved": 768,
+  "native_observations": [
+    {
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-current-pawn152-draw-2000946-v1\\result.json",
+        "bytes": 2426939,
+        "sha256": "C020D8C3B1A846C6FB51B537C55B15D9441DAEDEFFB33DB0FF9F02DE5C062D5D"
+      },
+      "recipe_epochs": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-current-pawn152-draw-2000946-v1.epochs.json",
+        "bytes": 153297,
+        "sha256": "C36E8389E4801CDBD2F4C60F48A396F9045481B7CF1AD080ED03752D68764DDF"
+      },
+      "component_state": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-current-pawn152-draw-2000946-v1.component-state.json",
+        "bytes": 121058,
+        "sha256": "B46B9C05F3EAFE0122858386A4BFC8C489504352124BE972671C0265950F9FAC"
+      },
+      "running_samples": 217,
+      "native_closed": true
+    },
+    {
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-pawn152-before-cohort-2000946-v1\\result.json",
+        "bytes": 2446640,
+        "sha256": "D0232A0EF9611B4CD93965233EC1FA13793B834529185E1DD304F41221311E79"
+      },
+      "recipe_epochs": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-pawn152-before-cohort-2000946-v1.epochs.json",
+        "bytes": 154382,
+        "sha256": "CDDB8991068951117C67331AF94B74ED3C38294A750D7926882E198170D2AE44"
+      },
+      "component_state": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-pawn152-before-cohort-2000946-v1.component-state.json",
+        "bytes": 122137,
+        "sha256": "8092C8132814B72D8ECC096CF1C2CC52EA88633C31056A8BF8C55471CC929970"
+      },
+      "running_samples": 219,
+      "native_closed": true
+    },
+    {
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-pawn152-extension-ablation-2000946-v1\\result.json",
+        "bytes": 2557376,
+        "sha256": "B2FC67F99BB32891B8CFC787F03188DA0A5A73CD736701D317381BDC0C1C2E5A"
+      },
+      "recipe_epochs": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-pawn152-extension-ablation-2000946-v1.epochs.json",
+        "bytes": 161252,
+        "sha256": "E8BF70101263111AF1E26C20DAFD6A39E3E56F8EFFF0B108DF9587A97C6551DC"
+      },
+      "component_state": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-pawn152-extension-ablation-2000946-v1.component-state.json",
+        "bytes": 127553,
+        "sha256": "AAF18462175F1847DA94641591826BEBFF453EE03A825D6C78961E748914BA1A"
+      },
+      "running_samples": 229,
+      "native_closed": true
+    },
+    {
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-known-context-pawn152-2000946-v1\\result.json",
+        "bytes": 2577026,
+        "sha256": "FA67676CADA276E0177D7C641CD69A18E447473024CB8BB2DFC1921F6569BA89"
+      },
+      "recipe_epochs": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-known-context-pawn152-2000946-v1.epochs.json",
+        "bytes": 162904,
+        "sha256": "994828591D15A069A80C138BAA8A3658BF87850837CA800E78991D4993ADEE80"
+      },
+      "component_state": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-known-context-pawn152-2000946-v1.component-state.json",
+        "bytes": 128621,
+        "sha256": "DFB5152B6CC4E5D39134FB3282B71270D238DF76E1D39DB21D51BC84B53CF12D"
+      },
+      "running_samples": 231,
+      "native_closed": true
+    },
+    {
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-known-prefix-pawn152-2000946-v2\\result.json",
+        "bytes": 2673779,
+        "sha256": "4E5742273882570FE7557F2EA4BEB049E30B7A4F53DE174E13FE99079C6A2501"
+      },
+      "recipe_epochs": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-known-prefix-pawn152-2000946-v2.epochs.json",
+        "bytes": 169096,
+        "sha256": "EB51DD1BE7B107FEDFE6BD5361470766B7623A93D7FBBE33E7C390FB0D10A6D3"
+      },
+      "component_state": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\component-seam-known-prefix-pawn152-2000946-v2.component-state.json",
+        "bytes": 133478,
+        "sha256": "2ABC6D15B350B1D55B743E9546553764BEE445E7A0D041109E8C93E0C83CA416"
+      },
+      "running_samples": 240,
+      "native_closed": true
+    }
+  ],
+  "independent_decoded_aim": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-ak-source-relative-aim-2000946-v1.json",
+    "bytes": 22082,
+    "sha256": "8D17AD431BCD9078AE6DCFC8E9164984B0EC3ED88F29D3455589CC922961269C"
+  },
+  "source_reference_caveat": "The inspected independent genuine control has zero source eye/body yaw offset and decoded Aim yaw32768 throughout its32-label first window. Candidate source eye/body yaw offsets range3.22..48.70degrees across the retained428..459window. The unchanged baseline also fails earlier eye-target distances. This is a reference/context difference, not proof of the cause of every failed pair or permission to discard helper bones.",
+  "tests": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\opening-known-prefix-focused-tests-2000946-v1.log",
+    "bytes": 170,
+    "sha256": "1A67D27009924BC039E4067EE014CB3AFA96C32F48959730C1CCBBC4223CF932"
+  },
+  "focused_tests_passed": 71,
+  "temporary_cleanup": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\opening-known-prefix-temporary-retention-2000946-v1.json",
+    "bytes": 355,
+    "sha256": "526747D046A0806A3C57253956179F1C3042C3EC940CE63CE6C962BBC78B9622"
+  },
+  "retention": "Keep exact draw sources,training parent and verified projections,calibration,independent input,failed gates and A/B candidates: current verifiers require their original byte identities. The temporary topology CSV and per-build raw exports/queries were deleted after checked compact reports. No frames or copied runtime/DLL trees.",
+  "next_steps": [
+    "Preserve the failed19-pair gate. Establish matched relative-aim/body-turn references; the current controls have no nonzero relative-yaw task input. Do not widen limits or remove eye_target to make the current result pass.",
+    "Validate the new115/121known-field admission boundaries and full EOF/seeks on the v2candidate; only428..459has been played on it. KeepB32Eas the prior fully played baseline.",
+    "Apply independently known fields to the other two opening actors only after their own source and native checks,then qualify AWP and SAS/knife entry seams.",
+    "Finish unresolved prefixes/full clip-time-topology-opaque generation,six FP gaps,weapon/HUD/economy/skin/map/material/audio/grip/rendering rules,production upgrade_demo.py integration and independent old matches; commit source and seek user promotion only after all requirements pass."
+  ],
+  "original_gate_or_limits_changed": false,
+  "frames_saved": 0,
+  "dll_injection": false,
+  "bone_evaluation_timestamp_qualified": false,
+  "renderer_qualified": false,
+  "goal_active": true,
+  "conversion_qualified": false,
+  "promoted": false
+}
