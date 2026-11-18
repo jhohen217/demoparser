@@ -1,0 +1,186 @@
+{
+  "schema": "current-classifier-seven-pawn-body-progress.2000945.v1",
+  "classifier_equivalence": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\current-aim-classifier-equivalence-2000945-v1.json",
+    "bytes": 24572,
+    "sha256": "703F8DF0080205FB776FC9430555A5E25BEE5F1BDF272EAB0587696F7C40223B"
+  },
+  "current_classifier_profile": {
+    "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\aim_weapon_context_2000945_v1.json",
+    "bytes": 40230,
+    "sha256": "7E5EDBB2C938A7E701E6E5F64ABFB475CFD9EC0DCEEF4A5C3FA669B199E88E3E"
+  },
+  "modeled_weapon_names": 66,
+  "classifier_instruction_count": 123,
+  "classifier_branches": 32,
+  "named_token_loads": 32,
+  "classifier_method": "Unique full native lookup; every internal branch target/output-store immediate retained; each RIP token resolved through its current named initializer; all67weapon VData roots exactly agree; cold store is bound to named CNmAimCSNode. No native call.",
+  "six_pawn_build": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\single-life-body-cohort-2000945-v1\\result.json",
+    "bytes": 12535,
+    "sha256": "A78BFB9E91267E3D1615D84B27195F7BB43948DB18D044714AE281CAFFD5C7C2"
+  },
+  "all_pawn_native_audit": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\all-pawn-cohort-native-2000945-v1.audit.json",
+    "bytes": 25755,
+    "sha256": "E66457B85BA9E351AC604024FC0BCB45D838899170485224496CC7CEA6089F02"
+  },
+  "native_all_pawn_observations": 30,
+  "source_weapon_item_subclass_health_and_resident_bytes_exact": true,
+  "physical_agent_rigs": [
+    [
+      "agents/models/ctm_sas/ctm_sas.vmdl",
+      94
+    ],
+    [
+      "agents/models/tm_balkan/tm_balkan_variantg.vmdl",
+      86
+    ],
+    [
+      "agents/models/tm_phoenix/tm_phoenix.vmdl",
+      86
+    ]
+  ],
+  "genuine_conditional_overlay_audit": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\genuine-overlay-2000945-v1\\result.json",
+    "bytes": 11545,
+    "sha256": "65ADF1B5DF0D54359DC93FEF6C6FC04DD5CE0F51459F473FA2452D91CE19FB7A"
+  },
+  "conditional_overlay_rows": 1544,
+  "conditional_overlay_fields": 10808,
+  "conditional_overlay_mismatches": 0,
+  "history_convergence": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\pawn213-history-convergence-2000945-v2\\result.json",
+    "bytes": 33031,
+    "sha256": "CFDCFDFB572E6F339C7CBEBAE5C1E39E4290F3FF0BDE14AF67A01E236F1A852B"
+  },
+  "history_seed_variants": 68,
+  "last_divergent_source_tick": 608,
+  "stable_source_prefix_updates": 602,
+  "history_build": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\pawn213-history-body-aim-2000945-v1\\result.json",
+    "bytes": 4368,
+    "sha256": "BB518BF28F8915057E0237AC49BC91E6C9D1EB0921DF9D2CA85A6466EE4BF84E"
+  },
+  "history_native_audit": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\pawn213-history-native-2000945-v1.audit.json",
+    "bytes": 16885,
+    "sha256": "AC382B23EC4B5C0BE05D9B78D83C235DB703BFAD402F9DC9F11CFA86DA2C8599"
+  },
+  "history_rows": 5345,
+  "history_native_observations": 7,
+  "source_opening_warmup_unmodified": 634,
+  "dead_gap_unmodified": [
+    693,
+    1280
+  ],
+  "one_pass_composition": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\seven-pawn-one-pass-body-2000945-v1\\result.json",
+    "bytes": 2200,
+    "sha256": "AED1D5539E0BD001C04C8D4578A81BF0F01C6EF3AE138A65EAC66F16B84A60B0"
+  },
+  "current_candidate": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\seven-pawn-one-pass-body-2000945-v1\\candidate.dem",
+    "bytes": 21893336,
+    "sha256": "81B18013361FD54F3D248435B849557515061D1099582F7EA29DF6FF88C21414"
+  },
+  "one_pass_source": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-timing-timeline-pilot-2000943-v9\\pilot.dem",
+    "bytes": 19017405,
+    "sha256": "A1CC8DCA2403BB6E01AD60D709EC3AB1E0BCE4616D82F207F5DCA538BDF7B968"
+  },
+  "reconstructed_body_rows": 24488,
+  "one_pass_scheduled_scalars": 960766,
+  "eof_and_nine_seeks": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\pawn213-history-body-playback-2000945-v1\\result.json",
+    "bytes": 64722,
+    "sha256": "470978B21A7AD2BBCFB30B96F785D1DD0AFFE7329DF134B1B9204A7709F251B7"
+  },
+  "cutover_diagnostics": [
+    {
+      "previous": 634,
+      "current": 635,
+      "metrics": {
+        "pawn": 213,
+        "pawn_wire_handle": 14975189,
+        "active_weapon_wire_handle": 16401314,
+        "pawn_model": "agents/models/tm_balkan/tm_balkan_variantg.vmdl",
+        "weapon_model": "weapons/models/knife/knife_default_t/weapon_knife_default_t.vmdl",
+        "bone_order_sha256": "B3D7046B278C307F6B36A87B48EC9B61412891D9EB561C8CB767912DBEC359E2",
+        "pawn_root": [
+          -1079.3585205078125,
+          -1079.9449462890625,
+          -415.96875
+        ],
+        "weapon_root_to_pawn_wpn_distance": 0.0001220703125,
+        "weapon_root_to_pawn_wpn_angle_degrees": 3.4150945850063755e-06,
+        "graph_fields": {
+          "m_nAnimationAlgorithm": 2,
+          "m_nSecondarySkeletonMasterCount": 0,
+          "m_nSerializePoseRecipeAG2ActiveSlot": 9,
+          "m_nSerializePoseRecipeVersionAG2": 65538
+        },
+        "previous_lifetime_and_models_match": true,
+        "previous_pawn_lifetime_and_model_match": true,
+        "previous_weapon_lifetime_and_model_match": true,
+        "world_root_step": 3.906232370336804,
+        "root_relative_max_bone_step": 3.430028083315958,
+        "root_relative_max_bone": "ball_L",
+        "root_relative_max_angle_degrees": 23.524850890356788,
+        "named_joint_count": 21,
+        "root_relative_max_joint_step": 3.362763471033587,
+        "root_relative_max_joint": "ankle_L",
+        "root_relative_max_joint_angle_degrees": 12.330019015063439
+      }
+    },
+    {
+      "previous": 635,
+      "current": 636,
+      "metrics": {
+        "pawn": 213,
+        "pawn_wire_handle": 14975189,
+        "active_weapon_wire_handle": 16401314,
+        "pawn_model": "agents/models/tm_balkan/tm_balkan_variantg.vmdl",
+        "weapon_model": "weapons/models/knife/knife_default_t/weapon_knife_default_t.vmdl",
+        "bone_order_sha256": "B3D7046B278C307F6B36A87B48EC9B61412891D9EB561C8CB767912DBEC359E2",
+        "pawn_root": [
+          -1083.264404296875,
+          -1079.9964599609375,
+          -415.96875
+        ],
+        "weapon_root_to_pawn_wpn_distance": 0.0003662109375,
+        "weapon_root_to_pawn_wpn_angle_degrees": 1.7075472925031877e-06,
+        "graph_fields": {
+          "m_nAnimationAlgorithm": 2,
+          "m_nSecondarySkeletonMasterCount": 0,
+          "m_nSerializePoseRecipeAG2ActiveSlot": 9,
+          "m_nSerializePoseRecipeVersionAG2": 65538
+        },
+        "previous_lifetime_and_models_match": true,
+        "previous_pawn_lifetime_and_model_match": true,
+        "previous_weapon_lifetime_and_model_match": true,
+        "world_root_step": 3.906223474412502,
+        "root_relative_max_bone_step": 3.448650561140791,
+        "root_relative_max_bone": "ball_L",
+        "root_relative_max_angle_degrees": 21.76110347972156,
+        "named_joint_count": 21,
+        "root_relative_max_joint_step": 3.1891324230593647,
+        "root_relative_max_joint": "ankle_L",
+        "root_relative_max_joint_angle_degrees": 9.687721424636525
+      }
+    }
+  ],
+  "frames_saved": 0,
+  "engine_calls": 0,
+  "dll_injection": false,
+  "process_memory_writes": 0,
+  "limitations": [
+    "24488is an admitted body-row count, not a full-converter percentage. The first634pawn213rows, three other opening phase gaps and all remaining source/action/renderer requirements remain.",
+    "Overlay checks condition on genuine current body clips/times and current context. They do not independently generate every original body sampler or prove input/context timing for all actions.",
+    "Paused pose/source/model checks and numerical cutover diagnostics do not qualify live continuous seams or original pose accuracy. First respawn1281is playback/seek-tested but not a full native pose sample.",
+    "The physical CT SAS rig has94bones; the tested T rigs have86. These are distinct from the75-bone primary animation graph. Do not force one physical rig count onto all agents.",
+    "The one-pass output is byte-identical to the audited composition; EOF/seek/native evidence transfers by exact content identity, not by changing the old evidence paths."
+  ],
+  "conversion_qualified": false,
+  "promoted": false
+}

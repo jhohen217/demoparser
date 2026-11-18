@@ -28,6 +28,19 @@ BOUNDARIES_SHA = '67ACEDECE8BBE5962BD8361F4D7833B776B2F708E3442D9857EA6ACD5C67C9
 PORT = 31397
 
 
+def retryable_pose_error(error):
+    """Re-read a complete snapshot on temporal equality failure only.
+
+    Layout, identity, range, module and nonfinite-data refusals stay fatal.
+    The caller retains the fixed twenty-attempt bound and all original guards.
+    """
+    message=str(error)
+    return (message.endswith('changed across paired reads')or
+        message in ('Fast pose/frame changed across paired reads','Transient pose/lifetime changed across paired reads')or
+        message.startswith('Task ')and any(s in message for s in (' belongs to another ',' belong to another '))
+        and message.endswith('tick/time'))
+
+
 def main(argv=None, *, reader_class=OwnedReader, observer_validator=validate_observer_modes,
          capture_family='2000943', adapter_source=None, adapter_dependencies=(),
          task_readers=None, task_inventory=None):
@@ -510,14 +523,7 @@ def main(argv=None, *, reader_class=OwnedReader, observer_validator=validate_obs
                             break
                         except ValueError as error:
                             pose_read_refusals.append(str(error))
-                            if str(error)not in ('Fast pose/frame changed across paired reads',
-                                'Transient pose/lifetime changed across paired reads',
-                                'Task serialization context/frame changed across paired reads',
-                                'Task pose-cache changed across paired reads',
-                                'Task pose-cache belongs to another tick/time',
-                                'Task masks belong to another pose tick/time',
-                                'Task resources belong to another pose tick/time',
-                                'Task context belongs to another pose tick/time') or attempt==19:raise
+                            if not retryable_pose_error(error)or attempt==19:raise
                             time.sleep(.01)
                     sample['actors'].append(value)
                 except (ValueError, OSError) as error:

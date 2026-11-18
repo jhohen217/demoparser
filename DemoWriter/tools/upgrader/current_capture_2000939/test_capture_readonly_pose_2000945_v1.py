@@ -1,8 +1,18 @@
 import unittest
 from .capture_readonly_pose_2000945_v1 import checked_arguments
+from .capture_readonly_pose_2000943_v1 import retryable_pose_error
 
 
 class CurrentCaptureAdmission(unittest.TestCase):
+    def test_temporal_task_refusals_retry_but_structural_faults_do_not(self):
+        for message in ('Task wire-state changed across paired reads','Task pose-cache changed across paired reads',
+                        'Task masks belong to another pose tick/time'):
+            self.assertTrue(retryable_pose_error(ValueError(message)))
+        for message in ('Current loaded module differs','Native/source pawn generation differs',
+                        'Finite cached transform components required','Bounded task pose-cache inline vector required',
+                        'Loaded task-context code differs'):
+            self.assertFalse(retryable_pose_error(ValueError(message)))
+
     def test_old_abi_modes_refused(self):
         for flag in ('--body-lifecycle','--weapon-state','--hud-pose-links',
                      '--paired-owner-inventory','--task-factory','--observer-probes'):

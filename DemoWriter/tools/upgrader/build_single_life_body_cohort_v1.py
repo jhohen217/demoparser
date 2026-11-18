@@ -65,6 +65,11 @@ def main(argv=None):
     B.io.require([e['actor']['pawn']for e,_,_ in actors]==plan['selected_pawns'],'Declared complete single-life cohort differs')
     B.io.require(sum(e['counts']['living_rows']for e,_,_ in actors)==plan['expected_target_rows'],'Declared source row count differs')
     a.out.mkdir();tools=B.Toolset();mapping=B.ResourceIndexMap.current();contexts=B.AimWeaponContexts.current();expected=[];raw_refs=[];summaries=[]
+    current_inputs=plan.get('current_inputs')
+    if current_inputs is not None:
+        B.io.require(mapping.reference==current_inputs['resource_map']and contexts.profile==current_inputs['weapon_contexts'],
+                     'Selected current mapping/context inputs differ')
+        B.io.require(all(B.io.pin(r['path'])==r for r in current_inputs.values()),'Current qualification input changed')
     cid=B.class_id(source.read_bytes(),'CCSPlayerPawn')
     for entry,first,last in actors:
         actor=entry['actor'];pawn=actor['pawn'];wire=actor['pawn_wire'];ref,actions=B.io.document(entry['actions']['path'])
@@ -99,15 +104,17 @@ def main(argv=None):
     result=subprocess.run([wr['path'],'--replace-existing-delta-writes','--allow-create-writes',str(source),str(schedule),str(candidate)],capture_output=True,text=True,timeout=180)
     (a.out/'scheduler.log').write_text(result.stdout+result.stderr,encoding='utf8');B.io.require(result.returncode==0,'Scheduling failed')
     query=a.out/'temporary-query.json'
-    for offset in range(0,len(expected),128):
-        batch=expected[offset:offset+128];query.write_text(json.dumps(dict(queries=[dict(tick=r['tick'],entity_id=r['pawn'],class_id=cid,serial=r['serial'],field_paths=[[9,35],[9,34],[9,33],[9,32,r['slot'],0]]+[[9,33,i]for i in range(len(r['payload']))])for r in batch])),encoding='utf8')
+    for offset in range(0,len(expected),512):
+        batch=expected[offset:offset+512];query.write_text(json.dumps(dict(queries=[dict(tick=r['tick'],entity_id=r['pawn'],class_id=cid,serial=r['serial'],field_paths=[[9,35],[9,34],[9,33],[9,32,r['slot'],0]]+[[9,33,i]for i in range(len(r['payload']))])for r in batch])),encoding='utf8')
         resident=collections.defaultdict(dict)
-        for r in json.loads(subprocess.check_output([str(tools.tool('audit-entity-fields')),str(candidate),str(query)],timeout=120)):
+        blob=subprocess.check_output([str(tools.tool('audit-entity-fields')),str(candidate),str(query)],timeout=120)
+        B.io.require(len(blob)<32*1024**2,'Bounded resident cohort audit required')
+        for r in json.loads(blob):
             resident[r['tick'],r['entity_id']][tuple(r['field_path'])]=r['value']
         for r in batch:
             found=resident[r['tick'],r['pawn']]
             B.io.require(found[9,35]==f"I32({base['target_version']})"and found[9,34]==f"U32({r['slot']})"and found[9,33]==f"U32({len(r['payload'])})"and bytes(json.loads(found[9,32,r['slot'],0][7:-1]))==r['topology']and bytes(int(found[9,33,i][4:-1])for i in range(len(r['payload'])))==r['payload'],'Resident target mismatch')
-        if offset%2048==0:print('resident verified',min(offset+128,len(expected)),flush=True)
+        if offset%2048==0:print('resident verified',min(offset+512,len(expected)),flush=True)
     before=list(B.wire.frames(source.read_bytes()));after=list(B.wire.frames(candidate.read_bytes()))
     B.io.require(len(before)==len(after)and all((x[1]&~64,x[2])==(y[1]&~64,y[2])for x,y in zip(before,after)),'Packet order/clocks changed')
     changed=[i for i,(x,y)in enumerate(zip(before,after))if x[4]!=y[4]]
@@ -124,7 +131,7 @@ def main(argv=None):
     for ref in raw_refs:
         B.io.ordinary_path(ref['path'],(B.io.SCRATCH,))
         subprocess.run(['powershell.exe','-NoProfile','-Command',"$ErrorActionPreference='Stop'; $p=$env:COHORT_TEMP; $f=[IO.File]::Open($p,[IO.FileMode]::Open,[IO.FileAccess]::Read,[IO.FileShare]::None); $f.Dispose(); Remove-Item -LiteralPath $p -ErrorAction Stop"],env={**os.environ,'COHORT_TEMP':ref['path']},capture_output=True,check=True)
-    report=dict(schema='single-life-body-cohort-result.v1',producer=B.io.pin(__file__),plan=pr,source=plan['source'],candidate=B.pin_demo(candidate),class_id=cid,actors=summaries,excluded=excluded,target_rows=len(expected),scheduled_writes=writes,schedule=pin_schedule(schedule),writer=wr,toolset=tools.receipt(),unchanged_non_target_fields_and_wire_bits=bits,events_preserved=len(events),changed_packet_kinds=dict(collections.Counter(before[i][1]&~64 for i in changed)),retired_raw_exports_and_query=raw_refs,native_validation_pending=True,conversion_qualified=False,promoted=False)
+    report=dict(schema='single-life-body-cohort-result.v1',producer=B.io.pin(__file__),plan=pr,source=plan['source'],candidate=B.pin_demo(candidate),class_id=cid,actors=summaries,excluded=excluded,target_rows=len(expected),scheduled_writes=writes,schedule=pin_schedule(schedule),writer=wr,toolset=tools.receipt(),current_resource_map=mapping.reference,current_weapon_contexts=contexts.receipt(),current_qualification_inputs=current_inputs,unchanged_non_target_fields_and_wire_bits=bits,events_preserved=len(events),changed_packet_kinds=dict(collections.Counter(before[i][1]&~64 for i in changed)),retired_raw_exports_and_query=raw_refs,native_validation_pending=True,conversion_qualified=False,promoted=False)
     f=a.out/'result.json';f.write_text(json.dumps(report,indent=2)+'\n',encoding='utf8');print(B.io.pin(f));print(report['candidate'])
     return 0
 

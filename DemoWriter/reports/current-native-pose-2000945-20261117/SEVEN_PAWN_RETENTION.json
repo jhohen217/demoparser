@@ -1,0 +1,19 @@
+{
+  "schema": "seven-pawn-body-retention.v1",
+  "plan": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\seven-pawn-body-retirement-2000945-v1.plan.json",
+    "bytes": 8951,
+    "sha256": "0F2D7C67353A13E913D8C0BA408E5D7A738A7AB23D740FB0256EA3DAB403B950"
+  },
+  "result": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\seven-pawn-body-retirement-2000945-v1.result.json",
+    "bytes": 4918,
+    "sha256": "2253F5B32823709A4584B8F73F70709EEB4B72C49672305C7DF0AF7A149BD180"
+  },
+  "removed_bytes": 275960739.0,
+  "removed_files": 12,
+  "retained_refusals": [],
+  "drive_free_bytes": 320749686784,
+  "current_work_and_original_inputs_preserved": true,
+  "notes": "Keep the current one-pass candidate, its six-pawn input/control, original v9source, original demos and exact schedule archives. Serial-composition and old throughput DEMs are explicitly replaced by byte-identical current candidates. All source changes, native/numeric reports and current reproducible build inputs remain."
+}
