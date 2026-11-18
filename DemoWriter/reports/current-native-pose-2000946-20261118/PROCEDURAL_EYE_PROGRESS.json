@@ -1,0 +1,686 @@
+{
+  "schema": "procedural-eye-progress.2000946.v1",
+  "previous": {
+    "path": "D:\\demoparser\\DemoWriter\\reports\\current-native-pose-2000946-20261118\\RUNTIME_TASK_INPUT_PROGRESS.json",
+    "bytes": 47833,
+    "sha256": "98A438E6000868F8DA138928B68AC8986D70D6922B3D5B786313AC4DAEB9CAFB"
+  },
+  "candidate": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\opening-known-prefix-cohort-2000946-v4\\candidate.dem",
+    "bytes": 23748977,
+    "sha256": "1C464A1A2795338993C74CCCBD1DD5D19C79C7C6FAD4A61CB2EFD13C43E505D3"
+  },
+  "runs": [
+    {
+      "name": "task-pose-transfer-pilot-2000946-v1",
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\task-pose-transfer-pilot-2000946-v1\\result.json",
+        "bytes": 474957,
+        "sha256": "62DE358064E9A1940FCC729143F73A80D60BA2D8E9CC5D9ADC929FA24F4E14DD"
+      },
+      "samples": 10,
+      "windows": [
+        {
+          "start": 3108,
+          "samples": 10,
+          "refusals": {
+            "Recipe/pose frame/clock changed across paired reads": 1,
+            "Task wire-state changed across paired reads": 1,
+            "Runtime tasks/pose changed across paired reads": 113,
+            "Task and scene pose buffers changed across paired reads": 81,
+            "Runtime task header changed across paired reads": 7,
+            "Prediction state/pose changed across paired reads": 15,
+            "Runtime task status vector changed across paired reads": 2,
+            "Demo label changed across running pose observation": 1,
+            "Component time/pose bracket changed across paired reads": 21,
+            "Runtime task vector changed across paired reads": 2
+          }
+        }
+      ],
+      "fps": [
+        {
+          "name": "fps_max",
+          "original": 120.0,
+          "observed_before": 120.0,
+          "requested": 30,
+          "restored": true,
+          "actual": 30.0,
+          "restoration_readbacks": [
+            120.0
+          ],
+          "restoration_replies": [
+            "\n",
+            "\nfps_max = 120\r\n"
+          ],
+          "restored_value": 120.0
+        }
+      ],
+      "prediction": {
+        "readbacks": [
+          "\ncl_demo_predict = 1\r\n",
+          "\ncl_demo_predict = 0\r\n",
+          "\ncl_demo_predict = 1\r\n"
+        ],
+        "name": "cl_demo_predict",
+        "original": 1,
+        "requested": 0,
+        "attempted": true,
+        "restored": true,
+        "actual": 0,
+        "restored_value": 1
+      },
+      "owned_process_closed": true,
+      "exit_code": 0,
+      "recipe_epochs": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\task-pose-transfer-pilot-2000946-v1.epochs.json",
+        "bytes": 10880,
+        "sha256": "CEE567E734F567A8F385C938C58F0F046ECB9B9AB7FA53B41CBDD20F4C6F8B30"
+      },
+      "component_state": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\task-pose-transfer-pilot-2000946-v1.component-state.json",
+        "bytes": 9209,
+        "sha256": "03E0810EB540400C823D08D8F1F000EF41767ECDA8CDD430210A6F84BDE68F1D"
+      },
+      "first_pose_buffer_summary": {
+        "final_output_group": 3305184211840,
+        "group_header_hex": "020000000a00000000fcbc4401030000",
+        "primary_pose": 3305184211848,
+        "primary_skeleton": 3303983086592,
+        "primary_bone_count": 75,
+        "task_local_header_hex": "4b000000000000000016487a010300004b0000004b000000",
+        "model_mapping": 3304051336168,
+        "mapping": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          -1,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          -1,
+          -1,
+          -1,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          -1,
+          -1,
+          -1,
+          -1,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          -1,
+          -1,
+          -1,
+          -1,
+          68,
+          -1,
+          -1,
+          70,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        "scene_input_header_hex": "58cf8233010300000054517a0103000080aa578c01030000",
+        "working_header_hex": "58cf8233010300000060517a010300007016578c01030000",
+        "mapped_bones": 64,
+        "unmapped_indices": [
+          16,
+          25,
+          26,
+          27,
+          47,
+          48,
+          49,
+          50,
+          70,
+          71,
+          72,
+          73,
+          75,
+          76,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85
+        ],
+        "task_sha256": "9E67377D2C60CDB98BA587D686990B957585F02F2111804134605A903929AD82",
+        "scene_input_sha256": "CBBA052DFF68017BA5A008D9CD857B20BCF32075B84169DEA34D66C7FA657CAA",
+        "working_sha256": "FBDA3A7A4CC785D57B1648829C0FE55BB9543C2605D95127419F576C6BDFC3BD",
+        "input_task_difference_indices": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          74,
+          77
+        ],
+        "working_input_difference_indices": [
+          27
+        ],
+        "selected_bones": [
+          {
+            "model_index": 7,
+            "task_index": 7,
+            "name": "head_0",
+            "task_hex": "9063b84000000000000000000000803f4afd8abeaec4edb93b4c063ead1674bf",
+            "input_hex": "9063b84000000000000000000000803f33f78bbed042b03b7bd80a3e39c973bf",
+            "working_hex": "9063b84000000000000000000000803f33f78bbed042b03b7bd80a3e39c973bf"
+          },
+          {
+            "model_index": 11,
+            "task_index": 11,
+            "name": "hand_L",
+            "task_hex": "0c5231410000c036000000370000803ff791fabed403303e1ea704be5a5758bf",
+            "input_hex": "075231410000c036000000b70000803f0beef6bec0a31d3e913fdcbde00b5bbf",
+            "working_hex": "075231410000c036000000b70000803f0beef6bec0a31d3e913fdcbde00b5bbf"
+          },
+          {
+            "model_index": 15,
+            "task_index": 15,
+            "name": "hand_R",
+            "task_hex": "035231c100000000000000000000803fd2d558bf80f26bbb4a61c6be7452babe",
+            "input_hex": "025231c100008036000000b60000803f90f456bff8519f3be7dbc4beba5ec4be",
+            "working_hex": "025231c100008036000000b60000803f90f456bff8519f3be7dbc4beba5ec4be"
+          },
+          {
+            "model_index": 24,
+            "task_index": 23,
+            "name": "wpn",
+            "task_hex": "36264dc1c0297e3f50abbe400000803f3cf4033f4c72c4befbdd433f74a329bd",
+            "input_hex": "ee4d4cc18010243e16b8b4400000803f3512033fa0deb5be01f3463faa07b4bd",
+            "working_hex": "ee4d4cc18010243e16b8b4400000803f3512033fa0deb5be01f3463faa07b4bd"
+          }
+        ],
+        "transform_component_interpretation_qualified": false
+      },
+      "eye_target_model_index": 27,
+      "eye_target_primary_mapping": -1,
+      "all_working_changes_at_eye_target": true,
+      "actual_aim_factory": {
+        "context": 3304985978216,
+        "count": 16,
+        "capacity": 16,
+        "type_id": 14,
+        "entry_hex": "ab9f84b300030000b0ab1726fd7f0000",
+        "descriptor": 140725242538928,
+        "creator": 140725220193872,
+        "creator_module": "server.dll",
+        "creator_rva": "0x89b650",
+        "loaded_constructor_and_reset_witnesses": true,
+        "physical_cache_epoch_qualified": false
+      }
+    },
+    {
+      "name": "procedural-eye-pilot-2000946-v1",
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\procedural-eye-pilot-2000946-v1\\result.json",
+        "bytes": 4363725,
+        "sha256": "4B1D9E2BDE3456D5655BA6A6A0E2AE4134FCD336845FCCB7FC863A3BC8D54011"
+      },
+      "samples": 139,
+      "windows": [
+        {
+          "start": 3108,
+          "samples": 139,
+          "refusals": {
+            "Fast pose/frame changed across paired reads": 1,
+            "Runtime tasks/pose changed across paired reads": 96,
+            "Prediction state/pose changed across paired reads": 4,
+            "Demo label changed across running pose observation": 9,
+            "Component time/pose bracket changed across paired reads": 5,
+            "Runtime task vector changed across paired reads": 1
+          }
+        }
+      ],
+      "fps": [
+        {
+          "name": "fps_max",
+          "original": 120.0,
+          "observed_before": 120.0,
+          "requested": 30,
+          "restored": true,
+          "actual": 30.0,
+          "restoration_readbacks": [
+            120.0
+          ],
+          "restoration_replies": [
+            "\n",
+            "\nfps_max = 120\r\n"
+          ],
+          "restored_value": 120.0
+        }
+      ],
+      "prediction": {
+        "readbacks": [
+          "\ncl_demo_predict = 1\r\n",
+          "\ncl_demo_predict = 0\r\n",
+          "\ncl_demo_predict = 1\r\n"
+        ],
+        "name": "cl_demo_predict",
+        "original": 1,
+        "requested": 0,
+        "attempted": true,
+        "restored": true,
+        "actual": 0,
+        "restored_value": 1
+      },
+      "owned_process_closed": true,
+      "exit_code": 0,
+      "recipe_epochs": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\procedural-eye-pilot-2000946-v1.epochs.json",
+        "bytes": 99941,
+        "sha256": "AC36C165BEDDBABF1160CC2C19AD09BB0D907D2A74402534B3886B086AAE0B10"
+      },
+      "component_state": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\procedural-eye-pilot-2000946-v1.component-state.json",
+        "bytes": 78219,
+        "sha256": "AD3E78882B23C761E0104FF09A8018A2C2F6C842BB045778F0D381E158859AD8"
+      },
+      "geometry": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\procedural-eye-pilot-2000946-v1.geometry.json",
+        "bytes": 361472,
+        "sha256": "EA807E26F5AE326FC768832DA7618995342C231FB25584304F9B4070D01BA7BF"
+      },
+      "geometry_summary": {
+        "samples": 139,
+        "exact_direct_source_inputs": 139,
+        "max_direct_source_wrapped_error": 6.34765623885869e-06,
+        "cache_time_matches": 139,
+        "geometry_error_median": 0.01370208500883749,
+        "geometry_error_p95": 0.07941842413679086,
+        "geometry_error_max": 0.13360743747330447,
+        "boundaries": 0,
+        "boundary_step_error_max": null
+      },
+      "initial_raw_verification": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\procedural-eye-pilot-2000946-v1.verified.json",
+        "bytes": 1268,
+        "sha256": "BD4CCABB0F5A8B3F11E03E1BD25B3A7B02EC918FA3BE367A914FE0E34C4CA8E6"
+      },
+      "full_parent_raw_verification": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\procedural-eye-pilot-2000946-v1.verified-v2.json",
+        "bytes": 1563,
+        "sha256": "808756B2476BB85DEFAE6097283EFE314EA252BE98E1D7154658A373F09B6872"
+      },
+      "full_parent_raw_verification_summary": {
+        "rows": 139,
+        "raw_cache_time_matches": 139,
+        "raw_direct_source_exact": 139,
+        "geometry_error_max": 0.13360743747330447,
+        "cached_angles_and_geometry_recomputed": true
+      }
+    },
+    {
+      "name": "procedural-eye-pilot-2000946-v2",
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\procedural-eye-pilot-2000946-v2\\result.json",
+        "bytes": 12688032,
+        "sha256": "F8367413EEFF3D27826A1CD9384E92C0C44EE82C9E5ACA617BDC2E264D49AF14"
+      },
+      "samples": 398,
+      "windows": [
+        {
+          "start": 3108,
+          "samples": 196,
+          "refusals": {
+            "Task wire-state changed across paired reads": 1,
+            "Runtime tasks/pose changed across paired reads": 45,
+            "Demo label changed across running pose observation": 12,
+            "Prediction state/pose changed across paired reads": 1
+          }
+        },
+        {
+          "start": 3404,
+          "samples": 202,
+          "refusals": {
+            "Fast pose/frame changed across paired reads": 1,
+            "Runtime tasks/pose changed across paired reads": 45,
+            "Demo label changed across running pose observation": 7
+          }
+        }
+      ],
+      "fps": [
+        {
+          "name": "fps_max",
+          "original": 120.0,
+          "observed_before": 120.0,
+          "requested": 30,
+          "restored": true,
+          "actual": 30.0,
+          "restoration_readbacks": [
+            120.0
+          ],
+          "restoration_replies": [
+            "\n",
+            "\nfps_max = 120\r\n"
+          ],
+          "restored_value": 120.0
+        }
+      ],
+      "prediction": {
+        "readbacks": [
+          "\ncl_demo_predict = 1\r\n",
+          "\ncl_demo_predict = 0\r\n",
+          "\ncl_demo_predict = 1\r\n"
+        ],
+        "name": "cl_demo_predict",
+        "original": 1,
+        "requested": 0,
+        "attempted": true,
+        "restored": true,
+        "actual": 0,
+        "restored_value": 1
+      },
+      "owned_process_closed": true,
+      "exit_code": 0,
+      "recipe_epochs": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\procedural-eye-pilot-2000946-v2.epochs.json",
+        "bytes": 278873,
+        "sha256": "71DFE6D9ED06A2A337F1272F4588F21E2ADB92C0A943313CE21D835F251C93D5"
+      },
+      "component_state": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\procedural-eye-pilot-2000946-v2.component-state.json",
+        "bytes": 216786,
+        "sha256": "3647AACDB217B97DAB1F078884AD05A3483139EED1379933015DA157CF3DB33B"
+      },
+      "geometry": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\procedural-eye-pilot-2000946-v2.geometry.json",
+        "bytes": 1323694,
+        "sha256": "11FF62360E2342A2CAEEA05C4473D0BCDA4DC25C372E362AE5004C06B8C3CD54"
+      },
+      "geometry_summary": {
+        "samples": 398,
+        "exact_direct_source_inputs": 398,
+        "max_direct_source_wrapped_error": 6.34765623885869e-06,
+        "cache_time_matches": 398,
+        "geometry_error_median": 0.012032293825438451,
+        "geometry_error_p95": 0.07933048271663402,
+        "geometry_error_max": 0.1338103502457481,
+        "boundaries": 62,
+        "boundary_step_error_max": 0.007323878935466155
+      },
+      "initial_raw_verification": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\procedural-eye-pilot-2000946-v2.verified.json",
+        "bytes": 1268,
+        "sha256": "DB2D494CACC2F70727BF38280D4C6F1FC58F71A8EE8657AD5B7B03CF17616780"
+      },
+      "full_parent_raw_verification": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\procedural-eye-pilot-2000946-v2.verified-v2.json",
+        "bytes": 1563,
+        "sha256": "9A749FE0C23E0F487C736F8A90DC18BF7EF525F97C16B8EBB48C7392123DC47C"
+      },
+      "full_parent_raw_verification_summary": {
+        "rows": 398,
+        "raw_cache_time_matches": 398,
+        "raw_direct_source_exact": 398,
+        "geometry_error_max": 0.1338103502457481,
+        "cached_angles_and_geometry_recomputed": true
+      },
+      "two_original_boundary_diagnostics": [
+        {
+          "previous_demo_label": 3120,
+          "demo_label": 3121,
+          "predicted_helper_step": 68.91701428801623,
+          "observed_helper_step": 68.91526964970416,
+          "absolute_step_error": 0.0017446383120756082,
+          "raw_metrics": {
+            "previous_lifetime_and_models_match": true,
+            "previous_pawn_lifetime_and_model_match": true,
+            "previous_weapon_lifetime_and_model_match": true,
+            "world_root_step": 3.044511954638209,
+            "root_relative_max_bone_step": 68.91526964970416,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_angle_degrees": 62.38393656967237,
+            "named_joint_count": 21,
+            "root_relative_max_joint_step": 1.7130267794949225,
+            "root_relative_max_joint": "hand_R",
+            "root_relative_max_joint_angle_degrees": 6.711093615832102,
+            "previous_demo_label": 3120,
+            "demo_label": 3121,
+            "label_delta": 1
+          }
+        },
+        {
+          "previous_demo_label": 3408,
+          "demo_label": 3409,
+          "predicted_helper_step": 62.40027859829538,
+          "observed_helper_step": 62.394851509167744,
+          "absolute_step_error": 0.005427089127636009,
+          "raw_metrics": {
+            "previous_lifetime_and_models_match": true,
+            "previous_pawn_lifetime_and_model_match": true,
+            "previous_weapon_lifetime_and_model_match": true,
+            "world_root_step": 2.6185659650034947,
+            "root_relative_max_bone_step": 62.394851509167744,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_angle_degrees": 16.71228581660383,
+            "named_joint_count": 21,
+            "root_relative_max_joint_step": 1.9569291314440096,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_joint_angle_degrees": 7.122407392258381,
+            "previous_demo_label": 3408,
+            "demo_label": 3409,
+            "label_delta": 1
+          }
+        }
+      ]
+    }
+  ],
+  "static_evidence": [
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\physical-local-pose-cfg-2000946-v1.json",
+      "bytes": 209929,
+      "sha256": "DE497BD8D19AB9FBEFF92258FCF9101218146D64612CD51CDABC562A9D00FA44"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\controller-graph-update-cfg-2000946-v1.json",
+      "bytes": 66184,
+      "sha256": "617C8B3EA54C8EF6921857FD00B28B9300F7BF96E97564FE719F699F4AD1B924"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\graph-task-transfer-cfg-2000946-v1.json",
+      "bytes": 80942,
+      "sha256": "6A92137B534D22E51BD6305AFE0C8FD5B3CC84368FCA914ECB0923B8084FDF82"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\task-pose-physical-transfer-cfg-2000946-v1.json",
+      "bytes": 41805,
+      "sha256": "1AC2E7BEB76AB8FF8CB9D1569DE12EC9F97D5DACC7435F6D621C0BF55E85A50B"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\scene-local-transfer-candidates-2000946-v1.json",
+      "bytes": 58869,
+      "sha256": "29D941C9BD2D70B6226F5C760BC3D04A66D8A061F50441F4D945634196BBFF2D"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\pose-transfer-publication-followups-2000946-v1.json",
+      "bytes": 68649,
+      "sha256": "F763A1D1CAE8175FEC4ADD52D2CC238BE5464AF794A3D78C786F4FF1A5664621"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\eye-target-procedural-cfg-2000946-v1.json",
+      "bytes": 68085,
+      "sha256": "05031FDDB9C223D556336F54B2F2281B356BBB2EE641D65CA7E517ED2487AC33"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\procedural-eye-angle-getter-cfg-2000946-v1.json",
+      "bytes": 9978,
+      "sha256": "98FD2AB430F431645FA08DCACC2BA73EC83AA6CA125B6AF40F41733F358DBD83"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\network-qangle-sample-cfg-2000946-v1.json",
+      "bytes": 11078,
+      "sha256": "1A96C676F42E33D8ACAAD6065077F9ABD88FE16745FDB16F3C027C3AA9ED7693"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\network-qangle-interpolation-cfg-2000946-v1.json",
+      "bytes": 9898,
+      "sha256": "E95654250BE68CAC1D922DA23434B389012B97706CD4163EB4E0689B60C1728D"
+    }
+  ],
+  "profiles": [
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\task_pose_transfer_2000946_v1.json",
+      "bytes": 51175,
+      "sha256": "910A7E7B7D091F418C1DBE334589ABB6A3ED2F8073232773C920B38FFFE5E67B"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\procedural_eye_2000946_v1.json",
+      "bytes": 35204,
+      "sha256": "40F9B14BC1983157DDC1D628197843B96AAFD534F3083812093740B37A81F678"
+    }
+  ],
+  "findings": [
+    "Live serialization context entry14 binds Aim to server creator0x89b650, whose current loaded constructor/base reset/Execute witnesses are verified. No native creator/getter is invoked.",
+    "TaskSystem+47d8 supplies the final pose group; its primary75-bone skeleton matches the live serialization context. Model+440/+448 selects the actual mapping. The86-bone Phoenix rig maps64bones;eye_target(index27)has mapping-1.",
+    "Ten full-bracket snapshots retain63mapped differences between task output and scene input. Working pose differs from input only at eye_target in all10. This is not proof of the final task-to-input interpolation epoch,which remains unresolved.",
+    "Current native procedural writer finds eye_target,uses pawn virtual0x570(C_CSPlayerPawn getter0xc6bb60)and a1000unit forward vector. The nonpredicted branch reads m_angEyeAngles at3630and may return its existing CInterpolatedVar<QAngle>sample. The getter can mutate caches;our reader only observes existing bytes.",
+    "Separate captures have139and398samples. All537resident recipes and typed component/held states match. Every direct network eye angle is float32-bit-exact against the original DEM;the maximum6.35e-6decimal-print difference rounds to identicalfloat32values. Every cached sampler timestamp matches the getter requested time. No fixed source-label offset is fitted.",
+    "Retained cached inputs predict the world helper within0.133811units across537samples. Using measured head/root anchors,the repeat predicts62helper boundary steps with maximum0.007324unit error. The3120>3121pair is68.917014predicted versus68.915270observed(error0.001745);3408>3409is62.400279versus62.394852(error0.005427). These diagnose a procedural helper,not source body-pose accuracy.",
+    "The raw verifier v2 independently reselects cached angles from retained network bytes and recomputes geometry,while requiring every audited row to equal its native parent and recipe binding. Initial v1 receipts only check the audit raw blocks;v2receipts are the full-parent verification.",
+    "Original205/207control failure,C1 13/19result,all raw metrics/exclusions and source-jump exclusion at3409 remain unchanged. No candidate capture,seam qualification,promotion or converted-body fix was performed."
+  ],
+  "next_steps": [
+    "Trace CInterpolatedVar<QAngle>history and native sample timestamps to original source angle history. Current primary RTTI vtable is1c34ff0;network cache sampler8c98c0delegates to8d46b0and8d47d0,with concrete virtual+68at a70cb0. Bind this correspondence before adopting a phase policy.",
+    "Distinguish final-task-output/scene-input interpolation from procedural eye_target generation. The ten heavy snapshots retain its actual mapping and buffer hashes;no global bone epoch is inferred.",
+    "Freeze a corrected input-phase/seam policy using independently verified inputs. Keep all four raw metric families,all-bone maxima,207/19focus scopes,existing failures and preflight source-jump exclusions. Use a fresh eligible independent source before candidate qualification;do not fit a lag,widen limits or silently omit the helper.",
+    "Then run the unchanged C1 exact native/entry checks,continue grip history and AWP/SAS-knife seams,unresolved full body generation,first-person/HUD,weapon/economy/skins/map/material/audio/rendering rules,integration,independent old matches and user promotion decision."
+  ],
+  "tests": {
+    "passed": 26,
+    "total": 26
+  },
+  "retention_reason": "Keep small original controls,three numeric parents,compact source audits/raw verifiers and selected static traces for procedural/interpolation diagnosis. Temporary source queries removed;no frames,full raw field exports or copied runtime trees retained.",
+  "all_owned_sessions_closed": true,
+  "frames_saved": 0,
+  "process_memory_writes": 0,
+  "engine_function_calls": 0,
+  "dll_injection": false,
+  "source_offset_applied": false,
+  "thresholds_changed": false,
+  "new_seam_gate": false,
+  "candidate_run": false,
+  "full_presentation_phase_qualified": false,
+  "source_body_pose_accuracy_qualified": false,
+  "conversion_qualified": false,
+  "promoted": false,
+  "goal_status": "active"
+}
