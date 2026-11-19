@@ -48,3 +48,5 @@ capture_scene_binding_census_2000947_v2.py text eol=lf
 capture_scene_binding_census_2000947_v3.py text eol=lf
 test_scene_binding_census_2000947_v1.py text eol=lf
 test_scene_binding_census_2000947_v2.py text eol=lf
+readonly_body_orientation_inputs_2000947_v1.py text eol=lf
+capture_body_orientation_inputs_2000947_v1.py text eol=lf
