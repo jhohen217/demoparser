@@ -1,0 +1,553 @@
+{
+  "schema": "landing-causal-and-motion-clock-progress.2000947.v1",
+  "saved_at_unix_ns": 1795102604645751400,
+  "goal_status": "active",
+  "full_objective_unchanged": true,
+  "previous_goal_turn_classification": "progress: committed source input/phase diagnostics and completed ordinary-input acquisitions in60e595b0",
+  "previous_checkpoint": {
+    "path": "D:\\demoparser\\DemoWriter\\reports\\current-native-pose-2000946-20261118\\SOURCE_MOTION_PROGRESS_2000947.json",
+    "bytes": 21203,
+    "sha256": "8A04B0D2D7D2A14634F52B74E030CC9EDEE6E2E22732709C2FF295A10F79B92D"
+  },
+  "candidate": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\window-precache-path-repair-2000947-v1\\candidate.dem",
+    "bytes": 23750717,
+    "sha256": "F97D82CB909111BC7F6730A63FEAA672E2C067A493DE10C10D39BA5B3CDA23B5"
+  },
+  "candidate_changed": false,
+  "policy": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\landing-causal-inputs-2000947-v2\\policy.json",
+    "bytes": 10547,
+    "sha256": "23C21EE1E179A09FF66E6D6F0A1D3AA93BCAEF6297D5CAE55930BA89A7DFEAC2"
+  },
+  "comparison": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\landing-causal-inputs-2000947-v2\\comparison-v2.json",
+    "bytes": 96906,
+    "sha256": "CCB0E808DF4AE03114FB72D6B3E024A21428AB32C8DEE8901B44717D0F1A50C6"
+  },
+  "asset_transition_proof": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\landing-causal-inputs-2000947-v2\\transition-assets.json",
+    "bytes": 7594,
+    "sha256": "C8F2F8FC07ACCAEEA4DEDA2B231A80E9842484944CDFF2FC2EC8713926F8BF56"
+  },
+  "motion_conditioning": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\landing-causal-inputs-2000947-v2\\motion-conditioning.json",
+    "bytes": 94710,
+    "sha256": "15610B27F3EB3A697F67E93DE9408D34DAFC6A928034FE9DD1337D71716D709B"
+  },
+  "source_files": [
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\build_landing_causal_probes_v1.py",
+      "bytes": 10051,
+      "sha256": "87E2898D9F34499A1EBD9E0031B568E151DEFD5C6ABED4C022CD6DAF395A8DFF"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\compare_landing_causal_snapshots_v1.py",
+      "bytes": 9799,
+      "sha256": "8E5A9193F1D5E4BE4686A7447A364E1C07AC95219118BFC17D295FD2C7585C95"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\audit_landing_transition_assets_v1.py",
+      "bytes": 7463,
+      "sha256": "296E9022244A20239986ED24CC5B0747D9687F9621A0933239EE9CDF8EE057A9"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\audit_sampled_motion_conditioning_v1.py",
+      "bytes": 5723,
+      "sha256": "A91CED2C0FA2BB5FC16D6AF56895A56FE67ED0D68610FBCD89C780DAC0551341"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\test_landing_causal_probes_v1.py",
+      "bytes": 6674,
+      "sha256": "6C8D1B87FD12A26F6065B95583468509276B65B93E6190C2840D80D99018CE2E"
+    }
+  ],
+  "native_captures": [
+    {
+      "case": "baseline",
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\landing-causal-inputs-2000947-v2\\baseline-native\\result.json",
+        "bytes": 24214773,
+        "sha256": "24D22EE249CFDCEBCA812A66A8CF524CA3F9FD6E2C4866C0B2986FFE3C299FBD"
+      },
+      "receipt": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\landing-causal-inputs-2000947-v2\\baseline.capture-attempt.json",
+        "bytes": 2411,
+        "sha256": "760BB2A13563B1488B9C89CAA31DB89C543426C8C93A362F68112CA58E3FB5AD"
+      },
+      "plan": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\landing-causal-inputs-2000947-v2\\baseline.plan.json",
+        "bytes": 6937,
+        "sha256": "F10959CC4C4B132D167252350AB1F286572C165580F338BEFB793726A32F9DDE"
+      },
+      "retention_reason": "Current canonical coherent recipe/component/body/eye/scene histories, primary snapshot ancestry and owned-session restoration; needed to cold-replay all seven audits and causal input-response proof. No checked lossless compact successor exists. Retire when a checked replacement is qualified."
+    },
+    {
+      "case": "aim_hold",
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\landing-causal-inputs-2000947-v2\\aim_hold-native\\result.json",
+        "bytes": 23420959,
+        "sha256": "85ECA17A87BFCC91BBAFDF8D06F11CE4E21E590780267B7D50477998865CA325"
+      },
+      "receipt": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\landing-causal-inputs-2000947-v2\\aim_hold.capture-attempt.json",
+        "bytes": 2415,
+        "sha256": "A97EA14F0D171CB76B4A3D0E3664B2BFF1292940810198A61756910AF8F1DD24"
+      },
+      "plan": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\landing-causal-inputs-2000947-v2\\aim_hold.plan.json",
+        "bytes": 6944,
+        "sha256": "B556E9D43CB019A357FE3DFE266ECB8048B7FEDFCE25A065C47C03695995EB56"
+      },
+      "retention_reason": "Current canonical coherent recipe/component/body/eye/scene histories, primary snapshot ancestry and owned-session restoration; needed to cold-replay all seven audits and causal input-response proof. No checked lossless compact successor exists. Retire when a checked replacement is qualified."
+    },
+    {
+      "case": "landing_blend_hold",
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\landing-causal-inputs-2000947-v2\\landing_blend_hold-native\\result.json",
+        "bytes": 23814382,
+        "sha256": "6775884000E0F046A5859FAED89031B491986B8581BE0E5B65414CA1B5309DD2"
+      },
+      "receipt": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\landing-causal-inputs-2000947-v2\\landing_blend_hold.capture-attempt.json",
+        "bytes": 2475,
+        "sha256": "7F07BF4C459CABA8FE6EA32D3E0048603ECD20E980DBB127C61A01515DCE4F87"
+      },
+      "plan": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\landing-causal-inputs-2000947-v2\\landing_blend_hold.plan.json",
+        "bytes": 6974,
+        "sha256": "2D808626F187A6E1904043D6226E2248A023E76EEFF418C89AADE5988ACCD276"
+      },
+      "retention_reason": "Current canonical coherent recipe/component/body/eye/scene histories, primary snapshot ancestry and owned-session restoration; needed to cold-replay all seven audits and causal input-response proof. No checked lossless compact successor exists. Retire when a checked replacement is qualified."
+    }
+  ],
+  "native_audits": [
+    {
+      "case": "baseline",
+      "audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\landing-causal-inputs-2000947-v2\\baseline-native.audit-result.json",
+        "bytes": 13391,
+        "sha256": "5A5D337843FD41E71CC0F566F7818560099B10A383ED9B2C2B0D1208C7CB6F1A"
+      },
+      "frames": 251,
+      "reports": {
+        "epochs": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\landing-causal-inputs-2000947-v2\\baseline-native.epochs.json",
+          "bytes": 177346,
+          "sha256": "A6D249DA65875D35237D37C8B3BD127FE740E9359AAFF897F4F7B5102F3AC6DD"
+        },
+        "components": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\landing-causal-inputs-2000947-v2\\baseline-native.components.json",
+          "bytes": 139425,
+          "sha256": "C34A8FB551AFDD5658BE7DF971CDA44F44F52241474A05999919C1C97699FABA"
+        },
+        "motion": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\landing-causal-inputs-2000947-v2\\baseline-native.motion.json",
+          "bytes": 492460,
+          "sha256": "B4054E4184BD23DE595D6647214446A9DABBE95575499031FC47EDB08C2E0219"
+        },
+        "body": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\landing-causal-inputs-2000947-v2\\baseline-native.body.json",
+          "bytes": 5389934,
+          "sha256": "75B3E83F9322506F0B295DA2C79260FDFC3271C38D4364B40F63AE3EDD31D570"
+        },
+        "eye": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\landing-causal-inputs-2000947-v2\\baseline-native.eye.json",
+          "bytes": 1700152,
+          "sha256": "FAAFF5A9E8068FF9751BB056C51A5E1183B98707F6353CE5D7044E7C56D8A4C0"
+        },
+        "scene": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\landing-causal-inputs-2000947-v2\\baseline-native.scene.json",
+          "bytes": 1732622,
+          "sha256": "4AB75D3E9F7F8CAAC9F660771A8E02B727D7232E8F681747D5BAC8101A31BA06"
+        },
+        "phase": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\landing-causal-inputs-2000947-v2\\baseline-native.phase.json",
+          "bytes": 890688,
+          "sha256": "2FA0C17D9FFFCDDBDFC7EF7E3788AB54D73DD7FB50506444D058532FECB07329"
+        }
+      }
+    },
+    {
+      "case": "aim_hold",
+      "audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\landing-causal-inputs-2000947-v2\\aim_hold-native.audit-result.json",
+        "bytes": 13362,
+        "sha256": "53096E0809B31ACDBAF9B0B4C45CC7DBD4E5CFB879285D3769CA0E4DB20FD069"
+      },
+      "frames": 244,
+      "reports": {
+        "epochs": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\landing-causal-inputs-2000947-v2\\aim_hold-native.epochs.json",
+          "bytes": 172520,
+          "sha256": "58F97EAC55C457A906A0B626A5D5B34F786523A4F4F6F73483F6FF4560F4AAD1"
+        },
+        "components": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\landing-causal-inputs-2000947-v2\\aim_hold-native.components.json",
+          "bytes": 135649,
+          "sha256": "F04805312006DD7BB937D38F4B531CDC7ED3C2365EF49E5EBE7F287C195145FB"
+        },
+        "motion": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\landing-causal-inputs-2000947-v2\\aim_hold-native.motion.json",
+          "bytes": 479144,
+          "sha256": "134AACAB811E61069ED33ABCDEB91388DE08EC4C6BAE059A77B094EE03204629"
+        },
+        "body": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\landing-causal-inputs-2000947-v2\\aim_hold-native.body.json",
+          "bytes": 5220354,
+          "sha256": "8C79105BC14507A6B8B3890C4D37F647E18A3503C23590744F7C791D270BDF61"
+        },
+        "eye": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\landing-causal-inputs-2000947-v2\\aim_hold-native.eye.json",
+          "bytes": 1663254,
+          "sha256": "6A72415908298A2899D16B199EC138A70D5A02D6AD8EC7F4710588DD306A2355"
+        },
+        "scene": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\landing-causal-inputs-2000947-v2\\aim_hold-native.scene.json",
+          "bytes": 1681945,
+          "sha256": "23E46CA2EFAECCBE8D15DA43B5DD6EB816CA3B8FA9E135ADBBF24C9748B3B6A7"
+        },
+        "phase": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\landing-causal-inputs-2000947-v2\\aim_hold-native.phase.json",
+          "bytes": 863446,
+          "sha256": "18906F11E65863853AA0DC58DBB3280F9DD220D1684F9DC398922DD8A3887185"
+        }
+      }
+    },
+    {
+      "case": "landing_blend_hold",
+      "audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\landing-causal-inputs-2000947-v2\\landing_blend_hold-native.audit-result.json",
+        "bytes": 13841,
+        "sha256": "DF5C7204524E4C5CCB080289442857AD2B31556D2F9B96E81AC4313817917B5C"
+      },
+      "frames": 248,
+      "reports": {
+        "epochs": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\landing-causal-inputs-2000947-v2\\landing_blend_hold-native.epochs.json",
+          "bytes": 175301,
+          "sha256": "697EBF66145A2E0E8EEFC2EE9476F79BEEAF09D887905FFFD6FC11D0370E8620"
+        },
+        "components": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\landing-causal-inputs-2000947-v2\\landing_blend_hold-native.components.json",
+          "bytes": 137839,
+          "sha256": "0A0BFCB8DB3D8C6094C92AF981FDE007721C0C0989C6CB4325ED8124B0A8F137"
+        },
+        "motion": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\landing-causal-inputs-2000947-v2\\landing_blend_hold-native.motion.json",
+          "bytes": 486842,
+          "sha256": "3A2931C54A43AC98F006C7D868C612295BB827B50A6B1D2B482B7E70CA0E1E8C"
+        },
+        "body": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\landing-causal-inputs-2000947-v2\\landing_blend_hold-native.body.json",
+          "bytes": 5308507,
+          "sha256": "8D0D76B35042DD7B6362A53336CB8A3FC59B5BF60412BC71E675B9CC80BA4B83"
+        },
+        "eye": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\landing-causal-inputs-2000947-v2\\landing_blend_hold-native.eye.json",
+          "bytes": 1685236,
+          "sha256": "FB696C156E79C425EF290369CDA6F68AE4DD471AFBE154AB730FC99D6EADDD34"
+        },
+        "scene": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\landing-causal-inputs-2000947-v2\\landing_blend_hold-native.scene.json",
+          "bytes": 1714677,
+          "sha256": "3CB5BAB98045C62FE4AF063B8EE8800AE5A3BEBB509A82E71F76FE782BA6FD27"
+        },
+        "phase": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\landing-causal-inputs-2000947-v2\\landing_blend_hold-native.phase.json",
+          "bytes": 882108,
+          "sha256": "B389408E2B3D024485533DE00455FA548917F10E7617CF0E1BB3F7A37C1D5FB1"
+        }
+      }
+    }
+  ],
+  "counterfactuals": [
+    {
+      "case": "aim_hold",
+      "build": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\landing-causal-inputs-2000947-v2\\aim_hold\\result.json",
+        "bytes": 5120,
+        "sha256": "EE8C6AAA9785B1FD3F46F9797BF4ED632697DB657D8BE9E348EA943CC90F317E"
+      },
+      "demo": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\landing-causal-inputs-2000947-v2\\aim_hold\\candidate.dem",
+        "bytes": 23750716,
+        "sha256": "81F3971895A2548A6378B1689404E14957841AB5869ABFCD60E190CBBE5019CE"
+      },
+      "schedule": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\landing-causal-inputs-2000947-v2\\aim_hold\\schedule.json",
+        "bytes": 2378,
+        "sha256": "510F9264279A7F71E6A01E19DC58015462951B979B8FAE52BFDE268816FEE1DA"
+      },
+      "writer": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\schedule-index-source-build-20261117-v1\\target\\release\\schedule-entity-fields-indexed.exe",
+        "bytes": 3677184,
+        "sha256": "F6240F78A18E74FB95AE603A6503E9204EFE7DAFA9E0EDD1F59B7C466D4A8D2F"
+      },
+      "edits": [
+        {
+          "name": "task19.aim.member74.raw16",
+          "offset": 397,
+          "width": 16,
+          "before": 40885,
+          "after": 42476
+        },
+        {
+          "name": "task19.aim.member78.raw16",
+          "offset": 413,
+          "width": 16,
+          "before": 34427,
+          "after": 34667
+        },
+        {
+          "name": "task19.aim.member80.raw8",
+          "offset": 429,
+          "width": 8,
+          "before": 109,
+          "after": 96
+        },
+        {
+          "name": "task19.aim.member7c.raw8",
+          "offset": 453,
+          "width": 8,
+          "before": 239,
+          "after": 240
+        },
+        {
+          "name": "task19.aim.member90.raw8",
+          "offset": 477,
+          "width": 8,
+          "before": 162,
+          "after": 175
+        }
+      ],
+      "checks": {
+        "all_target_bytes_slots_topologies_resident_verified": true,
+        "events_preserved": 768,
+        "unchanged_non_target_fields_and_wire_bits": {
+          "sha256": "7A854FEAB4D58C25E5C78B33CBBCB469D1052232D3D77E303F4193F70E4C0828",
+          "field_keys": 2160995,
+          "field_writes": 2161504,
+          "packet_tick_blocks": 6567
+        },
+        "changed_packet_kinds": {
+          "7": 1
+        },
+        "temporary_query": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\landing-causal-inputs-2000947-v2\\aim_hold\\temporary-target-query.json",
+          "bytes": 945,
+          "sha256": "6C12D7E618DA67CE3788F6D9340D59B89232308CE78BD53B5E09F75FE9F95586"
+        }
+      },
+      "retention_reason": "Current native-audit input; counterfactual only, not a production successor. Original C5, tiny schedule and exact indexed writer remain canonical reproduction inputs."
+    },
+    {
+      "case": "landing_blend_hold",
+      "build": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\landing-causal-inputs-2000947-v2\\landing_blend_hold\\result.json",
+        "bytes": 4612,
+        "sha256": "ED455E5946433CF6098B13C4813D1D8B989630A4B9C9185CD9EFE9D79AEB029F"
+      },
+      "demo": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\landing-causal-inputs-2000947-v2\\landing_blend_hold\\candidate.dem",
+        "bytes": 23750718,
+        "sha256": "F6EB0B75C5368414A033A9BD5648BD1EF196451D3E7785125AD4A765F2BBF863"
+      },
+      "schedule": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\landing-causal-inputs-2000947-v2\\landing_blend_hold\\schedule.json",
+        "bytes": 493,
+        "sha256": "D2528DC9C426383C81028D96A96C71D12028EA0B1302BC2A47EEF8A0C3D58960"
+      },
+      "writer": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\schedule-index-source-build-20261117-v1\\target\\release\\schedule-entity-fields-indexed.exe",
+        "bytes": 3677184,
+        "sha256": "F6240F78A18E74FB95AE603A6503E9204EFE7DAFA9E0EDD1F59B7C466D4A8D2F"
+      },
+      "edits": [
+        {
+          "name": "task12.blend.weight_raw8",
+          "offset": 259,
+          "width": 8,
+          "before": 239,
+          "after": 159
+        }
+      ],
+      "checks": {
+        "all_target_bytes_slots_topologies_resident_verified": true,
+        "events_preserved": 768,
+        "unchanged_non_target_fields_and_wire_bits": {
+          "sha256": "7A854FEAB4D58C25E5C78B33CBBCB469D1052232D3D77E303F4193F70E4C0828",
+          "field_keys": 2160995,
+          "field_writes": 2161504,
+          "packet_tick_blocks": 6567
+        },
+        "changed_packet_kinds": {
+          "7": 1
+        },
+        "temporary_query": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\landing-causal-inputs-2000947-v2\\landing_blend_hold\\temporary-target-query.json",
+          "bytes": 945,
+          "sha256": "6C12D7E618DA67CE3788F6D9340D59B89232308CE78BD53B5E09F75FE9F95586"
+        }
+      },
+      "retention_reason": "Current native-audit input; counterfactual only, not a production successor. Original C5, tiny schedule and exact indexed writer remain canonical reproduction inputs."
+    }
+  ],
+  "findings": {
+    "baseline_control_all_required86_local_transforms_bit_exact": true,
+    "predeclared_ticks": [
+      137100,
+      137101,
+      137102,
+      137103,
+      137104,
+      137105
+    ],
+    "aim_probe": {
+      "changed_tick": 137102,
+      "changed_bones": [
+        "spine_0",
+        "spine_1",
+        "spine_2",
+        "spine_3",
+        "neck_0",
+        "head_0",
+        "arm_upper_L",
+        "arm_lower_L",
+        "hand_L",
+        "arm_upper_R",
+        "arm_lower_R",
+        "hand_R",
+        "wpnPivot",
+        "wpn"
+      ],
+      "root_pelvis_and_leg_chain_bit_exact_on_required_ticks": true,
+      "scope": "Specific complete Aim-scalar hold at one publication, within the observed primary history ticks; not every possible Aim mode."
+    },
+    "root_relative_step_diagnostics": {
+      "kind": "Double-precision FK from observed86-bone primary local transforms; explanatory geometry, not a native task evaluator or replacement rendered seam metric.",
+      "sampled_ticks": [
+        137101,
+        137102
+      ],
+      "retained": 5.6907734777673324,
+      "baseline": 5.6907734777673324,
+      "aim_hold": 5.6907734777673324,
+      "landing_blend_hold": 1.425808948522233,
+      "next_ticks": [
+        137102,
+        137103
+      ],
+      "baseline_next": 3.5419348332513776,
+      "held_next": 7.821928472869381,
+      "hold_postpones_jump_and_is_not_a_fix": true
+    },
+    "assets": {
+      "current_compiled_payload_equal_historical_metadata_source": true,
+      "resource": "animation/graphs/worldmodel/worldmodel_locomotion.vnmgraph+knife.vnmgraph_c",
+      "short_duration": 0.05000000074505806,
+      "long_duration": 0.20000000298023224,
+      "observed_raw8": [
+        80,
+        159,
+        239
+      ],
+      "short_prediction": [
+        80,
+        159,
+        239
+      ],
+      "long_prediction": [
+        20,
+        40,
+        60
+      ],
+      "event": "MS_AIR_FINISHING",
+      "event_elapsed_declaration_seconds": 0.30000001192092896,
+      "branch_selection_from_original_source_qualified": false,
+      "graph_generation_clock_qualified": false
+    },
+    "motion_clock": {
+      "all_original_pairs": 31,
+      "exact_endpoint_pairs": 10,
+      "fractional_or_other_pairs_refused": 21,
+      "changed_direction_sectors": 1,
+      "pair": [
+        435,
+        436
+      ],
+      "current_packet": 436,
+      "current_direction_degrees": -135.1550129089879,
+      "current_sector": "backward",
+      "sampled_packet": 435,
+      "sampled_direction_degrees": -131.1769871089315,
+      "sampled_sector": "right",
+      "sampled_speed": 2.5224958250909886,
+      "current_packet_speed": 2.577496000481526,
+      "observed_world_root_step": 2.522475977670784,
+      "metrics_or_old_classification_changed": false
+    }
+  },
+  "validation": {
+    "tests": 20,
+    "command": "python -B -m unittest upgrader.test_landing_causal_probes_v1 upgrader.test_remaining_source_support_v1 -v",
+    "native_sessions": 3,
+    "native_frames": 743,
+    "complete_seven_stage_audits": 3,
+    "all32labels_per_case": true,
+    "all_game_and_python_exit0": true,
+    "all_settings_and_aliases_restored": true,
+    "frames_saved": 0,
+    "dll_injection": false,
+    "process_writes": 0,
+    "engine_function_calls": 0,
+    "no_active_owned_session": true
+  },
+  "refused_build": {
+    "report": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\landing-causal-inputs-2000947-v1\\refusal.json",
+      "bytes": 997,
+      "sha256": "E85B6A2EAC79E461253F7339B2DF4EA605099892D343EA762EB2FCAA3810C5F7"
+    },
+    "native_execution": false,
+    "reason": "Generic scheduler rejects replacement flag; corrected to the same pinned indexed writer already used by qualified body ancestry, not a new build. All failed inputs/log/source retained."
+  },
+  "unchanged_historical_results": {
+    "frozen130_references_preserved": true,
+    "settled": "207/207 under unchanged old conditioning policy",
+    "landing": "207/207 under unchanged old conditioning policy",
+    "focus": "19/19 under unchanged old conditioning policy",
+    "full_window": "5excluded,5uncovered,1outside,20within under unchanged old policy",
+    "rendered_outside_435_436": 5.691053860791007,
+    "corrected_motion_conditioned_results_unqualified": true,
+    "loading_requests": 30,
+    "model_binding_census_clean_at_five_labels": true,
+    "materials_light_probes_qualified": false
+  },
+  "cleanup": {
+    "retirement_plan": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\landing-causal-inputs-2000947-v2\\retirement-plan.json",
+      "bytes": 2522,
+      "sha256": "1FF28BF87B1A8D1EFDE209216B5F7C02F9D861C7D66B5DCBB291190883A66FF2"
+    },
+    "retirement_result": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\landing-causal-inputs-2000947-v2\\retirement-result.json",
+      "bytes": 707,
+      "sha256": "BD7457A7B080C17B0BB982AF0EE1A302B9A8327523BB6FCE901ACE49FB5C6AD2"
+    },
+    "files_retired": 3,
+    "bytes_retired": 42918,
+    "current_native_bytes_retained": 71450114,
+    "current_counterfactual_demo_bytes": 47501434,
+    "d_free_bytes": 309628112896,
+    "source_original_demos_active_inputs_and_frozen_ancestry_preserved": true
+  },
+  "next": [
+    "Correct motion conditioning using actual observed body/scene source sample clocks, retaining explicit fractional/reset handling. Do not substitute a blanket one-label shift or native measured bone values. Recompute all130 reference windows, complete independent207-pair controls, full19-pair focus and every full-window row with unchanged numeric constants and preserved earlier failures. A different group/uncovered classification is not a repaired pose.",
+    "Use correctly aligned leg/locomotion inputs and source-based event/state timing to assess remaining landing discrepancy. Aim-scalar hold did not move the leg chain; fixed landing-weight hold simply displaces the jump. The installed50ms branch fits the observed weights, while original-source MS_AIR_FINISHING branch choice/time remains unqualified.",
+    "Continue initial427/428/429, fast-turn/landing/lateral coverage, source graph generation clock/pause/DamageReact/old recoil semantics; appropriate historical native reference remains an option, not a tested result.",
+    "Finish all body/weapon/action/lifecycle/FP/HUD/economy/skins/map/material/audio/lighting rules, normal prediction1, full matches/independent old demos, qualified upgrade_demo.py integration, tests and source commits. User decides promotion."
+  ],
+  "conversion_qualified": false,
+  "promoted": false
+}
