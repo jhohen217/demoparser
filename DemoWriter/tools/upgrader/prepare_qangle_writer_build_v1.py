@@ -26,6 +26,7 @@ def main(argv=None):
     io.require(sha(boundary)==a.boundary_sha256.upper(),'Explicit current boundary identity required')
     a.out.mkdir();source=a.out/'source';source.mkdir()
     def put(relative,data):
+        relative=Path(relative).as_posix()
         path=source/relative;path.parent.mkdir(parents=True,exist_ok=True)
         with path.open('xb')as f:f.write(data)
         outputs[relative]=dict(bytes=len(data),sha256=sha(data))

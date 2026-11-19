@@ -1,0 +1,271 @@
+{
+  "schema": "original-input-catalog-progress.2000947.v1",
+  "date": "2026-11-19",
+  "previous_goal_turn": "Progress: committed79a6d7a0, validated current recoil generation order and exact SourceTV input binding",
+  "goal_status": "active",
+  "full_upgrader_qualified": false,
+  "promoted": false,
+  "previous_checkpoint": {
+    "path": "D:\\demoparser\\DemoWriter\\reports\\current-native-pose-2000946-20261118\\RECOIL_GENERATION_CLOCK_PROGRESS_2000947.json",
+    "bytes": 15457,
+    "sha256": "C2BF3B4E0A3171E4DC10E7818D20985FAE787A970C95B0CFE76355345BBB9341"
+  },
+  "candidate": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\window-precache-path-repair-2000947-v1\\candidate.dem",
+    "bytes": 23750717,
+    "sha256": "F97D82CB909111BC7F6730A63FEAA672E2C067A493DE10C10D39BA5B3CDA23B5"
+  },
+  "candidate_unchanged": true,
+  "original_catalog": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\original-r22-body-input-catalog-2000947-v3\\catalog.json",
+    "bytes": 1866023,
+    "sha256": "1B888014C24E6D57FC21998E9577A85631C090DDE45DB0E38FF718ABC2491384"
+  },
+  "cold_catalog_audit": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\original-r22-body-input-catalog-audit-2000947-v1.json",
+    "bytes": 229907,
+    "sha256": "7C942D8F7227329208C4BAD0BF2D4B0E6913F01E464B723A101881CD09CB9079"
+  },
+  "post_cleanup_audit": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\original-r22-body-input-post-cleanup-consistency-2000947-v1.json",
+    "bytes": 635,
+    "sha256": "8939895C8D6AA55933F718516BDB0EC145C324FF50D537C905EED4185F4AED28"
+  },
+  "coverage": {
+    "source_packet_labels": 6566,
+    "first_label": 1,
+    "last_label": 6570,
+    "origin": 136667,
+    "actors": 10,
+    "actor_packet_cells": 65660,
+    "alive_actor_packet_cells": 41646,
+    "typed_field_observations": 2390388,
+    "columns_per_pawn": 36,
+    "rule_fields_per_packet": 4,
+    "fresh_raw_field_witnesses": 4368,
+    "all_state_digests_reproduced": true,
+    "actor_catalog_bytes": 4750178,
+    "primary_catalog_bytes": 1866023,
+    "source_packet_gaps": [
+      {
+        "previous": 833,
+        "next": 835
+      },
+      {
+        "previous": 1281,
+        "next": 1285
+      }
+    ]
+  },
+  "packet_provenance": {
+    "reader": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\pose-baseline-source-build-20261117-v1\\target\\release\\audit-source-packet-fields-v1.exe",
+      "bytes": 3696640,
+      "sha256": "4068A71936CC71B841A52AA2F213AE6F09B3E39908C9F4E24BE709B0ACCC1B18"
+    },
+    "reader_source": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\packet-field-reader-build-20261119-v3\\source-receipt.json",
+      "bytes": 29923,
+      "sha256": "92E0B0FF36B1E2FB812DBC54E74DC67FFC4A7767677CF90AC413BC10FEC1A1A9"
+    },
+    "build": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\packet-field-reader-build-20261119-v3\\build.log",
+      "bytes": 7467,
+      "sha256": "8B2BA6225C9CF0D25F5CF86B9766DF238107A6C6EC6392F7E697A380C9C8D424"
+    },
+    "regression": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\packet-field-reader-regression-20261119-v1.json",
+      "bytes": 3943,
+      "sha256": "46B9A059871F96B17CD2E2D5CEA28F759A6BD48E9CB0A8EF8CDD836A17470616"
+    },
+    "numeric_parity_fields": 23660,
+    "all_physical_frame_tags_match_source": true,
+    "checkpoint_label": 3841,
+    "ordinary_ordinal": 5691,
+    "checkpoint_ordinal": 5692,
+    "conflicting_field_observations": 36,
+    "distinction": "Explicit default-valued ordinary fields versus omitted checkpoint fields, retained as independent physical snapshots. No silent defaulting or value-based selection.",
+    "primary_role": "Last physical ordinary packet at the label; checkpoint is the seed only when no ordinary packet exists. Every alternate physical snapshot is independently retained as exact deltas, not merged or discarded.",
+    "alternate_snapshots_preserved": 1,
+    "source_root_library_not_edited": true
+  },
+  "failure_evidence": [
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\original-r22-body-input-catalog-2000947-v1\\failure.json",
+      "bytes": 1372,
+      "sha256": "E3C6AB7CA7E564ACCBC57140ADB86E6EEC8365355727AA241D8862C0280F5071"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\original-r22-body-input-catalog-2000947-v2\\failure.json",
+      "bytes": 24120,
+      "sha256": "78166FEB4E6512D62E30A4B54B8093D027398A72ED1D4D52270CB42F718505FC"
+    }
+  ],
+  "tool_receipt_fix": {
+    "problem": "The earlier QAngle source receipt used both backslash and slash keys for the same patched boundary file, retaining the prepatch and postpatch declarations.",
+    "fix": "Normalize future output keys to POSIX separators. For the retained old receipt, the packet-reader builder admits only that explicitly guarded original/patched pair, verifies actual patched bytes, and records the compatibility rule without rewriting the historical receipt.",
+    "fresh_verified_receipt": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\qangle-source-receipt-normalization-check-20261119-v1\\source-receipt.json",
+      "bytes": 38006,
+      "sha256": "70D293F2BD73354877AAA19B58651A05BE17AC161267523200947350A60B1C30"
+    },
+    "normalized_unique_outputs": 90
+  },
+  "movement_data": {
+    "report": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\current-weapon-movement-data-2000947-v1.json",
+      "bytes": 28975,
+      "sha256": "1EE74022BD1058649DF056BA7E08EF90D84CEF6AF8B3979E08B1AEE9038E1DFF"
+    },
+    "entries": 67,
+    "skipped": 0,
+    "base_data_only": true,
+    "scalar_and_two_mode_shapes_preserved": true,
+    "native_ak_maxspeed_exact_comparisons": 1377,
+    "recorded_movement_service_maxspeed": 260.0000305175781,
+    "current_native_ak_animation_maxspeed": 215.0,
+    "current_installed_knife_speed_pair": [
+      250.0,
+      250.0
+    ],
+    "raw_export_saved": false,
+    "assets_extracted": false,
+    "dynamic_weapon_speed_rules_qualified": false
+  },
+  "source_semantics": {
+    "source_report": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\original-r22-body-input-support-2000947-v1.json",
+      "bytes": 7881,
+      "sha256": "9FB20C603ECE072F82A944F323BA9B49A45BBCDCD01057CBD646FA86B4D43175"
+    },
+    "all_6566_rule_snapshots_unpaused": true,
+    "legacy_base_angle_changes_while_base_tick_held": 0,
+    "actual_pawn_velocity_field_present": false,
+    "legacy_cached_float_variables_count_example": 538,
+    "legacy_vector_variables_count_example": 0,
+    "legacy_graph_array_semantics_inferred": false,
+    "absent_values_preserved": true,
+    "alive_absent_default_counts": {
+      "m_flSimulationTime": 41646,
+      "m_PredictedDamageTags": 24410,
+      "m_bDucked": 24410,
+      "m_bDucking": 24410,
+      "m_flFallVelocity": 24410,
+      "m_nWorldGroupID": 24410,
+      "m_vecBaseVelocity": 24410
+    },
+    "source_simulation_time_missing_is_not_replaced": true,
+    "source_clock_role": "Actual recorded svc_Tick, never absent m_flSimulationTime",
+    "source_Maxspeed_is_not_target_animation_Maxspeed": true,
+    "source_MoveType_enum_is_not_animation_state_move_type": true,
+    "old_recoil_to_current_semantics_qualified": false
+  },
+  "tests": {
+    "focused_tests_passed": 21,
+    "new_lossless_state_tests": 3,
+    "signed_zero_inside_vectors_preserved": true,
+    "mutation_and_packet_gap_guards_pass": true
+  },
+  "source_files": [
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\source_state_deltas_v1.py",
+      "bytes": 2119,
+      "sha256": "7A64C928403C7B8B27352F2B5B8492A7DF7CF3A9C04E5E2D9D17E1AF6E93F631"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\extract_original_body_inputs_v1.py",
+      "bytes": 13723,
+      "sha256": "6065EBAB980022C16A6F9926C4287035EB391C3906CE404C82FADEA633461564"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\audit_original_body_input_catalog_v1.py",
+      "bytes": 7409,
+      "sha256": "28546CA3E832B1EBC1F13D59E64DD314948935ACB964AA476A9ED490C877E293"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_weapon_movement_data_v1.py",
+      "bytes": 4262,
+      "sha256": "DB737EF11256CFB50D902458DB1758F96DE46F9F897281ACFC456F8DF900FB51"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\prepare_packet_field_reader_build_v1.py",
+      "bytes": 4435,
+      "sha256": "C073ED389B08AA8DE46907F75594433E06756940812899D06CFA0FA5188A720E"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\prepare_qangle_writer_build_v1.py",
+      "bytes": 4281,
+      "sha256": "43C9362101166F61A92A3F999F7DEDA1D9B84F0BE0808A88C559A0324A285F92"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\test_source_state_deltas_v1.py",
+      "bytes": 1326,
+      "sha256": "520BE7B6CFF85642A18109C5C2ACF9753320DE186B504C71CA138D36431B7546"
+    }
+  ],
+  "cleanup": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\original-body-catalog-retention-20261119-v1.json",
+    "bytes": 203066,
+    "sha256": "43594570577074DEAA92281107315C98E720E823A16B8DD741BE8175A312FBA1"
+  },
+  "retention_reason": "Keep one complete qualified original input catalog, exact original demo, reader source/executable and numeric audits for the body builder. Temporary raw graph float excerpts, queries, failed/verification generated source copies and new PDBs were retired; failure receipts remain.",
+  "retired_files": 245,
+  "actual_space_recovered_bytes": 73990144,
+  "next_steps": [
+    "Use the qualified original catalog as the common input source for a continuous body-angle builder, preserving untouched original and converted roles separately.",
+    "Run a bounded causal position/speed input probe of the external EXE to identify whether locomotion speed derives from packet motion or legacy graph state. Reuse qualified writers; do not guess cached float indices or treat network Maxspeed260 as weapon maximum.",
+    "Build the current body-orientation policy with explicit current clock/prior recoil roles, installed weapon data and declared movement estimates where physical velocity is unavailable. Prove independent domains where possible; preserve uncertainty instead of inventing private source fields.",
+    "Apply converted body angles before the EXE so directional clips/blends and Aim rebuild together over whole pawn histories. Then run existing current-format/timing/Aim/resource stages and fixed native candidate/control qualification."
+  ],
+  "preserved_failures": {
+    "candidate_pairs": {
+      "excluded": 5,
+      "uncovered": 5,
+      "outside": 1,
+      "within": 20
+    },
+    "candidate_uncovered_pairs": [
+      [
+        433,
+        434
+      ],
+      [
+        434,
+        435
+      ],
+      [
+        435,
+        436
+      ],
+      [
+        457,
+        458
+      ],
+      [
+        458,
+        459
+      ]
+    ],
+    "candidate_outside_pair": [
+      456,
+      457
+    ],
+    "outside_ankle_step": 6.505217250210396,
+    "genuine_braking_outliers": 4,
+    "genuine_airturn_outliers": 2,
+    "calibration_references": 130
+  },
+  "remaining_full_goal": [
+    "Original/source recoil semantics, graph generation clocks and actual pause/DamageReact/wrapping domains",
+    "All initialization/idle/grounded/moving/airborne/landing/ladder/fast-turn/lateral body rules and body/grip/AWP/knife/actions/lifecycle behavior",
+    "First-person/HUD weapons, all weapon classes and special mechanics, economy/skins",
+    "Map/model/material/audio/lighting parity,30resource warnings and black props/light probes",
+    "Normal prediction1, full matches/playback/seeks/events and independent old14055/10231Nuke demos",
+    "Qualified upgrade_demo.py integration, appropriate tests/source commits and user promotion decision"
+  ],
+  "native_launch_this_turn": false,
+  "frames_generated": false,
+  "runtime_or_game_assets_modified": false,
+  "no_external_chat_messages": true,
+  "no_jobs_live": true
+}
