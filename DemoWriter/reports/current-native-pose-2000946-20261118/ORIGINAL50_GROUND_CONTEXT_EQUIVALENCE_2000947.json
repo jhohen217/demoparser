@@ -1,0 +1,765 @@
+{
+  "schema": "ground-conditioned-original50-equivalence.2000947.v1",
+  "dataset": {
+    "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\ground_context_seam_dataset_v1.py",
+    "bytes": 3884,
+    "sha256": "325488D8A5532966D427155762BFDBD355CEB57DFB46B674A39FBE9A8F9955AC"
+  },
+  "dataset_dependencies": [
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\component_seam_dataset_v2.py",
+      "bytes": 5516,
+      "sha256": "D489D93842D1EF58BDDC8FF22A5443007DB4F3F56EDF89F9267E4BC8F7610788"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\native_label_seam_screen_v1.py",
+      "bytes": 20892,
+      "sha256": "6D470369ABDD95615EA425F698502A1EE7552ED4F5474EDD5054203F7F35B212"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\observer_time_seam_metrics_v1.py",
+      "bytes": 3583,
+      "sha256": "963A68E5A12D04C3DA4340D10E18A0797568B0435F4674219B176074E9FA41CF"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\component_seam_epoch_proof_v7.py",
+      "bytes": 7233,
+      "sha256": "8001ECC8970C9E7D1BD8D56CDB6721795D746E31205796E8875DA93FB0CAEBE0"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\audit_running_pose_components_v6.py",
+      "bytes": 22068,
+      "sha256": "BD5A60909BAF38420A16CA6478015CB13CD7CF3BA955CAB1E557240D54FD1FE4"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\audit_running_pose_components_v8.py",
+      "bytes": 22156,
+      "sha256": "75877E7255099FDFF4E3161570FE4F64C950FE5BE3B8F6EB642F89B63D0131DE"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\motion_report_projection_v1.py",
+      "bytes": 2698,
+      "sha256": "E92042500FB326E72FB51995DE536FE763FDD4A439E14CA6DEC841682D05A2E7"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\source_sampled_aim_v3.py",
+      "bytes": 1822,
+      "sha256": "34D9A81224EC3933FEFFE172AB61A52E340EF5F6FC63AE8607C6FA8053D2CB88"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\replay_scene_rotation_history_v4.py",
+      "bytes": 2900,
+      "sha256": "A76B0914ECECDC3F95B91C4A381C2FC0A1FE54B9F7B411A53C9003F5F49518B6"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\qangle_replay_policy_v4.py",
+      "bytes": 1545,
+      "sha256": "8B8C39464F3E2266452E2ACDEF3F0158FD1D29B8E89337108EE743A73B242A18"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\audit_combined_pose_phase_v5.py",
+      "bytes": 10068,
+      "sha256": "4FEF54F3EB17023AFAFFCAB22D0F3B9AECBE0E06E37EB713D0100FCF95BE2BE8"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\audit_scene_rotation_history_v5.py",
+      "bytes": 12351,
+      "sha256": "D35B9CB9F485BF1F95309433A6748CF4DEDD8DA2B349F253E28FCA236CC88CD8"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\native_qangle_blend_2000947_v1.py",
+      "bytes": 2119,
+      "sha256": "7CE0A6B733D03FFFD061018B8D1C6E7B55142A473F0A6F0DBF8347A3543AE095"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\replay_scene_rotation_history_v3.py",
+      "bytes": 3731,
+      "sha256": "713017743429AC5C5D042C85253FD283999BA4D3FD241AC97A92AF5727450780"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\source_sampled_aim_2000947_v1.py",
+      "bytes": 2246,
+      "sha256": "A0AC233E15E587C5A2EEB80DE4C9862FA6C3ECFAE9B5E8CD5F78DB973D2DC32C"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\capture_source_roles_v2.py",
+      "bytes": 5546,
+      "sha256": "AC1A5B4355959477B0AB9828DB3BC4BCAE7F8B45E51FE692A32459065A874F72"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\audit_qangle_history_v9.py",
+      "bytes": 11859,
+      "sha256": "75D06612B6A415AF7C8EE16D956B0B9596F74C64421770AFB25A0D014CC6EC84"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\audit_body_pose_history_v8.py",
+      "bytes": 16267,
+      "sha256": "461EE1DC5A0AEA77BA32F7FB7341470E9B4EC7436F5AA7471D347B7DA3B423AB"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\component_seam_dataset_v7.py",
+      "bytes": 8302,
+      "sha256": "D9FA71F9AF19FE4A92D83F620446D4AC1A3625AB908F5173E825D2F3F8DE74BD"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\paired_clock_sampling_diagnostic_2000947_v1.py",
+      "bytes": 2518,
+      "sha256": "1A4816D9DD2AFA1E89E3C99772B89598AD0DEB2AE622F7BF5B67A05AEFEF808C"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\observer_time_seam_metrics_v2.py",
+      "bytes": 3591,
+      "sha256": "01E6C1356BD6E36503FA740CAB61DB63E835231539DEC77BE4B968D8BA67E202"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\component_source_direction_metrics_2000947_v1.py",
+      "bytes": 2336,
+      "sha256": "2B3165B2D682644B989C183E34524DC3403BBB64633FCAB3BE8602CFE8B3B2E5"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\component_seam_epoch_proof_v8.py",
+      "bytes": 7352,
+      "sha256": "B55FEA27C6D0FEDA6EE301EFCE875FA672A1AF569A0F6C4AE9202C2041C46CB8"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\capture_source_roles_v3.py",
+      "bytes": 5546,
+      "sha256": "A08BB3F269B0BD942FEF91793326E5DFCC59840ABF5CAD1038CB6ABEB014AE8A"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\audit_running_pose_components_v9.py",
+      "bytes": 22156,
+      "sha256": "FF376CEDBE85DC2A9FD4E03F4CDF30B40FC27AD79B61C62CF290BEE84ED828B8"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\audit_body_pose_history_v9.py",
+      "bytes": 16267,
+      "sha256": "FF499FFF11D1E89A86E681C86C691568A790FEB53E92359C081E870BBA53D5D4"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\audit_qangle_history_v10.py",
+      "bytes": 11859,
+      "sha256": "C26579EA48CBE91173CBF3073AF6B870B4711FA5ABE950F46CB1A5BDF9FF7625"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\audit_scene_rotation_history_v6.py",
+      "bytes": 12352,
+      "sha256": "E2981FD96B9C13816976DF7384E7459FEE179B733B4A8F8DA6E5D2647FDAF0B5"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\audit_combined_pose_phase_v6.py",
+      "bytes": 10069,
+      "sha256": "E43F97EDECBE9817C88559A97E5C8A698A1AB5D85174438DF210317B2EA56F38"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\component_seam_dataset_current_admission_2000947_v1.py",
+      "bytes": 8303,
+      "sha256": "123E90A30305DCD4F7A7BAB9167A797566AB0E09927AF4979201EC49A5BB65D7"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\audit_history_control_2000947_v2.py",
+      "bytes": 4363,
+      "sha256": "9B3890FACDA0F2004F6C2E998AB6BAE2F1BE5484E37CA3591BE82D98E806B065"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\component_seam_dataset_v8.py",
+      "bytes": 2156,
+      "sha256": "2F5077A742AD7C770BE17FFD11C99EFFB504178B41F798F0261E437978CD9C51"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\capture_equivalence_2000947_v2.py",
+      "bytes": 4463,
+      "sha256": "5A5DF7EF55603B369C81F0259CEC6D4F108FBE2521EF3464E81580783265D7AB"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\port\\prepare_current_source_gate_2000947_v1.py",
+      "bytes": 3571,
+      "sha256": "3BBCFDB4E5B7020015048060D213D643078E99C67E1BD1D5C835767EE3C3A58B"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\port\\prove_source_admission_equivalence_2000947_v1.py",
+      "bytes": 3084,
+      "sha256": "7EBFFB163CEE97EC2FC2A8A9DC8D0EA6138EA5A85FE60539BB1554E301D91590"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\capture_readonly_pose_2000947_v4.py",
+      "bytes": 3646,
+      "sha256": "AD8322BD49B28E2122A90A6D394FB023E2E7BD3A6E0C2282846FE1472BE54F8A"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\capture_readonly_pose_2000947_v5.py",
+      "bytes": 3690,
+      "sha256": "ADD4F1B6CAA243FB8571771EF0D70D16111EB284EEEF32DC87B6749AC62854DE"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\validate_recorded_reference_2000946_v2.py",
+      "bytes": 5529,
+      "sha256": "2D1AF19065B9087BD18C5490132CDD28A59ADB3FDE15747F7A38D71F424826DD"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\validate_recorded_reference_2000947_v1.py",
+      "bytes": 5609,
+      "sha256": "33AB4308544B2A4EC22B1A29DFBD08B3DA91CE0551CA704F55B78EDFA9769FF2"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\numeric_report_io_v3.py",
+      "bytes": 729,
+      "sha256": "720A682AA35A0C020094FB8F7952A38FE0C5191C4BE8716B382B5F54A63B8C27"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\audit_native_recipe_epochs_v5.py",
+      "bytes": 10834,
+      "sha256": "3AD7210C3B119BE8E341FC865DCF5FD5685A2F6DBEDCF8E86D3563B0C4B1305F"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\audit_component_state_epochs_v5.py",
+      "bytes": 9187,
+      "sha256": "B5175EE25BE998E71E3BD456D1F95908478CA770E20F7F4DC6A605295139AA61"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\component_seam_epoch_proof_v9.py",
+      "bytes": 7345,
+      "sha256": "F94E2DF0FC93A1402F1C041C0E8978DE3419EC0DA83B8799B4AADA0A8EB967F6"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\capture_source_roles_v4.py",
+      "bytes": 5540,
+      "sha256": "A82F2BB53BE6EF8A2512CEB4FBDF2A1E2564A6ADE3F807A7272F4DA5FF12DE32"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\audit_running_pose_components_v10.py",
+      "bytes": 22149,
+      "sha256": "C42F5B7E0FEE54585C36CC38AE96D5D93BA5C1B69A7E7BF7B5296A80BE4E99D1"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\audit_body_pose_history_v10.py",
+      "bytes": 16260,
+      "sha256": "6BB85C63303AD77959D5B9B00738345BA537C995CAB50A1DD6E85EE5B90F6373"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\audit_qangle_history_v11.py",
+      "bytes": 11852,
+      "sha256": "0CB9B4F7016C1F1F657FD0D2F9D6418C5E46C9D86043646DF7B039E6A2F18305"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\audit_scene_rotation_history_v7.py",
+      "bytes": 12346,
+      "sha256": "9542C5FBBC0A05CC28EB646958560EC60FD06553FE9439924B066F82BC348802"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\audit_combined_pose_phase_v7.py",
+      "bytes": 10063,
+      "sha256": "5E0BB6DB701141BDC5D1E158CCFE586A1A3BBBE2996CA02593AF0427AF6EDE25"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\component_seam_dataset_current_admission_2000947_v2.py",
+      "bytes": 8299,
+      "sha256": "D192B8ABF74C92ECFD87405B0592C0C14C69871065AA29F4C18DA6B4BD6EF389"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\audit_history_control_2000947_v3.py",
+      "bytes": 4358,
+      "sha256": "DA1C9B5EBBB2C196660F05B35C3958A5AF97B43C960299D2E6A2EDC7DFE35B3B"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\component_seam_dataset_v9.py",
+      "bytes": 2024,
+      "sha256": "897A69D5C781154045109D608DC1FFBC158E868265E035DB47503ECC6AA8B99B"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\port\\prepare_full_window_audits_2000947_v1.py",
+      "bytes": 4486,
+      "sha256": "9EB3882F5F352ACDF321FC4AE4C2E22D02BCF7F16149C5414BE01262963A9C63"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\numeric_evidence_destination_2000947_v1.py",
+      "bytes": 2432,
+      "sha256": "32F33E744B1D92064E01FD3E43E4FDD3CDBE3513AFFF3BA484078DFDD1E1E4E2"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\component_seam_dataset_v10.py",
+      "bytes": 1512,
+      "sha256": "375F98644C6665F95E12B7AF9CCA632D60F3A73F67D156F7F5788F5FB5D32C05"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\source_ground_intents_v1.py",
+      "bytes": 6292,
+      "sha256": "DBADA60D7934601DBAE7B85B4F864193BA9D7500723B26E4CB01958B70BFB54D"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\audit_source_ground_history_v1.py",
+      "bytes": 6591,
+      "sha256": "1C70BFAD9B4A849AB28F004E056AD9A67DF97C9489D91F222B6D7F677D6E9465"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\build_landing_source_context_profile_v1.py",
+      "bytes": 3592,
+      "sha256": "C5954A1056658D4B80F231652324F21071BF15B5F0870AB319B4B54FBBBDCD31"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\clip_metadata_stream_v1.py",
+      "bytes": 3083,
+      "sha256": "3442D6EFCF4F84ABD88EC04459799651062BDF9810D522196FB94FD7BDE9C2C3"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\weapon_model_resources_v1.py",
+      "bytes": 6512,
+      "sha256": "E215BB6132A7B6C85259380E97BA370C8B6F10D97CC4180FE33D95EFC6E401A6"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\audit_component_state_epochs_v4.py",
+      "bytes": 9194,
+      "sha256": "F3BB60BC7A9A3EFC1EB3B0FD5390711308EF4D8E4CE046BF41805E3ABB65AF08"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\checkpoint_field_observations_v1.py",
+      "bytes": 1116,
+      "sha256": "B14C96DAF825C1765C467A4D1F195D15850986FE3B448435438532A4E386A1DC"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_graph_resource_bank_v1.py",
+      "bytes": 6690,
+      "sha256": "AFE12D8BDCDCA147B8A43A24A3792BF64C267729AB227ED6468C486E94F58C42"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\ground_context_validation_plan_v1.py",
+      "bytes": 1947,
+      "sha256": "8730AAE9E3CC96F259D467C7013900798FE5C765159995509A267A2F47C1CD24"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\native_reference_binding_2000947_v1.py",
+      "bytes": 2448,
+      "sha256": "DAE612F915945217EB47D892C4793FFF6119C67646031EF9C95803C525D1817F"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\calibrate_component_observer_seams_v8.py",
+      "bytes": 8319,
+      "sha256": "25A1F3E050E521EDDB349C64C6780203F9D67A3AD509118DCF836ACADB9110A3"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\compare_component_observer_seams_v8.py",
+      "bytes": 9228,
+      "sha256": "08D63D37AC1AB9932001FC4974D85503859D6349AD541EB698100BE6597171C3"
+    }
+  ],
+  "original_design": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-sampled-seam-validation-2000947-v2.design.json",
+    "bytes": 48432,
+    "sha256": "548B522840C3033E082215C850D57EFEA2DB36D7FE326C35FE6F5E35B349202D"
+  },
+  "previous_calibration": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-sampled-seam-validation-2000947-v2.calibration.json",
+    "bytes": 124710,
+    "sha256": "F25E4F9361FAB7663272B89D29D8316F8C31DE54D73E15BB1D94915184F501BF"
+  },
+  "ground_cohort": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\flat-reference-ground-history-2000947-v2.cohort.json",
+    "bytes": 30627,
+    "sha256": "CCE3B917E5709AB3A3B0BBE0644DB8FACF460758D93370976BDF1B8FAA50A34C"
+  },
+  "profile": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-landing-context-profile-2000947-v1.json",
+    "bytes": 5280,
+    "sha256": "890A66F182D7DB299AF5B4034D02CA137EB249D3DD62AC816682992ABEB37903"
+  },
+  "batches": [
+    {
+      "name": "source-sampled-ak-draw-2000947-v1-training-batch00",
+      "audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-sampled-ak-draw-2000947-v1-training-batch00.motion.json",
+        "bytes": 974127,
+        "sha256": "F9BD7B5BBF4D9801E8A1833611CEB8C22FE6CDF99AE1DD860C694C7F783D946F"
+      },
+      "ground_history": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\flat-reference-ground-history-2000947-v2-0\\result.json",
+        "bytes": 78003,
+        "sha256": "F83D2CEC6263F4FE4F99A09FEF4201577DC4CA4275C465B0DA13409ED89DAC40"
+      },
+      "frames": 505,
+      "boundary_pairs": 62
+    },
+    {
+      "name": "source-sampled-ak-draw-2000947-v1-training-batch01",
+      "audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-sampled-ak-draw-2000947-v1-training-batch01.motion.json",
+        "bytes": 976255,
+        "sha256": "5559934FB1DB139B7A35B5C83BC3D848A1E9AF291FE5275BE2369D1E54742987"
+      },
+      "ground_history": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\flat-reference-ground-history-2000947-v2-0\\result.json",
+        "bytes": 78003,
+        "sha256": "F83D2CEC6263F4FE4F99A09FEF4201577DC4CA4275C465B0DA13409ED89DAC40"
+      },
+      "frames": 506,
+      "boundary_pairs": 62
+    },
+    {
+      "name": "source-sampled-ak-draw-2000947-v1-training-batch02",
+      "audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-sampled-ak-draw-2000947-v1-training-batch02.motion.json",
+        "bytes": 492659,
+        "sha256": "4827DF80C84BC9123893E6F821578D026F134039CCE24C0018364D39395AB2F0"
+      },
+      "ground_history": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\flat-reference-ground-history-2000947-v2-0\\result.json",
+        "bytes": 78003,
+        "sha256": "F83D2CEC6263F4FE4F99A09FEF4201577DC4CA4275C465B0DA13409ED89DAC40"
+      },
+      "frames": 253,
+      "boundary_pairs": 31
+    },
+    {
+      "name": "source-sampled-ak-draw-2000947-v1-training-batch03",
+      "audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-sampled-ak-draw-2000947-v1-training-batch03.motion.json",
+        "bytes": 986360,
+        "sha256": "D7E8AC62E726076AA9961BE8803DB616FEE186F78E5E5B19BE386C1AD5463532"
+      },
+      "ground_history": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\flat-reference-ground-history-2000947-v2-1\\result.json",
+        "bytes": 166469,
+        "sha256": "E1752690F1FB9ED200687EFA104F3CC1A7562324E22B7BBA2E42B99FE01EBA8D"
+      },
+      "frames": 507,
+      "boundary_pairs": 62
+    },
+    {
+      "name": "source-sampled-ak-draw-2000947-v1-training-batch04",
+      "audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-sampled-ak-draw-2000947-v1-training-batch04.motion.json",
+        "bytes": 987969,
+        "sha256": "3E50320420A2E57BF041F13F63FC0260C6DA94B448C955445FB5715FDD58241E"
+      },
+      "ground_history": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\flat-reference-ground-history-2000947-v2-1\\result.json",
+        "bytes": 166469,
+        "sha256": "E1752690F1FB9ED200687EFA104F3CC1A7562324E22B7BBA2E42B99FE01EBA8D"
+      },
+      "frames": 508,
+      "boundary_pairs": 62
+    },
+    {
+      "name": "source-sampled-ak-draw-2000947-v1-training-batch05",
+      "audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-sampled-ak-draw-2000947-v1-training-batch05.motion.json",
+        "bytes": 984438,
+        "sha256": "12F04DDB6637832A8040142C97FDE7881506732163D4502E91CBB0E7FEFFD920"
+      },
+      "ground_history": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\flat-reference-ground-history-2000947-v2-1\\result.json",
+        "bytes": 166469,
+        "sha256": "E1752690F1FB9ED200687EFA104F3CC1A7562324E22B7BBA2E42B99FE01EBA8D"
+      },
+      "frames": 506,
+      "boundary_pairs": 62
+    },
+    {
+      "name": "source-sampled-ak-draw-2000947-v1-training-batch06",
+      "audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-sampled-ak-draw-2000947-v1-training-batch06.motion.json",
+        "bytes": 984057,
+        "sha256": "EC3B9EC25A3129EEF96B7077B0191EFA88451C09F7C06D410DEBC28B0EF1D2BD"
+      },
+      "ground_history": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\flat-reference-ground-history-2000947-v2-1\\result.json",
+        "bytes": 166469,
+        "sha256": "E1752690F1FB9ED200687EFA104F3CC1A7562324E22B7BBA2E42B99FE01EBA8D"
+      },
+      "frames": 506,
+      "boundary_pairs": 62
+    },
+    {
+      "name": "source-sampled-ak-draw-2000947-v1-training-batch07",
+      "audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-sampled-ak-draw-2000947-v1-training-batch07.motion.json",
+        "bytes": 986957,
+        "sha256": "14478F9448767236A7E9FCA2E283A5D6A4E096C6F8D31D21A164E97B7B8F65E8"
+      },
+      "ground_history": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\flat-reference-ground-history-2000947-v2-1\\result.json",
+        "bytes": 166469,
+        "sha256": "E1752690F1FB9ED200687EFA104F3CC1A7562324E22B7BBA2E42B99FE01EBA8D"
+      },
+      "frames": 507,
+      "boundary_pairs": 62
+    },
+    {
+      "name": "source-sampled-ak-draw-2000947-v1-training-batch08",
+      "audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-sampled-ak-draw-2000947-v1-training-batch08.motion.json",
+        "bytes": 980391,
+        "sha256": "9FB4DDE3BEC75843A9F13152B4AC8B68BC9A8DAC8096BD8B2D88C2FF96FE0F44"
+      },
+      "ground_history": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\flat-reference-ground-history-2000947-v2-1\\result.json",
+        "bytes": 166469,
+        "sha256": "E1752690F1FB9ED200687EFA104F3CC1A7562324E22B7BBA2E42B99FE01EBA8D"
+      },
+      "frames": 503,
+      "boundary_pairs": 62
+    },
+    {
+      "name": "source-sampled-ak-draw-2000947-v1-training-batch09",
+      "audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-sampled-ak-draw-2000947-v1-training-batch09.motion.json",
+        "bytes": 991340,
+        "sha256": "9B77AA9BCD2FE403AEE728B284834F8FF90268B67ACAAED1A2B62419ED81D1DD"
+      },
+      "ground_history": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\flat-reference-ground-history-2000947-v2-1\\result.json",
+        "bytes": 166469,
+        "sha256": "E1752690F1FB9ED200687EFA104F3CC1A7562324E22B7BBA2E42B99FE01EBA8D"
+      },
+      "frames": 508,
+      "boundary_pairs": 62
+    },
+    {
+      "name": "source-sampled-ak-draw-2000947-v1-training-batch10",
+      "audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-sampled-ak-draw-2000947-v1-training-batch10.motion.json",
+        "bytes": 499458,
+        "sha256": "A29DB1A81E857694B1C1DEE795EA361BDC1A10165F90F648429B8CC21FFF467A"
+      },
+      "ground_history": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\flat-reference-ground-history-2000947-v2-1\\result.json",
+        "bytes": 166469,
+        "sha256": "E1752690F1FB9ED200687EFA104F3CC1A7562324E22B7BBA2E42B99FE01EBA8D"
+      },
+      "frames": 253,
+      "boundary_pairs": 31
+    },
+    {
+      "name": "source-sampled-ak-draw-2000947-v1-training-batch11",
+      "audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-sampled-ak-draw-2000947-v1-training-batch11.motion.json",
+        "bytes": 986384,
+        "sha256": "6156DC902210491C02392D6E9B9E0365D556EE23153ADEE3DC7B12E7C31B8FBD"
+      },
+      "ground_history": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\flat-reference-ground-history-2000947-v2-2\\result.json",
+        "bytes": 213738,
+        "sha256": "F4E44543F4279C51101BAA8B772801E023ED4CEAA865FFEAAD3F89A57760DA50"
+      },
+      "frames": 507,
+      "boundary_pairs": 62
+    },
+    {
+      "name": "source-sampled-ak-draw-2000947-v1-training-batch12",
+      "audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-sampled-ak-draw-2000947-v1-training-batch12.motion.json",
+        "bytes": 985134,
+        "sha256": "F80000349A007BA2C2B2DE1C75259FFE4C790B8BD7A5765B4068C11F1FC9DE1B"
+      },
+      "ground_history": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\flat-reference-ground-history-2000947-v2-2\\result.json",
+        "bytes": 213738,
+        "sha256": "F4E44543F4279C51101BAA8B772801E023ED4CEAA865FFEAAD3F89A57760DA50"
+      },
+      "frames": 506,
+      "boundary_pairs": 62
+    },
+    {
+      "name": "source-sampled-ak-draw-2000947-v1-training-batch13",
+      "audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-sampled-ak-draw-2000947-v1-training-batch13.motion.json",
+        "bytes": 985885,
+        "sha256": "BD4C6EC5BEAE9FD5A66FF1252AEDFC866DDD85DAF918CC5D2609125BEDF26443"
+      },
+      "ground_history": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\flat-reference-ground-history-2000947-v2-2\\result.json",
+        "bytes": 213738,
+        "sha256": "F4E44543F4279C51101BAA8B772801E023ED4CEAA865FFEAAD3F89A57760DA50"
+      },
+      "frames": 506,
+      "boundary_pairs": 62
+    },
+    {
+      "name": "source-sampled-ak-draw-2000947-v1-training-batch14",
+      "audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-sampled-ak-draw-2000947-v1-training-batch14.motion.json",
+        "bytes": 990372,
+        "sha256": "BFE7F3A6C4C76D122868F1D2EFC1BD9BE856EB8BA1F7482F931BB43ACE43E1B2"
+      },
+      "ground_history": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\flat-reference-ground-history-2000947-v2-2\\result.json",
+        "bytes": 213738,
+        "sha256": "F4E44543F4279C51101BAA8B772801E023ED4CEAA865FFEAAD3F89A57760DA50"
+      },
+      "frames": 508,
+      "boundary_pairs": 62
+    },
+    {
+      "name": "source-sampled-ak-draw-2000947-v1-training-batch15",
+      "audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-sampled-ak-draw-2000947-v1-training-batch15.motion.json",
+        "bytes": 989547,
+        "sha256": "E9B568B075B96803536439D10F9543E3869D0FC7E9345544FBE33810D4989B03"
+      },
+      "ground_history": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\flat-reference-ground-history-2000947-v2-2\\result.json",
+        "bytes": 213738,
+        "sha256": "F4E44543F4279C51101BAA8B772801E023ED4CEAA865FFEAAD3F89A57760DA50"
+      },
+      "frames": 507,
+      "boundary_pairs": 62
+    },
+    {
+      "name": "source-sampled-ak-draw-2000947-v1-training-batch16",
+      "audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-sampled-ak-draw-2000947-v1-training-batch16.motion.json",
+        "bytes": 991677,
+        "sha256": "CD18CC08BC117B5C25B68E0A23FB323D9A90DA98F24F95F50128443F2BD15796"
+      },
+      "ground_history": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\flat-reference-ground-history-2000947-v2-2\\result.json",
+        "bytes": 213738,
+        "sha256": "F4E44543F4279C51101BAA8B772801E023ED4CEAA865FFEAAD3F89A57760DA50"
+      },
+      "frames": 508,
+      "boundary_pairs": 62
+    },
+    {
+      "name": "source-sampled-ak-draw-2000947-v1-training-batch17",
+      "audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-sampled-ak-draw-2000947-v1-training-batch17.motion.json",
+        "bytes": 993353,
+        "sha256": "05D9FD76AA7CEC3A38873FBC6005760D8DC6738B1EC9C843B66133CD7CFA791E"
+      },
+      "ground_history": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\flat-reference-ground-history-2000947-v2-2\\result.json",
+        "bytes": 213738,
+        "sha256": "F4E44543F4279C51101BAA8B772801E023ED4CEAA865FFEAAD3F89A57760DA50"
+      },
+      "frames": 508,
+      "boundary_pairs": 62
+    },
+    {
+      "name": "source-sampled-ak-draw-2000947-v1-training-batch18",
+      "audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-sampled-ak-draw-2000947-v1-training-batch18.motion.json",
+        "bytes": 989307,
+        "sha256": "1AA752E5B9CE691F22D2A66BFFC75AD1339F26E6549952395CAB3A8BACE9CD09"
+      },
+      "ground_history": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\flat-reference-ground-history-2000947-v2-2\\result.json",
+        "bytes": 213738,
+        "sha256": "F4E44543F4279C51101BAA8B772801E023ED4CEAA865FFEAAD3F89A57760DA50"
+      },
+      "frames": 507,
+      "boundary_pairs": 62
+    },
+    {
+      "name": "source-sampled-ak-draw-2000947-v1-training-batch19",
+      "audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-sampled-ak-draw-2000947-v1-training-batch19.motion.json",
+        "bytes": 992517,
+        "sha256": "0DAA64CA4205369FF975926EC5D6398F6FCCF0C923F69704C72242AA40E9097E"
+      },
+      "ground_history": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\flat-reference-ground-history-2000947-v2-2\\result.json",
+        "bytes": 213738,
+        "sha256": "F4E44543F4279C51101BAA8B772801E023ED4CEAA865FFEAAD3F89A57760DA50"
+      },
+      "frames": 508,
+      "boundary_pairs": 62
+    },
+    {
+      "name": "source-sampled-ak-draw-2000947-v1-training-batch20",
+      "audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-sampled-ak-draw-2000947-v1-training-batch20.motion.json",
+        "bytes": 991553,
+        "sha256": "DBE3B4042DC81015B8B58068001F01671F2CCB6C40E873582AABFA92B62FFE33"
+      },
+      "ground_history": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\flat-reference-ground-history-2000947-v2-2\\result.json",
+        "bytes": 213738,
+        "sha256": "F4E44543F4279C51101BAA8B772801E023ED4CEAA865FFEAAD3F89A57760DA50"
+      },
+      "frames": 507,
+      "boundary_pairs": 62
+    },
+    {
+      "name": "source-sampled-ak-draw-2000947-v1-training-batch21",
+      "audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-sampled-ak-draw-2000947-v1-training-batch21.motion.json",
+        "bytes": 987767,
+        "sha256": "38B83D94197CBFCC62324F34644DA460A39F0010E7D27A07362D937E6154841B"
+      },
+      "ground_history": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\flat-reference-ground-history-2000947-v2-3\\result.json",
+        "bytes": 118773,
+        "sha256": "2CEBA77726B748A5EC8961FFF1842C26C58D75CBECC82E42BEC15DD8668AE1AD"
+      },
+      "frames": 507,
+      "boundary_pairs": 62
+    },
+    {
+      "name": "source-sampled-ak-draw-2000947-v1-training-batch22",
+      "audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-sampled-ak-draw-2000947-v1-training-batch22.motion.json",
+        "bytes": 988678,
+        "sha256": "907A8358174064D84FAC7D294DFCBB9997B461AEE63E8ABDD121EAE9CE700C6F"
+      },
+      "ground_history": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\flat-reference-ground-history-2000947-v2-3\\result.json",
+        "bytes": 118773,
+        "sha256": "2CEBA77726B748A5EC8961FFF1842C26C58D75CBECC82E42BEC15DD8668AE1AD"
+      },
+      "frames": 507,
+      "boundary_pairs": 62
+    },
+    {
+      "name": "source-sampled-ak-draw-2000947-v1-training-batch23",
+      "audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-sampled-ak-draw-2000947-v1-training-batch23.motion.json",
+        "bytes": 986511,
+        "sha256": "9D22D7AE9323A323CB4052D3686840CD211CCD45E21E6214844DE50108611F16"
+      },
+      "ground_history": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\flat-reference-ground-history-2000947-v2-3\\result.json",
+        "bytes": 118773,
+        "sha256": "2CEBA77726B748A5EC8961FFF1842C26C58D75CBECC82E42BEC15DD8668AE1AD"
+      },
+      "frames": 505,
+      "boundary_pairs": 62
+    },
+    {
+      "name": "source-sampled-ak-draw-2000947-v1-training-batch24",
+      "audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-sampled-ak-draw-2000947-v1-training-batch24.motion.json",
+        "bytes": 992200,
+        "sha256": "C2CB460E7B58494122ADDA5E7E744C24158591746D70CF0F9EF38491D64524E3"
+      },
+      "ground_history": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\flat-reference-ground-history-2000947-v2-3\\result.json",
+        "bytes": 118773,
+        "sha256": "2CEBA77726B748A5EC8961FFF1842C26C58D75CBECC82E42BEC15DD8668AE1AD"
+      },
+      "frames": 508,
+      "boundary_pairs": 62
+    },
+    {
+      "name": "source-sampled-ak-draw-2000947-v1-training-batch25",
+      "audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-sampled-ak-draw-2000947-v1-training-batch25.motion.json",
+        "bytes": 995297,
+        "sha256": "AE4B898661F2E465B202BFBAA367900E563ACC190A245F2BC774F34A5367BBF5"
+      },
+      "ground_history": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\flat-reference-ground-history-2000947-v2-3\\result.json",
+        "bytes": 118773,
+        "sha256": "2CEBA77726B748A5EC8961FFF1842C26C58D75CBECC82E42BEC15DD8668AE1AD"
+      },
+      "frames": 509,
+      "boundary_pairs": 62
+    }
+  ],
+  "original_windows": 50,
+  "original_settled_groups_and_all_limits_and_witnesses_exact": true,
+  "context_domains": {
+    "settled_grounded>settled_grounded": 1348
+  },
+  "boundary_pairs": 1550,
+  "calibration_changed": false,
+  "conversion_qualified": false
+}

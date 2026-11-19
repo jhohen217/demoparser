@@ -1,0 +1,804 @@
+{
+  "schema": "current-known-error-model-repair-audit.v1",
+  "producer": {
+    "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\audit_error_model_repairs_current_v1.py",
+    "bytes": 5388,
+    "sha256": "57E29146A9A5012DB657472609C9B208B375C1647426B5E673484BD8D5CABDBB"
+  },
+  "demo": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\opening-known-prefix-cohort-2000946-v4\\candidate.dem",
+    "bytes": 23748977,
+    "sha256": "1C464A1A2795338993C74CCCBD1DD5D19C79C7C6FAD4A61CB2EFD13C43E505D3"
+  },
+  "prior_weapon_repair": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\external-r22-map-models-20261116-v1\\models\\receipt.json",
+    "bytes": 7033,
+    "sha256": "3738DB1E56A1EE8697293E503FCD884914720C1DCFAC9EF7C442BA31E672DA9E"
+  },
+  "window_reference": {
+    "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\nuke_windows_2000943.json",
+    "bytes": 11025,
+    "sha256": "DADB548B36C18F6F4F854507BC307790AAB5254272E29977EFDDAC38B78642D6"
+  },
+  "current_weapon_payloads": {
+    "vpk": {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_dir.vpk",
+      "bytes": 8182917,
+      "sha256": "C21C064C1671F470B24503FAB79A775173230B9EE648B5B55634277C406F02A4"
+    },
+    "payloads": [
+      {
+        "path": "weapons/models/ak47/weapon_rif_ak47.vmdl_c",
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_158.vpk",
+        "offset": 49564816,
+        "archive_bytes": 970167,
+        "preload_bytes": 0,
+        "crc32": "B1AE2B16",
+        "sha256": "BF0EBDF610FCD8331976DFB37676F94B7BF3E64EF8F0FC39FB835B85EEDFB3B4"
+      },
+      {
+        "path": "weapons/models/aug/weapon_rif_aug.vmdl_c",
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_545.vpk",
+        "offset": 59022160,
+        "archive_bytes": 1286266,
+        "preload_bytes": 0,
+        "crc32": "4301DCAD",
+        "sha256": "55570AB4ADD065D36A0B0219C3A147AF18A85858E24D9DF0D9F0BA82D4BD2CBE"
+      },
+      {
+        "path": "weapons/models/awp/weapon_snip_awp.vmdl_c",
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_386.vpk",
+        "offset": 34486896,
+        "archive_bytes": 1168230,
+        "preload_bytes": 0,
+        "crc32": "6D92D014",
+        "sha256": "E6BEF8F0328DC1AE91EB631147689C4969E4B3B578497AC2398AF2190A3E8B1C"
+      },
+      {
+        "path": "weapons/models/bizon/weapon_smg_bizon.vmdl_c",
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_158.vpk",
+        "offset": 57994832,
+        "archive_bytes": 862629,
+        "preload_bytes": 0,
+        "crc32": "F781EE26",
+        "sha256": "02FCF4B4458865EE51283E30250D8266C57CFF75E665FABCF0CB648A78FAB761"
+      },
+      {
+        "path": "weapons/models/c4/weapon_c4.vmdl_c",
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_545.vpk",
+        "offset": 5492416,
+        "archive_bytes": 468916,
+        "preload_bytes": 0,
+        "crc32": "D9190618",
+        "sha256": "F6BC058591754AE65C50D869B708A4E6E5A262D6D1A1B94D56AA5811B485C449"
+      },
+      {
+        "path": "weapons/models/cz75a/weapon_pist_cz75a.vmdl_c",
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_158.vpk",
+        "offset": 48591296,
+        "archive_bytes": 973515,
+        "preload_bytes": 0,
+        "crc32": "C5A9B902",
+        "sha256": "504F0D8E0EE0708DC6C4994BA78DC1C8624DEC06A62188B73FACD3F18E5D4122"
+      },
+      {
+        "path": "weapons/models/deagle/weapon_pist_deagle.vmdl_c",
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_158.vpk",
+        "offset": 72384016,
+        "archive_bytes": 599189,
+        "preload_bytes": 0,
+        "crc32": "6124F846",
+        "sha256": "30C10CA26653D06A4F365954CCB7B09A4A165D2D79D6B5AED7E5881CAFC2A548"
+      },
+      {
+        "path": "weapons/models/elite/weapon_pist_elite.vmdl_c",
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_386.vpk",
+        "offset": 32047168,
+        "archive_bytes": 1268527,
+        "preload_bytes": 0,
+        "crc32": "F45E5AE7",
+        "sha256": "79AC8042C0E9F5ED24B8904F52CFE808B93E85B0948B50BA37A3D64D3A2BBD25"
+      },
+      {
+        "path": "weapons/models/famas/weapon_rif_famas.vmdl_c",
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_158.vpk",
+        "offset": 54318592,
+        "archive_bytes": 938392,
+        "preload_bytes": 0,
+        "crc32": "7B9934AD",
+        "sha256": "BEAAB5B9AC1D6ED4640B4978D98B7C06E1014F482678DF3E3AFE5ABA10091553"
+      },
+      {
+        "path": "weapons/models/fiveseven/weapon_pist_fiveseven.vmdl_c",
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_158.vpk",
+        "offset": 61333696,
+        "archive_bytes": 781848,
+        "preload_bytes": 0,
+        "crc32": "53BD8C82",
+        "sha256": "4426CC55FF678C0D79382DD0D54157DD6EAF2424416A929AF15B198F103802EE"
+      },
+      {
+        "path": "weapons/models/g3sg1/weapon_snip_g3sg1.vmdl_c",
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_503.vpk",
+        "offset": 94891792,
+        "archive_bytes": 1352211,
+        "preload_bytes": 0,
+        "crc32": "BD05D6AE",
+        "sha256": "AE72171DF6EF250ACB16E291E0058B093F58E241528E341B1CCB6AF74FC016D2"
+      },
+      {
+        "path": "weapons/models/galilar/weapon_rif_galilar.vmdl_c",
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_386.vpk",
+        "offset": 52689584,
+        "archive_bytes": 1102521,
+        "preload_bytes": 0,
+        "crc32": "140A5DF3",
+        "sha256": "63A223B2CE6E47E4399B9F1DF2F9D97F0A321777480C8E6D219861930A9397EC"
+      },
+      {
+        "path": "weapons/models/glock18/weapon_pist_glock18.vmdl_c",
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_158.vpk",
+        "offset": 73539920,
+        "archive_bytes": 556379,
+        "preload_bytes": 0,
+        "crc32": "AF904831",
+        "sha256": "CAE1D026DF62D9139196C0E829AFF556F0E81D1B29D12126896B23F2DDB0A828"
+      },
+      {
+        "path": "weapons/models/grenade/decoy/weapon_decoy.vmdl_c",
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_545.vpk",
+        "offset": 33470352,
+        "archive_bytes": 157324,
+        "preload_bytes": 0,
+        "crc32": "566C2F4C",
+        "sha256": "EDEDEF6E845EB48F6FB63034C180ED64B0FD4DB958E8FCA72BE4DC377AF94BAB"
+      },
+      {
+        "path": "weapons/models/grenade/flashbang/weapon_flashbang.vmdl_c",
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_545.vpk",
+        "offset": 33627680,
+        "archive_bytes": 157298,
+        "preload_bytes": 0,
+        "crc32": "64A2CCE9",
+        "sha256": "B5C827A29363E4C2FE989D7DDBEC0839159B0B4E49F61039DF8CAEA02B2D536D"
+      },
+      {
+        "path": "weapons/models/grenade/hegrenade/weapon_hegrenade.vmdl_c",
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_545.vpk",
+        "offset": 35249968,
+        "archive_bytes": 133981,
+        "preload_bytes": 0,
+        "crc32": "13ABC548",
+        "sha256": "238F8193573EED2D4D4AFBA1F7C4F116BE0DE9F8A0335AD181F508A7078E6155"
+      },
+      {
+        "path": "weapons/models/grenade/incendiary/weapon_incendiarygrenade.vmdl_c",
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_545.vpk",
+        "offset": 34686976,
+        "archive_bytes": 144227,
+        "preload_bytes": 0,
+        "crc32": "CCA19BC9",
+        "sha256": "74FAFC966F64C839A9FE5D51DE6B6EE79764F910ED30DA758E59758DD06DD743"
+      },
+      {
+        "path": "weapons/models/grenade/molotov/weapon_molotov.vmdl_c",
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_545.vpk",
+        "offset": 7532720,
+        "archive_bytes": 127329,
+        "preload_bytes": 0,
+        "crc32": "52266D79",
+        "sha256": "8A42B429F5BF191B72844419D46AC48D1542892485911009F0CB93CC38290762"
+      },
+      {
+        "path": "weapons/models/grenade/smokegrenade/weapon_smokegrenade.vmdl_c",
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_499.vpk",
+        "offset": 90290544,
+        "archive_bytes": 144229,
+        "preload_bytes": 0,
+        "crc32": "505209B8",
+        "sha256": "FFA693E499FD9EFE4B5D29539280AD1072C95DC451F7DE7AF62A29B308F6366E"
+      },
+      {
+        "path": "weapons/models/healthshot/weapon_healthshot.vmdl_c",
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_499.vpk",
+        "offset": 90434784,
+        "archive_bytes": 84451,
+        "preload_bytes": 0,
+        "crc32": "48C95735",
+        "sha256": "184EA4E7EA13CF26E1B887705BBD500C76EFCE0C02641632936CBA2831DFEB89"
+      },
+      {
+        "path": "weapons/models/hkp2000/weapon_pist_hkp2000.vmdl_c",
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_158.vpk",
+        "offset": 60535072,
+        "archive_bytes": 798620,
+        "preload_bytes": 0,
+        "crc32": "6826B03F",
+        "sha256": "DFEE0F899077B1C578C0D0D4F34D2C96E58784A1CF8F15FC25F19FD6ED15ECCE"
+      },
+      {
+        "path": "weapons/models/knife/knife_bayonet/weapon_knife_bayonet.vmdl_c",
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_262.vpk",
+        "offset": 119384176,
+        "archive_bytes": 53685,
+        "preload_bytes": 0,
+        "crc32": "93A97543",
+        "sha256": "1153AFD32FBE88FAC03AE49FBAEC3EFF358A571E8387A21AEB2E1EAA5B38B3C1"
+      },
+      {
+        "path": "weapons/models/knife/knife_bowie/weapon_knife_bowie.vmdl_c",
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_543.vpk",
+        "offset": 81457392,
+        "archive_bytes": 246958,
+        "preload_bytes": 0,
+        "crc32": "9C53DA53",
+        "sha256": "A1F8E7C020A293ACB1D489DEAFAE1EE0A9BF723A34C2885491F93880CC4AC03C"
+      },
+      {
+        "path": "weapons/models/knife/knife_butterfly/weapon_knife_butterfly.vmdl_c",
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_462.vpk",
+        "offset": 100734688,
+        "archive_bytes": 179961,
+        "preload_bytes": 0,
+        "crc32": "96D25BC6",
+        "sha256": "D21C8B60035929723F182D0839EE247A3155B72199156D882028B4B5C927F927"
+      },
+      {
+        "path": "weapons/models/knife/knife_canis/weapon_knife_canis.vmdl_c",
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_543.vpk",
+        "offset": 71572464,
+        "archive_bytes": 118274,
+        "preload_bytes": 0,
+        "crc32": "01F819DC",
+        "sha256": "86A59BE111F1B49CC96D0FCBE9E95F9C320D7435A5702FBFE963D088CD8BFF3F"
+      },
+      {
+        "path": "weapons/models/knife/knife_cord/weapon_knife_cord.vmdl_c",
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_262.vpk",
+        "offset": 115106688,
+        "archive_bytes": 87219,
+        "preload_bytes": 0,
+        "crc32": "5605C1BE",
+        "sha256": "AEF4A76AACF2B24030B8D552364295854C7E6AED0A9BF709F3FA9B3A46C7F490"
+      },
+      {
+        "path": "weapons/models/knife/knife_css/weapon_knife_css.vmdl_c",
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_543.vpk",
+        "offset": 74873520,
+        "archive_bytes": 37770,
+        "preload_bytes": 0,
+        "crc32": "919A257E",
+        "sha256": "7B229836F02B5A30B5276893AD9CBA6D516AAD1CC4BCC2AB6B9D32653D9790D4"
+      },
+      {
+        "path": "weapons/models/knife/knife_default_ct/weapon_knife_default_ct.vmdl_c",
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_315.vpk",
+        "offset": 98456176,
+        "archive_bytes": 100125,
+        "preload_bytes": 0,
+        "crc32": "76D3D533",
+        "sha256": "A08E4197234F8F07B65D177CB41FE0D3990E5F8AC606333B110936E9686B26E1"
+      },
+      {
+        "path": "weapons/models/knife/knife_default_t/weapon_knife_default_t.vmdl_c",
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_545.vpk",
+        "offset": 28118080,
+        "archive_bytes": 48588,
+        "preload_bytes": 0,
+        "crc32": "66B2CA87",
+        "sha256": "63AF5AF5DB48E7FDF7610C1D47BB42409608233F80EB75752683B69D232871A9"
+      },
+      {
+        "path": "weapons/models/knife/knife_falchion/weapon_knife_falchion.vmdl_c",
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_462.vpk",
+        "offset": 102125392,
+        "archive_bytes": 160349,
+        "preload_bytes": 0,
+        "crc32": "79585059",
+        "sha256": "5068D1971F734C775E3F0BE71FB23F1F167A3693AE08FF3A9B165014230A8922"
+      },
+      {
+        "path": "weapons/models/knife/knife_flip/weapon_knife_flip.vmdl_c",
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_262.vpk",
+        "offset": 117541648,
+        "archive_bytes": 69919,
+        "preload_bytes": 0,
+        "crc32": "95435ACB",
+        "sha256": "150298F2DE82A5DAC3BB02FAD895050DD1ACC58D6BF23300AFDA257FCE65582E"
+      },
+      {
+        "path": "weapons/models/knife/knife_gut/weapon_knife_gut.vmdl_c",
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_543.vpk",
+        "offset": 65232368,
+        "archive_bytes": 154369,
+        "preload_bytes": 0,
+        "crc32": "057EAD51",
+        "sha256": "C54FC43674F8A13805CA386F5CA12CD734AEE1946F2E3DFA214198538B591E8A"
+      },
+      {
+        "path": "weapons/models/knife/knife_karambit/weapon_knife_karambit.vmdl_c",
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_543.vpk",
+        "offset": 83067680,
+        "archive_bytes": 216172,
+        "preload_bytes": 0,
+        "crc32": "BF795336",
+        "sha256": "351077B9C933555E5AF9F145684B1E2DDF1AF5A87AC92F070659FCB106E03B29"
+      },
+      {
+        "path": "weapons/models/knife/knife_kukri/weapon_knife_kukri.vmdl_c",
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_543.vpk",
+        "offset": 71690752,
+        "archive_bytes": 115706,
+        "preload_bytes": 0,
+        "crc32": "EE60C35D",
+        "sha256": "5E957758DC59C19481CCFFA9B610C447000497B5CDD849DB58C98DF6EFE85529"
+      },
+      {
+        "path": "weapons/models/knife/knife_m9/weapon_knife_m9.vmdl_c",
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_462.vpk",
+        "offset": 102285744,
+        "archive_bytes": 159799,
+        "preload_bytes": 0,
+        "crc32": "0174B1B8",
+        "sha256": "A6D7786FAD7D0E9873AFF0750CEE70B7EC66196236207F3EA60357A627CF287F"
+      },
+      {
+        "path": "weapons/models/knife/knife_navaja/weapon_knife_navaja.vmdl_c",
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_543.vpk",
+        "offset": 72149920,
+        "archive_bytes": 109646,
+        "preload_bytes": 0,
+        "crc32": "13FE76C1",
+        "sha256": "069923513EE1C55C06A5190DE36A6A90C08EC50588DADEA8E5B486CBFBF2977A"
+      },
+      {
+        "path": "weapons/models/knife/knife_outdoor/weapon_knife_outdoor.vmdl_c",
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_543.vpk",
+        "offset": 83283856,
+        "archive_bytes": 203378,
+        "preload_bytes": 0,
+        "crc32": "3A7FAFBD",
+        "sha256": "6FA44CE76D21D6B2FEF956BDB70BC6F33C0372621C66BFBD844FBD2913478B85"
+      },
+      {
+        "path": "weapons/models/knife/knife_push/weapon_knife_push.vmdl_c",
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_543.vpk",
+        "offset": 66234800,
+        "archive_bytes": 134894,
+        "preload_bytes": 0,
+        "crc32": "D8BFC3EA",
+        "sha256": "C96FF5C9E06CA0BE844389564C6CC5AA5E75617ED8D42CB78444B8FB0D29107A"
+      },
+      {
+        "path": "weapons/models/knife/knife_skeleton/weapon_knife_skeleton.vmdl_c",
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_262.vpk",
+        "offset": 116276736,
+        "archive_bytes": 79027,
+        "preload_bytes": 0,
+        "crc32": "4301E689",
+        "sha256": "80781DFC31EE075FF2ACC545213B71BF6224CB19C5B9C5392AC31726074CEEA8"
+      },
+      {
+        "path": "weapons/models/knife/knife_stiletto/weapon_knife_stiletto.vmdl_c",
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_543.vpk",
+        "offset": 87328080,
+        "archive_bytes": 120879,
+        "preload_bytes": 0,
+        "crc32": "1A83B2C4",
+        "sha256": "00F34D25E48A43B7FBF4763A533583EFDD38A4493EF574E695792149BBB1FEAF"
+      },
+      {
+        "path": "weapons/models/knife/knife_tactical/weapon_knife_tactical.vmdl_c",
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_543.vpk",
+        "offset": 82177088,
+        "archive_bytes": 227070,
+        "preload_bytes": 0,
+        "crc32": "61A7227E",
+        "sha256": "E31EF5A7516D29AADB319B9D4A4844136D5570442152E3DCF22495A8E2663247"
+      },
+      {
+        "path": "weapons/models/knife/knife_talon/weapon_knife_talon.vmdl_c",
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_543.vpk",
+        "offset": 87083264,
+        "archive_bytes": 122306,
+        "preload_bytes": 0,
+        "crc32": "2AC577D3",
+        "sha256": "B92C13D19E5939A7BCAE221B83D8BA85252FE8A7192BF5840B44156BFBB625A3"
+      },
+      {
+        "path": "weapons/models/knife/knife_ursus/weapon_knife_ursus.vmdl_c",
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_262.vpk",
+        "offset": 115539648,
+        "archive_bytes": 83447,
+        "preload_bytes": 0,
+        "crc32": "1D21284C",
+        "sha256": "F7799EF4A67C4A9F9BC5A9AFE0905D67E6E2086F420E35E375A301A0908BAE01"
+      },
+      {
+        "path": "weapons/models/m249/weapon_mach_m249.vmdl_c",
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_503.vpk",
+        "offset": 57507248,
+        "archive_bytes": 2269573,
+        "preload_bytes": 0,
+        "crc32": "2E23D20D",
+        "sha256": "AA013483E8B19BF23D815335FEBA5CF4F49673C4E1661F2D6267C5F87A1D33FF"
+      },
+      {
+        "path": "weapons/models/m4a1_silencer/weapon_rif_m4a1_silencer.vmdl_c",
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_503.vpk",
+        "offset": 81531888,
+        "archive_bytes": 1586901,
+        "preload_bytes": 0,
+        "crc32": "7C2D5933",
+        "sha256": "025A2E36B6A32A3772052E49921D53FC8B6DFC5AA0CFBCA5DDFBFEE2FB30696B"
+      },
+      {
+        "path": "weapons/models/m4a4/weapon_rif_m4a4.vmdl_c",
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_503.vpk",
+        "offset": 86225616,
+        "archive_bytes": 1519981,
+        "preload_bytes": 0,
+        "crc32": "D5EE6740",
+        "sha256": "E6B3636B2E8A7CF4E4D402EBF814DB7BF006BE84CA85641D48D1FAF6AE8ADA45"
+      },
+      {
+        "path": "weapons/models/mac10/weapon_smg_mac10.vmdl_c",
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_158.vpk",
+        "offset": 62115552,
+        "archive_bytes": 775615,
+        "preload_bytes": 0,
+        "crc32": "C2829832",
+        "sha256": "98D0DF7230F3584D3F7B0DE98BE993340762267E26F08D6A40381E747FD0260B"
+      },
+      {
+        "path": "weapons/models/mag7/weapon_shot_mag7.vmdl_c",
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_158.vpk",
+        "offset": 69276320,
+        "archive_bytes": 640788,
+        "preload_bytes": 0,
+        "crc32": "9B53B91D",
+        "sha256": "FDEE0E49600ED87EB66B461A3C4AB5EDC34F9DB2D5847AF508D7F3017B034617"
+      },
+      {
+        "path": "weapons/models/mp5sd/weapon_smg_mp5sd.vmdl_c",
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_158.vpk",
+        "offset": 45602784,
+        "archive_bytes": 999674,
+        "preload_bytes": 0,
+        "crc32": "919347D6",
+        "sha256": "83C63CF71510ECD5AF16A09B68948F8935C7D6501CC159EE73F7FADDCDD4BCFD"
+      },
+      {
+        "path": "weapons/models/mp7/weapon_smg_mp7.vmdl_c",
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_158.vpk",
+        "offset": 53376464,
+        "archive_bytes": 942117,
+        "preload_bytes": 0,
+        "crc32": "DA9278F4",
+        "sha256": "4B2EED9F8A46F46C821777B28815EF14C6CBF31B19F2C2BB970AAF77AA226798"
+      },
+      {
+        "path": "weapons/models/mp9/weapon_smg_mp9.vmdl_c",
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_158.vpk",
+        "offset": 47597792,
+        "archive_bytes": 860881,
+        "preload_bytes": 0,
+        "crc32": "49CB749A",
+        "sha256": "9C14C4E22D5EB973799E878DF2B0361B0596649B8C3BACDF039D9C22BEBF52BB"
+      },
+      {
+        "path": "weapons/models/negev/weapon_mach_negev.vmdl_c",
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_503.vpk",
+        "offset": 55124800,
+        "archive_bytes": 2382433,
+        "preload_bytes": 0,
+        "crc32": "91BD11C3",
+        "sha256": "E64486B31FFD0C6DDCA7BC55C4FCD9E6A0E2383EC34CFDF83B90EEEDD7BF3915"
+      },
+      {
+        "path": "weapons/models/nova/weapon_shot_nova.vmdl_c",
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_158.vpk",
+        "offset": 62891168,
+        "archive_bytes": 771330,
+        "preload_bytes": 0,
+        "crc32": "8474C528",
+        "sha256": "F619AD423B7698B0815549890E4234A5C9883D3243B0420CA87B61BBD48DB369"
+      },
+      {
+        "path": "weapons/models/p250/weapon_pist_p250.vmdl_c",
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_158.vpk",
+        "offset": 68624912,
+        "archive_bytes": 651395,
+        "preload_bytes": 0,
+        "crc32": "F4571A14",
+        "sha256": "35C7044E053E358677ECA907BFC6F0C6F3D8B97191FE43CFAD280F8EDFD81724"
+      },
+      {
+        "path": "weapons/models/p90/weapon_smg_p90.vmdl_c",
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_158.vpk",
+        "offset": 59717456,
+        "archive_bytes": 817603,
+        "preload_bytes": 0,
+        "crc32": "629694E9",
+        "sha256": "197F0B4F94E4C7D713B1C08A1378E69496A9650F91A97363DB2192203598A50A"
+      },
+      {
+        "path": "weapons/models/revolver/weapon_pist_revolver.vmdl_c",
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_541.vpk",
+        "offset": 100681296,
+        "archive_bytes": 944201,
+        "preload_bytes": 0,
+        "crc32": "B40E30C0",
+        "sha256": "0F25AF3420DB8CD31177DCD79D0FD974B51F15F4B96ABCDECBF9AE7BA055BD4C"
+      },
+      {
+        "path": "weapons/models/sawedoff/weapon_shot_sawedoff.vmdl_c",
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_386.vpk",
+        "offset": 48970144,
+        "archive_bytes": 402216,
+        "preload_bytes": 0,
+        "crc32": "D2E80EE8",
+        "sha256": "55B902E1A400417B25FEAEC4EBF30D3B9F0BA4759FAEF92ED297AF8EB15EF40B"
+      },
+      {
+        "path": "weapons/models/scar20/weapon_snip_scar20.vmdl_c",
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_503.vpk",
+        "offset": 87745600,
+        "archive_bytes": 1454711,
+        "preload_bytes": 0,
+        "crc32": "4D609026",
+        "sha256": "9EA0DF5C3203C1FDE24E657AD7E7AF34F6683DE29C55990F224382FFA54D4C2C"
+      },
+      {
+        "path": "weapons/models/sg556/weapon_rif_sg556.vmdl_c",
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_386.vpk",
+        "offset": 47255280,
+        "archive_bytes": 1309414,
+        "preload_bytes": 0,
+        "crc32": "6892FD56",
+        "sha256": "717666BF5035F1530D6FA815162FADEA2F3C123E2377436EC28C16F75704000A"
+      },
+      {
+        "path": "weapons/models/ssg08/weapon_snip_ssg08.vmdl_c",
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_503.vpk",
+        "offset": 67948320,
+        "archive_bytes": 1796962,
+        "preload_bytes": 0,
+        "crc32": "92536914",
+        "sha256": "CCA211CCFABD204E94CB567D90F5B0EBE1CA64FE41EB0B3665A4870FB3451C23"
+      },
+      {
+        "path": "weapons/models/taser/weapon_pist_taser.vmdl_c",
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_386.vpk",
+        "offset": 93908240,
+        "archive_bytes": 321758,
+        "preload_bytes": 0,
+        "crc32": "5555A6A0",
+        "sha256": "540FFBF967AD1395A9A6CC24EF023ED5FD425ED63757EE9EC64BA409F48ACB31"
+      },
+      {
+        "path": "weapons/models/tec9/weapon_pist_tec9.vmdl_c",
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_158.vpk",
+        "offset": 65183024,
+        "archive_bytes": 730884,
+        "preload_bytes": 0,
+        "crc32": "9E04389D",
+        "sha256": "C6D4FCB4784968100B92B6B97EC4E6904E5637E79775474BCC6587A075569B06"
+      },
+      {
+        "path": "weapons/models/ump45/weapon_smg_ump45.vmdl_c",
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_158.vpk",
+        "offset": 57105120,
+        "archive_bytes": 889710,
+        "preload_bytes": 0,
+        "crc32": "5A669DBA",
+        "sha256": "8A64E4405E511904B30B4A6A372E01894ABDACA0BE9A3B8AE4874930B59D2835"
+      },
+      {
+        "path": "weapons/models/usp_silencer/weapon_pist_usp_silencer.vmdl_c",
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_158.vpk",
+        "offset": 58857472,
+        "archive_bytes": 859975,
+        "preload_bytes": 0,
+        "crc32": "40670CC4",
+        "sha256": "FCDDBEC27E04CCE7C2CBF1DD3E864054C111525DAB63214E03B6C940072AB6E2"
+      },
+      {
+        "path": "weapons/models/xm1014/weapon_shot_xm1014.vmdl_c",
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_386.vpk",
+        "offset": 53792112,
+        "archive_bytes": 1091437,
+        "preload_bytes": 0,
+        "crc32": "D3D75C1B",
+        "sha256": "D8E3706C4B98448AC96DE206032C5F5AE5B209078958A40C0F9800D787C4B690"
+      }
+    ]
+  },
+  "current_map": {
+    "path": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\maps\\de_nuke.vpk",
+    "bytes": 246935525,
+    "sha256": "AB56860B13C86EAD3F0F17F1488E4CEC44AC0208DBFDDA9F1FECB5D5E769D4A7"
+  },
+  "current_window_payloads": [
+    {
+      "path": "maps/de_nuke/entities/21604_window_additive_21604_2.vmdl_c",
+      "resource_id": 8255608191947680313,
+      "bytes": 4500,
+      "crc32": "9ADEFDB9",
+      "sha256": "6D3A87FE5D131F7639D0838A693E46B64B862E123FA0509CB78FA0CA78AFC1C6"
+    },
+    {
+      "path": "maps/de_nuke/entities/21605_window_additive_21605_2.vmdl_c",
+      "resource_id": 14068092075265124445,
+      "bytes": 4500,
+      "crc32": "A738B4B0",
+      "sha256": "95AD75A7DC9A277E6A87BF5B8F3D5BB841A826EB401ED1B2DB8FFF8BA62D0179"
+    },
+    {
+      "path": "maps/de_nuke/entities/21616_window_additive_21616_2.vmdl_c",
+      "resource_id": 10815364391191469689,
+      "bytes": 4500,
+      "crc32": "98F33146",
+      "sha256": "8A8EB6E3787F6BA708E55CFB844021737093B5BF5B17CC51ADC9B7D92893B4D2"
+    },
+    {
+      "path": "maps/de_nuke/entities/21617_window_additive_21617_2.vmdl_c",
+      "resource_id": 8683301446057942587,
+      "bytes": 4500,
+      "crc32": "A515784F",
+      "sha256": "9546723F5A9849A9122325C0D189DDAF84FFB8F84F5EE48BA3D1D49DBE5E1E53"
+    },
+    {
+      "path": "maps/de_nuke/entities/21628_window_additive_21628_2.vmdl_c",
+      "resource_id": 1004361534038638024,
+      "bytes": 4500,
+      "crc32": "AAC62A4E",
+      "sha256": "D80AECEDA7BDFDF8879ADFF4DBCDFEB3A577319CF0C15D3E2810F6215591D48B"
+    },
+    {
+      "path": "maps/de_nuke/entities/21629_window_additive_21629_2.vmdl_c",
+      "resource_id": 8305323503243630670,
+      "bytes": 4500,
+      "crc32": "97206347",
+      "sha256": "5EE69A1253CB9BBA677A9B610C9C49A0142CFD9733C1F95FB19C62F31D3BA223"
+    },
+    {
+      "path": "maps/de_nuke/entities/21640_window_additive_21640_2.vmdl_c",
+      "resource_id": 7322258045239258921,
+      "bytes": 4500,
+      "crc32": "51B3A468",
+      "sha256": "659DE2C9C0C3D6BBD3DFCE2557E1C00BD6FFCE8ED1D7F7B2ED18299805B285AC"
+    },
+    {
+      "path": "maps/de_nuke/entities/21641_window_additive_21641_2.vmdl_c",
+      "resource_id": 17499230295577534494,
+      "bytes": 4500,
+      "crc32": "6C55ED61",
+      "sha256": "D9534E83FA00CF1462D2448E77AC8089D9B85AAF524E387AEBDE303626F5D985"
+    }
+  ],
+  "old_weapon_paths": [
+    "phase2/weapons/models/ak47/weapon_rif_ak47_ag2.vmdl_c",
+    "phase2/weapons/models/aug/weapon_rif_aug_ag2.vmdl_c",
+    "phase2/weapons/models/awp/weapon_snip_awp_ag2.vmdl_c",
+    "phase2/weapons/models/bizon/weapon_smg_bizon_ag2.vmdl_c",
+    "phase2/weapons/models/c4/weapon_c4_ag2.vmdl_c",
+    "phase2/weapons/models/cz75a/weapon_pist_cz75a_ag2.vmdl_c",
+    "phase2/weapons/models/deagle/weapon_pist_deagle_ag2.vmdl_c",
+    "phase2/weapons/models/elite/weapon_pist_elite_ag2.vmdl_c",
+    "phase2/weapons/models/famas/weapon_rif_famas_ag2.vmdl_c",
+    "phase2/weapons/models/fiveseven/weapon_pist_fiveseven_ag2.vmdl_c",
+    "phase2/weapons/models/g3sg1/weapon_snip_g3sg1_ag2.vmdl_c",
+    "phase2/weapons/models/galilar/weapon_rif_galilar_ag2.vmdl_c",
+    "phase2/weapons/models/glock18/weapon_pist_glock18_ag2.vmdl_c",
+    "phase2/weapons/models/grenade/decoy/weapon_decoy_ag2.vmdl_c",
+    "phase2/weapons/models/grenade/flashbang/weapon_flashbang_ag2.vmdl_c",
+    "phase2/weapons/models/grenade/hegrenade/weapon_hegrenade_ag2.vmdl_c",
+    "phase2/weapons/models/grenade/incendiary/weapon_incendiarygrenade_ag2.vmdl_c",
+    "phase2/weapons/models/grenade/molotov/weapon_molotov_ag2.vmdl_c",
+    "phase2/weapons/models/grenade/smokegrenade/weapon_smokegrenade_ag2.vmdl_c",
+    "phase2/weapons/models/healthshot/weapon_healthshot_ag2.vmdl_c",
+    "phase2/weapons/models/hkp2000/weapon_pist_hkp2000_ag2.vmdl_c",
+    "phase2/weapons/models/knife/knife_bayonet/weapon_knife_bayonet_ag2.vmdl_c",
+    "phase2/weapons/models/knife/knife_bowie/weapon_knife_bowie_ag2.vmdl_c",
+    "phase2/weapons/models/knife/knife_butterfly/weapon_knife_butterfly_ag2.vmdl_c",
+    "phase2/weapons/models/knife/knife_canis/weapon_knife_canis_ag2.vmdl_c",
+    "phase2/weapons/models/knife/knife_cord/weapon_knife_cord_ag2.vmdl_c",
+    "phase2/weapons/models/knife/knife_css/weapon_knife_css_ag2.vmdl_c",
+    "phase2/weapons/models/knife/knife_default_ct/weapon_knife_default_ct_ag2.vmdl_c",
+    "phase2/weapons/models/knife/knife_default_t/weapon_knife_default_t_ag2.vmdl_c",
+    "phase2/weapons/models/knife/knife_falchion/weapon_knife_falchion_ag2.vmdl_c",
+    "phase2/weapons/models/knife/knife_flip/weapon_knife_flip_ag2.vmdl_c",
+    "phase2/weapons/models/knife/knife_gut/weapon_knife_gut_ag2.vmdl_c",
+    "phase2/weapons/models/knife/knife_karambit/weapon_knife_karambit_ag2.vmdl_c",
+    "phase2/weapons/models/knife/knife_kukri/weapon_knife_kukri_ag2.vmdl_c",
+    "phase2/weapons/models/knife/knife_m9/weapon_knife_m9_ag2.vmdl_c",
+    "phase2/weapons/models/knife/knife_navaja/weapon_knife_navaja_ag2.vmdl_c",
+    "phase2/weapons/models/knife/knife_outdoor/weapon_knife_outdoor_ag2.vmdl_c",
+    "phase2/weapons/models/knife/knife_push/weapon_knife_push_ag2.vmdl_c",
+    "phase2/weapons/models/knife/knife_skeleton/weapon_knife_skeleton_ag2.vmdl_c",
+    "phase2/weapons/models/knife/knife_stiletto/weapon_knife_stiletto_ag2.vmdl_c",
+    "phase2/weapons/models/knife/knife_tactical/weapon_knife_tactical_ag2.vmdl_c",
+    "phase2/weapons/models/knife/knife_talon/weapon_knife_talon_ag2.vmdl_c",
+    "phase2/weapons/models/knife/knife_ursus/weapon_knife_ursus_ag2.vmdl_c",
+    "phase2/weapons/models/m249/weapon_mach_m249_ag2.vmdl_c",
+    "phase2/weapons/models/m4a1_silencer/weapon_rif_m4a1_silencer_ag2.vmdl_c",
+    "phase2/weapons/models/m4a4/weapon_rif_m4a4_ag2.vmdl_c",
+    "phase2/weapons/models/mac10/weapon_smg_mac10_ag2.vmdl_c",
+    "phase2/weapons/models/mag7/weapon_shot_mag7_ag2.vmdl_c",
+    "phase2/weapons/models/mp5sd/weapon_smg_mp5sd_ag2.vmdl_c",
+    "phase2/weapons/models/mp7/weapon_smg_mp7_ag2.vmdl_c",
+    "phase2/weapons/models/mp9/weapon_smg_mp9_ag2.vmdl_c",
+    "phase2/weapons/models/negev/weapon_mach_negev_ag2.vmdl_c",
+    "phase2/weapons/models/nova/weapon_shot_nova_ag2.vmdl_c",
+    "phase2/weapons/models/p250/weapon_pist_p250_ag2.vmdl_c",
+    "phase2/weapons/models/p90/weapon_smg_p90_ag2.vmdl_c",
+    "phase2/weapons/models/revolver/weapon_pist_revolver_ag2.vmdl_c",
+    "phase2/weapons/models/sawedoff/weapon_shot_sawedoff_ag2.vmdl_c",
+    "phase2/weapons/models/scar20/weapon_snip_scar20_ag2.vmdl_c",
+    "phase2/weapons/models/sg556/weapon_rif_sg556_ag2.vmdl_c",
+    "phase2/weapons/models/ssg08/weapon_snip_ssg08_ag2.vmdl_c",
+    "phase2/weapons/models/taser/weapon_pist_taser_ag2.vmdl_c",
+    "phase2/weapons/models/tec9/weapon_pist_tec9_ag2.vmdl_c",
+    "phase2/weapons/models/ump45/weapon_smg_ump45_ag2.vmdl_c",
+    "phase2/weapons/models/usp_silencer/weapon_pist_usp_silencer_ag2.vmdl_c",
+    "phase2/weapons/models/xm1014/weapon_shot_xm1014_ag2.vmdl_c"
+  ],
+  "old_window_paths": [],
+  "typed_model_audit": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\known-error-model-repair-audit-2000947-v1\\typed-model-use.json",
+    "bytes": 3456,
+    "sha256": "78BCA8CCE9276A10EDA21379FB7154AA63A185D9903C3601EA9E71954D6A5A2E"
+  },
+  "unavailable_typed_model_matches": 0,
+  "toolset": {
+    "profile": {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\upgrader_tools_c3313c53.json",
+      "bytes": 1694,
+      "sha256": "B724FFD8B1C6247E0E9C1EF052E5F6731C88A8892801C1AFBCED78D73B99A5C1"
+    },
+    "source_commit": "c3313c53be42a2dbfb6a6ba9c3f9dc254766a05a",
+    "tools": {
+      "audit-entity-fields": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\pose-baseline-source-build-20261117-v1\\target\\release\\audit-entity-fields.exe",
+        "bytes": 3640320,
+        "sha256": "41369F6775B42E73FC594CEB311542D3F88EB5438B82030BDAFC123443E1745B"
+      },
+      "audit-typed-resource-handles": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\pose-baseline-source-build-20261117-v1\\target\\release\\audit-typed-resource-handles.exe",
+        "bytes": 3906048,
+        "sha256": "CB774B559A2793C45DE5025DFD53901F4D9D4639DEAB42BF1A63D68CE39FCF9B"
+      },
+      "demo-writer": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\pose-baseline-source-build-20261117-v1\\target\\release\\demo-writer.exe",
+        "bytes": 7589888,
+        "sha256": "7E31F0A10C84DF22EC49CFB4719C8747F0220900C56778557B9A9F727E2A8995"
+      },
+      "inspect-entity-events": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\pose-baseline-source-build-20261117-v1\\target\\release\\inspect-entity-events.exe",
+        "bytes": 3257344,
+        "sha256": "E552057DAF8A7B09FA86B324E310B3E6075C93B53BBABF25F401035CD1E3E1FD"
+      },
+      "schedule-entity-fields": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\pose-baseline-source-build-20261117-v1\\target\\release\\schedule-entity-fields.exe",
+        "bytes": 3654144,
+        "sha256": "DE6C657F4B8EBB31B1D77AE36C8FDC7752B4F0606AAF480A974D7BFFEA752AA1"
+      }
+    }
+  },
+  "command": [
+    "D:\\demoparser\\.scratch\\demo-upgrader\\pose-baseline-source-build-20261117-v1\\target\\release\\audit-typed-resource-handles.exe",
+    "D:\\demoparser\\.scratch\\demo-upgrader\\opening-known-prefix-cohort-2000946-v4\\candidate.dem",
+    "D:\\demoparser\\.scratch\\demo-upgrader\\known-error-model-repair-audit-2000947-v1\\known-unavailable-model-ids.json",
+    "D:\\demoparser\\.scratch\\demo-upgrader\\known-error-model-repair-audit-2000947-v1\\typed-model-use.json"
+  ],
+  "exit_code": 0,
+  "stdout": "typed writes 521; create-snapshot fields 173455; candidate matches 0; output D:\\demoparser\\.scratch\\demo-upgrader\\known-error-model-repair-audit-2000947-v1\\typed-model-use.json\n",
+  "stderr": "",
+  "known_error_model_resource_checks_passed": true,
+  "all_possible_missing_resources_checked": false,
+  "native_renderer_qualified": false,
+  "black_props_or_lighting_qualified": false,
+  "conversion_qualified": false,
+  "promoted": false
+}

@@ -1,0 +1,531 @@
+{
+  "schema": "ground-conditioned-training-progress.2000947.v1",
+  "target_build": 2000947,
+  "recorded_at_unix_ns": 1795066075255695500,
+  "goal_active": true,
+  "converter_qualified": false,
+  "promoted": false,
+  "previous_checkpoint": {
+    "path": "D:\\demoparser\\DemoWriter\\reports\\current-native-pose-2000946-20261118\\LANDING_CONTEXT_PROGRESS_2000947.json",
+    "bytes": 15978,
+    "sha256": "5AA1F01C5D9B47FCBCCBB669CAB0335AF0E2C98C5D81BCB55BCD748EDD1FC7BF"
+  },
+  "installed_steam_inf": {
+    "path": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\steam.inf",
+    "bytes": 190,
+    "sha256": "EF185CF5BC62BCD148FF766C49145D37AFD79E6D7BEA5A035513BE9CDE25A5C3"
+  },
+  "unchanged_candidate": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\opening-known-prefix-cohort-2000946-v4\\candidate.dem",
+    "bytes": 23748977,
+    "sha256": "1C464A1A2795338993C74CCCBD1DD5D19C79C7C6FAD4A61CB2EFD13C43E505D3"
+  },
+  "known_error_model_recheck": {
+    "path": "D:\\demoparser\\DemoWriter\\reports\\current-native-pose-2000946-20261118\\KNOWN_ERROR_MODEL_RECHECK_2000947.json",
+    "bytes": 37977,
+    "sha256": "8B404ECBC85748BAFC7B39CEBD2F36DF0114C57695BDE355ECDA6218A802C01B"
+  },
+  "error_model_result": "Whole candidate typed-use audit:zero known unavailable model matches;65current weapon payloads and8Nuke window payloads CRC/SHAchecked. Current map archive equals geometry-reference archive. Doesnot qualify renderer visibility,lighting or all possible missing resources.",
+  "original50_equivalence": {
+    "path": "D:\\demoparser\\DemoWriter\\reports\\current-native-pose-2000946-20261118\\ORIGINAL50_GROUND_CONTEXT_EQUIVALENCE_2000947.json",
+    "bytes": 32866,
+    "sha256": "1224460EB129087AC25AB80475716A1C145E0D9275FDA7BEA0F1CD761A22A73F"
+  },
+  "original_settled_limits_and_witnesses_exact": true,
+  "initial_source_cohort": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\landing-training-source-cohort-2000947-v1.json",
+    "bytes": 6695,
+    "sha256": "FD56097A1E2AAEFD819388B8B446ADA18AAF9605D2653143226CDA35E66DBF4F"
+  },
+  "initial_source_preflight": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\landing-training-source-preflight-2000947-v1.json",
+    "bytes": 137294,
+    "sha256": "320965139D41D34E74E98E8ADB053C8D4B72D413DF982259C4362707E7FD7A1B"
+  },
+  "initial_selection_refusal": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\landing-training-source-selection-2000947-v1.json",
+    "bytes": 184329,
+    "sha256": "0E0088DE961803B128169A7B1CDA222F54C8BBCA93EA470576DDD47CD2C59A58"
+  },
+  "initial_selected_windows": 45,
+  "initial_refusal": "Twenty original windows failed first-focus landing age;other repetitions hit unchanged5degree source eye-jump/lookback limits. Three B cases lacked first-five coverage. No native poses existed for selection.",
+  "supplement_policy": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ground-conditioned-training-input-policy-2000947-v2.json",
+    "bytes": 4807,
+    "sha256": "A0BCA525919CE894AD330AEFD8F90077CAD8C23FDF72C1964454DB6FACA3A715"
+  },
+  "supplement_source_cohort": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\landing-training-supplement-source-cohort-2000947-v1.json",
+    "bytes": 3641,
+    "sha256": "9D009547CFA439054CB6CB16A5546DD46683538BD30A74667CF5442351DD5938"
+  },
+  "supplement_preflights": [
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\landing-training-source-b2-2000947-v1.preflight.json",
+      "bytes": 35590,
+      "sha256": "59AE758CC83465C5F7DC0217CB1EDF68625894ABDB879E892AFC04B606A90725"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\landing-training-source-b3-2000947-v1.preflight.json",
+      "bytes": 34436,
+      "sha256": "A2BE061FA5E49AA15E81F4A7862F13838035C703D3FDEEC6EE9BF38DDE7BE1EF"
+    }
+  ],
+  "source_selection": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\landing-training-source-selection-2000947-v2.json",
+    "bytes": 252865,
+    "sha256": "DCB885E8F2B3931AE9E5CD61C01FBE3B44EE92D8B9A4AB807B9179684EDB7FEE"
+  },
+  "all_source_pool_windows": 120,
+  "additional_selected_windows": 50,
+  "all_first_five_rules_and_rejections_retained": true,
+  "native_training_schedule": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ground-conditioned-native-training-2000947-v1.schedule.json",
+    "bytes": 96401,
+    "sha256": "0D714ACF5E1384EAFD963A6390DD43F1D36D9BAC5744C5577AFB5969FFAA1A91"
+  },
+  "native_training_pending": true,
+  "live_cohort_path": "D:\\demoparser\\.scratch\\demo-upgrader\\ground-conditioned-native-training-2000947-v1.cohort.json",
+  "live_exec_session": 20139,
+  "completed_windows_at_checkpoint": 14,
+  "completed_batches_at_checkpoint": [
+    {
+      "name": "ground-conditioned-native-training-2000947-v1.schedule-batch00",
+      "audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ground-conditioned-native-training-2000947-v1.schedule-batch00.motion.json",
+        "bytes": 971458,
+        "sha256": "A3BE68F81775FA136142DED95FDD663AD0344C9F01F77125964F2D95A1263468"
+      },
+      "phase_audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ground-conditioned-native-training-2000947-v1.schedule-batch00.phase.json",
+        "bytes": 1771709,
+        "sha256": "859848336D12C226DDBB20F287C6A5B91E08F72BFA592F4312EA68B74B85A082"
+      },
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ground-conditioned-native-training-2000947-v1.schedule-batch00\\result.json",
+        "bytes": 47339512,
+        "sha256": "64E40496827AA7B2032E779D58F88B717DFB7ADECBF5205EC12CE33F655CB608"
+      },
+      "ground_history": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\landing-training-source-a0-2000947-v1-ground\\result.json",
+        "bytes": 223629,
+        "sha256": "4F8D435A898833FA0DF6C3E57CA521835188A5FA66BEA06F028449DBE6F2E804"
+      },
+      "source_ground_proof": {
+        "source_history": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\landing-training-source-a0-2000947-v1-ground\\result.json",
+          "bytes": 223629,
+          "sha256": "4F8D435A898833FA0DF6C3E57CA521835188A5FA66BEA06F028449DBE6F2E804"
+        },
+        "landing_profile": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-landing-context-profile-2000947-v1.json",
+          "bytes": 5280,
+          "sha256": "890A66F182D7DB299AF5B4034D02CA137EB249D3DD62AC816682992ABEB37903"
+        },
+        "original_source": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\landing-training-source-a0-2000947-v1\\source-control.dem",
+          "bytes": 1679230,
+          "sha256": "7C62EAD5A8883AE455DE42FE70F33CD2C5FA3B340F8261886897F903641A9B5B"
+        },
+        "declared_interval": 0.015625,
+        "interval_sources": [
+          {
+            "frame_offset": 24040,
+            "frame_label": 4294967295,
+            "raw_hex": "0000803c",
+            "seconds": 0.015625
+          }
+        ],
+        "source_pose_inputs_used": false,
+        "source_clock_added_offset": 0
+      },
+      "starts": [
+        1066,
+        1358
+      ],
+      "accepted_frames": 506,
+      "all_requested_labels_present": true,
+      "all_source_phase_rows_cold_recomputed": true
+    },
+    {
+      "name": "ground-conditioned-native-training-2000947-v1.schedule-batch01",
+      "audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ground-conditioned-native-training-2000947-v1.schedule-batch01.motion.json",
+        "bytes": 972331,
+        "sha256": "649B2B56C34DABF3729288200E09C129D8B845ECF017589ED978D48F88A876CE"
+      },
+      "phase_audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ground-conditioned-native-training-2000947-v1.schedule-batch01.phase.json",
+        "bytes": 1768188,
+        "sha256": "54056FCD12C7155D4B23481D16C3258671B64D1CC0A295B05476FD46A85BF045"
+      },
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ground-conditioned-native-training-2000947-v1.schedule-batch01\\result.json",
+        "bytes": 47337928,
+        "sha256": "B58C835E96A8EEB0862365A6BD78E1B4665490F00D7BE0C0796E153387515F9E"
+      },
+      "ground_history": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\landing-training-source-a0-2000947-v1-ground\\result.json",
+        "bytes": 223629,
+        "sha256": "4F8D435A898833FA0DF6C3E57CA521835188A5FA66BEA06F028449DBE6F2E804"
+      },
+      "source_ground_proof": {
+        "source_history": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\landing-training-source-a0-2000947-v1-ground\\result.json",
+          "bytes": 223629,
+          "sha256": "4F8D435A898833FA0DF6C3E57CA521835188A5FA66BEA06F028449DBE6F2E804"
+        },
+        "landing_profile": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-landing-context-profile-2000947-v1.json",
+          "bytes": 5280,
+          "sha256": "890A66F182D7DB299AF5B4034D02CA137EB249D3DD62AC816682992ABEB37903"
+        },
+        "original_source": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\landing-training-source-a0-2000947-v1\\source-control.dem",
+          "bytes": 1679230,
+          "sha256": "7C62EAD5A8883AE455DE42FE70F33CD2C5FA3B340F8261886897F903641A9B5B"
+        },
+        "declared_interval": 0.015625,
+        "interval_sources": [
+          {
+            "frame_offset": 24040,
+            "frame_label": 4294967295,
+            "raw_hex": "0000803c",
+            "seconds": 0.015625
+          }
+        ],
+        "source_pose_inputs_used": false,
+        "source_clock_added_offset": 0
+      },
+      "starts": [
+        1652,
+        1945
+      ],
+      "accepted_frames": 506,
+      "all_requested_labels_present": true,
+      "all_source_phase_rows_cold_recomputed": true
+    },
+    {
+      "name": "ground-conditioned-native-training-2000947-v1.schedule-batch02",
+      "audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ground-conditioned-native-training-2000947-v1.schedule-batch02.motion.json",
+        "bytes": 983559,
+        "sha256": "BD9B488E2543CB6A00E63C4DB1E4F99DEA366FBC059678112A0D2B06E269FDEE"
+      },
+      "phase_audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ground-conditioned-native-training-2000947-v1.schedule-batch02.phase.json",
+        "bytes": 1792155,
+        "sha256": "91C623C78BB0DC5AAF4FC043413437755CF4CF7FCD9A020637C1CF436BF5FA4D"
+      },
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ground-conditioned-native-training-2000947-v1.schedule-batch02\\result.json",
+        "bytes": 49230309,
+        "sha256": "D6217DA3556AE3B4E3CB58FBF1970BB596B22666CD9A83A1561E77F5ABF9788B"
+      },
+      "ground_history": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\landing-training-source-a0-2000947-v1-ground\\result.json",
+        "bytes": 223629,
+        "sha256": "4F8D435A898833FA0DF6C3E57CA521835188A5FA66BEA06F028449DBE6F2E804"
+      },
+      "source_ground_proof": {
+        "source_history": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\landing-training-source-a0-2000947-v1-ground\\result.json",
+          "bytes": 223629,
+          "sha256": "4F8D435A898833FA0DF6C3E57CA521835188A5FA66BEA06F028449DBE6F2E804"
+        },
+        "landing_profile": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-landing-context-profile-2000947-v1.json",
+          "bytes": 5280,
+          "sha256": "890A66F182D7DB299AF5B4034D02CA137EB249D3DD62AC816682992ABEB37903"
+        },
+        "original_source": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\landing-training-source-a0-2000947-v1\\source-control.dem",
+          "bytes": 1679230,
+          "sha256": "7C62EAD5A8883AE455DE42FE70F33CD2C5FA3B340F8261886897F903641A9B5B"
+        },
+        "declared_interval": 0.015625,
+        "interval_sources": [
+          {
+            "frame_offset": 24040,
+            "frame_label": 4294967295,
+            "raw_hex": "0000803c",
+            "seconds": 0.015625
+          }
+        ],
+        "source_pose_inputs_used": false,
+        "source_clock_added_offset": 0
+      },
+      "starts": [
+        2239,
+        2535
+      ],
+      "accepted_frames": 506,
+      "all_requested_labels_present": true,
+      "all_source_phase_rows_cold_recomputed": true
+    },
+    {
+      "name": "ground-conditioned-native-training-2000947-v1.schedule-batch03",
+      "audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ground-conditioned-native-training-2000947-v1.schedule-batch03.motion.json",
+        "bytes": 988041,
+        "sha256": "985AE40F8D6648FF95C17CDD6231D112FE5BA31963C709E9D41FD3A2CF644998"
+      },
+      "phase_audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ground-conditioned-native-training-2000947-v1.schedule-batch03.phase.json",
+        "bytes": 1794983,
+        "sha256": "6982067BA97A838BAF508CCDF60D2C8FD983921AACC9CB105E113630F4DCD40F"
+      },
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ground-conditioned-native-training-2000947-v1.schedule-batch03\\result.json",
+        "bytes": 49202059,
+        "sha256": "3A10EDD3B360A18320422B04F74A8F20B50D4126280A519F0866CC9268E15FD4"
+      },
+      "ground_history": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\landing-training-source-a0-2000947-v1-ground\\result.json",
+        "bytes": 223629,
+        "sha256": "4F8D435A898833FA0DF6C3E57CA521835188A5FA66BEA06F028449DBE6F2E804"
+      },
+      "source_ground_proof": {
+        "source_history": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\landing-training-source-a0-2000947-v1-ground\\result.json",
+          "bytes": 223629,
+          "sha256": "4F8D435A898833FA0DF6C3E57CA521835188A5FA66BEA06F028449DBE6F2E804"
+        },
+        "landing_profile": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-landing-context-profile-2000947-v1.json",
+          "bytes": 5280,
+          "sha256": "890A66F182D7DB299AF5B4034D02CA137EB249D3DD62AC816682992ABEB37903"
+        },
+        "original_source": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\landing-training-source-a0-2000947-v1\\source-control.dem",
+          "bytes": 1679230,
+          "sha256": "7C62EAD5A8883AE455DE42FE70F33CD2C5FA3B340F8261886897F903641A9B5B"
+        },
+        "declared_interval": 0.015625,
+        "interval_sources": [
+          {
+            "frame_offset": 24040,
+            "frame_label": 4294967295,
+            "raw_hex": "0000803c",
+            "seconds": 0.015625
+          }
+        ],
+        "source_pose_inputs_used": false,
+        "source_clock_added_offset": 0
+      },
+      "starts": [
+        2831,
+        3124
+      ],
+      "accepted_frames": 508,
+      "all_requested_labels_present": true,
+      "all_source_phase_rows_cold_recomputed": true
+    },
+    {
+      "name": "ground-conditioned-native-training-2000947-v1.schedule-batch04",
+      "audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ground-conditioned-native-training-2000947-v1.schedule-batch04.motion.json",
+        "bytes": 987211,
+        "sha256": "975EFF158E0558D3BA37A359DFDCAA31E494F72DA801EBD01A8AFCF766EAC432"
+      },
+      "phase_audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ground-conditioned-native-training-2000947-v1.schedule-batch04.phase.json",
+        "bytes": 1788912,
+        "sha256": "5D09675B1DD9E7E7D75E828C0D1206893D9358D9AEC72D4213F67FAD621651AE"
+      },
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ground-conditioned-native-training-2000947-v1.schedule-batch04\\result.json",
+        "bytes": 48998459,
+        "sha256": "409C97C6D1A422FB7A0B939757DE28FCCB259BFD516DBBCFCC4EB07BCB511112"
+      },
+      "ground_history": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\landing-training-source-a0-2000947-v1-ground\\result.json",
+        "bytes": 223629,
+        "sha256": "4F8D435A898833FA0DF6C3E57CA521835188A5FA66BEA06F028449DBE6F2E804"
+      },
+      "source_ground_proof": {
+        "source_history": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\landing-training-source-a0-2000947-v1-ground\\result.json",
+          "bytes": 223629,
+          "sha256": "4F8D435A898833FA0DF6C3E57CA521835188A5FA66BEA06F028449DBE6F2E804"
+        },
+        "landing_profile": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-landing-context-profile-2000947-v1.json",
+          "bytes": 5280,
+          "sha256": "890A66F182D7DB299AF5B4034D02CA137EB249D3DD62AC816682992ABEB37903"
+        },
+        "original_source": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\landing-training-source-a0-2000947-v1\\source-control.dem",
+          "bytes": 1679230,
+          "sha256": "7C62EAD5A8883AE455DE42FE70F33CD2C5FA3B340F8261886897F903641A9B5B"
+        },
+        "declared_interval": 0.015625,
+        "interval_sources": [
+          {
+            "frame_offset": 24040,
+            "frame_label": 4294967295,
+            "raw_hex": "0000803c",
+            "seconds": 0.015625
+          }
+        ],
+        "source_pose_inputs_used": false,
+        "source_clock_added_offset": 0
+      },
+      "starts": [
+        3715,
+        4011
+      ],
+      "accepted_frames": 507,
+      "all_requested_labels_present": true,
+      "all_source_phase_rows_cold_recomputed": true
+    },
+    {
+      "name": "ground-conditioned-native-training-2000947-v1.schedule-batch05",
+      "audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ground-conditioned-native-training-2000947-v1.schedule-batch05.motion.json",
+        "bytes": 986428,
+        "sha256": "43DB5B7EB46DAB27FEEF37C4BBDB21586754F21E85BEA6A5067FD8E6779E8145"
+      },
+      "phase_audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ground-conditioned-native-training-2000947-v1.schedule-batch05.phase.json",
+        "bytes": 1788696,
+        "sha256": "FF53F6F534F0A3176A6DFE05B7952B4603B940639ED80A909FBEC57650F845E1"
+      },
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ground-conditioned-native-training-2000947-v1.schedule-batch05\\result.json",
+        "bytes": 49055890,
+        "sha256": "5A5A264DE0DCF6647F609F61A67CE00C9B33EA40CE140F77B63C822642EA0172"
+      },
+      "ground_history": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\landing-training-source-a0-2000947-v1-ground\\result.json",
+        "bytes": 223629,
+        "sha256": "4F8D435A898833FA0DF6C3E57CA521835188A5FA66BEA06F028449DBE6F2E804"
+      },
+      "source_ground_proof": {
+        "source_history": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\landing-training-source-a0-2000947-v1-ground\\result.json",
+          "bytes": 223629,
+          "sha256": "4F8D435A898833FA0DF6C3E57CA521835188A5FA66BEA06F028449DBE6F2E804"
+        },
+        "landing_profile": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-landing-context-profile-2000947-v1.json",
+          "bytes": 5280,
+          "sha256": "890A66F182D7DB299AF5B4034D02CA137EB249D3DD62AC816682992ABEB37903"
+        },
+        "original_source": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\landing-training-source-a0-2000947-v1\\source-control.dem",
+          "bytes": 1679230,
+          "sha256": "7C62EAD5A8883AE455DE42FE70F33CD2C5FA3B340F8261886897F903641A9B5B"
+        },
+        "declared_interval": 0.015625,
+        "interval_sources": [
+          {
+            "frame_offset": 24040,
+            "frame_label": 4294967295,
+            "raw_hex": "0000803c",
+            "seconds": 0.015625
+          }
+        ],
+        "source_pose_inputs_used": false,
+        "source_clock_added_offset": 0
+      },
+      "starts": [
+        4308,
+        4605
+      ],
+      "accepted_frames": 506,
+      "all_requested_labels_present": true,
+      "all_source_phase_rows_cold_recomputed": true
+    },
+    {
+      "name": "ground-conditioned-native-training-2000947-v1.schedule-batch06",
+      "audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ground-conditioned-native-training-2000947-v1.schedule-batch06.motion.json",
+        "bytes": 991104,
+        "sha256": "00EDA2D6FB9B64F3E51A476A72A4711237297419FFC6B5DBC4AC95D2A0D32622"
+      },
+      "phase_audit": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ground-conditioned-native-training-2000947-v1.schedule-batch06.phase.json",
+        "bytes": 1792409,
+        "sha256": "0CC87B4C8DBA11E6FF4DB8A64663100D2629CF076510D67A13AAF30DF1C407F9"
+      },
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ground-conditioned-native-training-2000947-v1.schedule-batch06\\result.json",
+        "bytes": 49233107,
+        "sha256": "32AFE26355241D03A6D0547141329E1D1072ECB5C1EBA7C11E1BAD0472663832"
+      },
+      "ground_history": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\landing-training-source-a0-2000947-v1-ground\\result.json",
+        "bytes": 223629,
+        "sha256": "4F8D435A898833FA0DF6C3E57CA521835188A5FA66BEA06F028449DBE6F2E804"
+      },
+      "source_ground_proof": {
+        "source_history": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\landing-training-source-a0-2000947-v1-ground\\result.json",
+          "bytes": 223629,
+          "sha256": "4F8D435A898833FA0DF6C3E57CA521835188A5FA66BEA06F028449DBE6F2E804"
+        },
+        "landing_profile": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-landing-context-profile-2000947-v1.json",
+          "bytes": 5280,
+          "sha256": "890A66F182D7DB299AF5B4034D02CA137EB249D3DD62AC816682992ABEB37903"
+        },
+        "original_source": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\landing-training-source-a0-2000947-v1\\source-control.dem",
+          "bytes": 1679230,
+          "sha256": "7C62EAD5A8883AE455DE42FE70F33CD2C5FA3B340F8261886897F903641A9B5B"
+        },
+        "declared_interval": 0.015625,
+        "interval_sources": [
+          {
+            "frame_offset": 24040,
+            "frame_label": 4294967295,
+            "raw_hex": "0000803c",
+            "seconds": 0.015625
+          }
+        ],
+        "source_pose_inputs_used": false,
+        "source_clock_added_offset": 0
+      },
+      "starts": [
+        4902,
+        5496
+      ],
+      "accepted_frames": 508,
+      "all_requested_labels_present": true,
+      "all_source_phase_rows_cold_recomputed": true
+    }
+  ],
+  "cohort_state_at_checkpoint": "collecting",
+  "fresh_control_input_plans": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ground-conditioned-fresh-control-input-plans-2000947-v1.json",
+    "bytes": 1069,
+    "sha256": "880458FFA1F371C914CB6DA15D59C1FE100A03BE8FE2A3A4ACC6A4D8DE5FA6DB"
+  },
+  "fresh_control_sources_recorded": false,
+  "fresh_control_native_captures_started": false,
+  "new_context_calibration_sealed": false,
+  "full_original207_pass_and_candidate15_of19_preserved": true,
+  "focused_tests": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ground-conditioned-seam-focused-tests-2000947-v3.json",
+    "bytes": 3854,
+    "sha256": "4315CC23892263DA5B020E9BD7541297915AD36790E57DED5A435A831657A431"
+  },
+  "focused_tests_passed": 211,
+  "raw_metrics_and_limits_unchanged": true,
+  "independent_required_pairs_each": 207,
+  "candidate_required_pairs": 19,
+  "frames_saved": 0,
+  "dll_injection": false,
+  "engine_calls": false,
+  "process_memory_writes": 0,
+  "new_work_on_dockcase": true,
+  "retention_reason": "Genuine six source DEMs,total~10MB,and current native numeric parents/audits are canonical calibration inputs required by complete cold replay. Preserve them and original50/current independent/C1parents until a verified replacement or lossless workflow is qualified. No per-attempt executable runtime trees or frames.",
+  "next_actions": [
+    "Poll actual exec20139/currentcohort and live process state. Do not restart on observation timeout. Complete all26batches/50landing windows and seven audits/full cold joins. If terminalfailure,preserve cause;do not skip or select native outcomes.",
+    "Record both predeclared genuinely fresh source controls after lane check. Audit source timeline,motion and ground;forecastV3ages19/23;source-select first3eligible/case with select_ground_context_controls_v1. Both full9window207-pair scopes remain.",
+    "Build new contextual validation design from unchanged original26batches plus landing26batches,oldground histories,current42tick asset-derived profile,all frozen producers and source-only selections. Seal calibration before both fresh native control processes;require oldsettledgroups/limits/witnesses exact,30pergroup and80coveredpergrounddomain.",
+    "Require genuinely fresh full207settled and207landing native gates before unchanged C1full19focus/threecriticalpairs. Preserve old207/207and15/19. No threshold widening,eye_target suppression,label shifts,scope shrinking or passing-rerun selection.",
+    "Finish current production resource-map/Aim-classifier metadata ports,full source clip/time/topology/opaque generation and prefixes,body/grip/AWP/SASknife/FP/HUD/weaponmechanics/economy/skins/maps/material/audio/blackprops/light,prediction1,fullplayback/seeks/events,independent oldmatches,upgrade_demo.py integration and sourcecommits. Userpromotion decision remains required."
+  ]
+}
