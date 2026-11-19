@@ -1,0 +1,295 @@
+{
+  "schema": "whole-history-body-draft-progress.2000947.v1",
+  "written_utc": "2026-11-19T20:58:47.633716+00:00",
+  "previous_checkpoint": {
+    "path": "D:\\demoparser\\DemoWriter\\reports\\current-native-pose-2000946-20261118\\ORIGINAL_INPUT_CATALOG_PROGRESS_2000947.json",
+    "bytes": 11947,
+    "sha256": "46640AC2B0F90351B2BD25D672BED3F01F19D1BA6647D93C441AD9D2328FC526"
+  },
+  "goal_status": "active",
+  "goal_complete": false,
+  "current_candidate": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\window-precache-path-repair-2000947-v1\\candidate.dem",
+    "bytes": 23750717,
+    "sha256": "F97D82CB909111BC7F6730A63FEAA672E2C067A493DE10C10D39BA5B3CDA23B5"
+  },
+  "candidate_changed": false,
+  "promoted": false,
+  "motion_causal_experiment": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\external-motion-dependency-20261119-v1\\comparison.json",
+    "bytes": 1863778,
+    "sha256": "A58138702145A7741D44073A210C213D5F04925D6655A81B8BDE2A70388E85B0"
+  },
+  "motion_result": {
+    "held_xy": {
+      "payload_changed_labels": 34,
+      "sampler_changed_labels": 34,
+      "topology_changed_labels": 34,
+      "blend_changed_labels": 34
+    },
+    "double_xy": {
+      "payload_changed_labels": 34,
+      "sampler_changed_labels": 30,
+      "topology_changed_labels": 28,
+      "blend_changed_labels": 34
+    }
+  },
+  "motion_conclusion": "Original packet positions are causal locomotion inputs even with all other resident source fields and graph variables held. This does not identify exact physical velocity or the EXE private estimator.",
+  "original_source": {
+    "path": "D:\\_codex_migration\\demo-upgrader-20261028\\portable\\drive-D\\December24\\1-000c7846-8d63-4884-9805-223186f7018d_r22.dem",
+    "bytes": 21434325,
+    "sha256": "0B21DFAEBA3FE50AB26F3F548D6D6B2DB8639627BEAE370D9930A628B8B180E8"
+  },
+  "draft": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\body-frame-draft-catalog-2000947-v1\\draft.json",
+    "bytes": 19883,
+    "sha256": "CC751D17FCBECC9B9C3761152B5EE0D02F35373F999BC7BFA50D421AECB19F04"
+  },
+  "draft_source_consistency": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\body-frame-draft-source-consistency-2000947-v1.json",
+    "bytes": 1789,
+    "sha256": "26E5C9485B8AEC5FD75009B2CA5363EB26BC112B4EF27068ACE9F65C6093B3D2"
+  },
+  "draft_cells": 65660,
+  "changed_draft_angles": 22804,
+  "draft_decision_counts": {
+    "inactive_original": 24014,
+    "source_seed_or_missing_prior_tick": 24,
+    "retain_stationary_source_turn": 15825,
+    "moving_from_packet_displacement_estimate": 6113,
+    "moving_speed_independent_finish": 16706,
+    "retain_nonwalking_source_turn": 366,
+    "airborne_copy_with_declared_cleared_initialization": 2609,
+    "source_discontinuity_seed": 3
+  },
+  "encoded_input": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\body-frame-encoded-timeline-2000947-v1\\encoded-input.json",
+    "bytes": 1166127,
+    "sha256": "56349B1A57EF4D18E43701F0F6CBAD04A0F763AFF568A4867049C3D7CC4B7BF0"
+  },
+  "writer_source_receipt": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\body-timeline-writer-build-20261119-v1\\source-receipt.json",
+    "bytes": 15586,
+    "sha256": "A03A05B13FF32EE67125CFD80B7D9372CB344335D4FB0A4FB3A2FCF025F401E7"
+  },
+  "writer": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\pose-baseline-source-build-20261117-v1\\target\\release\\schedule-body-timeline-v1.exe",
+    "bytes": 3674112,
+    "sha256": "8D1E192CF89D1699EBC5C80331DD2D0548A0A490F562E1967BE8890113516AC5"
+  },
+  "scheduled_cells": 65660,
+  "physical_body_copies": 65670,
+  "selected_nonbody_fields_exact": 2298450,
+  "events_exact": 768,
+  "writer_scope": "New unique CLI;131072bounded cells; all exact generation/schema/finite QAnglePres/readback guards preserved. Existing creates/checkpoint copies explicitly allowed; absent entities never synthesized. Root dirty Rust files unchanged.",
+  "raw_low2_rebuild": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\encoded-body-low2-rebuild-2000947-v2\\rebuild.json",
+    "bytes": 456543,
+    "sha256": "880560074924BA7598C159BA7F3338D478E7CD8621479127BA990ECEF8677640"
+  },
+  "living_recipes_per_output": 41646,
+  "full_recipe_roundtrips": 83292,
+  "baseline_entire_file_reproduced": true,
+  "recipe_change_counts": {
+    "payload_changed": 25048,
+    "topology_changed": 3720,
+    "sample_changed": 17072,
+    "blend_changed": 17662,
+    "aim_changed": 22713
+  },
+  "cold_input_audit": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\encoded-body-low2-input-audit-2000947-v1.json",
+    "bytes": 26535,
+    "sha256": "B3014833A6FC2CC18C312AE865C44562222225BB862E2E5BBF718DCAEF545F63"
+  },
+  "output_body_roles": {
+    "baseline": {
+      "physical_angles_exact": 65670,
+      "unique_cells": 65660
+    },
+    "converted_body": {
+      "physical_angles_exact": 65670,
+      "unique_cells": 65660
+    }
+  },
+  "post_cleanup_consistency": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\body-frame-whole-history-post-cleanup-consistency-2000947-v1.json",
+    "bytes": 1698,
+    "sha256": "2D7723CA323B34F1DC43993863CF475D1021F99D4792DD31AAC2FB1435C563B9"
+  },
+  "current_format_successors_applied": false,
+  "native_run": false,
+  "native_pose_or_seam_pass_claimed": false,
+  "conversion_qualified": false,
+  "pipeline_source_review": "SourceBodyAimValues drives context/action/hand scalars. Inspected high1 builders preserve existing EXE yaw/pitch fields unless explicitly selected; they do not independently derive those angles from the original body. Preserve these roles during the new rebuild. Source-side continuity/relative-Aim expectations must bind the converted candidate to its decoded body catalog, not quietly reuse old body samples.",
+  "failed_attempts": [
+    {
+      "stage": "First isolated build invocation",
+      "reason": "Cargo ran from the retained parent package before the new binary existed there. It refused unknown bin; rerun from the new isolated source succeeded without touching the root library.",
+      "log": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\body-timeline-writer-build-20261119-v1\\build.log",
+        "bytes": 2012,
+        "sha256": "B9E524045E586ED0CD0723A1401E3CF8DF45669BDF9493BFD94DC0749FB9FF84"
+      }
+    },
+    {
+      "stage": "First complete recipe comparison",
+      "evidence": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\encoded-body-rebuild-first-audit-refusal-2000947-v1.json",
+        "bytes": 2876,
+        "sha256": "1A202F48D98D240FB579E1D3A905E44E3566C1C13805EBFB99B088954488BB41"
+      },
+      "reason": "Pose exporter emits entity-touched rows. Whole-history writes add inactive export rows. Corrected comparison retains inactive counts and independently verifies every original living label; no numeric tolerance changed."
+    }
+  ],
+  "tests": {
+    "log": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\body-frame-whole-history-tests-20261119-v1.log",
+      "bytes": 130,
+      "sha256": "B2FE90C55CCBC78921C459E301A107D6413A95D42D7B33DAD294AC5DB95D135E"
+    },
+    "passed": 26,
+    "actual_data_verification": "All65660encoded states,2298450nonbody observations,83292complete topology/payload roundtrips,131340external-output angle observations and20complete original living-label timelines checked."
+  },
+  "dependencies": [
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\probe_external_motion_dependency_v1.py",
+      "bytes": 10896,
+      "sha256": "E314D2756687A8E4475D845C3FB07431E87D329D21DF0DFE1E98D5672F8C5A00"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\body_frame_draft_policy_v1.py",
+      "bytes": 3794,
+      "sha256": "39DF3288E483B59A4EE6D7F2A80D9E43C3AF9CF5DE340D0779633193A503E96B"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\build_body_frame_draft_catalog_v1.py",
+      "bytes": 7615,
+      "sha256": "EFBAE516DBA70A123FC207E7F0DAEF445042423B3190836EBF8C966E49AF1B71"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\test_body_frame_draft_policy_v1.py",
+      "bytes": 1479,
+      "sha256": "7CC0630A164D050EBDA31CE11651C4F3C39D73AFE701FAEC878267018891BAEC"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\prepare_body_timeline_writer_build_v1.py",
+      "bytes": 2081,
+      "sha256": "89A1FEB089BFCCCAD0991E824E352E42406181ED5ADFAE464EBB07224FB3B80B"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\rust\\schedule_body_timeline_v1.rs",
+      "bytes": 1911,
+      "sha256": "02D8422C5F9FF8434C0800786E3003874BC7EBC77322686FC9DDF1BA7E69FE82"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\apply_body_frame_draft_timeline_v1.py",
+      "bytes": 10459,
+      "sha256": "DD00F48A84808532703A994847CDD55D22A5C5F819929B86B4DBBC0F63B5DA59"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\rebuild_encoded_body_recipes_v1.py",
+      "bytes": 8450,
+      "sha256": "72DFCF91CCEDD568ECBE97DECE9FEB8577270724C1E17938A55B99AC3BC2BEB4"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\audit_encoded_body_rebuild_inputs_v1.py",
+      "bytes": 6744,
+      "sha256": "D1FAA10A3D09C39F6EF586ACB2D23F5B065CE3E3C38F51D2FD5083DDD53A8851"
+    }
+  ],
+  "cleanup": [
+    {
+      "report": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\external-motion-retention-20261119-v1-result.json",
+        "bytes": 15465,
+        "sha256": "343BF5A100763F10A61CACE73692D7F63EB2591EFEB6BBA409D9DB04E64F9957"
+      },
+      "deleted": 64,
+      "logical_bytes": 181598531,
+      "actual_free_space_delta": 181592064
+    },
+    {
+      "report": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\body-frame-whole-history-retention-20261119-v1-result.json",
+        "bytes": 13823,
+        "sha256": "E9535A14215A0A755288E3D003AC818EEA0A4D146F6B43139DDF6BF069AE3114"
+      },
+      "deleted": 33,
+      "logical_bytes": 317912779,
+      "actual_free_space_delta": 248889344
+    }
+  ],
+  "retired_files": 97,
+  "actual_space_recovered_bytes": 430481408,
+  "retention_reasons": [
+    "Keep one complete draft input catalog (including explicit recoil/motion/branch decisions) and one compact decoded converted-body catalog for completing the actual controller.",
+    "Keep the26MBdraft source and13MBbaseline/17MBconverted low2 outputs as the single current whole-history reconstruction inputs for downstream/current-format replay. Retire them after a checked successor replaces this draft.",
+    "Keep exact isolated writer source/executable, parent source/dependency snapshots, original demos, both causal experiment compact reports and numeric audit/failure evidence. All new work stays on Dockcase."
+  ],
+  "limitations": [
+    "Source branch selection/initialization is inferred.",
+    "Physical speed, dynamic weapon modes and old recoil transfer remain unqualified.",
+    "Source gaps/inactive/respawn cells retain original angles.",
+    "Current idle/grounded/turn/ladder transitions still need their complete implementation and native checks.",
+    "Low2/protocol14155 output is not current-client2000947 qualification.",
+    "Exact source recipe generation/Aim phase and dynamic actions require qualification. No initial/idle/turn/ladder or old recoil equivalence is claimed."
+  ],
+  "preserved_failures": {
+    "candidate_pairs": {
+      "excluded": 5,
+      "uncovered": 5,
+      "outside": 1,
+      "within": 20
+    },
+    "candidate_uncovered_pairs": [
+      [
+        433,
+        434
+      ],
+      [
+        434,
+        435
+      ],
+      [
+        435,
+        436
+      ],
+      [
+        457,
+        458
+      ],
+      [
+        458,
+        459
+      ]
+    ],
+    "candidate_outside_pair": [
+      456,
+      457
+    ],
+    "outside_ankle_step": 6.505217250210396,
+    "genuine_braking_outliers": 4,
+    "genuine_airturn_outliers": 2,
+    "calibration_references": 130
+  },
+  "remaining_full_goal": [
+    "Original/source recoil semantics, graph generation clocks and actual pause/DamageReact/wrapping domains",
+    "All initialization/idle/grounded/moving/airborne/landing/ladder/fast-turn/lateral body rules and body/grip/AWP/knife/actions/lifecycle behavior",
+    "First-person/HUD weapons, all weapon classes and special mechanics, economy/skins",
+    "Map/model/material/audio/lighting parity,30resource warnings and black props/light probes",
+    "Normal prediction1, full matches/playback/seeks/events and independent old14055/10231Nuke demos",
+    "Qualified upgrade_demo.py integration, appropriate tests/source commits and user promotion decision"
+  ],
+  "next_steps": [
+    "Complete and independently qualify current idle/turn/initialization/landing/nonwalking controller branches; replace each declared draft fallback with a source-bound rule. Preserve physical speed/packet displacement and old/current recoil distinctions.",
+    "Bind actual decoded body and effective-Aim roles through the rebuilt source-side expectations; preserve separate original inputs. Existing high1 context builders preserve yaw/pitch, so do not introduce an unnecessary old-body overwrite.",
+    "Rebuild current-version/timing/high1 context/cache/resource/presentation successors from the new whole-history output. Recompute convergence from the new samplers rather than copying old qualification witnesses or isolated windows.",
+    "Seal fresh exact-candidate controls and complete fixed native phase/pose/seam gates,normal prediction1/full-match playback,seeks/events and independent old demos. Keep all old failures and130references unchanged.",
+    "Finish the complete weapon/action/lifecycle/FP/HUD/economy/skin/map/material/audio/light scope and qualified upgrade_demo.py integration,tests and source commits; user decides promotion."
+  ],
+  "frames_generated": false,
+  "runtime_or_game_assets_modified": false,
+  "no_external_chat_messages": true,
+  "no_background_jobs_remaining": true
+}
