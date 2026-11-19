@@ -1,3 +1,15 @@
+# Installed target2000947 — pitch sources closed; ten new references source-selected
+
+`PITCH_SOURCE_PREFLIGHT_2000947.json` is the current checkpoint. **All pitch source recordings close0**;exec57777is terminal. Their typed source fields prove eyepitch moves3.45/3.94degrees while bodypitch stays0. Packet-space relativeAim bin5counts are193and206 across the two pools;the ten source-selected windows contain125such source observations. The help query says no registered pitch command,but actual source fields establish the input moved. **These counts do not qualify native-sampler coverage.** No native pitch poses,independent control poses or new C1run have started;no calibration exists.
+
+`normal-pitch-source-selection-2000947-v1.json` seals first5source-eligible repeats percase across ordered pools0then1,with unchanged5degree eye-jump,lookback,landing4..32and source identity/state rules. All32source repetitions and refusals remain. Fresh settledV2and pitch-landingV4both source-select full9windows/207pairs;their preflights pass and native poses remain unseen.
+
+**Next:** append the declared ten pitch references using generic ancestry-preserving successor schedules/validators/collector,retaining all110prior native windows and exact producers. Derive preserved totals from pinned parents;do not keep copying hardcoded100/110counts. Existing110ScopeV2/PolicyV3/design are frozen and must remain unchanged. Capture with unchangedV5and all seven audits/fullcoldjoins,then measure actual source-bound native Aim context coverage. Only after required30/group and80/domaincoverage exists,seal calibration and require fresh207settledplus207landing(with every needed C1context)before unchanged C1full19/threecriticalpairs.
+
+All prior jobs20139,18227,47777and57777are terminal;do not restart them. The actual110reference calibration refusal remains failed:no fast-Aim landing group,no calibration output. Original207/207andC1_15/19are unchanged. **222tests pass**,and the source selector/preflights ran on actual recordings. All work on Dockcase,numeric only,no frames,injection,engine calls,memory writes or runtime packs. Full original upgrader requirements remain;goal active,converter unqualified,nothing promoted.
+
+---
+
 # Installed target2000947 — all110references checked; fastest landing Aim context remains absent
 
 `FULL110_SOURCE_CONTEXT_PROGRESS_2000947.json` is the latest checkpoint. The original50grounded and all50new landing windows cold-check,as do the10preselected oscillating-yaw additions. Every declared window retains all32labels,minimum64samples and all seven source/history audits. The full100readiness check reproduces all original settled group counts/limits/witnesses exactly;coveredpairs are1294settled and1350landing. Its actual own CPU peak working set is375095296bytes(about358MiB)using metadata-only retention. This does not measure game/GPU memory or qualify conversion.

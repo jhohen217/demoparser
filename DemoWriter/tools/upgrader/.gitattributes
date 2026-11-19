@@ -399,3 +399,4 @@ current_capture_2000939/prepare_pitch_control_recorder_v1.py text eol=lf
 current_capture_2000939/planned_weapon_control_2000947_v12.py text eol=lf
 current_capture_2000939/capture_planned_weapon_control_2000947_v12.py text eol=lf
 current_capture_2000939/test_pitch_control_recorder_v1.py text eol=lf
+select_normal_axis_reference_sources_v1.py text eol=lf

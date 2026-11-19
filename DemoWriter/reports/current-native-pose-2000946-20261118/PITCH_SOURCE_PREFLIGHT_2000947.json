@@ -1,0 +1,109 @@
+{
+  "schema": "pitch-reference-source-preflight-progress.2000947.v1",
+  "recorded_at_unix_ns": 1795069867722861200,
+  "target_build": 2000947,
+  "source_checkpoint": "09df1f4e",
+  "previous_checkpoint": {
+    "path": "D:\\demoparser\\DemoWriter\\reports\\current-native-pose-2000946-20261118\\FULL110_SOURCE_CONTEXT_PROGRESS_2000947.json",
+    "bytes": 10737,
+    "sha256": "ED7AEE175A68532CD98DB671995E9F0C1A454A717D40656812ABE13B698D838A"
+  },
+  "goal_active": true,
+  "converter_qualified": false,
+  "promoted": false,
+  "all110_prior_native_windows_complete": true,
+  "prior110_calibration_refusal_preserved": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ground-context-full110-validation-2000947-v1.calibration-attempt.json",
+    "bytes": 2086,
+    "sha256": "CF74E3F4195B47D52BCD56B247ED0A395A5A664424849AF911080E1B13194763"
+  },
+  "all_pitch_source_recordings_closed_exit0": true,
+  "pitch_source_cohort": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\normal-pitch-source-cohort-2000947-v1.json",
+    "bytes": 5426,
+    "sha256": "9E391415105078E9547A25A36E8203097B12649D689E7ADA2C150141B0163B1F"
+  },
+  "pitch_source_job_terminal": true,
+  "pitch_source_exec_session_closed": 57777,
+  "pitch_training_source_preflights": [
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\landing-pitch-coverage-source-pool0-2000947-v1.preflight.json",
+      "bytes": 27645,
+      "sha256": "400E8B628FED8EA51240CB560BB4F604B53BA576FCCA849CCC71C4402CC9C619"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\landing-pitch-coverage-source-pool1-2000947-v1.preflight.json",
+      "bytes": 27642,
+      "sha256": "AA5305E83EC94AA73A82365A911C684840DC47B3A5844415D517F58708F548F5"
+    }
+  ],
+  "pitch_source_selection": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\normal-pitch-source-selection-2000947-v1.json",
+    "bytes": 64555,
+    "sha256": "86106C98DCE518A55383B60D7BA872777417D2043D6B0D5E78D17D10A14B6C2A"
+  },
+  "selected_pitch_training_windows": 10,
+  "preserved_training_windows": 110,
+  "packet_space_bin5_counts_all_pools": [
+    193,
+    206
+  ],
+  "packet_space_bin5_count_selected_windows": 125,
+  "packet_counts_do_not_establish_native_sampler_coverage": true,
+  "pitch_fields_verified": {
+    "case224_eye_pitch": [
+      4.3825073,
+      7.8322144
+    ],
+    "case256_eye_pitch": [
+      4.3825073,
+      8.32489
+    ],
+    "body_pitch": [
+      0.0,
+      0.0
+    ]
+  },
+  "help_caveat": "help pitch says no registered command,but actual source eye-pitch changes are recorded. Trust original typed source fields for execution;do not infer native pose or sampler coverage from either help or source-only forecast.",
+  "source_only_selector": {
+    "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\select_normal_axis_reference_sources_v1.py",
+    "bytes": 5120,
+    "sha256": "DC8544134967DF478ACF485F955C8036FF792EDEC23FF0EDBE6264629E264C06"
+  },
+  "fresh_settled_selection": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ground-conditioned-fresh-settled-source-2000947-v2.selection.json",
+    "bytes": 9947,
+    "sha256": "AD0C4F7FE7CCE76CBD8533932A1E116F33AA753A854180C14035534DC9990595"
+  },
+  "fresh_pitch_landing_preflight": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ground-conditioned-fresh-landing-source-2000947-v4.preflight.json",
+    "bytes": 30298,
+    "sha256": "FDEA404629A5CF92A1E34CBDC51D4136B849AA43E11B825EA29B874CC740ADC8"
+  },
+  "fresh_pitch_landing_selection": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ground-conditioned-fresh-landing-source-2000947-v4.selection.json",
+    "bytes": 10587,
+    "sha256": "57CBDBEFAB9F6B051A0110E7E009EC07502964841C24C4903A37A9B7E1A0097A"
+  },
+  "both_independent_scopes_source_selected": 207,
+  "native_pitch_training_not_started": true,
+  "native_independent_controls_not_started": true,
+  "new_candidate_not_started": true,
+  "calibration_not_sealed": true,
+  "tests": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\full110-coverage-focused-tests-2000947-v1.json",
+    "bytes": 4194,
+    "sha256": "172B6C92389812143C524780E394AEDEF4B0073171B17F533B68951E0AC8AAD8"
+  },
+  "focused_tests_passed": 222,
+  "frames_saved": 0,
+  "new_work_on_dockcase": true,
+  "next_actions": [
+    "No prior job remains live:20139,18227,47777,57777allterminal. Do not rerun completed recording or native cohorts. Check actual cs2/view/RenderDoc/31397and peer before next owned run.",
+    "Implement generic ancestry-preserving schedule/validator/collector successors to append the ten selected pitch windows while retaining all110old windows and exact producer hashes. Parent total comes from its pinned schedule,not a manually replaced count. Existing110sealeddesign andScopeV2/PolicyV3must not be edited.",
+    "Source selection is sealed at normal-pitch-source-selection-2000947-v1.json. Use each selected genuine control,ground_history,source,start/end and recorded pawn/controller name. Native V5controls remain pred0,2preroll,.125seek/run,FPS30,4seconds,1500limit,all32labels/min64samples,all seven audits/fullcoldjoin.",
+    "Measure actual native source-sampled Aim groups after capturing every declared pitch window. Sourcepacket bins are only a forecast. Retain and report all failures;do not postselect,fit offsets,widen limits or suppress helper bones.",
+    "Only when every needed sourcegroup has30genuinepairs and80/domaincoverage,seal full reference calibration. Preserve exactoldsettledgroups/limits/witnesses. Require new full207settledplus207landing controls from selectedfreshsources after seal,includingallC1sourcegroups,before unchangedC1full19/threecriticalpairs.",
+    "Continue every original full upgrader requirement and user promotion decision. No sourcepose,renderer,wholematch or converter qualification follows from this source preflight."
+  ]
+}
