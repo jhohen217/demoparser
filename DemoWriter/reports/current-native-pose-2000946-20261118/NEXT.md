@@ -1,3 +1,15 @@
+# Installed target2000947 — native cohort running; full control/calibration tools prepared
+
+`CALIBRATION_PLAN_PROGRESS_2000947.json` records the next checkpoint. **41/50landing windows** are cold checked at this checkpoint;exec **20139**,parentPID4588andthe mutablecohort remain the authoritative live job. Do not restart or treat an observation timeout as failure. Every completed window retains all32labels,minimum64samples and all seven source/history audits. The27window partial source-domain audit sees landing recovery for every eligible pair;it is not a final coverage/calibration pass and has not changed any selected window.
+
+V2calibration retains only already-validated partition metadata rather than all full native parents;it still retains the original numeric rows and one primary comparison report. AST equivalence proves that single retention change;omitted/duplicate partitions still refuse. Actual full calibration/memory measurement is pending. V1andall frozen capture producers stay unchanged. `prepare_ground_context_validation_v1.py` binds the full100window schedule and both fresh full207controls;it refuses partial cohorts before writing. **218tests pass.**
+
+Use **ground-conditioned-fresh-control-input-plans-2000947-v2.json**,not the unrecorded15window V1plans. Each new source pool has21windows(seven repeats per unchanged case),to absorb observed one-tick source landing jitter. This was declared before either fresh recording or native control. `select_ground_context_controls_v2.py` keeps the first3source-eligible repeats per case,all9nativewindows/207pairs,the same limits and4..32first-focus landing-age rule. Both source plans validate;neither source has been recorded.
+
+After training closes,record/source-audit/select both controls,build the new design and seal with **ground_context_seam_policy_v2**. Require exact oldsettledgroups/limits/witnesses and30pergroup/80perdomain. Both new native processes must start after that seal;require full207settledplus207landing before unchanged C1full19/threecriticalpairs. Old207/207and15/19remain. No changed C1,no widened limits,no suppressed bones,no source-pose/renderer/full-converter qualification,promotion or completed goal. Full original upgrader requirements below remain. Numeric only,on Dockcase,no frames.
+
+---
+
 # Installed target2000947 â€” landing training selected; native cohort in progress
 
 `GROUND_CONDITIONED_TRAINING_PROGRESS_2000947.json` is the latest checkpoint. The known ERROR-model repair passes a new whole-candidate typed-use audit: **zero known unavailable model matches**, **65current weapon-model payloads** and **8Nuke window payloads** checked against installed assets. The map archive still matches the geometry reference. This is availability/typed-use evidence; broad native renderer visibility,lighting and all missing-resource cases remain open. Candidate C1 bytes are unchanged.

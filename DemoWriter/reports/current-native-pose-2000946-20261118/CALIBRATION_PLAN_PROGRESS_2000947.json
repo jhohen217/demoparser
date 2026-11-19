@@ -1,0 +1,88 @@
+{
+  "schema": "ground-context-calibration-plan-progress.2000947.v1",
+  "target_build": 2000947,
+  "recorded_at_unix_ns": 1795067069614903200,
+  "previous_checkpoint": {
+    "path": "D:\\demoparser\\DemoWriter\\reports\\current-native-pose-2000946-20261118\\GROUND_CONDITIONED_TRAINING_PROGRESS_2000947.json",
+    "bytes": 25391,
+    "sha256": "1891A2D9F954B9912ADB5CC2705353ED104506B3F6019F9D6D558BCBC6F627B9"
+  },
+  "source_checkpoint": "4794edf2",
+  "goal_active": true,
+  "converter_qualified": false,
+  "promoted": false,
+  "native_training_pending": true,
+  "live_cohort_path": "D:\\demoparser\\.scratch\\demo-upgrader\\ground-conditioned-native-training-2000947-v1.cohort.json",
+  "live_exec_session": 20139,
+  "live_cohort_pid": 4588,
+  "completed_windows_at_checkpoint": 41,
+  "completed_batches_at_checkpoint": 21,
+  "accepted_frames_at_checkpoint": 10377,
+  "all_completed_windows_full32labels_and_seven_audits_cold_checked": true,
+  "partial_domain_coverage": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\landing-training-partial-domain-coverage-2000947-27windows-v1.json",
+    "bytes": 7787,
+    "sha256": "CFBAD4290A512423A226B257CBF871C65186560065E5A2BCDCCF2078DB127CC2"
+  },
+  "partial_coverage_is_not_final": true,
+  "memory_policy": {
+    "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\ground_context_seam_policy_v2.py",
+    "bytes": 12127,
+    "sha256": "0C58E6148DE4F539931E31D83BFB959D4644E5BC6E45B9EF279857093B16FBF3"
+  },
+  "original_frozen_memory_policy_preserved": {
+    "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\ground_context_seam_policy_v1.py",
+    "bytes": 12068,
+    "sha256": "F9B31C829FA4DA23F597E972882CD832830A83A45475CE0E6339E6DE965E63DE"
+  },
+  "memory_change": "After complete native/source validation retain only each input observation_projection for the final partition check,instead of every full native report. Keep the original numerical rows and one primary native for all capture-equivalence checks. AST-equivalent except that single append payload;partition omissions and duplicates still refuse. Full calibration/runtime memory measurements remain pending.",
+  "validation_design_builder": {
+    "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\prepare_ground_context_validation_v1.py",
+    "bytes": 9531,
+    "sha256": "E5F1F7F690807988E787EDE97AA7372DFB9114B217D90D4A68AEE786740D5467"
+  },
+  "partial_cohorts_cannot_create_design": true,
+  "fresh_control_input_plans": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ground-conditioned-fresh-control-input-plans-2000947-v2.json",
+    "bytes": 1710,
+    "sha256": "88E020FEE828E128B7DBB9A826038A15C12A1A96C8E83457D70D0DC38B1EF738"
+  },
+  "superseded_unrecorded_control_plans": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ground-conditioned-fresh-control-input-plans-2000947-v1.json",
+    "bytes": 1069,
+    "sha256": "880458FFA1F371C914CB6DA15D59C1FE100A03BE8FE2A3A4ACC6A4D8DE5FA6DB"
+  },
+  "source_pool_windows_each": 21,
+  "required_source_selected_windows_each": 9,
+  "required_native_pairs_each": 207,
+  "source_selector": {
+    "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\select_ground_context_controls_v2.py",
+    "bytes": 6633,
+    "sha256": "C06AE88BF5B1C9BEF52AE612A94EDC55C38DCCFC9C86D866B6AB4618FD5C63C1"
+  },
+  "source_pool_extension_reason": "Observed original training landing publication jitter causes source-only age3repetitions to refuse unchanged minimum4. Predeclare seven repeats/case before either heldout recording,rather than shrinking full207scope or relaxing source rules. First-three-eligible order unchanged;no pose results select a source repetition.",
+  "fresh_control_plans_validate": true,
+  "fresh_control_sources_recorded": false,
+  "fresh_native_controls_started": false,
+  "new_calibration_sealed": false,
+  "new_candidate_capture_started": false,
+  "old207_of207_and_candidate15_of19_preserved": true,
+  "unchanged_candidate_sha256": "1C464A1A2795338993C74CCCBD1DD5D19C79C7C6FAD4A61CB2EFD13C43E505D3",
+  "tests": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ground-conditioned-calibration-plan-focused-tests-2000947-v2.json",
+    "bytes": 4047,
+    "sha256": "63D6C2E9BD50896C4930905D0660CA8F88ED1B1A6D7B345A5D607CAF78C78270"
+  },
+  "focused_tests_passed": 218,
+  "frames_saved": 0,
+  "all_new_scratch_on_dockcase": true,
+  "retention_reason": "Current genuine training DEMs and full native numeric parents are required by complete cold replay of all100declared reference windows. Keep them with compact reports and original demos;no frames or per-attempt executable runtime trees.",
+  "next_actions": [
+    "Finish existing exec20139cohort without restart. Terminal success must say all_additional50_windows_cold_checked and50windows;failed stage remains a failure.",
+    "Check peer/status and cs2/view/RenderDoc/31397before the next native run. Record both plans in ground-conditioned-fresh-control-input-plans-2000947-v2.json using capture_planned_weapon_control_2000947_v11. Close only owned clients.",
+    "Run source timeline,motion,fullground-history auditors for both controls. Forecast V3startdrawages19settled/23landing. Use select_ground_context_controls_v2 with current42tick landing profile for complete first3/case9windows207pairs. Source eligibility alone selects;native outputs must not yet exist.",
+    "Run prepare_ground_context_validation_v1 with completed schedule/cohort and both source selections. It binds original26batches plus landing26batches,separate source histories and fresh future observation paths. Use ground_context_seam_policy_v2 calibrate;require all original settled group counts/limits/witnesses exact and80coveredpairs per domain,30pergroup.",
+    "Launch each full9windowcontrol with capture_readonly_pose_2000947_v5 only after calibration seal;run audit_history_control_2000947_v3 and V2policy compare for each. Require full207settled and207landing before unchanged C1full19/all three criticalpairs. Preserve every failure and original scopes.",
+    "Continue full source/body/weapon/grip/FP/presentation/lighting/prediction1/fullplayback/seeks/events/independentoldmatch/productionintegration requirements. No whole-converter qualification or promotion follows from these scoped seam controls."
+  ]
+}
