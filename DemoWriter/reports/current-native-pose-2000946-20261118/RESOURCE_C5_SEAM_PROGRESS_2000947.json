@@ -1,0 +1,276 @@
+{
+  "schema": "resource-c5-complete-seam-regression-progress.2000947.v1",
+  "saved_at_unix_ns": 1795098102247854800,
+  "goal_status": "active",
+  "full_objective_unchanged": true,
+  "previous_checkpoint": {
+    "path": "D:\\demoparser\\DemoWriter\\reports\\current-native-pose-2000946-20261118\\MODEL_BINDING_PROGRESS_2000947.json",
+    "bytes": 17832,
+    "sha256": "658722C55776A5B2675E1A8E99A319980CA2A219008165D04F45A3AEC1E2FF69"
+  },
+  "prior_c3_seam_checkpoint": {
+    "path": "D:\\demoparser\\DemoWriter\\reports\\current-native-pose-2000946-20261118\\RECOIL_C3_REGRESSION_PROGRESS_2000947.json",
+    "bytes": 13425,
+    "sha256": "77701AD6BDE3C719049C651F1541D452393EDE07EEF8CE5CE70CB46F9F34A861"
+  },
+  "candidate": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\window-precache-path-repair-2000947-v1\\candidate.dem",
+    "bytes": 23750717,
+    "sha256": "F97D82CB909111BC7F6730A63FEAA672E2C067A493DE10C10D39BA5B3CDA23B5"
+  },
+  "evidence": [
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\resource-c5-body-full130-validation-2000947-v1.design.json",
+      "bytes": 126802,
+      "sha256": "4E05670B0B2CCFA11C080F47D549FE477F10909D8BCD44EC6B6C6C5F0661AA85"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\resource-c5-body-full130-validation-2000947-v1.execution.json",
+      "bytes": 6642,
+      "sha256": "691014AC520F5FD134CB4D86738AB4720407862B1FE223E6A983121F71ABFB60"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\resource-c5-body-full130-validation-2000947-v1.calibration.json",
+      "bytes": 308443,
+      "sha256": "C66B3B18C3230B56E61D77F589A479E4B5AAEBA8BDBB03F78D78FFEB23538352"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\resource-c5-body-full130-validation-2000947-v1.axis-support.json",
+      "bytes": 26523,
+      "sha256": "08C02FC4D18CF9E62683D25AD7C80E8F76CAC6BB9F6BBC5BC398EBFE787C508F"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\resource-c5-body-full130-validation-2000947-v1.axis-control-support.json",
+      "bytes": 44382,
+      "sha256": "A30DD21EE5447EEC94AF7A8873FB2FF295C447D77710EA8A3FA9259DFE0940D2"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\resource-c5-body-full130-validation-2000947-v1.input-bounds.json",
+      "bytes": 2642,
+      "sha256": "252746C3D734835F4C030939192D7D228D5AB33BAEBBAD1B74B0E5E3BA2F6434"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\resource-c5-body-full130-validation-2000947-v1-settled-control.comparison.json",
+      "bytes": 1325468,
+      "sha256": "CBE1E469BF92265A9FA36EA847C05F59692DCB016A120264746F2E20AAE827F5"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\resource-c5-body-full130-validation-2000947-v1-landing-control.comparison.json",
+      "bytes": 1494470,
+      "sha256": "B8FC3733F24357DD3CDE2619C93A30AA0FA0A45F23223DCAC7348C0B1806AFA8"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\resource-c5-body-full130-validation-2000947-v1-candidate.comparison.json",
+      "bytes": 164385,
+      "sha256": "6ACB5BC8B945DC59B49F3894200184CCE15792116F52B64247C40043E02DE860"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\resource-c5-body-full130-validation-2000947-v1-candidate.comparison.json.axis-admission.json",
+      "bytes": 3861,
+      "sha256": "F8A10ECB4C6AE7BF93F26E49DF2D06A7962E53C3D5843AF82CB1BE60CC2AD89A"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\resource-c5-body-full130-validation-2000947-v1.remaining-window-gaps.json",
+      "bytes": 45999,
+      "sha256": "369F4B9217DB62545ADB3EA0FCBAA40DA762E157AF9E22877A46E81F8F9C3EFE"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\resource-c5-body-full130-validation-2000947-v1.retention.json",
+      "bytes": 19599,
+      "sha256": "D9DC6AC47DDB206337BB7CA9326F93429382D76FF7B92842E58DDB45B93BB722"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\resource-c5-body-full130-validation-2000947-v1.retirement.plan.json",
+      "bytes": 19738,
+      "sha256": "ED23D18BDBE08ECD54CDBBB8C151357F52070B7C59E031237C9521261675E849"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\resource-c5-body-full130-validation-2000947-v1.retirement.result.json",
+      "bytes": 1015,
+      "sha256": "3CFD5EDA0898DA483445711B46793FA64B10572C14B96887A1535CC2FB859A2D"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\resource-c5-body-full130-validation-2000947-v1.retired-settled-control-summary.json",
+      "bytes": 31098,
+      "sha256": "DF965C58867D99CD6018F99EDF7C32797FBC6DAF1D234691CB68CFCD4A0FBAF9"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\resource-c5-body-full130-validation-2000947-v1.retired-landing-control-summary.json",
+      "bytes": 29469,
+      "sha256": "E7049295124F30449497CC408D9F7BE18C6D3EED5E0188AD85109789538655BF"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\resource-c5-body-full130-validation-2000947-v1-settled-control.capture-attempt.json",
+      "bytes": 2468,
+      "sha256": "3754D67BF0B41B1D3C25943256E890F55193F0BEDCB8207993A17C1C6E8176FA"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\resource-c5-body-full130-validation-2000947-v1-settled-control.audit-result.json",
+      "bytes": 14085,
+      "sha256": "91653F200A27594BD8082FE53AF8348CDEB1AE52EC14A38B9962BABF04BF5573"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\resource-c5-body-full130-validation-2000947-v1-landing-control.capture-attempt.json",
+      "bytes": 2514,
+      "sha256": "5E9C65B10DDC33FDEC42FAC2750C2CF37DDFDD3BCB5C2EE780F3373909987ADF"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\resource-c5-body-full130-validation-2000947-v1-landing-control.audit-result.json",
+      "bytes": 14081,
+      "sha256": "6FD1A872C3117DD7FC0A360FB75EECC67B77B82E9E59B4FB47CA99E57EA31A0C"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\resource-c5-body-full130-validation-2000947-v1-candidate.capture-attempt.json",
+      "bytes": 2518,
+      "sha256": "5F67597E98644406029A4E91AF7A57B98DA59100F1F08BED294E1EF9EA0E0BA0"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\resource-c5-body-full130-validation-2000947-v1-candidate.audit-result.json",
+      "bytes": 13722,
+      "sha256": "4B3A5263B21FF3F92F5FD3F2D5ABE437A3ED1B71041FAB7C6C378E23E494672C"
+    }
+  ],
+  "sources": [
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\bind_resource_revision_validation_v1.py",
+      "bytes": 7387,
+      "sha256": "DD198433B53AFFFF2B8A11365CA960E39AF152A5DD606008C1D4D67E13C54A42"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\compare_axis_qualified_resource_candidate_v1.py",
+      "bytes": 4434,
+      "sha256": "E68F3493754E43B36493BE3EB79816DE9C5B70669F0A748A7201647042051FEC"
+    }
+  ],
+  "candidate_bytes_changed_this_turn": false,
+  "registration_chain_cold_replayed_byte_exact": true,
+  "all_entity_recipe_event_and_checkpoint_bits_preserved": true,
+  "frozen_training_windows": 130,
+  "frozen_native_parent_files_verified_after_cleanup": 68,
+  "all_group_counts_limits_witnesses_and_reference_identities_unchanged": true,
+  "covered_pairs_by_ground_domain": {
+    "settled_grounded>settled_grounded": 1294,
+    "landing_recovery>landing_recovery": 2160
+  },
+  "settled_control_focus": {
+    "expected": 207,
+    "observed": 207,
+    "within": 207,
+    "passed": true
+  },
+  "landing_control_focus": {
+    "expected": 207,
+    "observed": 207,
+    "within": 207,
+    "passed": true
+  },
+  "candidate_focus": {
+    "expected_pairs": 19,
+    "observed_pairs": 19,
+    "within_envelope": 19,
+    "missing_pairs": [],
+    "not_passed_pairs": [],
+    "duplicate_pairs": [],
+    "required_pairs_not_passed": [],
+    "passed": true
+  },
+  "native_history_audits_passed_each": 7,
+  "accepted_running_observations": {
+    "settled_control": 2275,
+    "landing_control": 2266,
+    "candidate": 246
+  },
+  "candidate_window": [
+    428,
+    459
+  ],
+  "all32_requested_labels_observed": true,
+  "candidate_full_window_classes": {
+    "excluded": 5,
+    "uncovered_reference_group": 5,
+    "outside_observer_time_envelope": 1,
+    "within_observer_time_envelope": 20
+  },
+  "outside_pair": [
+    435,
+    436
+  ],
+  "outside_raw_joint_step": 5.691053860791007,
+  "outside_joint": "ankle_R",
+  "outside_joint_step_matches_prior_c3_exactly": true,
+  "uncovered_pairs": [
+    [
+      433,
+      434
+    ],
+    [
+      434,
+      435
+    ],
+    [
+      456,
+      457
+    ],
+    [
+      457,
+      458
+    ],
+    [
+      458,
+      459
+    ]
+  ],
+  "earlier_entry_pairs_unqualified": [
+    [
+      427,
+      428
+    ],
+    [
+      428,
+      429
+    ]
+  ],
+  "axis_native_reference_pairs": 41,
+  "early_reference_pairs": 3,
+  "fresh_control_axis_pairs": 29,
+  "previous_fresh_control_axis_pairs": 30,
+  "fresh_control_axis_admission_rule_unchanged": "Existing policy requires nonempty independent control-axis evidence; the >=30 floor applies to reference pairs, which remain41.",
+  "continuous_input_coverage_qualified": false,
+  "source_generation_clock_qualified": false,
+  "damage_event_state_mapping_qualified": false,
+  "old_recoil_semantics_qualified": false,
+  "tests": {
+    "command": "python -B -m unittest upgrader.test_bind_recoil_revision_validation_v1 upgrader.test_native_axis_reference_support_v1",
+    "passed": 5
+  },
+  "native_runs_this_turn": 3,
+  "all_owned_games_closed_exit0": true,
+  "settings_and_aliases_restored": true,
+  "live_jobs": 0,
+  "frames_saved": 0,
+  "process_memory_writes": 0,
+  "direct_engine_function_calls": 0,
+  "dll_injection": false,
+  "superseded_raw_control_exports_retired": 2,
+  "freed_generated_bytes": 438320703,
+  "all_compact_comparisons_and_derived_history_reports_retained": true,
+  "historical_references_rewritten": false,
+  "exact_old_c3_control_raw_observation_cold_replay_retired": true,
+  "all_frozen_training_and_failed_candidate_evidence_retained": true,
+  "current_native_parents_bytes": 463843382,
+  "current_retention_reason": "Required complete source/history/axis/seam replay until a checked compact successor exists; failed and frozen reference observations are preserved.",
+  "native_full_r22_playback_and_14exact_seeks": "Previously qualified on these unchanged C5 bytes; retained in RESOURCE_REGISTRATION_PROGRESS_2000947.json.",
+  "native_model_bindings": "Previously qualified at five paused labels with115compiled models; retained in MODEL_BINDING_PROGRESS_2000947.json. Does not prove all ticks or rendered visibility.",
+  "resource_loading_warnings": 30,
+  "normal_prediction1_qualified": false,
+  "whole_window_qualified": false,
+  "other_rounds_or_matches_qualified": false,
+  "whole_converter_qualified": false,
+  "renderer_materials_and_lighting_qualified": false,
+  "promoted": false,
+  "next_steps": [
+    "Address the actual remaining initial/fast-turn/landing/lateral motion and source Aim/task inputs, with genuine matching-motion evidence rather than retuning the learned envelope.",
+    "Bind source graph evaluation time, pauses and DamageReact/old recoil semantics before full Aim emission; keep all original failed-entry and uncovered evidence.",
+    "Complete body and all weapon/action/lifecycle/FP/HUD/economy/skins/map/material/audio/lighting rules, normal prediction1, full matches/independent old demos, qualified upgrade_demo.py integration, tests and source commits; user decides promotion."
+  ]
+}
