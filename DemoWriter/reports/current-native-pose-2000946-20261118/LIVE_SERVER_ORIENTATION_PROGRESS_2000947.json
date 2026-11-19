@@ -1,0 +1,500 @@
+{
+  "schema": "live-server-orientation-progress.2000947.v1",
+  "created_utc": "2026-11-19T18:45:48.507927+00:00",
+  "previous_checkpoint": {
+    "path": "D:\\demoparser\\DemoWriter\\reports\\current-native-pose-2000946-20261118\\BODY_ORIENTATION_PROGRESS_2000947.json",
+    "bytes": 16668,
+    "sha256": "09574D7CF70E2F2B988125499AA50A4D08E6AFDF8ED58A97B265E4F2421ADC43"
+  },
+  "goal_status": "active",
+  "full_objective_unchanged": true,
+  "previous_goal_turn_classification": "Progress: ported body primitives, traced server/client yaw and proved playback movement state uninitialized.",
+  "this_goal_turn_classification": "Progress: qualified live server identity reads; preserved first incomplete coverage; fresh six-case moving and six-case airborne checks pass exact numerical floors; native regression fixtures added.",
+  "candidate": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\window-precache-path-repair-2000947-v1\\candidate.dem",
+    "bytes": 23750717,
+    "sha256": "F97D82CB909111BC7F6730A63FEAA672E2C067A493DE10C10D39BA5B3CDA23B5"
+  },
+  "unchanged130calibration": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\sampled-motion-full130-backtest-2000947-v3\\calibration.json",
+    "bytes": 243140,
+    "sha256": "054D74D5EF6938B17E2BE93F07077BE1C6D69F8186B0DE788A49B833CF0B16C5"
+  },
+  "candidate_changed": false,
+  "calibration_changed": false,
+  "sources": [
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\prepare_live_server_orientation_2000947_v1.py",
+      "bytes": 4693,
+      "sha256": "1E05AA9D5179E4A7E64812FF0A010AFF4AE26AB382DBA52566766DB3B60CD290"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\audit_live_server_orientation_2000947_v1.py",
+      "bytes": 7253,
+      "sha256": "D86D87D4B1E695607A6C070DD8A5978E8B1504D2683EF73D31C44464E613FA0B"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\audit_live_server_orientation_2000947_v2.py",
+      "bytes": 7284,
+      "sha256": "AA5EC9499AB40B2F33DF9216CA5E0D3C160D905E0E4D76A69A177BFB2D82FFD7"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\audit_live_server_airborne_2000947_v1.py",
+      "bytes": 5769,
+      "sha256": "7C99CE694B324941AA569EA3FCB4713BBD759690DFDEC217775E0A0221CEAA68"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\body_orientation_values_2000947_v2.py",
+      "bytes": 545,
+      "sha256": "1D696F4F4CAD53228C6060CBC94F84C55339E716E7CEA62AB1280C3371CBE2C4"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\test_live_server_orientation_values_2000947_v1.py",
+      "bytes": 1348,
+      "sha256": "E2B3DBB754CBD9C599318E75CBD138E9B3950875271432F8109E2C99E7F1C92B"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_live_server_orientation_2000947_v1.py",
+      "bytes": 7777,
+      "sha256": "C8EBF3DAA609474AB7253C4A377783C15F19A8BB684AD453D9C0F93E74FA3003"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_live_server_orientation_2000947_v2.py",
+      "bytes": 767,
+      "sha256": "E0CD8026C372C6795223C7EDCE496C2E4A4D6A84DA7CCD95DA57FF2F48EDAF10"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\capture_live_server_orientation_2000947_v1.py",
+      "bytes": 4754,
+      "sha256": "FCB29339172B9A06E5DC872E2576507D97C137EBB275E1D55CA8CB0B756AA328"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\capture_live_server_orientation_2000947_v2.py",
+      "bytes": 5485,
+      "sha256": "DDAF0F34F1AC688990D6E32D3BA301F0E24DAD1795C3EBF9DBAE93D1C590D57D"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\capture_live_server_airborne_2000947_v1.py",
+      "bytes": 5587,
+      "sha256": "2CD4BDE46AFEBE0B7DE3C80FCF9362715AD000B67838CA631CBAB21B162D9E27"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\fixtures\\live_server_moving_yaw_2000947_v2.json",
+      "bytes": 7835,
+      "sha256": "2AF0C494821B089FC8245C099FB53B29270B5CFCD8BAD4FA98B04F4776077FE2"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\live-server-orientation-profile-2000947-v1.json",
+      "bytes": 126310,
+      "sha256": "F83C409AD8E2F564621A5D137CA78BBD55A2224E1FB6A652BA13877FC6C14653"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\live-server-orientation-control-2000947-v1.plan.json",
+      "bytes": 1819,
+      "sha256": "33834C6F4DCE15510229F1049B6E2A8CDC39CAAD8D8D4780B167A6D61A1F11B6"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\live-server-orientation-control-2000947-v2.plan.json",
+      "bytes": 2166,
+      "sha256": "3E689DD3478051656110B3BDE92F9D7E45DB4D7E06904A06D190ECEB06693CB9"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\live-server-airborne-control-2000947-v1.plan.json",
+      "bytes": 3687,
+      "sha256": "876D851C70400642E5A00D20CB9FB10D5C0ACEFDE69FF93173DC8B9EE9DFE93B"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\live-server-moving-yaw-validation-2000947-v1.policy.json",
+      "bytes": 1820,
+      "sha256": "664B238975E738733A0342E24EE5EFC9F9B543FA6704B3A4958A82C4712A2C2D"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\live-server-moving-yaw-validation-2000947-v2.policy.json",
+      "bytes": 2405,
+      "sha256": "30A2C1553F797C3795349D84CFB631F4D8E0A7E45C0DE70FEA97B36BA055EF38"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\live-server-moving-yaw-validation-2000947-v3.policy.json",
+      "bytes": 2486,
+      "sha256": "E5915937D50DE8F27A2351A14871A15EA70982455DF15D5939B858ADEBAB0073"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\live-server-airborne-validation-2000947-v1.policy.json",
+      "bytes": 1277,
+      "sha256": "7E988ECC5B3B8804BF973AA7986D9F3CE2F6799C8124AA0BB548E788FDC24053"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\live-server-moving-yaw-comparison-2000947-v1.json",
+      "bytes": 507153,
+      "sha256": "E4FF92FA09F265BC48ECE201F21CCC64D8C414B8291F3A644F38FD4CEAEC7FBF"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\live-server-moving-yaw-comparison-2000947-v2.json",
+      "bytes": 968292,
+      "sha256": "0B30701308FD637AE8BE2FB0677FA188E4280A9C4A196C984A563E0D1FD305CC"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\live-server-airborne-comparison-2000947-v1.json",
+      "bytes": 252878,
+      "sha256": "ABBE391DF1D39B61B79E8E08EDA27E64AA264A95BA55D32863F6EC226B2DEDD5"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\live-server-orientation-control-2000947-v1\\result.json",
+      "bytes": 1396058,
+      "sha256": "9AB1F21F609ECADBE891F0EC731437B1A06AD0F583C721E65AAB3171F303F13C"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\live-server-orientation-control-2000947-v1\\source-control.dem",
+      "bytes": 558003,
+      "sha256": "F0C39E4A7639971E31DC13301E35BBB26AB5ADB4890ADFC2023F636E7A7905DD"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\live-server-orientation-control-2000947-v2\\result.json",
+      "bytes": 2503548,
+      "sha256": "E30EE2BFF9BA34C129CAA2F588149EE759FF34099D9D879C449EFA53B829D39B"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\live-server-orientation-control-2000947-v2\\source-control.dem",
+      "bytes": 676737,
+      "sha256": "59CF96CC570E46EB75CE03E38D3BE13455FC35F1A74E3B576570E3D0299E1551"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\live-server-airborne-control-2000947-v1\\result.json",
+      "bytes": 1568127,
+      "sha256": "0CA2A7829230BE29FE19251FF85F74F1D7817D87330CE5BEDBF3FD45FC754047"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\live-server-airborne-control-2000947-v1\\source-control.dem",
+      "bytes": 567328,
+      "sha256": "282FA4E684B13067B545BC5DE367E6EA218104A710E8B576427ECAFEFAB2D262"
+    }
+  ],
+  "native_runs": [
+    {
+      "control": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\live-server-orientation-control-2000947-v1\\result.json",
+        "bytes": 1396058,
+        "sha256": "9AB1F21F609ECADBE891F0EC731437B1A06AD0F583C721E65AAB3171F303F13C"
+      },
+      "demo": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\live-server-orientation-control-2000947-v1\\source-control.dem",
+        "bytes": 558003,
+        "sha256": "F0C39E4A7639971E31DC13301E35BBB26AB5ADB4890ADFC2023F636E7A7905DD"
+      },
+      "pid": 18216,
+      "cases": 6,
+      "observations": 627,
+      "closed_exit0": true,
+      "fps_settings_restored": true,
+      "runtime_and_sources_unchanged": true,
+      "retention_reason": "Canonical compact raw paired server states, exact class/lifetime bindings and command witnesses; SourceTV is the untouched source for later recipe/clock joins. Keep first failed coverage as evidence. No frames/runtime copy."
+    },
+    {
+      "control": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\live-server-orientation-control-2000947-v2\\result.json",
+        "bytes": 2503548,
+        "sha256": "E30EE2BFF9BA34C129CAA2F588149EE759FF34099D9D879C449EFA53B829D39B"
+      },
+      "demo": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\live-server-orientation-control-2000947-v2\\source-control.dem",
+        "bytes": 676737,
+        "sha256": "59CF96CC570E46EB75CE03E38D3BE13455FC35F1A74E3B576570E3D0299E1551"
+      },
+      "pid": 32584,
+      "cases": 6,
+      "observations": 1213,
+      "closed_exit0": true,
+      "fps_settings_restored": true,
+      "runtime_and_sources_unchanged": true,
+      "retention_reason": "Canonical compact raw paired server states, exact class/lifetime bindings and command witnesses; SourceTV is the untouched source for later recipe/clock joins. Keep first failed coverage as evidence. No frames/runtime copy."
+    },
+    {
+      "control": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\live-server-airborne-control-2000947-v1\\result.json",
+        "bytes": 1568127,
+        "sha256": "0CA2A7829230BE29FE19251FF85F74F1D7817D87330CE5BEDBF3FD45FC754047"
+      },
+      "demo": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\live-server-airborne-control-2000947-v1\\source-control.dem",
+        "bytes": 567328,
+        "sha256": "282FA4E684B13067B545BC5DE367E6EA218104A710E8B576427ECAFEFAB2D262"
+      },
+      "pid": 19796,
+      "cases": 6,
+      "observations": 693,
+      "closed_exit0": true,
+      "fps_settings_restored": true,
+      "runtime_and_sources_unchanged": true,
+      "retention_reason": "Canonical compact raw paired server states, exact class/lifetime bindings and command witnesses; SourceTV is the untouched source for later recipe/clock joins. Keep first failed coverage as evidence. No frames/runtime copy."
+    }
+  ],
+  "live_server_binding": {
+    "entity_resolver_rva": "0xc7f370",
+    "complete_historical_normalized_cfg_instructions": 31,
+    "entity_chunks_global_rva": "0x1f2b378",
+    "server_movement_pointer_in_pawn": "0xb50",
+    "animation_state_in_services": "0x310",
+    "actual_server_module_and_loaded_code_checked": true,
+    "registered_field_names_offsets_checked": true,
+    "actual_RTTI_names": [
+      "CCSPlayerController",
+      "CCSPlayerPawn"
+    ],
+    "client_server_lifetimes_joined_by_wire_handles": true,
+    "controller_pawn_backlinks_and_scene_owners_checked": true,
+    "each_state_two_pass_equal": true,
+    "fixed_step_rva": "0x1775c0c",
+    "fixed_step_seconds": 0.015625,
+    "external_getter_or_updater_calls": 0,
+    "server_global_tick_is_proved_generation_phase": false
+  },
+  "first_moving_attempt": {
+    "comparison": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\live-server-moving-yaw-comparison-2000947-v1.json",
+      "bytes": 507153,
+      "sha256": "E4FF92FA09F265BC48ECE201F21CCC64D8C414B8291F3A644F38FD4CEAEC7FBF"
+    },
+    "all_six_cases_preserved": true,
+    "exact_pairs": 413,
+    "nontrivial_pairs": 42,
+    "mismatches": 0,
+    "coverage_floors_pass": false,
+    "missing_domain": "forward_-1has1nontrivial pair versus fixed3minimum",
+    "policy_sealed_after_acquisition_before_numeric_inspection": true,
+    "thresholds_raised_or_lowered_after_result": false
+  },
+  "fresh_moving_attempt": {
+    "comparison": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\live-server-moving-yaw-comparison-2000947-v2.json",
+      "bytes": 968292,
+      "sha256": "0B30701308FD637AE8BE2FB0677FA188E4280A9C4A196C984A563E0D1FD305CC"
+    },
+    "prelaunch_plan_and_numeric_policy_sealed": true,
+    "all_six_cases_preserved": true,
+    "exact_pairs": 867,
+    "nontrivial_pairs": 224,
+    "mismatches": 0,
+    "maximum_error": 0.0,
+    "coverage_floors_pass": true,
+    "windows": [
+      {
+        "case": "forward_1",
+        "observations": 203,
+        "pairs": 202,
+        "eligible": 108,
+        "exact": 108,
+        "nontrivial": 32,
+        "nontrivial_exact": 32,
+        "exclusion_counts": {
+          "not_consecutive_observed_global_ticks": 21,
+          "outside_selected_ground_moving_state": 89,
+          "not_positive_bound_speed": 80
+        }
+      },
+      {
+        "case": "forward_-1",
+        "observations": 214,
+        "pairs": 213,
+        "eligible": 112,
+        "exact": 112,
+        "nontrivial": 34,
+        "nontrivial_exact": 34,
+        "exclusion_counts": {
+          "outside_selected_ground_moving_state": 92,
+          "not_positive_bound_speed": 81,
+          "not_consecutive_observed_global_ticks": 11
+        }
+      },
+      {
+        "case": "backward_1",
+        "observations": 195,
+        "pairs": 194,
+        "eligible": 160,
+        "exact": 160,
+        "nontrivial": 28,
+        "nontrivial_exact": 28,
+        "exclusion_counts": {
+          "outside_selected_ground_moving_state": 7,
+          "not_consecutive_observed_global_ticks": 27
+        }
+      },
+      {
+        "case": "backward_-1",
+        "observations": 193,
+        "pairs": 192,
+        "eligible": 156,
+        "exact": 156,
+        "nontrivial": 28,
+        "nontrivial_exact": 28,
+        "exclusion_counts": {
+          "outside_selected_ground_moving_state": 7,
+          "not_consecutive_observed_global_ticks": 29
+        }
+      },
+      {
+        "case": "crouched_forward_1",
+        "observations": 210,
+        "pairs": 209,
+        "eligible": 177,
+        "exact": 177,
+        "nontrivial": 52,
+        "nontrivial_exact": 52,
+        "exclusion_counts": {
+          "outside_selected_ground_moving_state": 19,
+          "not_positive_bound_speed": 13,
+          "not_consecutive_observed_global_ticks": 14
+        }
+      },
+      {
+        "case": "crouched_forward_-1",
+        "observations": 198,
+        "pairs": 197,
+        "eligible": 154,
+        "exact": 154,
+        "nontrivial": 50,
+        "nontrivial_exact": 50,
+        "exclusion_counts": {
+          "outside_selected_ground_moving_state": 19,
+          "not_positive_bound_speed": 13,
+          "not_consecutive_observed_global_ticks": 26
+        }
+      }
+    ],
+    "scope": "Observed grounded moving state3, cleared initialization flag, positive speed, initial difference within45degrees and consecutive global-tick observations. Not every body branch or source-to-recipe generation phase.",
+    "original_v1_primitive_changed": false
+  },
+  "airborne_attempt": {
+    "comparison": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\live-server-airborne-comparison-2000947-v1.json",
+      "bytes": 252878,
+      "sha256": "ABBE391DF1D39B61B79E8E08EDA27E64AA264A95BA55D32863F6EC226B2DEDD5"
+    },
+    "prelaunch_plan_and_numeric_policy_sealed": true,
+    "all_six_cases_and_rows_preserved": true,
+    "eligible_airborne_rows": 244,
+    "changing_aim_pairs": 21,
+    "mismatches": 0,
+    "coverage_floors_pass": true,
+    "windows": [
+      {
+        "case": "positive_air_0",
+        "observations": 117,
+        "eligible_airborne": 37,
+        "exact_airborne": 37,
+        "dynamic_air_pairs": 2,
+        "exclusions": {
+          "grounded": 80,
+          "not_air_move_type": 80
+        }
+      },
+      {
+        "case": "positive_air_1",
+        "observations": 112,
+        "eligible_airborne": 40,
+        "exact_airborne": 40,
+        "dynamic_air_pairs": 4,
+        "exclusions": {
+          "grounded": 72,
+          "not_air_move_type": 72
+        }
+      },
+      {
+        "case": "positive_air_2",
+        "observations": 123,
+        "eligible_airborne": 46,
+        "exact_airborne": 46,
+        "dynamic_air_pairs": 4,
+        "exclusions": {
+          "grounded": 77,
+          "not_air_move_type": 77
+        }
+      },
+      {
+        "case": "negative_air_0",
+        "observations": 110,
+        "eligible_airborne": 39,
+        "exact_airborne": 39,
+        "dynamic_air_pairs": 4,
+        "exclusions": {
+          "grounded": 71,
+          "not_air_move_type": 71
+        }
+      },
+      {
+        "case": "negative_air_1",
+        "observations": 114,
+        "eligible_airborne": 42,
+        "exact_airborne": 42,
+        "dynamic_air_pairs": 3,
+        "exclusions": {
+          "grounded": 72,
+          "not_air_move_type": 72
+        }
+      },
+      {
+        "case": "negative_air_2",
+        "observations": 117,
+        "eligible_airborne": 40,
+        "exact_airborne": 40,
+        "dynamic_air_pairs": 4,
+        "exclusions": {
+          "grounded": 77,
+          "not_air_move_type": 77
+        }
+      }
+    ],
+    "scope": "Observed airborne move type2 with initialization flag0: body_yaw equals effective aim_yaw bit-for-bit. Raw eye yaw is not automatically effective aim yaw."
+  },
+  "implementation": {
+    "moving_primitive_observed_domain_verified": true,
+    "airborne_copy_observed_domain_verified": true,
+    "whole_body_orientation_state_machine_complete": false,
+    "source_recoil_mapping_qualified": false,
+    "source_generation_clock_qualified": false,
+    "old_body_stream_replaced": false,
+    "regression_fixtures": {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\fixtures\\live_server_moving_yaw_2000947_v2.json",
+      "bytes": 7835,
+      "sha256": "2AF0C494821B089FC8245C099FB53B29270B5CFCD8BAD4FA98B04F4776077FE2"
+    },
+    "native_fixture_count": 18,
+    "fixture_data_used_by_builder": false
+  },
+  "next_work": [
+    "Trace the baseline angle/graft ancestry and add an explicit original-to-current orientation catalog. The current air branch copies effective aim; the old recording retains large airborne body lag. Do not keep searching ordinary current controls for that legacy lag.",
+    "Bind original recoil/timestamps to current effective aim, then finish grounded/landing/idle/turn-on-spot orientation state transitions. Validate them against the live server interface, preserving current scope/exclusions and all failed coverage.",
+    "Regenerate locomotion and Aim tasks in the resulting body frame together, with a separate declared converted-body source role. Preserve original source/world eye catalogs and packet clocks. Do not patch scene yaw alone or reclassify the old six failures as fixed.",
+    "After the frame-consistent candidate exists, seal a matching successor policy, acquire independent controls and run the complete candidate/history/seam gates. Existing130calibration and real outliers remain ancestry, not a blanket envelope for changed semantics.",
+    "Finish every original opening/action/lifecycle/body/grip/weapon/FP/HUD/economy/skin/map/material/audio/light requirement, normal prediction1, full playback/seeks/events, independent old14055Nuke demos, qualified upgrade_demo.py integration/tests/source commits and user promotion decision."
+  ],
+  "original_remaining_requirements": [
+    "All six current full-window failures and initial427->428/428->429; retain source-axis requirements, complete130ancestry,207/207independent controls and19focus plus everyfull31row.",
+    "Corrected-clock qualification still requires predeclared fresh independent controls and candidate after a sealed calibration; these new diagnostic references are not that qualification.",
+    "Source graph generation time, pause/DamageReact/old-recoil semantics; complete body/weapon/action/lifecycle/FP/HUD/economy/skins/map/material/audio/lighting rules.",
+    "Thirty loading requests and rendered ERROR/material/light-probe completeness; five clean paused model-binding points do not prove every rendered tick or black props fixed.",
+    "Normal prediction1, full matches/independent old demos, qualified upgrade_demo.py integration/testing/source commits and user promotion decision."
+  ],
+  "tests": {
+    "command": "python -B -m unittest upgrader.test_live_server_orientation_values_2000947_v1 upgrader.test_body_orientation_values_2000947_v1 upgrader.test_airturn_native_selection_v1 upgrader.test_braking_source_pilot_v1 upgrader.test_sampled_root_motion_v1 upgrader.test_landing_causal_probes_v1 upgrader.test_braking_input_response_v1",
+    "passed": 37,
+    "skipped": 0,
+    "new_sources_ast_parsed": 11
+  },
+  "retention": {
+    "canonical_native_json_bytes": 5467733,
+    "canonical_sourcetv_bytes": 1802068,
+    "raw_frames_created": 0,
+    "full_field_exports_created": 0,
+    "per_attempt_runtime_trees_created": 0,
+    "temporary_query_files_created": 0,
+    "drive_free_bytes": 308732825600,
+    "original_demos_prior_failed_evidence_and_current_build_inputs_preserved": true
+  },
+  "no_live_native_or_cpu_job": true,
+  "source_pose_accuracy_qualified": false,
+  "renderer_qualified": false,
+  "conversion_qualified": false,
+  "promoted": false
+}

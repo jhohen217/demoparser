@@ -1,0 +1,269 @@
+{
+  "schema": "native-moving-body-unit-fixtures.2000947.v1",
+  "source_control": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\live-server-orientation-control-2000947-v2\\result.json",
+    "bytes": 2503548,
+    "sha256": "E30EE2BFF9BA34C129CAA2F588149EE759FF34099D9D879C449EFA53B829D39B"
+  },
+  "source_policy": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\live-server-moving-yaw-validation-2000947-v3.policy.json",
+    "bytes": 2486,
+    "sha256": "E5915937D50DE8F27A2351A14871A15EA70982455DF15D5939B858ADEBAB0073"
+  },
+  "selection": "First three eligible nontrivial native pairs in each of six predeclared cases. Expected values come from server state bytes, not the port.",
+  "builder_inputs": false,
+  "fixtures": [
+    {
+      "case": "forward_1",
+      "before_global_tick": 1104,
+      "after_global_tick": 1105,
+      "inputs": {
+        "previous_body_yaw": 0.0,
+        "aim_yaw": 19.711999893188477,
+        "horizontal_speed": 215.0,
+        "maxspeed": 215.0,
+        "elapsed_seconds": 0.015625
+      },
+      "native_body_yaw": 2.109375,
+      "native_bits": "00000740"
+    },
+    {
+      "case": "forward_1",
+      "before_global_tick": 1105,
+      "after_global_tick": 1106,
+      "inputs": {
+        "previous_body_yaw": 2.109375,
+        "aim_yaw": 19.711999893188477,
+        "horizontal_speed": 215.0,
+        "maxspeed": 215.0,
+        "elapsed_seconds": 0.015625
+      },
+      "native_body_yaw": 4.21875,
+      "native_bits": "00008740"
+    },
+    {
+      "case": "forward_1",
+      "before_global_tick": 1106,
+      "after_global_tick": 1107,
+      "inputs": {
+        "previous_body_yaw": 4.21875,
+        "aim_yaw": 19.711999893188477,
+        "horizontal_speed": 215.00001525878906,
+        "maxspeed": 215.0,
+        "elapsed_seconds": 0.015625
+      },
+      "native_body_yaw": 6.328125,
+      "native_bits": "0080ca40"
+    },
+    {
+      "case": "forward_-1",
+      "before_global_tick": 1370,
+      "after_global_tick": 1371,
+      "inputs": {
+        "previous_body_yaw": -4.21875,
+        "aim_yaw": -19.711999893188477,
+        "horizontal_speed": 215.00001525878906,
+        "maxspeed": 215.0,
+        "elapsed_seconds": 0.015625
+      },
+      "native_body_yaw": -6.328125,
+      "native_bits": "0080cac0"
+    },
+    {
+      "case": "forward_-1",
+      "before_global_tick": 1373,
+      "after_global_tick": 1374,
+      "inputs": {
+        "previous_body_yaw": -10.546875,
+        "aim_yaw": -19.711999893188477,
+        "horizontal_speed": 214.99998474121094,
+        "maxspeed": 215.0,
+        "elapsed_seconds": 0.015625
+      },
+      "native_body_yaw": -12.65625,
+      "native_bits": "00804ac1"
+    },
+    {
+      "case": "forward_-1",
+      "before_global_tick": 1374,
+      "after_global_tick": 1375,
+      "inputs": {
+        "previous_body_yaw": -12.65625,
+        "aim_yaw": -19.711999893188477,
+        "horizontal_speed": 214.99998474121094,
+        "maxspeed": 215.0,
+        "elapsed_seconds": 0.015625
+      },
+      "native_body_yaw": -14.765625,
+      "native_bits": "00406cc1"
+    },
+    {
+      "case": "backward_1",
+      "before_global_tick": 1636,
+      "after_global_tick": 1637,
+      "inputs": {
+        "previous_body_yaw": 0.0,
+        "aim_yaw": 19.711999893188477,
+        "horizontal_speed": 215.0,
+        "maxspeed": 215.0,
+        "elapsed_seconds": 0.015625
+      },
+      "native_body_yaw": 2.109375,
+      "native_bits": "00000740"
+    },
+    {
+      "case": "backward_1",
+      "before_global_tick": 1637,
+      "after_global_tick": 1638,
+      "inputs": {
+        "previous_body_yaw": 2.109375,
+        "aim_yaw": 19.711999893188477,
+        "horizontal_speed": 215.0,
+        "maxspeed": 215.0,
+        "elapsed_seconds": 0.015625
+      },
+      "native_body_yaw": 4.21875,
+      "native_bits": "00008740"
+    },
+    {
+      "case": "backward_1",
+      "before_global_tick": 1638,
+      "after_global_tick": 1639,
+      "inputs": {
+        "previous_body_yaw": 4.21875,
+        "aim_yaw": 19.711999893188477,
+        "horizontal_speed": 215.00001525878906,
+        "maxspeed": 215.0,
+        "elapsed_seconds": 0.015625
+      },
+      "native_body_yaw": 6.328125,
+      "native_bits": "0080ca40"
+    },
+    {
+      "case": "backward_-1",
+      "before_global_tick": 1904,
+      "after_global_tick": 1905,
+      "inputs": {
+        "previous_body_yaw": 0.0,
+        "aim_yaw": -19.711999893188477,
+        "horizontal_speed": 215.0,
+        "maxspeed": 215.0,
+        "elapsed_seconds": 0.015625
+      },
+      "native_body_yaw": -2.109375,
+      "native_bits": "000007c0"
+    },
+    {
+      "case": "backward_-1",
+      "before_global_tick": 1905,
+      "after_global_tick": 1906,
+      "inputs": {
+        "previous_body_yaw": -2.109375,
+        "aim_yaw": -19.711999893188477,
+        "horizontal_speed": 215.0,
+        "maxspeed": 215.0,
+        "elapsed_seconds": 0.015625
+      },
+      "native_body_yaw": -4.21875,
+      "native_bits": "000087c0"
+    },
+    {
+      "case": "backward_-1",
+      "before_global_tick": 1906,
+      "after_global_tick": 1907,
+      "inputs": {
+        "previous_body_yaw": -4.21875,
+        "aim_yaw": -19.711999893188477,
+        "horizontal_speed": 215.00001525878906,
+        "maxspeed": 215.0,
+        "elapsed_seconds": 0.015625
+      },
+      "native_body_yaw": -6.328125,
+      "native_bits": "0080cac0"
+    },
+    {
+      "case": "crouched_forward_1",
+      "before_global_tick": 2171,
+      "after_global_tick": 2172,
+      "inputs": {
+        "previous_body_yaw": 0.0,
+        "aim_yaw": 19.711999893188477,
+        "horizontal_speed": 37.00564956665039,
+        "maxspeed": 215.0,
+        "elapsed_seconds": 0.015625
+      },
+      "native_body_yaw": 1.07452392578125,
+      "native_bits": "008a893f"
+    },
+    {
+      "case": "crouched_forward_1",
+      "before_global_tick": 2172,
+      "after_global_tick": 2173,
+      "inputs": {
+        "previous_body_yaw": 1.07452392578125,
+        "aim_yaw": 19.711999893188477,
+        "horizontal_speed": 37.58154296875,
+        "maxspeed": 215.0,
+        "elapsed_seconds": 0.015625
+      },
+      "native_body_yaw": 2.1523971557617188,
+      "native_bits": "e0c00940"
+    },
+    {
+      "case": "crouched_forward_1",
+      "before_global_tick": 2173,
+      "after_global_tick": 2174,
+      "inputs": {
+        "previous_body_yaw": 2.1523971557617188,
+        "aim_yaw": 19.711999893188477,
+        "horizontal_speed": 38.2216796875,
+        "maxspeed": 215.0,
+        "elapsed_seconds": 0.015625
+      },
+      "native_body_yaw": 3.2339916229248047,
+      "native_bits": "b8f94e40"
+    },
+    {
+      "case": "crouched_forward_-1",
+      "before_global_tick": 2442,
+      "after_global_tick": 2443,
+      "inputs": {
+        "previous_body_yaw": 0.0,
+        "aim_yaw": -19.711999893188477,
+        "horizontal_speed": 37.81639099121094,
+        "maxspeed": 215.0,
+        "elapsed_seconds": 0.015625
+      },
+      "native_body_yaw": -1.0792369842529297,
+      "native_bits": "70248abf"
+    },
+    {
+      "case": "crouched_forward_-1",
+      "before_global_tick": 2443,
+      "after_global_tick": 2444,
+      "inputs": {
+        "previous_body_yaw": -1.0792369842529297,
+        "aim_yaw": -19.711999893188477,
+        "horizontal_speed": 38.388832092285156,
+        "maxspeed": 215.0,
+        "elapsed_seconds": 0.015625
+      },
+      "native_body_yaw": -2.161802291870117,
+      "native_bits": "f85a0ac0"
+    },
+    {
+      "case": "crouched_forward_-1",
+      "before_global_tick": 2444,
+      "after_global_tick": 2445,
+      "inputs": {
+        "previous_body_yaw": -2.161802291870117,
+        "aim_yaw": -19.711999893188477,
+        "horizontal_speed": 39.02440643310547,
+        "maxspeed": 215.0,
+        "elapsed_seconds": 0.015625
+      },
+      "native_body_yaw": -3.2480640411376953,
+      "native_bits": "48e04fc0"
+    }
+  ]
+}
