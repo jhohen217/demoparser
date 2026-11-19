@@ -1,0 +1,462 @@
+{
+  "schema": "remaining-source-motion-progress.2000947.v1",
+  "saved_at_unix_ns": 1795100780579797600,
+  "goal_status": "active",
+  "full_objective_unchanged": true,
+  "previous_checkpoint": {
+    "path": "D:\\demoparser\\DemoWriter\\reports\\current-native-pose-2000946-20261118\\RESOURCE_C5_SEAM_PROGRESS_2000947.json",
+    "bytes": 11539,
+    "sha256": "2DD3FEE43A959463C1E0543FE4193B734C84F148955959C521EAC2FFC2FEA74D"
+  },
+  "candidate": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\window-precache-path-repair-2000947-v1\\candidate.dem",
+    "bytes": 23750717,
+    "sha256": "F97D82CB909111BC7F6730A63FEAA672E2C067A493DE10C10D39BA5B3CDA23B5"
+  },
+  "candidate_changed": false,
+  "previous_goal_turn_classification": "no progress: status answer only; current turn revalidated state and obtained new numeric evidence",
+  "source_files": [
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\audit_remaining_source_support_v1.py",
+      "bytes": 10794,
+      "sha256": "841BFB2F888956CAE7665B5D76312A1E8E03F7EC89B4560EAE103E20253A936D"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\prepare_body_catchup_source_pilot_v1.py",
+      "bytes": 5603,
+      "sha256": "88230A46A1E09292C0E91D8CA137F49C832E388A2DDA3F97DDF4ED97440DEB66"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\audit_body_catchup_source_pilot_v1.py",
+      "bytes": 10463,
+      "sha256": "6CFEFEDCB4700A73FFAD9C4C39F091BD88134D6644FC46A0D195CEBF33AE8695"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\prepare_view_stop_source_pilot_v1.py",
+      "bytes": 5131,
+      "sha256": "535607C374B1F54F52B4272E02A2CB6778723976D2A25755D2567972B05409A0"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\extend_source_control_tail_v1.py",
+      "bytes": 3256,
+      "sha256": "ED73A16338CD4A1248FF344A55CDE4CF0328A823C322E544E977371F0CA57AB3"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\prepare_repeated_view_input_pilot_v1.py",
+      "bytes": 5630,
+      "sha256": "1BBAA51E4AFCE60759AF1887483344587A20FA5724204784A654CECB808D2A75"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\audit_remaining_task_inputs_v1.py",
+      "bytes": 8082,
+      "sha256": "20850B8C8E24D2D98859FB85F833B26C1A9EA02FC564A18B3B544B0DC98A830D"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\forecast_view_hold_sample_support_v1.py",
+      "bytes": 6431,
+      "sha256": "BC717C2B9827679BE52CCB77C6D586FD13C13B05E5389DD315C35111B1BB5117"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\test_remaining_source_support_v1.py",
+      "bytes": 10056,
+      "sha256": "2BF3968E25DA06F1085AC87BEB1B8B6FAD6B80FE95DF5C6978455C13FF5CDB35"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\remaining-source-input-support-2000947-v1.json",
+      "bytes": 69035,
+      "sha256": "06C73C5205F7BDBDAD08A0231D7C82D451F0C8FA7CB5246B686D54CE5DE71584"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\c5-remaining-sampled-task-inputs-2000947-v1.json",
+      "bytes": 512124,
+      "sha256": "B61BF02C2ED3819BA6F3F93F45E5A588681DE9EB00AF9281E8E83D2D30BE7A22"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-motion-diagnostics-2000947-v1.retirement-plan.json",
+      "bytes": 2141,
+      "sha256": "2D74E4099A00B27F6F10B84302D621E4C524B202617451DE399E9EB78DF8C2EF"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-motion-diagnostics-2000947-v1.retirement-result.json",
+      "bytes": 788,
+      "sha256": "A20E1776E34E1A86B77D7B5CA2C6805B654D3864D980C15A02ABC0A56505B2C5"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\body-catchup-source-pilot-2000947-v1.policy.json",
+      "bytes": 3131,
+      "sha256": "D2422B7D3100DE44C5DF22A2D99E67D3DC92E9502EBCACBF7B7EC2FDFC942B90"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\body-catchup-source-pilot-2000947-v1.plan.json",
+      "bytes": 8798,
+      "sha256": "DC06118EC597888712F16F68BB5B1E16B38DF5EF0E046261DA7930416D5B813E"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\body-catchup-source-pilot-2000947-v1.capture-attempt.json",
+      "bytes": 1888,
+      "sha256": "772A19B24C41D14227D703F43ED9C851D08F8425080FFAA61FBAA2832EF71F5C"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\body-catchup-source-pilot-2000947-v1.timeline.json",
+      "bytes": 360145,
+      "sha256": "0AC059B6C520D7B3FE92026BFA156DE5E272F08EC2B20D981CAD4E2D282A7618"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\body-catchup-source-pilot-2000947-v1.motion.json",
+      "bytes": 2791165,
+      "sha256": "3FE43FC9FC17DF83B6F5F97D88F6E04B7BC88EDD236A4630B3DCB338DEC17FC4"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\body-catchup-source-pilot-2000947-v1.outcome-v2.json",
+      "bytes": 231374,
+      "sha256": "69A592DE0D7B0FE45D3A2DFA40EA9305EA923250E7DD114B585E5ADCE7871BED"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\view-stop-source-pilot-2000947-v2.policy.json",
+      "bytes": 4256,
+      "sha256": "08E7257CB4A5E1D45BA1D82481022815B58FC51745F979EF61FFFB4F312CC408"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\view-stop-source-pilot-2000947-v2.plan.json",
+      "bytes": 10224,
+      "sha256": "4AE2BA93D9732C4D7BCB6CE5ACD9BD5B1EC39599C77E8BE477A747675BB05604"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\view-stop-source-pilot-2000947-v2.capture-attempt.json",
+      "bytes": 1885,
+      "sha256": "30E6C60A09C78B9745A57213B838683944D49879D919D317C74B2E30EEFD483D"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\view-stop-source-pilot-2000947-v2.timeline.json",
+      "bytes": 473008,
+      "sha256": "C22169C2C4C6E64815600B2E8B71EEBA48FAC198414BABAF48E753D7377BD069"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\view-stop-source-pilot-2000947-v2.motion.json",
+      "bytes": 3643133,
+      "sha256": "B578F37665FA9BE691132C256592ADC9F67EEF3B2F6FE1DA49CD379C20DDAC27"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\view-stop-source-pilot-2000947-v2.outcome.json",
+      "bytes": 343896,
+      "sha256": "B290F19BAA3E29F5D6AC487C3560086461640D901132A0D4FA1E151D0582754E"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\repeated-view-input-source-pilot-2000947-v1.policy.json",
+      "bytes": 32735,
+      "sha256": "2FC32A9DA83D22B8E4E2503CE3C80BAF537CACA4BDBB0CA7CC3E2B1BA7EEFA2F"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\repeated-view-input-source-pilot-2000947-v1.plan.json",
+      "bytes": 13416,
+      "sha256": "104BFEB9F833D096835FB3CD919BBCD500C9C9ECAFCFB0212FC7B6559DA8EF97"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\repeated-view-input-source-pilot-2000947-v1.capture-attempt.json",
+      "bytes": 1996,
+      "sha256": "AD10E6E84F66725E9788698C2B8A8DE01EC664455819F098C6A91F3924D4F634"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\repeated-view-input-source-pilot-2000947-v1.timeline.json",
+      "bytes": 472029,
+      "sha256": "9EFACD9979124F48E04384596DC2301B39F049E1ECA1231EA858553A88F3D84B"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\repeated-view-input-source-pilot-2000947-v1.motion.json",
+      "bytes": 3655888,
+      "sha256": "5FDB5673EF2BE380079A2066130477B1414179882BFFC7D4BB22A049630B5B25"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\repeated-view-input-source-pilot-2000947-v1.outcome.json",
+      "bytes": 345842,
+      "sha256": "8A0257DFCE75E11CD3C48CC378DFC028DE9DCC8C3A6C9682DF249B7486FC07DD"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\view-stop-source-pilot-2000947-v1.policy.json",
+      "bytes": 3200,
+      "sha256": "43ED84CA6674E56C296475E852AAFE9269FFDA47E9AE9B675F3BE25E43FDF86F"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\view-stop-source-pilot-2000947-v1.plan.json",
+      "bytes": 9362,
+      "sha256": "4E387864906A6970EBA313C1157BD771BA6C568B3A5272B3E442EAD0233C9837"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\view-stop-source-pilot-2000947-v1.capture-attempt.json",
+      "bytes": 1916,
+      "sha256": "A2E31D39BC0F91718EF34FE3B809824B248DD33999FA1A65959B968D31CD3415"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\repeated-view-input-source-pilot-2000947-v1.conditional-support.json",
+      "bytes": 344335,
+      "sha256": "8E32404FB2AA64E655EAAADD3BA19DF4AC3370206FB28B552B8CD092E1817B6C"
+    }
+  ],
+  "recordings": [
+    {
+      "prefix": "body-catchup-source-pilot-2000947-v1",
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\body-catchup-source-pilot-2000947-v1\\result.json",
+        "bytes": 674389,
+        "sha256": "828E4E8E25B040296E2C63389D3356467A35162B0AECA82F650129561F0F0B22"
+      },
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\body-catchup-source-pilot-2000947-v1\\source-control.dem",
+        "bytes": 1100332,
+        "sha256": "9C098C2D7CD047A9D2AA88C0B46FA979900B9685C0AE1134C537CEFC1B12BE1C"
+      },
+      "receipt": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\body-catchup-source-pilot-2000947-v1.capture-attempt.json",
+        "bytes": 1888,
+        "sha256": "772A19B24C41D14227D703F43ED9C851D08F8425080FFAA61FBAA2832EF71F5C"
+      },
+      "capture_python_exit_code": 0,
+      "game_exit_code": 0,
+      "state": "observations_collected",
+      "error": null,
+      "windows_started": 12,
+      "settings_restored": true,
+      "native_read_refusals_preserved": true,
+      "retention_reason": "Canonical untouched ordinary-input source and coherent read/command/cleanup facts; needed for packet/source forecast replay and retained negative acquisition ancestry. No duplicated runtime or raw frames."
+    },
+    {
+      "prefix": "view-stop-source-pilot-2000947-v1",
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\view-stop-source-pilot-2000947-v1\\result.json",
+        "bytes": 321189,
+        "sha256": "6FD13ED2E5601454C1A21EF47C9D6F19B170BB72580F6FFE6C077B922774B0D9"
+      },
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\view-stop-source-pilot-2000947-v1\\source-control.dem",
+        "bytes": 580464,
+        "sha256": "46D9C1B2F86C984C60F4C8022046BA7E7FD1F523832F5C09345B1EFA325EC5C0"
+      },
+      "receipt": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\view-stop-source-pilot-2000947-v1.capture-attempt.json",
+        "bytes": 1916,
+        "sha256": "A2E31D39BC0F91718EF34FE3B809824B248DD33999FA1A65959B968D31CD3415"
+      },
+      "capture_python_exit_code": 1,
+      "game_exit_code": 0,
+      "state": "failed",
+      "error": "Sufficient unchanged-agent numeric observations required",
+      "windows_started": 4,
+      "settings_restored": true,
+      "native_read_refusals_preserved": true,
+      "retention_reason": "Canonical untouched ordinary-input source and coherent read/command/cleanup facts; needed for packet/source forecast replay and retained negative acquisition ancestry. No duplicated runtime or raw frames."
+    },
+    {
+      "prefix": "view-stop-source-pilot-2000947-v2",
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\view-stop-source-pilot-2000947-v2\\result.json",
+        "bytes": 1110224,
+        "sha256": "B07AA6ABA07A08C7B502DCAF03A57085B9EBBE5684002A330D32016E2D52E6EF"
+      },
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\view-stop-source-pilot-2000947-v2\\source-control.dem",
+        "bytes": 1611737,
+        "sha256": "4ECB4C07A97F3DEFD0A8AB3A4369716FD18DA81C11A786F9666A4BA9A9B77F44"
+      },
+      "receipt": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\view-stop-source-pilot-2000947-v2.capture-attempt.json",
+        "bytes": 1885,
+        "sha256": "30E6C60A09C78B9745A57213B838683944D49879D919D317C74B2E30EEFD483D"
+      },
+      "capture_python_exit_code": 0,
+      "game_exit_code": 0,
+      "state": "observations_collected",
+      "error": null,
+      "windows_started": 18,
+      "settings_restored": true,
+      "native_read_refusals_preserved": true,
+      "retention_reason": "Canonical untouched ordinary-input source and coherent read/command/cleanup facts; needed for packet/source forecast replay and retained negative acquisition ancestry. No duplicated runtime or raw frames."
+    },
+    {
+      "prefix": "repeated-view-input-source-pilot-2000947-v1",
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\repeated-view-input-source-pilot-2000947-v1\\result.json",
+        "bytes": 1126355,
+        "sha256": "F5AAF6E480023CFC974FD755E0E79616D6E46B9C6A7360B78546E56E3975DE1F"
+      },
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\repeated-view-input-source-pilot-2000947-v1\\source-control.dem",
+        "bytes": 1637860,
+        "sha256": "713165BCBDC99F989665C71735B041AA35E93348386C024A2BA88B8B378EBF8F"
+      },
+      "receipt": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\repeated-view-input-source-pilot-2000947-v1.capture-attempt.json",
+        "bytes": 1996,
+        "sha256": "AD10E6E84F66725E9788698C2B8A8DE01EC664455819F098C6A91F3924D4F634"
+      },
+      "capture_python_exit_code": 0,
+      "game_exit_code": 0,
+      "state": "observations_collected",
+      "error": null,
+      "windows_started": 18,
+      "settings_restored": true,
+      "native_read_refusals_preserved": true,
+      "retention_reason": "Canonical untouched ordinary-input source and coherent read/command/cleanup facts; needed for packet/source forecast replay and retained negative acquisition ancestry. No duplicated runtime or raw frames."
+    }
+  ],
+  "frozen_c5_inputs_unchanged": [
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\resource-c5-body-full130-validation-2000947-v1.design.json",
+      "bytes": 126802,
+      "sha256": "4E05670B0B2CCFA11C080F47D549FE477F10909D8BCD44EC6B6C6C5F0661AA85"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\resource-c5-body-full130-validation-2000947-v1.calibration.json",
+      "bytes": 308443,
+      "sha256": "C66B3B18C3230B56E61D77F589A479E4B5AAEBA8BDBB03F78D78FFEB23538352"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\resource-c5-body-full130-validation-2000947-v1.axis-support.json",
+      "bytes": 26523,
+      "sha256": "08C02FC4D18CF9E62683D25AD7C80E8F76CAC6BB9F6BBC5BC398EBFE787C508F"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\resource-c5-body-full130-validation-2000947-v1.input-bounds.json",
+      "bytes": 2642,
+      "sha256": "252746C3D734835F4C030939192D7D228D5AB33BAEBBAD1B74B0E5E3BA2F6434"
+    }
+  ],
+  "findings": {
+    "all130_source_only_support_references_preserved": true,
+    "remaining_pair": [
+      435,
+      436
+    ],
+    "old_axis_support_target_was": [
+      436,
+      437
+    ],
+    "sampled_target_driver": "Eye unchanged, scene rotated4.3687744140625degrees per observer tick; target latest-packet annotations use a different clock.",
+    "potential_source_counts": {
+      "broad_group": 212,
+      "same_axis_signed_sector": 40,
+      "same_driver": 0
+    },
+    "displayed_pair435_436_samples_body_packets": [
+      434,
+      435
+    ],
+    "all32_candidate_resident_payloads_equal_export": true,
+    "all32_vectors_and_topologies_roundtrip": true,
+    "task_topology_changes_at_sampled_434_435": true,
+    "task_topology_change_is_not_a_proved_root_cause": true,
+    "first_pilot": {
+      "windows": 12,
+      "source_packet_rows": 1685,
+      "quiet_eye_fast_body_packet_pairs": 0,
+      "all_jumped_and_landed": true
+    },
+    "stop_pilot_refusal": {
+      "windows_started": 4,
+      "failing_window": "positive_view_stop_58 repeat0",
+      "accepted_action_reads": 18,
+      "required_action_reads": 20,
+      "reason": "Coherent frame/scene reads refused; no threshold or reader guard weakened."
+    },
+    "idle_tail_successor": {
+      "windows": 18,
+      "packet_rows": 2208,
+      "all_commands_unchanged": true,
+      "extra_idle_seconds": 0.75,
+      "all_jumped_and_landed": true,
+      "actual_delivery": "Exactly one recorded4.435degree eye step in every window after a single yaw288 command; later zero did not sustain the turn. Retained all18event/command witnesses in repeated pilot policy."
+    },
+    "repeated_input_pilot": {
+      "windows": 18,
+      "source_packet_rows": 2211,
+      "all_jumped_and_landed": true,
+      "maximum_eye_step": 4.435059999999993,
+      "original_eye_limit": 5.0,
+      "maximum_observed_grounded_body_step": 1.7468259999999987,
+      "actual_eye_change_counts": [
+        4,
+        4,
+        4,
+        5,
+        5,
+        5,
+        6,
+        6,
+        6,
+        4,
+        4,
+        4,
+        5,
+        5,
+        3,
+        6,
+        6,
+        6
+      ],
+      "quiet_eye_fast_body_packet_pairs": 0,
+      "conditional_negative_backward_grounded_support": 0,
+      "conditional_early_support": 0
+    },
+    "limits": [
+      "Packet quiet-eye/body counts cannot rule out a separately sampled eye/scene driver. The explicit one-tick source forecast remains hypothetical until actual genuine native sampler histories are observed.",
+      "No source pilot is admitted as calibration or old-source pose accuracy. All misses/refusals and every prescribed case remain.",
+      "These controls are not identical original motion; orientation convention, graph/local-root representation and cause of ankle error are unproved. Do not simply replace source body yaw with eye yaw.",
+      "Root-relative seam metrics remove root translation and rotation; a world-only root rotation is not by itself an explanation for the local ankle jump.",
+      "Sampled history endpoints are not graph generation timestamps. No publication/generation offset was fitted."
+    ]
+  },
+  "validation": {
+    "tests": 13,
+    "command": "python -B -m unittest upgrader.test_remaining_source_support_v1 -v",
+    "source_audits_pass": true,
+    "three_new_native_attempts_terminal": true,
+    "no_active_owned_session": true,
+    "frames_saved": 0,
+    "dll_injection": false,
+    "process_writes": 0,
+    "engine_function_calls": 0,
+    "calibration_admission": false,
+    "thresholds_changed": false
+  },
+  "unchanged_qualification": {
+    "settled_control_pairs": "207/207",
+    "landing_control_pairs": "207/207",
+    "original_focus_pairs": "19/19",
+    "full_window": "5excluded,5uncovered,1outside,20within",
+    "outside_pair": [
+      435,
+      436
+    ],
+    "right_ankle_step": 5.691053860791007,
+    "full_playback_and_14_seeks_pass": true,
+    "model_bindings_clean_at_five_labels": true,
+    "remaining_loading_requests": 30,
+    "material_lighting_qualified": false
+  },
+  "cleanup": {
+    "retirement_plan": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-motion-diagnostics-2000947-v1.retirement-plan.json",
+      "bytes": 2141,
+      "sha256": "2D74E4099A00B27F6F10B84302D621E4C524B202617451DE399E9EB78DF8C2EF"
+    },
+    "retirement_result": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-motion-diagnostics-2000947-v1.retirement-result.json",
+      "bytes": 788,
+      "sha256": "A20E1776E34E1A86B77D7B5CA2C6805B654D3864D980C15A02ABC0A56505B2C5"
+    },
+    "generated_files_retired": 3,
+    "bytes_retired": 252869,
+    "original_demos_and_current_inputs_preserved": true,
+    "d_free_bytes": 309779124224
+  },
+  "next": [
+    "Use the exact sampled packets434/435, not nominal435/436, to inspect current locomotion/landing branch and source Aim inputs. Isolate the cause with source-backed semantics or a preregistered causal native comparison; do not expand envelopes to absorb a candidate error.",
+    "Quantify original/current root/body turn and clip/blend semantics or obtain an appropriate historical native pose reference. July2000568/protocol14088 is present, not exact December14055, and r22 compatibility/reader port remain untested. No new runtime download or historical execution is implied.",
+    "If collecting further current references, use explicit repeated ordinary inputs and actual source ground/eye/body clocks. Every proposed early-landing32-label window and both input signs remain in conditional-support report, including misses. A genuine native sampler/pose check and independent controls must precede admission.",
+    "Preserve all130 frozen references and unchanged calibration/control/focus gates; solve remaining initial/fast-turn/landing/lateral gaps and source graph evaluation time, pause/DamageReact and old recoil semantics.",
+    "Finish body/weapon/action/lifecycle/FP/HUD/economy/skins/map/material/audio/lighting, normal prediction1, full matches and independent old demos, qualified upgrade_demo.py integration, tests and source commits. User decides promotion."
+  ],
+  "conversion_qualified": false,
+  "promoted": false
+}
