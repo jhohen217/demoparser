@@ -1,0 +1,616 @@
+{
+  "schema": "ground-and-selector-progress.2000947.v1",
+  "written_utc": "2026-11-19T22:09:36.468424+00:00",
+  "previous_checkpoint": {
+    "path": "D:\\demoparser\\DemoWriter\\reports\\current-native-pose-2000946-20261118\\STATIONARY_BODY_PROGRESS_2000947.json",
+    "bytes": 22883,
+    "sha256": "2EDA13DF0ED0177CE9BE0CFEBA137B197950EB6D2809D30BA328C35837311E9B"
+  },
+  "previous_goal_turn_classification": "progress:commita82b2439qualified stationary state1/4/5arithmetic and fixed the exact cosine helper.",
+  "goal_status": "active",
+  "full_objective_unchanged": true,
+  "candidate": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\window-precache-path-repair-2000947-v1\\candidate.dem",
+    "bytes": 23750717,
+    "sha256": "F97D82CB909111BC7F6730A63FEAA672E2C067A493DE10C10D39BA5B3CDA23B5"
+  },
+  "candidate_changed": false,
+  "whole_history_draft_changed": false,
+  "calibration_changed": false,
+  "promoted": false,
+  "ground_static_profile": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ground-body-profile-2000947-v1.json",
+    "bytes": 109920,
+    "sha256": "3BEB8F062C5489E5EB4754F0FC393E8118335BE602773B0FA6476BC7BD459277"
+  },
+  "ground_attempts": [
+    {
+      "control": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\live-server-ground-control-2000947-v1\\result.json",
+        "bytes": 4327419,
+        "sha256": "34D6609D9CD3FAE5047B639C056CB64E59D4DFFC0A3DE902FB1240E33FD50115"
+      },
+      "comparison": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\live-server-ground-comparison-2000947-v1.json",
+        "bytes": 1711517,
+        "sha256": "82FB1C045D1D228B4BDB1D54D06035860AA3426ABDF1F7E06989590E5562661A"
+      },
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\live-server-ground-control-2000947-v1\\source-control.dem",
+        "bytes": 637919,
+        "sha256": "D8A6A1E153784F5D873110DD9AF5018465E3B9959400D1D1DB2B712366299B51"
+      },
+      "observations": 914,
+      "eligible": 784,
+      "exact": 784,
+      "mismatches": 0,
+      "passed": false,
+      "windows": [
+        {
+          "case": "forward_back",
+          "observations": 164,
+          "eligible": 149,
+          "exact": 149,
+          "start2": 5,
+          "plant6": 10,
+          "dynamic_moving": 6,
+          "coverage_floors_pass": true,
+          "exclusions": {
+            "missing_prior_tick": 14
+          }
+        },
+        {
+          "case": "back_forward",
+          "observations": 106,
+          "eligible": 56,
+          "exact": 56,
+          "start2": 5,
+          "plant6": 0,
+          "dynamic_moving": 6,
+          "coverage_floors_pass": false,
+          "exclusions": {
+            "missing_prior_tick": 49
+          }
+        },
+        {
+          "case": "left_right",
+          "observations": 176,
+          "eligible": 171,
+          "exact": 171,
+          "start2": 5,
+          "plant6": 0,
+          "dynamic_moving": 20,
+          "coverage_floors_pass": false,
+          "exclusions": {
+            "missing_prior_tick": 4
+          }
+        },
+        {
+          "case": "right_left",
+          "observations": 148,
+          "eligible": 124,
+          "exact": 124,
+          "start2": 6,
+          "plant6": 0,
+          "dynamic_moving": 4,
+          "coverage_floors_pass": false,
+          "exclusions": {
+            "missing_prior_tick": 23
+          }
+        },
+        {
+          "case": "crouch_forward_back",
+          "observations": 180,
+          "eligible": 179,
+          "exact": 179,
+          "start2": 0,
+          "plant6": 0,
+          "dynamic_moving": 18,
+          "coverage_floors_pass": false,
+          "exclusions": {}
+        },
+        {
+          "case": "crouch_back_forward",
+          "observations": 140,
+          "eligible": 105,
+          "exact": 105,
+          "start2": 0,
+          "plant6": 0,
+          "dynamic_moving": 8,
+          "coverage_floors_pass": false,
+          "exclusions": {
+            "missing_prior_tick": 34
+          }
+        }
+      ]
+    },
+    {
+      "control": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\live-server-ground-control-2000947-v2\\result.json",
+        "bytes": 4892505,
+        "sha256": "68C4418419D7010B10DE6877804E039F8BE9C3C9A59A106AAC6B6445B31CF674"
+      },
+      "comparison": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\live-server-ground-comparison-2000947-v2.json",
+        "bytes": 1940977,
+        "sha256": "9BD0A5333B42BCDE7BA1D470CE35F39F1AB77D9FAE7021CCA841140C68D84C8E"
+      },
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\live-server-ground-control-2000947-v2\\source-control.dem",
+        "bytes": 642923,
+        "sha256": "608FDA994DAB28419CA3276C1B0233E19237E391531E712340738F785357FC46"
+      },
+      "observations": 1015,
+      "eligible": 943,
+      "exact": 943,
+      "mismatches": 0,
+      "passed": true,
+      "windows": [
+        {
+          "case": "forward_back",
+          "observations": 169,
+          "eligible": 157,
+          "exact": 157,
+          "start2": 7,
+          "plant6": 9,
+          "dynamic_moving": 15,
+          "idle_to3": 0,
+          "coverage_floors_pass": true,
+          "exclusions": {
+            "missing_prior_tick": 11
+          }
+        },
+        {
+          "case": "back_forward",
+          "observations": 167,
+          "eligible": 154,
+          "exact": 154,
+          "start2": 5,
+          "plant6": 13,
+          "dynamic_moving": 13,
+          "idle_to3": 0,
+          "coverage_floors_pass": true,
+          "exclusions": {
+            "missing_prior_tick": 12
+          }
+        },
+        {
+          "case": "left_right",
+          "observations": 173,
+          "eligible": 164,
+          "exact": 164,
+          "start2": 7,
+          "plant6": 9,
+          "dynamic_moving": 19,
+          "idle_to3": 0,
+          "coverage_floors_pass": true,
+          "exclusions": {
+            "missing_prior_tick": 8
+          }
+        },
+        {
+          "case": "right_left",
+          "observations": 170,
+          "eligible": 158,
+          "exact": 158,
+          "start2": 5,
+          "plant6": 13,
+          "dynamic_moving": 15,
+          "idle_to3": 0,
+          "coverage_floors_pass": true,
+          "exclusions": {
+            "missing_prior_tick": 11
+          }
+        },
+        {
+          "case": "crouch_forward_back",
+          "observations": 168,
+          "eligible": 154,
+          "exact": 154,
+          "start2": 0,
+          "plant6": 0,
+          "dynamic_moving": 13,
+          "idle_to3": 2,
+          "coverage_floors_pass": true,
+          "exclusions": {
+            "missing_prior_tick": 13
+          }
+        },
+        {
+          "case": "crouch_back_forward",
+          "observations": 168,
+          "eligible": 156,
+          "exact": 156,
+          "start2": 0,
+          "plant6": 0,
+          "dynamic_moving": 19,
+          "idle_to3": 2,
+          "coverage_floors_pass": true,
+          "exclusions": {
+            "missing_prior_tick": 11
+          }
+        }
+      ]
+    }
+  ],
+  "fresh_ground_result": {
+    "eligible": 943,
+    "bit_exact": 943,
+    "mismatches": 0,
+    "all_six_floors_pass": true,
+    "start2_updates": 24,
+    "plant6_updates": 44,
+    "nontrivial_moving_updates": 94,
+    "edges": {
+      "1->1": 359,
+      "1->2": 4,
+      "2->2": 20,
+      "2->3": 4,
+      "3->3": 499,
+      "3->6": 4,
+      "6->6": 40,
+      "6->3": 4,
+      "3->1": 5,
+      "1->3": 4
+    }
+  },
+  "ground_v1_failure": "All784eligible predictions are bit-exact,but five coverage floors fail. Some state6rows lack consecutive observations; one lateral route remains at low speed. Crouched acceleration legitimately takes idle1->moving3rather than state2. The V2plan fixes runway/sampling and explicitly declares crouched idle-to3coverage. V1remains failed; no numeric tolerance changed.",
+  "actual_movement_input_binding": "Loaded named movement-service m_flForwardMove/m_flLeftMove/m_flDuckAmount are paired independently against the whole state. Source input vector normalization,compass,body yaw,state,direction,action/plant/static timers and flags all match in the fresh reversal cohort. State6uses opposing input versus actual normalized velocity direction,not velocity alone.",
+  "selector_v1_misinterpretation": {
+    "evidence": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\air-selector-source-binding-2000947-v1\\binding.json",
+      "bytes": 419770,
+      "sha256": "3BD87C6095D530C29B1F70353B7414213283EB1E8002FEB1928DF0E55A4B494C"
+    },
+    "eligible": 207,
+    "mismatches": 6,
+    "reason": "Every miss is takeoff air_action1versus predicted2. The previous cleared byte0x58was incorrectly called initialization. That name is superseded,including the earlier checkpoint prose; it is not proof about spawn/reset initialization."
+  },
+  "air_pulse_static_proof": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\air-action-pulse-profile-2000947-v1.json",
+    "bytes": 69801,
+    "sha256": "ADBDDD98F597BAB7BA06C34C5799C83E35EC2BB306D0154610D91B87D5777530"
+  },
+  "pulse_correction": "Two accepted-jump paths write movement-services+0x368,which aliases animation-state+0x58; one path also emits player_jump. The updater consumes and clears the pulse in the same update. The corrected API takes an explicit current air_action_pulse and a previous completed-update flag58==0; it never infers the pulse from the old zero snapshot.",
+  "retrospective_corrected_air": {
+    "binding": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\air-selector-source-binding-2000947-v2\\binding.json",
+      "bytes": 552150,
+      "sha256": "CF8D652F689658C8B69B332EB699E242AFEEFAC259F2228F64DF40FB02585AC3"
+    },
+    "observations": 693,
+    "source_flags_exact": 693,
+    "eligible": 207,
+    "bit_exact": 207,
+    "mismatches": 0,
+    "pulse_role": "Current controlled rising packet departure only; not a universal classification for boosts/teleports/falls."
+  },
+  "original_recorded_jumps": {
+    "catalog": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\original-r22-jump-events-2000947-v1.json",
+      "bytes": 46941,
+      "sha256": "DA7D7CC878FAC8738F770B59F934D5304F38F969961F26A76F7EE4B9FA2247EF"
+    },
+    "events": 50,
+    "rising_ground_departures": 50,
+    "all_exact_controller_links": true,
+    "role": "Old r22has50explicit player_jump events. Every event binds userid+1to its exact controller serial and resident living pawn,at an actual recorded packet clock. All50also have rising recorded ground departure. No native pose supplies an event."
+  },
+  "fresh_selector": {
+    "control": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\live-server-selector-control-2000947-v1\\result.json",
+      "bytes": 4159037,
+      "sha256": "E6A1912A253FF0AF8BD298BD4D947E262F97173CE8CD502E5804ABA7C8EF5546"
+    },
+    "binding": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\selector-source-binding-2000947-v1\\binding.json",
+      "bytes": 1054173,
+      "sha256": "463934FA60B74F59C6BF02BD84B1B8EB40849F7922609049BA5DF7846E4F2E9C"
+    },
+    "source": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\live-server-selector-control-2000947-v1\\source-control.dem",
+      "bytes": 595305,
+      "sha256": "7DF025035A50379304047E37488E94502FE289892CB07A3C2584A1F64F7C8E96"
+    },
+    "observations": 858,
+    "eligible": 794,
+    "bit_exact": 794,
+    "mismatches": 0,
+    "source_flags_exact": 858,
+    "source_move_type_mismatches": [],
+    "all_six_coverage_floors_pass": true,
+    "windows": [
+      {
+        "case": "jump_idle_1",
+        "eligible": 139,
+        "air": 42,
+        "dynamic_air": 2,
+        "departures": 1,
+        "coverage_floors_pass": true
+      },
+      {
+        "case": "jump_idle_-1",
+        "eligible": 129,
+        "air": 41,
+        "dynamic_air": 2,
+        "departures": 1,
+        "coverage_floors_pass": true
+      },
+      {
+        "case": "jump_run_1",
+        "eligible": 135,
+        "air": 41,
+        "dynamic_air": 1,
+        "departures": 1,
+        "coverage_floors_pass": true
+      },
+      {
+        "case": "jump_run_-1",
+        "eligible": 127,
+        "air": 33,
+        "dynamic_air": 1,
+        "departures": 1,
+        "coverage_floors_pass": true
+      },
+      {
+        "case": "fall_1",
+        "eligible": 141,
+        "air": 38,
+        "dynamic_air": 2,
+        "departures": 1,
+        "coverage_floors_pass": true
+      },
+      {
+        "case": "fall_-1",
+        "eligible": 123,
+        "air": 32,
+        "dynamic_air": 1,
+        "departures": 1,
+        "coverage_floors_pass": true
+      }
+    ],
+    "input_roles": "Source packet NET ticks,flags,move type and controlled current pulse plus native prior private state/effective Aim/ground motion/weapon roles. Four declared jump cases infer rising departure; two no-jump falls deliberately teleport upward and keep pulse false. This is not full source-only/old-demo reconstruction."
+  },
+  "source_field_inventory": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ground-input-source-schema-2000947-v1.json",
+    "bytes": 11273,
+    "sha256": "91C1AE86243E830C4A53ECF4EC9E9C36EB2172B451193E584096580273F759F0"
+  },
+  "remaining_source_gap": "Neither the original nor current SourceTV schema records forward/left commands,button bitsets,velocity or surface friction. Duck and entity friction are recorded. Latent legacy graph data or a qualified explicit motion/intent derivation is still needed; do not invent a field,call packet displacement physical velocity,or assign the538legacy cached floats by correlation.",
+  "cold_consistency": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ground-selector-cold-consistency-2000947-v1.json",
+    "bytes": 3022,
+    "sha256": "9F96B275A888D69BE0F118E539CC3757623CA9236A6046B6ACE5C8649BC6846C"
+  },
+  "source_dependencies": [
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\ground_body_values_2000947_v1.py",
+      "bytes": 6224,
+      "sha256": "A136E32847093E84DACD9A6D1EC5099FF74802177AE4C4869EF0B8EAFAC35CB8"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\prepare_ground_body_profile_2000947_v1.py",
+      "bytes": 2808,
+      "sha256": "62158EBFF25300D9D6BD9692514EC0B72E196BC2273A340BE8CDE79174DF7DD0"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\audit_live_server_ground_2000947_v1.py",
+      "bytes": 6732,
+      "sha256": "7F24738008F29480A2551FB86E5D18035702744F1B6D2F09DCA7F9BC02B04FB7"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\audit_live_server_ground_2000947_v2.py",
+      "bytes": 7103,
+      "sha256": "7233EE89BA6BCE5338F186B9F0C2A269D44A7B909B8B7816AF2C74DA24129884"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\test_ground_body_values_2000947_v1.py",
+      "bytes": 1719,
+      "sha256": "D446A61CF9059C500B84F0CFD55A23C3F62652E057A9E0F1C296E0407B20A952"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\body_selector_values_2000947_v1.py",
+      "bytes": 2896,
+      "sha256": "F9186EA4282414DBAF86619FEA47D7A16D8F15C3D924EF24D0E765B1F33731A3"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\body_selector_values_2000947_v2.py",
+      "bytes": 2895,
+      "sha256": "D10168EEC9597840EDDED9679278F5210517D9651DAF7A3A9D249FF36AAFA28F"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\test_body_selector_values_2000947_v1.py",
+      "bytes": 1417,
+      "sha256": "18B8A09DD1676A5220809E32129768CF609E459AEE4DB355EB1EDC70633D3B2F"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\test_body_selector_values_2000947_v2.py",
+      "bytes": 1487,
+      "sha256": "9A0734EC18B2013C221BED6CDCD3DD72B549E424475D448EF7D35FDE259C32CA"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\audit_body_selector_source_inputs_2000947_v1.py",
+      "bytes": 8330,
+      "sha256": "8B41FB817FD5E22DAFEDD09CAD26AF583E69C7061D7EDB6D010CCF05BC6A1FC0"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\audit_body_selector_source_inputs_2000947_v2.py",
+      "bytes": 9167,
+      "sha256": "A605B42BF9CC881797C367EB50DE8FFFDBB7442B2B91809FDA5ABD7C89C04653"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\audit_body_selector_source_inputs_2000947_v3.py",
+      "bytes": 11298,
+      "sha256": "77B856C51B36D93635466ABC5DC7FDD76CDBA580F51813C028AD839E34CC1333"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\prepare_air_action_pulse_profile_2000947_v1.py",
+      "bytes": 2476,
+      "sha256": "F50CE8CE705013B71FB213EFD9A432FCF5357AB63EBC7244D2F32F506A22D147"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\catalog_original_jump_events_v1.py",
+      "bytes": 3848,
+      "sha256": "3B5302C3131E48F67CDC7F467A771A0AE77E445E2953BE440F32CA0CBB3299ED"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_live_server_ground_2000947_v1.py",
+      "bytes": 2062,
+      "sha256": "563DCE39531267FC078B6908A557F7D414F69A365F1594AC351BDA493AA97DFC"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_live_server_ground_2000947_v2.py",
+      "bytes": 1579,
+      "sha256": "8D97B8CCD3D849B502A07307CBE9D22B96FC544375A108C332750EEFD448ECAD"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\capture_live_server_ground_2000947_v1.py",
+      "bytes": 5576,
+      "sha256": "72B44A9A4C8FD1B2E65E505441F324FE73B67870DA03FD91D495E190B645B0F4"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\capture_live_server_ground_2000947_v2.py",
+      "bytes": 6297,
+      "sha256": "822077186EE5F62B2CC463906C85618EDFAA64C5EA1F3B06929F37A12459013D"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_live_server_selector_2000947_v1.py",
+      "bytes": 1791,
+      "sha256": "74A2282C28A801A4E22BAB06289907CAC54C80513BB9DFE8A4A592954EA2FA53"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\capture_live_server_selector_2000947_v1.py",
+      "bytes": 5744,
+      "sha256": "E8215E600C529D668A1290EC8CF8E077AA7A7CFC5B4C111E80382FF30B6ABFE6"
+    }
+  ],
+  "tests": {
+    "log": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ground-selector-tests-2000947-v1.log",
+      "bytes": 143,
+      "sha256": "0E2AF786389B7DE320CE405469ED76FB60639B69006F3A034685193E740C063E"
+    },
+    "passed": 39
+  },
+  "retention": {
+    "canonical_native_parents": [
+      {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\live-server-ground-control-2000947-v1\\result.json",
+        "bytes": 4327419,
+        "sha256": "34D6609D9CD3FAE5047B639C056CB64E59D4DFFC0A3DE902FB1240E33FD50115"
+      },
+      {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\live-server-ground-control-2000947-v1\\source-control.dem",
+        "bytes": 637919,
+        "sha256": "D8A6A1E153784F5D873110DD9AF5018465E3B9959400D1D1DB2B712366299B51"
+      },
+      {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\live-server-ground-control-2000947-v2\\result.json",
+        "bytes": 4892505,
+        "sha256": "68C4418419D7010B10DE6877804E039F8BE9C3C9A59A106AAC6B6445B31CF674"
+      },
+      {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\live-server-ground-control-2000947-v2\\source-control.dem",
+        "bytes": 642923,
+        "sha256": "608FDA994DAB28419CA3276C1B0233E19237E391531E712340738F785357FC46"
+      },
+      {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\live-server-selector-control-2000947-v1\\result.json",
+        "bytes": 4159037,
+        "sha256": "E6A1912A253FF0AF8BD298BD4D947E262F97173CE8CD502E5804ABA7C8EF5546"
+      },
+      {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\live-server-selector-control-2000947-v1\\source-control.dem",
+        "bytes": 595305,
+        "sha256": "7DF025035A50379304047E37488E94502FE289892CB07A3C2584A1F64F7C8E96"
+      }
+    ],
+    "bytes": 15255108,
+    "reason": "Keep the three new paired native parents and untouched SourceTV demos for cold code/intent/state/clock/source replay,including the failed coverage attempt,until a checked compact successor exists. Existing air-control ancestry and all old/genuine demos remain required.",
+    "cleanup": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ground-selector-retention-20261119-v1-result.json",
+      "bytes": 2926,
+      "sha256": "1C1ECD6E8C66B99C188001F69719E2F6BA3BAC13D1E1C979A42BB3E38A94CAF8"
+    },
+    "retired_files": 6,
+    "actual_free_space_recovered": 61440,
+    "temporary_frames": 0,
+    "raw_field_exports": 0,
+    "runtime_copies": 0,
+    "new_build_products": 0
+  },
+  "next_steps": [
+    "Supply the continuous controller with explicit old-source roles. The50recorded jump events are available. Bind latent movement intent from retained old graph metadata/converter deserialization if possible; otherwise qualify a clearly declared derived intent against genuine controls. Check retained resources before downloading anything and do not reverse-engineer legacy float indices by correlation.",
+    "Capture the typed actual m_nActualMoveType input at2f5and bind the complete setter/derivation from recorded m_MoveType2f3. Preserve both roles; the updater getter is not the network field. Qualify ladder/noclip/parented cases only after that binding.",
+    "Qualify remaining spawn/reset initialization,ladder and pause/damage/wrapping domains. Byte0x58is a consumed pulse,not evidence that initialization is solved. Current effective Aim/recoil and old single-base translation remain separate.",
+    "Replace draft fallbacks with the complete continuous controller,encode/read back all body angles,rebuild all recipes,and run current-format/timing/high1/cache/resource/presentation successors. Recompute convergence for the new samples; never splice isolated windows or copy old exact witnesses.",
+    "Run fresh fixed full native candidate/control phase/pose/seam gates,normal prediction1,full-match playback/seeks/events and independent old demos; finish the full body/weapon/action/lifecycle/FP/HUD/economy/skin/map/material/audio/light requirements and qualified upgrade_demo.py/tests/source commits. User decides promotion."
+  ],
+  "preserved_failures": {
+    "candidate_pairs": {
+      "excluded": 5,
+      "uncovered": 5,
+      "outside": 1,
+      "within": 20
+    },
+    "candidate_uncovered_pairs": [
+      [
+        433,
+        434
+      ],
+      [
+        434,
+        435
+      ],
+      [
+        435,
+        436
+      ],
+      [
+        457,
+        458
+      ],
+      [
+        458,
+        459
+      ]
+    ],
+    "candidate_outside_pair": [
+      456,
+      457
+    ],
+    "outside_ankle_step": 6.505217250210396,
+    "genuine_braking_outliers": 4,
+    "genuine_airturn_outliers": 2,
+    "calibration_references": 130
+  },
+  "remaining_full_goal": [
+    "Original/source recoil semantics, graph generation clocks and actual pause/DamageReact/wrapping domains",
+    "All initialization/idle/grounded/moving/airborne/landing/ladder/fast-turn/lateral body rules and body/grip/AWP/knife/actions/lifecycle behavior",
+    "First-person/HUD weapons, all weapon classes and special mechanics, economy/skins",
+    "Map/model/material/audio/lighting parity,30resource warnings and black props/light probes",
+    "Normal prediction1, full matches/playback/seeks/events and independent old14055/10231Nuke demos",
+    "Qualified upgrade_demo.py integration, appropriate tests/source commits and user promotion decision"
+  ],
+  "new_native_runs": 3,
+  "all_owned_native_processes_closed": true,
+  "all_settings_restored": true,
+  "no_paused_chat_messages": true,
+  "native_launch_arguments": "-insecure -novid -nojoy -nosound -windowed -w1136 -h640 -netconport31397",
+  "source_only_controller_qualified": false,
+  "spawn_or_ladder_qualified": false,
+  "converter_or_native_candidate_seams_qualified": false,
+  "conversion_qualified": false,
+  "no_jobs_live": true,
+  "actual_vs_network_move_type": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\actual-versus-network-move-type-2000947-v1.json",
+    "bytes": 2876,
+    "sha256": "B69666A4B9B5456A841D6378C190366A326D5D707FCC5AEFA9F8765AB12A5CA1"
+  },
+  "move_type_limit": "Important source-role limit:current updater GetMoveType reads m_nActualMoveType at2f5,not m_MoveType at2f3. Only network m_MoveType is recorded in either pawn schema. The fresh walk2cohort/source-network comparisons remain true; they do not prove general actual/network equivalence. Prototype selector parameter network_move_type currently models the tested walk domain only. Bind/capture actual getter input and its setter mapping before production ladder/noclip/parented claims.",
+  "unified_ground_stationary_replay": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\unified-ground-stationary-replay-2000947-v1.json",
+    "bytes": 783,
+    "sha256": "22A0237C82754233106C90FBD44EDA8AB5D8508265FB56B67D91F476B38224DF"
+  }
+}
