@@ -1,0 +1,600 @@
+{
+  "schema": "input-airturn-progress.2000947.v1",
+  "created_utc": "2026-11-19T18:04:50.137932+00:00",
+  "previous_checkpoint": {
+    "path": "D:\\demoparser\\DemoWriter\\reports\\current-native-pose-2000946-20261118\\BRAKING_REFERENCE_PROGRESS_2000947.json",
+    "bytes": 19841,
+    "sha256": "AE9B3ECF045B85CA98C8ABB8DDB52D38CA6DDCF21C1F2D55FF7D85558A6E2DCE"
+  },
+  "goal_status": "active",
+  "full_objective_unchanged": true,
+  "previous_goal_turn_classification": "The user status-answer turn made no implementation progress. Revalidated completed source handle49160, then resumed actual audits and native work.",
+  "this_goal_turn_classification": "Progress:18source trials audited, six native windows/all21history stages completed, real negative support evidence preserved, graphics reset recovered and fresh native replay checked.",
+  "candidate": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\window-precache-path-repair-2000947-v1\\candidate.dem",
+    "bytes": 23750717,
+    "sha256": "F97D82CB909111BC7F6730A63FEAA672E2C067A493DE10C10D39BA5B3CDA23B5"
+  },
+  "unchanged130calibration": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\sampled-motion-full130-backtest-2000947-v3\\calibration.json",
+    "bytes": 243140,
+    "sha256": "054D74D5EF6938B17E2BE93F07077BE1C6D69F8186B0DE788A49B833CF0B16C5"
+  },
+  "candidate_changed": false,
+  "calibration_changed": false,
+  "evidence": [
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\yaw-braking-source-pilot-2000947-v3.plan.json",
+      "bytes": 37429,
+      "sha256": "50C2FAC2C66EB7A8D1D44D7529FFB5CB50C777B14FEF951065043C900C38FB50"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\yaw-braking-source-pilot-2000947-v3.policy.json",
+      "bytes": 5788,
+      "sha256": "71000978CA6EEA43F590E10418295053B590B8EC5662B0D4D30B7C2CDAFC07FA"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\yaw-braking-source-pilot-2000947-v3.outcome.json",
+      "bytes": 998792,
+      "sha256": "7B5645C3E8EFB4B963ED505EBD90550B7753C7F6C0137B38F33A264E6D4C06FE"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\yaw-braking-source-pilot-2000947-v3.response.json",
+      "bytes": 4486227,
+      "sha256": "209D5EDB379CCD8B058C88AF6177F2AF564ECDFE6F29AE2538B201CD34A17ECE"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\yaw-braking-native-diagnostics-2000947-v3\\schedule.json",
+      "bytes": 67823,
+      "sha256": "F2C5945E4CC6F88DA006765E719188C2124A1FCEE94131CBFA2C1AD21622AA04"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\yaw-braking-native-diagnostics-2000947-v3\\batch00.applicability.json",
+      "bytes": 270680,
+      "sha256": "B1E0CAD5EB677440D2ABCF893E0AABF84B6F57D837A3A27A2B99D69681404E98"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\braking-input-sweep-2000947-v4.plan.json",
+      "bytes": 38064,
+      "sha256": "312263E3270D90D761BD78C5B5A41750CF3754839A94D63F3DD8BF64DCC0339A"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\braking-input-sweep-2000947-v4.policy.json",
+      "bytes": 6143,
+      "sha256": "1469A8E14D95EB86D1D1C32F1275F0E31CA95DF6F11E35DB8A6732EF8F324EC2"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\braking-input-sweep-2000947-v4.response.json",
+      "bytes": 4474564,
+      "sha256": "EA32D8AEC73CD53F24B9889E9C000BFCC4085400CBADD078DF189780E2455F8C"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\braking-input-sweep-2000947-v5.plan.json",
+      "bytes": 38569,
+      "sha256": "30094CFF4D4574E6C3442BEA12152D51A2C0DEE04F742115597FBE620F7B1560"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\braking-input-sweep-2000947-v5.policy.json",
+      "bytes": 6346,
+      "sha256": "F4704F21C4F901EC48785CEFBCE6D18374E014079124D8A386664485D7F8ED1A"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\braking-input-sweep-2000947-v5.response.json",
+      "bytes": 4484636,
+      "sha256": "EF6F6783CAADDE3D8E31B2002C9C06F03EAC3923B0B278519997EEF64D6BB1BF"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\braking-supported-native-2000947-v5\\schedule.json",
+      "bytes": 16028,
+      "sha256": "F72EFEAD18DEBD3A45FBAB3445C8906560D9A22B8C0F7DC802AA3B3904D462C3"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\braking-supported-native-2000947-v5\\complete-comparison.json",
+      "bytes": 712665,
+      "sha256": "212FDE515F938E308F5D690E2876566E9BA2917B890AA2EC8EA96F54B1930A02"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\original-r22-braking-trajectory-2000947-v1.json",
+      "bytes": 162853,
+      "sha256": "B7DEA735935F97C9AAFD5BE1A571A6D17BD74363256F9DEEF6DFF198E4F1A717"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-derived-airturn-control-2000947-v1.plan.json",
+      "bytes": 37760,
+      "sha256": "A347D27BEC8D411D6936241D3B865A00D69553225E7C0EAE0BCE7C2781E4833E"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-derived-airturn-control-2000947-v1.policy.json",
+      "bytes": 10112,
+      "sha256": "90A6B26E89D81F62CEC90AD7464313214F6EB03299758BAACA38F64B720912EB"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-derived-airturn-control-2000947-v1.superseded.json",
+      "bytes": 1231,
+      "sha256": "3791D7FDF2A2CB9117824EA35C72ACBE6B0F9CF82997022C3E2B496254F69A84"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-derived-airturn-control-2000947-v2.plan.json",
+      "bytes": 37760,
+      "sha256": "482CE33D4488CEEFFC448C343E0E633B7BD887E41C6FC7E282C4D6A621A67F6D"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-derived-airturn-control-2000947-v2.policy.json",
+      "bytes": 7657,
+      "sha256": "915D79A4F2BECA74D530F001C3DCC8FE2685A615B7EC67FE86F168684B05111B"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-derived-airturn-control-2000947-v2\\result.json",
+      "bytes": 1675462,
+      "sha256": "605E9831B24B9557AAAA0793363EDA265200116F695DFD7AB79CAB43F85DAD5F"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-derived-airturn-control-2000947-v2.timeline.json",
+      "bytes": 656942,
+      "sha256": "ED5EC288551FA3ACC0C3AC49511401468B5E7C82503F213CEB344C10C2B4C179"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-derived-airturn-control-2000947-v2.motion.json",
+      "bytes": 5124352,
+      "sha256": "AB8959C2866B305824A47D1191A766FCE6A19B45C183002B81BF13595C058D1F"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-derived-airturn-control-2000947-v2.outcome.json",
+      "bytes": 990238,
+      "sha256": "A7470C97CF697AADB7B9DF21953E3D321DDDA7E44A6DF75EA8D188499369EE7A"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-derived-airturn-control-2000947-v2.response.json",
+      "bytes": 192393,
+      "sha256": "B12CFA14BF33C09A8A42DDE54CF2BE4010D52FC44B0FB0A4CFDF828DAC9BC3DE"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-derived-airturn-ground-2000947-v2\\result.json",
+      "bytes": 205564,
+      "sha256": "C943D7B02DD421C1B2E9FF330442AF8814168ECD73FC052C9DCC68A077A104B6"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-derived-airturn-native-2000947-v2\\schedule.json",
+      "bytes": 15751,
+      "sha256": "63C56354501EA234CD630D0EB4EF79E68D4B53BA662F5B60BA120157AE2E0F6F"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-derived-airturn-native-2000947-v2\\batch00.execution.json",
+      "bytes": 3032,
+      "sha256": "1C66D0B195E0CF79EB2B4BE1AFF30C794494A5AF959BD33A51F860B4EF537FF9"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-derived-airturn-native-2000947-v2\\batch00\\result.json",
+      "bytes": 17259,
+      "sha256": "5C28678820C84F1E6DEBDCA1DFFD0F3D98339E639BFDE446FB98F2427BC4041D"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\graphics-recovery-2000947-20261119-v1\\result.json",
+      "bytes": 3109,
+      "sha256": "7C3134139854D648154021D64A5B8FB2FA543B9A7EEF9603B90EB3963C6081F4"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-derived-airturn-native-2000947-v3\\schedule.json",
+      "bytes": 15751,
+      "sha256": "85A2A8D7102D3027112D3E45A97ED51C6B7FE0B331A80EF56F5F6DC1E37BD7ED"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-derived-airturn-native-2000947-v3\\complete-comparison.json",
+      "bytes": 1125094,
+      "sha256": "4125C0291D67C3310A188D49983AE7CABF27EC8D40D591E8BF6B36C4A80126C8"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\input-airturn-temporary-query-retirement-2000947-v1.json",
+      "bytes": 132554,
+      "sha256": "2E5925CA850F3F0BE389AF1ED3069D0DCFFB92F7AD6CB59DFB806CD5C8E138F0"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\airturn-native-query-retirement-2000947-v1.json",
+      "bytes": 99493,
+      "sha256": "FE483BCCD3450EBC87F188AD01667967208352DB468D3AC02B43A3B0691D706A"
+    }
+  ],
+  "sources": [
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\audit_airturn_source_response_v1.py",
+      "bytes": 6102,
+      "sha256": "8D1C4C5922BBE88A9A2F215627FF85C7D95D5081B056D0E61062596EE758C655"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\audit_braking_input_response_v1.py",
+      "bytes": 7234,
+      "sha256": "2B1793E4DD41919C2884BB91D28AC53B3D94F76822E77DA218A6C06804E6B4F3"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\audit_original_braking_trajectory_v1.py",
+      "bytes": 5892,
+      "sha256": "18EEAEEE22671F0B86D73F94D03E663FAF0EF77B88BC04B499C775844591C449"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\compare_airturn_native_pilot_v1.py",
+      "bytes": 6545,
+      "sha256": "B434722FB3219F10D012E6FD1D7F29723F9D7D31BA887FBF37B19507B03D75AF"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\compare_supported_braking_controls_v1.py",
+      "bytes": 7220,
+      "sha256": "4280ECF1572B65552FE7FB671AA45095D70051CC7BEED6DA82B7C2896EB2A3A4"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\prepare_airturn_native_pilot_v1.py",
+      "bytes": 5848,
+      "sha256": "D6F9A4F46FFD65AFE1F801E1DB4FE97399FE79521E8BAD762FA01567A510D027"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\prepare_airturn_source_pilot_v1.py",
+      "bytes": 7862,
+      "sha256": "B2F3AFDDD7DA3CE8925A277018D360A79F921EB4844B7B20D0144BE10A5CBFDB"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\prepare_braking_input_sweep_v1.py",
+      "bytes": 4520,
+      "sha256": "E4781F29B9C8F75DD91D86F1E3C23B27CF30BE8746159F87A4596AB68C60C1DE"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\prepare_braking_response_sweep_v1.py",
+      "bytes": 3832,
+      "sha256": "FA140B7ED1B5F951509E013BEF9DC770BE376FBA05FE830F5E5EC03F403DFADA"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\prepare_braking_supported_native_v1.py",
+      "bytes": 6109,
+      "sha256": "597BF82928465342CC7C49E043A741F26E78564CCBE107F85FECFC22B8F1CF49"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\recover_owned_graphics_session_2000947_v1.py",
+      "bytes": 8118,
+      "sha256": "E4D98A54CD3ED8FDEB0B324ED8E09B7C720E214876C3A0A5FDE5531DE6024644"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\run_airturn_native_batch_v1.py",
+      "bytes": 3462,
+      "sha256": "8DB56270617F913019A3A224196D480013602F636BA591C74D1FF9585C682F8E"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\run_braking_supported_batch_v1.py",
+      "bytes": 3467,
+      "sha256": "4CA8F91FE7FCB408D2F96371A9D0AA62ECFEB74336A7DB9DA90018D0E8646177"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\test_airturn_native_selection_v1.py",
+      "bytes": 1879,
+      "sha256": "26D9C82456CA3E0A98290812911B1E0275EAE46C2FD3D70E8BC00A7F08A3BDBE"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\test_braking_input_response_v1.py",
+      "bytes": 4168,
+      "sha256": "891364370772C807D4793D0F3D9B3EAFAE344298A19987BB3C2F9E80C58EF80C"
+    }
+  ],
+  "native_runs": [
+    {
+      "cohort": "yaw-braking-native-diagnostics-2000947-v3",
+      "batch": 0,
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\yaw-braking-native-diagnostics-2000947-v3\\batch00\\result.json",
+        "bytes": 49219196,
+        "sha256": "EE87FB805997BFD4B99091CEC8A0DDB2D6173C8F5508B7185C6A1A17A1A9820F"
+      },
+      "samples": 507,
+      "windows": 2,
+      "execution": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\yaw-braking-native-diagnostics-2000947-v3\\batch00.execution.json",
+        "bytes": 2857,
+        "sha256": "D0A6F3B343B653BC1C147331E7FBAA249E97549D4E746BDFC701E22521BA8455"
+      },
+      "applicability": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\yaw-braking-native-diagnostics-2000947-v3\\batch00.applicability.json",
+        "bytes": 270680,
+        "sha256": "B1E0CAD5EB677440D2ABCF893E0AABF84B6F57D837A3A27A2B99D69681404E98"
+      },
+      "retention_reason": "Canonical numeric parent needed to cold-replay full seven-stage source/recipe/component/body/eye/scene/phase and native-origin checks; a fully checked compact successor does not yet exist."
+    },
+    {
+      "cohort": "braking-supported-native-2000947-v5",
+      "batch": 0,
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\braking-supported-native-2000947-v5\\batch00\\result.json",
+        "bytes": 49106699,
+        "sha256": "7750D142705024BE0D9DA133261D8917242F8B578BBACA5B86FC10064E806683"
+      },
+      "samples": 507,
+      "windows": 2,
+      "execution": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\braking-supported-native-2000947-v5\\batch00.execution.json",
+        "bytes": 6941,
+        "sha256": "C379F86740BBB39536F635B6EFD2081A21FB81DD5D8A9EC2966750497BAFC9BD"
+      },
+      "applicability": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\braking-supported-native-2000947-v5\\batch00.applicability.json",
+        "bytes": 379119,
+        "sha256": "75DF547208188B1C985FCDA7927EB29651F5198A866453C7D2173DCA74D98113"
+      },
+      "retention_reason": "Canonical numeric parent needed to cold-replay full seven-stage source/recipe/component/body/eye/scene/phase and native-origin checks; a fully checked compact successor does not yet exist."
+    },
+    {
+      "cohort": "braking-supported-native-2000947-v5",
+      "batch": 1,
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\braking-supported-native-2000947-v5\\batch01\\result.json",
+        "bytes": 49322072,
+        "sha256": "36CE1B904D5C61349C096E2A3AA7DE500CDC1EF063ACB1A2341B0F12335F53CF"
+      },
+      "samples": 508,
+      "windows": 2,
+      "execution": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\braking-supported-native-2000947-v5\\batch01.execution.json",
+        "bytes": 6984,
+        "sha256": "00A7C8A5E6DCA1C2ADE73C854631F70AF4E285980132DBDD49D2D9B722228C1E"
+      },
+      "applicability": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\braking-supported-native-2000947-v5\\batch01.applicability.json",
+        "bytes": 391850,
+        "sha256": "A71BF14502EA7E643B78B62AE6299E4E93979D0EADDE6B00A3CAF0C28BE960F4"
+      },
+      "retention_reason": "Canonical numeric parent needed to cold-replay full seven-stage source/recipe/component/body/eye/scene/phase and native-origin checks; a fully checked compact successor does not yet exist."
+    },
+    {
+      "cohort": "braking-supported-native-2000947-v5",
+      "batch": 2,
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\braking-supported-native-2000947-v5\\batch02\\result.json",
+        "bytes": 48925905,
+        "sha256": "1CE299C678F4E55AAB6D8FD4127DD99A1287E342FB553F17B32D54D7A4F31139"
+      },
+      "samples": 505,
+      "windows": 2,
+      "execution": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\braking-supported-native-2000947-v5\\batch02.execution.json",
+        "bytes": 6560,
+        "sha256": "7EA9BB69B690CFD7BFCF20D253BDF45610F7BBD19A7F1496A6EC165481D964A2"
+      },
+      "applicability": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\braking-supported-native-2000947-v5\\batch02.applicability.json",
+        "bytes": 383170,
+        "sha256": "E0EC1939FC874F559BCDF01A6B085B7A0954248CC910E5F532EA483752C88B75"
+      },
+      "retention_reason": "Canonical numeric parent needed to cold-replay full seven-stage source/recipe/component/body/eye/scene/phase and native-origin checks; a fully checked compact successor does not yet exist."
+    },
+    {
+      "cohort": "source-derived-airturn-native-2000947-v3",
+      "batch": 0,
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-derived-airturn-native-2000947-v3\\batch00\\result.json",
+        "bytes": 48914316,
+        "sha256": "F1123F4BBEB70EE35CFDAB4864E7F1C2EF58944C270E066C6222AD69C0269EE9"
+      },
+      "samples": 505,
+      "windows": 2,
+      "execution": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-derived-airturn-native-2000947-v3\\batch00.execution.json",
+        "bytes": 6198,
+        "sha256": "ED7D3A67EDEE7BFD0C6776B96364C15F467005B91EF16D9AB5FF5CA4B2BAB5F2"
+      },
+      "applicability": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-derived-airturn-native-2000947-v3\\batch00.applicability.json",
+        "bytes": 369751,
+        "sha256": "7A74CB4CAEDAC3751C24A501F72E49F25119718296FC4C66A30027AEC0933F5D"
+      },
+      "retention_reason": "Canonical numeric parent needed to cold-replay full seven-stage source/recipe/component/body/eye/scene/phase and native-origin checks; a fully checked compact successor does not yet exist."
+    },
+    {
+      "cohort": "source-derived-airturn-native-2000947-v3",
+      "batch": 1,
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-derived-airturn-native-2000947-v3\\batch01\\result.json",
+        "bytes": 48952185,
+        "sha256": "79F1CA4A3E61A6DE76E69D2D6EA92E4FA1D6BDAFD0FB37B1E7D1082C4B9CAD6A"
+      },
+      "samples": 506,
+      "windows": 2,
+      "execution": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-derived-airturn-native-2000947-v3\\batch01.execution.json",
+        "bytes": 6659,
+        "sha256": "F594C8D1E2C75F041650271750ECB94C65C827C13F888D5853EED617107D7D9F"
+      },
+      "applicability": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-derived-airturn-native-2000947-v3\\batch01.applicability.json",
+        "bytes": 373569,
+        "sha256": "0BDC55F1EF0387AC3AFB22E005F3BBC6268E218BD7A26F7CC54A7C8ACDC53D64"
+      },
+      "retention_reason": "Canonical numeric parent needed to cold-replay full seven-stage source/recipe/component/body/eye/scene/phase and native-origin checks; a fully checked compact successor does not yet exist."
+    },
+    {
+      "cohort": "source-derived-airturn-native-2000947-v3",
+      "batch": 2,
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-derived-airturn-native-2000947-v3\\batch02\\result.json",
+        "bytes": 49001852,
+        "sha256": "8C21ED1353B024A6E2B86D15FBF1DC2C5DCBEBE3BB31934ED5F87C26501AA4DD"
+      },
+      "samples": 505,
+      "windows": 2,
+      "execution": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-derived-airturn-native-2000947-v3\\batch02.execution.json",
+        "bytes": 7441,
+        "sha256": "EA7E7FA4FD63C4DC6484B8B0CCA4DC10C450841598A77C4B137947603435ADF5"
+      },
+      "applicability": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-derived-airturn-native-2000947-v3\\batch02.applicability.json",
+        "bytes": 374019,
+        "sha256": "F889DEA33B0B9705F0B68F5A00F8002BE07D627C704E7B97D9008F4C232D493F"
+      },
+      "retention_reason": "Canonical numeric parent needed to cold-replay full seven-stage source/recipe/component/body/eye/scene/phase and native-origin checks; a fully checked compact successor does not yet exist."
+    }
+  ],
+  "braking_sweep": {
+    "source_only_amplitudes": [
+      64,
+      80,
+      96,
+      112,
+      128,
+      144
+    ],
+    "all_repetitions_preserved": true,
+    "selected_amplitude": 128,
+    "selected_native_windows": 6,
+    "full_pair_count": 186,
+    "classifications": {
+      "excluded": 41,
+      "within_observer_time_envelope": 141,
+      "outside_observer_time_envelope": 4
+    },
+    "target_group_pairs": 44,
+    "same_axes_driver_pairs": 24,
+    "maximum_target_group_joint_step": 5.137759094884574,
+    "candidate_target_speed_change": -1.4390840246856582,
+    "fresh_target_group_speed_change_range": [
+      -0.5210005894734531,
+      0.15159801766027203
+    ],
+    "conclusion": "Low-relative-aim bin support obtained, but braking magnitude differs. Four genuine-control outliers remain; the old envelope is not qualified for these new inputs. No calibration append."
+  },
+  "original_source_intent": {
+    "labels": [
+      350,
+      459
+    ],
+    "pawn": 152,
+    "pawn_wire_handle": 1654936,
+    "full_speed_forward_takeoff": true,
+    "airborne_ticks": 47,
+    "airborne_view_reversal_degrees": 150.955228,
+    "held_eye_rotating_body_around_landing": true,
+    "late_x_plateau_observed": true,
+    "physical_collision_or_velocity_proved": false
+  },
+  "airturn": {
+    "all18source_trials_complete": true,
+    "all_flight_ticks": [
+      47
+    ],
+    "source_held_eye_body_pairs_over2_8": 0,
+    "maximum_early_eye_body_separation": 0.14658000000000015,
+    "selected_native_windows": 6,
+    "selection": "All3repeats/bothsigns of middle declared turn-end bracket74, fixed landing-8..+23; no native-output selection.",
+    "native_samples": 1516,
+    "history_audit_stages": 21,
+    "all186pairs_retained": true,
+    "classifications": {
+      "excluded": 49,
+      "uncovered_reference_group": 69,
+      "within_observer_time_envelope": 66,
+      "outside_observer_time_envelope": 2
+    },
+    "six_existing_target_support": [
+      {
+        "pair": [
+          433,
+          434
+        ],
+        "group_pair_count": 0,
+        "axes_driver_pair_count": 0
+      },
+      {
+        "pair": [
+          434,
+          435
+        ],
+        "group_pair_count": 0,
+        "axes_driver_pair_count": 0
+      },
+      {
+        "pair": [
+          435,
+          436
+        ],
+        "group_pair_count": 0,
+        "axes_driver_pair_count": 0
+      },
+      {
+        "pair": [
+          456,
+          457
+        ],
+        "group_pair_count": 0,
+        "axes_driver_pair_count": 0
+      },
+      {
+        "pair": [
+          457,
+          458
+        ],
+        "group_pair_count": 0,
+        "axes_driver_pair_count": 0
+      },
+      {
+        "pair": [
+          458,
+          459
+        ],
+        "group_pair_count": 0,
+        "axes_driver_pair_count": 0
+      }
+    ],
+    "full18native_cohort_qualified": false,
+    "conclusion": "Full-speed forward takeoff,47tickflight and large view reversal still do not produce old held-eye/rotating-body packet behavior. All six remaining target groups have zero matching native pilot pairs. Stop repeating this control as target coverage.",
+    "cross_build_orientation_convention_proved": false,
+    "body_rewrite_justified": false
+  },
+  "graphics_failure": {
+    "failed_cohort": "source-derived-airturn-native-2000947-v2",
+    "failed_batch": 0,
+    "samples": 0,
+    "owned_process_closed": true,
+    "process_exit_code": 3221225477,
+    "dxgi_device_removed": true,
+    "driver_event_record_ids": [
+      116537,
+      116538
+    ],
+    "failed_controls_restored": false,
+    "recovery": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\graphics-recovery-2000947-20261119-v1\\result.json",
+      "bytes": 3109,
+      "sha256": "7C3134139854D648154021D64A5B8FB2FA543B9A7EEF9603B90EB3963C6081F4"
+    },
+    "recovery_controls_restored": true,
+    "recovery_stock_nuke_observed": true,
+    "recovery_new_graphics_events": 0,
+    "successor_native_cohort": "source-derived-airturn-native-2000947-v3",
+    "failed_attempt_overwritten": false
+  },
+  "next_work": [
+    "Isolate original-versus-current body orientation semantics using typed source fields and actual native root/local/scene composition. These18 matched-intent controls reject this ordinary-input method as target coverage; they do not alone prove a format convention or justify replacing body yaw with eye yaw.",
+    "Trace actual source-driven replay/body-angle generation and graph Aim/locomotion inputs against that composition. Implement a source-derived transform only if semantics mismatch is proved, with explicit world-eye/pose preservation checks; otherwise use an independently supported reference method. Do not fit bone outputs, change source clocks or widen the envelope.",
+    "Preserve the four braking and two airturn genuine outliers. A successor calibration requires a declared domain and fresh independent controls, not retrospective pilot admission.",
+    "Finish every original opening/action/lifecycle/body/grip/weapon/FP/HUD/economy/skin/map/material/audio/light requirement, normal prediction1, full playback/seeks/events, independent old14055Nuke demos, qualified upgrade_demo.py integration/tests/source commits and user promotion decision."
+  ],
+  "original_remaining_requirements": [
+    "All six current full-window failures and initial427->428/428->429; retain source-axis requirements, complete130ancestry,207/207independent controls and19focus plus everyfull31row.",
+    "Corrected-clock qualification still requires predeclared fresh independent controls and candidate after a sealed calibration; these new diagnostic references are not that qualification.",
+    "Source graph generation time, pause/DamageReact/old-recoil semantics; complete body/weapon/action/lifecycle/FP/HUD/economy/skins/map/material/audio/lighting rules.",
+    "Thirty loading requests and rendered ERROR/material/light-probe completeness; five clean paused model-binding points do not prove every rendered tick or black props fixed.",
+    "Normal prediction1, full matches/independent old demos, qualified upgrade_demo.py integration/testing/source commits and user promotion decision."
+  ],
+  "tests": {
+    "command": "python -B -m unittest upgrader.test_braking_source_pilot_v1 upgrader.test_sampled_root_motion_v1 upgrader.test_landing_causal_probes_v1 upgrader.test_braking_input_response_v1 upgrader.test_airturn_native_selection_v1",
+    "passed": 29,
+    "skipped": 0,
+    "new_sources_ast_parsed": 15
+  },
+  "retention": {
+    "canonical_native_parent_bytes": 343442225,
+    "raw_frames_created": 0,
+    "raw_field_export_or_runtime_tree_created": false,
+    "seven_checked_temporary_queries_retired": true,
+    "temporary_query_bytes_retired": 1911,
+    "original_demos_and_active_inputs_preserved": true
+  },
+  "no_live_native_or_cpu_job": true,
+  "source_pose_accuracy_qualified": false,
+  "renderer_qualified": false,
+  "conversion_qualified": false,
+  "promoted": false
+}
