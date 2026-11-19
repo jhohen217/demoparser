@@ -1,4 +1,22 @@
-# Installed target2000947 — qualified current inputs; earlier candidate18/19; entry remains unqualified
+# Installed target2000947 — yaw support gap identified; six-window source pilot closed
+
+`SOURCE_YAW_SUPPORT_PROGRESS_2000947.json` is the current checkpoint. No native or CPU job remains running. The one new owned CS2 run closed0, restored FPS/settings and preserved runtime/source. All six prescribed source windows and refusals remain on Dockcase. No frames, injection, process memory writes or runtime copies were made. **11focused tests pass.**
+
+The remaining ankle gate is still **18/19FAIL**, with both earlier entry pairs unqualified. No candidate bytes, seam limits, calibration groups, reference windows or original failures changed. Cached local FK reconstructs named native joints within0.000781units across all primary/entry observations; all physical-bone errors remain available, and procedural eye/twist equivalence is not claimed.
+
+**The broad fast-Aim reference group hid different source inputs.** All126matching reference pairs are pitch-driven(yaw0..0.01909degrees/observer tick), while436->437is yaw-driven(3.97199degrees/tick,pitch0). Their directions are positive145.97..178.44degrees; the failing source is negative138.71degrees. This is a coverage gap, not permission to waive the ankle failure. The source entry also really turns by up to22.22877degrees/tick, so its recent-eye-jump exclusions remain valid.
+
+Static installed-client dataflow now connects constructor symbols through the binder and writer. **Pitch handle+0x4e0,yaw handle+0x4f8**; the nearby constructor initialization alone misidentifies these. Nine complete direct CFGs, RTTI, schema, input members and angular constants are saved. Movement animation-state input generation was also located at0x8a2080,with a six-way table0x8a2408; its indirect branch and downstream state semantics are not fully qualified. Do not claim an ordinary input method from static analysis alone.
+
+**A new ordinary-input method now has source evidence.** Separate V13 changes only yaw admission256->320; pitch stays256 and frozen V12 stays byte-identical. Its AST-equivalence/refusal tests pass. A policy was sealed before the six-window pilot. Both mirrored turn directions and all three repeats completed. Source timeline/motion audits pass. Actual packet-space backward motion has **76fast-yaw potential pairs:37negative,39nonnegative**, yaw2.82314..3.48436degrees/server tick, eye-step maximum4.92806within the unchanged5degree rule. These are **not native sampler pair counts**, and serialized Aim values still need an independent read. The pilot does not itself admit a calibration window.
+
+**Next:** independently decode the pilot's serialized Aim fields; declare successor training/control selection before native poses, preserving all120ancestors/refusals and adding explicit yaw-axis/signed-direction support checks. Verify actual native sampling and early landing-age support,then seal calibration and pass fresh independent controls before retesting the unchanged full19gate. Acquire genuine rapid-view/airborne coverage for both entry pairs under an explicit successor policy. Continue all original clip/time/topology/opaque,body/weapon/FP/HUD/skin/map/material/black-lighting,full-match,seeks/events,independent-old-match and CLI integration requirements. Goal active,converter unqualified,nothing promoted;the user decides promotion after full qualification.
+
+The tiny temporary pitch-source CSV was retired with normal literal-path PowerShell deletion after all9source angle rows and decoded fields were preserved. The report retains the exact reproduction command. Keep the new untouched source DEM,compact reports and motion audit for follow-up source/native binding;keep existing full120native ancestry while the sealed cold comparisons depend on it.
+
+---
+
+# Earlier checkpoint — qualified current inputs; earlier candidate18/19; entry remains unqualified
 
 `CURRENT_ENVIRONMENT_EARLIER_BODY_2000947.json` is the current checkpoint. All six owned numeric-only native sessions close0 and restore source/runtime,FPS,aliases and selected prediction controls. No job remains running. **No frames,injection,memory writes,engine calls,runtime trees or build products were generated.**
 

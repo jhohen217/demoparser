@@ -1,0 +1,196 @@
+{
+  "schema": "source-yaw-support-progress.2000947.v1",
+  "saved_at_unix_ns": 1795079615581105500,
+  "installed_client_version": 2000947,
+  "goal_status": "active",
+  "previous_turn_classification": "no_progress_status_reply_only",
+  "current_turn_classification": "progress_new_source_diagnosis_static_dataflow_and_closed_native_acquisition",
+  "preserved_parents": [
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ground-reference-full120-validation-2000947-v1.calibration.json",
+      "bytes": 291778,
+      "sha256": "6DC9C9A13578C62D7C2FB142F87391D25BB76D52CE857A84E4910C20414EB3B5"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ground-reference-full120-validation-2000947-v1.design.json",
+      "bytes": 114727,
+      "sha256": "78A85EAFA9554F9E5AAD15B81EB83DDF9612636289D2994CD5F87223829848BF"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\earlier-source-body-native-2000947-v1.comparison.json",
+      "bytes": 329467,
+      "sha256": "1E97E87663763ACFA65EA1223FE3844F4D2ED7842A4E722C6B5CE7486EC92FA7"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\earlier-source-body-candidate-2000947-v1\\candidate.dem",
+      "bytes": 23749399,
+      "sha256": "6A3D2DE2575A931C4D652C081860086682E2D3717D4F2B49E03C484E612A4756"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\earlier-body-primary-joint-chain-2000947-v1.json",
+      "bytes": 453173,
+      "sha256": "C2504949AB621635BB66D2C4719045A48BD03843904154734FEA5EA3C1C70C91"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\earlier-body-entry-joint-chain-2000947-v1.json",
+      "bytes": 453372,
+      "sha256": "545CABD2521CDC19303CB6750124F46B6A028255EBDCD40DAB9E097034379600"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\earlier-body-source-support-2000947-v1.json",
+      "bytes": 143717,
+      "sha256": "3E0EAA92B19C8FE3EAD682BCC16793C48EC2BA85041FCF8CD7DB1D081672CD13"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\earlier-body-source-axes-2000947-v1.json",
+      "bytes": 62545,
+      "sha256": "D72D8151D0468F971213E63BFE94E016863684A1134E4DBAE662FDD23C98FC27"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\native-aim-parameter-writer-2000947-v1.json",
+      "bytes": 253568,
+      "sha256": "B7DF1041E49035FC2157609D4EF0592F856EC1AF78E5816BCD5873CBC18B8F74"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\pitch-reference-aim-axis-check-2000947-v1\\result.json",
+      "bytes": 9654,
+      "sha256": "F53C6F4EFD87C588F9B2AF6642B177053BC97DA340837155F68A7CC9C198789E"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\yaw-axis-support-pilot-2000947-v1.plan.json",
+      "bytes": 13349,
+      "sha256": "A95891ED196D7A17D3C3C2DD3B989B90CF07821BFC33035DDBC0BA661CDEC1AF"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\yaw-axis-support-pilot-2000947-v1.policy.json",
+      "bytes": 3143,
+      "sha256": "0CF3346040C4D45EC31892BFE177B0AA48EE8FB687DC7AD5936F64D5EABA815A"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\yaw-axis-support-pilot-2000947-v1.capture-attempt.json",
+      "bytes": 1619,
+      "sha256": "40C9C4DFCAE437FC1E21B496B41C678BFB44186CA0729356DF8B938E4D250885"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\yaw-axis-support-pilot-2000947-v1\\result.json",
+      "bytes": 554001,
+      "sha256": "9B6467F90000D01B7058D9F832EE62A89C351FB071040AE56597B322CCCA9907"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\yaw-axis-support-pilot-2000947-v1\\source-control.dem",
+      "bytes": 740041,
+      "sha256": "CCFCBDA11F6B696AB7561BC7975F53A036FED26758A027BA2D4F20F71E46E590"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\yaw-axis-support-pilot-2000947-v1.timeline.json",
+      "bytes": 209276,
+      "sha256": "CE4853B2FEA05188BF0F8778BF9BBC21C48479D59B57B4FF5C591396090A104C"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\yaw-axis-support-pilot-2000947-v1.motion.json",
+      "bytes": 1642692,
+      "sha256": "2B4A30C9A5D6EC08AF5211158FC7E6AAE291470C904D191E15792F5EFA24BC6E"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\yaw-axis-support-pilot-2000947-v1.coverage.json",
+      "bytes": 6496,
+      "sha256": "6BD568F4E7E9ABF39064237ED262C2D35CC377BD8B5BD76D78EDA92E2897ACFC"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\yaw-axis-support-pilot-2000947-v1.axes.json",
+      "bytes": 26499,
+      "sha256": "3045321AACFA5058FEC9BE43676269EF4D29B48B85CB5FA7E850093C917BF4CA"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\yaw-axis-support-focused-tests-2000947-v1.json",
+      "bytes": 755,
+      "sha256": "97E9B9FFF47E7EAD90534BB71B3398A0DDFC6376D761D993428BBF31B2877106"
+    }
+  ],
+  "findings": {
+    "named_joint_chain_errors": {
+      "primary_maximum_position": 0.0007806494141065395,
+      "entry_maximum_position": 0.0007707185000233766,
+      "procedural_eye_twist_equivalence_claimed": false
+    },
+    "old_fast_aim_reference_group": {
+      "pairs": 126,
+      "yaw_rate_range": [
+        0,
+        0.0190887451171875
+      ],
+      "pitch_rate_range": [
+        3.0186734199523926,
+        3.9414234161376953
+      ],
+      "negative_direction_pairs": 0
+    },
+    "remaining_failed_source_pair": {
+      "labels": [
+        436,
+        437
+      ],
+      "yaw_rate": 3.9719924926757812,
+      "pitch_rate": 0,
+      "direction": -138.7141763620214,
+      "landing_age": 3.015625
+    },
+    "native_parameter_binding": {
+      "pitch_handle": "0x4e0",
+      "yaw_handle": "0x4f8",
+      "proof": "Constructor symbols matched through native binder, not nearest initialization."
+    },
+    "new_source_pilot": {
+      "windows": 6,
+      "fast_yaw_backward_source_pairs": 76,
+      "negative_direction_pairs": 37,
+      "nonnegative_direction_pairs": 39,
+      "maximum_eye_step": 4.928060000000016,
+      "yaw_rates": [
+        2.8231430053710938,
+        3.4843597412109375
+      ],
+      "native_sampler_pair_counts_qualified": false,
+      "serialized_aim_values_independently_checked": false
+    }
+  },
+  "tests": {
+    "passed": 11,
+    "report": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\yaw-axis-support-focused-tests-2000947-v1.json",
+      "bytes": 755,
+      "sha256": "97E9B9FFF47E7EAD90534BB71B3398A0DDFC6376D761D993428BBF31B2877106"
+    }
+  },
+  "native_cleanup": {
+    "owned_process_closed": true,
+    "game_exit_code": 0,
+    "source_and_runtime_unchanged": true,
+    "settings_restored": true,
+    "frames_saved": 0,
+    "jobs_remaining": false
+  },
+  "retention": {
+    "new_source_demo": "Canonical untouched source for follow-up native sampling and reference acquisition; retain with all six repetitions.",
+    "numeric_motion": "Required to reproduce source-only axis and direction support selection before native bones.",
+    "prior_native_evidence": "Keep full120 ancestry and prior failed candidates/controls; sealed cold comparison still requires them.",
+    "temporary_csv_retired": "pitch-reference-aim-axis-check-2000947-v1/temporary-source.csv; compact angles, fields and exact export command retained."
+  },
+  "next_steps": [
+    "Independently read serialized Aim fields from the six-window source and compare them with source angles.",
+    "Declare successor source-only training/control selection before native poses, retaining all120 references and all refusals; add yaw-axis and signed-direction support checks.",
+    "Qualify native sampled yaw/landing coverage, including early landing ages; do not treat packet counts as native counts.",
+    "Only after a sealed successor calibration and fresh independent controls, rerun the full unchanged19-pair candidate gate and keep both excluded entry pairs visible.",
+    "Acquire genuine fast-view/airborne coverage for427->428 and428->429 under an explicit successor policy.",
+    "Continue source clip/time/topology/opaque generation, body/weapons/FP/HUD/skins/map/material/black-lighting rules, full-match playback/seeks/events, independent old matches and production CLI integration."
+  ],
+  "existing_candidate_gate": "18/19 FAIL;436->437 remains failed. Entry427->428 and428->429 remain unqualified.",
+  "known_error_models": "Latest whole-candidate audit has zero known unavailable matches; broad renderer visibility/lighting remains unqualified.",
+  "seam_limits_changed": false,
+  "candidate_changed": false,
+  "calibration_changed": false,
+  "conversion_qualified": false,
+  "promoted": false
+}
