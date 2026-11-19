@@ -1,0 +1,307 @@
+{
+  "schema": "source-roles-and-current-build-transition-progress.v1",
+  "installed_build": "2000947",
+  "previous_build": "2000946",
+  "references": {
+    "previous_checkpoint": {
+      "path": "D:\\demoparser\\DemoWriter\\reports\\current-native-pose-2000946-20261118\\SCENE_RESET_SELECTOR_PROGRESS.json",
+      "bytes": 30593,
+      "sha256": "EEA362390D9C0EF3CFAA7F707563A891A4331EEF811A535B2F2780EC3E9B9B20"
+    },
+    "sealed_training_schedule": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-sampled-ak-draw-2000946-v1.training-schedule-v2.json",
+      "bytes": 39341,
+      "sha256": "34EDECFCEF791499D8FBBC5AD74E36306114BEE29B2132C70B90A0923103DE13"
+    },
+    "failed_first_training_batch": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-sampled-ak-draw-2000946-v1-training-batch00.batch-result.json",
+      "bytes": 2533,
+      "sha256": "6887EC1DFB71330F8D9387153361C981D75A27793B6469EDD526AB49EA27A70E"
+    },
+    "native_identity_refusal": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-sampled-ak-draw-2000946-v1-training-batch00\\result.json",
+      "bytes": 17126,
+      "sha256": "832C0A36843084D7CE9043111ABF11625E6FEFC4823491D12D3EE5C6DA9732FF"
+    },
+    "static_build_triage": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\pose-profile-static-triage-2000947-v1.json",
+      "bytes": 5364711,
+      "sha256": "2A46326E0B0EB235AFFA67E442EECB38D5F8E74D284225F4C25A7A5A775A7ACA"
+    },
+    "retained_fragment_locations": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\retained-pose-span-location-2000947-v1.json",
+      "bytes": 57096,
+      "sha256": "49EDB8EBE0D27453A3064E0F9ABB874E20995B81C1A454E60D2C3237BF5990FE"
+    },
+    "focused_tests": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-roles-build-transition-focused-tests-20261118-v2.json",
+      "bytes": 1963,
+      "sha256": "BF17BB490A5781D99AFFF0FD32DC421170317DB1F8467D356E851F4D33808DF1"
+    },
+    "historical_cold_refusal": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-role-dataset-current-install-refusal-20261118-v1.json",
+      "bytes": 1235,
+      "sha256": "DBC3B8EB9715045072CECA76C8AE6955A5A124856F2625EBEA28CDFD71B3FD90"
+    },
+    "original_candidate_angle_preservation": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-original-c1-angle-preservation-2000946-v1.json",
+      "bytes": 373179,
+      "sha256": "27D36EB96802A73F74F7ACD761D24A8DEC3C9B886BB75FD0D1F47255C1AB79D3"
+    },
+    "compact_motion_reference": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-role-native-independent-2000946-v2.motion-audit.json",
+      "bytes": 984759,
+      "sha256": "7A030ACA81171F8F4F7D02A110900DE475BC1B390815C07421F681703CFF60BE"
+    },
+    "source_role_body_reference": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-role-native-independent-2000946-v2.body-audit.json",
+      "bytes": 10812024,
+      "sha256": "D1383B4ECEAE22E72336F10AA62FFEA98F31807E182D471B126AD2515FE148FD"
+    },
+    "source_role_eye_reference": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-role-native-independent-2000946-v2.eye-audit.json",
+      "bytes": 3943493,
+      "sha256": "15CAA68F7A3EB2EE328052C39A8A978788CAEA74D9C540DB48CC30278F379EA3"
+    },
+    "source_role_scene_reference": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-role-native-independent-2000946-v2.scene-audit.json",
+      "bytes": 3482216,
+      "sha256": "95783D9F84155FBC5BA3D4A83EA4AF328333190B19F3B1390BEBFEE8CBED06DF"
+    },
+    "source_role_combined_reference": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-role-native-independent-2000946-v2.combined-audit.json",
+      "bytes": 1790677,
+      "sha256": "3B4022EBEDD9C5D7C9D664CEDF21085025087AF8CAC870C02699E19C666EFAE9"
+    }
+  },
+  "source_changes": [
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\capture_source_roles_v1.py",
+      "bytes": 5546,
+      "sha256": "942431CB1D11B0162D3C9C43D2461FD5B58BDF6B5F4B7CEC3B0C2BDB8C9CD27B"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\test_capture_source_roles_v1.py",
+      "bytes": 4900,
+      "sha256": "B87E31195BCE873FED5053EF489B14EDF66DE0791E265783E9BBA8CDB1E74453"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\audit_body_pose_history_v7.py",
+      "bytes": 16259,
+      "sha256": "69A130EF9D42E1637199BBD82138352B30C6F9D7469E90108E4BAAA79BDAD7A4"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\audit_qangle_history_v8.py",
+      "bytes": 11860,
+      "sha256": "16407C0B3BFBF34247AF19901FB43E4C3BE2FABB02A0A80F1AAB08C1275C36E9"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\audit_scene_rotation_history_v4.py",
+      "bytes": 12336,
+      "sha256": "1FA9C604CD8A1AFDB4FCFBB54C16BF633D12FD90F2B3A24D6BDA3DA8E7C02378"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\audit_combined_pose_phase_v4.py",
+      "bytes": 10052,
+      "sha256": "63CA6BF886BA7EFAF242068AD623B27EFF104F6241D16E2861AB9A3B5638ABB7"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\component_seam_dataset_v6.py",
+      "bytes": 8294,
+      "sha256": "87B133E2954454526EF543CBD767505319A28222DF096D4445513A110519198C"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\audit_original_candidate_angle_catalog_v1.py",
+      "bytes": 6782,
+      "sha256": "4CF7CFB9804626B1BC1694702287003EDEA34D0ED54A8D18A63E8B4B1012D4BF"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\motion_report_projection_v1.py",
+      "bytes": 2698,
+      "sha256": "E92042500FB326E72FB51995DE536FE763FDD4A439E14CA6DEC841682D05A2E7"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\test_motion_report_projection_v1.py",
+      "bytes": 2522,
+      "sha256": "B2FDCF163CA2A7AC9714BE6A9629F683712A799763155B9DD9EAD446BA3AAFFB"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\audit_running_pose_components_v7.py",
+      "bytes": 22156,
+      "sha256": "E6FB6D94133719B2A6A5073A345D091EBC2ED82C031499918FE323896A526AF4"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\capture_equivalence_2000946_v2.py",
+      "bytes": 1907,
+      "sha256": "FF92CFCD080B647502CF1C511F445527977BA854CFA436BA8C8862BEAFD743A9"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\test_capture_equivalence_2000946_v2.py",
+      "bytes": 1978,
+      "sha256": "0C1A3BD527AA08D14729DBC8E088846231B76F05A5EFA387B6A0328AC496EFA2"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\source_sampled_validation_plan_v1.py",
+      "bytes": 1654,
+      "sha256": "DAE8041DA0E230992AF06BF93B6CBBA1F09C7D9C5A9D17E3019F3D595D2AAA9D"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\test_source_sampled_validation_plan_v1.py",
+      "bytes": 1200,
+      "sha256": "DB61EA5BE397A6FF390E6F6B0B72CDD0B44CC8DEB57871D15080AE112F4AE20A"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\calibrate_component_observer_seams_v4.py",
+      "bytes": 8308,
+      "sha256": "7763329D505B3E610E658D18B834B41B290B2D2260ABD02A64C398FBAC44E961"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\compare_component_observer_seams_v4.py",
+      "bytes": 9217,
+      "sha256": "45DCF2F689CEF65EE0CF4877450912E3A994F0369C48497D67F5B2F4BDB7AF22"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\test_source_sampled_calibration_v4.py",
+      "bytes": 981,
+      "sha256": "949BCF31DAD4E0F784A0A1CF61324FA6808A683A309110591DE41F35B3C59BC7"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\run_source_sampled_training_v1.py",
+      "bytes": 5985,
+      "sha256": "01B4316711376285B10654FFF1CBBC3B8309322CB833342B3396C1587EA1785F"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\port\\audit_pose_profile_transition_2000947_v1.py",
+      "bytes": 6972,
+      "sha256": "510B772013EB0033947ABCB2561E452F6015E0FB0F42B040E3BBE201A2E8308E"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\test_pose_profile_transition_2000947_v1.py",
+      "bytes": 1184,
+      "sha256": "8BADCEA43B0D18ED655C8D64481E6A87F8FF9D159F5C0A54FD6C274267095B24"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\port\\locate_retained_pose_spans_2000947_v1.py",
+      "bytes": 4130,
+      "sha256": "D90BEFB4C760048415141D6F18604DB55B228D0051E90A878B82B58BF67906BE"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\test_locate_retained_pose_spans_2000947_v1.py",
+      "bytes": 627,
+      "sha256": "1B85996B0149E83F281D3EB31CAC50F87F4A45D154A7E4CC78CC7BFC829ECB8A"
+    }
+  ],
+  "focused_tests_passed": 98,
+  "source_syntax_checked": 23,
+  "source_roles": {
+    "original_source": "Immutable original roster and plan, never the converted candidate itself",
+    "candidate_native_branch_qualified": false,
+    "original_native_clock_offset": 0,
+    "full_native_rows_and_separate_body_live_epochs_preserved": true
+  },
+  "offline_original_candidate_check": {
+    "explicit_packet_clocks_equal": 6565,
+    "eye_and_body_angle_vectors_equal": 92,
+    "original_pawn_class_id": 41,
+    "candidate_pawn_class_id": 38,
+    "interval": 0.015625,
+    "native_execution": false
+  },
+  "compact_motion": {
+    "full_bytes": 46722510,
+    "compact_bytes": 984759,
+    "roundtrip_pre_update_exact": true,
+    "retained_rows": 505,
+    "current_installed_cold_replay_pass": false
+  },
+  "calibration": {
+    "required_training_windows": 50,
+    "scheduled_batches": 26,
+    "completed_training_batches": 0,
+    "independent_required_pairs": 207,
+    "candidate_required_pairs": 19,
+    "previous_independent_passed_pairs": 205,
+    "previous_candidate_passed_pairs": 13,
+    "original_3409_exclusion_preserved": true,
+    "numerical_policy_ast_equal": true,
+    "thresholds_relaxed": false,
+    "new_calibration_sealed": false
+  },
+  "update": {
+    "identity": {
+      "ClientVersion": "2000947",
+      "ServerVersion": "2000947",
+      "PatchVersion": "1.41.9.9",
+      "ProductName": "cs2",
+      "appID": "730",
+      "ServerAppID": "2347773",
+      "SourceRevision": "11255919",
+      "VersionDate": "Nov 18 2026",
+      "VersionTime": "16:23:55"
+    },
+    "modules": {
+      "client.dll": {
+        "path": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\bin\\win64\\client.dll",
+        "bytes": 39141528,
+        "sha256": "9E0FD6AA19A8CB491C45AE5E9CE3D13716892A42C578E0C4911CF9C3FFAA67EE"
+      },
+      "server.dll": {
+        "path": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\bin\\win64\\server.dll",
+        "bytes": 34545816,
+        "sha256": "4983C4C6C4B2CC1BA30EB94CC58BC88E92F8AD542A7C42CAD6803522A38AED16"
+      },
+      "engine2.dll": {
+        "path": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\bin\\win64\\engine2.dll",
+        "bytes": 7457432,
+        "sha256": "604E3D5420023826991C7C0AC575229B39E505912F7AE0D5EA5B82900970F79E"
+      },
+      "animationsystem.dll": {
+        "path": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\bin\\win64\\animationsystem.dll",
+        "bytes": 9328792,
+        "sha256": "C5CEC50FBBB125DAECBC0FB2676B2D0C42CA17BA9F8529765BEB5F3E42E16A17"
+      },
+      "cs2.exe": {
+        "path": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\bin\\win64\\cs2.exe",
+        "bytes": 2968216,
+        "sha256": "3020E5EE5D625BEBB971E7A853ACF9BC3C70F77ADE540FFC2A04EE2669280BA2"
+      },
+      "steam.inf": {
+        "path": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\steam.inf",
+        "bytes": 190,
+        "sha256": "EF185CF5BC62BCD148FF766C49145D37AFD79E6D7BEA5A035513BE9CDE25A5C3"
+      }
+    },
+    "span_counts": {
+      "same": 4693,
+      "changed": 674,
+      "unassigned_module": 0
+    },
+    "named_field_counts": {
+      "same": 402,
+      "changed": 0,
+      "missing": 0
+    },
+    "unique_relocated_fragment_candidates": 9,
+    "full_abi_port_qualified": false,
+    "native_capture_admitted": false,
+    "old_installed_evidence_cold_replay_refuses": true
+  },
+  "retention": {
+    "scratch_root": "D:\\demoparser\\.scratch\\demo-upgrader",
+    "frames_saved": 0,
+    "new_runtime_copies": 0,
+    "current_reference_raw_parents_retained": true,
+    "reason": "Current typed raw observations and compact source-aware audits remain necessary for cold replay and the next build port. No successful replacement calibration exists; preserve original demos and frozen failed evidence."
+  },
+  "next_steps": [
+    "Port full retained function/CFG, vtable, global and primitive evidence to 2000947; preserve historical 2000946 profiles and schedule.",
+    "Version capture and source-aware audits for the new installed build and qualify a small complete genuine numeric control before scheduling all 50 training windows.",
+    "Record a genuinely fresh independent source and preflight all nine eligible windows; seal policy and calibration, then require all 207 independent pairs before unchanged C1 full 19 pairs.",
+    "Continue full original body/weapon fidelity, AWP/SAS-knife grips, opening/prefix/clip/topology generation, first-person/HUD, all weapon mechanics/economy/skins/map/material/audio/renderer checks.",
+    "Integrate qualified stages into upgrade_demo.py, test/commit production source and prove independent older matches. User decides promotion."
+  ],
+  "all_owned_sessions_closed": true,
+  "conversion_qualified": false,
+  "promoted": false,
+  "goal_status": "active"
+}

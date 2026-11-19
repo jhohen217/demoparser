@@ -1,3 +1,19 @@
+# Installed target 2000947 — native capture port required
+
+`SOURCE_ROLES_BUILD_TRANSITION_PROGRESS.json` is the current checkpoint. Steam updated the installed client to **2000947 / 1.41.9.9 / revision 11255919**. The first sealed training batch refused its old installed-module identity and closed its owned process. It collected no poses. No subsequent batch ran and no new calibration passed.
+
+The client and server hashes changed; engine2, animationsystem and cs2.exe retain the previous hashes. Static triage checks all **402 retained named fields** with unchanged offsets. Of 5,367 overlapping retained byte spans/instructions, 4,693 match and 674 differ at their old sites. All nine distinct changed fragments of at least 24 bytes have unique masked candidate locations, including the QAngle kernel `0x1740140 -> 0x17401a0` and task-vector fragments `0x12f354e -> 0x12f35ae`, `0x12f369e -> 0x12f36fe`. This is a port map, not full-function, data, ABI or native qualification. Do not relabel old profiles or simply change their hashes.
+
+The source-reference implementation is checkpointed: original roster/source angles remain separate from the actually played candidate, with complete typed native-row/epoch proof and exact zero-offset history clocks. The offline original-r22/C1 check preserves all 6,565 explicit packet clocks and 92 selected eye/body-angle vectors despite pawn class 41 becoming 38. Compact motion reports reconstruct every original native row and source annotation, reducing the checked 505-row reference from 46,722,510 to 984,759 bytes. New calibrator/comparer versions retain the original numerical policies and full 207/19 scopes. **98 focused tests pass**, and all 23 new source files parse.
+
+The final pre-update source-aware body/eye/scene/combined reference reports remain preserved. A fresh cold dataset check now refuses because its historical primitive proof references the overwritten 2000946 installed DLL. Record that refusal honestly; do not call it a new cold pass or relax the current-build guards. Retain the earlier reports and frozen policy as historical evidence.
+
+**Next:** port and independently verify complete functions, vtables, globals, schema primitives and loaded-module witnesses for 2000947, then version the collector/audit chain and run a small complete genuine control. Only after that create a new declared training schedule for all 50 windows, seal calibration and require a genuinely fresh eligible independent full 207-pair pass before unchanged C1's full 19-pair gate. Preserve the old 205/207 failure, exclusion3409, C1 13/19, four raw metric families, eligibility, limits and all full upgrader requirements below. Candidate native source-role execution is still unqualified. ERROR model repair is integrated; renderer/black props/light and the full converter remain open. Nothing promoted; goal active.
+
+No frames, injection, memory writes, copied runtime trees or C: scratch. All work stays on Dockcase. Current raw parents and compact reports remain required because no replacement calibration has qualified. Source/model peer remains inactive; no Valorant chat contacted.
+
+---
+
 # Installed target 2000946
 
 ## Scene selector gap resolved; source-sampled seam dataset prototype checked
