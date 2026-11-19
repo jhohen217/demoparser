@@ -1,0 +1,94 @@
+{
+  "schema": "sealed120-reference-calibration-progress.2000947.v1",
+  "target_build": 2000947,
+  "recorded_at_unix_ns": 1795071336808880200,
+  "previous_checkpoint": {
+    "path": "D:\\demoparser\\DemoWriter\\reports\\current-native-pose-2000946-20261118\\PITCH_SOURCE_PREFLIGHT_2000947.json",
+    "bytes": 5835,
+    "sha256": "AE2FDC8BD71BF0184402692CE549A5B1CE2D709002F6B7B2C42BC044D70A3C25"
+  },
+  "source_checkpoint": "ccc35edf",
+  "goal_active": true,
+  "converter_qualified": false,
+  "promoted": false,
+  "reference_ancestry_check": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\normal-pitch-complete120-ancestry-check-2000947-v1.json",
+    "bytes": 80595,
+    "sha256": "9D2913B97CE4F10E0C2C03EB5EC9C25FFB5FCA6674FBF48F05582D1DDD990168"
+  },
+  "reference_source_context_coverage": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\normal-pitch-complete120-source-context-coverage-2000947-v1.json",
+    "bytes": 8255,
+    "sha256": "882ED042A0F05644D3D8431AE9075A7AD69245B88D53686413DE5B85A538D8E6"
+  },
+  "all_prior110_references_preserved": true,
+  "total_reference_windows": 120,
+  "reference_entries": 62,
+  "new_pitch_pairs_in_fast_group": 126,
+  "calibration_design": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ground-reference-full120-validation-2000947-v1.design.json",
+    "bytes": 114727,
+    "sha256": "78A85EAFA9554F9E5AAD15B81EB83DDF9612636289D2994CD5F87223829848BF"
+  },
+  "calibration_attempt": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ground-reference-full120-validation-2000947-v1.calibration-attempt.json",
+    "bytes": 1581,
+    "sha256": "1DDBDCF89E2AC842F07F91C9B26A45E180309A349809456E09068C21756C966C"
+  },
+  "calibration": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ground-reference-full120-validation-2000947-v1.calibration.json",
+    "bytes": 291778,
+    "sha256": "6DC9C9A13578C62D7C2FB142F87391D25BB76D52CE857A84E4910C20414EB3B5"
+  },
+  "sealed_at_unix_ns": 1795071092871788800,
+  "original_settled_limits_and_witnesses_exact": true,
+  "covered_pairs_by_domain": {
+    "settled_grounded>settled_grounded": 1294,
+    "landing_recovery>landing_recovery": 1890
+  },
+  "calibration_sealed_before_independent_processes": true,
+  "old_failed110_attempt_preserved": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ground-context-full110-validation-2000947-v1.calibration-attempt.json",
+    "bytes": 2086,
+    "sha256": "CF74E3F4195B47D52BCD56B247ED0A395A5A664424849AF911080E1B13194763"
+  },
+  "new_landing_input_plan": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ground-conditioned-fresh-landing-source-2000947-v5.plan.json",
+    "bytes": 19111,
+    "sha256": "B240C1A307C976764C3B264102D29556CBC2D6E20BF16BF810C32211DD6DFD1F"
+  },
+  "new_landing_source_preflight": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ground-conditioned-fresh-landing-source-2000947-v5.preflight.json",
+    "bytes": 30415,
+    "sha256": "EBDE5E44BC80FC3F74E5BACDAA5E094CA9C5A470F6D5D265B65D50C5026D8AD5"
+  },
+  "new_landing_source_selection": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ground-conditioned-fresh-landing-source-2000947-v5.selection.json",
+    "bytes": 10487,
+    "sha256": "E9D529707BE0320B55FFEA79AD60331744AABB67C752EB912D7BE5609C24E00C"
+  },
+  "independent_scope_each": 207,
+  "candidate_scope": 19,
+  "independent_settled_capture_running": true,
+  "independent_settled_exec_session": 52013,
+  "independent_capture_attempt_future_path": "D:\\demoparser\\.scratch\\demo-upgrader\\ground-reference-full120-validation-2000947-v1.settled-capture-attempt.json",
+  "independent_landing_capture_started": false,
+  "new_candidate_started": false,
+  "original207_of207_and_candidate15_of19_preserved": true,
+  "tests": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\complete-reference-ancestry-focused-tests-2000947-v1.json",
+    "bytes": 4327,
+    "sha256": "337097BC83986C7327D2A5D8AA3D066D54B43D700AC99D3429602DA14F22563B"
+  },
+  "focused_tests_passed": 228,
+  "frames_saved": 0,
+  "all_new_work_on_dockcase": true,
+  "retention_reason": "All120current native reference parents and source histories are required for complete cold replay. Preserve canonical originals/current inputs and compact reports;no frames or per-attempt runtime trees.",
+  "next_actions": [
+    "Poll exactexec52013and actualprocess state. It is the fresh settled9window native capture after the120calibration seal. Do not restart completed source/reference jobs or treat observation timeout as terminal.",
+    "After native closes0,run audit_history_control_2000947_v3 with the settled capture plan and original angle-design. In parallel,next owned landing native capture may run after actual lane check;record numeric only.",
+    "For each control run ground_context_seam_policy_v4 compare with the same sealed120design/calibration. Require complete207settled and207landing,allsource/history joins,full32labels/min64samples and every required C1sourcegroup in the landing focus.",
+    "Only after both complete fresh gates pass,run unchangedC1withdeclaredcandidateplan,exact428start/full19focus/allthreecriticalpairs. Saveallfourrawmetrics and allfailures;no scopes/thresholds/bones/contextrequirements may change.",
+    "Continue all broader source-pose/body/grip/weapon/FP/presentation/lighting/prediction1/fullplayback/seeks/events/independentoldmatch/productionintegration/userpromotion requirements. Calibration or scopedseams do not establish full conversion."
+  ]
+}

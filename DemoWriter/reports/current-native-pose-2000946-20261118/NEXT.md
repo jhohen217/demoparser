@@ -1,3 +1,17 @@
+# Installed target2000947 — complete120reference calibration sealed; fresh control running
+
+`SEALED120_REFERENCE_PROGRESS_2000947.json` is the current checkpoint. All120reference windows cold-check with every ancestor retained. The ten pitch additions supply **126actual native source-sampled landing pairs** in the formerly absent fast-Aim group. All required C1source groups now meet30pairreference coverage. Generic ancestry helpers derive parent totals,retain exact source/producers/settings and reject missing,changed or undeclared windows;no more hardcoded100/110replacement. The complete62-entry ancestry check proves original50pluslanding50plusyaw10pluspitch10.
+
+**Calibration sealed successfully:** `.scratch/demo-upgrader/ground-reference-full120-validation-2000947-v1.calibration.json`,SHA6DC9C9A13578C62D7C2FB142F87391D25BB76D52CE857A84E4910C20414EB3B5. Coveredpairs1294settled/1890landing;every original settled count,limit and maximum witness is exact. The old110coverage refusal stays failed. Fourmetrics,30/group,80/domain,1.1factor,allowances,bins and full207/207/19scopes remain. This is reference calibration,not source-pose/renderer/converter qualification.
+
+Fresh landingV5source closes0and preflight selects full9windows/207pairs. Its fixed multi-rate pitch impulses16,32,64,128,192,240were declared before independent native poses and source-forecast all five C1Aim groups. V4source was narrower;it is retained and native-unseen. New policy requires every C1source group toactually pass within the landing control focus;207passing pairs without context coverage cannot admit C1.
+
+**Fresh settled control native capture is running:**exec **52013**,future attempt receipt `.scratch/demo-upgrader/ground-reference-full120-validation-2000947-v1.settled-capture-attempt.json`. Its process starts after the seal. Poll actualhandle/process;never restart on observation timeout. After close0,run all seven audits and PolicyV4compare. Landing native may run in parallel with CPUaudit after real lane check. Require both complete207gates before unchangedC1full19/allthreecriticalpairs. No new C1run yet;original207/207and15/19remain.
+
+**228tests pass**,including ASTproof of unchanged capture/audit/numeric code and recursive120/130window ancestry checks. Current helpers/schedules/data are pinned;do not edit frozen source toextendfuturecoverage. AllworkonDockcase,numeric only,no frames,injection,engine calls,memory writes or runtime trees. Alloriginal full upgrader requirements below remain;goal active,unqualified,nothing promoted.
+
+---
+
 # Installed target2000947 — pitch sources closed; ten new references source-selected
 
 `PITCH_SOURCE_PREFLIGHT_2000947.json` is the current checkpoint. **All pitch source recordings close0**;exec57777is terminal. Their typed source fields prove eyepitch moves3.45/3.94degrees while bodypitch stays0. Packet-space relativeAim bin5counts are193and206 across the two pools;the ten source-selected windows contain125such source observations. The help query says no registered pitch command,but actual source fields establish the input moved. **These counts do not qualify native-sampler coverage.** No native pitch poses,independent control poses or new C1run have started;no calibration exists.
