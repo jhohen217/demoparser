@@ -1,0 +1,246 @@
+{
+  "schema": "source-recoil-tick-repair-progress.2000947.v1",
+  "saved_at_unix_ns": 1795089411063402800,
+  "goal_status": "active",
+  "previous_goal_turn": "no progress:status-only response about known ERROR-model fix;revalidated existing reports",
+  "current_goal_turn": "progress:whole-timeline typed recoil tick repair,4native captures,source/native binding and nonzero-velocity cache checks,16tests,duplicate/temporary export cleanup",
+  "prior_checkpoint": {
+    "path": "D:\\demoparser\\DemoWriter\\reports\\current-native-pose-2000946-20261118\\RECOIL_EVALUATOR_PROGRESS_2000947.json",
+    "bytes": 5827,
+    "sha256": "5833FBEA39E79B842931508D686435DDED2AD470A1CE659786F78B2DE9055654"
+  },
+  "evidence": [
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\recoil-schema-transition-2000947-v1\\inspection.json",
+      "bytes": 30504,
+      "sha256": "202AB11DDB078463A0D60BCA7CB96903C259809CADD684EFC6F6A5A13F1E40A9"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-recoil-base-tick-repair-2000947-v1\\refusal.json",
+      "bytes": 1563,
+      "sha256": "F6209EAAA945F1A4AD611645EF3DC8FD54DA09C0C2715B85990AC15A010DF60C"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-recoil-base-tick-repair-2000947-v1\\builder-before-checkpoint-count-fix.py",
+      "bytes": 13573,
+      "sha256": "2C53BAD3BEB90D12B31A65154FD4E865EFBBF01848C5F616CC344C43F6B12E23"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-recoil-base-tick-repair-2000947-v1\\raw-target-tick-occurrences.json",
+      "bytes": 934,
+      "sha256": "BD3917AEEE489FDE591BB1C9572A4A0E17EBDCCFE8B10C83099A295ADA048874"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-recoil-base-tick-repair-2000947-v2\\result.json",
+      "bytes": 52859,
+      "sha256": "DD310CC1E1E05475C4E5B4F4BD1B4E9C18D166627CE1BC3F200B68816384593E"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-recoil-base-tick-repair-2000947-v2\\schedule.json",
+      "bytes": 62795,
+      "sha256": "84FE08EB98BF53F0E94A09803DFDAB8CC43CF301F4D25496CA50C3FC64EDC0F6"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\native-recoil-tick-binding-2000947-v1.policy.json",
+      "bytes": 4483,
+      "sha256": "EF3DC3EB1B2BBB70E6068A3E0B3A93A34AC0F9A706D3160B61F446AD22511F5E"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\native-recoil-tick-binding-2000947-v1.audit.json",
+      "bytes": 128954,
+      "sha256": "456FC1C1441B9DC2A87BE68B9290795859D307BC486E89E524DE45EDB1C6F1C7"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\native-recoil-tick-binding-2000947-v2.policy.json",
+      "bytes": 5455,
+      "sha256": "0BDA6A92AFDA2ABFD402CA7F8B5D9F1625AD1BC0D3298C3555B1B13D44F11ED6"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\native-recoil-tick-binding-2000947-v2.audit.json",
+      "bytes": 2403609,
+      "sha256": "BD3D9467A2C3F427AA915D9E181CA1334731840F45F0AC9154D8C1868D11EB20"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\native-recoil-tick-running-label-diagnostic-2000947-v1.json",
+      "bytes": 423,
+      "sha256": "43FAC0C5F15EF449CE99229D1AE5C0B1E27C92427C808D54729AABB0D3DA0B48"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-recoil-base-tick-known-error-audit-2000947-v1\\result.json",
+      "bytes": 38027,
+      "sha256": "7AA4F19F7D1B82FBD6E203158350869D35A34737668767A0AB029EBC8FC4CC17"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-recoil-repair-retirement-2000947-v1.plan.json",
+      "bytes": 4295,
+      "sha256": "163C6F619D40B084134F99C195D6C46C5C3CD363F6C27675463CD0F4BCBE6C65"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-recoil-repair-retirement-2000947-v1.result.json",
+      "bytes": 3848,
+      "sha256": "A9B58FD6AF07C6D2C60F88CE6D8461A6EB2113878E190E7FAD64391E34775392"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\native-recoil-tick-retention-2000947-v1.json",
+      "bytes": 3097,
+      "sha256": "D4FE95DDEA145A75F7B3C6AD753C847D8495ECB6021AEF433275F82A7DC29481"
+    }
+  ],
+  "candidate": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-recoil-base-tick-repair-2000947-v2\\candidate.dem",
+    "bytes": 23750981,
+    "sha256": "8B8204238AF28075F956FBC0687CB74901F1F3FF332BC667AA554535C955F26A"
+  },
+  "parent": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\earlier-source-body-candidate-2000947-v1\\candidate.dem",
+    "bytes": 23749399,
+    "sha256": "6A3D2DE2575A931C4D652C081860086682E2D3717D4F2B49E03C484E612A4756"
+  },
+  "original": {
+    "path": "D:\\_codex_migration\\demo-upgrader-20261028\\portable\\drive-D\\December24\\1-000c7846-8d63-4884-9805-223186f7018d_r22.dem",
+    "bytes": 21434325,
+    "sha256": "0B21DFAEBA3FE50AB26F3F548D6D6B2DB8639627BEAE370D9930A628B8B180E8"
+  },
+  "source_tick_field": "CCSPlayerPawn.m_aimPunchTickBase",
+  "target_tick_field": "CCSPlayerPawn.CCSPlayer_AimPunchServices.m_predictableBaseTick",
+  "source_path": [
+    126
+  ],
+  "target_path": [
+    106,
+    0
+  ],
+  "scheduled_writes": 275,
+  "resident_readbacks": 275,
+  "raw_occurrences": 285,
+  "unchanged_complementary_fields": 2161284,
+  "events_preserved": 768,
+  "native_gate_pass": true,
+  "native_summary": [
+    {
+      "role": "parent",
+      "paused_binding": {
+        "observed": {
+          "3502": 0,
+          "3841": 0
+        },
+        "expected": {
+          "3502": 140153,
+          "3841": 140235
+        },
+        "passed": false
+      },
+      "running_coverage": {
+        "minimum": 16,
+        "windows": [
+          {
+            "tick": 3502,
+            "running_observations": 291
+          },
+          {
+            "tick": 3841,
+            "running_observations": 500
+          }
+        ],
+        "passed": true
+      },
+      "observations": 793,
+      "distinct_nonzero_velocity_states": 8,
+      "velocity_coverage_pass": true,
+      "cache_components_pass": true,
+      "component_comparisons": 613782,
+      "bit_exact_components": 613782,
+      "maximum_absolute_error": 0.0,
+      "selected_clock_branch_pass": true,
+      "entry_gate_pass": true
+    },
+    {
+      "role": "repaired",
+      "paused_binding": {
+        "observed": {
+          "3502": 140153,
+          "3841": 140235
+        },
+        "expected": {
+          "3502": 140153,
+          "3841": 140235
+        },
+        "passed": true
+      },
+      "running_coverage": {
+        "minimum": 16,
+        "windows": [
+          {
+            "tick": 3502,
+            "running_observations": 500
+          },
+          {
+            "tick": 3841,
+            "running_observations": 500
+          }
+        ],
+        "passed": true
+      },
+      "observations": 1002,
+      "distinct_nonzero_velocity_states": 8,
+      "velocity_coverage_pass": true,
+      "cache_components_pass": true,
+      "component_comparisons": 612582,
+      "bit_exact_components": 612582,
+      "maximum_absolute_error": 0.0,
+      "selected_clock_branch_pass": true,
+      "entry_gate_pass": true
+    }
+  ],
+  "all_repaired_native_base_ticks_match_source_at_observed_packet_labels": {
+    "observations": 1002,
+    "mismatches": 0,
+    "not_generation_clock_equivalence": true
+  },
+  "known_error_model_matches": 0,
+  "old_camera_tick_export_correction": "Older reader decoded signedGameTick_t as U32 and doubled it;current pinned typed reader reads I32(140170) in unchanged original source. Do not infer a128Hz camera clock from that old export.",
+  "previous_genuine_pitch_yaw_control_scope": "Jump/landing/draw/view punch;not firearm shots. This turn adds actual nonzero-velocity old-source cache states,not old/new math equivalence.",
+  "tests": {
+    "passed": 16,
+    "exit_code": 0,
+    "modules": [
+      "test_source_recoil_tick_repair_v1",
+      "test_source_recoil_tick_native_v1",
+      "test_native_recoil_velocity_2000947_v1",
+      "test_recoil_cache_values_2000947_v1"
+    ]
+  },
+  "fixture": {
+    "path": "D:\\demoparser\\DemoWriter\\reports\\current-native-pose-2000946-20261118\\RECOIL_NONZERO_VELOCITY_NATIVE_FIXTURES_2000947.json",
+    "bytes": 5962,
+    "sha256": "044CC8DCBA5F86D17D3F5D4DE977063C90E4B64DD59BC61D878B67FC05962F70"
+  },
+  "native_runs_this_turn": 4,
+  "all_owned_processes_closed": true,
+  "all_settings_aliases_source_runtime_restored": true,
+  "live_jobs": [],
+  "frames_saved": 0,
+  "process_memory_writes": 0,
+  "engine_function_calls": 0,
+  "dll_injection": false,
+  "retired_files": 8,
+  "freed_generated_bytes": 23834449,
+  "drive_free_bytes": 310403874816,
+  "historical_references_rewritten": false,
+  "C2_full130_19_207_results_unchanged": true,
+  "C3_inherits_C2_native_seam_qualification": false,
+  "old_build_recoil_transfer_qualified": false,
+  "source_generation_clock_qualified": false,
+  "native_camera_punch_qualified": false,
+  "black_props_lighting_qualified": false,
+  "whole_converter_qualified": false,
+  "promoted": false,
+  "next_steps": [
+    "Declare a C3 successor native regression with original full130 references,controls and unchanged19pair criteria;do not relabel C2 evidence as C3",
+    "Bind actual source packet/world/generation clocks,pause inputs and DamageReact bypass;qualify old-build recoil semantics before Aim recipe emission",
+    "Cover all earlier rapid-view/airborne/initial-impact/lateral source groups and independently validate generated fields and native poses",
+    "Complete original source clip/time/topology/opaque,body,weapon/action/lifecycle/FP/HUD/economy/skin/map/material/audio/lighting rules",
+    "Normal prediction1,full-match playback/seeks/events,independent old matches,upgrade_demo.py integration/testing/source commits",
+    "User decides promotion after complete qualification"
+  ]
+}
