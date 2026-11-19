@@ -1,0 +1,602 @@
+{
+  "schema": "complete-history-and-training-collection-progress.2000947.v1",
+  "installed_build": 2000947,
+  "references": {
+    "previous_checkpoint": {
+      "path": "D:\\demoparser\\DemoWriter\\reports\\current-native-pose-2000946-20261118\\CORE_HISTORY_PORT_PROGRESS_2000947.json",
+      "bytes": 15729,
+      "sha256": "F240D1C87917CA49088BED123726F5F15C688DF197F3CCF20734529117143E39"
+    },
+    "qualified_diagnostic_plan": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\combined-history-control-2000947-v4.plan.json",
+      "bytes": 5797,
+      "sha256": "1BAA2426153FED9833E12B5CEF2528D9E74ACF389EE9467307412C571A1F89EA"
+    },
+    "qualified_diagnostic_observation": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\combined-history-control-2000947-v4\\result.json",
+      "bytes": 24562264,
+      "sha256": "58ADBE9D4708D7D06D89EAF8DE438BC6B13B8F03EC088F5FB6B7C5A30F16E401"
+    },
+    "qualified_diagnostic_complete_audits": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\combined-history-control-2000947-v4.audit-result.json",
+      "bytes": 12742,
+      "sha256": "B831193FA7D2B81FBF17D48191C5F311F7106A6C86478A3ABA1E09C7FFB57E31"
+    },
+    "sealed_training_schedule": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-sampled-ak-draw-2000947-v1.training-schedule.json",
+      "bytes": 52981,
+      "sha256": "0952A9060A71827719944F1ADFE52CA73DDF2EC817199627BB63733042953045"
+    },
+    "completed_training_cohort": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-sampled-ak-draw-2000947-v1.cohort-result.json",
+      "bytes": 9106,
+      "sha256": "D4777F437F8883FB1DBDACA3D443CC1B58ADAA3A752EB61C686A3A7600872E06"
+    },
+    "full_training_collection_summary": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-sampled-ak-draw-2000947-v1.training-collection-summary.json",
+      "bytes": 29282,
+      "sha256": "33EF82CBB597FBBED1B3195C5D0B90989CCB9FF9192E2EB7B66F7E1521389F34"
+    },
+    "focused_tests": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\complete-training-port-focused-tests-2000947-v1.json",
+      "bytes": 3057,
+      "sha256": "7985D406B4C5A8DFADC5DF9B69FB8E235C87D54681481DAA3C3E15719F16FD0C"
+    },
+    "clock_schema_port": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\observer-clock-schema-binding-port-2000947-v1.json",
+      "bytes": 3662,
+      "sha256": "BBB309B479833C87D646D52BFE5423D650DC17C58AAE292CAC34E1D3EEBC06FF"
+    },
+    "body_binding_refusal": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\history-audit-body-binding-correction-2000947-v1\\refusal.json",
+      "bytes": 3496,
+      "sha256": "C9DD4D8EBF7433135F1394A65779BA6116B5585553570E8D5311FDBAD1991005"
+    },
+    "preroll_stability_refusal": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\history-preroll-stability-correction-2000947-v1\\refusal.json",
+      "bytes": 2210,
+      "sha256": "62762EE3949EBBF989C49A60C8519AA978F0ACEFDD4CFB570ACF154707457CF2"
+    },
+    "genuine_recorder_cpu_port": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\genuine-recorder-source-port-2000947-v1.json",
+      "bytes": 3366,
+      "sha256": "9A5992D4BC8ADE7CC083954DA97E24187DC8A645E76D82100359A84622083075"
+    },
+    "fresh_independent_recording_plan_not_run": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-sampled-fresh-independent-source-2000947-v1.plan.json",
+      "bytes": 19443,
+      "sha256": "040ACE2815AAD42C4FE262008C227BF4F33F898D810387CA6D7EEDB31F1FAE51"
+    },
+    "prepared_admission_only_equivalence": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\fresh-source-admission-only-proof-2000947-v1.json",
+      "bytes": 2234,
+      "sha256": "737CA0A055EA28817F5CD770D0DE3403064135CC4B022B03429B012B85BFF7C1"
+    },
+    "superseded_raw_retirement_manifest": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\combined-history-control-retirement-2000947-v1.manifest.json",
+      "bytes": 1350,
+      "sha256": "FB6655DFC5809BDF48F245CE9D2CE853435D9B3C01010C8C356020BFB893FCBD"
+    },
+    "superseded_raw_retired_summary": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\combined-history-control-2000947-v1.retired-summary.json",
+      "bytes": 2986831,
+      "sha256": "DB6C4260403D338289DA7D1EE27DD9FC72C762653E03760C063F18249CF930FA"
+    },
+    "superseded_raw_retirement_verified": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\combined-history-control-retirement-2000947-v1.verified.json",
+      "bytes": 927,
+      "sha256": "C6CFBCB57C72FAA6253615FE15FE4A26E15AEDC5D89EE76E5144F1E48BF7FC8B"
+    }
+  },
+  "source_files": [
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\audit_body_pose_history_v8.py",
+      "bytes": 16267,
+      "sha256": "461EE1DC5A0AEA77BA32F7FB7341470E9B4EC7436F5AA7471D347B7DA3B423AB"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\audit_combined_pose_phase_v5.py",
+      "bytes": 10068,
+      "sha256": "4FEF54F3EB17023AFAFFCAB22D0F3B9AECBE0E06E37EB713D0100FCF95BE2BE8"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\audit_component_state_epochs_v4.py",
+      "bytes": 9194,
+      "sha256": "F3BB60BC7A9A3EFC1EB3B0FD5390711308EF4D8E4CE046BF41805E3ABB65AF08"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\audit_history_control_2000947_v1.py",
+      "bytes": 4336,
+      "sha256": "2E94AE39C34D85A1AFF531E963B9077721DD3485316EF957D8E63BF5E2D1D41D"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\audit_native_recipe_epochs_v4.py",
+      "bytes": 10841,
+      "sha256": "FF531E26EAA3244292602BF473A84C700B7FA97AA28DF25E08F89B0DF337E767"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\audit_qangle_history_v9.py",
+      "bytes": 11859,
+      "sha256": "75D06612B6A415AF7C8EE16D956B0B9596F74C64421770AFB25A0D014CC6EC84"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\audit_running_pose_components_v8.py",
+      "bytes": 22156,
+      "sha256": "75877E7255099FDFF4E3161570FE4F64C950FE5BE3B8F6EB642F89B63D0131DE"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\audit_scene_rotation_history_v5.py",
+      "bytes": 12351,
+      "sha256": "D35B9CB9F485BF1F95309433A6748CF4DEDD8DA2B349F253E28FCA236CC88CD8"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\calibrate_component_observer_seams_v5.py",
+      "bytes": 8316,
+      "sha256": "E8EFD5FAE12B85B627F8B267934A9B346DB333936693C662563B1375F5361174"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\calibrate_component_observer_seams_v6.py",
+      "bytes": 8316,
+      "sha256": "1FCB3B8455DA0A2CC221417642E104F280F12C0E8C8B71429F1EB103E8B62E7F"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\capture_equivalence_2000947_v1.py",
+      "bytes": 2987,
+      "sha256": "0F68E8093B97DCBCC1BA20557F4006D704785C3929C8963B3D4D96416CC21664"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\capture_source_roles_v2.py",
+      "bytes": 5546,
+      "sha256": "AC1A5B4355959477B0AB9828DB3BC4BCAE7F8B45E51FE692A32459065A874F72"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\compare_component_observer_seams_v5.py",
+      "bytes": 9225,
+      "sha256": "38C10EE9E52E80051655F24C0B47256372BCB3C9EFA6364922D7ECD231C96C6B"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\compare_component_observer_seams_v6.py",
+      "bytes": 9225,
+      "sha256": "A770073377CC4CFC48D7E2424FC061184926BAE78C67DA839DD20359BDBCDE67"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\component_seam_dataset_v7.py",
+      "bytes": 8302,
+      "sha256": "D9FA71F9AF19FE4A92D83F620446D4AC1A3625AB908F5173E825D2F3F8DE74BD"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\component_seam_dataset_v8.py",
+      "bytes": 2156,
+      "sha256": "2F5077A742AD7C770BE17FFD11C99EFFB504178B41F798F0261E437978CD9C51"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\component_seam_epoch_proof_v7.py",
+      "bytes": 7233,
+      "sha256": "8001ECC8970C9E7D1BD8D56CDB6721795D746E31205796E8875DA93FB0CAEBE0"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\component_source_direction_metrics_2000947_v1.py",
+      "bytes": 2336,
+      "sha256": "2B3165B2D682644B989C183E34524DC3403BBB64633FCAB3BE8602CFE8B3B2E5"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\capture_planned_weapon_control_2000947_v9.py",
+      "bytes": 1440,
+      "sha256": "99B7CE0E2745C31908376982D3B8C1DB159CBD7910A5436B2F8C5EE27B5EE4A8"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\capture_readonly_pose_2000947_v2.py",
+      "bytes": 3574,
+      "sha256": "37115AFEB587040032CD93C35FB703F3EBFD294DC892D138A55A36BA54C9C86C"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\capture_readonly_pose_2000947_v3.py",
+      "bytes": 3646,
+      "sha256": "057A92C84C632BD4C89C872109D905CC8D91EA2B2587D9B73B4E66E8AF511E8E"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\capture_readonly_pose_2000947_v4.py",
+      "bytes": 3646,
+      "sha256": "AD8322BD49B28E2122A90A6D394FB023E2E7BD3A6E0C2282846FE1472BE54F8A"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\capture_readonly_pose_2000947_v5.py",
+      "bytes": 3690,
+      "sha256": "ADD4F1B6CAA243FB8571771EF0D70D16111EB284EEEF32DC87B6749AC62854DE"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\normal_step_preroll_2000947_v2.py",
+      "bytes": 3833,
+      "sha256": "D12A67BF20A2784C7CC559CC0E209194B93B6C7966E7DD2A6D40280EF5205316"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\normal_step_preroll_2000947_v3.py",
+      "bytes": 2349,
+      "sha256": "B8B098F1BC81B90D489FD07561D4F3EAF87B1AB6FEBB29457F1472D327BC37A7"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\normal_step_preroll_2000947_v4.py",
+      "bytes": 2538,
+      "sha256": "64296A7EFCA18E810792DBBB90FCB3F6C82D2A4001C4D3D246459BF1746C0568"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\owned_demo_prediction_2000947_v1.py",
+      "bytes": 1703,
+      "sha256": "020B0A62CD6EDD9020217043313D07F56738EFF9B26ECE4D5EB77CA84C0BD22B"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\planned_command_phase_2000947_v1.py",
+      "bytes": 2819,
+      "sha256": "E76042AAD703B226355D9B15A7B31FD188D8C416F9D1C9E1ABEBDE456F9D2012"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\planned_weapon_control_2000947_v9.py",
+      "bytes": 8295,
+      "sha256": "29D6278B11343F22CDF35F5F0F978753DA035510DC7F3E584ED77FF7D12164B5"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\prepare_combined_history_port_2000947_v1.py",
+      "bytes": 5359,
+      "sha256": "6DF34AAE03269A396DDA473186827AA0CE1C97A98D85D2A52F83D2C8FC2CE494"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\prepare_genuine_recorder_2000947_v1.py",
+      "bytes": 1800,
+      "sha256": "815B2AAE97A4F5921A742AF09430C7187217981C3DF63C23878725DC9CCEE5DD"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\procedural_eye_inputs_2000947_v1.py",
+      "bytes": 3966,
+      "sha256": "70B5A2C2531C6183E9225C128DFC18889A30122AF83F5B2AA948FBC49DE857DB"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\qangle_history_records_2000947_v1.py",
+      "bytes": 2126,
+      "sha256": "73F5D5418E0C4162EEA2F93827A1C5C3BC55480E94085D10FD04A80713FEF2CA"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\qualify_simulation_primitive_types_2000947_v1.py",
+      "bytes": 6114,
+      "sha256": "D88D6EC3C2353CACCE986CE75D2A41D5743F9D711E2F06AFE88CD0ED50C607A4"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_body_pose_history_2000947_v3.py",
+      "bytes": 8786,
+      "sha256": "CB528A3F667C0D3CD4301BF1DF6228E46B19ED92F9C56DE05F2A791C5B0D8ADB"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_body_pose_history_2000947_v4.py",
+      "bytes": 3495,
+      "sha256": "2B11B05517A22CACE5B3D1675F197C00041439DEFC36520D27D7445423564E44"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_clocked_pose_2000947_v1.py",
+      "bytes": 1690,
+      "sha256": "9E6A063E9603082577985D8A7C567301A5260854E1B74A8D533E57796F917A0E"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_combined_pose_phase_2000947_v1.py",
+      "bytes": 5949,
+      "sha256": "3D0C0A4CB14BBA4F0CCC9238EE13731659E567D65577318771DAF93D8B0EBF08"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_combined_pose_phase_2000947_v2.py",
+      "bytes": 3136,
+      "sha256": "BF57A258ECAFA8D6387284B49B2D84CB541CAE65BE44CDCC1C3642A491426E76"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_combined_pose_phase_2000947_v3.py",
+      "bytes": 463,
+      "sha256": "33C13328975A9EF54E0A15F138ADD1F9488F9F42DE8E0D260073714E0A5D952A"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_combined_pose_phase_2000947_v4.py",
+      "bytes": 5346,
+      "sha256": "EB1F67200DBF044958B426072985F83F6C8D69560C009F45CBCB5F72AF02F12D"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_combined_pose_phase_2000947_v6.py",
+      "bytes": 4713,
+      "sha256": "F6634EE3D8DDDFA4C00570A055405E5539097975B90ADE012EC5D4A215DD1555"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_component_epochs_2000947_v1.py",
+      "bytes": 3859,
+      "sha256": "7C3753CCCE5D071C2433CC43F74740647FC3337EB22A94CFA9A3D834CF50495F"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_control_trace_2000947_v1.py",
+      "bytes": 2123,
+      "sha256": "1867DD1838BF82541CC7FC4569F0A20C859925BC156E8871DDBA44044FC514DE"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_prediction_state_2000947_v1.py",
+      "bytes": 3267,
+      "sha256": "F2AD81A22DCD9584765D956841BCF6FF387CB3943B5A8C5F3705A480A432192F"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_recipe_epoch_2000947_v1.py",
+      "bytes": 3040,
+      "sha256": "EB847AEBE9D5724E1545FFC8AE1EAE2294F692B549E5776B02B90D534C1649AA"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_task_wire_state_2000947_v1.py",
+      "bytes": 2497,
+      "sha256": "9E92F80AA6B40939737658247BA28DA9A7D975151A701B679BC339FA5E5DEDB8"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_typed_component_epochs_2000947_v1.py",
+      "bytes": 1154,
+      "sha256": "F107F61C9CADC2760C4A63841B2280EE31B9771E9FC94AB253B01AE75B831A59"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_weapon_identity_2000947_v1.py",
+      "bytes": 3797,
+      "sha256": "5F3BF97970A2441F48F77AA940B1885C8C73D4DE8685BFCEB38CE3DD9633D6D7"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\test_combined_history_port_2000947_v1.py",
+      "bytes": 2217,
+      "sha256": "A63964E8C4DB5255985FE16FADCF3079FAB6C918474722C94BE15987E1068512"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\test_fresh_source_admission_2000947_v1.py",
+      "bytes": 1580,
+      "sha256": "42AF1EE7E6CEE18960DFADABF46A114603F52762E5C6F1C58A7FA42381383CAE"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\test_genuine_recorder_2000947_v1.py",
+      "bytes": 1097,
+      "sha256": "C654F53C9D51E9505F75E916AF9CCA4CF6C3558718175CC6BED965131C974AF3"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\test_normal_step_preroll_2000947_v3.py",
+      "bytes": 2179,
+      "sha256": "2A8C41A220B3325735C898A3F5899D2B5CB84B4C26B42C1C19EB84802D29D769"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\test_normal_step_preroll_2000947_v4.py",
+      "bytes": 2179,
+      "sha256": "CA853156177D827267C04ECB58365CB1AD5FE7C4D0488653B4A0173C410E6D39"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\validate_recorded_reference_2000947_v1.py",
+      "bytes": 5609,
+      "sha256": "33AB4308544B2A4EC22B1A29DFBD08B3DA91CE0551CA704F55B78EDFA9769FF2"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\interpolate_qangle_history_2000947_v1.py",
+      "bytes": 1365,
+      "sha256": "880F09FF33A82C95F1BD0670FB65799CF47420A6BD9817F1FFBE4F69B2A56A28"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\native_qangle_blend_2000947_v1.py",
+      "bytes": 2119,
+      "sha256": "7CE0A6B733D03FFFD061018B8D1C6E7B55142A473F0A6F0DBF8347A3543AE095"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\native_reference_binding_2000947_v1.py",
+      "bytes": 2448,
+      "sha256": "DAE612F915945217EB47D892C4793FFF6119C67646031EF9C95803C525D1817F"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\observer_time_seam_metrics_v2.py",
+      "bytes": 3591,
+      "sha256": "01E6C1356BD6E36503FA740CAB61DB63E835231539DEC77BE4B968D8BA67E202"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\paired_clock_sampling_diagnostic_2000947_v1.py",
+      "bytes": 2518,
+      "sha256": "1A4816D9DD2AFA1E89E3C99772B89598AD0DEB2AE622F7BF5B67A05AEFEF808C"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\port\\prepare_clock_metric_port_2000947_v1.py",
+      "bytes": 5230,
+      "sha256": "027C2AC6F9F863F0D40A564713143837384BC3649046186CF63DD019B5B0E60D"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\port\\prepare_history_audits_2000947_v1.py",
+      "bytes": 6679,
+      "sha256": "E67914D5547AD040EBA884EE27BB7ADB4CDD82BC0DB5D13600B53F2B8C12BF9F"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\port\\prepare_seam_policy_2000947_v1.py",
+      "bytes": 5219,
+      "sha256": "E0F0863C0A758D598AA43908CC09E5056CA868AFAA6D184357A6C042804AEE01"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\port\\prove_source_admission_equivalence_2000947_v1.py",
+      "bytes": 3084,
+      "sha256": "7EBFFB163CEE97EC2FC2A8A9DC8D0EA6138EA5A85FE60539BB1554E301D91590"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\port\\prove_weapon_identity_2000947_v1.py",
+      "bytes": 1552,
+      "sha256": "1D99743510C6B8E83A921711B7FFF8C98E35DE86DE1338C77C01529375AD334C"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\weapon_identity_2000947.json",
+      "bytes": 3847,
+      "sha256": "AA86DF6B6BA6DC6A6607C62F11E3579D37BF638655B532A4E17F8D03A300C976"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\qangle_replay_policy_v4.py",
+      "bytes": 1545,
+      "sha256": "8B8C39464F3E2266452E2ACDEF3F0158FD1D29B8E89337108EE743A73B242A18"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\qualify_component_identity_epoch_v3.py",
+      "bytes": 11893,
+      "sha256": "3D5AD344234D3A7D9F774BB444C3581BCD839445D7B5E97B899D40BBDA1DB4A1"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\replay_body_pose_history_2000947_v1.py",
+      "bytes": 3247,
+      "sha256": "CD23812C7CCDD7A08ECF5C740B1D51093AFA95FD3DF4D444C3603F55819DC75D"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\replay_scene_rotation_history_v3.py",
+      "bytes": 3731,
+      "sha256": "713017743429AC5C5D042C85253FD283999BA4D3FD241AC97A92AF5727450780"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\replay_scene_rotation_history_v4.py",
+      "bytes": 2900,
+      "sha256": "A76B0914ECECDC3F95B91C4A381C2FC0A1FE54B9F7B411A53C9003F5F49518B6"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\run_source_sampled_training_v2.py",
+      "bytes": 5984,
+      "sha256": "E70F038577F67C0166BB2222DDDCF53F1F48DBFC7E5D4485C128CC4ECF6E7A90"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\source_sampled_aim_2000947_v1.py",
+      "bytes": 2246,
+      "sha256": "A0AC233E15E587C5A2EEB80DE4C9862FA6C3ECFAE9B5E8CD5F78DB973D2DC32C"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\source_sampled_aim_v3.py",
+      "bytes": 1822,
+      "sha256": "34D9A81224EC3933FEFFE172AB61A52E340EF5F6FC63AE8607C6FA8053D2CB88"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\source_sampled_validation_plan_v2.py",
+      "bytes": 1654,
+      "sha256": "AEBB63B6CABA1920729B2B3300B442093C84CC3100FFECD7B62601F198D7AA2F"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\test_capture_source_roles_2000947_v1.py",
+      "bytes": 4900,
+      "sha256": "FC85DB14713DFA6C9B7F0D866D95EC3ED5B035E59238E7F8F44EA5394AA1CAE0"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\test_clock_metric_port_2000947_v1.py",
+      "bytes": 2093,
+      "sha256": "1F0BFA1E965623AFCCF08F08F5AD8F05156767C62136EDF3E4D1CA56404EE27F"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\test_component_seam_epoch_proof_2000947_v1.py",
+      "bytes": 1746,
+      "sha256": "7B8FECB8FC3C2EDFF3677ED618F049C48323DED5FDDADF2949C97BD734FAF55A"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\test_history_audit_port_2000947_v1.py",
+      "bytes": 2668,
+      "sha256": "A4AD8869F6794F7B15A956595E67D3E973C9EF30C3DC3F5CA1DE75FCCCEF06CB"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\test_seam_policy_port_2000947_v1.py",
+      "bytes": 1079,
+      "sha256": "B37CA0AFB613F6FC20F9E412DB1C90A0ACC4F10123B6D212B0B198DC6A96DEB3"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\verify_procedural_eye_geometry_2000947_v1.py",
+      "bytes": 4528,
+      "sha256": "E6A9F9CF5CF7B49522FE6931B4136DEF52BC0FA1D4B419D9B68288BDFDADB89F"
+    }
+  ],
+  "focused_tests_passed": 159,
+  "native_diagnostic": {
+    "labels": [
+      1967,
+      1998
+    ],
+    "running_samples": 254,
+    "all32labels_present": true,
+    "body_replay_bit_exact": 254,
+    "eye_history_source_points_exact": 1702,
+    "scene_snapshot_source_points_checked": 3226,
+    "scene_interpolation_cache_quaternions_bit_exact": 192,
+    "secondary_newest_reset_rows_compatible": 62,
+    "actual_reset_calls_instrumented": false,
+    "paused_actor_errors_retained": 1,
+    "paused_actor_poses_qualified": false,
+    "body_physical_twist_processing_reproduced": false
+  },
+  "calibration_collection": {
+    "windows": 50,
+    "batches": 26,
+    "requested_running_labels": 1600,
+    "accepted_frames": 12670,
+    "native_replay_summary": {
+      "body_bit_exact": 12670,
+      "body_source_tick_matches": 161013,
+      "eye_source_points_exact": 79260,
+      "eye_unmodelled_rows": 0,
+      "scene_source_points_checked": 161013,
+      "scene_interpolation_cache_exact": 12670,
+      "scene_secondary_reset_compatible": 0,
+      "scene_unmodelled_rows": 0
+    },
+    "eligible_pairs": 1348,
+    "groups": 16,
+    "covered_groups": 7,
+    "covered_pairs": 1294,
+    "minimum_group_pairs": 30,
+    "minimum_total_covered_pairs": 80,
+    "exclusions": {
+      "post_seek_settling": 200,
+      "recent_eye_angle_jump": 2
+    },
+    "all94sealed_inputs_unchanged": true,
+    "numerical_limits_changed": false,
+    "calibration_sealed": false,
+    "independent207run": false,
+    "candidate19run": false
+  },
+  "acquisition_corrections": [
+    "Bind body replay to the rebuilt current native profile; arithmetic AST unchanged.",
+    "Explicitly pause and observe a stable source start, preserving the exact two-tick ending guard.",
+    "Re-raise ported preroll refusal using the shared host exception class, enabling its original bounded five-attempt exact-reseek loop. Never shift the target or pause late."
+  ],
+  "clock_metric_binding": {
+    "reason": "The historical rate parser rejected the current annotation tag despite the identical paired-clock layout.",
+    "capture_code_untouched": true,
+    "formats_explicitly_bound": [
+      "2000946.v1",
+      "2000947.v1"
+    ],
+    "time_and_rate_formulas_ast_unchanged": true,
+    "current_complete_source_phase_loader_unchanged": true,
+    "updated_dataset": "component_seam_dataset_v8.py",
+    "updated_calibrator": "calibrate_component_observer_seams_v6.py",
+    "updated_comparer": "compare_component_observer_seams_v6.py"
+  },
+  "fresh_source_intake": {
+    "recorder_cpu_prepared": true,
+    "recorder_native_qualified": false,
+    "recording_generated": false,
+    "v5_wrapper_prepared": true,
+    "v5_measurement_ast_matches_v4_except_source_admission": true,
+    "v5_seam_admitted": false,
+    "genuine_schema2000947_requires_new_admission": true,
+    "warning": "V4 training deliberately stays sealed. Its historical source validator admits genuine2000945/2000946 only. Do not run a fresh2000947receipt through V4, relabel a recording, mutate sealed V4 inputs, or silently normalize collector identities."
+  },
+  "retention": {
+    "frames_saved": 0,
+    "per_attempt_runtime_copies": 0,
+    "cohort_numeric_inputs_required": true,
+    "reason": "All50current-build canonical measurements and replay reports are required for cold calibration/held-out verification. After qualification, use an explicitly byte-verified lossless archive/replacement rather than accumulating obsolete attempts.",
+    "superseded_raw_bytes_removed": 24368241,
+    "compact_old_metrics_and_clocks_bytes": 2986831,
+    "retirement_scope": "Old prototype same-source32label raw graph dump only; retrospective body252rows exact, complete newer same-window diagnostic preserved. No global collector/source-pose qualification implied."
+  },
+  "next_steps": [
+    "Integrate the prepared genuine2000947source intake without modifying the sealed V4 training code. V5 differs only in pre-launch recording admission and dependency pins (AST proof). Native-validate V5 and explicitly version epoch/motion/role/body/eye/scene/phase/dataset identities for it.",
+    "For comparing V4 training with the admission-only V5 successor, require an explicit proven measurement-equivalence adapter before calibration seal. Preserve actual recorded wrapper identities and all controls/metrics; alternatively recapture under one strictly identical collector. Never rewrite report metadata or weaken pairing.",
+    "Record the prepared genuinely fresh current-build SourceTV source. Derive its actual recorded player name; do not assume NotJimmy. Source-only preflight15windows, choose first3eligible repetitions per case before any pose validation, and require all9windows/207pairs.",
+    "Build and seal the current dataset/clock-compatible calibration using all50windows, unchanged30/80floors, factor1.1 and .001/.01allowances. Then run all207fresh independent pairs. Do not run C1 until that gate passes.",
+    "Only after independent qualification, run unchanged C1 start428/full437..455focus including448>449,449>450,450>451. Preserve old205/207, exclusion3409 and C1 13/19.",
+    "Continue original body/weapon pose fidelity, AWP/SAS-knife grip/attachment, opening/full recipe generation, first-person/HUD, weapon mechanics/economy/skins/map/material/audio/renderer work; integrate qualified stages into upgrade_demo.py, commit production source and prove independent older matches. User decides promotion.",
+    "Current captures force cl_demo_predict0. Verify normal/default prediction behavior separately before final production qualification; do not treat this scoped capture gate as that proof."
+  ],
+  "all_owned_cs2_sessions_closed": true,
+  "conversion_qualified": false,
+  "promoted": false,
+  "goal_status": "active",
+  "capture_prediction_scope": {
+    "actual": 0,
+    "restored_default": 1,
+    "default_prediction_playback_qualified": false
+  }
+}
