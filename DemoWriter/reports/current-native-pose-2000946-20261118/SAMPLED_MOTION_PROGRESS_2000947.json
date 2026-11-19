@@ -1,0 +1,1608 @@
+{
+  "schema": "sampled-motion-clock-progress.2000947.v1",
+  "created_utc": "2026-11-19T16:23:48.162852+00:00",
+  "previous_checkpoint": {
+    "path": "D:\\demoparser\\DemoWriter\\reports\\current-native-pose-2000946-20261118\\LANDING_CAUSAL_PROGRESS_2000947.json",
+    "bytes": 24872,
+    "sha256": "70C5C1A6FC3DB03542ED9309E3024D4556E27C24DC6C641440EEB6050450F835"
+  },
+  "goal_status": "active",
+  "full_objective_unchanged": true,
+  "installed_build": 2000947,
+  "candidate": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\window-precache-path-repair-2000947-v1\\candidate.dem",
+    "bytes": 23750717,
+    "sha256": "F97D82CB909111BC7F6730A63FEAA672E2C067A493DE10C10D39BA5B3CDA23B5"
+  },
+  "candidate_bytes_changed": false,
+  "evidence": {
+    "policy.json": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\sampled-motion-full130-backtest-2000947-v3\\policy.json",
+      "bytes": 19050,
+      "sha256": "B5B99DBFBE379216E958E177B06DC9973BD67A3BE2E05E09FFDC68E626FE5A3C"
+    },
+    "execution.json": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\sampled-motion-full130-backtest-2000947-v3\\execution.json",
+      "bytes": 118726,
+      "sha256": "33144BA50374B656FB1F7C5FBBD28A6DD01DB6261D482D232769FF79B7D7AA88"
+    },
+    "calibration.json": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\sampled-motion-full130-backtest-2000947-v3\\calibration.json",
+      "bytes": 243140,
+      "sha256": "054D74D5EF6938B17E2BE93F07077BE1C6D69F8186B0DE788A49B833CF0B16C5"
+    },
+    "summary.json": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\sampled-motion-full130-backtest-2000947-v3\\summary.json",
+      "bytes": 12539,
+      "sha256": "EEBE1F303F17CA02F1C7463E73FDD64D833E14FF815FD886615593A340DFBA32"
+    },
+    "settled-control.comparison.json": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\sampled-motion-full130-backtest-2000947-v3\\settled-control.comparison.json",
+      "bytes": 1649759,
+      "sha256": "EC04C4112536B22A40312237EA9530B83C9C17BCA276761E38653BDD2C327F23"
+    },
+    "landing-control.comparison.json": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\sampled-motion-full130-backtest-2000947-v3\\landing-control.comparison.json",
+      "bytes": 1818753,
+      "sha256": "065D8F0A961507F3D622FD528BD2096E0065D70FDEC5FC219FD665E43C7E889E"
+    },
+    "candidate.comparison.json": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\sampled-motion-full130-backtest-2000947-v3\\candidate.comparison.json",
+      "bytes": 198793,
+      "sha256": "89C90C96B5B6B683F0FBF14A320041985FE34CEBBC392B8CFF29C0FF73BFEC31"
+    },
+    "source-support.json": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\sampled-motion-full130-backtest-2000947-v3\\source-support.json",
+      "bytes": 208687,
+      "sha256": "9155C5D5DCF21129312A6C2230C4DD76A1457E15C5D04A5D4A2A15E6C4ED3451"
+    },
+    "consistency.json": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\sampled-motion-full130-backtest-2000947-v3\\consistency.json",
+      "bytes": 41196,
+      "sha256": "2B3D11E633954807CEE9F467B93589E7E8F902255D4FA9687C76430DA36EFD13"
+    },
+    "consistency-after-retirement.json": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\sampled-motion-full130-backtest-2000947-v3\\consistency-after-retirement.json",
+      "bytes": 41476,
+      "sha256": "007D4F0C2D19696B53D168AC78BBFA5839174AFDB8EFE1600381322FA92DFB92"
+    },
+    "query-retirement.json": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\sampled-motion-full130-backtest-2000947-v3\\query-retirement.json",
+      "bytes": 23199,
+      "sha256": "0CBD724362DF83452EC177EF89DDC05C25A4B1A686CFD6E1049FD9138CBDC6F6"
+    }
+  },
+  "sources": [
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\source_scene_origin_v1.py",
+      "bytes": 5593,
+      "sha256": "E8866C29FA055FB2288D5DD764912462738F70575BD8905A3402AC3000935A6A"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\audit_sampled_root_motion_v1.py",
+      "bytes": 8986,
+      "sha256": "2A9CE743B7EFC8DFF0295BFB006F299A6F312554A6130A31B39088ABF51D2B47"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\audit_sampled_planar_motion_v1.py",
+      "bytes": 3536,
+      "sha256": "09C7F0044D46A5F5A58368B8F27707026EDCDB57BD3D93365B32DBB4A7098D18"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\audit_sampled_setter_motion_v1.py",
+      "bytes": 6663,
+      "sha256": "C86D32540D67292621F46CF27FBB6E0C2FAAA94DDAE64E6F00D65A1DDD8DD579"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\sampled_motion_seam_dataset_v1.py",
+      "bytes": 3989,
+      "sha256": "4B3C7F0AEBF64448AC5653CD8305D2DD0705C51D5C9A4C0568BA6284BF855721"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\backtest_sampled_motion_scope_v1.py",
+      "bytes": 14871,
+      "sha256": "B88C6BA60345A2C90BC45C2A0DC7009FF47B70562DFC4B10AC2DB5F6F31A110F"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\audit_sampled_motion_source_support_v1.py",
+      "bytes": 8537,
+      "sha256": "1CCFACAE8B8C3F7BB7BE3DABB6D012FC547AFA0A7B478C7DCD0981BE25559D26"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\check_sampled_motion_backtest_v1.py",
+      "bytes": 7302,
+      "sha256": "59EFA8036C42D361F75FF0AF84ACDAA3F346C38FB368A450396020B3BA14CD7D"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\test_sampled_root_motion_v1.py",
+      "bytes": 8553,
+      "sha256": "B9FF490CA02D08106B215BF1A7AEF5FD75B69648504364F6BD6476C74346193A"
+    }
+  ],
+  "historical_failed_policies_and_sources": [
+    {
+      "version": 1,
+      "policy": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\sampled-motion-full130-backtest-2000947-v1\\policy.json",
+        "bytes": 7093,
+        "sha256": "E4D33D1FAE12877B6822CAB94E0E159B8F3C7577E1540080902A3358D3247FAB"
+      },
+      "execution": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\sampled-motion-full130-backtest-2000947-v1\\execution.json",
+        "bytes": 466,
+        "sha256": "FE076FBC8E2CC90E4F58E193F133827BFD1F5D4D721B01CF7023F2ADEE55CCF4"
+      },
+      "investigation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\sampled-motion-full130-backtest-2000947-v1\\refusal-investigation.json",
+        "bytes": 1672,
+        "sha256": "266469431426C613594C151E38420721A01261BB393715C0110CC99FB25DCAC2"
+      },
+      "dataset_at_seal": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\sampled-motion-full130-backtest-2000947-v1\\dataset-at-seal.py",
+        "bytes": 3566,
+        "sha256": "8DB425047097E0C888DE7F02CDE9748D6CEE7762143CC61D847012841429634D"
+      },
+      "driver_at_seal": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\sampled-motion-full130-backtest-2000947-v1\\driver-at-xyz-seal.py",
+        "bytes": 13175,
+        "sha256": "54B5BBC4301CCB0C526DFFBBC6B936F7A9AD32D7C63C261628A66F7C9C7BB31F"
+      }
+    },
+    {
+      "version": 2,
+      "policy": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\sampled-motion-full130-backtest-2000947-v2\\policy.json",
+        "bytes": 7490,
+        "sha256": "7BB469883FBCC1E313344F7B0535AA0E8D7B1878C895F77B86E1C7A16BB64EF8"
+      },
+      "execution": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\sampled-motion-full130-backtest-2000947-v2\\execution.json",
+        "bytes": 20694,
+        "sha256": "A97600FF7405F37FD5E77FD674C6B1325B0B2ABFDE6CB4F934E8E22C53D7607A"
+      },
+      "investigation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\sampled-motion-full130-backtest-2000947-v2\\refusal-investigation.json",
+        "bytes": 1706,
+        "sha256": "2CB9891CE160005808FC706FE85F59DE08298A26D29E262D8592056BD2734E8B"
+      },
+      "dataset_at_seal": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\sampled-motion-full130-backtest-2000947-v2\\dataset-at-seal.py",
+        "bytes": 3766,
+        "sha256": "7BB0419AF4CF76286E7AEFCAAF53B87B887FEA9C2E4ADF0AFC5FD5B9707F0306"
+      },
+      "driver_at_seal": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\sampled-motion-full130-backtest-2000947-v2\\driver-at-planar-exact-seal.py",
+        "bytes": 14024,
+        "sha256": "9D32BEC8D3AD38B0D3AC22B53A1DE8FA8CF860A4B4E020F823CC1177B70F5BC4"
+      }
+    }
+  ],
+  "previous_goal_turn_classification": "no_progress_status_reply; authoritative work revalidated before this continuation",
+  "this_goal_turn_classification": "progress: implemented source-only sampling, complete130-reference cold replay, all retained control/candidate scopes and source support",
+  "source_channel": {
+    "snapshot_checks": 75081,
+    "snapshot_exact": 75081,
+    "cache_checks": 37706,
+    "cache_exact": 37706,
+    "physical_xy_exact": 37697,
+    "physical_checks": 37706,
+    "physical_xy_native_absolute_floor_compatible": 37706,
+    "physical_xyz_exact": 676,
+    "native_absolute_floor": 0.00390625,
+    "all_actual_native_branches": "primary_interpolation",
+    "secondary_reset_translation_native_qualified": false,
+    "provenance": "Source fields alone generate XYZ at the independently selected scene endpoints/fraction. Every selected snapshot and applicable cache is bit-exact. Native positions only verify. Installed subtract/multiply/add channel and origin-write guard/scalar helper bytes checked. The scalar absolute floor is1/256, not a fitted pose allowance. Its imported relative scale is not used.",
+    "limits": "Compatibility is not exact physical translation, setter prior-state replay, source graph generation time or whole-pose accuracy. The physical Z residuals remain recorded without fitting or subtraction."
+  },
+  "frozen_scope": {
+    "recordings": 68,
+    "windows": 130,
+    "boundary_pairs": 4030,
+    "old_all_groups_counts_limits_witnesses_reproduced_exact": true,
+    "all_four_original_metrics_observer_times_exclusions_and_source_packet_facts_unchanged": true,
+    "original_numeric_calibration_constants_unchanged": true,
+    "new_groups_and_limits_recomputed_from_all130_inputs": true,
+    "clarification": "The v3 summary field all_original_groups_and_numeric_constants_preserved denotes exact replay of the historical calibration plus unchanged numeric formulas/constants. The corrected grouping has a distinct tag and recomputed limits; it does not reuse old limits or claim they are identical.",
+    "covered_pairs_by_ground_domain": {
+      "settled_grounded>settled_grounded": 1304,
+      "landing_recovery>landing_recovery": 2155
+    },
+    "retrospective_control_focus": {
+      "settled": 207,
+      "landing": 207,
+      "candidate": 19
+    },
+    "retrospective_control_focus_all_pass": true,
+    "complete_candidate_classifications": {
+      "excluded": 5,
+      "uncovered_reference_group": 5,
+      "within_observer_time_envelope": 20,
+      "outside_observer_time_envelope": 1
+    },
+    "freshness_requirement_met": false,
+    "corrected_source_axis_coverage_qualified": false
+  },
+  "remaining_pairs": [
+    {
+      "pair": [
+        433,
+        434
+      ],
+      "classification": "uncovered_reference_group",
+      "group": "agents/models/tm_phoenix/tm_phoenix.vmdl|weapons/models/ak47/weapon_rif_ak47.vmdl|FB4C9DDB3F4A7E65C4D2BBFB687CC94C9289564D827D5CD129800470EE725DE8|standing|0|state:11>11|motion_clock:original_source_scene_samples.v1|direction:right|sampled_relative_aim_step:6|ground_phase:airborne>landing_recovery",
+      "metrics": {
+        "previous_lifetime_and_models_match": true,
+        "previous_pawn_lifetime_and_model_match": true,
+        "previous_weapon_lifetime_and_model_match": true,
+        "world_root_step": 5.2740837661903,
+        "root_relative_max_bone_step": 90.29733439758716,
+        "root_relative_max_bone": "eye_target",
+        "root_relative_max_angle_degrees": 18.293558548794838,
+        "named_joint_count": 21,
+        "root_relative_max_joint_step": 6.926484901581958,
+        "root_relative_max_joint": "ankle_R",
+        "root_relative_max_joint_angle_degrees": 18.293558548794838,
+        "previous_demo_label": 433,
+        "demo_label": 434,
+        "label_delta": 1
+      },
+      "observer_time": {
+        "raw_metrics": {
+          "root_relative_max_bone_step": 90.29733439758716,
+          "root_relative_max_angle_degrees": 18.293558548794838,
+          "root_relative_max_joint_step": 6.926484901581958,
+          "root_relative_max_joint_angle_degrees": 18.293558548794838
+        },
+        "raw_maximum_bone": "eye_target",
+        "elapsed_global_seconds": 0.015625,
+        "elapsed_nominal_ticks": 1.0,
+        "clock_rounding_error_bound_seconds": 0.000244140625,
+        "clock_rounding_error_fraction": 0.015625,
+        "observer_time_metrics": {
+          "root_relative_max_bone_step_per_observer_tick": 90.29733439758716,
+          "root_relative_max_angle_degrees_per_observer_tick": 18.293558548794838,
+          "root_relative_max_joint_step_per_observer_tick": 6.926484901581958,
+          "root_relative_max_joint_angle_degrees_per_observer_tick": 18.293558548794838
+        },
+        "eligible": true,
+        "refusals": [],
+        "wall_clock_diagnostics": [],
+        "wall_clock_used_as_denominator": false,
+        "metric_count": 4,
+        "all_bone_maximum_retained": true,
+        "raw_metrics_changed": false,
+        "bone_evaluation_timestamp_qualified": false,
+        "classification_produced": false,
+        "production_gate_qualified": false
+      },
+      "source_sampled_motion": {
+        "planar_step_per_server_tick": 2.6724309733213043,
+        "world_step_per_server_tick": 5.2740837661903,
+        "movement_relative_body_degrees": -122.05065044675511,
+        "origin": [
+          2039.4647216796875,
+          -2199.74853515625,
+          -415.5
+        ],
+        "previous_origin": [
+          2036.8326416015625,
+          -2199.285888671875,
+          -410.953125
+        ],
+        "elapsed_nominal_ticks": 1.0,
+        "units": "Source scene-channel displacement per nominal1/64s of observed time; not graph generation time",
+        "native_positions_used_as_input": false
+      },
+      "reference_group_pairs": 0,
+      "metric_limits": null,
+      "source_support": {
+        "target": {
+          "pair": [
+            433,
+            434
+          ],
+          "source_packet_label": 434,
+          "source_eye": [
+            4.3825073,
+            143.50134,
+            0.0
+          ],
+          "source_body": [
+            0.0,
+            116.83789,
+            0.0
+          ],
+          "eye_yaw_step_per_observer_tick": 0.0,
+          "scene_yaw_step_per_observer_tick": 5.1412353515625,
+          "source_sampler_driver": "eye_unchanged_scene_rotated",
+          "relative_aim": {
+            "elapsed_nominal_ticks": 1.0,
+            "yaw_step_per_observer_tick": 5.1412353515625,
+            "pitch_step_per_observer_tick": 0.0
+          },
+          "aim_rate": 5.126192989560365,
+          "aim_bin": 6,
+          "speed": 2.6724309733213043,
+          "speed_bin": 0,
+          "direction": -122.05065044675511,
+          "direction_sector": "right",
+          "ground_domain": "airborne>landing_recovery",
+          "landing_age": 0.0
+        },
+        "classification": "uncovered_reference_group",
+        "coarse_source_pairs": 0,
+        "same_axis_signed_sector_pairs": 0,
+        "same_source_sampler_driver_pairs": 0,
+        "early_matching_driver_pairs": 0,
+        "same_axis_bounds": {
+          "speed": null,
+          "direction": null,
+          "landing_age": null,
+          "eye_yaw_step_per_observer_tick": null,
+          "scene_yaw_step_per_observer_tick": null
+        },
+        "matching_driver_bounds": {
+          "speed": null,
+          "direction": null,
+          "landing_age": null,
+          "eye_yaw_step_per_observer_tick": null,
+          "scene_yaw_step_per_observer_tick": null
+        },
+        "early_matching_driver_bounds": {
+          "speed": null,
+          "direction": null,
+          "landing_age": null,
+          "eye_yaw_step_per_observer_tick": null,
+          "scene_yaw_step_per_observer_tick": null
+        },
+        "matching_driver_points": []
+      }
+    },
+    {
+      "pair": [
+        434,
+        435
+      ],
+      "classification": "uncovered_reference_group",
+      "group": "agents/models/tm_phoenix/tm_phoenix.vmdl|weapons/models/ak47/weapon_rif_ak47.vmdl|FB4C9DDB3F4A7E65C4D2BBFB687CC94C9289564D827D5CD129800470EE725DE8|standing|0|state:11>11|motion_clock:original_source_scene_samples.v1|direction:right|sampled_relative_aim_step:5|ground_phase:landing_recovery>landing_recovery",
+      "metrics": {
+        "previous_lifetime_and_models_match": true,
+        "previous_pawn_lifetime_and_model_match": true,
+        "previous_weapon_lifetime_and_model_match": true,
+        "world_root_step": 2.5135315572111403,
+        "root_relative_max_bone_step": 83.59611758791752,
+        "root_relative_max_bone": "eye_target",
+        "root_relative_max_angle_degrees": 17.968456088919453,
+        "named_joint_count": 21,
+        "root_relative_max_joint_step": 5.286628679952335,
+        "root_relative_max_joint": "ankle_R",
+        "root_relative_max_joint_angle_degrees": 17.968456088919453,
+        "previous_demo_label": 434,
+        "demo_label": 435,
+        "label_delta": 1
+      },
+      "observer_time": {
+        "raw_metrics": {
+          "root_relative_max_bone_step": 83.59611758791752,
+          "root_relative_max_angle_degrees": 17.968456088919453,
+          "root_relative_max_joint_step": 5.286628679952335,
+          "root_relative_max_joint_angle_degrees": 17.968456088919453
+        },
+        "raw_maximum_bone": "eye_target",
+        "elapsed_global_seconds": 0.015625,
+        "elapsed_nominal_ticks": 1.0,
+        "clock_rounding_error_bound_seconds": 0.000244140625,
+        "clock_rounding_error_fraction": 0.015625,
+        "observer_time_metrics": {
+          "root_relative_max_bone_step_per_observer_tick": 83.59611758791752,
+          "root_relative_max_angle_degrees_per_observer_tick": 17.968456088919453,
+          "root_relative_max_joint_step_per_observer_tick": 5.286628679952335,
+          "root_relative_max_joint_angle_degrees_per_observer_tick": 17.968456088919453
+        },
+        "eligible": true,
+        "refusals": [],
+        "wall_clock_diagnostics": [],
+        "wall_clock_used_as_denominator": false,
+        "metric_count": 4,
+        "all_bone_maximum_retained": true,
+        "raw_metrics_changed": false,
+        "bone_evaluation_timestamp_qualified": false,
+        "classification_produced": false,
+        "production_gate_qualified": false
+      },
+      "source_sampled_motion": {
+        "planar_step_per_server_tick": 2.4694360341171544,
+        "world_step_per_server_tick": 2.5135315572111403,
+        "movement_relative_body_degrees": -126.76071853614405,
+        "origin": [
+          2041.897216796875,
+          -2200.174072265625,
+          -415.96875
+        ],
+        "previous_origin": [
+          2039.4647216796875,
+          -2199.74853515625,
+          -415.5
+        ],
+        "elapsed_nominal_ticks": 1.0,
+        "units": "Source scene-channel displacement per nominal1/64s of observed time; not graph generation time",
+        "native_positions_used_as_input": false
+      },
+      "reference_group_pairs": 0,
+      "metric_limits": null,
+      "source_support": {
+        "target": {
+          "pair": [
+            434,
+            435
+          ],
+          "source_packet_label": 435,
+          "source_eye": [
+            4.3825073,
+            143.50134,
+            0.0
+          ],
+          "source_body": [
+            0.0,
+            121.206665,
+            0.0
+          ],
+          "eye_yaw_step_per_observer_tick": 0.0,
+          "scene_yaw_step_per_observer_tick": 4.75640869140625,
+          "source_sampler_driver": "eye_unchanged_scene_rotated",
+          "relative_aim": {
+            "elapsed_nominal_ticks": 1.0,
+            "yaw_step_per_observer_tick": 4.75640869140625,
+            "pitch_step_per_observer_tick": 0.0
+          },
+          "aim_rate": 4.74249360614088,
+          "aim_bin": 5,
+          "speed": 2.4694360341171544,
+          "speed_bin": 0,
+          "direction": -126.76071853614405,
+          "direction_sector": "right",
+          "ground_domain": "landing_recovery>landing_recovery",
+          "landing_age": 1.0
+        },
+        "classification": "uncovered_reference_group",
+        "coarse_source_pairs": 0,
+        "same_axis_signed_sector_pairs": 0,
+        "same_source_sampler_driver_pairs": 0,
+        "early_matching_driver_pairs": 0,
+        "same_axis_bounds": {
+          "speed": null,
+          "direction": null,
+          "landing_age": null,
+          "eye_yaw_step_per_observer_tick": null,
+          "scene_yaw_step_per_observer_tick": null
+        },
+        "matching_driver_bounds": {
+          "speed": null,
+          "direction": null,
+          "landing_age": null,
+          "eye_yaw_step_per_observer_tick": null,
+          "scene_yaw_step_per_observer_tick": null
+        },
+        "early_matching_driver_bounds": {
+          "speed": null,
+          "direction": null,
+          "landing_age": null,
+          "eye_yaw_step_per_observer_tick": null,
+          "scene_yaw_step_per_observer_tick": null
+        },
+        "matching_driver_points": []
+      }
+    },
+    {
+      "pair": [
+        435,
+        436
+      ],
+      "classification": "uncovered_reference_group",
+      "group": "agents/models/tm_phoenix/tm_phoenix.vmdl|weapons/models/ak47/weapon_rif_ak47.vmdl|FB4C9DDB3F4A7E65C4D2BBFB687CC94C9289564D827D5CD129800470EE725DE8|standing|0|state:11>11|motion_clock:original_source_scene_samples.v1|direction:right|sampled_relative_aim_step:5|ground_phase:landing_recovery>landing_recovery",
+      "metrics": {
+        "previous_lifetime_and_models_match": true,
+        "previous_pawn_lifetime_and_model_match": true,
+        "previous_weapon_lifetime_and_model_match": true,
+        "world_root_step": 2.522475977670784,
+        "root_relative_max_bone_step": 76.49880350776954,
+        "root_relative_max_bone": "eye_target",
+        "root_relative_max_angle_degrees": 16.404281048447537,
+        "named_joint_count": 21,
+        "root_relative_max_joint_step": 5.691053860791007,
+        "root_relative_max_joint": "ankle_R",
+        "root_relative_max_joint_angle_degrees": 16.404281048447537,
+        "previous_demo_label": 435,
+        "demo_label": 436,
+        "label_delta": 1
+      },
+      "observer_time": {
+        "raw_metrics": {
+          "root_relative_max_bone_step": 76.49880350776954,
+          "root_relative_max_angle_degrees": 16.404281048447537,
+          "root_relative_max_joint_step": 5.691053860791007,
+          "root_relative_max_joint_angle_degrees": 16.404281048447537
+        },
+        "raw_maximum_bone": "eye_target",
+        "elapsed_global_seconds": 0.015625,
+        "elapsed_nominal_ticks": 1.0,
+        "clock_rounding_error_bound_seconds": 0.000244140625,
+        "clock_rounding_error_fraction": 0.015625,
+        "observer_time_metrics": {
+          "root_relative_max_bone_step_per_observer_tick": 76.49880350776954,
+          "root_relative_max_angle_degrees_per_observer_tick": 16.404281048447537,
+          "root_relative_max_joint_step_per_observer_tick": 5.691053860791007,
+          "root_relative_max_joint_angle_degrees_per_observer_tick": 16.404281048447537
+        },
+        "eligible": true,
+        "refusals": [],
+        "wall_clock_diagnostics": [],
+        "wall_clock_used_as_denominator": false,
+        "metric_count": 4,
+        "all_bone_maximum_retained": true,
+        "raw_metrics_changed": false,
+        "bone_evaluation_timestamp_qualified": false,
+        "classification_produced": false,
+        "production_gate_qualified": false
+      },
+      "source_sampled_motion": {
+        "planar_step_per_server_tick": 2.522475977670784,
+        "world_step_per_server_tick": 2.522475977670784,
+        "movement_relative_body_degrees": -131.1777024169035,
+        "origin": [
+          2044.381591796875,
+          -2200.61083984375,
+          -415.96875
+        ],
+        "previous_origin": [
+          2041.897216796875,
+          -2200.174072265625,
+          -415.96875
+        ],
+        "elapsed_nominal_ticks": 1.0,
+        "units": "Source scene-channel displacement per nominal1/64s of observed time; not graph generation time",
+        "native_positions_used_as_input": false
+      },
+      "reference_group_pairs": 0,
+      "metric_limits": null,
+      "source_support": {
+        "target": {
+          "pair": [
+            435,
+            436
+          ],
+          "source_packet_label": 436,
+          "source_eye": [
+            4.3825073,
+            143.50134,
+            0.0
+          ],
+          "source_body": [
+            0.0,
+            125.18475,
+            0.0
+          ],
+          "eye_yaw_step_per_observer_tick": 0.0,
+          "scene_yaw_step_per_observer_tick": 4.3687744140625,
+          "source_sampler_driver": "eye_unchanged_scene_rotated",
+          "relative_aim": {
+            "elapsed_nominal_ticks": 1.0,
+            "yaw_step_per_observer_tick": 4.3687744140625,
+            "pitch_step_per_observer_tick": 0.0
+          },
+          "aim_rate": 4.355994513518904,
+          "aim_bin": 5,
+          "speed": 2.522475977670784,
+          "speed_bin": 0,
+          "direction": -131.1777024169035,
+          "direction_sector": "right",
+          "ground_domain": "landing_recovery>landing_recovery",
+          "landing_age": 2.0
+        },
+        "classification": "uncovered_reference_group",
+        "coarse_source_pairs": 0,
+        "same_axis_signed_sector_pairs": 0,
+        "same_source_sampler_driver_pairs": 0,
+        "early_matching_driver_pairs": 0,
+        "same_axis_bounds": {
+          "speed": null,
+          "direction": null,
+          "landing_age": null,
+          "eye_yaw_step_per_observer_tick": null,
+          "scene_yaw_step_per_observer_tick": null
+        },
+        "matching_driver_bounds": {
+          "speed": null,
+          "direction": null,
+          "landing_age": null,
+          "eye_yaw_step_per_observer_tick": null,
+          "scene_yaw_step_per_observer_tick": null
+        },
+        "early_matching_driver_bounds": {
+          "speed": null,
+          "direction": null,
+          "landing_age": null,
+          "eye_yaw_step_per_observer_tick": null,
+          "scene_yaw_step_per_observer_tick": null
+        },
+        "matching_driver_points": []
+      }
+    },
+    {
+      "pair": [
+        456,
+        457
+      ],
+      "classification": "outside_observer_time_envelope",
+      "group": "agents/models/tm_phoenix/tm_phoenix.vmdl|weapons/models/ak47/weapon_rif_ak47.vmdl|FB4C9DDB3F4A7E65C4D2BBFB687CC94C9289564D827D5CD129800470EE725DE8|standing|0|state:11>11|motion_clock:original_source_scene_samples.v1|direction:backward|sampled_relative_aim_step:1|ground_phase:landing_recovery>landing_recovery",
+      "metrics": {
+        "previous_lifetime_and_models_match": true,
+        "previous_pawn_lifetime_and_model_match": true,
+        "previous_weapon_lifetime_and_model_match": true,
+        "world_root_step": 1.6560917184880055,
+        "root_relative_max_bone_step": 8.541728234820761,
+        "root_relative_max_bone": "ball_R",
+        "root_relative_max_angle_degrees": 36.209058882876455,
+        "named_joint_count": 21,
+        "root_relative_max_joint_step": 6.505217250210396,
+        "root_relative_max_joint": "ankle_R",
+        "root_relative_max_joint_angle_degrees": 30.975682166739276,
+        "previous_demo_label": 456,
+        "demo_label": 457,
+        "label_delta": 1
+      },
+      "observer_time": {
+        "raw_metrics": {
+          "root_relative_max_bone_step": 8.541728234820761,
+          "root_relative_max_angle_degrees": 36.209058882876455,
+          "root_relative_max_joint_step": 6.505217250210396,
+          "root_relative_max_joint_angle_degrees": 30.975682166739276
+        },
+        "raw_maximum_bone": "ball_R",
+        "elapsed_global_seconds": 0.015625,
+        "elapsed_nominal_ticks": 1.0,
+        "clock_rounding_error_bound_seconds": 0.000244140625,
+        "clock_rounding_error_fraction": 0.015625,
+        "observer_time_metrics": {
+          "root_relative_max_bone_step_per_observer_tick": 8.541728234820761,
+          "root_relative_max_angle_degrees_per_observer_tick": 36.209058882876455,
+          "root_relative_max_joint_step_per_observer_tick": 6.505217250210396,
+          "root_relative_max_joint_angle_degrees_per_observer_tick": 30.975682166739276
+        },
+        "eligible": true,
+        "refusals": [],
+        "wall_clock_diagnostics": [],
+        "wall_clock_used_as_denominator": false,
+        "metric_count": 4,
+        "all_bone_maximum_retained": true,
+        "raw_metrics_changed": false,
+        "bone_evaluation_timestamp_qualified": false,
+        "classification_produced": false,
+        "production_gate_qualified": false
+      },
+      "source_sampled_motion": {
+        "planar_step_per_server_tick": 1.6560917184880055,
+        "world_step_per_server_tick": 1.6560917184880055,
+        "movement_relative_body_degrees": -165.68562993477974,
+        "origin": [
+          2103.968505859375,
+          -2211.341064453125,
+          -415.96875
+        ],
+        "previous_origin": [
+          2102.402099609375,
+          -2210.803466796875,
+          -415.96875
+        ],
+        "elapsed_nominal_ticks": 1.0,
+        "units": "Source scene-channel displacement per nominal1/64s of observed time; not graph generation time",
+        "native_positions_used_as_input": false
+      },
+      "reference_group_pairs": 78,
+      "metric_limits": {
+        "root_relative_max_bone_step_per_observer_tick": {
+          "reference_maximum": 6.165005432063338,
+          "reference_p95": 6.083903202515629,
+          "limit": 6.782505975269673,
+          "maximum_witness": {
+            "reference_audit": {
+              "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ground-conditioned-native-training-2000947-v1.schedule-batch06.motion.json",
+              "bytes": 991104,
+              "sha256": "00EDA2D6FB9B64F3E51A476A72A4711237297419FFC6B5DBC4AC95D2A0D32622"
+            },
+            "demo_label": 4911,
+            "previous_demo_label": 4910,
+            "raw_metrics": {
+              "root_relative_max_bone_step": 6.165005432063338,
+              "root_relative_max_angle_degrees": 65.87976199464943,
+              "root_relative_max_joint_step": 1.7136670616096874,
+              "root_relative_max_joint_angle_degrees": 9.787144718440382
+            },
+            "elapsed_global_seconds": 0.015625,
+            "elapsed_nominal_ticks": 1.0,
+            "maximum_bone": "eye_target"
+          }
+        },
+        "root_relative_max_angle_degrees_per_observer_tick": {
+          "reference_maximum": 65.87976199464943,
+          "reference_p95": 65.79744211411679,
+          "limit": 72.47773819411438,
+          "maximum_witness": {
+            "reference_audit": {
+              "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ground-conditioned-native-training-2000947-v1.schedule-batch06.motion.json",
+              "bytes": 991104,
+              "sha256": "00EDA2D6FB9B64F3E51A476A72A4711237297419FFC6B5DBC4AC95D2A0D32622"
+            },
+            "demo_label": 4911,
+            "previous_demo_label": 4910,
+            "raw_metrics": {
+              "root_relative_max_bone_step": 6.165005432063338,
+              "root_relative_max_angle_degrees": 65.87976199464943,
+              "root_relative_max_joint_step": 1.7136670616096874,
+              "root_relative_max_joint_angle_degrees": 9.787144718440382
+            },
+            "elapsed_global_seconds": 0.015625,
+            "elapsed_nominal_ticks": 1.0,
+            "maximum_bone": "eye_target"
+          }
+        },
+        "root_relative_max_joint_step_per_observer_tick": {
+          "reference_maximum": 3.491665369346745,
+          "reference_p95": 3.3641433105912166,
+          "limit": 3.8418319062814197,
+          "maximum_witness": {
+            "reference_audit": {
+              "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ground-conditioned-native-training-2000947-v1.schedule-batch21.motion.json",
+              "bytes": 990324,
+              "sha256": "F90D4AFE7D99BC5B61697130307EC71276D87486F4756F97CFB8C25DDF55B058"
+            },
+            "demo_label": 4060,
+            "previous_demo_label": 4059,
+            "raw_metrics": {
+              "root_relative_max_bone_step": 3.6451950579856067,
+              "root_relative_max_angle_degrees": 14.397652696641861,
+              "root_relative_max_joint_step": 3.491665369346745,
+              "root_relative_max_joint_angle_degrees": 12.93139645152413
+            },
+            "elapsed_global_seconds": 0.015625,
+            "elapsed_nominal_ticks": 1.0,
+            "maximum_bone": "ball_R"
+          }
+        },
+        "root_relative_max_joint_angle_degrees_per_observer_tick": {
+          "reference_maximum": 17.314772738488106,
+          "reference_p95": 17.20304371505628,
+          "limit": 19.05625001233692,
+          "maximum_witness": {
+            "reference_audit": {
+              "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ground-conditioned-native-training-2000947-v1.schedule-batch06.motion.json",
+              "bytes": 991104,
+              "sha256": "00EDA2D6FB9B64F3E51A476A72A4711237297419FFC6B5DBC4AC95D2A0D32622"
+            },
+            "demo_label": 4917,
+            "previous_demo_label": 4916,
+            "raw_metrics": {
+              "root_relative_max_bone_step": 5.683532199696728,
+              "root_relative_max_angle_degrees": 18.778376967943462,
+              "root_relative_max_joint_step": 2.7955125990856535,
+              "root_relative_max_joint_angle_degrees": 17.32322721736432
+            },
+            "elapsed_global_seconds": 0.01563262939453125,
+            "elapsed_nominal_ticks": 1.00048828125,
+            "maximum_bone": "eye_target"
+          }
+        }
+      },
+      "source_support": {
+        "target": {
+          "pair": [
+            456,
+            457
+          ],
+          "source_packet_label": 457,
+          "source_eye": [
+            -0.9503174,
+            152.00238,
+            0.0
+          ],
+          "source_body": [
+            0.0,
+            147.22986,
+            0.0
+          ],
+          "eye_yaw_step_per_observer_tick": 0.268951416015625,
+          "scene_yaw_step_per_observer_tick": 0.489990234375,
+          "source_sampler_driver": "eye_changed",
+          "relative_aim": {
+            "elapsed_nominal_ticks": 1.0,
+            "yaw_step_per_observer_tick": 0.221038818359375,
+            "pitch_step_per_observer_tick": 0.0008187294006347656
+          },
+          "aim_rate": 0.2210065058247494,
+          "aim_bin": 1,
+          "speed": 1.6560917184880055,
+          "speed_bin": 0,
+          "direction": -165.68562993477974,
+          "direction_sector": "backward",
+          "ground_domain": "landing_recovery>landing_recovery",
+          "landing_age": 23.015625
+        },
+        "classification": "outside_observer_time_envelope",
+        "coarse_source_pairs": 78,
+        "same_axis_signed_sector_pairs": 1,
+        "same_source_sampler_driver_pairs": 1,
+        "early_matching_driver_pairs": 1,
+        "same_axis_bounds": {
+          "speed": {
+            "minimum": 3.1041919410666576,
+            "maximum": 3.1041919410666576
+          },
+          "direction": {
+            "minimum": -178.60228916164135,
+            "maximum": -178.60228916164135
+          },
+          "landing_age": {
+            "minimum": 23.037353515625,
+            "maximum": 23.037353515625
+          },
+          "eye_yaw_step_per_observer_tick": {
+            "minimum": -0.1837615966796875,
+            "maximum": -0.1837615966796875
+          },
+          "scene_yaw_step_per_observer_tick": {
+            "minimum": -0.07582855224609375,
+            "maximum": -0.07582855224609375
+          }
+        },
+        "matching_driver_bounds": {
+          "speed": {
+            "minimum": 3.1041919410666576,
+            "maximum": 3.1041919410666576
+          },
+          "direction": {
+            "minimum": -178.60228916164135,
+            "maximum": -178.60228916164135
+          },
+          "landing_age": {
+            "minimum": 23.037353515625,
+            "maximum": 23.037353515625
+          },
+          "eye_yaw_step_per_observer_tick": {
+            "minimum": -0.1837615966796875,
+            "maximum": -0.1837615966796875
+          },
+          "scene_yaw_step_per_observer_tick": {
+            "minimum": -0.07582855224609375,
+            "maximum": -0.07582855224609375
+          }
+        },
+        "early_matching_driver_bounds": {
+          "speed": {
+            "minimum": 3.1041919410666576,
+            "maximum": 3.1041919410666576
+          },
+          "direction": {
+            "minimum": -178.60228916164135,
+            "maximum": -178.60228916164135
+          },
+          "landing_age": {
+            "minimum": 23.037353515625,
+            "maximum": 23.037353515625
+          },
+          "eye_yaw_step_per_observer_tick": {
+            "minimum": -0.1837615966796875,
+            "maximum": -0.1837615966796875
+          },
+          "scene_yaw_step_per_observer_tick": {
+            "minimum": -0.07582855224609375,
+            "maximum": -0.07582855224609375
+          }
+        },
+        "matching_driver_points": [
+          {
+            "reference": {
+              "path": "D:\\demoparser\\.scratch\\demo-upgrader\\signed-yaw-native-training-2000947-v1.schedule-batch00.motion.json",
+              "bytes": 978615,
+              "sha256": "FA4A354A5035917765BAA4A6C48C211EEBA414FA3AD714DFD4F5520B6F724397"
+            },
+            "pair": [
+              1127,
+              1128
+            ],
+            "source_packet_label": 1128,
+            "source_eye": [
+              4.3825073,
+              -117.5029,
+              0.0
+            ],
+            "source_body": [
+              0.0,
+              -114.60869,
+              0.0
+            ],
+            "eye_yaw_step_per_observer_tick": -0.1837615966796875,
+            "scene_yaw_step_per_observer_tick": -0.07582855224609375,
+            "source_sampler_driver": "eye_changed",
+            "relative_aim": {
+              "elapsed_nominal_ticks": 1.0,
+              "yaw_step_per_observer_tick": 0.10793304443359375,
+              "pitch_step_per_observer_tick": 0.0
+            },
+            "aim_rate": 0.10761746198221186,
+            "aim_bin": 1,
+            "speed": 3.1041919410666576,
+            "speed_bin": 0,
+            "direction": -178.60228916164135,
+            "direction_sector": "backward",
+            "ground_domain": "landing_recovery>landing_recovery",
+            "landing_age": 23.037353515625
+          }
+        ]
+      }
+    },
+    {
+      "pair": [
+        457,
+        458
+      ],
+      "classification": "uncovered_reference_group",
+      "group": "agents/models/tm_phoenix/tm_phoenix.vmdl|weapons/models/ak47/weapon_rif_ak47.vmdl|FB4C9DDB3F4A7E65C4D2BBFB687CC94C9289564D827D5CD129800470EE725DE8|standing|0|state:11>11|motion_clock:original_source_scene_samples.v1|direction:left|sampled_relative_aim_step:1|ground_phase:landing_recovery>landing_recovery",
+      "metrics": {
+        "previous_lifetime_and_models_match": true,
+        "previous_pawn_lifetime_and_model_match": true,
+        "previous_weapon_lifetime_and_model_match": true,
+        "world_root_step": 0.35278354103573784,
+        "root_relative_max_bone_step": 9.266053307271061,
+        "root_relative_max_bone": "ankle_L",
+        "root_relative_max_angle_degrees": 21.986830824196698,
+        "named_joint_count": 21,
+        "root_relative_max_joint_step": 9.266053307271061,
+        "root_relative_max_joint": "ankle_L",
+        "root_relative_max_joint_angle_degrees": 21.986830824196698,
+        "previous_demo_label": 457,
+        "demo_label": 458,
+        "label_delta": 1
+      },
+      "observer_time": {
+        "raw_metrics": {
+          "root_relative_max_bone_step": 9.266053307271061,
+          "root_relative_max_angle_degrees": 21.986830824196698,
+          "root_relative_max_joint_step": 9.266053307271061,
+          "root_relative_max_joint_angle_degrees": 21.986830824196698
+        },
+        "raw_maximum_bone": "ankle_L",
+        "elapsed_global_seconds": 0.015625,
+        "elapsed_nominal_ticks": 1.0,
+        "clock_rounding_error_bound_seconds": 0.000244140625,
+        "clock_rounding_error_fraction": 0.015625,
+        "observer_time_metrics": {
+          "root_relative_max_bone_step_per_observer_tick": 9.266053307271061,
+          "root_relative_max_angle_degrees_per_observer_tick": 21.986830824196698,
+          "root_relative_max_joint_step_per_observer_tick": 9.266053307271061,
+          "root_relative_max_joint_angle_degrees_per_observer_tick": 21.986830824196698
+        },
+        "eligible": true,
+        "refusals": [],
+        "wall_clock_diagnostics": [],
+        "wall_clock_used_as_denominator": false,
+        "metric_count": 4,
+        "all_bone_maximum_retained": true,
+        "raw_metrics_changed": false,
+        "bone_evaluation_timestamp_qualified": false,
+        "classification_produced": false,
+        "production_gate_qualified": false
+      },
+      "source_sampled_motion": {
+        "planar_step_per_server_tick": 0.35278354103573784,
+        "world_step_per_server_tick": 0.35278354103573784,
+        "movement_relative_body_degrees": 122.68299651765051,
+        "origin": [
+          2103.968017578125,
+          -2211.69384765625,
+          -415.96875
+        ],
+        "previous_origin": [
+          2103.968505859375,
+          -2211.341064453125,
+          -415.96875
+        ],
+        "elapsed_nominal_ticks": 1.0,
+        "units": "Source scene-channel displacement per nominal1/64s of observed time; not graph generation time",
+        "native_positions_used_as_input": false
+      },
+      "reference_group_pairs": 0,
+      "metric_limits": null,
+      "source_support": {
+        "target": {
+          "pair": [
+            457,
+            458
+          ],
+          "source_packet_label": 458,
+          "source_eye": [
+            -0.844574,
+            152.68866,
+            0.0
+          ],
+          "source_body": [
+            0.0,
+            147.73315,
+            0.0
+          ],
+          "eye_yaw_step_per_observer_tick": 0.582550048828125,
+          "scene_yaw_step_per_observer_tick": 0.4945220947265625,
+          "source_sampler_driver": "eye_changed",
+          "relative_aim": {
+            "elapsed_nominal_ticks": 1.0,
+            "yaw_step_per_observer_tick": 0.0880279541015625,
+            "pitch_step_per_observer_tick": 0.053350746631622314
+          },
+          "aim_rate": 0.1029221892167974,
+          "aim_bin": 1,
+          "speed": 0.35278354103573784,
+          "speed_bin": 0,
+          "direction": 122.68299651765051,
+          "direction_sector": "left",
+          "ground_domain": "landing_recovery>landing_recovery",
+          "landing_age": 24.015625
+        },
+        "classification": "uncovered_reference_group",
+        "coarse_source_pairs": 0,
+        "same_axis_signed_sector_pairs": 0,
+        "same_source_sampler_driver_pairs": 0,
+        "early_matching_driver_pairs": 0,
+        "same_axis_bounds": {
+          "speed": null,
+          "direction": null,
+          "landing_age": null,
+          "eye_yaw_step_per_observer_tick": null,
+          "scene_yaw_step_per_observer_tick": null
+        },
+        "matching_driver_bounds": {
+          "speed": null,
+          "direction": null,
+          "landing_age": null,
+          "eye_yaw_step_per_observer_tick": null,
+          "scene_yaw_step_per_observer_tick": null
+        },
+        "early_matching_driver_bounds": {
+          "speed": null,
+          "direction": null,
+          "landing_age": null,
+          "eye_yaw_step_per_observer_tick": null,
+          "scene_yaw_step_per_observer_tick": null
+        },
+        "matching_driver_points": []
+      }
+    },
+    {
+      "pair": [
+        458,
+        459
+      ],
+      "classification": "uncovered_reference_group",
+      "group": "agents/models/tm_phoenix/tm_phoenix.vmdl|weapons/models/ak47/weapon_rif_ak47.vmdl|FB4C9DDB3F4A7E65C4D2BBFB687CC94C9289564D827D5CD129800470EE725DE8|standing|0|state:11>11|motion_clock:original_source_scene_samples.v1|direction:left|sampled_relative_aim_step:1|ground_phase:landing_recovery>landing_recovery",
+      "metrics": {
+        "previous_lifetime_and_models_match": true,
+        "previous_pawn_lifetime_and_model_match": true,
+        "previous_weapon_lifetime_and_model_match": true,
+        "world_root_step": 0.16333080799070857,
+        "root_relative_max_bone_step": 5.514125011113217,
+        "root_relative_max_bone": "ball_L",
+        "root_relative_max_angle_degrees": 22.20955821831748,
+        "named_joint_count": 21,
+        "root_relative_max_joint_step": 5.016704219508058,
+        "root_relative_max_joint": "ankle_L",
+        "root_relative_max_joint_angle_degrees": 9.838999291954297,
+        "previous_demo_label": 458,
+        "demo_label": 459,
+        "label_delta": 1
+      },
+      "observer_time": {
+        "raw_metrics": {
+          "root_relative_max_bone_step": 5.514125011113217,
+          "root_relative_max_angle_degrees": 22.20955821831748,
+          "root_relative_max_joint_step": 5.016704219508058,
+          "root_relative_max_joint_angle_degrees": 9.838999291954297
+        },
+        "raw_maximum_bone": "ball_L",
+        "elapsed_global_seconds": 0.015625,
+        "elapsed_nominal_ticks": 1.0,
+        "clock_rounding_error_bound_seconds": 0.000244140625,
+        "clock_rounding_error_fraction": 0.015625,
+        "observer_time_metrics": {
+          "root_relative_max_bone_step_per_observer_tick": 5.514125011113217,
+          "root_relative_max_angle_degrees_per_observer_tick": 22.20955821831748,
+          "root_relative_max_joint_step_per_observer_tick": 5.016704219508058,
+          "root_relative_max_joint_angle_degrees_per_observer_tick": 9.838999291954297
+        },
+        "eligible": true,
+        "refusals": [],
+        "wall_clock_diagnostics": [],
+        "wall_clock_used_as_denominator": false,
+        "metric_count": 4,
+        "all_bone_maximum_retained": true,
+        "raw_metrics_changed": false,
+        "bone_evaluation_timestamp_qualified": false,
+        "classification_produced": false,
+        "production_gate_qualified": false
+      },
+      "source_sampled_motion": {
+        "planar_step_per_server_tick": 0.16333080799070857,
+        "world_step_per_server_tick": 0.16333080799070857,
+        "movement_relative_body_degrees": 122.08757803559752,
+        "origin": [
+          2103.967529296875,
+          -2211.857177734375,
+          -415.96875
+        ],
+        "previous_origin": [
+          2103.968017578125,
+          -2211.69384765625,
+          -415.96875
+        ],
+        "elapsed_nominal_ticks": 1.0,
+        "units": "Source scene-channel displacement per nominal1/64s of observed time; not graph generation time",
+        "native_positions_used_as_input": false
+      },
+      "reference_group_pairs": 0,
+      "metric_limits": null,
+      "source_support": {
+        "target": {
+          "pair": [
+            458,
+            459
+          ],
+          "source_packet_label": 459,
+          "source_eye": [
+            -0.7917023,
+            153.37497,
+            0.0
+          ],
+          "source_body": [
+            0.0,
+            148.24506,
+            0.0
+          ],
+          "eye_yaw_step_per_observer_tick": 0.6862640380859375,
+          "scene_yaw_step_per_observer_tick": 0.5034332275390625,
+          "source_sampler_driver": "eye_changed",
+          "relative_aim": {
+            "elapsed_nominal_ticks": 1.0,
+            "yaw_step_per_observer_tick": 0.182830810546875,
+            "pitch_step_per_observer_tick": 0.10491901636123657
+          },
+          "aim_rate": 0.2107769392524955,
+          "aim_bin": 1,
+          "speed": 0.16333080799070857,
+          "speed_bin": 0,
+          "direction": 122.08757803559752,
+          "direction_sector": "left",
+          "ground_domain": "landing_recovery>landing_recovery",
+          "landing_age": 25.015625
+        },
+        "classification": "uncovered_reference_group",
+        "coarse_source_pairs": 0,
+        "same_axis_signed_sector_pairs": 0,
+        "same_source_sampler_driver_pairs": 0,
+        "early_matching_driver_pairs": 0,
+        "same_axis_bounds": {
+          "speed": null,
+          "direction": null,
+          "landing_age": null,
+          "eye_yaw_step_per_observer_tick": null,
+          "scene_yaw_step_per_observer_tick": null
+        },
+        "matching_driver_bounds": {
+          "speed": null,
+          "direction": null,
+          "landing_age": null,
+          "eye_yaw_step_per_observer_tick": null,
+          "scene_yaw_step_per_observer_tick": null
+        },
+        "early_matching_driver_bounds": {
+          "speed": null,
+          "direction": null,
+          "landing_age": null,
+          "eye_yaw_step_per_observer_tick": null,
+          "scene_yaw_step_per_observer_tick": null
+        },
+        "matching_driver_points": []
+      }
+    }
+  ],
+  "old_435_436_ankle_step_unchanged": 5.691053860791007,
+  "new_456_457_ankle_step": 6.505217250210396,
+  "source_support_potential_pairs": 3508,
+  "source_support_is_not_pose_admission": true,
+  "tests": {
+    "command": "python -B -m unittest upgrader.test_sampled_root_motion_v1 upgrader.test_landing_causal_probes_v1",
+    "passed": 18,
+    "skipped": 0
+  },
+  "native_execution_this_turn": false,
+  "no_frames_or_runtime_trees_created": true,
+  "no_live_native_or_cpu_job": true,
+  "retention": {
+    "query_retirement": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\sampled-motion-full130-backtest-2000947-v3\\query-retirement.json",
+      "bytes": 23199,
+      "sha256": "0CBD724362DF83452EC177EF89DDC05C25A4B1A686CFD6E1049FD9138CBDC6F6"
+    },
+    "temporary_query_files_removed": 86,
+    "freed_bytes": 23974,
+    "canonical_origin_audits": [
+      {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\sampled-motion-full130-backtest-2000947-v3\\candidate.origins.json",
+        "bytes": 309020,
+        "sha256": "DF4E8467FF369A8D40267513C4E037C3481BC868CA36C59148C5A84217D3F7C9"
+      },
+      {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\sampled-motion-full130-backtest-2000947-v3\\landing-control.origins.json",
+        "bytes": 3250743,
+        "sha256": "AA31A0F414AF3683B9B6C2B4658F0C056333F3A86660B9E5263D995A7B6F692F"
+      },
+      {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\sampled-motion-full130-backtest-2000947-v3\\settled-control.origins.json",
+        "bytes": 3275425,
+        "sha256": "7644860213C1C8CCC5086E9EE76580F93B39CFFDFCDE5A44C5633589E94F46A6"
+      },
+      {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\sampled-motion-full130-backtest-2000947-v3\\training-000.origins.json",
+        "bytes": 740899,
+        "sha256": "07B77ED4B85BA9602EFBC82BD0EF490AF0DAEBDB8137D94D449FD18F18C9A929"
+      },
+      {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\sampled-motion-full130-backtest-2000947-v3\\training-001.origins.json",
+        "bytes": 743115,
+        "sha256": "A03DB87958D16775FF37F23399A9DB9238229A3B3DD1C56B8A60AF419FBDF2C1"
+      },
+      {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\sampled-motion-full130-backtest-2000947-v3\\training-002.origins.json",
+        "bytes": 379379,
+        "sha256": "561B075E965C3EB8BB39BF20185C5D8064A8D6DEECAB0008ECD5D40756586A96"
+      },
+      {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\sampled-motion-full130-backtest-2000947-v3\\training-003.origins.json",
+        "bytes": 745034,
+        "sha256": "E67040149888041B5485DBC172334C2F1EEEA3691C6960F0A719F00520208943"
+      },
+      {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\sampled-motion-full130-backtest-2000947-v3\\training-004.origins.json",
+        "bytes": 746282,
+        "sha256": "BB22242BC0E1EB6CE4E65A53DF5FAC377D7E6F92BCDB23BFDA617FBFCF416EE5"
+      },
+      {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\sampled-motion-full130-backtest-2000947-v3\\training-005.origins.json",
+        "bytes": 742998,
+        "sha256": "DF87A2260DC33C911F43CC38D2D6A56B1AB3E8C13238FE09C57FB35DACE5E23B"
+      },
+      {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\sampled-motion-full130-backtest-2000947-v3\\training-006.origins.json",
+        "bytes": 741670,
+        "sha256": "44815005050B24B67ECE13563B333D822B014B75509722CA158FF2A73F1A1F8B"
+      },
+      {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\sampled-motion-full130-backtest-2000947-v3\\training-007.origins.json",
+        "bytes": 743219,
+        "sha256": "959873F35FFC0B815141C7923093964D2978DDC3D4A1E7077EDF00985B558D2D"
+      },
+      {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\sampled-motion-full130-backtest-2000947-v3\\training-008.origins.json",
+        "bytes": 737354,
+        "sha256": "4AB689678EB3E41322578E1655E7CFB2A649C3A9D07AA249D7A84EEDF711805D"
+      },
+      {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\sampled-motion-full130-backtest-2000947-v3\\training-009.origins.json",
+        "bytes": 745441,
+        "sha256": "6DCEB39349E021B0AEC5791B5B198F8CC92401220D1B25A3D7F17A05F592229A"
+      },
+      {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\sampled-motion-full130-backtest-2000947-v3\\training-010.origins.json",
+        "bytes": 379901,
+        "sha256": "F7CD666BF65984594205C39FF436DCCD30394EDB212E1243853336F5D0E77524"
+      },
+      {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\sampled-motion-full130-backtest-2000947-v3\\training-011.origins.json",
+        "bytes": 745461,
+        "sha256": "2DAF05F9815E676DC80E9D66BF7F9D4B95DA9F0DFA559232A318787A5F8314CC"
+      },
+      {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\sampled-motion-full130-backtest-2000947-v3\\training-012.origins.json",
+        "bytes": 741461,
+        "sha256": "9BADC85463C292B65A1F5799CBB73DC1E82325F6C8639447A781B9A984B541E7"
+      },
+      {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\sampled-motion-full130-backtest-2000947-v3\\training-013.origins.json",
+        "bytes": 743538,
+        "sha256": "8C9F772C6FCF761547CA5A9B07B2E67A618425C65093AB6A063704718FFA8F20"
+      },
+      {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\sampled-motion-full130-backtest-2000947-v3\\training-014.origins.json",
+        "bytes": 745834,
+        "sha256": "A79DC73A207959E2834E988F0A6393F7B2AE23034E0459F5AC6112FEF432CE43"
+      },
+      {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\sampled-motion-full130-backtest-2000947-v3\\training-015.origins.json",
+        "bytes": 743125,
+        "sha256": "146ACD9CFFEAD93AB12DA0A121EA457E4779F3FB22AB9D173D185FAC7535F308"
+      },
+      {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\sampled-motion-full130-backtest-2000947-v3\\training-016.origins.json",
+        "bytes": 741813,
+        "sha256": "2DD3E4AACA417F562D866DFAE829AADBF7C16B9557DF1E38AF650236E1D03A4D"
+      },
+      {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\sampled-motion-full130-backtest-2000947-v3\\training-017.origins.json",
+        "bytes": 743082,
+        "sha256": "D8F26BD754A827084D47E41BD7E638088DD1ADC8EB6317B1592182BE068EC6CF"
+      },
+      {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\sampled-motion-full130-backtest-2000947-v3\\training-018.origins.json",
+        "bytes": 742236,
+        "sha256": "0445E86B1608475EE311BDB26F74B5E408F179E5FF8075DF087A47910D5F58DC"
+      },
+      {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\sampled-motion-full130-backtest-2000947-v3\\training-019.origins.json",
+        "bytes": 745008,
+        "sha256": "AA729BB05211D3DED325D48816C7317AA2D9176F1CA88C073A3A2475880A6D9C"
+      },
+      {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\sampled-motion-full130-backtest-2000947-v3\\training-020.origins.json",
+        "bytes": 737738,
+        "sha256": "EFF8A85B54451D978202BF9906793A68C31CE353D61AB5590CF3615A4D134D6C"
+      },
+      {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\sampled-motion-full130-backtest-2000947-v3\\training-021.origins.json",
+        "bytes": 745164,
+        "sha256": "CB8F0955A4CAB814F792CCB7B823A2FD8E2AC415791F638AB4A9E45AEDE71C7B"
+      },
+      {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\sampled-motion-full130-backtest-2000947-v3\\training-022.origins.json",
+        "bytes": 743299,
+        "sha256": "DB9E25663EFDBCE7B69389FA928ED3F8C529F7F8EDCFBAABA6FB812437426524"
+      },
+      {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\sampled-motion-full130-backtest-2000947-v3\\training-023.origins.json",
+        "bytes": 742251,
+        "sha256": "998C2C7D10C75D8CF2FC266405292EEF7855F4203932CE56F57062F71D05F52B"
+      },
+      {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\sampled-motion-full130-backtest-2000947-v3\\training-024.origins.json",
+        "bytes": 744577,
+        "sha256": "E1D1F709E70E095EF995E24598CA970EA1D07A24F8D42FED3B1C06CDA22B6284"
+      },
+      {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\sampled-motion-full130-backtest-2000947-v3\\training-025.origins.json",
+        "bytes": 744056,
+        "sha256": "B95FA27ADE7063534A547BD351F9FEFC301ED4F943AE2466EF3E61EC15EDA21B"
+      },
+      {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\sampled-motion-full130-backtest-2000947-v3\\training-026.origins.json",
+        "bytes": 743392,
+        "sha256": "97CA6D05745963BC4BD93F78CA6CCA9A6ADD7AA65DB8B24C8218838B6ACDFFDD"
+      },
+      {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\sampled-motion-full130-backtest-2000947-v3\\training-027.origins.json",
+        "bytes": 740637,
+        "sha256": "B457423D807B8BFCBF33E8CF745EDCE0A996C734D96AF386D143FF7C92512B26"
+      },
+      {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\sampled-motion-full130-backtest-2000947-v3\\training-028.origins.json",
+        "bytes": 740970,
+        "sha256": "A5A20316B83E8F935081DA31161FC5E84106F08E242AFD895A111F0EEFE3CE2A"
+      },
+      {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\sampled-motion-full130-backtest-2000947-v3\\training-029.origins.json",
+        "bytes": 741627,
+        "sha256": "1D610CF66BD70D2AB06D44A159AA1D1D1CFAF7B33C34B4FF1198DC34A673BC9D"
+      },
+      {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\sampled-motion-full130-backtest-2000947-v3\\training-030.origins.json",
+        "bytes": 741377,
+        "sha256": "E29FD9487DA9DFC8A913424C3705E365E56910FFB9C7FEA4587B758BF9A6D043"
+      },
+      {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\sampled-motion-full130-backtest-2000947-v3\\training-031.origins.json",
+        "bytes": 740447,
+        "sha256": "3D78BB5A94D8956DD95BC667138B1D08CD8F358B569844B251DE7ECA857000D8"
+      },
+      {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\sampled-motion-full130-backtest-2000947-v3\\training-032.origins.json",
+        "bytes": 740536,
+        "sha256": "A2201CBB3AECF90ECA4C26C389546EE573D7D260F995417527534FDB93E23054"
+      },
+      {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\sampled-motion-full130-backtest-2000947-v3\\training-033.origins.json",
+        "bytes": 739096,
+        "sha256": "DCF5D2DB268B33E7F5F91588AA5E39CEF300BE04EF1000B2A5D9CD76AA5F9383"
+      },
+      {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\sampled-motion-full130-backtest-2000947-v3\\training-034.origins.json",
+        "bytes": 378967,
+        "sha256": "DB97F213FDA527E93EA39DDE2BB95C9C3B8B2A06A0333A774F04F96F7EAE5523"
+      },
+      {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\sampled-motion-full130-backtest-2000947-v3\\training-035.origins.json",
+        "bytes": 740683,
+        "sha256": "6F801F50C96DD93BAE41102B332BB960EC1508720062779B9B0B0EF65F431516"
+      },
+      {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\sampled-motion-full130-backtest-2000947-v3\\training-036.origins.json",
+        "bytes": 740431,
+        "sha256": "02425BE66AE6EBEE4C089A22C8275D1BC6162BF77713774AEBDDFAC2ABE1B532"
+      },
+      {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\sampled-motion-full130-backtest-2000947-v3\\training-037.origins.json",
+        "bytes": 740357,
+        "sha256": "F3033EFC86718A6A5A19452805ED619390494E44C33F499FB87A1C01EE442133"
+      },
+      {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\sampled-motion-full130-backtest-2000947-v3\\training-038.origins.json",
+        "bytes": 742471,
+        "sha256": "58DFD378561472B224708E42ABC876D89CC556556711999EEDC597C7A1E000BC"
+      },
+      {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\sampled-motion-full130-backtest-2000947-v3\\training-039.origins.json",
+        "bytes": 744996,
+        "sha256": "41E69257E0B79117AF89BEAA1D94E2A504706CDDA5F2562AC73AF5AA01D46B57"
+      },
+      {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\sampled-motion-full130-backtest-2000947-v3\\training-040.origins.json",
+        "bytes": 739054,
+        "sha256": "F3B96EADD83F708C377001907AE0CB655B35CC356E9D150669EEB903B030A367"
+      },
+      {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\sampled-motion-full130-backtest-2000947-v3\\training-041.origins.json",
+        "bytes": 742157,
+        "sha256": "7FA5A5538127569C1805C47FC635020F515C0BCF422B8CF448D20DD861FC7FC3"
+      },
+      {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\sampled-motion-full130-backtest-2000947-v3\\training-042.origins.json",
+        "bytes": 738572,
+        "sha256": "943723CC1BB5433D4DA2D14F4A378ADDE85C04C39D75D87089DB8347914FC74F"
+      },
+      {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\sampled-motion-full130-backtest-2000947-v3\\training-043.origins.json",
+        "bytes": 741370,
+        "sha256": "DC6B5B9E6245E7283E7ABAAD96ED3663DCE4C690D47A14A39B651E9B33F27414"
+      },
+      {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\sampled-motion-full130-backtest-2000947-v3\\training-044.origins.json",
+        "bytes": 739915,
+        "sha256": "9948A5148EEC67E0170D913969CCFA4E8A48B400F98F668587E35F8D5EAA08BE"
+      },
+      {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\sampled-motion-full130-backtest-2000947-v3\\training-045.origins.json",
+        "bytes": 741158,
+        "sha256": "2A19BCB1662D15BFA5A5A7C29B876EC9AE230875C2DB2087BC012D16EAB65161"
+      },
+      {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\sampled-motion-full130-backtest-2000947-v3\\training-046.origins.json",
+        "bytes": 740589,
+        "sha256": "4131AFC229BF144D7BC6628BDD5C6609E6FD50B1FCE1BB6550160F1E90B98DCD"
+      },
+      {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\sampled-motion-full130-backtest-2000947-v3\\training-047.origins.json",
+        "bytes": 742588,
+        "sha256": "27FA9F171865BA6E2DC5854E6362A0A44A9291755FB2D2F43738EDD76105463A"
+      },
+      {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\sampled-motion-full130-backtest-2000947-v3\\training-048.origins.json",
+        "bytes": 741392,
+        "sha256": "9940437E8AA7145E0F4E56243EBFD639E7AFAD7E80A92F0681E05E046EBB927A"
+      },
+      {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\sampled-motion-full130-backtest-2000947-v3\\training-049.origins.json",
+        "bytes": 738946,
+        "sha256": "37AC9079B8B94F6FA25AE468B58B4FA26B54EE10FB8476111930DB9002E3DBA6"
+      },
+      {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\sampled-motion-full130-backtest-2000947-v3\\training-050.origins.json",
+        "bytes": 376848,
+        "sha256": "0B9920EBB465F5187AAB0C914592C732C3889FA9A0CFF98CB1CE6893756548DD"
+      },
+      {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\sampled-motion-full130-backtest-2000947-v3\\training-051.origins.json",
+        "bytes": 738798,
+        "sha256": "A648072A8BA447671ACC34863AB15CBFE916E89387F7BC149218DB5B0D77E3AE"
+      },
+      {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\sampled-motion-full130-backtest-2000947-v3\\training-052.origins.json",
+        "bytes": 747168,
+        "sha256": "A2FFADA18354B7EEE51653829D3289A834A13D317AB45B134BB85F23B4B52296"
+      },
+      {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\sampled-motion-full130-backtest-2000947-v3\\training-053.origins.json",
+        "bytes": 744237,
+        "sha256": "5C474C3598A12D2819EE6E471E21F4E69C280F234859F77BD48A78D450497075"
+      },
+      {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\sampled-motion-full130-backtest-2000947-v3\\training-054.origins.json",
+        "bytes": 744237,
+        "sha256": "771D94468E4AB468B1A36A21585AB9E8AF73CAB06271314715E00C28389CE784"
+      },
+      {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\sampled-motion-full130-backtest-2000947-v3\\training-055.origins.json",
+        "bytes": 740085,
+        "sha256": "7500D1B48F6924EB906B622003920D1F050A38F6A4868D5920DEFDDB0FB6F694"
+      },
+      {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\sampled-motion-full130-backtest-2000947-v3\\training-056.origins.json",
+        "bytes": 741815,
+        "sha256": "349E3A82651D9BEE77292F43557E49D0321C578B3819569C683C787D0E5815F6"
+      },
+      {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\sampled-motion-full130-backtest-2000947-v3\\training-057.origins.json",
+        "bytes": 744937,
+        "sha256": "C0CF8CA97C964677D8D397F17724B21D440A40D1782A39BA62F94FF9349788FC"
+      },
+      {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\sampled-motion-full130-backtest-2000947-v3\\training-058.origins.json",
+        "bytes": 737520,
+        "sha256": "005506FE759E45E95DCFBEE62C293DE5B05601BA37265162218CFEB59D86DDD7"
+      },
+      {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\sampled-motion-full130-backtest-2000947-v3\\training-059.origins.json",
+        "bytes": 742567,
+        "sha256": "FB3C5B49DA2CF907CB662FA0CD3B22C5C4D2CF0D47ECD1A8186F829618932397"
+      },
+      {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\sampled-motion-full130-backtest-2000947-v3\\training-060.origins.json",
+        "bytes": 743951,
+        "sha256": "6CC4EFE983434BBE88525E1D6A852667E44E146035288E2DF45125FF4B81BC90"
+      },
+      {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\sampled-motion-full130-backtest-2000947-v3\\training-061.origins.json",
+        "bytes": 740078,
+        "sha256": "55DDD6B7B84FA92E816B9B6E6044A7DEFF21BE0E8DEA93003CDBB46C5E1F60D1"
+      },
+      {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\sampled-motion-full130-backtest-2000947-v3\\training-062.origins.json",
+        "bytes": 740393,
+        "sha256": "64203F80C01C1F97022011C89F183DA108A7B98092F30A4E0D17A24A13704C76"
+      },
+      {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\sampled-motion-full130-backtest-2000947-v3\\training-063.origins.json",
+        "bytes": 737527,
+        "sha256": "82BFCB59C142DED902D12A2D3C6A6AFE9B9B214D465CB4EA963E137C672C2E6C"
+      },
+      {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\sampled-motion-full130-backtest-2000947-v3\\training-064.origins.json",
+        "bytes": 737435,
+        "sha256": "3AB0A0AAA4384868E5E426E708B83C9F717D5EB49165A659999F84688510525B"
+      },
+      {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\sampled-motion-full130-backtest-2000947-v3\\training-065.origins.json",
+        "bytes": 743137,
+        "sha256": "567422C424A3318816CA5FC1B29323FFF7B8BD01CB2A193DA09CA641D6F0EE83"
+      },
+      {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\sampled-motion-full130-backtest-2000947-v3\\training-066.origins.json",
+        "bytes": 379378,
+        "sha256": "965D9BD4F93D75044E21B5E84FF9868A62F8F413EC4794F12EA5EC90ACB31D13"
+      },
+      {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\sampled-motion-full130-backtest-2000947-v3\\training-067.origins.json",
+        "bytes": 379820,
+        "sha256": "613CD4ADE3FD594BB74F97CA6CDA4A4ECFCAD56A4FBAF6921E314914EE9C4F8A"
+      }
+    ],
+    "canonical_origin_audit_bytes": 55110782,
+    "reason": "Complete all-row source/catalog/cache/physical residual evidence for130 references and both complete controls plus candidate. Required for current corrected-clock audit and failure replay; retain until a checked compact successor. All71 canonical native parents and original demos preserved.",
+    "older_failures_and_old_source_implementations_preserved": true
+  },
+  "next_steps": [
+    "Obtain genuine current-build right-sector landing/recovery references with held sampled eye and rotating sampled scene at the actual433->436 source conditions; those targets have zero broad/axis/driver support in the130-window pool. Preserve all old references and failures; do not manufacture coverage by relabelling.",
+    "Inspect the456->457 braking transition at actual original packets455/456; sampled speed falls3.095->1.656 then0.353/0.163 and direction crosses toleft. Current broad group has78pairs but only one source axis/driver neighbour, moving3.104rather than1.656. Acquire matched braking/lateral references before declaring a causal error or widening an envelope.",
+    "Bind corrected source motion to a new predeclared full-scope qualification policy, retain all four metrics/exclusions/numeric constants/complete130 ancestry, and run fresh independent settled/landing controls and candidate after sealing. Existing observations are retrospective diagnostics only.",
+    "Keep exact physical XYZ and setter prior-state/vertical offsets open. Native reset-translation behavior is not demonstrated by this all-primary cohort.",
+    "Continue original initial/fast-turn/landing/lateral, source graph generation/pause/DamageReact/old recoil, body/weapon/action/lifecycle/FP/HUD/economy/skins/map/material/audio/lighting requirements. Thirty loading requests and rendered black props/light probes remain open.",
+    "Finish normal prediction1, whole matches/independent old demos and qualified upgrade_demo.py integration/testing/source commits; user decides promotion."
+  ],
+  "conversion_qualified": false,
+  "renderer_qualified": false,
+  "black_props_or_lighting_qualified": false,
+  "full_physical_xyz_qualified": false,
+  "promoted": false
+}
