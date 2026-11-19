@@ -1,0 +1,424 @@
+{
+  "schema": "dual-control-forced-grip-progress.2000947.v1",
+  "prior_checkpoint": {
+    "path": "D:\\demoparser\\DemoWriter\\reports\\current-native-pose-2000946-20261118\\SEALED120_REFERENCE_PROGRESS_2000947.json",
+    "bytes": 5475,
+    "sha256": "46219A43BAF8A1E03DE994002A6D7ACCC1983CE7094366D1D570167D052A7AC8"
+  },
+  "design": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ground-reference-full120-validation-2000947-v1.design.json",
+    "bytes": 114727,
+    "sha256": "78A85EAFA9554F9E5AAD15B81EB83DDF9612636289D2994CD5F87223829848BF"
+  },
+  "calibration": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ground-reference-full120-validation-2000947-v1.calibration.json",
+    "bytes": 291778,
+    "sha256": "6DC9C9A13578C62D7C2FB142F87391D25BB76D52CE857A84E4910C20414EB3B5"
+  },
+  "native_results": {
+    "settled": {
+      "result": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ground-reference-full120-validation-2000947-v1.settled-result.json",
+        "bytes": 1326512,
+        "sha256": "83B431CBDB4A2C7E77FE6333B5A42311D7097D0B77693A8C5A07FC1F5E07F6C7"
+      },
+      "focus_gate": {
+        "expected_pairs": 207,
+        "observed_pairs": 207,
+        "within_envelope": 207,
+        "missing_pairs": [],
+        "not_passed_pairs": [],
+        "duplicate_pairs": [],
+        "required_pairs_not_passed": [],
+        "passed": true
+      },
+      "audits": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ground-reference-full120-validation-2000947-v1-settled-control.audit-result.json",
+        "bytes": 14087,
+        "sha256": "60FF992D18FDD598E1D356FEAB609B8A7D22BD32F7AA6BC9145D1AA8E9065BCE"
+      },
+      "all_seven_audits_passed": true,
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ground-reference-full120-validation-2000947-v1-settled-control\\result.json",
+        "bytes": 220382019,
+        "sha256": "24628CFC156E3F4D70FFB09A9F406BB48DA01C07A6BECF75B4F86615A5141D7C"
+      },
+      "samples": 2273,
+      "game_exit_code": 0,
+      "owned_session_closed_and_restored": true
+    },
+    "landing": {
+      "result": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ground-reference-full120-validation-2000947-v1.landing-result.json",
+        "bytes": 1495054,
+        "sha256": "F0702943F8A4478BD807D1D3212FB47919D9746244B42C3E8460316836DC40D6"
+      },
+      "focus_gate": {
+        "expected_pairs": 207,
+        "observed_pairs": 207,
+        "within_envelope": 207,
+        "missing_pairs": [],
+        "not_passed_pairs": [],
+        "duplicate_pairs": [],
+        "required_pairs_not_passed": [],
+        "passed": true,
+        "required_source_context_groups_missing": []
+      },
+      "audits": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ground-reference-full120-validation-2000947-v1-landing-control.audit-result.json",
+        "bytes": 14076,
+        "sha256": "A0BCC452F4F5074CDEABABDF9C9EE1E245D5282F42276503D481EA5D8BF3B50B"
+      },
+      "all_seven_audits_passed": true,
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ground-reference-full120-validation-2000947-v1-landing-control\\result.json",
+        "bytes": 218276668,
+        "sha256": "89B136EA199CC5F2A97D4968E20B337F6B19386DA2C718A9B92C732367570B26"
+      },
+      "samples": 2250,
+      "game_exit_code": 0,
+      "owned_session_closed_and_restored": true
+    },
+    "candidate": {
+      "result": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ground-reference-full120-validation-2000947-v1.candidate-result.json",
+        "bytes": 164453,
+        "sha256": "F1EEA1EB994CC9D8F003321BB27D89EE47DB05107C653BC5D11EE1499275C70F"
+      },
+      "focus_gate": {
+        "expected_pairs": 19,
+        "observed_pairs": 19,
+        "within_envelope": 17,
+        "missing_pairs": [],
+        "not_passed_pairs": [
+          [
+            436,
+            437
+          ],
+          [
+            446,
+            447
+          ]
+        ],
+        "duplicate_pairs": [],
+        "required_pairs_not_passed": [],
+        "passed": false
+      },
+      "audits": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ground-reference-full120-validation-2000947-v1-candidate.audit-result.json",
+        "bytes": 13752,
+        "sha256": "93797A7474051FFA83DB5BEE6BD824436E67982DE736B9F2060B00340C46EE0E"
+      },
+      "all_seven_audits_passed": true,
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ground-reference-full120-validation-2000947-v1-candidate\\result.json",
+        "bytes": 24401633,
+        "sha256": "06527A067D5D002BE20C670C95A1FD4C9169618F7A35AF1C4194DC774E812A65"
+      },
+      "samples": 253,
+      "game_exit_code": 0,
+      "owned_session_closed_and_restored": true
+    }
+  },
+  "metric_specific_diagnosis": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ground-reference-full120-validation-2000947-v1.candidate-metric-witnesses.json",
+    "bytes": 22815,
+    "sha256": "8783F9558FBC9F226C51B533E24511C3778D80F42F4ACAD97442D0D1E266034A"
+  },
+  "remaining_failures": [
+    {
+      "pair": [
+        436,
+        437
+      ],
+      "classification": "outside_observer_time_envelope",
+      "metrics": {
+        "root_relative_max_bone_step": {
+          "bone": "eye_target",
+          "index": 27,
+          "raw_value": 69.64613957176142
+        },
+        "root_relative_max_angle_degrees": {
+          "bone": "ankle_L",
+          "index": 19,
+          "raw_value": 12.683537548448019
+        },
+        "root_relative_max_joint_step": {
+          "bone": "ankle_R",
+          "index": 22,
+          "raw_value": 3.5415808726619677
+        },
+        "root_relative_max_joint_angle_degrees": {
+          "bone": "ankle_L",
+          "index": 19,
+          "raw_value": 12.683537548448019
+        }
+      },
+      "violations": [
+        {
+          "metric": "root_relative_max_joint_step_per_observer_tick",
+          "actual": 3.5415808726619677,
+          "limit": 3.3901565951587096,
+          "ratio": 1.044665865205017,
+          "sealed_maximum_witness": {
+            "reference_audit": {
+              "path": "D:\\demoparser\\.scratch\\demo-upgrader\\normal-pitch-native-training-2000947-v1.schedule-batch00.motion.json",
+              "bytes": 977140,
+              "sha256": "EBAC290C284997E2CC3F7FA01BCB75E46AEA5FBC2509C996ECE80AEBF6CA1767"
+            },
+            "demo_label": 1093,
+            "previous_demo_label": 1092,
+            "raw_metrics": {
+              "root_relative_max_bone_step": 60.29551703648288,
+              "root_relative_max_angle_degrees": 15.223019187620553,
+              "root_relative_max_joint_step": 3.0810514501442814,
+              "root_relative_max_joint_angle_degrees": 14.69729610072496
+            },
+            "elapsed_global_seconds": 0.015625,
+            "elapsed_nominal_ticks": 1.0,
+            "maximum_bone": "eye_target"
+          },
+          "physical_bone": "ankle_R",
+          "physical_index": 22
+        }
+      ]
+    },
+    {
+      "pair": [
+        446,
+        447
+      ],
+      "classification": "outside_observer_time_envelope",
+      "metrics": {
+        "root_relative_max_bone_step": {
+          "bone": "eye_target",
+          "index": 27,
+          "raw_value": 17.627397743459394
+        },
+        "root_relative_max_angle_degrees": {
+          "bone": "arm_lower_L_TWIST1",
+          "index": 48,
+          "raw_value": 21.93571611040797
+        },
+        "root_relative_max_joint_step": {
+          "bone": "hand_R",
+          "index": 15,
+          "raw_value": 3.2668280692044567
+        },
+        "root_relative_max_joint_angle_degrees": {
+          "bone": "arm_lower_L",
+          "index": 10,
+          "raw_value": 20.39575696060079
+        }
+      },
+      "violations": [
+        {
+          "metric": "root_relative_max_joint_angle_degrees_per_observer_tick",
+          "actual": 20.39575696060079,
+          "limit": 19.406167378369968,
+          "ratio": 1.050993561115721,
+          "sealed_maximum_witness": {
+            "reference_audit": {
+              "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ground-conditioned-native-training-2000947-v1.schedule-batch17.motion.json",
+              "bytes": 992988,
+              "sha256": "13DECC81B8438B475AFF6331845032F1A2D8A3DF3E687EE8F2DA0016E9EC9131"
+            },
+            "demo_label": 5545,
+            "previous_demo_label": 5544,
+            "raw_metrics": {
+              "root_relative_max_bone_step": 20.132046024843593,
+              "root_relative_max_angle_degrees": 19.116046105448902,
+              "root_relative_max_joint_step": 3.3564011113699115,
+              "root_relative_max_joint_angle_degrees": 17.64148923929335
+            },
+            "elapsed_global_seconds": 0.01563262939453125,
+            "elapsed_nominal_ticks": 1.00048828125,
+            "maximum_bone": "eye_target"
+          },
+          "physical_bone": "arm_lower_L",
+          "physical_index": 10
+        }
+      ]
+    }
+  ],
+  "legacy_defaults_static": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\legacy-aim-defaults-2000947-v1.json",
+    "bytes": 47849,
+    "sha256": "AFB6D660B32BC66483E8F551C265CA10A00E9B2ABD25A37222079D843C813C95"
+  },
+  "forced_grip_model_proof": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\c1-forced-grip-history-2000947-v1\\result.json",
+    "bytes": 118803,
+    "sha256": "4FA8126A00F9E48E533109E0C78AB92094972C0A93DA8E8445FB8B708F29FDAF"
+  },
+  "model_admission": {
+    "previous": 450,
+    "new": 428,
+    "certain_source_switch": 409,
+    "incoming_blend_published_updates": 20,
+    "old_complete_witness_exact": true,
+    "native_graph_reset_assumed": false
+  },
+  "missing_legacy_scalar_examples": [
+    {
+      "tick": 428,
+      "source_modeled_fields": {
+        "member80.raw8": 16,
+        "member84.raw8": 231,
+        "member8c.raw8": 0,
+        "member90.raw8": 255,
+        "member95.raw3": 3,
+        "member96.raw5": 15,
+        "member94.raw1": 1,
+        "member97.raw3": 3,
+        "member98.raw5": 15
+      }
+    },
+    {
+      "tick": 436,
+      "source_modeled_fields": {
+        "member80.raw8": 122,
+        "member84.raw8": 254,
+        "member8c.raw8": 11,
+        "member90.raw8": 149,
+        "member95.raw3": 3,
+        "member96.raw5": 15,
+        "member94.raw1": 1,
+        "member97.raw3": 3,
+        "member98.raw5": 15
+      }
+    },
+    {
+      "tick": 437,
+      "source_modeled_fields": {
+        "member80.raw8": 135,
+        "member84.raw8": 252,
+        "member8c.raw8": 23,
+        "member90.raw8": 135,
+        "member95.raw3": 3,
+        "member96.raw5": 15,
+        "member94.raw1": 1,
+        "member97.raw3": 3,
+        "member98.raw5": 15
+      }
+    },
+    {
+      "tick": 446,
+      "source_modeled_fields": {
+        "member80.raw8": 255,
+        "member84.raw8": 161,
+        "member8c.raw8": 125,
+        "member90.raw8": 16,
+        "member95.raw3": 3,
+        "member96.raw5": 15,
+        "member94.raw1": 0,
+        "member97.raw3": 3,
+        "member98.raw5": 15
+      }
+    },
+    {
+      "tick": 447,
+      "source_modeled_fields": {
+        "member80.raw8": 255,
+        "member84.raw8": 143,
+        "member8c.raw8": 137,
+        "member90.raw8": 3,
+        "member95.raw3": 3,
+        "member96.raw5": 15,
+        "member94.raw1": 0,
+        "member97.raw3": 3,
+        "member98.raw5": 15
+      }
+    },
+    {
+      "tick": 450,
+      "source_modeled_fields": {
+        "member80.raw8": 255,
+        "member84.raw8": 87,
+        "member8c.raw8": 171,
+        "member90.raw8": 0,
+        "member95.raw3": 3,
+        "member96.raw5": 15,
+        "member94.raw1": 0,
+        "member97.raw3": 3,
+        "member98.raw5": 15
+      }
+    }
+  ],
+  "settled_wrapper_recovery": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ground-reference-full120-validation-2000947-v1.settled-capture-recovery.json",
+    "bytes": 1275,
+    "sha256": "1A682124EE3CFBCF7C235152AC7A4043474C27E6D335CA9D7E61E46E13B49FB4"
+  },
+  "settled_wrapper_caveat": "The old wrapper exited1 after saving successful game0 data. Its Python child exit remains unknown. The original recovery receipt preceded the later successful seven audits and207-pair gate; no native capture was repeated.",
+  "capture_bookkeeping_fix": "New helper saves actual child terminal status before large-report hashing, uses the explicit256MiB hasher and never retries implicitly.",
+  "tests": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\seam-forced-grip-focused-tests-2000947-v1.json",
+    "bytes": 4159,
+    "sha256": "9DCB4B79E0DAF1221AF4F28818F403575E285CF5918ED1B441567000241FF397"
+  },
+  "focused_tests_passed": 46,
+  "sources": [
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\capture_terminal_receipt_v1.py",
+      "bytes": 1795,
+      "sha256": "FF483E1349C0994ADF6BCBE47BDB55E31E4C98932FB638122294B75812095710"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\test_capture_terminal_receipt_v1.py",
+      "bytes": 2226,
+      "sha256": "B22F61BAB1DC94C420C6D4B67A00804688F68276387A3A195BE36A409C8659C1"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\audit_seam_metric_witnesses_v1.py",
+      "bytes": 5151,
+      "sha256": "E8C0CD093D7776F92879139B90BA7A71E6B7B5CC10DC1C974D2D95299ECB7033"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\test_seam_metric_witnesses_v1.py",
+      "bytes": 1346,
+      "sha256": "64B807A9D140783DF3FE0264E4C2F2762936E6525ABE64911994910E57B2CE33"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\source_body_history_admission_v2.py",
+      "bytes": 2949,
+      "sha256": "45744BBB1B2F23219E1F29916523270583F558B73A43E9CC70798634704F534C"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\test_source_body_history_admission_v2.py",
+      "bytes": 5940,
+      "sha256": "F0E0FD8DA08FACA5085C6A47B4F1F285DCD26DF5400DBEA729F40B343B71876D"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\audit_legacy_aim_defaults_2000947_v1.py",
+      "bytes": 3847,
+      "sha256": "5A3E0B201E15A9BBA2B18AED846E59E57255705214013A826650B507F5FA9C30"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\audit_forced_grip_history_v1.py",
+      "bytes": 7739,
+      "sha256": "F8729F403015ABA977B6F4479FA7EE07451B564F05E8D63F4650CB2AA7FC5606"
+    }
+  ],
+  "native_processes_currently_running": false,
+  "candidate_changed": false,
+  "new_native_run_this_continuation": false,
+  "limits_changed": false,
+  "original_failed_evidence_replaced": false,
+  "retention": {
+    "temporary_source_csv_retired": true,
+    "large_current_native_reports": "Retain exact120 training ancestry plus fresh settled,landing and candidate observations: the sealed comparison and cold history audits require these canonical per-pose inputs. No frames or runtime copies.",
+    "temporary_export_bytes_retired": 131847
+  },
+  "next": [
+    "Verify current-build updater,blends,classifier and exact selected asset payloads before production profile publication; historical pure-model replay is not installed-environment qualification.",
+    "Qualify continuous native pose-cache history for any earlier extended-format insertion; do not infer cache ID or graph birth from the scalar certificate.",
+    "Build a separately audited candidate that emits source-proven fields earlier, preserving all other fields,events and checkpoints. The earlier428entry needs explicit427->428 and428->429 seam validation in addition to the unchanged full19focus and three required450pairs.",
+    "Use the same sealed120limits and both full207controls. Preserve the current17/19failure; do not rerun unchanged C1 to hunt a pass.",
+    "Complete the remaining whole-upgrader requirements retained in NEXT.md; no candidate promotion."
+  ],
+  "source_pose_accuracy_qualified": false,
+  "renderer_qualified": false,
+  "conversion_qualified": false,
+  "promoted": false
+}
