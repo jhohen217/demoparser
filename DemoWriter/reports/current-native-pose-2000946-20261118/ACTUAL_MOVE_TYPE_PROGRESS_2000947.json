@@ -1,0 +1,301 @@
+{
+  "schema": "actual-move-type-and-legacy-input-progress.2000947.v1",
+  "written_utc": "2026-11-19T22:48:05.040923+00:00",
+  "previous_checkpoint": {
+    "path": "D:\\demoparser\\DemoWriter\\reports\\current-native-pose-2000946-20261118\\GROUND_SELECTOR_PROGRESS_2000947.json",
+    "bytes": 25853,
+    "sha256": "5F8B257A86F0A43713F6A0F2868D9456718D4681483A59E354AB543BE96CFDE4"
+  },
+  "previous_goal_turn_classification": "no_progress: ERROR-model status answer only; revalidated and completed source/static and fresh native work this turn.",
+  "goal_status": "active",
+  "full_objective_unchanged": true,
+  "candidate": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\window-precache-path-repair-2000947-v1\\candidate.dem",
+    "bytes": 23750717,
+    "sha256": "F97D82CB909111BC7F6730A63FEAA672E2C067A493DE10C10D39BA5B3CDA23B5"
+  },
+  "candidate_changed": false,
+  "whole_history_draft_changed": false,
+  "calibration_changed": false,
+  "promoted": false,
+  "evidence": {
+    "actual-move-type-profile-2000947-v1.json": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\actual-move-type-profile-2000947-v1.json",
+      "bytes": 35211,
+      "sha256": "D6E7077A533DF276E81A7E7886ABFF6DD5820B7180FC59624C7CB0F5F5B336B9"
+    },
+    "actual-move-type-native-audit-2000947-v1.json": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\actual-move-type-native-audit-2000947-v1.json",
+      "bytes": 33997,
+      "sha256": "6DADD67D3FC1389BBD329B044EAA7FFA5B03B00373D0348AFA86EA2FB0309BA4"
+    },
+    "live-actual-move-type-control-2000947-v1/result.json": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\live-actual-move-type-control-2000947-v1\\result.json",
+      "bytes": 1838893,
+      "sha256": "CFFAD00BE1C46DA4BB892480F8B4AD32664D3CC70AD723689AF55BAF9A084D1C"
+    },
+    "original-r22-scene-parents-2000947-v1/catalog.json": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\original-r22-scene-parents-2000947-v1\\catalog.json",
+      "bytes": 11983,
+      "sha256": "5171D818A448CFEA25A3FB41C349A3C8BEF127C6316F4D2BFA4FCDD4E1D5EE2C"
+    },
+    "historical-player-graph-parameters-2000947-v2/catalog.json": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\historical-player-graph-parameters-2000947-v2\\catalog.json",
+      "bytes": 61314,
+      "sha256": "EF361E5468B7321A21CBC6BE2784014298C4345DEF4BD365FD77EB700F191CE6"
+    },
+    "actual-type-and-legacy-parameters-cold-audit-2000947-v1.json": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\actual-type-and-legacy-parameters-cold-audit-2000947-v1.json",
+      "bytes": 1811,
+      "sha256": "315BEBB94E1CE40B86B3F77FF7DAD60B53252B705096BAF33C85EA5C1CC4A885"
+    }
+  },
+  "static_findings": {
+    "getter": "0x3d61c0 reads private actual type0x2f5",
+    "setter": "0x3e1f60;actual write0x3e205e",
+    "controller": "pawn0xc98 is named m_hController,NOT vehicle; controller0x718 is named m_bNoClipEnabled",
+    "parent_rule": "Parent scene with owner can force0before controller override;type8and active6are exceptions.",
+    "scene_pointer": "Direct code load atentity0x270;no named schema field asserted."
+  },
+  "native_result": {
+    "observations": 321,
+    "mismatches": 0,
+    "windows": [
+      {
+        "case": "normal",
+        "observations": 106,
+        "network_to_actual": {
+          "2->2": 106
+        },
+        "different_values": 0,
+        "mismatches": [],
+        "passed": true
+      },
+      {
+        "case": "noclip",
+        "observations": 108,
+        "network_to_actual": {
+          "2->7": 108
+        },
+        "different_values": 108,
+        "mismatches": [],
+        "passed": true
+      },
+      {
+        "case": "restored",
+        "observations": 107,
+        "network_to_actual": {
+          "2->2": 107
+        },
+        "different_values": 0,
+        "mismatches": [],
+        "passed": true
+      }
+    ],
+    "passed": true,
+    "source_packet_values_exact": true,
+    "private_flag_recorded": true,
+    "scope": "Only unparented owned normal/noclip/restored movement. No parented/ladder coverage or old-source private-input mapping is implied."
+  },
+  "original_parents": {
+    "logical_actor_cells": 65660,
+    "physical_fields": 65670,
+    "counts": {
+      "U32(16777215)": 65670
+    },
+    "complete_checkpoints_included": true,
+    "actual_equals_network_proven": false,
+    "scope": "This inventories the recorded parent handle only. A wire sentinel is not by itself a proof of native scene-pointer resolution; the private controller noclip flag remains unobserved."
+  },
+  "legacy_parameters": {
+    "provider": "July16,2025build2000568/protocol14088,not December2024source14055",
+    "graphs": [
+      {
+        "team": "ct",
+        "parameters": 96,
+        "motion": 24
+      },
+      {
+        "team": "t",
+        "parameters": 121,
+        "motion": 38
+      }
+    ],
+    "cross_maps_exact": true,
+    "network_slot_mapping_qualified": false,
+    "movement_intent_recovered": false,
+    "original_asset_identity_qualified": false,
+    "boundary": "Typed handles are not proven SourceTV array offsets. Named locomotion blends are not raw desired commands. NeverNetwork parameters stay explicitly unobserved."
+  },
+  "source_dependencies": [
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\actual_move_type_values_2000947_v1.py",
+      "bytes": 1490,
+      "sha256": "06718E88151DD410912833ECD77F8DA60662A9C2DB02031BBD0A9B8569C83443"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\prepare_actual_move_type_2000947_v1.py",
+      "bytes": 3973,
+      "sha256": "F5AF46581D0482F05EA819FA5F62382CE25D38AA618A9E3536C7765BDD8A28A5"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\catalog_original_scene_parents_v1.py",
+      "bytes": 4986,
+      "sha256": "1F634CC81402526DB87DED7C0CDCC27CC48C2332EFF7EA15123ADF193DBD589F"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\catalog_historical_graph_parameters_v1.py",
+      "bytes": 5593,
+      "sha256": "6C715F9CAA8AE4AB68EB0C099C0328662566E713B090258DAF8873221255C806"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\audit_actual_move_type_2000947_v1.py",
+      "bytes": 6586,
+      "sha256": "AC0682F9EA3AF73E4A47D7EC2FFAF709F1921693E340EEDDADAA0E9DCE4398D2"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\test_actual_move_type_values_2000947_v1.py",
+      "bytes": 1392,
+      "sha256": "2FBC4CD68C21BF00011A83815F8828BC6BE198D1280BA7FD5ECE8077DC32CA3D"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\test_historical_graph_parameter_maps_v1.py",
+      "bytes": 1371,
+      "sha256": "B9855977E62B946D1D3A36658D3ACF348F84F03449F5D26A06281EE478F391D8"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_actual_move_type_2000947_v1.py",
+      "bytes": 3855,
+      "sha256": "A69F17EDECFCE84F443D34381226765DD39C8C927A3F36305894CA4153E6AE5D"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\capture_actual_move_type_2000947_v1.py",
+      "bytes": 5085,
+      "sha256": "AA2CB7E27D8B75E0CDECC5694791690AD636CFEE17510B27C99928048F14EB89"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\legacy_graph_parameters_vrf_v1\\Program.cs",
+      "bytes": 2685,
+      "sha256": "B9F51DEE230EB1A16C4E2B5C4BCD3AB0FCC7FB5F2302DA3AF03EB7EDC9986AC8"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\legacy_graph_parameters_vrf_v1\\LegacyGraphParameters.csproj",
+      "bytes": 539,
+      "sha256": "62FA58145B4F39EC6C7BDE43111B643344C0D93C43B9A9E4FE3395C4AA7CD8AD"
+    }
+  ],
+  "tests": {
+    "command": "python -m unittest upgrader.test_actual_move_type_values_2000947_v1 upgrader.test_historical_graph_parameter_maps_v1 upgrader.test_body_selector_values_2000947_v1 upgrader.test_body_selector_values_2000947_v2 upgrader.test_ground_body_values_2000947_v1 upgrader.test_stationary_body_values_2000947_v2",
+    "passed": 14,
+    "failures": 0,
+    "dotnet_build": "Release net10.0;0warnings/0errors;allgenerated outputs Dockcase"
+  },
+  "retention": {
+    "manifests": [
+      {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\actual-type-legacy-retention-20261119-v1-plan.json",
+        "bytes": 2009,
+        "sha256": "CD784D87EE0E2640DD31D5138A360A63EF8F83EB6D7EE6684DD5F4C120BC45BC"
+      },
+      {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\actual-type-legacy-retention-20261119-v1-result.json",
+        "bytes": 1764,
+        "sha256": "7BB0675BFD770479D8BCBFF9A6BF40FC985EEACCE69245CB04643795886A0C0D"
+      },
+      {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\actual-type-legacy-build-retention-20261119-v1-plan.json",
+        "bytes": 7463,
+        "sha256": "788D7A68B57AB26FDD960ABB6FB79C2C7C979B4871D82A7150F6450F7A11D91D"
+      },
+      {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\actual-type-legacy-build-retention-20261119-v1-result.json",
+        "bytes": 7390,
+        "sha256": "06A280D294178CCFA5BB41577E85392C8FA0EAF1AB40C9DEABD94C58FA192781"
+      }
+    ],
+    "bytes_removed": 10546718.0,
+    "files_removed": 29,
+    "refusals": 0,
+    "canonical_native_reason": "Full paired numeric parent plus443225byteSourceTV input reproduce321setter observations/source clocks;keep until checked compact successor.",
+    "canonical_graph_reason": "840974bytes of two compiled graph inputs,complete parameter managers and catalog reproduce CT/Tdefinitions. Full node dump retired.",
+    "canonical_exporter_reason": "Only9216byteDLL,deps/runtimeconfig remain;source plus pinnedVRF libraries reproduce it. PDBs,obj/apphost copies retired.",
+    "frames_saved": 0,
+    "drive_free_bytes": 308156600320
+  },
+  "next_steps": [
+    "Bind legacy typed parameter handles to actual recorded network serialization and verify original14055asset identity before extracting values. July2000568CT/Tgraphs do not identify r22array slots or recover desired commands. Check retained legacy animation-system serialization/converter deserializer; never correlate guessed538float indices.",
+    "If exact desired intent is unobservable,qualify a declared source-derived intent/velocity estimate against genuine known-input controls with fixed pose/seam thresholds. Named animation blends are not raw usercmd intent; packet displacement is not exact physical velocity.",
+    "Compose50recorded jumps and resolved body/controller inputs in one continuous per-pawn controller. Preserve private actual/noclip unknowns. Finish spawn/reset,ladder,parented,pause/damage,wrapping and old recoil semantics.",
+    "Rebuild complete angles/recipes and all current-format,timing,high1,cache,resource,presentation successors. Recompute convergence and run fresh fixed full native candidate/control gates,retaining all130references and all existing C5failures.",
+    "Complete full body/grip/AWP/knife,weapon/action/lifecycle,FP/HUD/economy/skins,map/material/audio/lighting requirements,normal prediction1,full matches/seeks/events and independent old demos; qualify upgrade_demo.pyintegration/tests/source commits. User decides promotion."
+  ],
+  "preserved_failures": {
+    "candidate_pairs": {
+      "excluded": 5,
+      "uncovered": 5,
+      "outside": 1,
+      "within": 20
+    },
+    "candidate_uncovered_pairs": [
+      [
+        433,
+        434
+      ],
+      [
+        434,
+        435
+      ],
+      [
+        435,
+        436
+      ],
+      [
+        457,
+        458
+      ],
+      [
+        458,
+        459
+      ]
+    ],
+    "candidate_outside_pair": [
+      456,
+      457
+    ],
+    "outside_ankle_step": 6.505217250210396,
+    "genuine_braking_outliers": 4,
+    "genuine_airturn_outliers": 2,
+    "calibration_references": 130
+  },
+  "remaining_full_goal": [
+    "Original/source recoil semantics, graph generation clocks and actual pause/DamageReact/wrapping domains",
+    "All initialization/idle/grounded/moving/airborne/landing/ladder/fast-turn/lateral body rules and body/grip/AWP/knife/actions/lifecycle behavior",
+    "First-person/HUD weapons, all weapon classes and special mechanics, economy/skins",
+    "Map/model/material/audio/lighting parity,30resource warnings and black props/light probes",
+    "Normal prediction1, full matches/playback/seeks/events and independent old14055/10231Nuke demos",
+    "Qualified upgrade_demo.py integration, appropriate tests/source commits and user promotion decision"
+  ],
+  "new_native_runs": 1,
+  "all_owned_native_processes_closed": true,
+  "all_settings_restored": true,
+  "native_launch_arguments": [
+    "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\bin\\win64\\cs2.exe",
+    "-insecure",
+    "-novid",
+    "-nojoy",
+    "-nosound",
+    "-windowed",
+    "-w",
+    "1136",
+    "-h",
+    "640",
+    "-console",
+    "-netconport",
+    "31397"
+  ],
+  "no_paused_chat_messages": true,
+  "no_jobs_live": true,
+  "original_source_mapping_qualified": false,
+  "parented_or_ladder_native_qualified": false,
+  "conversion_qualified": false
+}
