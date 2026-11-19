@@ -1,0 +1,549 @@
+{
+  "schema": "current-environment-earlier-body-progress.2000947.v1",
+  "previous_checkpoint": {
+    "path": "D:\\demoparser\\DemoWriter\\reports\\current-native-pose-2000946-20261118\\DUAL_CONTROL_AND_FORCED_GRIP_PROGRESS_2000947.json",
+    "bytes": 15985,
+    "sha256": "EDF525780070073269FCCAE12726A4D3D0475B655C361FCC2AB492D603BE3C37"
+  },
+  "candidate": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\earlier-source-body-candidate-2000947-v1\\candidate.dem",
+    "bytes": 23749399,
+    "sha256": "6A3D2DE2575A931C4D652C081860086682E2D3717D4F2B49E03C484E612A4756"
+  },
+  "construction": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\earlier-source-body-candidate-2000947-v1\\result.json",
+    "bytes": 19298,
+    "sha256": "657D06CA9BA2A2C8B40F4A54507E4CCDE43062E274D18E7EE32C2315BD08DE53"
+  },
+  "comparison": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\earlier-source-body-native-2000947-v1.comparison.json",
+    "bytes": 329467,
+    "sha256": "1E97E87663763ACFA65EA1223FE3844F4D2ED7842A4E722C6B5CE7486EC92FA7"
+  },
+  "original19_gate": {
+    "expected_pairs": 19,
+    "observed_pairs": 19,
+    "within_envelope": 18,
+    "missing_pairs": [],
+    "not_passed_pairs": [
+      [
+        436,
+        437
+      ]
+    ],
+    "duplicate_pairs": [],
+    "required_pairs_not_passed": [],
+    "passed": false
+  },
+  "additional_entry_gate": {
+    "expected_pairs": 2,
+    "observed_pairs": 2,
+    "within_envelope": 0,
+    "missing_pairs": [],
+    "not_passed_pairs": [
+      [
+        427,
+        428
+      ],
+      [
+        428,
+        429
+      ]
+    ],
+    "duplicate_pairs": [],
+    "required_pairs_not_passed": [
+      [
+        427,
+        428
+      ],
+      [
+        428,
+        429
+      ]
+    ],
+    "passed": false
+  },
+  "remaining_primary_failure": [
+    {
+      "pair": [
+        436,
+        437
+      ],
+      "classification": "outside_observer_time_envelope",
+      "metrics": {
+        "root_relative_max_bone_step": {
+          "bone": "eye_target",
+          "index": 27,
+          "raw_value": 69.53356170422309
+        },
+        "root_relative_max_angle_degrees": {
+          "bone": "arm_lower_L_TWIST1",
+          "index": 48,
+          "raw_value": 13.056157997968837
+        },
+        "root_relative_max_joint_step": {
+          "bone": "ankle_R",
+          "index": 22,
+          "raw_value": 3.4915204449508748
+        },
+        "root_relative_max_joint_angle_degrees": {
+          "bone": "arm_lower_L",
+          "index": 10,
+          "raw_value": 12.749938214297005
+        }
+      },
+      "violations": [
+        {
+          "metric": "root_relative_max_joint_step_per_observer_tick",
+          "actual": 3.4915204449508748,
+          "limit": 3.3901565951587096,
+          "ratio": 1.0298994594930857,
+          "sealed_maximum_witness": {
+            "reference_audit": {
+              "path": "D:\\demoparser\\.scratch\\demo-upgrader\\normal-pitch-native-training-2000947-v1.schedule-batch00.motion.json",
+              "bytes": 977140,
+              "sha256": "EBAC290C284997E2CC3F7FA01BCB75E46AEA5FBC2509C996ECE80AEBF6CA1767"
+            },
+            "demo_label": 1093,
+            "previous_demo_label": 1092,
+            "raw_metrics": {
+              "root_relative_max_bone_step": 60.29551703648288,
+              "root_relative_max_angle_degrees": 15.223019187620553,
+              "root_relative_max_joint_step": 3.0810514501442814,
+              "root_relative_max_joint_angle_degrees": 14.69729610072496
+            },
+            "elapsed_global_seconds": 0.015625,
+            "elapsed_nominal_ticks": 1.0,
+            "maximum_bone": "eye_target"
+          },
+          "physical_bone": "ankle_R",
+          "physical_index": 22
+        }
+      ]
+    }
+  ],
+  "current_environment": {
+    "weapon_names": 66,
+    "complete_resource_snapshots": {
+      "2": 6,
+      "65539": 3
+    },
+    "complete_context_resource_counts": {
+      "2": 976,
+      "65539": 1041
+    },
+    "compiled_animation_payloads": 1048,
+    "compiled_bytes_read": 13714052,
+    "modeled_scalar_functions_equivalent": 4,
+    "checked_scalar_call_edges": 11,
+    "production_CLI_defaults_updated": false,
+    "versioned_new_builder_selectors_qualified": true
+  },
+  "references": [
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\task-reader-static-candidates-2000947-v1.json",
+      "bytes": 15453,
+      "sha256": "A91BF890015F50CC8EB721B5C28438E38B7BFDBA5F703199533426907E002851"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\task-reader-family-preparation-2000947-v1.json",
+      "bytes": 4896,
+      "sha256": "EF81EB214E099707DB599005BCBDBC977E9FD38F8831B0E4DC5F79DD0ABA2905"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\current-aim-classifier-equivalence-2000947-v1.json",
+      "bytes": 24818,
+      "sha256": "48F0F85FD5AB173DAB8E736422777EA141A858208DF5E85873A0C8E73FBCFA52"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\body-animation-assets-2000947-v1.json",
+      "bytes": 9702,
+      "sha256": "EF9BFD40A3F1E63B0A7510D20D5F11EAD54EAFCAF5E8D30F0470A28CD667D214"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\aim-scalar-primitives-2000947-v1.json",
+      "bytes": 125056,
+      "sha256": "CDFB61A4B00AE4A49CEFDD053EF6B440701B130F2676A00523F2C1DF83FC8AD6"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\earlier-grip-cache-qualification-2000947-v1.audit.json",
+      "bytes": 52121,
+      "sha256": "4B6BA86B6A2ADBCB8D73917DC1CDFDD9085A33AB29B3B518F836F2D2CA893BC2"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\earlier-source-body-cache-2000947-v1.qualification.json",
+      "bytes": 2195,
+      "sha256": "E9FE160A666F069B067A8A0694E9406320904F6FD031A4331E3A4EFEB69D2D7C"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\earlier-source-body-native-2000947-v1.revision.json",
+      "bytes": 5739,
+      "sha256": "8E3ED2E339483A7438CC2047CE918C449314091355404B0B7CF54B2101B5EC33"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\earlier-source-body-native-2000947-v1-primary.audit-result.json",
+      "bytes": 13223,
+      "sha256": "DC3F6D26D438C9A1733AF89436E86CCFD5CBFDA10CB8BC262FA6C662A0662CA4"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\earlier-source-body-native-2000947-v1-earlier_entry.audit-result.json",
+      "bytes": 13510,
+      "sha256": "FD8618CFA18C9DF5B49950F5EB09F968C9C87BA9D1AB85D6D0D5D7FFBB64832B"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\earlier-entry-parent-baseline-2000947-v1.audit-result.json",
+      "bytes": 12983,
+      "sha256": "66B928DEA442544E7752507F4B7E1953E3888C7DD186DB7A24DA7F5065B9D16D"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\earlier-source-body-native-2000947-v1.entry-unqualified-measurements.json",
+      "bytes": 3832,
+      "sha256": "6A550E0311BAE632836E195DA88297ABCBD853D8BC96802EEADFE82C7A21F130"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\earlier-entry-parent-baseline-2000947-v1.comparison.json",
+      "bytes": 8930,
+      "sha256": "2735A6DE0A7F0D3824DF9D5EE4782682EB647DA00EDF75D8F376BC4669495DD2"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\earlier-source-body-known-error-audit-2000947-v1\\result.json",
+      "bytes": 38009,
+      "sha256": "2DD3524118EEF1CB4721F2901198F1F5AA967CE5065C748F20FC53BFE372270A"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\earlier-body-current-environment-tests-2000947-v1.json",
+      "bytes": 3361,
+      "sha256": "7B05604E596435FC5E3E7DA2946BB618082166E98582D915281DA01110ACCAAB"
+    }
+  ],
+  "native_runs": [
+    {
+      "name": "earlier-grip-cache-qualification-2000947-v1-candidate",
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\earlier-grip-cache-qualification-2000947-v1-candidate\\result.json",
+        "bytes": 5279740,
+        "sha256": "FE208A413A704398842F411E85CE6FD94CD4F683B4C706C80FFD137B161E61DC"
+      },
+      "game_exit_code": 0,
+      "owned_process_closed": true,
+      "controls_restored": true,
+      "paused_actor_samples": 6,
+      "running_samples": 0,
+      "launch": [
+        "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\bin\\win64\\cs2.exe",
+        "-insecure",
+        "-novid",
+        "-nojoy",
+        "-nosound",
+        "-windowed",
+        "-w",
+        "1136",
+        "-h",
+        "640",
+        "-console",
+        "-netconport",
+        "31397"
+      ]
+    },
+    {
+      "name": "earlier-grip-cache-qualification-2000947-v1-control",
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\earlier-grip-cache-qualification-2000947-v1-control\\result.json",
+        "bytes": 2817892,
+        "sha256": "BBF64A6A917B4F76BC7F9FE1BA5CCE3FE2DE0B8613E624E24CF0BBF2BB04D546"
+      },
+      "game_exit_code": 0,
+      "owned_process_closed": true,
+      "controls_restored": true,
+      "paused_actor_samples": 3,
+      "running_samples": 0,
+      "launch": [
+        "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\bin\\win64\\cs2.exe",
+        "-insecure",
+        "-novid",
+        "-nojoy",
+        "-nosound",
+        "-windowed",
+        "-w",
+        "1136",
+        "-h",
+        "640",
+        "-console",
+        "-netconport",
+        "31397"
+      ]
+    },
+    {
+      "name": "earlier-source-body-native-2000947-v1-primary",
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\earlier-source-body-native-2000947-v1-primary\\result.json",
+        "bytes": 24311295,
+        "sha256": "1605BFDBD0C3E8D6906A184F4E8F485909FF9BC642D4797BD00C4A6AB6359BE6"
+      },
+      "game_exit_code": 0,
+      "owned_process_closed": true,
+      "controls_restored": true,
+      "paused_actor_samples": 1,
+      "running_samples": 252,
+      "launch": [
+        "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\bin\\win64\\cs2.exe",
+        "-insecure",
+        "-novid",
+        "-nojoy",
+        "-nosound",
+        "-windowed",
+        "-w",
+        "1136",
+        "-h",
+        "640",
+        "-console",
+        "-netconport",
+        "31397"
+      ]
+    },
+    {
+      "name": "earlier-source-body-native-2000947-v1-earlier_entry",
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\earlier-source-body-native-2000947-v1-earlier_entry\\result.json",
+        "bytes": 23799579,
+        "sha256": "8620871D39E873F156A1CFE1BBC0A1E54F589837597873B5EDFA3AC0E4026B8F"
+      },
+      "game_exit_code": 0,
+      "owned_process_closed": true,
+      "controls_restored": true,
+      "paused_actor_samples": 1,
+      "running_samples": 245,
+      "launch": [
+        "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\bin\\win64\\cs2.exe",
+        "-insecure",
+        "-novid",
+        "-nojoy",
+        "-nosound",
+        "-windowed",
+        "-w",
+        "1136",
+        "-h",
+        "640",
+        "-console",
+        "-netconport",
+        "31397"
+      ]
+    },
+    {
+      "name": "earlier-source-body-cache-2000947-v1",
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\earlier-source-body-cache-2000947-v1\\result.json",
+        "bytes": 5285616,
+        "sha256": "53DA71BB5D989C8A7F1DC8295F640C3D08755B4BC2F4F2B1A16CE671D442B1DC"
+      },
+      "game_exit_code": 0,
+      "owned_process_closed": true,
+      "controls_restored": true,
+      "paused_actor_samples": 6,
+      "running_samples": 0,
+      "launch": [
+        "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\bin\\win64\\cs2.exe",
+        "-insecure",
+        "-novid",
+        "-nojoy",
+        "-nosound",
+        "-windowed",
+        "-w",
+        "1136",
+        "-h",
+        "640",
+        "-console",
+        "-netconport",
+        "31397"
+      ]
+    },
+    {
+      "name": "earlier-entry-parent-baseline-2000947-v1",
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\earlier-entry-parent-baseline-2000947-v1\\result.json",
+        "bytes": 24342413,
+        "sha256": "8705C5EE03810E752E66D4B343BF6F7221A498673045BCCC9609EF781A464BC1"
+      },
+      "game_exit_code": 0,
+      "owned_process_closed": true,
+      "controls_restored": true,
+      "paused_actor_samples": 0,
+      "running_samples": 252,
+      "launch": [
+        "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\bin\\win64\\cs2.exe",
+        "-insecure",
+        "-novid",
+        "-nojoy",
+        "-nosound",
+        "-windowed",
+        "-w",
+        "1136",
+        "-h",
+        "640",
+        "-console",
+        "-netconport",
+        "31397"
+      ]
+    }
+  ],
+  "focused_tests_passed": 38,
+  "source_files": [
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\aim_weapon_context_2000947_v1.py",
+      "bytes": 3491,
+      "sha256": "34E1F607D7B1560597FE0D24356DA19F831BDB950A94715BF237BE82EDC903C2"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\task_resource_index_map_v2.py",
+      "bytes": 4906,
+      "sha256": "5A6EBFCA7F442D953201B2D065B9CDCC43AC0B0DF4A724FB5A47B972949B960B"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\test_task_resource_index_map_v2.py",
+      "bytes": 3213,
+      "sha256": "6940A911AF2979023BFCE5824F9F48704C7D45F33634FDA2DCEFF3B78F2F776D"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\test_aim_weapon_context_2000947_v1.py",
+      "bytes": 3065,
+      "sha256": "7F6DFD14300600919BC184DC2C83942A54429C6717F6645EBC645F9B2649D356"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\audit_early_grip_cache_v1.py",
+      "bytes": 5689,
+      "sha256": "20757DE0E2E76C4DF906CDB5AFB1169552484C23D7F77711045C357B2EEF5FB1"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\build_early_converged_body_v1.py",
+      "bytes": 9342,
+      "sha256": "022E3EFD9263554DC1D1B040CB44D2275281CC041278BF87EBF01A8DFE09B1AE"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\ground_context_candidate_revision_v1.py",
+      "bytes": 7581,
+      "sha256": "2C2BD50F301FC1DC9EA446F3AF0D5A8BBAA9785520E0778C886BDE2C4773BC65"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\port\\prove_aim_scalar_primitives_2000947_v1.py",
+      "bytes": 6201,
+      "sha256": "DC78F1BB67F589A88F0B56D342DA9AD828575ABA515B328AC61B18656C161C9A"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\locate_task_readers_2000947_v1.py",
+      "bytes": 5327,
+      "sha256": "173B0847DB31712E22AC71D1A58B1D65A8C0A4C498B529E54D1573CCC81D85A7"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\qualify_aim_classifier_2000947_v1.py",
+      "bytes": 9678,
+      "sha256": "3DCF89CC183C84ADD98908AB2104BEB4D11ABFB76E237A5848DAD0C974DE494F"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\qualify_body_assets_2000947_v1.py",
+      "bytes": 4694,
+      "sha256": "C9ECC6FC543CBC18E94159A731313C76A069C78C082C25A6526C6A8C47C1917C"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\prepare_task_readers_2000947_v1.py",
+      "bytes": 6900,
+      "sha256": "DF073FD937D7D2F3B88F2250AD6F96E00AE7D742E348E7CFE958CFFBDAB3F8F8"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_animtask_context_2000947_v1.py",
+      "bytes": 4674,
+      "sha256": "DEE95D08A2A1517E5A41D602024852FFD314D3D99FC324A710845117F2A252BF"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_task_pose_cache_2000947_v1.py",
+      "bytes": 6748,
+      "sha256": "405309A8A59352B4B759CBA0F3EC63E5FB874DAB3961B17BA880AE0DAB0A1FCA"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_task_masks_2000947_v1.py",
+      "bytes": 6000,
+      "sha256": "C6557A5CAB5711C09FB90D34ECF8D362ED57227E777D3FF218AA07C126DEACDB"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_task_resources_2000947_v1.py",
+      "bytes": 7590,
+      "sha256": "D40488D8C37BCA425F258138B5B0B66CA1C0CEB2BB1B19A5D2F0A155821E9396"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\capture_readonly_task_context_2000947_v1.py",
+      "bytes": 3480,
+      "sha256": "23283C27AAA5DA19389101575724235E86A9A532EB9045772527374C2113C218"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\test_readonly_task_context_capture_2000947_v1.py",
+      "bytes": 1203,
+      "sha256": "807A9CA75F6982CDE923147B6F767C94E16530D678BB653E514F3375E19A4349"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\publish_resource_map_2000947_v1.py",
+      "bytes": 7231,
+      "sha256": "5BC5E7E90D0AABE23BDEC9A67C46B68009539C7A56C50DFB09974212D297F176"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\test_publish_resource_map_2000947_v1.py",
+      "bytes": 5056,
+      "sha256": "91F724975C590C2452BAE7CFBA031DB3A53E9B0B419C67C16D2F80F94FC8B464"
+    }
+  ],
+  "profile_files": [
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\aim_weapon_context_2000947_v1.json",
+      "bytes": 40230,
+      "sha256": "71994F635FB3F14366044441BAF21BCE0C905F9306E6EBF93F737147D4382034"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\task_resource_indices_2000947.json",
+      "bytes": 222805,
+      "sha256": "FD35666B052E52468B6EB2405F1DFB3DF9ABEAF4AF75FD059A91CB9ED289E932"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\animtask_context_2000947_v2.json",
+      "bytes": 2764,
+      "sha256": "3822CC5602C579802C0C805FA9FF3A782BC751A75970C8629C82DC0D08259AF3"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\task_pose_cache_2000947.json",
+      "bytes": 3059,
+      "sha256": "2377643966F568D1B690EDBEE15E40DB70B65937410EDD76607B297C53402A42"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\task_mask_bindings_2000947.json",
+      "bytes": 1998,
+      "sha256": "690084D936F51D5B56236B6442E0192CAA113C60EE2A828398CC5DBDD49F0354"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\task_resource_bindings_2000947.json",
+      "bytes": 2313,
+      "sha256": "7914246EA855D14D04FDA926C82E403DC150714AB3AFF67C96E7B4F2030A72CD"
+    }
+  ],
+  "findings": [
+    "Source-proven22row insertion removes the446->447forearm gate failure;436->437ankle remains2.9899percent over the same sealed limit. Both original207controls and all120references cold-reproduce.",
+    "Cache0is reference at427and animated at428and later under the revision. Paused availability is proved;exact first-update consumption is not.",
+    "Both entry pairs remain excluded for recent_eye_angle_jump. Airborne states also have no sealed group. Preserve raw measurements;do not waive either pair.",
+    "The unchanged diagnostic parent also has37.84degrees of joint rotation at427->428versus37.36in the revision. Independent subtick phases differ;earlier insertion is not the sole cause.",
+    "An overlapping earlier-window observation has a smaller ankle rate at436->437. Never substitute it for the planned failing18/19primary gate.",
+    "Known ERROR-model checks find0known unavailable models in the new complete demo,with65weapon targets and8Nuke windows checked. Broader renderer/lighting qualification remains open."
+  ],
+  "retention": {
+    "temporary_source_and_target_query_exports_retired": true,
+    "current_full_native_reports": "Retain for current resource-profile provenance,frozen cold audits,seam comparison and the declared parent-entry diagnostic. No frames,runtime copies or generated build trees were made."
+  },
+  "next": [
+    "Investigate ankle source/gait/landing inputs and phase dependence without unchanged-candidate pass hunting.",
+    "Audit source entry eye-angle jumps and qualify genuine fast-view/airborne references under an explicit policy extension,preserving all120references,original limits and both full207controls.",
+    "Finish source clip/time/topology/opaque generation,remaining openings/lifecycle/weapons/first-person/HUD/skins/map/material/light rules,full-match and independent-old-match checks.",
+    "Integrate qualified successors into upgrade_demo.py;frozen older callers still correctly refuse2000947. Commit source and ask for promotion only after full qualification."
+  ],
+  "jobs_running": false,
+  "thresholds_changed": false,
+  "original_failed_evidence_replaced": false,
+  "source_pose_accuracy_qualified": false,
+  "renderer_qualified": false,
+  "conversion_qualified": false,
+  "promoted": false
+}
