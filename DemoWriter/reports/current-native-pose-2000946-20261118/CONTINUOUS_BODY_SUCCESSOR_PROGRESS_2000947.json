@@ -1,0 +1,212 @@
+{
+  "schema": "continuous-body-successor-progress.2000947.v1",
+  "written_utc": "2026-11-19T23:37:17.116825+00:00",
+  "previous_checkpoint": {
+    "path": "D:\\demoparser\\DemoWriter\\reports\\current-native-pose-2000946-20261118\\CONTINUOUS_SOURCE_BODY_PROGRESS_2000947.json",
+    "bytes": 23956,
+    "sha256": "E5DD4DA35549D89F7D82AD676EE3B1C0FAAAAFE78C3A8FCB94B21805AD39773A"
+  },
+  "previous_goal_turn_classification": "progress:18441f56 rebuilt the continuous body timeline and living recipes; this turn validated downstream construction and native traversal/seeks.",
+  "goal_status": "active",
+  "full_objective_unchanged": true,
+  "conversion_qualified": false,
+  "promoted": false,
+  "prior_candidate": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\window-precache-path-repair-2000947-v1\\candidate.dem",
+    "bytes": 23750717,
+    "sha256": "F97D82CB909111BC7F6730A63FEAA672E2C067A493DE10C10D39BA5B3CDA23B5"
+  },
+  "candidate": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-body-window-precache-2000947-v1\\candidate.dem",
+    "bytes": 19608066,
+    "sha256": "3F81A9DB42D27B1C482A16C436EBDE65EF91819223AB08CFDA08AA46F42D599C"
+  },
+  "source_dependencies": [
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\build_continuous_body_model_base_v1.py",
+      "bytes": 4346,
+      "sha256": "E000CF7DED2615F869C5173C382D4635E2924439D21517E077635E6FC409FE21"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\build_legacy_timing_timeline_pilot_v1.py",
+      "bytes": 20385,
+      "sha256": "66A3C189DFE7470A123978D4AEB629A99AC621B3DF4632E848A877BD08CF15BD"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\audit_continuous_body_recipe_roles_v1.py",
+      "bytes": 12964,
+      "sha256": "E68B49092DE299BAFAD7E2F7AB145221055E2927BAABE0A825F6F0A8005B9D08"
+    }
+  ],
+  "evidence": {
+    "model_base": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-body-model-base-2000947-v1\\result.json",
+      "bytes": 2712,
+      "sha256": "574A8817BFAB59F62E85DB5F0FAB83A91FFA0EE54E776E040337D0774885B456"
+    },
+    "timing": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-body-timing-2000947-v1\\pilot.json",
+      "bytes": 17861,
+      "sha256": "5A066591AF7E08F1A52FA17062D6803290AC8C4FDC52324E6690CFD31D6236C7"
+    },
+    "recoil": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-body-recoil-2000947-v1\\result.json",
+      "bytes": 52769,
+      "sha256": "AFE26975EA171308FECF8A53CB57E75BA8454BB5C6792125F85BB6AEAE4EEC53"
+    },
+    "weapon_registrations": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-body-weapon-precache-2000947-v1\\result.json",
+      "bytes": 103046,
+      "sha256": "63F53BFF45C0D2464D6F624049A3BA2F0E825E5C43DE4C3DD9331047F0A45F20"
+    },
+    "window_registrations": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-body-window-precache-2000947-v1\\result.json",
+      "bytes": 24028,
+      "sha256": "6DD85A459C1B8358287D4AEA27CC68B0CE18992404FC1951D411B2937149F181"
+    },
+    "recipe_and_aim_history": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-body-final-recipe-audit-2000947-v1\\result.json",
+      "bytes": 43296,
+      "sha256": "9C8623FC2578A8C1DF5F97400C9AD107E1E944D379223153BF1FC2A5B02B49DE"
+    },
+    "successor_chain": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-body-successor-chain-audit-2000947-v1.json",
+      "bytes": 2418,
+      "sha256": "0DC85F2143ACA99DD0F02B57DF62BD7E6506AFFF4F983E5A08F38272D9C3EDB1"
+    },
+    "source_clock_and_events": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-body-final-clock-audit-2000947-v1.json",
+      "bytes": 908,
+      "sha256": "B9BFBC75356B70D6D874902C43EBDB62DF443BF3B96E4ABC4565420274BE972A"
+    },
+    "playback": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-body-native-playback-audit-2000947-v1.json",
+      "bytes": 3685,
+      "sha256": "4B9D8DB76F28434F74B531DBECFD770E48C4FE78D11C85E8373B0C5A34AA208D"
+    },
+    "lighting_schema": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-body-light-probe-binding-2000947-v1.json",
+      "bytes": 694,
+      "sha256": "350B2CBE1633198B4E7C9A32C09CD43E397AE03F161449AFA295BEA335B475D8"
+    },
+    "lighting_handles": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-body-light-probe-transport-audit-2000947-v1.json",
+      "bytes": 41484,
+      "sha256": "FC9DCBDB31A1D6606B47F4EFB11CD4457E92DFF71970B250B2ADD9DDF4C3B164"
+    },
+    "retention": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-body-successor-retention-20261119-v1-result.json",
+      "bytes": 3473,
+      "sha256": "22CFC613584811576E7576339929DEA97AA9DEFC0F4D36804B9FE034F01750C6"
+    }
+  },
+  "validation": {
+    "native_full_traversal_1x": true,
+    "resumed_seeks": 14,
+    "exact_paused_seeks": 14,
+    "cs2_build": 2000947,
+    "compatibility_header_protocol": 14155,
+    "events_exact": 768,
+    "packet_server_clocks_exact": 6566,
+    "physical_checkpoints": 2,
+    "living_recipes_exact": 41646,
+    "weapon_model_fields_repaired": 30,
+    "weapon_registration_paths_repaired": 65,
+    "window_registration_paths_repaired": 8,
+    "retained_resource_warning_paths": 30,
+    "tests_passed": 24,
+    "frames_saved": 0,
+    "all_owned_native_processes_closed": true,
+    "all_aliases_removed": true,
+    "prediction_mode_measured": false,
+    "renderer_qualified": false,
+    "pose_accuracy_or_seams_qualified": false
+  },
+  "timing": {
+    "logical_timing_gap_rows": 156,
+    "built_observed_living_rows": 41490,
+    "writes_read_back": 216768,
+    "resident_vector_values_checked": 956871,
+    "indexed_and_prior_writer_outputs_byte_identical": true
+  },
+  "aim": {
+    "counts": {
+      "living": 41646,
+      "unavailable_effective_aim": 24,
+      "axis_pairs_compared": 41622,
+      "axis_pairs_within_one_raw_count": 38974,
+      "raw_eye_pairs_within_one_raw_count": 38979,
+      "effective_aim_only_matches": 0,
+      "raw_eye_only_matches": 5
+    },
+    "history_counts": {
+      "scalar_history_unresolved": 8529,
+      "continuity_resets": 14,
+      "scalar_history_admitted": 33117,
+      "unresolved_action_or_aim": 150
+    },
+    "matching_headers_equal_source_server_ticks": 41622,
+    "scope": "Convergence is conditional on source actions and continuous published clip samples. Cache resets, Aim values and native poses need additional qualification. Candidate recipes stayed low2."
+  },
+  "lighting": {
+    "scope": "Resident CEnvLightProbeVolume texture and enabled fields in selected packets. Both probe serializers pass the ambient cube name check.",
+    "candidate_probe_observations": 10,
+    "current_probe_observations": 6,
+    "same_ambient_cube_handle": true,
+    "current_sh2_l1_explicit_zero": true,
+    "candidate_sh2_rgb_absent_default": true,
+    "material_or_renderer_causality_established": false
+  },
+  "recovered_bytes": 67351706,
+  "remaining_full_goal": [
+    "Original/source recoil semantics, graph generation clocks and actual pause/DamageReact/wrapping domains",
+    "All initialization/idle/grounded/moving/airborne/landing/ladder/fast-turn/lateral body rules and body/grip/AWP/knife/actions/lifecycle behavior",
+    "First-person/HUD weapons, all weapon classes and special mechanics, economy/skins",
+    "Map/model/material/audio/lighting parity,30resource warnings and black props/light probes",
+    "Normal prediction1, full matches/playback/seeks/events and independent old14055/10231Nuke demos",
+    "Qualified upgrade_demo.py integration, appropriate tests/source commits and user promotion decision"
+  ],
+  "preserved_failures": {
+    "candidate_pairs": {
+      "excluded": 5,
+      "uncovered": 5,
+      "outside": 1,
+      "within": 20
+    },
+    "candidate_uncovered_pairs": [
+      [
+        433,
+        434
+      ],
+      [
+        434,
+        435
+      ],
+      [
+        435,
+        436
+      ],
+      [
+        457,
+        458
+      ],
+      [
+        458,
+        459
+      ]
+    ],
+    "candidate_outside_pair": [
+      456,
+      457
+    ],
+    "outside_ankle_step": 6.505217250210396,
+    "genuine_braking_outliers": 4,
+    "genuine_airturn_outliers": 2,
+    "calibration_references": 130
+  },
+  "next_steps": [
+    "Resolve mismatched Aim axes, validate continuous scalar coverage and implement an independently checked cache and checkpoint policy for all living histories.",
+    "Rebuild verified high1 animation recipes and rerun normal prediction mode, native pose/weapon/attachment and frozen seam tests on the resulting bytes.",
+    "Resolve rendering and resource gaps, qualify independent 14055 Nuke demos, integrate qualified stages into upgrade_demo.py and commit before the promotion decision."
+  ]
+}

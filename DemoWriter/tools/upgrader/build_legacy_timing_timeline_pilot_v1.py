@@ -74,16 +74,41 @@ def main(argv=None):
     p=argparse.ArgumentParser(description=__doc__,allow_abbrev=False)
     for key in ('trace','writer','out'): p.add_argument('--'+key,type=Path,required=True)
     p.add_argument('--writer-sha256',required=True)
+    p.add_argument('--rebuilt-base-receipt', type=Path,
+                   help='Use a checked continuous-body rebuild as the timing target')
+    p.add_argument('--reference-timing-receipt', type=Path,
+                   help='Bind a retained timing trace to the audited run that consumed it')
     a=p.parse_args(argv); fresh_directory(a.out)
     tr, trace = io.document(a.trace)
-    io.require(trace['producer'] == io.pin(Path(__file__).with_name('build_legacy_timing_trace_v1.py')), 'Current trace producer required')
+    prior_ref = None
+    if a.reference_timing_receipt is not None:
+        io.require(a.rebuilt_base_receipt is not None, 'Historical timing receipt requires a rebuilt base')
+        prior_ref, prior = io.document(a.reference_timing_receipt)
+        io.require(prior['schema'] == 'source-built-timing-timeline-pilot.v1'
+                   and prior['trace'] == tr and prior['source'] == trace['source']
+                   and prior['original_events_unchanged'] and prior['resident_written_fields_verified'] > 0
+                   and pin_demo(prior['output']['path']) == prior['output'],
+                   'Exact audited historical timing replay required')
+    else:
+        io.require(trace['producer'] == io.pin(Path(__file__).with_name('build_legacy_timing_trace_v1.py')),
+                   'Current trace producer required')
     for ref in trace['clock_sources']: io.require(io.pin(ref['path']) == ref, 'Changed trace source')
     sr, signals = io.document(trace['signals']['path'])
     io.require(sr == trace['signals'] and signals['source'] == trace['source'] and
         pin_demo(trace['source']['path']) == trace['source'], 'Original source binding changed')
     ir, intents = io.document(signals['intents']['path'])
     io.require(ir == signals['intents'], 'Intents changed')
-    base = intents['candidate']; io.require(pin_demo(base['path']) == base, 'Base changed')
+    base = intents['candidate']
+    rebuilt_receipt = None
+    if a.rebuilt_base_receipt is not None:
+        rebuilt_receipt, rebuilt = io.document(a.rebuilt_base_receipt)
+        io.require(rebuilt['schema'] == 'continuous-body-model-base.v1'
+                   and rebuilt['original'] == trace['source']
+                   and rebuilt['reference_timing_base'] == base
+                   and rebuilt['packet_envelope_matches_original_timing_base'],
+                   'Rebuilt base must bind the same original timeline')
+        base = rebuilt['output']
+    io.require(pin_demo(base['path']) == base, 'Base changed')
     writer = io.pin(a.writer); io.require(writer['sha256'] == a.writer_sha256.upper(), 'Exact reviewed writer required')
     tools = Toolset(); classes, _ = class_and_packet_index(base['path'])
     pc, timing = timing_field(base['path']); checkpoints = set(signals['checkpoints'])
@@ -262,6 +287,8 @@ def main(argv=None):
                 changed.append(x[2])
     tools.check_unchanged()
     io.require(pin_demo(base['path'])==base and io.pin(a.writer)==writer, 'Input changed')
+    if rebuilt_receipt is not None:
+        io.require(io.pin(a.rebuilt_base_receipt) == rebuilt_receipt, 'Rebuilt base receipt changed')
     report=dict(schema='source-built-timing-timeline-pilot.v1',producer=io.pin(__file__),trace=tr,source=trace['source'],base=base,
         output=pin_demo(output),writer=writer,toolset=tools.receipt(),schedule=io.pin(schedule),
         actors=len(actors),observed_built_actor_ticks=built,logical_counts=trace['counts'],gap_reasons=trace['gap_reasons'],
@@ -274,6 +301,11 @@ def main(argv=None):
         source_packet_gaps=trace['source_packet_gaps'],frames_saved=0,body_recipes_changed=False,models_changed=False,
         reset_policy='Empty base timing vector; restore base scalars only for exact present generations still owned by the resetting pawn or detached. Preserve current source writes and never reset another pawn\'s weapon.',
         fallback_ticks_qualified=False,native_qualified=False,usable_whole_match=False,conversion_qualified=False,promoted=False)
+    if rebuilt_receipt is not None:
+        report['rebuilt_base_receipt'] = rebuilt_receipt
+    if prior_ref is not None:
+        io.require(io.pin(a.reference_timing_receipt) == prior_ref, 'Reference timing receipt changed')
+        report['reference_timing_receipt'] = prior_ref
     (a.out/'pilot.json').write_text(json.dumps(report,indent=2)+'\n')
     print(json.dumps({k:report[k] for k in ('output','actors','observed_built_actor_ticks','resident_written_fields_verified','original_event_count')}))
 
