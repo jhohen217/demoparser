@@ -1,0 +1,907 @@
+{
+  "schema": "stationary-turn-native-fixtures.2000947.v1",
+  "source_control": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\live-server-stationary-control-2000947-v2\\result.json",
+    "bytes": 5872321,
+    "sha256": "D719487710FD2DA22B2E59D209DDAB0F89A98582E5261DDB5118481211DE5629"
+  },
+  "source_failed_comparison": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\live-server-stationary-comparison-2000947-v2.json",
+    "bytes": 1918593,
+    "sha256": "7A758C6033695BE0BBB9D3C7D4C716C853C16C67DBC43685C500E90D08B24A32"
+  },
+  "scope": "Selected actual native pairs for regression only; full predeclared fresh-capture gate remains separate. No production values are borrowed.",
+  "fixtures": [
+    {
+      "case": "fast_crouch_-1",
+      "tick": 2745,
+      "old_math_cos_mismatch": false,
+      "before": {
+        "global_tick_candidate": 2744,
+        "pawn": 3721293858816,
+        "controller": 3723814557696,
+        "pawn_full_handle": 3132490149,
+        "controller_full_handle": 2626387969,
+        "flags": 65667,
+        "current_move_type": 1,
+        "flag58": 0,
+        "was_on_ground": 1,
+        "paired_state_equal": true,
+        "state_hex": "18380720fd7f000000000000000000000040236f62030000010100000101000093090000000000000000000000008ac20000000000000000000000000000000000000000000000000008666e62030000007c58ac62030000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000057430000000000000000000085400000803f00000000008b64c1000000000000000000000000000000000000000000000000000000000000000000000000",
+        "scene_absolute_angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "values": {
+          "previous_aim_yaw": 0.0,
+          "previous_horizontal_speed": 0.0,
+          "maxspeed": 215.0,
+          "horizontal_speed": 0.0,
+          "aim_yaw": 0.0,
+          "aim_pitch": 0.0,
+          "body_yaw": 0.0
+        },
+        "stationary_weapon_input": {
+          "weapon": 3722333158400,
+          "gameplay_state": 50,
+          "raw_hex": "32000000",
+          "class_name": "CAK47",
+          "field": "m_iWeaponGameplayAnimState",
+          "outer_paired_equal": true
+        },
+        "server_recoil": {
+          "owner_world": 0,
+          "global_fraction": 0.0,
+          "rules": {
+            "pointer": 3721905373184,
+            "total_paused_ticks": 0,
+            "pause_start_tick": 0,
+            "game_paused": false,
+            "raw12_hex": "000000000000000000000000"
+          },
+          "outer_paired_equal": true
+        }
+      },
+      "after": {
+        "global_tick_candidate": 2745,
+        "pawn": 3721293858816,
+        "controller": 3723814557696,
+        "pawn_full_handle": 3132490149,
+        "controller_full_handle": 2626387969,
+        "flags": 65667,
+        "current_move_type": 1,
+        "flag58": 0,
+        "was_on_ground": 1,
+        "paired_state_equal": true,
+        "state_hex": "18380720fd7f000000000000000000000040236f620300000105000001010000b90a0000000000000000000000008a42b81ec54200000000000000000000000000000000000000000008666e62030000007c58ac62030000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000057430000000000000000000085400000803f00000000000038420000000000000000b81ec5420000000000008a4200008a42b81ec545e03af24100000000",
+        "scene_absolute_angles": [
+          0.0,
+          30.27874755859375,
+          0.0
+        ],
+        "values": {
+          "previous_aim_yaw": 98.55999755859375,
+          "previous_horizontal_speed": 0.0,
+          "maxspeed": 215.0,
+          "horizontal_speed": 0.0,
+          "aim_yaw": 98.55999755859375,
+          "aim_pitch": 0.0,
+          "body_yaw": 30.27874755859375
+        },
+        "stationary_weapon_input": {
+          "weapon": 3722333158400,
+          "gameplay_state": 50,
+          "raw_hex": "32000000",
+          "class_name": "CAK47",
+          "field": "m_iWeaponGameplayAnimState",
+          "outer_paired_equal": true
+        },
+        "server_recoil": {
+          "owner_world": 0,
+          "global_fraction": 0.0,
+          "rules": {
+            "pointer": 3721905373184,
+            "total_paused_ticks": 0,
+            "pause_start_tick": 0,
+            "game_paused": false,
+            "raw12_hex": "000000000000000000000000"
+          },
+          "outer_paired_equal": true
+        }
+      }
+    },
+    {
+      "case": "fast_crouch_1",
+      "tick": 2451,
+      "old_math_cos_mismatch": false,
+      "before": {
+        "global_tick_candidate": 2450,
+        "pawn": 3721293858816,
+        "controller": 3723814557696,
+        "pawn_full_handle": 3132490149,
+        "controller_full_handle": 2626387969,
+        "flags": 65667,
+        "current_move_type": 1,
+        "flag58": 0,
+        "was_on_ground": 1,
+        "paired_state_equal": true,
+        "state_hex": "18380720fd7f000000000000000000000040236f620300000101000001010000700800000000000000000000a70d9c410000000000000000000000000000000000000000000000000008666e62030000007c58ac62030000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000057430000000000000000000085400000803f00000000e7425241000000000000000000000000000000000000000000000000000000000000000000000000",
+        "scene_absolute_angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "values": {
+          "previous_aim_yaw": 0.0,
+          "previous_horizontal_speed": 0.0,
+          "maxspeed": 215.0,
+          "horizontal_speed": 0.0,
+          "aim_yaw": 0.0,
+          "aim_pitch": 0.0,
+          "body_yaw": 0.0
+        },
+        "stationary_weapon_input": {
+          "weapon": 3722333158400,
+          "gameplay_state": 50,
+          "raw_hex": "32000000",
+          "class_name": "CAK47",
+          "field": "m_iWeaponGameplayAnimState",
+          "outer_paired_equal": true
+        },
+        "server_recoil": {
+          "owner_world": 0,
+          "global_fraction": 0.0,
+          "rules": {
+            "pointer": 3721905373184,
+            "total_paused_ticks": 0,
+            "pause_start_tick": 0,
+            "game_paused": false,
+            "raw12_hex": "000000000000000000000000"
+          },
+          "outer_paired_equal": true
+        }
+      },
+      "after": {
+        "global_tick_candidate": 2451,
+        "pawn": 3721293858816,
+        "controller": 3723814557696,
+        "pawn_full_handle": 3132490149,
+        "controller_full_handle": 2626387969,
+        "flags": 65667,
+        "current_move_type": 1,
+        "flag58": 0,
+        "was_on_ground": 1,
+        "paired_state_equal": true,
+        "state_hex": "18380720fd7f000000000000000000000040236f62030000010500000101000093090000000000000000000000008ac2b81ec5c200000000000000000000000000000000000000000008666e62030000007c58ac62030000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000057430000000000000000000085400000803f00000000000038c20000000000000000b81ec5c20000000000008ac200008a42b81ec545e03af2c100000000",
+        "scene_absolute_angles": [
+          0.0,
+          -30.27874755859375,
+          0.0
+        ],
+        "values": {
+          "previous_aim_yaw": -98.55999755859375,
+          "previous_horizontal_speed": 0.0,
+          "maxspeed": 215.0,
+          "horizontal_speed": 0.0,
+          "aim_yaw": -98.55999755859375,
+          "aim_pitch": 0.0,
+          "body_yaw": -30.27874755859375
+        },
+        "stationary_weapon_input": {
+          "weapon": 3722333158400,
+          "gameplay_state": 50,
+          "raw_hex": "32000000",
+          "class_name": "CAK47",
+          "field": "m_iWeaponGameplayAnimState",
+          "outer_paired_equal": true
+        },
+        "server_recoil": {
+          "owner_world": 0,
+          "global_fraction": 0.0,
+          "rules": {
+            "pointer": 3721905373184,
+            "total_paused_ticks": 0,
+            "pause_start_tick": 0,
+            "game_paused": false,
+            "raw12_hex": "000000000000000000000000"
+          },
+          "outer_paired_equal": true
+        }
+      }
+    },
+    {
+      "case": "fast_stand_-1",
+      "tick": 1397,
+      "old_math_cos_mismatch": false,
+      "before": {
+        "global_tick_candidate": 1396,
+        "pawn": 3721293858816,
+        "controller": 3723814557696,
+        "pawn_full_handle": 3132490149,
+        "controller_full_handle": 2626387969,
+        "flags": 65665,
+        "current_move_type": 1,
+        "flag58": 0,
+        "was_on_ground": 1,
+        "paired_state_equal": true,
+        "state_hex": "18380720fd7f000000000000000000000040236f6203000001010000010100005d040000000000000000000000008ac20000000000000000000000000000000000000000000000000008666e62030000007c58ac62030000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000057430000000000000000000085400000000000000000008b64c1000000000000d04000000000000000000000000000000000000000000000000000000000",
+        "scene_absolute_angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "values": {
+          "previous_aim_yaw": 0.0,
+          "previous_horizontal_speed": 0.0,
+          "maxspeed": 215.0,
+          "horizontal_speed": 0.0,
+          "aim_yaw": 0.0,
+          "aim_pitch": 0.0,
+          "body_yaw": 0.0
+        },
+        "stationary_weapon_input": {
+          "weapon": 3722333158400,
+          "gameplay_state": 50,
+          "raw_hex": "32000000",
+          "class_name": "CAK47",
+          "field": "m_iWeaponGameplayAnimState",
+          "outer_paired_equal": true
+        },
+        "server_recoil": {
+          "owner_world": 0,
+          "global_fraction": 0.0,
+          "rules": {
+            "pointer": 3721905373184,
+            "total_paused_ticks": 0,
+            "pause_start_tick": 0,
+            "game_paused": false,
+            "raw12_hex": "000000000000000000000000"
+          },
+          "outer_paired_equal": true
+        }
+      },
+      "after": {
+        "global_tick_candidate": 1397,
+        "pawn": 3721293858816,
+        "controller": 3723814557696,
+        "pawn_full_handle": 3132490149,
+        "controller_full_handle": 2626387969,
+        "flags": 65665,
+        "current_move_type": 1,
+        "flag58": 0,
+        "was_on_ground": 1,
+        "paired_state_equal": true,
+        "state_hex": "18380720fd7f000000000000000000000040236f62030000010500000101000075050000000000000000000000008a42b81ec54200000000000000000000000000000000000000000008666e62030000007c58ac6203000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000005743000000000000000000008540000000000000000000003842000000000000d040b81ec5420000000000008a4200008a42b81ec545e03af24100000000",
+        "scene_absolute_angles": [
+          0.0,
+          30.27874755859375,
+          0.0
+        ],
+        "values": {
+          "previous_aim_yaw": 98.55999755859375,
+          "previous_horizontal_speed": 0.0,
+          "maxspeed": 215.0,
+          "horizontal_speed": 0.0,
+          "aim_yaw": 98.55999755859375,
+          "aim_pitch": 0.0,
+          "body_yaw": 30.27874755859375
+        },
+        "stationary_weapon_input": {
+          "weapon": 3722333158400,
+          "gameplay_state": 50,
+          "raw_hex": "32000000",
+          "class_name": "CAK47",
+          "field": "m_iWeaponGameplayAnimState",
+          "outer_paired_equal": true
+        },
+        "server_recoil": {
+          "owner_world": 0,
+          "global_fraction": 0.0,
+          "rules": {
+            "pointer": 3721905373184,
+            "total_paused_ticks": 0,
+            "pause_start_tick": 0,
+            "game_paused": false,
+            "raw12_hex": "000000000000000000000000"
+          },
+          "outer_paired_equal": true
+        }
+      }
+    },
+    {
+      "case": "fast_stand_1",
+      "tick": 1117,
+      "old_math_cos_mismatch": false,
+      "before": {
+        "global_tick_candidate": 1116,
+        "pawn": 3721293858816,
+        "controller": 3723814557696,
+        "pawn_full_handle": 3132490149,
+        "controller_full_handle": 2626387969,
+        "flags": 65665,
+        "current_move_type": 1,
+        "flag58": 0,
+        "was_on_ground": 1,
+        "paired_state_equal": true,
+        "state_hex": "18380720fd7f000000000000000000000040236f620300000101000001010000000000000000000000000000000000000000000000000000000000000000000000000000000000000008666e62030000007c58ac6203000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000005743000000000000000000006a40000000000000000000000000000000000000d04000000000000000000000000000000000000000000000000000000000",
+        "scene_absolute_angles": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "values": {
+          "previous_aim_yaw": 0.0,
+          "previous_horizontal_speed": 0.0,
+          "maxspeed": 215.0,
+          "horizontal_speed": 0.0,
+          "aim_yaw": 0.0,
+          "aim_pitch": 0.0,
+          "body_yaw": 0.0
+        },
+        "stationary_weapon_input": {
+          "weapon": 3722333158400,
+          "gameplay_state": 50,
+          "raw_hex": "32000000",
+          "class_name": "CAK47",
+          "field": "m_iWeaponGameplayAnimState",
+          "outer_paired_equal": true
+        },
+        "server_recoil": {
+          "owner_world": 0,
+          "global_fraction": 0.0,
+          "rules": {
+            "pointer": 3721905373184,
+            "total_paused_ticks": 0,
+            "pause_start_tick": 0,
+            "game_paused": false,
+            "raw12_hex": "000000000000000000000000"
+          },
+          "outer_paired_equal": true
+        }
+      },
+      "after": {
+        "global_tick_candidate": 1117,
+        "pawn": 3721293858816,
+        "controller": 3723814557696,
+        "pawn_full_handle": 3132490149,
+        "controller_full_handle": 2626387969,
+        "flags": 65665,
+        "current_move_type": 1,
+        "flag58": 0,
+        "was_on_ground": 1,
+        "paired_state_equal": true,
+        "state_hex": "18380720fd7f000000000000000000000040236f6203000001050000010100005d040000000000000000000000008ac2b81ec5c200000000000000000000000000000000000000000008666e62030000007c58ac6203000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000005743000000000000000000006a400000000000000000000038c2000000000000d040b81ec5c20000000000008ac200008a42b81ec545e03af2c100000000",
+        "scene_absolute_angles": [
+          0.0,
+          -30.27874755859375,
+          0.0
+        ],
+        "values": {
+          "previous_aim_yaw": -98.55999755859375,
+          "previous_horizontal_speed": 0.0,
+          "maxspeed": 215.0,
+          "horizontal_speed": 0.0,
+          "aim_yaw": -98.55999755859375,
+          "aim_pitch": 0.0,
+          "body_yaw": -30.27874755859375
+        },
+        "stationary_weapon_input": {
+          "weapon": 3722333158400,
+          "gameplay_state": 50,
+          "raw_hex": "32000000",
+          "class_name": "CAK47",
+          "field": "m_iWeaponGameplayAnimState",
+          "outer_paired_equal": true
+        },
+        "server_recoil": {
+          "owner_world": 0,
+          "global_fraction": 0.0,
+          "rules": {
+            "pointer": 3721905373184,
+            "total_paused_ticks": 0,
+            "pause_start_tick": 0,
+            "game_paused": false,
+            "raw12_hex": "000000000000000000000000"
+          },
+          "outer_paired_equal": true
+        }
+      }
+    },
+    {
+      "case": "slow_stand_-1",
+      "tick": 2160,
+      "old_math_cos_mismatch": false,
+      "before": {
+        "global_tick_candidate": 2159,
+        "pawn": 3721293858816,
+        "controller": 3723814557696,
+        "pawn_full_handle": 3132490149,
+        "controller_full_handle": 2626387969,
+        "flags": 65665,
+        "current_move_type": 1,
+        "flag58": 0,
+        "was_on_ground": 1,
+        "paired_state_equal": true,
+        "state_hex": "18380720fd7f000000000000000000000040236f6203000001010000010100000f08000010080000000000002db29d412db29d4100000000000000000000000000000000000000000008666e62030000007c58ac62030000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000057430000000000000000000085400000000000000000e7425241000000000000d0402db29d4100000000a70d9c41a70d9c4100000000e742523e00000000",
+        "scene_absolute_angles": [
+          0.0,
+          0.20533333718776703,
+          0.0
+        ],
+        "values": {
+          "previous_aim_yaw": 19.711999893188477,
+          "previous_horizontal_speed": 0.0,
+          "maxspeed": 215.0,
+          "horizontal_speed": 0.0,
+          "aim_yaw": 19.711999893188477,
+          "aim_pitch": 0.0,
+          "body_yaw": 0.20533333718776703
+        },
+        "stationary_weapon_input": {
+          "weapon": 3722333158400,
+          "gameplay_state": 50,
+          "raw_hex": "32000000",
+          "class_name": "CAK47",
+          "field": "m_iWeaponGameplayAnimState",
+          "outer_paired_equal": true
+        },
+        "server_recoil": {
+          "owner_world": 0,
+          "global_fraction": 0.0,
+          "rules": {
+            "pointer": 3721905373184,
+            "total_paused_ticks": 0,
+            "pause_start_tick": 0,
+            "game_paused": false,
+            "raw12_hex": "000000000000000000000000"
+          },
+          "outer_paired_equal": true
+        }
+      },
+      "after": {
+        "global_tick_candidate": 2160,
+        "pawn": 3721293858816,
+        "controller": 3723814557696,
+        "pawn_full_handle": 3132490149,
+        "controller_full_handle": 2626387969,
+        "flags": 65665,
+        "current_move_type": 1,
+        "flag58": 0,
+        "was_on_ground": 1,
+        "paired_state_equal": true,
+        "state_hex": "18380720fd7f000000000000000000000040236f620300000104000001010000700800001008000000000000a70d9c412db29d4100000000000000000000000000000000000000000008666e62030000007c58ac62030000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000057430000000000000000000085400000000000000000e7425241000000000000d0402db29d4100000000a70d9c41a70d9c41000000009090683e00000000",
+        "scene_absolute_angles": [
+          0.0,
+          0.22711396217346191,
+          0.0
+        ],
+        "values": {
+          "previous_aim_yaw": 19.711999893188477,
+          "previous_horizontal_speed": 0.0,
+          "maxspeed": 215.0,
+          "horizontal_speed": 0.0,
+          "aim_yaw": 19.711999893188477,
+          "aim_pitch": 0.0,
+          "body_yaw": 0.22711396217346191
+        },
+        "stationary_weapon_input": {
+          "weapon": 3722333158400,
+          "gameplay_state": 50,
+          "raw_hex": "32000000",
+          "class_name": "CAK47",
+          "field": "m_iWeaponGameplayAnimState",
+          "outer_paired_equal": true
+        },
+        "server_recoil": {
+          "owner_world": 0,
+          "global_fraction": 0.0,
+          "rules": {
+            "pointer": 3721905373184,
+            "total_paused_ticks": 0,
+            "pause_start_tick": 0,
+            "game_paused": false,
+            "raw12_hex": "000000000000000000000000"
+          },
+          "outer_paired_equal": true
+        }
+      }
+    },
+    {
+      "case": "slow_stand_-1",
+      "tick": 2171,
+      "old_math_cos_mismatch": true,
+      "before": {
+        "global_tick_candidate": 2170,
+        "pawn": 3721293858816,
+        "controller": 3723814557696,
+        "pawn_full_handle": 3132490149,
+        "controller_full_handle": 2626387969,
+        "flags": 65665,
+        "current_move_type": 1,
+        "flag58": 0,
+        "was_on_ground": 1,
+        "paired_state_equal": true,
+        "state_hex": "18380720fd7f000000000000000000000040236f620300000104000001010000700800001008000000000000a70d9c412db29d4100000000000000000000000000000000000000000008666e62030000007c58ac62030000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000057430000000000000000000085400000000000000000e7425241000000000000d0402db29d41000000000f438b410f438b4100000000d2672e4000000000",
+        "scene_absolute_angles": [
+          0.0,
+          2.7250866889953613,
+          0.0
+        ],
+        "values": {
+          "previous_aim_yaw": 19.711999893188477,
+          "previous_horizontal_speed": 0.0,
+          "maxspeed": 215.0,
+          "horizontal_speed": 0.0,
+          "aim_yaw": 19.711999893188477,
+          "aim_pitch": 0.0,
+          "body_yaw": 2.7250866889953613
+        },
+        "stationary_weapon_input": {
+          "weapon": 3722333158400,
+          "gameplay_state": 50,
+          "raw_hex": "32000000",
+          "class_name": "CAK47",
+          "field": "m_iWeaponGameplayAnimState",
+          "outer_paired_equal": true
+        },
+        "server_recoil": {
+          "owner_world": 0,
+          "global_fraction": 0.0,
+          "rules": {
+            "pointer": 3721905373184,
+            "total_paused_ticks": 0,
+            "pause_start_tick": 0,
+            "game_paused": false,
+            "raw12_hex": "000000000000000000000000"
+          },
+          "outer_paired_equal": true
+        }
+      },
+      "after": {
+        "global_tick_candidate": 2171,
+        "pawn": 3721293858816,
+        "controller": 3723814557696,
+        "pawn_full_handle": 3132490149,
+        "controller_full_handle": 2626387969,
+        "flags": 65665,
+        "current_move_type": 1,
+        "flag58": 0,
+        "was_on_ground": 1,
+        "paired_state_equal": true,
+        "state_hex": "18380720fd7f000000000000000000000040236f620300000104000001010000700800001008000000000000a70d9c412db29d4100000000000000000000000000000000000000000008666e62030000007c58ac62030000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000057430000000000000000000085400000000000000000e7425241000000000000d0402db29d410000000033e5874133e587410000000001684b4000000000",
+        "scene_absolute_angles": [
+          0.0,
+          3.178222894668579,
+          0.0
+        ],
+        "values": {
+          "previous_aim_yaw": 19.711999893188477,
+          "previous_horizontal_speed": 0.0,
+          "maxspeed": 215.0,
+          "horizontal_speed": 0.0,
+          "aim_yaw": 19.711999893188477,
+          "aim_pitch": 0.0,
+          "body_yaw": 3.178222894668579
+        },
+        "stationary_weapon_input": {
+          "weapon": 3722333158400,
+          "gameplay_state": 50,
+          "raw_hex": "32000000",
+          "class_name": "CAK47",
+          "field": "m_iWeaponGameplayAnimState",
+          "outer_paired_equal": true
+        },
+        "server_recoil": {
+          "owner_world": 0,
+          "global_fraction": 0.0,
+          "rules": {
+            "pointer": 3721905373184,
+            "total_paused_ticks": 0,
+            "pause_start_tick": 0,
+            "game_paused": false,
+            "raw12_hex": "000000000000000000000000"
+          },
+          "outer_paired_equal": true
+        }
+      }
+    },
+    {
+      "case": "slow_stand_-1",
+      "tick": 2172,
+      "old_math_cos_mismatch": true,
+      "before": {
+        "global_tick_candidate": 2171,
+        "pawn": 3721293858816,
+        "controller": 3723814557696,
+        "pawn_full_handle": 3132490149,
+        "controller_full_handle": 2626387969,
+        "flags": 65665,
+        "current_move_type": 1,
+        "flag58": 0,
+        "was_on_ground": 1,
+        "paired_state_equal": true,
+        "state_hex": "18380720fd7f000000000000000000000040236f620300000104000001010000700800001008000000000000a70d9c412db29d4100000000000000000000000000000000000000000008666e62030000007c58ac62030000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000057430000000000000000000085400000000000000000e7425241000000000000d0402db29d410000000033e5874133e587410000000001684b4000000000",
+        "scene_absolute_angles": [
+          0.0,
+          3.178222894668579,
+          0.0
+        ],
+        "values": {
+          "previous_aim_yaw": 19.711999893188477,
+          "previous_horizontal_speed": 0.0,
+          "maxspeed": 215.0,
+          "horizontal_speed": 0.0,
+          "aim_yaw": 19.711999893188477,
+          "aim_pitch": 0.0,
+          "body_yaw": 3.178222894668579
+        },
+        "stationary_weapon_input": {
+          "weapon": 3722333158400,
+          "gameplay_state": 50,
+          "raw_hex": "32000000",
+          "class_name": "CAK47",
+          "field": "m_iWeaponGameplayAnimState",
+          "outer_paired_equal": true
+        },
+        "server_recoil": {
+          "owner_world": 0,
+          "global_fraction": 0.0,
+          "rules": {
+            "pointer": 3721905373184,
+            "total_paused_ticks": 0,
+            "pause_start_tick": 0,
+            "game_paused": false,
+            "raw12_hex": "000000000000000000000000"
+          },
+          "outer_paired_equal": true
+        }
+      },
+      "after": {
+        "global_tick_candidate": 2172,
+        "pawn": 3721293858816,
+        "controller": 3723814557696,
+        "pawn_full_handle": 3132490149,
+        "controller_full_handle": 2626387969,
+        "flags": 65665,
+        "current_move_type": 1,
+        "flag58": 0,
+        "was_on_ground": 1,
+        "paired_state_equal": true,
+        "state_hex": "18380720fd7f000000000000000000000040236f620300000104000001010000700800001008000000000000a70d9c412db29d4100000000000000000000000000000000000000000008666e62030000007c58ac62030000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000057430000000000000000000085400000000000000000e7425241000000000000d0402db29d41000000002d4584412d458441000000005e586a4000000000",
+        "scene_absolute_angles": [
+          0.0,
+          3.6616435050964355,
+          0.0
+        ],
+        "values": {
+          "previous_aim_yaw": 19.711999893188477,
+          "previous_horizontal_speed": 0.0,
+          "maxspeed": 215.0,
+          "horizontal_speed": 0.0,
+          "aim_yaw": 19.711999893188477,
+          "aim_pitch": 0.0,
+          "body_yaw": 3.6616435050964355
+        },
+        "stationary_weapon_input": {
+          "weapon": 3722333158400,
+          "gameplay_state": 50,
+          "raw_hex": "32000000",
+          "class_name": "CAK47",
+          "field": "m_iWeaponGameplayAnimState",
+          "outer_paired_equal": true
+        },
+        "server_recoil": {
+          "owner_world": 0,
+          "global_fraction": 0.0,
+          "rules": {
+            "pointer": 3721905373184,
+            "total_paused_ticks": 0,
+            "pause_start_tick": 0,
+            "game_paused": false,
+            "raw12_hex": "000000000000000000000000"
+          },
+          "outer_paired_equal": true
+        }
+      }
+    },
+    {
+      "case": "slow_stand_1",
+      "tick": 1780,
+      "old_math_cos_mismatch": false,
+      "before": {
+        "global_tick_candidate": 1779,
+        "pawn": 3721293858816,
+        "controller": 3723814557696,
+        "pawn_full_handle": 3132490149,
+        "controller_full_handle": 2626387969,
+        "flags": 65665,
+        "current_move_type": 1,
+        "flag58": 0,
+        "was_on_ground": 1,
+        "paired_state_equal": true,
+        "state_hex": "18380720fd7f000000000000000000000040236f620300000104000001010000f20600009206000000000000a70d9cc12db29dc100000000000000000000000000000000000000000008666e62030000007c58ac62030000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000057430000000000000000008084400000000000000000e74252c1000000000000d0402db29dc1000000000ce19bc10ce19b4100000000e6af95be00000000",
+        "scene_absolute_angles": [
+          0.0,
+          -0.2923576235771179,
+          0.0
+        ],
+        "values": {
+          "previous_aim_yaw": -19.711999893188477,
+          "previous_horizontal_speed": 0.0,
+          "maxspeed": 215.0,
+          "horizontal_speed": 0.0,
+          "aim_yaw": -19.711999893188477,
+          "aim_pitch": 0.0,
+          "body_yaw": -0.2923576235771179
+        },
+        "stationary_weapon_input": {
+          "weapon": 3722333158400,
+          "gameplay_state": 50,
+          "raw_hex": "32000000",
+          "class_name": "CAK47",
+          "field": "m_iWeaponGameplayAnimState",
+          "outer_paired_equal": true
+        },
+        "server_recoil": {
+          "owner_world": 0,
+          "global_fraction": 0.0,
+          "rules": {
+            "pointer": 3721905373184,
+            "total_paused_ticks": 0,
+            "pause_start_tick": 0,
+            "game_paused": false,
+            "raw12_hex": "000000000000000000000000"
+          },
+          "outer_paired_equal": true
+        }
+      },
+      "after": {
+        "global_tick_candidate": 1780,
+        "pawn": 3721293858816,
+        "controller": 3723814557696,
+        "pawn_full_handle": 3132490149,
+        "controller_full_handle": 2626387969,
+        "flags": 65665,
+        "current_move_type": 1,
+        "flag58": 0,
+        "was_on_ground": 1,
+        "paired_state_equal": true,
+        "state_hex": "18380720fd7f000000000000000000000040236f620300000104000001010000f20600009206000000000000a70d9cc12db29dc100000000000000000000000000000000000000000008666e62030000007c58ac62030000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000057430000000000000000008084400000000000000000e74252c1000000000000d0402db29dc1000000006d5b9bc16d5b9b41000000003332cdbe00000000",
+        "scene_absolute_angles": [
+          0.0,
+          -0.4007736146450043,
+          0.0
+        ],
+        "values": {
+          "previous_aim_yaw": -19.711999893188477,
+          "previous_horizontal_speed": 0.0,
+          "maxspeed": 215.0,
+          "horizontal_speed": 0.0,
+          "aim_yaw": -19.711999893188477,
+          "aim_pitch": 0.0,
+          "body_yaw": -0.4007736146450043
+        },
+        "stationary_weapon_input": {
+          "weapon": 3722333158400,
+          "gameplay_state": 50,
+          "raw_hex": "32000000",
+          "class_name": "CAK47",
+          "field": "m_iWeaponGameplayAnimState",
+          "outer_paired_equal": true
+        },
+        "server_recoil": {
+          "owner_world": 0,
+          "global_fraction": 0.0,
+          "rules": {
+            "pointer": 3721905373184,
+            "total_paused_ticks": 0,
+            "pause_start_tick": 0,
+            "game_paused": false,
+            "raw12_hex": "000000000000000000000000"
+          },
+          "outer_paired_equal": true
+        }
+      }
+    },
+    {
+      "case": "slow_stand_1",
+      "tick": 1789,
+      "old_math_cos_mismatch": true,
+      "before": {
+        "global_tick_candidate": 1788,
+        "pawn": 3721293858816,
+        "controller": 3723814557696,
+        "pawn_full_handle": 3132490149,
+        "controller_full_handle": 2626387969,
+        "flags": 65665,
+        "current_move_type": 1,
+        "flag58": 0,
+        "was_on_ground": 1,
+        "paired_state_equal": true,
+        "state_hex": "18380720fd7f000000000000000000000040236f620300000104000001010000f20600009206000000000000a70d9cc12db29dc100000000000000000000000000000000000000000008666e62030000007c58ac62030000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000057430000000000000000008084400000000000000000e74252c1000000000000d0402db29dc1000000000f438bc10f438b4100000000d2672ec000000000",
+        "scene_absolute_angles": [
+          0.0,
+          -2.7250866889953613,
+          0.0
+        ],
+        "values": {
+          "previous_aim_yaw": -19.711999893188477,
+          "previous_horizontal_speed": 0.0,
+          "maxspeed": 215.0,
+          "horizontal_speed": 0.0,
+          "aim_yaw": -19.711999893188477,
+          "aim_pitch": 0.0,
+          "body_yaw": -2.7250866889953613
+        },
+        "stationary_weapon_input": {
+          "weapon": 3722333158400,
+          "gameplay_state": 50,
+          "raw_hex": "32000000",
+          "class_name": "CAK47",
+          "field": "m_iWeaponGameplayAnimState",
+          "outer_paired_equal": true
+        },
+        "server_recoil": {
+          "owner_world": 0,
+          "global_fraction": 0.0,
+          "rules": {
+            "pointer": 3721905373184,
+            "total_paused_ticks": 0,
+            "pause_start_tick": 0,
+            "game_paused": false,
+            "raw12_hex": "000000000000000000000000"
+          },
+          "outer_paired_equal": true
+        }
+      },
+      "after": {
+        "global_tick_candidate": 1789,
+        "pawn": 3721293858816,
+        "controller": 3723814557696,
+        "pawn_full_handle": 3132490149,
+        "controller_full_handle": 2626387969,
+        "flags": 65665,
+        "current_move_type": 1,
+        "flag58": 0,
+        "was_on_ground": 1,
+        "paired_state_equal": true,
+        "state_hex": "18380720fd7f000000000000000000000040236f620300000104000001010000f20600009206000000000000a70d9cc12db29dc100000000000000000000000000000000000000000008666e62030000007c58ac62030000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000057430000000000000000008084400000000000000000e74252c1000000000000d0402db29dc10000000033e587c133e587410000000001684bc000000000",
+        "scene_absolute_angles": [
+          0.0,
+          -3.178222894668579,
+          0.0
+        ],
+        "values": {
+          "previous_aim_yaw": -19.711999893188477,
+          "previous_horizontal_speed": 0.0,
+          "maxspeed": 215.0,
+          "horizontal_speed": 0.0,
+          "aim_yaw": -19.711999893188477,
+          "aim_pitch": 0.0,
+          "body_yaw": -3.178222894668579
+        },
+        "stationary_weapon_input": {
+          "weapon": 3722333158400,
+          "gameplay_state": 50,
+          "raw_hex": "32000000",
+          "class_name": "CAK47",
+          "field": "m_iWeaponGameplayAnimState",
+          "outer_paired_equal": true
+        },
+        "server_recoil": {
+          "owner_world": 0,
+          "global_fraction": 0.0,
+          "rules": {
+            "pointer": 3721905373184,
+            "total_paused_ticks": 0,
+            "pause_start_tick": 0,
+            "game_paused": false,
+            "raw12_hex": "000000000000000000000000"
+          },
+          "outer_paired_equal": true
+        }
+      }
+    }
+  ]
+}

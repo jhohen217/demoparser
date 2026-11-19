@@ -1,0 +1,581 @@
+{
+  "schema": "stationary-body-progress.2000947.v1",
+  "written_utc": "2026-11-19T21:24:33.419631+00:00",
+  "previous_checkpoint": {
+    "path": "D:\\demoparser\\DemoWriter\\reports\\current-native-pose-2000946-20261118\\WHOLE_HISTORY_BODY_DRAFT_PROGRESS_2000947.json",
+    "bytes": 14233,
+    "sha256": "C6CA8F224BC3FAB887A8C433F2B3B63440F06591016048D3DB88F1E534826C8F"
+  },
+  "previous_goal_turn_classification": "progress:commit98ab066f built/audited the continuous ten-pawn draft and complete low2 recipe histories.",
+  "goal_status": "active",
+  "full_objective_unchanged": true,
+  "candidate": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\window-precache-path-repair-2000947-v1\\candidate.dem",
+    "bytes": 23750717,
+    "sha256": "F97D82CB909111BC7F6730A63FEAA672E2C067A493DE10C10D39BA5B3CDA23B5"
+  },
+  "candidate_changed": false,
+  "whole_history_draft_changed": false,
+  "calibration_changed": false,
+  "promoted": false,
+  "stationary_profile": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\stationary-body-profile-2000947-v1.json",
+    "bytes": 337194,
+    "sha256": "5D08132D694D34773657930125FB474E68E82D36FB0DD2F498E6FF96012883C8"
+  },
+  "cosine_profile": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\tier0-cosf-profile-2000947-v1.json",
+    "bytes": 70149,
+    "sha256": "F749BDA8DAA093E01A3AE4E161C32A96892330C07B4B583D1EDA2047397173B1"
+  },
+  "native_attempts": [
+    {
+      "control": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\live-server-stationary-control-2000947-v1\\result.json",
+        "bytes": 5611138,
+        "sha256": "FF1977F009B4B6CD552ECF91F0A34F654664155458D4525FE43D4B75F05F68F7"
+      },
+      "comparison": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\live-server-stationary-comparison-2000947-v1.json",
+        "bytes": 1685927,
+        "sha256": "924010ED5B843CB1000D91EAF036D4FDB9EC79135FE5C426EE199C880A7CD463"
+      },
+      "plan": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\live-server-stationary-control-2000947-v1.plan.json",
+        "bytes": 3483,
+        "sha256": "C6AFB89E1CEBC367789BB6D4EA2FB622E6B6392023803F8B9447C4111403452B"
+      },
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\live-server-stationary-control-2000947-v1\\source-control.dem",
+        "bytes": 701005,
+        "sha256": "6016349BB60480B36AE2B7D246CB4D17624B7FE175811156089883888A9F650C"
+      },
+      "observations": 1288,
+      "eligible": 1047,
+      "exact": 1047,
+      "mismatches": 0,
+      "floors": false,
+      "pass_observed_numeric_domain": false,
+      "windows": [
+        {
+          "case": "fast_stand_1",
+          "observations": 187,
+          "eligible": 151,
+          "exact": 151,
+          "turn5": 0,
+          "plant4": 0,
+          "coverage_floor_pass": false,
+          "exclusions": {
+            "missing_prior_tick": 35
+          }
+        },
+        {
+          "case": "fast_stand_-1",
+          "observations": 175,
+          "eligible": 130,
+          "exact": 130,
+          "turn5": 0,
+          "plant4": 0,
+          "coverage_floor_pass": false,
+          "exclusions": {
+            "missing_prior_tick": 44
+          }
+        },
+        {
+          "case": "slow_stand_1",
+          "observations": 277,
+          "eligible": 233,
+          "exact": 233,
+          "turn5": 0,
+          "plant4": 0,
+          "coverage_floor_pass": false,
+          "exclusions": {
+            "missing_prior_tick": 43
+          }
+        },
+        {
+          "case": "slow_stand_-1",
+          "observations": 272,
+          "eligible": 225,
+          "exact": 225,
+          "turn5": 0,
+          "plant4": 0,
+          "coverage_floor_pass": false,
+          "exclusions": {
+            "missing_prior_tick": 46
+          }
+        },
+        {
+          "case": "fast_crouch_1",
+          "observations": 192,
+          "eligible": 163,
+          "exact": 163,
+          "turn5": 0,
+          "plant4": 0,
+          "coverage_floor_pass": false,
+          "exclusions": {
+            "missing_prior_tick": 28
+          }
+        },
+        {
+          "case": "fast_crouch_-1",
+          "observations": 185,
+          "eligible": 145,
+          "exact": 145,
+          "turn5": 0,
+          "plant4": 0,
+          "coverage_floor_pass": false,
+          "exclusions": {
+            "missing_prior_tick": 39
+          }
+        }
+      ]
+    },
+    {
+      "control": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\live-server-stationary-control-2000947-v2\\result.json",
+        "bytes": 5872321,
+        "sha256": "D719487710FD2DA22B2E59D209DDAB0F89A98582E5261DDB5118481211DE5629"
+      },
+      "comparison": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\live-server-stationary-comparison-2000947-v2.json",
+        "bytes": 1918593,
+        "sha256": "7A758C6033695BE0BBB9D3C7D4C716C853C16C67DBC43685C500E90D08B24A32"
+      },
+      "plan": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\live-server-stationary-control-2000947-v2.plan.json",
+        "bytes": 3790,
+        "sha256": "A458A2A1915729BADA8509ADDDF216072F3D2F8207F5919ED0D1C9C9BE73DEAD"
+      },
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\live-server-stationary-control-2000947-v2\\source-control.dem",
+        "bytes": 706394,
+        "sha256": "1CACA68EA7129A2A62DAC4372DFDB6DBC8510051548419B6F2738E0228B39057"
+      },
+      "observations": 1342,
+      "eligible": 1175,
+      "exact": 1172,
+      "mismatches": 3,
+      "floors": true,
+      "pass_observed_numeric_domain": false,
+      "windows": [
+        {
+          "case": "fast_stand_1",
+          "observations": 198,
+          "eligible": 177,
+          "exact": 177,
+          "turn5": 32,
+          "plant4": 0,
+          "coverage_floor_pass": true,
+          "exclusions": {
+            "missing_prior_tick": 20
+          }
+        },
+        {
+          "case": "fast_stand_-1",
+          "observations": 186,
+          "eligible": 150,
+          "exact": 150,
+          "turn5": 20,
+          "plant4": 0,
+          "coverage_floor_pass": true,
+          "exclusions": {
+            "missing_prior_tick": 35
+          }
+        },
+        {
+          "case": "slow_stand_1",
+          "observations": 247,
+          "eligible": 188,
+          "exact": 187,
+          "turn5": 1,
+          "plant4": 46,
+          "coverage_floor_pass": true,
+          "exclusions": {
+            "missing_prior_tick": 58
+          }
+        },
+        {
+          "case": "slow_stand_-1",
+          "observations": 311,
+          "eligible": 302,
+          "exact": 300,
+          "turn5": 1,
+          "plant4": 81,
+          "coverage_floor_pass": true,
+          "exclusions": {
+            "missing_prior_tick": 8
+          }
+        },
+        {
+          "case": "fast_crouch_1",
+          "observations": 219,
+          "eligible": 212,
+          "exact": 212,
+          "turn5": 34,
+          "plant4": 0,
+          "coverage_floor_pass": true,
+          "exclusions": {
+            "missing_prior_tick": 6
+          }
+        },
+        {
+          "case": "fast_crouch_-1",
+          "observations": 181,
+          "eligible": 146,
+          "exact": 146,
+          "turn5": 10,
+          "plant4": 0,
+          "coverage_floor_pass": true,
+          "exclusions": {
+            "missing_prior_tick": 34
+          }
+        }
+      ]
+    },
+    {
+      "control": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\live-server-stationary-control-2000947-v3\\result.json",
+        "bytes": 5676355,
+        "sha256": "0FB6DE1E8C594ECBFF77DAFFEC1672FACE6EAA85A4BAD108593D8F9BE0E0AF5A"
+      },
+      "comparison": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\live-server-stationary-comparison-2000947-v3.json",
+        "bytes": 1798492,
+        "sha256": "8E2966A178979B4F7E06250955881C31CBD7C4489DC9249EE0F948FCB940B978"
+      },
+      "plan": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\live-server-stationary-control-2000947-v3.plan.json",
+        "bytes": 4014,
+        "sha256": "C3A9DE792B9904ECD59A8415DFEEA2FD1825107BB1FC49DCB51BD2B18436F11D"
+      },
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\live-server-stationary-control-2000947-v3\\source-control.dem",
+        "bytes": 705359,
+        "sha256": "6C311CEE9170A0B0EFD74CEB710BA587F537A55DC74A18C66EE49ED143B6D71E"
+      },
+      "observations": 1296,
+      "eligible": 1059,
+      "exact": 1059,
+      "mismatches": 0,
+      "floors": true,
+      "pass_observed_numeric_domain": true,
+      "windows": [
+        {
+          "case": "fast_stand_1",
+          "observations": 185,
+          "eligible": 146,
+          "exact": 146,
+          "turn5": 24,
+          "plant4": 0,
+          "coverage_floor_pass": true,
+          "exclusions": {
+            "missing_prior_tick": 38
+          }
+        },
+        {
+          "case": "fast_stand_-1",
+          "observations": 192,
+          "eligible": 159,
+          "exact": 159,
+          "turn5": 28,
+          "plant4": 0,
+          "coverage_floor_pass": true,
+          "exclusions": {
+            "missing_prior_tick": 32
+          }
+        },
+        {
+          "case": "slow_stand_1",
+          "observations": 278,
+          "eligible": 235,
+          "exact": 235,
+          "turn5": 1,
+          "plant4": 78,
+          "coverage_floor_pass": true,
+          "exclusions": {
+            "missing_prior_tick": 42
+          }
+        },
+        {
+          "case": "slow_stand_-1",
+          "observations": 269,
+          "eligible": 222,
+          "exact": 222,
+          "turn5": 0,
+          "plant4": 51,
+          "coverage_floor_pass": true,
+          "exclusions": {
+            "missing_prior_tick": 46
+          }
+        },
+        {
+          "case": "fast_crouch_1",
+          "observations": 190,
+          "eligible": 157,
+          "exact": 157,
+          "turn5": 28,
+          "plant4": 0,
+          "coverage_floor_pass": true,
+          "exclusions": {
+            "missing_prior_tick": 32
+          }
+        },
+        {
+          "case": "fast_crouch_-1",
+          "observations": 182,
+          "eligible": 140,
+          "exact": 140,
+          "turn5": 22,
+          "plant4": 0,
+          "coverage_floor_pass": true,
+          "exclusions": {
+            "missing_prior_tick": 41
+          }
+        }
+      ]
+    }
+  ],
+  "cold_consistency": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\stationary-body-cold-consistency-2000947-v1.json",
+    "bytes": 3100,
+    "sha256": "140D79AB90BE26B58A2E0A1932CE3CB720BC3D7E195C61821B4B829A11D12223"
+  },
+  "current_result": {
+    "observations": 1296,
+    "eligible_pairs": 1059,
+    "bit_exact_pairs": 1059,
+    "mismatches": 0,
+    "turn5_updates": 103,
+    "plant4_updates": 129,
+    "all_six_coverage_floors_pass": true,
+    "raw_float_fields_exact": 9072,
+    "observed_edges": {
+      "1->1": 828,
+      "1->5": 4,
+      "5->5": 95,
+      "5->1": 3,
+      "4->4": 126,
+      "4->1": 2,
+      "1->4": 1
+    }
+  },
+  "actual_observed_domain": {
+    "horizontal_speeds": [
+      0.0
+    ],
+    "weapon_gameplay_states": [
+      50
+    ],
+    "initialization_flags": [
+      0
+    ],
+    "clock": "owner-world0,global fraction0,unpaused,total pause ticks0,consecutive observed global ticks and unchanged generations",
+    "stances": "standing and crouched fast turns; standing slow planted turns,both signs"
+  },
+  "new_findings": [
+    "Installed idle/moving threshold is10units/s; the prior any-displacement draft cannot substitute for these states.",
+    "The idle timer waits96body ticks; slow planted turns use a47-tick cosine progression and leave that state after85ticks. Fast turn5 uses an inclusive12-tick ramp,rate based on8times the current absolute angle and a16degrees/s completion threshold.",
+    "The updater normalizes scene yaw with inclusive+/-180endpoints,computes effective-Aim speed in direct float order and clips absolute body/Aim separation over70degrees to69before ground dispatch.",
+    "The branch comparison ofword300atweapon+0xefc is schema-bound m_iWeaponGameplayAnimState,not item identity. Reader validates its actual CAK47owner and paired state. Gameplay300itself has static/unit evidence only; no reload trial is claimed.",
+    "Installed tier0 V_cosf is a polynomial with scalar SSE/FMA paths,not Python math.cos. A bounded pure port removes the three prior native failures. Both CPU paths agree over every87actual discrete curve arguments; no DLL is loaded or called by the port. Fresh native reader verifies loaded tier0helper/constants and actual server import binding."
+  ],
+  "failures_preserved": [
+    "V1input command magnitude320produced one4.928degree impulse,not held turning;20produced0.308degrees. All1047eligible rows were exact idle checks but no turn4/5coverage; it remains failed.",
+    "V2predeclared larger single impulses6400/1280reached all coverage floors. Three of1175eligible body yaw comparisons fail with math.cos,all on the planted curve. Every mismatch remains in its original report; no tolerance or floor was relaxed.",
+    "The first cosine profile preparation exposed a cached-function introspection error before output/native launch. Source lookup now uses the underlying wrapped function. The first fixture selector requested an unobserved exact plant-entry pair and correctly refused; regression fixtures use actually observed pairs and do not claim missing entry coverage."
+  ],
+  "implementation": [
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\stationary_body_values_2000947_v1.py",
+      "bytes": 4446,
+      "sha256": "4CA71BE299BE14CDD41B64EEAECA37A62652C4DEC140F0859EAB0BA0AB03456D"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\stationary_body_values_2000947_v2.py",
+      "bytes": 4486,
+      "sha256": "81ADD6DC77950C27BF9021C2613A6F97BE0A75FC56F1C79A43F026AC49A46579"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\tier0_cosf_values_2000947_v1.py",
+      "bytes": 2380,
+      "sha256": "F153DC32EABE371A69F643945EC8294DD0A7BE5F2791212C3A887D2F91F5DDB2"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\prepare_stationary_body_profile_2000947_v1.py",
+      "bytes": 3397,
+      "sha256": "9991A364CDFA66DA6B150B6B7336E83D41BA295B3EB935BE423549CFD2E5664D"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\prepare_tier0_cosf_profile_2000947_v1.py",
+      "bytes": 2850,
+      "sha256": "319B60841B2D51315D0FA6F355CFF5F0EA07459F1D39991985A4C0C921C49176"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\audit_live_server_stationary_2000947_v1.py",
+      "bytes": 5992,
+      "sha256": "900F8FA508941C188B7BDBA972D542DD61911A2C63101736A9FCFF0005A0A96C"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\audit_live_server_stationary_2000947_v2.py",
+      "bytes": 6410,
+      "sha256": "8C0CE7D62625D79F839AB570FBC13ED98CEE5863C0A8EF017DD8D822F3622C77"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\capture_live_server_stationary_2000947_v1.py",
+      "bytes": 5793,
+      "sha256": "3E1B27DB12C64843ECD54DAB1F264869BE1FEA9CF35FC386B47E121B2EFC62E2"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\capture_live_server_stationary_2000947_v2.py",
+      "bytes": 6076,
+      "sha256": "53DE7EE41F2A10C686E59A503E0F85AF71D8D8C8BD641CE136CBB231B2216AE4"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\capture_live_server_stationary_2000947_v3.py",
+      "bytes": 6350,
+      "sha256": "471C0A45CD4702EBF8232C2BF51B87B6B9D28DE0A306C06A5C7FCCBC3673F44D"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_live_server_stationary_2000947_v1.py",
+      "bytes": 2275,
+      "sha256": "1D0454C56789B40B589E5E732181DDCFAD11E4747237697ECC011FF9B03D11DB"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_live_server_stationary_2000947_v2.py",
+      "bytes": 2348,
+      "sha256": "058001C39745D41C13A02B30ECEC8C6773EAFAA69B5843CCFC668A78F374809B"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\test_stationary_body_values_2000947_v1.py",
+      "bytes": 1601,
+      "sha256": "0A437FC19FC5AEB5D35F91D53C3AFEFF19F4D59A478A5D42B433A9FC662491B6"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\test_stationary_body_values_2000947_v2.py",
+      "bytes": 1932,
+      "sha256": "80C5F141DEF33412387B401193CFCAA2AE3BC7DF93E6E74EC9C5C47E8F7E276F"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\fixtures\\stationary_turn_native_2000947_v1.json",
+      "bytes": 35965,
+      "sha256": "570E76429F8E61890D99447AC8ECE06B25E2BCAE66852C500A8570AF3AADB4CF"
+    }
+  ],
+  "tests": {
+    "log": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\stationary-body-tests-2000947-v1.log",
+      "bytes": 136,
+      "sha256": "7ECA8B70BA2D952AAA067A9D193123A01FD2B01C8D85C49EEB5626C19EC77F86"
+    },
+    "passed": 32,
+    "native_fixture_pairs": 9,
+    "old_cosine_regression_failures_retained": 3
+  },
+  "retention": {
+    "canonical_parents": [
+      {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\live-server-stationary-control-2000947-v1\\result.json",
+        "bytes": 5611138,
+        "sha256": "FF1977F009B4B6CD552ECF91F0A34F654664155458D4525FE43D4B75F05F68F7"
+      },
+      {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\live-server-stationary-control-2000947-v1\\source-control.dem",
+        "bytes": 701005,
+        "sha256": "6016349BB60480B36AE2B7D246CB4D17624B7FE175811156089883888A9F650C"
+      },
+      {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\live-server-stationary-control-2000947-v2\\result.json",
+        "bytes": 5872321,
+        "sha256": "D719487710FD2DA22B2E59D209DDAB0F89A98582E5261DDB5118481211DE5629"
+      },
+      {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\live-server-stationary-control-2000947-v2\\source-control.dem",
+        "bytes": 706394,
+        "sha256": "1CACA68EA7129A2A62DAC4372DFDB6DBC8510051548419B6F2738E0228B39057"
+      },
+      {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\live-server-stationary-control-2000947-v3\\result.json",
+        "bytes": 5676355,
+        "sha256": "0FB6DE1E8C594ECBFF77DAFFEC1672FACE6EAA85A4BAD108593D8F9BE0E0AF5A"
+      },
+      {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\live-server-stationary-control-2000947-v3\\source-control.dem",
+        "bytes": 705359,
+        "sha256": "6C311CEE9170A0B0EFD74CEB710BA587F537A55DC74A18C66EE49ED143B6D71E"
+      }
+    ],
+    "bytes": 19272572,
+    "reason": "Keep the three complete paired native parents and untouched genuine SourceTV recordings for cold code/state/clock/weapon and source-packet replay. V1coverage refusal and V2exact-rounding failures must stay independently reproducible until a checked compact successor exists.",
+    "temporary_frames": 0,
+    "raw_field_exports": 0,
+    "runtime_copies": 0,
+    "new_build_products": 0,
+    "cleanup_needed": false
+  },
+  "source_semantics_qualified": false,
+  "complete_body_controller_qualified": false,
+  "current_demo_rebuilt_or_native_seam_pass": false,
+  "conversion_qualified": false,
+  "next_steps": [
+    "Bind original/source packet clocks,eyes/recoil,ground,weapon gameplay timing and initialization to the converted body state. Numeric native state inputs are not automatically old-source equivalents.",
+    "Complete and independently validate moving-start/direction/stop states2/3/6 plus initialization,air/landing and ladder selection. Integrate the qualified stationary primitives into one continuous controller rather than retain the old stationary turn as a production fallback.",
+    "Rebuild complete body angles and recipes,then current-format/timing/high1/cache/resource/presentation successors. Recompute convergence using new samples; keep original and decoded converted roles distinct.",
+    "Run fresh frozen native controls/candidate phase/pose/seam gates,normal prediction1,full-match playback/seeks/events and independent old demos. Finish all weapon/action/lifecycle/FP/HUD/economy/skin/map/material/audio/light work and qualified upgrade_demo.py/tests/source commits. User decides promotion."
+  ],
+  "preserved_failures": {
+    "candidate_pairs": {
+      "excluded": 5,
+      "uncovered": 5,
+      "outside": 1,
+      "within": 20
+    },
+    "candidate_uncovered_pairs": [
+      [
+        433,
+        434
+      ],
+      [
+        434,
+        435
+      ],
+      [
+        435,
+        436
+      ],
+      [
+        457,
+        458
+      ],
+      [
+        458,
+        459
+      ]
+    ],
+    "candidate_outside_pair": [
+      456,
+      457
+    ],
+    "outside_ankle_step": 6.505217250210396,
+    "genuine_braking_outliers": 4,
+    "genuine_airturn_outliers": 2,
+    "calibration_references": 130
+  },
+  "remaining_full_goal": [
+    "Original/source recoil semantics, graph generation clocks and actual pause/DamageReact/wrapping domains",
+    "All initialization/idle/grounded/moving/airborne/landing/ladder/fast-turn/lateral body rules and body/grip/AWP/knife/actions/lifecycle behavior",
+    "First-person/HUD weapons, all weapon classes and special mechanics, economy/skins",
+    "Map/model/material/audio/lighting parity,30resource warnings and black props/light probes",
+    "Normal prediction1, full matches/playback/seeks/events and independent old14055/10231Nuke demos",
+    "Qualified upgrade_demo.py integration, appropriate tests/source commits and user promotion decision"
+  ],
+  "shared_lane_coordination": "Before each of3runs,read-only peer snapshot remained completed/notLoaded and actual CS2/view/RenderDoc/NetCon31397were free. No messages sent to paused chats.",
+  "native_launch_arguments": "-insecure -novid -nojoy -nosound -windowed -w1136 -h640 -netconport31397",
+  "all_owned_native_processes_closed": true,
+  "all_settings_restored": true,
+  "frames_saved": false,
+  "process_memory_writes": 0,
+  "engine_function_calls": 0,
+  "dll_injection": false,
+  "no_jobs_live": true
+}
