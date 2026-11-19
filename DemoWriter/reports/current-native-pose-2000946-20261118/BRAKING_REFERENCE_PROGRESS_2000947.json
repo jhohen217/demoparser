@@ -1,0 +1,384 @@
+{
+  "schema": "braking-reference-progress.2000947.v1",
+  "created_utc": "2026-11-19T16:56:31.334632+00:00",
+  "previous_checkpoint": {
+    "path": "D:\\demoparser\\DemoWriter\\reports\\current-native-pose-2000946-20261118\\SAMPLED_MOTION_PROGRESS_2000947.json",
+    "bytes": 70703,
+    "sha256": "B572767D51AECF069138B7381E32D9C6B4C2C0D1E5F58BE1254056BD1DB5CA90"
+  },
+  "goal_status": "active",
+  "full_objective_unchanged": true,
+  "previous_goal_turn_classification": "progress: committed complete corrected source-motion cold replay and its original failures",
+  "this_goal_turn_classification": "progress: genuine input recordings, actual native playback/history/phase checks, source group diagnosis and concrete successor",
+  "candidate": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\window-precache-path-repair-2000947-v1\\candidate.dem",
+    "bytes": 23750717,
+    "sha256": "F97D82CB909111BC7F6730A63FEAA672E2C067A493DE10C10D39BA5B3CDA23B5"
+  },
+  "candidate_changed": false,
+  "old130calibration_changed": false,
+  "evidence": {
+    "source_v1_plan": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\braking-source-pilot-2000947-v1.plan.json",
+      "bytes": 11646,
+      "sha256": "F9E388C4C4A71377CE0F3CA0B237307E7398752D28F74550392A81F4C855CA23"
+    },
+    "source_v1_policy": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\braking-source-pilot-2000947-v1.policy.json",
+      "bytes": 3322,
+      "sha256": "2B22F2E3BBF32D31DD410EEAC96166F81BA7FA72619ED3F884FD876A9C43DFF2"
+    },
+    "source_v1_timeline": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\braking-source-pilot-2000947-v1.timeline.json",
+      "bytes": 523501,
+      "sha256": "13F21275DC15F0C299A908C4D55AD37409953AF8E86F71BB52F2E2E0D9ABF67E"
+    },
+    "source_v1_motion": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\braking-source-pilot-2000947-v1.motion.json",
+      "bytes": 4057505,
+      "sha256": "A300D55618013B728B8E59056162805F3ADC54A99D4869E2DD7A5B1B2FB813CF"
+    },
+    "source_v1_outcome": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\braking-source-pilot-2000947-v1.outcome.json",
+      "bytes": 976344,
+      "sha256": "B8543150711858E50A1D680963DC2E589166B9AD9DFDCD971855313ECEA57859"
+    },
+    "source_v2_plan": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\braking-source-pilot-2000947-v2.plan.json",
+      "bytes": 12003,
+      "sha256": "49D37F35952194345AB81109935D1C3C72C1DC6EE0468AEBACD9FEFACEC41BD1"
+    },
+    "source_v2_policy": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\braking-source-pilot-2000947-v2.policy.json",
+      "bytes": 4680,
+      "sha256": "60F77D556337857812731205C35D847B1E1EB90A711B4B2A92AB379BB9AD5EF3"
+    },
+    "source_v2_timeline": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\braking-source-pilot-2000947-v2.timeline.json",
+      "bytes": 517812,
+      "sha256": "4292175DF17CC4395AC275AB1FD0CB6D7A709CB6CC9ABC4E3B525742233945B2"
+    },
+    "source_v2_motion": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\braking-source-pilot-2000947-v2.motion.json",
+      "bytes": 4022585,
+      "sha256": "81A0BA3B409C935BDFED799ED27E826577C08A28E787585ED94FD835AB50CACB"
+    },
+    "source_v2_outcome": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\braking-source-pilot-2000947-v2.outcome.json",
+      "bytes": 978473,
+      "sha256": "D02D7EFD40D3BEE34CE1615ED03209D7A564E4F658FF627CCA65787AF5BF8774"
+    },
+    "native_schedule": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\braking-native-diagnostics-2000947-v1\\schedule.json",
+      "bytes": 66518,
+      "sha256": "61C6741557A7EE446FB529E649CC45C6C70E2B53013B82F4CB726AA090F4DCD1"
+    },
+    "relative_aim_diagnosis": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\braking-native-relative-aim-diagnosis-2000947-v1.json",
+      "bytes": 107475,
+      "sha256": "8F1462BE855EB65284FB353AA922798685437783EE6F78EB6B1AB55BED6A9C66"
+    },
+    "source_ground": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\braking-source-ground-2000947-v1\\result.json",
+      "bytes": 190918,
+      "sha256": "7F8391AD02A9AFED8EAE2CD50F4524BC76F1287D5A56C919DFC8E28627F35E6B"
+    },
+    "candidate_task_diagnostic": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\braking-sampled-task-history-2000947-v1.json",
+      "bytes": 197990,
+      "sha256": "AD3FDACAB8D5F0309925E431F1C678A30791529127B79C2A8B3CDAF6F71147A6"
+    },
+    "original_typed_seed": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\braking-original-r22-seed-2000947-v1.json",
+      "bytes": 5237,
+      "sha256": "F816BABF0765ECF88C90DC23BF3B6025ABB7CCDE549C93C90584FAF548FA3A3D"
+    },
+    "query_retirement": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\braking-native-diagnostics-2000947-v1\\query-retirement.json",
+      "bytes": 1145,
+      "sha256": "E70F5F8F719620D2BA156B17C3975DCB38E30A33C0685A459A5A15ED1C783B15"
+    },
+    "ready_v3_plan": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\yaw-braking-source-pilot-2000947-v3.plan.json",
+      "bytes": 37429,
+      "sha256": "50C2FAC2C66EB7A8D1D44D7529FFB5CB50C777B14FEF951065043C900C38FB50"
+    },
+    "ready_v3_policy": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\yaw-braking-source-pilot-2000947-v3.policy.json",
+      "bytes": 5788,
+      "sha256": "71000978CA6EEA43F590E10418295053B590B8EC5662B0D4D30B7C2CDAFC07FA"
+    },
+    "existing_signed_yaw_plan": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\signed-yaw-reference-2000947-v1-pool0.plan.json",
+      "bytes": 13349,
+      "sha256": "EF7E414F0F02DE318EB5745ADFE10688A67663C87533E23CD899F11EA99A396E"
+    }
+  },
+  "sources": [
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\prepare_braking_source_pilot_v1.py",
+      "bytes": 5755,
+      "sha256": "C688C517588CC9EFA52A85308A2325833D3A200239B5A527AE93C5FDA066D831"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\audit_braking_source_pilot_v1.py",
+      "bytes": 5846,
+      "sha256": "0CE85234ABCA91AC6AFBB8CB0238B2EEB8644596979FA31BC1DA13DDDDBEA698"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\revise_braking_source_pilot_v1.py",
+      "bytes": 3990,
+      "sha256": "6DC73181D5FBD7A287CD4E55061641809A72E0FB32D67F1E3662BAC31AC85118"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\prepare_braking_native_diagnostics_v1.py",
+      "bytes": 5536,
+      "sha256": "53825A9152DDE4C5EC321BBF64A56B380C0A080C133C90858DC48C4234B1BB73"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\inspect_braking_native_diagnostics_v1.py",
+      "bytes": 5150,
+      "sha256": "68EF101827B78324FAA127B68F3C9BD2A8B68CE691173CF39A5C64157897C269"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\audit_braking_task_inputs_v1.py",
+      "bytes": 6166,
+      "sha256": "47E410FBFC14CAF221C4BCCDE05BAA425A87124C5CCECF83D671FA237CBC924F"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\test_braking_source_pilot_v1.py",
+      "bytes": 2276,
+      "sha256": "B44835FF078900B6CD3F9E0E8EC3ADEE3CDAA7C319FB7CD29CBEC9D74EB3EB20"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\prepare_yaw_braking_source_pilot_v1.py",
+      "bytes": 5199,
+      "sha256": "4B1A3D2A083557D0DB124A5265DAB299F3BBE0EDF62F0A761482180908E0CE42"
+    }
+  ],
+  "source_acquisition_runs": [
+    {
+      "version": 1,
+      "receipt": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\braking-source-pilot-2000947-v1\\result.json",
+        "bytes": 1176241,
+        "sha256": "930924A03AE4D898AF6D463430B201FAA123C68565123B128424FCBD3D23DC58"
+      },
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\braking-source-pilot-2000947-v1\\source-control.dem",
+        "bytes": 1616279,
+        "sha256": "34385E13140746E630F824823DBDE6A8A0C4B92A72CB78A43EFFD73177D7E4E9"
+      },
+      "pid": 31740,
+      "windows": 18,
+      "closed": true,
+      "settings_restored": true,
+      "intended_braking_qualified": false,
+      "limitations": "Source-only recordings. V1 has positive-route wall contact and no observed negative-coast speed drop; V2 changes route and duplicate input together, so cause is not isolated. Neither is calibration or native source-pose admission."
+    },
+    {
+      "version": 2,
+      "receipt": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\braking-source-pilot-2000947-v2\\result.json",
+        "bytes": 1089880,
+        "sha256": "9BEC3F8EA97CB9F49DBEF3B644079620B7DEDA491F68C20FA50C0756A24DD164"
+      },
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\braking-source-pilot-2000947-v2\\source-control.dem",
+        "bytes": 1597617,
+        "sha256": "A294FA5670AF0CA2B22571BB8F66739451810A53B2ABDFDFDB55FD06CF25A1B7"
+      },
+      "pid": 30852,
+      "windows": 18,
+      "closed": true,
+      "settings_restored": true,
+      "intended_braking_qualified": true,
+      "limitations": "Source-only recordings. V1 has positive-route wall contact and no observed negative-coast speed drop; V2 changes route and duplicate input together, so cause is not isolated. Neither is calibration or native source-pose admission."
+    }
+  ],
+  "native_playback_runs": [
+    {
+      "batch": 0,
+      "native": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\braking-native-diagnostics-2000947-v1\\batch00\\result.json",
+        "bytes": 48397417,
+        "sha256": "F6C7CB88F23BE91D3F3A05DD7846F8B5096F445091428FB85D819E1E6459DCCE"
+      },
+      "execution": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\braking-native-diagnostics-2000947-v1\\batch00.execution.json",
+        "bytes": 1715,
+        "sha256": "D810DC7829BBF5670BAE2A50206BD37A9AE0F042C9480A0E9BF0D2D669C96331"
+      },
+      "all_seven_audits": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\braking-native-diagnostics-2000947-v1\\batch00.audit-result.json",
+        "bytes": 13334,
+        "sha256": "AAB6890D5F97AA4D78EBA93309F407F90AB1A37AD558C3616F1231391B9AD899"
+      },
+      "applicability": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\braking-native-diagnostics-2000947-v1\\batch00.applicability.json",
+        "bytes": 271623,
+        "sha256": "8EFFD3BF5D4090A8784500CAE90D8E5EF86E3BF5343672506E7006925BE9519C"
+      },
+      "source_origin": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\braking-native-diagnostics-2000947-v1\\batch00.origins.json",
+        "bytes": 731655,
+        "sha256": "CFFC56F19B22E559D195AB109E6973B31AB85F16FD71F710083634F2F76EAB46"
+      },
+      "pid": 4124,
+      "starts": [
+        1103,
+        1432
+      ],
+      "observations": 504,
+      "closed": true,
+      "game_exit": 0,
+      "fps_and_prediction_restored": true,
+      "alias_removed": true,
+      "groups": {
+        "agents/models/tm_phoenix/tm_phoenix.vmdl|weapons/models/ak47/weapon_rif_ak47.vmdl|FB4C9DDB3F4A7E65C4D2BBFB687CC94C9289564D827D5CD129800470EE725DE8|standing|0|state:11>11|motion_clock:original_source_scene_samples.v1|direction:backward|sampled_relative_aim_step:0|ground_phase:landing_recovery>landing_recovery": {
+          "pairs": 22,
+          "maximum_joint_step": 3.2011008567508177,
+          "maximum_joint_step_witness": [
+            1445,
+            1446
+          ]
+        }
+      }
+    },
+    {
+      "batch": 1,
+      "native": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\braking-native-diagnostics-2000947-v1\\batch01\\result.json",
+        "bytes": 48744253,
+        "sha256": "D0E63CCBA392DF09FC627CC2C7E1E7B6E325701872AD13AB6A42B0FA8D95EF76"
+      },
+      "execution": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\braking-native-diagnostics-2000947-v1\\batch01.execution.json",
+        "bytes": 2825,
+        "sha256": "D4BD82488675F34C91CD43D27654CCD247A88D9CA48FD8371621224FB7F24D17"
+      },
+      "all_seven_audits": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\braking-native-diagnostics-2000947-v1\\batch01.audit-result.json",
+        "bytes": 13334,
+        "sha256": "B118FBB29E0FEBDEA730F5B8552446372763270CC6B3CBC8CE43C139350148C2"
+      },
+      "applicability": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\braking-native-diagnostics-2000947-v1\\batch01.applicability.json",
+        "bytes": 266346,
+        "sha256": "35D2CE9F4196C252418AB635C6C14FB69630FB5FDB7545A218E99899EDDFCBEA"
+      },
+      "source_origin": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\braking-native-diagnostics-2000947-v1\\batch01.origins.json",
+        "bytes": 723847,
+        "sha256": "5EB17FAC981A0C60A8A2ACE0594901DA22552F308AD14264A8C6C7AC4A26C1D9"
+      },
+      "pid": 31000,
+      "starts": [
+        1763,
+        2091
+      ],
+      "observations": 507,
+      "closed": true,
+      "game_exit": 0,
+      "fps_and_prediction_restored": true,
+      "alias_removed": true,
+      "groups": {
+        "agents/models/tm_phoenix/tm_phoenix.vmdl|weapons/models/ak47/weapon_rif_ak47.vmdl|FB4C9DDB3F4A7E65C4D2BBFB687CC94C9289564D827D5CD129800470EE725DE8|standing|0|state:11>11|motion_clock:original_source_scene_samples.v1|direction:backward|sampled_relative_aim_step:0|ground_phase:landing_recovery>landing_recovery": {
+          "pairs": 21,
+          "maximum_joint_step": 3.203004226213618,
+          "maximum_joint_step_witness": [
+            2101,
+            2102
+          ]
+        }
+      }
+    }
+  ],
+  "native_source_origin_counts": {
+    "snapshot_checks": 1896,
+    "snapshot_exact": 1896,
+    "cache_checks": 896,
+    "cache_exact": 896,
+    "physical_root_checks": 1011,
+    "physical_root_exact": 0,
+    "primary_interpolation": 896,
+    "secondary_newest_reset": 115,
+    "applied_planar_checks": 1011,
+    "applied_planar_exact": 1011,
+    "physical_xyz_mismatches": 1011,
+    "physical_xy_absolute_floor_compatible": 1011
+  },
+  "native_first_four_window_classifications": {
+    "excluded": 81,
+    "within_observer_time_envelope": 43
+  },
+  "completed_native_windows": 4,
+  "declared_native_windows": 18,
+  "pending_native_windows": 14,
+  "whole18window_cohort_qualified": false,
+  "observed_limits": [
+    "All43eligible first-per-label pairs in these four windows fall in sampled-relative-aim bin0;124total first-per-label pairs have maximum relative-aim rate5.960464491002519e-08. This does not supply the candidate braking bin1(0.1..0.35).",
+    "All sampled eye/scene yaw steps cancel on that basis at fixed eye pitch. The conclusion is scoped to these four windows; no universal engine/body convention difference is established.",
+    "The known genuine signed-yaw source neighbour already produces independent body/eye yaw through an initial keyboard turn and alternating320 impulses. Its original plan is retained and supplies the next acquisition pattern, not a pose or rate guarantee.",
+    "V1source acquisition was closed and intact but did not supply clean stopping. V2single-press/eastbound controls do stop; changing both inputs does not prove why V1failed.",
+    "The originalr22source Xplateau near2103.9685and a current-control Xplateau near2103.937 suggest wall contact. The source seed does not expose direct velocity/contact normals, so collision cause remains a hypothesis.",
+    "C5primary native right-ankle FK step455->456is6.599715926827781; adjacent steps and all named local changes are retained. It coincides with run->idle/walk sampler changes at a shared phase, but this is not a causal fix or original-source pose ground truth.",
+    "The1011new native observations include115secondary-newest-reset candidate rows. Selected original XYZ snapshots and applied physical XY agree exactly on those rows. The cached primary output is not required to match in that branch; reset calls and full physical XYZ are not proved."
+  ],
+  "next_native_run": {
+    "executed": false,
+    "plan": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\yaw-braking-source-pilot-2000947-v3.plan.json",
+      "bytes": 37429,
+      "sha256": "50C2FAC2C66EB7A8D1D44D7529FFB5CB50C777B14FEF951065043C900C38FB50"
+    },
+    "policy": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\yaw-braking-source-pilot-2000947-v3.policy.json",
+      "bytes": 5788,
+      "sha256": "71000978CA6EEA43F590E10418295053B590B8EC5662B0D4D30B7C2CDAFC07FA"
+    },
+    "out": "D:\\demoparser\\.scratch\\demo-upgrader\\yaw-braking-source-pilot-2000947-v3",
+    "command": [
+      "python",
+      "-B",
+      "-m",
+      "upgrader.current_capture_2000939.capture_planned_weapon_control_2000947_v14",
+      "--plan",
+      "D:\\demoparser\\.scratch\\demo-upgrader\\yaw-braking-source-pilot-2000947-v3.plan.json",
+      "--out",
+      "D:\\demoparser\\.scratch\\demo-upgrader\\yaw-braking-source-pilot-2000947-v3"
+    ],
+    "required_before_launch": "Read-only peer snapshot and actual CS2/view/RenderDoc/31397 checks; preserve paused peer, do not send or wake it. Standing native authorization applies. Numeric-only1136x640/no-sound/insecure; close only owned sessions.",
+    "follow_up": "Run existing timeline and motion audits, then audit_braking_source_pilot_v1 with the v3policy; retain every18case/repeat and actual refusal. Inspect original packet body/eye separation before declaring new playback windows. New native samples must use actual phases; no source graph clock fit, envelope widening, candidate byte changes or calibration admission."
+  },
+  "tests": {
+    "command": "python -B -m unittest upgrader.test_braking_source_pilot_v1 upgrader.test_sampled_root_motion_v1 upgrader.test_landing_causal_probes_v1",
+    "passed": 21,
+    "skipped": 0
+  },
+  "retention": {
+    "canonical_native_parent_bytes": 97141670,
+    "reason": "Required complete14-stage/source/phase/pose replay for the four new windows until a checked compact successor exists.",
+    "genuine_source_demos_bytes": 3213896,
+    "originals_and_all130reference_ancestry_preserved": true,
+    "no_frames_raw_field_dumps_runtime_trees_or_build_cache_created": true,
+    "temporary_queries_retired": 3,
+    "freed_bytes": 642
+  },
+  "historical_runtime_cpu_check": "Existing separate July2000568/protocol14088 runtime and prior July-native logs remain available. Untouched December14055r22compatibility and an old-build native pose reader remain untested; no historical launch/download/asset change occurred here.",
+  "remaining_original_requirements": [
+    "All six current full-window failures and initial427->428/428->429; retain source-axis requirements, complete130ancestry,207/207independent controls and19focus plus everyfull31row.",
+    "Corrected-clock qualification still requires predeclared fresh independent controls and candidate after a sealed calibration; these new diagnostic references are not that qualification.",
+    "Source graph generation time, pause/DamageReact/old-recoil semantics; complete body/weapon/action/lifecycle/FP/HUD/economy/skins/map/material/audio/lighting rules.",
+    "Thirty loading requests and rendered ERROR/material/light-probe completeness; five clean paused model-binding points do not prove every rendered tick or black props fixed.",
+    "Normal prediction1, full matches/independent old demos, qualified upgrade_demo.py integration/testing/source commits and user promotion decision."
+  ],
+  "no_live_native_or_cpu_job": true,
+  "conversion_qualified": false,
+  "source_pose_accuracy_qualified": false,
+  "renderer_qualified": false,
+  "promoted": false,
+  "metadata_clarifications": [
+    "The inherited policy field brake_requested_seconds_after_initial_warmup=1.225 is misnamed descriptive metadata: it is1.1warmup+.125action seconds from warmup start, not1.225after warmup. Actual plan steps and recorded source clocks are authoritative; no selection/audit uses that field."
+  ]
+}
