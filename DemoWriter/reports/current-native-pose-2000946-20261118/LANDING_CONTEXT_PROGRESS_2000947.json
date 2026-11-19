@@ -1,0 +1,340 @@
+{
+  "schema": "source-landing-context-progress.2000947.v1",
+  "target_build": 2000947,
+  "goal_active": true,
+  "converter_qualified": false,
+  "promoted": false,
+  "previous_checkpoint": {
+    "path": "D:\\demoparser\\DemoWriter\\reports\\current-native-pose-2000946-20261118\\INDEPENDENT_SEAM_GATE_PROGRESS_2000947.json",
+    "bytes": 30984,
+    "sha256": "028AE72C576449C9C7FCCD503CCE3258EF258EFB8B3160DF261D92388CDC89DD"
+  },
+  "unchanged_candidate": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\opening-known-prefix-cohort-2000946-v4\\candidate.dem",
+    "bytes": 23748977,
+    "sha256": "1C464A1A2795338993C74CCCBD1DD5D19C79C7C6FAD4A61CB2EFD13C43E505D3"
+  },
+  "original_landing": {
+    "history": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-pawn152-ground-history-2000947-v2\\result.json",
+      "bytes": 17282,
+      "sha256": "79B27E566871F29B4AAEDEEBC8C7CD798E18C93946E7DA2DA8B22B7867C3CEE8"
+    },
+    "takeoff": 386,
+    "landing": 433,
+    "airborne_server_ticks": 47,
+    "ak_draw": 409,
+    "draw_after_takeoff": 23,
+    "physical_contact_tick_or_exact_clip_start_qualified": false
+  },
+  "candidate_recipe_provenance": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\c1-prefix-input-provenance-2000947-v1\\result.json",
+    "bytes": 74898,
+    "sha256": "CAFAC6C989351DC2505FEFA8CA028E44FBF0265B0BF392FB24B3E39079EEE1F3"
+  },
+  "recipe_findings": [
+    "All32recorded payloads match actual native resident bytes. Actual versions are2before450and65538from450,not65539. Recorded graph userdata has976ordered resources; the active landing sampler is generic shared/jump_additive_land.",
+    "All failing focus endpoints have yaw/pitch differences of at most one quantization count against typed original source angles. Three earlier landing labels433..435have larger pitch differences whose cause remains unproven; do not erase them by assuming direct eye pitch is the entire Aim input.",
+    "The earlier1041-resource retarget crashed in bone-mask generation. The low-word-only probe did not switch its976-entry table. Preserve RESOURCE_CONTEXT_DIAGNOSIS.json;do not retry index remapping without actual graph userdata/mask binding."
+  ],
+  "context_coverage": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-ground-context-coverage-2000947-v2.json",
+    "bytes": 105469,
+    "sha256": "3D6421ECBA7B6600EBAB614038B3D309B72FD6D50F11DB7F0028554499F78DC9"
+  },
+  "actual_body_phase_context_counts": {
+    "training": {
+      "settled_grounded": 12670
+    },
+    "independent": {
+      "settled_grounded": 2275
+    },
+    "candidate_focus": {
+      "landing_recovery": 19
+    },
+    "genuine_landing_focus": {
+      "landing_recovery": 46
+    }
+  },
+  "context_profile": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-landing-context-profile-2000947-v1.json",
+    "bytes": 5280,
+    "sha256": "890A66F182D7DB299AF5B4034D02CA137EB249D3DD62AC816682992ABEB37903"
+  },
+  "profile_values": {
+    "current_vpk": {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_dir.vpk",
+      "bytes": 8182917,
+      "sha256": "C21C064C1671F470B24503FAB79A775173230B9EE648B5B55634277C406F02A4"
+    },
+    "freshly_read_shipped_clips": 3,
+    "maximum_duration_seconds": 0.6333162188529968,
+    "clip_duration_ceiling_ticks": 41,
+    "publication_margin_ticks": 1,
+    "lookback_server_ticks": 42,
+    "compiled_clip_files_written": 0,
+    "historical_resource_indices_used": false
+  },
+  "source_intents": {
+    "producer": {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\source_ground_intents_v1.py",
+      "bytes": 6292,
+      "sha256": "DBADA60D7934601DBAE7B85B4F864193BA9D7500723B26E4CB01958B70BFB54D"
+    },
+    "actual_source_bound_body_time_used": true,
+    "source_clock_added_offset": 0,
+    "bone_inputs_used": false,
+    "opening_gaps_health_and_life_changes_remain_explicitly_unqualified": true,
+    "full_injury_respawn_pose_or_production_qualification": false
+  },
+  "source_recording": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\landing-draw-source-control-2000947-v1\\result.json",
+    "bytes": 1048345,
+    "sha256": "4067C44C46F5A46746B5F11C83497077496A5C019076EE7AE7AE8B750C37F855"
+  },
+  "source_demo": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\landing-draw-source-control-2000947-v1\\source-control.dem",
+    "bytes": 1346758,
+    "sha256": "F9CEB6170293E34967364C0B02FBF49B4DD5DA9AD3DAF4AA21463F50AB0E5E8D"
+  },
+  "source_input_plan": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\landing-draw-source-control-2000947-v1.plan.json",
+    "bytes": 15694,
+    "sha256": "61010AB51B18E9C94832449664AEBD8C469D41B773CABF81B928534DE10A7C97"
+  },
+  "recorder_extension": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\jump-control-recorder-extension-2000947-v1.json",
+    "bytes": 1630,
+    "sha256": "E15B1BEA001AFB16CA3DCE654A3265CC3B4D6BE9C1F714F5CEE98FB3A51AE148"
+  },
+  "pool_windows": 15,
+  "source_only_selection": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\landing-draw-diagnostic-2000947-v1.selection.json",
+    "bytes": 13143,
+    "sha256": "82A4D69ECB648064038AD1071359B0C7CBBA25E8A7127966E68A783F9A342796"
+  },
+  "selected_windows": 2,
+  "source_selection_before_native_pose_inspection": true,
+  "native_diagnostic": {
+    "observation": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\landing-draw-diagnostic-2000947-v1\\result.json",
+      "bytes": 49131219,
+      "sha256": "C1BA6174F8DD182F04B76BB3343FF2D5F23EA78D04BE5A37597878AE489DB318"
+    },
+    "audit_result": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\landing-draw-diagnostic-2000947-v1.audit-result.json",
+      "bytes": 12694,
+      "sha256": "EC991F5B6CCA9C18BFF9B92A2FFE0D306F2E9A6058188F477A67AC3B5BBF1186"
+    },
+    "reports": {
+      "epochs": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\landing-draw-diagnostic-2000947-v1.epochs.json",
+        "bytes": 353909,
+        "sha256": "DD04B5575106E02617F55D783C5B51EC009716E13BC74E97B0672CC5E7CF7483"
+      },
+      "components": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\landing-draw-diagnostic-2000947-v1.components.json",
+        "bytes": 275104,
+        "sha256": "6A58011C29274ECF7738A2AD455003E504989320D5DB951159551CF67F0FBAEF"
+      },
+      "motion": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\landing-draw-diagnostic-2000947-v1.motion.json",
+        "bytes": 985251,
+        "sha256": "EF4A2818E73F2C9F9D4D3D0CE5D0B870B6AE0BE9DB2E2F8CBC567A97397FD90D"
+      },
+      "body": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\landing-draw-diagnostic-2000947-v1.body.json",
+        "bytes": 10853099,
+        "sha256": "6624A626F911B412C30D15A91CC433C92EB5BD26312D815E4CD76D1FBA4D3FE5"
+      },
+      "eye": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\landing-draw-diagnostic-2000947-v1.eye.json",
+        "bytes": 3935940,
+        "sha256": "A11696041BCB1B08924CE6A91CB699B6DDC36112591E281874491BB164AA51A8"
+      },
+      "scene": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\landing-draw-diagnostic-2000947-v1.scene.json",
+        "bytes": 3491086,
+        "sha256": "0B235CA002AC0C4B7763884E02F843FAFB4E4836417C3184337DCC5F3F6C0220"
+      },
+      "phase": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\landing-draw-diagnostic-2000947-v1.phase.json",
+        "bytes": 1794197,
+        "sha256": "83086DEA7330F8755F4E9AFDBC4D5936743E175E8534CDFDAD9990249888F939"
+      }
+    },
+    "accepted_samples": 507,
+    "requested_labels": 64,
+    "body_summary": {
+      "rows": 507,
+      "cache_scene_input_exact": 507,
+      "active_history_source_tick_matches": 6438,
+      "working_input_differences": [
+        {
+          "indices": [
+            27
+          ],
+          "rows": 507
+        }
+      ],
+      "paused_physical_pose_comparisons": 1,
+      "maximum_paused_child_translation_error": 0.0003984820212257439,
+      "maximum_paused_child_rotation_error_degrees": 30.616269603489428,
+      "replay_classifications": {
+        "native_two_snapshot_blend": 504,
+        "exact_history_endpoint": 3
+      },
+      "bit_exact_replay_rows": 507,
+      "supported_replay_rows": 507,
+      "maximum_replay_component_error": 0.0,
+      "maximum_running_child_translation_error": 0.001634133676951717,
+      "maximum_running_child_rotation_error_degrees": 65.84901255901244
+    },
+    "phase_summary": {
+      "rows": 507,
+      "source_relative_aim_boundary_pairs": 62,
+      "maximum_source_scene_angle_error": 6.103515625e-05,
+      "maximum_native_scene_setter_angle_error": 1.52587890625e-05,
+      "missing_labels": 0
+    },
+    "all_seven_audits_and_full_cold_phase_join_passed": true,
+    "owned_process_closed": true,
+    "process_exit_code": 0,
+    "prediction": 0,
+    "settings_restored": true
+  },
+  "flat_envelope_diagnostic": {
+    "report": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\landing-draw-diagnostic-2000947-v1.flat-envelope.json",
+      "bytes": 242619,
+      "sha256": "95A12F92FFC7630AE00D8BFC2AF5BEC7B094DDF064FA0A81836D1437CB202994"
+    },
+    "focus_pairs": 46,
+    "classifications": {
+      "within_observer_time_envelope": 42,
+      "outside_observer_time_envelope": 3,
+      "uncovered_reference_group": 1
+    },
+    "outside_pairs": [
+      {
+        "pair": [
+          2868,
+          2869
+        ],
+        "group": "agents/models/tm_phoenix/tm_phoenix.vmdl|weapons/models/ak47/weapon_rif_ak47.vmdl|FB4C9DDB3F4A7E65C4D2BBFB687CC94C9289564D827D5CD129800470EE725DE8|standing|0|state:11>11|direction:backward|sampled_relative_aim_step:0",
+        "violations": [
+          {
+            "metric": "root_relative_max_bone_step_per_observer_tick",
+            "actual": 3.422553977756791,
+            "limit": 3.3101354389898896,
+            "ratio": 1.0339619151055663
+          }
+        ],
+        "maximum_bones": {
+          "all": "ball_R",
+          "joint": "ankle_L"
+        }
+      },
+      {
+        "pair": [
+          3752,
+          3753
+        ],
+        "group": "agents/models/tm_phoenix/tm_phoenix.vmdl|weapons/models/ak47/weapon_rif_ak47.vmdl|FB4C9DDB3F4A7E65C4D2BBFB687CC94C9289564D827D5CD129800470EE725DE8|standing|0|state:11>11|direction:backward|sampled_relative_aim_step:0",
+        "violations": [
+          {
+            "metric": "root_relative_max_bone_step_per_observer_tick",
+            "actual": 3.8155995138867005,
+            "limit": 3.3101354389898896,
+            "ratio": 1.1527019314505924
+          }
+        ],
+        "maximum_bones": {
+          "all": "ball_R",
+          "joint": "ankle_R"
+        }
+      },
+      {
+        "pair": [
+          3753,
+          3754
+        ],
+        "group": "agents/models/tm_phoenix/tm_phoenix.vmdl|weapons/models/ak47/weapon_rif_ak47.vmdl|FB4C9DDB3F4A7E65C4D2BBFB687CC94C9289564D827D5CD129800470EE725DE8|standing|0|state:11>11|direction:backward|sampled_relative_aim_step:0",
+        "violations": [
+          {
+            "metric": "root_relative_max_bone_step_per_observer_tick",
+            "actual": 3.4216110494067022,
+            "limit": 3.3101354389898896,
+            "ratio": 1.0336770541482225
+          }
+        ],
+        "maximum_bones": {
+          "all": "ball_R",
+          "joint": "ankle_L"
+        }
+      }
+    ],
+    "genuine_current_engine_output_rejected_in_covered_groups": true,
+    "independent_gate_or_reference_qualification_claimed": false
+  },
+  "finding": "The grounded-only envelope has false positives on untouched current-build landing output. Every C1 focus pair is source landing recovery,while all12670training and2275independent actual body samples are settled ground. This proves missing reference-domain coverage,not that C1is correct or that every failed metric is explained.",
+  "preserved_frozen_results": {
+    "independent_207": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-sampled-seam-validation-2000947-v2.independent-result.json",
+      "bytes": 1092064,
+      "sha256": "77AA145055417946D804409BF8C5776FE3F89DDAF37A67713AE6897D1C7061BD"
+    },
+    "candidate_15_of_19": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-sampled-seam-validation-2000947-v2.candidate-result.json",
+      "bytes": 132294,
+      "sha256": "EDC40352D2E028F0C58748ADF9B4BAC8815EC7AEF257FD92529EBC12456EA82D"
+    },
+    "design": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-sampled-seam-validation-2000947-v2.design.json",
+      "bytes": 48432,
+      "sha256": "548B522840C3033E082215C850D57EFEA2DB36D7FE326C35FE6F5E35B349202D"
+    },
+    "calibration": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-sampled-seam-validation-2000947-v2.calibration.json",
+      "bytes": 124710,
+      "sha256": "F25E4F9361FAB7663272B89D29D8316F8C31DE54D73E15BB1D94915184F501BF"
+    },
+    "all94_capture_inputs_unchanged": true,
+    "all_four_metrics_limits_bins_exclusions_and207_19_scopes_unchanged": true
+  },
+  "checkpoint_iterator_correction": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ground-history-checkpoint-iterator-refusal-2000947-v1\\refusal.json",
+    "bytes": 1253,
+    "sha256": "376ED072A62461DB59D62949361FEA0002B08DE3BEA908A72EC5612865C95D7B"
+  },
+  "correction": "Derive packet and checkpoint domains in one pass over wire.frames;keep the original strict identical-checkpoint reconciliation. No conflicting or noncheckpoint duplicate is admitted.",
+  "tests": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\landing-context-focused-tests-2000947-v1.json",
+    "bytes": 3452,
+    "sha256": "E8F6F926AAA0EB6FF7BD7DB243BB686BDABEDD98537E553CC3CD52B8F1046117"
+  },
+  "focused_tests_passed": 191,
+  "source_checkpoint": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\landing-context-checkpoint-files-2000947-v1.json",
+    "bytes": 2735,
+    "sha256": "42A04BBB2CB63F5493C2944E8C90869FBA6ED773AB6F33A5E4BC7A2957E952E3"
+  },
+  "cleanup": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\landing-context-temporary-retirement-2000947-v1.json",
+    "bytes": 1629,
+    "sha256": "81DD7E472362282C0E255605F3AA00A6D49550531F1BA2BA9FC1B87E2BE7377A"
+  },
+  "raw_csv_and_failed_query_removed": true,
+  "retained_reason": "507-row landing parent and1.35MBsource are canonical inputs for reproducing this diagnostic and qualifying the corrected reference domain. Keep current50-window,independent/candidate parents,original demos,compact reports and reproducible source. No per-attempt runtime tree or frames.",
+  "frames_saved": 0,
+  "dll_injection": false,
+  "process_memory_writes": 0,
+  "engine_function_calls": 0,
+  "new_work_on_dockcase": true,
+  "next_actions": [
+    "Version source-context validation from the verified ground history and actual body-sampling time;retain all50existing training windows,all four raw metrics and both frozen207/207and15/19results.",
+    "Predeclare landing-conditioned genuine calibration with adequate coverage of source-relative Aim/rate,movement and action contexts. The inspected15-window diagnostic is not a fresh independent control or an automatically qualified reference. Derive eligibility from source before native poses.",
+    "Seal corrected calibration before new independent native processes. Require the full207-pair settled control and a genuinely fresh landing-domain control,then the complete unchanged19C1focus with all three critical switch pairs. Preserve30/80floors,factor1.1,allowances,bins and scopes;do not suppress eye_target or widen limits to force a pass.",
+    "Finish current production metadata ports: existing full resource-map/Aim-classifier profiles still bind2000946and an older VPK;only the three named landing clips were freshly read here. Full clip/time/topology/opaque generation,prefixes,body/grip/FP/weapons/presentation,prediction1,full playback/seeks/events,independent older matches,upgrade_demo.pyintegration,source commits and user promotion decision remain."
+  ]
+}
