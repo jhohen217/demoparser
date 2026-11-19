@@ -1,0 +1,683 @@
+{
+  "schema": "full130-yaw-context-focused-gate-progress.2000947.v1",
+  "saved_at_unix_ns": 1795083250612336300,
+  "goal_status": "active",
+  "previous_goal_turn": "progress: committed7619da34 and six-window source pilot",
+  "current_goal_turn": "progress: complete130reference qualification,both fresh207controls and unchanged19candidate gate",
+  "evidence": [
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\yaw-axis-support-pilot-2000947-v1.serialized-aim.json",
+      "bytes": 251873,
+      "sha256": "9FC9D77E8C5D9BD6CD741C399C944E6EE75BE36A1C3C79464EA44DAF1FB3C328"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\yaw-axis-support-pilot-2000947-v1.serialized-aim-retirement.json",
+      "bytes": 1230,
+      "sha256": "C5F2C81091D87C02F30AC64D8718B6A978D230C5BC4FEEF144A2E268AC12BF7B"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\signed-yaw-reference-2000947-v1.policy.json",
+      "bytes": 5582,
+      "sha256": "CD99268F16E1FEFBA230942FAFDA890CB1B30D1DB72B1F95305E630E83C69365"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\signed-yaw-reference-2000947-v1.selection.json",
+      "bytes": 63767,
+      "sha256": "A7191B4E90E10430F37001946E194A9B5CF80A251171FAF0AE3E998BAB22C4A6"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\signed-yaw-reference-2000947-v1-fresh-landing.refused-selection.json",
+      "bytes": 1900,
+      "sha256": "1A13E2D93EFDCC707B144C716FA37B71306DA0E92B9CFE4199D83AAEB6A19887"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\signed-yaw-reference-2000947-v1-fresh-landing-v2.policy.json",
+      "bytes": 1793,
+      "sha256": "3C39AEF6634EA94ECFB2D33B0E648DA14D3F1A7894731955E845F6000F8C4BB4"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\signed-yaw-reference-2000947-v1-fresh-landing-v2.selection.json",
+      "bytes": 9991,
+      "sha256": "43D11D9C0B48D7252EEBA1AD0C8211DB3A6FC971CF289F3406A07FB40C4DF642"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\signed-yaw-reference-2000947-v1-fresh-settled.selection.json",
+      "bytes": 10471,
+      "sha256": "35C113E41B2A01C21AA28FA10A787D0A0E19D6C10FC96C8F2CAC8970C1D7D00B"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\signed-yaw-native-training-2000947-v1.schedule.json",
+      "bytes": 34758,
+      "sha256": "D54811840FEB1A659727745F80960948D0A34672434127B953DB9AECC0A15033"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\signed-yaw-native-training-2000947-v1.cohort.json",
+      "bytes": 32232,
+      "sha256": "8D426103493E0D4041513F55B919996039F4771F1783EFA53A01BBBF2E5D6732"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-body-full130-validation-2000947-v1.design.json",
+      "bytes": 123899,
+      "sha256": "0377F2FB11E212E9938057A4DF72D87B678879AB960BF6908522982E656010CD"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-body-full130-validation-2000947-v1.calibration.json",
+      "bytes": 308438,
+      "sha256": "DB8D38505FF5A5168D094A4025D5F356BFE6793DAC61B63C66434F6E20BC429D"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-body-full130-validation-2000947-v1.axis-support.json",
+      "bytes": 26513,
+      "sha256": "340ED8A64897C20ED9D3BAA9F278C538F1F5A8355267EFF0096364F1C34E9B14"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-body-full130-validation-2000947-v1.axis-control-support.json",
+      "bytes": 33998,
+      "sha256": "D89B59ECB06B2AD0368D5F91DB8A0210098DCC5D7EDA0F7F23BA04EB2225AFBC"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-body-full130-validation-2000947-v1.input-bounds.json",
+      "bytes": 2339,
+      "sha256": "46370BAB37DDE3AA1C2053E4590CA95EB78EAFCE2A10E211761BE0B171A996B6"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-body-full130-validation-2000947-v1-settled-control.comparison.json",
+      "bytes": 1329361,
+      "sha256": "1FA67988E06D1A1090BD8076C310647481CFE3EB27E0F7865763E670EAE61589"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-body-full130-validation-2000947-v1-landing-control.comparison.json",
+      "bytes": 1502545,
+      "sha256": "143BD3A3DAFC010BD67DA81867DE11077A4B6DA8B9848D3145581FD251380465"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-body-full130-validation-2000947-v1-candidate.comparison.json",
+      "bytes": 164477,
+      "sha256": "64778DF792FA2E96DF51E1B22FF9875720C6EDD39807FABF7856A261C8C303F0"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-body-full130-validation-2000947-v1-candidate.comparison.json.axis-admission.json",
+      "bytes": 3375,
+      "sha256": "A8B1F914096C78C4951BECEA2E6907E80400CE9EDA5CA3E63B9DEFE111EF2802"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-body-full130-validation-2000947-v1.reference-phase-counterfactual.json",
+      "bytes": 27036,
+      "sha256": "1F872E2033C4B311DD65DABB1B4AF1F07357F1516C0B4CA1B3ECE1EF9818380E"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-body-full130-focused-tests-2000947-v1.json",
+      "bytes": 972,
+      "sha256": "8B7BCE9739F7F60C7A0C92128D753FE1328A6ADA33742D8ECDEEC65F669FF37E"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\aim-punch-input-static-trace-2000947-v1.json",
+      "bytes": 39734,
+      "sha256": "D618EC6E2593E058AF481FB6B83CB1D62935267C6CB12F8E1611F5BA5F048BA8"
+    }
+  ],
+  "source_runs": [
+    {
+      "control": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\signed-yaw-reference-2000947-v1-pool0\\result.json",
+        "bytes": 1146710,
+        "sha256": "8CC41ADC5ADA29D1058BE500BA9A8D0868CB131D5CAEBBD800DEA07B85DAF598"
+      },
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\signed-yaw-reference-2000947-v1-pool0\\source-control.dem",
+        "bytes": 1429485,
+        "sha256": "27D0F5A39D2C6B3ADE62E754B1B091FB3B5A57164A7C9CBC6514EED75D3EAAB5"
+      },
+      "windows": 16,
+      "closed_restored": true,
+      "admitted": true
+    },
+    {
+      "control": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\signed-yaw-reference-2000947-v1-pool1\\result.json",
+        "bytes": 1160308,
+        "sha256": "993D9C93DBE0D09F2E20D22E306040D62273C017321FCD2B0495A8B9A35E4A2C"
+      },
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\signed-yaw-reference-2000947-v1-pool1\\source-control.dem",
+        "bytes": 1435016,
+        "sha256": "A68ACA58FD8B61B1E94E816C6357E3656521439D999DC1BE361C0268F5034AA4"
+      },
+      "windows": 16,
+      "closed_restored": true,
+      "admitted": true
+    },
+    {
+      "control": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\signed-yaw-reference-2000947-v1-fresh-landing\\result.json",
+        "bytes": 1500103,
+        "sha256": "E23E5F1DC7D367839C978EB55AA05E70AE79337F1C42B50D372D774EF89126AB"
+      },
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\signed-yaw-reference-2000947-v1-fresh-landing\\source-control.dem",
+        "bytes": 1753775,
+        "sha256": "C570F904C40B57A57A09952C2B39BAE646010FDE9C2A57878715C6190F3176D4"
+      },
+      "windows": 21,
+      "closed_restored": true,
+      "admitted": false
+    },
+    {
+      "control": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\signed-yaw-reference-2000947-v1-fresh-settled\\result.json",
+        "bytes": 1527707,
+        "sha256": "CAC294D32C752475D497F89B922CD5C1B2E616A1632798A743C7809753824E34"
+      },
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\signed-yaw-reference-2000947-v1-fresh-settled\\source-control.dem",
+        "bytes": 1702905,
+        "sha256": "3D1CAE4274F5DB5B47BB1AD5A3871EC5354A9194E46861C1244E82037F679713"
+      },
+      "windows": 21,
+      "closed_restored": true,
+      "admitted": true
+    },
+    {
+      "control": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\signed-yaw-reference-2000947-v1-fresh-landing-v2\\result.json",
+        "bytes": 1506688,
+        "sha256": "D95F48CBCE48AD3071D2BD79500508D6B45B02936F6618B9718C12EF774BDC94"
+      },
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\signed-yaw-reference-2000947-v1-fresh-landing-v2\\source-control.dem",
+        "bytes": 1754280,
+        "sha256": "1711BDCCAB8D63ECFFE1B8CC4DC813952CD1CB107E718259C03AF1C5553E99CF"
+      },
+      "windows": 21,
+      "closed_restored": true,
+      "admitted": true
+    }
+  ],
+  "native_runs": [
+    {
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\signed-yaw-native-training-2000947-v1.schedule-batch00\\result.json",
+        "bytes": 48744044,
+        "sha256": "5A9085D09C7CB3D290F8B4DD491A9D3997BBE626EF8BB09F4C3AB25DA881D674"
+      },
+      "process_exit_code": 0,
+      "restored_checks": {
+        "owned_process_closed": true,
+        "source_unchanged": true,
+        "runtime_unchanged": true,
+        "adapter_sources_unchanged": true,
+        "alias_removed": true,
+        "fps_limit_controls_restored": true,
+        "demo_prediction_control_restored": true
+      },
+      "running_windows": 2,
+      "observations": 504
+    },
+    {
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\signed-yaw-native-training-2000947-v1.schedule-batch01\\result.json",
+        "bytes": 49099173,
+        "sha256": "350315CF5C971E33292C11F952972B91B435ECD6FB3E512B57EA55DB6E3F3554"
+      },
+      "process_exit_code": 0,
+      "restored_checks": {
+        "owned_process_closed": true,
+        "source_unchanged": true,
+        "runtime_unchanged": true,
+        "adapter_sources_unchanged": true,
+        "alias_removed": true,
+        "fps_limit_controls_restored": true,
+        "demo_prediction_control_restored": true
+      },
+      "running_windows": 2,
+      "observations": 506
+    },
+    {
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\signed-yaw-native-training-2000947-v1.schedule-batch02\\result.json",
+        "bytes": 48855424,
+        "sha256": "423E31B2A976C83A4CBAD84A835AFA7BA4C93BF8FCA1758247CA4CEC8E2A6A04"
+      },
+      "process_exit_code": 0,
+      "restored_checks": {
+        "owned_process_closed": true,
+        "source_unchanged": true,
+        "runtime_unchanged": true,
+        "adapter_sources_unchanged": true,
+        "alias_removed": true,
+        "fps_limit_controls_restored": true,
+        "demo_prediction_control_restored": true
+      },
+      "running_windows": 2,
+      "observations": 504
+    },
+    {
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\signed-yaw-native-training-2000947-v1.schedule-batch03\\result.json",
+        "bytes": 49144281,
+        "sha256": "3BFAECBC020352EA32D49DAEA8F675B65AD1E0B0E73D547A49141C5C9F18B7DD"
+      },
+      "process_exit_code": 0,
+      "restored_checks": {
+        "owned_process_closed": true,
+        "source_unchanged": true,
+        "runtime_unchanged": true,
+        "adapter_sources_unchanged": true,
+        "alias_removed": true,
+        "fps_limit_controls_restored": true,
+        "demo_prediction_control_restored": true
+      },
+      "running_windows": 2,
+      "observations": 508
+    },
+    {
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\signed-yaw-native-training-2000947-v1.schedule-batch04\\result.json",
+        "bytes": 24464699,
+        "sha256": "0FA56020681FC1FA2F320BF616952EE9E9058339B036F290FE0941492C357299"
+      },
+      "process_exit_code": 0,
+      "restored_checks": {
+        "owned_process_closed": true,
+        "source_unchanged": true,
+        "runtime_unchanged": true,
+        "adapter_sources_unchanged": true,
+        "alias_removed": true,
+        "fps_limit_controls_restored": true,
+        "demo_prediction_control_restored": true
+      },
+      "running_windows": 1,
+      "observations": 253
+    },
+    {
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\signed-yaw-native-training-2000947-v1.schedule-batch05\\result.json",
+        "bytes": 24504841,
+        "sha256": "3854FCEDE7284EA0596F55810AECF67F52182ABF68F7B35874B8D1544662B5E1"
+      },
+      "process_exit_code": 0,
+      "restored_checks": {
+        "owned_process_closed": true,
+        "source_unchanged": true,
+        "runtime_unchanged": true,
+        "adapter_sources_unchanged": true,
+        "alias_removed": true,
+        "fps_limit_controls_restored": true,
+        "demo_prediction_control_restored": true
+      },
+      "running_windows": 1,
+      "observations": 252
+    },
+    {
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-body-full130-validation-2000947-v1-settled-control\\result.json",
+        "bytes": 219138287,
+        "sha256": "F359C7A13D816D071B7A88786A753463549BC96862D844F014CF4A3D7B1BD152"
+      },
+      "process_exit_code": 0,
+      "restored_checks": {
+        "owned_process_closed": true,
+        "source_unchanged": true,
+        "runtime_unchanged": true,
+        "adapter_sources_unchanged": true,
+        "alias_removed": true,
+        "fps_limit_controls_restored": true,
+        "demo_prediction_control_restored": true
+      },
+      "running_windows": 9,
+      "observations": 2260
+    },
+    {
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-body-full130-validation-2000947-v1-landing-control\\result.json",
+        "bytes": 184111004,
+        "sha256": "94689E3B1FC57A3C3DEA4BF3E52D3DDD8E6F51D24B2AB7497BD7AFFC7F056991"
+      },
+      "process_exit_code": 0,
+      "restored_checks": {
+        "owned_process_closed": true,
+        "source_unchanged": true,
+        "runtime_unchanged": true,
+        "adapter_sources_unchanged": true,
+        "alias_removed": true,
+        "fps_limit_controls_restored": true,
+        "demo_prediction_control_restored": true
+      },
+      "running_windows": 9,
+      "observations": 1893
+    },
+    {
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-body-full130-validation-2000947-v1-candidate\\result.json",
+        "bytes": 24505637,
+        "sha256": "4953F71FF690D9651468DBBB48A9B246F4F89D0012CB84953F43B61B4E048B78"
+      },
+      "process_exit_code": 0,
+      "restored_checks": {
+        "owned_process_closed": true,
+        "source_unchanged": true,
+        "runtime_unchanged": true,
+        "adapter_sources_unchanged": true,
+        "alias_removed": true,
+        "fps_limit_controls_restored": true,
+        "demo_prediction_control_restored": true
+      },
+      "running_windows": 1,
+      "observations": 254
+    }
+  ],
+  "total_owned_native_runs": 14,
+  "all_owned_games_closed_and_settings_restored": true,
+  "jobs_remaining": false,
+  "frames_saved": 0,
+  "training": {
+    "total_windows": 130,
+    "all120_ancestors_preserved": true,
+    "new_windows": 10,
+    "settled_covered_pairs": 1294,
+    "landing_covered_pairs": 2160,
+    "original_settled_limits_counts_and_witnesses_exact": true
+  },
+  "source_axis_support": {
+    "matched_native_eligible_pairs": 41,
+    "early_neighborhood_pairs": 3,
+    "fresh_control_focus_pairs": 12,
+    "grouped_support_pass": true,
+    "full_continuous_input_coverage_qualified": false
+  },
+  "focused_candidate_gate": {
+    "expected_pairs": 19,
+    "observed_pairs": 19,
+    "within_envelope": 19,
+    "missing_pairs": [],
+    "not_passed_pairs": [],
+    "duplicate_pairs": [],
+    "required_pairs_not_passed": [],
+    "passed": true
+  },
+  "additional_entry_gate": {
+    "expected_pairs": 2,
+    "observed_pairs": 2,
+    "within_envelope": 0,
+    "missing_pairs": [],
+    "not_passed_pairs": [
+      [
+        427,
+        428
+      ],
+      [
+        428,
+        429
+      ]
+    ],
+    "duplicate_pairs": [],
+    "required_pairs_not_passed": [
+      [
+        427,
+        428
+      ],
+      [
+        428,
+        429
+      ]
+    ],
+    "passed": false
+  },
+  "other_observed_unqualified_or_failed_pairs": [
+    {
+      "pair": [
+        433,
+        434
+      ],
+      "classification": "uncovered_reference_group",
+      "group": "agents/models/tm_phoenix/tm_phoenix.vmdl|weapons/models/ak47/weapon_rif_ak47.vmdl|FB4C9DDB3F4A7E65C4D2BBFB687CC94C9289564D827D5CD129800470EE725DE8|standing|0|state:11>11|direction:right|sampled_relative_aim_step:6|ground_phase:airborne>landing_recovery",
+      "metrics": {
+        "previous_lifetime_and_models_match": true,
+        "previous_pawn_lifetime_and_model_match": true,
+        "previous_weapon_lifetime_and_model_match": true,
+        "world_root_step": 5.2740837661903,
+        "root_relative_max_bone_step": 90.29733439758716,
+        "root_relative_max_bone": "eye_target",
+        "root_relative_max_angle_degrees": 18.293558548794838,
+        "named_joint_count": 21,
+        "root_relative_max_joint_step": 6.926484901581958,
+        "root_relative_max_joint": "ankle_R",
+        "root_relative_max_joint_angle_degrees": 18.293558548794838,
+        "previous_demo_label": 433,
+        "demo_label": 434,
+        "label_delta": 1
+      }
+    },
+    {
+      "pair": [
+        434,
+        435
+      ],
+      "classification": "uncovered_reference_group",
+      "group": "agents/models/tm_phoenix/tm_phoenix.vmdl|weapons/models/ak47/weapon_rif_ak47.vmdl|FB4C9DDB3F4A7E65C4D2BBFB687CC94C9289564D827D5CD129800470EE725DE8|standing|0|state:11>11|direction:right|sampled_relative_aim_step:5|ground_phase:landing_recovery>landing_recovery",
+      "metrics": {
+        "previous_lifetime_and_models_match": true,
+        "previous_pawn_lifetime_and_model_match": true,
+        "previous_weapon_lifetime_and_model_match": true,
+        "world_root_step": 2.5135315572111403,
+        "root_relative_max_bone_step": 83.59611758791752,
+        "root_relative_max_bone": "eye_target",
+        "root_relative_max_angle_degrees": 17.968456088919453,
+        "named_joint_count": 21,
+        "root_relative_max_joint_step": 5.286628679952335,
+        "root_relative_max_joint": "ankle_R",
+        "root_relative_max_joint_angle_degrees": 17.968456088919453,
+        "previous_demo_label": 434,
+        "demo_label": 435,
+        "label_delta": 1
+      }
+    },
+    {
+      "pair": [
+        435,
+        436
+      ],
+      "classification": "outside_observer_time_envelope",
+      "group": "agents/models/tm_phoenix/tm_phoenix.vmdl|weapons/models/ak47/weapon_rif_ak47.vmdl|FB4C9DDB3F4A7E65C4D2BBFB687CC94C9289564D827D5CD129800470EE725DE8|standing|0|state:11>11|direction:backward|sampled_relative_aim_step:5|ground_phase:landing_recovery>landing_recovery",
+      "metrics": {
+        "previous_lifetime_and_models_match": true,
+        "previous_pawn_lifetime_and_model_match": true,
+        "previous_weapon_lifetime_and_model_match": true,
+        "world_root_step": 2.522475977670784,
+        "root_relative_max_bone_step": 76.49880350776954,
+        "root_relative_max_bone": "eye_target",
+        "root_relative_max_angle_degrees": 16.404281048447537,
+        "named_joint_count": 21,
+        "root_relative_max_joint_step": 5.691053860791007,
+        "root_relative_max_joint": "ankle_R",
+        "root_relative_max_joint_angle_degrees": 16.404281048447537,
+        "previous_demo_label": 435,
+        "demo_label": 436,
+        "label_delta": 1
+      }
+    },
+    {
+      "pair": [
+        456,
+        457
+      ],
+      "classification": "uncovered_reference_group",
+      "group": "agents/models/tm_phoenix/tm_phoenix.vmdl|weapons/models/ak47/weapon_rif_ak47.vmdl|FB4C9DDB3F4A7E65C4D2BBFB687CC94C9289564D827D5CD129800470EE725DE8|standing|0|state:11>11|direction:left|sampled_relative_aim_step:1|ground_phase:landing_recovery>landing_recovery",
+      "metrics": {
+        "previous_lifetime_and_models_match": true,
+        "previous_pawn_lifetime_and_model_match": true,
+        "previous_weapon_lifetime_and_model_match": true,
+        "world_root_step": 1.6071172636507098,
+        "root_relative_max_bone_step": 8.277348625965145,
+        "root_relative_max_bone": "ball_R",
+        "root_relative_max_angle_degrees": 35.22756428958013,
+        "named_joint_count": 21,
+        "root_relative_max_joint_step": 6.314147659139771,
+        "root_relative_max_joint": "ankle_R",
+        "root_relative_max_joint_angle_degrees": 30.26879360486792,
+        "previous_demo_label": 456,
+        "demo_label": 457,
+        "label_delta": 1
+      }
+    },
+    {
+      "pair": [
+        457,
+        458
+      ],
+      "classification": "uncovered_reference_group",
+      "group": "agents/models/tm_phoenix/tm_phoenix.vmdl|weapons/models/ak47/weapon_rif_ak47.vmdl|FB4C9DDB3F4A7E65C4D2BBFB687CC94C9289564D827D5CD129800470EE725DE8|standing|0|state:11>11|direction:left|sampled_relative_aim_step:1|ground_phase:landing_recovery>landing_recovery",
+      "metrics": {
+        "previous_lifetime_and_models_match": true,
+        "previous_pawn_lifetime_and_model_match": true,
+        "previous_weapon_lifetime_and_model_match": true,
+        "world_root_step": 0.34960971597836027,
+        "root_relative_max_bone_step": 8.800676460677359,
+        "root_relative_max_bone": "ankle_L",
+        "root_relative_max_angle_degrees": 20.91473028539199,
+        "named_joint_count": 21,
+        "root_relative_max_joint_step": 8.800676460677359,
+        "root_relative_max_joint": "ankle_L",
+        "root_relative_max_joint_angle_degrees": 20.91473028539199,
+        "previous_demo_label": 457,
+        "demo_label": 458,
+        "label_delta": 1
+      }
+    },
+    {
+      "pair": [
+        458,
+        459
+      ],
+      "classification": "uncovered_reference_group",
+      "group": "agents/models/tm_phoenix/tm_phoenix.vmdl|weapons/models/ak47/weapon_rif_ak47.vmdl|FB4C9DDB3F4A7E65C4D2BBFB687CC94C9289564D827D5CD129800470EE725DE8|standing|0|state:11>11|direction:right|sampled_relative_aim_step:1|ground_phase:landing_recovery>landing_recovery",
+      "metrics": {
+        "previous_lifetime_and_models_match": true,
+        "previous_pawn_lifetime_and_model_match": true,
+        "previous_weapon_lifetime_and_model_match": true,
+        "world_root_step": 0.1542976475949803,
+        "root_relative_max_bone_step": 5.522241569705641,
+        "root_relative_max_bone": "ball_L",
+        "root_relative_max_angle_degrees": 22.275488876164545,
+        "named_joint_count": 21,
+        "root_relative_max_joint_step": 5.016738751470385,
+        "root_relative_max_joint": "ankle_L",
+        "root_relative_max_joint_angle_degrees": 9.8538957926093,
+        "previous_demo_label": 458,
+        "demo_label": 459,
+        "label_delta": 1
+      }
+    }
+  ],
+  "candidate": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\earlier-source-body-candidate-2000947-v1\\candidate.dem",
+    "bytes": 23749399,
+    "sha256": "6A3D2DE2575A931C4D652C081860086682E2D3717D4F2B49E03C484E612A4756"
+  },
+  "candidate_bytes_changed": false,
+  "phase_reference_counterfactual": {
+    "old_observation_old_calibration": "18/19FAIL",
+    "old_observation_new_calibration": "19/19PASS",
+    "new_observation_old_calibration": "18/19FAIL",
+    "new_observation_new_calibration": "19/19PASS",
+    "extra_native_runs": false,
+    "prior_failures_replaced": false
+  },
+  "continuous_support_limitations": {
+    "target_yaw_rate": 3.9719924926757812,
+    "matched_yaw_rate": [
+      2.802690993409812,
+      3.5161655970982144
+    ],
+    "target_direction": -138.7141763620214,
+    "matched_direction": [
+      -179.94489516793897,
+      -148.86706048059375
+    ],
+    "target_early_speed": 2.6330425870663947,
+    "matched_early_speed": [
+      1.5458300254553592,
+      1.6810029992836073
+    ]
+  },
+  "setup_correction": "The first landing control omitted required context/selection metadata. Its actual refusal is retained. A separate plan adds only metadata and was freshly recorded before native poses; old plan/source are unchanged.",
+  "tests": {
+    "passed": 19,
+    "report": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-body-full130-focused-tests-2000947-v1.json",
+      "bytes": 972,
+      "sha256": "8B7BCE9739F7F60C7A0C92128D753FE1328A6ADA33742D8ECDEEC65F669FF37E"
+    }
+  },
+  "prepared_only": {
+    "recorder": "planned_weapon_control_2000947_v14.py",
+    "yaw_axis_bound": 1536,
+    "pitch_axis_bound": 256,
+    "source_plan_or_native_run_created": false,
+    "requires_predeclared_source_only_gap_acquisition_policy": true
+  },
+  "retention": {
+    "native_observations": "Canonical inputs for complete130 cold-reference replay,source/body/eye/scene histories and both held-out control/candidate gates; retain while these frozen checks require them.",
+    "source_recordings": "Only the current two training pools and fresh controls plus the small refused metadata predecessor; retain predecessor with its compact actual refusal until explicitly retired.",
+    "temporary_exports": "Three verified source-export/query files retired after the198-row decoded numeric report; exact hashes and reproduction commands preserved.",
+    "scratch_and_runtime": "All new evidence on Dockcase,no frames,per-attempt DLL trees or generated build products."
+  },
+  "next_work": [
+    "Qualify the two earlier entry pairs427->428 and428->429,initial landing433->434/434->435/435->436,and lateral456->457/457->458/458->459 under predeclared source-driven coverage; do not reinterpret19/19 as full-window success.",
+    "Acquire source-derived view and movement inputs that bracket yaw,direction and initial landing speed; premove before jump and use an explicit successor policy for genuine rapid-view/airborne/initial-contact contexts,retaining all130 ancestors and original gate results.",
+    "Trace graph Aim inputs through native punch dispatch0x8c8d30,getter0x84e9c0 and movement-state updater0x8a2080 before asserting that raw source eye/body angles fully describe graph Aim; integration/time/recoil model is not implemented.",
+    "Complete source clip/time/topology/opaque generation,other opening/action/lifecycle states,weapon and FP/HUD/econ/skin rules,Nuke/map/material/black-lighting validation,normal prediction1,full playback/seeks/events,independent old matches and upgrade_demo.py integration.",
+    "Commit source checkpoints,keep the goal active and require the user decision before promotion."
+  ],
+  "known_error_model_status": "Latest candidate typed-use audit has0known unavailable matches across65weapon and8Nuke-window payloads; broad renderer visibility and black lighting remain unqualified.",
+  "source_pose_accuracy_qualified": false,
+  "full_match_qualified": false,
+  "production_cli_integrated": false,
+  "conversion_qualified": false,
+  "promoted": false,
+  "calibration_updates": {
+    "old_calibration": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ground-reference-full120-validation-2000947-v1.calibration.json",
+      "bytes": 291778,
+      "sha256": "6DC9C9A13578C62D7C2FB142F87391D25BB76D52CE857A84E4910C20414EB3B5"
+    },
+    "new_calibration": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-body-full130-validation-2000947-v1.calibration.json",
+      "bytes": 308438,
+      "sha256": "DB8D38505FF5A5168D094A4025D5F356BFE6793DAC61B63C66434F6E20BC429D"
+    },
+    "eligibility_and_numeric_formulas_and_clock_policy_exact": true,
+    "learned_landing_limits_changed": true,
+    "original_settled_limits_exact": true,
+    "target_group": "agents/models/tm_phoenix/tm_phoenix.vmdl|weapons/models/ak47/weapon_rif_ak47.vmdl|FB4C9DDB3F4A7E65C4D2BBFB687CC94C9289564D827D5CD129800470EE725DE8|standing|0|state:11>11|direction:backward|sampled_relative_aim_step:5|ground_phase:landing_recovery>landing_recovery",
+    "old_pairs": 126,
+    "new_pairs": 212,
+    "target_group_limits": {
+      "root_relative_max_bone_step_per_observer_tick": {
+        "old": 76.03210521940535,
+        "new": 76.03210521940535,
+        "old_reference_maximum": 69.11918656309577,
+        "new_reference_maximum": 69.11918656309577
+      },
+      "root_relative_max_angle_degrees_per_observer_tick": {
+        "old": 73.28810038646279,
+        "new": 73.28810038646279,
+        "old_reference_maximum": 66.61645489678435,
+        "new_reference_maximum": 66.61645489678435
+      },
+      "root_relative_max_joint_step_per_observer_tick": {
+        "old": 3.3901565951587096,
+        "new": 4.044278960440203,
+        "old_reference_maximum": 3.0810514501442814,
+        "new_reference_maximum": 3.6757081458547294
+      },
+      "root_relative_max_joint_angle_degrees_per_observer_tick": {
+        "old": 18.261524333668454,
+        "new": 19.94854470260133,
+        "old_reference_maximum": 16.5922948487895,
+        "new_reference_maximum": 18.12594972963757
+      }
+    },
+    "diagnostic_flag_clarification": "seam_limits_changed:false in source-support diagnostics means that diagnostic did not alter its supplied calibration. Expanded-reference calibration does change learned landing limits; formulas and all original settled limits remain exact."
+  }
+}
