@@ -1,0 +1,1082 @@
+{
+  "schema": "combined-scene-body-eye-phase-progress.2000946.v1",
+  "previous": {
+    "path": "D:\\demoparser\\DemoWriter\\reports\\current-native-pose-2000946-20261118\\BODY_POSE_HISTORY_PROGRESS.json",
+    "bytes": 18919,
+    "sha256": "BE77ECD3B4F60694555DA4767920CA5BA31069CF1364C48ADF0E5E4537A53D0B"
+  },
+  "candidate": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\opening-known-prefix-cohort-2000946-v4\\candidate.dem",
+    "bytes": 23748977,
+    "sha256": "1C464A1A2795338993C74CCCBD1DD5D19C79C7C6FAD4A61CB2EFD13C43E505D3"
+  },
+  "native_runs": [
+    {
+      "name": "combined-body-eye-phase-2000946-v1",
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\combined-body-eye-phase-2000946-v1\\result.json",
+        "bytes": 9529049,
+        "sha256": "138B59163050B8E69B2D94537E027B79D7D0F292272E2164961CD85AC8845C89"
+      },
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\relative-aim-independent-source-2000946-v1\\source-control.dem",
+        "bytes": 905617,
+        "sha256": "53ABB7C5A561CEB01BEB491B824D28B45C991D0E6A0267225193CAAD03BEAD1A"
+      },
+      "rows": 116,
+      "windows": [
+        {
+          "start": 3108,
+          "accepted_rows": 74,
+          "missing_labels": [
+            3123,
+            3124
+          ],
+          "refusals": {
+            "Fast pose/frame changed across paired reads": 1,
+            "Body history/typed recipe/pose changed across paired reads": 84,
+            "Native interpolation arguments changed across paired reads": 12,
+            "Body pose history and scene buffers changed across paired reads": 60,
+            "Combined eye interpolation controls changed across paired reads": 1,
+            "Demo label changed across running pose observation": 12,
+            "Prediction state/pose changed across paired reads": 8,
+            "Component time/pose bracket changed across paired reads": 3
+          },
+          "actual_end_labels": [
+            3140
+          ]
+        },
+        {
+          "start": 3404,
+          "accepted_rows": 42,
+          "missing_labels": [
+            3410,
+            3411,
+            3417,
+            3424,
+            3430,
+            3434,
+            3435
+          ],
+          "refusals": {
+            "Body pose history and scene buffers changed across paired reads": 48,
+            "Body history/typed recipe/pose changed across paired reads": 138,
+            "Demo label changed across running pose observation": 3,
+            "Prediction state/pose changed across paired reads": 5,
+            "Component time/pose bracket changed across paired reads": 13,
+            "Native interpolation arguments changed across paired reads": 6
+          },
+          "actual_end_labels": [
+            3435
+          ]
+        }
+      ],
+      "audits": {
+        "epochs": {
+          "report": {
+            "path": "D:\\demoparser\\.scratch\\demo-upgrader\\combined-body-eye-phase-2000946-v1.epochs.json",
+            "bytes": 84557,
+            "sha256": "13CDF7BD9C0F875CD35047F84C0CD9454D2537E0FEA98F719B737774ADF4B2DA"
+          },
+          "summary": null,
+          "accepted_frames": 116
+        },
+        "component-state": {
+          "report": {
+            "path": "D:\\demoparser\\.scratch\\demo-upgrader\\combined-body-eye-phase-2000946-v1.component-state.json",
+            "bytes": 65920,
+            "sha256": "4230DC6B892424A6C39D2D5EED5FE37E130FA9EC564090D3C6491379BB09284E"
+          },
+          "summary": null,
+          "accepted_frames": 116
+        },
+        "body-audit": {
+          "report": {
+            "path": "D:\\demoparser\\.scratch\\demo-upgrader\\combined-body-eye-phase-2000946-v1.body-audit.json",
+            "bytes": 2511679,
+            "sha256": "7C23E338B2C52BB960B464F305A89998A1034AE06227F9784934ABFF6E34A26C"
+          },
+          "summary": {
+            "rows": 116,
+            "cache_scene_input_exact": 116,
+            "active_history_source_tick_matches": 1454,
+            "working_input_differences": [
+              {
+                "indices": [
+                  27
+                ],
+                "rows": 116
+              }
+            ],
+            "paused_physical_pose_comparisons": 2,
+            "maximum_paused_child_translation_error": 0.0009469134156863405,
+            "maximum_paused_child_rotation_error_degrees": 25.894502842087284,
+            "replay_classifications": {
+              "native_two_snapshot_blend": 116
+            },
+            "bit_exact_replay_rows": 116,
+            "supported_replay_rows": 116,
+            "maximum_replay_component_error": 0.0,
+            "maximum_running_child_translation_error": 0.0019892848858442352,
+            "maximum_running_child_rotation_error_degrees": 57.752284761632325
+          },
+          "accepted_frames": null
+        },
+        "eye-audit": {
+          "report": {
+            "path": "D:\\demoparser\\.scratch\\demo-upgrader\\combined-body-eye-phase-2000946-v1.eye-audit.json",
+            "bytes": 923490,
+            "sha256": "1A9E23FB4AF315ECCEBC7788A1D56655DFB79D6A0046DD7340F4B398CBBBFE36"
+          },
+          "summary": {
+            "unmodelled_rows": 0,
+            "cache_time_matches": 116,
+            "rows": 116,
+            "history_points": 758,
+            "source_tick_value_exact": 758,
+            "missing_source_tick": 0,
+            "source_mismatches": 0,
+            "prediction_classifications": {
+              "native_delay_bracketed_blend": 109,
+              "native_after_newest_hold": 7
+            },
+            "maximum_supported_angle_error": 3.0517578125e-05,
+            "outside_history_cached_equals_newest": 0
+          },
+          "accepted_frames": null
+        }
+      },
+      "closed_restored_unchanged": true
+    },
+    {
+      "name": "combined-body-eye-phase-2000946-v2",
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\combined-body-eye-phase-2000946-v2\\result.json",
+        "bytes": 40671631,
+        "sha256": "954F3C7856ED3C22AAE5ACFBF9FF616D291143083B55035B5D268E1EA30D996C"
+      },
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\relative-aim-independent-source-2000946-v1\\source-control.dem",
+        "bytes": 905617,
+        "sha256": "53ABB7C5A561CEB01BEB491B824D28B45C991D0E6A0267225193CAAD03BEAD1A"
+      },
+      "rows": 507,
+      "windows": [
+        {
+          "start": 3108,
+          "accepted_rows": 254,
+          "missing_labels": [],
+          "refusals": {
+            "Fast pose/frame changed across paired reads": 197,
+            "Task wire-state changed across paired reads": 10,
+            "Body pose history and scene buffers changed across paired reads": 4,
+            "Recipe/pose frame/clock changed across paired reads": 5,
+            "Observation clock changed across paired reads": 1
+          },
+          "actual_end_labels": [
+            3139
+          ]
+        },
+        {
+          "start": 3404,
+          "accepted_rows": 253,
+          "missing_labels": [],
+          "refusals": {
+            "Fast pose/frame changed across paired reads": 203,
+            "Observation clock changed across paired reads": 5,
+            "Recipe/pose frame/clock changed across paired reads": 2,
+            "Task wire-state changed across paired reads": 7,
+            "Body pose history and scene buffers changed across paired reads": 2
+          },
+          "actual_end_labels": [
+            3435
+          ]
+        }
+      ],
+      "audits": {
+        "epochs": {
+          "report": {
+            "path": "D:\\demoparser\\.scratch\\demo-upgrader\\combined-body-eye-phase-2000946-v2.epochs.json",
+            "bytes": 353977,
+            "sha256": "8C213DA76E0B42CA1D41344A39677AD8FFD6B9BDA6C31B40DD94F8020E52DC6F"
+          },
+          "summary": null,
+          "accepted_frames": 507
+        },
+        "component-state": {
+          "report": {
+            "path": "D:\\demoparser\\.scratch\\demo-upgrader\\combined-body-eye-phase-2000946-v2.component-state.json",
+            "bytes": 275107,
+            "sha256": "A3A1F6B2E6492E2C759A689153F0B4105745D833DAC4451EA41FE2B121613FEE"
+          },
+          "summary": null,
+          "accepted_frames": 507
+        },
+        "body-audit": {
+          "report": {
+            "path": "D:\\demoparser\\.scratch\\demo-upgrader\\combined-body-eye-phase-2000946-v2.body-audit.json",
+            "bytes": 10832924,
+            "sha256": "5A48E03B7352BCD6EFBBA28E8DF252C680C53993BB36F2B82E04057B430EBAF0"
+          },
+          "summary": {
+            "rows": 507,
+            "cache_scene_input_exact": 507,
+            "active_history_source_tick_matches": 6433,
+            "working_input_differences": [
+              {
+                "indices": [
+                  27
+                ],
+                "rows": 507
+              }
+            ],
+            "paused_physical_pose_comparisons": 0,
+            "maximum_paused_child_translation_error": null,
+            "maximum_paused_child_rotation_error_degrees": null,
+            "replay_classifications": {
+              "native_two_snapshot_blend": 499,
+              "exact_history_endpoint": 8
+            },
+            "bit_exact_replay_rows": 507,
+            "supported_replay_rows": 507,
+            "maximum_replay_component_error": 0.0,
+            "maximum_running_child_translation_error": 0.0019892848858442352,
+            "maximum_running_child_rotation_error_degrees": 57.76143772907466
+          },
+          "accepted_frames": null
+        },
+        "eye-audit": {
+          "report": {
+            "path": "D:\\demoparser\\.scratch\\demo-upgrader\\combined-body-eye-phase-2000946-v2.eye-audit.json",
+            "bytes": 3947955,
+            "sha256": "35E771EDFC5224D324CA1465D2F4BC57EE19B2BBF7D6024E9D332B6F990E2135"
+          },
+          "summary": {
+            "unmodelled_rows": 0,
+            "cache_time_matches": 507,
+            "rows": 507,
+            "history_points": 3391,
+            "source_tick_value_exact": 3391,
+            "missing_source_tick": 0,
+            "source_mismatches": 0,
+            "prediction_classifications": {
+              "native_delay_bracketed_blend": 468,
+              "native_after_newest_hold": 39
+            },
+            "maximum_supported_angle_error": 3.0517578125e-05,
+            "outside_history_cached_equals_newest": 0
+          },
+          "accepted_frames": null
+        },
+        "combined-audit": {
+          "report": {
+            "path": "D:\\demoparser\\.scratch\\demo-upgrader\\combined-body-eye-phase-2000946-v2.combined-audit.json",
+            "bytes": 964552,
+            "sha256": "4F732D21F077CE2DEC0EB7AAD00C0B643356A9884868E00C3AFD265AAAA3A326"
+          },
+          "summary": {
+            "rows": 507,
+            "body_replay_exact": 507,
+            "eye_source_rows_exact": 507,
+            "maximum_source_body_angle_error": 3.0517578125e-05,
+            "maximum_eye_angle_error": 3.0517578125e-05,
+            "source_relative_aim_boundary_pairs": 62,
+            "missing_labels": 0
+          },
+          "accepted_frames": null
+        }
+      },
+      "closed_restored_unchanged": true
+    },
+    {
+      "name": "combined-body-eye-independent-2000946-v1-batch0",
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\combined-body-eye-independent-2000946-v1-batch0\\result.json",
+        "bytes": 43557351,
+        "sha256": "89C9307EC540CDF444293897E9FE71A4FC4FBFE478E344EAD768686713E72397"
+      },
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\qangle-independent-pitch-hold-source-2000946-v1\\source-control.dem",
+        "bytes": 894987,
+        "sha256": "0F79E96A83A8F09A177E16A5B0303D1580C7F5B46D091AE1BB1EF8AF9B534B7B"
+      },
+      "rows": 507,
+      "windows": [
+        {
+          "start": 1084,
+          "accepted_rows": 255,
+          "missing_labels": [],
+          "refusals": {
+            "Fast pose/frame changed across paired reads": 186,
+            "Observation clock changed across paired reads": 7,
+            "Task wire-state changed across paired reads": 13,
+            "Recipe/pose frame/clock changed across paired reads": 5,
+            "Body pose history and scene buffers changed across paired reads": 3
+          },
+          "actual_end_labels": [
+            1115
+          ]
+        },
+        {
+          "start": 1967,
+          "accepted_rows": 252,
+          "missing_labels": [],
+          "refusals": {
+            "Body pose history and scene buffers changed across paired reads": 6,
+            "Fast pose/frame changed across paired reads": 187,
+            "Observation clock changed across paired reads": 6,
+            "Task wire-state changed across paired reads": 10,
+            "Recipe/pose frame/clock changed across paired reads": 5
+          },
+          "actual_end_labels": [
+            1998
+          ]
+        }
+      ],
+      "audits": {
+        "epochs": {
+          "report": {
+            "path": "D:\\demoparser\\.scratch\\demo-upgrader\\combined-body-eye-independent-2000946-v1-batch0.epochs.json",
+            "bytes": 355008,
+            "sha256": "047DE97647B4BD2C2A7AA820EA3439E89296898F33018BD55D2262A77FB471BD"
+          },
+          "summary": null,
+          "accepted_frames": 507
+        },
+        "component-state": {
+          "report": {
+            "path": "D:\\demoparser\\.scratch\\demo-upgrader\\combined-body-eye-independent-2000946-v1-batch0.component-state.json",
+            "bytes": 276152,
+            "sha256": "3031966FF3EF29A1EBE3F87802A85B732FE6004DF2499FF564000F9A2F341BDC"
+          },
+          "summary": null,
+          "accepted_frames": 507
+        },
+        "body-audit": {
+          "report": {
+            "path": "D:\\demoparser\\.scratch\\demo-upgrader\\combined-body-eye-independent-2000946-v1-batch0.body-audit.json",
+            "bytes": 10857482,
+            "sha256": "C63BA2F2A24AAF60BBB357FC486822D5ADC69308A19CC4D431BEC254F3ED294C"
+          },
+          "summary": {
+            "rows": 507,
+            "cache_scene_input_exact": 507,
+            "active_history_source_tick_matches": 6439,
+            "working_input_differences": [
+              {
+                "indices": [
+                  27
+                ],
+                "rows": 507
+              }
+            ],
+            "paused_physical_pose_comparisons": 1,
+            "maximum_paused_child_translation_error": 0.0008386787785300099,
+            "maximum_paused_child_rotation_error_degrees": 79.39237644547363,
+            "replay_classifications": {
+              "native_two_snapshot_blend": 507
+            },
+            "bit_exact_replay_rows": 507,
+            "supported_replay_rows": 507,
+            "maximum_replay_component_error": 0.0,
+            "maximum_running_child_translation_error": 0.0028745698665958814,
+            "maximum_running_child_rotation_error_degrees": 83.39420855278945
+          },
+          "accepted_frames": null
+        },
+        "eye-audit": {
+          "report": {
+            "path": "D:\\demoparser\\.scratch\\demo-upgrader\\combined-body-eye-independent-2000946-v1-batch0.eye-audit.json",
+            "bytes": 3952878,
+            "sha256": "F54670A6C52BDFB08DBB9F07B277BEFCF1216AF7DF899F6060EA4631EA011204"
+          },
+          "summary": {
+            "unmodelled_rows": 0,
+            "cache_time_matches": 507,
+            "rows": 507,
+            "history_points": 3397,
+            "source_tick_value_exact": 3397,
+            "missing_source_tick": 0,
+            "source_mismatches": 0,
+            "prediction_classifications": {
+              "native_delay_bracketed_blend": 437,
+              "native_after_newest_hold": 70
+            },
+            "maximum_supported_angle_error": 3.0517578125e-05,
+            "outside_history_cached_equals_newest": 0
+          },
+          "accepted_frames": null
+        },
+        "combined-failure": {
+          "report": {
+            "path": "D:\\demoparser\\.scratch\\demo-upgrader\\combined-body-eye-independent-2000946-v1-batch0.combined-failure.json",
+            "bytes": 2862,
+            "sha256": "517B6C5CE083E146AED3CB1393FB5ED1A7A9414A05922C17E5760CDFF5646AAB"
+          },
+          "summary": null,
+          "accepted_frames": null
+        },
+        "motion-audit": {
+          "report": {
+            "path": "D:\\demoparser\\.scratch\\demo-upgrader\\combined-body-eye-independent-2000946-v1-batch0.motion-audit.json",
+            "bytes": 41826776,
+            "sha256": "3FF701730B0D8BC8A3DAF2DB99E4B244A061111B67D7DC059EF99EDA3C052D37"
+          },
+          "summary": null,
+          "accepted_frames": 507
+        }
+      },
+      "closed_restored_unchanged": true
+    },
+    {
+      "name": "combined-body-eye-independent-2000946-v1-batch1",
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\combined-body-eye-independent-2000946-v1-batch1\\result.json",
+        "bytes": 21758308,
+        "sha256": "BC7BB639BFB57ED46D0AA2F3CB97AC1F06E02CC2441DC4B70B6CE67ADF45535E"
+      },
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\qangle-independent-pitch-hold-source-2000946-v1\\source-control.dem",
+        "bytes": 894987,
+        "sha256": "0F79E96A83A8F09A177E16A5B0303D1580C7F5B46D091AE1BB1EF8AF9B534B7B"
+      },
+      "rows": 254,
+      "windows": [
+        {
+          "start": 2849,
+          "accepted_rows": 254,
+          "missing_labels": [],
+          "refusals": {
+            "Task wire-state changed across paired reads": 12,
+            "Fast pose/frame changed across paired reads": 174,
+            "Body pose history and scene buffers changed across paired reads": 8,
+            "Observation clock changed across paired reads": 4,
+            "Recipe/pose frame/clock changed across paired reads": 7
+          },
+          "actual_end_labels": [
+            2880
+          ]
+        }
+      ],
+      "audits": {
+        "epochs": {
+          "report": {
+            "path": "D:\\demoparser\\.scratch\\demo-upgrader\\combined-body-eye-independent-2000946-v1-batch1.epochs.json",
+            "bytes": 179705,
+            "sha256": "DC1309133D52136D12263E46DFB3064C26E5B9E1A113D735700A3BFCB2DCBDE9"
+          },
+          "summary": null,
+          "accepted_frames": 254
+        },
+        "component-state": {
+          "report": {
+            "path": "D:\\demoparser\\.scratch\\demo-upgrader\\combined-body-eye-independent-2000946-v1-batch1.component-state.json",
+            "bytes": 140291,
+            "sha256": "ECD0ED153FCCE557F2B8BA6E0E3F7D14CD54299549A35958D1C93D832C14E763"
+          },
+          "summary": null,
+          "accepted_frames": 254
+        },
+        "body-audit": {
+          "report": {
+            "path": "D:\\demoparser\\.scratch\\demo-upgrader\\combined-body-eye-independent-2000946-v1-batch1.body-audit.json",
+            "bytes": 5429428,
+            "sha256": "C8CC4BF6EFF5CAB81D135344A8357AE78974239F91DFCA53E9551F6EC27FDDFC"
+          },
+          "summary": {
+            "rows": 254,
+            "cache_scene_input_exact": 254,
+            "active_history_source_tick_matches": 3226,
+            "working_input_differences": [
+              {
+                "indices": [
+                  27
+                ],
+                "rows": 254
+              }
+            ],
+            "paused_physical_pose_comparisons": 0,
+            "maximum_paused_child_translation_error": null,
+            "maximum_paused_child_rotation_error_degrees": null,
+            "replay_classifications": {
+              "native_two_snapshot_blend": 254
+            },
+            "bit_exact_replay_rows": 254,
+            "supported_replay_rows": 254,
+            "maximum_replay_component_error": 0.0,
+            "maximum_running_child_translation_error": 0.001978599341343657,
+            "maximum_running_child_rotation_error_degrees": 69.76914831633779
+          },
+          "accepted_frames": null
+        },
+        "eye-audit": {
+          "report": {
+            "path": "D:\\demoparser\\.scratch\\demo-upgrader\\combined-body-eye-independent-2000946-v1-batch1.eye-audit.json",
+            "bytes": 1957435,
+            "sha256": "E71BEA08BA35663173F8BE01D43AF842316A6743C885F72249AFEAC0B22FE4CB"
+          },
+          "summary": {
+            "unmodelled_rows": 0,
+            "cache_time_matches": 254,
+            "rows": 254,
+            "history_points": 1679,
+            "source_tick_value_exact": 1679,
+            "missing_source_tick": 0,
+            "source_mismatches": 0,
+            "prediction_classifications": {
+              "native_after_newest_hold": 47,
+              "native_delay_bracketed_blend": 207
+            },
+            "maximum_supported_angle_error": 3.0517578125e-05,
+            "outside_history_cached_equals_newest": 0
+          },
+          "accepted_frames": null
+        },
+        "combined-audit": {
+          "report": {
+            "path": "D:\\demoparser\\.scratch\\demo-upgrader\\combined-body-eye-independent-2000946-v1-batch1.combined-audit.json",
+            "bytes": 484152,
+            "sha256": "FFCC00977C318BE9DA5A9940976D9D20C5175E4187CFE76169699ECAAF0430BF"
+          },
+          "summary": {
+            "rows": 254,
+            "body_replay_exact": 254,
+            "eye_source_rows_exact": 254,
+            "maximum_source_body_angle_error": 3.0517578125e-05,
+            "maximum_eye_angle_error": 3.0517578125e-05,
+            "source_relative_aim_boundary_pairs": 31,
+            "missing_labels": 0
+          },
+          "accepted_frames": null
+        }
+      },
+      "closed_restored_unchanged": true
+    },
+    {
+      "name": "combined-scene-body-eye-independent-2000946-v1",
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\combined-scene-body-eye-independent-2000946-v1\\result.json",
+        "bytes": 40805472,
+        "sha256": "96CB3986710875BD0C34CDC1173736F9CE9F52A54F15826A3969EA8FC7C784CB"
+      },
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\qangle-independent-pitch-hold-source-2000946-v1\\source-control.dem",
+        "bytes": 894987,
+        "sha256": "0F79E96A83A8F09A177E16A5B0303D1580C7F5B46D091AE1BB1EF8AF9B534B7B"
+      },
+      "rows": 444,
+      "windows": [
+        {
+          "start": 1084,
+          "accepted_rows": 254,
+          "missing_labels": [],
+          "refusals": {
+            "Fast pose/frame changed across paired reads": 152,
+            "Task wire-state changed across paired reads": 10,
+            "Recipe/pose frame/clock changed across paired reads": 18,
+            "Observation clock changed across paired reads": 2,
+            "Observed history selector is outside the bound interpolation phases": 2,
+            "Body pose history and scene buffers changed across paired reads": 4,
+            "Scene-transform ring/output/angles changed across paired reads": 2
+          },
+          "actual_end_labels": [
+            1115
+          ]
+        },
+        {
+          "start": 1967,
+          "accepted_rows": 190,
+          "missing_labels": [
+            1992,
+            1993,
+            1994,
+            1995,
+            1996,
+            1997,
+            1998
+          ],
+          "refusals": {
+            "Recipe/pose frame/clock changed across paired reads": 12,
+            "Task wire-state changed across paired reads": 17,
+            "Fast pose/frame changed across paired reads": 132,
+            "Observation clock changed across paired reads": 6,
+            "Observed history selector is outside the bound interpolation phases": 137,
+            "Body pose history and scene buffers changed across paired reads": 9,
+            "Scene-transform ring/output/angles changed across paired reads": 1
+          },
+          "actual_end_labels": [
+            1998
+          ]
+        }
+      ],
+      "audits": {
+        "epochs": {
+          "report": {
+            "path": "D:\\demoparser\\.scratch\\demo-upgrader\\combined-scene-body-eye-independent-2000946-v1.epochs.json",
+            "bytes": 311404,
+            "sha256": "D29046D1BA411DCC2FDB7BBF7D635B253EC9B6714EEFF4F498CFBE1760F2D86C"
+          },
+          "summary": null,
+          "accepted_frames": 444
+        },
+        "component-state": {
+          "report": {
+            "path": "D:\\demoparser\\.scratch\\demo-upgrader\\combined-scene-body-eye-independent-2000946-v1.component-state.json",
+            "bytes": 242319,
+            "sha256": "35FF48E5FCFE2CEDD5A513957A123CA58288D36782613CDFB85A642BD180654E"
+          },
+          "summary": null,
+          "accepted_frames": 444
+        },
+        "body-audit": {
+          "report": {
+            "path": "D:\\demoparser\\.scratch\\demo-upgrader\\combined-scene-body-eye-independent-2000946-v1.body-audit.json",
+            "bytes": 9521159,
+            "sha256": "1C71CCBBD446102BFCF6E48362872AE02BF5767E3A9888D80A52D4CB1F64B68E"
+          },
+          "summary": {
+            "rows": 444,
+            "cache_scene_input_exact": 444,
+            "active_history_source_tick_matches": 5617,
+            "working_input_differences": [
+              {
+                "indices": [
+                  27
+                ],
+                "rows": 444
+              }
+            ],
+            "paused_physical_pose_comparisons": 2,
+            "maximum_paused_child_translation_error": 0.0008386787785300099,
+            "maximum_paused_child_rotation_error_degrees": 79.39237644547363,
+            "replay_classifications": {
+              "native_two_snapshot_blend": 440,
+              "exact_history_endpoint": 4
+            },
+            "bit_exact_replay_rows": 444,
+            "supported_replay_rows": 444,
+            "maximum_replay_component_error": 0.0,
+            "maximum_running_child_translation_error": 0.0021095894933986325,
+            "maximum_running_child_rotation_error_degrees": 83.39379986056923
+          },
+          "accepted_frames": null
+        },
+        "eye-audit": {
+          "report": {
+            "path": "D:\\demoparser\\.scratch\\demo-upgrader\\combined-scene-body-eye-independent-2000946-v1.eye-audit.json",
+            "bytes": 3446193,
+            "sha256": "2291054B23DDBD914230DF35BE1B4D44742AA41C99538B048981475554C7D2E1"
+          },
+          "summary": {
+            "unmodelled_rows": 0,
+            "cache_time_matches": 444,
+            "rows": 444,
+            "history_points": 2953,
+            "source_tick_value_exact": 2953,
+            "missing_source_tick": 0,
+            "source_mismatches": 0,
+            "prediction_classifications": {
+              "native_delay_bracketed_blend": 397,
+              "native_after_newest_hold": 47
+            },
+            "maximum_supported_angle_error": 3.0517578125e-05,
+            "outside_history_cached_equals_newest": 0
+          },
+          "accepted_frames": null
+        },
+        "scene-audit": {
+          "report": {
+            "path": "D:\\demoparser\\.scratch\\demo-upgrader\\combined-scene-body-eye-independent-2000946-v1.scene-audit.json",
+            "bytes": 1762533,
+            "sha256": "6BC7466CC17E44AA8E69856FFA66B4F9C5EDA5BB7CB5FD9F2CE7AECAE31EEF14"
+          },
+          "summary": {
+            "rows": 444,
+            "replay_classifications": {
+              "native_scene_rotation_blend": 440,
+              "exact_scene_rotation_endpoint": 4
+            },
+            "quaternion_bit_exact_rows": 444,
+            "source_snapshot_points": 2953,
+            "source_snapshot_points_within_unchanged_angle_allowance": 2953,
+            "maximum_source_snapshot_angle_error": 6.314453125355612e-05,
+            "maximum_scene_setter_angle_error": 0.000335693359375,
+            "within_native_setter_deadband_rows": 444,
+            "failed_old_pose_ring_proxy_rows": 5,
+            "missing_labels": 7
+          },
+          "accepted_frames": null
+        }
+      },
+      "closed_restored_unchanged": true
+    },
+    {
+      "name": "combined-scene-body-eye-independent-2000946-v2",
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\combined-scene-body-eye-independent-2000946-v2\\result.json",
+        "bytes": 17660762,
+        "sha256": "A8317E99C9E3413C567D18998D8A6D164A6487B29FAF3E490DA1C0095A4A8DEB"
+      },
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\qangle-independent-pitch-hold-source-2000946-v1\\source-control.dem",
+        "bytes": 894987,
+        "sha256": "0F79E96A83A8F09A177E16A5B0303D1580C7F5B46D091AE1BB1EF8AF9B534B7B"
+      },
+      "rows": 192,
+      "windows": [
+        {
+          "start": 1967,
+          "accepted_rows": 192,
+          "missing_labels": [
+            1992,
+            1993,
+            1994,
+            1995,
+            1996,
+            1997,
+            1998
+          ],
+          "refusals": {
+            "Fast pose/frame changed across paired reads": 147,
+            "Task wire-state changed across paired reads": 17,
+            "Recipe/pose frame/clock changed across paired reads": 6,
+            "Body pose history and scene buffers changed across paired reads": 6,
+            "Observation clock changed across paired reads": 7,
+            "Scene-transform ring/output/angles changed across paired reads": 2,
+            "Observed history selector is outside the bound interpolation phases": 139
+          },
+          "actual_end_labels": [
+            1998
+          ]
+        }
+      ],
+      "audits": {
+        "epochs": {
+          "report": {
+            "path": "D:\\demoparser\\.scratch\\demo-upgrader\\combined-scene-body-eye-independent-2000946-v2.epochs.json",
+            "bytes": 136792,
+            "sha256": "D0B9F62F96696B60503CCE70689D1EFF14E93C5FBB67CD0057865502EA2A5693"
+          },
+          "summary": null,
+          "accepted_frames": 192
+        },
+        "component-state": {
+          "report": {
+            "path": "D:\\demoparser\\.scratch\\demo-upgrader\\combined-scene-body-eye-independent-2000946-v2.component-state.json",
+            "bytes": 106995,
+            "sha256": "9441135CC74EA30D04A45E2EA7B9434D3740767717C898ADC3F2405F54EA00C3"
+          },
+          "summary": null,
+          "accepted_frames": 192
+        },
+        "body-audit": {
+          "report": {
+            "path": "D:\\demoparser\\.scratch\\demo-upgrader\\combined-scene-body-eye-independent-2000946-v2.body-audit.json",
+            "bytes": 4122795,
+            "sha256": "F62455EB8E87D965EA5CE8B84EDD52B13726062C9B6FD42F365A4B072584CECE"
+          },
+          "summary": {
+            "rows": 192,
+            "cache_scene_input_exact": 192,
+            "active_history_source_tick_matches": 2419,
+            "working_input_differences": [
+              {
+                "indices": [
+                  27
+                ],
+                "rows": 192
+              }
+            ],
+            "paused_physical_pose_comparisons": 1,
+            "maximum_paused_child_translation_error": 0.0008386787785300099,
+            "maximum_paused_child_rotation_error_degrees": 79.39236753454345,
+            "replay_classifications": {
+              "native_two_snapshot_blend": 191,
+              "exact_history_endpoint": 1
+            },
+            "bit_exact_replay_rows": 192,
+            "supported_replay_rows": 192,
+            "maximum_replay_component_error": 0.0,
+            "maximum_running_child_translation_error": 0.0016393205524475674,
+            "maximum_running_child_rotation_error_degrees": 83.39367768272712
+          },
+          "accepted_frames": null
+        },
+        "eye-audit": {
+          "report": {
+            "path": "D:\\demoparser\\.scratch\\demo-upgrader\\combined-scene-body-eye-independent-2000946-v2.eye-audit.json",
+            "bytes": 1488700,
+            "sha256": "43F239D175F5F2B470418A0ACFD57699340E06EB55590173C617382AEA4F14D4"
+          },
+          "summary": {
+            "unmodelled_rows": 0,
+            "cache_time_matches": 192,
+            "rows": 192,
+            "history_points": 1267,
+            "source_tick_value_exact": 1267,
+            "missing_source_tick": 0,
+            "source_mismatches": 0,
+            "prediction_classifications": {
+              "native_delay_bracketed_blend": 192
+            },
+            "maximum_supported_angle_error": 2.288818359375e-05,
+            "outside_history_cached_equals_newest": 0
+          },
+          "accepted_frames": null
+        },
+        "scene-audit": {
+          "report": {
+            "path": "D:\\demoparser\\.scratch\\demo-upgrader\\combined-scene-body-eye-independent-2000946-v2.scene-audit.json",
+            "bytes": 761241,
+            "sha256": "C2DCDE7CF9C5741E2F36E8D2F41ACA706AB367BA5DF00AF3F775E26C71B7D0B3"
+          },
+          "summary": {
+            "rows": 192,
+            "replay_classifications": {
+              "native_scene_rotation_blend": 191,
+              "exact_scene_rotation_endpoint": 1
+            },
+            "quaternion_bit_exact_rows": 192,
+            "source_snapshot_points": 1267,
+            "source_snapshot_points_within_unchanged_angle_allowance": 1267,
+            "maximum_source_snapshot_angle_error": 6.314453125355612e-05,
+            "maximum_scene_setter_angle_error": 1.52587890625e-05,
+            "within_native_setter_deadband_rows": 192,
+            "failed_old_pose_ring_proxy_rows": 0,
+            "missing_labels": 7
+          },
+          "accepted_frames": null
+        }
+      },
+      "closed_restored_unchanged": true
+    },
+    {
+      "name": "combined-scene-selector-independent-2000946-v1",
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\combined-scene-selector-independent-2000946-v1\\result.json",
+        "bytes": 17540446,
+        "sha256": "81F8C9AB5C2F2491752744265653838E2078155A91AEE172A40F8899D0824EFE"
+      },
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\qangle-independent-pitch-hold-source-2000946-v1\\source-control.dem",
+        "bytes": 894987,
+        "sha256": "0F79E96A83A8F09A177E16A5B0303D1580C7F5B46D091AE1BB1EF8AF9B534B7B"
+      },
+      "rows": 192,
+      "windows": [
+        {
+          "start": 1967,
+          "accepted_rows": 192,
+          "missing_labels": [
+            1992,
+            1993,
+            1994,
+            1995,
+            1996,
+            1997,
+            1998
+          ],
+          "refusals": {
+            "Body pose history and scene buffers changed across paired reads": 9,
+            "Fast pose/frame changed across paired reads": 140,
+            "Recipe/pose frame/clock changed across paired reads": 9,
+            "Task wire-state changed across paired reads": 15,
+            "Unmodelled scene selector: raw=0xc9 signed=1; observation refused": 137,
+            "Unmodelled scene selector: raw=0xcf signed=-1; observation refused": 2,
+            "Scene-transform ring/output/angles changed across paired reads": 3,
+            "Observation clock changed across paired reads": 3
+          },
+          "actual_end_labels": [
+            1998
+          ]
+        }
+      ],
+      "audits": {
+        "epochs": {
+          "report": {
+            "path": "D:\\demoparser\\.scratch\\demo-upgrader\\combined-scene-selector-independent-2000946-v1.epochs.json",
+            "bytes": 136792,
+            "sha256": "AEF29F91BFA3B04B1182821E4E1491727CB8D2F73225C9E645558FCC183AF1C9"
+          },
+          "summary": null,
+          "accepted_frames": 192
+        },
+        "component-state": {
+          "report": {
+            "path": "D:\\demoparser\\.scratch\\demo-upgrader\\combined-scene-selector-independent-2000946-v1.component-state.json",
+            "bytes": 106995,
+            "sha256": "7ACB33A4928C91BCBDBC4AF34F0FA83252A3D201C53FE9A6B62149EAC2183A76"
+          },
+          "summary": null,
+          "accepted_frames": 192
+        },
+        "body-audit": {
+          "report": {
+            "path": "D:\\demoparser\\.scratch\\demo-upgrader\\combined-scene-selector-independent-2000946-v1.body-audit.json",
+            "bytes": 4105197,
+            "sha256": "038E5CA7A0A28F74A64A86F15001A7E771DFC531371180998F390AAE622B6B9A"
+          },
+          "summary": {
+            "rows": 192,
+            "cache_scene_input_exact": 192,
+            "active_history_source_tick_matches": 2420,
+            "working_input_differences": [
+              {
+                "indices": [
+                  27
+                ],
+                "rows": 192
+              }
+            ],
+            "paused_physical_pose_comparisons": 0,
+            "maximum_paused_child_translation_error": null,
+            "maximum_paused_child_rotation_error_degrees": null,
+            "replay_classifications": {
+              "native_two_snapshot_blend": 192
+            },
+            "bit_exact_replay_rows": 192,
+            "supported_replay_rows": 192,
+            "maximum_replay_component_error": 0.0,
+            "maximum_running_child_translation_error": 0.0016304126761739794,
+            "maximum_running_child_rotation_error_degrees": 83.3933422187522
+          },
+          "accepted_frames": null
+        },
+        "eye-audit": {
+          "report": {
+            "path": "D:\\demoparser\\.scratch\\demo-upgrader\\combined-scene-selector-independent-2000946-v1.eye-audit.json",
+            "bytes": 1489734,
+            "sha256": "67BF98294DB386F2085C2A3152E7D1C6A2C292EF6F8CAE30A71FE313FE805486"
+          },
+          "summary": {
+            "unmodelled_rows": 0,
+            "cache_time_matches": 192,
+            "rows": 192,
+            "history_points": 1268,
+            "source_tick_value_exact": 1268,
+            "missing_source_tick": 0,
+            "source_mismatches": 0,
+            "prediction_classifications": {
+              "native_delay_bracketed_blend": 192
+            },
+            "maximum_supported_angle_error": 3.0517578125e-05,
+            "outside_history_cached_equals_newest": 0
+          },
+          "accepted_frames": null
+        },
+        "scene-audit": {
+          "report": {
+            "path": "D:\\demoparser\\.scratch\\demo-upgrader\\combined-scene-selector-independent-2000946-v1.scene-audit.json",
+            "bytes": 762116,
+            "sha256": "40BDC2F70DBDC58E78425296DE793D4A08F6A7D7590BC138E52BC31FFB0E10B3"
+          },
+          "summary": {
+            "rows": 192,
+            "replay_classifications": {
+              "native_scene_rotation_blend": 192
+            },
+            "quaternion_bit_exact_rows": 192,
+            "source_snapshot_points": 1268,
+            "source_snapshot_points_within_unchanged_angle_allowance": 1268,
+            "maximum_source_snapshot_angle_error": 6.314453125355612e-05,
+            "maximum_scene_setter_angle_error": 1.52587890625e-05,
+            "within_native_setter_deadband_rows": 192,
+            "failed_old_pose_ring_proxy_rows": 0,
+            "missing_labels": 7
+          },
+          "accepted_frames": null
+        }
+      },
+      "closed_restored_unchanged": true
+    }
+  ],
+  "tests": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\combined-phase-focused-tests-2000946-v1.json",
+    "bytes": 1126,
+    "sha256": "D6E6E47B340D41A5274F448443AA923E2F33F5B01C5BA1753360F36F39CA0ED7"
+  },
+  "source_manifest": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\combined-phase-source-checkpoint-files-2000946-v1.json",
+    "bytes": 8115,
+    "sha256": "79BF0DA769E6EBF1312D6BEF9268AE03DA606D1CB3C7D7928934D7412C887492"
+  },
+  "focused_test_count": 41,
+  "static_profiles_rederived_identically": true,
+  "source_profiles": [
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\scene_transform_history_2000946_v1.json",
+      "bytes": 271834,
+      "sha256": "682053831BF08C2B2C91D71FE695D3D439D0A580A0B3F2CCC74ACA3DA7106DFC"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\scene_transform_history_2000946_v2.json",
+      "bytes": 14703,
+      "sha256": "61086DBA4D5FD59CB509EBEA1C02C506D286C2A68094AA3B11F63E329CFB9520"
+    }
+  ],
+  "summary": {
+    "native_runs": 7,
+    "collected_body_eye_rows": 2212,
+    "scene_rotation_rows": 828,
+    "scene_rotation_bit_exact_rows": 828,
+    "source_scene_snapshot_points": 5488,
+    "maximum_source_snapshot_angle_error": 6.314453125355612e-05,
+    "maximum_scene_setter_angle_error": 0.000335693359375,
+    "scene_rotation_distinct_source_recordings": 1,
+    "scene_rotation_distinct_observed_labels": 57,
+    "scene_missing_labels_per_pitch_down_run": 7
+  },
+  "findings": [
+    "The retained-handle combined observer preserves all original typed recipe/component/prediction/pose/clock checks. One incarnation/liveness check at each end removes redundant per-read kernel calls. Every read still requires complete ReadProcessMemory success through the same retained handle. Tests reject handle changes, short reads and exit at the end.",
+    "The optimized two-window combined capture has 507 accepted samples and every requested label. A distinct source adds 761 accepted samples across pitch-up, pitch-down and a level reversal. All body-history replay bytes and eye source-history values pass. These are component diagnostics, not original-body-pose or new-seam qualification.",
+    "A source body-angle proxy using animation-pose endpoints fails five of 507 independent samples at label1088, maximum0.000335693359375 degrees against the unchanged0.0001220703125 angle primitive allowance. The failed all-row audit is retained. Do not call this proxy independently qualified.",
+    "The actual scene variable is scene+0x68, CInterpolatedVarProceduralUsingOwnerLerp<TransformHistory_t,CGameSceneNode>, with96-byte values. It is separate from the animation pose ring atscene+0x338. Its snapshot takes local rotation atscene+0xf0; its apply callback uses the native wrapped-angle near-equality operation before storing scene angles.",
+    "The binary-derived scene setter deadband is0.0010000000474974513 degrees. The scene quaternion interpolation uses the same previously frozen polynomial constants but operates on the actual stored quaternion endpoints. Current code and loaded witness bytes are bound. This is a native primitive fact, not a changed seam tolerance.",
+    "All828 scene quaternion samples across three processes replay bit-exactly, including the original five tiny-transition discrepancies. All5488 scene snapshot references agree with original explicit source ticks and source body-angle values within the unchanged angle primitive allowance; maximum0.00006314453125355612 degrees. No clock shift is fitted.",
+    "The interpolated quaternion and stored scene-angle stages differ by up to0.000335693359375 degrees, compatible with the exact native setter deadband. Setter hysteresis is not reimplemented. Translation/Hermite, parents, epoch transitions, full physical poses and source-pose accuracy remain unqualified.",
+    "All three scene runs reach their requested end playhead, but reject1992..1998. The late window has an unmodelled scene selector. The successor refusal probe reads raw0xc9,signed1 after137 initial refusals and raw0xcf,signed-1 aftertwo others. These are post-refusal rereads, not atomic evidence of the originally rejected header. Do not select another context, clamp, remove those labels or count the incomplete window as passing.",
+    "The v30 whole-observation motion audit admits every one of507 samples with all64 labels and zero source-field omissions. It preserves separate body/live component epochs and original metrics. The draft v5 admission accepts v30 only; v31/v32 remain diagnostic. No new calibration/gate producer is admitted.",
+    "The complete scene audit cold-recomputes byte-identically to its first result. Both scene static profiles rederive exactly from the installed client. No candidate bytes, old failed gates, raw metric families or eligibility exclusions changed."
+  ],
+  "next_steps": [
+    "Trace the scene last-selector reader/writer and owner-lerp consumption path for signedselector1. Capture the selector from the same header at the actual decision point, retaining every body/eye/pose/clock check and exposing unsupported context state. The current v5 refusal reread is explicitly diagnostic. Do not repeat unchanged captures or assume a third ring.",
+    "Prove the scene rotation/time correspondence and source binding across the missing1992..1998 labels, and repeat on a genuinely different eligible source including body turns, stops and reversals. Keep setter input versus stored-angle stage differences explicit; do not widen eye or seam limits.",
+    "Version the seam dataset using original source body/eye signals evaluated at actual independently observed sampler times. Include original-source versus native-candidate provenance before freezing a policy. Retain all four raw native physical metric families, source eligibility, eye-jump lookback, bins, coverage floors and207/19 scopes.",
+    "Recapture the required calibration inputs, freeze the replacement policy and calibration, then validate a fresh eligible distinct independent207-pair source before another unchanged C1 full19-pair test. Preserve the old205/207 failure, exclusion3409 and C1 13/19 result.",
+    "Finish original body/weapon/source fidelity, AWP/SAS-knife grip and entry history, unresolved opening/prefix/clip-time/topology/opaque generation, first-person gaps and HUD, all weapon/mechanic/economy/skin/map/model/material/audio/renderer rules. The integrated ERROR-model repair remains; black props/light and broad rendering are open.",
+    "Integrate only qualified stages into upgrade_demo.py, run complete playback/seeks/events/weapons/poses/presentation checks on r22 and independent older de_nuke14055/header10231 matches, test and commit source, and obtain the user promotion decision. Full goal unchanged."
+  ],
+  "retained_canonical_raw_reason": "Current compact audits depend on the exact native parent observations for cold replay. The incomplete scene and selector records retain the refused branch while it is unqualified; replace/retire redundant parents only after a same-scope branch-correct replacement and retirement receipt. No copied runtime, DLL tree, raw field dump or frame output was created.",
+  "cold_replay": {
+    "report": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\combined-scene-body-eye-independent-2000946-v1.scene-audit.json",
+      "bytes": 1762533,
+      "sha256": "6BC7466CC17E44AA8E69856FFA66B4F9C5EDA5BB7CB5FD9F2CE7AECAE31EEF14"
+    },
+    "duplicate": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\combined-scene-body-eye-independent-2000946-v1.cold-replay.json",
+      "bytes": 1762533,
+      "sha256": "6BC7466CC17E44AA8E69856FFA66B4F9C5EDA5BB7CB5FD9F2CE7AECAE31EEF14"
+    },
+    "byte_identical": true,
+    "temporary_duplicate_to_retire": false,
+    "duplicate_retired": true,
+    "duplicate_is_historical_identity_only": true
+  },
+  "frames_saved": 0,
+  "engine_function_calls": 0,
+  "process_memory_writes": 0,
+  "dll_injection": false,
+  "all_owned_sessions_closed": true,
+  "source_clock_offset_fitted": false,
+  "seam_limits_changed": false,
+  "candidate_run": false,
+  "setter_hysteresis_replayed": false,
+  "full_source_pose_accuracy_qualified": false,
+  "new_seam_gate_qualified": false,
+  "conversion_qualified": false,
+  "promoted": false,
+  "goal_status": "active",
+  "retired_generated_bytes": 1762533,
+  "drive_d_free_bytes_after_cleanup": 318112788480
+}

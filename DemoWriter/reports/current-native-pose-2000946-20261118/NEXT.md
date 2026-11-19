@@ -1,5 +1,17 @@
 # Installed target 2000946
 
+## Combined body/eye observer and separate scene-rotation history
+
+`SCENE_ROTATION_PHASE_PROGRESS.json` is the current checkpoint. Seven numeric-only sessions retain 2,212 body/eye samples with byte-exact body history and exact source eye-history points. The retained-handle reader removes redundant lifetime syscalls while retaining full recipe, identity, prediction, clock and pose pairing. The optimized source window has all 64 labels; a distinct source supplies 761 component samples. These are component checks, not original body-pose accuracy.
+
+The independent body-angle proxy fails five samples at 1088, maximum 0.0003356934 degrees. The actual scene transform history is a separate 96-byte variable at scene+0x68. Its rotation output replays **bit-exactly for 828 samples** across three processes. All 5,488 snapshot references bind to original explicit server ticks; source angle error stays below the unchanged0.0001220703 primitive allowance. The binary's native scene setter retains angles within 0.00100000005 degrees, explaining compatibility of the tiny output/stored-angle discrepancy. Setter hysteresis and full transforms are not reimplemented; no seam allowance changed. Two static profiles rederive exactly, the full audit cold-replays identically, and 41 focused tests pass.
+
+**Still incomplete:** every new scene run reaches the ending playhead but refuses 1992..1998. The refusal diagnostic rereads scene selector raw 0xc9/signed 1 after 137 failures. It is a post-refusal read, not atomic proof of the rejected header. Trace the actual selector/owner-lerp path and record the original header at the decision point. Do not assume a third ring, substitute another context, drop labels or repeat unchanged runs. Then prove the branch on complete windows and a genuinely different recording. V31/V32 are diagnostic only; draft seam admission v5 accepts V30, not these scene probes.
+
+**After that:** version original-source sampled body/eye conditioning and candidate provenance; recapture and seal calibration; test a fresh eligible independent full 207-pair source before unchanged C1's full 19-pair test. Preserve old 205/207, exclusion 3409, C1 13/19, all four raw metric families, eligibility and thresholds. Continue all grip/AWP/SAS-knife, opening/full recipe generation, first-person/HUD, weapon/mechanic/economy/skin/map/material/audio/renderer, production integration and independent old-match requirements. ERROR repair stays integrated; broad black-prop/light checks remain open. No candidate change, full qualification or promotion.
+
+All owned clients close normally and restore FPS 120/prediction 1. No frames, injection, native calls, memory writes or runtime copies. Current numeric parents stay on Dockcase for cold replay and missing-branch investigation; retire superseded parents after their corrected replacements qualify. Goal active.
+
 ## Body-history interpolation replays exactly from native mode/time
 
 `BODY_POSE_HISTORY_PROGRESS.json` is the latest checkpoint. The concrete native `InterpolatedAnimGraph2State_t` history is at `scene+0x338`. Its source callback latches scene input; its setter copies the interpolated result back into that buffer. The pawn variable loop records its actual per-phase time at `pawn+0x2e8+phase*4`, stores phase-1 in the interpolator selector, then dispatches with delay bypass zero. These stores precede evaluation and are **not a completion fence**. Recomputed output must agree independently.
