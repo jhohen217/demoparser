@@ -1,0 +1,731 @@
+{
+  "schema": "independent-native-seam-gate-progress.2000947.v1",
+  "target_build": 2000947,
+  "patch": "1.41.9.9",
+  "goal_active": true,
+  "converter_qualified": false,
+  "promoted": false,
+  "original_source": {
+    "path": "D:\\_codex_migration\\demo-upgrader-20261028\\portable\\drive-D\\December24\\1-000c7846-8d63-4884-9805-223186f7018d_r22.dem",
+    "bytes": 21434325,
+    "sha256": "0B21DFAEBA3FE50AB26F3F548D6D6B2DB8639627BEAE370D9930A628B8B180E8"
+  },
+  "unchanged_candidate": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\opening-known-prefix-cohort-2000946-v4\\candidate.dem",
+    "bytes": 23748977,
+    "sha256": "1C464A1A2795338993C74CCCBD1DD5D19C79C7C6FAD4A61CB2EFD13C43E505D3"
+  },
+  "previous_checkpoint": {
+    "path": "D:\\demoparser\\DemoWriter\\reports\\current-native-pose-2000946-20261118\\COMPLETE_HISTORY_TRAINING_PROGRESS_2000947.json",
+    "bytes": 29052,
+    "sha256": "E64D23A335A21D924CF2A59E21CC0F2B8B76FE7F81F73FE10C6F6AD99E445AA2"
+  },
+  "source_admission": {
+    "port": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\current-source-history-gate-port-2000947-v1.json",
+      "bytes": 5391,
+      "sha256": "02BABAC7BC268837C6D61E4A27AF585E9DE4BA51EED0BA8FD2140A99FFF62275"
+    },
+    "native_equivalence": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\current-source-collector-equivalence-2000947-v1.json",
+      "bytes": 1607,
+      "sha256": "C4621A3A0F5E5523F19CABDE013609097E1058BBE92961728CDBBB22F2FA60C9"
+    },
+    "current_validator": {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\validate_recorded_reference_2000947_v1.py",
+      "bytes": 5609,
+      "sha256": "33AB4308544B2A4EC22B1A29DFBD08B3DA91CE0551CA704F55B78EDFA9769FF2"
+    },
+    "actual_wrapper_identities_preserved": true,
+    "training_code_modified": false
+  },
+  "full_window_capacity": {
+    "current_port": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\full-window-history-audit-capacity-2000947-v2.json",
+      "bytes": 7741,
+      "sha256": "05F0A92DBD464705E7DF11BFFB6C44ADD07579EAFA3E8E5956D986361F631B61"
+    },
+    "cpu_refusal_preserved": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\full-window-capacity-binding-refusal-2000947-v1\\refusal.json",
+      "bytes": 7808,
+      "sha256": "7679CD68139DFF98191D912A7227F32BAF1F44DD11C6AD6B44FDB6A2AC5C93A7"
+    },
+    "maximum_numeric_bytes": 268435456,
+    "original_small_document_limits_unchanged": true,
+    "all_physical_identity_hash_duplicate_nonfinite_guards_preserved": true
+  },
+  "fresh_source": {
+    "recording": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-sampled-fresh-independent-source-2000947-v1\\result.json",
+      "bytes": 1171227,
+      "sha256": "BA7C3A39A34426BB8B98B7C48A69A14DAA7BF472BB4A973A37D8821F171C0FD5"
+    },
+    "source": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-sampled-fresh-independent-source-2000947-v1\\source-control.dem",
+      "bytes": 1319506,
+      "sha256": "5367E2217AE13B39E42E96166F092D8B766CE80CEFF80859CB1F076E54248C8D"
+    },
+    "original_pool_windows": 15,
+    "source_selected_windows": 9,
+    "selection": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-sampled-fresh-independent-source-2000947-v1.selection.json",
+      "bytes": 6975,
+      "sha256": "BC48E14E1FB921EA72FE11DCF63A2C18AA57A66B3EF1A57CE930A43BA0E63107"
+    },
+    "player_name_proof": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\fresh-independent-player-name-2000947-v1.json",
+      "bytes": 2859,
+      "sha256": "E2086819D20CC5D1F075C1B9111850570F4A3ED487756BAA936638CF04B788DA"
+    },
+    "source_only_selection_before_native_validation": true,
+    "native_process_started_after_calibration": true
+  },
+  "design": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-sampled-seam-validation-2000947-v2.design.json",
+    "bytes": 48432,
+    "sha256": "548B522840C3033E082215C850D57EFEA2DB36D7FE326C35FE6F5E35B349202D"
+  },
+  "calibration": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-sampled-seam-validation-2000947-v2.calibration.json",
+    "bytes": 124710,
+    "sha256": "F25E4F9361FAB7663272B89D29D8316F8C31DE54D73E15BB1D94915184F501BF"
+  },
+  "training_windows": 50,
+  "frozen_training_inputs": 94,
+  "all_frozen_training_inputs_unchanged": true,
+  "calibrated_covered_pairs": 1294,
+  "covered_groups": 7,
+  "total_groups": 16,
+  "independent_comparison": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-sampled-seam-validation-2000947-v2.independent-result.json",
+    "bytes": 1092064,
+    "sha256": "77AA145055417946D804409BF8C5776FE3F89DDAF37A67713AE6897D1C7061BD"
+  },
+  "independent_gate": {
+    "expected_pairs": 207,
+    "observed_pairs": 207,
+    "within_envelope": 207,
+    "missing_pairs": [],
+    "not_passed_pairs": [],
+    "duplicate_pairs": [],
+    "required_pairs_not_passed": [],
+    "passed": true
+  },
+  "candidate_comparison": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-sampled-seam-validation-2000947-v2.candidate-result.json",
+    "bytes": 132294,
+    "sha256": "EDC40352D2E028F0C58748ADF9B4BAC8815EC7AEF257FD92529EBC12456EA82D"
+  },
+  "candidate_gate": {
+    "expected_pairs": 19,
+    "observed_pairs": 19,
+    "within_envelope": 15,
+    "missing_pairs": [],
+    "not_passed_pairs": [
+      [
+        436,
+        437
+      ],
+      [
+        439,
+        440
+      ],
+      [
+        440,
+        441
+      ],
+      [
+        446,
+        447
+      ]
+    ],
+    "duplicate_pairs": [],
+    "required_pairs_not_passed": [],
+    "passed": false
+  },
+  "native_audits": [
+    {
+      "kind": "independent",
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-sampled-seam-validation-2000947-v2-independent\\result.json",
+        "bytes": 220714668,
+        "sha256": "37A3E83E33C8F23AAB05F61DA00DD11D3FAB0D5DE23550A250DE0D67AF461E5D"
+      },
+      "reader": {
+        "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\capture_readonly_pose_2000947_v5.py",
+        "bytes": 3690,
+        "sha256": "ADD4F1B6CAA243FB8571771EF0D70D16111EB284EEEF32DC87B6749AC62854DE"
+      },
+      "native_restored_and_closed": true,
+      "process_exit_code": 0,
+      "prediction": 0,
+      "accepted_frames": 2275,
+      "windows": [
+        {
+          "start": 1065,
+          "accepted_frames": 253,
+          "unique_labels": 32
+        },
+        {
+          "start": 1359,
+          "accepted_frames": 254,
+          "unique_labels": 32
+        },
+        {
+          "start": 1654,
+          "accepted_frames": 253,
+          "unique_labels": 32
+        },
+        {
+          "start": 2537,
+          "accepted_frames": 253,
+          "unique_labels": 32
+        },
+        {
+          "start": 2832,
+          "accepted_frames": 252,
+          "unique_labels": 32
+        },
+        {
+          "start": 3129,
+          "accepted_frames": 254,
+          "unique_labels": 32
+        },
+        {
+          "start": 4017,
+          "accepted_frames": 252,
+          "unique_labels": 32
+        },
+        {
+          "start": 4313,
+          "accepted_frames": 251,
+          "unique_labels": 32
+        },
+        {
+          "start": 4610,
+          "accepted_frames": 253,
+          "unique_labels": 32
+        }
+      ],
+      "audit_result": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-sampled-seam-validation-2000947-v2-independent.audit-result.json",
+        "bytes": 13651,
+        "sha256": "27BF5261FF121FDE1502C343F3B504933522A20E96BD854743B6C96EC31279DC"
+      },
+      "body_summary": {
+        "rows": 2275,
+        "cache_scene_input_exact": 2275,
+        "active_history_source_tick_matches": 28935,
+        "working_input_differences": [
+          {
+            "indices": [
+              27
+            ],
+            "rows": 2275
+          }
+        ],
+        "paused_physical_pose_comparisons": 6,
+        "maximum_paused_child_translation_error": 0.000778024168105222,
+        "maximum_paused_child_rotation_error_degrees": 25.89451327442744,
+        "replay_classifications": {
+          "native_two_snapshot_blend": 2262,
+          "exact_history_endpoint": 13
+        },
+        "bit_exact_replay_rows": 2275,
+        "supported_replay_rows": 2275,
+        "maximum_replay_component_error": 0.0,
+        "maximum_running_child_translation_error": 0.002235528888717096,
+        "maximum_running_child_rotation_error_degrees": 57.77467220243832
+      },
+      "eye_summary": {
+        "schema": "native-qangle-history-audit.v8",
+        "original_native_history_clocks_match": true,
+        "source_clock_selection": "explicit indexed recipe packets plus all actual scene-transform, body and eye history ticks; no radius or offset fit",
+        "replay_check_pass": true,
+        "source_label_offset_fitted": false,
+        "thresholds_changed": false,
+        "unobserved_native_branches_qualified": false,
+        "bit_exact_native_trig_reproduced": false,
+        "full_presentation_phase_qualified": false,
+        "conversion_qualified": false
+      },
+      "scene_summary": {
+        "schema": "native-scene-rotation-history-audit.2000947.v4",
+        "angle_primitive_allowance": 0.0001220703125,
+        "native_setter_deadband": 0.0010000000474974513,
+        "native_rotation_channel_exact": true,
+        "all_modelled_rows_consistent": true,
+        "source_snapshot_angles_checked": true,
+        "setter_bound_compatible": true,
+        "full_transform_replay_qualified": false,
+        "setter_hysteresis_replayed": false,
+        "source_clock_offset_fitted": false,
+        "seam_limits_changed": false,
+        "full_source_pose_accuracy_qualified": false,
+        "new_seam_gate_qualified": false,
+        "conversion_qualified": false,
+        "promoted": false
+      },
+      "phase_summary": {
+        "rows": 2275,
+        "source_relative_aim_boundary_pairs": 279,
+        "maximum_source_scene_angle_error": 3.0517578125e-05,
+        "maximum_native_scene_setter_angle_error": 3.0517578125e-05,
+        "missing_labels": 0
+      },
+      "source_roles": {
+        "schema": "native-capture-original-source-roles.v1",
+        "producer": {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\capture_source_roles_v4.py",
+          "bytes": 5540,
+          "sha256": "A82F2BB53BE6EF8A2512CEB4FBDF2A1E2564A6ADE3F807A7272F4DA5FF12DE32"
+        },
+        "role": "genuine_reference",
+        "native_demo": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-sampled-fresh-independent-source-2000947-v1\\source-control.dem",
+          "bytes": 1319506,
+          "sha256": "5367E2217AE13B39E42E96166F092D8B766CE80CEFF80859CB1F076E54248C8D"
+        },
+        "original_source": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-sampled-fresh-independent-source-2000947-v1\\source-control.dem",
+          "bytes": 1319506,
+          "sha256": "5367E2217AE13B39E42E96166F092D8B766CE80CEFF80859CB1F076E54248C8D"
+        },
+        "source_roster": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-sampled-fresh-independent-source-2000947-v1\\result.json",
+          "bytes": 1171227,
+          "sha256": "BA7C3A39A34426BB8B98B7C48A69A14DAA7BF472BB4A973A37D8821F171C0FD5"
+        },
+        "source_motion_audit": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-sampled-seam-validation-2000947-v2-independent.motion.json",
+          "bytes": 4399782,
+          "sha256": "81BA8EE6E19037680BCC766ABF90EB3A4F67E658F27B5C46CF82D9A3485A62B6"
+        },
+        "epoch_proof": {
+          "prediction_profile": {
+            "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\demo_prediction_2000947_v1.json",
+            "bytes": 33997,
+            "sha256": "1D69DB5533B04BE7FC4BD8CF65D2EF2F79F97F233FA6AA050F3471C5A8EC191A"
+          },
+          "network_recipe_branch_observed": true,
+          "network_recipe_consumption_qualified": false,
+          "recipe_epochs": {
+            "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-sampled-seam-validation-2000947-v2-independent.epochs.json",
+            "bytes": 1575521,
+            "sha256": "B2F7DAEE3ACE42F74F13C08A6EBAB91C0C91BCDFAC62C1FDBF11B91AEC2D0AE0"
+          },
+          "component_state": {
+            "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-sampled-seam-validation-2000947-v2-independent.components.json",
+            "bytes": 1221038,
+            "sha256": "414594DCE37246D1D60BD5105ABA0DA8E0FCA06AF9E59D7E0EB4049AFA48908E"
+          },
+          "loaded_primitives": {
+            "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-sampled-seam-validation-2000947-v2-independent\\schema-primitive-types.json",
+            "bytes": 3730,
+            "sha256": "8CB200E8C9E1E920387094D2F2CB79405DA2AECA76259206893DE45E42FCE954"
+          },
+          "producer": {
+            "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\component_seam_epoch_proof_v9.py",
+            "bytes": 7345,
+            "sha256": "F94E2DF0FC93A1402F1C041C0E8978DE3419EC0DA83B8799B4AADA0A8EB967F6"
+          },
+          "observation_partition": null,
+          "body_and_component_epochs_separate": true,
+          "declared_server_interval": 0.015625,
+          "offsets_fitted": false,
+          "bone_evaluation_timestamp_qualified": false
+        },
+        "body_and_live_epochs_kept_separate": true,
+        "original_clock_offset": 0,
+        "native_candidate_used_as_its_own_reference": true,
+        "source_pose_accuracy_qualified": false,
+        "conversion_qualified": false
+      },
+      "reports": {
+        "epochs": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-sampled-seam-validation-2000947-v2-independent.epochs.json",
+          "bytes": 1575521,
+          "sha256": "B2F7DAEE3ACE42F74F13C08A6EBAB91C0C91BCDFAC62C1FDBF11B91AEC2D0AE0"
+        },
+        "components": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-sampled-seam-validation-2000947-v2-independent.components.json",
+          "bytes": 1221038,
+          "sha256": "414594DCE37246D1D60BD5105ABA0DA8E0FCA06AF9E59D7E0EB4049AFA48908E"
+        },
+        "motion": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-sampled-seam-validation-2000947-v2-independent.motion.json",
+          "bytes": 4399782,
+          "sha256": "81BA8EE6E19037680BCC766ABF90EB3A4F67E658F27B5C46CF82D9A3485A62B6"
+        },
+        "body": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-sampled-seam-validation-2000947-v2-independent.body.json",
+          "bytes": 48698298,
+          "sha256": "CFD09D29D358AE60F9FB3806A6D51016DB81C5EECCD3511BFC07CEDA829B2470"
+        },
+        "eye": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-sampled-seam-validation-2000947-v2-independent.eye.json",
+          "bytes": 17674180,
+          "sha256": "402849A27961FC8E1DA89A96879C1C55993C46DEB0809EE1C9C6705B52A58EF5"
+        },
+        "scene": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-sampled-seam-validation-2000947-v2-independent.scene.json",
+          "bytes": 15660007,
+          "sha256": "C10AEA6CEE0933F34FCD00C5C51C981AD2370578E76FF705BB2111EFC195C0D7"
+        },
+        "phase": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-sampled-seam-validation-2000947-v2-independent.phase.json",
+          "bytes": 8044213,
+          "sha256": "2059641FF6E7FB4421FEDD654094CA42B86757C56274F534AECC82C9ED4A17D0"
+        }
+      }
+    },
+    {
+      "kind": "candidate",
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-sampled-seam-validation-2000947-v2-candidate\\result.json",
+        "bytes": 23894163,
+        "sha256": "8F52560FD5D063779B63799DD1C1A5E38535DDA91D1B6F998C4D665BBFF18124"
+      },
+      "reader": {
+        "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\capture_readonly_pose_2000947_v5.py",
+        "bytes": 3690,
+        "sha256": "ADD4F1B6CAA243FB8571771EF0D70D16111EB284EEEF32DC87B6749AC62854DE"
+      },
+      "native_restored_and_closed": true,
+      "process_exit_code": 0,
+      "prediction": 0,
+      "accepted_frames": 249,
+      "windows": [
+        {
+          "start": 428,
+          "accepted_frames": 249,
+          "unique_labels": 32
+        }
+      ],
+      "audit_result": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-sampled-seam-validation-2000947-v2-candidate.audit-result.json",
+        "bytes": 13478,
+        "sha256": "EFCDF3E4F5DC4147D3760F2087DE279619C5B6197D9C02C1CFA1F6CAB94DF6D7"
+      },
+      "body_summary": {
+        "rows": 249,
+        "cache_scene_input_exact": 249,
+        "active_history_source_tick_matches": 3161,
+        "working_input_differences": [
+          {
+            "indices": [
+              27
+            ],
+            "rows": 249
+          }
+        ],
+        "paused_physical_pose_comparisons": 0,
+        "maximum_paused_child_translation_error": null,
+        "maximum_paused_child_rotation_error_degrees": null,
+        "replay_classifications": {
+          "native_two_snapshot_blend": 245,
+          "exact_history_endpoint": 4
+        },
+        "bit_exact_replay_rows": 249,
+        "supported_replay_rows": 249,
+        "maximum_replay_component_error": 0.0,
+        "maximum_running_child_translation_error": 0.002059985500119683,
+        "maximum_running_child_rotation_error_degrees": 64.4583526028298
+      },
+      "eye_summary": {
+        "schema": "native-qangle-history-audit.v8",
+        "original_native_history_clocks_match": true,
+        "source_clock_selection": "explicit indexed recipe packets plus all actual scene-transform, body and eye history ticks; no radius or offset fit",
+        "replay_check_pass": true,
+        "source_label_offset_fitted": false,
+        "thresholds_changed": false,
+        "unobserved_native_branches_qualified": false,
+        "bit_exact_native_trig_reproduced": false,
+        "full_presentation_phase_qualified": false,
+        "conversion_qualified": false
+      },
+      "scene_summary": {
+        "schema": "native-scene-rotation-history-audit.2000947.v4",
+        "angle_primitive_allowance": 0.0001220703125,
+        "native_setter_deadband": 0.0010000000474974513,
+        "native_rotation_channel_exact": true,
+        "all_modelled_rows_consistent": true,
+        "source_snapshot_angles_checked": true,
+        "setter_bound_compatible": true,
+        "full_transform_replay_qualified": false,
+        "setter_hysteresis_replayed": false,
+        "source_clock_offset_fitted": false,
+        "seam_limits_changed": false,
+        "full_source_pose_accuracy_qualified": false,
+        "new_seam_gate_qualified": false,
+        "conversion_qualified": false,
+        "promoted": false
+      },
+      "phase_summary": {
+        "rows": 249,
+        "source_relative_aim_boundary_pairs": 31,
+        "maximum_source_scene_angle_error": 1.52587890625e-05,
+        "maximum_native_scene_setter_angle_error": 1.52587890625e-05,
+        "missing_labels": 0
+      },
+      "source_roles": {
+        "schema": "native-capture-original-source-roles.v1",
+        "producer": {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\capture_source_roles_v4.py",
+          "bytes": 5540,
+          "sha256": "A82F2BB53BE6EF8A2512CEB4FBDF2A1E2564A6ADE3F807A7272F4DA5FF12DE32"
+        },
+        "role": "converted_candidate",
+        "native_demo": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\opening-known-prefix-cohort-2000946-v4\\candidate.dem",
+          "bytes": 23748977,
+          "sha256": "1C464A1A2795338993C74CCCBD1DD5D19C79C7C6FAD4A61CB2EFD13C43E505D3"
+        },
+        "original_source": {
+          "path": "D:\\_codex_migration\\demo-upgrader-20261028\\portable\\drive-D\\December24\\1-000c7846-8d63-4884-9805-223186f7018d_r22.dem",
+          "bytes": 21434325,
+          "sha256": "0B21DFAEBA3FE50AB26F3F548D6D6B2DB8639627BEAE370D9930A628B8B180E8"
+        },
+        "source_roster": {
+          "path": "D:\\demoparser\\DemoWriter\\reports\\build-transition-2000938-20261029\\DICER-r22-full-source-boundaries-v1.json",
+          "bytes": 1352162,
+          "sha256": "67ACEDECE8BBE5962BD8361F4D7833B776B2F708E3442D9857EA6ACD5C67C98A"
+        },
+        "source_motion_audit": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-sampled-seam-validation-2000947-v2-candidate.motion.json",
+          "bytes": 488624,
+          "sha256": "7AB84A35AAB595AD3FE73F201DB7FE75D7F7BA19138A9A5E845F76AC12E4C219"
+        },
+        "epoch_proof": {
+          "prediction_profile": {
+            "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\demo_prediction_2000947_v1.json",
+            "bytes": 33997,
+            "sha256": "1D69DB5533B04BE7FC4BD8CF65D2EF2F79F97F233FA6AA050F3471C5A8EC191A"
+          },
+          "network_recipe_branch_observed": true,
+          "network_recipe_consumption_qualified": false,
+          "recipe_epochs": {
+            "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-sampled-seam-validation-2000947-v2-candidate.epochs.json",
+            "bytes": 175275,
+            "sha256": "9B3EE13B6964423557849296063B61DAFFF68F46B89FD7B0754C4D5A74734101"
+          },
+          "component_state": {
+            "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-sampled-seam-validation-2000947-v2-candidate.components.json",
+            "bytes": 138349,
+            "sha256": "411A05BE7CE429AA44CDC573EF21C256ED46D28455D07AE3CCD86759FD2CD4D0"
+          },
+          "loaded_primitives": {
+            "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-sampled-seam-validation-2000947-v2-candidate\\schema-primitive-types.json",
+            "bytes": 3730,
+            "sha256": "C8178A02D81DF1862439F3C4B7B920BFBD2EBB8CE7183BE9FEFFBBE8C19DF17D"
+          },
+          "producer": {
+            "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\component_seam_epoch_proof_v9.py",
+            "bytes": 7345,
+            "sha256": "F94E2DF0FC93A1402F1C041C0E8978DE3419EC0DA83B8799B4AADA0A8EB967F6"
+          },
+          "observation_partition": null,
+          "body_and_component_epochs_separate": true,
+          "declared_server_interval": 0.015625,
+          "offsets_fitted": false,
+          "bone_evaluation_timestamp_qualified": false
+        },
+        "body_and_live_epochs_kept_separate": true,
+        "original_clock_offset": 0,
+        "native_candidate_used_as_its_own_reference": false,
+        "source_pose_accuracy_qualified": false,
+        "conversion_qualified": false
+      },
+      "reports": {
+        "epochs": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-sampled-seam-validation-2000947-v2-candidate.epochs.json",
+          "bytes": 175275,
+          "sha256": "9B3EE13B6964423557849296063B61DAFFF68F46B89FD7B0754C4D5A74734101"
+        },
+        "components": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-sampled-seam-validation-2000947-v2-candidate.components.json",
+          "bytes": 138349,
+          "sha256": "411A05BE7CE429AA44CDC573EF21C256ED46D28455D07AE3CCD86759FD2CD4D0"
+        },
+        "motion": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-sampled-seam-validation-2000947-v2-candidate.motion.json",
+          "bytes": 488624,
+          "sha256": "7AB84A35AAB595AD3FE73F201DB7FE75D7F7BA19138A9A5E845F76AC12E4C219"
+        },
+        "body": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-sampled-seam-validation-2000947-v2-candidate.body.json",
+          "bytes": 5329427,
+          "sha256": "0F6F1F263FC41909D80D6FD24049D6A06574C9789A54DE9A5A83B255474E68B9"
+        },
+        "eye": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-sampled-seam-validation-2000947-v2-candidate.eye.json",
+          "bytes": 1687653,
+          "sha256": "9345587EA96EEAE496770A82CDE02743C699E23079666187FC3DC1A3D4B638F9"
+        },
+        "scene": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-sampled-seam-validation-2000947-v2-candidate.scene.json",
+          "bytes": 1718897,
+          "sha256": "3FB2A15208753E882FCB8C9555285B7F9DC92C5B1A6E61DBB527BE55F6EA09BB"
+        },
+        "phase": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-sampled-seam-validation-2000947-v2-candidate.phase.json",
+          "bytes": 884613,
+          "sha256": "70024907D7ACBEFBE3728ABF9798AD3966C22470F82893782E68DA67798DB2F4"
+        }
+      }
+    }
+  ],
+  "candidate_diagnosis": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-sampled-seam-validation-2000947-v2.candidate-diagnosis.json",
+    "bytes": 76524,
+    "sha256": "579F1AC5F1DFFAF8CD531779B9319ED9BD91C6DDE9EF384F3E4FA3B80A7F7F4B"
+  },
+  "all_19_candidate_physical_metrics_recomputed": true,
+  "failures": [
+    {
+      "pair": [
+        436,
+        437
+      ],
+      "maximum_bones": {
+        "all": "eye_target",
+        "joint": "ankle_R"
+      },
+      "violated_metrics": [
+        {
+          "metric": "root_relative_max_joint_step_per_observer_tick",
+          "actual": 3.188463692819168,
+          "limit": 2.846714567733996,
+          "ratio": 1.1200503657650533
+        }
+      ],
+      "cached_root_rotation_step_degrees": 0.0,
+      "cached_root_position_step": 0.0,
+      "actual_eye_target_relative_step": 68.85653101084307,
+      "source_geometry_eye_target_relative_step": 68.87317066397355
+    },
+    {
+      "pair": [
+        439,
+        440
+      ],
+      "maximum_bones": {
+        "all": "eye_target",
+        "joint": "hand_R"
+      },
+      "violated_metrics": [
+        {
+          "metric": "root_relative_max_bone_step_per_observer_tick",
+          "actual": 49.01743778711331,
+          "limit": 40.95219623875018,
+          "ratio": 1.1969428330862402
+        }
+      ],
+      "cached_root_rotation_step_degrees": 0.0,
+      "cached_root_position_step": 0.0,
+      "actual_eye_target_relative_step": 42.89025806372415,
+      "source_geometry_eye_target_relative_step": 42.88077799118926
+    },
+    {
+      "pair": [
+        440,
+        441
+      ],
+      "maximum_bones": {
+        "all": "eye_target",
+        "joint": "hand_L"
+      },
+      "violated_metrics": [
+        {
+          "metric": "root_relative_max_bone_step_per_observer_tick",
+          "actual": 42.06036824037162,
+          "limit": 40.95219623875018,
+          "ratio": 1.0270601360464486
+        }
+      ],
+      "cached_root_rotation_step_degrees": 0.0,
+      "cached_root_position_step": 0.0,
+      "actual_eye_target_relative_step": 42.71756149412743,
+      "source_geometry_eye_target_relative_step": 42.716028051369996
+    },
+    {
+      "pair": [
+        446,
+        447
+      ],
+      "maximum_bones": {
+        "all": "eye_target",
+        "joint": "hand_R"
+      },
+      "violated_metrics": [
+        {
+          "metric": "root_relative_max_joint_step_per_observer_tick",
+          "actual": 3.13240992117395,
+          "limit": 3.097175319474978,
+          "ratio": 1.0113763665483892
+        },
+        {
+          "metric": "root_relative_max_joint_angle_degrees_per_observer_tick",
+          "actual": 19.652722053888,
+          "limit": 18.695427313601385,
+          "ratio": 1.0512047531318076
+        }
+      ],
+      "cached_root_rotation_step_degrees": 0.0,
+      "cached_root_position_step": 0.0,
+      "actual_eye_target_relative_step": 17.883516687907672,
+      "source_geometry_eye_target_relative_step": 17.883741204799566
+    }
+  ],
+  "candidate_prefix_provenance": {
+    "build": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\opening-known-prefix-cohort-2000946-v4\\result.json",
+      "bytes": 10284,
+      "sha256": "8F2858B399D67BA94A78E8F3FD9C6BEA69CC353FA9D133F435F6428CD5BF8672"
+    },
+    "builder": {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\build_opening_known_prefix_v3.py",
+      "bytes": 11784,
+      "sha256": "1532C3F63AB4FC8AF509095428971F73B3C7700A34703FF1A60F320C9EF57FB0"
+    },
+    "pawn": 152,
+    "partial_known_scalar_prefix": [
+      115,
+      449
+    ],
+    "full_history_admission": 450,
+    "known_at": {
+      "hand": 115,
+      "action": 121,
+      "context": 409,
+      "recovery": 415,
+      "grip": 450
+    },
+    "every_failed_pair_precedes_full_history_admission": true,
+    "causal_blame_on_unknown_grip_not_proven": true
+  },
+  "tests": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\full-independent-gate-focused-tests-2000947-v1.json",
+    "bytes": 3278,
+    "sha256": "FA36AECC40D818CF84133FC4D064E0D6EBAAF62AF34E20A89114E6BAF0EB1223"
+  },
+  "focused_tests_passed": 176,
+  "source_checkpoint": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-seam-gate-checkpoint-files-2000947-v2.json",
+    "bytes": 9951,
+    "sha256": "89986CC8B9347FAD55799AF044112D2AC7640FB6B0CE0BD86E5F44E82725848B"
+  },
+  "retained_raw_reason": "All50 training inputs, fresh independent2275-row parent, candidate249-row parent, positive control and current audits are canonical reproducible/cold-score inputs. Preserve until a verified same-scope replacement or lossless materialization workflow exists. No frames or per-attempt runtime trees.",
+  "frames_saved": 0,
+  "dll_injection": false,
+  "process_memory_writes": 0,
+  "engine_function_calls": 0,
+  "all_new_work_on_dockcase": true,
+  "next_actions": [
+    "Preserve this207/207 independent pass and failed C1 full19 result. Do not widen limits, change bins, suppress eye_target, narrow focus or rerun unchanged C1 to select a pass.",
+    "Investigate the four earlier pairs436>437,439>440,440>441,446>447: ankle joint step, eye_target step twice, and hand joint step/angle. Native interpolation, original-source angles and held identity all pass. Source-consistent eye geometry is diagnostic evidence, not an envelope override or proof of rendered visibility.",
+    "Trace/rebuild the earlier prefix clip/time/common/grip/cache inputs from source signals. Scalar prefix admission is115..449; full history begins450 and all three critical transition pairs already pass. Root cache transforms are unchanged at the four failed boundaries; do not assume a global root-cache pop.",
+    "After a substantive builder change, test the new candidate with the unchanged complete19-pair gate and exact original-source provenance. The independent pass is only scoped continuity on this target/rig/action; preserve all broader requirements.",
+    "Complete full source clip/time/topology/opaque-field generation, the remaining living prefixes, physical body/weapon/grip and AWP/SAS-knife cases, first-person/HUD gaps, weapon mechanics/economy/skins/maps/materials/audio/black props/light, normal prediction1 playback, complete playback/seeks/events and independent older matches; integrate qualified stages into upgrade_demo.py and commit source. User decides promotion."
+  ]
+}
