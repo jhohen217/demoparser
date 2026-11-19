@@ -1,0 +1,578 @@
+{
+  "schema": "continuous-source-body-progress.2000947.v1",
+  "written_utc": "2026-11-19T23:24:50.280843+00:00",
+  "previous_checkpoint": {
+    "path": "D:\\demoparser\\DemoWriter\\reports\\current-native-pose-2000946-20261118\\ACTUAL_MOVE_TYPE_PROGRESS_2000947.json",
+    "bytes": 13403,
+    "sha256": "E4521F7B6AD6410733118B9ED71CF908C9F2F67E0855E6FAC6ACD755A14783D7"
+  },
+  "previous_goal_turn_classification": "progress:de1ff8debound actual movement types and legacy parameter metadata; this turn advances to a source-motion estimate and complete body recipe rebuild.",
+  "goal_status": "active",
+  "full_objective_unchanged": true,
+  "goal_complete": false,
+  "candidate": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\window-precache-path-repair-2000947-v1\\candidate.dem",
+    "bytes": 23750717,
+    "sha256": "F97D82CB909111BC7F6730A63FEAA672E2C067A493DE10C10D39BA5B3CDA23B5"
+  },
+  "candidate_changed": false,
+  "promoted": false,
+  "whole_history_draft_replaced": true,
+  "calibration_changed": false,
+  "evidence": {
+    "ground-source-motion-inputs-2000947-v1/catalog.json": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ground-source-motion-inputs-2000947-v1\\catalog.json",
+      "bytes": 223999,
+      "sha256": "C68331A3125851087AE6F76BF57B8783096C88E9F4706763871CC90F01FE5FCE"
+    },
+    "ground-source-motion-controller-estimate-2000947-v1.json": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ground-source-motion-controller-estimate-2000947-v1.json",
+      "bytes": 512152,
+      "sha256": "FB6FB184888C61E824A2123764F33D7C1D27B220A19310D9E4487A0471879B51"
+    },
+    "source-motion-holdout-2000947-v1.plan.json": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-motion-holdout-2000947-v1.plan.json",
+      "bytes": 2974,
+      "sha256": "3DCB7CF410C039454C2CE72ECAF6BE8EFFE7FF77796C18F1FAEA9C3DD33E4379"
+    },
+    "source-motion-holdout-2000947-v1/result.json": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-motion-holdout-2000947-v1\\result.json",
+      "bytes": 5945942,
+      "sha256": "4F60E12D741DCEAB02226664201DFF8087FAC7624A554644EAD13BDFC46F90C8"
+    },
+    "holdout-source-motion-inputs-2000947-v1/catalog.json": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\holdout-source-motion-inputs-2000947-v1\\catalog.json",
+      "bytes": 203321,
+      "sha256": "A38BD0874F9BD4ED38963C3AC1834976B46403A923A0BD0AB0665A7E1FC84353"
+    },
+    "holdout-source-motion-controller-estimate-2000947-v1.json": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\holdout-source-motion-controller-estimate-2000947-v1.json",
+      "bytes": 554260,
+      "sha256": "6C110FB151068C32FBCD5AE0085C303438A735757F1B003C346912DCF88F3B43"
+    },
+    "original-r22-entity-friction-2000947-v1/catalog.json": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\original-r22-entity-friction-2000947-v1\\catalog.json",
+      "bytes": 11768,
+      "sha256": "0F9366E4A2A85CA83AF790FE6E8858E3C670E1CE943DE8A1AF066918701B8B19"
+    },
+    "continuous-body-catalog-2000947-v3/draft.json": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-body-catalog-2000947-v3\\draft.json",
+      "bytes": 31522,
+      "sha256": "52EFA9A0749502C61676E3458C6C167961C4C5EEE7D6C749A8E83AB36DA23D1F"
+    },
+    "continuous-body-encoded-timeline-2000947-v2/encoded-input.json": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-body-encoded-timeline-2000947-v2\\encoded-input.json",
+      "bytes": 1166169,
+      "sha256": "B53DC78CC30387D7FD46D4E0919FB08E986DB9E35AC3737C74003BF59BD15DFA"
+    },
+    "continuous-body-low2-rebuild-2000947-v1/rebuild.json": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-body-low2-rebuild-2000947-v1\\rebuild.json",
+      "bytes": 456888,
+      "sha256": "38F986C36221028210E887192ABED969CC0D19793DCC4B5BA98D06E38437052F"
+    },
+    "continuous-body-low2-input-audit-2000947-v1.json": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-body-low2-input-audit-2000947-v1.json",
+      "bytes": 26606,
+      "sha256": "41D592F8AEB564716ECBF181816763D2F7EE524CD652F106A5127220620DDEC5"
+    },
+    "continuous-source-controller-cold-audit-2000947-v1.json": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-source-controller-cold-audit-2000947-v1.json",
+      "bytes": 11402,
+      "sha256": "4E6E3EC82E8CAD4EF872FACC7D728C8F803806B224D5F542C9A4DBDDF28ACB12"
+    },
+    "continuous-body-retention-20261119-v1-plan.json": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-body-retention-20261119-v1-plan.json",
+      "bytes": 15911,
+      "sha256": "C5BE20ED39EFCC50D6E7BDD422160538D653233EC70FCE20C3DA71C40169DEC1"
+    },
+    "continuous-body-retention-20261119-v1-result.json": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-body-retention-20261119-v1-result.json",
+      "bytes": 15659,
+      "sha256": "5E12A0B64361F3E07B10855C036D88F7CCEC1D356082F542D72D9BB50630A1E2"
+    }
+  },
+  "source_estimator": {
+    "policy": "Five consecutive source positions;quadratic velocity/acceleration estimate with2ticklookahead;explicit ground-drag inversion/deadzone. Estimated intent is never called a recorded usercmd.",
+    "parameters": {
+      "friction": 5.2,
+      "stop_speed": 80.0,
+      "intent_deadzone": 128.0,
+      "maximum": 215.0
+    },
+    "calibration_observations": 1009,
+    "calibration_windows": [
+      {
+        "case": "forward_back",
+        "compared": 168,
+        "body_yaw_p95": 0.0032836914062500024,
+        "body_yaw_max": 0.004726409912109375,
+        "state_share": 1.0,
+        "intent_compass_share": 0.9702380952380952,
+        "speed_error_p95": 1.8013627171516424,
+        "state_confusion": {
+          "1->1": 56,
+          "2->2": 7,
+          "3->3": 94,
+          "6->6": 11
+        },
+        "passed": true
+      },
+      {
+        "case": "back_forward",
+        "compared": 166,
+        "body_yaw_p95": 0.002864837646484375,
+        "body_yaw_max": 0.004730224609375,
+        "state_share": 1.0,
+        "intent_compass_share": 0.9698795180722891,
+        "speed_error_p95": 1.810795247554779,
+        "state_confusion": {
+          "1->1": 54,
+          "2->2": 6,
+          "3->3": 93,
+          "6->6": 13
+        },
+        "passed": true
+      },
+      {
+        "case": "left_right",
+        "compared": 172,
+        "body_yaw_p95": 0.003569030761718748,
+        "body_yaw_max": 0.0047760009765625,
+        "state_share": 1.0,
+        "intent_compass_share": 0.9709302325581395,
+        "speed_error_p95": 1.7823633790016165,
+        "state_confusion": {
+          "1->1": 57,
+          "2->2": 7,
+          "3->3": 97,
+          "6->6": 11
+        },
+        "passed": true
+      },
+      {
+        "case": "right_left",
+        "compared": 169,
+        "body_yaw_p95": 0.0028015136718749977,
+        "body_yaw_max": 0.00472259521484375,
+        "state_share": 1.0,
+        "intent_compass_share": 0.9763313609467456,
+        "speed_error_p95": 1.6846893310546867,
+        "state_confusion": {
+          "1->1": 52,
+          "2->2": 6,
+          "3->3": 98,
+          "6->6": 13
+        },
+        "passed": true
+      },
+      {
+        "case": "crouch_forward_back",
+        "compared": 167,
+        "body_yaw_p95": 0.0008091568946838328,
+        "body_yaw_max": 0.00141143798828125,
+        "state_share": 1.0,
+        "intent_compass_share": 0.9640718562874252,
+        "speed_error_p95": 1.0353505849838254,
+        "state_confusion": {
+          "1->1": 87,
+          "3->3": 80
+        },
+        "passed": true
+      },
+      {
+        "case": "crouch_back_forward",
+        "compared": 167,
+        "body_yaw_p95": 0.0009414672851562498,
+        "body_yaw_max": 0.0014190673828125,
+        "state_share": 1.0,
+        "intent_compass_share": 0.9640718562874252,
+        "speed_error_p95": 1.2189022302627535,
+        "state_confusion": {
+          "1->1": 81,
+          "3->3": 86
+        },
+        "passed": true
+      }
+    ],
+    "holdout_observations": 1090,
+    "holdout_windows": [
+      {
+        "case": "diagonal_reverse",
+        "compared": 209,
+        "body_yaw_p95": 0.0018623352050781221,
+        "body_yaw_max": 0.004932403564453125,
+        "state_share": 0.9617224880382775,
+        "intent_compass_share": 0.9760765550239234,
+        "speed_error_p95": 1.4921997070312485,
+        "state_confusion": {
+          "1->1": 89,
+          "2->2": 7,
+          "3->3": 105,
+          "3->1": 1,
+          "3->2": 7
+        },
+        "passed": true
+      },
+      {
+        "case": "walk_reverse",
+        "compared": 194,
+        "body_yaw_p95": 0.007910680770874022,
+        "body_yaw_max": 0.008512496948242188,
+        "state_share": 0.9639175257731959,
+        "intent_compass_share": 0.9742268041237113,
+        "speed_error_p95": 1.0308593749999992,
+        "state_confusion": {
+          "1->1": 92,
+          "3->1": 1,
+          "3->2": 6,
+          "3->3": 83,
+          "6->6": 12
+        },
+        "passed": true
+      },
+      {
+        "case": "crouch_diagonal_reverse",
+        "compared": 208,
+        "body_yaw_p95": 0.0003406524658203123,
+        "body_yaw_max": 0.001415252685546875,
+        "state_share": 1.0,
+        "intent_compass_share": 0.9759615384615384,
+        "speed_error_p95": 0.7224103540182107,
+        "state_confusion": {
+          "1->1": 126,
+          "3->3": 82
+        },
+        "passed": true
+      },
+      {
+        "case": "turn_then_start",
+        "compared": 275,
+        "body_yaw_p95": 6.103515625e-05,
+        "body_yaw_max": 0.009990811347961426,
+        "state_share": 1.0,
+        "intent_compass_share": 0.9890909090909091,
+        "speed_error_p95": 0.582239627838135,
+        "state_confusion": {
+          "1->1": 148,
+          "5->5": 64,
+          "3->3": 63
+        },
+        "passed": true
+      },
+      {
+        "case": "yaw_wrap",
+        "compared": 204,
+        "body_yaw_p95": 0.0012016296386718702,
+        "body_yaw_max": 0.004425048828125,
+        "state_share": 1.0,
+        "intent_compass_share": 0.9754901960784313,
+        "speed_error_p95": 1.5560932159423813,
+        "state_confusion": {
+          "1->1": 90,
+          "2->2": 6,
+          "3->3": 95,
+          "6->6": 13
+        },
+        "passed": true
+      }
+    ],
+    "holdout_passed": true,
+    "holdout_max_yaw_error_degrees": 0.009990811347961426,
+    "holdout_state_mismatches": 15,
+    "holdout_intent_compass_mismatches": 23,
+    "seed_role": "Only first complete private controller state per case; source body angle seeds its orientation. No later native output supplies an input.",
+    "limits": {
+      "body_yaw_p95_degrees": 0.25,
+      "body_yaw_max_degrees": 1.0,
+      "minimum_state_share": 0.9,
+      "minimum_intent_compass_share": 0.95
+    },
+    "physics_readbacks": {
+      "sv_friction": {
+        "value": 5.2,
+        "reply": "\nsv_friction = 5.2\r\n"
+      },
+      "sv_stopspeed": {
+        "value": 80.0,
+        "reply": "\nsv_stopspeed = 80\r\n"
+      }
+    },
+    "native_bone_or_seam_pass_claimed": false
+  },
+  "source_friction": {
+    "physical_observations": 65670,
+    "recorded_and_unknown_values_preserved": true,
+    "checkpoint_alternate_losses": 6,
+    "alive_last_recorded_carries": 7194,
+    "alive_explicit_unrecorded_default_cells": 17216,
+    "explicit_unrecorded_value": 1.0,
+    "original_physics_mapping_qualified": false
+  },
+  "continuous_draft": {
+    "source_cells": 65660,
+    "changed_cells": 33011,
+    "recorded_jumps_consumed": 50,
+    "counts": {
+      "inactive_original": 24014,
+      "changed_cells": 33011,
+      "declared_lifecycle_or_gap_seed": 24,
+      "source_boundary_motion_proxy": 42,
+      "continuous_source_estimate": 41574,
+      "recorded_jump_pulses": 50,
+      "alive_friction_carried_from_prior_recorded_value": 7194,
+      "alive_entity_friction_uses_explicit_unrecorded_assumption": 17216,
+      "declared_motion_discontinuity_seed": 6
+    },
+    "branch_counts": {
+      "idle1": 14722,
+      "turn5": 1010,
+      "plant4": 760,
+      "idle_to3": 64,
+      "moving_approach": 22450,
+      "state3": 19827,
+      "begin6": 101,
+      "hold6": 1896,
+      "ladder_copy": 366,
+      "air_copy": 2559,
+      "begin2": 88,
+      "hold2": 477,
+      "jump_pulse_copy": 50,
+      "restart6": 97
+    },
+    "controller_native_seed_used": false,
+    "wire_alias_cells": 154,
+    "canonical_actor_bytes": 11213626,
+    "state_and_rows_repeat_byte_exact": true,
+    "assumptions": [
+      "Unparented current scenes and private controller noclip disabled; source parent sentinel is separately audited but native resolution/private flag is not recorded.",
+      "Old global friction/stop-speed follow the current measured5.2/80domain; only entity friction is recorded.",
+      "When checkpoint snapshots lose entity friction,hold its last explicitly recorded value within the same pawn generation; original unknowns remain in the scalar catalog.",
+      "Before any recorded friction exists,use the explicit CLI value; this is a constructor-default assumption,not a recovered source field.",
+      "Lifecycle/gap/discontinuity states use an explicit neutral seed; exact initialization remains unqualified.",
+      "Missing five-packet boundaries use a declared backward-displacement proxy; never cross a source clock gap.",
+      "Legacy single-base recoil transfer and reload-bool-to-state300timing are explicit draft mappings.",
+      "Native body velocity deceleration filter and full old-source motion domains remain unqualified."
+    ]
+  },
+  "encoded_role": {
+    "scheduled_cells": 65660,
+    "physical_body_copies": 65670,
+    "selected_nonbody_fields_exact": 2298450,
+    "events_exact": 768,
+    "all_checkpoint_angles_exact": true,
+    "converted_source": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-body-encoded-timeline-2000947-v2\\draft-source.dem",
+      "bytes": 26111793,
+      "sha256": "42E4BF5A04297EB7BCCCA2CBED5E20B2024B5F4530685B67289DFF8E367B7855"
+    },
+    "angles_are_readback_values": true
+  },
+  "low2_rebuild": {
+    "living_recipes_per_output": 41646,
+    "full_recipe_roundtrips": 83292,
+    "baseline_entire_file_reproduced": true,
+    "new_low2": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-body-low2-rebuild-2000947-v1\\converted_body-low2.dem",
+      "bytes": 16771978,
+      "sha256": "C407BDF020E86AB9C82E91D24B5A07AA2D4B8468C0C822088A53D5B74BD87F7A"
+    },
+    "all_living_source_labels_exact": true,
+    "independent_physical_angle_observations": 131340,
+    "recipe_change_counts": {
+      "payload_changed": 35219,
+      "topology_changed": 6464,
+      "sample_changed": 20103,
+      "blend_changed": 20599,
+      "aim_changed": 32975
+    },
+    "current_successors_applied": false,
+    "current_candidate_native_qualified": false,
+    "output_protocol": 14155
+  },
+  "failed_attempts": [
+    {
+      "stage": "continuous builder",
+      "error": "Some pawns have no recorded friction before an unknown snapshot.",
+      "resolution": "Keep original None,carries and explicit1constructor-default assumption as separate roles;do not silently call it recorded."
+    },
+    {
+      "stage": "angle encoding",
+      "error": "Writer refuses+180;its declared domain is[-180,180).",
+      "resolution": "V2wire stage preserves inclusive request and internal state digest,then separately canonicalizes154wire cells."
+    }
+  ],
+  "source_dependencies": [
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\extract_control_motion_inputs_v1.py",
+      "bytes": 5406,
+      "sha256": "B8DEC09CC8256A92DB0300F23C123B5BE6CDFA72EF10D904E52CA61E74A65757"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\source_motion_estimate_v1.py",
+      "bytes": 2166,
+      "sha256": "C0D8294C3B11207EFF276BA8FF203EFEA3C00B05F718E22BC09190C4777E42B9"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\audit_source_motion_controller_estimate_v1.py",
+      "bytes": 6259,
+      "sha256": "2BA9A9F1505B1F1E546C6F93267CE2732FF119AA959033B8DA1C261ACF4C203F"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\capture_source_motion_holdout_2000947_v1.py",
+      "bytes": 6247,
+      "sha256": "7AD6AA65800B846446FE5E195199E13E543AD22227A5750E865887431C21D2B9"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\catalog_original_friction_v1.py",
+      "bytes": 4696,
+      "sha256": "8AE32DC29A75013C1FA2C97986EAAF153BF2D6CBA50D1093860DE84FC7BC1C4B"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\body_selector_values_2000947_v3.py",
+      "bytes": 612,
+      "sha256": "76A39A6EFA84B3CF90BF5A54B8E0195927334AFB96AB531CB854C7DD78FC6CD5"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\build_continuous_body_catalog_v1.py",
+      "bytes": 14414,
+      "sha256": "E3A4A159DA905C9DF1199A2BD5FE0A4D0028BB9DC4C9BA8E518C5CF221289267"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\build_continuous_body_catalog_v2.py",
+      "bytes": 3182,
+      "sha256": "DFFEE762E2458C2B1037800D88130B4F6FFAE336D9A93089A503E00A2387314A"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\test_source_motion_estimate_v1.py",
+      "bytes": 2024,
+      "sha256": "04D32C5485C272CD8557D258C024BD8D18E3EA23C6E6D412D9C6437CAA0148E3"
+    }
+  ],
+  "used_existing_stages": [
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\apply_body_frame_draft_timeline_v1.py",
+      "bytes": 10459,
+      "sha256": "DD00F48A84808532703A994847CDD55D22A5C5F819929B86B4DBBC0F63B5DA59"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\rebuild_encoded_body_recipes_v1.py",
+      "bytes": 8450,
+      "sha256": "72DFCF91CCEDD568ECBE97DECE9FEB8577270724C1E17938A55B99AC3BC2BEB4"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\audit_encoded_body_rebuild_inputs_v1.py",
+      "bytes": 6744,
+      "sha256": "D1FAA10A3D09C39F6EF586ACB2D23F5B065CE3E3C38F51D2FD5083DDD53A8851"
+    }
+  ],
+  "tests": {
+    "passed": 17,
+    "failures": 0,
+    "command": "python -m unittest upgrader.test_source_motion_estimate_v1 upgrader.test_actual_move_type_values_2000947_v1 upgrader.test_historical_graph_parameter_maps_v1 upgrader.test_body_selector_values_2000947_v1 upgrader.test_body_selector_values_2000947_v2 upgrader.test_ground_body_values_2000947_v1 upgrader.test_stationary_body_values_2000947_v2"
+  },
+  "retention": {
+    "files_removed": 56,
+    "logical_bytes_removed": 146435262,
+    "refusals": 0,
+    "drive_free_bytes": 308089794560,
+    "reasons": [
+      "One canonical11.2MiBcontinuous actor catalog is needed for full source/controller replay until a checked successor exists.",
+      "One encoded source DEM/decoded role and one converted_body-low2 DEM are current successor inputs;keep until full pipeline qualification.",
+      "One complete paired native holdout and638985byteSourceTV input are needed for all1090continuous comparisons and source clocks.",
+      "Raw CSVs,prepared DEMs,duplicate baseline,partial/noncanonical/cold-repeat actor copies and reproducible query/schedules have been retired."
+    ],
+    "duplicate_baseline": {
+      "retired": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-body-low2-rebuild-2000947-v1\\baseline-low2.dem",
+        "bytes": 13210548,
+        "sha256": "279CF47CD86B244F0F795B17AB8724165CE87C29F91A5511E7E66F13B71E3DA4"
+      },
+      "preserved": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\encoded-body-low2-rebuild-2000947-v2\\baseline-low2.dem",
+        "bytes": 13210548,
+        "sha256": "279CF47CD86B244F0F795B17AB8724165CE87C29F91A5511E7E66F13B71E3DA4"
+      },
+      "byte_identical": true,
+      "historical_reports_not_rewritten": true
+    }
+  },
+  "remaining_full_goal": [
+    "Original/source recoil semantics, graph generation clocks and actual pause/DamageReact/wrapping domains",
+    "All initialization/idle/grounded/moving/airborne/landing/ladder/fast-turn/lateral body rules and body/grip/AWP/knife/actions/lifecycle behavior",
+    "First-person/HUD weapons, all weapon classes and special mechanics, economy/skins",
+    "Map/model/material/audio/lighting parity,30resource warnings and black props/light probes",
+    "Normal prediction1, full matches/playback/seeks/events and independent old14055/10231Nuke demos",
+    "Qualified upgrade_demo.py integration, appropriate tests/source commits and user promotion decision"
+  ],
+  "preserved_failures": {
+    "candidate_pairs": {
+      "excluded": 5,
+      "uncovered": 5,
+      "outside": 1,
+      "within": 20
+    },
+    "candidate_uncovered_pairs": [
+      [
+        433,
+        434
+      ],
+      [
+        434,
+        435
+      ],
+      [
+        435,
+        436
+      ],
+      [
+        457,
+        458
+      ],
+      [
+        458,
+        459
+      ]
+    ],
+    "candidate_outside_pair": [
+      456,
+      457
+    ],
+    "outside_ankle_step": 6.505217250210396,
+    "genuine_braking_outliers": 4,
+    "genuine_airturn_outliers": 2,
+    "calibration_references": 130
+  },
+  "next_steps": [
+    "Use the new continuous encoded-body role and converted_body-low2 output as the main route. Apply whole-file installed-build format/baseline,weapon timing,high1 Aim/action/grip/cache and resource/presentation successors. Audit existing C5 construction stages and retain systematic rules; do not copy its isolated pilot windows as production poses.",
+    "Recompute source/body-context convergence against the new decoded wire-angle role. Preserve inclusive controller requests separately from[-180,180)wire aliases; derive all high1 Aim from decoded converted body,not original angles.",
+    "Run a fresh fixed current-build full candidate/control phase/pose/seam gate,normal prediction1,full-match traversal/exact seeks/events and independent old demos. All historical limits/references and uncovered/outside C5pairs remain unchanged until a new candidate earns its own evidence.",
+    "Qualify or improve explicit draft assumptions:source controller noclip/parent state,initialization/lifecycle/gap seeds,42boundary motion proxies,old global physics and missing entity-friction defaults/carries,deceleration filter,old recoil transfer,reload proxy,ladder/pause/damage/wrapping domains. The five-case numerical holdout does not establish these.",
+    "Finish every body/grip/AWP/knife/weapon/action/lifecycle/FP/HUD/economy/skin/map/material/audio/lighting requirement,including30resource warnings and black props/light probes. Integrate qualified stages into upgrade_demo.py,test/commit source and seek the user promotion decision."
+  ],
+  "new_native_runs": 1,
+  "owned_native_closed": true,
+  "owned_native_exit": 0,
+  "all_settings_restored": true,
+  "native_launch_arguments": [
+    "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\bin\\win64\\cs2.exe",
+    "-insecure",
+    "-novid",
+    "-nojoy",
+    "-nosound",
+    "-windowed",
+    "-w",
+    "1136",
+    "-h",
+    "640",
+    "-console",
+    "-netconport",
+    "31397"
+  ],
+  "frames_saved": 0,
+  "no_process_memory_writes": true,
+  "no_dll_injection": true,
+  "no_paused_chat_messages": true,
+  "no_jobs_live": true,
+  "native_converter_or_seam_qualified": false,
+  "conversion_qualified": false
+}
