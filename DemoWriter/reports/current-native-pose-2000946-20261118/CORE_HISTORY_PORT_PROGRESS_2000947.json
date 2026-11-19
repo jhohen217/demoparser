@@ -1,0 +1,335 @@
+{
+  "schema": "core-history-port-progress.2000947.v1",
+  "installed_build": 2000947,
+  "references": {
+    "previous_checkpoint": {
+      "path": "D:\\demoparser\\DemoWriter\\reports\\current-native-pose-2000946-20261118\\SOURCE_ROLES_BUILD_TRANSITION_PROGRESS.json",
+      "bytes": 13809,
+      "sha256": "E18F09CCA127CF81A58411019F37C15EB8B255F19916A4FBB63B6626A14F370C"
+    },
+    "complete_retained_cfg_port": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\retained-pose-cfg-port-2000947-v2.json",
+      "bytes": 1992348,
+      "sha256": "FFF7B07533D56BE3F733DCE4450769047517D084C5294986896805D8F1007EC1"
+    },
+    "basic_static_pose": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\readonly-pose-candidates-2000947-v1.json",
+      "bytes": 110438,
+      "sha256": "7FA063AA03F1351A657BB4A6B46E13119C9982D5579DFBDA751CBCCF9638A1D1"
+    },
+    "basic_static_runtime": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\readonly-runtime-candidates-2000947-v1.json",
+      "bytes": 8434,
+      "sha256": "4262F4BC667F2E4DA100D861741486F92EE28971C5D3961F77A36BA21F6BF4E1"
+    },
+    "basic_native_plan": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\basic-pose-port-2000947-v1.plan.json",
+      "bytes": 2841,
+      "sha256": "9636938B8DB6398C799E0E68DFFD31202B5AB43C6AAF2222F3892C08DE4D9A70"
+    },
+    "basic_native_observation": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\basic-pose-port-2000947-v1\\result.json",
+      "bytes": 131813,
+      "sha256": "00CCE50E5BBE7EE769A9A344D1A982AD28D51BB58E8DCEBB9031C32426F8546B"
+    },
+    "basic_original_source_audit": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\basic-pose-port-2000947-v1.audit.json",
+      "bytes": 4332,
+      "sha256": "4824FBBA866B5AA64506B9148488B584946FEE7554FD06C8875760D275FE89FB"
+    },
+    "core_profile_rebuild": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\core-history-profile-rebuild-2000947-v1.json",
+      "bytes": 320986,
+      "sha256": "7F6BF8BC8884BB5FE562BFE51587978C60CE62FF55B870F01A8CF43CC7C3E89D"
+    },
+    "core_profile_cold_reproduction": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\core-history-profile-cold-check-2000947-v1.json",
+      "bytes": 6289,
+      "sha256": "4EE02CED2F15981D64C3662F34ABA8A223FD370DC5D8F8AB07AE1F8CE82AB0BB"
+    },
+    "focused_tests": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\core-history-port-focused-tests-2000947-v1.json",
+      "bytes": 2310,
+      "sha256": "B4CBAF65E4282B09932827E5C3DC1BDB04F316BD966EFE0DE5E6BF682128CD99"
+    },
+    "canonical_static_input_retention": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\current-runtime-static-inputs-2000947-v1\\retention.json",
+      "bytes": 2166,
+      "sha256": "40AA2AEE93F8E4FBE66F3A35938DCC75C3F42E7BF3AE722EA1BD23E32181F6F4"
+    }
+  },
+  "source_files": [
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\port\\port_retained_pose_functions_2000947_v1.py",
+      "bytes": 6897,
+      "sha256": "77FCD3C48E30FD8A03B1C265EE3D8DCCC8B9ACD4C7B24633FD8503AB80F3F8DB"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\port\\port_retained_pose_functions_2000947_v2.py",
+      "bytes": 8670,
+      "sha256": "4AEA9E921747E70ACDF46108B5EC1EFB7A76AF56DD48406290349D4E398FB3F5"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\test_retained_pose_functions_2000947_v1.py",
+      "bytes": 1136,
+      "sha256": "25CBD86D2B7C3FBA0D68BF092F7921CF31E8800D973C8D4E987E05BA3B3DE151"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\test_retained_pose_functions_2000947_v2.py",
+      "bytes": 554,
+      "sha256": "B8F134C7E77EC4D026002CFAE7C91FA8A4BF4599F57C4BEC64DE4BDF92B0D022"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\prepare_basic_pose_port_2000947_v1.py",
+      "bytes": 2982,
+      "sha256": "387C0BE9CCE9B3810EBA8B4C58D967D673047AE45D3DEC2D7D475FDC3573195E"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\locate_readonly_pose_2000947_v1.py",
+      "bytes": 5097,
+      "sha256": "8539B6ABDB9BB5523AA24648EE8A9C883542E8AA9BC73B1CC1E06B4360D164CF"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\locate_readonly_runtime_2000947_v1.py",
+      "bytes": 3522,
+      "sha256": "0428F5378C55E8F91CF392149765DD7D30197B0D645282DA04A99C26F0D0F60F"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_pose_2000947_v1.py",
+      "bytes": 36992,
+      "sha256": "A644C674A8C61B4F030EC6FAC917C6C35F41440148043907DB7F001D58D7ABCF"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_scene_owner_2000947_v1.py",
+      "bytes": 2634,
+      "sha256": "B3F170D4322FD2979FB58BEAF865763B5974312C1B6C02AB5D31AAC462A4BC42"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_observer_modes_2000947_v1.py",
+      "bytes": 1965,
+      "sha256": "44539BDB82EF2027E5FA7AFA8A4235B21435049B5E539E8567069D7545A0D81D"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\port\\prove_observer_modes_2000947_v1.py",
+      "bytes": 2421,
+      "sha256": "65A7B97DE5726A1EC3D898F848023D8B53ED7DB556D5A243D6143CCA0FC26B90"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\observer_modes_2000947.json",
+      "bytes": 2037,
+      "sha256": "57FBECF846E8F95DCF01C16F9BDA5A6650316DEFAA734D682D6ACD7FB508BAD5"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\capture_readonly_pose_2000947_v1.py",
+      "bytes": 2699,
+      "sha256": "802669AA0D50D6C6A3EFF42A95DD78B82CEA6F7C08E9C1861BF3B01016421227"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\test_basic_pose_port_2000947_v1.py",
+      "bytes": 1975,
+      "sha256": "F0DBEF140A2BD8382300A9F7B4E843D75CCE51DB48ABF81E14AA1AD5FED62396"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\audit_basic_pose_control_2000947_v1.py",
+      "bytes": 7384,
+      "sha256": "65C2186814E2ECDA1407B652A8B64A38C199B43F87D602681B794D375D566CD0"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\test_audit_basic_pose_control_2000947_v1.py",
+      "bytes": 2569,
+      "sha256": "40ADB69BB594453364812EC5E81EBCF76DA1149AADDD5147183FA3719872B7CA"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\port\\rebuild_core_history_profiles_2000947_v1.py",
+      "bytes": 7029,
+      "sha256": "F2C04BC387D5CCF88CCD624C6870C2FFA33F219F4C91DFD36B61DFC053A00D99"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\test_rebuild_history_profiles_2000947_v1.py",
+      "bytes": 527,
+      "sha256": "E7871EB2C93E8C841412CA9EE97A115BE8BB46AA3DA3C19371C9807F9179FDAA"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\port\\prove_procedural_eye_2000947_v1.py",
+      "bytes": 2747,
+      "sha256": "7B6165E33F4397648B354FAE56E566ADAFC5F107B1983FCC46F8942ADA403A02"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\procedural_eye_2000947_v1.json",
+      "bytes": 35204,
+      "sha256": "86D53AEA7CF7BC6CD7939D9AA9C4B0D12A273F15261059BE9361D33048FA8CAE"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\port\\prove_qangle_history_2000947_v1.py",
+      "bytes": 2152,
+      "sha256": "F0E621E631034E16EB4EF52484893DB253F5EE81B58421EF116D12F2D2AD3752"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\qangle_history_2000947_v1.json",
+      "bytes": 16242,
+      "sha256": "02A84B2A11CD237C4AABBF9F1A338A5D347C5D95EABDBB3E66BA184ECDBAC01A"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\port\\prove_qangle_history_2000947_v2.py",
+      "bytes": 2383,
+      "sha256": "9E41B76B0E1C53730503000854E874F4B2029EB20C9E182D1B0A9B12B5563946"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\qangle_history_2000947_v2.json",
+      "bytes": 38410,
+      "sha256": "C195D36E132BAD44DDEEC6C281518321FFC97B5361FDBFCAF048FC15F4887D5B"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\port\\prove_qangle_history_2000947_v3.py",
+      "bytes": 2004,
+      "sha256": "A88C90B2089879BBEC38C4C77692C6CB387AFF9EEECA036908CEE95C114C7E6B"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\qangle_history_2000947_v3.json",
+      "bytes": 50849,
+      "sha256": "AF1500FDF8CB1402B03D78D88F80E37E911FD6A57BA77A803A27A600719DD15D"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\port\\prove_qangle_history_2000947_v4.py",
+      "bytes": 1593,
+      "sha256": "408555BA8F22D4C6D47C5C32482F2A7058B1E3D848A6376F29C6A2959F690A21"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\qangle_history_2000947_v4.json",
+      "bytes": 61739,
+      "sha256": "909D0BF7E80F87FDD71B1A8D756AC85365B5CA5CE49F55385381EC22759EBAD0"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\port\\prove_body_pose_history_2000947_v1.py",
+      "bytes": 2641,
+      "sha256": "29EABFEAF4FF533A41282868B9B39EE0507C4E498A5DC3F1CF2B30DFF172A984"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\body_pose_history_2000947_v1.json",
+      "bytes": 169599,
+      "sha256": "6C726110EBA29F16DC012835B08624F83E3C618025D126B116037E8C9AD47559"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\port\\prove_body_pose_history_2000947_v2.py",
+      "bytes": 2944,
+      "sha256": "E74B37B14D2BAE9389ED9458ECF54EF3CE76583D6AF17588D4138B6067D3773E"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\body_pose_history_2000947_v2.json",
+      "bytes": 131668,
+      "sha256": "D726AB3B2FB0BBA9F57D636C71056BC38914778CCB6F7701B3322D01693D0A77"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\port\\prove_scene_transform_history_2000947_v1.py",
+      "bytes": 3902,
+      "sha256": "A8EAA1ECFBD9DE428D60A69402CD230BD9EF111C37B8158D8A00F26772F26688"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\scene_transform_history_2000947_v1.json",
+      "bytes": 271834,
+      "sha256": "E0A245B9B7B3E7CFD98AA23D74543F5C38A9A2CF9AB5171420CA1A722406F930"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\port\\prove_scene_transform_history_2000947_v2.py",
+      "bytes": 2381,
+      "sha256": "2DAFFB223030793E383AC087DC4ECA5782058CB7E5DB78E9C5DB0AFEF006BF2F"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\scene_transform_history_2000947_v2.json",
+      "bytes": 14703,
+      "sha256": "A968B49EC373450963E9B780A97CB7F2F1290FF4CF14B42A52A22AC2CE770000"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\port\\prove_scene_transform_history_2000947_v3.py",
+      "bytes": 3385,
+      "sha256": "D5E59E1358952BA9D83DC0DCE31D9F405D8E47E0C9D8FA8113B84BD7DF4A6F19"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\scene_transform_history_2000947_v3.json",
+      "bytes": 50904,
+      "sha256": "640613D96D54F84F86D6C30BC1FD4FAD12FAA69D68299673F95E0E109ECE09F5"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\port\\prove_demo_prediction_2000947_v1.py",
+      "bytes": 3447,
+      "sha256": "1D09158A5CDF927E7AB09B6DD5D32CB4538B623C2007D6D035AF57057B62F9A2"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\demo_prediction_2000947_v1.json",
+      "bytes": 33997,
+      "sha256": "1D69DB5533B04BE7FC4BD8CF65D2EF2F79F97F233FA6AA050F3471C5A8EC191A"
+    }
+  ],
+  "static": {
+    "retained_normalized_cfgs_equal": 32,
+    "concrete_table_bindings": 8,
+    "conflicting_target_mappings": 0,
+    "additional_scene_polynomial_cfg_equal": true,
+    "rederived_core_profiles": 11,
+    "cold_reproduced_profiles": 11,
+    "collector_globals": {
+      "entity_system": "0x23ad148",
+      "chunks": "0x23612e0",
+      "clock": "0x2223ad0"
+    },
+    "entity_witness": "0x15b4c5f",
+    "clock_global_consistent_votes": 16
+  },
+  "native": {
+    "scope": "Basic paired pose-array/model binding, source health/held state and exact paused-provider/console labels only",
+    "labels": [
+      1967,
+      1998
+    ],
+    "source_state_comparisons": 4,
+    "source_state_mismatches": 0,
+    "pawn_bones": 86,
+    "weapon_bones": 7,
+    "model_names": [
+      "agents/models/tm_phoenix/tm_phoenix.vmdl",
+      "weapons/models/ak47/weapon_rif_ak47.vmdl"
+    ],
+    "prediction_mode_controlled": false,
+    "full_history_capture": false,
+    "full_history_replay_qualified": false,
+    "seams_qualified": false,
+    "owned_process_exit": 0,
+    "owned_process_closed": true,
+    "fps_restored": true,
+    "frames_saved": 0,
+    "process_memory_writes": 0,
+    "dll_injection": false,
+    "engine_calls": 0
+  },
+  "focused_tests_passed": 116,
+  "calibration": {
+    "training_windows_required": 50,
+    "training_batches_completed": 0,
+    "independent_pairs_required": 207,
+    "previous_independent_passed": 205,
+    "candidate_focus_pairs_required": 19,
+    "previous_candidate_passed": 13,
+    "original_3409_exclusion_preserved": true,
+    "limits_changed": false,
+    "candidate_changed": false
+  },
+  "retention": {
+    "canonical_static_snapshot_bytes": 73687534,
+    "why": "One client/server/identity static input set retained for reproducible proofs and future Steam-update port. No copied executable runtime tree or per-attempt DLL pack.",
+    "baseline_numeric_parent_retained": "First current-build model/clock control; retain until complete history control supersedes it.",
+    "frames_saved": 0,
+    "scratch_drive": "D: Dockcase"
+  },
+  "next_steps": [
+    "Port the light combined reader and its complete original recipe/component/prediction/body/eye/scene bracket. The new v1 wrapper deliberately admits only small paused base-reader controls.",
+    "The light live inheritance chain needs clocked_pose, recipe_epoch, task_wire_state, component_epochs, typed_component_epochs, qualify_simulation_primitive_types, prediction_state, body_pose_history v3/v4 and combined_pose_phase v1/v2/v3/v4/v6. Version its profile pins and native schemas; preserve every coherence/lifetime check.",
+    "Procedural-eye and QAngle helpers imported by the light collector supply pure methods only; their task/transfer parent constructors are not part of this collector. Trace actual instantiated dependencies before porting unrelated runtime-task interfaces.",
+    "Port prediction control and normal-step wiring, validate the complete current-build body/eye/scene numerical replay on every requested label, then version source-role/epoch/calibration tooling.",
+    "New QAngle blend constants are keyed by relocated instruction RVAs; version the math key bindings explicitly rather than passing the new dictionary to the old hardcoded-key polynomial.",
+    "Complete all 50 calibration windows; seal policy/calibration; require a genuinely fresh eligible independent full207 pass before unchanged C1 full19.",
+    "Finish original-pose/body/weapon fidelity, AWP/SAS-knife grips, recipe/prefix generation, first-person/HUD, weapons/mechanics/economy/skins/map/material/audio/rendering, production integration, source commit and independent older-match proofs. User decides promotion."
+  ],
+  "conversion_qualified": false,
+  "promoted": false,
+  "goal_status": "active"
+}

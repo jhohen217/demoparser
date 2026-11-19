@@ -1,0 +1,74 @@
+{
+  "schema": "native-observer-modes.2000947.v1",
+  "producer": {
+    "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\port\\prove_observer_modes_2000947_v1.py",
+    "bytes": 2421,
+    "sha256": "65A7B97DE5726A1EC3D898F848023D8B53ED7DB556D5A243D6143CCA0FC26B90"
+  },
+  "previous_profile": {
+    "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\observer_modes_2000946.json",
+    "bytes": 1530,
+    "sha256": "5F043C3629C99C5C9D70C312EEE5334FC208F7FF965B71E7D2C929F43FB59AC6"
+  },
+  "client": {
+    "path": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\bin\\win64\\client.dll",
+    "bytes": 39141528,
+    "sha256": "9E0FD6AA19A8CB491C45AE5E9CE3D13716892A42C578E0C4911CF9C3FFAA67EE"
+  },
+  "entries": [
+    {
+      "name": "OBS_MODE_NONE",
+      "value": 0,
+      "name_rva": "0x1c33ff0",
+      "record_rva": "0x1c33f30"
+    },
+    {
+      "name": "OBS_MODE_FIXED",
+      "value": 1,
+      "name_rva": "0x1c34000",
+      "record_rva": "0x1c33f50"
+    },
+    {
+      "name": "OBS_MODE_IN_EYE",
+      "value": 2,
+      "name_rva": "0x1c34010",
+      "record_rva": "0x1c33f70"
+    },
+    {
+      "name": "OBS_MODE_CHASE",
+      "value": 3,
+      "name_rva": "0x1c34020",
+      "record_rva": "0x1c33f90"
+    },
+    {
+      "name": "OBS_MODE_ROAMING",
+      "value": 4,
+      "name_rva": "0x1c34030",
+      "record_rva": "0x1c33fb0"
+    },
+    {
+      "name": "NUM_OBSERVER_MODES",
+      "value": 5,
+      "name_rva": "0x1c34048",
+      "record_rva": "0x1c33fd0"
+    }
+  ],
+  "observer_fields": [
+    {
+      "name": "m_iObserverMode",
+      "offset": 72,
+      "hex": "0x48",
+      "field_record_rva": "0x221e860",
+      "raw_record": "7841c3810100000007000000000000f048000000000000000000000000000000"
+    },
+    {
+      "name": "m_hObserverTarget",
+      "offset": 76,
+      "hex": "0x4c",
+      "field_record_rva": "0x221e880",
+      "raw_record": "8841c3810100000000000000000000004c000000000000000000000000000000"
+    }
+  ],
+  "native_execution": false,
+  "capture_admitted": false
+}
