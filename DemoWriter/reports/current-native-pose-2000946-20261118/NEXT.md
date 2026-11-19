@@ -1,3 +1,19 @@
+# r22 Aim inputs and first cache publication on CS2 build 2000947
+
+The full r22 audit verified all 41,646 living recipe digests against the existing playback candidate. Same-tick yaw from the recorded eye and converted body rotations agrees within one encoded count on 41,619 of 41,622 comparisons. Pitch agrees on 38,982. Adjacent-tick hypotheses recover at most eight of the 2,643 mismatched pairs. Pitch differences cluster near recoil updates, with 2,504 of 2,640 pitch mismatches within 128 ticks of the recorded Aim punch base.
+
+Two controlled EXE conversions changed one recoil clock at a time across two eight-tick windows. Each confirms 16 source writes, all other target resident values and all 768 events. All 40 audited complete recipe pairs, including the boundary labels, are byte-identical. The converter's response to the recoil angle and velocity themselves remains open. Variants were sampled locally. The damage window begins one tick after the recoil impulse, so it does not establish whether the converter latches the recoil timestamp at impulse onset.
+
+The installed Aim deserializer maps weight 255 to exactly 1 and enables the high1 lookup-or-create path. Weight 1 and the hand flag both skip the cached blend and the late helper's prior-pose read path. The cache lookup and update still run. There are no standalone cached-pose tasks in the 41,646 r22 living recipes. This identifies a first-publication path to test. Persistent native cache state, graph allocation and cold seeks still need evidence.
+
+The stronger grip history proof derives all modeled scalars on 33,355 rows, up 238. It leaves 8,291 unresolved. Category agrees across all admitted rows. Existing subtype 0 differs from the held-weapon-derived subtype on 29,664 rows. Hand and action weights disagree on 4,449 and 2,403 respectively. All four prefix fields agree on 2,730 rows. Of those, 2,703 publications across 21 runs and five pawns have entry points that bypass the prior-pose read. These runs are test inputs for cache behavior. The subtype disagreements need a separate native control before a whole-file replacement.
+
+The candidate is unchanged and unpromoted. No CS2 session was started. Thirty-seven tests passed, and 48 reproducible diagnostic files totaling 145,466,583 bytes were removed after checking the numeric reports. The checkpoint is `CONTINUOUS_BODY_AIM_CACHE_PROGRESS_2000947.json`.
+
+Next, test subtype in isolation using the typed held item and installed classifier, and compare sequential and cold-seek cache initialization through the first dependent pose read. Isolate recorded recoil angle and velocity while holding both clocks and eye angles fixed. Retain the existing playback, resource and seam evidence and complete the full r22 and independent 14055 Nuke, presentation, lighting and CLI qualification.
+
+---
+
 # Continuous r22 body successor on CS2 build 2000947
 
 The rebuilt r22 demo reached tick 6570 at 1×, acknowledged all 14 resumed seeks, and matched all 14 exact paused labels in a separate run. The unpromoted test file is `.scratch/demo-upgrader/continuous-body-window-precache-2000947-v1/candidate.dem`. Its SHA-256 is `3F81A9DB42D27B1C482A16C436EBDE65EF91819223AB08CFDA08AA46F42D599C`. Both muted 1136×640 sessions closed with exit code 0 and removed their aliases. The timing, resource and native evidence is in `CONTINUOUS_BODY_SUCCESSOR_PROGRESS_2000947.json`. The existing C5 remains the comparison candidate.
