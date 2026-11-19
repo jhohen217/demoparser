@@ -1,0 +1,671 @@
+{
+  "schema": "r22-draw-attachment-progress.2000947.v1",
+  "build": 2000947,
+  "prediction_mode": 1,
+  "evidence": {
+    "ak_running_audit": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-draw-running-native-2000947-v1\\comparison-v2.json",
+      "bytes": 262580,
+      "sha256": "9C63E378EC2660F6541FDF643DB66ADFA54A9B4E1EF9EC8970FCB636E4D8B3EF"
+    },
+    "same_build_airborne_ak": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-draw-airborne-native-2000947-v1\\comparison.json",
+      "bytes": 116968,
+      "sha256": "702C02BA2767BE165E74EB4B6DE180A6D9D7F10867DB6391353B2E1C9A459631"
+    },
+    "r22_awp_running": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-awp-draw-running-native-2000947-v1\\comparison.json",
+      "bytes": 98358,
+      "sha256": "4E9089FBEEAC98C016347FAD6749D72E589A7DD3EF8412F9B73EA8D854E8D833"
+    },
+    "decoded_recipes": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-draw-running-source-check-2000947-v1\\recipe-fields.json",
+      "bytes": 164407,
+      "sha256": "A47D401563CB82193B2D0FDDAF28E68E83580673B10247B512BB12E4B1D64572"
+    },
+    "resident_fields": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-draw-running-source-check-2000947-v1\\resident-draw-fields.json",
+      "bytes": 113522,
+      "sha256": "3FDD069E7781A69B5DB5C927BDBE99F4BC653BC47101D81DABA0172C8B9B45EC"
+    },
+    "genuine_airborne_selection": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-draw-running-source-check-2000947-v1\\genuine-airborne-switch-selection.json",
+      "bytes": 13949,
+      "sha256": "0615AACAFCABCE8117F752802C030FEFF31F1DC96E21CC525758136A6722CBE3"
+    },
+    "scratch_retirement": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-draw-running-native-2000947-v1\\scratch-retention.json",
+      "bytes": 6241,
+      "sha256": "41B0CFE899FED7F80089240B0E0A60E72A7DAF2AED62336819AAADA86EA6A3C6"
+    },
+    "pinned_ak_cold_seeks": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-aim-subtype-only-native-repeat-2000947-v1\\comparison.json",
+      "bytes": 8533,
+      "sha256": "9CBBC154ED9DE0187D4453D94B291E5D9201FB806C46D5717FA1FA578F8FD7C3"
+    }
+  },
+  "native_runs": {
+    "baseline-normal": {
+      "result": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-draw-running-native-2000947-v1\\baseline-normal\\result.json",
+        "bytes": 511411,
+        "sha256": "5E1F13C1AB6FD0DD6CBD511AE9CAC3D23E0B03E627B89EA9ED54B1ED1C76EE9C"
+      },
+      "demo": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-body-window-precache-2000947-v1\\candidate.dem",
+        "bytes": 19608066,
+        "sha256": "3F81A9DB42D27B1C482A16C436EBDE65EF91819223AB08CFDA08AA46F42D599C"
+      },
+      "windows": 2,
+      "measurements": 220,
+      "restored": true
+    },
+    "baseline-slow": {
+      "result": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-draw-running-native-2000947-v1\\baseline-slow\\result.json",
+        "bytes": 1756169,
+        "sha256": "00E5252BF8D317990AE69D875CE8C8C999431E2488A07BD4CBA45D041C3E188C"
+      },
+      "demo": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-body-window-precache-2000947-v1\\candidate.dem",
+        "bytes": 19608066,
+        "sha256": "3F81A9DB42D27B1C482A16C436EBDE65EF91819223AB08CFDA08AA46F42D599C"
+      },
+      "windows": 2,
+      "measurements": 937,
+      "restored": true
+    },
+    "probe-slow": {
+      "result": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-draw-running-native-2000947-v1\\probe-slow\\result.json",
+        "bytes": 883758,
+        "sha256": "C1AA7777E09628F99A746641B825BDB059EC401E4990602BD03504BAF4B2FCFB"
+      },
+      "demo": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-aim-subtype-only-2000947-v5\\candidate.dem",
+        "bytes": 19608473,
+        "sha256": "F87B01692F7592AAE3CAC9D85B322933DF349642033DC5EEE6D40626C6D6A522"
+      },
+      "windows": 1,
+      "measurements": 468,
+      "restored": true
+    },
+    "genuine-slow": {
+      "result": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-draw-running-native-2000947-v1\\genuine-slow\\result.json",
+        "bytes": 1021164,
+        "sha256": "F0AC8C4D32E0A69CDFAA7F9891D842A044CF7CC4AD64B477EBC063691BFB1B4F"
+      },
+      "demo": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-sampled-fresh-independent-source-2000947-v1\\source-control.dem",
+        "bytes": 1319506,
+        "sha256": "5367E2217AE13B39E42E96166F092D8B766CE80CEFF80859CB1F076E54248C8D"
+      },
+      "windows": 2,
+      "measurements": 508,
+      "restored": true
+    },
+    "airborne-slow": {
+      "result": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-draw-airborne-native-2000947-v1\\airborne-slow\\result.json",
+        "bytes": 1767669,
+        "sha256": "1EBB739DF67B12CB2B02CEB787EFC34CCC64878526ED4D262D2EC5C5187069C9"
+      },
+      "demo": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ground-conditioned-fresh-landing-source-2000947-v5\\source-control.dem",
+        "bytes": 1753114,
+        "sha256": "7A7946E8B5F7F3B4766C252ABB0CFB83A7E1E7BDF9B747872510CF569486D978"
+      },
+      "windows": 2,
+      "measurements": 934,
+      "restored": true
+    },
+    "airborne-normal": {
+      "result": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-draw-airborne-native-2000947-v1\\airborne-normal\\result.json",
+        "bytes": 267925,
+        "sha256": "192C52FC770E31FD191EE025A9D7A962DBD29F05FBF5E9D26C1F5F639558763C"
+      },
+      "demo": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ground-conditioned-fresh-landing-source-2000947-v5\\source-control.dem",
+        "bytes": 1753114,
+        "sha256": "7A7946E8B5F7F3B4766C252ABB0CFB83A7E1E7BDF9B747872510CF569486D978"
+      },
+      "windows": 1,
+      "measurements": 112,
+      "restored": true
+    },
+    "r22-awp": {
+      "result": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-awp-draw-running-native-2000947-v1\\awp\\result.json",
+        "bytes": 2585811,
+        "sha256": "BA7966D8B756C16B8E02739219FD2B94D70D9E874172ECF106B29FD1B1E91377"
+      },
+      "demo": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-body-window-precache-2000947-v1\\candidate.dem",
+        "bytes": 19608066,
+        "sha256": "3F81A9DB42D27B1C482A16C436EBDE65EF91819223AB08CFDA08AA46F42D599C"
+      },
+      "windows": 3,
+      "measurements": 1376,
+      "restored": true
+    }
+  },
+  "total_playback_measurements": 4555,
+  "total_playback_windows": 13,
+  "frames_saved": 0,
+  "attachment_landmarks": {
+    "baseline-normal": [
+      {
+        "source": {
+          "switch": 409,
+          "prior": 3736461,
+          "incoming": 3736465
+        },
+        "readhead": {
+          "first_incoming_offset": 2,
+          "maximum_distance": 29.98222185532488,
+          "maximum_offset": 2,
+          "last_offset_above_one": 10,
+          "first_later_measured_offset": 11,
+          "labels_from_first_observed_to_later_tail": 9,
+          "maximum_in_later_tail": 0.19667523861108457,
+          "maximum_tail_offset": 17
+        },
+        "exact_client_packet_label": {
+          "first_incoming_offset": 2,
+          "maximum_distance": 29.98222185532488,
+          "maximum_offset": 2,
+          "last_offset_above_one": 10,
+          "first_later_measured_offset": 11,
+          "labels_from_first_observed_to_later_tail": 9,
+          "maximum_in_later_tail": 0.19667523861108457,
+          "maximum_tail_offset": 18
+        },
+        "unsampled_playback_labels": [
+          409,
+          410
+        ],
+        "clock_differences": {
+          "0": 23,
+          "1": 22
+        },
+        "observations": 45
+      },
+      {
+        "source": {
+          "switch": 409,
+          "prior": 3736461,
+          "incoming": 3736465
+        },
+        "readhead": {
+          "first_incoming_offset": 2,
+          "maximum_distance": 29.758327498968924,
+          "maximum_offset": 2,
+          "last_offset_above_one": 10,
+          "first_later_measured_offset": 11,
+          "labels_from_first_observed_to_later_tail": 9,
+          "maximum_in_later_tail": 0.17471631176321342,
+          "maximum_tail_offset": 17
+        },
+        "exact_client_packet_label": {
+          "first_incoming_offset": 2,
+          "maximum_distance": 29.758327498968924,
+          "maximum_offset": 2,
+          "last_offset_above_one": 11,
+          "first_later_measured_offset": 12,
+          "labels_from_first_observed_to_later_tail": 10,
+          "maximum_in_later_tail": 0.17471631176321342,
+          "maximum_tail_offset": 18
+        },
+        "unsampled_playback_labels": [
+          409,
+          410
+        ],
+        "clock_differences": {
+          "0": 23,
+          "1": 21
+        },
+        "observations": 44
+      }
+    ],
+    "baseline-slow": [
+      {
+        "source": {
+          "switch": 409,
+          "prior": 3736461,
+          "incoming": 3736465
+        },
+        "readhead": {
+          "first_incoming_offset": 0,
+          "maximum_distance": 31.2409505632789,
+          "maximum_offset": 1,
+          "last_offset_above_one": 10,
+          "first_later_measured_offset": 11,
+          "labels_from_first_observed_to_later_tail": 11,
+          "maximum_in_later_tail": 0.20841880500389035,
+          "maximum_tail_offset": 19
+        },
+        "exact_client_packet_label": {
+          "first_incoming_offset": 0,
+          "maximum_distance": 31.2409505632789,
+          "maximum_offset": 2,
+          "last_offset_above_one": 11,
+          "first_later_measured_offset": 12,
+          "labels_from_first_observed_to_later_tail": 12,
+          "maximum_in_later_tail": 0.20841880500389035,
+          "maximum_tail_offset": 19
+        },
+        "unsampled_playback_labels": [],
+        "clock_differences": {
+          "0": 89,
+          "1": 102
+        },
+        "observations": 191
+      },
+      {
+        "source": {
+          "switch": 409,
+          "prior": 3736461,
+          "incoming": 3736465
+        },
+        "readhead": {
+          "first_incoming_offset": 0,
+          "maximum_distance": 31.294776102791452,
+          "maximum_offset": 2,
+          "last_offset_above_one": 10,
+          "first_later_measured_offset": 11,
+          "labels_from_first_observed_to_later_tail": 11,
+          "maximum_in_later_tail": 0.20943838563869557,
+          "maximum_tail_offset": 19
+        },
+        "exact_client_packet_label": {
+          "first_incoming_offset": 1,
+          "maximum_distance": 31.294776102791452,
+          "maximum_offset": 2,
+          "last_offset_above_one": 11,
+          "first_later_measured_offset": 12,
+          "labels_from_first_observed_to_later_tail": 11,
+          "maximum_in_later_tail": 0.20943838563869557,
+          "maximum_tail_offset": 20
+        },
+        "unsampled_playback_labels": [],
+        "clock_differences": {
+          "0": 94,
+          "1": 97
+        },
+        "observations": 191
+      }
+    ],
+    "probe-slow": [
+      {
+        "source": {
+          "switch": 409,
+          "prior": 3736461,
+          "incoming": 3736465
+        },
+        "readhead": {
+          "first_incoming_offset": 0,
+          "maximum_distance": 31.224240692500555,
+          "maximum_offset": 2,
+          "last_offset_above_one": 10,
+          "first_later_measured_offset": 11,
+          "labels_from_first_observed_to_later_tail": 11,
+          "maximum_in_later_tail": 0.2070682083286354,
+          "maximum_tail_offset": 19
+        },
+        "exact_client_packet_label": {
+          "first_incoming_offset": 1,
+          "maximum_distance": 31.224240692500555,
+          "maximum_offset": 2,
+          "last_offset_above_one": 11,
+          "first_later_measured_offset": 12,
+          "labels_from_first_observed_to_later_tail": 11,
+          "maximum_in_later_tail": 0.2070682083286354,
+          "maximum_tail_offset": 19
+        },
+        "unsampled_playback_labels": [],
+        "clock_differences": {
+          "0": 92,
+          "1": 97
+        },
+        "observations": 189
+      }
+    ],
+    "genuine-slow": [
+      {
+        "source": {
+          "switch": 1046,
+          "prior": 9765340,
+          "incoming": 8552927
+        },
+        "readhead": {
+          "first_incoming_offset": -1,
+          "maximum_distance": 27.177827416239133,
+          "maximum_offset": 2,
+          "last_offset_above_one": 9,
+          "first_later_measured_offset": 10,
+          "labels_from_first_observed_to_later_tail": 11,
+          "maximum_in_later_tail": 0.1571071479294278,
+          "maximum_tail_offset": 18
+        },
+        "exact_client_packet_label": {
+          "first_incoming_offset": 0,
+          "maximum_distance": 27.177827416239133,
+          "maximum_offset": 2,
+          "last_offset_above_one": 10,
+          "first_later_measured_offset": 11,
+          "labels_from_first_observed_to_later_tail": 11,
+          "maximum_in_later_tail": 0.1571071479294278,
+          "maximum_tail_offset": 18
+        },
+        "unsampled_playback_labels": [],
+        "clock_differences": {
+          "0": 49,
+          "1": 53
+        },
+        "observations": 102
+      },
+      {
+        "source": {
+          "switch": 1340,
+          "prior": 9765340,
+          "incoming": 8552927
+        },
+        "readhead": {
+          "first_incoming_offset": -1,
+          "maximum_distance": 27.648062216925283,
+          "maximum_offset": 2,
+          "last_offset_above_one": 9,
+          "first_later_measured_offset": 10,
+          "labels_from_first_observed_to_later_tail": 11,
+          "maximum_in_later_tail": 0.15517434671073788,
+          "maximum_tail_offset": 18
+        },
+        "exact_client_packet_label": {
+          "first_incoming_offset": -1,
+          "maximum_distance": 27.648062216925283,
+          "maximum_offset": 2,
+          "last_offset_above_one": 10,
+          "first_later_measured_offset": 11,
+          "labels_from_first_observed_to_later_tail": 12,
+          "maximum_in_later_tail": 0.15517434671073788,
+          "maximum_tail_offset": 18
+        },
+        "unsampled_playback_labels": [],
+        "clock_differences": {
+          "0": 50,
+          "1": 52
+        },
+        "observations": 102
+      }
+    ],
+    "airborne-slow": [
+      {
+        "source": {
+          "switch": 1063,
+          "prior": 5243356,
+          "incoming": 10273247,
+          "on_ground_by_offset": {
+            "-5": false,
+            "-1": false,
+            "0": false,
+            "1": false,
+            "5": false,
+            "10": false,
+            "12": false
+          }
+        },
+        "readhead": {
+          "first_incoming_offset": -1,
+          "maximum_distance": 28.046445966868628,
+          "maximum_offset": 2,
+          "last_offset_above_one": 9,
+          "first_later_measured_offset": 10,
+          "labels_from_first_observed_to_later_tail": 11,
+          "maximum_in_later_tail": 0.18190271685808979,
+          "maximum_tail_offset": 18
+        },
+        "exact_client_packet_label": {
+          "first_incoming_offset": -1,
+          "maximum_distance": 28.046445966868628,
+          "maximum_offset": 2,
+          "last_offset_above_one": 10,
+          "first_later_measured_offset": 11,
+          "labels_from_first_observed_to_later_tail": 12,
+          "maximum_in_later_tail": 0.18190271685808979,
+          "maximum_tail_offset": 19
+        },
+        "unsampled_playback_labels": [],
+        "clock_differences": {
+          "0": 95,
+          "1": 95
+        },
+        "observations": 190
+      },
+      {
+        "source": {
+          "switch": 1357,
+          "prior": 5243356,
+          "incoming": 10273247,
+          "on_ground_by_offset": {
+            "-5": false,
+            "-1": false,
+            "0": false,
+            "1": false,
+            "5": false,
+            "10": false,
+            "12": false
+          }
+        },
+        "readhead": {
+          "first_incoming_offset": -1,
+          "maximum_distance": 28.103829273619326,
+          "maximum_offset": 2,
+          "last_offset_above_one": 9,
+          "first_later_measured_offset": 10,
+          "labels_from_first_observed_to_later_tail": 11,
+          "maximum_in_later_tail": 0.18081283887234081,
+          "maximum_tail_offset": 18
+        },
+        "exact_client_packet_label": {
+          "first_incoming_offset": -1,
+          "maximum_distance": 28.103829273619326,
+          "maximum_offset": 2,
+          "last_offset_above_one": 10,
+          "first_later_measured_offset": 11,
+          "labels_from_first_observed_to_later_tail": 12,
+          "maximum_in_later_tail": 0.18081283887234081,
+          "maximum_tail_offset": 18
+        },
+        "unsampled_playback_labels": [],
+        "clock_differences": {
+          "0": 95,
+          "1": 94
+        },
+        "observations": 189
+      }
+    ],
+    "airborne-normal": [
+      {
+        "source": {
+          "switch": 1063,
+          "prior": 5243356,
+          "incoming": 10273247,
+          "on_ground_by_offset": {
+            "-5": false,
+            "-1": false,
+            "0": false,
+            "1": false,
+            "5": false,
+            "10": false,
+            "12": false
+          }
+        },
+        "readhead": {
+          "first_incoming_offset": 1,
+          "maximum_distance": 27.931791934663238,
+          "maximum_offset": 1,
+          "last_offset_above_one": 9,
+          "first_later_measured_offset": 10,
+          "labels_from_first_observed_to_later_tail": 9,
+          "maximum_in_later_tail": 0.17266961128008182,
+          "maximum_tail_offset": 18
+        },
+        "exact_client_packet_label": {
+          "first_incoming_offset": 1,
+          "maximum_distance": 27.931791934663238,
+          "maximum_offset": 2,
+          "last_offset_above_one": 10,
+          "first_later_measured_offset": 11,
+          "labels_from_first_observed_to_later_tail": 10,
+          "maximum_in_later_tail": 0.17266961128008182,
+          "maximum_tail_offset": 19
+        },
+        "unsampled_playback_labels": [
+          1062,
+          1063
+        ],
+        "clock_differences": {
+          "0": 22,
+          "1": 23
+        },
+        "observations": 45
+      }
+    ],
+    "r22-awp": [
+      {
+        "source": {
+          "switch": 624,
+          "prior": 16269497,
+          "incoming": 14107372,
+          "source_weapon": "weapon_awp",
+          "source_grounded": false
+        },
+        "readhead": {
+          "first_incoming_offset": 0,
+          "maximum_distance": 28.108567168065946,
+          "maximum_offset": 1,
+          "last_offset_above_one": 10,
+          "first_later_measured_offset": 11,
+          "labels_from_first_observed_to_later_tail": 11,
+          "maximum_in_later_tail": 0.06808750039176457,
+          "maximum_tail_offset": 11
+        },
+        "exact_client_packet_label": {
+          "first_incoming_offset": 0,
+          "maximum_distance": 28.108567168065946,
+          "maximum_offset": 2,
+          "last_offset_above_one": 11,
+          "first_later_measured_offset": 12,
+          "labels_from_first_observed_to_later_tail": 12,
+          "maximum_in_later_tail": 0.06699617001454268,
+          "maximum_tail_offset": 12
+        },
+        "unsampled_playback_labels": [],
+        "clock_differences": {
+          "0": 93,
+          "1": 97
+        },
+        "observations": 190
+      },
+      {
+        "source": {
+          "switch": 888,
+          "prior": 16269497,
+          "incoming": 14107372,
+          "source_weapon": "weapon_awp",
+          "source_grounded": true
+        },
+        "readhead": {
+          "first_incoming_offset": 0,
+          "maximum_distance": 31.29254446859873,
+          "maximum_offset": 1,
+          "last_offset_above_one": 10,
+          "first_later_measured_offset": 11,
+          "labels_from_first_observed_to_later_tail": 11,
+          "maximum_in_later_tail": 0.9927129109949394,
+          "maximum_tail_offset": 21
+        },
+        "exact_client_packet_label": {
+          "first_incoming_offset": 1,
+          "maximum_distance": 31.29254446859873,
+          "maximum_offset": 2,
+          "last_offset_above_one": 11,
+          "first_later_measured_offset": 12,
+          "labels_from_first_observed_to_later_tail": 11,
+          "maximum_in_later_tail": 0.9927129109949394,
+          "maximum_tail_offset": 21
+        },
+        "unsampled_playback_labels": [],
+        "clock_differences": {
+          "0": 82,
+          "1": 101
+        },
+        "observations": 183
+      },
+      {
+        "source": {
+          "switch": 3331,
+          "prior": 16269497,
+          "incoming": 14107372,
+          "source_weapon": "weapon_awp",
+          "source_grounded": true
+        },
+        "readhead": {
+          "first_incoming_offset": 0,
+          "maximum_distance": 22.224553399594217,
+          "maximum_offset": 2,
+          "last_offset_above_one": 10,
+          "first_later_measured_offset": 11,
+          "labels_from_first_observed_to_later_tail": 11,
+          "maximum_in_later_tail": 0.07231265548130487,
+          "maximum_tail_offset": 11
+        },
+        "exact_client_packet_label": {
+          "first_incoming_offset": 0,
+          "maximum_distance": 22.224553399594217,
+          "maximum_offset": 2,
+          "last_offset_above_one": 11,
+          "first_later_measured_offset": 12,
+          "labels_from_first_observed_to_later_tail": 12,
+          "maximum_in_later_tail": 0.0692095679507083,
+          "maximum_tail_offset": 12
+        },
+        "unsampled_playback_labels": [],
+        "clock_differences": {
+          "0": 93,
+          "1": 96
+        },
+        "observations": 189
+      }
+    ]
+  },
+  "landmark_description": "One world unit is a retrospective descriptor of the large draw motion. The detailed audit retains exact sample ranges, both observed clocks and the predeclared 0.01-unit counts.",
+  "exact_r22_packet_weapon_fields_same_through_draw_offset_10_to_11": true,
+  "airborne_controls_confirm_large_stock_draw_displacement": true,
+  "awp_post_draw_outlier": {
+    "source_switch": 888,
+    "sample_label": 909,
+    "maximum_distance": 0.9927129109949394
+  },
+  "genuine_awp_parity_unverified": true,
+  "full_attachment_qualified": false,
+  "focused_tests": {
+    "passed": 29,
+    "namespace": "tools.upgrader"
+  },
+  "next_work": [
+    "Validate high1 cache creation and the first dependent blend with source-proven scalar history.",
+    "Compare steady-hold and repeated switches to genuine AWP controls, including the 909 tail variation.",
+    "Complete body, recoil, weapon, presentation and independent older-demo qualifications and integrate qualified stages into upgrade_demo.py."
+  ],
+  "scratch": {
+    "removed": 23,
+    "bytes": 208948,
+    "refusals": 0,
+    "dockcase_free_bytes": 307942133760
+  },
+  "conversion_qualified": false,
+  "promoted": false
+}

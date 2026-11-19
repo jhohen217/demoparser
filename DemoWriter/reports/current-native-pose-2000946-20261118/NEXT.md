@@ -1,3 +1,17 @@
+# Continuous weapon draw playback on CS2 build 2000947
+
+Seven owned prediction-1 sessions produced 4,555 numeric observations across 13 continuous windows. The r22 AK attachment offset appears during 1× playback and in every slower run. The exact paused seek measured about 32 units at label 409. During 0.25× playback the baseline peaks at 31.29 units and the subtype probe peaks at 31.22. In every r22 AK window, all samples from label 420 through 431 are below 0.21 units. The 1× runs skipped labels 409 and 410. Both slower baselines and the subtype probe cover every label in the focus window.
+
+Two genuine ground draws peak at 27.18–27.65 units. Two genuine airborne draws peak at 28.05–28.10 units. In all four densely sampled controls, the incoming AK first appears one readhead label before the recorded active-handle switch and settles into the measured close tail at switch plus ten. R22 first shows the AK at the recorded switch, then reaches its close tail at switch plus eleven. Both take eleven readhead labels from first observed hold to the close tail. Packet clock bins retain the 0/1-label offsets without aligning them by a fitted shift. The larger r22 peak and the one-label source-relative timing difference remain measured. At the transition into the close tail, the audited r22 weapon entity fields and the serialized Aim hand weight and SnapWeapon field are constant.
+
+R22 pawn 143 switches to the correct bound AWP at labels 624, 888 and 3331. The large offset disappears at 635, 899 and 3342 respectively. In two windows the subsequent peak is below 0.073 units. The switch at 888 has a later 0.993-unit, 3.01-degree peak at label 909. The three tested windows cover an airborne draw and two grounded draws. Genuine AWP parity, rapid successive switches and steady-hold visuals remain open.
+
+The large draw displacement also occurs in genuine current-build playback. The results support keeping the sampled draw motion while isolating remaining discrepancies in pose timing and sustained attachment. The source-proven high1 cache and dependent blend still need sequential and cold-seek checks. Continue legacy recoil, the remaining body, weapon and presentation rules, independent 14055 Nuke demos, end-to-end qualification and integration in `upgrade_demo.py`.
+
+All sessions closed normally and restored prediction and FPS controls. No frames were saved. Twenty-nine focused tests pass. Cleanup removed 23 generated queries, pose exports and one superseded report totaling 208,948 bytes. Original demos, playback candidates and numeric evidence are preserved. The checkpoint is `R22_DRAW_ATTACHMENT_PROGRESS_2000947.json`. The goal remains active and promotion is pending.
+
+---
+
 # r22 AK subtype and draw attachment on CS2 build 2000947
 
 The subtype comparison changes the five-bit Aim field from 0 to 15 on 82 pawn 152 recipes at labels 409–490. The installed classifier and three genuine AK samples agree on 15. The source held handle, target item definition 7, owner and subclass agree throughout the edited window. The recipe version, remaining fields, all 768 events and the 6,076 later pose rows were checked. The original r22 demo and previous playback candidate retain their hashes.
