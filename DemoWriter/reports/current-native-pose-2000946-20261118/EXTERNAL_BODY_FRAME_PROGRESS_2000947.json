@@ -1,0 +1,244 @@
+{
+  "schema": "external-body-frame-progress.2000947.v1",
+  "date": "2026-11-19",
+  "previous_goal_turn": "No progress: answered a status question only; this turn revalidated state and executed the next CPU experiment",
+  "goal_status": "active",
+  "full_upgrader_qualified": false,
+  "promoted": false,
+  "candidate": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\window-precache-path-repair-2000947-v1\\candidate.dem",
+    "bytes": 23750717,
+    "sha256": "F97D82CB909111BC7F6730A63FEAA672E2C067A493DE10C10D39BA5B3CDA23B5"
+  },
+  "candidate_unchanged": true,
+  "ancestry_finding": "C5 retains public converter locomotion: external-r22-public -> source-timing-timeline (body_recipes_changed false) -> seven-pawn Aim -> opening history/prefix -> earlier-source Aim -> recoil-base tick -> weapon/window registrations. Later own stages retain clip samplers/topologies.",
+  "previous_checkpoint": {
+    "path": "D:\\demoparser\\DemoWriter\\reports\\current-native-pose-2000946-20261118\\LIVE_SERVER_ORIENTATION_PROGRESS_2000947.json",
+    "bytes": 21770,
+    "sha256": "BE1DDDE15CC77A0F29CFA36B0394B0488B0FB960362B6FDD3B2D8890528B14DE"
+  },
+  "comparison": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\external-body-angle-dependency-20261119-v2\\comparison.json",
+    "bytes": 1270761,
+    "sha256": "A76123578307425D8C9DF9341FC5ED74D9FA54330234BD38E2500727B501F188"
+  },
+  "task_audit": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\external-body-angle-task-changes-20261119-v1.json",
+    "bytes": 567003,
+    "sha256": "A9BA9E462DDEA7E22BFB85B10CB4D46EC3B89272989374EA4F3F7D85E88A1B33"
+  },
+  "unchanged_repeat": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\external-body-angle-repeat-20261119-v1\\repeat.json",
+    "bytes": 1649,
+    "sha256": "1ED622189081839EC1787109FF38A53ED640980F547241F0AC3116FAEF44B7E1"
+  },
+  "writer_build": {
+    "source": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\qangle-writer-build-20261119-v1\\source-receipt.json",
+      "bytes": 38267,
+      "sha256": "5E9C3A8386F0CB6DA2ACBE4353494B3FAECBD619F3BCF959DAF4C7525810D5AA"
+    },
+    "dependency_snapshots": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\qangle-writer-build-20261119-v1\\dependency-retention.json",
+      "bytes": 19421,
+      "sha256": "66CB95E8E779CDF74C85237464C8B61CBD649C3D5F8981B8D749729603B9C213"
+    },
+    "tests": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\qangle-writer-build-20261119-v1\\tests.log",
+      "bytes": 11108,
+      "sha256": "BF567526140849F87072EC190B58792D2E86032CE2F791963DE5BE9C946EFFD9"
+    },
+    "build": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\qangle-writer-build-20261119-v1\\build.log",
+      "bytes": 7461,
+      "sha256": "32A837A9D899822351315F2A33C49EB62781FC5A2327E21D8F916732B0272EE2"
+    },
+    "canonical_executable": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\pose-baseline-source-build-20261117-v1\\target\\release\\schedule-body-qangle-v1.exe",
+      "bytes": 3673088,
+      "sha256": "AE201A9AF8BBAB2715DDA0A7914EDF6C066DBB7CE8A7ADDD9DCE1167134C2E79"
+    },
+    "focused_tests_passed": 4,
+    "current_root_boundary_sha256": "8756D96E922377DC1AB6EB03E7223B6637DB086B30FBE4762EAA198EB368BF51",
+    "root_library_not_edited": true,
+    "source_inputs_checked_unchanged": 137
+  },
+  "causal_inputs": {
+    "pawn": 152,
+    "serial": 101,
+    "source_class": 41,
+    "source_angle_path": [
+      12,
+      7
+    ],
+    "labels": [
+      428,
+      429,
+      430,
+      431,
+      432,
+      433,
+      434,
+      435,
+      436,
+      437,
+      438,
+      439,
+      440,
+      441,
+      442,
+      443,
+      444,
+      445,
+      446,
+      447,
+      448,
+      449,
+      450,
+      451,
+      452,
+      453,
+      454,
+      455,
+      456,
+      457,
+      458,
+      459
+    ],
+    "outside_labels": [
+      427,
+      460,
+      461
+    ],
+    "angle_delta_degrees": 90,
+    "restored_at_label": 460,
+    "resident_fields_compared": 45185,
+    "only_body_angle_changed": true,
+    "events_preserved": 768,
+    "frames_changed": 33
+  },
+  "results": {
+    "sample_index_changes": 108,
+    "sample_index_changed_labels": 34,
+    "blend_changes": 36,
+    "blend_changed_labels": 17,
+    "aim_changes": 32,
+    "aim_changed_labels": 32,
+    "sample_time_changes": 0,
+    "topology_unchanged": true,
+    "full_vectors_round_trip": true,
+    "opaque_suffixes_preserved": true,
+    "same_input_repeat_entire_file_identical": true,
+    "recipe_history_changes_persist_at": [
+      460,
+      461
+    ]
+  },
+  "finding": "The exact external EXE responds to old scene/body rotation by rebuilding both directional locomotion samples/blends and Aim, with stateful effects after restoration. A pre-conversion body-frame adapter is viable for this source domain; there is no need yet to synthesize every locomotion task manually.",
+  "limitations": [
+    "Counterfactual +90 degree rotation is never a production repair.",
+    "One source pawn/window does not qualify every graph branch or external conversion on the current target.",
+    "Decoded resource names use the explicitly bound current low2 context (976 resources, 12 masks); this is not native pose ground truth.",
+    "Actual source-derived effective Aim/recoil evaluation, generation clock and initial/moving/landing/idle body rules remain incomplete.",
+    "The EXE emits version2/protocol14155; existing later compatibility/Aim/resource stages are still required."
+  ],
+  "next_steps": [
+    "Build an explicit current-body orientation catalog over complete source history, preserving untouched original angles separately.",
+    "Bind source recoil and actual evaluation time; use observed moving/airborne primitives only in their proved domains, then finish grounded/landing/idle/turn handling.",
+    "Apply the catalog BEFORE the external converter so locomotion and Aim share one frame; rebuild through existing current-format compatibility stages in one continuous timeline.",
+    "Seal independent controls and candidate policies before native qualification, then rerun complete phase/seam/seek/model scopes without widening limits."
+  ],
+  "preserved_failures": {
+    "candidate_pair_counts": {
+      "excluded": 5,
+      "uncovered": 5,
+      "outside": 1,
+      "within": 20
+    },
+    "candidate_uncovered_pairs": [
+      [
+        433,
+        434
+      ],
+      [
+        434,
+        435
+      ],
+      [
+        435,
+        436
+      ],
+      [
+        457,
+        458
+      ],
+      [
+        458,
+        459
+      ]
+    ],
+    "candidate_outside_pair": [
+      456,
+      457
+    ],
+    "candidate_outside_ankle_step": 6.505217250210396,
+    "genuine_braking_outliers": 4,
+    "genuine_airturn_outliers": 2
+  },
+  "remaining_full_goal": [
+    "Graph generation clocks, pauses, DamageReact and old recoil semantics",
+    "All initial/fast-turn/landing/lateral and lifecycle/body/action/grip/knife/AWP behavior",
+    "First-person and HUD weapons, all weapon classes/special actions, economy/skins",
+    "Map/model/material/sound/lighting parity, black props/light probes and 30 resource-loading warnings",
+    "Normal prediction1, full-match playback and seeks/events, independent old14055/10231 Nuke demos",
+    "Qualified upgrade_demo.py integration, appropriate tests, source commits and user promotion decision"
+  ],
+  "no_native_launch": true,
+  "no_frames": true,
+  "no_runtime_copies": true,
+  "no_external_chat_messages": true,
+  "no_jobs_live": true,
+  "cleanup": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\external-body-angle-retention-20261119-v1.json",
+    "bytes": 32984,
+    "sha256": "B2008928813782A0DED24826ABD9D586C69FA15797CA8DC44A92F8C6357C4B2C"
+  },
+  "retention_reason": "Compact complete-recipe comparisons, exact schedules/logs, original demo, isolated source/dependency snapshots and canonical writer remain. Redundant probe DEMs, temporary queries/raw seed and new PDBs were retired after numeric and repeat checks.",
+  "sources": [
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\prepare_qangle_writer_build_v1.py",
+      "bytes": 4238,
+      "sha256": "4C50ECD8F04572C5735B2D67E329B32ED3CC8CB67B31FD6E0501F6AC349C902C"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\probe_external_body_angle_dependency_v1.py",
+      "bytes": 9985,
+      "sha256": "2927E4E349EF363E55F1213CD726FC9BF2893A0507B63D09100901D734D3FBC7"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\audit_external_body_angle_task_changes_v1.py",
+      "bytes": 6223,
+      "sha256": "2F9FFF0F109E88D3950F933F9EA76A4731CD1991944532170EF146E4E4CACF21"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\verify_external_conversion_repeat_v1.py",
+      "bytes": 2352,
+      "sha256": "097AB35C0B7AB3288AB213C2B3D770E098B8B603858368754A9DEA27A2C306E4"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\rust\\qangle_schedule_encoder_v1.rs",
+      "bytes": 4742,
+      "sha256": "EEAACF242A46E58D09DBE172925A7CA443DDB52C954FCA4DB8BF44F98A3CB448"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\rust\\schedule_body_qangle_v1.rs",
+      "bytes": 1590,
+      "sha256": "DAFD30F0B0C20BFED65C3467A71FE3FB44E2F35E7104D043F65346AFA65D53A4"
+    }
+  ],
+  "post_cleanup_full_vector_replay": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\external-body-angle-post-cleanup-replay-20261119-v1.json",
+    "bytes": 470,
+    "sha256": "FE43397F5EB885E9968F760B17B6CF4EA54F6FAFD8109AF9D782BAA353F0F18A"
+  }
+}

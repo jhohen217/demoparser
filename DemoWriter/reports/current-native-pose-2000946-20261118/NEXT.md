@@ -1,3 +1,21 @@
+# Installed target 2000947 — external converter rebuilds locomotion in an edited body frame
+
+`EXTERNAL_BODY_FRAME_PROGRESS_2000947.json` is the current checkpoint. **A causal CPU experiment establishes a usable body-frame input to the external converter.** C5 remains byte-identical; no pose repair, seam pass, full converter qualification or promotion is claimed. No CS2 session was opened.
+
+C5's base locomotion still descends from the public EXE. Our timing/Aim/resource successors preserve its existing clip samplers and topologies. A new isolated QAnglePres writer edits the old source body angle while requiring the exact schema decoder, class/serial lifetime, finite canonical components and an explicit decoder-readback error bound. All three components, including roll, are explicit. Four real-parser tests pass. Dirty root library files were not edited; exact build source and local dependency snapshots remain on Dockcase.
+
+**Only pawn152/serial101 body rotation changes at428–459:** +90degrees, then the exact original resident angle is restored at460. Every45,185resident field observation is compared over35labels; all other fields,768events and frame labels are preserved. The first overly strict guard rejected a changed compression flag; its refusal and diagnosis remain. The corrected guard preserves logical packet kinds and admits only the33scheduled frames.
+
+**Locomotion changes, not just Aim.** Complete low2 vectors/topologies cold-decode and re-encode byte-for-byte using the explicitly bound10-bit resource/4-bit mask context. There are108sample-index changes across34labels,36blend-field changes across17labels and32Aim-field changes. Sample times and all opaque suffixes remain unchanged. Named examples rotate inair_n_knife to inair_e_knife, then inair_e_knife to inair_s_knife. Recipes still differ at460/461 after the source angle is restored: continuous graph history matters. A fresh four-thread unchanged baseline conversion is byte-identical across the entire file, supporting causal attribution within this test.
+
+**Next:** derive the correct current-body timeline from original source over the whole required history, with explicit recoil/effective-Aim clocks and grounded/landing/idle initialization rules. Keep original and converted angles distinct. Apply that catalog before the EXE, which can rebuild directional samples/blends together with Aim; then run the existing current-version/timing/resource stages. The90degree probe is diagnostic only. Do not graft isolated windows, change scene yaw after recipe generation, assume raw eye equals effective Aim or claim low2/protocol14155 output is current-build qualified.
+
+Keep C5's full31pair result (5excluded/5uncovered/1outside/20within), all six candidate failures, four braking/two airturn genuine outliers and all130reference ancestry. Continue every graph-clock/pause/DamageReact/old-recoil, body/grip/AWP/knife/action/lifecycle/FP/HUD/economy/skin/map/material/audio/light requirement, normal prediction1, full matches/independent old14055Nuke demos and qualified `upgrade_demo.py` integration/testing/source commits. Thirty resource warnings and black props/light probes remain open. User decides promotion.
+
+After the complete numeric and repeat audits,65temporary files were removed non-forced: redundant probe DEMs, query instructions/raw seed and new PDBs. Actual free space increased195,309,568bytes to308,382,035,968bytes. Compact full-recipe reports, schedules, logs, the original demo and reproducible source/writer inputs remain; the retention manifest records every retired identity and reason. No job remains live.
+
+---
+
 # Installed target 2000947 — live moving and airborne body rules verified
 
 `LIVE_SERVER_ORIENTATION_PROGRESS_2000947.json` is the current checkpoint. **The current body-yaw primitives now pass actual live server observations.** All three owned acquisitions closed normally, restored FPS controls and retained untouched SourceTV recordings. C5 and all130calibration references remain unchanged; no seam failure is waived, no candidate is promoted and the full upgrader goal stays active.
