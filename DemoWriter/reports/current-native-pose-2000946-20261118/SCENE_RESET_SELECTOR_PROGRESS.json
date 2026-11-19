@@ -1,0 +1,694 @@
+{
+  "schema": "scene-reset-selector-source-phase-progress.2000946.v1",
+  "previous": {
+    "path": "D:\\demoparser\\DemoWriter\\reports\\current-native-pose-2000946-20261118\\SCENE_ROTATION_PHASE_PROGRESS.json",
+    "bytes": 47469,
+    "sha256": "5D8AA564150F14169942A3AEBF3E6BCAFF327C4AD064F32E91BDB6613F11DE98"
+  },
+  "candidate": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\opening-known-prefix-cohort-2000946-v4\\candidate.dem",
+    "bytes": 23748977,
+    "sha256": "1C464A1A2795338993C74CCCBD1DD5D19C79C7C6FAD4A61CB2EFD13C43E505D3"
+  },
+  "summary": {
+    "native_runs": 3,
+    "reference_windows": 5,
+    "distinct_source_recordings": 2,
+    "requested_labels": 160,
+    "observed_labels": 160,
+    "all_body_pose_replay_bit_exact_rows": 1267,
+    "eye_source_history_points_bit_exact": 8469,
+    "scene_interpolation_cache_bit_exact_rows": 1199,
+    "secondary_newest_reset_tag_rows": 68,
+    "unmodelled_rows": 0,
+    "source_scene_snapshot_points": 16094,
+    "maximum_source_snapshot_angle_error": 6.314453125355612e-05,
+    "maximum_source_sampled_scene_angle_error": 6.103515625e-05,
+    "maximum_native_setter_angle_error": 0.000335693359375,
+    "source_relative_aim_boundary_pairs": 155,
+    "missing_labels": 0
+  },
+  "native_runs": [
+    {
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\scene-reset-selector-2000946-v1\\result.json",
+        "bytes": 24459852,
+        "sha256": "B675CD31200E84C6CAC83087D74E434B7B2867072EB139F34219BB8EBC573189"
+      },
+      "plan": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\scene-reset-selector-2000946-v1.plan.json",
+        "bytes": 4290,
+        "sha256": "CD9522314987632C0FCDEAFB9C08B636ED2E08493FAEBC0DB50639A6F52EA869"
+      },
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\qangle-independent-pitch-hold-source-2000946-v1\\source-control.dem",
+        "bytes": 894987,
+        "sha256": "0F79E96A83A8F09A177E16A5B0303D1580C7F5B46D091AE1BB1EF8AF9B534B7B"
+      },
+      "owned_process_birth_filetime": 134395233164930444,
+      "rows": 253,
+      "windows": [
+        {
+          "start": 1967,
+          "end": 1998,
+          "accepted_rows": 253,
+          "labels": [
+            1967,
+            1968,
+            1969,
+            1970,
+            1971,
+            1972,
+            1973,
+            1974,
+            1975,
+            1976,
+            1977,
+            1978,
+            1979,
+            1980,
+            1981,
+            1982,
+            1983,
+            1984,
+            1985,
+            1986,
+            1987,
+            1988,
+            1989,
+            1990,
+            1991,
+            1992,
+            1993,
+            1994,
+            1995,
+            1996,
+            1997,
+            1998
+          ],
+          "refusals": {
+            "Fast pose/frame changed across paired reads": 102,
+            "Observation clock changed across paired reads": 6,
+            "Recipe/pose frame/clock changed across paired reads": 26,
+            "Scene histories/output/angles changed across paired reads": 11,
+            "Task wire-state changed across paired reads": 14,
+            "Body pose history and scene buffers changed across paired reads": 12,
+            "Body history/typed recipe/pose changed across paired reads": 1
+          }
+        }
+      ],
+      "audits": {
+        "body-audit": {
+          "report": {
+            "path": "D:\\demoparser\\.scratch\\demo-upgrader\\scene-reset-selector-2000946-v1.body-audit.json",
+            "bytes": 5414467,
+            "sha256": "EDCC5A358E6A1199AAA47A6511B057AED1D6E034574B00659102782E78C7B8C3"
+          },
+          "summary": {
+            "rows": 253,
+            "cache_scene_input_exact": 253,
+            "active_history_source_tick_matches": 3212,
+            "working_input_differences": [
+              {
+                "indices": [
+                  27
+                ],
+                "rows": 253
+              }
+            ],
+            "paused_physical_pose_comparisons": 0,
+            "maximum_paused_child_translation_error": null,
+            "maximum_paused_child_rotation_error_degrees": null,
+            "replay_classifications": {
+              "native_two_snapshot_blend": 249,
+              "exact_history_endpoint": 4
+            },
+            "bit_exact_replay_rows": 253,
+            "supported_replay_rows": 253,
+            "maximum_replay_component_error": 0.0,
+            "maximum_running_child_translation_error": 0.0016352554339068887,
+            "maximum_running_child_rotation_error_degrees": 83.39463253858732
+          }
+        },
+        "eye-audit": {
+          "report": {
+            "path": "D:\\demoparser\\.scratch\\demo-upgrader\\scene-reset-selector-2000946-v1.eye-audit.json",
+            "bytes": 1975021,
+            "sha256": "63A6E75AB12BBC8BC737D8E44E2073F66F8152C5AEB11E7F4F271577357CD0A3"
+          },
+          "summary": {
+            "unmodelled_rows": 0,
+            "cache_time_matches": 253,
+            "rows": 253,
+            "history_points": 1694,
+            "source_tick_value_exact": 1694,
+            "missing_source_tick": 0,
+            "source_mismatches": 0,
+            "prediction_classifications": {
+              "native_delay_bracketed_blend": 229,
+              "native_after_newest_hold": 24
+            },
+            "maximum_supported_angle_error": 2.288818359375e-05,
+            "outside_history_cached_equals_newest": 0
+          }
+        },
+        "scene-audit": {
+          "report": {
+            "path": "D:\\demoparser\\.scratch\\demo-upgrader\\scene-reset-selector-2000946-v1.scene-audit.json",
+            "bytes": 1749913,
+            "sha256": "7A163FD997CF21B41C88F097E28B3115A0C844966D1E2711FC592EDE7D970844"
+          },
+          "summary": {
+            "rows": 253,
+            "replay_classifications": {
+              "native_scene_rotation_blend": 188,
+              "exact_scene_rotation_endpoint": 4,
+              "native_secondary_newest_reset_candidate": 61
+            },
+            "quaternion_bit_exact_rows": 192,
+            "interpolation_cache_rows": 192,
+            "secondary_newest_reset_rows": 61,
+            "unmodelled_rows": 0,
+            "source_snapshot_points": 3212,
+            "source_snapshot_points_within_unchanged_angle_allowance": 3212,
+            "maximum_source_snapshot_angle_error": 6.314453125355612e-05,
+            "maximum_scene_setter_angle_error": 1.52587890625e-05,
+            "within_native_setter_deadband_rows": 253,
+            "failed_old_pose_ring_proxy_rows": 0,
+            "missing_labels": 0
+          }
+        },
+        "combined-audit-v3": {
+          "report": {
+            "path": "D:\\demoparser\\.scratch\\demo-upgrader\\scene-reset-selector-2000946-v1.combined-audit-v3.json",
+            "bytes": 890834,
+            "sha256": "86D1B598D87F37894921DDDA2F9719394030639FD877CB94232AF866956E3A18"
+          },
+          "summary": {
+            "rows": 253,
+            "source_relative_aim_boundary_pairs": 31,
+            "maximum_source_scene_angle_error": 6.103515625e-05,
+            "maximum_native_scene_setter_angle_error": 1.52587890625e-05,
+            "missing_labels": 0
+          }
+        }
+      },
+      "closed_restored_unchanged": true,
+      "cold_combined_audit_byte_identical": true,
+      "cold_duplicate_retired": true
+    },
+    {
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\scene-reset-selector-independent-2000946-v1\\result.json",
+        "bytes": 48947469,
+        "sha256": "D03F047EE064F3C1F1C493E056B1219F5D996E0EE10C57C0F03EB7BB4CB9B95E"
+      },
+      "plan": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\scene-reset-selector-independent-2000946-v1.plan.json",
+        "bytes": 4329,
+        "sha256": "3511B313AA5F63FACDF318D1692755160ACC8AFC53372E5948508A7F70260073"
+      },
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\relative-aim-independent-source-2000946-v1\\source-control.dem",
+        "bytes": 905617,
+        "sha256": "53ABB7C5A561CEB01BEB491B824D28B45C991D0E6A0267225193CAAD03BEAD1A"
+      },
+      "owned_process_birth_filetime": 134395235764221019,
+      "rows": 505,
+      "windows": [
+        {
+          "start": 3108,
+          "end": 3139,
+          "accepted_rows": 252,
+          "labels": [
+            3108,
+            3109,
+            3110,
+            3111,
+            3112,
+            3113,
+            3114,
+            3115,
+            3116,
+            3117,
+            3118,
+            3119,
+            3120,
+            3121,
+            3122,
+            3123,
+            3124,
+            3125,
+            3126,
+            3127,
+            3128,
+            3129,
+            3130,
+            3131,
+            3132,
+            3133,
+            3134,
+            3135,
+            3136,
+            3137,
+            3138,
+            3139
+          ],
+          "refusals": {
+            "Recipe/pose frame/clock changed across paired reads": 23,
+            "Scene histories/output/angles changed across paired reads": 14,
+            "Fast pose/frame changed across paired reads": 104,
+            "Task wire-state changed across paired reads": 18,
+            "Observation clock changed across paired reads": 6,
+            "Body pose history and scene buffers changed across paired reads": 7
+          }
+        },
+        {
+          "start": 3404,
+          "end": 3435,
+          "accepted_rows": 253,
+          "labels": [
+            3404,
+            3405,
+            3406,
+            3407,
+            3408,
+            3409,
+            3410,
+            3411,
+            3412,
+            3413,
+            3414,
+            3415,
+            3416,
+            3417,
+            3418,
+            3419,
+            3420,
+            3421,
+            3422,
+            3423,
+            3424,
+            3425,
+            3426,
+            3427,
+            3428,
+            3429,
+            3430,
+            3431,
+            3432,
+            3433,
+            3434,
+            3435
+          ],
+          "refusals": {
+            "Body pose history and scene buffers changed across paired reads": 12,
+            "Fast pose/frame changed across paired reads": 106,
+            "Observation clock changed across paired reads": 6,
+            "Scene histories/output/angles changed across paired reads": 16,
+            "Task wire-state changed across paired reads": 22,
+            "Recipe/pose frame/clock changed across paired reads": 18
+          }
+        }
+      ],
+      "audits": {
+        "body-audit": {
+          "report": {
+            "path": "D:\\demoparser\\.scratch\\demo-upgrader\\scene-reset-selector-independent-2000946-v1.body-audit.json",
+            "bytes": 10808814,
+            "sha256": "B99E28EF44356F4E25EC458574874CE33AF867FEBBFF546CB69F1B02B5D97E35"
+          },
+          "summary": {
+            "rows": 505,
+            "cache_scene_input_exact": 505,
+            "active_history_source_tick_matches": 6417,
+            "working_input_differences": [
+              {
+                "indices": [
+                  27
+                ],
+                "rows": 505
+              }
+            ],
+            "paused_physical_pose_comparisons": 1,
+            "maximum_paused_child_translation_error": 0.0005937931224100207,
+            "maximum_paused_child_rotation_error_degrees": 25.894474556761345,
+            "replay_classifications": {
+              "native_two_snapshot_blend": 500,
+              "exact_history_endpoint": 5
+            },
+            "bit_exact_replay_rows": 505,
+            "supported_replay_rows": 505,
+            "maximum_replay_component_error": 0.0,
+            "maximum_running_child_translation_error": 0.0022099946189609926,
+            "maximum_running_child_rotation_error_degrees": 57.76007292252849
+          }
+        },
+        "eye-audit": {
+          "report": {
+            "path": "D:\\demoparser\\.scratch\\demo-upgrader\\scene-reset-selector-independent-2000946-v1.eye-audit.json",
+            "bytes": 3939759,
+            "sha256": "C29CE63061FA040301E24ED48A5F9A303E2828A13F297E8983A90B73A2197241"
+          },
+          "summary": {
+            "unmodelled_rows": 0,
+            "cache_time_matches": 505,
+            "rows": 505,
+            "history_points": 3387,
+            "source_tick_value_exact": 3387,
+            "missing_source_tick": 0,
+            "source_mismatches": 0,
+            "prediction_classifications": {
+              "native_delay_bracketed_blend": 467,
+              "native_after_newest_hold": 38
+            },
+            "maximum_supported_angle_error": 3.0517578125e-05,
+            "outside_history_cached_equals_newest": 0
+          }
+        },
+        "scene-audit": {
+          "report": {
+            "path": "D:\\demoparser\\.scratch\\demo-upgrader\\scene-reset-selector-independent-2000946-v1.scene-audit.json",
+            "bytes": 3478765,
+            "sha256": "7F47FDB9886E4DE26C21452C290641102ABAB1010217E075B23892A5EC308BB2"
+          },
+          "summary": {
+            "rows": 505,
+            "replay_classifications": {
+              "native_scene_rotation_blend": 500,
+              "exact_scene_rotation_endpoint": 5
+            },
+            "quaternion_bit_exact_rows": 505,
+            "interpolation_cache_rows": 505,
+            "secondary_newest_reset_rows": 0,
+            "unmodelled_rows": 0,
+            "source_snapshot_points": 6417,
+            "source_snapshot_points_within_unchanged_angle_allowance": 6417,
+            "maximum_source_snapshot_angle_error": 2.0014648441701866e-05,
+            "maximum_scene_setter_angle_error": 1.52587890625e-05,
+            "within_native_setter_deadband_rows": 505,
+            "failed_old_pose_ring_proxy_rows": 0,
+            "missing_labels": 0
+          }
+        },
+        "combined-audit-v3": {
+          "report": {
+            "path": "D:\\demoparser\\.scratch\\demo-upgrader\\scene-reset-selector-independent-2000946-v1.combined-audit-v3.json",
+            "bytes": 1787227,
+            "sha256": "47AA4B3EB840CCAB2DD00ECD373879A8B2719D372129639DE7C0DB897364F0DB"
+          },
+          "summary": {
+            "rows": 505,
+            "source_relative_aim_boundary_pairs": 62,
+            "maximum_source_scene_angle_error": 1.52587890625e-05,
+            "maximum_native_scene_setter_angle_error": 1.52587890625e-05,
+            "missing_labels": 0
+          }
+        }
+      },
+      "closed_restored_unchanged": true,
+      "cold_combined_audit_byte_identical": true,
+      "cold_duplicate_retired": true
+    },
+    {
+      "observation": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\scene-reset-selector-additional-2000946-v1\\result.json",
+        "bytes": 49318384,
+        "sha256": "9D11ACF72F0B7391CEA8A53C30B4C2B42C74B02C6891297C0F0D46BBA9FC88A2"
+      },
+      "plan": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\scene-reset-selector-additional-2000946-v1.plan.json",
+        "bytes": 4572,
+        "sha256": "8284230939D8B2E45E22AE9A633AF8E40A753999FF9AE361E1D4B9E75BA93F9C"
+      },
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\qangle-independent-pitch-hold-source-2000946-v1\\source-control.dem",
+        "bytes": 894987,
+        "sha256": "0F79E96A83A8F09A177E16A5B0303D1580C7F5B46D091AE1BB1EF8AF9B534B7B"
+      },
+      "owned_process_birth_filetime": 134395240737810704,
+      "rows": 509,
+      "windows": [
+        {
+          "start": 1084,
+          "end": 1115,
+          "accepted_rows": 255,
+          "labels": [
+            1084,
+            1085,
+            1086,
+            1087,
+            1088,
+            1089,
+            1090,
+            1091,
+            1092,
+            1093,
+            1094,
+            1095,
+            1096,
+            1097,
+            1098,
+            1099,
+            1100,
+            1101,
+            1102,
+            1103,
+            1104,
+            1105,
+            1106,
+            1107,
+            1108,
+            1109,
+            1110,
+            1111,
+            1112,
+            1113,
+            1114,
+            1115
+          ],
+          "refusals": {
+            "Body pose history and scene buffers changed across paired reads": 10,
+            "Fast pose/frame changed across paired reads": 126,
+            "Observation clock changed across paired reads": 4,
+            "Recipe/pose frame/clock changed across paired reads": 18,
+            "Task wire-state changed across paired reads": 15,
+            "Scene histories/output/angles changed across paired reads": 12
+          }
+        },
+        {
+          "start": 2849,
+          "end": 2880,
+          "accepted_rows": 254,
+          "labels": [
+            2849,
+            2850,
+            2851,
+            2852,
+            2853,
+            2854,
+            2855,
+            2856,
+            2857,
+            2858,
+            2859,
+            2860,
+            2861,
+            2862,
+            2863,
+            2864,
+            2865,
+            2866,
+            2867,
+            2868,
+            2869,
+            2870,
+            2871,
+            2872,
+            2873,
+            2874,
+            2875,
+            2876,
+            2877,
+            2878,
+            2879,
+            2880
+          ],
+          "refusals": {
+            "Body history/typed recipe/pose changed across paired reads": 1,
+            "Body pose history and scene buffers changed across paired reads": 11,
+            "Fast pose/frame changed across paired reads": 133,
+            "Task wire-state changed across paired reads": 26,
+            "Observation clock changed across paired reads": 6,
+            "Recipe/pose frame/clock changed across paired reads": 12,
+            "Scene histories/output/angles changed across paired reads": 3
+          }
+        }
+      ],
+      "audits": {
+        "body-audit": {
+          "report": {
+            "path": "D:\\demoparser\\.scratch\\demo-upgrader\\scene-reset-selector-additional-2000946-v1.body-audit.json",
+            "bytes": 10891664,
+            "sha256": "C067CBDD5A720D1F65C7E8987622BF5D769F9B819F3A3C2E8C51A2DFCCA3BFB6"
+          },
+          "summary": {
+            "rows": 509,
+            "cache_scene_input_exact": 509,
+            "active_history_source_tick_matches": 6465,
+            "working_input_differences": [
+              {
+                "indices": [
+                  27
+                ],
+                "rows": 509
+              }
+            ],
+            "paused_physical_pose_comparisons": 1,
+            "maximum_paused_child_translation_error": 0.0007084941353866565,
+            "maximum_paused_child_rotation_error_degrees": 56.24486845869524,
+            "replay_classifications": {
+              "native_two_snapshot_blend": 505,
+              "exact_history_endpoint": 4
+            },
+            "bit_exact_replay_rows": 509,
+            "supported_replay_rows": 509,
+            "maximum_replay_component_error": 0.0,
+            "maximum_running_child_translation_error": 0.002326182581380596,
+            "maximum_running_child_rotation_error_degrees": 69.76962097737172
+          }
+        },
+        "eye-audit": {
+          "report": {
+            "path": "D:\\demoparser\\.scratch\\demo-upgrader\\scene-reset-selector-additional-2000946-v1.eye-audit.json",
+            "bytes": 3940771,
+            "sha256": "26111532A0D964BED8B6A68F974C1C343667E6EDC665413186D8EB936DD6DF00"
+          },
+          "summary": {
+            "unmodelled_rows": 0,
+            "cache_time_matches": 509,
+            "rows": 509,
+            "history_points": 3388,
+            "source_tick_value_exact": 3388,
+            "missing_source_tick": 0,
+            "source_mismatches": 0,
+            "prediction_classifications": {
+              "native_delay_bracketed_blend": 414,
+              "native_after_newest_hold": 95
+            },
+            "maximum_supported_angle_error": 3.0517578125e-05,
+            "outside_history_cached_equals_newest": 0
+          }
+        },
+        "scene-audit": {
+          "report": {
+            "path": "D:\\demoparser\\.scratch\\demo-upgrader\\scene-reset-selector-additional-2000946-v1.scene-audit.json",
+            "bytes": 3502164,
+            "sha256": "071815819A2FCBEA0BE707A6D89CF69F28A014B9D71ED7718F40A9A394F60F82"
+          },
+          "summary": {
+            "rows": 509,
+            "replay_classifications": {
+              "native_scene_rotation_blend": 498,
+              "exact_scene_rotation_endpoint": 4,
+              "native_secondary_newest_reset_candidate": 7
+            },
+            "quaternion_bit_exact_rows": 502,
+            "interpolation_cache_rows": 502,
+            "secondary_newest_reset_rows": 7,
+            "unmodelled_rows": 0,
+            "source_snapshot_points": 6465,
+            "source_snapshot_points_within_unchanged_angle_allowance": 6465,
+            "maximum_source_snapshot_angle_error": 5.8417968745061444e-05,
+            "maximum_scene_setter_angle_error": 0.000335693359375,
+            "within_native_setter_deadband_rows": 509,
+            "failed_old_pose_ring_proxy_rows": 5,
+            "missing_labels": 0
+          }
+        },
+        "combined-audit-v3": {
+          "report": {
+            "path": "D:\\demoparser\\.scratch\\demo-upgrader\\scene-reset-selector-additional-2000946-v1.combined-audit-v3.json",
+            "bytes": 1800794,
+            "sha256": "12A15D7988EFE4BA4A605FFF0AB7E826E90370820CDA4C4143DD0542720BD738"
+          },
+          "summary": {
+            "rows": 509,
+            "source_relative_aim_boundary_pairs": 62,
+            "maximum_source_scene_angle_error": 6.103515625e-05,
+            "maximum_native_scene_setter_angle_error": 0.000335693359375,
+            "missing_labels": 0
+          }
+        }
+      },
+      "closed_restored_unchanged": true,
+      "cold_combined_audit_byte_identical": true,
+      "cold_duplicate_retired": true
+    }
+  ],
+  "source_manifest": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\scene-reset-source-checkpoint-files-2000946-v1.json",
+    "bytes": 5230,
+    "sha256": "171DE12F05DC1EC567B7A3E38577FFC96904B5E7F01D969367C894270951503C"
+  },
+  "tests": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\scene-reset-focused-tests-2000946-v1.json",
+    "bytes": 1539,
+    "sha256": "BA8A3A10EDDF73D3858BEB040E51A9E7D4847817D3337B9DE65E6FB9DAF1EB29"
+  },
+  "focused_tests_passed": 67,
+  "static_scene_reset_profile_rederived_exactly": true,
+  "retirement_manifest": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\scene-reset-retirement-2000946-v1.manifest.json",
+    "bytes": 4534,
+    "sha256": "37F11F40A8EB0D163469E037FCA5245D43CD26F4BC62AE0A4CB7051D1F2A8FB9"
+  },
+  "retired_raw_parent_bytes": 126207360,
+  "retired_cold_duplicate_bytes": 4478855,
+  "drive_d_free_bytes_after_cleanup": 318010974208,
+  "dataset_v4_diagnostic": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-sampled-phase-dataset-2000946-v1.integration.json",
+    "bytes": 11740,
+    "sha256": "2F867B562371CFB2FBBAF3AC0A2A555FC15FB4953004B45949363788AD3FC758"
+  },
+  "dataset_v5_integration": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-sampled-phase-dataset-2000946-v2.integration.json",
+    "bytes": 11743,
+    "sha256": "45D1AF785AC20177BF936DF8F01F55FCCCD4790B9BEBE58BC794D288EC1F785B"
+  },
+  "findings": [
+    "The missing1992..1998 labels were a reader assumption failure. Native b0ca30 writes a context index directly to the last-selector and calls virtual20; concrete a00400 reads that context newest snapshot and invokes the apply callback. Interpolation af4080 instead writes phase-minus-one. Applying the latter encoding to every selector was incorrect. No third history was added.",
+    "Reader v33/v6 captures both actual allocated scene contexts and the selector from the original paired80-byte header. It preserves the complete retained-handle, body/eye/recipe/typed component/prediction/pose/clock checks and all native metrics. It never calls a native function or mutates the game. Unknown selectors stay unsupported in the replay model, without being hidden from capture.",
+    "All five32-label reference windows are present across two original recordings. All1267 body-history rows replay bit-exactly and every8469 eye-history point matches original explicit server ticks and float32 values. All1267 direct network eye inputs match the original recipe packet at float32 precision; current cache timestamps, named scene fields, parent identity and procedural geometry controls are checked again.",
+    "The1199 primary interpolation cache quaternion channels are bit-exact. The68 selector1 rows agree with the actual newest secondary source snapshot and the unchanged native setter bound. They are not counted as bit-exact interpolation-cache replay, and an actual reset call was not instrumented or observed. All16094 active scene snapshot references match original source body-angle values within the unchanged8*2^-16 angle primitive allowance.",
+    "Original source body angles are independently sampled using actual scene endpoints/fraction or the newest secondary snapshot tick. Native scene angles and measured bones are checks, never input values for grouping. The maximum original-source sampler discrepancy is0.00006103515625 degrees. Native setter input/stored-angle differences reach0.000335693359375 degrees, within the binary0.0010000000474974513 deadband. No seam tolerance was widened.",
+    "The pilot scene audit v2 had a nested-history parsing bug. Version3 restores the exact v1 single-context helper. AST regression proves its numerical admission main is unchanged apart from the schema string. The original failed source and sealed capture plan remain; the stronger combined phase v3 additionally restores direct-source-eye, geometry/cache and loaded named-scene controls from the earlier combined audit.",
+    "The complete component motion join admits all505 independent samples and64 labels. Dataset v5 cold-recomputes every source sample and bins relative Aim over exactly the same actual observed interval as the unchanged four native metrics. The62 boundary rows have53 eligible pairs, eight unchanged seek-settling exclusions and the unchanged recent eye-jump exclusion at3409. The3120>3121 source rate is3.9544720438561223 degrees/observer tick; its69.480337418212-unit eye-target step and every other raw metric remain intact. This is an integration diagnostic, not the full207-pair independent gate.",
+    "All three complete combined phase audits cold-replay byte-identically.67 focused tests pass, including one-bit direct-source mutation rejection, missing original-source values, incorrect source/native provenance, retained context completeness, parser equivalence, no bone-error conditioning, interval mismatch and preserved exclusions.",
+    "After complete same-source/same-window replacements passed, five obsolete raw graph-field parents were retired. Compact receipts preserve original metadata, all paused samples, non-graph row metrics, raw-row fingerprints, raw identities and replacement bindings. Original demos, current canonical native parents, full compact audits, source changes and baseline/9-window independent body-history evidence remain. Three byte-identical temporary cold duplicates were removed. All scratch remains on Dockcase.",
+    "No fresh candidate test, calibration seal, changed C1 bytes, gate threshold change, source label offset, full conversion qualification or promotion is claimed. The original205/207 failure, exclusion3409, C1 13/19 result and207/19 scopes stay unchanged."
+  ],
+  "next_steps": [
+    "Bind native-candidate and original-source roles before sealing the replacement gate. Current body-history v6, eye v7, scene v3 and combined phase v3 are genuine-reference diagnostics. Converted observations must require an original-source motion/epoch proof, preserve original source/candidate CNET clock correspondence and query original14055 angle fields. Do not condition candidate acceptance on its own potentially wrong converted angles. Extend auditors and tests without weakening original source checks.",
+    "Integrate the source-sampled dataset v5 API into versioned calibrator/comparer/design tools, including the phase proof for each full observation and all original/candidate roles. Preserve four raw metric families, source eligibility and jump lookback, six Aim bins,30/80 floors,factor1.1,dimensional allowances and full207/19 scopes.",
+    "Recapture the required genuine calibration windows with the complete both-history collector, freeze policy/calibration, record or choose a fresh source preflighted for all207 eligible required pairs, then collect independent native validation. Only after that passes, run unchanged C1 across all19 focus pairs. No omitted helpers, fitted shifts or discarded failures.",
+    "Continue original body/weapon/source fidelity and accuracy, grip/AWP/SAS-knife/entry history, unresolved opening/prefix/clip-time/topology/opaque recipe generation, first-person gaps and HUD, all weapon/mechanic/economy/skin/map/model/material/audio/renderer requirements. ERROR repair remains integrated; broad black-prop/lighting and renderer checks are open.",
+    "Integrate only qualified stages into upgrade_demo.py, test full playback/seeks/events/weapons/poses/presentation on r22 and independent old de_nuke14055/header10231 matches, test and commit source, then obtain the user promotion decision. The full goal remains unchanged."
+  ],
+  "retention_reason": "Keep the three current full native parents, original controls, compact audits and original DEMs for cold replay. Retired predecessors have exact replacement and retirement receipts; historical references are preserved as historical identities. Do not require a retired raw parent for the current qualifier. Remove new raw frames/full dumps/runtime copies when measured replacements qualify; no such frame/runtime products were created here.",
+  "frames_saved": 0,
+  "dll_injection": false,
+  "engine_function_calls": 0,
+  "process_memory_writes": 0,
+  "all_owned_sessions_closed": true,
+  "source_clock_offset_fitted": false,
+  "seam_limits_changed": false,
+  "candidate_run": false,
+  "reset_call_observed": false,
+  "setter_hysteresis_replayed": false,
+  "source_body_pose_accuracy_qualified": false,
+  "new_seam_gate_qualified": false,
+  "conversion_qualified": false,
+  "promoted": false,
+  "goal_status": "active"
+}
