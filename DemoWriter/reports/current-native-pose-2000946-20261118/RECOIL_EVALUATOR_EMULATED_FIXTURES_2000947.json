@@ -1,0 +1,394 @@
+{
+  "schema": "recoil-evaluator-machine-code-regression-fixtures.2000947.v1",
+  "oracle_comparison": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\recoil-evaluator-oracle-2000947-v2.comparison.json",
+    "bytes": 521216,
+    "sha256": "69F535BA8E61A3F05ED6E9673DC40BB9E5E31427EED6A59F4EDE370EFAF0835F"
+  },
+  "selection": "Fixed case indices spanning zero,cutoff,native bases,velocity,clamp,cache boundary,extrapolation and both scale flags",
+  "maximum_wrapped_component_error_degrees": 0.002,
+  "math_import_substitution": true,
+  "native_game_capture": false,
+  "rows": [
+    {
+      "case_index": 0,
+      "angle": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "velocity": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ticks": 0,
+      "doubled": false,
+      "emulated_angle": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "case_index": 2,
+      "angle": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "velocity": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ticks": 0.25,
+      "doubled": false,
+      "emulated_angle": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "case_index": 26,
+      "angle": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "velocity": [
+        10.0,
+        -20.0,
+        5.0
+      ],
+      "ticks": 0,
+      "doubled": false,
+      "emulated_angle": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "case_index": 52,
+      "angle": [
+        0.02,
+        0.0,
+        0.0
+      ],
+      "velocity": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ticks": 0,
+      "doubled": false,
+      "emulated_angle": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "case_index": 78,
+      "angle": [
+        0.02,
+        0.0,
+        0.0
+      ],
+      "velocity": [
+        10.0,
+        -20.0,
+        5.0
+      ],
+      "ticks": 0,
+      "doubled": false,
+      "emulated_angle": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "case_index": 104,
+      "angle": [
+        0.04,
+        0.0,
+        0.0
+      ],
+      "velocity": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ticks": 0,
+      "doubled": false,
+      "emulated_angle": [
+        0.03999999538064003,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "case_index": 130,
+      "angle": [
+        0.04,
+        0.0,
+        0.0
+      ],
+      "velocity": [
+        10.0,
+        -20.0,
+        5.0
+      ],
+      "ticks": 0,
+      "doubled": false,
+      "emulated_angle": [
+        0.03999999538064003,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "case_index": 156,
+      "angle": [
+        0.8010611,
+        0.028805256,
+        0.0
+      ],
+      "velocity": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ticks": 0,
+      "doubled": false,
+      "emulated_angle": [
+        0.8010610938072205,
+        0.028805261477828026,
+        2.6057649094024526e-11
+      ]
+    },
+    {
+      "case_index": 158,
+      "angle": [
+        0.8010611,
+        0.028805256,
+        0.0
+      ],
+      "velocity": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ticks": 0.25,
+      "doubled": false,
+      "emulated_angle": [
+        0.7065271735191345,
+        0.02540588565170765,
+        -2.8045240014762385e-06
+      ]
+    },
+    {
+      "case_index": 208,
+      "angle": [
+        0.38133082,
+        -0.01059699,
+        0.0
+      ],
+      "velocity": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ticks": 0,
+      "doubled": false,
+      "emulated_angle": [
+        0.38133081793785095,
+        -0.010596989654004574,
+        -3.2569600228599116e-12
+      ]
+    },
+    {
+      "case_index": 236,
+      "angle": [
+        0.38133082,
+        -0.01059699,
+        0.0
+      ],
+      "velocity": [
+        10.0,
+        -20.0,
+        5.0
+      ],
+      "ticks": 0.25,
+      "doubled": false,
+      "emulated_angle": [
+        0.33786892890930176,
+        -0.08509122580289841,
+        0.019165685400366783
+      ]
+    },
+    {
+      "case_index": 260,
+      "angle": [
+        20.0,
+        -10.0,
+        5.0
+      ],
+      "velocity": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ticks": 0,
+      "doubled": false,
+      "emulated_angle": [
+        20.000001907348633,
+        -9.999999046325684,
+        5.0
+      ]
+    },
+    {
+      "case_index": 312,
+      "angle": [
+        120.0,
+        -120.0,
+        100.0
+      ],
+      "velocity": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ticks": 0,
+      "doubled": false,
+      "emulated_angle": [
+        89.0,
+        -89.00001525878906,
+        89.00006103515625
+      ]
+    },
+    {
+      "case_index": 338,
+      "angle": [
+        120.0,
+        -120.0,
+        100.0
+      ],
+      "velocity": [
+        10.0,
+        -20.0,
+        5.0
+      ],
+      "ticks": 0,
+      "doubled": false,
+      "emulated_angle": [
+        89.0,
+        -89.00001525878906,
+        89.00006103515625
+      ]
+    },
+    {
+      "case_index": 364,
+      "angle": [
+        1000.0,
+        200.0,
+        -300.0
+      ],
+      "velocity": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ticks": 0,
+      "doubled": false,
+      "emulated_angle": [
+        89.0,
+        89.00001525878906,
+        -89.00006103515625
+      ]
+    },
+    {
+      "case_index": 390,
+      "angle": [
+        1000.0,
+        200.0,
+        -300.0
+      ],
+      "velocity": [
+        10.0,
+        -20.0,
+        5.0
+      ],
+      "ticks": 0,
+      "doubled": false,
+      "emulated_angle": [
+        89.0,
+        89.00001525878906,
+        -89.00006103515625
+      ]
+    },
+    {
+      "case_index": 416,
+      "angle": [
+        0.38133081793785095,
+        -0.010596989654004574,
+        0.0
+      ],
+      "velocity": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ticks": 0,
+      "doubled": false,
+      "emulated_angle": [
+        0.38133081793785095,
+        -0.010596989654004574,
+        -3.2569600228599116e-12
+      ]
+    },
+    {
+      "case_index": 442,
+      "angle": [
+        0.38133081793785095,
+        0.023428793996572495,
+        0.0
+      ],
+      "velocity": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ticks": 0,
+      "doubled": false,
+      "emulated_angle": [
+        0.38133084774017334,
+        0.023428793996572495,
+        -6.513920045719823e-12
+      ]
+    },
+    {
+      "case_index": 467,
+      "angle": [
+        0.38133081793785095,
+        0.023428793996572495,
+        0.0
+      ],
+      "velocity": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ticks": 4096,
+      "doubled": true,
+      "emulated_angle": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ]
+}

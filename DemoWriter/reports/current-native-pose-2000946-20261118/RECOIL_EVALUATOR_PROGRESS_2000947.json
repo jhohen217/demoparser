@@ -1,0 +1,129 @@
+{
+  "schema": "final-recoil-evaluator-progress.2000947.v1",
+  "saved_at_unix_ns": 1795087038437017600,
+  "goal_status": "active",
+  "previous_goal_turn": "progress:0c2df799 recoil integration cache/native conditional clock qualification",
+  "current_goal_turn": "progress:final explicit-time recoil evaluator port,server static mapping,468case x64 oracle,24source-row diagnostic,36tests,temporary dependency-cache cleanup",
+  "prior_checkpoint": {
+    "path": "D:\\demoparser\\DemoWriter\\reports\\current-native-pose-2000946-20261118\\RECOIL_CACHE_CLOCK_PROGRESS_2000947.json",
+    "bytes": 5596,
+    "sha256": "7B23DBCB57A5218D04222038830C645D880B6A38DCD58A1665BAA8A0794DFDEF"
+  },
+  "evidence": [
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\recoil-evaluator-port-static-2000947-v1.json",
+      "bytes": 234803,
+      "sha256": "8C2C8AA903508D40C7B6406516464C0C0EB8500E8586C1BB57228B8AD8C22680"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\recoil-evaluator-oracle-2000947-v1.policy.json",
+      "bytes": 101584,
+      "sha256": "B034066F53A4382F527EF95EEC2ED55092FC9ECBD36D4B3C06F5CC4D4D95DEE6"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\recoil-evaluator-oracle-2000947-v1.refusal.json",
+      "bytes": 854,
+      "sha256": "FE2744D7D6D7FF6F44DCD5073B02D02ACFEA4299DDC25D986C50FBEF8CD6D2E4"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\recoil-evaluator-oracle-2000947-v2.policy.json",
+      "bytes": 102430,
+      "sha256": "8E91A779A9FE8958FC8E4EC4748FED5EFE0F726486C763681FA1FF616FA61BC5"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\recoil-evaluator-oracle-2000947-v2.comparison.json",
+      "bytes": 521216,
+      "sha256": "69F535BA8E61A3F05ED6E9673DC40BB9E5E31427EED6A59F4EDE370EFAF0835F"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\recorded-recoil-aim-clock-hypothesis-2000947-v1.json",
+      "bytes": 45703,
+      "sha256": "EA3D9D810CBF162E62552456C8C082076933E61A156FB8324035434B357FA6AF"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\recoil-oracle-pip-cache-retirement-2000947-v1.json",
+      "bytes": 2207,
+      "sha256": "8531236188249EFEF6C865B75F30B4762A48D9F8CFBC026A3E6DC0A0B79D680A"
+    }
+  ],
+  "fixture": {
+    "path": "D:\\demoparser\\DemoWriter\\reports\\current-native-pose-2000946-20261118\\RECOIL_EVALUATOR_EMULATED_FIXTURES_2000947.json",
+    "bytes": 6678,
+    "sha256": "D674F48D314533B3B6E70DB3BC7462A32FDE09CF6BD0AA695EF92F1D70343A00"
+  },
+  "oracle_cases": 468,
+  "oracle_passed": 468,
+  "oracle_fixed_tolerance_degrees": 0.002,
+  "oracle_maximum_wrapped_component_error_degrees": 0.00128173828125,
+  "actual_native_trig_bit_exactness_qualified": false,
+  "native_final_evaluator_capture_qualified": false,
+  "server_getter_explicit_plus_one_proved": true,
+  "client_server_paired_instruction_positions": 534,
+  "client_server_coefficient_pairs": 7,
+  "zero_normalization_runtime_fallback": "unqualified;port and oracle refuse",
+  "source_clock_policy": "packet_server_tick_plus_one_unqualified",
+  "source_summary": {
+    "pitch": {
+      "rows": 24,
+      "generated_exact": 24,
+      "generated_maximum_absolute_counts": 0,
+      "eye_only_exact": 18,
+      "eye_only_maximum_absolute_counts": 583
+    },
+    "yaw": {
+      "rows": 24,
+      "generated_exact": 21,
+      "generated_maximum_absolute_counts": 1,
+      "eye_only_exact": 16,
+      "eye_only_maximum_absolute_counts": 21
+    }
+  },
+  "source_packet_world_clock_binding_qualified": false,
+  "source_damage_react_bypass_qualified": false,
+  "source_pause_inputs_observed": false,
+  "old_build_recoil_transfer_qualified": false,
+  "nonzero_velocity_native_cache_domain_qualified": false,
+  "tests": {
+    "passed": 36,
+    "exit_code": 0,
+    "added_module": "test_recoil_evaluator_values_2000947_v1",
+    "existing_modules": "same seven Aim/recoil modules as prior checkpoint"
+  },
+  "native_runs_this_turn": 0,
+  "live_jobs": [],
+  "frames_saved": 0,
+  "game_dll_loaded": false,
+  "game_processes_opened": 0,
+  "canonical_oracle_runtime": {
+    "version": "2.1.4",
+    "root": "D:\\demoparser\\.scratch\\demo-upgrader\\python-oracle-deps-py312-v1",
+    "library": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\python-oracle-deps-py312-v1\\unicorn\\lib\\unicorn.dll",
+      "bytes": 9598976,
+      "sha256": "010D85DCE84B8F6FFAEC3D5420F1B5F7768F859EB831BE574C7DA23E656EE8F1"
+    },
+    "requirements": {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\requirements-recoil-oracle.txt",
+      "bytes": 15,
+      "sha256": "56BCE36AF734E3B9AEFF2BE4301BBC2A2C2B58EA1EA1E6EE6E792DB84F96FBD4"
+    },
+    "reason": "Current reproducible CPU-only machine-code oracle;temporary wheel/HTTP cache retired"
+  },
+  "freed_temporary_pip_cache_bytes": 15989790,
+  "candidate_unchanged": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\earlier-source-body-candidate-2000947-v1\\candidate.dem",
+    "bytes": 23749399,
+    "sha256": "6A3D2DE2575A931C4D652C081860086682E2D3717D4F2B49E03C484E612A4756"
+  },
+  "full130_19_207_results_unchanged": true,
+  "whole_converter_qualified": false,
+  "promoted": false,
+  "next_steps": [
+    "Bind source packet/world/generation clocks and actual source pause inputs;resolve DamageReact bypass",
+    "Qualify old-build recoil field semantics and native/source Aim generation before emitting fields",
+    "Validate generated poses on independent current recordings and original old-demo seams",
+    "Complete all original source animation/body/weapon/action/lifecycle/FP/HUD/economy/skin/map/material/audio/lighting rules",
+    "Qualify prediction1,full playback/seeks/events and independent old matches;integrate upgrade_demo.py and commit source",
+    "User decides promotion after complete qualification"
+  ]
+}
