@@ -1,0 +1,367 @@
+{
+  "schema": "recoil-generation-clock-progress.2000947.v1",
+  "date": "2026-11-19",
+  "previous_goal_turn": "Progress: committed c67610c8 and proved external body-frame recipe dependency",
+  "goal_status": "active",
+  "full_upgrader_qualified": false,
+  "promoted": false,
+  "previous_checkpoint": {
+    "path": "D:\\demoparser\\DemoWriter\\reports\\current-native-pose-2000946-20261118\\EXTERNAL_BODY_FRAME_PROGRESS_2000947.json",
+    "bytes": 9817,
+    "sha256": "92B29307FF51067367EE18E31DB4678A9D6AA63782CF4B0925459C140F20B16A"
+  },
+  "candidate": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\window-precache-path-repair-2000947-v1\\candidate.dem",
+    "bytes": 23750717,
+    "sha256": "F97D82CB909111BC7F6730A63FEAA672E2C067A493DE10C10D39BA5B3CDA23B5"
+  },
+  "candidate_unchanged": true,
+  "profile": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\live-server-recoil-profile-2000947-v1.json",
+    "bytes": 53473,
+    "sha256": "C43DF57411759EF699279C15FEB3C1D363C530BF91F32CF8D7E5A4E8B80C706F"
+  },
+  "static_producer": {
+    "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\prepare_live_server_recoil_2000947_v1.py",
+    "bytes": 3811,
+    "sha256": "51C86C54E46E259D3094170427BFA2411579BBBE696D3FE5C36299058CB7F7C1"
+  },
+  "server_clock_binding": {
+    "global_tick_slot": "gpGlobals+0x44",
+    "global_fraction_slot": "gpGlobals+0x50",
+    "owner_world": "AimPunchServices+0x38 pawn -> identity+0x38",
+    "main_world_rules_global": "server+0x219e6f0",
+    "rules_primary_vtable": "server+0x18b4ec0",
+    "rules_virtual_slot": "0x370",
+    "rules_target": "server+0xdd9e40",
+    "rules_pause_fields": {
+      "total_ticks": "0xc0",
+      "start_tick": "0xc4",
+      "paused": "0xc8"
+    },
+    "server_getter_tick_increment": 1,
+    "damage_bypass": "owned DamageReact service member+0x50 !=0",
+    "server_recoil_pointer_in_pawn": "0xe50",
+    "server_damage_pointer_in_pawn": "0xe60"
+  },
+  "first_acquisition": {
+    "control": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\live-server-recoil-control-2000947-v1\\result.json",
+      "bytes": 5310997,
+      "sha256": "5AC45496C9CB18F9EAEFC822D997D601ACDB3D6CEAE01DC0F9421F3099D1FF9F"
+    },
+    "plan": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\live-server-recoil-control-2000947-v1.plan.json",
+      "bytes": 2813,
+      "sha256": "BEBE87AB274350D3D9CA6F0700232024716FFAB6AAC34C0D0484C9590AF96142"
+    },
+    "comparison": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\live-server-recoil-comparison-2000947-v1.json",
+      "bytes": 2356801,
+      "sha256": "2DA082EBCC998024D395EA7648A9C0F3D5981116D7C2C357DC1D12865E4312B7"
+    },
+    "recorded_demo": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\live-server-recoil-control-2000947-v1\\source-control.dem",
+      "bytes": 739908,
+      "sha256": "76117BF1D608EEBB5CE551158D7C8C999A461FAE1806E2DBB35B0E8A03326091"
+    },
+    "observations": 1274,
+    "mismatches": 31,
+    "maximum_error": 0.38155484199523926,
+    "state": "FAILED same-snapshot base hypothesis; all31firing-transition failures retained",
+    "coverage_floors_pass": true
+  },
+  "retrospective_diagnostic": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\live-server-recoil-prior-tick-diagnostic-2000947-v1.json",
+    "bytes": 339198,
+    "sha256": "CB3CE074294E66E79DBFC1DF245DE8A6C090A45618127AF616298B45AD95EDA7"
+  },
+  "fresh_acquisition": {
+    "control": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\live-server-recoil-control-2000947-v2\\result.json",
+      "bytes": 5722342,
+      "sha256": "3EB6E311AB941BA7E804A2227FF3110AE7D7C2703942C84B4AD20ED52D0E2D9E"
+    },
+    "plan": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\live-server-recoil-control-2000947-v2.plan.json",
+      "bytes": 4623,
+      "sha256": "9C418F58B62680CE2BBB3FC5166AB140951A32C7FBCC835132089D3672ED5CE3"
+    },
+    "comparison": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\live-server-recoil-comparison-2000947-v2.json",
+      "bytes": 2532182,
+      "sha256": "9621ECC66CA173744489DE3AC333BDB9AE605E4AB3316033C4849C1B24DE2650"
+    },
+    "recorded_demo": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\live-server-recoil-control-2000947-v2\\source-control.dem",
+      "bytes": 742233,
+      "sha256": "B418BE74E350EAC93DC19E989D9F4808356FD1D94318CF2AFECA91857B634012"
+    },
+    "observations": 1377,
+    "eligible": 1236,
+    "nonzero_recoil": 392,
+    "mismatches": 0,
+    "excluded_missing_immediately_prior_observed_tick": 141,
+    "maximum_error": 1.9073486328125e-06,
+    "coverage_floors_pass": true,
+    "per_case": [
+      {
+        "case": "standing_1",
+        "observations": 240,
+        "eligible": 225,
+        "nonzero_recoil": 71,
+        "mismatches": 0,
+        "maximum_error": 1.9073486328125e-06,
+        "exclusion_counts": {
+          "outside_declared_model_domain: Immediately preceding observed server tick required; missing input history is not inferred": 15
+        }
+      },
+      {
+        "case": "standing_-1",
+        "observations": 231,
+        "eligible": 208,
+        "nonzero_recoil": 69,
+        "mismatches": 0,
+        "maximum_error": 1.9073486328125e-06,
+        "exclusion_counts": {
+          "outside_declared_model_domain: Immediately preceding observed server tick required; missing input history is not inferred": 23
+        }
+      },
+      {
+        "case": "moving_1",
+        "observations": 231,
+        "eligible": 214,
+        "nonzero_recoil": 65,
+        "mismatches": 0,
+        "maximum_error": 9.5367431640625e-07,
+        "exclusion_counts": {
+          "outside_declared_model_domain: Immediately preceding observed server tick required; missing input history is not inferred": 17
+        }
+      },
+      {
+        "case": "moving_-1",
+        "observations": 212,
+        "eligible": 169,
+        "nonzero_recoil": 51,
+        "mismatches": 0,
+        "maximum_error": 1.9073486328125e-06,
+        "exclusion_counts": {
+          "outside_declared_model_domain: Immediately preceding observed server tick required; missing input history is not inferred": 43
+        }
+      },
+      {
+        "case": "crouched_1",
+        "observations": 241,
+        "eligible": 225,
+        "nonzero_recoil": 71,
+        "mismatches": 0,
+        "maximum_error": 1.9073486328125e-06,
+        "exclusion_counts": {
+          "outside_declared_model_domain: Immediately preceding observed server tick required; missing input history is not inferred": 16
+        }
+      },
+      {
+        "case": "crouched_-1",
+        "observations": 222,
+        "eligible": 195,
+        "nonzero_recoil": 65,
+        "mismatches": 0,
+        "maximum_error": 1.9073486328125e-06,
+        "exclusion_counts": {
+          "outside_declared_model_domain: Immediately preceding observed server tick required; missing input history is not inferred": 27
+        }
+      }
+    ],
+    "state": "PASS in the fixed declared current live domain"
+  },
+  "source_binding": {
+    "report": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\live-server-recoil-source-binding-2000947-v1\\binding.json",
+      "bytes": 5565071,
+      "sha256": "4351B9FDF1AA85400F7C1F373D1EB3BE39B8A233C7A3FDCE97CCC94FF913F6A5"
+    },
+    "all_observations": 1377,
+    "mismatches": 0,
+    "maximum_error": 1.9073486328125e-06,
+    "source_current_bases_exact": 1377,
+    "source_current_eye_exact": 1377,
+    "recorded_ak_fire_events": 36,
+    "source_packets": 1518,
+    "packet_server_tick_join_exact": true,
+    "offset_fitted": false,
+    "network_world_group_ids": [
+      2
+    ],
+    "actual_owner_world_ids": [
+      0
+    ]
+  },
+  "conclusion": "Current packet eye/pause inputs plus immediately preceding server-tick packet recoil bases, evaluated at current actual server tick+1, reproduce the observed server animation Aim in this owner-world0/fraction0/no-damage/no-pause control. Applying latest same-packet bases is wrong at firing transitions; it is a generation-order problem, not a fitted tick offset.",
+  "tests": {
+    "focused_tests_passed": 18,
+    "native_regression_fixture": {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\fixtures\\live_server_recoil_2000947_v2.json",
+      "bytes": 35194,
+      "sha256": "8CEA33C8D1317407BA1093594DCEEE5FBB4FE00CF0A8E71DA71A04DB9858258C"
+    },
+    "fixture_rows": 12,
+    "fixture_role": "Tests only; never builder inputs or calibration"
+  },
+  "source_files": [
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\prepare_live_server_recoil_2000947_v1.py",
+      "bytes": 3811,
+      "sha256": "51C86C54E46E259D3094170427BFA2411579BBBE696D3FE5C36299058CB7F7C1"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\live_server_recoil_values_2000947_v1.py",
+      "bytes": 1220,
+      "sha256": "B251F03ED0475377A86699E42D1F47235C2F9675ACAD7F4243100B0677D6EEA1"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\live_server_recoil_values_2000947_v2.py",
+      "bytes": 1550,
+      "sha256": "D61547CAD1D5397C0503FA4C63DDE04C99E9C2AE8C4D39C7F21ABC5EC7FED412"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\audit_live_server_recoil_2000947_v1.py",
+      "bytes": 6935,
+      "sha256": "BDBACB849E19EF4678972C3373A049378994C569BD19FF9827326F3320C4DE0B"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\audit_live_server_recoil_2000947_v2.py",
+      "bytes": 5500,
+      "sha256": "92432AFE0397314F3D0D9B4B394289F3EBC3F929B8E43CBC9FC7B51AD8925628"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\audit_live_server_recoil_source_binding_2000947_v1.py",
+      "bytes": 10122,
+      "sha256": "11158EB1AFF9F09608BAFC2BBF6C71E1AE4586A2F06FAD3998A81F0C2A653752"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\test_live_server_recoil_values_2000947_v1.py",
+      "bytes": 1832,
+      "sha256": "BA41E832A863001D8E1C11D7094DEE96F1CA52D412810C5F0A0DB48CEAF5F220"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\test_live_server_recoil_values_2000947_v2.py",
+      "bytes": 2139,
+      "sha256": "53681084432E32A9D78F396925C8C82871F33C37CC0B41A30ACD08FF30BB446F"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_live_server_recoil_2000947_v1.py",
+      "bytes": 5526,
+      "sha256": "E52F75EB917C79233FE6C36E3357881987DD793E0EB0FF7BC79E2BF5670AEA75"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\capture_live_server_recoil_2000947_v1.py",
+      "bytes": 5396,
+      "sha256": "AC4C09F09B9958E73FDFF5F15F724F01899A91FD262852ABFE30793F1C0BC4B4"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\capture_live_server_recoil_2000947_v2.py",
+      "bytes": 6166,
+      "sha256": "204E053B43DEBD6CE6D85EC51B930EC00B5973024E5AE139B7C707C998E57AB3"
+    }
+  ],
+  "post_cleanup_replay": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\live-server-recoil-post-cleanup-replay-2000947-v1.json",
+    "bytes": 303,
+    "sha256": "3E64ACBE590C4FDD94E3A141338E3387D585E6594D5369DA540297B26203C883"
+  },
+  "cleanup": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\live-server-recoil-retention-2000947-v1.json",
+    "bytes": 11326,
+    "sha256": "B0DAB978EACD4950D5AD54B3FFF04AD06FC010DAC6DFCF140C9B8DD7194F6CEC"
+  },
+  "retention": {
+    "canonical_native_records_bytes": 11033339,
+    "canonical_source_demos_bytes": 1482141,
+    "reason": "Both closed paired acquisitions, untouched SourceTV recordings, complete comparisons, source catalogs and failed hypothesis are required for cold input/clock/model replay. No compact replacement for raw paired owner/RTTI/service/state records is claimed. Twenty query instructions were retired after their exact definitions and compact values were checked. No frames or copied runtimes were generated."
+  },
+  "native_execution": {
+    "runs": 2,
+    "owned_sessions_closed": true,
+    "all_exit_codes_zero": true,
+    "fps_controls_restored": true,
+    "runtime_and_sources_unchanged": true,
+    "launch_options": [
+      "-insecure",
+      "-nosound",
+      "-windowed",
+      "-w",
+      "1136",
+      "-h",
+      "640"
+    ],
+    "dll_injection": false,
+    "process_writes": 0,
+    "engine_calls": 0,
+    "frames_saved": 0,
+    "peer_checked_readonly": true,
+    "peer_thread": "01a1a79a-82be-72e0-85dd-8b0447740a3d",
+    "peer_status": "notLoaded/completed",
+    "no_peer_messages": true,
+    "actual_process_and_NetCon31397_checks_clear": true,
+    "no_jobs_live": true
+  },
+  "limitations": [
+    "Observed current-build unpaused owner-world0, fraction0 and damage-bypass-inactive domain only.",
+    "Actual pause/damage transitions, nonzero owner worlds and angle wrapping still need their required qualification.",
+    "The network m_nWorldGroupID was2 while identity owner-world was0; do not substitute the network field into this clock branch.",
+    "This binds current SourceTV inputs to current server Aim; old14055 source recoil transfer and complete graph generation/pose accuracy are not qualified.",
+    "The external EXE still emits old low2/protocol14155; current-format successors and one-pass history are required."
+  ],
+  "next_steps": [
+    "Export each original r22 pawn entire required input history: exact packet server clock, eye, predictable/unpredictable recoil bases, GameRules pause values, body/ground/weapon/legacy movement signals. Preserve original source separately.",
+    "Use explicit temporal input roles: current source eye and clock, prior server-tick recoil bases; do not blanket-shift all fields or infer missing history. Bind old field/clock/damage semantics or retain unsupported rows explicitly.",
+    "Finish current airborne/moving/grounded/landing/idle body-frame rules and initialization, then emit a source-derived orientation catalog over continuous pawn history.",
+    "Apply declared converted body angles before the external EXE so clips/blends and Aim rebuild consistently. Re-run existing current-version/timing/Aim/resource stages, seal qualification policies, then native full-window/phase/seam/model/seek validation."
+  ],
+  "preserved_failures": {
+    "candidate_pair_counts": {
+      "excluded": 5,
+      "uncovered": 5,
+      "outside": 1,
+      "within": 20
+    },
+    "candidate_uncovered_pairs": [
+      [
+        433,
+        434
+      ],
+      [
+        434,
+        435
+      ],
+      [
+        435,
+        436
+      ],
+      [
+        457,
+        458
+      ],
+      [
+        458,
+        459
+      ]
+    ],
+    "candidate_outside_pair": [
+      456,
+      457
+    ],
+    "candidate_outside_ankle_step": 6.505217250210396,
+    "genuine_braking_outliers": 4,
+    "genuine_airturn_outliers": 2,
+    "calibration_references": 130
+  },
+  "remaining_full_goal": [
+    "Graph generation clocks, actual pauses, DamageReact and old recoil transfer",
+    "All initial/fast-turn/landing/lateral/body/grip/AWP/knife/action/lifecycle behavior",
+    "First-person/HUD weapons, every weapon class/special mechanic, economy and skins",
+    "Map/model/material/audio/light parity, black props/light probes and30resource warnings",
+    "Normal prediction1, full-match playback/seeks/events and independent old14055/10231 Nuke demos",
+    "Qualified upgrade_demo.py integration, appropriate tests, source commits and user promotion decision"
+  ]
+}

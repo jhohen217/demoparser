@@ -1,0 +1,1361 @@
+{
+  "schema": "live-server-recoil-regression-fixture.v1",
+  "control": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\live-server-recoil-control-2000947-v2\\result.json",
+    "bytes": 5722342,
+    "sha256": "3EB6E311AB941BA7E804A2227FF3110AE7D7C2703942C84B4AD20ED52D0E2D9E"
+  },
+  "comparison": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\live-server-recoil-comparison-2000947-v2.json",
+    "bytes": 2532182,
+    "sha256": "9621ECC66CA173744489DE3AC333BDB9AE605E4AB3316033C4849C1B24DE2650"
+  },
+  "purpose": "Regression tests only; never generation inputs, donor recipes or qualification calibration",
+  "selection": "First two firing-transition same-snapshot counterexamples per native trial with observed immediately-prior tick",
+  "rows": [
+    {
+      "case": "standing_1",
+      "current": {
+        "global_tick_candidate": 1170,
+        "pawn_full_handle": 2961441189,
+        "controller_full_handle": 233963521,
+        "pawn": 6462134317056,
+        "controller": 6462483624960,
+        "eye_angles": [
+          5.000152587890625,
+          19.999923706054688,
+          0.0
+        ],
+        "server_recoil": {
+          "global_tick": 1170,
+          "global_fraction": 0.0,
+          "owner_world": 0,
+          "damage_bypass_raw": 0,
+          "rules": {
+            "pointer": 6461684121600,
+            "total_paused_ticks": 0,
+            "pause_start_tick": 0,
+            "game_paused": false,
+            "raw12_hex": "000000000000000000000000"
+          },
+          "predictable": {
+            "angle": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "velocity": [
+              -19.98842430114746,
+              -10.330194473266602,
+              0.0
+            ],
+            "time": {
+              "tick": 1170,
+              "fraction": 0.14221441745758057
+            }
+          },
+          "unpredictable": {
+            "angle": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "time": {
+              "tick": 0,
+              "fraction": 0.0
+            }
+          }
+        }
+      },
+      "previous": {
+        "global_tick_candidate": 1169,
+        "pawn_full_handle": 2961441189,
+        "controller_full_handle": 233963521,
+        "pawn": 6462134317056,
+        "controller": 6462483624960,
+        "eye_angles": [
+          5.000152587890625,
+          19.999923706054688,
+          0.0
+        ],
+        "server_recoil": {
+          "global_tick": 1169,
+          "global_fraction": 0.0,
+          "owner_world": 0,
+          "damage_bypass_raw": 0,
+          "rules": {
+            "pointer": 6461684121600,
+            "total_paused_ticks": 0,
+            "pause_start_tick": 0,
+            "game_paused": false,
+            "raw12_hex": "000000000000000000000000"
+          },
+          "predictable": {
+            "angle": [
+              0.41601577401161194,
+              0.03784589841961861,
+              0.0
+            ],
+            "velocity": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "time": {
+              "tick": 1077,
+              "fraction": 0.0
+            }
+          },
+          "unpredictable": {
+            "angle": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "time": {
+              "tick": 0,
+              "fraction": 0.0
+            }
+          }
+        }
+      },
+      "observed": {
+        "pitch": 5.000152587890625,
+        "yaw": 19.999923706054688
+      },
+      "same_snapshot_error": 0.32686567306518555
+    },
+    {
+      "case": "standing_1",
+      "current": {
+        "global_tick_candidate": 1176,
+        "pawn_full_handle": 2961441189,
+        "controller_full_handle": 233963521,
+        "pawn": 6462134317056,
+        "controller": 6462483624960,
+        "eye_angles": [
+          5.000152587890625,
+          19.999923706054688,
+          0.0
+        ],
+        "server_recoil": {
+          "global_tick": 1176,
+          "global_fraction": 0.0,
+          "owner_world": 0,
+          "damage_bypass_raw": 0,
+          "rules": {
+            "pointer": 6461684121600,
+            "total_paused_ticks": 0,
+            "pause_start_tick": 0,
+            "game_paused": false,
+            "raw12_hex": "000000000000000000000000"
+          },
+          "predictable": {
+            "angle": [
+              -0.09786166995763779,
+              -0.05057578533887863,
+              -8.725215216998095e-09
+            ],
+            "velocity": [
+              -33.33890914916992,
+              0.03714895248413086,
+              0.0
+            ],
+            "time": {
+              "tick": 1176,
+              "fraction": 0.5422145128250122
+            }
+          },
+          "unpredictable": {
+            "angle": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "time": {
+              "tick": 0,
+              "fraction": 0.0
+            }
+          }
+        }
+      },
+      "previous": {
+        "global_tick_candidate": 1175,
+        "pawn_full_handle": 2961441189,
+        "controller_full_handle": 233963521,
+        "pawn": 6462134317056,
+        "controller": 6462483624960,
+        "eye_angles": [
+          5.000152587890625,
+          19.999923706054688,
+          0.0
+        ],
+        "server_recoil": {
+          "global_tick": 1175,
+          "global_fraction": 0.0,
+          "owner_world": 0,
+          "damage_bypass_raw": 0,
+          "rules": {
+            "pointer": 6461684121600,
+            "total_paused_ticks": 0,
+            "pause_start_tick": 0,
+            "game_paused": false,
+            "raw12_hex": "000000000000000000000000"
+          },
+          "predictable": {
+            "angle": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "velocity": [
+              -19.98842430114746,
+              -10.330194473266602,
+              0.0
+            ],
+            "time": {
+              "tick": 1170,
+              "fraction": 0.14221441745758057
+            }
+          },
+          "unpredictable": {
+            "angle": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "time": {
+              "tick": 0,
+              "fraction": 0.0
+            }
+          }
+        }
+      },
+      "observed": {
+        "pitch": 4.803841590881348,
+        "yaw": 19.898468017578125
+      },
+      "same_snapshot_error": 0.2889394760131836
+    },
+    {
+      "case": "standing_-1",
+      "current": {
+        "global_tick_candidate": 1483,
+        "pawn_full_handle": 2961441189,
+        "controller_full_handle": 233963521,
+        "pawn": 6462134317056,
+        "controller": 6462483624960,
+        "eye_angles": [
+          5.000152587890625,
+          -19.999923706054688,
+          0.0
+        ],
+        "server_recoil": {
+          "global_tick": 1483,
+          "global_fraction": 0.0,
+          "owner_world": 0,
+          "damage_bypass_raw": 0,
+          "rules": {
+            "pointer": 6461684121600,
+            "total_paused_ticks": 0,
+            "pause_start_tick": 0,
+            "game_paused": false,
+            "raw12_hex": "000000000000000000000000"
+          },
+          "predictable": {
+            "angle": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "velocity": [
+              -19.98842430114746,
+              -10.330194473266602,
+              0.0
+            ],
+            "time": {
+              "tick": 1482,
+              "fraction": 0.9696192145347595
+            }
+          },
+          "unpredictable": {
+            "angle": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "time": {
+              "tick": 0,
+              "fraction": 0.0
+            }
+          }
+        }
+      },
+      "previous": {
+        "global_tick_candidate": 1482,
+        "pawn_full_handle": 2961441189,
+        "controller_full_handle": 233963521,
+        "pawn": 6462134317056,
+        "controller": 6462483624960,
+        "eye_angles": [
+          5.000152587890625,
+          -19.999923706054688,
+          0.0
+        ],
+        "server_recoil": {
+          "global_tick": 1482,
+          "global_fraction": 0.0,
+          "owner_world": 0,
+          "damage_bypass_raw": 0,
+          "rules": {
+            "pointer": 6461684121600,
+            "total_paused_ticks": 0,
+            "pause_start_tick": 0,
+            "game_paused": false,
+            "raw12_hex": "000000000000000000000000"
+          },
+          "predictable": {
+            "angle": [
+              0.38133081793785095,
+              0.013624419458210468,
+              0.0
+            ],
+            "velocity": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "time": {
+              "tick": 1387,
+              "fraction": 0.0
+            }
+          },
+          "unpredictable": {
+            "angle": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "time": {
+              "tick": 0,
+              "fraction": 0.0
+            }
+          }
+        }
+      },
+      "observed": {
+        "pitch": 5.000152587890625,
+        "yaw": -19.999923706054688
+      },
+      "same_snapshot_error": 0.33576297760009766
+    },
+    {
+      "case": "standing_-1",
+      "current": {
+        "global_tick_candidate": 1489,
+        "pawn_full_handle": 2961441189,
+        "controller_full_handle": 233963521,
+        "pawn": 6462134317056,
+        "controller": 6462483624960,
+        "eye_angles": [
+          5.000152587890625,
+          -19.999923706054688,
+          0.0
+        ],
+        "server_recoil": {
+          "global_tick": 1489,
+          "global_fraction": 0.0,
+          "owner_world": 0,
+          "damage_bypass_raw": 0,
+          "rules": {
+            "pointer": 6461684121600,
+            "total_paused_ticks": 0,
+            "pause_start_tick": 0,
+            "game_paused": false,
+            "raw12_hex": "000000000000000000000000"
+          },
+          "predictable": {
+            "angle": [
+              -0.09786166995763779,
+              -0.05057578533887863,
+              -8.725215216998095e-09
+            ],
+            "velocity": [
+              -33.33890914916992,
+              0.03714895248413086,
+              0.0
+            ],
+            "time": {
+              "tick": 1489,
+              "fraction": 0.36961936950683594
+            }
+          },
+          "unpredictable": {
+            "angle": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "time": {
+              "tick": 0,
+              "fraction": 0.0
+            }
+          }
+        }
+      },
+      "previous": {
+        "global_tick_candidate": 1488,
+        "pawn_full_handle": 2961441189,
+        "controller_full_handle": 233963521,
+        "pawn": 6462134317056,
+        "controller": 6462483624960,
+        "eye_angles": [
+          5.000152587890625,
+          -19.999923706054688,
+          0.0
+        ],
+        "server_recoil": {
+          "global_tick": 1488,
+          "global_fraction": 0.0,
+          "owner_world": 0,
+          "damage_bypass_raw": 0,
+          "rules": {
+            "pointer": 6461684121600,
+            "total_paused_ticks": 0,
+            "pause_start_tick": 0,
+            "game_paused": false,
+            "raw12_hex": "000000000000000000000000"
+          },
+          "predictable": {
+            "angle": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "velocity": [
+              -19.98842430114746,
+              -10.330194473266602,
+              0.0
+            ],
+            "time": {
+              "tick": 1482,
+              "fraction": 0.9696192145347595
+            }
+          },
+          "unpredictable": {
+            "angle": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "time": {
+              "tick": 0,
+              "fraction": 0.0
+            }
+          }
+        }
+      },
+      "observed": {
+        "pitch": 4.806227684020996,
+        "yaw": -20.10014533996582
+      },
+      "same_snapshot_error": 0.3654618263244629
+    },
+    {
+      "case": "moving_1",
+      "current": {
+        "global_tick_candidate": 1806,
+        "pawn_full_handle": 2961441189,
+        "controller_full_handle": 233963521,
+        "pawn": 6462134317056,
+        "controller": 6462483624960,
+        "eye_angles": [
+          5.000152587890625,
+          19.999923706054688,
+          0.0
+        ],
+        "server_recoil": {
+          "global_tick": 1806,
+          "global_fraction": 0.0,
+          "owner_world": 0,
+          "damage_bypass_raw": 0,
+          "rules": {
+            "pointer": 6461684121600,
+            "total_paused_ticks": 0,
+            "pause_start_tick": 0,
+            "game_paused": false,
+            "raw12_hex": "000000000000000000000000"
+          },
+          "predictable": {
+            "angle": [
+              -0.09786166995763779,
+              -0.05057578533887863,
+              -8.725215216998095e-09
+            ],
+            "velocity": [
+              -33.33890914916992,
+              0.03714895248413086,
+              0.0
+            ],
+            "time": {
+              "tick": 1806,
+              "fraction": 0.8271744251251221
+            }
+          },
+          "unpredictable": {
+            "angle": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "time": {
+              "tick": 0,
+              "fraction": 0.0
+            }
+          }
+        }
+      },
+      "previous": {
+        "global_tick_candidate": 1805,
+        "pawn_full_handle": 2961441189,
+        "controller_full_handle": 233963521,
+        "pawn": 6462134317056,
+        "controller": 6462483624960,
+        "eye_angles": [
+          5.000152587890625,
+          19.999923706054688,
+          0.0
+        ],
+        "server_recoil": {
+          "global_tick": 1805,
+          "global_fraction": 0.0,
+          "owner_world": 0,
+          "damage_bypass_raw": 0,
+          "rules": {
+            "pointer": 6461684121600,
+            "total_paused_ticks": 0,
+            "pause_start_tick": 0,
+            "game_paused": false,
+            "raw12_hex": "000000000000000000000000"
+          },
+          "predictable": {
+            "angle": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "velocity": [
+              -19.98842430114746,
+              -10.330194473266602,
+              0.0
+            ],
+            "time": {
+              "tick": 1800,
+              "fraction": 0.42717432975769043
+            }
+          },
+          "unpredictable": {
+            "angle": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "time": {
+              "tick": 0,
+              "fraction": 0.0
+            }
+          }
+        }
+      },
+      "observed": {
+        "pitch": 4.79987907409668,
+        "yaw": 19.896421432495117
+      },
+      "same_snapshot_error": 0.10477352142333984
+    },
+    {
+      "case": "moving_1",
+      "current": {
+        "global_tick_candidate": 1812,
+        "pawn_full_handle": 2961441189,
+        "controller_full_handle": 233963521,
+        "pawn": 6462134317056,
+        "controller": 6462483624960,
+        "eye_angles": [
+          5.000152587890625,
+          19.999923706054688,
+          0.0
+        ],
+        "server_recoil": {
+          "global_tick": 1812,
+          "global_fraction": 0.0,
+          "owner_world": 0,
+          "damage_bypass_raw": 0,
+          "rules": {
+            "pointer": 6461684121600,
+            "total_paused_ticks": 0,
+            "pause_start_tick": 0,
+            "game_paused": false,
+            "raw12_hex": "000000000000000000000000"
+          },
+          "predictable": {
+            "angle": [
+              -0.6233528852462769,
+              0.0006945909117348492,
+              4.576198309180768e-10
+            ],
+            "velocity": [
+              -44.09569549560547,
+              -2.2964131832122803,
+              0.0
+            ],
+            "time": {
+              "tick": 1813,
+              "fraction": 0.2271745204925537
+            }
+          },
+          "unpredictable": {
+            "angle": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "time": {
+              "tick": 0,
+              "fraction": 0.0
+            }
+          }
+        }
+      },
+      "previous": {
+        "global_tick_candidate": 1811,
+        "pawn_full_handle": 2961441189,
+        "controller_full_handle": 233963521,
+        "pawn": 6462134317056,
+        "controller": 6462483624960,
+        "eye_angles": [
+          5.000152587890625,
+          19.999923706054688,
+          0.0
+        ],
+        "server_recoil": {
+          "global_tick": 1811,
+          "global_fraction": 0.0,
+          "owner_world": 0,
+          "damage_bypass_raw": 0,
+          "rules": {
+            "pointer": 6461684121600,
+            "total_paused_ticks": 0,
+            "pause_start_tick": 0,
+            "game_paused": false,
+            "raw12_hex": "000000000000000000000000"
+          },
+          "predictable": {
+            "angle": [
+              -0.09786166995763779,
+              -0.05057578533887863,
+              -8.725215216998095e-09
+            ],
+            "velocity": [
+              -33.33890914916992,
+              0.03714895248413086,
+              0.0
+            ],
+            "time": {
+              "tick": 1806,
+              "fraction": 0.8271744251251221
+            }
+          },
+          "unpredictable": {
+            "angle": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "time": {
+              "tick": 0,
+              "fraction": 0.0
+            }
+          }
+        }
+      },
+      "observed": {
+        "pitch": 3.710170269012451,
+        "yaw": 20.001361846923828
+      },
+      "same_snapshot_error": 0.04327654838562012
+    },
+    {
+      "case": "moving_-1",
+      "current": {
+        "global_tick_candidate": 2122,
+        "pawn_full_handle": 2961441189,
+        "controller_full_handle": 233963521,
+        "pawn": 6462134317056,
+        "controller": 6462483624960,
+        "eye_angles": [
+          5.000152587890625,
+          -19.999923706054688,
+          0.0
+        ],
+        "server_recoil": {
+          "global_tick": 2122,
+          "global_fraction": 0.0,
+          "owner_world": 0,
+          "damage_bypass_raw": 0,
+          "rules": {
+            "pointer": 6461684121600,
+            "total_paused_ticks": 0,
+            "pause_start_tick": 0,
+            "game_paused": false,
+            "raw12_hex": "000000000000000000000000"
+          },
+          "predictable": {
+            "angle": [
+              -0.09786166995763779,
+              -0.05057578533887863,
+              -8.725215216998095e-09
+            ],
+            "velocity": [
+              -33.33890914916992,
+              0.03714895248413086,
+              0.0
+            ],
+            "time": {
+              "tick": 2122,
+              "fraction": 0.8248193264007568
+            }
+          },
+          "unpredictable": {
+            "angle": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "time": {
+              "tick": 0,
+              "fraction": 0.0
+            }
+          }
+        }
+      },
+      "previous": {
+        "global_tick_candidate": 2121,
+        "pawn_full_handle": 2961441189,
+        "controller_full_handle": 233963521,
+        "pawn": 6462134317056,
+        "controller": 6462483624960,
+        "eye_angles": [
+          5.000152587890625,
+          -19.999923706054688,
+          0.0
+        ],
+        "server_recoil": {
+          "global_tick": 2121,
+          "global_fraction": 0.0,
+          "owner_world": 0,
+          "damage_bypass_raw": 0,
+          "rules": {
+            "pointer": 6461684121600,
+            "total_paused_ticks": 0,
+            "pause_start_tick": 0,
+            "game_paused": false,
+            "raw12_hex": "000000000000000000000000"
+          },
+          "predictable": {
+            "angle": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "velocity": [
+              -19.98842430114746,
+              -10.330194473266602,
+              0.0
+            ],
+            "time": {
+              "tick": 2116,
+              "fraction": 0.4248192310333252
+            }
+          },
+          "unpredictable": {
+            "angle": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "time": {
+              "tick": 0,
+              "fraction": 0.0
+            }
+          }
+        }
+      },
+      "observed": {
+        "pitch": 4.799911975860596,
+        "yaw": -20.103410720825195
+      },
+      "same_snapshot_error": 0.10629558563232422
+    },
+    {
+      "case": "moving_-1",
+      "current": {
+        "global_tick_candidate": 2128,
+        "pawn_full_handle": 2961441189,
+        "controller_full_handle": 233963521,
+        "pawn": 6462134317056,
+        "controller": 6462483624960,
+        "eye_angles": [
+          5.000152587890625,
+          -19.999923706054688,
+          0.0
+        ],
+        "server_recoil": {
+          "global_tick": 2128,
+          "global_fraction": 0.0,
+          "owner_world": 0,
+          "damage_bypass_raw": 0,
+          "rules": {
+            "pointer": 6461684121600,
+            "total_paused_ticks": 0,
+            "pause_start_tick": 0,
+            "game_paused": false,
+            "raw12_hex": "000000000000000000000000"
+          },
+          "predictable": {
+            "angle": [
+              -0.6233528852462769,
+              0.0006945909117348492,
+              4.576198309180768e-10
+            ],
+            "velocity": [
+              -44.09569549560547,
+              -2.2964131832122803,
+              0.0
+            ],
+            "time": {
+              "tick": 2129,
+              "fraction": 0.22481942176818848
+            }
+          },
+          "unpredictable": {
+            "angle": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "time": {
+              "tick": 0,
+              "fraction": 0.0
+            }
+          }
+        }
+      },
+      "previous": {
+        "global_tick_candidate": 2127,
+        "pawn_full_handle": 2961441189,
+        "controller_full_handle": 233963521,
+        "pawn": 6462134317056,
+        "controller": 6462483624960,
+        "eye_angles": [
+          5.000152587890625,
+          -19.999923706054688,
+          0.0
+        ],
+        "server_recoil": {
+          "global_tick": 2127,
+          "global_fraction": 0.0,
+          "owner_world": 0,
+          "damage_bypass_raw": 0,
+          "rules": {
+            "pointer": 6461684121600,
+            "total_paused_ticks": 0,
+            "pause_start_tick": 0,
+            "game_paused": false,
+            "raw12_hex": "000000000000000000000000"
+          },
+          "predictable": {
+            "angle": [
+              -0.09786166995763779,
+              -0.05057578533887863,
+              -8.725215216998095e-09
+            ],
+            "velocity": [
+              -33.33890914916992,
+              0.03714895248413086,
+              0.0
+            ],
+            "time": {
+              "tick": 2122,
+              "fraction": 0.8248193264007568
+            }
+          },
+          "unpredictable": {
+            "angle": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "time": {
+              "tick": 0,
+              "fraction": 0.0
+            }
+          }
+        }
+      },
+      "observed": {
+        "pitch": 3.7102837562561035,
+        "yaw": -19.998485565185547
+      },
+      "same_snapshot_error": 0.04316306114196777
+    },
+    {
+      "case": "crouched_1",
+      "current": {
+        "global_tick_candidate": 2440,
+        "pawn_full_handle": 2961441189,
+        "controller_full_handle": 233963521,
+        "pawn": 6462134317056,
+        "controller": 6462483624960,
+        "eye_angles": [
+          5.000152587890625,
+          19.999923706054688,
+          0.0
+        ],
+        "server_recoil": {
+          "global_tick": 2440,
+          "global_fraction": 0.0,
+          "owner_world": 0,
+          "damage_bypass_raw": 0,
+          "rules": {
+            "pointer": 6461684121600,
+            "total_paused_ticks": 0,
+            "pause_start_tick": 0,
+            "game_paused": false,
+            "raw12_hex": "000000000000000000000000"
+          },
+          "predictable": {
+            "angle": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "velocity": [
+              -19.98842430114746,
+              -10.330194473266602,
+              0.0
+            ],
+            "time": {
+              "tick": 2440,
+              "fraction": 0.442150354385376
+            }
+          },
+          "unpredictable": {
+            "angle": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "time": {
+              "tick": 0,
+              "fraction": 0.0
+            }
+          }
+        }
+      },
+      "previous": {
+        "global_tick_candidate": 2439,
+        "pawn_full_handle": 2961441189,
+        "controller_full_handle": 233963521,
+        "pawn": 6462134317056,
+        "controller": 6462483624960,
+        "eye_angles": [
+          5.000152587890625,
+          19.999923706054688,
+          0.0
+        ],
+        "server_recoil": {
+          "global_tick": 2439,
+          "global_fraction": 0.0,
+          "owner_world": 0,
+          "damage_bypass_raw": 0,
+          "rules": {
+            "pointer": 6461684121600,
+            "total_paused_ticks": 0,
+            "pause_start_tick": 0,
+            "game_paused": false,
+            "raw12_hex": "000000000000000000000000"
+          },
+          "predictable": {
+            "angle": [
+              0.38133081793785095,
+              -0.036112114787101746,
+              0.0
+            ],
+            "velocity": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "time": {
+              "tick": 2340,
+              "fraction": 0.0
+            }
+          },
+          "unpredictable": {
+            "angle": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "time": {
+              "tick": 0,
+              "fraction": 0.0
+            }
+          }
+        }
+      },
+      "observed": {
+        "pitch": 5.000152587890625,
+        "yaw": 19.999923706054688
+      },
+      "same_snapshot_error": 0.3101472854614258
+    },
+    {
+      "case": "crouched_1",
+      "current": {
+        "global_tick_candidate": 2446,
+        "pawn_full_handle": 2961441189,
+        "controller_full_handle": 233963521,
+        "pawn": 6462134317056,
+        "controller": 6462483624960,
+        "eye_angles": [
+          5.000152587890625,
+          19.999923706054688,
+          0.0
+        ],
+        "server_recoil": {
+          "global_tick": 2446,
+          "global_fraction": 0.0,
+          "owner_world": 0,
+          "damage_bypass_raw": 0,
+          "rules": {
+            "pointer": 6461684121600,
+            "total_paused_ticks": 0,
+            "pause_start_tick": 0,
+            "game_paused": false,
+            "raw12_hex": "000000000000000000000000"
+          },
+          "predictable": {
+            "angle": [
+              -0.09786166995763779,
+              -0.05057578533887863,
+              -8.725215216998095e-09
+            ],
+            "velocity": [
+              -33.33890914916992,
+              0.03714895248413086,
+              0.0
+            ],
+            "time": {
+              "tick": 2446,
+              "fraction": 0.8421504497528076
+            }
+          },
+          "unpredictable": {
+            "angle": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "time": {
+              "tick": 0,
+              "fraction": 0.0
+            }
+          }
+        }
+      },
+      "previous": {
+        "global_tick_candidate": 2445,
+        "pawn_full_handle": 2961441189,
+        "controller_full_handle": 233963521,
+        "pawn": 6462134317056,
+        "controller": 6462483624960,
+        "eye_angles": [
+          5.000152587890625,
+          19.999923706054688,
+          0.0
+        ],
+        "server_recoil": {
+          "global_tick": 2445,
+          "global_fraction": 0.0,
+          "owner_world": 0,
+          "damage_bypass_raw": 0,
+          "rules": {
+            "pointer": 6461684121600,
+            "total_paused_ticks": 0,
+            "pause_start_tick": 0,
+            "game_paused": false,
+            "raw12_hex": "000000000000000000000000"
+          },
+          "predictable": {
+            "angle": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "velocity": [
+              -19.98842430114746,
+              -10.330194473266602,
+              0.0
+            ],
+            "time": {
+              "tick": 2440,
+              "fraction": 0.442150354385376
+            }
+          },
+          "unpredictable": {
+            "angle": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "time": {
+              "tick": 0,
+              "fraction": 0.0
+            }
+          }
+        }
+      },
+      "observed": {
+        "pitch": 4.799670696258545,
+        "yaw": 19.896312713623047
+      },
+      "same_snapshot_error": 0.09509420394897461
+    },
+    {
+      "case": "crouched_-1",
+      "current": {
+        "global_tick_candidate": 2765,
+        "pawn_full_handle": 2961441189,
+        "controller_full_handle": 233963521,
+        "pawn": 6462134317056,
+        "controller": 6462483624960,
+        "eye_angles": [
+          5.000152587890625,
+          -19.999923706054688,
+          0.0
+        ],
+        "server_recoil": {
+          "global_tick": 2765,
+          "global_fraction": 0.0,
+          "owner_world": 0,
+          "damage_bypass_raw": 0,
+          "rules": {
+            "pointer": 6461684121600,
+            "total_paused_ticks": 0,
+            "pause_start_tick": 0,
+            "game_paused": false,
+            "raw12_hex": "000000000000000000000000"
+          },
+          "predictable": {
+            "angle": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "velocity": [
+              -19.98842430114746,
+              -10.330194473266602,
+              0.0
+            ],
+            "time": {
+              "tick": 2765,
+              "fraction": 0.3490560054779053
+            }
+          },
+          "unpredictable": {
+            "angle": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "time": {
+              "tick": 0,
+              "fraction": 0.0
+            }
+          }
+        }
+      },
+      "previous": {
+        "global_tick_candidate": 2764,
+        "pawn_full_handle": 2961441189,
+        "controller_full_handle": 233963521,
+        "pawn": 6462134317056,
+        "controller": 6462483624960,
+        "eye_angles": [
+          5.000152587890625,
+          -19.999923706054688,
+          0.0
+        ],
+        "server_recoil": {
+          "global_tick": 2764,
+          "global_fraction": 0.0,
+          "owner_world": 0,
+          "damage_bypass_raw": 0,
+          "rules": {
+            "pointer": 6461684121600,
+            "total_paused_ticks": 0,
+            "pause_start_tick": 0,
+            "game_paused": false,
+            "raw12_hex": "000000000000000000000000"
+          },
+          "predictable": {
+            "angle": [
+              0.38133081793785095,
+              0.01003986969590187,
+              0.0
+            ],
+            "velocity": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "time": {
+              "tick": 2663,
+              "fraction": 0.0
+            }
+          },
+          "unpredictable": {
+            "angle": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "time": {
+              "tick": 0,
+              "fraction": 0.0
+            }
+          }
+        }
+      },
+      "observed": {
+        "pitch": 5.000152587890625,
+        "yaw": -19.999923706054688
+      },
+      "same_snapshot_error": 0.3153409957885742
+    },
+    {
+      "case": "crouched_-1",
+      "current": {
+        "global_tick_candidate": 2771,
+        "pawn_full_handle": 2961441189,
+        "controller_full_handle": 233963521,
+        "pawn": 6462134317056,
+        "controller": 6462483624960,
+        "eye_angles": [
+          5.000152587890625,
+          -19.999923706054688,
+          0.0
+        ],
+        "server_recoil": {
+          "global_tick": 2771,
+          "global_fraction": 0.0,
+          "owner_world": 0,
+          "damage_bypass_raw": 0,
+          "rules": {
+            "pointer": 6461684121600,
+            "total_paused_ticks": 0,
+            "pause_start_tick": 0,
+            "game_paused": false,
+            "raw12_hex": "000000000000000000000000"
+          },
+          "predictable": {
+            "angle": [
+              -0.09786166995763779,
+              -0.05057578533887863,
+              -8.725215216998095e-09
+            ],
+            "velocity": [
+              -33.33890914916992,
+              0.03714895248413086,
+              0.0
+            ],
+            "time": {
+              "tick": 2771,
+              "fraction": 0.7490561008453369
+            }
+          },
+          "unpredictable": {
+            "angle": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "time": {
+              "tick": 0,
+              "fraction": 0.0
+            }
+          }
+        }
+      },
+      "previous": {
+        "global_tick_candidate": 2770,
+        "pawn_full_handle": 2961441189,
+        "controller_full_handle": 233963521,
+        "pawn": 6462134317056,
+        "controller": 6462483624960,
+        "eye_angles": [
+          5.000152587890625,
+          -19.999923706054688,
+          0.0
+        ],
+        "server_recoil": {
+          "global_tick": 2770,
+          "global_fraction": 0.0,
+          "owner_world": 0,
+          "damage_bypass_raw": 0,
+          "rules": {
+            "pointer": 6461684121600,
+            "total_paused_ticks": 0,
+            "pause_start_tick": 0,
+            "game_paused": false,
+            "raw12_hex": "000000000000000000000000"
+          },
+          "predictable": {
+            "angle": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "velocity": [
+              -19.98842430114746,
+              -10.330194473266602,
+              0.0
+            ],
+            "time": {
+              "tick": 2765,
+              "fraction": 0.3490560054779053
+            }
+          },
+          "unpredictable": {
+            "angle": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "time": {
+              "tick": 0,
+              "fraction": 0.0
+            }
+          }
+        }
+      },
+      "observed": {
+        "pitch": 4.800966262817383,
+        "yaw": -20.10286521911621
+      },
+      "same_snapshot_error": 0.15523338317871094
+    }
+  ]
+}
