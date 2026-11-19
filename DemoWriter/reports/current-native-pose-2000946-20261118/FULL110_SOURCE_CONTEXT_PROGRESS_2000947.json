@@ -1,0 +1,194 @@
+{
+  "schema": "full110-source-context-progress.2000947.v1",
+  "target_build": 2000947,
+  "recorded_at_unix_ns": 1795069410576331700,
+  "source_checkpoint": "93a93687",
+  "previous_checkpoint": {
+    "path": "D:\\demoparser\\DemoWriter\\reports\\current-native-pose-2000946-20261118\\CALIBRATION_PLAN_PROGRESS_2000947.json",
+    "bytes": 6253,
+    "sha256": "F90512280C48D6A29F4A533CCE057A21FBE8A96AD25225046E5D35C7619B09BD"
+  },
+  "goal_active": true,
+  "converter_qualified": false,
+  "promoted": false,
+  "completed_landing50_cohort": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ground-conditioned-native-training-2000947-v1.cohort.json",
+    "bytes": 140061,
+    "sha256": "5E769B09C4CEAA022B67E5CB1E15906AFD9154347AE5F5A37F91317AA071366C"
+  },
+  "completed_landing50_windows": 50,
+  "full100_readiness": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ground-context-complete100-calibration-readiness-2000947-v1.json",
+    "bytes": 134408,
+    "sha256": "DA014F07A5E226F7596A0775E54FDD50D69068EE2A8DA03554F1F4714214B0BD"
+  },
+  "old_settled_limits_and_witnesses_exact_in100_preflight": true,
+  "full100_covered_pairs_by_domain": {
+    "settled_grounded": 1294,
+    "landing_recovery": 1350
+  },
+  "preflight_memory_peak_working_set_bytes": 375095296,
+  "preflight_memory_peak_commit_bytes": 370212864,
+  "memory_measurement_scope": "Actual own CPU full100reference preflight using one primary native parent and metadata-only partition retention;not game/GPU memory or a whole-converter budget.",
+  "supplement_input_policy": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\landing-oscillation-source-input-policy-2000947-v1.json",
+    "bytes": 2414,
+    "sha256": "211D86121D3DA3213FBB3084F8AA5A88590823D88B4256B5256EDA7E5B605D4E"
+  },
+  "supplement_source_cohort": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\landing-oscillation-source-cohort-2000947-v1.json",
+    "bytes": 5503,
+    "sha256": "B701951ADC51E382D32B12A145F00EF6B6C1E737300AE1496AD5B5E53CD7A0C8"
+  },
+  "supplement_source_selection": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\landing-oscillation-source-selection-2000947-v1.json",
+    "bytes": 65085,
+    "sha256": "B2101976DE2C13BA0E7FAE230D1A1005F37BFE8D60137021A609F83373C4B24A"
+  },
+  "supplement_native_schedule": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\landing-oscillation-training-2000947-v1.schedule.json",
+    "bytes": 67443,
+    "sha256": "29DDC4B88249C7C0948C6BC3F42DC4002F644460378D9AFC4598D9B7B7FFCC4D"
+  },
+  "supplement_native_cohort": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\landing-oscillation-training-2000947-v1.cohort.json",
+    "bytes": 26938,
+    "sha256": "CFCDDFE7AA893C6CE6F248136929C443300FF578545825A983B5500D9CE06867"
+  },
+  "all110_windows_cold_checked": true,
+  "closed_supplementary_windows": 10,
+  "supplementary_source_context_coverage": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\landing-oscillation-native-source-context-coverage-2000947-v1.json",
+    "bytes": 10294,
+    "sha256": "4128B016D4132BE8DB46ACEF88C56F028C06786F7A6BF91CD84640B03B2D02FB"
+  },
+  "finding": "All110references fully cold-check,but no landing pair enters sampled_relative_aim_step5(2.8..5degrees/observer tick),which C1focus needs. Constant and oscillating yaw within256units did not reach it. No native pose errors selected windows;all original100plus10remain.",
+  "supplementary_landing_pairs_by_bin": {
+    "0": 65,
+    "1": 4,
+    "2": 2,
+    "3": 6,
+    "4": 193,
+    "5": 0
+  },
+  "calibration_design": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ground-context-full110-validation-2000947-v1.design.json",
+    "bytes": 108219,
+    "sha256": "83BA28B947C6B8E950258268ECE8A8B76DC2A4F535CA5215D4C5066238481171"
+  },
+  "calibration_attempt": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ground-context-full110-validation-2000947-v1.calibration-attempt.json",
+    "bytes": 2086,
+    "sha256": "CF74E3F4195B47D52BCD56B247ED0A395A5A664424849AF911080E1B13194763"
+  },
+  "actual_calibration_exit_code": 1,
+  "calibration_file_created": false,
+  "actual_refusal": "Every target source-context group needs at least30 genuine reference pairs before sealing",
+  "numeric_floors_thresholds_and_full_scopes_unchanged": true,
+  "independent_landing_control_must_exercise_all_candidate_source_groups": true,
+  "fresh_settled_source_selection": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ground-conditioned-fresh-settled-source-2000947-v2.selection.json",
+    "bytes": 9947,
+    "sha256": "AD0C4F7FE7CCE76CBD8533932A1E116F33AA753A854180C14035534DC9990595"
+  },
+  "fresh_settled_source_preflight": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ground-conditioned-fresh-settled-source-2000947-v2.preflight.json",
+    "bytes": 27269,
+    "sha256": "CBF4FE384A28CF3F0DCC261CFE81C6F1780F3E92A408B129BFB1316559B3B91E"
+  },
+  "fresh_yaw_landing_source_selection": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ground-conditioned-fresh-landing-source-2000947-v3.selection.json",
+    "bytes": 10347,
+    "sha256": "9879A3EE70DA42C9A98F1789E309594D07DD69CC39ED9DCE6EE1374AEF944C21"
+  },
+  "fresh_yaw_landing_source_preflight": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\ground-conditioned-fresh-landing-source-2000947-v3.preflight.json",
+    "bytes": 30342,
+    "sha256": "A3EF19B90A7182325D153BAC538303894ACD976880AC324D83C09065653C1F25"
+  },
+  "fresh_native_controls_started": false,
+  "candidate_new_capture_started": false,
+  "unchanged_candidate": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\opening-known-prefix-cohort-2000946-v4\\candidate.dem",
+    "bytes": 23748977,
+    "sha256": "1C464A1A2795338993C74CCCBD1DD5D19C79C7C6FAD4A61CB2EFD13C43E505D3"
+  },
+  "original207_pass_and15_of19_failure_preserved": true,
+  "pitch_recorder_extension": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\normal-pitch-recorder-extension-2000947-v1.json",
+    "bytes": 1707,
+    "sha256": "0A46D13EE740049205D697ACDA54D7D82DAA9D9761F200EA1EC6AFFFBAB41F91"
+  },
+  "pitch_source_input_policy": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\normal-pitch-reference-acquisition-policy-2000947-v1.json",
+    "bytes": 2748,
+    "sha256": "AEFB607179050C3E08B7597D96F4FA9C160648E04E909311AA8A8E4D0A9029FE"
+  },
+  "pitch_source_job_path": "D:\\demoparser\\.scratch\\demo-upgrader\\normal-pitch-source-cohort-2000947-v1.json",
+  "pitch_source_exec_session": 57777,
+  "pitch_source_job_pending": true,
+  "pitch_native_pose_capture_started": false,
+  "pitch_hypothesis_not_qualified": true,
+  "pitch_reason": "Pitch changes eye direction while body scene pitch is expected to remain approximately zero. Verify actual source fields/help and source/native timing groups before any coverage claim. Ordinary pitch and yaw keep256unit bounds,source-eye5degree rule,repeatlimit8 and all original scheduling/cleanup. No engine calls,injection or process writes.",
+  "tests": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\full110-coverage-focused-tests-2000947-v1.json",
+    "bytes": 4194,
+    "sha256": "172B6C92389812143C524780E394AEDEF4B0073171B17F533B68951E0AC8AAD8"
+  },
+  "focused_tests_passed": 222,
+  "frames_saved": 0,
+  "new_work_on_dockcase": true,
+  "retention_reason": "All110current native reference parents,audits,original demos and source-pool recordings remain needed for source-only selection and complete cold calibration replay. Keep compact reports/scripts;no frames,rawCSVexports or per-attempt runtime trees.",
+  "next_actions": [
+    "Poll exec57777and actual V12recorder/game processes;it records pitch pools0then1and fresh landingV4. Do not restart on timeout. No other existing capture remains live.",
+    "After each source closes,run timeline/motion/fullground-history audits and forecastV3atdrawage23. Check actual relative_pitch_axis_help and recorded pitch changes. Source counts cannot substitute native source-sampler counts. Verify required high input context before allocating another native cohort.",
+    "Add a generic ancestry-preserving schedule/validator/runner for further reference additions instead of copying count-specific rules. All prior110windows and pinned producers must remain. Existing110design/ScopeV2/PolicyV3are sealed by exact hashes and must not be edited;use successors.",
+    "Select first5source-eligible repeats per pitchcase across ordered pools0then1,source-only,then capture the declared10new windows with unchangedV5/native controls. Preserve all cases/failures;no outcome-based selection or threshold changes. Derive coverage from actual native source-bound body/eye/scene sampler times.",
+    "If source-context5stillmissing,investigate why original body/eye input dynamics differ;do not force a pass or keep repeating identical attempts. If covered,separate80/domain and30/group floors plusall110old references remain.",
+    "Rebuild/freeze calibration only after coverage is sufficient. Require both full207settled and207landing fresh native controls after seal,including every candidate source group in the landing focus,before unchanged C1full19/threecriticalpairs. No new control/candidate run was started here.",
+    "Continue full source-pose/clip/time/topology/opaque/body/grip/AWP/SASknife/FP/HUD/mechanics/economy/skin/map/material/audio/lighting/prediction1/fullplayback/seeks/events/independentoldmatch/productionintegration requirements and user promotion decision."
+  ],
+  "pitch_training_sources_recorded": true,
+  "pitch_training_source_preflights": [
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\landing-pitch-coverage-source-pool0-2000947-v1.preflight.json",
+      "bytes": 27645,
+      "sha256": "400E8B628FED8EA51240CB560BB4F604B53BA576FCCA849CCC71C4402CC9C619"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\landing-pitch-coverage-source-pool1-2000947-v1.preflight.json",
+      "bytes": 27642,
+      "sha256": "AA5305E83EC94AA73A82365A911C684840DC47B3A5844415D517F58708F548F5"
+    }
+  ],
+  "pitch_source_packet_bin5_pairs_by_pool": [
+    193,
+    206
+  ],
+  "pitch_source_packet_counts_are_not_native_sampler_counts": true,
+  "verified_pitch_source_ranges": [
+    {
+      "case": "224",
+      "eye_pitch": [
+        4.3825073,
+        7.8322144
+      ],
+      "body_pitch": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "case": "256",
+      "eye_pitch": [
+        4.3825073,
+        8.32489
+      ],
+      "body_pitch": [
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "pitch_help_caveat": "The help query says no cvar or command named pitch,but recorded eye pitch actually moves by3.45/3.94degrees while bodypitch stays0. Use actual source fields to judge input execution;no native-sampler coverage follows yet."
+}
