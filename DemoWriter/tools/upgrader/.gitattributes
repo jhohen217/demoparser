@@ -463,3 +463,7 @@ compare_axis_qualified_candidate_v1.py text eol=lf
 current_capture_2000939/planned_weapon_control_2000947_v14.py text eol=lf
 current_capture_2000939/capture_planned_weapon_control_2000947_v14.py text eol=lf
 current_capture_2000939/test_planned_axis_limits_2000947_v14.py text eol=lf
+source_graph_aim_inputs_2000947_v1.py text eol=lf
+test_source_graph_aim_inputs_2000947_v1.py text eol=lf
+audit_recorded_graph_aim_inputs_2000947_v1.py text eol=lf
+audit_aim_punch_evaluator_2000947_v1.py text eol=lf

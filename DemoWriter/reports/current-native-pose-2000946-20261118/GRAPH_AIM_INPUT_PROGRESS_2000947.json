@@ -1,0 +1,65 @@
+{
+  "schema": "typed-graph-aim-input-progress.2000947.v1",
+  "saved_at_unix_ns": 1795084366256928100,
+  "goal_status": "active",
+  "previous_goal_turn": "no progress: status answer only; authoritative checkpoint and audit revalidated",
+  "current_goal_turn": "progress: typed baseline-aware input reader,24actual packet audits,complete recoil direct CFGs,tests and cleanup",
+  "prior_checkpoint": {
+    "path": "D:\\demoparser\\DemoWriter\\reports\\current-native-pose-2000946-20261118\\FULL130_YAW_GATE_PROGRESS_2000947.json",
+    "bytes": 29043,
+    "sha256": "E31A28D0DB7547F03A227E77149CF91F49B10D5A82379C811EA8E84511C81D8F"
+  },
+  "evidence": [
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\recorded-pitch-graph-aim-inputs-2000947-v1.json",
+      "bytes": 78799,
+      "sha256": "7BB247ADC8FE01223FE7BEB51AD7281CD53F9F747FC9DDB46ED729F307588F52"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\recorded-yaw-graph-aim-inputs-2000947-v1.json",
+      "bytes": 78797,
+      "sha256": "215E423AA5D42E63887054B58D6FFFE483F0071B0B77EA0956470A24E1907AA4"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\aim-punch-evaluator-static-2000947-v1.json",
+      "bytes": 135077,
+      "sha256": "D8B6BC66A538299A2408DA7AB9976B649E3FABA2119239082D2F9196B6E88D74"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\graph-aim-input-temporary-retirement-2000947-v1.json",
+      "bytes": 1792,
+      "sha256": "98F11414CB7FE6E2E0D86B1D9275473F736B665B25F11354334B1C97815EEF38"
+    }
+  ],
+  "source_audits": 2,
+  "packet_labels": 24,
+  "required_typed_fields": 264,
+  "blank_csv_cells_with_present_resident_fields": 72,
+  "tests": {
+    "command": "python -m unittest upgrader.test_source_graph_aim_inputs_2000947_v1 upgrader.test_source_aim_values_v1 upgrader.test_source_aim_context_transition_v1 upgrader.test_source_aim_overlay_values_v1 upgrader.test_source_body_aim_values_v1 -v",
+    "exit_code": 0,
+    "passed": 20
+  },
+  "raw_base_angle_is_not_evaluated_punch": true,
+  "native_runs_this_turn": 0,
+  "frames_saved": 0,
+  "live_jobs": [],
+  "candidate_unchanged": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\earlier-source-body-candidate-2000947-v1\\candidate.dem",
+    "bytes": 23749399,
+    "sha256": "6A3D2DE2575A931C4D652C081860086682E2D3717D4F2B49E03C484E612A4756"
+  },
+  "existing_full130_references_and_gates_unchanged": true,
+  "emitted_recipe_bytes_changed": false,
+  "native_timestamp_binding_qualified": false,
+  "recoil_integration_qualified": false,
+  "whole_converter_qualified": false,
+  "promoted": false,
+  "next_steps": [
+    "Numerically port installed recoil integration/cache/clock and bind to independent source/native time evidence",
+    "Qualify source-derived rapid-view/airborne/initial-impact/lateral contexts without changing old results or relaxing guards",
+    "Finish complete source body/weapon/action/lifecycle/FP/HUD/economy/skin/map/material/audio/lighting rules",
+    "Qualify normal prediction1,full playback/seeks/events and independent older matches;integrate upgrade_demo.py and commit source",
+    "User decides promotion after complete qualification"
+  ]
+}

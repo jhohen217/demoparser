@@ -1,4 +1,20 @@
-# Installed target2000947 — full130 references; fresh207/207 controls; original19 gate passes
+# Installed target2000947 — typed recoil inputs recovered; evaluator clock remains open
+
+`GRAPH_AIM_INPUT_PROGRESS_2000947.json` is the current checkpoint, retaining `FULL130_YAW_GATE_PROGRESS_2000947.json` as its complete calibration/candidate ancestor. **No native run or background job was started this turn.** The previous goal turn was a status response; this continuation makes concrete progress with a typed recorded-input reader, two actual source audits, a complete direct-CFG recoil diagnostic,20passing tests and temporary-export cleanup. All work remains on Dockcase.
+
+The pinned CSV pose exporter leaves recoil velocity and fraction cells blank when those values come from the resident baseline. The exact-lifetime reader recovers explicit zero velocity and fraction in both inspected recordings:24packet labels,264required typed Aim/eye/body/camera fields,72blank CSV cells. A blank export cell must not become either a fabricated default or a claim that the demo lacks the field. The new reader checks full field names,network types,paths,ticks and pawn generations;it rejects missing/ambiguous inputs. It does not change the pinned exporter/toolset or frozen eye-only pilot.
+
+The genuine pitch recording's1088packet has eye pitch7.8322144,serialized Aim9.43327992676 and base punch0.8010611;its difference is about1.60107degrees. This is not an exact-time recoil formula. Across1088..1091the base angle remains unchanged while the serialized-minus-eye difference decays to the quantization floor. A separate yaw recording also has a roughly1.601degree packet pitch difference. Both complete task vectors/topologies round-trip. The reports retain exact raw fields and actual server clocks. Publication-phase equivalence remains unqualified.
+
+Installed-client static evidence now saves nine complete direct CFGs,including the534instruction evaluator,83instruction clock selector and75instruction cache initializer. The movement updater passes`true`;the getter forwards it to predictable and unpredictable evaluations;that flag doubles all three **evaluated** components,then the results are added. The evaluator reads both base states and time-dependent caches,uses`V_expf`/`V_powf`,128-step constants,decay,velocity,quaternion interpolation and cutoffs. **Do not add twice the raw base angle directly to eye angles.** Clock branches/downstream callees and old-to-current recoil semantics still need numerical qualification. The movement updater's existing indirect switch remains explicitly unresolved.
+
+**Next:** port/qualify that recoil integration against independent source/native timestamps before full Aim generation. Continue the predeclared source-only rapid-view/airborne,initial-landing and lateral acquisition work below;retain all130ancestors,old failures,19/19focused result and both207/207controls. C2bytes,limits,reference selection and gates are unchanged this turn. The known ERROR-model fix remains integrated with0known unavailable matches,not a guarantee of every renderer/material/lighting resource. The full converter remains unqualified and unpromoted,including normal prediction1,complete body/weapon/action/FP/HUD/economy/skins/map/material/audio/lighting rules,full playback/seeks/events,independent old matches and`upgrade_demo.py`integration. Goal active;the user decides promotion.
+
+Five temporary query/CSVexports were retired after checking saved reports,exact hashes,non-reparse paths,no live capture/export processes and exclusive read handles. Canonical source demos,the264typed values,round-trip evidence,static trace and reproduction commands remain. No frames or runtime copies were created.
+
+---
+
+# Earlier checkpoint — full130 references; fresh207/207 controls; original19 gate passes
 
 `FULL130_YAW_GATE_PROGRESS_2000947.json` is the current checkpoint. **All14owned CS2 runs closed0 and restored source/runtime,FPS,prediction and aliases as applicable. No job remains running.** Five source recordings include one refused metadata predecessor; six native batches qualify all ten new reference windows; two fresh controls and one unchanged-C2candidate capture complete the run list. Numeric only,on Dockcase,no frames,injection,memory writes,runtime trees or generated build products. **19focused tests pass.**
 
