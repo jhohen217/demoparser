@@ -1,0 +1,123 @@
+{
+  "schema": "recoil-cache-clock-progress.2000947.v1",
+  "saved_at_unix_ns": 1795085794887127100,
+  "goal_status": "active",
+  "previous_goal_turn": "progress:2fa74d66 typed recoil inputs and complete evaluator direct-CFG diagnostic",
+  "current_goal_turn": "progress:current integrator port,actual conditional GameRules clock proof,six owned runs,qualified two-source in-eye cache gate,30tests",
+  "prior_checkpoint": {
+    "path": "D:\\demoparser\\DemoWriter\\reports\\current-native-pose-2000946-20261118\\GRAPH_AIM_INPUT_PROGRESS_2000947.json",
+    "bytes": 3179,
+    "sha256": "517104AD2F1F80A05D056D84F29C0DA0050E3AAA05B4881A26068DF4BC965D32"
+  },
+  "evidence": [
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\aim-punch-clock-static-2000947-v1.json",
+      "bytes": 49215,
+      "sha256": "774FFA4F64E71203E5FEA622B97DFA978881038327DC0D8B3D3F40E0FADFEAE2"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\aim-punch-game-rules-clock-static-2000947-v1.json",
+      "bytes": 18678,
+      "sha256": "9CCD3C79C06082BCB1FE8D173BF1250184C39105F8604DCC9FD61F8C62AEC6AE"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\native-recoil-cache-2000947-v2.comparison.json",
+      "bytes": 235326,
+      "sha256": "36735F5C4D5D2739D39D30F1D064E218B2FFB0145E7A9693D676D5E12B6FEC96"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\native-recoil-cache-2000947-v3.cohort-comparison.json",
+      "bytes": 2832,
+      "sha256": "5F73A60C66C37C1F1068F939BC54D58A8A42C68F6AA93DAC9C9FCC90C1ED81AD"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\native-recoil-cache-2000947-v4.cohort-policy.json",
+      "bytes": 1840,
+      "sha256": "C495A303DFE130D483D61854ADD565AB65CAEB817EEC56C25E296306B144EC33"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\native-recoil-cache-2000947-v4-pitch.comparison.json",
+      "bytes": 159492,
+      "sha256": "3C1693E8C89C45FCA8B0EC17C74D6161FADEF8785C2BE7C5B01B692477752A4F"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\native-recoil-cache-2000947-v4-yaw.comparison.json",
+      "bytes": 107735,
+      "sha256": "FCFA47BEA745D09A157FF1B98E1D7F2D1651148733BD43E4CEBB5E0E0030FFDD"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\native-recoil-cache-2000947-v4.cohort-comparison.json",
+      "bytes": 2831,
+      "sha256": "8465748CF03BE6F7ECBD9D764E6E6A14A8D26E43CE73993E04313CBE41AAB0A6"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\native-recoil-cache-evidence-retention-2000947-v1.json",
+      "bytes": 6491,
+      "sha256": "F4847376D6E986E4DAD18E5244E2D6CF46A8419D60E54603D1A200A42EB527F2"
+    }
+  ],
+  "native_fixture": {
+    "path": "D:\\demoparser\\DemoWriter\\reports\\current-native-pose-2000946-20261118\\RECOIL_CACHE_NATIVE_FIXTURES_2000947.json",
+    "bytes": 2610,
+    "sha256": "F59CDE4CC29B3C2AECCC85B6D6C77528CD7E506E0658395870C122C7A8873CC2"
+  },
+  "owned_runs": 6,
+  "all_owned_cs2_exit_codes": 0,
+  "accepted_native_observations_all_runs": 942,
+  "qualified_gate_observations": 224,
+  "qualified_cache_component_comparisons": 106098,
+  "bit_exact_cache_components": 106098,
+  "distinct_nonzero_base_states": 6,
+  "distinct_nonzero_velocity_states": 0,
+  "conditional_clock_input_replays": 224,
+  "observed_clock_states": [
+    "nonpredictable/world0/unpaused/total_paused0",
+    "nonpredictable/world0/paused/positive_pause_start/total_paused0"
+  ],
+  "tests": {
+    "passed": 30,
+    "exit_code": 0,
+    "modules": [
+      "test_recoil_clock_values_2000947_v1",
+      "test_recoil_cache_values_2000947_v1",
+      "test_source_graph_aim_inputs_2000947_v1",
+      "test_source_aim_values_v1",
+      "test_source_aim_context_transition_v1",
+      "test_source_aim_overlay_values_v1",
+      "test_source_body_aim_values_v1"
+    ]
+  },
+  "preserved_refusals": [
+    "V1native coherence failure with0accepted rows",
+    "V2single-state and unqualified clock gate",
+    "V3chase cohort empty caches",
+    "V1audit Reused recoil service refused across exact seeks;V2binds owners within each seek epoch"
+  ],
+  "cache_and_clock_gate_pass": true,
+  "final_quaternion_interpolation_qualified": false,
+  "nonzero_velocity_native_domain_qualified": false,
+  "predictable_clock_qualified": false,
+  "nonzero_accumulated_pause_native_domain_qualified": false,
+  "source_recoil_transfer_qualified": false,
+  "graph_generation_timestamp_qualified": false,
+  "candidate_unchanged": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\earlier-source-body-candidate-2000947-v1\\candidate.dem",
+    "bytes": 23749399,
+    "sha256": "6A3D2DE2575A931C4D652C081860086682E2D3717D4F2B49E03C484E612A4756"
+  },
+  "full130_calibration_and_original_results_unchanged": true,
+  "frames_saved": 0,
+  "raw_field_exports": 0,
+  "runtime_copies": 0,
+  "live_jobs": [],
+  "whole_converter_qualified": false,
+  "promoted": false,
+  "next_steps": [
+    "Numerically port and qualify final quaternion interpolation/clamp/cutoff and double/sum operations",
+    "Bind complete source Aim inputs to actual graph-generation clocks,including source-build recoil semantics",
+    "Complete source-only rapid-view/airborne/initial-impact/lateral coverage without changing existing results",
+    "Complete source clip/time/topology/opaque,body/weapon/action/lifecycle/FP/HUD/economy/skin/map/material/audio/lighting rules",
+    "Qualify prediction1,full playback/seeks/events and independent old matches;integrate upgrade_demo.py and commit source",
+    "User decides promotion after complete qualification"
+  ]
+}

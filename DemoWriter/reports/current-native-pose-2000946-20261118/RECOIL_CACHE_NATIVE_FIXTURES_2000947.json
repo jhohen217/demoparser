@@ -1,0 +1,116 @@
+{
+  "schema": "current-native-recoil-cache-regression-fixture.2000947.v1",
+  "provenance": "Complete129-sample observed caches,losslessly run-length encoded;not builder inputs",
+  "rows": [
+    {
+      "native": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\native-recoil-cache-2000947-v2\\result.json",
+        "bytes": 7054301,
+        "sha256": "B9B934C4205B0F5394623A521091FB9843A99D95767518172D1EC9DE977D9235"
+      },
+      "window": 0,
+      "row": 0,
+      "base_angle": [
+        0.38133081793785095,
+        -0.010596989654004574,
+        0.0
+      ],
+      "base_velocity": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "count": 129,
+      "sample_sha256": "E7AF6A6DEE9192F9FB5B2FE7AECB48FE8BCEE0C09E8E67A017D5D7B7A9F08995",
+      "runs": [
+        {
+          "count": 1,
+          "value": [
+            0.38133081793785095,
+            -0.010596989654004574,
+            0.0
+          ]
+        },
+        {
+          "count": 1,
+          "value": [
+            0.21765641868114471,
+            -0.006048561539500952,
+            0.0
+          ]
+        },
+        {
+          "count": 1,
+          "value": [
+            0.06389854103326797,
+            -0.0017757080495357513,
+            0.0
+          ]
+        },
+        {
+          "count": 126,
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "native": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\native-recoil-cache-2000947-v3-yaw\\result.json",
+        "bytes": 3504134,
+        "sha256": "A872FC47548C5ED845F558451BB90E681656F38F8055363758D020DB2BC53AC8"
+      },
+      "window": 0,
+      "row": 0,
+      "base_angle": [
+        0.38133081793785095,
+        0.023428793996572495,
+        0.0
+      ],
+      "base_velocity": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "count": 129,
+      "sample_sha256": "B3F087F3E56254992777B1E5449BEC72B32959C88C9E0B3EB18F1726A47EA26C",
+      "runs": [
+        {
+          "count": 1,
+          "value": [
+            0.38133081793785095,
+            0.023428793996572495,
+            0.0
+          ]
+        },
+        {
+          "count": 1,
+          "value": [
+            0.21786682307720184,
+            0.013385639525949955,
+            0.0
+          ]
+        },
+        {
+          "count": 1,
+          "value": [
+            0.06430660933256149,
+            0.003950968850404024,
+            0.0
+          ]
+        },
+        {
+          "count": 126,
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    }
+  ]
+}
