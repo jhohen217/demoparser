@@ -1,0 +1,316 @@
+{
+  "schema": "resource-registration-progress.2000947.v1",
+  "created_utc": "2026-11-19T13:28:02.541940+00:00",
+  "previous_checkpoint": {
+    "path": "D:\\demoparser\\DemoWriter\\reports\\current-native-pose-2000946-20261118\\RECOIL_C3_REGRESSION_PROGRESS_2000947.json",
+    "bytes": 13425,
+    "sha256": "77701AD6BDE3C719049C651F1541D452393EDE07EEF8CE5CE70CB46F9F34A861"
+  },
+  "goal_status": "active",
+  "full_objective_unchanged": true,
+  "installed_build": 2000947,
+  "original_source_protocol": 14055,
+  "original_source_demo_header_build": 10231,
+  "evidence": {
+    "weapon_construction": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\weapon-precache-path-repair-2000947-v1\\result.json",
+      "bytes": 103042,
+      "sha256": "A231920C1AB19041FA8CD27B9C88410312E007B6CF0597FB59AD963FD27D65C6"
+    },
+    "weapon_native_policy": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\weapon-precache-c4-native-2000947-v1.policy.json",
+      "bytes": 10296,
+      "sha256": "9460FEEC536EFDDF6560579B6E12AC0F69F3BEFF7C006355776B645DA4754F46"
+    },
+    "weapon_playback": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\weapon-precache-c4-native-2000947-v1.playback-audit.json",
+      "bytes": 2326,
+      "sha256": "A585990902341F4F1FCB831505FAEAC3BF76B9E9E547494DB6BE69F73CFA2F68"
+    },
+    "weapon_native_resource_audit": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\weapon-precache-c4-native-2000947-v1.resource-audit.json",
+      "bytes": 24805,
+      "sha256": "9F497F618A6535452085B1CABF0A36D693F933352F7E30BDFB3D498E966DBC01"
+    },
+    "window_inputs": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\nuke-window-resource-comparison-inputs-2000947-v1\\inputs.json",
+      "bytes": 12892,
+      "sha256": "C3B7C358E9C8081B73C33219E6DE8F0919C448DAE64CDC6A45B352C5689A85C4"
+    },
+    "window_comparison": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\nuke-window-content-comparison-2000947-v2\\result.json",
+      "bytes": 40078,
+      "sha256": "3C0E6D000530648032AA2E1D994B201DD962923B39C2553079CB7FA5DFA25556"
+    },
+    "window_construction": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\window-precache-path-repair-2000947-v1\\result.json",
+      "bytes": 24008,
+      "sha256": "83641CA6869B7CCBD200AA01304CF318F92EA47F56AF90A2F0906547B9A8CF19"
+    },
+    "window_native_policy": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\window-precache-c5-native-2000947-v1.policy.json",
+      "bytes": 6292,
+      "sha256": "2421321F7850D31CAFA8995B047BA7A3B59841452361791D031C116C430CE12B"
+    },
+    "window_playback": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\window-precache-c5-native-2000947-v1.playback-audit.json",
+      "bytes": 2325,
+      "sha256": "89C56E96782F1520772FD5BBC1F42C4F4173CF697E8C825D92DE4651E662FE97"
+    },
+    "window_native_resource_audit": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\window-precache-c5-native-2000947-v1.resource-audit.json",
+      "bytes": 8771,
+      "sha256": "FECF021BD5B65A01D7306CE748E675240F0A4EDE9A7A1E3BB738181C0DC3DCE6"
+    },
+    "remaining_resource_inventory": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\window-precache-c5-remaining-resource-inventory-2000947-v1.json",
+      "bytes": 15755,
+      "sha256": "E9F9505D4AF10242E649E2284BE6F0D12CA8B83D24A7B9864449BE1B65EDB558"
+    },
+    "temporary_output_retirement_plan": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\nuke-window-comparison-retirement-plan-2000947-v1.json",
+      "bytes": 12726,
+      "sha256": "6E9F4C9C31B1B330A4035BE008EC64E52D373AB5B7262F0E8F6F5C2E1F8759D4"
+    },
+    "temporary_output_retirement_completed": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\nuke-window-comparison-retirement-completed-2000947-v1.json",
+      "bytes": 18302,
+      "sha256": "2BE88BACA9B02D86C72F4233B3E39B07888D2927639F4FB732BC76241B625A0E"
+    }
+  },
+  "sources": [
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\repair_weapon_precache_paths_current_v1.py",
+      "bytes": 8152,
+      "sha256": "CC83779F7B0377D9AEA754EF1B390173B8C269F98847DAEA858615A2693EB293"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\test_weapon_precache_plan_current_v1.py",
+      "bytes": 1648,
+      "sha256": "4CFF11F55BEFB1C57D7181EC1E59F5DEE8218E5369EFAF83194C44800F9E133D"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\audit_weapon_precache_native_current_v1.py",
+      "bytes": 5902,
+      "sha256": "F1F593E21C9D42D3842A29B4460671B90F574CE64EAFD2EF16BC5C8B751DCE44"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\resource_block_dump_vrf_v1\\ResourceBlockDump.csproj",
+      "bytes": 563,
+      "sha256": "DA1035540FE684F4793356D331967854E76150559E5C061B2692DF1AF5065A04"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\resource_block_dump_vrf_v1\\Program.cs",
+      "bytes": 1717,
+      "sha256": "EEDF548A0515266F7094DDE476DDD359DFF4022A4B82AF07438B5510EF30F70E"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\window_resource_comparison_v1.py",
+      "bytes": 12653,
+      "sha256": "FCE93473F670869C00D40C0ADDC92856315158B6A06D309BC6E672A971813470"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\repair_window_precache_paths_current_v1.py",
+      "bytes": 7887,
+      "sha256": "E1A88A73BDCEE52DF537D02E0C83B1A1800F0AB96FCB645A4A001BE1EF52E0B2"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\test_window_precache_current_v1.py",
+      "bytes": 3424,
+      "sha256": "38B92E7A648FCCB9D33BE5EFA25E4D3EDBA4464B98861175B318CC48AB44D66B"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\audit_window_precache_native_current_v1.py",
+      "bytes": 5653,
+      "sha256": "9D60F4C70A23955B049B724D55B00F503517E3BD3DDF53C49C1183EF4F4EE6C1"
+    }
+  ],
+  "native_attempts": [
+    {
+      "attempt": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\weapon-precache-c4-native-2000947-v1-full.capture-attempt.json",
+        "bytes": 3599,
+        "sha256": "5B3B301BFF540AA702B7B10EEE60DBB8699882DD4D7B2E0954A6089DB84F2671"
+      },
+      "native": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\weapon-precache-c4-native-2000947-v1-full\\result.json",
+        "bytes": 62114,
+        "sha256": "E570C7E1FC3BDFFDA19F00E4CE07B1FFCABCB4DB72E90FB1A7D015376D3C4BF9"
+      },
+      "role": "full",
+      "pid": 16208,
+      "game_exit": 0,
+      "python_exit": 0,
+      "frames_saved": 0
+    },
+    {
+      "attempt": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\weapon-precache-c4-native-2000947-v1-exact-seeks.capture-attempt.json",
+        "bytes": 3549,
+        "sha256": "DF0309B162879119D3B9F2BCA3D27E5E202FF0F69D95B43AEE11D50C0A142D0F"
+      },
+      "native": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\weapon-precache-c4-native-2000947-v1-exact-seeks\\result.json",
+        "bytes": 49607,
+        "sha256": "A7FE80B8BA80B6C2D964FB96636858E1266D1331408C869F8A9A26CF83D62281"
+      },
+      "role": "exact-seeks",
+      "pid": 9100,
+      "game_exit": 0,
+      "python_exit": 0,
+      "frames_saved": 0
+    },
+    {
+      "attempt": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\window-precache-c5-native-2000947-v1-full.capture-attempt.json",
+        "bytes": 3931,
+        "sha256": "E9F7737A7E63A5D289ABCC8F643BE93195DB70C44F2297EF42B0C9E20AA0BAEF"
+      },
+      "native": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\window-precache-c5-native-2000947-v1-full\\result.json",
+        "bytes": 60057,
+        "sha256": "D20F4CB05485364D2403602B3F8BBF9471CC958EECA81CC2EF484D0E4C9FB86C"
+      },
+      "role": "full",
+      "pid": 8116,
+      "game_exit": 0,
+      "python_exit": 0,
+      "frames_saved": 0
+    },
+    {
+      "attempt": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\window-precache-c5-native-2000947-v1-exact-seeks.capture-attempt.json",
+        "bytes": 3909,
+        "sha256": "11477D051AEF072841DF3592A6AA4E531C08BC2DB2161BCB1A2E6318E4ECC590"
+      },
+      "native": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\window-precache-c5-native-2000947-v1-exact-seeks\\result.json",
+        "bytes": 49615,
+        "sha256": "EA969F6BD59FF5343E099AAE0CA678D64893A4DCEE0F0B454CB45E57E6C2C173"
+      },
+      "role": "exact-seeks",
+      "pid": 30136,
+      "game_exit": 0,
+      "python_exit": 0,
+      "frames_saved": 0
+    }
+  ],
+  "resource_failures": {
+    "original_distinct_failed_paths": 103,
+    "after_weapon_registration_fix": 38,
+    "after_window_registration_fix": 30,
+    "obsolete_weapon_failures_removed": 65,
+    "obsolete_window_failures_removed": 8,
+    "introduced_failed_paths": 0,
+    "remaining_paths": [
+      "maps/prefabs/misc/terrorist_team_intro_variant2/world_visibility.vvis_c",
+      "models/weapons/shield_gibs/shield_gib1.vmdl_c",
+      "models/weapons/shield_gibs/shield_gib10.vmdl_c",
+      "models/weapons/shield_gibs/shield_gib2.vmdl_c",
+      "models/weapons/shield_gibs/shield_gib3.vmdl_c",
+      "models/weapons/shield_gibs/shield_gib4.vmdl_c",
+      "models/weapons/shield_gibs/shield_gib5.vmdl_c",
+      "models/weapons/shield_gibs/shield_gib6.vmdl_c",
+      "models/weapons/shield_gibs/shield_gib7.vmdl_c",
+      "models/weapons/shield_gibs/shield_gib8.vmdl_c",
+      "models/weapons/shield_gibs/shield_gib9.vmdl_c",
+      "models/weapons/v_axe.vmdl_c",
+      "models/weapons/v_breachcharge.vmdl_c",
+      "models/weapons/v_bumpmine.vmdl_c",
+      "models/weapons/v_fists.vmdl_c",
+      "models/weapons/v_hammer.vmdl_c",
+      "models/weapons/v_repulsor.vmdl_c",
+      "models/weapons/v_shield.vmdl_c",
+      "models/weapons/v_sonar_bomb.vmdl_c",
+      "models/weapons/v_spanner.vmdl_c",
+      "models/weapons/v_tablet.vmdl_c",
+      "models/weapons/w_eq_fists.vmdl_c",
+      "models/weapons/w_eq_shield.vmdl_c",
+      "panorama/images/econ/set_icons/.vsvg_c",
+      "panorama/images/econ/set_icons/_small_png.vtex_c",
+      "panorama/images/map_icons/screenshots/720p/cs_shelter_png.vtex_c",
+      "panorama/images/map_icons/screenshots/720p/de_boulder_png.vtex_c",
+      "panorama/images/map_icons/screenshots/720p/de_fachwerk_png.vtex_c",
+      "particles/weapons/cs_weapon_fx/weapon_shell_casing_50cal.vpcf_c",
+      "source_ts/2v2_enable.vts_c"
+    ]
+  },
+  "candidate": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\window-precache-path-repair-2000947-v1\\candidate.dem",
+    "bytes": 23750717,
+    "sha256": "F97D82CB909111BC7F6730A63FEAA672E2C067A493DE10C10D39BA5B3CDA23B5"
+  },
+  "weapon_parent": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\weapon-precache-path-repair-2000947-v1\\candidate.dem",
+    "bytes": 23750916,
+    "sha256": "1FF5517EB8522E5D192635555DC3F13812179CB1CC9372906E2268472AE9BAEC"
+  },
+  "wire_preservation": {
+    "weapon_changed_frames": [
+      4
+    ],
+    "window_changed_frames": [
+      6585
+    ],
+    "events_preserved": 768,
+    "weapon_manifest_records_preserved": 593,
+    "window_manifest_records_preserved": 273,
+    "all_entity_animation_and_checkpoint_packets_byte_exact": true,
+    "all_registration_ordinals_preserved": true
+  },
+  "native_scope": {
+    "full_r22_6570_tick_file_natural_1x_eof_pass": true,
+    "resumed_seeks": 14,
+    "exact_paused_seeks": 14,
+    "current_candidate_does_not_automatically_inherit_c3_seam_qualification": true,
+    "prediction_mode_observed": false
+  },
+  "window_asset_scope": {
+    "all16_decoded_geometry_attributes_indices_and_transforms_equal": true,
+    "complete_shared_model_mesh_material_data_equal": true,
+    "current_format_additions_explicitly_recorded": true,
+    "provider": "July 2025 build2000568/protocol14088, NOT original December2024 build14055",
+    "original_source14055_asset_fidelity_qualified": false,
+    "current_added_field_semantics_qualified": false,
+    "aliases": "Eight distinct one-to-one registrations within one identical-content group; no geographic identity inferred from filename numbering."
+  },
+  "remaining_resource_scope": {
+    "distinct_paths": 30,
+    "paths_in_manifests": 24,
+    "logged_paths_not_found_in_manifests": 6,
+    "legacy_dangerzone_model_paths": 22,
+    "typed_live_matches_for_remaining22_models": 0,
+    "zero_typed_matches_does_not_prove_unused_or_safe_to_delete": true,
+    "registrations_deleted": 0
+  },
+  "tests": {
+    "command": "python -B -m unittest upgrader.test_window_precache_current_v1 upgrader.test_weapon_precache_plan_current_v1 test_replace_resource_manifest_paths test_resource_manifest_codec",
+    "run": 25,
+    "passed": 24,
+    "skipped": 1,
+    "skip_reason": "Historical optional H:/demo-restore-20260924/whole-demo-v16w23/old-demo-v16w23.dem fixture absent; current actual manifests round-trip and native gates pass."
+  },
+  "retention": {
+    "retired_duplicate_generated_bytes": 129520,
+    "retired_files": 17,
+    "reason_keep_c5_demo": "Current reproducible unpromoted registration candidate and native-tested input.",
+    "reason_keep_c4_demo": "Exact tested weapon-stage parent and reproduction/input provenance for current C5.",
+    "reason_keep_c3_and_all_reference_native_parents": "Frozen seam/recoil calibration and held-out history/phase comparisons still require these exact inputs.",
+    "reason_keep_small_compiled_models_and_canonical_glbs": "Cold comparison of all16 models, current-format additions and source/archive provenance.",
+    "historical_vpks_and_original_demos_preserved": true,
+    "all_scratch_and_build_outputs_on_dockcase": true
+  },
+  "next_steps": [
+    "Identify remaining native ERROR bindings with numeric scene/model observations on the exact C5 candidate; do not infer renderer health from missing log lines or zero recorded ResourceId matches.",
+    "Resolve the remaining30 requests with dependency/reachability and current-counterpart evidence; preserve registration ordinals and original source data.",
+    "Bind C5 to the existing frozen130 calibration and independently run pose/control regressions before claiming native pose continuity for the successor.",
+    "Continue source Aim graph clock/pause/DamageReact and old/current recoil semantics, uncovered initial-airborne/rapid-view/landing/lateral motion; retain all prior failures and thresholds.",
+    "Complete body, all weapon/action/lifecycle/FP/HUD/economy/skins, map/material/audio/lighting rules; normal prediction1, full matches/independent old demos, CLI integration, tests and commits; user decides promotion."
+  ],
+  "all_resource_loading_clean": false,
+  "renderer_qualified": false,
+  "black_props_or_lighting_qualified": false,
+  "native_pose_accuracy_qualified": false,
+  "conversion_qualified": false,
+  "promoted": false
+}
