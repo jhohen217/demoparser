@@ -1,3 +1,17 @@
+# r22 AK subtype and draw attachment on CS2 build 2000947
+
+The subtype comparison changes the five-bit Aim field from 0 to 15 on 82 pawn 152 recipes at labels 409–490. The installed classifier and three genuine AK samples agree on 15. The source held handle, target item definition 7, owner and subclass agree throughout the edited window. The recipe version, remaining fields, all 768 events and the 6,076 later pose rows were checked. The original r22 demo and previous playback candidate retain their hashes.
+
+Sparse vector updates required 135 scheduled byte writes. Two early readback mismatches exposed an old changed byte surviving a topology change and a pair of bytes surviving into the next tick. The final writer explicitly restores prior modified offsets, handles changing vector sizes and verifies the whole remaining pose history. Label 491 adds two physical restoration writes while preserving the complete resident recipe.
+
+Four fresh native sessions on prediction mode 1 produced 11 exact paired task readbacks with matching held-item identity. The weapon root sits 32.03–32.24 units from the pawn weapon anchor at label 409 in both variants and both repeats, with the weapon parented to the correct pawn scene at attachment 15. At label 427 the gap is below 0.001 units in all four runs. The initial and repeated subtype comparisons show 5.16° and 5.00° of world weapon rotation at label 409. Repeats at fixed subtype vary by 3.31° and 3.46°. The first paired test shows hand positions unchanged at the draw label and negligible weapon movement at the later sampled labels. Exact seeks leave draw evaluation phase unresolved.
+
+The subtype-only build is a diagnostic. The next useful measurement is a continuous capture through the draw, compared with cold seeks and a genuine switch. Bind both to the first label where the selected weapon reaches the pawn anchor. Continue high1 cache initialization through the first dependent blend, legacy recoil, full animation and presentation checks, independent 14055 Nuke demos and CLI qualification.
+
+All four owned clients closed normally and restored FPS and prediction settings. No frames were saved. Thirty-one tests passed. Cleanup retired 27 generated files totaling 47,759,297 bytes. The diagnostic demo, compact evidence and original source are retained. The checkpoint is `R22_AIM_SUBTYPE_PROGRESS_2000947.json`. The goal remains active and promotion is pending.
+
+---
+
 # r22 Aim inputs and first cache publication on CS2 build 2000947
 
 The full r22 audit verified all 41,646 living recipe digests against the existing playback candidate. Same-tick yaw from the recorded eye and converted body rotations agrees within one encoded count on 41,619 of 41,622 comparisons. Pitch agrees on 38,982. Adjacent-tick hypotheses recover at most eight of the 2,643 mismatched pairs. Pitch differences cluster near recoil updates, with 2,504 of 2,640 pitch mismatches within 128 ticks of the recorded Aim punch base.

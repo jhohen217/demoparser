@@ -1,0 +1,530 @@
+{
+  "schema": "r22-aim-subtype-progress.2000947.v1",
+  "current_build": 2000947,
+  "evidence": {
+    "single_field_build": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-aim-subtype-only-2000947-v5\\result.json",
+      "bytes": 20993,
+      "sha256": "829BFA5EA462C89BE389399209948CD7BBC6FE1B1D8E7D668F4931271ABC6D55"
+    },
+    "genuine_ak_subtype": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\aim-subtype-genuine-control-2000947-v1.json",
+      "bytes": 2563,
+      "sha256": "4AC3B6E56CE8426161F348447773607642173BF333BC16F9625312AEF1F4159E"
+    },
+    "original_pair_plan": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-aim-subtype-only-native-2000947-v2\\plan.json",
+      "bytes": 2711,
+      "sha256": "F2C64FA957753B749886B5EDE506E51994E25A88BC4475177AA4B49860B50962"
+    },
+    "original_pair_audit": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-aim-subtype-only-native-2000947-v2\\comparison.json",
+      "bytes": 24979,
+      "sha256": "47DAAD8884EFAB41DBC0DB54899255CDE95F84F40BA476779D550E0870FEEB2D"
+    },
+    "draw_repeat_plan": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-aim-subtype-only-native-repeat-2000947-v1\\plan.json",
+      "bytes": 2607,
+      "sha256": "082FE0B67C85E592FCC04AA5A38885D593489E4573EFABF8C44229A8B51C57F3"
+    },
+    "draw_repeat_audit": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-aim-subtype-only-native-repeat-2000947-v1\\comparison.json",
+      "bytes": 8533,
+      "sha256": "9CBBC154ED9DE0187D4453D94B291E5D9201FB806C46D5717FA1FA578F8FD7C3"
+    },
+    "retention": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-aim-subtype-only-native-2000947-v2\\scratch-retention.json",
+      "bytes": 6742,
+      "sha256": "5B75CFCCBCF88784BC6B24E549AA7419219CABAB778F8EDA4942AC949638F85C"
+    }
+  },
+  "original": {
+    "path": "D:\\_codex_migration\\demo-upgrader-20261028\\portable\\drive-D\\December24\\1-000c7846-8d63-4884-9805-223186f7018d_r22.dem",
+    "bytes": 21434325,
+    "sha256": "0B21DFAEBA3FE50AB26F3F548D6D6B2DB8639627BEAE370D9930A628B8B180E8"
+  },
+  "previous_playback_candidate": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-body-window-precache-2000947-v1\\candidate.dem",
+    "bytes": 19608066,
+    "sha256": "3F81A9DB42D27B1C482A16C436EBDE65EF91819223AB08CFDA08AA46F42D599C"
+  },
+  "comparison_demo": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-aim-subtype-only-2000947-v5\\candidate.dem",
+    "bytes": 19608473,
+    "sha256": "F87B01692F7592AAE3CAC9D85B322933DF349642033DC5EEE6D40626C6D6A522"
+  },
+  "changed_pawn": {
+    "controller": 8,
+    "controller_serial": 444,
+    "player": "47roMAN",
+    "steam_id": "76561199390739842",
+    "pawn": 152,
+    "pawn_wire": 1654936,
+    "team": 2
+  },
+  "held_weapon": {
+    "pawn_class": 38,
+    "weapon_class": 0,
+    "weapon_handle": 3736465,
+    "item_definition": 7,
+    "weapon_subclass": "U32(2242710103)",
+    "evidence_rows": 328
+  },
+  "modified_labels": [
+    409,
+    490
+  ],
+  "subtype": 15,
+  "edited_recipes": 82,
+  "maintained_post_window_poses": 6076,
+  "original_events_unchanged": 768,
+  "scheduled_bytes": 135,
+  "original_pair_exact_task_reads": 8,
+  "repeated_pair_exact_task_reads": 3,
+  "native_runs": {
+    "baseline_original": {
+      "result": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-aim-subtype-only-native-2000947-v2\\baseline\\result.json",
+        "bytes": 7036264,
+        "sha256": "6764FF737D616F53964347A0A60861682C322AC2311BE18725459912B7D7AEB5"
+      },
+      "labels": [
+        408,
+        409,
+        427,
+        428,
+        450,
+        466,
+        479,
+        491
+      ],
+      "exit_code": 0,
+      "settings_restored": true,
+      "alias_removed": true
+    },
+    "baseline_repeat": {
+      "result": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-aim-subtype-only-native-repeat-2000947-v1\\baseline\\result.json",
+        "bytes": 2646937,
+        "sha256": "456CAA46C689B484EE0B85AC179E3A2D66C96BDDB8335BCBB319F7E489025226"
+      },
+      "labels": [
+        408,
+        409,
+        427
+      ],
+      "exit_code": 0,
+      "settings_restored": true,
+      "alias_removed": true
+    },
+    "probe_original": {
+      "result": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-aim-subtype-only-native-2000947-v2\\probe\\result.json",
+        "bytes": 7036463,
+        "sha256": "A24BBDEB6C42D4D513E08158F2A9379ABFAF0A100398F440B73A7035BA014B4C"
+      },
+      "labels": [
+        408,
+        409,
+        427,
+        428,
+        450,
+        466,
+        479,
+        491
+      ],
+      "exit_code": 0,
+      "settings_restored": true,
+      "alias_removed": true
+    },
+    "probe_repeat": {
+      "result": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-aim-subtype-only-native-repeat-2000947-v1\\probe\\result.json",
+        "bytes": 2647048,
+        "sha256": "CA899626A4FD2C5189D3042A6F41EA7A5AFA151A9B80F03E4556802F8723DB6E"
+      },
+      "labels": [
+        408,
+        409,
+        427
+      ],
+      "exit_code": 0,
+      "settings_restored": true,
+      "alias_removed": true
+    }
+  },
+  "prediction_mode": 1,
+  "draw_observations": {
+    "between_first": {
+      "weapon_root_rotation_degrees": 5.155606796419028,
+      "weapon_root_distance": 0.19224409969899767,
+      "pawn_root_distance": 0.0,
+      "anchor_distances": [
+        32.15406407433781,
+        32.02943360948608
+      ],
+      "anchor_angles": [
+        45.73885123746806,
+        48.85719549505861
+      ],
+      "parented_to_selected_pawn_scene": [
+        true,
+        true
+      ],
+      "attachment_slots": [
+        15,
+        15
+      ]
+    },
+    "between_repeat": {
+      "weapon_root_rotation_degrees": 5.001674391075199,
+      "weapon_root_distance": 0.19225501642329634,
+      "pawn_root_distance": 0.0,
+      "anchor_distances": [
+        32.23748565314321,
+        32.112412845014816
+      ],
+      "anchor_angles": [
+        43.92864244355963,
+        46.72537293677573
+      ],
+      "parented_to_selected_pawn_scene": [
+        true,
+        true
+      ],
+      "attachment_slots": [
+        15,
+        15
+      ]
+    },
+    "within_baseline": {
+      "weapon_root_rotation_degrees": 3.3086640544349346,
+      "weapon_root_distance": 0.12809550844354967,
+      "pawn_root_distance": 0.0,
+      "anchor_distances": [
+        32.15406407433781,
+        32.23748565314321
+      ],
+      "anchor_angles": [
+        45.73885123746806,
+        43.92864244355963
+      ],
+      "parented_to_selected_pawn_scene": [
+        true,
+        true
+      ],
+      "attachment_slots": [
+        15,
+        15
+      ]
+    },
+    "within_probe": {
+      "weapon_root_rotation_degrees": 3.4625964597787497,
+      "weapon_root_distance": 0.12808458400242703,
+      "pawn_root_distance": 0.0,
+      "anchor_distances": [
+        32.02943360948608,
+        32.112412845014816
+      ],
+      "anchor_angles": [
+        48.85719549505861,
+        46.72537293677573
+      ],
+      "parented_to_selected_pawn_scene": [
+        true,
+        true
+      ],
+      "attachment_slots": [
+        15,
+        15
+      ]
+    }
+  },
+  "post_draw_observations": {
+    "between_first": {
+      "weapon_root_rotation_degrees": 1.7075472925031877e-06,
+      "weapon_root_distance": 0.0,
+      "pawn_root_distance": 0.0,
+      "anchor_distances": [
+        0.0001220703125,
+        0.0001220703125
+      ],
+      "anchor_angles": [
+        3.818191820832845e-06,
+        3.818191820832845e-06
+      ],
+      "parented_to_selected_pawn_scene": [
+        true,
+        true
+      ],
+      "attachment_slots": [
+        15,
+        15
+      ]
+    },
+    "between_repeat": {
+      "weapon_root_rotation_degrees": 1.7075472925031877e-06,
+      "weapon_root_distance": 0.0,
+      "pawn_root_distance": 0.0,
+      "anchor_distances": [
+        0.0001220703125,
+        0.0001220703125
+      ],
+      "anchor_angles": [
+        3.818191820832845e-06,
+        3.818191820832845e-06
+      ],
+      "parented_to_selected_pawn_scene": [
+        true,
+        true
+      ],
+      "attachment_slots": [
+        15,
+        15
+      ]
+    },
+    "within_baseline": {
+      "weapon_root_rotation_degrees": 1.7075472925031877e-06,
+      "weapon_root_distance": 0.0,
+      "pawn_root_distance": 0.0,
+      "anchor_distances": [
+        0.0001220703125,
+        0.0001220703125
+      ],
+      "anchor_angles": [
+        3.818191820832845e-06,
+        3.818191820832845e-06
+      ],
+      "parented_to_selected_pawn_scene": [
+        true,
+        true
+      ],
+      "attachment_slots": [
+        15,
+        15
+      ]
+    },
+    "within_probe": {
+      "weapon_root_rotation_degrees": 1.7075472925031877e-06,
+      "weapon_root_distance": 0.0,
+      "pawn_root_distance": 0.0,
+      "anchor_distances": [
+        0.0001220703125,
+        0.0001220703125
+      ],
+      "anchor_angles": [
+        3.818191820832845e-06,
+        3.818191820832845e-06
+      ],
+      "parented_to_selected_pawn_scene": [
+        true,
+        true
+      ],
+      "attachment_slots": [
+        15,
+        15
+      ]
+    }
+  },
+  "observations_at_original_pair": [
+    {
+      "label": 408,
+      "weapon_distance": 0.0,
+      "weapon_rotation": 0.0,
+      "pawn_distance": {
+        "name": "root_motion",
+        "relative_distance": 0.0,
+        "relative_rotation_degrees": 0.0
+      },
+      "attachments": {
+        "base": {
+          "weapon_root_to_pawn_anchor_distance": 0.0001220703125,
+          "weapon_root_to_pawn_anchor_rotation": 1.7075472925031877e-06,
+          "weapon_parent_attachment": 15
+        },
+        "probe": {
+          "weapon_root_to_pawn_anchor_distance": 0.0001220703125,
+          "weapon_root_to_pawn_anchor_rotation": 1.7075472925031877e-06,
+          "weapon_parent_attachment": 15
+        }
+      }
+    },
+    {
+      "label": 409,
+      "weapon_distance": 0.19224409969899767,
+      "weapon_rotation": 5.155606796419028,
+      "pawn_distance": {
+        "name": "eye_target",
+        "relative_distance": 0.0005758045124613989,
+        "relative_rotation_degrees": 5.399738656763832e-06
+      },
+      "attachments": {
+        "base": {
+          "weapon_root_to_pawn_anchor_distance": 32.15406407433781,
+          "weapon_root_to_pawn_anchor_rotation": 45.73885123746806,
+          "weapon_parent_attachment": 15
+        },
+        "probe": {
+          "weapon_root_to_pawn_anchor_distance": 32.02943360948608,
+          "weapon_root_to_pawn_anchor_rotation": 48.85719549505861,
+          "weapon_parent_attachment": 15
+        }
+      }
+    },
+    {
+      "label": 427,
+      "weapon_distance": 0.0,
+      "weapon_rotation": 1.7075472925031877e-06,
+      "pawn_distance": {
+        "name": "root_motion",
+        "relative_distance": 0.0,
+        "relative_rotation_degrees": 0.0
+      },
+      "attachments": {
+        "base": {
+          "weapon_root_to_pawn_anchor_distance": 0.0001220703125,
+          "weapon_root_to_pawn_anchor_rotation": 3.818191820832845e-06,
+          "weapon_parent_attachment": 15
+        },
+        "probe": {
+          "weapon_root_to_pawn_anchor_distance": 0.0001220703125,
+          "weapon_root_to_pawn_anchor_rotation": 3.818191820832845e-06,
+          "weapon_parent_attachment": 15
+        }
+      }
+    },
+    {
+      "label": 428,
+      "weapon_distance": 0.0,
+      "weapon_rotation": 0.0,
+      "pawn_distance": {
+        "name": "root_motion",
+        "relative_distance": 0.0,
+        "relative_rotation_degrees": 0.0
+      },
+      "attachments": {
+        "base": {
+          "weapon_root_to_pawn_anchor_distance": 0.0,
+          "weapon_root_to_pawn_anchor_rotation": 0.0,
+          "weapon_parent_attachment": 15
+        },
+        "probe": {
+          "weapon_root_to_pawn_anchor_distance": 0.0,
+          "weapon_root_to_pawn_anchor_rotation": 0.0,
+          "weapon_parent_attachment": 15
+        }
+      }
+    },
+    {
+      "label": 450,
+      "weapon_distance": 0.0,
+      "weapon_rotation": 0.0,
+      "pawn_distance": {
+        "name": "root_motion",
+        "relative_distance": 0.0,
+        "relative_rotation_degrees": 0.0
+      },
+      "attachments": {
+        "base": {
+          "weapon_root_to_pawn_anchor_distance": 0.0005459150335692846,
+          "weapon_root_to_pawn_anchor_rotation": 3.818191820832845e-06,
+          "weapon_parent_attachment": 15
+        },
+        "probe": {
+          "weapon_root_to_pawn_anchor_distance": 0.0005459150335692846,
+          "weapon_root_to_pawn_anchor_rotation": 3.818191820832845e-06,
+          "weapon_parent_attachment": 15
+        }
+      }
+    },
+    {
+      "label": 466,
+      "weapon_distance": 0.0,
+      "weapon_rotation": 0.0,
+      "pawn_distance": {
+        "name": "root_motion",
+        "relative_distance": 0.0,
+        "relative_rotation_degrees": 0.0
+      },
+      "attachments": {
+        "base": {
+          "weapon_root_to_pawn_anchor_distance": 0.00034526698300124393,
+          "weapon_root_to_pawn_anchor_rotation": 0.0,
+          "weapon_parent_attachment": 15
+        },
+        "probe": {
+          "weapon_root_to_pawn_anchor_distance": 0.00034526698300124393,
+          "weapon_root_to_pawn_anchor_rotation": 0.0,
+          "weapon_parent_attachment": 15
+        }
+      }
+    },
+    {
+      "label": 479,
+      "weapon_distance": 0.0,
+      "weapon_rotation": 2.9575586669421963e-06,
+      "pawn_distance": {
+        "name": "root_motion",
+        "relative_distance": 0.0,
+        "relative_rotation_degrees": 0.0
+      },
+      "attachments": {
+        "base": {
+          "weapon_root_to_pawn_anchor_distance": 0.000244140625,
+          "weapon_root_to_pawn_anchor_rotation": 2.4148365394514667e-06,
+          "weapon_parent_attachment": 15
+        },
+        "probe": {
+          "weapon_root_to_pawn_anchor_distance": 0.000244140625,
+          "weapon_root_to_pawn_anchor_rotation": 2.4148365394514667e-06,
+          "weapon_parent_attachment": 15
+        }
+      }
+    },
+    {
+      "label": 491,
+      "weapon_distance": 0.0,
+      "weapon_rotation": 2.4148365394514667e-06,
+      "pawn_distance": {
+        "name": "root_motion",
+        "relative_distance": 0.0,
+        "relative_rotation_degrees": 0.0
+      },
+      "attachments": {
+        "base": {
+          "weapon_root_to_pawn_anchor_distance": 0.000244140625,
+          "weapon_root_to_pawn_anchor_rotation": 0.0,
+          "weapon_parent_attachment": 15
+        },
+        "probe": {
+          "weapon_root_to_pawn_anchor_distance": 0.000244140625,
+          "weapon_root_to_pawn_anchor_rotation": 0.0,
+          "weapon_parent_attachment": 15
+        }
+      }
+    }
+  ],
+  "earlier_attempts": [
+    "The pinned writer does not expose the class-path listing subcommand. Discovery was moved to the pinned resident reader.",
+    "Sparse subtype edits carried byte 39 into label 420 and bytes 47 and 48 into label 491. Added explicit restoration when field offsets change and at the boundary.",
+    "A shrinking vector removes elements above the new length. Full remaining pose readback replaced the invalid requirement to write absent indices.",
+    "At the restoration label, the physical write count rose from 15 to 17. Every pose value agreed from the restoration label onward."
+  ],
+  "scoped_conclusion": "Subtype 15 matches genuine AK output and survives current playback. Draw-label weapon pose varies across fresh seeks even at identical subtype. The draw-label weapon root remains about 32 units from the selected pawn weapon anchor across all four captures. At label 427 its separation is within 0.001 units.",
+  "next_checks": [
+    "Measure warm continuous playback and cold seek through the AK draw, with first attachment convergence labels and current genuine switch controls.",
+    "Validate high1 first-publication cache initialization through a dependent blend using exact source fields.",
+    "Resolve legacy recoil value dependencies, body and weapon actions, presentation, seams, independent old demos and CLI qualification."
+  ],
+  "focused_tests": 31,
+  "frames_saved": 0,
+  "chronological_draw_qualified": false,
+  "full_upgrade_qualified": false,
+  "promoted": false,
+  "scratch": {
+    "removed": 27,
+    "bytes": 47759297,
+    "refusals": 0,
+    "dockcase_free_bytes": 307952508928
+  }
+}
