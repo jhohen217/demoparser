@@ -1,0 +1,338 @@
+{
+  "schema": "recoil-tick-successor-seam-and-playback-progress.2000947.v1",
+  "saved_at_unix_ns": 1795092274012793600,
+  "goal_status": "active",
+  "previous_goal_turn": "progress:b009eb35 whole-timeline recoil tick repair and native field/cache binding",
+  "current_goal_turn": "progress:full130coldcalibration,2fresh207controls,C3native19gate,full-file1xEOF/14seeks,exact14pausedlabels with corrected console waiting,precache inventory,damage-suppression static evidence,21tests and superseded-raw cleanup",
+  "prior_checkpoint": {
+    "path": "D:\\demoparser\\DemoWriter\\reports\\current-native-pose-2000946-20261118\\RECOIL_TICK_REPAIR_PROGRESS_2000947.json",
+    "bytes": 9836,
+    "sha256": "E7C2DFDA39167CA2B4662264ADC25EE16B8D23467A85EC5C607753B72DD7AA26"
+  },
+  "candidate": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\source-recoil-base-tick-repair-2000947-v2\\candidate.dem",
+    "bytes": 23750981,
+    "sha256": "8B8204238AF28075F956FBC0687CB74901F1F3FF332BC667AA554535C955F26A"
+  },
+  "candidate_bytes_changed_this_turn": false,
+  "evidence": [
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\recoil-tick-body-full130-validation-2000947-v1.design.json",
+      "bytes": 124944,
+      "sha256": "156FA419C273CCB834353C03CE024FB9C0146F84EFBBDECF972C80BAF84FCA2C"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\recoil-tick-body-full130-validation-2000947-v1.execution.json",
+      "bytes": 6377,
+      "sha256": "BC7E7AECDE9FD0CC7D5B7D0081991DA53F6349E6E00658FC47CC6FB5A5D149F4"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\recoil-tick-body-full130-validation-2000947-v1.calibration.json",
+      "bytes": 308443,
+      "sha256": "861BFFCA285A97FBC1A56616DE0245E65B12EE2B07CCDB1714303C4607501F6E"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\recoil-tick-body-full130-validation-2000947-v1.axis-support.json",
+      "bytes": 26523,
+      "sha256": "863080EB8CE50A3788DB424796B095A19A652E893EE70734AEDC7030FE3A1ED2"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\recoil-tick-body-full130-validation-2000947-v1.axis-control-support.json",
+      "bytes": 44930,
+      "sha256": "D1460F8A8D0959B9FF3E551A935B1DC0F0B2B6F585BBA078D3AFC81E9A3850B8"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\recoil-tick-body-full130-validation-2000947-v1.input-bounds.json",
+      "bytes": 2344,
+      "sha256": "F42DB8BD90B680D151C1B96681692046CE2CED236C798A818848CA5D67F3479A"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\recoil-tick-body-full130-validation-2000947-v1-settled-control.comparison.json",
+      "bytes": 1325473,
+      "sha256": "58C6C6E6A0DD3A119BF04ED205F0C40C0466C884170BF4BC74C231E53DE56A8A"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\recoil-tick-body-full130-validation-2000947-v1-landing-control.comparison.json",
+      "bytes": 1496554,
+      "sha256": "4EFE815A4EDF08135CCF6304A92C028F697F9A5A9722FB7DC47297A885B4F435"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\recoil-tick-body-full130-validation-2000947-v1-candidate.comparison.json",
+      "bytes": 164532,
+      "sha256": "1ED953306170F5B3F8522D0B0665F953256EB72E232E4916A02CE815EDE360CB"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\recoil-tick-body-full130-validation-2000947-v1-candidate.comparison.json.axis-admission.json",
+      "bytes": 4157,
+      "sha256": "70F3A386F264FB3BDEF503403A3E2E9581696123084FDC963DAB2CA0F6D6E6B4"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\recoil-tick-body-full130-validation-2000947-v1.remaining-window-gaps.json",
+      "bytes": 45978,
+      "sha256": "D33642455F422B7A5D9D62F2C3855A86416B761A89F99B6F8BCDF67509D47497"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\recoil-tick-body-full130-validation-2000947-v1.retention.json",
+      "bytes": 19017,
+      "sha256": "CEEF0406D5ADFF9B29186411E4C99979D7AC6AB004549C1229CD6DD1742F2FB6"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\recoil-tick-body-full130-validation-2000947-v1.retirement.plan.json",
+      "bytes": 2741,
+      "sha256": "2DA8A4DF2068FEABEE8D1BF3FEA257A5553530DAB7F88FA05CC33C132CA0E0F6"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\recoil-tick-body-full130-validation-2000947-v1.retirement.result.json",
+      "bytes": 2155,
+      "sha256": "D8D0BA022047BFBA7D3A47C0753CF1BD0F7BE24E4BAB397E2DF467E6D12168A0"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\recoil-tick-body-full130-validation-2000947-v1.retired-settled-control-summary.json",
+      "bytes": 29413,
+      "sha256": "7C5BC065685D51C2BB220BEF0C93F7923498B321C67F60F60DEDABD4ABC09B73"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\recoil-tick-body-full130-validation-2000947-v1.retired-landing-control-summary.json",
+      "bytes": 33599,
+      "sha256": "DBA60A91715854D2142E263BE5B741AD5E371E7E0FE8D6D6BCCF64234F14133C"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\damage-react-recoil-suppression-static-2000947-v1.json",
+      "bytes": 486035,
+      "sha256": "71F16D2048A539CEE9835FB5161FA0AA62A0B68BD1D05D3038F90F7F220A2B62"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\exact-seek-console-protocol-source-equivalence-2000947-v1.json",
+      "bytes": 1535,
+      "sha256": "F78371988013FD7E89A94DF9AA24387E21FF7E69807A2AA3DDC5ABA21CBE04FD"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\recoil-tick-c3-missing-precache-resources-2000947-v1.json",
+      "bytes": 51294,
+      "sha256": "77A3758CB4927C370BFE0EB2B784F34395EA0860A3563278A44DBD9C03E10630"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\recoil-tick-c3-playback-2000947-v1.policy.json",
+      "bytes": 4427,
+      "sha256": "2EC010725F46AE71F23726D61B60B991B688ED507CE1493315E30D0847FEE8B0"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\recoil-tick-c3-playback-2000947-v1.audit.json",
+      "bytes": 2352,
+      "sha256": "372B46C5E5840826171E7DA779216391244EA731353030D6E155164823616465"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\recoil-tick-c3-playback-2000947-v2.policy.json",
+      "bytes": 5431,
+      "sha256": "73F3AD33084EE30B15BD0A6317825AACB9959E9F168C34C9449467E11FFA7DA8"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\recoil-tick-c3-playback-2000947-v2.audit.json",
+      "bytes": 2360,
+      "sha256": "9FA65990449841C6AD63F9276BE6C329F0298F1190287073A0118E8FB70B2992"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\recoil-tick-c3-playback-2000947-v3.policy.json",
+      "bytes": 6025,
+      "sha256": "AEA6171D5B7CB6669B97A4C7A94D6888F16585C6402A6AFCA59B92A112C3FB94"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\recoil-tick-c3-playback-2000947-v3.audit.json",
+      "bytes": 2315,
+      "sha256": "981CE6160E701E5E92C567AF03A2DCB3032B6472F976B656B71D4B0616E9D2FD"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\recoil-tick-body-full130-validation-2000947-v1-settled-control.capture-attempt.json",
+      "bytes": 2748,
+      "sha256": "488E3558C6D51F059A35CD5D0CB1BB27E1C4E1FA82342BC8F7BF78896836C500"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\recoil-tick-body-full130-validation-2000947-v1-settled-control.audit-result.json",
+      "bytes": 14088,
+      "sha256": "8863578739DCA59D5AD34DE3F9B1777A0D613EADBA45681F5301D39ACFC4E43A"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\recoil-tick-body-full130-validation-2000947-v1-landing-control.capture-attempt.json",
+      "bytes": 2751,
+      "sha256": "ECA8EB518542BF4EA948AB16F9BD3E5343416A1C316C11083CD5F15C61A4234C"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\recoil-tick-body-full130-validation-2000947-v1-landing-control.audit-result.json",
+      "bytes": 14088,
+      "sha256": "0E42EAD7D8ECBFB604CCE4C5E82F6F200B74610F46AFAFD6A61A5110A0F4F881"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\recoil-tick-body-full130-validation-2000947-v1-candidate.capture-attempt.json",
+      "bytes": 2721,
+      "sha256": "4449454B20702AD12B30F6E8D9ABC473CB1CCF042597909061D18AE179C19187"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\recoil-tick-body-full130-validation-2000947-v1-candidate.audit-result.json",
+      "bytes": 13751,
+      "sha256": "AA03F74FCA17501DCCA9F1BC1C7F0CCC36263B7BC78E9A02CADE04505C94E6BE"
+    }
+  ],
+  "frozen_training_windows": 130,
+  "frozen_native_parent_files_reverified_after_cleanup": 68,
+  "all_group_counts_limits_witnesses_and_reference_identities_unchanged": true,
+  "settled_control_focus": {
+    "expected": 207,
+    "passed": 207
+  },
+  "landing_control_focus": {
+    "expected": 207,
+    "passed": 207
+  },
+  "candidate_focus": {
+    "expected": 19,
+    "passed": 19,
+    "critical_pairs": [
+      [
+        448,
+        449
+      ],
+      [
+        449,
+        450
+      ],
+      [
+        450,
+        451
+      ]
+    ]
+  },
+  "native_history_audits_passed_each": 7,
+  "accepted_running_observations": {
+    "settled": 2272,
+    "landing": 2248,
+    "candidate": 246
+  },
+  "candidate_window": [
+    428,
+    459
+  ],
+  "all32_requested_labels_observed": true,
+  "candidate_full_window_classes": {
+    "excluded": 5,
+    "uncovered_reference_group": 5,
+    "outside_observer_time_envelope": 1,
+    "within_observer_time_envelope": 20
+  },
+  "outside_pair": [
+    435,
+    436
+  ],
+  "outside_raw_joint_step": 5.691053860791007,
+  "outside_joint": "ankle_R",
+  "uncovered_pairs": [
+    [
+      433,
+      434
+    ],
+    [
+      434,
+      435
+    ],
+    [
+      456,
+      457
+    ],
+    [
+      457,
+      458
+    ],
+    [
+      458,
+      459
+    ]
+  ],
+  "earlier_entry_pairs_unqualified": [
+    [
+      427,
+      428
+    ],
+    [
+      428,
+      429
+    ]
+  ],
+  "axis_native_reference_pairs": 41,
+  "early_reference_pairs": 3,
+  "fresh_control_axis_pairs": 30,
+  "continuous_input_coverage_qualified": false,
+  "native_r22_full_file_traversal_1x": true,
+  "natural_file_last_tick": 6570,
+  "resumed_seek_count": 14,
+  "exact_paused_seek_count": 14,
+  "exact_paused_seek_gate": true,
+  "first_public_usable_clip_checkpoint": 1,
+  "source_tick0_create_seeding_and_public_seek_labels_are_distinct": true,
+  "prior_exact_seek_attempts_preserved": [
+    {
+      "version": 1,
+      "python_exit": 1,
+      "game_exit": 0,
+      "reason": "missing optional adjacent0-to1 skipping acknowledgement"
+    },
+    {
+      "version": 2,
+      "python_exit": 1,
+      "game_exit": 0,
+      "reason": "console clamp exposes first usable label1 after acknowledged seek0"
+    }
+  ],
+  "exact_seek_source_outside_waiting_branch_ast_unchanged": true,
+  "normal_prediction1_qualified": false,
+  "other_rounds_or_matches_qualified": false,
+  "missing_resource_loading_paths": 103,
+  "missing_paths_located_in_demo_manifests": 97,
+  "manifest_count_scanned": 11,
+  "known_live_unavailable_handle_matches": 0,
+  "resource_loading_clean": false,
+  "missing_resource_entries_safe_to_remove_qualified": false,
+  "damage_react_service_schema": {
+    "size": 104,
+    "named_fields": 0
+  },
+  "damage_suppression_field_read_width": 32,
+  "damage_suppression_expiration_threshold_ticks": 26,
+  "damage_event_state_mapping_qualified": false,
+  "old_recoil_semantics_qualified": false,
+  "source_generation_clock_qualified": false,
+  "tests": {
+    "passed": 21,
+    "exit_code": 0,
+    "modules": [
+      "test_bind_recoil_revision_validation_v1",
+      "test_ground_reference_ancestry_v1",
+      "test_native_axis_reference_support_v1",
+      "test_ground_context_seam_policy_v1",
+      "test_native_playback_verdict_v1",
+      "current_capture_2000939.test_exact_native_seek_gate_2000943_v1",
+      "test_exact_seek_console_barrier_v1"
+    ]
+  },
+  "native_runs_this_turn": 7,
+  "all_owned_games_closed_exit0": true,
+  "expected_failed_python_attempts": 2,
+  "live_jobs": [],
+  "frames_saved": 0,
+  "process_memory_writes": 0,
+  "direct_engine_function_calls": 0,
+  "dll_injection": false,
+  "superseded_raw_control_exports_retired": 2,
+  "freed_generated_bytes": 403249291,
+  "all_compact_comparisons_and_derived_history_reports_retained": true,
+  "historical_references_rewritten": false,
+  "whole_converter_qualified": false,
+  "renderer_materials_and_lighting_qualified": false,
+  "promoted": false,
+  "next_steps": [
+    "Resolve logged missing resource requests structurally:97paths are located in11demo manifests;prove registration dependencies and live use before redirecting verified counterparts or retiring unused entries. Do not hide warnings or equate typed-handle0with clean loading.",
+    "Bind source graph generation clock,pause inputs,DamageReact state and old-build recoil semantics before emitting full Aim recipes",
+    "Cover435to436 and five uncovered earlier/late pairs,plus initial airborne/rapid-view entry;retain all130reference ancestors and current19/207scopes",
+    "Complete original clip/time/topology/opaque,body,weapon/action/lifecycle/FP/HUD/economy/skins/map/material/audio/lighting rules",
+    "Qualify normal prediction1,full matches and independent old demos;integrate upgrade_demo.py,test and commit source",
+    "User decides promotion after complete qualification"
+  ]
+}
