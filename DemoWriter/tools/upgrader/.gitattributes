@@ -507,3 +507,5 @@ window_resource_comparison_v1.py text eol=lf
 repair_window_precache_paths_current_v1.py text eol=lf
 test_window_precache_current_v1.py text eol=lf
 audit_window_precache_native_current_v1.py text eol=lf
+audit_scene_binding_census_2000947_v1.py text eol=lf
+audit_scene_binding_assets_current_v1.py text eol=lf

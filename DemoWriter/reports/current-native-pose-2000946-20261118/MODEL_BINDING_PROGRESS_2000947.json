@@ -1,0 +1,417 @@
+{
+  "schema": "native-model-binding-progress.2000947.v1",
+  "created_utc": "2026-11-19T13:45:23.710989+00:00",
+  "previous_checkpoint": {
+    "path": "D:\\demoparser\\DemoWriter\\reports\\current-native-pose-2000946-20261118\\RESOURCE_REGISTRATION_PROGRESS_2000947.json",
+    "bytes": 14785,
+    "sha256": "7DEE16E155E133B93D5829A07B04A3A0FBD9C1F3BE1EC42A6A8408341CD8FA4B"
+  },
+  "goal_status": "active",
+  "full_objective_unchanged": true,
+  "candidate": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\window-precache-path-repair-2000947-v1\\candidate.dem",
+    "bytes": 23750717,
+    "sha256": "F97D82CB909111BC7F6730A63FEAA672E2C067A493DE10C10D39BA5B3CDA23B5"
+  },
+  "candidate_bytes_unchanged_since_registration_repairs": true,
+  "evidence": {
+    "policy_v1": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\scene-binding-census-2000947-v1.policy.json",
+      "bytes": 6396,
+      "sha256": "47E0665A82D661154957E0BEB21C120F8C7D1FF03D64FBECE7A417FC1FE5771E"
+    },
+    "policy_v2": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\scene-binding-census-2000947-v2.policy.json",
+      "bytes": 8370,
+      "sha256": "748B43579DC4D3B63516FCE1E23025E9CF09F23A70D24F0223B653FBC4B052DF"
+    },
+    "policy_v3": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\scene-binding-census-2000947-v3.policy.json",
+      "bytes": 9191,
+      "sha256": "C58F028FCBA4AB2274B2A67BD06B04D0B79C2EFBDE2B518266AEE52C32AAB5CF"
+    },
+    "partial_control_audit": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\scene-binding-census-2000947-v2-control.audit.json",
+      "bytes": 102065,
+      "sha256": "D4C8D5B12535F55F0696E6D67EE9FACADCDF2F83706DC99FC0F8A4CC5382EABB"
+    },
+    "complete_control_audit": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\scene-binding-census-2000947-v3-control.audit.json",
+      "bytes": 2210,
+      "sha256": "59E31CDA36A590A4C1B8A7D8C393B9AA18603F337CF79F2606E5CF95B768258B"
+    },
+    "complete_native_audit": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\scene-binding-census-2000947-v3.audit.json",
+      "bytes": 6426,
+      "sha256": "B337AA7B4CF4130CBD94E63CF4951E9CFF28D970E2AF62DB2A202CA7A8734106"
+    },
+    "compiled_assets": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\scene-binding-census-2000947-v3.assets.json",
+      "bytes": 163400,
+      "sha256": "299E0F7D4B0FD29D264F7411A8BB05E0DE1DD2DE699B0B41C18A67408E90650F"
+    },
+    "windows_gpu_reset_events": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\scene-binding-census-gpu-reset-20261119-events.json",
+      "bytes": 472,
+      "sha256": "831321E14782F6F4A2253C40D99BEDC4EA70CFDAACDCC07E34CA515FE7402A0A"
+    }
+  },
+  "sources": [
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\audit_scene_binding_census_2000947_v1.py",
+      "bytes": 6723,
+      "sha256": "EF4C6E942D5B9BFEA584EE3A344A4929E8BF32B27C6337049F1E282AEF216B8F"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\audit_scene_binding_assets_current_v1.py",
+      "bytes": 4893,
+      "sha256": "29AA872C2469BAF854BC95D5162694BC9A407DE97AAFD4E36D58EF9117848BDB"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_scene_binding_census_2000947_v1.py",
+      "bytes": 10874,
+      "sha256": "E8019974393CB3830D9053B5B56A25F997C3CDA588F05FB153E7C0C7D9FCC162"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_scene_binding_census_2000947_v2.py",
+      "bytes": 3069,
+      "sha256": "22FF1497B0D547AA1401D544E7590DD7C3039D706EDE811721101D5AF322C794"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\capture_scene_binding_census_2000947_v1.py",
+      "bytes": 2219,
+      "sha256": "20434CBA33E25D3FCC26D0557F1AAD958A88A6B1D82A33BD81B50E0559239A7E"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\capture_scene_binding_census_2000947_v2.py",
+      "bytes": 2273,
+      "sha256": "B563A01E2C5A7ECFFA667D25243A3C4D4851E38BEDA42815F1D6AE01BF1C3524"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\capture_scene_binding_census_2000947_v3.py",
+      "bytes": 2322,
+      "sha256": "5CC52EED187B2A888596CFEB3F5D94E4A4D5CCDA415378E9429F392849CC84A2"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\test_scene_binding_census_2000947_v1.py",
+      "bytes": 2956,
+      "sha256": "C211CA83C79386DCFE4010D0A4CC84078266D6B59DBEF461856760104D13FEB6"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\test_scene_binding_census_2000947_v2.py",
+      "bytes": 1185,
+      "sha256": "41A6285CFA59086557B7D397CC61941278AD8A8E0A7950A8D653822815AE32F7"
+    }
+  ],
+  "attempts": [
+    {
+      "version": 1,
+      "role": "control",
+      "attempt": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\scene-binding-census-2000947-v1-control.capture-attempt.json",
+        "bytes": 2305,
+        "sha256": "DF258A97D9000E858642CAEF8F55DB9DABD0E294577A7253022E7A43481E70B3"
+      },
+      "native": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\scene-binding-census-2000947-v1-control\\result.json",
+        "bytes": 7576,
+        "sha256": "0AA764EF943419A993F2F8D84E4929CDB660F6D13252B172A7F22B4E3588DCDE"
+      },
+      "state": "failed",
+      "python_exit": 1,
+      "game_exit": 3221225477,
+      "pid": 30236,
+      "samples": 0,
+      "fps_restored": false,
+      "frames_saved": 0,
+      "process_memory_reads": 0
+    },
+    {
+      "version": 2,
+      "role": "control",
+      "attempt": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\scene-binding-census-2000947-v2-control.capture-attempt.json",
+        "bytes": 2103,
+        "sha256": "2BCBCE816B988768AE65CED93453D36BC1445A92D6CCB3CFF98FDA0916DA9AA1"
+      },
+      "native": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\scene-binding-census-2000947-v2-control\\result.json",
+        "bytes": 1253169,
+        "sha256": "CA7A28D452D63AAB8761D95C585D808C2807C02C9B3786DB817A23621F9DF569"
+      },
+      "state": "observations_collected",
+      "python_exit": 0,
+      "game_exit": 0,
+      "pid": 29152,
+      "samples": 1,
+      "fps_restored": true,
+      "frames_saved": 0,
+      "process_memory_reads": 114878
+    },
+    {
+      "version": 3,
+      "role": "control",
+      "attempt": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\scene-binding-census-2000947-v3-control.capture-attempt.json",
+        "bytes": 1961,
+        "sha256": "FA28446BB11101ED1E48D4148C6E5245F024C384EF876B8B705AB3A6BB9332C5"
+      },
+      "native": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\scene-binding-census-2000947-v3-control\\result.json",
+        "bytes": 1151782,
+        "sha256": "4947655748F7218A182A81E6068D13DF9F0ACB00F9FA52DD3FC9766004C8EBFE"
+      },
+      "state": "observations_collected",
+      "python_exit": 0,
+      "game_exit": 0,
+      "pid": 28036,
+      "samples": 1,
+      "fps_restored": true,
+      "frames_saved": 0,
+      "process_memory_reads": 118024
+    },
+    {
+      "version": 3,
+      "role": "candidate",
+      "attempt": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\scene-binding-census-2000947-v3-candidate.capture-attempt.json",
+        "bytes": 2324,
+        "sha256": "8C24434EFEB3B039635C3CFA780F9FF81BC092C1DA1C32BBFCDAD9BB48AF02E1"
+      },
+      "native": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\scene-binding-census-2000947-v3-candidate\\result.json",
+        "bytes": 8827817,
+        "sha256": "D6B89D3CBE16D34B82080FFDC88E7454755D0479889BC0D5711E7665D7E3B830"
+      },
+      "state": "observations_collected",
+      "python_exit": 0,
+      "game_exit": 0,
+      "pid": 29864,
+      "samples": 5,
+      "fps_restored": true,
+      "frames_saved": 0,
+      "process_memory_reads": 803736
+    }
+  ],
+  "unexecuted_planned_candidates": [
+    "v1 candidate",
+    "v2 candidate"
+  ],
+  "current_results": [
+    {
+      "role": "genuine-control",
+      "passed": true,
+      "samples": [
+        {
+          "requested_tick": 1666,
+          "actual_paused_label": 1666,
+          "census_present": true,
+          "paired_equal": true,
+          "entity_records_examined": 876,
+          "base_entity_roots": 876,
+          "scenes_visited": 876,
+          "model_scenes": 364,
+          "unique_bindings": 95,
+          "named_bindings": 95,
+          "unresolved_bindings": [],
+          "anonymous_or_error_bindings": [],
+          "explicit_error_names": [],
+          "named_unbound_scenes": [],
+          "declared_resolved_name_mismatches": [],
+          "invalid_model_bone_counts": [],
+          "refusal_count": 0,
+          "refusals": [],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "role": "candidate",
+      "passed": true,
+      "samples": [
+        {
+          "requested_tick": 64,
+          "actual_paused_label": 64,
+          "census_present": true,
+          "paired_equal": true,
+          "entity_records_examined": 925,
+          "base_entity_roots": 925,
+          "scenes_visited": 925,
+          "model_scenes": 407,
+          "unique_bindings": 95,
+          "named_bindings": 95,
+          "unresolved_bindings": [],
+          "anonymous_or_error_bindings": [],
+          "explicit_error_names": [],
+          "named_unbound_scenes": [],
+          "declared_resolved_name_mismatches": [],
+          "invalid_model_bone_counts": [],
+          "refusal_count": 0,
+          "refusals": [],
+          "passed": true
+        },
+        {
+          "requested_tick": 1549,
+          "actual_paused_label": 1549,
+          "census_present": true,
+          "paired_equal": true,
+          "entity_records_examined": 970,
+          "base_entity_roots": 970,
+          "scenes_visited": 970,
+          "model_scenes": 451,
+          "unique_bindings": 100,
+          "named_bindings": 100,
+          "unresolved_bindings": [],
+          "anonymous_or_error_bindings": [],
+          "explicit_error_names": [],
+          "named_unbound_scenes": [],
+          "declared_resolved_name_mismatches": [],
+          "invalid_model_bone_counts": [],
+          "refusal_count": 0,
+          "refusals": [],
+          "passed": true
+        },
+        {
+          "requested_tick": 3502,
+          "actual_paused_label": 3502,
+          "census_present": true,
+          "paired_equal": true,
+          "entity_records_examined": 1011,
+          "base_entity_roots": 1011,
+          "scenes_visited": 1011,
+          "model_scenes": 493,
+          "unique_bindings": 102,
+          "named_bindings": 102,
+          "unresolved_bindings": [],
+          "anonymous_or_error_bindings": [],
+          "explicit_error_names": [],
+          "named_unbound_scenes": [],
+          "declared_resolved_name_mismatches": [],
+          "invalid_model_bone_counts": [],
+          "refusal_count": 0,
+          "refusals": [],
+          "passed": true
+        },
+        {
+          "requested_tick": 3841,
+          "actual_paused_label": 3841,
+          "census_present": true,
+          "paired_equal": true,
+          "entity_records_examined": 974,
+          "base_entity_roots": 974,
+          "scenes_visited": 974,
+          "model_scenes": 456,
+          "unique_bindings": 100,
+          "named_bindings": 100,
+          "unresolved_bindings": [],
+          "anonymous_or_error_bindings": [],
+          "explicit_error_names": [],
+          "named_unbound_scenes": [],
+          "declared_resolved_name_mismatches": [],
+          "invalid_model_bone_counts": [],
+          "refusal_count": 0,
+          "refusals": [],
+          "passed": true
+        },
+        {
+          "requested_tick": 6200,
+          "actual_paused_label": 6200,
+          "census_present": true,
+          "paired_equal": true,
+          "entity_records_examined": 949,
+          "base_entity_roots": 949,
+          "scenes_visited": 949,
+          "model_scenes": 431,
+          "unique_bindings": 100,
+          "named_bindings": 100,
+          "unresolved_bindings": [],
+          "anonymous_or_error_bindings": [],
+          "explicit_error_names": [],
+          "named_unbound_scenes": [],
+          "declared_resolved_name_mismatches": [],
+          "invalid_model_bone_counts": [],
+          "refusal_count": 0,
+          "refusals": [],
+          "passed": true
+        }
+      ]
+    }
+  ],
+  "cold_recomputed_binding_headers": 592,
+  "compiled_models_verified": 115,
+  "compiled_asset_evidence": "Every observed binding ResourceId equals its exact model-name hash; all115 names have CRC/SHA-checked installed VMDL payloads, with no conflicting archive payload.",
+  "recovered_failures": {
+    "initial_control": "DXGI_ERROR_DEVICE_REMOVED, Windows Display4101/nvlddmkm153, zero samples. Exception in rendersystemdx11.dll; GPU driver recovered. Converter fault is not proved.",
+    "first_successful_capture_but_incomplete_census": "512 NetworkVar_m_sceneNode@CBodyComponentPoint plain nodes refused; all95 model bindings clean, completeness correctly failed.",
+    "reader_extension": "Only plain-node admission changes via one exact frozen-source seam; actual primary CGameSceneNode RTTI/PMD must match. All existing model/resource/lifetime guards and refusal thresholds remain.",
+    "fps_recovery": "V2 control read back restoration120 from the closed V1 failed-run evidence. V3 control and candidate independently restore their original120.",
+    "failed_source_and_attempts_preserved": true
+  },
+  "tests": {
+    "command": "python -B -m unittest upgrader.current_capture_2000939.test_scene_binding_census_2000947_v1 upgrader.current_capture_2000939.test_scene_binding_census_2000947_v2",
+    "passed": 6
+  },
+  "retention": {
+    "canonical_native_results": [
+      {
+        "native": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\scene-binding-census-2000947-v3-control\\result.json",
+          "bytes": 1151782,
+          "sha256": "4947655748F7218A182A81E6068D13DF9F0ACB00F9FA52DD3FC9766004C8EBFE"
+        },
+        "reason": "Required exact paired scene/model/resource headers and RTTI witnesses for cold census replay; extra pose arrays remain part of these canonical reports until a checked compact successor exists."
+      },
+      {
+        "native": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\scene-binding-census-2000947-v3-candidate\\result.json",
+          "bytes": 8827817,
+          "sha256": "D6B89D3CBE16D34B82080FFDC88E7454755D0479889BC0D5711E7665D7E3B830"
+        },
+        "reason": "Required exact paired scene/model/resource headers and RTTI witnesses for cold census replay; extra pose arrays remain part of these canonical reports until a checked compact successor exists."
+      }
+    ],
+    "first_partial_native_result": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\scene-binding-census-2000947-v2-control\\result.json",
+      "bytes": 1253169,
+      "sha256": "CA7A28D452D63AAB8761D95C585D808C2807C02C9B3786DB817A23621F9DF569"
+    },
+    "first_crashed_native_result": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\scene-binding-census-2000947-v1-control\\result.json",
+      "bytes": 7576,
+      "sha256": "0AA764EF943419A993F2F8D84E4929CDB660F6D13252B172A7F22B4E3588DCDE"
+    },
+    "crash_dump": {
+      "file": {
+        "path": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\bin\\win64\\cs2_2026_1119_083511_0_accessviolation.mdmp",
+        "bytes": 2034338,
+        "sha256": "F9E4A321D0EC21C22EDC8945761886632DB2637EA316C457A825710E08E47C60"
+      },
+      "reason": "Single2MiB unresolved GPU-reset diagnostic; exact exception/module evidence in V2 policy plus Windows events. No duplicate dump/runtime copy created."
+    },
+    "all_original_demos_and_current_inputs_preserved": true,
+    "no_raw_frames_or_field_exports_created": true,
+    "new_work_on_dockcase": true
+  },
+  "scope_limits": [
+    "Five exact paused r22 labels64,1549,3502,3841,6200; not every tick or an independent old match.",
+    "Entity-root and linked child skeleton scenes only; opaque world render geometry/materials and lighting/probes are outside the binding census.",
+    "0x140 is the existing metadata anonymous/error refusal mask; individual bits are not asserted to prove a visible ERROR shape.",
+    "Native bound resource names/data pointers and installed payload availability do not establish actual draw submission, visibility, bone accuracy or material/probe correctness.",
+    "Thirty resource-loading warnings remain; zero binding failures does not make registrations safe to delete.",
+    "C5 still needs its own frozen130 seam/control binding and original source-motion/Aim/weapon/presentation qualification."
+  ],
+  "next_steps": [
+    "Bind unchanged C5 to the frozen130 seam/control policy and run fresh numeric controls and candidate; retain all historical thresholds/failures.",
+    "Continue actual unresolved resource dependencies and native material/light-probe investigation; do not infer renderer health from clean model metadata.",
+    "Finish source graph time/pause/DamageReact/old recoil semantics, uncovered motion, complete body and weapon/action/lifecycle/FP/HUD/economy/skins/map/material/audio/lighting rules.",
+    "Normal prediction1, full matches/independent old demos, qualified CLI integration, tests/source commits; user decides promotion."
+  ],
+  "observed_model_binding_gate_pass": true,
+  "renderer_qualified": false,
+  "black_props_or_lighting_qualified": false,
+  "all_resource_loading_clean": false,
+  "native_pose_accuracy_qualified": false,
+  "normal_prediction1_qualified": false,
+  "conversion_qualified": false,
+  "promoted": false
+}
