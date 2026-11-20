@@ -2,6 +2,8 @@
 
 On the repaired public r22 output, the AWP HUD proxy is parented to the HUD arms at the switch tick 624 and again at 636. Both first-person and chase observations pass on each tick. The separately recorded SAS AWP control has the same parent roles on both control ticks and in both cameras. Both recordings have three typed HUD weapon scenes and exactly one matches the held AWP. Those scene counts leave draw submission and third-person weapon alignment open.
 
+The captured world model root sits 26.28 units from the pawn's weapon anchor on the r22 switch tick. A separate genuine knife-to-AWP draw on the same client reproduces a 24.32-unit offset on its switch tick. Both distances are below 0.001 units at the exact observation 12 ticks later. This establishes that a large switch-tick offset can occur in genuine playback. The trajectories and exact rotations still need comparison across matched motion. See `R22_AWP_WORLD_ANCHORS_2000948.json`.
+
 Both owned sessions closed with their settings restored and saved no frames. Eleven focused tests passed. Evidence is in `R22_AWP_HUD_PROBE_2000948.json`. This observation covers one r22 AWP draw. The independent AWP, knife identity, continuous attachment and lighting gates remain open.
 
 ---

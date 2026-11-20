@@ -1,0 +1,121 @@
+{
+  "schema": "r22-awp-world-anchor-check.2000948.v1",
+  "parent": {
+    "path": "D:\\demoparser\\DemoWriter\\reports\\current-native-pose-2000946-20261118\\R22_AWP_HUD_PROBE_2000948.json",
+    "bytes": 13303,
+    "sha256": "603213AED7E5F03C6B2D091FC8B67B921302C5BE5241D433A9E9F3A05BCC4F2B"
+  },
+  "r22_source_switch": 624,
+  "before_source_comparison": "No historical native source pose at this tick was measured by this test.",
+  "genuine_phase": "Settled AWP control and a separate recorded knife-to-AWP draw.",
+  "measurements": {
+    "r22": [
+      {
+        "tick": 624,
+        "mode": 2,
+        "active_weapon": 14107372,
+        "distance": 26.281705286613906,
+        "angle_degrees": 97.04384669943806
+      },
+      {
+        "tick": 636,
+        "mode": 2,
+        "active_weapon": 14107372,
+        "distance": 0.0002516543960948279,
+        "angle_degrees": 0.0
+      },
+      {
+        "tick": 624,
+        "mode": 3,
+        "active_weapon": 14107372,
+        "distance": 26.281705286613906,
+        "angle_degrees": 97.04384669943806
+      },
+      {
+        "tick": 636,
+        "mode": 3,
+        "active_weapon": 14107372,
+        "distance": 0.0002516543960948279,
+        "angle_degrees": 0.0
+      }
+    ],
+    "genuine": [
+      {
+        "tick": 1096,
+        "mode": 2,
+        "active_weapon": 1884638,
+        "distance": 0.0,
+        "angle_degrees": 0.0
+      },
+      {
+        "tick": 1367,
+        "mode": 2,
+        "active_weapon": 1884638,
+        "distance": 0.0,
+        "angle_degrees": 0.0
+      },
+      {
+        "tick": 1096,
+        "mode": 3,
+        "active_weapon": 1884638,
+        "distance": 0.0,
+        "angle_degrees": 0.0
+      },
+      {
+        "tick": 1367,
+        "mode": 3,
+        "active_weapon": 1884638,
+        "distance": 0.0,
+        "angle_degrees": 0.0
+      }
+    ],
+    "genuine_draw": [
+      {
+        "tick": 2572,
+        "mode": 2,
+        "active_weapon": 3097055,
+        "distance": 24.322470408715315,
+        "angle_degrees": 152.5912392704456
+      },
+      {
+        "tick": 2584,
+        "mode": 2,
+        "active_weapon": 3097055,
+        "distance": 0.00022006538546533137,
+        "angle_degrees": 2.9575586669421963e-06
+      },
+      {
+        "tick": 2572,
+        "mode": 3,
+        "active_weapon": 3097055,
+        "distance": 24.322470408715315,
+        "angle_degrees": 152.5912392704456
+      },
+      {
+        "tick": 2584,
+        "mode": 3,
+        "active_weapon": 3097055,
+        "distance": 0.00022006538546533137,
+        "angle_degrees": 2.9575586669421963e-06
+      }
+    ]
+  },
+  "both_camera_modes_agree": true,
+  "draw_parity_qualified": false,
+  "rendering_qualified": false,
+  "frames_saved": 0,
+  "genuine_draw": {
+    "plan": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\genuine-awp-draw-control-plan-2000947-v1.json",
+      "bytes": 3164,
+      "sha256": "F6AD2FCBA0262B864FD722B5675BD797E81542776A5E7E8FCEF0780244E0C82F"
+    },
+    "native": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\genuine-awp-draw-hud-2000948-v1\\result.json",
+      "bytes": 460355,
+      "sha256": "B0002032E66C95E6A6323026A2F555A55AB06FD2421E880651A2F55B7F7E21D4"
+    },
+    "switch_tick": 2572,
+    "settle_tick": 2584
+  }
+}
