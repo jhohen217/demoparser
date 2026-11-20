@@ -23,16 +23,18 @@ from .task_resource_index_map_v2 import DEFAULT_PROFILE, ResourceIndexMap
 
 
 PHASE_CYCLE = 65536
+DEFAULT_CADENCE_DENOMINATOR = 3
 
 
-def relaxed_offsets(phases, offset):
+def relaxed_offsets(phases, offset, cadence_denominator=DEFAULT_CADENCE_DENOMINATOR):
     """Rejoin the recorded phase with zero slope at both ends of the correction."""
     half_cycle = PHASE_CYCLE // 2
     signed = (offset + half_cycle) % PHASE_CYCLE - half_cycle
-    io.require(phases and signed, 'One nonzero cyclic phase correction required')
-    # The cubic curve has slope at most 3/2. This horizon caps the
-    # instantaneous cadence adjustment at one third, before quantization.
-    horizon = max(half_cycle, (9 * abs(signed) + 1) // 2)
+    io.require(phases and signed and type(cadence_denominator) is int and cadence_denominator >= 3,
+               'One nonzero cyclic phase correction and a cadence bound of one third or less required')
+    # The cubic curve has slope at most 3/2. Set the horizon so the
+    # instantaneous cadence adjustment stays within the requested bound.
+    horizon = max(half_cycle, (3 * cadence_denominator * abs(signed) + 1) // 2)
     travelled = 0
     offsets = [signed]
     for previous, phase in zip(phases, phases[1:]):
@@ -42,7 +44,7 @@ def relaxed_offsets(phases, offset):
         progress = Fraction(min(travelled, horizon), horizon)
         corrected = round(signed * (1 - progress) ** 2 * (1 + 2 * progress))
         io.require((offsets[-1] - corrected) * signed >= 0
-                   and abs(corrected - offsets[-1]) <= (stride + 2) // 3,
+                   and abs(corrected - offsets[-1]) <= (stride + cadence_denominator - 1) // cadence_denominator,
                    'Rounded phase correction exceeds cadence limit')
         offsets.append(corrected)
     return offsets, horizon
@@ -76,10 +78,12 @@ def grounded_prefix(parsed, clips, context):
     return phase_fields, names
 
 
-def planned_rows(path, parent, witness_ref, edge, stop):
+def planned_rows(path, parent, witness_ref, edge, stop, cadence_denominator):
     plan_ref, plan = document(path)
     io.require(plan['schema']=='grounded-phase-carry-plan.v1' and plan['demo']==parent
-               and plan['source_witness']==witness_ref, 'Exact phase admission plan required')
+               and plan['source_witness']==witness_ref
+               and plan.get('cadence_denominator',DEFAULT_CADENCE_DENOMINATOR)==cadence_denominator,
+               'Exact phase admission plan and matching cadence bound required')
     accepted, = [item for item in plan['rows'] if item['disposition']=='source_confirmed'
                  and (item['pawn'],item['serial'],item['first'])==(edge['pawn'],edge['serial'],edge['tick'])]
     io.require(accepted['rejoin']==stop, 'Requested end differs from confirmed rejoin')
@@ -114,7 +118,7 @@ def build(args):
     admission = []
     if args.phase_plan:
         io.require(args.relax_phase, 'A phase plan supplies a relaxed correction')
-        rows, admission = planned_rows(args.phase_plan, parent, witness_ref, edge, stop)
+        rows, admission = planned_rows(args.phase_plan, parent, witness_ref, edge, stop, args.cadence_denominator)
     else:
         export = args.out/'temporary-pose.csv'
         subprocess.run([str(tools.tool('demo-writer')), 'pose', parent['path'], '--entity', str(pawn),
@@ -146,11 +150,12 @@ def build(args):
     relaxation = None
     edit_stop = stop
     if args.relax_phase:
-        offsets, horizon = relaxed_offsets(phases[2:], offset)
+        offsets, horizon = relaxed_offsets(phases[2:], offset, args.cadence_denominator)
         io.require(offsets[-1] == 0, 'Correction must rejoin the recorded phase in the grounded window')
         edit_stop = first + offsets.index(0)
         relaxation = dict(horizon_phase_counts=horizon, first_recorded_phase_tick=edit_stop,
-                          peak_cadence_adjustment_numerator=1, peak_cadence_adjustment_denominator=3)
+                          peak_cadence_adjustment_numerator=1,
+                          peak_cadence_adjustment_denominator=args.cadence_denominator)
     originals, targets, writes, changes = [], [], [], []
     previously_changed = set()
     for row, (recipe, _), (fields, names), correction in zip(
@@ -212,6 +217,8 @@ def main(argv=None):
     for name in ('pawn', 'first', 'stop'):
         parser.add_argument('--'+name, type=int, required=True)
     parser.add_argument('--relax-phase', action='store_true')
+    parser.add_argument('--cadence-denominator', type=int, default=DEFAULT_CADENCE_DENOMINATOR,
+                        help='The maximum correction rate as a reciprocal fraction of the recorded phase stride')
     parser.add_argument('--phase-plan', type=Path)
     build(parser.parse_args(argv))
 

@@ -5,7 +5,7 @@ from collections import Counter, defaultdict
 import json
 from pathlib import Path
 
-from .build_grounded_bank_phase_carry_v1 import grounded_prefix, relaxed_offsets
+from .build_grounded_bank_phase_carry_v1 import DEFAULT_CADENCE_DENOMINATOR, grounded_prefix, relaxed_offsets
 from .build_r22_running_phase_carry_probe_v1 import read_recipe
 from .collect_grounded_phase_windows_v1 import pose_row, steady_source_edge
 from .current_capture_2000938 import destination_dockcase_v1 as io
@@ -19,7 +19,7 @@ from .stream_entity_audit_v1 import run
 from .task_resource_index_map_v2 import DEFAULT_PROFILE, ResourceIndexMap
 
 
-def observe(window, mapping):
+def observe(window, mapping, cadence_denominator=DEFAULT_CADENCE_DENOMINATOR):
     edge, rows = window['edge'], window['rows']
     first = edge['tick']
     outcome = dict(pawn=edge['pawn'], serial=edge['serial'], first=first, weapon=edge['source_active_weapon'],
@@ -63,7 +63,7 @@ def observe(window, mapping):
     offset = (phases[1]+stride-phases[2]) % 65536
     if not offset:
         return dict(outcome, disposition='phase_already_continuous', barrier=barrier, observed=len(phases))
-    offsets, horizon = relaxed_offsets(phases[2:], offset)
+    offsets, horizon = relaxed_offsets(phases[2:], offset, cadence_denominator)
     result = dict(outcome, barrier=barrier, observed=len(phases), phase_offset=offsets[0],
                   horizon=horizon, last_phase_offset=offsets[-1])
     if offsets[-1]:
@@ -128,7 +128,10 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__,allow_abbrev=False)
     parser.add_argument('--windows',type=Path,required=True)
     parser.add_argument('--out',type=Path,required=True)
+    parser.add_argument('--cadence-denominator', type=int, default=DEFAULT_CADENCE_DENOMINATOR,
+                        help='The maximum correction rate as a reciprocal fraction of the recorded phase stride')
     args = parser.parse_args(argv)
+    io.require(args.cadence_denominator >= 3, 'Cadence bound of one third or less required')
     fresh_directory(args.out)
     collection_ref, collection = document(args.windows)
     witness_ref, witness = document(collection['source_witness']['path'])
@@ -145,7 +148,7 @@ def main(argv=None):
     mapping, tools = ResourceIndexMap(resources), Toolset()
     schemareader = witness['schemareader']
     io.require(io.pin(schemareader['path'])==schemareader, 'Reviewed source schema reader required')
-    results = [observe(window,mapping) for window in collection['windows']]
+    results = [observe(window,mapping,args.cadence_denominator) for window in collection['windows']]
     args.out.mkdir()
     queries = confirm_source(tools, schemareader, collection, results, args.out)
     tools.check_unchanged()
@@ -158,7 +161,7 @@ def main(argv=None):
     report = dict(schema='grounded-phase-carry-plan.v1', producer=io.pin(__file__), collection=collection_ref,
                   source_witness=collection['source_witness'], source=collection['source'], demo=collection['demo'],
                   resource_mapping=mapping_ref, schemareader=schemareader, toolset=tools.receipt(), queries=queries,
-                  counts=counts, rows=results, native_qualified=False)
+                  cadence_denominator=args.cadence_denominator, counts=counts, rows=results, native_qualified=False)
     path = args.out/'result.json'
     with path.open('x',encoding='utf8',newline='\n') as stream:
         json.dump(report,stream,indent=2,allow_nan=False)

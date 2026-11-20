@@ -1,0 +1,184 @@
+{
+  "schema": "grounded-awp-cadence-bound-comparison.2000948.v1",
+  "previous_trial": {
+    "path": "D:\\demoparser\\DemoWriter\\reports\\current-native-pose-2000946-20261118\\GROUNDED_PHASE_COHORT_2000948.json",
+    "bytes": 9381,
+    "sha256": "CBE8A05A59D42585A1BFAE90D2E272BFD9EDB48BF88E445D803B59C55DFCB64A"
+  },
+  "verified_plan": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-grounded-phase-plan-2000948-cadence5-v1\\result.json",
+    "bytes": 17128,
+    "sha256": "2BC458085F94269336BCC3C89C77C34D0A600B3754060C6EDE9BD638C0029BB9"
+  },
+  "compact_pose_collection": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-grounded-phase-windows-2000948-v1\\result.json",
+    "bytes": 1069136,
+    "sha256": "CEF2C803245674DCF3BD8874767FBD2CE4406CCC93E50BEEADEE2AB31D2C2343"
+  },
+  "counts": {
+    "source_confirmed": 6,
+    "insufficient_grounded_phase": 22,
+    "unverified_bank_restart": 8,
+    "outside_steady_source_scope": 320
+  },
+  "build": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-awp-cadence5-variant-2000948-v1\\result.json",
+    "bytes": 74842,
+    "sha256": "76E95E04D668C5D58E08F489F244A62307A6036095F1AD38034E30B052C6FB09"
+  },
+  "held": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-awp-cadence5-native-plan-2000948-v1\\held.json",
+    "bytes": 47008,
+    "sha256": "CA4C76673CB3DA7AA43A831553F8FDBB18A1BEBCF62340086E3033527DE41405"
+  },
+  "native": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-awp-cadence5-variant-2000948-v1\\native-comparison.json",
+    "bytes": 238145,
+    "sha256": "A7BF56F6EC183CDB9CAD93E804951F25EA49BB5D1869CFCA4962D8621287379B"
+  },
+  "schedule": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-awp-cadence5-variant-2000948-v1\\schedule.json",
+    "bytes": 219532,
+    "sha256": "15CB4461D44008AD2A91255321DF5B5C8E669BFD3D899DADB9EF68BFE4FCE979"
+  },
+  "cadence": {
+    "horizon_phase_counts": 132683,
+    "first_recorded_phase_tick": 108847,
+    "peak_cadence_adjustment_numerator": 1,
+    "peak_cadence_adjustment_denominator": 5
+  },
+  "restored_writes": 3,
+  "complementary_writes": {
+    "sha256": "424C4424EC9D0C4A963B2927A6661AC6E693E3813066FE590E7F3D94E7484723",
+    "field_keys": 18206,
+    "field_writes": 18206,
+    "packet_tick_blocks": 112
+  },
+  "events_preserved": 19885,
+  "changed_packet_kinds": {
+    "7": 112
+  },
+  "same_span_early_labels": [
+    108725,
+    108812
+  ],
+  "extended_labels": [
+    108725,
+    108861
+  ],
+  "thresholds": {
+    "bank_step": 8.398984570698182,
+    "early_p95": 2.979616589962422,
+    "rejoin_max": 1.3865141864503607,
+    "p95": 2.9365554033004417,
+    "later_peak": 5.404285011810426
+  },
+  "measurements": {
+    "base": [
+      {
+        "native": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-awp-cadence5-base-native-2000948-v1\\result.json",
+          "bytes": 2248800,
+          "sha256": "F2157A2AB468F7664B66E54564606E253128FB4A675891E05427BAAE71109165"
+        },
+        "display_extent": [
+          108725,
+          108861
+        ],
+        "bank_step": 23.45841585363077,
+        "rejoin_max": 1.0865141864503607,
+        "early_p95": 2.6951408719695658,
+        "p95": 2.636555403300442,
+        "later_peak": 4.644907945977096,
+        "checks": null
+      },
+      {
+        "native": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-awp-cadence5-base-native-2000948-v2\\result.json",
+          "bytes": 2247875,
+          "sha256": "ECBE0037E79C1FF05D783C0DFA2F895D5AED69D9D56168D7DE908F752B61B5F3"
+        },
+        "display_extent": [
+          108725,
+          108861
+        ],
+        "bank_step": 23.83596874466574,
+        "rejoin_max": 1.0759307304742816,
+        "early_p95": 2.657744192637757,
+        "p95": 2.6351419463984547,
+        "later_peak": 4.904285011810426,
+        "checks": null
+      }
+    ],
+    "relaxed": [
+      {
+        "native": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-awp-cadence5-relaxed-native-2000948-v1\\result.json",
+          "bytes": 2249343,
+          "sha256": "2092CB5B81CB1359ABDCCAD0BBD69B7CF1FAC60FCB455E7D3767B065430EEFE7"
+        },
+        "display_extent": [
+          108725,
+          108861
+        ],
+        "bank_step": 0.724217063997024,
+        "rejoin_max": 1.0879349306220292,
+        "early_p95": 3.1731047068560563,
+        "p95": 3.0654934972613312,
+        "later_peak": 5.415264863441273,
+        "checks": {
+          "bank_step": true,
+          "early_p95": false,
+          "rejoin_max": true,
+          "p95": false,
+          "later_peak": false
+        }
+      },
+      {
+        "native": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-awp-cadence5-relaxed-native-2000948-v2\\result.json",
+          "bytes": 2243960,
+          "sha256": "23AAE8C40283EAAD285D76204C076410A7592BFCF1648D06B90B52CC8F735C07"
+        },
+        "display_extent": [
+          108725,
+          108861
+        ],
+        "bank_step": 0.7232042611018522,
+        "rejoin_max": 1.0783921040859454,
+        "early_p95": 3.158972817271025,
+        "p95": 3.07773067040252,
+        "later_peak": 5.683983636083225,
+        "checks": {
+          "bank_step": true,
+          "early_p95": false,
+          "rejoin_max": true,
+          "p95": false,
+          "later_peak": false
+        }
+      }
+    ]
+  },
+  "late_joint_steps": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-awp-cadence5-variant-2000948-v1\\later-steps.json",
+    "bytes": 7365,
+    "sha256": "49FFA9C3A3693BEAD91A59C2E0F7A0F85BC1E30522BAD105EAD68AC739E82BEB"
+  },
+  "repeated_increases_over_one_unit": 19,
+  "repeated_increases_with_matching_adjacent_topology": 18,
+  "cleanup": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-awp-cadence5-variant-2000948-v1\\cleanup.json",
+    "bytes": 955,
+    "sha256": "519AE946941542D4754C33B060860F48C6C7456F8B8C1278C992CA1214385544"
+  },
+  "frames_saved": 0,
+  "native_sessions_closed": 4,
+  "tests_passed": 20,
+  "production_change": false,
+  "promoted": false,
+  "limitations": [
+    "One held-out grounded AWP case with two runs per input.",
+    "Both shorter-span and extended p95 and the later peak miss the registered limits. The original p95 threshold on the shorter comparison stays fixed.",
+    "The repeated later steps concentrate at the ankles across matching adjacent topology. The observations do not yet identify the correct gait phase."
+  ]
+}

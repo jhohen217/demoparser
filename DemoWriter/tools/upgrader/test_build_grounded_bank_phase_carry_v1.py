@@ -36,6 +36,15 @@ class GroundedBankPhaseCarryTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'advancing recorded phase'):
             relaxed_offsets([1024, 2048, 1024], 11367)
 
+    def test_lower_cadence_bound_needs_more_phase_travel(self):
+        phases = [(60000+1280*i) % 65536 for i in range(110)]
+        earlier, fast_horizon = relaxed_offsets(phases, -17691)
+        later, slow_horizon = relaxed_offsets(phases, -17691, 5)
+        self.assertEqual((fast_horizon, slow_horizon), (79610, 132683))
+        self.assertEqual(earlier[0], later[0])
+        self.assertGreater(later.index(0), earlier.index(0))
+        self.assertTrue(all(abs(b-a) <= 256 for a, b in zip(later, later[1:])))
+
     def test_carry_survives_three_to_two_to_three_sampler_change(self):
         samples = (
             ('b4211c88706402a20acace6149',

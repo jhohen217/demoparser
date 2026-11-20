@@ -1,3 +1,14 @@
+# Slower grounded AWP phase correction on 2000948
+
+The planner and compiler accept a tighter cadence limit and verify that both use the same value. At one fifth of the recorded phase stride, six independent Nuke windows remain source-confirmed. Pawn 203's AWP correction rejoins 49 ticks later at 108847. The paired source and conversion witness covers 137 exact labels. The writer changes 111 phase publications and restores three recipe bytes at rejoin. Only 112 delta packets differ. All 18,206 complementary writes and 19,885 events are preserved, and all 188,282 packets round-trip exactly.
+
+Both native repeats retain the abrupt-step improvement at 0.72 units versus 23.46–23.84 on the unedited extended baseline. The rejoin stays near 1.08–1.09 units. On the original scored span, p95 improves from 3.36 at the earlier one-third limit to 3.16–3.17, above the unchanged 2.98-unit gate. Extended p95 is 3.07–3.08 versus 2.64 on the baseline. The later maximum is 5.42–5.68 versus 4.64–4.90. Both repeats fail the p95 and later-peak checks.
+
+Nineteen later samples increase by more than one unit in both repeats. Eighteen of those have the same adjacent topology, and the largest stepping joint at every one is an ankle. The evidence calls for comparing the sampled gait phase with native leg motion across the carry, including the interval between bank change and rejoin.
+
+Four owned sessions closed with settings restored, 20 tests passed, and zero frames were saved. The rejected generated demo was removed and its rebuild schedule and native measurements remain. The earlier grounded AK-47 result retains its own passing scope. See `INDEPENDENT_AWP_CADENCE_BOUND_2000948.json`.
+
+
 # Grounded phase planning and held-out AWP playback on 2000948
 
 The planner checks all 356 source-witnessed independent Nuke bank resets and the 10 r22 resets. Of the 36 steady independent windows, 15 rejoin the recorded phase within the verified grounded run, 13 run out of phase travel, and eight fail the expected restart shape. Typed checks confirm the same living pawn generation, grounded state, held weapon and converted recipe version throughout all 15 admitted windows. This covers 11 AK-47 and four AWP cases. R22 has one steady source window. It reaches takeoff before the correction can converge.
