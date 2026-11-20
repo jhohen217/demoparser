@@ -4,6 +4,8 @@ The repaired r22 at ticks 1549 and 3841 matches the genuine Nuke recording at 25
 
 Both owned clients closed cleanly, restored their settings and saved zero frames. `R22_NATIVE_LIGHT_PROBE_BINDINGS_2000948.json` records the exact client, map, demos and capture hashes. This establishes the loaded probe-volume inventory at the sampled labels. Per-object probe selection and confirmed lighting at the rendered surface remain open.
 
+The independent Nuke demo also matches the genuine inventory at 17907, 54567 and 151457, with the one exact source-selected pawn and weapon verified on each seek and normal demo prediction enabled. Its owned client restored the settings and closed with zero frames saved. See `INDEPENDENT_NATIVE_LIGHT_PROBE_BINDINGS_2000948.json`.
+
 ---
 
 # Independent AWP render-component and attachment-token checks on CS2 2000948

@@ -7,10 +7,13 @@ import sys
 
 from .. import numeric_evidence_destination_2000947_v1 as large
 from ..current_capture_2000938 import destination_dockcase_v1 as io
+from ..exact_seek_console_barrier_v1 import wait_exact_seek
 from ..numeric_report_io_v3 import document
 from .capture_readonly_pose_step_2000946_v4 import main as capture
+from .owned_demo_prediction_2000947_v1 import Control
 from .readonly_light_probe_bindings_2000948_v1 import LightProbeReader, PROFILE
 from .readonly_observer_modes_2000948_v1 import validate_observer_modes
+from .readonly_weapon_identity_2000948_v1 import weapon_identity
 from .validate_recorded_reference_2000947_v1 import validate
 
 
@@ -20,6 +23,7 @@ def main(argv=None):
     recordings = parser.add_mutually_exclusive_group(required=True)
     recordings.add_argument('--control-recording', type=Path)
     recordings.add_argument('--demo', type=Path, help='Pinned r22 candidate')
+    recordings.add_argument('--plan', type=Path, help='Pinned independent source weapon probe plan')
     parser.add_argument('--sha256')
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--ticks', type=int, nargs='+', required=True)
@@ -40,10 +44,28 @@ def main(argv=None):
         'profiles/scene_resource_bindings_2000948.json', 'profiles/observer_modes_2000948.json',
     )]]
     map_ref = large.pin(io.GAME/'csgo/maps/de_nuke.vpk')
-    code = capture(args+['--fast', '--exact-seek', '--paired-owner-inventory', '--fps-limit', '30'],
+    forwarded = ['--out', str(selected.out), '--fast', '--exact-seek', '--paired-owner-inventory', '--fps-limit', '30']
+    tick_args = list(map(str, selected.ticks))
+    if selected.plan:
+        forwarded += ['--source-weapon-plan', str(selected.plan), '--weapon-identity', '--probe-ticks', *tick_args]
+        dependencies += [here/name for name in (
+            'follow_observer_target_v1.py', 'owned_demo_prediction_2000947_v1.py',
+            'readonly_weapon_identity_2000948_v1.py', 'weapon_probe_schedule_2000943_v1.py',
+        )]
+        dependencies += [here.parent/'exact_seek_console_barrier_v1.py',
+                         here.parent/'profiles/weapon_identity_2000948.json']
+    else:
+        forwarded += ['--ticks', *tick_args]
+        if selected.control_recording:
+            forwarded += ['--control-recording', str(selected.control_recording)]
+        else:
+            forwarded += ['--demo', str(selected.demo), '--sha256', selected.sha256]
+    code = capture(forwarded,
                    reader_class=LightProbeReader, observer_validator=validate_observer_modes,
                    capture_family='2000948', adapter_source=Path(__file__), adapter_dependencies=dependencies,
-                   task_readers={}, recording_validator=validate)
+                   task_readers={'identity': weapon_identity}, recording_validator=validate,
+                   console_control=Control(1) if selected.plan else None,
+                   exact_seek_waiter=wait_exact_seek if selected.plan else None)
     if code:
         return code
     native_ref, native = document(selected.out/'result.json')

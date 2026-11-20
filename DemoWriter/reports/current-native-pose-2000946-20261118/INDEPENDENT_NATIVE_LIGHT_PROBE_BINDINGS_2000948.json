@@ -1,0 +1,133 @@
+{
+  "schema": "native-light-probe-binding-comparison.2000948.v1",
+  "producer": {
+    "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\compare_light_probe_bindings_2000948_v1.py",
+    "bytes": 5088,
+    "sha256": "7ADAE47E3A4A6F802AB3DA89C136865EEDBED12B6EDE831F5B71A8C1E1AED72D"
+  },
+  "loaded_client_sha256": "07103341BC9E0AE2C596B2929075C5094CB397D7E370EA00986C720ED72414E1",
+  "map": {
+    "path": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\maps\\de_nuke.vpk",
+    "bytes": 246935525,
+    "sha256": "AB56860B13C86EAD3F0F17F1488E4CEC44AC0208DBFDDA9F1FECB5D5E769D4A7"
+  },
+  "candidate": {
+    "capture": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-nuke-native-light-probe-bindings-2000948-v1\\light-probes.json",
+      "bytes": 697959,
+      "sha256": "D9F91364782B82DE7DE014DC9F21D483E710249AC4D1129661B30965A1F25A32"
+    },
+    "native": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-nuke-native-light-probe-bindings-2000948-v1\\result.json",
+      "bytes": 1052691,
+      "sha256": "4503B7B44C5A5276489F1E290042187787909E78258A354130683C6356039FD2"
+    },
+    "demo": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-upgrade-demo-final-candidate-2000948-v1\\candidate.dem",
+      "bytes": 340060231,
+      "sha256": "2B5B205D9C77E06FAAB501C05681BF716739438BF95CE93D3664B2D5D1DF80FD"
+    }
+  },
+  "genuine": {
+    "capture": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\genuine-nuke-native-light-probe-bindings-2000948-v1\\light-probes.json",
+      "bytes": 465546,
+      "sha256": "29CF25459E77100EDE0A7E242E4A87BE2BF828387DC080A7E381EE3243A085E9"
+    },
+    "native": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\genuine-nuke-native-light-probe-bindings-2000948-v1\\result.json",
+      "bytes": 683712,
+      "sha256": "1CF64CCFF3855BAC169090C750C726110069B6811EC87092EE0D6D974183993A"
+    },
+    "demo": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\early-draw-strafe-aim-control-2000946-v6\\source-control.dem",
+      "bytes": 1597123,
+      "sha256": "D0DB059F56E9E90BB6228B98A8D5FAF88D0B27494A2B2255549BFC5504A1A135"
+    }
+  },
+  "samples": [
+    {
+      "group": "genuine",
+      "tick": 2572,
+      "entities_examined": 878,
+      "volume_classes": {
+        "C_EnvLightProbeVolume": 2,
+        "C_EnvCombinedLightProbeVolume": 100
+      },
+      "enabled": 102,
+      "texture_statuses": {
+        "bound": 304,
+        "unset": 510
+      },
+      "only_here": [],
+      "only_in_genuine": []
+    },
+    {
+      "group": "genuine",
+      "tick": 2584,
+      "entities_examined": 878,
+      "volume_classes": {
+        "C_EnvLightProbeVolume": 2,
+        "C_EnvCombinedLightProbeVolume": 100
+      },
+      "enabled": 102,
+      "texture_statuses": {
+        "bound": 304,
+        "unset": 510
+      },
+      "only_here": [],
+      "only_in_genuine": []
+    },
+    {
+      "group": "candidate",
+      "tick": 17907,
+      "entities_examined": 1026,
+      "volume_classes": {
+        "C_EnvLightProbeVolume": 2,
+        "C_EnvCombinedLightProbeVolume": 100
+      },
+      "enabled": 102,
+      "texture_statuses": {
+        "bound": 304,
+        "unset": 510
+      },
+      "only_here": [],
+      "only_in_genuine": []
+    },
+    {
+      "group": "candidate",
+      "tick": 54567,
+      "entities_examined": 1019,
+      "volume_classes": {
+        "C_EnvLightProbeVolume": 2,
+        "C_EnvCombinedLightProbeVolume": 100
+      },
+      "enabled": 102,
+      "texture_statuses": {
+        "bound": 304,
+        "unset": 510
+      },
+      "only_here": [],
+      "only_in_genuine": []
+    },
+    {
+      "group": "candidate",
+      "tick": 151457,
+      "entities_examined": 990,
+      "volume_classes": {
+        "C_EnvLightProbeVolume": 2,
+        "C_EnvCombinedLightProbeVolume": 100
+      },
+      "enabled": 102,
+      "texture_statuses": {
+        "bound": 304,
+        "unset": 510
+      },
+      "only_here": [],
+      "only_in_genuine": []
+    }
+  ],
+  "inventories_match": true,
+  "shader_sampling_measured": false,
+  "frames_saved": 0
+}
