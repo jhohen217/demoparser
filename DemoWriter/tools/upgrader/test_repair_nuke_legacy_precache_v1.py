@@ -1,11 +1,12 @@
 import struct
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 from bitarray import bitarray
 from replace_resource_manifest_paths import _encode_network_message
 from source2_resource_id import resource_id
 
+from . import repair_nuke_legacy_precache_v1 as stage
 from .repair_nuke_legacy_precache_v1 import CASING, SCRIPT, WINDOWS, baseline_uses, packet_use, plan, wire
 
 
@@ -42,6 +43,21 @@ class LegacyPrecache(unittest.TestCase):
         with patch('tools.upgrader.repair_nuke_legacy_precache_v1.replay', replay):
             self.assertEqual(baseline_uses(b'', {target}),
                              ({(b'18', value.tobytes(), target): {'create', 'snapshot'}}, 2, {}))
+
+    def test_checks_window_baselines_even_when_registrations_are_current(self):
+        parent = b'pinned input'
+        index = {p+'_c': {} for p in WINDOWS.values()}
+        candidate = Mock()
+        scan = Mock(return_value=({}, 20, {}))
+        with patch.multiple(stage, pin_demo=Mock(return_value={'sha256': stage.digest(parent)}),
+                            read_demo=Mock(return_value=parent),
+                            manifest_inventory=Mock(return_value=[dict(paths=list(WINDOWS.values()))]),
+                            directory=Mock(return_value=({}, (None, 0, index))),
+                            baseline_uses=scan):
+            result = stage.repair_precache('source', candidate, Mock(), Mock())
+        scan.assert_called_once_with(parent, WINDOWS.keys())
+        candidate.hardlink_to.assert_called_once_with('source')
+        self.assertEqual(result['distinct_baseline_values_checked'], 20)
 
     def test_particle_creation_and_entity_control_update(self):
         def demo(*messages):

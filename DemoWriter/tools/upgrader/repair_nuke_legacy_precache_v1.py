@@ -41,6 +41,10 @@ OBSOLETE_MODELS = {
 }
 
 
+def missing(path, archives):
+    return not any(compiled(path) in entries for _, _, entries in archives.values())
+
+
 def plan(records, archives):
     locations = defaultdict(list)
     for row in records:
@@ -58,7 +62,7 @@ def plan(records, archives):
         ((15, 8), WINDOWS, {SCRIPT}),
     ):
         absent = {path for path in (mapping.keys() | removal) & locations.keys()
-                  if not any(compiled(path) in entries for _, _, entries in archives.values())}
+                  if missing(path, archives)}
         if not absent:
             continue
         row = locations[min(absent)][0]
@@ -209,21 +213,33 @@ def repair_precache(source, candidate, output, toolset):
     for namespace, name in ARCHIVES.items():
         refs[namespace], archives[namespace] = directory(io.GAME/name)
     steps = plan(records, archives)
-    if not steps:
-        candidate.hardlink_to(source)
-        return dict(status='NO_KNOWN_OBSOLETE_REGISTRATIONS', rewrites=[], output=pin_demo(candidate))
-    output.mkdir()
-
     replacements = {old: new for _, mapping, _ in steps for old, new in mapping.items()}
     removals = {path for _, _, removed in steps for path in removed}
-    targets = replacements.keys() | removals
+    registration_targets = replacements.keys() | removals
+    # Brush repair can replace a registration while leaving the class default
+    # on its historical model. Scan known geometry aliases independently.
+    windows = {old: new for old, new in WINDOWS.items()
+               if missing(old, archives) and compiled(new) in archives['map'][2]}
+    models = windows.keys() | {p for p in registration_targets if p.endswith('.vmdl')}
+    hits, baseline_values, updates = baseline_uses(data, models) if models else ({}, 0, {})
+    if not steps and not hits:
+        candidate.hardlink_to(source)
+        return dict(status='NO_KNOWN_LEGACY_PRECACHE_OR_BASELINE_REFERENCES', rewrites=[],
+                    distinct_baseline_values_checked=baseline_values, output=pin_demo(candidate))
+    output.mkdir()
+
+    stored_aliases = {path: windows[path] for _, _, path in hits if path in windows}
+    baseline_mapping = replacements | stored_aliases
+    targets = registration_targets | stored_aliases.keys()
     current_paths = {}
-    for row, mapping, _ in steps:
-        namespace = 'game' if row['command'] == 8 else 'map'
+    for namespace, paths in (
+        ('game', {new for old, new in replacements.items() if old not in WINDOWS}),
+        ('map', {new for old, new in baseline_mapping.items() if old in WINDOWS}),
+    ):
         archive, start, entries = archives[namespace]
-        for path in sorted(set(mapping.values())):
+        for path in sorted(paths):
             _, current_paths[path] = read_vpk_entry(archive, start, entries[compiled(path)])
-    if any(row['command'] == 15 for row, _, _ in steps):
+    if SCRIPT in removals or any(path in WINDOWS for path in baseline_mapping):
         map_ref = large.pin(io.GAME/ARCHIVES['map'])
         io.require(map_ref['sha256'] == MAP_SHA, 'Window and Wingman proof requires the compared Nuke archive')
     else:
@@ -233,7 +249,7 @@ def repair_precache(source, candidate, output, toolset):
 
     checked_targets = {compiled(p) for p in targets}
     roots = ({compiled(p) for row in records for p in row['paths']} |
-             {compiled(p) for p in replacements.values()} | archives['map'][2].keys())
+             {compiled(p) for p in baseline_mapping.values()} | archives['map'][2].keys())
     dependencies = dependency_census(roots, archives, checked_targets)
     io.require(not any(dependencies['warned_reference_parents'].values()),
                'Legacy resource still has an installed static dependency')
@@ -246,13 +262,12 @@ def repair_precache(source, candidate, output, toolset):
                     name = path.removesuffix('_c')
                     particle_ids[resource_id(name)].add(name)
     particle_counts = packet_use(data, targets, particle_ids)
-    models = {p for p in targets if p.endswith('.vmdl')}
-    typed = typed_uses(parent, models, toolset, output) if models else None
-    hits, baseline_values, updates = baseline_uses(data, models) if models else ({}, 0, {})
+    registered_models = {p for p in registration_targets if p.endswith('.vmdl')}
+    typed = typed_uses(parent, registered_models, toolset, output) if registered_models else None
     baseline_repair = None
     stage_input = parent
     if hits:
-        alias_stage, baseline_repair = repair_alias_baselines(data, hits, updates, replacements, output)
+        alias_stage, baseline_repair = repair_alias_baselines(data, hits, updates, baseline_mapping, output)
         stage_input = baseline_repair['intermediate']
         del data
         data = read_demo(alias_stage)
@@ -282,7 +297,8 @@ def repair_precache(source, candidate, output, toolset):
     with candidate.open('xb') as stream:
         io.require(stream.write(data) == len(data), 'Incomplete precache candidate write')
     result = pin_demo(candidate)
-    io.require(result['sha256'] == rewrites[-1]['output_sha256'], 'Candidate differs from verified repair')
+    expected_output = rewrites[-1]['output_sha256'] if rewrites else stage_input['sha256']
+    io.require(result['sha256'] == expected_output, 'Candidate differs from verified repair')
     return dict(status='LEGACY_PRECACHE_CHECKED', producer=io.pin(__file__),
                 parent=parent, output=result, rewrites=rewrites,
                 replaced_paths=replacements, removed_paths=sorted(removals), installed_indices=refs,
