@@ -68,9 +68,11 @@ def trace_producer_matches(ref):
         sha256='B453034957B27B424C3E0DFCA591E45787312B7A000D6FEFF5EB672FCA4E1539')
     before_aug_scope=dict(current,bytes=41963,
         sha256='DF4EB2B3C158BF8BE6B006D8B4B362EFE615B4F4D4C71F47D48BA1FAA76B5868')
+    before_burst_redraw=dict(current,bytes=43297,
+        sha256='169569EF1496ED1FE6B0E333D61CF71E99103253C9FB970F05AED2E8FC3AAAB9')
     return ref in (current,before_ssg08,before_economy_opening,before_armored_contacts,
                    before_proof_driven_contacts,before_primary_attacks,before_legacy_knife_clocks,
-                   before_glock_timing,before_draw_reload,before_shared_draw_reload,before_aug_scope)
+                   before_glock_timing,before_draw_reload,before_shared_draw_reload,before_aug_scope,before_burst_redraw)
 
 
 def append_span(spans,tick,status,reason):
@@ -84,6 +86,19 @@ def feature_gap(pawn,weapon,*,allow_scope=False,allow_burst=False):
     if pawn.get('m_bIsLookingAtWeapon') or pawn.get('m_bIsHoldingLookAtWeapon'):return 'inspect'
     if weapon.get('m_bBurstMode') and not allow_burst:return 'burst_mode'
     return None
+
+
+def observed_burst_redraw(previous, state, hold, tick, observed):
+    """Admit the measured full-magazine Glock redraw from AK-47 or AWP."""
+    if (previous is None or tick != hold['start'] or not hold['draw_intent_observed']
+            or tick not in observed or tick - 1 not in observed or state['handle'] == previous['handle']):
+        return False
+    outgoing = previous['weapon'] or {}
+    weapon = state['weapon']
+    ammo = weapon.get('m_iClip1')
+    return (outgoing.get('m_iItemDefinitionIndex') in (7, 9)
+            and weapon.get('m_bBurstMode') is True and type(ammo) is int and ammo == 20
+            and weapon.get('m_bInReload') is False)
 
 
 def error_code(error):
@@ -158,6 +173,7 @@ def main(argv=None):
         sequence_type = primary_sequence_type(sequence_type)
     legacy_viewmodel_supported = reconcile_primary and legacy_glock.supports(bank,signals['interval'])
     glock_subshots = []
+    glock_burst_redraws = []
     draw_reloads = []
     aug_scope_edges = []
     if legacy_viewmodel_supported:
@@ -267,6 +283,7 @@ def main(argv=None):
                 interval=signals['interval'],action_scale=1,empty_overlay_tracks=True,**options)
         for tick in range(first,last+1):
             burst_timestamp = None
+            burst_redraw = False
             draw_reload_timestamp = None
             if next_observed and next_observed['tick']==tick:
                 state=next_observed;next_observed=next(stream,None)
@@ -292,6 +309,8 @@ def main(argv=None):
                     and sequence is not None and sequence.handle == state['handle']
                     and isinstance(sequence.clock, legacy_glock.GlockTimingClock)
                     and previous is not None and previous['handle'] == state['handle'])
+                if legacy_viewmodel_supported and weapon == legacy_glock.WEAPON and fields.get('m_bBurstMode') and not matches:
+                    burst_redraw = observed_burst_redraw(previous, state, hold, tick, observed)
                 if continuing_glock and not reason and (burst.pending is not None
                         or fields.get('m_bBurstMode') or (previous['weapon'] or {}).get('m_bBurstMode')):
                     try:
@@ -303,7 +322,7 @@ def main(argv=None):
                 elif burst is not None:
                     burst.pending = None
                 if not reason:reason=feature_gap(pawn,fields,allow_scope=scope_allowed(weapon)if weapon else False,
-                    allow_burst=continuing_glock)
+                    allow_burst=continuing_glock or burst_redraw)
                 if use_legacy_ssg08 and not bank.admits(hold):reason='graph_selection'
                 if weapon is None:reason='item_identity'
                 kind=None
@@ -492,6 +511,9 @@ def main(argv=None):
                 except(ValueError,KeyError)as error:
                     reason='gameplay_timestamp';examples.setdefault(reason,str(error));status='gap';sequence=None
             if status=='built_pending_native':
+                if burst_redraw:
+                    glock_burst_redraws.append(dict(pawn=actor['pawn'],tick=tick,handle=state['handle'],
+                        previous_handle=previous['handle'],timestamp=timestamps[state['handle']]))
                 sample=dict(tick=tick,handle=state['handle'],state=row['gameplay_state'],
                     timestamp=timestamps[state['handle']],hex=row['payload'].hex(),
                     outgoing_state=row['outgoing_gameplay_state'],
@@ -591,6 +613,7 @@ def main(argv=None):
         result['clock_sources'].append(io.pin(legacy_knife_clock.__file__))
     if legacy_viewmodel_supported:
         result['glock_burst_subshots'] = glock_subshots
+        result['glock_burst_redraws'] = glock_burst_redraws
         result['draw_reloads'] = draw_reloads
         result['aug_scope_edges'] = aug_scope_edges
         result['clock_sources'].extend(io.pin(module.__file__) for module in (legacy_glock,draw_reload,aug_timing))

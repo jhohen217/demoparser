@@ -1,6 +1,7 @@
 import unittest
 
 from .build_legacy_timing_trace_v1 import append_span,feature_gap,error_code,knife_cooldown_without_fire,body_action_snapshot
+from .build_legacy_timing_trace_v1 import observed_burst_redraw
 from .extract_legacy_timing_signals_v1 import role
 from .source_knife_opening_v1 import legacy_spawn_seed, source_spawns
 
@@ -26,6 +27,20 @@ class LegacyTimingTraceTests(unittest.TestCase):
         self.assertIsNone(feature_gap(dict(m_bIsScoped=False,m_bIsLookingAtWeapon=False,
             m_bIsHoldingLookAtWeapon=False),dict(m_flTimeSilencerSwitchComplete=2156.671,m_bSilencerOn=False)))
         self.assertEqual(feature_gap(dict(m_bIsScoped=True),{}),'scope')
+
+    def test_burst_redraw_requires_an_observed_switch_and_a_full_idle_magazine(self):
+        previous = dict(handle=71, weapon=dict(m_iItemDefinitionIndex=9))
+        weapon = dict(m_bBurstMode=True, m_iClip1=20, m_bInReload=False)
+        state = dict(handle=42, weapon=weapon)
+        hold = dict(start=80, draw_intent_observed=True)
+        observed = {79, 80}
+        self.assertTrue(observed_burst_redraw(previous, state, hold, 80, observed))
+        self.assertFalse(observed_burst_redraw(previous, state, hold, 80, {80}))
+        self.assertFalse(observed_burst_redraw(previous, state, hold, 81, {80, 81}))
+        self.assertFalse(observed_burst_redraw(dict(previous, handle=42), state, hold, 80, observed))
+        for change in ({'m_iClip1': 19}, {'m_bBurstMode': False}, {'m_bInReload': True}):
+            changed = dict(state, weapon=dict(weapon, **change))
+            self.assertFalse(observed_burst_redraw(previous, changed, hold, 80, observed))
 
     def test_dead_null_and_live_owned_snapshots_have_distinct_roles(self):
         self.assertEqual(role(0xffffff,dict(m_iHealth=0,m_lifeState=2),None,100),'dead_no_weapon')
