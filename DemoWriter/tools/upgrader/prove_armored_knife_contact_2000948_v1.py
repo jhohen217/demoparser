@@ -9,6 +9,7 @@ from .current_graph_resource_bank_v1 import ResourceBank
 from .demo_file_io_v1 import pin_demo
 from .external_cs2_upgrader_v1 import source_weapon_events
 from .extract_legacy_action_intents_v1 import event_projection
+from .installed_item_models_v1 import item_models
 from .knife_attack_timing_v1 import INTENT_STATES, attack_profile, idle_limit
 from .knife_idle_timing_v1 import KnifeIdleClock
 from .numeric_report_io_v1 import document
@@ -23,7 +24,20 @@ SCORED = 96
 
 def prove(data, bank, item):
     samples = data['samples']
-    weapon, variant = control_weapon(data, samples, item)
+    if item in (42,59):
+        weapon, _ = control_weapon(data,samples,None)
+        [expected] = item_models([item])['items']
+        [handle] = {s['active_handle'] for s in samples}
+        fields = [s['weapon_states'][str(handle)] for s in samples]
+        [(observed_item,subclass,model)] = {(r['m_iItemDefinitionIndex'],r['m_nSubclassID'],r['m_hModel']) for r in fields}
+        io.require(weapon == expected['name'] and observed_item == item,'Exact stock knife item and model binding required')
+        capture_ref,capture = document(data['capture']['path'])
+        witnessed = {r['weapon']['model_name'] for r in capture['samples'] if r['active_weapon_wire_handle'] == handle}
+        io.require(capture_ref == data['capture'] and witnessed == {expected['model']},
+                   'Closed native control must see the installed stock model')
+        variant = dict(item=item,model=expected['model'],handle=handle,carrier=item,subclass=subclass,resident_model=model)
+    else:
+        weapon, variant = control_weapon(data, samples, item)
     identity = data['pawn_identity']
     bound = identity['index'], identity['serial'] & 1023
     handle = str(variant['handle'])
@@ -34,7 +48,7 @@ def prove(data, bank, item):
     contacts = []
     for event in source_weapon_events.read_events(Path(data['source']['path'])):
         tick, keys = event['tick'], event['keys']
-        if event['name'] != 'player_hurt' or tick not in by_tick or keys['weapon'] != 'knife':
+        if event['name'] != 'player_hurt' or tick not in by_tick or keys['weapon'] not in ('knife',weapon.removeprefix('weapon_')):
             continue
         owner = event_projection(keys['attacker_pawn'])
         if (owner['index15'],owner['serial_low10']) == bound and (keys['dmg_health'],keys['dmg_armor']) == (55,4):

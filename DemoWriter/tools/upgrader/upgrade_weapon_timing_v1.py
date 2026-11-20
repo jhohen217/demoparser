@@ -70,6 +70,8 @@ def main(argv=None):
     parser.add_argument('--exporter', type=Path, help='GraphJson exporter DLL for fresh timing extraction')
     parser.add_argument('--vrf-library', type=Path, help='Directory containing the VRF DLLs for fresh extraction')
     parser.add_argument('--economy-opening-evidence', type=Path, help='Use verified economy model clocks in fresh candidate tracing')
+    parser.add_argument('--armored-knife-contact-evidence', type=Path, nargs=3, metavar='PROOF',
+                        help='Use the three verified armored heavy-hit clocks in fresh candidate tracing')
     args = parser.parse_args(argv)
     if args.base_receipt and (args.exe is not None or args.threads is not None):
         parser.error('--exe and --threads apply only when building a fresh base')
@@ -78,6 +80,8 @@ def main(argv=None):
         parser.error('Choose a retained --timing-trace or the three fresh extraction arguments')
     if args.timing_trace and args.economy_opening_evidence:
         parser.error('Economy opening evidence is applied when constructing the trace')
+    if args.timing_trace and args.armored_knife_contact_evidence:
+        parser.error('Armored knife evidence is applied when constructing the trace')
     if not args.timing_trace and not all(trace_assets):
         parser.error('Fresh extraction requires --resource-bank, --exporter, and --vrf-library')
     if args.vrf_library is not None and not all(
@@ -149,6 +153,8 @@ def main(argv=None):
                           '--vrf-library', str(args.vrf_library)]
             if args.economy_opening_evidence:
                 trace_args.extend(('--economy-opening-evidence', str(args.economy_opening_evidence)))
+            if args.armored_knife_contact_evidence:
+                trace_args.extend(('--armored-knife-contact-evidence', *map(str,args.armored_knife_contact_evidence)))
             invoke('source-timing', trace_builder.main, trace_args, trace_dir/'trace.json')
             trace_ref, _ = checked_trace(trace_dir/'trace.json', source, tools)
         receipt['timing_trace'] = trace_ref

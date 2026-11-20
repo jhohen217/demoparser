@@ -19,7 +19,7 @@ class PublicWeaponTiming(unittest.TestCase):
         result = invoke('--help')
         self.assertEqual(result.returncode, 0, result.stderr)
         for option in ('--base-receipt', '--timing-trace', '--resource-bank', '--vrf-library',
-                       '--economy-opening-evidence'):
+                       '--economy-opening-evidence', '--armored-knife-contact-evidence'):
             self.assertIn(option, result.stdout)
 
     def test_conflicting_routes(self):
@@ -45,6 +45,12 @@ class PublicWeaponTiming(unittest.TestCase):
                         '--economy-opening-evidence', 'comparison.json')
         self.assertEqual(result.returncode, 2)
         self.assertIn('applied when constructing the trace', result.stderr)
+
+    def test_armored_contact_evidence_requires_trace_construction(self):
+        result = invoke('old.dem', '--out', 'candidate', '--timing-trace', 'trace.json',
+                        '--armored-knife-contact-evidence', 'bayonet.json', 'push.json', 'canis.json')
+        self.assertEqual(result.returncode, 2)
+        self.assertIn('Armored knife evidence is applied when constructing the trace', result.stderr)
 
     def test_vrf_argument_requires_the_dll_directory(self):
         result = invoke('old.dem', '--out', 'candidate', '--resource-bank', 'animations',
