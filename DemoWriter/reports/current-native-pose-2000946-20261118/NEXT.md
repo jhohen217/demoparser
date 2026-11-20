@@ -1,3 +1,11 @@
+# Matched r22 and genuine Nuke lighting views on 2000948
+
+The fixed-camera comparison now completes at r22 ticks 636 and 662 and genuine SourceTV ticks 2572 and 2584. The paused camera route first verifies a yaw change, follows the original pawn in chase, then places the free camera at the common coordinates. Repeating the position command from in-eye had left the camera at pawn height. The final console pose is identical across each pair and stays fixed through the three lighting states. Both clients restore the original spectator target by native handle, restore the console controls and close. All 20 pixel reads remain in memory.
+
+The two common stable regions have 505,980 and 528,318 pixels. Their high-contrast edge overlap is 99.30% and 99.78%. With indirect lighting enabled, 96.70% and 99.15% of the stable pixels agree within eight levels per RGB channel, with a mean difference below 0.09 in each channel. There are zero pixels that are near-black only in the conversion while visibly lit in the genuine control, or vice versa. The indirect toggle changes 243,159 and 153,001 common pixels on both inputs.
+
+Ten focused tests passed. These views verify scene-level lighting response and provide a camera route for testing the reported dark props individually. Mesh identity and lighting elsewhere remain unverified. See `R22_FIXED_CAMERA_LIGHTING_2000948.json`.
+
 # Independent AWP takeoff idle blend on 2000948
 
 The independent uphill AWP window tests the same six-tick inner ground-to-idle fade that improved r22. Source readback confirms the original takeoff at 126895 and the same active AWP and owner throughout the window. The test zeros only the inner fade. It preserves the outer ground-to-jump weights and the active reload layer, including across the change from a three-sampler to a two-sampler jump subtree. The audit verifies both complete resident vectors at all six edited labels, 876 complementary field writes in the same packets, byte identity outside those frames, all 19,885 events and 188,282 exact packet round-trips.

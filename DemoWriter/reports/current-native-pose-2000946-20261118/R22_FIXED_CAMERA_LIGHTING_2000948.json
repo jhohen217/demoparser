@@ -1,0 +1,723 @@
+{
+  "schema": "nuke-fixed-camera-lighting.2000948.v2",
+  "adapter": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\capture-fixed-camera-lighting-2000948-v4.py",
+    "bytes": 7533,
+    "sha256": "C9051C41CF9341151156B509C24AC3F4040ECAA5B6E4C8307AE255F3EEF5BDB9"
+  },
+  "map": {
+    "path": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\maps\\de_nuke.vpk",
+    "bytes": 246935525,
+    "sha256": "AB56860B13C86EAD3F0F17F1488E4CEC44AC0208DBFDDA9F1FECB5D5E769D4A7"
+  },
+  "client_sha256": "07103341BC9E0AE2C596B2929075C5094CB397D7E370EA00986C720ED72414E1",
+  "runs": {
+    "r22": {
+      "native": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\fixed-lighting-r22-2000948-v9\\result.json",
+        "bytes": 149459,
+        "sha256": "121B86AA3A724F756AFBABCE0B34FC038B8F7A1E21EFD3359289B7C9123D8E4A"
+      },
+      "demo": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-continuous-body-timing-2000948-v1\\pilot.dem",
+        "bytes": 19622027,
+        "sha256": "E37324B8F5786F2D52FA31926D93C562FEB20535B9CDB480EBE5FE6734A3A915"
+      }
+    },
+    "genuine": {
+      "native": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\fixed-lighting-genuine-2000948-v9\\result.json",
+        "bytes": 162663,
+        "sha256": "1F43E4FB37C3C60D6EA28A4C46400FD670F8FF52F6E6AE5BD4F3393FD03740F6"
+      },
+      "demo": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\early-draw-strafe-aim-control-2000946-v6\\source-control.dem",
+        "bytes": 1597123,
+        "sha256": "D0DB059F56E9E90BB6228B98A8D5FAF88D0B27494A2B2255549BFC5504A1A135"
+      }
+    }
+  },
+  "samples": [
+    {
+      "r22_tick": 636,
+      "genuine_tick": 2572,
+      "camera": [
+        "856.0",
+        "-2390.0",
+        "-297.0",
+        "9.3",
+        "167.4"
+      ],
+      "placements": [
+        {
+          "target": [
+            "856.0",
+            "-2390.0",
+            "-297.0",
+            "9.3",
+            "167.4"
+          ],
+          "actual": [
+            "856.0",
+            "-2390.0",
+            "-297.0",
+            "9.3",
+            "167.4"
+          ],
+          "yaw_witness": [
+            "856.0",
+            "-2389.9",
+            "-361.0",
+            "9.3",
+            "147.4"
+          ]
+        },
+        {
+          "target": [
+            "856.0",
+            "-2390.0",
+            "-297.0",
+            "9.3",
+            "167.4"
+          ],
+          "actual": [
+            "856.0",
+            "-2390.0",
+            "-297.0",
+            "9.3",
+            "167.4"
+          ],
+          "yaw_witness": [
+            "-1947.0",
+            "-970.3",
+            "-416.0",
+            "9.3",
+            "147.4"
+          ]
+        }
+      ],
+      "measurement": {
+        "stable_pixels": 505980,
+        "enabled_equal_within_8": 489264,
+        "structural_edges": {
+          "shared": 76318,
+          "union": 76856,
+          "overlap": 0.9929998959092329
+        },
+        "enabled_pair": {
+          "pixels": 505980,
+          "changed": 16716,
+          "enabled_mean_rgb": [
+            135.75032807620855,
+            135.78183327404244,
+            145.1139353334124
+          ],
+          "disabled_mean_rgb": [
+            135.66184631803628,
+            135.7242045140124,
+            145.06805802600894
+          ],
+          "enabled_near_black": 0.0,
+          "disabled_near_black": 0.0,
+          "mean_signed_rgb": [
+            0.08848175817225977,
+            0.057628760030040714,
+            0.045877307403454685
+          ]
+        },
+        "candidate_indirect": {
+          "pixels": 505980,
+          "changed": 243250,
+          "enabled_mean_rgb": [
+            135.75032807620855,
+            135.78183327404244,
+            145.1139353334124
+          ],
+          "disabled_mean_rgb": [
+            123.80981856990395,
+            119.66732084272105,
+            126.5315941341555
+          ],
+          "enabled_near_black": 0.0,
+          "disabled_near_black": 0.03763982766117238,
+          "mean_signed_rgb": [
+            11.940509506304597,
+            16.114512431321398,
+            18.582341199256888
+          ]
+        },
+        "genuine_indirect": {
+          "pixels": 505980,
+          "changed": 243334,
+          "enabled_mean_rgb": [
+            135.66184631803628,
+            135.7242045140124,
+            145.06805802600894
+          ],
+          "disabled_mean_rgb": [
+            123.71521404008064,
+            119.59902960591327,
+            126.4739100359698
+          ],
+          "enabled_near_black": 0.0,
+          "disabled_near_black": 0.0376951658168307,
+          "mean_signed_rgb": [
+            11.94663227795565,
+            16.125174908099133,
+            18.594147990039133
+          ]
+        },
+        "both_respond_to_indirect": 243159,
+        "candidate_only_black": 0,
+        "genuine_only_black": 0,
+        "darkest_candidate_tiles": [
+          {
+            "x": 80,
+            "y": 80,
+            "stable": 6400,
+            "candidate_only_black": 0,
+            "genuine_only_black": 0
+          },
+          {
+            "x": 160,
+            "y": 80,
+            "stable": 6400,
+            "candidate_only_black": 0,
+            "genuine_only_black": 0
+          },
+          {
+            "x": 240,
+            "y": 80,
+            "stable": 6400,
+            "candidate_only_black": 0,
+            "genuine_only_black": 0
+          },
+          {
+            "x": 320,
+            "y": 80,
+            "stable": 6400,
+            "candidate_only_black": 0,
+            "genuine_only_black": 0
+          },
+          {
+            "x": 400,
+            "y": 80,
+            "stable": 6400,
+            "candidate_only_black": 0,
+            "genuine_only_black": 0
+          },
+          {
+            "x": 480,
+            "y": 80,
+            "stable": 6400,
+            "candidate_only_black": 0,
+            "genuine_only_black": 0
+          },
+          {
+            "x": 560,
+            "y": 80,
+            "stable": 6400,
+            "candidate_only_black": 0,
+            "genuine_only_black": 0
+          },
+          {
+            "x": 640,
+            "y": 80,
+            "stable": 6400,
+            "candidate_only_black": 0,
+            "genuine_only_black": 0
+          }
+        ],
+        "darkest_genuine_tiles": [
+          {
+            "x": 80,
+            "y": 80,
+            "stable": 6400,
+            "candidate_only_black": 0,
+            "genuine_only_black": 0
+          },
+          {
+            "x": 160,
+            "y": 80,
+            "stable": 6400,
+            "candidate_only_black": 0,
+            "genuine_only_black": 0
+          },
+          {
+            "x": 240,
+            "y": 80,
+            "stable": 6400,
+            "candidate_only_black": 0,
+            "genuine_only_black": 0
+          },
+          {
+            "x": 320,
+            "y": 80,
+            "stable": 6400,
+            "candidate_only_black": 0,
+            "genuine_only_black": 0
+          },
+          {
+            "x": 400,
+            "y": 80,
+            "stable": 6400,
+            "candidate_only_black": 0,
+            "genuine_only_black": 0
+          },
+          {
+            "x": 480,
+            "y": 80,
+            "stable": 6400,
+            "candidate_only_black": 0,
+            "genuine_only_black": 0
+          },
+          {
+            "x": 560,
+            "y": 80,
+            "stable": 6400,
+            "candidate_only_black": 0,
+            "genuine_only_black": 0
+          },
+          {
+            "x": 640,
+            "y": 80,
+            "stable": 6400,
+            "candidate_only_black": 0,
+            "genuine_only_black": 0
+          }
+        ]
+      }
+    },
+    {
+      "r22_tick": 662,
+      "genuine_tick": 2584,
+      "camera": [
+        "834.9",
+        "-2480.0",
+        "-352.0",
+        "4.9",
+        "94.0"
+      ],
+      "placements": [
+        {
+          "target": [
+            "834.9",
+            "-2480.0",
+            "-352.0",
+            "4.9",
+            "94.0"
+          ],
+          "actual": [
+            "834.9",
+            "-2480.0",
+            "-352.0",
+            "4.9",
+            "94.0"
+          ],
+          "yaw_witness": [
+            "834.9",
+            "-2480.0",
+            "-416.0",
+            "4.9",
+            "74.0"
+          ]
+        },
+        {
+          "target": [
+            "834.9",
+            "-2480.0",
+            "-352.0",
+            "4.9",
+            "94.0"
+          ],
+          "actual": [
+            "834.9",
+            "-2480.0",
+            "-352.0",
+            "4.9",
+            "94.0"
+          ],
+          "yaw_witness": [
+            "-1954.3",
+            "-993.5",
+            "-416.0",
+            "4.9",
+            "74.0"
+          ]
+        }
+      ],
+      "measurement": {
+        "stable_pixels": 528318,
+        "enabled_equal_within_8": 523843,
+        "structural_edges": {
+          "shared": 45297,
+          "union": 45398,
+          "overlap": 0.997775232389092
+        },
+        "enabled_pair": {
+          "pixels": 528318,
+          "changed": 4475,
+          "enabled_mean_rgb": [
+            138.3287792579469,
+            133.35620024303543,
+            138.58972437054956
+          ],
+          "disabled_mean_rgb": [
+            138.25750589607017,
+            133.3072448790312,
+            138.5601134165408
+          ],
+          "enabled_near_black": 3.7855988249501247e-06,
+          "disabled_near_black": 3.7855988249501247e-06,
+          "mean_signed_rgb": [
+            0.07127336187674847,
+            0.048955364004255014,
+            0.029610954008759877
+          ]
+        },
+        "candidate_indirect": {
+          "pixels": 528318,
+          "changed": 153003,
+          "enabled_mean_rgb": [
+            138.3287792579469,
+            133.35620024303543,
+            138.58972437054956
+          ],
+          "disabled_mean_rgb": [
+            133.80975851665096,
+            126.14478211985963,
+            129.32643407947486
+          ],
+          "enabled_near_black": 3.7855988249501247e-06,
+          "disabled_near_black": 0.007461415283976696,
+          "mean_signed_rgb": [
+            4.519020741295962,
+            7.2114181231758145,
+            9.263290291074693
+          ]
+        },
+        "genuine_indirect": {
+          "pixels": 528318,
+          "changed": 153001,
+          "enabled_mean_rgb": [
+            138.25750589607017,
+            133.3072448790312,
+            138.5601134165408
+          ],
+          "disabled_mean_rgb": [
+            133.7371053040025,
+            126.09519266805219,
+            129.29686287425378
+          ],
+          "enabled_near_black": 3.7855988249501247e-06,
+          "disabled_near_black": 0.007461415283976696,
+          "mean_signed_rgb": [
+            4.520400592067657,
+            7.212052210978993,
+            9.263250542287032
+          ]
+        },
+        "both_respond_to_indirect": 153001,
+        "candidate_only_black": 0,
+        "genuine_only_black": 0,
+        "darkest_candidate_tiles": [
+          {
+            "x": 80,
+            "y": 80,
+            "stable": 6400,
+            "candidate_only_black": 0,
+            "genuine_only_black": 0
+          },
+          {
+            "x": 160,
+            "y": 80,
+            "stable": 6400,
+            "candidate_only_black": 0,
+            "genuine_only_black": 0
+          },
+          {
+            "x": 240,
+            "y": 80,
+            "stable": 6400,
+            "candidate_only_black": 0,
+            "genuine_only_black": 0
+          },
+          {
+            "x": 320,
+            "y": 80,
+            "stable": 6400,
+            "candidate_only_black": 0,
+            "genuine_only_black": 0
+          },
+          {
+            "x": 400,
+            "y": 80,
+            "stable": 6400,
+            "candidate_only_black": 0,
+            "genuine_only_black": 0
+          },
+          {
+            "x": 480,
+            "y": 80,
+            "stable": 6400,
+            "candidate_only_black": 0,
+            "genuine_only_black": 0
+          },
+          {
+            "x": 560,
+            "y": 80,
+            "stable": 6400,
+            "candidate_only_black": 0,
+            "genuine_only_black": 0
+          },
+          {
+            "x": 640,
+            "y": 80,
+            "stable": 6400,
+            "candidate_only_black": 0,
+            "genuine_only_black": 0
+          }
+        ],
+        "darkest_genuine_tiles": [
+          {
+            "x": 80,
+            "y": 80,
+            "stable": 6400,
+            "candidate_only_black": 0,
+            "genuine_only_black": 0
+          },
+          {
+            "x": 160,
+            "y": 80,
+            "stable": 6400,
+            "candidate_only_black": 0,
+            "genuine_only_black": 0
+          },
+          {
+            "x": 240,
+            "y": 80,
+            "stable": 6400,
+            "candidate_only_black": 0,
+            "genuine_only_black": 0
+          },
+          {
+            "x": 320,
+            "y": 80,
+            "stable": 6400,
+            "candidate_only_black": 0,
+            "genuine_only_black": 0
+          },
+          {
+            "x": 400,
+            "y": 80,
+            "stable": 6400,
+            "candidate_only_black": 0,
+            "genuine_only_black": 0
+          },
+          {
+            "x": 480,
+            "y": 80,
+            "stable": 6400,
+            "candidate_only_black": 0,
+            "genuine_only_black": 0
+          },
+          {
+            "x": 560,
+            "y": 80,
+            "stable": 6400,
+            "candidate_only_black": 0,
+            "genuine_only_black": 0
+          },
+          {
+            "x": 640,
+            "y": 80,
+            "stable": 6400,
+            "candidate_only_black": 0,
+            "genuine_only_black": 0
+          }
+        ]
+      }
+    }
+  ],
+  "frames_saved": 0,
+  "limitations": [
+    "The two paused labels can contain different dynamic entities or effects.",
+    "Console-matched views share camera coordinates and orientation at 0.1 precision.",
+    "Metrics compare a cropped stable region. Object identity and other prop lighting are unverified."
+  ],
+  "numeric_receipt": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\fixed-camera-lighting-2000948-v9.json",
+    "bytes": 14744,
+    "sha256": "845BF30E826206433688893E1DBC66BA3F2E42C9EC1AAAB484158F4C1B7BB782"
+  },
+  "camera_module": {
+    "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_fixed_camera_lighting_2000948_v2.py",
+    "bytes": 6826,
+    "sha256": "1E602E17C5C1070E1A4E67295F94B6F08E6A5379156F9A7FFB97729F98FAF9D4"
+  },
+  "verified_runs": {
+    "r22": {
+      "closed_and_settings_restored": true,
+      "exact_labels": [
+        636,
+        662
+      ],
+      "in_memory_reads": 10
+    },
+    "genuine": {
+      "closed_and_settings_restored": true,
+      "exact_labels": [
+        2572,
+        2584
+      ],
+      "in_memory_reads": 10
+    }
+  },
+  "failed_native_attempts": {
+    "v5": {
+      "receipt": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\fixed-lighting-r22-2000948-v5\\result.json",
+        "bytes": 11809,
+        "sha256": "3D6AFE496F29A191313B9295FC16CE1AA78434FEFADA4A655A035920D2981D40"
+      },
+      "failures": [
+        "Requested spectator camera did not settle: ['856.0', '-2389.9', '-361.0', '9.3', '167.4'] versus ['856.0', '-2390.0', '-297.0', '9.3', '167.4']"
+      ]
+    },
+    "v6": {
+      "receipt": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\fixed-lighting-r22-2000948-v6\\result.json",
+        "bytes": 11805,
+        "sha256": "B5205B566CB8D9FA605E48708D5D79EBD1F8A38E0B962B5F148DDFDA5770E1B1"
+      },
+      "failures": [
+        "Unexpected spectator camera residual: ['946.0', '-2410.1', '-265.7', '9.3', '167.4'] versus ['856.0', '-2390.0', '-297.0', '9.3', '167.4']"
+      ]
+    },
+    "v7": {
+      "receipt": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\fixed-lighting-r22-2000948-v7\\result.json",
+        "bytes": 11791,
+        "sha256": "06A57DD540444EDA17ADACA0DAF2815B72A118087724D18DD2D4B591B43BEC11"
+      },
+      "failures": [
+        "Camera move witness failed: ['856.0', '-2389.9', '-361.0', '9.3', '147.4'] versus ['856.0', '-2390.0', '-297.0', '9.3', '147.4']"
+      ]
+    },
+    "v8": {
+      "receipt": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\fixed-lighting-r22-2000948-v8\\result.json",
+        "bytes": 11720,
+        "sha256": "899834DA29780B1E3A6B4A3D74B5F4903605D7902C229CEA0E468F8F80F83477"
+      },
+      "failures": [
+        "Observer target differs from the measured pawn generation"
+      ]
+    }
+  },
+  "mode_diagnostic": {
+    "receipt": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\fixed-lighting-roaming-diagnostic-2000948-v1\\result.json",
+      "bytes": 78764,
+      "sha256": "884D564E962E3DF77FABB5F3508F1FAFCD556F9A7CCD0D4DC5FDBC0A91148AD2"
+    },
+    "samples": [
+      {
+        "mode_command": 2,
+        "mode_native": 2,
+        "before": [
+          "856.0",
+          "-2390.0",
+          "-297.0",
+          "9.3",
+          "167.4"
+        ],
+        "after": [
+          "856.0",
+          "-2389.9",
+          "-361.0",
+          "9.3",
+          "141.3"
+        ]
+      },
+      {
+        "mode_command": 3,
+        "mode_native": 3,
+        "before": [
+          "948.5",
+          "-2410.7",
+          "-281.5",
+          "9.3",
+          "167.4"
+        ],
+        "after": [
+          "856.0",
+          "-2390.0",
+          "-297.0",
+          "9.3",
+          "141.3"
+        ]
+      },
+      {
+        "mode_command": 4,
+        "mode_native": 4,
+        "before": [
+          "927.9",
+          "-2447.6",
+          "-265.6",
+          "9.3",
+          "141.3"
+        ],
+        "after": [
+          "927.9",
+          "-2447.6",
+          "-265.6",
+          "9.3",
+          "141.3"
+        ]
+      },
+      {
+        "mode_command": 5,
+        "mode_native": 2,
+        "before": [
+          "856.0",
+          "-2390.0",
+          "-297.0",
+          "9.3",
+          "167.4"
+        ],
+        "after": [
+          "856.0",
+          "-2390.0",
+          "-297.0",
+          "9.3",
+          "141.3"
+        ]
+      },
+      {
+        "mode_command": 6,
+        "mode_native": 2,
+        "before": [
+          "856.0",
+          "-2390.0",
+          "-297.0",
+          "9.3",
+          "167.4"
+        ],
+        "after": [
+          "856.0",
+          "-2390.0",
+          "-297.0",
+          "9.3",
+          "141.3"
+        ]
+      }
+    ]
+  },
+  "tests_passed": 10,
+  "general_prop_lighting_qualified": false,
+  "production_change": false,
+  "promoted": false,
+  "interpretation": "Sampled scene lighting responds on both demos with no candidate-only near-black pixels. The comparison does not identify individual meshes or prove the reported dark prop was visible.",
+  "retained_artifacts": "Original demos, converted r22, genuine control and numeric receipts. Twenty readbacks remained in RAM."
+}
