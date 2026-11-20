@@ -1,3 +1,13 @@
+# Opening knife timing on CS2 2000948
+
+The independent v3 demo applies timing at 1,209,436 observed living actor-ticks. Complete resident readback verifies 6,772,649 scheduled fields and preserves all 19,885 original events. All 188,282 packets round-trip. CS2 reaches the end at 16× and acknowledges nine seek-and-resume checks. The owned client closed cleanly and saved zero frames. See `INDEPENDENT_BOUNDED_TIMING_V3_2000948.json`.
+
+The old match records ten ordered spawn, equip and knife pickup sequences at tick zero. The ordinary packet and checkpoint agree with the held knife and owner recorded at tick two. On current CS2, separate CT and T stock-knife recordings each match all 1,000 vectors and gameplay states when the draw first evaluates one tick after spawn. The gameplay timestamp begins at the spawn packet itself.
+
+The v4 trace applies the stock rule to five exact knife generations. It adds 11,197 observed actor-ticks and preserves every previously built row. Coverage is 1,220,633 of 1,258,879 observed living actor-ticks, or 96.96%. See `KNIFE_SPAWN_OPENING_2000948.json`. The v4 demo write and native playback tests are pending. Economy-knife spawn timing and continuous body, attachment and lighting checks remain open.
+
+---
+
 # Full-match weapon timing application on CS2 2000948
 
 The bounded writer builds the independent match in packet order and preserves both tick-zero frames byte for byte. It reads back all 6,511,303 scheduled writes and 1,882,210 complete resident vectors, with 29,372,210 fields audited. It preserves all 19,885 original events and every other network message and checkpoint metadata field. All 188,282 packets round-trip exactly. The same route reproduces the prior r22 candidate byte for byte. Temporary schedules and query files are retired after readback. See `INDEPENDENT_BOUNDED_TIMING_2000948.json`.

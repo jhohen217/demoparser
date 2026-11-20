@@ -1,0 +1,156 @@
+{
+  "schema": "knife-opening-legacy-source-validation.2000948.v1",
+  "build": 2000948,
+  "profile": {
+    "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\knife_spawn_opening_2000948.json",
+    "bytes": 730,
+    "sha256": "E9DEA655A5649FAF1BF47D848AFFAC0E15F4B846272DC270D1A021BB98C83382"
+  },
+  "native_controls": [
+    {
+      "item": 42,
+      "weapon": "weapon_knife",
+      "exact_ticks": 1000,
+      "proof": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\spawn-knife-ct-opening-proof-2000948-v1\\proof.json",
+        "bytes": 8853,
+        "sha256": "3312A6DB295C119DE783BF86AF6842F51AC00E811B585A4A02F61BCB52A7159A"
+      },
+      "spawn_label": 974,
+      "first_evaluation_label": 975,
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\spawn-knife-ct-opening-2000948-v1\\source-control.dem",
+        "bytes": 559615,
+        "sha256": "4CC8C5A61D6838A197CC3F1CCFC6AC085471D01E9EEC6755B73612848FB5E8EC"
+      },
+      "state_transitions": [
+        {
+          "tick": 974,
+          "network_tick": 1294,
+          "gameplay_state": 11,
+          "timestamp": 20.21875
+        },
+        {
+          "tick": 1026,
+          "network_tick": 1346,
+          "gameplay_state": 50,
+          "timestamp": 21.03125
+        }
+      ]
+    },
+    {
+      "item": 59,
+      "weapon": "weapon_knife_t",
+      "exact_ticks": 1000,
+      "proof": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\spawn-knife-t-opening-proof-2000948-v2\\proof.json",
+        "bytes": 8864,
+        "sha256": "A04DD4F70C301FF4E824AD77F53D43E2FB4391DA7A425CC805B189941E8895E4"
+      },
+      "spawn_label": 974,
+      "first_evaluation_label": 975,
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\spawn-knife-t-opening-2000948-v2\\source-control.dem",
+        "bytes": 557516,
+        "sha256": "8398966CE3F60C7BBD94B881E0041E68B16451FA55D1578EF7A1652517DAD4A0"
+      },
+      "state_transitions": [
+        {
+          "tick": 974,
+          "network_tick": 1157,
+          "gameplay_state": 11,
+          "timestamp": 18.078125
+        },
+        {
+          "tick": 1026,
+          "network_tick": 1209,
+          "gameplay_state": 50,
+          "timestamp": 18.890625
+        }
+      ]
+    }
+  ],
+  "original_opening": {
+    "proof": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-original-knife-spawns-2000948-v1\\proof.json",
+      "bytes": 7749,
+      "sha256": "07FB94DD1EE2CE9080177568DE92352B7AA8C816B9B7A40E807459A4B1260A5B"
+    },
+    "source": {
+      "path": "D:\\demoparser\\src\\demoparser_rust\\testdemo\\1-1b284e17-e8de-4644-bf3d-19c705f5a08b.dem",
+      "bytes": 424563984,
+      "sha256": "102D5A6432ECA49C89185B94768B1A139573D17307D3C433FB5BDFE8AB5C0264"
+    },
+    "exact_fields": 300,
+    "proven_spawns": 10,
+    "opening_labels": [
+      0,
+      2
+    ],
+    "original_creation_clock": 5700,
+    "original_packet_clock": 5701
+  },
+  "trace_comparison": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-stock-knife-opening-comparison-2000948-v1.json",
+    "bytes": 3516,
+    "sha256": "23A87E31EA011B9AD7AF9888E6B2B7C8EA7373E6E4606B7F059643892161AEF8"
+  },
+  "counts": {
+    "gained": 11197
+  },
+  "verified_stock_seeds": [
+    {
+      "item": 42,
+      "handle": 10863108,
+      "spawn_tick": 0,
+      "draw_tick": 1,
+      "timestamp": 89.078125,
+      "original_creation_clock": 5700,
+      "pawn": 439,
+      "first_observed": 2
+    },
+    {
+      "item": 59,
+      "handle": 16597404,
+      "spawn_tick": 0,
+      "draw_tick": 1,
+      "timestamp": 89.078125,
+      "original_creation_clock": 5700,
+      "pawn": 951,
+      "first_observed": 2
+    },
+    {
+      "item": 42,
+      "handle": 1524232,
+      "spawn_tick": 0,
+      "draw_tick": 1,
+      "timestamp": 89.078125,
+      "original_creation_clock": 5700,
+      "pawn": 230,
+      "first_observed": 2
+    },
+    {
+      "item": 59,
+      "handle": 12796335,
+      "spawn_tick": 0,
+      "draw_tick": 1,
+      "timestamp": 89.078125,
+      "original_creation_clock": 5700,
+      "pawn": 492,
+      "first_observed": 2
+    },
+    {
+      "item": 59,
+      "handle": 3638128,
+      "spawn_tick": 0,
+      "draw_tick": 1,
+      "timestamp": 89.078125,
+      "original_creation_clock": 5700,
+      "pawn": 203,
+      "first_observed": 2
+    }
+  ],
+  "focused_tests": 71,
+  "scope": "Native stock-knife controls establish the one-tick evaluation delay. The reconstructed legacy opening has offline trace coverage; its demo playback and the economy-knife spawn clocks are still unqualified.",
+  "promoted": false
+}

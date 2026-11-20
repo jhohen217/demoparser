@@ -1,0 +1,74 @@
+{
+  "schema": "independent-bounded-timing-v3-validation.2000948.v1",
+  "candidate": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-bounded-timing-pilot-2000948-v3\\pilot.dem",
+    "bytes": 490753400,
+    "sha256": "C36C70B7D9D33F83186C6FB2E342CB55B31C8E48CA1722DAA0AC232161323ABD"
+  },
+  "build_receipt": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-bounded-timing-pilot-2000948-v3\\pilot.json",
+    "bytes": 4114,
+    "sha256": "0BD0C52FEDB2B61CE810FD798B8D08DCB17CF09D4AA1D640D402AD9F38FDFFCD"
+  },
+  "original": {
+    "path": "D:\\demoparser\\src\\demoparser_rust\\testdemo\\1-1b284e17-e8de-4644-bf3d-19c705f5a08b.dem",
+    "bytes": 424563984,
+    "sha256": "102D5A6432ECA49C89185B94768B1A139573D17307D3C433FB5BDFE8AB5C0264"
+  },
+  "trace": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-source-viewmodel-trace-2000948-v3\\trace.json",
+    "bytes": 285959,
+    "sha256": "016AB79FDC757F4D0BDA1AB0B8E3DBA2C2F79B208D60BBA4B97006ACC4FCE8B6"
+  },
+  "observed_living_actor_ticks": {
+    "available": 1258879,
+    "built": 1209436,
+    "base_fallback": 49443
+  },
+  "offline": {
+    "scheduled_fields_verified": 6772649,
+    "complete_resident_vectors_verified": 1882210,
+    "complete_audit_fields_verified": 30018878,
+    "original_events_unchanged": 19885,
+    "changed_entity_frames": 177774,
+    "packet_roundtrip_frames": 188282,
+    "structural_log": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-bounded-timing-pilot-2000948-v3\\structural.log",
+      "bytes": 805,
+      "sha256": "FB12D3AE8AD7C21C233CABD345BD31C2A6378CC98341CAE9A0DD704E9F9BF038"
+    },
+    "roundtrip_log": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-bounded-timing-pilot-2000948-v3\\packet-roundtrip.log",
+      "bytes": 126,
+      "sha256": "20E15663469A29680B9F414A2B22FBD1EE8F1FCC14EEB1558494438050804F28"
+    },
+    "tick_zero_policy": "preserve",
+    "temporary_schedule_and_raw_exports_retired": true
+  },
+  "native": {
+    "receipt": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-bounded-timing-v3-playback-2000948-v1\\result.json",
+      "bytes": 46126,
+      "sha256": "49EC71BD50C7A27DEF35B8804ED366D07F2B5CCB39C59928A2E2461F1DEBE471"
+    },
+    "build": 2000948,
+    "timescale": 16,
+    "reached_end": true,
+    "seek_and_resume": [
+      0,
+      2,
+      17907,
+      27218,
+      54567,
+      93364,
+      151457,
+      186000,
+      27218
+    ],
+    "exit_code": 0,
+    "alias_removed": true,
+    "frames_saved": 0
+  },
+  "scope": "Whole playback and packet timing readback. First-person draw, full body seams, and lighting are unqualified for this successor.",
+  "promoted": false
+}

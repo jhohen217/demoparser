@@ -2,6 +2,7 @@ import unittest
 
 from .build_legacy_timing_trace_v1 import append_span,feature_gap,error_code,knife_cooldown_without_fire,body_action_snapshot
 from .extract_legacy_timing_signals_v1 import role
+from .source_knife_opening_v1 import legacy_spawn_seed, source_spawns
 
 
 class LegacyTimingTraceTests(unittest.TestCase):
@@ -37,6 +38,41 @@ class LegacyTimingTraceTests(unittest.TestCase):
             (3,'built_pending_native',None),(4,'gap','scope')):append_span(spans,tick,status,reason)
         self.assertEqual([(s['start'],s['end']) for s in spans],[(1,2),(3,3),(4,4)])
         self.assertEqual(error_code(ValueError('Knife action needs its own source-intent clock')),'knife_action')
+
+    def test_opening_knife_requires_ordered_events_and_the_exact_generation(self):
+        pawn = 42 | (7 << 14)
+        knife = 27 | (12 << 14)
+        signals = dict(checkpoints=[0, 2], observed_ticks=[2], interval=1/64)
+        events = [
+            dict(tick=0, name='player_spawn', keys=dict(userid=1, userid_pawn=42 | (7 << 15))),
+            dict(tick=0, name='item_equip', keys=dict(userid=1, item='knife')),
+            dict(tick=0, name='item_pickup', keys=dict(userid=1, item='knife', defindex=59)),
+        ]
+        witness = dict(handle=knife, generation=dict(class_name='CKnife', tick=0, kind='create',
+            checkpoint=True, entity=27, serial=12), fields=dict(m_iItemDefinitionIndex=59),
+            ownership_verified=True, full_generation_verified=True)
+        opening = dict(actor=dict(controller=2, pawn=42, pawn_wire=pawn),
+            weapon=witness, pawn_state=dict(m_hActiveWeapon=knife))
+        intents = dict(opening=[opening])
+        self.assertEqual(source_spawns(events, signals, intents, {59}),
+            {pawn: dict(item=59, handle=knife, spawn_tick=0)})
+        self.assertEqual(source_spawns(events[::-1], signals, intents, {59}), {})
+        self.assertEqual(source_spawns(events, signals, intents, {42}), {})
+        witness['generation']['serial'] += 1
+        self.assertEqual(source_spawns(events, signals, intents, {59}), {})
+
+    def test_opening_knife_first_evaluation_uses_a_distinct_spawn_timestamp(self):
+        anchor = dict(item=59, handle=400, spawn_tick=0)
+        clock = dict(pawn=900, origin=5701, interval=1/64, draw_delay=1)
+        state = dict(handle=400, pawn=dict(m_iHealth=100, m_lifeState=0), weapon=dict(
+            m_iItemDefinitionIndex=59, m_hOuter=400, m_hOwnerEntity=900, m_hSequence=0,
+            m_fLastShotTime=0, m_flSeqStartTime=5700/64, m_nNextPrimaryAttackTick=5764,
+            m_nNextSecondaryAttackTick=5764, m_flNextPrimaryAttackTickRatio=0,
+            m_flNextSecondaryAttackTickRatio=0))
+        self.assertEqual(legacy_spawn_seed(anchor, state, **clock),
+            dict(anchor, draw_tick=1, timestamp=5701/64, original_creation_clock=5700))
+        state['weapon']['m_nNextPrimaryAttackTick'] += 1
+        self.assertIsNone(legacy_spawn_seed(anchor, state, **clock))
 
 
 if __name__=='__main__':unittest.main()

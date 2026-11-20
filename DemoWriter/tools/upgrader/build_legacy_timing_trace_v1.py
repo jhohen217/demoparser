@@ -26,6 +26,7 @@ from .source_action_timing_v1 import select_action_clip
 from .source_weapon_timing_sequence_v1 import SourceWeaponTimingSequence,compiled_kind
 from .source_knife_intents_v1 import knife_cooldown_without_fire
 from .source_knife_intents_v1 import knife_intent
+from .source_knife_opening_v1 import legacy_spawn_seed, opening_profile, source_spawns
 from .knife_attack_timing_v1 import ECONOMY_PROOF,INTENT_STATES
 from .external_cs2_upgrader_v1 import source_weapon_events
 from .extract_legacy_action_intents_v1 import event_projection
@@ -111,7 +112,11 @@ def main(argv=None):
     all_actions=collections.defaultdict(list)
     for action in intents['actions']:all_actions[action['pawn_wire'],action['tick']].append(action)
     damage={}
-    for event in source_weapon_events.read_events(Path(signals['source']['path'])):
+    events=source_weapon_events.read_events(Path(signals['source']['path']))
+    spawn_profile_ref, spawn_profile = opening_profile(bank) if 0 in signals['checkpoints'] else (None,None)
+    spawn_anchors = source_spawns(events,signals,intents,{int(item) for item in spawn_profile['items']}) if spawn_profile else {}
+    spawn_seeds = []
+    for event in events:
         if event['name']!='player_hurt' or 'knife' not in event['keys'].get('weapon',''):continue
         pawn=event_projection(event['keys']['attacker_pawn'])
         candidates=[a for a in intents['roster'] if a['pawn']==pawn['index15']
@@ -172,7 +177,7 @@ def main(argv=None):
                 state=next_observed;next_observed=next(stream,None)
             while holds[wire][hold_at]['end']<tick:hold_at+=1
             hold=holds[wire][hold_at];pawn,fields=state['pawn'],state['weapon']
-            status=role(state['handle'],pawn,fields,wire);reason=None;row=None;seed=None
+            status=role(state['handle'],pawn,fields,wire);reason=None;row=None;seed=None;spawn_seed=None
             if status=='dead_no_weapon':
                 sequence=None;status='not_required_dead'
             elif status!='live_owned':sequence=None;reason='source_'+status;status='gap'
@@ -191,6 +196,9 @@ def main(argv=None):
                     kind,kind_error=kind_of(weapon)
                     if kind_error:
                         reason,message=kind_error;examples.setdefault(reason,message)
+                if not reason and kind=='knife' and tick==first and wire in spawn_anchors:
+                    spawn_seed=legacy_spawn_seed(spawn_anchors[wire],state,pawn=wire,origin=signals['origin'],
+                        interval=signals['interval'],draw_delay=spawn_profile['first_evaluated_tick_after_spawn'])
                 changed=previous is not None and previous['handle']!=state['handle']
                 if not reason and previous and previous['handle']==state['handle']:
                     old_fields=previous['weapon'] or {}
@@ -226,7 +234,7 @@ def main(argv=None):
                             reason='c4_source_intent';examples.setdefault(reason,str(error))
                 if reason:sequence=None;status='gap'
                 elif sequence is None and kind in ('knife','grenade','c4') and not (
-                    tick==hold['start'] and hold['draw_intent_observed'] or action in INTENT_STATES
+                    spawn_seed or tick==hold['start'] and hold['draw_intent_observed'] or action in INTENT_STATES
                     and previous is not None and previous['handle']==state['handle'] or action=='grenade_charge'
                     and previous is not None and previous['handle']==state['handle']):
                     reason=loss_reason if lost_handle==state['handle'] else 'opening_'+kind+'_phase'
@@ -242,13 +250,21 @@ def main(argv=None):
                             proof=exact_deletion(original_lifetimes,departure['generation'],tick)
                             deletion_proofs.append(dict(pawn=actor['pawn'],handle=departure['handle'],**proof))
                         if sequence is None:
-                            if kind=='knife' and action in INTENT_STATES and previous is not None and previous['handle']==state['handle']:
+                            if spawn_seed:
+                                sequence=new_sequence()
+                                draw_tick=spawn_seed['draw_tick']
+                                for warm in range(draw_tick,tick):
+                                    sequence.advance(tick=warm,identity=identity,weapon_handle=state['handle'],weapon=weapon,
+                                        ammo=fields.get('m_iClip1'),seed='draw' if warm==draw_tick else None,
+                                        server_tick=signals['origin']+warm)
+                                seed='draw' if draw_tick==tick else None
+                            elif kind=='knife' and action in INTENT_STATES and previous is not None and previous['handle']==state['handle']:
                                 seed='knife_attack'
                             elif kind=='grenade' and action=='grenade_charge' and previous is not None and previous['handle']==state['handle']:
                                 seed='grenade_charge'
                             elif tick==hold['start'] and hold['draw_intent_observed']:seed='draw'
                             else:ready(weapon,state,wire,tick);seed='static_idle'
-                            sequence=new_sequence()
+                            if sequence is None:sequence=new_sequence()
                         elif changed:seed='draw'
                         row=sequence.advance(tick=tick,identity=identity,weapon_handle=state['handle'],weapon=weapon,
                             ammo=fields.get('m_iClip1'),action=action,seed=seed,outgoing_disposition=disposition,
@@ -287,7 +303,10 @@ def main(argv=None):
                 try:
                     if scope_input and row['phase']not in('idle','draw_return'):
                         raise ValueError('Scope input interrupts unqualified source phase: '+row['phase'])
-                    if (action or seed or scope_input or placement or state['handle']not in timestamps
+                    if spawn_seed:
+                        timestamps[state['handle']]=spawn_seed['timestamp']
+                        spawn_seeds.append(dict(spawn_seed,pawn=actor['pawn'],first_observed=tick))
+                    elif (action or seed or scope_input or placement or state['handle']not in timestamps
                         or last_record is not None and last_record.get('state')!=row['gameplay_state']):
                         data=action_data.get(weapon)
                         if scope_input:
@@ -353,7 +372,9 @@ def main(argv=None):
             'legacy_ready_gun_seed_v1.py','build_legacy_opening_idle_pilot_v1.py',
             'grenade_timing_clock_v1.py','source_grenade_intents_v1.py','c4_timing_clock_v1.py','source_c4_intents_v1.py',
             'knife_deploy_timing_v1.py','source_gameplay_timestamp_v1.py','installed_weapon_action_data_v1.py','scope_input_timing_v1.py',
-            'weapon_deletion_generation_v1.py')]+[io.pin(ECONOMY_PROOF)],
+            'weapon_deletion_generation_v1.py','source_knife_opening_v1.py')]+[io.pin(ECONOMY_PROOF)]
+            +([spawn_profile_ref] if spawn_profile else []),
+        opening_knife_spawn_seeds=spawn_seeds,opening_knife_spawn_profile=spawn_profile_ref if spawn_profile else None,
         weapon_action_data=action_data.receipt(names.values()),
         scope_input_profile=scope_profile_ref,
         legacy_deploy_timestamp_policy='When m_nDeployTick is absent, the observed active-handle edge starts the new template at the source server tick; no original input subtick is claimed.',
