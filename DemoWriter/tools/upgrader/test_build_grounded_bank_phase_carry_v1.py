@@ -1,7 +1,8 @@
 import unittest
+from fractions import Fraction
 
 from .animtask_context_codec_2000943_v1 import decode
-from .build_grounded_bank_phase_carry_v1 import grounded_prefix, phase_byte_writes, relaxed_offsets
+from .build_grounded_bank_phase_carry_v1 import fade_prefixes, grounded_prefix, phase_byte_writes, relaxed_offsets
 from .build_phase_carry_window_v1 import shifted
 from .build_r22_running_phase_carry_probe_v1 import read_recipe
 from .current_capture_2000938.destination_dockcase_v1 import document
@@ -9,6 +10,34 @@ from .task_resource_index_map_v2 import DEFAULT_PROFILE, ResourceIndexMap
 
 
 class GroundedBankPhaseCarryTests(unittest.TestCase):
+    def test_release_tracks_nested_unmasked_fades_and_rejects_a_retained_clock(self):
+        samples = (
+            ('94211c88706402a272560e',
+             'ffbf01008cb8dfc8e67ea32e28f79b09450200fc0f8000403ac07f0000c58100'),
+            ('b4211c887064c2a10ac8ce6149',
+             '00c00100b2b9ef90e3beb32028f71d07b2010050281200e07f000000da01fe0300240e04'),
+            ('3543382084234638a484634e0827a970163ba805e49e832502',
+             '09c00100b2b97f91e3feb52028f72f07b201001cc328906611390004b20110fcc31c80800685220100fe070000a01de03f0000e140'),
+            ('d4211c8810ce503865472e204ca76501',
+             '0ac00100b201006014c0f3891c0004d90010fe610e80800345910000ff030000d00ef01f00807020'),
+        )
+        mapping = ResourceIndexMap(document(DEFAULT_PROFILE)[1])
+        context = dict(mapping.context(2), recipe_version=2)
+        recipes = []
+        for topology, packed in samples:
+            payload = bytes.fromhex(packed)
+            recipes.append(read_recipe(dict(topology_hex=topology, payload_len=len(payload),
+                                             **{f'b{i}': byte for i, byte in enumerate(payload)}), mapping))
+
+        prefixes, fade = fade_prefixes(recipes, context)
+        self.assertEqual([[field['raw'] for field in fields] for fields, _ in prefixes],
+                         [[14318]*3, [15342]*3, [24558]*3])
+        self.assertEqual(fade, [Fraction(235, 255), Fraction(56*116*235, 255**3)])
+        with self.assertRaisesRegex(ValueError, 'still present'):
+            fade_prefixes([*recipes[:-1], recipes[-2]], context)
+        with self.assertRaisesRegex(ValueError, 'must fade'):
+            fade_prefixes([*recipes[:2], recipes[-1]], context)
+
     def test_sparse_publication_restores_previously_changed_byte(self):
         original = bytes([138, 4])
         writes, changed = phase_byte_writes(original, bytes([10, 4]), set())

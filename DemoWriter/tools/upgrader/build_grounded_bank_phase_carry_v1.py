@@ -24,6 +24,7 @@ from .task_resource_index_map_v2 import DEFAULT_PROFILE, ResourceIndexMap
 
 PHASE_CYCLE = 65536
 DEFAULT_CADENCE_DENOMINATOR = 3
+FADED_CONTRIBUTION_LIMIT = Fraction(1, 8)
 
 
 def relaxed_offsets(phases, offset, cadence_denominator=DEFAULT_CADENCE_DENOMINATOR):
@@ -78,6 +79,66 @@ def grounded_prefix(parsed, clips, context):
     return phase_fields, names
 
 
+def fading_prefix(parsed, clips, context):
+    """Trace a shared locomotion clock through successive whole-body blends."""
+    topology, payload, _, fields = parsed
+    tasks = decode(topology, payload, context)['tasks']
+    prefix_samples = (0, 1, 3) if (
+        len(tasks) > 4 and tasks[3]['type_id'] == 1
+        and tasks[4]['type_id'] == 7 and tasks[4]['dependencies'] == [2, 3]
+    ) else (0, 1)
+    phase_fields, names = grounded_prefix(
+        parsed, {i: clips[i] for i in prefix_samples if i in clips}, context,
+    )
+    overlay, aim, snap = tasks[-3:]
+    base, upper = overlay['dependencies']
+    io.require(overlay['type_id'] == 8 and aim['type_id'] == 14 and snap['type_id'] == 5
+               and aim['dependencies'] == [overlay['index']] and snap['dependencies'] == [aim['index']]
+               and fields[f"task{overlay['index']}.blend.has_mask"]['raw'] == 1
+               and base > prefix_samples[-1] and upper in clips and upper not in prefix_samples,
+               'Expected masked weapon layer over a whole-body fade')
+    influence = {}
+    for task in tasks[:base+1]:
+        index = task['index']
+        if task['type_id'] == 1:
+            influence[index] = Fraction(int(index in prefix_samples))
+            continue
+        io.require(task['type_id'] == 7 and fields[f'task{index}.blend.has_mask']['raw'] == 0,
+                   'Only unmasked blends may attenuate the outgoing locomotion branch')
+        a, b = task['dependencies']
+        weight = Fraction(fields[f'task{index}.blend.weight_raw8']['raw'], 255)
+        influence[index] = (1-weight)*influence[a] + weight*influence[b]
+    return (phase_fields, names), influence[base]
+
+
+def fade_prefixes(recipes, context):
+    """Carry to a verified fade-out, with the terminal recipe left unedited."""
+    prefixes, fade = [], []
+    for recipe, clips in recipes[:-1]:
+        try:
+            prefix = grounded_prefix(recipe, clips, context)
+            contribution = Fraction(1)
+        except ValueError:
+            prefix, contribution = fading_prefix(recipe, clips, context)
+        if contribution < 1 or fade:
+            io.require(0 <= contribution < (fade[-1] if fade else 1),
+                       'Outgoing locomotion contribution must decrease until removal')
+            fade.append(contribution)
+        prefixes.append(prefix)
+    io.require(len(fade) >= 2 and fade[-1] <= FADED_CONTRIBUTION_LIMIT,
+               'Outgoing locomotion must fade before its clock can be dropped')
+    final, clips = recipes[-1]
+    preceding_phase = prefixes[-1][0][0]['raw']
+    bank = prefixes[-1][1][0][1]
+    terminal_phases = [
+        final[3][f'task{i}.sample.normalized_time_raw16']['raw']
+        for i, name in clips.items() if (role := ROLES.fullmatch(name)) and role[2] == bank
+    ]
+    io.require(all(not 0 <= (phase-preceding_phase) % PHASE_CYCLE < 2048
+                   for phase in terminal_phases), 'Outgoing phase clock is still present at release')
+    return prefixes, fade
+
+
 def planned_rows(path, parent, witness_ref, edge, stop, cadence_denominator):
     plan_ref, plan = document(path)
     io.require(plan['schema']=='grounded-phase-carry-plan.v1' and plan['demo']==parent
@@ -97,7 +158,8 @@ def planned_rows(path, parent, witness_ref, edge, stop, cadence_denominator):
 def build(args):
     first, stop, pawn = args.first, args.stop, args.pawn
     fresh_directory(args.out)
-    io.require(3 <= first < stop <= first+128 and 0 < pawn < 16384, 'One bounded grounded window required')
+    extent = 384 if args.until_fade else 128
+    io.require(3 <= first < stop <= first+extent and 0 < pawn < 16384, 'One bounded grounded window required')
     parent, writer = pin_demo(args.demo), io.pin(args.writer)
     witness_ref, witness = document(args.source_witness)
     resource_ref, resources = io.document(DEFAULT_PROFILE)
@@ -133,9 +195,26 @@ def build(args):
     _, final_clips = recipes[-1]
     planted_end = (final_clips.get(0, '').startswith('planted_')
                    and not any(ROLES.fullmatch(name) for name in final_clips.values()))
-    io.require(args.relax_phase or planted_end, 'Fixed carry requires a terminal planted-foot recipe')
-    sampled_recipes = recipes[:-1] if planted_end else recipes
-    prefixes = [grounded_prefix(parsed, clips, context) for parsed, clips in sampled_recipes]
+    io.require(args.relax_phase or planted_end or args.until_fade, 'Fixed carry requires a verified release')
+    sampled_recipes = recipes[:-1] if planted_end or args.until_fade else recipes
+    fade = None
+    if args.until_fade:
+        prefixes, contributions = fade_prefixes(recipes, context)
+        # The original source must stay on the ground with the same held handle
+        # through the entire experimental carry, not just at the bank edge.
+        from .plan_grounded_phase_carries_v1 import confirm_source
+        target = dict(disposition='shape_candidate', first=first, rejoin=stop, pawn=pawn, serial=serial,
+                      weapon=weapon)
+        schemareader = witness['schemareader']
+        io.require(io.pin(schemareader['path']) == schemareader, 'Exact reviewed schema reader required')
+        queries = confirm_source(tools, schemareader, dict(source=witness['source'], demo=parent),
+                                 [target], args.out)
+        io.require(target['disposition'] == 'source_confirmed', 'Release lacks exact source and version coverage')
+        fade = dict(first=stop-len(contributions), release=stop, source_verified_ticks=target['source_verified_ticks'],
+                    blend_contributions=[float(value) for value in contributions], queries=queries)
+        admission.extend([schemareader, *queries.values()])
+    else:
+        prefixes = [grounded_prefix(parsed, clips, context) for parsed, clips in sampled_recipes]
     io.require([name for name, _ in prefixes[1][1]] == [name for name, _ in prefixes[2][1]] == edge['directions']
                and all(all(bank == (before_bank if i < 2 else after_bank) for _, bank in names)
                        for i, (_, names) in enumerate(prefixes)),
@@ -204,6 +283,8 @@ def build(args):
                   restoration_writes=len(restore_cells), changed_publications=changes, terminal_clip=final_clips[0],
                   writer=writer, resource_map=resource_ref, schedule=io.pin(schedule), checks=checks,
                   admission=admission, diagnostic_only=True)
+    if fade is not None:
+        result['fade_release'] = fade
     with (args.out/'result.json').open('x', encoding='utf8', newline='\n') as stream:
         json.dump(result, stream, indent=2, allow_nan=False)
         stream.write('\n')
@@ -216,7 +297,9 @@ def main(argv=None):
         parser.add_argument('--'+name, type=Path, required=True)
     for name in ('pawn', 'first', 'stop'):
         parser.add_argument('--'+name, type=int, required=True)
-    parser.add_argument('--relax-phase', action='store_true')
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--relax-phase', action='store_true')
+    mode.add_argument('--until-fade', action='store_true', help='Diagnose constant cadence through an authored unmasked fade')
     parser.add_argument('--cadence-denominator', type=int, default=DEFAULT_CADENCE_DENOMINATOR,
                         help='The maximum correction rate as a reciprocal fraction of the recorded phase stride')
     parser.add_argument('--phase-plan', type=Path)

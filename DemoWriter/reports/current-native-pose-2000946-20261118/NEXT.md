@@ -1,3 +1,18 @@
+# AWP phase carry through an authored fade on 2000948
+
+The independent AWP case has a longer grounded run than the original 128-publication search covered. Its rifle locomotion branch advances from the bank change at 108736 through 108996. At 108987 it starts fading into idle and then a planted start. Across ten publications, unmasked blends reduce the outgoing branch's coefficient from 92.16% to 9.21% before its phase clock disappears at 108997.
+
+The diagnostic `--until-fade` mode preserves the recorded phase increments and carries one fixed offset through the fade. It follows the shared phase through the two- and three-sampler prefixes. It requires a decreasing coefficient on the modified branch, a final coefficient of at most one eighth and omission of the outgoing clock at release. The one-eighth limit is a diagnostic bound. Typed source and version readback confirm the same living, grounded pawn and held weapon for all 264 labels used by the compiler.
+
+Only 261 delta packets change. Typed readback checks 9,581 fields on each input, including the restored recipe at release. Nine restoration writes reproduce the original release packet. All 44,174 complementary field writes, all 19,885 source events and all 188,282 packet round-trips pass.
+
+Both baseline/edited pairs cover the same 281 consecutive chase labels at quarter speed and a 60 FPS cap. The bank-switch joint step drops from 23.66–24.71 to 0.72–0.73 units. Early p95 is 2.65–2.67 against the frozen 2.98 gate. Sustained p95 is 2.51–2.53 against 2.45–2.47 on baseline. The fade peak falls from 1.91–1.92 to 1.71–1.73 units, and the drop at release stays near 0.35. Both pairs pass all six seam gates. The pooled world-space horizontal ankle-step p95 increases from 4.74–4.78 to 4.88–4.91 units over the sustained run, so exact native gait equivalence remains open.
+
+The retained 128-label projections produce no additional eligible fade in 36 independent windows or the one r22 steady window. Twelve independent windows exhaust that lookahead. R22 reaches its already identified grounding or held-weapon boundary. The result qualifies this independent AWP seam at the measured playback conditions. Wider source-confirmed selection, r22 and production wiring remain pending.
+
+Twenty-nine focused tests passed. Four owned CS2 sessions restored controls and closed with zero frames saved. Two temporary pose exports totaling 294,324 bytes were retired. Keep the 492,548,865-byte diagnostic demo for comparison against broader phase planning. The build, predeclared gates, paired results and cleanup receipt are in `D:/demoparser/.scratch/demo-upgrader/independent-awp-fade-carry-2000948-v1`.
+
+
 # Grounded AWP gait controls on 2000948
 
 The new trace replays three straight and six northeast AWP run-ups from genuine current-build SourceTV demos. The held weapon and Phoenix model match the converted AWP comparison. Ground state comes from the stock demo, and the admitted steps have a source horizontal speed of 190 to 205 units per second and at most 0.1 units of vertical travel. The source motion admits 17 straight steps and 122 diagonal steps. One run-up was replayed starting two labels earlier after its first requested label was absent from the running trace. The replay covers the full scored span.
