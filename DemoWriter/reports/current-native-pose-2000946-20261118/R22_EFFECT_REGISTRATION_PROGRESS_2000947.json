@@ -1,0 +1,151 @@
+{
+  "schema": "r22-obsolete-effect-registration-native-progress.2000947.v1",
+  "installed_build": 2000947,
+  "parent_revision": "2460ed72",
+  "candidate": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-unused-effects-probe-2000947-v1\\candidate.dem",
+    "bytes": 23671908,
+    "sha256": "863F8166EBCC49AED872074D793B4143319B37F3E19EE47185CD04AEEDA61F83"
+  },
+  "evidence": {
+    "construction": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-unused-effects-probe-2000947-v1\\result.json",
+      "bytes": 8663,
+      "sha256": "B42625F8D8AA219D7D7EA5313B61E8746F6D62B55E63487269C3C4E70BC118FB"
+    },
+    "previous_r22_native": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-obsolete-precache-native-2000947-v1\\result.json",
+      "bytes": 73226,
+      "sha256": "9976D60A4489528061D9737E61164FAB4031F560CC5A3F3B30590DA29D6109C7"
+    },
+    "unpruned_r22_native": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-aim-draw-native-2000947-v1\\traversal\\result.json",
+      "bytes": 76569,
+      "sha256": "8702FB948C1E6598C275F477369793637C85A7567B2E90F91FD99E34C4ADDFDB"
+    },
+    "native": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-unused-effects-native-2000947-v1\\result.json",
+      "bytes": 76061,
+      "sha256": "1225D03D856668E7019127509E6EBE1721BB705B93B6D11D6E6462D003C37C8D"
+    },
+    "warning_controls": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-aim-cohort-native-2000947-v1\\resource-warning-controls.json",
+      "bytes": 8569,
+      "sha256": "675DE25E88C0E961FCB1F001F0D0086AEF1876EBC9A8BE0E4BB87B8A51B2E542"
+    },
+    "probe_atlas_join": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-nuke-probe-atlas-join-2000947-v1.json",
+      "bytes": 15624,
+      "sha256": "6D09DD304F1AA6E16EB19081C1F06CCD89B489CFA1B5F94CB4D27B2FE3E0951F"
+    },
+    "independent_particle_census": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-nuke-particle-uses-2000947-v1.json",
+      "bytes": 3545,
+      "sha256": "9F7273C5AE8B684ED0EBA66A6CC7C3560E5DFB50D236C20E96E4471313B660E6"
+    }
+  },
+  "native_console_capture": "fresh_or_reset",
+  "logs": {
+    "owned_console": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-unused-effects-native-2000947-v1\\console.private.log",
+      "bytes": 125913,
+      "sha256": "81352E9B2FBAABF6E0A9A634A8BFE6D8418A1F70EE326FE8CB561F12BBEE130B"
+    },
+    "owned_netcon": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-unused-effects-native-2000947-v1\\netcon.private.log",
+      "bytes": 99833,
+      "sha256": "7A89F2CF636AA5616A22B04B67D4BFBA3679B1AF00EC9CF1530D647FE3EC0A38"
+    },
+    "parent_netcon": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-obsolete-precache-native-2000947-v1\\netcon.private.log",
+      "bytes": 100595,
+      "sha256": "869B3099B0F329763DC4819BCBC3528B2ACE9F94449A35AC52D16D535F78B004"
+    },
+    "remaining_console": {
+      "panorama/images/map_icons/screenshots/720p/cs_shelter_png.vtex_c": 2,
+      "panorama/images/map_icons/screenshots/720p/de_fachwerk_png.vtex_c": 2,
+      "panorama/images/map_icons/screenshots/720p/de_boulder_png.vtex_c": 2,
+      "panorama/images/econ/set_icons/.vsvg_c": 1,
+      "panorama/images/econ/set_icons/_small_png.vtex_c": 1,
+      "maps/prefabs/misc/terrorist_team_intro_variant2/world_visibility.vvis_c": 2
+    },
+    "remaining_netcon": {
+      "panorama/images/map_icons/screenshots/720p/cs_shelter_png.vtex_c": 2,
+      "panorama/images/map_icons/screenshots/720p/de_fachwerk_png.vtex_c": 2,
+      "panorama/images/map_icons/screenshots/720p/de_boulder_png.vtex_c": 2,
+      "panorama/images/econ/set_icons/.vsvg_c": 1,
+      "panorama/images/econ/set_icons/_small_png.vtex_c": 1,
+      "maps/prefabs/misc/terrorist_team_intro_variant2/world_visibility.vvis_c": 2
+    },
+    "previous_netcon": {
+      "panorama/images/map_icons/screenshots/720p/de_boulder_png.vtex_c": 2,
+      "panorama/images/map_icons/screenshots/720p/de_fachwerk_png.vtex_c": 2,
+      "panorama/images/map_icons/screenshots/720p/cs_shelter_png.vtex_c": 2,
+      "panorama/images/econ/set_icons/.vsvg_c": 1,
+      "panorama/images/econ/set_icons/_small_png.vtex_c": 2,
+      "particles/weapons/cs_weapon_fx/weapon_shell_casing_50cal.vpcf_c": 2,
+      "source_ts/2v2_enable.vts_c": 2,
+      "maps/prefabs/misc/terrorist_team_intro_variant2/world_visibility.vvis_c": 2
+    }
+  },
+  "removed_final_registrations": [
+    "particles/weapons/cs_weapon_fx/weapon_shell_casing_50cal.vpcf",
+    "source_ts/2v2_enable.vts"
+  ],
+  "total_removed": 24,
+  "distinct_resource_warnings_before": 30,
+  "distinct_resource_warnings_after": 6,
+  "new_warning_paths": [],
+  "changed_original_frames": [
+    4,
+    6585
+  ],
+  "recorded_particles_unchanged": 298,
+  "events_preserved": 768,
+  "ordinary_1x_eof": true,
+  "seek_and_resume_labels": [
+    1,
+    833,
+    835,
+    1281,
+    1285,
+    1369,
+    1603,
+    2096,
+    2115,
+    2144,
+    2163,
+    2893,
+    2947,
+    3039,
+    3045,
+    3100,
+    3170,
+    3188,
+    3230,
+    3840,
+    3841,
+    3842,
+    5529,
+    5585,
+    6051,
+    6200
+  ],
+  "exact_seeks_for_current_variant_run": false,
+  "light_probe_evidence": {
+    "normalized_static_map_rows": 94,
+    "matched_recorded_physical_rows": 10,
+    "sampled_recorded_ids": 2,
+    "overlay_map_texture_payload_crcs_differ": true,
+    "gpu_lighting_qualified": false
+  },
+  "cpp_or_dll_touched": false,
+  "frames_saved": 0,
+  "process_exit_code": 0,
+  "focused_tests_passed": 29,
+  "optional_tests_skipped": 1,
+  "independent_variant_built": false,
+  "general_effect_or_wingman_parity_qualified": false,
+  "conversion_qualified": false,
+  "promoted": false
+}

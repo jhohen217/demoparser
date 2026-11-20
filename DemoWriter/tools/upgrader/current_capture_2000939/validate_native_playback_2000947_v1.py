@@ -43,6 +43,25 @@ def sha(path):
         return hashlib.file_digest(f, 'sha256').hexdigest().upper()
 
 
+def console_cursor(path):
+    try:
+        with path.open('rb') as stream:
+            end = stream.seek(0, os.SEEK_END)
+            stream.seek(max(0, end-4096))
+            return end, stream.read()
+    except FileNotFoundError:
+        return 0, b''
+
+
+def new_console_bytes(stream, cursor):
+    offset, tail = cursor
+    stream.seek(offset-len(tail))
+    if tail and stream.read(len(tail)) == tail:
+        return stream.read(), 'appended'
+    stream.seek(0)
+    return stream.read(), 'fresh_or_reset'
+
+
 def seek_observation_seconds(tick, last_tick):
     """Leave headroom before EOF so a following backward seek remains possible."""
     io.require(0 <= tick <= last_tick, 'Seek must be inside the demo')
@@ -81,7 +100,7 @@ def main():
     staged = a.build / ('game/csgo/' + token + '.dem')
     staged.hardlink_to(a.demo)
     console = a.build / 'game/csgo/console.log'
-    offset = console.stat().st_size if console.exists() else 0
+    cursor = console_cursor(console)
     process = None
     sock = None
     report = dict(source=str(a.demo), source_sha256=source_hash, runtime=str(exe), runtime_sha256=runtime_hash,
@@ -237,9 +256,7 @@ def main():
         log.close()
         if console.exists():
             with console.open('rb') as f:
-                if console.stat().st_size >= offset:
-                    f.seek(offset)
-                raw = f.read()
+                raw, report['console_log_capture'] = new_console_bytes(f, cursor)
             (a.out / 'console.private.log').write_bytes(raw)
             report['fatal_lines'] = [s for s in raw.decode('utf8', 'replace').splitlines()
                                      if any(w in s for w in ('FATAL ERROR', 'NETWORK_DISCONNECT_MESSAGE_PARSE_ERROR', "Netchan 'DEMO' closed unexpectedly:"))]

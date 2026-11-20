@@ -1,3 +1,15 @@
+# r22 casing and Wingman registrations
+
+The r22 probe removes the old .50-cal casing registration from sign-on and the obsolete Wingman script registration from the default Nuke spawn group. All 298 recorded particle creates resolve to six current effects. None uses the old casing. The historical Nuke entity lump calls the old script and the installed lump no longer does. It still contains both Wingman intro entities. Relative to the unpruned r22 candidate, only the two manifest-bearing frames and header offsets change. All 768 game events are preserved.
+
+On build 2000947 the probe reaches EOF at 1× and passes all 26 seek-and-resume checks. Both the complete console log and NetCon report only the six warning paths shared by genuine Nuke controls. The runner now detects when CS2 recreates its console log so it also captures startup warnings. No frames were saved. Twenty-nine focused tests passed and the optional historical fixture test skipped.
+
+The two probe handshakes recorded in r22 resolve to installed Nuke map entries. Ten physical rows across ordinary packets and checkpoint copies agree with the source and with the installed atlas coordinates, sizes and texture handles. Across three archived or installed maps, all 94 probe IDs agree on the inspected layout fields after normalizing their types. The texture bytes changed across builds. GPU sampling and rendered black props and weapons remain open. For the retained independent conversion, 9,241 direct particle creates resolve to installed effects and none uses the legacy casing. Its early source protocol produced no direct creates under that parser, so source effect parity and an independent pruned candidate remain open.
+
+The diagnostic is unpromoted. Continue the installed render-binding checks, fuller independent body/weapon reconstruction, and CLI integration. Evidence is in `R22_EFFECT_REGISTRATION_PROGRESS_2000947.json`.
+
+---
+
 # r22 obsolete precache model control
 
 On build 2000947 a diagnostic r22 copy omits 22 unavailable legacy model registrations from the sign-on manifest. The whole-demo typed scan found zero uses of their resource IDs. Installed Nuke and game archive traversal checked 10,088 payload copies and found no RERL reference to the removed models among the checked payloads. The scan recorded 39 oversized payloads and four non-resource map entries outside that check. The diagnostic changes only the sign-on manifest and relocates the demo header offsets. All 768 events and every other frame are byte-identical.
