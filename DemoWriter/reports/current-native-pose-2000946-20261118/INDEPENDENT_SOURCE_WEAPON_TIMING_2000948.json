@@ -36,7 +36,59 @@
     "r22_source_snapshots_exact": 65660,
     "r22_schema_trace_rows_exact": 65660,
     "old_r22_source_replays": 54,
-    "streamed_r22_source_replays": 3
+    "streamed_r22_source_replays": 3,
+    "r22_writer_audit_replays_before": 180,
+    "r22_writer_audit_replays_after": 6,
+    "indexed_writer_with_streamed_audit_seconds": 26.568,
+    "indexed_writer_with_streamed_audit_receipt_sha256": "436F874B282078430E76C4BC273B93962D080C8A6BC56185C3913BC7D1C401F0",
+    "indexed_and_streamed_candidate_sha256": "E80E308685AF2A66F81ECFEAC45168F67FCFB8B59EA1D9409A5F1885AD1B8EF3"
   },
-  "scope": "Packet clock and original action identity. Full-match signal extraction, timing writes, and native presentation require separate verification."
+  "opening_resident": {
+    "path": "D:/demoparser/.scratch/demo-upgrader/independent-opening-resident-2000948-v1/result.json",
+    "sha256": "7AB63B031372CBAD93108D23B43399655B63A47A37D5591037F0FD31828CA7B8",
+    "unique_fields_at_ticks_0_and_2": 80,
+    "tick_zero_rows_per_demo": 80,
+    "different_original_and_converted_fields": 0,
+    "compared_fields": ["m_hController", "m_hActiveWeapon", "m_iHealth", "m_lifeState"]
+  },
+  "full_source_timing_signals": {
+    "path": "D:/demoparser/.scratch/demo-upgrader/independent-source-timing-signals-2000948-stream-v1/signals.json",
+    "sha256": "7A9F6D34D8ABE5FD6D0B90FC69C8D26DB18C4F8DF326F47B2C21C522EA295E5A",
+    "positive_packet_labels": 188221,
+    "original_pawn_snapshots": 1882210,
+    "live_owned_snapshots": 1258879,
+    "dead_no_weapon_snapshots": 623331,
+    "delta_records": 27123,
+    "controller_conflicts": 0,
+    "sparse_roundtrip_exact": true,
+    "temporary_query_bytes_removed": 463475886
+  },
+  "ssg08_stock_selector": {
+    "path": "D:/demoparser/.scratch/demo-upgrader/ssg08-stock-selector-reference-2000948-v1/selector-proof.json",
+    "sha256": "04AB5DA7E854598BAB099499D448AFB835EBFA507B58BD346B3A2B2AE223D3BB",
+    "source_sha256": "1963C029ED8EC05C820FE0E81878D0D64F71ECA3691768A7F841ECCBB998DA2B",
+    "installed_root_metadata_sha256": "90B7FE59CE6122F65AAE1AB3727BCD861F4A5ED86EFDEA7C35F6C85B47464426",
+    "model": "weapons/models/ssg08/weapon_snip_ssg08.vmdl",
+    "selector_node": 347,
+    "selector_boolean_parameter": "weapon_is_legacy_model",
+    "held_samples_with_stock_node_348": 793,
+    "held_samples_with_legacy_node_350": 0,
+    "shot_ticks": [1067, 1397, 1726],
+    "independent_event_count": 37,
+    "independent_weapon_generations": 4,
+    "stock_clock_diagnostic": {
+      "path": "D:/demoparser/.scratch/demo-upgrader/ssg08-stock-selector-diagnostic-bank-2000948-v1/scope-phase-diagnostic.json",
+      "prefix_window": [860, 1158],
+      "full_vectors_exact": 299,
+      "gameplay_states_exact": 299,
+      "state_timestamp_checks": 286,
+      "first_unqualified_scope_input": 1159,
+      "constructed_preexisting_phase": "fire",
+      "native_gameplay_state_at_scope_input": 50
+    },
+    "frames_saved": 0,
+    "legacy_model_branch_qualified": false,
+    "branch_selection_wired_in_builder": false
+  },
+  "scope": "Packet clock, original action identity and full original timing inputs. Constructed timing, full-match timing writes and native presentation require separate verification."
 }

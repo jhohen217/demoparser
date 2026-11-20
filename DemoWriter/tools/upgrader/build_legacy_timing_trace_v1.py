@@ -325,7 +325,8 @@ def main(argv=None):
         output=dict(schema='legacy-actor-built-timing-trace.v1',actor=actor,source_signals=entry['signals'],
             spans=spans,recipes=records,knife_actions=knife_actions,counts=dict(counts),recipe_digest=digest.hexdigest().upper(),
             qualified_for_demo_grafting=False)
-        raw=(json.dumps(output,indent=2)+'\n').encode();io.require(len(raw)<=2*1024**2,'Bounded actor recipe trace required')
+        raw=(json.dumps(output,indent=2)+'\n').encode()
+        io.require(len(raw)<=SOURCE_TIMING_JSON_LIMIT,'Bounded actor recipe trace required')
         path=args.out/(str(actor['pawn'])+'-'+str(wire>>14)+'.json');path.write_bytes(raw)
         outputs.append(dict(actor=actor,trace=io.pin(path),counts=dict(counts),recipe_records=len(records),
             inferred_knife_actions=len(knife_actions)))

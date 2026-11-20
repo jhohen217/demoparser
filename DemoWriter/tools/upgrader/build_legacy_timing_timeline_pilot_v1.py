@@ -16,6 +16,7 @@ from .current_toolset_v1 import Toolset
 from .demo_file_io_v1 import pin_demo
 from .dockcase_output_path_v1 import fresh_directory
 from .extract_legacy_action_intents_v1 import scalar, path_map, serializer_paths
+from .extract_legacy_timing_signals_v1 import SOURCE_TIMING_JSON_LIMIT
 from .external_cs2_upgrader_v1 import one_field, payload, wire, source_weapon_events
 from .plan_source_weapon_probes_v1 import class_and_packet_index
 from .prove_source_draw_timing_v1 import timing_field
@@ -143,10 +144,10 @@ def main(argv=None):
         io.require(trace['producer'] == io.pin(Path(__file__).with_name('build_legacy_timing_trace_v1.py')),
                    'Current trace producer required')
     for ref in trace['clock_sources']: io.require(io.pin(ref['path']) == ref, 'Changed trace source')
-    sr, signals = io.document(trace['signals']['path'])
+    sr, signals = io.document(trace['signals']['path'], maximum=SOURCE_TIMING_JSON_LIMIT)
     io.require(sr == trace['signals'] and signals['source'] == trace['source'] and
         pin_demo(trace['source']['path']) == trace['source'], 'Original source binding changed')
-    ir, intents = io.document(signals['intents']['path'])
+    ir, intents = io.document(signals['intents']['path'], maximum=SOURCE_TIMING_JSON_LIMIT)
     io.require(ir == signals['intents'], 'Intents changed')
     schema_reader=intents.get('extra_tools',{}).get('schema_reader')
     if schema_reader:
@@ -214,8 +215,10 @@ def main(argv=None):
     schema_active=(serializer_paths(schema_reader['path'],base['path'],'CCSPlayerPawn',('m_hActiveWeapon',))['m_hActiveWeapon']
                    if schema_reader else None)
     for entry in trace['actors']:
-        ar, actor = io.document(entry['trace']['path']); io.require(ar == entry['trace'], 'Actor changed')
-        rr, source = io.document(actor['source_signals']['path']); io.require(rr == actor['source_signals'], 'Signals changed')
+        ar, actor = io.document(entry['trace']['path'], maximum=SOURCE_TIMING_JSON_LIMIT)
+        io.require(ar == entry['trace'], 'Actor changed')
+        rr, source = io.document(actor['source_signals']['path'], maximum=SOURCE_TIMING_JSON_LIMIT)
+        io.require(rr == actor['source_signals'], 'Signals changed')
         pawn = actor['actor']; identity=(pawn['pawn'],pc,pawn['pawn_wire']>>14)
         rows=list(timeline(actor,ticks)); observations={r['tick']:r for r in expand_signals(source['changes'],ticks)}
         io.require(all(life.present(t,identity) for t in [0]+ticks), 'Target pawn lifetime/checkpoint missing')
