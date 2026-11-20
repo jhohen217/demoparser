@@ -79,7 +79,8 @@ pub fn audit_restore_entity_fields(
         .collect::<std::collections::BTreeSet<_>>();
     for query in &queries {
         if query.field_paths.is_empty() {
-            ensure!(found.iter().any(|(tick, entity, serial, _)|
+            let first_path = (query.tick, query.entity_id, query.serial, Vec::new());
+            ensure!(found.range(first_path..).next().is_some_and(|(tick, entity, serial, _)|
                 *tick == query.tick && *entity == query.entity_id && *serial == query.serial),
                 "audited entity {} serial {} had no snapshot at tick {}",
                 query.entity_id, query.serial, query.tick);

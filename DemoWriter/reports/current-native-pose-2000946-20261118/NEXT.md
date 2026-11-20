@@ -1,3 +1,12 @@
+# Faster full-match resource audit
+
+The full-match model check used to scan the complete sorted field set for each create snapshot. It now seeks to the first possible path for that tick, entity and serial, then verifies the identity. Explicit field-path queries keep their exact membership checks. This changes lookup cost while preserving which queries pass.
+
+On the fresh independent conversion, the tested release binary produces the same 12,291 typed-write and 4,536,974 snapshot-field results across 18,952 create queries, with only the exporter digest differing. The observed first audit took about 192.3 seconds from process start to report. The optimized rerun of the same input and model IDs took 77.9 seconds. On r22 the two binaries also agree on all output fields other than the exporter digest, including all 30 matched create snapshots. See `typed-resource-audit-generation-lookup-v1/independent-comparison.json` and `r22-comparison.json` on Dockcase.
+
+The fresh public-route test uses the established pinned toolset. The optimization is validated separately and needs a reviewed toolset update before the public route can use it.
+
+
 # Holding cadence through the Nuke ramp slowdown
 
 The source-driven planner can hold the initial phase offset through a stock-matched walk transition and start the smooth rejoin after it. Pawn 769 keeps the recorded cadence from the rifle-bank reset at 20487 through the walk switch and four following packets at 20516. The 20,114-count offset then tapers to zero at 20605. The original and converted packet reads confirm the grounded AK state and recipe version throughout the repair. The longer playback plan compares 966 pawn and weapon fields across 138 paired labels.
