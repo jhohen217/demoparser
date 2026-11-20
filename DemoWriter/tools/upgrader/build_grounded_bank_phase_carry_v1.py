@@ -188,6 +188,57 @@ def source_cycle_admission(path, witness_ref, witness, edge):
     return ref, row
 
 
+def carry_clock(prefixes, edge):
+    before_bank, after_bank = edge['banks']
+    io.require([name for name, _ in prefixes[1][1]] == [name for name, _ in prefixes[2][1]] == edge['directions']
+               and all(all(bank == (before_bank if i < 2 else after_bank) for _, bank in names)
+                       for i, (_, names) in enumerate(prefixes)),
+               'The same direction roles must cross one bank switch')
+    phases = [fields[0]['raw'] for fields, _ in prefixes]
+    stride = (phases[1]-phases[0]) % PHASE_CYCLE
+    io.require(0 < stride < 2048 and abs(phases[2]-stride) <= 2 and
+               all(0 < (current-last) % PHASE_CYCLE < 2048 for last, current in zip(phases[2:], phases[3:])),
+               'One reset followed by a continuously advancing shared phase required')
+    return phases, stride, (phases[1]+stride-phases[2]) % PHASE_CYCLE
+
+
+def publications(rows, recipes, prefixes, offsets, *, edge, edit_stop, class_id, context,
+                 braking=None, braking_path=None, braking_offsets=None, final_braking_extra=0):
+    first, pawn, serial = edge['tick'], edge['pawn'], edge['serial']
+    originals, targets, writes, changes = [], [], [], []
+    previously_changed = set()
+    for row, (recipe, _), (fields, names), correction in zip(
+            rows[2:len(prefixes)], recipes[2:len(prefixes)], prefixes[2:], offsets, strict=True):
+        tick = int(row['tick'])
+        if tick == edit_stop:
+            break
+        topology, payload, _, _ = recipe
+        if braking and tick >= braking['cut']:
+            correction += braking_offsets.get(tick, final_braking_extra)
+        edited, cells = shifted(recipe, fields, correction, context)
+        if braking_path and tick in braking_path:
+            edited, blend_changes = edit_blend(topology, edited, context, braking_path[tick])
+            cells.extend(blend_changes)
+        identity = dict(tick=tick, pawn=pawn, serial=serial, slot=int(row['slot']), topology=topology)
+        originals.append(dict(identity, payload=payload))
+        targets.append(dict(identity, payload=edited))
+        changes.append(dict(tick=tick, sampler_count=len(names), phase_correction=correction, edits=cells))
+        cells, previously_changed = phase_byte_writes(payload, edited, previously_changed)
+        writes.extend(dict(tick=tick, entity_index=pawn, class_id=class_id, serial=serial,
+                           field_path=[9,33,i], value=dict(type='u32', value=value)) for i, value in cells)
+    restoration_index = edit_stop-first+2
+    restored_row = rows[restoration_index]
+    (topology, payload, _, _), _ = recipes[restoration_index]
+    restored = dict(tick=edit_stop, pawn=pawn, serial=serial, slot=int(restored_row['slot']),
+                    topology=topology, payload=payload)
+    originals.append(restored)
+    targets.append(restored)
+    restore_cells, _ = phase_byte_writes(payload, payload, previously_changed)
+    writes.extend(dict(tick=edit_stop, entity_index=pawn, class_id=class_id, serial=serial,
+                       field_path=[9,33,i], value=dict(type='u32', value=value)) for i, value in restore_cells)
+    return originals, targets, writes, changes, len(restore_cells)
+
+
 def build(args):
     first, stop, pawn = args.first, args.stop, args.pawn
     braking_study = getattr(args, 'braking_study', None)
@@ -206,7 +257,6 @@ def build(args):
     edge, = [r for r in witness['rows'] if (r['pawn'], r['tick']) == (pawn, first)]
     io.require(steady_source_edge(edge),
                'Steady source motion and exact source-held weapon required at the restart')
-    before_bank, after_bank = edge['banks']
     weapon, serial = edge['source_active_weapon'], edge['serial']
     mapping, tools = ResourceIndexMap(resources), Toolset()
     context = dict(mapping.context(2), recipe_version=2)
@@ -263,16 +313,7 @@ def build(args):
         admission.extend([schemareader, *queries.values()])
     else:
         prefixes = [grounded_prefix(parsed, clips, context) for parsed, clips in sampled_recipes]
-    io.require([name for name, _ in prefixes[1][1]] == [name for name, _ in prefixes[2][1]] == edge['directions']
-               and all(all(bank == (before_bank if i < 2 else after_bank) for _, bank in names)
-                       for i, (_, names) in enumerate(prefixes)),
-               'The same direction roles must cross one bank switch')
-    phases = [fields[0]['raw'] for fields, _ in prefixes]
-    stride = (phases[1]-phases[0]) % 65536
-    io.require(0 < stride < 2048 and abs(phases[2]-stride) <= 2 and
-               all(0 < (current-last) % 65536 < 2048 for last, current in zip(phases[2:], phases[3:])),
-               'One reset followed by a continuously advancing shared phase required')
-    offset = (phases[1]+stride-phases[2]) % PHASE_CYCLE
+    phases, stride, offset = carry_clock(prefixes, edge)
     offsets = [offset] * (stop-first)
     relaxation = None
     edit_stop = stop
@@ -290,37 +331,10 @@ def build(args):
         io.require(braking['restored_blend_at'] < fade['first'], 'Braking must precede the authored fade')
         admission.extend(braking[key] for key in ('study', 'selection', 'source_trace', 'comparison', 'plan',
                                                    'stock_native'))
-    originals, targets, writes, changes = [], [], [], []
-    previously_changed = set()
-    for row, (recipe, _), (fields, names), correction in zip(
-            rows[2:len(prefixes)], sampled_recipes[2:], prefixes[2:], offsets, strict=True):
-        if int(row['tick']) == edit_stop:
-            break
-        tick = int(row['tick'])
-        topology, payload, _, _ = recipe
-        if braking and tick >= braking['cut']:
-            correction += braking_offsets.get(tick, final_braking_extra)
-        edited, cells = shifted(recipe, fields, correction, context)
-        if tick in braking_path:
-            edited, blend_changes = edit_blend(topology, edited, context, braking_path[tick])
-            cells.extend(blend_changes)
-        identity = dict(tick=tick, pawn=pawn, serial=serial, slot=int(row['slot']), topology=topology)
-        originals.append(dict(identity, payload=payload))
-        targets.append(dict(identity, payload=edited))
-        changes.append(dict(tick=tick, sampler_count=len(names), phase_correction=correction, edits=cells))
-        cells, previously_changed = phase_byte_writes(payload, edited, previously_changed)
-        writes.extend(dict(tick=tick, entity_index=pawn, class_id=class_id, serial=serial,
-                           field_path=[9,33,i], value=dict(type='u32', value=value)) for i, value in cells)
-    restoration_index = edit_stop-first+2
-    restored_row = rows[restoration_index]
-    (topology, payload, _, _), _ = recipes[restoration_index]
-    restored = dict(tick=edit_stop, pawn=pawn, serial=serial, slot=int(restored_row['slot']),
-                    topology=topology, payload=payload)
-    originals.append(restored)
-    targets.append(restored)
-    restore_cells, _ = phase_byte_writes(payload, payload, previously_changed)
-    writes.extend(dict(tick=edit_stop, entity_index=pawn, class_id=class_id, serial=serial,
-                       field_path=[9,33,i], value=dict(type='u32', value=value)) for i, value in restore_cells)
+    originals, targets, writes, changes, restore_count = publications(
+        rows, recipes, prefixes, offsets, edge=edge, edit_stop=edit_stop, class_id=class_id,
+        context=context, braking=braking, braking_path=braking_path, braking_offsets=braking_offsets,
+        final_braking_extra=final_braking_extra)
     schedule, candidate = args.out/'schedule.json', args.out/'candidate.dem'
     schedule.write_text(json.dumps(dict(writes=writes), indent=2)+'\n', encoding='utf8')
     applied = subprocess.run([writer['path'], '--replace-existing-delta-writes', '--allow-create-writes',
@@ -340,7 +354,7 @@ def build(args):
                   original=witness['source'], parent=parent, candidate=output_ref, source_witness=witness_ref,
                   pawn=pawn, serial=serial, weapon=weapon, first=first, stop=stop, phase_offset=offset,
                   phase_stride=stride, relaxation=relaxation, restored_publication=edit_stop,
-                  restoration_writes=len(restore_cells), changed_publications=changes, terminal_clip=final_clips[0],
+                  restoration_writes=restore_count, changed_publications=changes, terminal_clip=final_clips[0],
                   writer=writer, resource_map=resource_ref, schedule=io.pin(schedule), checks=checks,
                   admission=admission, diagnostic_only=True)
     if fade is not None:

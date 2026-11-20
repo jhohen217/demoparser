@@ -1,3 +1,27 @@
+# One-pass build measures all eight source-confirmed grounded fades
+
+The batch rebuilds the four new AK carries and preserves the four previously measured repairs, including both copies at checkpoint 153600. It changes 1,572 ordinary packets and one checkpoint in a single write. All frames outside the intended intervals are byte-exact to the parent. Inside the four new intervals, all 17,968 target resident fields and 102,452 complementary field writes pass. The source, parent and output each have the same 19,885 game events. All 188,282 parsed packets round-trip. The AWP repair at 108736 regenerates the same schedule from the newer source-cycle proof.
+
+The native comparison measures 1,716 labels, with two consecutive client observations per label under normal prediction. Across the 1,163 retained labels, measured roots, gait joint positions, weapon attachment and seam distances match the prior separate builds exactly. The 30 differing maximum bone-angle measurements are at most 0.0000112°. The four new windows retain the same rig and held model as the source-paired parent controls.
+
+| Pawn and first packet | Switch peak, parent → candidate | Carry peak, parent → candidate | Release peak, parent → candidate |
+|---|---:|---:|---:|
+| 875 at 67080 | 25.71 → 1.44 | 5.12 → 10.96 | 2.44 → 2.59 |
+| 203 at 114487 | 18.22 → 1.51 | 3.37 → 6.81 | 2.39 → 2.78 |
+| 941 at 177471 | 14.67 → 1.81 | 5.08 → 4.44 | 1.84 → 1.89 |
+| 941 at 178197 | 21.41 → 0.90 | 5.49 → 3.57 | 2.10 → 1.93 |
+
+The measurements above are root-relative named-joint steps in game units. At the first spike, the original X displacement falls from 1.461 units per packet to zero at 67197, with Y still moving 2.726 units. The native step peaks at displayed label 67198 as a run-direction blend weight drops from 173 to 23. In the second case the original planar displacement falls from 1.24 to 0.46 units per packet over 114564–114566 as the planted contribution begins, with the native spike at 114567. The source-motion evidence is `remaining-spike-original-motion.json` alongside the candidate (SHA256 `6B85FB0FFFEFC1A3BF479B636BC378B4C6D1CE8D923D4A3CED0E529C9DD00631`). The two temporary source exports were retired after the numeric audit.
+
+The root bone differs by 0.736 units at 67333. The repeated parent capture reproduces that value, and the original comparison remains included. The network field audit preserves the origin fields. The source of the native bone-root difference is open.
+
+Retain the 492,563,202-byte diagnostic `independent-eight-fade-cohort-2000948-v1/candidate.dem` on Dockcase (SHA256 `C78A0E923F93C2AB5FD18BA3021CE21C05F7C5528AF68097C92EDF8DEE18ACA9`) to reproduce the remaining two motion regressions. The build receipt is `result.json` alongside it (SHA256 `FFA8D5F270F20FB3D3A188B22F3E87A301E68AE270633CFEF6AF1A3B83869AF5`) and the numeric comparison is `native-comparison.json` (SHA256 `105B5274C1B6298A03A1F1CFC930299CF24602BE0173C95EC970040C66AC0685`). The prior separate builds remain reproducible references for the exact packet and pose comparisons.
+
+CS2 2000948 reaches EOF at 16× in 186.4 seconds. All 23 requested seeks resume at normal speed for two seconds, and all 37 separate paused seeks land on their precise labels. The seek sets cover all eight repair windows, the repaired checkpoint and a backward seek into it. Both runs have zero fatal lines. The full run retains the prior six resource-warning paths. The full and paused receipts are `independent-eight-fade-full-2000948-v1/result.json` (SHA256 `E03069356CA4329A30B495AD7336B8A411181282EF7DCA9DDF676925363300BD`) and `independent-eight-fade-exact-2000948-v1/result.json` (SHA256 `935D9174BF7AE47CAFA76DFA40CD72D60061EC5B94B4E1B9D63845675264D21D`). All five owned sessions closed with settings restored, aliases removed and zero frames saved. Forty-two focused tests passed.
+
+The two source-observed motion spikes still need separate calibration against stock AK stops and planted blends. Full traversal and seeking qualify this diagnostic's packet assembly. Whole-match pose and presentation coverage, r22 and final `upgrade_demo.py` integration remain open. The diagnostic awaits promotion.
+
+
 # A grounded AK repair survives the seek checkpoint on CS2 2000948
 
 The source and conversion both store an ordinary packet followed by a full snapshot at 153600. For pawn 875, generation 262, the parent has the same version 2, slot 5, topology and 32 payload bytes in both records. The existing indexed writer applies the same corrected values to both. The audit now requires ordered copies and exact duplicate resident fields across a repaired checkpoint. It checks 11,221 unique fields and 11,257 observations per demo, including 36 fields in both copies at 153600. The 315 ordinary edits and one snapshot edit preserve 35,684 complementary field writes, all other frame bytes and all 19,885 game events. All 188,282 packets round-trip.

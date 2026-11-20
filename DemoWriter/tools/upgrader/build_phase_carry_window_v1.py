@@ -89,6 +89,13 @@ def changed_frames(parent, candidate):
                 if x[4] != y[4]]
 
 
+def complementary_fields(reader, demo, pawn, first, last):
+    raw = subprocess.check_output([str(reader),'fields','--entity=-1','--from',str(first),'--to',
+                                   str(last),'--raw',str(demo)], timeout=240, encoding='utf8')
+    io.require(len(raw) < 32*1024**2, 'Bounded changed-window field export required')
+    return digest_lines(raw.splitlines(),targets=[(pawn,first,last)])
+
+
 def audit_window(tools, parent, candidate, before, after, class_id, pawn, first, stop, out,
                  *, verify_restoration=False, checkpoint_ticks=()):
     resident = {
@@ -108,12 +115,8 @@ def audit_window(tools, parent, candidate, before, after, class_id, pawn, first,
                'Only the exact intended packet frames may change')
     last = stop if verify_restoration else stop-1
     reader = tools.tool('demo-writer')
-    complement = {}
-    for role, demo in (('base',parent),('edited',candidate)):
-        raw = subprocess.check_output([str(reader),'fields','--entity=-1','--from',str(first),'--to',
-                                       str(last),'--raw',str(demo)], timeout=240, encoding='utf8')
-        io.require(len(raw) < 32*1024**2, 'Bounded changed-window field export required')
-        complement[role] = digest_lines(raw.splitlines(),targets=[(pawn,first,last)])
+    complement = {role: complementary_fields(reader, demo, pawn, first, last)
+                  for role, demo in (('base',parent),('edited',candidate))}
     io.require(complement['base']==complement['edited'], 'Non-target fields or wire bits changed inside the window')
     original_events = event_rows(parent)
     io.require(event_rows(candidate)==original_events, 'All game events must match')

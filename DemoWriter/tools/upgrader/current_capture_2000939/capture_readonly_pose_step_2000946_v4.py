@@ -44,7 +44,7 @@ def retryable_pose_error(error):
 def main(argv=None, *, reader_class=OwnedReader, observer_validator=validate_observer_modes,
          capture_family='2000943', adapter_source=None, adapter_dependencies=(),
          task_readers=None, task_inventory=None, lifecycle_module=None,recording_validator=None,preroll_runner=None,console_control=None,
-         exact_seek_waiter=None, paused_render_probe=None):
+         exact_seek_waiter=None, paused_render_probe=None, run_seconds_by_tick=None):
     import importlib
     task_defaults={
         'context':('readonly_animtask_context_2000943_v1','task_context'),
@@ -245,6 +245,11 @@ def main(argv=None, *, reader_class=OwnedReader, observer_validator=validate_obs
     if args.run_seconds:
         io.require(points or len(actors) == 1 and (args.follow_player or args.body_lifecycle),
                    'Running windows require a planned probe or one explicitly selected pawn')
+    if run_seconds_by_tick is not None:
+        io.require(points and args.run_seconds and not args.body_lifecycle and
+                   set(run_seconds_by_tick) == {p['tick'] for p in points} and
+                   all(0 < v <= args.run_seconds for v in run_seconds_by_tick.values()),
+                   'Each planned native window needs a bounded duration')
     io.require(not args.hud_pose_links or len(actors)==1 or points,'HUD pose links require one selected pawn')
     exe = io.GAME/'bin/win64/cs2.exe'; exe_ref = io.pin(exe)
     fps_recovery_ref=None;fps_restore_original=None
@@ -668,12 +673,13 @@ def main(argv=None, *, reader_class=OwnedReader, observer_validator=validate_obs
                 running(observer,actors,send,read,window,save)
                 continue
             if args.run_seconds:
+                duration = args.run_seconds if run_seconds_by_tick is None else run_seconds_by_tick[target]
                 io.require(sample.get('demo_player_before',{}).get('normalized_tick_readonly_candidate')==actual==
                            sample.get('demo_player_after',{}).get('normalized_tick_readonly_candidate') and
                            sample['console_label_stable'], 'Running window needs a console-calibrated starting playhead')
                 index,handle=next(iter(actors.items()))
                 window=dict(requested_tick=target,paused_start_label=actual,rows=[],refusals={},
-                            refusal_examples=[],timescale=args.run_timescale,wall_seconds=args.run_seconds,
+                            refusal_examples=[],timescale=args.run_timescale,wall_seconds=duration,
                             renderer_submission_qualified=False,native_animation_phase_qualified=False)
                 report['running_windows'].append(window)
                 if args.fixed_frame_time_during_run:
@@ -685,7 +691,7 @@ def main(argv=None, *, reader_class=OwnedReader, observer_validator=validate_obs
                 cached=None;local=None;previous=None;previous_tick=None;previous_frame=None
                 label_tracker=LabelPoseTracker()
                 refused=collections.Counter();send('demo_timescale '+str(args.run_timescale),'demo_resume')
-                begin=time.monotonic();deadline=begin+args.run_seconds
+                begin=time.monotonic();deadline=begin+duration
                 while time.monotonic()<deadline and len(window['rows'])<args.run_sample_limit:
                     try:
                         clock_before=observer.demo_clock()
