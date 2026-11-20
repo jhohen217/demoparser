@@ -1,0 +1,231 @@
+{
+  "schema": "independent-awp-subclass-native-trial.2000947.v1",
+  "offline": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-awp-subclass-trial-2000947-v2\\receipt.json",
+    "bytes": 16681,
+    "sha256": "4C8A7699D634A8C43D544088B290184C2B7C47A959AAD9EE1C74E7FB9C0DFDFB"
+  },
+  "prior_hud_audit": {
+    "path": "D:\\demoparser\\DemoWriter\\reports\\current-native-pose-2000946-20261118\\INDEPENDENT_NUKE_HUD_LINKS_2000947.json",
+    "bytes": 32732,
+    "sha256": "1D79715846CCF6363E8475CC9E507F34A9C9CA5A023FBA9C9EB9D7B53F602E83"
+  },
+  "trial_hud_audit": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-awp-subclass-hud-native-2000947-v1\\hud-audit.json",
+    "bytes": 32744,
+    "sha256": "C2B4BC215BFDF66E172D6CAA563B5B7FC1C065496CBF99C90A0F29F49709153D"
+  },
+  "runtime": {
+    "path": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\bin\\win64\\cs2.exe",
+    "bytes": 2968216,
+    "sha256": "3020E5EE5D625BEBB971E7A853ACF9BC3C70F77ADE540FFC2A04EE2669280BA2"
+  },
+  "original_candidate": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-nuke-legacy-precache-2000947-v1\\candidate.dem",
+    "bytes": 339922541,
+    "sha256": "1C0F76F252BE41697F409D60217C6DB9512610F98E1B073D5A4BBD3F824B3A5C"
+  },
+  "trial_candidate": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-awp-subclass-trial-2000947-v2\\candidate.dem",
+    "bytes": 339922541,
+    "sha256": "CA70CD38BDFC8A4AF6CAD1B33EF320F3D55B5490E19473C12100750C654F1A46"
+  },
+  "exact_scalar_replacements": [
+    {
+      "tick": 33064,
+      "command": 7,
+      "bit_offset": 996,
+      "width": 40
+    },
+    {
+      "tick": 34560,
+      "command": 13,
+      "bit_offset": 282570,
+      "width": 40
+    },
+    {
+      "tick": 38400,
+      "command": 13,
+      "bit_offset": 256112,
+      "width": 40
+    },
+    {
+      "tick": 42240,
+      "command": 13,
+      "bit_offset": 336292,
+      "width": 40
+    },
+    {
+      "tick": 46080,
+      "command": 13,
+      "bit_offset": 236922,
+      "width": 40
+    },
+    {
+      "tick": 49920,
+      "command": 13,
+      "bit_offset": 253324,
+      "width": 40
+    },
+    {
+      "tick": 53760,
+      "command": 13,
+      "bit_offset": 284141,
+      "width": 40
+    },
+    {
+      "tick": 57600,
+      "command": 13,
+      "bit_offset": 285173,
+      "width": 40
+    },
+    {
+      "tick": 61440,
+      "command": 13,
+      "bit_offset": 281508,
+      "width": 40
+    },
+    {
+      "tick": 65280,
+      "command": 13,
+      "bit_offset": 252364,
+      "width": 40
+    },
+    {
+      "tick": 69120,
+      "command": 13,
+      "bit_offset": 269390,
+      "width": 40
+    }
+  ],
+  "entity_lifecycle_events_preserved": 25036,
+  "observations": [
+    {
+      "tick": 17907,
+      "mode": 2,
+      "item": 508,
+      "before_subclass": 1638561588,
+      "after_subclass": 1638561588,
+      "model": "weapons/models/knife/knife_m9/weapon_knife_m9.vmdl",
+      "mesh_mask": 18446744073709551615,
+      "parent": "hud_arms",
+      "matching_proxies": 1,
+      "cached_gap_before": {
+        "distance": 54.452921432055774,
+        "angle_degrees": 119.9999986683622
+      },
+      "cached_gap_after": {
+        "distance": 54.452921432055774,
+        "angle_degrees": 119.9999986683622
+      }
+    },
+    {
+      "tick": 17907,
+      "mode": 3,
+      "item": 508,
+      "before_subclass": 1638561588,
+      "after_subclass": 1638561588,
+      "model": "weapons/models/knife/knife_m9/weapon_knife_m9.vmdl",
+      "mesh_mask": 18446744073709551615,
+      "parent": "hud_arms",
+      "matching_proxies": 1,
+      "cached_gap_before": {
+        "distance": 54.452921432055774,
+        "angle_degrees": 119.9999986683622
+      },
+      "cached_gap_after": {
+        "distance": 54.452921432055774,
+        "angle_degrees": 119.9999986683622
+      }
+    },
+    {
+      "tick": 54567,
+      "mode": 2,
+      "item": 9,
+      "before_subclass": 2473296462,
+      "after_subclass": 1995180608,
+      "model": "weapons/models/awp/weapon_snip_awp.vmdl",
+      "mesh_mask": 2,
+      "parent": "held_weapon",
+      "matching_proxies": 1,
+      "cached_gap_before": {
+        "distance": 50.34825498296768,
+        "angle_degrees": 120.00000366520287
+      },
+      "cached_gap_after": {
+        "distance": 50.34833225026878,
+        "angle_degrees": 120.00000535620352
+      }
+    },
+    {
+      "tick": 54567,
+      "mode": 3,
+      "item": 9,
+      "before_subclass": 2473296462,
+      "after_subclass": 1995180608,
+      "model": "weapons/models/awp/weapon_snip_awp.vmdl",
+      "mesh_mask": 2,
+      "parent": "held_weapon",
+      "matching_proxies": 1,
+      "cached_gap_before": {
+        "distance": 1324.5150832450797,
+        "angle_degrees": 0.880279541508203
+      },
+      "cached_gap_after": {
+        "distance": 1324.5150832450797,
+        "angle_degrees": 0.880279541508203
+      }
+    }
+  ],
+  "subclass_changed_attachment": false,
+  "decoded_presentation_fields": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-awp-mesh-field-comparison-2000947-v1.json",
+    "bytes": 20622,
+    "sha256": "0BE143C9731C9EE8BD17969B0CD76F4C185FAA68D37C1D7A8B9AAC6136782AF5"
+  },
+  "installed_model_mesh_groups": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\installed-awp-mesh-groups-2000947-v1.json",
+    "bytes": 2742,
+    "sha256": "B0D94B2CD06BE0FFE9D776851B6370D01BC3E114B2195240F24F774E64B1B576"
+  },
+  "model_asset_groups": [
+    {
+      "choice": 0,
+      "mesh": "body_hd",
+      "mask_bit": 0,
+      "default_selected": true
+    },
+    {
+      "choice": 1,
+      "mesh": "body_legacy",
+      "mask_bit": 1,
+      "default_selected": false
+    },
+    {
+      "choice": 2,
+      "mesh": "body_hidden",
+      "mask_bit": 2,
+      "default_selected": false
+    }
+  ],
+  "removed_temporary_demos": [
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-awp-subclass-trial-2000947-v1\\candidate.dem",
+      "bytes": 339923174,
+      "sha256": "8E587F06DD26714A32FF5D95ABF8166A3CA8187FA207DDAC611C47A51F514F12",
+      "reason": "Writer expanded ordinary create packet"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-awp-subclass-trial-2000947-v2\\checkpoint-staging.dem",
+      "bytes": 339922541,
+      "sha256": "B2C20430AF87A4244203426313487BFA0B6E27D867DF5AD5729534F4D38D66F4",
+      "reason": "Reproducible checkpoint-only intermediate"
+    }
+  ],
+  "removed_bytes": 679845715,
+  "retained_trial_reason": "Exact negative control for isolating mesh presentation with and without subclass remapping.",
+  "frames_saved": 0,
+  "renderer_submission_qualified": false,
+  "conversion_qualified": false,
+  "promoted": false
+}

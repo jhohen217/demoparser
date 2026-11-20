@@ -30,6 +30,28 @@ def select_points(plan,demo,roster,maximum_tick=6500):
                'Weapon probe source/timeline changed')
     io.require(type(maximum_tick) is int and 2<=maximum_tick<1_000_000,'Bounded source packet extent required')
     points=plan['points'];io.require(1<=len(points)<=192,'Bounded weapon probe plan required')
+    if 'subclass_trial' in plan:
+        trial_ref,trial=io.document(plan['subclass_trial']['path'])
+        parent_ref,parent=io.document(trial['input_plan']['path'])
+        io.require(trial['schema']=='single-awp-subclass-trial.2000947.v1'
+                   and trial_ref==plan['subclass_trial'] and parent_ref==trial['input_plan']
+                   and trial['parent']==parent['candidate'] and trial['candidate']==demo
+                   and trial['probe'] in parent['points'] and trial['ordinary_creates']==1
+                   and trial['probe']['weapon_class']=='CWeaponAWP'
+                   and trial['probe']['handle']==trial['handle']
+                   and trial['probe']['subclass']==trial['source_subclass']
+                   and type(trial['candidate_subclass']) is int and 0<trial['candidate_subclass']<=0xffffffff
+                   and trial['candidate_subclass']!=trial['source_subclass']
+                   and trial['checkpoint_creates']>0
+                   and len(trial['exact_scalar_replacements'])==1+trial['checkpoint_creates'],
+                   'Exact single-lifetime subclass trial receipt required')
+        expected=[dict(point,candidate_subclass=trial['candidate_subclass'])
+                  if point['handle']==trial['handle'] else point for point in parent['points']]
+        io.require(plan==dict(parent,candidate=demo,points=expected,subclass_trial=trial_ref),
+                   'Only the witnessed candidate subclass may differ from its source plan')
+    else:
+        io.require(all('candidate_subclass' not in p for p in points),
+                   'Candidate subclass overrides require a verified trial')
     selected={}
     for row in points:
         io.require(type(row['pawn']) is int and row['pawn'] in roster and
@@ -59,7 +81,7 @@ def require_probe_actor(point,actor):
                actor['health']==point['source_snapshot']['m_iHealth'],'Native held state differs from source probe')
     identity=actor['native_weapon_identity']
     io.require(identity['two_pass_equal'] and identity['weapon_full_handle']==actor['active_weapon_full_handle'] and
-               identity['values']['m_nSubclassID']==point['subclass'],
+               identity['values']['m_nSubclassID']==point.get('candidate_subclass',point['subclass']),
                'Native active weapon subclass differs from source probe')
     io.require(actor['pawn']['model_name'].startswith('agents/models/') and
                actor['weapon']['model_name'].startswith('weapons/models/') and

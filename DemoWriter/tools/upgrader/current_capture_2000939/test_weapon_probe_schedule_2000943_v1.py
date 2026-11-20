@@ -63,6 +63,28 @@ class WeaponProbeScheduleTests(unittest.TestCase):
                             ('native_weapon_identity',dict(two_pass_equal=True,weapon_full_handle=400,values=dict(m_nSubclassID=301)))]:
             with self.assertRaises(ValueError):target.require_probe_actor(self.point,dict(actor,**{field:value}))
 
+    def test_subclass_override_is_separate_from_the_recorded_source(self):
+        point=dict(self.point,weapon_class='CWeaponAWP')
+        parent=dict(self.plan,points=[point])
+        demo=dict(path='diagnostic',sha256='b')
+        parent_ref=dict(path='parent')
+        trial_ref=dict(path='trial')
+        trial=dict(schema='single-awp-subclass-trial.2000947.v1',input_plan=parent_ref,
+                   parent=self.demo,candidate=demo,probe=point,handle=200,source_subclass=300,
+                   candidate_subclass=900,ordinary_creates=1,checkpoint_creates=1,
+                   exact_scalar_replacements=[{},{}])
+        trial_point=dict(point,candidate_subclass=900)
+        plan=dict(parent,candidate=demo,points=[trial_point],subclass_trial=trial_ref)
+        with patch.object(target.io,'document',side_effect=[(trial_ref,trial),(parent_ref,parent)]):
+            self.assertEqual(target.select_points(plan,demo,{95:100}),[trial_point])
+        with patch.object(target.io,'document',side_effect=[(trial_ref,trial),(parent_ref,parent)]):
+            changed=dict(plan,points=[dict(trial_point,subclass=900)])
+            with self.assertRaisesRegex(ValueError,'source plan'):
+                target.select_points(changed,demo,{95:100})
+        del plan['subclass_trial']
+        with self.assertRaisesRegex(ValueError,'verified trial'):
+            target.select_points(plan,demo,{95:100})
+
     def test_source_wide_roster_is_not_the_old_fixed_r22_roster(self):
         roster=[dict(pawn=i,pawn_wire_handle=i|(7<<14),player='Player_'+str(i)) for i in range(200,210)]
         plan=dict(self.plan,selection='all_source_points',source_last_packet_label=188322,

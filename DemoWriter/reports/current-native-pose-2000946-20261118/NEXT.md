@@ -1,3 +1,15 @@
+# Independent Nuke AWP subclass trial
+
+The selected AWP lifetime starts at 33064 and ends at 72145. Its ordinary create and ten checkpoint creates each publish the same old subclass. The trial rewrites those eleven scalar values from 2473296462 to 1995180608. The new value comes from installed item definition 9 and matches the same-model genuine Phoenix controls. Independent readback confirms the value at every create and at the held probe. Each changed entity payload has exactly one changed 40-bit field. The other 188,279 raw frames and all 25,036 entity lifecycle records are preserved. The initial scheduler pass expanded the ordinary create. The final copy uses an equal-width bit replacement for that frame and retains the scheduler for the checkpoint creates.
+
+Four exact paused native observations pass on 2000947. At 54567 both cameras report the updated AWP subclass, mesh mask 2 and the proxy parented to the held weapon. The M9 Bayonet at 17907 still matches its original presentation in both modes. The subclass remap did not resolve the attachment difference in this lifetime. Render submission and continuous movement remain open.
+
+Decoded resident fields show the same installed AWP model handle in the converted and genuine Phoenix demos. The converted AWP has mesh mask 2 and body-group choice 1. The genuine comparison has mask 1 and choice 0. VRF identifies those authored choices as `body_legacy` and `body_hd`, with mask 1 as the installed default. Compare the authored mesh choice while controlling the subclass and preserving source paint and item identity. Include genuine legacy-geometry examples before treating a mesh choice as a conversion error.
+
+Twenty-seven focused tests passed. The native client closed, restored its settings and saved no frames. Cleanup retired the superseded ordinary-create trial and checkpoint intermediate, returning 679,845,715 bytes. The exact remapped demo remains on Dockcase as the subclass comparison for isolating mesh presentation. The receipt is `INDEPENDENT_NUKE_AWP_SUBCLASS_TRIAL_2000947.json`. Promotion remains pending.
+
+---
+
 # Independent Nuke first-person weapon links
 
 On client 2000947, 14 exact paused observations cover converted Phoenix AWP and M9 Bayonet playback and genuine SAS and Phoenix AWP controls in both spectator modes. Every sample resolves the pawn's explicit arm handle and has one typed proxy matching the held weapon. The explicit weapon attachment handle is unset in all 14. Neither client HUD handle appears in the three demos' sendtables. The active-weapon and owner fields appear in each.
