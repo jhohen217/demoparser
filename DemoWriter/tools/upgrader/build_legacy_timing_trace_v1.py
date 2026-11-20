@@ -25,6 +25,7 @@ from . import legacy_ak_draw_drop_v1 as ak_draw_drop
 from . import legacy_draw_reload_v1 as draw_reload
 from . import legacy_aug_timing_v1 as aug_timing
 from . import legacy_primary_knife_clock_v1 as legacy_knife_clock
+from . import legacy_knife_contact_policy_v1 as knife_contacts
 from . import legacy_glock_timing_v1 as legacy_glock
 from .plan_source_weapon_probes_v1 import class_and_packet_index
 from .source_action_timing_v1 import select_action_clip
@@ -73,10 +74,12 @@ def trace_producer_matches(ref):
         sha256='169569EF1496ED1FE6B0E333D61CF71E99103253C9FB970F05AED2E8FC3AAAB9')
     before_ak_drop_he_reload=dict(current,bytes=44710,
         sha256='54A1823D3A1A87BED4947B47587C355768A334BEABE35C44ECF544C1A38AF2FC')
+    before_knife_contacts=dict(current,bytes=46202,
+        sha256='264E908AF47ADD208C1BFD1BFD5A2EC578F6E0D2D081B7279E414E2AF8B0C673')
     return ref in (current,before_ssg08,before_economy_opening,before_armored_contacts,
                    before_proof_driven_contacts,before_primary_attacks,before_legacy_knife_clocks,
                    before_glock_timing,before_draw_reload,before_shared_draw_reload,before_aug_scope,
-                   before_burst_redraw,before_ak_drop_he_reload)
+                   before_burst_redraw,before_ak_drop_he_reload,before_knife_contacts)
 
 
 def append_span(spans,tick,status,reason):
@@ -146,7 +149,7 @@ def main(argv=None):
     p.add_argument('--armored-knife-contact-evidence',type=Path,nargs='+',metavar='PROOF',
                    help='Use armored secondary clocks with reproducible native measurements')
     p.add_argument('--primary-knife-attack-evidence',type=Path,nargs='+',metavar='PROOF',
-                   help='Use native-verified primary knife attack clocks')
+                   help='Use native-verified primary attacks and legacy knife contacts')
     args=p.parse_args(argv);fresh_directory(args.out)
     signals_ref,signals=io.document(args.signals,maximum=SOURCE_TIMING_JSON_LIMIT)
     _,intents=io.document(signals['intents']['path'],maximum=SOURCE_TIMING_JSON_LIMIT)
@@ -174,12 +177,23 @@ def main(argv=None):
         armored_refs, armored_profiles = measured_contacts(args.armored_knife_contact_evidence,bank)
         sequence_type = armored_sequence_type(sequence_type)
     primary_refs, primary_profiles, primary_attacks = [], {}, []
+    contact_refs = []
     if args.primary_knife_attack_evidence:
         from .primary_knife_attack_policy_v1 import measured_primary_attacks, primary_sequence_type
         from .upgrade_weapon_timing_v1 import source_identity
         io.require(source_identity(Path(signals['source']['path'])) == signals['source'] and signals['interval'] == 1/64,
                    'Original 64 Hz Nuke demo required for measured primary attacks')
-        primary_refs, primary_profiles = measured_primary_attacks(args.primary_knife_attack_evidence,bank)
+        primary_paths, contact_paths = [], []
+        for path in args.primary_knife_attack_evidence:
+            _, evidence = io.document(path)
+            (contact_paths if evidence.get('schema') == knife_contacts.SCHEMA else primary_paths).append(path)
+        if primary_paths:
+            primary_refs, primary_profiles = measured_primary_attacks(primary_paths,bank)
+        if contact_paths:
+            io.require(reconcile_primary, 'Native contact profiles require legacy 14055/10231 Nuke')
+            contact_refs, contact_profiles = knife_contacts.measured_contacts(contact_paths,bank)
+            io.require(not primary_profiles.keys() & contact_profiles.keys(), 'Duplicate knife attack evidence')
+            primary_profiles.update(contact_profiles)
         sequence_type = primary_sequence_type(sequence_type)
     legacy_viewmodel_supported = reconcile_primary and legacy_glock.supports(bank,signals['interval'])
     glock_subshots = []
@@ -373,14 +387,18 @@ def main(argv=None):
                             if reconcile_primary and action == 'fire':
                                 classifier_fields, clock_adjustment = legacy_knife_clock.reconciled_primary_fields(
                                     fields, interval=signals['interval'])
-                            if armored_profiles:
-                                action,armored_item=contact_intent(old_fields,classifier_fields,primary_fire=action=='fire',
-                                    server_tick=signals['origin']+tick,interval=signals['interval'],damage=contact,
-                                    profiles=armored_profiles)
+                            knife_args = dict(primary_fire=action=='fire', server_tick=signals['origin']+tick,
+                                              interval=signals['interval'])
+                            measured_primary = knife_contacts.measured_armored_primary(
+                                primary_profiles,old_fields,classifier_fields,contact,**knife_args)
+                            if measured_primary:
+                                action=measured_primary
+                            elif armored_profiles:
+                                action,armored_item=contact_intent(old_fields,classifier_fields,damage=contact,
+                                    profiles=armored_profiles,**knife_args)
                             else:
-                                action=knife_intent(old_fields,classifier_fields,primary_fire=action=='fire',
-                                    server_tick=signals['origin']+tick,interval=signals['interval'],
-                                    damage=contact[0] if contact else None)
+                                action=knife_intent(old_fields,classifier_fields,
+                                    damage=contact[0] if contact else None,**knife_args)
                             if action:knife_actions.append(dict(tick=tick,handle=state['handle'],
                                 item=fields['m_iItemDefinitionIndex'],intent=action))
                             if clock_adjustment is not None:
@@ -623,12 +641,15 @@ def main(argv=None):
             'armored_knife_contact_policy_v1.py','armored_knife_contact_policy_v2.py',
             'prove_armored_knife_contact_2000948_v1.py'))
         result['clock_sources'].extend(armored_refs)
-    if primary_refs:
-        io.require(all(io.pin(ref['path']) == ref for ref in primary_refs),'Primary knife evidence changed during reconstruction')
-        result.update(primary_knife_attack_evidence=primary_refs,primary_knife_attacks=primary_attacks)
+    if primary_refs or contact_refs:
+        proofs = primary_refs + contact_refs
+        io.require(all(io.pin(ref['path']) == ref for ref in proofs),'Knife attack evidence changed during reconstruction')
+        result.update(primary_knife_attack_evidence=proofs,primary_knife_attacks=primary_attacks)
         result['clock_sources'].extend(io.pin(Path(__file__).with_name(name)) for name in (
             'primary_knife_attack_policy_v1.py','prove_primary_knife_attack_2000948_v1.py'))
-        result['clock_sources'].extend(primary_refs)
+        result['clock_sources'].extend(proofs)
+        if contact_refs:
+            result['clock_sources'].append(io.pin(knife_contacts.__file__))
     if reconcile_primary:
         result['legacy_primary_knife_clocks'] = legacy_primary_adjustments
         result['clock_sources'].append(io.pin(legacy_knife_clock.__file__))

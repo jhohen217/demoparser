@@ -1,3 +1,17 @@
+# Legacy knife contact clocks
+
+One owned recording measures world contacts and repeated armored primary hits for five knife models. The production proof replays 27 accepted inputs and matches all 2,202 timing vectors, states and timestamps. It admits nine exact item, action and damage combinations through the existing knife evidence option. Armored primary contacts also require the original fire event and hit cooldown. World contacts use the existing accepted cooldown classifier. See `legacy-knife-contact-cohort-2000948-v1/proof.json` (SHA256 `E0E5EB675F00F92870F5C8ECD81D269F84F2F1C759C5F1274BB9A8BBD1BC915A`).
+
+The source trace recovers all 593 measured contact rows and two following switch rows, with no changes to previously built rows. Logical timing gaps fall from 1,195 to 600. The remaining census identifies 306 outgoing switches, 244 opening rows, 30 gameplay timestamp rows, 18 unsupported family rows and two unusual M9 primary cooldown rows. The combined public file is rebuilding for native verification. See `independent-source-viewmodel-trace-2000948-knife-contacts-v1/coverage-comparison.json` (SHA256 `7E2914C7441D50C01E860E14B7913D57B6AF89B5E9B2F9EA473C2811F4B49DEC`) and `remaining-input-cohorts.json` (SHA256 `28442FFBC7FE5458B63ABCBA3B920F18180DA74858806AAE07FCA67E6A60DEC4`).
+
+The public r22 rebuild remains byte-identical to the retained native-tested file across all ten actor traces and all 768 events. The duplicate was retired after hashing. Ninety-one focused tests passed. See `r22-public-knife-contacts-2000948-v1/r22-byte-identity.json` (SHA256 `6BF432C6B2025AF279E8EB5C078C915E816652A72D99C9E116FDCCB0155F0D5B`).
+
+## Higher playback rates and the offset camera
+
+The native validator accepts positive console `demo_timescale` values beyond 16. It verifies the exact starting label, measures actual time to the client's EOF message and resumes seeks at 1×. On the qualified AK and HE match, requesting 64× plays from tick zero to EOF in 65.08 seconds, about 45.21× effective speed, and passes ten seek-and-resume checks. The retained r22 file starts at tick one, reaches EOF in 2.44 seconds with a request of 128× and passes all six seeks. See `independent-public-ak-drop-he-reload-2000948-v1/native-eof-64x-v1/result.json` and `r22-public-knife-contacts-2000948-v1/native-eof-128x-v1/result.json`.
+
+Moving the matched cameras 64 units sideways removes the candidate-only dark region. The paired run finds zero such pixels among 437,266 stable baseline pixels while dynamic rendering is enabled. Both sessions restore settings and save no frames. This verifies the shifted camera and leaves the specific close-camera render object and broader lighting qualification open. See `independent-dark-lateral-camera-2000948-v1/result.json` (SHA256 `947AB8E14EC0A0D4946C6A6EDFF2FCB2B7E90DBFF3D9920109C805422B400CA4`).
+
 # Legacy AK drop and HE reload events
 
 The missing AK-to-Glock transition at 120223 drops the AK 21 ticks into its draw. Five genuine controls at draw ages 19, 20, 22, 23 and 24 reproduce the full outgoing and incoming packet when the dropped AK restarts its draw sampler with the previous evaluated time. The production rule uses the same sampler evaluation as an owned draw interruption and publishes dropped weapon state 1. It applies to the measured AK-to-Glock transition and draw-age range. Other dropped draw phases still need their own evidence.

@@ -1,8 +1,4 @@
-"""Owned console playback with fenced exact-seek labels on installed2000947.
-
-The older runner and its failed adjacent-seek receipt remain unchanged.
-Only exact-seek waiting/reporting differs; final exact-label verdict stays intact.
-"""
+"""Validate natural playback and fenced exact seeks in an owned CS2 session."""
 import argparse
 import hashlib
 import json
@@ -74,12 +70,14 @@ def main():
     p.add_argument('--build', type=Path, required=True)
     p.add_argument('--out', type=Path, required=True)
     p.add_argument('--last-tick', type=int, default=6570)
-    p.add_argument('--playback-timescale',type=int,choices=[1,2,4,8,16],default=4,
-                   help='Natural traversal speed; seeks reload at normal speed')
+    p.add_argument('--playback-timescale',type=int,default=4,
+                   help='Positive demo_timescale for natural traversal. Seek resumes run at 1x.')
     p.add_argument('--exact-seeks-only',action='store_true',help='Separate paused-label gate; does not claim full traversal')
     p.add_argument('--opening-tick',type=int,choices=[0,1],default=1,help='First usable checkpoint: full matches0, saved round clips1')
     p.add_argument('--seeks', type=int, nargs='+', default=[1,1000,3840,3841,4800,1000,6200])
     a = p.parse_args()
+    if a.playback_timescale <= 0:
+        p.error('--playback-timescale must be positive')
     fresh_directory(a.out)
     io.require(a.last_tick>0 and all(0<=t<=a.last_tick for t in a.seeks),'Bounded requested demo ticks required')
     io.require((a.build/'game').resolve()==io.GAME.resolve(),'Installed runtime required')
@@ -120,7 +118,7 @@ def main():
             log.write('SENT: ' + cmd + '\n'); log.flush()
             sock.sendall((cmd + '\n').encode())
 
-    def read(seconds):
+    def read(seconds, *, until_marker=None):
         until = time.monotonic() + seconds
         result = ''
         while time.monotonic() < until:
@@ -137,6 +135,8 @@ def main():
             log.write(text); log.flush(); result += text
             if any(s in result for s in ('FATAL ERROR', 'REPLAY_INCOMPATIBLE', 'NETWORK_DISCONNECT_MESSAGE_PARSE_ERROR', "Netchan 'DEMO' closed unexpectedly:")):
                 raise RuntimeError('Native playback error: ' + result[-1800:])
+            if until_marker is not None and until_marker in result:
+                break
         return result
 
     def load():
@@ -193,16 +193,30 @@ def main():
         report['opening'] = load(); report['state'] = 'playing'; save()
         # Full initial traversal from the opening, then independently acknowledged seeks.
         if not a.exact_seeks_only:
-            send('demo_timescale '+str(a.playback_timescale), 'demo_resume')
+            send('demo_timescale .01', 'demo_goto ' + str(a.opening_tick) + ' 0 1')
+            report['natural_opening_barrier'] = wait_exact_seek(send, read, a.opening_tick)
+            send('demo_pause', 'demo_marktick')
+            marks = re.findall(r'Marked tick (\d+) in', read(.3))
+            io.require(marks == [str(a.opening_tick)], 'Natural traversal must start at the exact opening label')
+            report['natural_opening_tick'] = a.opening_tick
             report['natural_timescale']=a.playback_timescale
-            natural_seconds = max(35, a.last_tick / (64 * a.playback_timescale) + 10)
-            text = read(natural_seconds)
+            # Allow time for an engine or CPU cap. Finish on the real EOF marker.
+            timeout = max(35, (a.last_tick-a.opening_tick) / (64 * min(a.playback_timescale, 16)) + 30)
+            report['natural_observation_limit_seconds'] = timeout
+            save()
+            started = time.monotonic()
+            send('demo_timescale '+str(a.playback_timescale), 'demo_resume')
+            text = read(timeout, until_marker='Demo playback finished (')
+            elapsed = time.monotonic() - started
+            report['natural_end_observed'] = 'Demo playback finished (' in text
+            report['natural_traversal_seconds'] = elapsed
+            if report['natural_end_observed']:
+                report['natural_effective_timescale'] = (a.last_tick-a.opening_tick) / (64 * elapsed)
             send('demo_pause', 'demo_info', 'demo_marktick')
             text += read(2)
-            report['natural_traversal_seconds'] = natural_seconds
-            report['natural_end_observed'] = 'Demo playback finished (' in text
             report['natural_terminal_diagnostics'] = text[-5000:]
             save()
+            io.require(report['natural_end_observed'], 'Natural playback did not reach EOF within the observation limit')
             report['reload'] = load()
         for tick in a.seeks:
             if a.exact_seeks_only:

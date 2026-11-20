@@ -2,6 +2,7 @@ import unittest
 
 from .build_legacy_timing_trace_v1 import append_span,feature_gap,error_code,knife_cooldown_without_fire,body_action_snapshot
 from .build_legacy_timing_trace_v1 import observed_burst_redraw, unchanged_inactive_he
+from .legacy_knife_contact_policy_v1 import measured_armored_primary
 from .extract_legacy_timing_signals_v1 import role
 from .source_knife_opening_v1 import legacy_spawn_seed, source_spawns
 
@@ -51,6 +52,23 @@ class LegacyTimingTraceTests(unittest.TestCase):
                        {'m_fThrowTime': 1.0}, {'m_iItemDefinitionIndex': 45}):
             active = dict(idle, **change)
             self.assertFalse(unchanged_inactive_he(active, dict(active)))
+
+    def test_measured_armored_contact_requires_exact_item_damage_and_hit_cooldown(self):
+        before = dict(m_fLastShotTime=1.)
+        after = dict(m_iItemDefinitionIndex=42, m_fLastShotTime=2.,
+                     m_nNextPrimaryAttackTick=160, m_nNextSecondaryAttackTick=160)
+        profiles = {(42, 'primary_hit', (34, 3)): object()}
+        options = dict(primary_fire=True, server_tick=129, interval=1/64)
+        self.assertEqual(measured_armored_primary(profiles, before, after, (34, 3), **options), 'primary_hit')
+        self.assertIsNone(measured_armored_primary(profiles, before, after, (21, 1), **options))
+        self.assertIsNone(measured_armored_primary(profiles, before,
+            dict(after, m_iItemDefinitionIndex=508), (34, 3), **options))
+        self.assertIsNone(measured_armored_primary(profiles, before, after, (34, 3),
+            **dict(options, primary_fire=False)))
+        with self.assertRaisesRegex(ValueError, 'hit cooldown'):
+            missed = dict(after, m_nNextPrimaryAttackTick=153, m_nNextSecondaryAttackTick=153,
+                          m_flNextPrimaryAttackTickRatio=.6, m_flNextSecondaryAttackTickRatio=.6)
+            measured_armored_primary(profiles, before, missed, (34, 3), **options)
 
     def test_dead_null_and_live_owned_snapshots_have_distinct_roles(self):
         self.assertEqual(role(0xffffff,dict(m_iHealth=0,m_lifeState=2),None,100),'dead_no_weapon')
