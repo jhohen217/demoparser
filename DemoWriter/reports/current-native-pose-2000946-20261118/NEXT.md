@@ -1,3 +1,14 @@
+# r22 source-timed AWP jump sampler clocks
+
+The original user command records the jump press at fraction 0.265625 of label 3962. Its executed server tick is 140629, matching the source packet where the pawn leaves the ground. The previous command has no held jump or press edge. This gives an exact input timestamp even though the entity fields lack a jump fraction. A roster scan finds five living, held-AWP takeoffs with a first rise above one unit. All five have a decoded press at the same packet and server tick, with fractions ranging from 0.046875 to 0.546875.
+
+The diagnostic uses the recorded fraction to delay the two jump-body sampler clocks by 680 raw counts and the jump-start additive by 453. It preserves their recorded steps, jump weights and all other fields. The original additive reaches saturation at 4000, and the delayed clock still reaches saturation at that label. The build changes 38 intended delta packets and preserves 8,034 complementary field writes and all 768 events. All 6,578 packets round-trip exactly.
+
+Native playback covers 63 consecutive labels, including the body clip exit, additive saturation and next landing. The two edited repeats measure takeoff at 4.187 and 4.192 units versus 4.213 on a fresh direct-jump reference, still above the frozen 4.018-unit limit. The other nine gates pass. The next landing measures 6.80–6.85 units versus 6.80 on the reference, within its regression bound. Sampler retiming alone leaves the takeoff seam open. The converted whole-body and additive mix weights still ease in from a full-tick age, and a genuinely matched fractional launch remains unverified.
+
+Thirty-five focused tests passed. All three owned sessions restored controls, closed normally and saved zero frames. Two temporary demos and two pose exports totaling 39,292,064 bytes were removed. The exact command witness and roster census remain under `D:/demoparser/.scratch/demo-upgrader/r22-awp-jump-source-command-2000948-v1`. The comparison, rebuild inputs and cleanup receipt remain under `D:/demoparser/.scratch/demo-upgrader/r22-fractional-jump-clock-2000948-v1`.
+
+
 # r22 completed draw and first-airborne timing
 
 The original pawn equips the AWP at 3876 and holds it continuously through the jump. The converted masked draw sampler reaches phase 65535 at 3957 and remains active through 3967. The new diagnostic shortens its recorded fade from the observed weight 235 at 3956 to zero at 3961. It changes only the eleven intended draw-weight packets relative to the exact direct-jump reference. The source and packet audits preserve all 768 events and all 6,578 packet round-trips.
