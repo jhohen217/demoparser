@@ -1,3 +1,27 @@
+# Mixed-cadence retries of four grounded repairs
+
+One indexed write keeps the ten retained windows and adds the four source-confirmed retries. The bounded cadence is one quarter for pawn 769 at 20487, one sixth for pawn 875 at 54074 and pawn 492 at 114654, and one fifth for pawn 814 at 126310. The compiler verifies each cadence and restoration against its sealed source plan and earlier screen result before writing. It compares 14,181 recipe fields and 75,271 complementary writes, including the topology slots. Exactly 394 ordinary packets change. All other frames match the ten-window candidate, all 188,282 packets round-trip and all 19,885 events match. The build receipt is `independent-four-slower-grounded-repairs-2000948-v1/result.json` (SHA256 `612F9323BD2B0BF87E72361DC7AECB97CEB1671EB6489F0E7806F0E296ABAC35`).
+
+Across 464 matched labels, all four keep the smaller switch step. Two meet the carry p95 bound. All four exceed the carry peak bound, so the paired screen retains none.
+
+| Pawn and first packet | Switch peak | Carry p95 | Carry peak |
+|---|---:|---:|---:|
+| 769 at 20487 | 25.42 → 0.88 | 2.92 → 2.98 | 4.04 → 4.66 |
+| 875 at 54074 | 26.25 → 1.53 | 3.20 → 3.63 | 3.89 → 4.20 |
+| 492 at 114654 | 19.64 → 0.80 | 3.10 → 3.58 | 3.36 → 3.74 |
+| 814 at 126310 | 25.25 → 0.86 | 3.11 → 3.12 | 3.37 → 3.73 |
+
+The common-range comparison keeps the first trial's carry labels. The slower curves lower p95 on three of those ranges and raise it at 126310. The untouched captures match on the measured positions and step sizes across all four common ranges. At 20513 the largest left-ankle step rises from 1.67 to 4.66 while an idle/walk blend changes by 107 encoded counts. Original speed levels off at 111.8 units/s with little direction or view change. The 114665 and 126321 witnesses both occur as the masked AK draw contribution falls through 56, 36 and 16 counts, alongside changing lower-body blend weights. The source motion and recipe witnesses identify the time intervals for new controls. They leave the contribution of each layer to the measured step open.
+
+The native screen, common-range comparison and source motion are `native-comparison.json` (SHA256 `36F17BD3199235CA37158B6B56362A80FEB71D53E105C2E6FED5BD7AC812F18F`), `old-and-new-cadence-common-range.json` (SHA256 `C3CA533F6D09B23F875F02189332C368AEFE1CA40BED2642EDB7ED04685F3D7C`) and `peak-source-motion.json` (SHA256 `A837113CF27493DAC064555079288FEFEFA6B51EA755CB290B9908F44ED3963D`) in the same Dockcase directory. The 492,564,490-byte diagnostic demo was retired after both clients closed and the writer schedule and numeric evidence were verified.
+
+The other three failures have different limits. At 35985 and 158489 the same valid rifle locomotion prefix extends beyond the former 128-packet projection. The explicit 384-packet plan confirms source-held one-quarter cadence through 36127 and 158630. The earlier switch-peak failure at 158489 still requires a native solution. At 129099 the original AK-47 changes to an AWP while the rifle locomotion prefix continues and the weapon layer adds the draw. The held guard, rather than the prefix shape, stops the current planner at that boundary. The 384-packet plan is `independent-grounded-phase-plan-2000948-cadence4-extended-v1/result.json` (SHA256 `8818A3CC10CCA8ADBC6DF5516B032AEBDA9BB0D27BD78049854F3CCA7FD809E0`).
+
+The longer batch checks 319 paired native labels for pawn 814 at 35985 and pawn 951 at 158489. The first keeps its 2.50-unit switch and changes carry p95 from 2.98 to 3.42, with peak from 3.60 to 3.74. The second keeps its 2.92-unit switch and changes carry p95 from 3.09 to 3.61, with peak from 4.78 to 5.05. Both improve p95 relative to the earlier repairs on the common carry ranges. Both fail the full carry peak and p95 bounds, and pawn 951 still misses the switch bound. The build changes 284 ordinary packets, keeps every other frame exact, round-trips all 188,282 packets and preserves all 19,885 source events. See `independent-extended-grounded-repairs-2000948-v1/result.json` (SHA256 `ABB9B0EF56A27C395E6F75518DA053BC36ECF6DD0AE0B3F5EF8D1983C6CD4099`) and `native-comparison.json` (SHA256 `8181DDFC4634AF41507081E164BF2203594D2C5885B952D3094BE3106C9ECB27`).
+
+All four owned sessions close normally and save zero frames. Retiring the two rejected demo files returns 985,127,667 bytes to Dockcase. Both exact schedules, numerical captures and source witnesses remain. The ten-repair candidate stays current. Fifty-one focused tests pass. The remaining conversion and upgrade entry-point work stays open, including r22 and presentation.
+
+
 # Ten-repair candidate after the paired native screen
 
 The compiler can now take a complete paired screen and rebuild its passing additions. It verifies all eight decisions against the exact input batch. The output adds only pawn 492 at 124992–125081 to the nine retained windows. Its 90 changed packets match the tested batch inside that window. Every other frame matches the nine-window candidate. All 188,282 packets round-trip and all 19,885 events match.

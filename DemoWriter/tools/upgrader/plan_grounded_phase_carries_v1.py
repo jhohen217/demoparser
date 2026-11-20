@@ -152,6 +152,8 @@ def main(argv=None):
     parser.add_argument('--cadence-denominator', type=int, default=DEFAULT_CADENCE_DENOMINATOR,
                         help='The maximum correction rate as a reciprocal fraction of the recorded phase stride')
     parser.add_argument('--until-fade', action='store_true', help='Find a decoded, source-confirmed authored release')
+    parser.add_argument('--lookahead',type=int,choices=(LOOKAHEAD,FADE_LOOKAHEAD),
+                        help='Use a bounded extent already present in the source projection')
     args = parser.parse_args(argv)
     io.require(args.cadence_denominator >= 3, 'Cadence bound of one third or less required')
     fresh_directory(args.out)
@@ -166,8 +168,10 @@ def main(argv=None):
     admitted = sorted((r for r in witness['rows'] if steady_source_edge(r)), key=lambda r:(r['pawn'],r['tick']))
     io.require(window_edges==admitted and collection['input_edges']==len(witness['rows']),
                'Complete source-witnessed collection required')
-    lookahead = collection.get('lookahead', LOOKAHEAD) if args.until_fade else LOOKAHEAD
-    io.require(lookahead in (LOOKAHEAD, FADE_LOOKAHEAD), 'Bounded projected phase windows required')
+    projected_extent = collection.get('lookahead',LOOKAHEAD)
+    lookahead = args.lookahead or (projected_extent if args.until_fade else LOOKAHEAD)
+    io.require(projected_extent in (LOOKAHEAD,FADE_LOOKAHEAD) and lookahead <= projected_extent,
+               'Requested lookahead must fit the sealed phase projection')
     mapping_ref, resources = io.document(DEFAULT_PROFILE)
     mapping, tools = ResourceIndexMap(resources), Toolset()
     schemareader = witness['schemareader']
@@ -189,6 +193,8 @@ def main(argv=None):
                   cadence_denominator=args.cadence_denominator, counts=counts, rows=results, native_qualified=False)
     if args.until_fade:
         report.update(release_mode='fade', lookahead=lookahead)
+    elif args.lookahead:
+        report['lookahead'] = lookahead
     path = args.out/'result.json'
     with path.open('x',encoding='utf8',newline='\n') as stream:
         json.dump(report,stream,indent=2,allow_nan=False)
