@@ -21,6 +21,7 @@ from .dockcase_output_path_v1 import fresh_directory
 from .extract_legacy_timing_signals_v1 import role,SOURCE_TIMING_JSON_LIMIT
 from .installed_item_models_v1 import item_models
 from .legacy_ready_gun_seed_v1 import ready_gun_seed
+from . import legacy_ak_draw_drop_v1 as ak_draw_drop
 from . import legacy_draw_reload_v1 as draw_reload
 from . import legacy_aug_timing_v1 as aug_timing
 from . import legacy_primary_knife_clock_v1 as legacy_knife_clock
@@ -70,9 +71,12 @@ def trace_producer_matches(ref):
         sha256='DF4EB2B3C158BF8BE6B006D8B4B362EFE615B4F4D4C71F47D48BA1FAA76B5868')
     before_burst_redraw=dict(current,bytes=43297,
         sha256='169569EF1496ED1FE6B0E333D61CF71E99103253C9FB970F05AED2E8FC3AAAB9')
+    before_ak_drop_he_reload=dict(current,bytes=44710,
+        sha256='54A1823D3A1A87BED4947B47587C355768A334BEABE35C44ECF544C1A38AF2FC')
     return ref in (current,before_ssg08,before_economy_opening,before_armored_contacts,
                    before_proof_driven_contacts,before_primary_attacks,before_legacy_knife_clocks,
-                   before_glock_timing,before_draw_reload,before_shared_draw_reload,before_aug_scope,before_burst_redraw)
+                   before_glock_timing,before_draw_reload,before_shared_draw_reload,before_aug_scope,
+                   before_burst_redraw,before_ak_drop_he_reload)
 
 
 def append_span(spans,tick,status,reason):
@@ -99,6 +103,12 @@ def observed_burst_redraw(previous, state, hold, tick, observed):
     return (outgoing.get('m_iItemDefinitionIndex') in (7, 9)
             and weapon.get('m_bBurstMode') is True and type(ammo) is int and ammo == 20
             and weapon.get('m_bInReload') is False)
+
+
+def unchanged_inactive_he(previous, current):
+    return (previous == current and current.get('m_iItemDefinitionIndex') == 44
+            and current.get('m_bPinPulled') is False and current.get('m_bInReload') is False
+            and current.get('m_bRedraw') is False and current.get('m_fThrowTime') == 0)
 
 
 def error_code(error):
@@ -176,9 +186,12 @@ def main(argv=None):
     glock_burst_redraws = []
     draw_reloads = []
     aug_scope_edges = []
+    ak_draw_drops = []
+    he_reload_noops = []
     if legacy_viewmodel_supported:
         sequence_type = legacy_glock.glock_sequence_type(sequence_type)
         sequence_type = aug_timing.aug_sequence_type(sequence_type)
+        sequence_type = ak_draw_drop.ak_draw_drop_sequence_type(sequence_type)
     action_data=WeaponActionData(bank)
     classes,_=class_and_packet_index(signals['source']['path']);pawn_class=classes['CCSPlayerPawn']
     deletion_tools=Toolset()
@@ -380,6 +393,11 @@ def main(argv=None):
                             reason='knife_source_intent';examples.setdefault(reason,str(error))
                     if kind=='grenade' and tick in observed:
                         try:
+                            if (legacy_viewmodel_supported and action == 'reload' and tick - 1 in observed
+                                    and sequence is not None and sequence.kind == 'grenade'
+                                    and sequence.clock.mode == 'draw' and unchanged_inactive_he(old_fields, fields)):
+                                action = None
+                                he_reload_noops.append(dict(pawn=actor['pawn'],tick=tick,handle=state['handle']))
                             if action not in (None,'fire'):raise ValueError('Unexpected grenade action event')
                             action=grenade_intent(old_fields,fields)
                         except (ValueError,KeyError) as error:
@@ -511,6 +529,9 @@ def main(argv=None):
                 except(ValueError,KeyError)as error:
                     reason='gameplay_timestamp';examples.setdefault(reason,str(error));status='gap';sequence=None
             if status=='built_pending_native':
+                if row['outgoing_mode'] == 'restart_dropped_ak_draw':
+                    ak_draw_drops.append(dict(pawn=actor['pawn'],tick=tick,handle=state['handle'],
+                        outgoing_handle=previous['handle']))
                 if burst_redraw:
                     glock_burst_redraws.append(dict(pawn=actor['pawn'],tick=tick,handle=state['handle'],
                         previous_handle=previous['handle'],timestamp=timestamps[state['handle']]))
@@ -616,7 +637,9 @@ def main(argv=None):
         result['glock_burst_redraws'] = glock_burst_redraws
         result['draw_reloads'] = draw_reloads
         result['aug_scope_edges'] = aug_scope_edges
-        result['clock_sources'].extend(io.pin(module.__file__) for module in (legacy_glock,draw_reload,aug_timing))
+        result['ak_draw_drops'] = ak_draw_drops
+        result['he_reload_noops'] = he_reload_noops
+        result['clock_sources'].extend(io.pin(module.__file__) for module in (legacy_glock,draw_reload,aug_timing,ak_draw_drop))
     (args.out/'trace.json').write_text(json.dumps(result,indent=2)+'\n')
     print(json.dumps(dict(counts=dict(totals),gap_reasons=dict(reasons),gap_examples=examples)))
 

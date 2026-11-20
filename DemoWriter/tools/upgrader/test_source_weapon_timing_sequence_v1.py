@@ -1,6 +1,7 @@
 import unittest
 from unittest.mock import Mock, patch
 
+from .legacy_ak_draw_drop_v1 import ak_draw_drop_sequence_type
 from .source_weapon_timing_sequence_v1 import SourceWeaponTimingSequence
 from .test_source_action_timing_v1 import gun_fixture
 
@@ -26,6 +27,20 @@ def advance(sequence,tick=1,**values):
 
 
 class SourceWeaponTimingSequenceTests(unittest.TestCase):
+    def test_legacy_dropped_ak_reuses_draw_restart_only_on_the_measured_edge(self):
+        sequence, _ = fixture()
+        legacy = ak_draw_drop_sequence_type(SourceWeaponTimingSequence)(sequence.bank,
+            pawn_index=421, class_id=45, serial=671, interval=1/64, action_scale=1, empty_overlay_tracks=True)
+        legacy.weapon = 'weapon_ak47'
+        legacy.last = {'phase': 'draw'}
+        legacy.clock = Mock(first=100)
+        with patch.object(SourceWeaponTimingSequence, '_outgoing', return_value=(b'recipe', 'restart_owned_gun_draw')) as builder:
+            self.assertEqual(legacy._outgoing(121,'gun','dropped_outgoing',1000,None,'weapon_glock'),
+                             (b'recipe','restart_dropped_ak_draw'))
+            builder.assert_called_once_with(121,'gun','owned',1000,None,'weapon_glock')
+            legacy._outgoing(125,'gun','dropped_outgoing',1004,None,'weapon_glock')
+            self.assertEqual(builder.call_args.args[2], 'dropped_outgoing')
+
     def test_dropped_c4_draw_rule_only_applies_to_qualified_ak_switch(self):
         sequence,_=fixture()
         sequence.kind='c4'

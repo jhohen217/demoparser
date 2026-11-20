@@ -1,7 +1,7 @@
 import unittest
 
 from .build_legacy_timing_trace_v1 import append_span,feature_gap,error_code,knife_cooldown_without_fire,body_action_snapshot
-from .build_legacy_timing_trace_v1 import observed_burst_redraw
+from .build_legacy_timing_trace_v1 import observed_burst_redraw, unchanged_inactive_he
 from .extract_legacy_timing_signals_v1 import role
 from .source_knife_opening_v1 import legacy_spawn_seed, source_spawns
 
@@ -41,6 +41,16 @@ class LegacyTimingTraceTests(unittest.TestCase):
         for change in ({'m_iClip1': 19}, {'m_bBurstMode': False}, {'m_bInReload': True}):
             changed = dict(state, weapon=dict(weapon, **change))
             self.assertFalse(observed_burst_redraw(previous, changed, hold, 80, observed))
+
+    def test_legacy_he_reload_requires_unchanged_inactive_grenade_fields(self):
+        idle = dict(m_iItemDefinitionIndex=44, m_bPinPulled=False, m_bInReload=False,
+                    m_bRedraw=False, m_fThrowTime=0.0, m_hSequence=11)
+        self.assertTrue(unchanged_inactive_he(idle, dict(idle)))
+        self.assertFalse(unchanged_inactive_he(idle, dict(idle, m_hSequence=12)))
+        for change in ({'m_bPinPulled': True}, {'m_bInReload': True}, {'m_bRedraw': True},
+                       {'m_fThrowTime': 1.0}, {'m_iItemDefinitionIndex': 45}):
+            active = dict(idle, **change)
+            self.assertFalse(unchanged_inactive_he(active, dict(active)))
 
     def test_dead_null_and_live_owned_snapshots_have_distinct_roles(self):
         self.assertEqual(role(0xffffff,dict(m_iHealth=0,m_lifeState=2),None,100),'dead_no_weapon')
