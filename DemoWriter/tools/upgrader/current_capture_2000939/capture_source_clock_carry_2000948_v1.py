@@ -1,11 +1,12 @@
 """Prepare and measure a source-clock-admitted grounded carry in the independent match."""
 
 import argparse
-from collections import defaultdict
+from collections import Counter, defaultdict
 import json
 import math
 from pathlib import Path
 
+from ..build_phase_carry_window_v1 import ordered_repair_checkpoints
 from ..collect_grounded_phase_windows_v1 import FADE_LOOKAHEAD
 from ..current_capture_2000938 import destination_dockcase_v1 as io
 from ..current_toolset_v1 import Toolset
@@ -28,7 +29,7 @@ PAWN_FIELDS = ('m_iHealth', 'm_lifeState', 'm_hActiveWeapon', 'm_fFlags')
 WEAPON_FIELDS = ('m_iItemDefinitionIndex', 'm_nSubclassID', 'm_hOwnerEntity')
 
 
-def state(demo, pawn, handle, weapon_class, labels, out, tools, schema):
+def state(demo, pawn, handle, weapon_class, labels, out, tools, schema, checkpoint_ticks=()):
     classes, packets = class_and_packet_index(demo['path'])
     io.require(set(labels) <= set(packets), 'Probe labels missing from paired source/converted packets')
     roles = (('CCSPlayerPawn', pawn, PAWN_FIELDS), (weapon_class, handle, WEAPON_FIELDS))
@@ -40,16 +41,21 @@ def state(demo, pawn, handle, weapon_class, labels, out, tools, schema):
         queries.extend(dict(tick=t, entity_id=wire & 16383, class_id=class_id, serial=wire >> 14,
                             field_paths=list(paths.values())) for t in labels)
     out.write_text(json.dumps(dict(queries=queries)), encoding='utf8')
-    values = defaultdict(dict)
+    values, counts = defaultdict(dict), Counter()
     for row in run([str(tools.tool('audit-entity-fields')), demo['path'], str(out)], out.with_suffix('.log'), timeout=240):
         key = (row['tick'], row['entity_id'] | (row['serial'] << 14))
         field = lookup[row['class_id']][tuple(row['field_path'])]
-        io.require(field not in values[key] and row['tick'] in labels and key[1] in (pawn, handle),
+        value = scalar(row['value'])
+        io.require(row['tick'] in labels and key[1] in (pawn, handle) and
+                   (field not in values[key] or (row['tick'] in checkpoint_ticks and values[key][field] == value)),
                    'Exact living source/converted field required')
-        values[key][field] = scalar(row['value'])
+        values[key][field] = value
+        counts[key, field] += 1
     io.require(set(values) == {(t, wire) for t in labels for wire in (pawn, handle)} and
                all(values[t, pawn].keys() == set(PAWN_FIELDS) and values[t, handle].keys() == set(WEAPON_FIELDS) for t in labels),
                'Missing held state in the observation window')
+    io.require(all(n == (2 if tick in checkpoint_ticks else 1) for ((tick, _), _), n in counts.items()),
+               'Expected matching held state in both the ordinary and checkpoint snapshots')
     return values
 
 
@@ -74,15 +80,19 @@ def prepare(args):
     pawn_wire, handle = roster['pawn_wire_handle'], observation['held_weapon']
     io.require(pawn_wire == (pawn | (observation['serial'] << 14)), 'Source pawn generation differs')
     signals_ref, signals = document(args.signals)
-    io.require(signals['source'] == source and not set(signals['checkpoints']) & set(range(start, end + 1)),
-               'Matched source signals with no checkpoint inside probe required')
+    checkpoints = sorted(t for t in signals['checkpoints'] if start <= t <= end)
+    io.require(signals['source'] == source and
+               ordered_repair_checkpoints(source['path'], start, end) == checkpoints and
+               ordered_repair_checkpoints(parent['path'], start, end) == checkpoints,
+               'Matched source signals and ordered seek snapshots required')
     weapon = signals['weapon_generations'][str(handle)]
     io.require((weapon['entity'] | (weapon['serial'] << 14)) == handle, 'Exact weapon generation differs')
     labels = range(start, end + 1)
     args.out.mkdir()
     tools = Toolset()
     a, b = (state(demo, pawn_wire, handle, weapon['class_name'], labels, args.out / f'{role}.json',
-                  tools, witness['schemareader']['path']) for role, demo in (('source', source), ('parent', parent)))
+                  tools, witness['schemareader']['path'], checkpoints)
+            for role, demo in (('source', source), ('parent', parent)))
     native_item = a[start, handle]
     io.require(a == b and all(a[t, pawn_wire]['m_hActiveWeapon'] == handle and a[t, pawn_wire]['m_lifeState'] == 0 and
                               a[t, pawn_wire]['m_iHealth'] > 0 and a[t, handle] == native_item for t in labels) and
@@ -98,6 +108,13 @@ def prepare(args):
                     prior=plan_ref, signals=signals_ref, point=point, pawn=pawn, first=first, stop=stop,
                     paired_held_state=True, held_labels=len(labels), compared_cells=sum(map(len, a.values())),
                     queries=[io.pin(args.out / f'{role}.json') for role in ('source', 'parent')], source=source, parent=parent)
+    if checkpoints:
+        evidence['ordered_checkpoints'] = checkpoints
+        seek_labels = sorted({stop + 1} | {t + offset for t in checkpoints for offset in (-1, 0, 1, 2)})
+        evidence['checkpoint_probes'] = [
+            dict(point, tick=t, source_snapshot=a[t,pawn_wire], candidate_snapshot=b[t,pawn_wire])
+            for t in seek_labels if t in labels
+        ]
     for name, data in (('result.json', evidence), ('base-probe.json', dict(plan, points=points, covered_groups=groups,
                                                              source_class_subclass_groups=groups))):
         path = args.out / name
@@ -114,6 +131,10 @@ def observe(args):
                plan['point'] in base_doc['points'] and base_doc['candidate'] == plan['parent'],
                'Exact paired independent probe required')
     deps = [args.plan, base]
+    checkpoints = plan.get('ordered_checkpoints', [])
+    seek_points = plan.get('checkpoint_probes', []) if args.checkpoint_seeks else []
+    io.require(not args.checkpoint_seeks or (args.edit and checkpoints and seek_points),
+               'Checkpoint seek observation needs an audited edit and paired seek points')
     if args.edit:
         edit_ref, edit = document(args.edit)
         io.require(edit['original'] == plan['source'] and edit['parent'] == plan['parent'] and
@@ -122,10 +143,14 @@ def observe(args):
                    edit['checks']['all_target_bytes_slots_topologies_resident_verified'] and
                    edit['checks']['untouched_frames_byte_exact'] and edit['checks']['non_entity_messages_equal'] and
                    edit['checks']['events_preserved'] == 19885, 'Exact audited paired candidate required')
-        base = args.edited_probe or args.plan.with_name('edited-probe.json')
+        base = args.edited_probe or args.plan.with_name(
+            'checkpoint-seek-probe.json' if seek_points else 'edited-probe.json')
         io.ordinary_path(base.parent, (io.SCRATCH,))
         rebound = dict(base_doc, candidate=edit['candidate'], carry=edit_ref,
                        source_probe=base_ref, paired_plan=ref)
+        if seek_points:
+            io.require(edit.get('checkpoints') == checkpoints, 'Probe and edited snapshot labels differ')
+            rebound['points'] = sorted([*base_doc['points'], *seek_points], key=lambda p: (p['tick'], p['pawn']))
         if base.exists():
             io.require(document(base)[1] == rebound, 'Existing paired probe differs')
         else:
@@ -138,18 +163,26 @@ def observe(args):
              'observer_preroll_2000943_v1.py', 'follow_observer_target_v1.py', 'weapon_probe_schedule_2000943_v1.py')]
     deps += [scripts.parent / name for name in ('readonly_pose_metrics_v1.py', 'exact_seek_console_barrier_v1.py',
              'profiles/weapon_identity_2000948.json', 'profiles/observer_modes_2000948.json')]
-    # Fixed cadence produces 32 labels per wall second. Leave room for startup
-    # and the post-rejoin labels without increasing the capture for short probes.
-    span = plan['point']['end'] - plan['point']['start']
-    seconds = max(3.6, math.ceil((span + 16) * 10 / 32) / 10)
+    options = ['--source-weapon-plan', str(base), '--opening-tick', '0', '--fast', '--exact-seek',
+               '--seek-timescale', '.01', '--weapon-identity', '--paired-owner-inventory',
+               '--observer-modes', '3', '--fps-limit', '30', '--observer-preroll-ticks', '2', '--out', str(args.out)]
+    readers = {'identity': weapon_identity}
+    if seek_points:
+        from .capture_stock_recipe_version_ab_2000948_v1 import current_wire
+        options += ['--task-wire-state', '--task-wire-data', '--probe-ticks', *(str(p['tick']) for p in seek_points)]
+        readers['wire'] = current_wire
+        deps += [scripts / name for name in ('capture_stock_recipe_version_ab_2000948_v1.py',
+                                            'readonly_task_wire_state_2000943_v1.py')]
+    else:
+        span = plan['point']['end'] - plan['point']['start']
+        seconds = max(3.6, math.ceil((span + 16) * 10 / 32) / 10)
+        options += ['--probe-ticks', str(plan['point']['tick']), '--label-boundaries', '--gait-joints',
+                    '--run-timescale', '.125', '--fixed-frame-time', '.0078125', '--fixed-frame-time-during-run',
+                    '--run-sample-limit', '1500', '--run-seconds', str(seconds)]
     return capture(
-        ['--source-weapon-plan', str(base), '--probe-ticks', str(plan['point']['tick']), '--opening-tick', '0',
-         '--fast', '--exact-seek', '--seek-timescale', '.01', '--weapon-identity', '--paired-owner-inventory',
-         '--observer-modes', '3', '--fps-limit', '30', '--label-boundaries', '--gait-joints', '--run-timescale', '.125',
-         '--fixed-frame-time', '.0078125', '--fixed-frame-time-during-run', '--observer-preroll-ticks', '2',
-         '--run-sample-limit', '1500', '--run-seconds', str(seconds), '--out', str(args.out)], reader_class=OwnedReader,
+        options, reader_class=OwnedReader,
         observer_validator=validate_observer_modes, capture_family='2000948', adapter_source=Path(__file__),
-        adapter_dependencies=deps, task_readers={'identity': weapon_identity}, console_control=Control(1),
+        adapter_dependencies=deps, task_readers=readers, console_control=Control(1),
         exact_seek_waiter=wait_exact_seek, preroll_runner=advance_followed)
 
 
@@ -166,6 +199,7 @@ def main():
         play.add_argument('--' + name, type=Path, required=True)
     play.add_argument('--edit', type=Path)
     play.add_argument('--edited-probe', type=Path, help='Write a separate observer plan for another audited edit')
+    play.add_argument('--checkpoint-seeks', action='store_true', help='Read task bytes at the source-verified seek labels')
     args = parser.parse_args()
     if args.job == 'observe':
         io.require(not args.edited_probe or args.edit, 'A separate observer plan requires an audited edit')

@@ -12,14 +12,15 @@ from .current_capture_2000939.readonly_pose_2000948_v1 import CLIENT_SHA
 from .numeric_report_io_v1 import document
 
 
-def paired_run(path, demo, prediction):
+def paired_run(path, demo, prediction, *, fixed_cadence=True):
     ref, run = document(path)
     io.require(run['demo'] == demo and run['state'] == 'observations_collected' and not run['failures'] and
                run['modules']['client.dll']['sha256'] == CLIENT_SHA and run['demo_prediction_control']['actual'] == prediction and
                run['process_exit_code'] == run['frames_saved'] == run['process_memory_writes'] == 0 and
                not run['dll_injection'] and run['engine_function_calls'] == 0 and
                run['fps_limit'] == 30 and run['requested_observer_modes'] == [3] and
-               all(run[k] for k in ('frame_time_controls_restored', 'owned_process_closed', 'alias_removed',
+               (run['frame_time_controls_restored'] if fixed_cadence else run['fixed_frame_time'] is None) and
+               all(run[k] for k in ('owned_process_closed', 'alias_removed',
                                     'demo_prediction_control_restored', 'runtime_unchanged', 'source_unchanged')),
                'Matched native cadence and restored runtime required')
     return ref, run

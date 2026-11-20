@@ -10,7 +10,7 @@ import subprocess
 from .animtask_context_codec_2000943_v1 import decode
 from .audit_locomotion_bank_transitions_v1 import ROLES
 from .braking_blend_response_v1 import edit_blend, prepare as prepare_braking
-from .build_phase_carry_window_v1 import audit_window, shifted
+from .build_phase_carry_window_v1 import audit_window, ordered_repair_checkpoints, shifted
 from .build_r22_braking_probes_v1 import MAP_SHA256, WRITER_SHA256
 from .build_r22_running_phase_carry_probe_v1 import read_recipe
 from .collect_grounded_phase_windows_v1 import FADE_LOOKAHEAD, LOOKAHEAD, pose_row, steady_source_edge
@@ -212,6 +212,11 @@ def build(args):
     context = dict(mapping.context(2), recipe_version=2)
     classes, _ = class_and_packet_index(args.demo)
     class_id = classes['CCSPlayerPawn']
+    checkpoint_ticks = ordered_repair_checkpoints(args.demo, first - 2, stop) if args.until_fade else ()
+    if checkpoint_ticks:
+        io.require(args.source_cycle_proof and args.phase_plan and
+                   checkpoint_ticks == ordered_repair_checkpoints(witness['source']['path'], first - 2, stop),
+                   'Checkpoint repair requires matching source snapshot order and phase admission')
     admission = []
     source_cycle = None
     if getattr(args, 'source_cycle_proof', None):
@@ -324,7 +329,7 @@ def build(args):
     applied.check_returncode()
     output_ref = pin_demo(candidate)
     checks = audit_window(tools, args.demo, candidate, originals, targets, class_id, pawn, first, edit_stop,
-                          args.out, verify_restoration=True)
+                          args.out, verify_restoration=True, checkpoint_ticks=checkpoint_ticks)
     tools.check_unchanged()
     io.require(pin_demo(args.demo) == parent and pin_demo(candidate) == output_ref
                and pin_demo(witness['source']['path']) == witness['source']
@@ -340,6 +345,8 @@ def build(args):
                   admission=admission, diagnostic_only=True)
     if fade is not None:
         result['fade_release'] = fade
+    if checkpoint_ticks:
+        result['checkpoints'] = checkpoint_ticks
     if source_cycle is not None:
         result['source_cycle'] = source_cycle
     if braking is not None:

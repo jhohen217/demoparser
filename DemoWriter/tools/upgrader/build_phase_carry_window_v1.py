@@ -1,6 +1,7 @@
 """Test a locomotion phase carry through a complete run-to-jump window."""
 
 import argparse
+from collections import Counter, defaultdict
 import csv
 import json
 import mmap
@@ -23,7 +24,25 @@ from .plan_source_weapon_probes_v1 import class_and_packet_index
 from .task_resource_index_map_v2 import DEFAULT_PROFILE, ResourceIndexMap
 
 
-def verify_resident(tools, demo, targets, class_id, query):
+def ordered_repair_checkpoints(demo, first, last):
+    """Find checkpoint ticks with a unique ordinary packet immediately before the snapshot."""
+    occurrences = defaultdict(list)
+    with Path(demo).open('rb') as file, mmap.mmap(file.fileno(),0,access=mmap.ACCESS_READ) as data:
+        for ordinal, (_, command, tick, *_) in enumerate(wire.frames(data)):
+            kind = command & ~64
+            if first <= tick <= last and kind in (6, 7, 13):
+                occurrences[tick].append((ordinal, kind))
+    checkpoints = []
+    for tick, frames in occurrences.items():
+        if all(kind != 13 for _, kind in frames):
+            continue
+        io.require([kind for _, kind in frames] == [7, 13] and frames[0][0] + 1 == frames[1][0],
+                   f'Expected one ordinary packet followed by one checkpoint at {tick}')
+        checkpoints.append(tick)
+    return sorted(checkpoints)
+
+
+def verify_resident(tools, demo, targets, class_id, query, *, checkpoint_ticks=()):
     queries = [dict(tick=r['tick'], entity_id=r['pawn'], class_id=class_id, serial=r['serial'],
                     field_paths=[[9,35],[9,34],[9,33],[9,32,r['slot'],0]] +
                                 [[9,33,index] for index in range(len(r['payload']))]) for r in targets]
@@ -35,12 +54,13 @@ def verify_resident(tools, demo, targets, class_id, query):
             json.dump(request, stream)
     raw = subprocess.check_output([str(tools.tool('audit-entity-fields')), str(demo), str(query)], timeout=180)
     io.require(len(raw) < 32*1024**2, 'Bounded typed recipe audit required')
-    actual = {}
+    actual, occurrences = {}, Counter()
     for row in json.loads(raw):
         key = (row['tick'], row['entity_id'], row['class_id'], row['serial'], tuple(row['field_path']))
         value = row['value']
         io.require(key not in actual or actual[key] == value, 'Conflicting resident field values')
         actual[key] = value
+        occurrences[key] += 1
     expected = {}
     for row in targets:
         key = row['tick'], row['pawn'], class_id, row['serial']
@@ -52,6 +72,12 @@ def verify_resident(tools, demo, targets, class_id, query):
     mismatch = next((key for key,value in expected.items() if actual.get(key) != value), None)
     io.require(mismatch is None and actual.keys() == expected.keys(),
                f'Resident topology, version, slot or body differs at {mismatch}')
+    if checkpoint_ticks:
+        io.require(all(count == (2 if key[0] in checkpoint_ticks else 1)
+                       for key, count in occurrences.items()),
+                   'Every checkpoint field must match in both ordered snapshots')
+        return dict(fields=len(actual), query=io.pin(query), observations=sum(occurrences.values()),
+                    checkpoint_fields=sum(key[0] in checkpoint_ticks for key in actual))
     return dict(fields=len(actual), query=io.pin(query))
 
 
@@ -64,16 +90,21 @@ def changed_frames(parent, candidate):
 
 
 def audit_window(tools, parent, candidate, before, after, class_id, pawn, first, stop, out,
-                 *, verify_restoration=False):
+                 *, verify_restoration=False, checkpoint_ticks=()):
     resident = {
-        'base': verify_resident(tools, parent, before, class_id, out/'phase-base-readback.json'),
-        'edited': verify_resident(tools, candidate, after, class_id, out/'phase-edited-readback.json'),
+        'base': verify_resident(tools, parent, before, class_id, out/'phase-base-readback.json',
+                                checkpoint_ticks=checkpoint_ticks),
+        'edited': verify_resident(tools, candidate, after, class_id, out/'phase-edited-readback.json',
+                                  checkpoint_ticks=checkpoint_ticks),
     }
     changed, frame_count = check_envelope(parent,candidate,first)
-    expected_frames = [(7,t) for t in range(first,stop)]
+    expected_frames = [(kind,t) for t in range(first,stop)
+                       for kind in ((7,13) if t in checkpoint_ticks else (7,))]
     actual_frames = changed_frames(parent, candidate)
-    allowed = [expected_frames, expected_frames+[(7,stop)]] if verify_restoration else [expected_frames]
-    io.require(changed == len(actual_frames) and actual_frames in allowed,
+    restore_frames = {(7,stop), (13,stop)} if stop in checkpoint_ticks else {(7,stop)}
+    ordinary_changes = [frame for frame in actual_frames if not verify_restoration or frame not in restore_frames]
+    io.require(changed == len(actual_frames) and ordinary_changes == expected_frames and
+               len(set(actual_frames)) == len(actual_frames),
                'Only the exact intended packet frames may change')
     last = stop if verify_restoration else stop-1
     reader = tools.tool('demo-writer')
@@ -91,7 +122,8 @@ def audit_window(tools, parent, candidate, before, after, class_id, pawn, first,
         (out/(command+'.log')).write_bytes(result.stdout+result.stderr)
         result.check_returncode()
     return dict(all_target_bytes_slots_topologies_resident_verified=True, resident=resident,
-                events_preserved=len(original_events), changed_packet_kinds={7:changed}, frame_count=frame_count,
+                events_preserved=len(original_events), changed_packet_kinds=dict(Counter(k for k, _ in actual_frames)),
+                frame_count=frame_count,
                 untouched_frames_byte_exact=True, non_entity_messages_equal=True,
                 unchanged_fields_and_wire_bits_in_changed_frames=complement['base'])
 
