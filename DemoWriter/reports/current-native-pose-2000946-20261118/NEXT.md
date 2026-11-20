@@ -1,3 +1,13 @@
+# Independent AWP phase carry and stock takeoffs on 2000948
+
+The independent 14055 Nuke match reproduces the AWP bank reset on pawn 230 at publication 126861. The original pawn holds the same weapon and moves uphill at about 200 planar units per second. Forty edited publications carry the three locomotion sampler phases, including their wrap at 126889 and the six mixed jump ticks after 126895. The first all-jump publication at 126901 is unchanged. The scoped audit verifies complete target vectors, 7,421 non-target field writes in the edited packets, byte identity outside those frames, all 19,885 events and all 188,282 packet round-trips. It supersedes the interrupted full-match raw field stream.
+
+Two native repeats per input cover 67 contiguous displayed labels. The largest named-joint step across the bank change falls from 20.91–22.70 to 1.52–1.55 units. The corrected wrap measures 2.19–2.20 units. The takeoff step falls from 3.21–3.22 to 2.42–2.48, and the phase exit falls from 4.06–4.24 to 3.28–3.43. This independent result retains the separate r22 observation where the carry increased the later takeoff step.
+
+Three genuine SourceTV jumps with a held AWP verify stock version 65539 and a six-tick increase of the jump blend weights through 40, 80, 120, 159, 199 and 239. The ground phase continues at its measured stride after takeoff and drops out of the next recipe. The stock takeoff steps are 1.55–1.57 units. The stock controls are flat and nearer 190–199 units per second before takeoff. They support the lifecycle rule and leave exact slope and pose matching open.
+
+Thirty-seven focused tests passed. All owned native sessions closed cleanly and saved zero frames. Eight temporary exports or superseded control copies totaling 1,534,308 bytes were removed. The 492.5 MB independent edited demo stays on Dockcase for the next cross-check against the r22 takeoff regression. The genuine SourceTV recording and compact numeric reports remain reproducible. Production integration and promotion remain pending. See `INDEPENDENT_AWP_LOCOMOTION_PHASE_2000948.json`.
+
 # Steady-run locomotion phase and the following jump on 2000948
 
 The new census scans all 41,646 living r22 recipes on each conversion route and 1,258,879 living rows on the independent match. It recognizes 10,332, 10,278 and 357,072 unmasked three-sampler locomotion prefixes respectively. Among matching-direction bank changes with grounded converted rows and an unchanged source-held weapon, 10 of 14, 11 of 14 and 356 of 513 have a signed phase jump of at least 10,000 counts in absolute value. Both r22 routes reset at the Tec-9 and AWP transitions, including the route without the rebuilt body angles. The threshold selects diagnostics. It has no native pass meaning.

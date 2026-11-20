@@ -1,0 +1,3735 @@
+{
+  "schema": "independent-awp-locomotion-phase.2000948.v1",
+  "producer": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\summarize-independent-awp-phase-2000948-v1.py",
+    "bytes": 16364,
+    "sha256": "8D804B9A37693D3AC4B3F99B82F07309D3C8221DFF722E47EFB7C80664AD6DFF"
+  },
+  "client": "07103341BC9E0AE2C596B2929075C5094CB397D7E370EA00986C720ED72414E1",
+  "study": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-awp-phase-carry-2000948-v1\\result.json",
+    "bytes": 26422,
+    "sha256": "4BA6E77C7E07416AE9B4124AAF3D764B597821482443626E95D5C463B8AA7B30"
+  },
+  "current_build_r22_comparison": {
+    "path": "D:\\demoparser\\DemoWriter\\reports\\current-native-pose-2000946-20261118\\R22_STEADY_RUN_LOCOMOTION_PHASE_2000948.json",
+    "bytes": 55856,
+    "sha256": "4E2293A6B75E58F0CA8631AA33F8919923D6131793DF89D0F261F6797BFB38A4"
+  },
+  "held_reference": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-awp-phase-native-plan-2000948-v1\\held.json",
+    "bytes": 25827,
+    "sha256": "30CAA17D1D7B87059CF4F7A1F7FF69567D602804D8703D96E7E900980E64D0A9"
+  },
+  "native_protocol": {
+    "prediction": 1,
+    "fps": 30,
+    "rate": 0.125
+  },
+  "original_source_edge": {
+    "pawn": 230,
+    "serial": 594,
+    "tick": 126861,
+    "directions": [
+      "run_ne",
+      "walk_n",
+      "run_n"
+    ],
+    "banks": [
+      "pistol",
+      "rifle"
+    ],
+    "phase_delta": [
+      -27750,
+      -27750,
+      -27750
+    ],
+    "source_active_weapon": 5800525,
+    "version": [
+      2,
+      2
+    ],
+    "all_grounded": true,
+    "held_stable": true,
+    "speed_64hz": [
+      199.99952060642008,
+      200.00080844715754,
+      199.99957336380277,
+      199.99941674147436,
+      199.99958423571286,
+      200.00010990139802
+    ],
+    "velocities_64hz": [
+      [
+        199.67578125,
+        11.375
+      ],
+      [
+        199.63671875,
+        12.0625
+      ],
+      [
+        199.59375,
+        12.734375
+      ],
+      [
+        199.552734375,
+        13.359375
+      ],
+      [
+        199.51171875,
+        13.9609375
+      ],
+      [
+        199.47265625,
+        14.515625
+      ]
+    ],
+    "xyz": [
+      [
+        409.2132568359375,
+        -1599.1708984375,
+        -695.1536254882812
+      ],
+      [
+        412.33319091796875,
+        -1598.9931640625,
+        -693.0736694335938
+      ],
+      [
+        415.4525146484375,
+        -1598.8046875,
+        -690.9940795898438
+      ],
+      [
+        418.5711669921875,
+        -1598.605712890625,
+        -688.9149780273438
+      ],
+      [
+        421.6891784667969,
+        -1598.39697265625,
+        -686.8363037109375
+      ],
+      [
+        424.8065490722656,
+        -1598.1788330078125,
+        -684.758056640625
+      ],
+      [
+        427.9233093261719,
+        -1597.9520263671875,
+        -682.6802368164062
+      ]
+    ],
+    "eye_yaws": [
+      5.4962463,
+      5.6061096,
+      5.716324,
+      5.7712555,
+      5.826187,
+      5.9360504,
+      5.990982
+    ],
+    "body_yaws": [
+      5.344513,
+      5.445099,
+      5.54776,
+      5.6397705,
+      5.7228394,
+      5.812454,
+      5.8934784
+    ],
+    "sequence": [
+      {
+        "handle": 0,
+        "start": 1216.3438,
+        "fixed_cycle": 0.0
+      },
+      {
+        "handle": 0,
+        "start": 1216.3438,
+        "fixed_cycle": 0.0
+      },
+      {
+        "handle": 0,
+        "start": 1216.3438,
+        "fixed_cycle": 0.0
+      },
+      {
+        "handle": 0,
+        "start": 1216.3438,
+        "fixed_cycle": 0.0
+      },
+      {
+        "handle": 0,
+        "start": 1216.3438,
+        "fixed_cycle": 0.0
+      },
+      {
+        "handle": 0,
+        "start": 1216.3438,
+        "fixed_cycle": 0.0
+      },
+      {
+        "handle": 0,
+        "start": 1216.3438,
+        "fixed_cycle": 0.0
+      }
+    ],
+    "has_nonzero_source_fixed_cycle": false,
+    "has_source_sequence_change": false
+  },
+  "original_z_climb_across_six_ticks": 12.473388671875,
+  "publication_labels": {
+    "cutover": 126861,
+    "corrected_wrap": 126889,
+    "takeoff": 126895,
+    "phase_exit": 126901
+  },
+  "raw_phase_sequence": [
+    {
+      "tick": 126861,
+      "before": 1280,
+      "after": 30310
+    },
+    {
+      "tick": 126862,
+      "before": 2559,
+      "after": 31589
+    },
+    {
+      "tick": 126863,
+      "before": 3838,
+      "after": 32868
+    },
+    {
+      "tick": 126864,
+      "before": 5117,
+      "after": 34147
+    },
+    {
+      "tick": 126865,
+      "before": 6394,
+      "after": 35424
+    },
+    {
+      "tick": 126866,
+      "before": 7672,
+      "after": 36702
+    },
+    {
+      "tick": 126867,
+      "before": 8949,
+      "after": 37979
+    },
+    {
+      "tick": 126868,
+      "before": 10225,
+      "after": 39255
+    },
+    {
+      "tick": 126869,
+      "before": 11501,
+      "after": 40531
+    },
+    {
+      "tick": 126870,
+      "before": 12776,
+      "after": 41806
+    },
+    {
+      "tick": 126871,
+      "before": 14050,
+      "after": 43080
+    },
+    {
+      "tick": 126872,
+      "before": 15324,
+      "after": 44354
+    },
+    {
+      "tick": 126873,
+      "before": 16597,
+      "after": 45627
+    },
+    {
+      "tick": 126874,
+      "before": 17869,
+      "after": 46899
+    },
+    {
+      "tick": 126875,
+      "before": 19141,
+      "after": 48171
+    },
+    {
+      "tick": 126876,
+      "before": 20412,
+      "after": 49442
+    },
+    {
+      "tick": 126877,
+      "before": 21683,
+      "after": 50713
+    },
+    {
+      "tick": 126878,
+      "before": 22953,
+      "after": 51983
+    },
+    {
+      "tick": 126879,
+      "before": 24223,
+      "after": 53253
+    },
+    {
+      "tick": 126880,
+      "before": 25492,
+      "after": 54522
+    },
+    {
+      "tick": 126881,
+      "before": 26762,
+      "after": 55792
+    },
+    {
+      "tick": 126882,
+      "before": 28031,
+      "after": 57061
+    },
+    {
+      "tick": 126883,
+      "before": 29300,
+      "after": 58330
+    },
+    {
+      "tick": 126884,
+      "before": 30568,
+      "after": 59598
+    },
+    {
+      "tick": 126885,
+      "before": 31837,
+      "after": 60867
+    },
+    {
+      "tick": 126886,
+      "before": 33106,
+      "after": 62136
+    },
+    {
+      "tick": 126887,
+      "before": 34374,
+      "after": 63404
+    },
+    {
+      "tick": 126888,
+      "before": 35642,
+      "after": 64672
+    },
+    {
+      "tick": 126889,
+      "before": 36909,
+      "after": 403
+    },
+    {
+      "tick": 126890,
+      "before": 38176,
+      "after": 1670
+    },
+    {
+      "tick": 126891,
+      "before": 39443,
+      "after": 2937
+    },
+    {
+      "tick": 126892,
+      "before": 40711,
+      "after": 4205
+    },
+    {
+      "tick": 126893,
+      "before": 41979,
+      "after": 5473
+    },
+    {
+      "tick": 126894,
+      "before": 43247,
+      "after": 6741
+    },
+    {
+      "tick": 126895,
+      "before": 44516,
+      "after": 8010
+    },
+    {
+      "tick": 126896,
+      "before": 45785,
+      "after": 9279
+    },
+    {
+      "tick": 126897,
+      "before": 47054,
+      "after": 10548
+    },
+    {
+      "tick": 126898,
+      "before": 48322,
+      "after": 11816
+    },
+    {
+      "tick": 126899,
+      "before": 49591,
+      "after": 13085
+    },
+    {
+      "tick": 126900,
+      "before": 50860,
+      "after": 14354
+    }
+  ],
+  "runs": {
+    "base": [
+      {
+        "native": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-awp-phase-base-native-2000948-v1\\result.json",
+          "bytes": 1142991,
+          "sha256": "E023077873C54534083F75279F7D75FBEA3FB52D2B9109F048284BE36A397F51"
+        },
+        "plan": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-awp-phase-native-plan-2000948-v1\\plan.json",
+          "bytes": 40710,
+          "sha256": "7B52DF40B279E59655BCEF1E597BE2A950B0235C6F444BD60B02A664CFAF467D"
+        },
+        "running_observations": 563,
+        "measured_display_labels": [
+          126849,
+          126915
+        ],
+        "peak_named": 20.906489684756387,
+        "maximum_weapon_root_to_pawn_anchor_distance": 0.0006133957288281793,
+        "boundaries": {
+          "cutover": {
+            "126861": {
+              "world_root_step": 3.8123185128503083,
+              "root_relative_max_joint_step": 2.9900476984378286,
+              "root_relative_max_joint": "ankle_L",
+              "root_relative_max_bone_step": 4.09207478187052,
+              "root_relative_max_bone": "eye_target",
+              "root_relative_max_joint_angle_degrees": 10.547416172929285,
+              "root_relative_max_angle_degrees": 11.073582203625229
+            },
+            "126862": {
+              "world_root_step": 3.7534513546463897,
+              "root_relative_max_joint_step": 20.906489684756387,
+              "root_relative_max_joint": "ankle_L",
+              "root_relative_max_bone_step": 26.683718125340434,
+              "root_relative_max_bone": "ball_L",
+              "root_relative_max_joint_angle_degrees": 85.40301722699084,
+              "root_relative_max_angle_degrees": 87.10350177989946
+            }
+          },
+          "corrected_wrap": {
+            "126889": {
+              "world_root_step": 3.173813346388228,
+              "root_relative_max_joint_step": 2.867560247924739,
+              "root_relative_max_joint": "ankle_L",
+              "root_relative_max_bone_step": 3.0740522333034312,
+              "root_relative_max_bone": "finger_ring_2_L",
+              "root_relative_max_joint_angle_degrees": 16.748077957194596,
+              "root_relative_max_angle_degrees": 16.74809410201344
+            },
+            "126890": {
+              "world_root_step": 3.173813346388228,
+              "root_relative_max_joint_step": 2.896269259837643,
+              "root_relative_max_joint": "ankle_L",
+              "root_relative_max_bone_step": 2.9035044551187417,
+              "root_relative_max_bone": "ball_L",
+              "root_relative_max_joint_angle_degrees": 18.135659770343675,
+              "root_relative_max_angle_degrees": 18.135669035466712
+            }
+          },
+          "takeoff": {
+            "126895": {
+              "world_root_step": 3.1543031279085616,
+              "root_relative_max_joint_step": 2.0633527131603535,
+              "root_relative_max_joint": "ankle_R",
+              "root_relative_max_bone_step": 2.729475427041184,
+              "root_relative_max_bone": "finger_middle_2_L",
+              "root_relative_max_joint_angle_degrees": 9.776841227022812,
+              "root_relative_max_angle_degrees": 9.776841227022812
+            },
+            "126896": {
+              "world_root_step": 5.5272362904161865,
+              "root_relative_max_joint_step": 3.220787008452936,
+              "root_relative_max_joint": "leg_lower_L",
+              "root_relative_max_bone_step": 4.141076411176537,
+              "root_relative_max_bone": "eye_target",
+              "root_relative_max_joint_angle_degrees": 16.323565820229522,
+              "root_relative_max_angle_degrees": 16.323565820229522
+            }
+          },
+          "phase_exit": {
+            "126901": {
+              "world_root_step": 4.858262613976213,
+              "root_relative_max_joint_step": 4.239364258942168,
+              "root_relative_max_joint": "ankle_L",
+              "root_relative_max_bone_step": 5.156765962059722,
+              "root_relative_max_bone": "ball_R",
+              "root_relative_max_joint_angle_degrees": 16.565588568640095,
+              "root_relative_max_angle_degrees": 67.78485243614175
+            },
+            "126902": {
+              "world_root_step": 4.714344972097998,
+              "root_relative_max_joint_step": 1.9122071729718084,
+              "root_relative_max_joint": "ankle_R",
+              "root_relative_max_bone_step": 2.6278971595303595,
+              "root_relative_max_bone": "ball_R",
+              "root_relative_max_joint_angle_degrees": 7.517895206293537,
+              "root_relative_max_angle_degrees": 24.67892159536683
+            }
+          }
+        },
+        "samples": {
+          "126849": {},
+          "126850": {
+            "world_root_step": 3.286259508453817,
+            "root_relative_max_joint_step": 1.7553121226181096,
+            "root_relative_max_joint": "ankle_L",
+            "root_relative_max_bone_step": 2.8005050349830203,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 11.726043183818245,
+            "root_relative_max_angle_degrees": 11.726043183818245
+          },
+          "126851": {
+            "world_root_step": 3.814309359671993,
+            "root_relative_max_joint_step": 1.650862731415026,
+            "root_relative_max_joint": "ankle_L",
+            "root_relative_max_bone_step": 3.639093713332767,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 7.375008782672656,
+            "root_relative_max_angle_degrees": 11.815935555454743
+          },
+          "126852": {
+            "world_root_step": 3.755466293444662,
+            "root_relative_max_joint_step": 1.583287874678527,
+            "root_relative_max_joint": "ankle_L",
+            "root_relative_max_bone_step": 2.3874427892284222,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 7.196503322162085,
+            "root_relative_max_angle_degrees": 12.985921466395649
+          },
+          "126853": {
+            "world_root_step": 3.7553467761541865,
+            "root_relative_max_joint_step": 0.9505280886068512,
+            "root_relative_max_joint": "ankle_L",
+            "root_relative_max_bone_step": 1.780417522148826,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 5.291758705005947,
+            "root_relative_max_angle_degrees": 17.801664068385612
+          },
+          "126854": {
+            "world_root_step": 3.813841109001803,
+            "root_relative_max_joint_step": 0.7008567445461334,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 1.3680997398098058,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 5.059987523857522,
+            "root_relative_max_angle_degrees": 14.423031390306834
+          },
+          "126855": {
+            "world_root_step": 3.7549858188266128,
+            "root_relative_max_joint_step": 0.8550921916093223,
+            "root_relative_max_joint": "leg_lower_R",
+            "root_relative_max_bone_step": 0.9341271527130448,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 3.8309053493198917,
+            "root_relative_max_angle_degrees": 11.103610926947594
+          },
+          "126856": {
+            "world_root_step": 3.8134438473010084,
+            "root_relative_max_joint_step": 1.0084452449006074,
+            "root_relative_max_joint": "leg_lower_R",
+            "root_relative_max_bone_step": 1.337046649053026,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 3.0993909069744383,
+            "root_relative_max_angle_degrees": 9.216116386547489
+          },
+          "126857": {
+            "world_root_step": 3.754586785407719,
+            "root_relative_max_joint_step": 1.0253201186897054,
+            "root_relative_max_joint": "leg_lower_R",
+            "root_relative_max_bone_step": 3.149991643523438,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 3.1557578617908475,
+            "root_relative_max_angle_degrees": 5.421035079757826
+          },
+          "126858": {
+            "world_root_step": 3.813001225015128,
+            "root_relative_max_joint_step": 1.3994135253832722,
+            "root_relative_max_joint": "leg_lower_R",
+            "root_relative_max_bone_step": 3.1955868742815245,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 4.2887995852642,
+            "root_relative_max_angle_degrees": 4.2971850888716805
+          },
+          "126859": {
+            "world_root_step": 3.7541602809904973,
+            "root_relative_max_joint_step": 1.3581155434553207,
+            "root_relative_max_joint": "leg_lower_R",
+            "root_relative_max_bone_step": 3.388196312645127,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 4.246118366091946,
+            "root_relative_max_angle_degrees": 4.250806858992074
+          },
+          "126860": {
+            "world_root_step": 3.8125238897843428,
+            "root_relative_max_joint_step": 1.5133247647090589,
+            "root_relative_max_joint": "leg_lower_R",
+            "root_relative_max_bone_step": 4.947119850524681,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 4.785420451806926,
+            "root_relative_max_angle_degrees": 4.785420535165525
+          },
+          "126861": {
+            "world_root_step": 3.8123185128503083,
+            "root_relative_max_joint_step": 2.9900476984378286,
+            "root_relative_max_joint": "ankle_L",
+            "root_relative_max_bone_step": 4.09207478187052,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 10.547416172929285,
+            "root_relative_max_angle_degrees": 11.073582203625229
+          },
+          "126862": {
+            "world_root_step": 3.7534513546463897,
+            "root_relative_max_joint_step": 20.906489684756387,
+            "root_relative_max_joint": "ankle_L",
+            "root_relative_max_bone_step": 26.683718125340434,
+            "root_relative_max_bone": "ball_L",
+            "root_relative_max_joint_angle_degrees": 85.40301722699084,
+            "root_relative_max_angle_degrees": 87.10350177989946
+          },
+          "126863": {
+            "world_root_step": 3.7531625665252415,
+            "root_relative_max_joint_step": 2.5953844718095223,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 2.9213404480363865,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 7.4735492203797245,
+            "root_relative_max_angle_degrees": 7.4735492203797245
+          },
+          "126864": {
+            "world_root_step": 3.7529501496272597,
+            "root_relative_max_joint_step": 2.6279880850125616,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 3.69582260757709,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 7.94922433158007,
+            "root_relative_max_angle_degrees": 13.269149908003502
+          },
+          "126865": {
+            "world_root_step": 3.7526957240198406,
+            "root_relative_max_joint_step": 2.6230890443860044,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 2.72671010356128,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 7.992740297688432,
+            "root_relative_max_angle_degrees": 33.21848955758355
+          },
+          "126866": {
+            "world_root_step": 3.7524911970261483,
+            "root_relative_max_joint_step": 2.573190564174823,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 2.7364177367449467,
+            "root_relative_max_bone": "ball_L",
+            "root_relative_max_joint_angle_degrees": 8.624932220420371,
+            "root_relative_max_angle_degrees": 46.485262247521234
+          },
+          "126867": {
+            "world_root_step": 3.7522808231698126,
+            "root_relative_max_joint_step": 2.4854120345432062,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 2.7645679301865296,
+            "root_relative_max_bone": "ball_R",
+            "root_relative_max_joint_angle_degrees": 9.543387511096265,
+            "root_relative_max_angle_degrees": 18.591874569501638
+          },
+          "126868": {
+            "world_root_step": 3.752028259610274,
+            "root_relative_max_joint_step": 2.496604359975906,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 2.8004307372585084,
+            "root_relative_max_bone": "ball_R",
+            "root_relative_max_joint_angle_degrees": 9.417850055333759,
+            "root_relative_max_angle_degrees": 12.175230249235113
+          },
+          "126869": {
+            "world_root_step": 3.7519012459499885,
+            "root_relative_max_joint_step": 2.3322965772371362,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 2.8440654558540843,
+            "root_relative_max_bone": "ball_R",
+            "root_relative_max_joint_angle_degrees": 9.052158327604225,
+            "root_relative_max_angle_degrees": 17.15445779059684
+          },
+          "126870": {
+            "world_root_step": 3.8102248109255665,
+            "root_relative_max_joint_step": 2.2502345946576994,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 2.853573172463993,
+            "root_relative_max_bone": "ball_R",
+            "root_relative_max_joint_angle_degrees": 8.71925432239832,
+            "root_relative_max_angle_degrees": 16.435560592345006
+          },
+          "126871": {
+            "world_root_step": 3.75149309762615,
+            "root_relative_max_joint_step": 2.0447380699251485,
+            "root_relative_max_joint": "ankle_L",
+            "root_relative_max_bone_step": 2.4430053433104337,
+            "root_relative_max_bone": "ball_R",
+            "root_relative_max_joint_angle_degrees": 11.579101853767133,
+            "root_relative_max_angle_degrees": 14.752044966017706
+          },
+          "126872": {
+            "world_root_step": 3.8099180159202226,
+            "root_relative_max_joint_step": 2.0400242292180577,
+            "root_relative_max_joint": "ankle_L",
+            "root_relative_max_bone_step": 2.4164413568530803,
+            "root_relative_max_bone": "ball_R",
+            "root_relative_max_joint_angle_degrees": 13.728637477396099,
+            "root_relative_max_angle_degrees": 16.199004696169975
+          },
+          "126873": {
+            "world_root_step": 3.751129262488108,
+            "root_relative_max_joint_step": 1.9002693402746607,
+            "root_relative_max_joint": "ankle_L",
+            "root_relative_max_bone_step": 2.1178489162146783,
+            "root_relative_max_bone": "ball_L",
+            "root_relative_max_joint_angle_degrees": 11.285210495239603,
+            "root_relative_max_angle_degrees": 15.64563019936622
+          },
+          "126874": {
+            "world_root_step": 3.7510208746992317,
+            "root_relative_max_joint_step": 1.6228078425177765,
+            "root_relative_max_joint": "ankle_L",
+            "root_relative_max_bone_step": 1.776175809816384,
+            "root_relative_max_bone": "ball_L",
+            "root_relative_max_joint_angle_degrees": 7.251262019529794,
+            "root_relative_max_angle_degrees": 14.262168545954003
+          },
+          "126875": {
+            "world_root_step": 3.3406243761640133,
+            "root_relative_max_joint_step": 1.3955295311607891,
+            "root_relative_max_joint": "ankle_L",
+            "root_relative_max_bone_step": 1.538692079766043,
+            "root_relative_max_bone": "ball_L",
+            "root_relative_max_joint_angle_degrees": 5.937822685030788,
+            "root_relative_max_angle_degrees": 10.536985869797858
+          },
+          "126876": {
+            "world_root_step": 3.7507371679582784,
+            "root_relative_max_joint_step": 0.7519673205289558,
+            "root_relative_max_joint": "ankle_L",
+            "root_relative_max_bone_step": 1.1132987036716602,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 5.11211710698646,
+            "root_relative_max_angle_degrees": 12.390092332135474
+          },
+          "126877": {
+            "world_root_step": 3.7506767382539126,
+            "root_relative_max_joint_step": 0.8136575743441128,
+            "root_relative_max_joint": "hand_L",
+            "root_relative_max_bone_step": 1.969620098685611,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 4.656633833548977,
+            "root_relative_max_angle_degrees": 19.024229446993672
+          },
+          "126878": {
+            "world_root_step": 3.8091547431798,
+            "root_relative_max_joint_step": 0.8949344071790192,
+            "root_relative_max_joint": "leg_lower_R",
+            "root_relative_max_bone_step": 1.2270266845817497,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 3.954297043617774,
+            "root_relative_max_angle_degrees": 18.381842529654513
+          },
+          "126879": {
+            "world_root_step": 3.8091196676418635,
+            "root_relative_max_joint_step": 0.9952944611435117,
+            "root_relative_max_joint": "leg_lower_R",
+            "root_relative_max_bone_step": 2.0341273771419743,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 3.199050454343454,
+            "root_relative_max_angle_degrees": 10.51934095893696
+          },
+          "126880": {
+            "world_root_step": 3.7503469296748713,
+            "root_relative_max_joint_step": 1.069239493162154,
+            "root_relative_max_joint": "leg_lower_R",
+            "root_relative_max_bone_step": 1.0920553669113289,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 3.315448827250434,
+            "root_relative_max_angle_degrees": 9.868010473632932
+          },
+          "126881": {
+            "world_root_step": 3.808924354973866,
+            "root_relative_max_joint_step": 1.3644325414787415,
+            "root_relative_max_joint": "leg_lower_R",
+            "root_relative_max_bone_step": 1.3644325414787415,
+            "root_relative_max_bone": "leg_lower_R",
+            "root_relative_max_joint_angle_degrees": 4.221992018439125,
+            "root_relative_max_angle_degrees": 4.221993807404538
+          },
+          "126882": {
+            "world_root_step": 3.808863569629959,
+            "root_relative_max_joint_step": 1.3735424882698009,
+            "root_relative_max_joint": "leg_lower_R",
+            "root_relative_max_bone_step": 1.3735424882698009,
+            "root_relative_max_bone": "leg_lower_R",
+            "root_relative_max_joint_angle_degrees": 4.320540161055082,
+            "root_relative_max_angle_degrees": 4.3205401717786325
+          },
+          "126883": {
+            "world_root_step": 3.75023717788339,
+            "root_relative_max_joint_step": 1.4813797422530597,
+            "root_relative_max_joint": "leg_lower_R",
+            "root_relative_max_bone_step": 1.5994899546347043,
+            "root_relative_max_bone": "ball_R",
+            "root_relative_max_joint_angle_degrees": 4.706234441264939,
+            "root_relative_max_angle_degrees": 4.706234441264939
+          },
+          "126884": {
+            "world_root_step": 3.808750587192951,
+            "root_relative_max_joint_step": 1.5138914415518308,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 1.695228815801613,
+            "root_relative_max_bone": "ball_R",
+            "root_relative_max_joint_angle_degrees": 4.791300186413566,
+            "root_relative_max_angle_degrees": 4.791305278657886
+          },
+          "126885": {
+            "world_root_step": 3.80919256148984,
+            "root_relative_max_joint_step": 1.8190700802078252,
+            "root_relative_max_joint": "ankle_L",
+            "root_relative_max_bone_step": 2.07335271127454,
+            "root_relative_max_bone": "ball_L",
+            "root_relative_max_joint_angle_degrees": 5.128029892687805,
+            "root_relative_max_angle_degrees": 5.3658053177888805
+          },
+          "126886": {
+            "world_root_step": 2.9344096515872358,
+            "root_relative_max_joint_step": 2.0402929863370534,
+            "root_relative_max_joint": "ankle_L",
+            "root_relative_max_bone_step": 2.3238701088059734,
+            "root_relative_max_bone": "ball_L",
+            "root_relative_max_joint_angle_degrees": 6.122013487650525,
+            "root_relative_max_angle_degrees": 6.534434768233093
+          },
+          "126887": {
+            "world_root_step": 3.173849220939364,
+            "root_relative_max_joint_step": 2.5080176164473924,
+            "root_relative_max_joint": "ankle_L",
+            "root_relative_max_bone_step": 2.7478381845635447,
+            "root_relative_max_bone": "ball_L",
+            "root_relative_max_joint_angle_degrees": 10.478890812942455,
+            "root_relative_max_angle_degrees": 10.721145487736093
+          },
+          "126888": {
+            "world_root_step": 3.1250146579398663,
+            "root_relative_max_joint_step": 2.873370349372623,
+            "root_relative_max_joint": "ankle_L",
+            "root_relative_max_bone_step": 2.9922607497593487,
+            "root_relative_max_bone": "finger_ring_2_L",
+            "root_relative_max_joint_angle_degrees": 15.853538089959335,
+            "root_relative_max_angle_degrees": 15.85354565501034
+          },
+          "126889": {
+            "world_root_step": 3.173813346388228,
+            "root_relative_max_joint_step": 2.867560247924739,
+            "root_relative_max_joint": "ankle_L",
+            "root_relative_max_bone_step": 3.0740522333034312,
+            "root_relative_max_bone": "finger_ring_2_L",
+            "root_relative_max_joint_angle_degrees": 16.748077957194596,
+            "root_relative_max_angle_degrees": 16.74809410201344
+          },
+          "126890": {
+            "world_root_step": 3.173813346388228,
+            "root_relative_max_joint_step": 2.896269259837643,
+            "root_relative_max_joint": "ankle_L",
+            "root_relative_max_bone_step": 2.9035044551187417,
+            "root_relative_max_bone": "ball_L",
+            "root_relative_max_joint_angle_degrees": 18.135659770343675,
+            "root_relative_max_angle_degrees": 18.135669035466712
+          },
+          "126891": {
+            "world_root_step": 3.1738252283229813,
+            "root_relative_max_joint_step": 2.9399671338775604,
+            "root_relative_max_joint": "ankle_L",
+            "root_relative_max_bone_step": 2.96954983669423,
+            "root_relative_max_bone": "ball_L",
+            "root_relative_max_joint_angle_degrees": 17.260516918071808,
+            "root_relative_max_angle_degrees": 17.260523421786047
+          },
+          "126892": {
+            "world_root_step": 3.173843194192178,
+            "root_relative_max_joint_step": 2.8660591724680344,
+            "root_relative_max_joint": "ankle_L",
+            "root_relative_max_bone_step": 3.052964988478544,
+            "root_relative_max_bone": "finger_middle_2_L",
+            "root_relative_max_joint_angle_degrees": 15.193402909147501,
+            "root_relative_max_angle_degrees": 15.316065204780132
+          },
+          "126893": {
+            "world_root_step": 3.1249415040501796,
+            "root_relative_max_joint_step": 2.813615079423052,
+            "root_relative_max_joint": "ankle_L",
+            "root_relative_max_bone_step": 3.027584553027654,
+            "root_relative_max_bone": "ball_L",
+            "root_relative_max_joint_angle_degrees": 13.69951088988353,
+            "root_relative_max_angle_degrees": 13.787200941997941
+          },
+          "126894": {
+            "world_root_step": 3.1738919418961573,
+            "root_relative_max_joint_step": 2.655881935837837,
+            "root_relative_max_joint": "ankle_L",
+            "root_relative_max_bone_step": 3.0062167468559426,
+            "root_relative_max_bone": "ball_R",
+            "root_relative_max_joint_angle_degrees": 9.341613567340955,
+            "root_relative_max_angle_degrees": 9.439287278690623
+          },
+          "126895": {
+            "world_root_step": 3.1543031279085616,
+            "root_relative_max_joint_step": 2.0633527131603535,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 2.729475427041184,
+            "root_relative_max_bone": "finger_middle_2_L",
+            "root_relative_max_joint_angle_degrees": 9.776841227022812,
+            "root_relative_max_angle_degrees": 9.776841227022812
+          },
+          "126896": {
+            "world_root_step": 5.5272362904161865,
+            "root_relative_max_joint_step": 3.220787008452936,
+            "root_relative_max_joint": "leg_lower_L",
+            "root_relative_max_bone_step": 4.141076411176537,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 16.323565820229522,
+            "root_relative_max_angle_degrees": 16.323565820229522
+          },
+          "126897": {
+            "world_root_step": 5.360951324243269,
+            "root_relative_max_joint_step": 3.692017133463111,
+            "root_relative_max_joint": "leg_lower_L",
+            "root_relative_max_bone_step": 3.692017133463111,
+            "root_relative_max_bone": "leg_lower_L",
+            "root_relative_max_joint_angle_degrees": 11.54891501245017,
+            "root_relative_max_angle_degrees": 15.706275974265742
+          },
+          "126898": {
+            "world_root_step": 5.2792161151383645,
+            "root_relative_max_joint_step": 4.2575095239512875,
+            "root_relative_max_joint": "leg_lower_L",
+            "root_relative_max_bone_step": 5.071155629715621,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 13.868975030712793,
+            "root_relative_max_angle_degrees": 14.11310785026318
+          },
+          "126899": {
+            "world_root_step": 5.06912954759442,
+            "root_relative_max_joint_step": 4.684520326736961,
+            "root_relative_max_joint": "leg_lower_L",
+            "root_relative_max_bone_step": 4.726478781234564,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 15.521373853880311,
+            "root_relative_max_angle_degrees": 15.536718188406015
+          },
+          "126900": {
+            "world_root_step": 4.399483688430146,
+            "root_relative_max_joint_step": 3.9310492173452247,
+            "root_relative_max_joint": "ankle_L",
+            "root_relative_max_bone_step": 4.456395243447268,
+            "root_relative_max_bone": "ball_R",
+            "root_relative_max_joint_angle_degrees": 14.046359450961583,
+            "root_relative_max_angle_degrees": 44.263584165592995
+          },
+          "126901": {
+            "world_root_step": 4.858262613976213,
+            "root_relative_max_joint_step": 4.239364258942168,
+            "root_relative_max_joint": "ankle_L",
+            "root_relative_max_bone_step": 5.156765962059722,
+            "root_relative_max_bone": "ball_R",
+            "root_relative_max_joint_angle_degrees": 16.565588568640095,
+            "root_relative_max_angle_degrees": 67.78485243614175
+          },
+          "126902": {
+            "world_root_step": 4.714344972097998,
+            "root_relative_max_joint_step": 1.9122071729718084,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 2.6278971595303595,
+            "root_relative_max_bone": "ball_R",
+            "root_relative_max_joint_angle_degrees": 7.517895206293537,
+            "root_relative_max_angle_degrees": 24.67892159536683
+          },
+          "126903": {
+            "world_root_step": 4.495744987055572,
+            "root_relative_max_joint_step": 1.2219498077705973,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 1.490894479347255,
+            "root_relative_max_bone": "finger_ring_2_L",
+            "root_relative_max_joint_angle_degrees": 5.391569517922158,
+            "root_relative_max_angle_degrees": 5.391569517922158
+          },
+          "126904": {
+            "world_root_step": 4.429993504932935,
+            "root_relative_max_joint_step": 1.3047285087787697,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 1.9682495080847975,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 4.853884916997292,
+            "root_relative_max_angle_degrees": 4.853884916997292
+          },
+          "126905": {
+            "world_root_step": 4.224330503136553,
+            "root_relative_max_joint_step": 1.3343130581886034,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 2.822214597858269,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 4.663718005266543,
+            "root_relative_max_angle_degrees": 4.663718005266543
+          },
+          "126906": {
+            "world_root_step": 4.155360853214801,
+            "root_relative_max_joint_step": 1.3809873530202386,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 2.055567115533095,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 4.436315341748807,
+            "root_relative_max_angle_degrees": 4.436315341748807
+          },
+          "126907": {
+            "world_root_step": 3.9754414153811375,
+            "root_relative_max_joint_step": 1.3213985477770434,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 3.832225720689631,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 4.140485517867927,
+            "root_relative_max_angle_degrees": 4.206275171255075
+          },
+          "126908": {
+            "world_root_step": 3.9236531975785467,
+            "root_relative_max_joint_step": 1.3698678793843353,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 3.9659485735822657,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 4.329494626141719,
+            "root_relative_max_angle_degrees": 4.3862398023401985
+          },
+          "126909": {
+            "world_root_step": 3.752067691755637,
+            "root_relative_max_joint_step": 1.2923933174296078,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 4.800241487794428,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 4.630917443619439,
+            "root_relative_max_angle_degrees": 4.702724042183331
+          },
+          "126910": {
+            "world_root_step": 3.655640531446758,
+            "root_relative_max_joint_step": 1.3134273306332718,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 4.836621205349451,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 4.633954463599581,
+            "root_relative_max_angle_degrees": 5.222222394259139
+          },
+          "126911": {
+            "world_root_step": 3.6152149717200777,
+            "root_relative_max_joint_step": 1.202372646069068,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 5.0381932113394265,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 4.7462549804613285,
+            "root_relative_max_angle_degrees": 8.770839861433464
+          },
+          "126912": {
+            "world_root_step": 3.4795137506973655,
+            "root_relative_max_joint_step": 1.1933608269036482,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 5.791057441689704,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 4.690221574385064,
+            "root_relative_max_angle_degrees": 8.806633005613811
+          },
+          "126913": {
+            "world_root_step": 3.4553357363074215,
+            "root_relative_max_joint_step": 1.0346986246065344,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 5.708022364584726,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 5.134207075213972,
+            "root_relative_max_angle_degrees": 11.057508378878055
+          },
+          "126914": {
+            "world_root_step": 3.3371001212094344,
+            "root_relative_max_joint_step": 1.0026359827585687,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 4.062876624514623,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 5.048781721877067,
+            "root_relative_max_angle_degrees": 11.06806883770147
+          },
+          "126915": {
+            "world_root_step": 2.9327670378862805,
+            "root_relative_max_joint_step": 0.7883264882317002,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 5.659192793031528,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 4.760414005813081,
+            "root_relative_max_angle_degrees": 10.597193105071975
+          }
+        }
+      },
+      {
+        "native": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-awp-phase-base-native-2000948-v2\\result.json",
+          "bytes": 1148453,
+          "sha256": "C26CDF42078B513707B10846B99448D876F8D66C9AA7B50386CA0DA058F48D50"
+        },
+        "plan": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-awp-phase-native-plan-2000948-v1\\plan.json",
+          "bytes": 40710,
+          "sha256": "7B52DF40B279E59655BCEF1E597BE2A950B0235C6F444BD60B02A664CFAF467D"
+        },
+        "running_observations": 563,
+        "measured_display_labels": [
+          126849,
+          126915
+        ],
+        "peak_named": 22.6999604652923,
+        "maximum_weapon_root_to_pawn_anchor_distance": 4.488873327431386,
+        "boundaries": {
+          "cutover": {
+            "126861": {
+              "world_root_step": 3.7537240039715725,
+              "root_relative_max_joint_step": 1.6478589352355744,
+              "root_relative_max_joint": "ankle_R",
+              "root_relative_max_bone_step": 3.99891620568074,
+              "root_relative_max_bone": "eye_target",
+              "root_relative_max_joint_angle_degrees": 5.063917594351862,
+              "root_relative_max_angle_degrees": 5.063917594351862
+            },
+            "126862": {
+              "world_root_step": 3.7534189097697452,
+              "root_relative_max_joint_step": 22.6999604652923,
+              "root_relative_max_joint": "ankle_L",
+              "root_relative_max_bone_step": 28.846445430057155,
+              "root_relative_max_bone": "ball_L",
+              "root_relative_max_joint_angle_degrees": 92.78247372823073,
+              "root_relative_max_angle_degrees": 94.61088883611241
+            }
+          },
+          "corrected_wrap": {
+            "126889": {
+              "world_root_step": 3.124984611383934,
+              "root_relative_max_joint_step": 2.8233242484765406,
+              "root_relative_max_joint": "ankle_L",
+              "root_relative_max_bone_step": 3.028563194674374,
+              "root_relative_max_bone": "finger_ring_2_L",
+              "root_relative_max_joint_angle_degrees": 16.49283707015759,
+              "root_relative_max_angle_degrees": 16.49284273234258
+            },
+            "126890": {
+              "world_root_step": 3.173813346388228,
+              "root_relative_max_joint_step": 2.896269259837643,
+              "root_relative_max_joint": "ankle_L",
+              "root_relative_max_bone_step": 2.9035044551187417,
+              "root_relative_max_bone": "ball_L",
+              "root_relative_max_joint_angle_degrees": 18.135659770343675,
+              "root_relative_max_angle_degrees": 18.135669035466712
+            }
+          },
+          "takeoff": {
+            "126895": {
+              "world_root_step": 3.1380993998124738,
+              "root_relative_max_joint_step": 2.1157844534295216,
+              "root_relative_max_joint": "ankle_R",
+              "root_relative_max_bone_step": 2.7241157926967126,
+              "root_relative_max_bone": "finger_middle_2_L",
+              "root_relative_max_joint_angle_degrees": 9.537094271831991,
+              "root_relative_max_angle_degrees": 9.537094271831991
+            },
+            "126896": {
+              "world_root_step": 5.5324732510816,
+              "root_relative_max_joint_step": 3.206005197868871,
+              "root_relative_max_joint": "leg_lower_L",
+              "root_relative_max_bone_step": 4.175109795851423,
+              "root_relative_max_bone": "eye_target",
+              "root_relative_max_joint_angle_degrees": 16.49096968701952,
+              "root_relative_max_angle_degrees": 16.49096968701952
+            }
+          },
+          "phase_exit": {
+            "126901": {
+              "world_root_step": 4.847236850695237,
+              "root_relative_max_joint_step": 4.063421323670517,
+              "root_relative_max_joint": "ankle_L",
+              "root_relative_max_bone_step": 4.955191733378406,
+              "root_relative_max_bone": "ball_R",
+              "root_relative_max_joint_angle_degrees": 15.830984342344413,
+              "root_relative_max_angle_degrees": 64.54286651630221
+            },
+            "126902": {
+              "world_root_step": 4.632490182249614,
+              "root_relative_max_joint_step": 1.8282517258687179,
+              "root_relative_max_joint": "ankle_R",
+              "root_relative_max_bone_step": 2.488918985810481,
+              "root_relative_max_bone": "ball_R",
+              "root_relative_max_joint_angle_degrees": 7.273225228591786,
+              "root_relative_max_angle_degrees": 22.51868839902546
+            }
+          }
+        },
+        "samples": {
+          "126849": {},
+          "126850": {
+            "world_root_step": 3.286259508453817,
+            "root_relative_max_joint_step": 1.7553121661670215,
+            "root_relative_max_joint": "ankle_L",
+            "root_relative_max_bone_step": 2.8004975695398127,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 11.726043181926052,
+            "root_relative_max_angle_degrees": 11.726043181926052
+          },
+          "126851": {
+            "world_root_step": 3.755627019422677,
+            "root_relative_max_joint_step": 1.6259699167516382,
+            "root_relative_max_joint": "ankle_L",
+            "root_relative_max_bone_step": 3.6047933698668233,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 7.262171644899458,
+            "root_relative_max_angle_degrees": 11.621803540391712
+          },
+          "126852": {
+            "world_root_step": 3.8141493953495704,
+            "root_relative_max_joint_step": 1.6081789114858949,
+            "root_relative_max_joint": "ankle_L",
+            "root_relative_max_bone_step": 2.4246946530507762,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 7.309361156797989,
+            "root_relative_max_angle_degrees": 13.187778987537069
+          },
+          "126853": {
+            "world_root_step": 3.7553467761541865,
+            "root_relative_max_joint_step": 0.9505280886068512,
+            "root_relative_max_joint": "ankle_L",
+            "root_relative_max_bone_step": 1.780417522148826,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 5.291758705005947,
+            "root_relative_max_angle_degrees": 17.801664068385612
+          },
+          "126854": {
+            "world_root_step": 3.7551655464478313,
+            "root_relative_max_joint_step": 0.6901402355978162,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 1.3532372676768503,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 5.0005981846078935,
+            "root_relative_max_angle_degrees": 14.2489109450253
+          },
+          "126855": {
+            "world_root_step": 3.755007398867469,
+            "root_relative_max_joint_step": 0.852934396956039,
+            "root_relative_max_joint": "leg_lower_R",
+            "root_relative_max_bone_step": 0.9375515814401021,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 3.848696484891278,
+            "root_relative_max_angle_degrees": 11.133464703102096
+          },
+          "126856": {
+            "world_root_step": 3.754776644476946,
+            "root_relative_max_joint_step": 0.9924285985138798,
+            "root_relative_max_joint": "leg_lower_R",
+            "root_relative_max_bone_step": 1.25974863947505,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 3.0500533872398754,
+            "root_relative_max_angle_degrees": 9.19021237296132
+          },
+          "126857": {
+            "world_root_step": 3.754602880175226,
+            "root_relative_max_joint_step": 1.013550286175976,
+            "root_relative_max_joint": "leg_lower_R",
+            "root_relative_max_bone_step": 3.1511952951730393,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 3.1210791973690686,
+            "root_relative_max_angle_degrees": 5.454786386030713
+          },
+          "126858": {
+            "world_root_step": 3.7543623819064935,
+            "root_relative_max_joint_step": 1.3792260848146976,
+            "root_relative_max_joint": "leg_lower_R",
+            "root_relative_max_bone_step": 3.1408564233795224,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 4.223268987997444,
+            "root_relative_max_angle_degrees": 4.325237979147683
+          },
+          "126859": {
+            "world_root_step": 3.7541047543926473,
+            "root_relative_max_joint_step": 1.3518584407996115,
+            "root_relative_max_joint": "leg_lower_R",
+            "root_relative_max_bone_step": 3.322486028112256,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 4.223341299999226,
+            "root_relative_max_angle_degrees": 4.228315664257233
+          },
+          "126860": {
+            "world_root_step": 3.753909799234735,
+            "root_relative_max_joint_step": 1.4886444869251114,
+            "root_relative_max_joint": "leg_lower_R",
+            "root_relative_max_bone_step": 4.9302337027388115,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 4.70487754257834,
+            "root_relative_max_angle_degrees": 4.70487754257834
+          },
+          "126861": {
+            "world_root_step": 3.7537240039715725,
+            "root_relative_max_joint_step": 1.6478589352355744,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 3.99891620568074,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 5.063917594351862,
+            "root_relative_max_angle_degrees": 5.063917594351862
+          },
+          "126862": {
+            "world_root_step": 3.7534189097697452,
+            "root_relative_max_joint_step": 22.6999604652923,
+            "root_relative_max_joint": "ankle_L",
+            "root_relative_max_bone_step": 28.846445430057155,
+            "root_relative_max_bone": "ball_L",
+            "root_relative_max_joint_angle_degrees": 92.78247372823073,
+            "root_relative_max_angle_degrees": 94.61088883611241
+          },
+          "126863": {
+            "world_root_step": 3.8118363184085444,
+            "root_relative_max_joint_step": 2.6344419567089163,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 2.91617938771174,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 7.556915228373226,
+            "root_relative_max_angle_degrees": 7.556915228373226
+          },
+          "126864": {
+            "world_root_step": 3.7529724028333042,
+            "root_relative_max_joint_step": 2.628015310677537,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 3.7627833150751573,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 7.949940033218143,
+            "root_relative_max_angle_degrees": 11.323563009069114
+          },
+          "126865": {
+            "world_root_step": 3.752717885545709,
+            "root_relative_max_joint_step": 2.625833752981662,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 2.79086032135526,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 7.957438864748372,
+            "root_relative_max_angle_degrees": 38.86211144345573
+          },
+          "126866": {
+            "world_root_step": 3.811120027798176,
+            "root_relative_max_joint_step": 2.6181668447207627,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 2.7775199733557874,
+            "root_relative_max_bone": "ball_L",
+            "root_relative_max_joint_angle_degrees": 8.715461443623191,
+            "root_relative_max_angle_degrees": 49.80009296710214
+          },
+          "126867": {
+            "world_root_step": 3.7523156551418855,
+            "root_relative_max_joint_step": 2.4838616188802396,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 2.7627246652881383,
+            "root_relative_max_bone": "ball_R",
+            "root_relative_max_joint_angle_degrees": 9.54690047458847,
+            "root_relative_max_angle_degrees": 19.023678333240298
+          },
+          "126868": {
+            "world_root_step": 3.28305246029011,
+            "root_relative_max_joint_step": 2.199036459694147,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 2.4482606401065437,
+            "root_relative_max_bone": "ball_R",
+            "root_relative_max_joint_angle_degrees": 8.29106035006622,
+            "root_relative_max_angle_degrees": 10.444647727794619
+          },
+          "126869": {
+            "world_root_step": 7.7966741498274175,
+            "root_relative_max_joint_step": 4.82214437672443,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 6.527357282450239,
+            "root_relative_max_bone": "ball_R",
+            "root_relative_max_joint_angle_degrees": 18.621498358264517,
+            "root_relative_max_angle_degrees": 18.621498358264517
+          },
+          "126870": {
+            "world_root_step": 0.29308450319472285,
+            "root_relative_max_joint_step": 0.15943939990305664,
+            "root_relative_max_joint": "ankle_L",
+            "root_relative_max_bone_step": 6.3492295415613444,
+            "root_relative_max_bone": "ball_L",
+            "root_relative_max_joint_angle_degrees": 0.8830789721284465,
+            "root_relative_max_angle_degrees": 18.30230653935283
+          },
+          "126871": {
+            "world_root_step": 3.8100929757355826,
+            "root_relative_max_joint_step": 2.077113528556873,
+            "root_relative_max_joint": "ankle_L",
+            "root_relative_max_bone_step": 2.4810735430778403,
+            "root_relative_max_bone": "ball_R",
+            "root_relative_max_joint_angle_degrees": 11.717855472498226,
+            "root_relative_max_angle_degrees": 14.95887185746212
+          },
+          "126872": {
+            "world_root_step": 3.7512919397166224,
+            "root_relative_max_joint_step": 2.0109733607278892,
+            "root_relative_max_joint": "ankle_L",
+            "root_relative_max_bone_step": 2.387870438770858,
+            "root_relative_max_bone": "ball_R",
+            "root_relative_max_joint_angle_degrees": 13.5732190959529,
+            "root_relative_max_angle_degrees": 15.955046564786441
+          },
+          "126873": {
+            "world_root_step": 3.7511448150813926,
+            "root_relative_max_joint_step": 1.9096294742727689,
+            "root_relative_max_joint": "ankle_L",
+            "root_relative_max_bone_step": 2.1296192282274986,
+            "root_relative_max_bone": "ball_L",
+            "root_relative_max_joint_angle_degrees": 11.426622396688867,
+            "root_relative_max_angle_degrees": 15.682725774861028
+          },
+          "126874": {
+            "world_root_step": 3.809613247526532,
+            "root_relative_max_joint_step": 1.6490427930237266,
+            "root_relative_max_joint": "ankle_L",
+            "root_relative_max_bone_step": 1.804566104603977,
+            "root_relative_max_bone": "ball_L",
+            "root_relative_max_joint_angle_degrees": 7.375864217920036,
+            "root_relative_max_angle_degrees": 14.533460616296635
+          },
+          "126875": {
+            "world_root_step": 3.750880134135587,
+            "root_relative_max_joint_step": 1.490895591956139,
+            "root_relative_max_joint": "ankle_L",
+            "root_relative_max_bone_step": 1.6506612949063586,
+            "root_relative_max_bone": "ball_L",
+            "root_relative_max_joint_angle_degrees": 6.5074549586063215,
+            "root_relative_max_angle_degrees": 11.639632263918374
+          },
+          "126876": {
+            "world_root_step": 3.809332486424722,
+            "root_relative_max_joint_step": 0.752636379013419,
+            "root_relative_max_joint": "ankle_L",
+            "root_relative_max_bone_step": 1.2136167786950818,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 5.139599401602189,
+            "root_relative_max_angle_degrees": 13.284676061913471
+          },
+          "126877": {
+            "world_root_step": 3.7506464029787905,
+            "root_relative_max_joint_step": 0.808847257891931,
+            "root_relative_max_joint": "hand_L",
+            "root_relative_max_bone_step": 1.869472026938363,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 4.534859157221322,
+            "root_relative_max_angle_degrees": 18.948674421841737
+          },
+          "126878": {
+            "world_root_step": 7.032252294111647,
+            "root_relative_max_joint_step": 1.7440194381067737,
+            "root_relative_max_joint": "leg_lower_R",
+            "root_relative_max_bone_step": 4.39831858699082,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 6.551392755577784,
+            "root_relative_max_angle_degrees": 16.04478784354173
+          },
+          "126879": {
+            "world_root_step": 0.0,
+            "root_relative_max_joint_step": 0.0,
+            "root_relative_max_joint": "pelvis",
+            "root_relative_max_bone_step": 4.51193900179676,
+            "root_relative_max_bone": "ball_R",
+            "root_relative_max_joint_angle_degrees": 0.0,
+            "root_relative_max_angle_degrees": 10.35917445161518
+          },
+          "126880": {
+            "world_root_step": 7.500724524095354,
+            "root_relative_max_joint_step": 2.3985602614581207,
+            "root_relative_max_joint": "leg_lower_R",
+            "root_relative_max_bone_step": 4.82137832815886,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 7.425510808654869,
+            "root_relative_max_angle_degrees": 9.198816680274744
+          },
+          "126881": {
+            "world_root_step": 0.05859568910569024,
+            "root_relative_max_joint_step": 0.02105830092554675,
+            "root_relative_max_joint": "leg_lower_R",
+            "root_relative_max_bone_step": 5.471862723951799,
+            "root_relative_max_bone": "ball_R",
+            "root_relative_max_joint_angle_degrees": 0.06586571636105218,
+            "root_relative_max_angle_degrees": 4.576812508822793
+          },
+          "126882": {
+            "world_root_step": 3.75025794463333,
+            "root_relative_max_joint_step": 1.3440765328132045,
+            "root_relative_max_joint": "leg_lower_R",
+            "root_relative_max_bone_step": 1.3440765328132045,
+            "root_relative_max_bone": "leg_lower_R",
+            "root_relative_max_joint_angle_degrees": 4.22414480636383,
+            "root_relative_max_angle_degrees": 4.22414480636383
+          },
+          "126883": {
+            "world_root_step": 3.7502271867767063,
+            "root_relative_max_joint_step": 1.4824318854296612,
+            "root_relative_max_joint": "leg_lower_R",
+            "root_relative_max_bone_step": 1.5956810480127213,
+            "root_relative_max_bone": "ball_R",
+            "root_relative_max_joint_angle_degrees": 4.705559566474893,
+            "root_relative_max_angle_degrees": 4.705565940863907
+          },
+          "126884": {
+            "world_root_step": 3.750178632480076,
+            "root_relative_max_joint_step": 1.488914797682362,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 1.6566539581714839,
+            "root_relative_max_bone": "ball_R",
+            "root_relative_max_joint_angle_degrees": 4.719462014317396,
+            "root_relative_max_angle_degrees": 4.719462014317396
+          },
+          "126885": {
+            "world_root_step": 3.7427126111870446,
+            "root_relative_max_joint_step": 1.69651069247399,
+            "root_relative_max_joint": "ankle_L",
+            "root_relative_max_bone_step": 1.933983697006979,
+            "root_relative_max_bone": "ball_L",
+            "root_relative_max_joint_angle_degrees": 4.732270023191874,
+            "root_relative_max_angle_degrees": 4.936537659137778
+          },
+          "126886": {
+            "world_root_step": 3.392408165355708,
+            "root_relative_max_joint_step": 2.373007989297954,
+            "root_relative_max_joint": "ankle_L",
+            "root_relative_max_bone_step": 2.6991123126377192,
+            "root_relative_max_bone": "ball_L",
+            "root_relative_max_joint_angle_degrees": 7.113747822516519,
+            "root_relative_max_angle_degrees": 7.6610129994463705
+          },
+          "126887": {
+            "world_root_step": 3.1250204885824417,
+            "root_relative_max_joint_step": 2.4757937765436537,
+            "root_relative_max_joint": "ankle_L",
+            "root_relative_max_bone_step": 2.707968200162762,
+            "root_relative_max_bone": "ball_L",
+            "root_relative_max_joint_angle_degrees": 10.400776292560693,
+            "root_relative_max_angle_degrees": 10.61603926168902
+          },
+          "126888": {
+            "world_root_step": 3.1250146579398663,
+            "root_relative_max_joint_step": 2.87262029367915,
+            "root_relative_max_joint": "ankle_L",
+            "root_relative_max_bone_step": 2.9935634355989214,
+            "root_relative_max_bone": "finger_ring_2_L",
+            "root_relative_max_joint_angle_degrees": 15.859796578020028,
+            "root_relative_max_angle_degrees": 15.859809012981414
+          },
+          "126889": {
+            "world_root_step": 3.124984611383934,
+            "root_relative_max_joint_step": 2.8233242484765406,
+            "root_relative_max_joint": "ankle_L",
+            "root_relative_max_bone_step": 3.028563194674374,
+            "root_relative_max_bone": "finger_ring_2_L",
+            "root_relative_max_joint_angle_degrees": 16.49283707015759,
+            "root_relative_max_angle_degrees": 16.49284273234258
+          },
+          "126890": {
+            "world_root_step": 3.173813346388228,
+            "root_relative_max_joint_step": 2.896269259837643,
+            "root_relative_max_joint": "ankle_L",
+            "root_relative_max_bone_step": 2.9035044551187417,
+            "root_relative_max_bone": "ball_L",
+            "root_relative_max_joint_angle_degrees": 18.135659770343675,
+            "root_relative_max_angle_degrees": 18.135669035466712
+          },
+          "126891": {
+            "world_root_step": 3.1738252283229813,
+            "root_relative_max_joint_step": 2.9399671338775604,
+            "root_relative_max_joint": "ankle_L",
+            "root_relative_max_bone_step": 2.96954983669423,
+            "root_relative_max_bone": "ball_L",
+            "root_relative_max_joint_angle_degrees": 17.260516918071808,
+            "root_relative_max_angle_degrees": 17.260523421786047
+          },
+          "126892": {
+            "world_root_step": 3.1250144606494112,
+            "root_relative_max_joint_step": 2.8221983270370488,
+            "root_relative_max_joint": "ankle_L",
+            "root_relative_max_bone_step": 3.0070279489144354,
+            "root_relative_max_bone": "finger_middle_2_L",
+            "root_relative_max_joint_angle_degrees": 14.973960793277055,
+            "root_relative_max_angle_degrees": 15.095903159348586
+          },
+          "126893": {
+            "world_root_step": 3.1249536516805625,
+            "root_relative_max_joint_step": 2.8161298609345415,
+            "root_relative_max_joint": "ankle_L",
+            "root_relative_max_bone_step": 3.0292417127000784,
+            "root_relative_max_bone": "ball_L",
+            "root_relative_max_joint_angle_degrees": 13.787152138613193,
+            "root_relative_max_angle_degrees": 13.875107532098513
+          },
+          "126894": {
+            "world_root_step": 3.1250024914731585,
+            "root_relative_max_joint_step": 2.6295061291505797,
+            "root_relative_max_joint": "ankle_L",
+            "root_relative_max_bone_step": 2.963930035797874,
+            "root_relative_max_bone": "ball_R",
+            "root_relative_max_joint_angle_degrees": 9.198360893995781,
+            "root_relative_max_angle_degrees": 9.289791730374237
+          },
+          "126895": {
+            "world_root_step": 3.1380993998124738,
+            "root_relative_max_joint_step": 2.1157844534295216,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 2.7241157926967126,
+            "root_relative_max_bone": "finger_middle_2_L",
+            "root_relative_max_joint_angle_degrees": 9.537094271831991,
+            "root_relative_max_angle_degrees": 9.537094271831991
+          },
+          "126896": {
+            "world_root_step": 5.5324732510816,
+            "root_relative_max_joint_step": 3.206005197868871,
+            "root_relative_max_joint": "leg_lower_L",
+            "root_relative_max_bone_step": 4.175109795851423,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 16.49096968701952,
+            "root_relative_max_angle_degrees": 16.49096968701952
+          },
+          "126897": {
+            "world_root_step": 5.4475367657435925,
+            "root_relative_max_joint_step": 3.7419648601232107,
+            "root_relative_max_joint": "leg_lower_L",
+            "root_relative_max_bone_step": 3.7419648601232107,
+            "root_relative_max_bone": "leg_lower_L",
+            "root_relative_max_joint_angle_degrees": 11.694709298564167,
+            "root_relative_max_angle_degrees": 16.00830724823711
+          },
+          "126898": {
+            "world_root_step": 5.202150362392876,
+            "root_relative_max_joint_step": 4.174138933604199,
+            "root_relative_max_joint": "leg_lower_L",
+            "root_relative_max_bone_step": 4.995590022017256,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 13.593031167623629,
+            "root_relative_max_angle_degrees": 13.838119521389473
+          },
+          "126899": {
+            "world_root_step": 5.07371267132597,
+            "root_relative_max_joint_step": 4.701144567029156,
+            "root_relative_max_joint": "leg_lower_L",
+            "root_relative_max_bone_step": 4.787649595376689,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 15.5487307068849,
+            "root_relative_max_angle_degrees": 15.569488914881283
+          },
+          "126900": {
+            "world_root_step": 4.92760904933697,
+            "root_relative_max_joint_step": 4.381315446403214,
+            "root_relative_max_joint": "ankle_L",
+            "root_relative_max_bone_step": 5.007591425409783,
+            "root_relative_max_bone": "ball_R",
+            "root_relative_max_joint_angle_degrees": 15.816483837564212,
+            "root_relative_max_angle_degrees": 51.064026000786626
+          },
+          "126901": {
+            "world_root_step": 4.847236850695237,
+            "root_relative_max_joint_step": 4.063421323670517,
+            "root_relative_max_joint": "ankle_L",
+            "root_relative_max_bone_step": 4.955191733378406,
+            "root_relative_max_bone": "ball_R",
+            "root_relative_max_joint_angle_degrees": 15.830984342344413,
+            "root_relative_max_angle_degrees": 64.54286651630221
+          },
+          "126902": {
+            "world_root_step": 4.632490182249614,
+            "root_relative_max_joint_step": 1.8282517258687179,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 2.488918985810481,
+            "root_relative_max_bone": "ball_R",
+            "root_relative_max_joint_angle_degrees": 7.273225228591786,
+            "root_relative_max_angle_degrees": 22.51868839902546
+          },
+          "126903": {
+            "world_root_step": 4.48741845660185,
+            "root_relative_max_joint_step": 1.225939918165503,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 1.4812818560047787,
+            "root_relative_max_bone": "finger_ring_2_L",
+            "root_relative_max_joint_angle_degrees": 5.287392250435262,
+            "root_relative_max_angle_degrees": 5.287392250435262
+          },
+          "126904": {
+            "world_root_step": 4.355180419478718,
+            "root_relative_max_joint_step": 1.2877891797349676,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 1.9852676073628563,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 4.773946378826979,
+            "root_relative_max_angle_degrees": 4.773946378826979
+          },
+          "126905": {
+            "world_root_step": 4.218018691379678,
+            "root_relative_max_joint_step": 1.3358163485348173,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 2.7774304837061345,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 4.650828371896764,
+            "root_relative_max_angle_degrees": 4.650828371896764
+          },
+          "126906": {
+            "world_root_step": 4.087603945824908,
+            "root_relative_max_joint_step": 1.3590903555162726,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 2.0861340377241424,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 4.350437005712967,
+            "root_relative_max_angle_degrees": 4.350437005712967
+          },
+          "126907": {
+            "world_root_step": 4.032428905448043,
+            "root_relative_max_joint_step": 1.3433251861637472,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 3.892313659905762,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 4.209678541468837,
+            "root_relative_max_angle_degrees": 4.2761234519246
+          },
+          "126908": {
+            "world_root_step": 3.8595106529611924,
+            "root_relative_max_joint_step": 1.3469576629896072,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 3.936119487303712,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 4.275540355652923,
+            "root_relative_max_angle_degrees": 4.330388942414583
+          },
+          "126909": {
+            "world_root_step": 3.74897324940107,
+            "root_relative_max_joint_step": 1.2935822412992861,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 4.801245112144548,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 4.630937725660519,
+            "root_relative_max_angle_degrees": 4.711014579845568
+          },
+          "126910": {
+            "world_root_step": 3.7081718704906064,
+            "root_relative_max_joint_step": 1.3267555521072074,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 4.913779666632688,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 4.707577541471959,
+            "root_relative_max_angle_degrees": 5.466212669156414
+          },
+          "126911": {
+            "world_root_step": 3.121432886927061,
+            "root_relative_max_joint_step": 1.0352369464709772,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 4.269113161215566,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 4.089153419445295,
+            "root_relative_max_angle_degrees": 7.558317480085686
+          },
+          "126912": {
+            "world_root_step": 3.540475923088259,
+            "root_relative_max_joint_step": 1.2282325319987693,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 5.878421154789477,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 4.748454401198072,
+            "root_relative_max_angle_degrees": 8.764661958985755
+          },
+          "126913": {
+            "world_root_step": 3.4087395456300302,
+            "root_relative_max_joint_step": 1.0185866212077805,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 5.808449308404081,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 5.051565215730652,
+            "root_relative_max_angle_degrees": 10.879210048266556
+          },
+          "126914": {
+            "world_root_step": 3.393530319455704,
+            "root_relative_max_joint_step": 1.031094137065205,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 3.963172918067785,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 5.157962887530734,
+            "root_relative_max_angle_degrees": 11.166543885454743
+          },
+          "126915": {
+            "world_root_step": 3.2915090536256413,
+            "root_relative_max_joint_step": 0.8842122469391208,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 6.282583777072342,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 5.350067141038218,
+            "root_relative_max_angle_degrees": 11.906249331539199
+          }
+        }
+      }
+    ],
+    "carry": [
+      {
+        "native": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-awp-phase-carry-native-2000948-v1\\result.json",
+          "bytes": 1144829,
+          "sha256": "20C6AA7BDB48D2A2B0276CA0883EAE2957DBC6DE73694DDE2E4D840C105993EF"
+        },
+        "plan": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-awp-phase-native-plan-2000948-v1\\carry-plan.json",
+          "bytes": 41197,
+          "sha256": "7DCC570D40734E5663B15B1C3AA707CBEFB79C82BA3E0244160C3A1E30BCDE60"
+        },
+        "running_observations": 563,
+        "measured_display_labels": [
+          126849,
+          126915
+        ],
+        "peak_named": 3.280593394270768,
+        "maximum_weapon_root_to_pawn_anchor_distance": 0.0006552401902338833,
+        "boundaries": {
+          "cutover": {
+            "126861": {
+              "world_root_step": 3.7536633039022886,
+              "root_relative_max_joint_step": 1.5239382582541754,
+              "root_relative_max_joint": "ankle_R",
+              "root_relative_max_bone_step": 3.99643505992713,
+              "root_relative_max_bone": "eye_target",
+              "root_relative_max_joint_angle_degrees": 4.817180829721955,
+              "root_relative_max_angle_degrees": 4.817182891783714
+            },
+            "126862": {
+              "world_root_step": 3.342899472950103,
+              "root_relative_max_joint_step": 1.3752095477546427,
+              "root_relative_max_joint": "ankle_R",
+              "root_relative_max_bone_step": 3.4846688570399156,
+              "root_relative_max_bone": "eye_target",
+              "root_relative_max_joint_angle_degrees": 4.293374932663695,
+              "root_relative_max_angle_degrees": 4.2933773913712345
+            }
+          },
+          "corrected_wrap": {
+            "126889": {
+              "world_root_step": 3.124984611383934,
+              "root_relative_max_joint_step": 1.9977711935447315,
+              "root_relative_max_joint": "ankle_R",
+              "root_relative_max_bone_step": 3.184255012008032,
+              "root_relative_max_bone": "finger_ring_2_L",
+              "root_relative_max_joint_angle_degrees": 16.474371206925394,
+              "root_relative_max_angle_degrees": 16.474391096443835
+            },
+            "126890": {
+              "world_root_step": 3.124984611383934,
+              "root_relative_max_joint_step": 2.1869548662797005,
+              "root_relative_max_joint": "ankle_R",
+              "root_relative_max_bone_step": 2.9406602216775393,
+              "root_relative_max_bone": "finger_ring_2_L",
+              "root_relative_max_joint_angle_degrees": 17.880926588033457,
+              "root_relative_max_angle_degrees": 17.88093984836552
+            }
+          },
+          "takeoff": {
+            "126895": {
+              "world_root_step": 3.1323870848057958,
+              "root_relative_max_joint_step": 2.4816375751323427,
+              "root_relative_max_joint": "ankle_R",
+              "root_relative_max_bone_step": 2.7326403575204212,
+              "root_relative_max_bone": "finger_middle_2_L",
+              "root_relative_max_joint_angle_degrees": 9.17708527972504,
+              "root_relative_max_angle_degrees": 9.330634318154864
+            },
+            "126896": {
+              "world_root_step": 5.619076074435635,
+              "root_relative_max_joint_step": 2.251913777749041,
+              "root_relative_max_joint": "hand_L",
+              "root_relative_max_bone_step": 3.953932078758595,
+              "root_relative_max_bone": "eye_target",
+              "root_relative_max_joint_angle_degrees": 18.27978893486828,
+              "root_relative_max_angle_degrees": 18.27978893486828
+            }
+          },
+          "phase_exit": {
+            "126901": {
+              "world_root_step": 4.845041849157496,
+              "root_relative_max_joint_step": 3.280593394270768,
+              "root_relative_max_joint": "ankle_L",
+              "root_relative_max_bone_step": 3.495102733399426,
+              "root_relative_max_bone": "ball_L",
+              "root_relative_max_joint_angle_degrees": 11.477553649530533,
+              "root_relative_max_angle_degrees": 63.88968244603252
+            },
+            "126902": {
+              "world_root_step": 4.13820251685573,
+              "root_relative_max_joint_step": 1.4982649786614834,
+              "root_relative_max_joint": "ankle_L",
+              "root_relative_max_bone_step": 1.7274363646760975,
+              "root_relative_max_bone": "eye_target",
+              "root_relative_max_joint_angle_degrees": 6.648584363832099,
+              "root_relative_max_angle_degrees": 22.386511895335676
+            }
+          }
+        },
+        "samples": {
+          "126849": {},
+          "126850": {
+            "world_root_step": 3.286259508453817,
+            "root_relative_max_joint_step": 1.7553121661670215,
+            "root_relative_max_joint": "ankle_L",
+            "root_relative_max_bone_step": 2.8004975695398127,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 11.726043181926052,
+            "root_relative_max_angle_degrees": 11.726043181926052
+          },
+          "126851": {
+            "world_root_step": 3.814309359671993,
+            "root_relative_max_joint_step": 1.6508626894372354,
+            "root_relative_max_joint": "ankle_L",
+            "root_relative_max_bone_step": 3.639101185142027,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 7.375008779769961,
+            "root_relative_max_angle_degrees": 11.81593553506179
+          },
+          "126852": {
+            "world_root_step": 3.755466293444662,
+            "root_relative_max_joint_step": 1.583287874678527,
+            "root_relative_max_joint": "ankle_L",
+            "root_relative_max_bone_step": 2.3874427892284222,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 7.196503322162085,
+            "root_relative_max_angle_degrees": 12.985921466395649
+          },
+          "126853": {
+            "world_root_step": 3.814015226625951,
+            "root_relative_max_joint_step": 0.9609206857330961,
+            "root_relative_max_joint": "ankle_L",
+            "root_relative_max_bone_step": 1.801798795950917,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 5.369646360388818,
+            "root_relative_max_angle_degrees": 18.023585713515338
+          },
+          "126854": {
+            "world_root_step": 3.755172220915453,
+            "root_relative_max_joint_step": 0.6904902322207593,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 1.3467024469196123,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 4.981687867998305,
+            "root_relative_max_angle_degrees": 14.199657855152632
+          },
+          "126855": {
+            "world_root_step": 3.813669432453013,
+            "root_relative_max_joint_step": 0.870642805681081,
+            "root_relative_max_joint": "leg_lower_R",
+            "root_relative_max_bone_step": 0.9451890064514971,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 3.87334303074673,
+            "root_relative_max_angle_degrees": 11.24816490314019
+          },
+          "126856": {
+            "world_root_step": 3.813422712002006,
+            "root_relative_max_joint_step": 1.0086611899052478,
+            "root_relative_max_joint": "leg_lower_R",
+            "root_relative_max_bone_step": 1.3663093667040487,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 3.1002471302523085,
+            "root_relative_max_angle_degrees": 9.15679439922586
+          },
+          "126857": {
+            "world_root_step": 3.8132347422233157,
+            "root_relative_max_joint_step": 1.0527948764150048,
+            "root_relative_max_joint": "leg_lower_R",
+            "root_relative_max_bone_step": 3.1984635576924445,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 3.2389550570705,
+            "root_relative_max_angle_degrees": 5.472807812143403
+          },
+          "126858": {
+            "world_root_step": 3.7543672552468648,
+            "root_relative_max_joint_step": 1.3773554177392997,
+            "root_relative_max_joint": "leg_lower_R",
+            "root_relative_max_bone_step": 3.148553799164726,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 4.2226718821081235,
+            "root_relative_max_angle_degrees": 4.230898670070987
+          },
+          "126859": {
+            "world_root_step": 3.812770074713535,
+            "root_relative_max_joint_step": 1.3834640648275423,
+            "root_relative_max_joint": "leg_lower_R",
+            "root_relative_max_bone_step": 3.4837848266378115,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 4.327168609360816,
+            "root_relative_max_angle_degrees": 4.331734243584923
+          },
+          "126860": {
+            "world_root_step": 3.8125666945713244,
+            "root_relative_max_joint_step": 1.5139192795922225,
+            "root_relative_max_joint": "leg_lower_R",
+            "root_relative_max_bone_step": 4.917395122202799,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 4.7889564761249765,
+            "root_relative_max_angle_degrees": 4.7889564761249765
+          },
+          "126861": {
+            "world_root_step": 3.7536633039022886,
+            "root_relative_max_joint_step": 1.5239382582541754,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 3.99643505992713,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 4.817180829721955,
+            "root_relative_max_angle_degrees": 4.817182891783714
+          },
+          "126862": {
+            "world_root_step": 3.342899472950103,
+            "root_relative_max_joint_step": 1.3752095477546427,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 3.4846688570399156,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 4.293374932663695,
+            "root_relative_max_angle_degrees": 4.2933773913712345
+          },
+          "126863": {
+            "world_root_step": 3.8118295222899117,
+            "root_relative_max_joint_step": 2.379943872912854,
+            "root_relative_max_joint": "ankle_L",
+            "root_relative_max_bone_step": 2.8632669838415157,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 6.543550269376706,
+            "root_relative_max_angle_degrees": 6.543550269376706
+          },
+          "126864": {
+            "world_root_step": 3.811609496900204,
+            "root_relative_max_joint_step": 2.429896864757762,
+            "root_relative_max_joint": "ankle_L",
+            "root_relative_max_bone_step": 3.812325897023966,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 6.488460662054383,
+            "root_relative_max_angle_degrees": 11.482244147224161
+          },
+          "126865": {
+            "world_root_step": 3.811310469209297,
+            "root_relative_max_joint_step": 2.8883043900129604,
+            "root_relative_max_joint": "ankle_L",
+            "root_relative_max_bone_step": 2.8955193689923715,
+            "root_relative_max_bone": "ball_L",
+            "root_relative_max_joint_angle_degrees": 6.198819892989523,
+            "root_relative_max_angle_degrees": 38.09969485019795
+          },
+          "126866": {
+            "world_root_step": 3.752527330639623,
+            "root_relative_max_joint_step": 2.8451747201851827,
+            "root_relative_max_joint": "ankle_L",
+            "root_relative_max_bone_step": 2.8529185186984973,
+            "root_relative_max_bone": "ball_L",
+            "root_relative_max_joint_angle_degrees": 6.050041810526836,
+            "root_relative_max_angle_degrees": 49.014561616221165
+          },
+          "126867": {
+            "world_root_step": 3.7523156551418855,
+            "root_relative_max_joint_step": 2.837935075159773,
+            "root_relative_max_joint": "ankle_L",
+            "root_relative_max_bone_step": 2.85215618357462,
+            "root_relative_max_bone": "ball_L",
+            "root_relative_max_joint_angle_degrees": 6.906337462882182,
+            "root_relative_max_angle_degrees": 19.028744753026306
+          },
+          "126868": {
+            "world_root_step": 3.7520628728905314,
+            "root_relative_max_joint_step": 2.89628837906999,
+            "root_relative_max_joint": "ankle_L",
+            "root_relative_max_bone_step": 2.9271763473040884,
+            "root_relative_max_bone": "ball_L",
+            "root_relative_max_joint_angle_degrees": 7.681532189345088,
+            "root_relative_max_angle_degrees": 11.953907914677455
+          },
+          "126869": {
+            "world_root_step": 3.8104842585077834,
+            "root_relative_max_joint_step": 2.8715714024559866,
+            "root_relative_max_joint": "ankle_L",
+            "root_relative_max_bone_step": 2.977147044972293,
+            "root_relative_max_bone": "ball_L",
+            "root_relative_max_joint_angle_degrees": 8.414697650998948,
+            "root_relative_max_angle_degrees": 17.465348209838496
+          },
+          "126870": {
+            "world_root_step": 3.8102667361922724,
+            "root_relative_max_joint_step": 2.8138434639489276,
+            "root_relative_max_joint": "ankle_L",
+            "root_relative_max_bone_step": 3.062630260531039,
+            "root_relative_max_bone": "ball_R",
+            "root_relative_max_joint_angle_degrees": 8.720071237010098,
+            "root_relative_max_angle_degrees": 16.510657775791536
+          },
+          "126871": {
+            "world_root_step": 3.7514505491588874,
+            "root_relative_max_joint_step": 2.683294949423002,
+            "root_relative_max_joint": "ankle_L",
+            "root_relative_max_bone_step": 3.005575842897858,
+            "root_relative_max_bone": "ball_R",
+            "root_relative_max_joint_angle_degrees": 8.402494156941605,
+            "root_relative_max_angle_degrees": 14.728682071906357
+          },
+          "126872": {
+            "world_root_step": 3.8099343851481984,
+            "root_relative_max_joint_step": 2.2353258261809317,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 2.845720027686188,
+            "root_relative_max_bone": "ball_R",
+            "root_relative_max_joint_angle_degrees": 9.255361903784634,
+            "root_relative_max_angle_degrees": 16.220112790844517
+          },
+          "126873": {
+            "world_root_step": 3.8097625215530075,
+            "root_relative_max_joint_step": 2.2083790391180536,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 2.8657741589657135,
+            "root_relative_max_bone": "ball_L",
+            "root_relative_max_joint_angle_degrees": 9.764798395947274,
+            "root_relative_max_angle_degrees": 15.918496218660742
+          },
+          "126874": {
+            "world_root_step": 3.750995555617065,
+            "root_relative_max_joint_step": 2.0641709807270257,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 2.587904214617858,
+            "root_relative_max_bone": "ball_L",
+            "root_relative_max_joint_angle_degrees": 9.042451180023198,
+            "root_relative_max_angle_degrees": 14.295417636455106
+          },
+          "126875": {
+            "world_root_step": 3.8094818054347908,
+            "root_relative_max_joint_step": 2.0044440363512397,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 2.496321097757923,
+            "root_relative_max_bone": "ball_L",
+            "root_relative_max_joint_angle_degrees": 8.353451093015467,
+            "root_relative_max_angle_degrees": 11.759432426715517
+          },
+          "126876": {
+            "world_root_step": 3.2818954247389587,
+            "root_relative_max_joint_step": 1.6285828119537897,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 1.9314064475186723,
+            "root_relative_max_bone": "ball_R",
+            "root_relative_max_joint_angle_degrees": 6.556796114164371,
+            "root_relative_max_angle_degrees": 10.745856697731131
+          },
+          "126877": {
+            "world_root_step": 3.809287929972505,
+            "root_relative_max_joint_step": 1.5902969701277465,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 2.0002774684993736,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 6.30529635950754,
+            "root_relative_max_angle_degrees": 19.322400381528002
+          },
+          "126878": {
+            "world_root_step": 3.8091547431798,
+            "root_relative_max_joint_step": 1.399794490090918,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 1.6068297754254262,
+            "root_relative_max_bone": "ball_R",
+            "root_relative_max_joint_angle_degrees": 5.784115333577457,
+            "root_relative_max_angle_degrees": 18.381862407208537
+          },
+          "126879": {
+            "world_root_step": 3.8091196676418635,
+            "root_relative_max_joint_step": 0.8782445942995273,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 2.0142691983653926,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 8.50570926241936,
+            "root_relative_max_angle_degrees": 13.087529707317128
+          },
+          "126880": {
+            "world_root_step": 3.7503469296748713,
+            "root_relative_max_joint_step": 0.7517072975558504,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 1.035489984012261,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 8.572154285473419,
+            "root_relative_max_angle_degrees": 12.634816705316421
+          },
+          "126881": {
+            "world_root_step": 3.808924354973866,
+            "root_relative_max_joint_step": 0.9232643440522202,
+            "root_relative_max_joint": "leg_lower_L",
+            "root_relative_max_bone_step": 1.114254544426339,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 5.245364184208866,
+            "root_relative_max_angle_degrees": 7.597744790632083
+          },
+          "126882": {
+            "world_root_step": 3.808863569629959,
+            "root_relative_max_joint_step": 1.0527847600008018,
+            "root_relative_max_joint": "leg_lower_L",
+            "root_relative_max_bone_step": 1.1317579323494498,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 4.215823160279527,
+            "root_relative_max_angle_degrees": 4.960599020415202
+          },
+          "126883": {
+            "world_root_step": 3.75023717788339,
+            "root_relative_max_joint_step": 1.1054606954365342,
+            "root_relative_max_joint": "leg_lower_L",
+            "root_relative_max_bone_step": 1.1054606954365342,
+            "root_relative_max_bone": "leg_lower_L",
+            "root_relative_max_joint_angle_degrees": 3.684684954385367,
+            "root_relative_max_angle_degrees": 3.684684954385367
+          },
+          "126884": {
+            "world_root_step": 3.808750587192951,
+            "root_relative_max_joint_step": 1.2521603899793095,
+            "root_relative_max_joint": "leg_lower_L",
+            "root_relative_max_bone_step": 1.327399807249297,
+            "root_relative_max_bone": "ball_R",
+            "root_relative_max_joint_angle_degrees": 3.976916723176748,
+            "root_relative_max_angle_degrees": 3.976916723176748
+          },
+          "126885": {
+            "world_root_step": 3.75774283751,
+            "root_relative_max_joint_step": 1.3100284984571162,
+            "root_relative_max_joint": "leg_lower_L",
+            "root_relative_max_bone_step": 1.446001235428244,
+            "root_relative_max_bone": "ball_R",
+            "root_relative_max_joint_angle_degrees": 5.01909076074903,
+            "root_relative_max_angle_degrees": 5.249729442919718
+          },
+          "126886": {
+            "world_root_step": 3.307632615194503,
+            "root_relative_max_joint_step": 2.3987623207947832,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 2.503952678333293,
+            "root_relative_max_bone": "ball_R",
+            "root_relative_max_joint_angle_degrees": 8.02541975011017,
+            "root_relative_max_angle_degrees": 8.02541975011017
+          },
+          "126887": {
+            "world_root_step": 3.173861387958818,
+            "root_relative_max_joint_step": 2.413100721722297,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 2.5520329290597727,
+            "root_relative_max_bone": "finger_ring_2_L",
+            "root_relative_max_joint_angle_degrees": 11.051199230691855,
+            "root_relative_max_angle_degrees": 11.132568214125248
+          },
+          "126888": {
+            "world_root_step": 2.7832135116651036,
+            "root_relative_max_joint_step": 1.9134113975934455,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 2.861858245747209,
+            "root_relative_max_bone": "finger_ring_2_L",
+            "root_relative_max_joint_angle_degrees": 14.13195315306861,
+            "root_relative_max_angle_degrees": 14.13196073509827
+          },
+          "126889": {
+            "world_root_step": 3.124984611383934,
+            "root_relative_max_joint_step": 1.9977711935447315,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 3.184255012008032,
+            "root_relative_max_bone": "finger_ring_2_L",
+            "root_relative_max_joint_angle_degrees": 16.474371206925394,
+            "root_relative_max_angle_degrees": 16.474391096443835
+          },
+          "126890": {
+            "world_root_step": 3.124984611383934,
+            "root_relative_max_joint_step": 2.1869548662797005,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 2.9406602216775393,
+            "root_relative_max_bone": "finger_ring_2_L",
+            "root_relative_max_joint_angle_degrees": 17.880926588033457,
+            "root_relative_max_angle_degrees": 17.88093984836552
+          },
+          "126891": {
+            "world_root_step": 3.1738252283229813,
+            "root_relative_max_joint_step": 2.628755659289195,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 3.023800545319249,
+            "root_relative_max_bone": "finger_middle_2_L",
+            "root_relative_max_joint_angle_degrees": 17.32673382101061,
+            "root_relative_max_angle_degrees": 17.32674300364469
+          },
+          "126892": {
+            "world_root_step": 3.125026636606182,
+            "root_relative_max_joint_step": 2.597838860303738,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 3.0920634730160144,
+            "root_relative_max_bone": "finger_middle_2_L",
+            "root_relative_max_joint_angle_degrees": 15.002739133763324,
+            "root_relative_max_angle_degrees": 15.127007966781926
+          },
+          "126893": {
+            "world_root_step": 3.1249415040501796,
+            "root_relative_max_joint_step": 2.6567731771438923,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 3.0210318754618464,
+            "root_relative_max_bone": "finger_middle_2_L",
+            "root_relative_max_joint_angle_degrees": 13.96315210348218,
+            "root_relative_max_angle_degrees": 14.051637804854996
+          },
+          "126894": {
+            "world_root_step": 3.173843308632551,
+            "root_relative_max_joint_step": 2.676310287294467,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 2.7874125274636072,
+            "root_relative_max_bone": "finger_middle_2_L",
+            "root_relative_max_joint_angle_degrees": 9.341247992543135,
+            "root_relative_max_angle_degrees": 9.431407143550599
+          },
+          "126895": {
+            "world_root_step": 3.1323870848057958,
+            "root_relative_max_joint_step": 2.4816375751323427,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 2.7326403575204212,
+            "root_relative_max_bone": "finger_middle_2_L",
+            "root_relative_max_joint_angle_degrees": 9.17708527972504,
+            "root_relative_max_angle_degrees": 9.330634318154864
+          },
+          "126896": {
+            "world_root_step": 5.619076074435635,
+            "root_relative_max_joint_step": 2.251913777749041,
+            "root_relative_max_joint": "hand_L",
+            "root_relative_max_bone_step": 3.953932078758595,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 18.27978893486828,
+            "root_relative_max_angle_degrees": 18.27978893486828
+          },
+          "126897": {
+            "world_root_step": 5.366115643850078,
+            "root_relative_max_joint_step": 2.2233841327709287,
+            "root_relative_max_joint": "hand_L",
+            "root_relative_max_bone_step": 3.0596108013789753,
+            "root_relative_max_bone": "finger_middle_2_L",
+            "root_relative_max_joint_angle_degrees": 17.596371190801232,
+            "root_relative_max_angle_degrees": 17.596371190801232
+          },
+          "126898": {
+            "world_root_step": 5.28359490597216,
+            "root_relative_max_joint_step": 1.8720591210959567,
+            "root_relative_max_joint": "hand_L",
+            "root_relative_max_bone_step": 4.838202667029358,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 16.77375547626502,
+            "root_relative_max_angle_degrees": 16.77375547626502
+          },
+          "126899": {
+            "world_root_step": 5.150884525774426,
+            "root_relative_max_joint_step": 2.2270593398384917,
+            "root_relative_max_joint": "ankle_L",
+            "root_relative_max_bone_step": 4.671964397340587,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 14.597173785097036,
+            "root_relative_max_angle_degrees": 15.131454473927604
+          },
+          "126900": {
+            "world_root_step": 4.925174158425063,
+            "root_relative_max_joint_step": 2.809072295976836,
+            "root_relative_max_joint": "ankle_L",
+            "root_relative_max_bone_step": 2.948811599599,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 13.734266286808804,
+            "root_relative_max_angle_degrees": 51.32881372176592
+          },
+          "126901": {
+            "world_root_step": 4.845041849157496,
+            "root_relative_max_joint_step": 3.280593394270768,
+            "root_relative_max_joint": "ankle_L",
+            "root_relative_max_bone_step": 3.495102733399426,
+            "root_relative_max_bone": "ball_L",
+            "root_relative_max_joint_angle_degrees": 11.477553649530533,
+            "root_relative_max_angle_degrees": 63.88968244603252
+          },
+          "126902": {
+            "world_root_step": 4.13820251685573,
+            "root_relative_max_joint_step": 1.4982649786614834,
+            "root_relative_max_joint": "ankle_L",
+            "root_relative_max_bone_step": 1.7274363646760975,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 6.648584363832099,
+            "root_relative_max_angle_degrees": 22.386511895335676
+          },
+          "126903": {
+            "world_root_step": 4.5681398052732956,
+            "root_relative_max_joint_step": 1.2391886626201387,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 1.5167814674064248,
+            "root_relative_max_bone": "finger_ring_2_L",
+            "root_relative_max_joint_angle_degrees": 5.502710446866449,
+            "root_relative_max_angle_degrees": 5.502710446866449
+          },
+          "126904": {
+            "world_root_step": 4.4321815548113035,
+            "root_relative_max_joint_step": 1.3039099437828154,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 1.9527822975860316,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 4.855626373671302,
+            "root_relative_max_angle_degrees": 4.855626373671302
+          },
+          "126905": {
+            "world_root_step": 4.226437106713906,
+            "root_relative_max_joint_step": 1.333733019193787,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 2.8368112018300358,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 4.668015398267619,
+            "root_relative_max_angle_degrees": 4.668015398267619
+          },
+          "126906": {
+            "world_root_step": 4.15719871923878,
+            "root_relative_max_joint_step": 1.3817718861388468,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 2.0255946912546086,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 4.444892732803283,
+            "root_relative_max_angle_degrees": 4.444892732803283
+          },
+          "126907": {
+            "world_root_step": 3.97724149749001,
+            "root_relative_max_joint_step": 1.320747130523903,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 3.831886644383192,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 4.138966522011093,
+            "root_relative_max_angle_degrees": 4.204874682652354
+          },
+          "126908": {
+            "world_root_step": 3.866726233687496,
+            "root_relative_max_joint_step": 1.3513105993427599,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 3.876637855272477,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 4.2512204121263775,
+            "root_relative_max_angle_degrees": 4.308046840514295
+          },
+          "126909": {
+            "world_root_step": 3.812395985544605,
+            "root_relative_max_joint_step": 1.3115449324353388,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 4.875061344755894,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 4.7032490629930725,
+            "root_relative_max_angle_degrees": 4.7719057154872555
+          },
+          "126910": {
+            "world_root_step": 3.6571481434012245,
+            "root_relative_max_joint_step": 1.315824198261366,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 4.835674388980165,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 4.633556903681836,
+            "root_relative_max_angle_degrees": 5.166924832703652
+          },
+          "126911": {
+            "world_root_step": 3.616548346309082,
+            "root_relative_max_joint_step": 1.2018992629989182,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 5.024132256742791,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 4.746248885924242,
+            "root_relative_max_angle_degrees": 8.771517606654212
+          },
+          "126912": {
+            "world_root_step": 3.4808474611890334,
+            "root_relative_max_joint_step": 1.1965479720617231,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 5.790698102461728,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 4.6870358823970175,
+            "root_relative_max_angle_degrees": 8.771332252838034
+          },
+          "126913": {
+            "world_root_step": 3.404220272150013,
+            "root_relative_max_joint_step": 1.0188045238380776,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 5.680570441978805,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 5.054051828020627,
+            "root_relative_max_angle_degrees": 10.884645252620325
+          },
+          "126914": {
+            "world_root_step": 3.390204799671219,
+            "root_relative_max_joint_step": 1.0210298723298639,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 4.090161387110325,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 5.134219350630267,
+            "root_relative_max_angle_degrees": 11.22499828319355
+          },
+          "126915": {
+            "world_root_step": 3.3393958990530797,
+            "root_relative_max_joint_step": 0.8959813455704017,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 6.19917622099574,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 5.443833611559605,
+            "root_relative_max_angle_degrees": 12.107013060966539
+          }
+        }
+      },
+      {
+        "native": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-awp-phase-carry-native-2000948-v2\\result.json",
+          "bytes": 1146050,
+          "sha256": "918E068849DDE42ECAA721F4155911BC7F4786EBB3516889B35F5F4638020915"
+        },
+        "plan": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-awp-phase-native-plan-2000948-v1\\carry-plan.json",
+          "bytes": 41197,
+          "sha256": "7DCC570D40734E5663B15B1C3AA707CBEFB79C82BA3E0244160C3A1E30BCDE60"
+        },
+        "running_observations": 564,
+        "measured_display_labels": [
+          126849,
+          126915
+        ],
+        "peak_named": 3.434385423518922,
+        "maximum_weapon_root_to_pawn_anchor_distance": 0.0005790303332827843,
+        "boundaries": {
+          "cutover": {
+            "126861": {
+              "world_root_step": 3.8123715278405865,
+              "root_relative_max_joint_step": 1.5469305102834539,
+              "root_relative_max_joint": "ankle_R",
+              "root_relative_max_bone_step": 4.0584463135938265,
+              "root_relative_max_bone": "eye_target",
+              "root_relative_max_joint_angle_degrees": 4.892377901753288,
+              "root_relative_max_angle_degrees": 4.892377901753288
+            },
+            "126862": {
+              "world_root_step": 3.7534259986121605,
+              "root_relative_max_joint_step": 1.5442168425401714,
+              "root_relative_max_joint": "ankle_R",
+              "root_relative_max_bone_step": 3.8414344167916905,
+              "root_relative_max_bone": "eye_target",
+              "root_relative_max_joint_angle_degrees": 4.806481494102431,
+              "root_relative_max_angle_degrees": 4.806482712024175
+            }
+          },
+          "corrected_wrap": {
+            "126889": {
+              "world_root_step": 3.173813346388228,
+              "root_relative_max_joint_step": 2.0348414056529824,
+              "root_relative_max_joint": "ankle_R",
+              "root_relative_max_bone_step": 3.225774737156123,
+              "root_relative_max_bone": "finger_ring_2_L",
+              "root_relative_max_joint_angle_degrees": 16.766768511205562,
+              "root_relative_max_angle_degrees": 16.76678099583388
+            },
+            "126890": {
+              "world_root_step": 3.124984611383934,
+              "root_relative_max_joint_step": 2.1995492992404864,
+              "root_relative_max_joint": "ankle_R",
+              "root_relative_max_bone_step": 2.9417358923896164,
+              "root_relative_max_bone": "finger_ring_2_L",
+              "root_relative_max_joint_angle_degrees": 17.85706378416043,
+              "root_relative_max_angle_degrees": 17.857075783328884
+            }
+          },
+          "takeoff": {
+            "126895": {
+              "world_root_step": 3.1543031279085616,
+              "root_relative_max_joint_step": 2.4219412281421397,
+              "root_relative_max_joint": "ankle_R",
+              "root_relative_max_bone_step": 2.745126110648515,
+              "root_relative_max_bone": "finger_middle_2_L",
+              "root_relative_max_joint_angle_degrees": 9.139719173627656,
+              "root_relative_max_angle_degrees": 9.192041987272288
+            },
+            "126896": {
+              "world_root_step": 5.5272362904161865,
+              "root_relative_max_joint_step": 2.2188224593406325,
+              "root_relative_max_joint": "hand_L",
+              "root_relative_max_bone_step": 3.8559679611774973,
+              "root_relative_max_bone": "eye_target",
+              "root_relative_max_joint_angle_degrees": 17.98486237632117,
+              "root_relative_max_angle_degrees": 17.98486237632117
+            }
+          },
+          "phase_exit": {
+            "126901": {
+              "world_root_step": 4.858262613976213,
+              "root_relative_max_joint_step": 3.434385423518922,
+              "root_relative_max_joint": "ankle_L",
+              "root_relative_max_bone_step": 3.6660021751437815,
+              "root_relative_max_bone": "ball_L",
+              "root_relative_max_joint_angle_degrees": 12.157235791190445,
+              "root_relative_max_angle_degrees": 67.78340608852652
+            },
+            "126902": {
+              "world_root_step": 4.714344972097998,
+              "root_relative_max_joint_step": 1.660522474769425,
+              "root_relative_max_joint": "ankle_L",
+              "root_relative_max_bone_step": 1.9295662882893128,
+              "root_relative_max_bone": "eye_target",
+              "root_relative_max_joint_angle_degrees": 7.517383610376773,
+              "root_relative_max_angle_degrees": 24.678219330827865
+            }
+          }
+        },
+        "samples": {
+          "126849": {},
+          "126850": {
+            "world_root_step": 3.286259508453817,
+            "root_relative_max_joint_step": 1.7553121661670215,
+            "root_relative_max_joint": "ankle_L",
+            "root_relative_max_bone_step": 2.8004975695398127,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 11.726043181926052,
+            "root_relative_max_angle_degrees": 11.726043181926052
+          },
+          "126851": {
+            "world_root_step": 3.814309359671993,
+            "root_relative_max_joint_step": 1.6508626894372354,
+            "root_relative_max_joint": "ankle_L",
+            "root_relative_max_bone_step": 3.639101185142027,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 7.375008779769961,
+            "root_relative_max_angle_degrees": 11.81593553506179
+          },
+          "126852": {
+            "world_root_step": 3.755466293444662,
+            "root_relative_max_joint_step": 1.583287874678527,
+            "root_relative_max_joint": "ankle_L",
+            "root_relative_max_bone_step": 2.3874427892284222,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 7.196503322162085,
+            "root_relative_max_angle_degrees": 12.985921466395649
+          },
+          "126853": {
+            "world_root_step": 3.7553467761541865,
+            "root_relative_max_joint_step": 0.9505280886068512,
+            "root_relative_max_joint": "ankle_L",
+            "root_relative_max_bone_step": 1.780417522148826,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 5.291758705005947,
+            "root_relative_max_angle_degrees": 17.801664068385612
+          },
+          "126854": {
+            "world_root_step": 3.813841109001803,
+            "root_relative_max_joint_step": 0.7008567445461334,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 1.3680997398098058,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 5.059987523857522,
+            "root_relative_max_angle_degrees": 14.423031390306834
+          },
+          "126855": {
+            "world_root_step": 3.813669432453013,
+            "root_relative_max_joint_step": 0.870642805681081,
+            "root_relative_max_joint": "leg_lower_R",
+            "root_relative_max_bone_step": 0.9451890064514971,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 3.87334303074673,
+            "root_relative_max_angle_degrees": 11.24816490314019
+          },
+          "126856": {
+            "world_root_step": 3.754759730813255,
+            "root_relative_max_joint_step": 0.992876457751582,
+            "root_relative_max_joint": "leg_lower_R",
+            "root_relative_max_bone_step": 1.3181733431462863,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 3.0517537480486676,
+            "root_relative_max_angle_degrees": 9.071568758650022
+          },
+          "126857": {
+            "world_root_step": 3.813259265706746,
+            "root_relative_max_joint_step": 1.046952507142371,
+            "root_relative_max_joint": "leg_lower_R",
+            "root_relative_max_bone_step": 3.1985697610227986,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 3.2216040892515445,
+            "root_relative_max_angle_degrees": 5.489661805165529
+          },
+          "126858": {
+            "world_root_step": 3.7543283779921013,
+            "root_relative_max_joint_step": 1.3777932137878777,
+            "root_relative_max_joint": "leg_lower_R",
+            "root_relative_max_bone_step": 3.1468108124358056,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 4.222815111973317,
+            "root_relative_max_angle_degrees": 4.2310662405654496
+          },
+          "126859": {
+            "world_root_step": 3.7541602809904973,
+            "root_relative_max_joint_step": 1.3581155434553207,
+            "root_relative_max_joint": "leg_lower_R",
+            "root_relative_max_bone_step": 3.388196312645127,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 4.246118366091946,
+            "root_relative_max_angle_degrees": 4.250806858992074
+          },
+          "126860": {
+            "world_root_step": 3.753848420272274,
+            "root_relative_max_joint_step": 1.489702552461758,
+            "root_relative_max_joint": "leg_lower_R",
+            "root_relative_max_bone_step": 4.88448933606085,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 4.710185787308352,
+            "root_relative_max_angle_degrees": 4.710188555407464
+          },
+          "126861": {
+            "world_root_step": 3.8123715278405865,
+            "root_relative_max_joint_step": 1.5469305102834539,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 4.0584463135938265,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 4.892377901753288,
+            "root_relative_max_angle_degrees": 4.892377901753288
+          },
+          "126862": {
+            "world_root_step": 3.7534259986121605,
+            "root_relative_max_joint_step": 1.5442168425401714,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 3.8414344167916905,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 4.806481494102431,
+            "root_relative_max_angle_degrees": 4.806482712024175
+          },
+          "126863": {
+            "world_root_step": 3.811811201710513,
+            "root_relative_max_joint_step": 2.3829690265081003,
+            "root_relative_max_joint": "ankle_L",
+            "root_relative_max_bone_step": 2.9281440159919323,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 6.540027963360915,
+            "root_relative_max_angle_degrees": 6.540027963360915
+          },
+          "126864": {
+            "world_root_step": 3.7529501496272597,
+            "root_relative_max_joint_step": 2.4210827523420586,
+            "root_relative_max_joint": "ankle_L",
+            "root_relative_max_bone_step": 3.6804983335254216,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 6.3693152067063386,
+            "root_relative_max_angle_degrees": 13.266206920689653
+          },
+          "126865": {
+            "world_root_step": 3.7526957240198406,
+            "root_relative_max_joint_step": 2.8441338203152347,
+            "root_relative_max_joint": "ankle_L",
+            "root_relative_max_bone_step": 2.8512402750654213,
+            "root_relative_max_bone": "ball_L",
+            "root_relative_max_joint_angle_degrees": 6.105370096757832,
+            "root_relative_max_angle_degrees": 33.21814735151476
+          },
+          "126866": {
+            "world_root_step": 3.8111253551779094,
+            "root_relative_max_joint_step": 2.8870826895533126,
+            "root_relative_max_joint": "ankle_L",
+            "root_relative_max_bone_step": 2.8953297254615133,
+            "root_relative_max_bone": "ball_L",
+            "root_relative_max_joint_angle_degrees": 6.024361048553283,
+            "root_relative_max_angle_degrees": 46.42883796116886
+          },
+          "126867": {
+            "world_root_step": 3.8108971341669053,
+            "root_relative_max_joint_step": 2.8868718890624625,
+            "root_relative_max_joint": "ankle_L",
+            "root_relative_max_bone_step": 2.90247012011585,
+            "root_relative_max_bone": "ball_L",
+            "root_relative_max_joint_angle_degrees": 7.075020565015639,
+            "root_relative_max_angle_degrees": 18.615313926241566
+          },
+          "126868": {
+            "world_root_step": 3.7520364349236717,
+            "root_relative_max_joint_step": 2.8911274596040557,
+            "root_relative_max_joint": "ankle_L",
+            "root_relative_max_bone_step": 2.92768184490471,
+            "root_relative_max_bone": "ball_L",
+            "root_relative_max_joint_angle_degrees": 7.72907997587559,
+            "root_relative_max_angle_degrees": 12.33983311491937
+          },
+          "126869": {
+            "world_root_step": 3.2829085222968653,
+            "root_relative_max_joint_step": 2.4798271134265155,
+            "root_relative_max_joint": "ankle_L",
+            "root_relative_max_bone_step": 2.564566360984263,
+            "root_relative_max_bone": "ball_L",
+            "root_relative_max_joint_angle_degrees": 7.23091661838846,
+            "root_relative_max_angle_degrees": 15.09618016937782
+          },
+          "126870": {
+            "world_root_step": 3.810266330569779,
+            "root_relative_max_joint_step": 2.8165729549316816,
+            "root_relative_max_joint": "ankle_L",
+            "root_relative_max_bone_step": 3.0619413848343147,
+            "root_relative_max_bone": "ball_R",
+            "root_relative_max_joint_angle_degrees": 8.72845655223804,
+            "root_relative_max_angle_degrees": 16.626510505993593
+          },
+          "126871": {
+            "world_root_step": 3.7514833269628407,
+            "root_relative_max_joint_step": 2.7185985862837567,
+            "root_relative_max_joint": "ankle_L",
+            "root_relative_max_bone_step": 3.0182935810977662,
+            "root_relative_max_bone": "ball_R",
+            "root_relative_max_joint_angle_degrees": 8.449206613317909,
+            "root_relative_max_angle_degrees": 14.64354803681725
+          },
+          "126872": {
+            "world_root_step": 3.751324185881491,
+            "root_relative_max_joint_step": 2.202395804199731,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 2.8042431330962407,
+            "root_relative_max_bone": "ball_R",
+            "root_relative_max_joint_angle_degrees": 9.065546651826187,
+            "root_relative_max_angle_degrees": 15.984887981921114
+          },
+          "126873": {
+            "world_root_step": 3.8097696475859735,
+            "root_relative_max_joint_step": 2.216175262226466,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 2.8847559158203677,
+            "root_relative_max_bone": "ball_L",
+            "root_relative_max_joint_angle_degrees": 9.808464140151736,
+            "root_relative_max_angle_degrees": 16.012363135824483
+          },
+          "126874": {
+            "world_root_step": 3.7509931361858446,
+            "root_relative_max_joint_step": 2.0701374037447495,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 2.594106297144167,
+            "root_relative_max_bone": "ball_L",
+            "root_relative_max_joint_angle_degrees": 9.104972338104428,
+            "root_relative_max_angle_degrees": 14.51259367468137
+          },
+          "126875": {
+            "world_root_step": 3.809522126828658,
+            "root_relative_max_joint_step": 2.013720681142773,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 2.5308134532640514,
+            "root_relative_max_bone": "ball_L",
+            "root_relative_max_joint_angle_degrees": 8.421410054592867,
+            "root_relative_max_angle_degrees": 11.923417761728722
+          },
+          "126876": {
+            "world_root_step": 3.7507371679582784,
+            "root_relative_max_joint_step": 1.8491169856673884,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 2.191222027415708,
+            "root_relative_max_bone": "ball_R",
+            "root_relative_max_joint_angle_degrees": 7.37057823068974,
+            "root_relative_max_angle_degrees": 12.576602375234712
+          },
+          "126877": {
+            "world_root_step": 3.8092721902134365,
+            "root_relative_max_joint_step": 1.5821552119972453,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 1.9530500505774966,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 6.273402031664867,
+            "root_relative_max_angle_degrees": 19.290013551303666
+          },
+          "126878": {
+            "world_root_step": 3.809120993310407,
+            "root_relative_max_joint_step": 1.3746066669717003,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 1.5719960420804835,
+            "root_relative_max_bone": "ball_R",
+            "root_relative_max_joint_angle_degrees": 5.910154223423763,
+            "root_relative_max_angle_degrees": 18.006736469326174
+          },
+          "126879": {
+            "world_root_step": 3.7505182116793816,
+            "root_relative_max_joint_step": 0.8616301806999113,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 1.9510751828498982,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 8.386990730282363,
+            "root_relative_max_angle_degrees": 12.886047944655633
+          },
+          "126880": {
+            "world_root_step": 3.750380676040986,
+            "root_relative_max_joint_step": 0.7312727012737751,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 1.0374404123871894,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 8.461703174134414,
+            "root_relative_max_angle_degrees": 12.470319125091482
+          },
+          "126881": {
+            "world_root_step": 3.8089342351474476,
+            "root_relative_max_joint_step": 0.9273973374763538,
+            "root_relative_max_joint": "leg_lower_L",
+            "root_relative_max_bone_step": 1.1147685188647893,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 5.202549665959656,
+            "root_relative_max_angle_degrees": 7.51453426835944
+          },
+          "126882": {
+            "world_root_step": 3.808839768998,
+            "root_relative_max_joint_step": 1.0547333591124566,
+            "root_relative_max_joint": "leg_lower_L",
+            "root_relative_max_bone_step": 1.1319066963867477,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 4.202372543249226,
+            "root_relative_max_angle_degrees": 4.920111311061049
+          },
+          "126883": {
+            "world_root_step": 3.7502118711422376,
+            "root_relative_max_joint_step": 1.1097003450200928,
+            "root_relative_max_joint": "leg_lower_L",
+            "root_relative_max_bone_step": 1.1097003450200928,
+            "root_relative_max_bone": "leg_lower_L",
+            "root_relative_max_joint_angle_degrees": 3.656760912454504,
+            "root_relative_max_angle_degrees": 3.656760912454504
+          },
+          "126884": {
+            "world_root_step": 3.3986167471300837,
+            "root_relative_max_joint_step": 1.115026422888166,
+            "root_relative_max_joint": "leg_lower_L",
+            "root_relative_max_bone_step": 1.1837305136081706,
+            "root_relative_max_bone": "ball_R",
+            "root_relative_max_joint_angle_degrees": 3.5657206981095353,
+            "root_relative_max_angle_degrees": 3.5657206981095353
+          },
+          "126885": {
+            "world_root_step": 3.7427126111870446,
+            "root_relative_max_joint_step": 1.2616792678560664,
+            "root_relative_max_joint": "leg_lower_L",
+            "root_relative_max_bone_step": 1.3300706888402725,
+            "root_relative_max_bone": "ball_R",
+            "root_relative_max_joint_angle_degrees": 4.732261423566934,
+            "root_relative_max_angle_degrees": 4.936411449881369
+          },
+          "126886": {
+            "world_root_step": 3.392408165355708,
+            "root_relative_max_joint_step": 2.4351908502715163,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 2.544555371257702,
+            "root_relative_max_bone": "ball_R",
+            "root_relative_max_joint_angle_degrees": 8.158791956039552,
+            "root_relative_max_angle_degrees": 8.158791956039552
+          },
+          "126887": {
+            "world_root_step": 3.1250204885824417,
+            "root_relative_max_joint_step": 2.3994441800988953,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 2.4773515114185973,
+            "root_relative_max_bone": "ball_R",
+            "root_relative_max_joint_angle_degrees": 10.40074842869765,
+            "root_relative_max_angle_degrees": 10.61603069847555
+          },
+          "126888": {
+            "world_root_step": 3.1250146579398663,
+            "root_relative_max_joint_step": 2.1471359350775803,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 3.196931185750515,
+            "root_relative_max_bone": "finger_ring_2_L",
+            "root_relative_max_joint_angle_degrees": 15.859798462095105,
+            "root_relative_max_angle_degrees": 15.85980840612473
+          },
+          "126889": {
+            "world_root_step": 3.173813346388228,
+            "root_relative_max_joint_step": 2.0348414056529824,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 3.225774737156123,
+            "root_relative_max_bone": "finger_ring_2_L",
+            "root_relative_max_joint_angle_degrees": 16.766768511205562,
+            "root_relative_max_angle_degrees": 16.76678099583388
+          },
+          "126890": {
+            "world_root_step": 3.124984611383934,
+            "root_relative_max_joint_step": 2.1995492992404864,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 2.9417358923896164,
+            "root_relative_max_bone": "finger_ring_2_L",
+            "root_relative_max_joint_angle_degrees": 17.85706378416043,
+            "root_relative_max_angle_degrees": 17.857075783328884
+          },
+          "126891": {
+            "world_root_step": 3.1738252283229813,
+            "root_relative_max_joint_step": 2.629026143480462,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 3.0280406274817926,
+            "root_relative_max_bone": "finger_middle_2_L",
+            "root_relative_max_joint_angle_degrees": 17.26044182138386,
+            "root_relative_max_angle_degrees": 17.26045363685323
+          },
+          "126892": {
+            "world_root_step": 3.1250144606494112,
+            "root_relative_max_joint_step": 2.5991404071041133,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 3.090939600990531,
+            "root_relative_max_bone": "finger_middle_2_L",
+            "root_relative_max_joint_angle_degrees": 14.973963322756745,
+            "root_relative_max_angle_degrees": 15.09590018343101
+          },
+          "126893": {
+            "world_root_step": 3.17377023321319,
+            "root_relative_max_joint_step": 2.697229193684762,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 3.0544839100155516,
+            "root_relative_max_bone": "finger_middle_2_L",
+            "root_relative_max_joint_angle_degrees": 13.918851436390879,
+            "root_relative_max_angle_degrees": 14.007642467694785
+          },
+          "126894": {
+            "world_root_step": 3.1738919418961573,
+            "root_relative_max_joint_step": 2.6716436336054374,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 2.787250952679453,
+            "root_relative_max_bone": "finger_middle_2_L",
+            "root_relative_max_joint_angle_degrees": 9.341612861874207,
+            "root_relative_max_angle_degrees": 9.439254945925459
+          },
+          "126895": {
+            "world_root_step": 3.1543031279085616,
+            "root_relative_max_joint_step": 2.4219412281421397,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 2.745126110648515,
+            "root_relative_max_bone": "finger_middle_2_L",
+            "root_relative_max_joint_angle_degrees": 9.139719173627656,
+            "root_relative_max_angle_degrees": 9.192041987272288
+          },
+          "126896": {
+            "world_root_step": 5.5272362904161865,
+            "root_relative_max_joint_step": 2.2188224593406325,
+            "root_relative_max_joint": "hand_L",
+            "root_relative_max_bone_step": 3.8559679611774973,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 17.98486237632117,
+            "root_relative_max_angle_degrees": 17.98486237632117
+          },
+          "126897": {
+            "world_root_step": 5.360951324243269,
+            "root_relative_max_joint_step": 2.2103550421974862,
+            "root_relative_max_joint": "hand_L",
+            "root_relative_max_bone_step": 3.0741694868990126,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 17.56657233532838,
+            "root_relative_max_angle_degrees": 17.56657233532838
+          },
+          "126898": {
+            "world_root_step": 5.2792161151383645,
+            "root_relative_max_joint_step": 1.8651725369333767,
+            "root_relative_max_joint": "hand_L",
+            "root_relative_max_bone_step": 4.836128952106797,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 16.702680423663875,
+            "root_relative_max_angle_degrees": 16.702680423663875
+          },
+          "126899": {
+            "world_root_step": 5.06912954759442,
+            "root_relative_max_joint_step": 2.2003218939916156,
+            "root_relative_max_joint": "ankle_L",
+            "root_relative_max_bone_step": 4.568868742422534,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 14.364193889354823,
+            "root_relative_max_angle_degrees": 14.91125527960828
+          },
+          "126900": {
+            "world_root_step": 4.399483688430146,
+            "root_relative_max_joint_step": 2.460874912691534,
+            "root_relative_max_joint": "ankle_L",
+            "root_relative_max_bone_step": 2.6379208226854844,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 12.390163858304682,
+            "root_relative_max_angle_degrees": 44.26302284843263
+          },
+          "126901": {
+            "world_root_step": 4.858262613976213,
+            "root_relative_max_joint_step": 3.434385423518922,
+            "root_relative_max_joint": "ankle_L",
+            "root_relative_max_bone_step": 3.6660021751437815,
+            "root_relative_max_bone": "ball_L",
+            "root_relative_max_joint_angle_degrees": 12.157235791190445,
+            "root_relative_max_angle_degrees": 67.78340608852652
+          },
+          "126902": {
+            "world_root_step": 4.714344972097998,
+            "root_relative_max_joint_step": 1.660522474769425,
+            "root_relative_max_joint": "ankle_L",
+            "root_relative_max_bone_step": 1.9295662882893128,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 7.517383610376773,
+            "root_relative_max_angle_degrees": 24.678219330827865
+          },
+          "126903": {
+            "world_root_step": 4.495744987055572,
+            "root_relative_max_joint_step": 1.2219498077705973,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 1.490894479347255,
+            "root_relative_max_bone": "finger_ring_2_L",
+            "root_relative_max_joint_angle_degrees": 5.391569517922158,
+            "root_relative_max_angle_degrees": 5.391569517922158
+          },
+          "126904": {
+            "world_root_step": 4.429993504932935,
+            "root_relative_max_joint_step": 1.3047285087787697,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 1.9682495080847975,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 4.853884916997292,
+            "root_relative_max_angle_degrees": 4.853884916997292
+          },
+          "126905": {
+            "world_root_step": 4.288308257957692,
+            "root_relative_max_joint_step": 1.354797748386668,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 2.8516399701750887,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 4.732443300016077,
+            "root_relative_max_angle_degrees": 4.732443300016077
+          },
+          "126906": {
+            "world_root_step": 4.153501277957283,
+            "root_relative_max_joint_step": 1.3805546603295733,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 2.0858285814796163,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 4.427749120370956,
+            "root_relative_max_angle_degrees": 4.427749120370956
+          },
+          "126907": {
+            "world_root_step": 3.9737368382796636,
+            "root_relative_max_joint_step": 1.3219358123756342,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 3.832249373457777,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 4.142023769869974,
+            "root_relative_max_angle_degrees": 4.207685368210871
+          },
+          "126908": {
+            "world_root_step": 3.921832255875234,
+            "root_relative_max_joint_step": 1.3688758559095995,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 3.9812538441992795,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 4.335574446518926,
+            "root_relative_max_angle_degrees": 4.391828401289144
+          },
+          "126909": {
+            "world_root_step": 3.807701583928834,
+            "root_relative_max_joint_step": 1.3133516869797897,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 4.876043864870202,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 4.703297503579991,
+            "root_relative_max_angle_degrees": 4.784298877293127
+          },
+          "126910": {
+            "world_root_step": 3.7081718704906064,
+            "root_relative_max_joint_step": 1.3267555521072074,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 4.913779666632688,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 4.707577541471959,
+            "root_relative_max_angle_degrees": 5.466212669156414
+          },
+          "126911": {
+            "world_root_step": 3.175840276378395,
+            "root_relative_max_joint_step": 1.0539175334814497,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 4.359026635518435,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 4.1621541169341265,
+            "root_relative_max_angle_degrees": 7.692839875656953
+          },
+          "126912": {
+            "world_root_step": 3.48600686406964,
+            "root_relative_max_joint_step": 1.2095539366115775,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 5.788144486237588,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 4.675453570402883,
+            "root_relative_max_angle_degrees": 8.63015672142472
+          },
+          "126913": {
+            "world_root_step": 3.460870148517917,
+            "root_relative_max_joint_step": 1.0343480079791445,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 5.867804696203618,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 5.131120658250893,
+            "root_relative_max_angle_degrees": 11.050741404098874
+          },
+          "126914": {
+            "world_root_step": 3.3413196225160604,
+            "root_relative_max_joint_step": 1.0153282789527944,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 3.9031399954494677,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 5.078401830323743,
+            "root_relative_max_angle_degrees": 10.99499618439894
+          },
+          "126915": {
+            "world_root_step": 3.2915090536256413,
+            "root_relative_max_joint_step": 0.8842122469391208,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 6.282583777072342,
+            "root_relative_max_bone": "eye_target",
+            "root_relative_max_joint_angle_degrees": 5.350067141038218,
+            "root_relative_max_angle_degrees": 11.906249331539199
+          }
+        }
+      }
+    ]
+  },
+  "summary": {
+    "base": {
+      "cutover": [
+        20.906489684756387,
+        22.6999604652923
+      ],
+      "corrected_wrap": [
+        2.896269259837643,
+        2.896269259837643
+      ],
+      "takeoff": [
+        3.220787008452936,
+        3.206005197868871
+      ],
+      "phase_exit": [
+        4.239364258942168,
+        4.063421323670517
+      ]
+    },
+    "carry": {
+      "cutover": [
+        1.5239382582541754,
+        1.5469305102834539
+      ],
+      "corrected_wrap": [
+        2.1869548662797005,
+        2.1995492992404864
+      ],
+      "takeoff": [
+        2.4816375751323427,
+        2.4219412281421397
+      ],
+      "phase_exit": [
+        3.280593394270768,
+        3.434385423518922
+      ]
+    }
+  },
+  "genuine_flat_run_jump_controls": {
+    "recording": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\genuine-steady-awp-jump-2000948-v3\\result.json",
+      "bytes": 180274,
+      "sha256": "CD52EDB77E7BEDCBBDEAEA2F0D00DB5C99A75B365CBE63299E958FBE94995A75"
+    },
+    "native": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\genuine-steady-awp-jump-playback-2000948-v1\\result.json",
+      "bytes": 1473330,
+      "sha256": "2157247423942F8E47FC896D89193306BF15FCB57CF88F71D821191A1A2C114F"
+    },
+    "cases": [
+      {
+        "takeoff": 971,
+        "ground_speed_64hz": [
+          195.2,
+          196.544,
+          197.76,
+          198.848
+        ],
+        "vertical_delta_to_tick6": 27.90625,
+        "max_joint_at_takeoff": 1.5701110115124355,
+        "stock_recipe_phases": [
+          {
+            "tick": 970,
+            "locomotion_phase": 49829,
+            "jump_blend_weight": 0
+          },
+          {
+            "tick": 971,
+            "locomotion_phase": 51093,
+            "jump_blend_weight": 40
+          },
+          {
+            "tick": 972,
+            "locomotion_phase": 52357,
+            "jump_blend_weight": 80
+          },
+          {
+            "tick": 973,
+            "locomotion_phase": 53621,
+            "jump_blend_weight": 120
+          },
+          {
+            "tick": 974,
+            "locomotion_phase": 54886,
+            "jump_blend_weight": 159
+          },
+          {
+            "tick": 975,
+            "locomotion_phase": 56150,
+            "jump_blend_weight": 199
+          },
+          {
+            "tick": 976,
+            "locomotion_phase": 57414,
+            "jump_blend_weight": 239
+          },
+          {
+            "tick": 977,
+            "locomotion_phase": null,
+            "jump_blend_weight": 255
+          }
+        ],
+        "native_boundaries": {
+          "969": {
+            "world_root_step": 3.127538722844702,
+            "root_relative_max_joint_step": 1.5837989765068143,
+            "root_relative_max_joint": "ankle_L",
+            "root_relative_max_bone_step": 2.124921841533916,
+            "root_relative_max_bone": "ball_L",
+            "root_relative_max_joint_angle_degrees": 8.112999038008628,
+            "root_relative_max_angle_degrees": 8.112999038008628
+          },
+          "970": {
+            "world_root_step": 3.1356772896030516,
+            "root_relative_max_joint_step": 1.1378654205459005,
+            "root_relative_max_joint": "ankle_L",
+            "root_relative_max_bone_step": 1.3195972790862962,
+            "root_relative_max_bone": "ball_L",
+            "root_relative_max_joint_angle_degrees": 5.708831417359897,
+            "root_relative_max_angle_degrees": 5.873125566130058
+          },
+          "971": {
+            "world_root_step": 5.608201499548677,
+            "root_relative_max_joint_step": 1.5701110115124355,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 1.9691451204597092,
+            "root_relative_max_bone": "ball_R",
+            "root_relative_max_joint_angle_degrees": 9.452305268323048,
+            "root_relative_max_angle_degrees": 13.430266760655927
+          },
+          "972": {
+            "world_root_step": 5.401142884885203,
+            "root_relative_max_joint_step": 1.3962432786588512,
+            "root_relative_max_joint": "leg_lower_R",
+            "root_relative_max_bone_step": 1.8542937797346193,
+            "root_relative_max_bone": "ball_R",
+            "root_relative_max_joint_angle_degrees": 14.177250166075861,
+            "root_relative_max_angle_degrees": 19.3982836179164
+          },
+          "973": {
+            "world_root_step": 5.260338546399873,
+            "root_relative_max_joint_step": 1.5267485119693862,
+            "root_relative_max_joint": "ankle_L",
+            "root_relative_max_bone_step": 1.7896534974829015,
+            "root_relative_max_bone": "ball_L",
+            "root_relative_max_joint_angle_degrees": 14.132012972817424,
+            "root_relative_max_angle_degrees": 17.453122478061726
+          },
+          "974": {
+            "world_root_step": 5.049131068174134,
+            "root_relative_max_joint_step": 1.985449382072171,
+            "root_relative_max_joint": "ankle_L",
+            "root_relative_max_bone_step": 2.1461693610243646,
+            "root_relative_max_bone": "ball_L",
+            "root_relative_max_joint_angle_degrees": 12.472575483416744,
+            "root_relative_max_angle_degrees": 14.197196305361219
+          },
+          "975": {
+            "world_root_step": 4.9403435881879405,
+            "root_relative_max_joint_step": 2.8128077090337755,
+            "root_relative_max_joint": "ankle_L",
+            "root_relative_max_bone_step": 2.8890780878394384,
+            "root_relative_max_bone": "ball_L",
+            "root_relative_max_joint_angle_degrees": 10.93491708401171,
+            "root_relative_max_angle_degrees": 11.713821346344615
+          },
+          "976": {
+            "world_root_step": 4.75728567000711,
+            "root_relative_max_joint_step": 3.293748008395583,
+            "root_relative_max_joint": "ankle_L",
+            "root_relative_max_bone_step": 3.473293762052568,
+            "root_relative_max_bone": "ball_L",
+            "root_relative_max_joint_angle_degrees": 9.482709004691163,
+            "root_relative_max_angle_degrees": 11.259664758710924
+          },
+          "977": {
+            "world_root_step": 4.6572688313376,
+            "root_relative_max_joint_step": 3.508360433370002,
+            "root_relative_max_joint": "ankle_L",
+            "root_relative_max_bone_step": 3.7861419547991213,
+            "root_relative_max_bone": "ball_L",
+            "root_relative_max_joint_angle_degrees": 9.038782261716207,
+            "root_relative_max_angle_degrees": 10.511785356645891
+          },
+          "978": {
+            "world_root_step": 4.509168350005378,
+            "root_relative_max_joint_step": 1.5583205640961528,
+            "root_relative_max_joint": "ankle_L",
+            "root_relative_max_bone_step": 1.5968559240785314,
+            "root_relative_max_bone": "ball_L",
+            "root_relative_max_joint_angle_degrees": 4.141862494954147,
+            "root_relative_max_angle_degrees": 4.141862494954147
+          },
+          "979": {
+            "world_root_step": 4.352708117942384,
+            "root_relative_max_joint_step": 1.2795219543702594,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 1.3375558148808324,
+            "root_relative_max_bone": "ball_R",
+            "root_relative_max_joint_angle_degrees": 5.036847474160946,
+            "root_relative_max_angle_degrees": 5.036847474160946
+          }
+        }
+      },
+      {
+        "takeoff": 1091,
+        "ground_speed_64hz": [
+          190.464,
+          192.192,
+          193.792,
+          195.2
+        ],
+        "vertical_delta_to_tick6": 27.90625,
+        "max_joint_at_takeoff": 1.5636981331166497,
+        "stock_recipe_phases": [
+          {
+            "tick": 1090,
+            "locomotion_phase": 46068,
+            "jump_blend_weight": 0
+          },
+          {
+            "tick": 1091,
+            "locomotion_phase": 47316,
+            "jump_blend_weight": 40
+          },
+          {
+            "tick": 1092,
+            "locomotion_phase": 48564,
+            "jump_blend_weight": 80
+          },
+          {
+            "tick": 1093,
+            "locomotion_phase": 49812,
+            "jump_blend_weight": 120
+          },
+          {
+            "tick": 1094,
+            "locomotion_phase": 51060,
+            "jump_blend_weight": 159
+          },
+          {
+            "tick": 1095,
+            "locomotion_phase": 52308,
+            "jump_blend_weight": 199
+          },
+          {
+            "tick": 1096,
+            "locomotion_phase": 53556,
+            "jump_blend_weight": 239
+          },
+          {
+            "tick": 1097,
+            "locomotion_phase": null,
+            "jump_blend_weight": 255
+          }
+        ],
+        "native_boundaries": {
+          "1089": {
+            "world_root_step": 3.0435755780182463,
+            "root_relative_max_joint_step": 1.57004008284743,
+            "root_relative_max_joint": "ankle_L",
+            "root_relative_max_bone_step": 2.1045681508243623,
+            "root_relative_max_bone": "ball_L",
+            "root_relative_max_joint_angle_degrees": 8.017815579698667,
+            "root_relative_max_angle_degrees": 8.017815579698667
+          },
+          "1090": {
+            "world_root_step": 3.072005000309335,
+            "root_relative_max_joint_step": 1.123923470420758,
+            "root_relative_max_joint": "ankle_L",
+            "root_relative_max_bone_step": 1.3007581185383406,
+            "root_relative_max_bone": "ball_L",
+            "root_relative_max_joint_angle_degrees": 5.692288974401493,
+            "root_relative_max_angle_degrees": 5.866648812726185
+          },
+          "1091": {
+            "world_root_step": 5.634871909595285,
+            "root_relative_max_joint_step": 1.5636981331166497,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 1.976715271402213,
+            "root_relative_max_bone": "ball_R",
+            "root_relative_max_joint_angle_degrees": 9.614979580208345,
+            "root_relative_max_angle_degrees": 13.523110364711883
+          },
+          "1092": {
+            "world_root_step": 5.4007061289289595,
+            "root_relative_max_joint_step": 1.3989478147812024,
+            "root_relative_max_joint": "leg_lower_R",
+            "root_relative_max_bone_step": 1.840095833043423,
+            "root_relative_max_bone": "ball_R",
+            "root_relative_max_joint_angle_degrees": 14.164880738954933,
+            "root_relative_max_angle_degrees": 19.323131756231522
+          },
+          "1093": {
+            "world_root_step": 5.190687361033433,
+            "root_relative_max_joint_step": 1.5195801519894807,
+            "root_relative_max_joint": "ankle_L",
+            "root_relative_max_bone_step": 1.7819477072168497,
+            "root_relative_max_bone": "ball_L",
+            "root_relative_max_joint_angle_degrees": 13.881098044797907,
+            "root_relative_max_angle_degrees": 17.176015647882245
+          },
+          "1094": {
+            "world_root_step": 5.029167813061714,
+            "root_relative_max_joint_step": 2.0207987138500427,
+            "root_relative_max_joint": "ankle_L",
+            "root_relative_max_bone_step": 2.1821907347965595,
+            "root_relative_max_bone": "ball_L",
+            "root_relative_max_joint_angle_degrees": 12.367559344686637,
+            "root_relative_max_angle_degrees": 14.113279731990714
+          },
+          "1095": {
+            "world_root_step": 4.8993935687241175,
+            "root_relative_max_joint_step": 2.8255716728179454,
+            "root_relative_max_joint": "ankle_L",
+            "root_relative_max_bone_step": 2.9066424156155763,
+            "root_relative_max_bone": "ball_L",
+            "root_relative_max_joint_angle_degrees": 10.872981686545991,
+            "root_relative_max_angle_degrees": 11.671491252568515
+          },
+          "1096": {
+            "world_root_step": 4.760075723508349,
+            "root_relative_max_joint_step": 3.3328185342089345,
+            "root_relative_max_joint": "ankle_L",
+            "root_relative_max_bone_step": 3.5199903937266344,
+            "root_relative_max_bone": "ball_L",
+            "root_relative_max_joint_angle_degrees": 9.590863768305715,
+            "root_relative_max_angle_degrees": 11.305428553766182
+          },
+          "1097": {
+            "world_root_step": 4.564343704149381,
+            "root_relative_max_joint_step": 3.4257977480094195,
+            "root_relative_max_joint": "ankle_L",
+            "root_relative_max_bone_step": 3.694513692771767,
+            "root_relative_max_bone": "ball_L",
+            "root_relative_max_joint_angle_degrees": 8.910586167796932,
+            "root_relative_max_angle_degrees": 10.118707144436563
+          },
+          "1098": {
+            "world_root_step": 3.940834054087761,
+            "root_relative_max_joint_step": 1.499210635807349,
+            "root_relative_max_joint": "ankle_L",
+            "root_relative_max_bone_step": 1.5469185520191837,
+            "root_relative_max_bone": "ball_L",
+            "root_relative_max_joint_angle_degrees": 4.009398533188113,
+            "root_relative_max_angle_degrees": 4.009398533188113
+          },
+          "1099": {
+            "world_root_step": 4.312990228977927,
+            "root_relative_max_joint_step": 1.2718148853033917,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 1.3322112515560551,
+            "root_relative_max_bone": "ball_R",
+            "root_relative_max_joint_angle_degrees": 5.028876015918782,
+            "root_relative_max_angle_degrees": 5.028876015918782
+          }
+        }
+      },
+      {
+        "takeoff": 1214,
+        "ground_speed_64hz": [
+          193.792,
+          195.2,
+          196.544,
+          197.76
+        ],
+        "vertical_delta_to_tick6": 27.90625,
+        "max_joint_at_takeoff": 1.547760946948691,
+        "stock_recipe_phases": [
+          {
+            "tick": 1213,
+            "locomotion_phase": 48569,
+            "jump_blend_weight": 0
+          },
+          {
+            "tick": 1214,
+            "locomotion_phase": 49829,
+            "jump_blend_weight": 40
+          },
+          {
+            "tick": 1215,
+            "locomotion_phase": 51088,
+            "jump_blend_weight": 80
+          },
+          {
+            "tick": 1216,
+            "locomotion_phase": 52347,
+            "jump_blend_weight": 120
+          },
+          {
+            "tick": 1217,
+            "locomotion_phase": 53606,
+            "jump_blend_weight": 159
+          },
+          {
+            "tick": 1218,
+            "locomotion_phase": 54866,
+            "jump_blend_weight": 199
+          },
+          {
+            "tick": 1219,
+            "locomotion_phase": 56125,
+            "jump_blend_weight": 239
+          },
+          {
+            "tick": 1220,
+            "locomotion_phase": null,
+            "jump_blend_weight": 255
+          }
+        ],
+        "native_boundaries": {
+          "1212": {
+            "world_root_step": 3.0963840884882288,
+            "root_relative_max_joint_step": 1.5711543334825593,
+            "root_relative_max_joint": "ankle_L",
+            "root_relative_max_bone_step": 2.1041259847509206,
+            "root_relative_max_bone": "ball_L",
+            "root_relative_max_joint_angle_degrees": 7.999406854457555,
+            "root_relative_max_angle_degrees": 7.999406854457555
+          },
+          "1213": {
+            "world_root_step": 3.1158190248869673,
+            "root_relative_max_joint_step": 1.1098416888968263,
+            "root_relative_max_joint": "ankle_L",
+            "root_relative_max_bone_step": 1.2803511421401255,
+            "root_relative_max_bone": "ball_L",
+            "root_relative_max_joint_angle_degrees": 5.682034938917108,
+            "root_relative_max_angle_degrees": 5.876028499672679
+          },
+          "1214": {
+            "world_root_step": 5.5768515485788885,
+            "root_relative_max_joint_step": 1.547760946948691,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 1.9551781677350435,
+            "root_relative_max_bone": "ball_R",
+            "root_relative_max_joint_angle_degrees": 9.448343194048741,
+            "root_relative_max_angle_degrees": 13.394672543341166
+          },
+          "1215": {
+            "world_root_step": 5.389583135901488,
+            "root_relative_max_joint_step": 1.393596451393493,
+            "root_relative_max_joint": "leg_lower_R",
+            "root_relative_max_bone_step": 1.8456661051615122,
+            "root_relative_max_bone": "ball_R",
+            "root_relative_max_joint_angle_degrees": 14.1446610165639,
+            "root_relative_max_angle_degrees": 19.32822629930656
+          },
+          "1216": {
+            "world_root_step": 5.239256556191698,
+            "root_relative_max_joint_step": 1.5259553008219922,
+            "root_relative_max_joint": "ankle_L",
+            "root_relative_max_bone_step": 1.7884195457706589,
+            "root_relative_max_bone": "ball_L",
+            "root_relative_max_joint_angle_degrees": 14.049700631461365,
+            "root_relative_max_angle_degrees": 17.35683259814981
+          },
+          "1217": {
+            "world_root_step": 5.118796369470822,
+            "root_relative_max_joint_step": 2.039978686809305,
+            "root_relative_max_joint": "ankle_L",
+            "root_relative_max_bone_step": 2.2008984287149502,
+            "root_relative_max_bone": "ball_L",
+            "root_relative_max_joint_angle_degrees": 12.59986207680189,
+            "root_relative_max_angle_degrees": 14.339228534084492
+          },
+          "1218": {
+            "world_root_step": 4.972445764173476,
+            "root_relative_max_joint_step": 2.8582902926314113,
+            "root_relative_max_joint": "ankle_L",
+            "root_relative_max_bone_step": 2.9391589389801926,
+            "root_relative_max_bone": "ball_L",
+            "root_relative_max_joint_angle_degrees": 10.968942391608119,
+            "root_relative_max_angle_degrees": 11.744153731423687
+          },
+          "1219": {
+            "world_root_step": 4.754761125410262,
+            "root_relative_max_joint_step": 3.318072665605772,
+            "root_relative_max_joint": "ankle_L",
+            "root_relative_max_bone_step": 3.5031801428802085,
+            "root_relative_max_bone": "ball_L",
+            "root_relative_max_joint_angle_degrees": 9.503030463280435,
+            "root_relative_max_angle_degrees": 11.270569639503092
+          },
+          "1220": {
+            "world_root_step": 4.098315326181848,
+            "root_relative_max_joint_step": 3.2313288170217116,
+            "root_relative_max_joint": "ankle_L",
+            "root_relative_max_bone_step": 3.499379834430713,
+            "root_relative_max_bone": "ball_L",
+            "root_relative_max_joint_angle_degrees": 8.326507474547668,
+            "root_relative_max_angle_degrees": 9.825144257598097
+          },
+          "1221": {
+            "world_root_step": 4.487431099660411,
+            "root_relative_max_joint_step": 1.6777018548347211,
+            "root_relative_max_joint": "ankle_L",
+            "root_relative_max_bone_step": 1.7279873929844924,
+            "root_relative_max_bone": "ball_L",
+            "root_relative_max_joint_angle_degrees": 4.444922086348819,
+            "root_relative_max_angle_degrees": 4.444922086348819
+          },
+          "1222": {
+            "world_root_step": 4.35237419215433,
+            "root_relative_max_joint_step": 1.2754142756846916,
+            "root_relative_max_joint": "ankle_R",
+            "root_relative_max_bone_step": 1.3340227661221593,
+            "root_relative_max_bone": "ball_R",
+            "root_relative_max_joint_angle_degrees": 5.04770615594149,
+            "root_relative_max_angle_degrees": 5.04770615594149
+          }
+        }
+      }
+    ],
+    "input": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\genuine-steady-awp-jump-2000948-v3\\source-control.dem",
+      "bytes": 424429,
+      "sha256": "42D35D9FF17AC5A5D0142D8A93B53DD9009171388A77FE4341F6C2272BDD3B7F"
+    },
+    "resource_mapping": {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\task_resource_indices_2000947.json",
+      "bytes": 222805,
+      "sha256": "FD35666B052E52468B6EB2405F1DFB3DF9ABEAF4AF75FD059A91CB9ED289E932"
+    },
+    "version_query": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\genuine-steady-awp-jump-2000948-v3\\recipe-version-query.json",
+      "bytes": 2189,
+      "sha256": "963A45E01DF90C185B6031F0DEA508A78CC89A94F1309BDD060F5F2977C20452"
+    },
+    "stock_versions": [
+      65539
+    ],
+    "planar_flat_control": true,
+    "source_motion_match_qualified": false
+  },
+  "events_preserved": 19885,
+  "frames_saved": 0,
+  "tests_passed": 37,
+  "phase_carry_production": false,
+  "complete_animation_seam_qualified": false,
+  "promoted": false,
+  "limitations": [
+    "Two first-accepted-pose repeats per input at the exact display labels.",
+    "A contiguous 67-label window on one independent source pawn. The original demo supplies motion and identity but no native old bones.",
+    "The comparison includes the phase wrap, takeoff and post-edit handoff. It does not establish a universal phase rule."
+  ]
+}
