@@ -1,3 +1,18 @@
+# Isolating the grounded run-up phase and blend
+
+The r22 run-up clock advances continuously through the 65536-count wrap at 6158. An audit of the original demo's sequence fields observes a zero sequence handle, start time 1336.625, and fixed cycle zero at all eleven sampled labels. The three fields receive zero physical writes during the interval. Original predicted animation vectors receive updates, including two float indices in every packet. Those slots still need an authenticated mapping to identify any authored gait phase. See `r22-legacy-runup-animation-fields-2000948-v1/result.json`.
+
+The phase-only diagnostic adds 6402 counts to the converted locomotion by its first recovery to takeoff speed. It eases the correction from the original speed minimum at 6140 through 6160, then carries the offset into the original takeoff at 6164. The first writer attempt inserted redundant slot fields and failed the strict wire complement audit. The byte-only scheduler rewrites just the declared phase bits and preserves 2,327 complementary writes. The original crouch publication at 6165 is exact.
+
+Fixed-cadence CS2 playback uses the same earlier seek for both versions, and the measured world root positions agree throughout. The unmodified run-up peaks at 3.97 units. The phase-only run-up peaks at 4.06, the initial crouch step rises from 17.18 to 18.99, and the outgoing ankle RMSE against the turning stock controls rises from 10.68 to 15.89. The first evaluated in-air ankle RMSE stays at 0.34. See `r22-runup-phase-probe-2000948-v2/fixed-comparison.json`.
+
+The second trial holds the aligned sampler phase fixed and redistributes the three recorded prefix weights toward a measured northeast run/walk pair. Calibration uses the prior packet's speed and carries the last grounded weight into takeoff, as observed in the controls. It uses the nearest calibrated endpoint for the speeds just above coverage. The crouch step falls slightly to 18.81, while the outgoing ankle RMSE remains 15.50. It preserves 1,153 complementary writes and the same in-air pose. This trial changes the two grounded direction blends. The separate takeoff idle blend is still present. See `r22-runup-mix-probe-2000948-v1/fixed-comparison.json`.
+
+Both trials fail the pose gates. The planted reference remains the baseline for the next isolated test. Compare a complete, equal grounded task recipe across version 2 and genuine high-version playback, with explicitly resolved clip identities, mask fields, and resident sampler clocks. This leaves the remaining idle layer and live context as testable differences before any new phase adjustment. Keep the original gates and the physically recorded movement.
+
+Both tested demos preserve all 768 original events and round-trip all 6,578 packets. Thirty-three focused tests passed, and all three CS2 runs closed with zero frames saved. The failed writer attempt and the two rejected demo outputs returned 58,904,592 bytes. The audited schedules, numeric evidence, original demo, and working candidates remain on Dockcase.
+
+
 # Planted contact and the run-up discrepancy
 
 The contact diagnostic replaces the live grounded operand with the calibrated `planted_start_n_rifle` clip through contact ages zero to six. It preserves the surrounding air, landing-additive, AWP overlay, aim, and snap tasks and rejoins the recorded re-crouch at 6200. At fixed cadence the landing peak falls from 6.76 to 4.84 units and the second-takeoff step at 6197 falls from 3.08 to 1.63. The last grounded step rises from 4.96 to 5.46, so the full second-takeoff gate still fails. Ordinary frame timing gives a 4.95-unit contact peak and a 5.23-unit second-takeoff-window peak. See `r22-planted-contact-2000948-v1`.
