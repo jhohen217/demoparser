@@ -97,6 +97,37 @@ def early_rejoin(phases, offset, first, deadline):
     raise ValueError('Supported cadence does not reach recorded phase before the source stop')
 
 
+def walking_handoff(trajectory, prefixes, first, planted):
+    """Drop the carried clock as the authored blend removes the last run sampler."""
+    speeds = {r['tick']:64*math.hypot(*r['position_delta'][:2])
+              for r in trajectory['samples'] if r['position_delta'] is not None}
+    roles = {tick:{role for role,_ in names}
+             for tick,(_,names) in enumerate(prefixes,first-2)}
+    has_run = {tick for tick,names in roles.items() if any(n.startswith('run_') for n in names)}
+    has_walk = {tick for tick,names in roles.items() if any(n.startswith('walk_') for n in names)}
+    for restore in sorted((has_walk-has_run) & speeds.keys()):
+        if not first<restore<planted or speeds[restore]>=112 or restore-1 not in has_run & has_walk:
+            continue
+        entry = restore-1
+        while entry-1 in has_run & has_walk:
+            entry -= 1
+        if entry<=first or entry-1 not in has_run-has_walk:
+            continue
+        labels = list(range(entry+1,restore+3))
+        if not all(t in speeds for t in labels) or not all(
+                speeds[a]>speeds[b] for a,b in zip(labels,labels[1:])):
+            continue
+        selected = list(prefixes)
+        for tick in range(entry,restore):
+            index = tick-first+2
+            fields,names = selected[index]
+            runs = [(field,name) for field,name in zip(fields,names,strict=True) if name[0].startswith('run_')]
+            selected[index] = tuple(map(list,zip(*runs)))
+        return selected,restore,dict(first_mixed=entry,last_mixed=restore-1,recorded_walk_at=restore,
+                                     source_speeds={t:speeds[t] for t in labels})
+    raise ValueError('No authored run-to-walk blend matches the grounded source slowdown')
+
+
 def direction_handoff(trace, prefixes, first):
     """Find a run-direction swap during a source turn with little view movement."""
     samples = {r['source_tick']:r for r in trace['rows']}
@@ -153,7 +184,7 @@ def deferred_rejoin(phases, offset, first, hold, deadline):
                                 cadence_denominator=denominator,capacity_counts=capacity,ramp_ticks=ramp)
 
 
-def fresh_window(outcome, projection, mapping, class_id, trajectory=None, turn_trace=None):
+def fresh_window(outcome, projection, mapping, class_id, trajectory=None, turn_trace=None, walk_handoff=False):
     first, stop, edge = outcome['first'], outcome['rejoin'], projection['edge']
     rows = [pose_row(row) for row in projection['rows'] if first-2 <= row['tick'] <= stop]
     io.require([r['tick'] for r in rows] == list(range(first-2,stop+1)) and
@@ -173,7 +204,10 @@ def fresh_window(outcome, projection, mapping, class_id, trajectory=None, turn_t
         io.require(all(r['weapon']==outcome['weapon'] and first<r['tick']<stop
                        for r in trajectory['samples']), 'Source stop must be inside the exact held phase window')
         cut, kind = source_stop(trajectory,outcome['fade_first'])
-        if turn_trace is None:
+        if walk_handoff and kind == 'planted_stop':
+            prefixes,edit_stop,handoff = walking_handoff(trajectory,prefixes,first,cut)
+            adaptation = dict(source_stop=cut,phase_restored_at=edit_stop,walk_handoff=handoff)
+        elif turn_trace is None:
             offsets,edit_stop,adaptation = early_rejoin(phases[2:],offset,first,cut)
         else:
             handoff = direction_handoff(turn_trace,prefixes,first)
@@ -244,8 +278,12 @@ def main():
     parser.add_argument('--retain',type=Path,action='append',default=[])
     parser.add_argument('--source-stops',type=Path,help='Source-observed stops for an early phase-rejoin diagnostic')
     parser.add_argument('--turn-trace',type=Path,help='Source turn to preserve before rejoining the recorded phase')
+    parser.add_argument('--walk-handoff',action='store_true',
+                        help='Transfer phase during an authored run-to-walk blend before a source stop')
     parser.add_argument('--audit-existing',action='store_true')
     args = parser.parse_args()
+    if args.walk_handoff and (not args.source_stops or args.turn_trace):
+        parser.error('--walk-handoff requires --source-stops and excludes --turn-trace')
     if args.audit_existing:
         io.ordinary_path(args.out,(io.SCRATCH,))
         io.require(not (args.out/'result.json').exists(),'Existing cohort is already sealed')
@@ -348,7 +386,7 @@ def main():
         io.require(all(row['disposition'] == 'source_confirmed' for row in pending),'Source recheck failed')
         dump(recheck,dict(phase_plan=plan_ref,keys=[key(row) for row in pending],queries=queries))
     compiled = {key(row):fresh_window(row,projections[key(row)],mapping,class_id,trajectories.get(key(row)),
-                                     turn if key(row)==turn_key else None)
+                                     turn if key(row)==turn_key else None,args.walk_handoff)
                 for row in pending}
     io.require(all(compiled[key(part)]['writes'] == part['writes']
                    for part in retained_parts if key(part) in rederive),

@@ -6,12 +6,13 @@ import subprocess
 import threading
 
 
-def allowed(key,pawn,first,last):
+def allowed(key,pawn,first,last,include_pool=False):
     tick,entity,_,path=key
-    return entity==pawn and first<=tick<=last and (path==(9,35)or path[:2]==(9,33))
+    return entity==pawn and first<=tick<=last and (
+        path==(9,35) or path[:2]==(9,33) or include_pool and (path==(9,34) or path[:2]==(9,32)))
 
 
-def digest_lines(lines,*,pawn=None,first=None,last=None,targets=None,excluded_keys=None):
+def digest_lines(lines,*,pawn=None,first=None,last=None,targets=None,excluded_keys=None,include_pool=False):
     exact=None
     if excluded_keys is not None:
         if targets is not None or pawn is not None or first is not None:
@@ -48,7 +49,7 @@ def digest_lines(lines,*,pawn=None,first=None,last=None,targets=None,excluded_ke
             path,bits=tail.split(' bits ',1);name,value=head.split(None,1)
             key=(tick,int(entity),name,tuple(json.loads(path)))
             if exact is not None and key in exact:excluded[key]+=1
-            elif not any(allowed(key,*scope)for scope in scopes):
+            elif not any(allowed(key,*scope,include_pool=include_pool)for scope in scopes):
                 entry=(value.strip(),bits.strip());block[key].append(entry)
                 if exact is not None:
                     ordered_digest.update(json.dumps([key,entry],separators=(',',':')).encode('utf8'))

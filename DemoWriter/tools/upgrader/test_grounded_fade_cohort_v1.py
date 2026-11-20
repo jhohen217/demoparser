@@ -4,10 +4,31 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from .apply_grounded_fade_cohort_v1 import deferred_rejoin, direction_handoff, early_rejoin, source_stop, verify_frames
+from .apply_grounded_fade_cohort_v1 import (
+    deferred_rejoin, direction_handoff, early_rejoin, source_stop, verify_frames, walking_handoff,
+)
 
 
 class GroundedFadeCohortTests(unittest.TestCase):
+    def test_walking_handoff_keeps_only_the_outgoing_run_clock(self):
+        first = 100
+        run = ([0, 1], [('run_e', 'rifle'), ('run_ne', 'rifle')])
+        mixed = ([0, 1, 3], [('run_e', 'rifle'), ('walk_e', 'rifle'), ('run_ne', 'rifle')])
+        walk = ([0, 1], [('walk_e', 'rifle'), ('idle', 'rifle')])
+        prefixes = [run]*6 + [mixed]*3 + [walk]*6
+        trajectory = {'samples':[dict(tick=t,position_delta=[dx,0])
+                                 for t,dx in enumerate((2.5,2.0,1.6,1.0,.5),105)]}
+        selected,restore,details = walking_handoff(trajectory,prefixes,first,110)
+        self.assertEqual((details['first_mixed'],details['last_mixed'],restore), (104,106,107))
+        self.assertEqual(selected[:6],prefixes[:6])
+        self.assertEqual(selected[6:9],[([0,3],run[1])]*3)
+        self.assertEqual(selected[9:],prefixes[9:])
+        with self.assertRaisesRegex(ValueError,'No authored run-to-walk blend'):
+            walking_handoff(trajectory,[run]*9 + [walk]*6,first,110)
+        trajectory['samples'][2]['position_delta'] = [2.1,0]
+        with self.assertRaisesRegex(ValueError,'No authored run-to-walk blend'):
+            walking_handoff(trajectory,prefixes,first,110)
+
     def test_deferred_rejoin_preserves_the_full_turn_and_stays_within_cap(self):
         first = 100
         phases = [(k*1200)%65536 for k in range(100)]

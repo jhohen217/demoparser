@@ -89,11 +89,11 @@ def changed_frames(parent, candidate):
                 if x[4] != y[4]]
 
 
-def complementary_fields(reader, demo, pawn, first, last):
+def complementary_fields(reader, demo, pawn, first, last, *, include_pool=False):
     raw = subprocess.check_output([str(reader),'fields','--entity=-1','--from',str(first),'--to',
                                    str(last),'--raw',str(demo)], timeout=240, encoding='utf8')
     io.require(len(raw) < 32*1024**2, 'Bounded changed-window field export required')
-    return digest_lines(raw.splitlines(),targets=[(pawn,first,last)])
+    return digest_lines(raw.splitlines(),targets=[(pawn,first,last)],include_pool=include_pool)
 
 
 def audit_window(tools, parent, candidate, before, after, class_id, pawn, first, stop, out,
