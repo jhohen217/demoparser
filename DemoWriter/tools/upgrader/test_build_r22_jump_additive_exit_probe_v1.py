@@ -1,0 +1,37 @@
+import unittest
+
+from .animtask_context_codec_2000943_v1 import decode
+from .build_r22_jump_additive_exit_probe_v1 import replace_mix
+from .test_animtask_context_codec_2000943_v1 import OLD
+
+
+TOPOLOGY = bytes.fromhex('7543382084234638a484700e3a2605a45650ac85701e0c274ae4a6a3a502')
+PAYLOAD = bytes.fromhex(
+    '5525020016bc2433f2927c24a8976400b2010000a80f40811300853f288a0400f81f00'
+    '28feffd30d005bffff49b0615934f1aa01857f00806483ff00009f0301'
+)
+CLIPS = {15:'jump_additive_land',16:'jump_additive_land_rifle',18:'jump_additive_start_rifle'}
+
+
+class JumpAdditiveExitTests(unittest.TestCase):
+    def test_moves_the_start_share_to_the_outer_additive(self):
+        edited, changes = replace_mix(TOPOLOGY, PAYLOAD, CLIPS, OLD)
+        before = decode(TOPOLOGY, PAYLOAD, OLD)['payload']
+        after = decode(TOPOLOGY, edited, OLD)['payload']
+        expected = {row['name']: row['raw'] for row in before['fields']}
+        self.assertEqual(expected['task19.blend.weight_raw8'], 20)
+        self.assertEqual(expected['task20.blend.weight_raw8'], 255)
+        expected['task19.blend.weight_raw8'] = 255
+        expected['task20.blend.weight_raw8'] = 20
+        self.assertEqual(len(changes), 2)
+        self.assertEqual({row['name']: row['raw'] for row in after['fields']}, expected)
+        self.assertEqual(after['opaque_tail_raw'], before['opaque_tail_raw'])
+
+    def test_rejects_a_landing_sampler_outside_the_outgoing_branch(self):
+        unrelated = {5:'jump_additive_land_rifle',18:'jump_additive_start_rifle'}
+        with self.assertRaisesRegex(ValueError, 'Landing sampler must be under'):
+            replace_mix(TOPOLOGY, PAYLOAD, unrelated, OLD)
+
+
+if __name__ == '__main__':
+    unittest.main()
