@@ -64,6 +64,7 @@ def main():
     parser.add_argument('--role', choices=('stock', *PROBE_ROLES), required=True)
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--wire-only', action='store_true')
+    parser.add_argument('--ledge-cohort', type=Path)
     parser.add_argument('--prediction-mode', type=int, choices=(0, 1), default=1)
     args = parser.parse_args()
     study_ref, study = io.document(args.study)
@@ -107,11 +108,23 @@ def main():
         'exact_seek_console_barrier_v1.py', 'readonly_pose_metrics_v1.py',
         'profiles/observer_modes_2000948.json',
     )]
+    labels = [str(TAKEOFF - 8), str(FIRST + 1)]
+    if args.ledge_cohort:
+        _, plan = io.document(args.ledge_cohort)
+        io.require(args.role == 'stock' and args.prediction_mode == 0 and not args.wire_only and
+                   plan['stock'] == record_ref and plan['demo'] == study['source'],
+                   'Exact genuine stock cohort on the network path required')
+        anchors = [c['takeoff'] for c in plan['cases'] if c['flight'] == 29 and c['dwell'] in (4, 5)
+                   and c['yaw_shift'] >= 50 and c['draw_clocks'] == [[59821], [60629]]
+                   and c['crouch_on_next_label']]
+        io.require(anchors == [1213, 1428, 1643], 'Exact three turning ledge controls required')
+        labels = [str(tick - 8) for tick in anchors]
+        deps.append(args.ledge_cohort)
     if args.wire_only:
         observations = ['--ticks', str(FIRST + 1), str(RESTORE), '--task-wire-state', '--task-wire-data',
                         '--task-context']
     else:
-        observations = ['--ticks', str(TAKEOFF - 8), str(FIRST + 1), '--fast', '--label-boundaries',
+        observations = ['--ticks', *labels, '--fast', '--label-boundaries',
                         '--gait-joints', '--named-joints', '--task-wire-state', '--task-wire-data',
                         '--run-timescale', '.125', '--fixed-frame-time', '.0078125',
                         '--fixed-frame-time-during-run', '--run-seconds', '1.9', '--run-sample-limit', '1500',
