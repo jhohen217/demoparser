@@ -160,6 +160,22 @@ def planned_rows(path, parent, witness_ref, edge, stop, cadence_denominator, *, 
     return [pose_row(row) for row in window['rows'] if edge['tick']-2<=row['tick']<=stop], [plan_ref,collection_ref]
 
 
+def source_cycle_admission(path, witness_ref, witness, edge):
+    ref, proof = document(path)
+    io.require(proof['schema'] == 'legacy-cycle-edge-census.v1' and proof['source_witness'] == witness_ref and
+               proof['source'] == witness['source'] and proof['demo'] == witness['demo'],
+               'Source-cycle proof is for a different conversion')
+    matches = [r for r in proof['rows'] if (r['pawn'], r['serial'], r['tick']) ==
+               (edge['pawn'], edge['serial'], edge['tick'])]
+    io.require(len(matches) == 1, 'One source-cycle result for the exact pawn and label required')
+    row = matches[0]
+    io.require(row['status'] == 'continuous_source_cycle' and row['bank_pair'] == edge['banks'] and
+               row['held_weapon'] == edge['source_active_weapon'] and row['converted_delta'] == edge['phase_delta'] and
+               row['labels'] == list(range(edge['tick'] - 3, edge['tick'] + 4)),
+               'Source cycle does not support carrying phase at this edge')
+    return ref, row
+
+
 def build(args):
     first, stop, pawn = args.first, args.stop, args.pawn
     fresh_directory(args.out)
@@ -181,12 +197,18 @@ def build(args):
     context = dict(mapping.context(2), recipe_version=2)
     classes, _ = class_and_packet_index(args.demo)
     class_id = classes['CCSPlayerPawn']
-    args.out.mkdir()
     admission = []
+    source_cycle = None
+    if getattr(args, 'source_cycle_proof', None):
+        proof_ref, observation = source_cycle_admission(args.source_cycle_proof, witness_ref, witness, edge)
+        admission.append(proof_ref)
+        source_cycle = dict(proof=proof_ref, observation=observation)
+    args.out.mkdir()
     if args.phase_plan:
         io.require(args.relax_phase or args.until_fade, 'A phase plan supplies a relaxed correction or authored release')
-        rows, admission = planned_rows(args.phase_plan, parent, witness_ref, edge, stop,
-                                       args.cadence_denominator, until_fade=args.until_fade)
+        rows, plan_admission = planned_rows(args.phase_plan, parent, witness_ref, edge, stop,
+                                            args.cadence_denominator, until_fade=args.until_fade)
+        admission.extend(plan_admission)
     else:
         export = args.out/'temporary-pose.csv'
         subprocess.run([str(tools.tool('demo-writer')), 'pose', parent['path'], '--entity', str(pawn),
@@ -291,6 +313,8 @@ def build(args):
                   admission=admission, diagnostic_only=True)
     if fade is not None:
         result['fade_release'] = fade
+    if source_cycle is not None:
+        result['source_cycle'] = source_cycle
     with (args.out/'result.json').open('x', encoding='utf8', newline='\n') as stream:
         json.dump(result, stream, indent=2, allow_nan=False)
         stream.write('\n')
@@ -309,6 +333,8 @@ def main(argv=None):
     parser.add_argument('--cadence-denominator', type=int, default=DEFAULT_CADENCE_DENOMINATOR,
                         help='The maximum correction rate as a reciprocal fraction of the recorded phase stride')
     parser.add_argument('--phase-plan', type=Path)
+    parser.add_argument('--source-cycle-proof', type=Path,
+                        help='Require the exact original cycle to advance through the converted reset')
     build(parser.parse_args(argv))
 
 

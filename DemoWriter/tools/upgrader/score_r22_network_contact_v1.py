@@ -25,7 +25,7 @@ def paired_run(path, demo, prediction):
     return ref, run
 
 
-def label_rows(window, labels, pawn, weapon):
+def label_rows(window, labels, pawn, weapon, *, weapon_model='weapons/models/awp/weapon_snip_awp.vmdl'):
     control = window['frame_time_control']
     io.require(control['requested'] == control['actual'] == .0078125 and control['restored'] and
                window['timescale'] == .125 and window['paused_end_clock_matches_console'] and
@@ -42,7 +42,7 @@ def label_rows(window, labels, pawn, weapon):
         io.require(len(frames) == 2 and frames[1]['client_frame'] == row['client_frame'] + 1 and
                    all(f['observer_target_bracketed'] and f['pawn_wire_handle'] == pawn and
                        f['active_weapon_wire_handle'] == weapon and
-                       f['weapon_model'] == 'weapons/models/awp/weapon_snip_awp.vmdl' for f in frames) and
+                       f['weapon_model'] == weapon_model for f in frames) and
                    prior['previous_demo_label'] == label - 1 and prior['previous_lifetime_and_models_match'],
                    f'Incomplete matched two-frame pose at label {label}')
         first[label] = row

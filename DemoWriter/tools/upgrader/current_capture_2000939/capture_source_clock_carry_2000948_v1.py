@@ -1,0 +1,165 @@
+"""Prepare and measure a source-clock-admitted grounded carry in the independent match."""
+
+import argparse
+from collections import defaultdict
+import json
+from pathlib import Path
+
+from ..current_capture_2000938 import destination_dockcase_v1 as io
+from ..current_toolset_v1 import Toolset
+from ..demo_file_io_v1 import pin_demo
+from ..dockcase_output_path_v1 import fresh_directory
+from ..exact_seek_console_barrier_v1 import wait_exact_seek
+from ..extract_legacy_action_intents_v1 import scalar, serializer_paths
+from ..numeric_report_io_v1 import document
+from ..plan_source_weapon_probes_v1 import class_and_packet_index
+from ..stream_entity_audit_v1 import run
+from .capture_readonly_pose_step_2000946_v4 import main as capture
+from .normal_step_preroll_2000946_v2 import advance_followed
+from .owned_demo_prediction_2000947_v1 import Control
+from .readonly_observer_modes_2000948_v1 import validate_observer_modes
+from .readonly_pose_2000948_v1 import OwnedReader
+from .readonly_weapon_identity_2000948_v1 import weapon_identity
+
+
+PAWN_FIELDS = ('m_iHealth', 'm_lifeState', 'm_hActiveWeapon', 'm_fFlags')
+WEAPON_FIELDS = ('m_iItemDefinitionIndex', 'm_nSubclassID', 'm_hOwnerEntity')
+
+
+def state(demo, pawn, handle, weapon_class, labels, out, tools, schema):
+    classes, packets = class_and_packet_index(demo['path'])
+    io.require(set(labels) <= set(packets), 'Probe labels missing from paired source/converted packets')
+    roles = (('CCSPlayerPawn', pawn, PAWN_FIELDS), (weapon_class, handle, WEAPON_FIELDS))
+    queries, lookup = [], {}
+    for name, wire, fields in roles:
+        paths = serializer_paths(schema, demo['path'], name, fields)
+        class_id = classes[name]
+        lookup[class_id] = {tuple(path): field for field, path in paths.items()}
+        queries.extend(dict(tick=t, entity_id=wire & 16383, class_id=class_id, serial=wire >> 14,
+                            field_paths=list(paths.values())) for t in labels)
+    out.write_text(json.dumps(dict(queries=queries)), encoding='utf8')
+    values = defaultdict(dict)
+    for row in run([str(tools.tool('audit-entity-fields')), demo['path'], str(out)], out.with_suffix('.log'), timeout=240):
+        key = (row['tick'], row['entity_id'] | (row['serial'] << 14))
+        field = lookup[row['class_id']][tuple(row['field_path'])]
+        io.require(field not in values[key] and row['tick'] in labels and key[1] in (pawn, handle),
+                   'Exact living source/converted field required')
+        values[key][field] = scalar(row['value'])
+    io.require(set(values) == {(t, wire) for t in labels for wire in (pawn, handle)} and
+               all(values[t, pawn].keys() == set(PAWN_FIELDS) and values[t, handle].keys() == set(WEAPON_FIELDS) for t in labels),
+               'Missing held state in the observation window')
+    return values
+
+
+def prepare(args):
+    fresh_directory(args.out)
+    plan_ref, plan = document(args.prior)
+    clock_ref, clock = document(args.clock)
+    witness_ref, witness = document(clock['source_witness']['path'])
+    io.require(plan['source'] == clock['source'] == witness['source'] and plan['candidate'] == clock['demo'] == witness['demo'] and
+               clock['schema'] == 'legacy-cycle-edge-census.v1' and witness_ref == clock['source_witness'],
+               'Exact original and converted cohort required')
+    source, parent = plan['source'], plan['candidate']
+    io.require(pin_demo(source['path']) == source and pin_demo(parent['path']) == parent and
+               io.pin(witness['schemareader']['path']) == witness['schemareader'], 'Probe inputs changed')
+    pawn = args.pawn
+    start, first, stop, end = args.first - 9, args.first, args.stop, args.stop + 10
+    io.require(0 < start < first < stop < end and end - start <= 160, 'Bounded held-state probe required')
+    observation, = (r for r in clock['rows'] if (r['pawn'], r['tick']) == (pawn, first))
+    io.require(observation['status'] == 'continuous_source_cycle', 'Source cycle does not support carrying phase')
+    roster, = (r for r in plan['roster'] if r['pawn'] == pawn)
+    pawn_wire, handle = roster['pawn_wire_handle'], observation['held_weapon']
+    io.require(pawn_wire == (pawn | (observation['serial'] << 14)), 'Source pawn generation differs')
+    signals_ref, signals = document(args.signals)
+    io.require(signals['source'] == source and not set(signals['checkpoints']) & set(range(start, end + 1)),
+               'Matched source signals with no checkpoint inside probe required')
+    weapon = signals['weapon_generations'][str(handle)]
+    io.require((weapon['entity'] | (weapon['serial'] << 14)) == handle, 'Exact weapon generation differs')
+    labels = range(start, end + 1)
+    args.out.mkdir()
+    tools = Toolset()
+    a, b = (state(demo, pawn_wire, handle, weapon['class_name'], labels, args.out / f'{role}.json',
+                  tools, witness['schemareader']['path']) for role, demo in (('source', source), ('parent', parent)))
+    native_item = a[start, handle]
+    io.require(a == b and all(a[t, pawn_wire]['m_hActiveWeapon'] == handle and a[t, pawn_wire]['m_lifeState'] == 0 and
+                              a[t, pawn_wire]['m_iHealth'] > 0 and a[t, handle] == native_item for t in labels) and
+               native_item['m_hOwnerEntity'] == pawn_wire, 'Paired held state changes inside the probe')
+    point = dict(pawn=pawn, tick=start, start=start, end=end, handle=handle, weapon_class=weapon['class_name'],
+                 subclass=native_item['m_nSubclassID'], player=roster['player'], pawn_wire_handle=pawn_wire,
+                 source_snapshot=a[start, pawn_wire], candidate_snapshot=b[start, pawn_wire],
+                 expected_item=native_item['m_iItemDefinitionIndex'])
+    points = sorted([*plan['points'], point], key=lambda p: (p['tick'], p['pawn']))
+    groups = len({(p['weapon_class'], p['subclass']) for p in points})
+    tools.check_unchanged()
+    evidence = dict(schema='source-clock-carry-playback-plan.v1', producer=io.pin(__file__), clock=clock_ref,
+                    prior=plan_ref, signals=signals_ref, point=point, pawn=pawn, first=first, stop=stop,
+                    paired_held_state=True, held_labels=len(labels), compared_cells=sum(map(len, a.values())),
+                    queries=[io.pin(args.out / f'{role}.json') for role in ('source', 'parent')], source=source, parent=parent)
+    for name, data in (('result.json', evidence), ('base-probe.json', dict(plan, points=points, covered_groups=groups,
+                                                             source_class_subclass_groups=groups))):
+        path = args.out / name
+        with path.open('x', encoding='utf8') as file:
+            json.dump(data, file, indent=2, allow_nan=False)
+            file.write('\n')
+
+
+def observe(args):
+    ref, plan = document(args.plan)
+    base = args.plan.with_name('base-probe.json')
+    base_ref, base_doc = document(base)
+    io.require(plan['schema'] == 'source-clock-carry-playback-plan.v1' and plan['paired_held_state'] and
+               plan['point'] in base_doc['points'] and base_doc['candidate'] == plan['parent'],
+               'Exact paired independent probe required')
+    deps = [args.plan, base]
+    if args.edit:
+        edit_ref, edit = document(args.edit)
+        io.require(edit['original'] == plan['source'] and edit['parent'] == plan['parent'] and
+                   edit['source_cycle']['proof'] == plan['clock'] and
+                   (edit['pawn'], edit['first'], edit['restored_publication']) == (plan['pawn'], plan['first'], plan['stop']) and
+                   edit['checks']['all_target_bytes_slots_topologies_resident_verified'] and
+                   edit['checks']['untouched_frames_byte_exact'] and edit['checks']['non_entity_messages_equal'] and
+                   edit['checks']['events_preserved'] == 19885, 'Exact audited paired phase-only candidate required')
+        base = args.plan.with_name('edited-probe.json')
+        rebound = dict(base_doc, candidate=edit['candidate'], carry=edit_ref,
+                       source_probe=base_ref, paired_plan=ref)
+        if base.exists():
+            io.require(document(base)[1] == rebound, 'Existing paired probe differs')
+        else:
+            with base.open('x', encoding='utf8') as file:
+                json.dump(rebound, file, indent=2, allow_nan=False)
+        deps.extend([args.edit, base])
+    scripts = Path(__file__).parent
+    deps += [scripts / name for name in ('normal_step_preroll_2000946_v2.py', 'readonly_pose_2000947_v1.py',
+             'readonly_scene_owner_2000948_v1.py', 'owned_demo_prediction_2000947_v1.py',
+             'observer_preroll_2000943_v1.py', 'follow_observer_target_v1.py', 'weapon_probe_schedule_2000943_v1.py')]
+    deps += [scripts.parent / name for name in ('readonly_pose_metrics_v1.py', 'exact_seek_console_barrier_v1.py',
+             'profiles/weapon_identity_2000948.json', 'profiles/observer_modes_2000948.json')]
+    return capture(
+        ['--source-weapon-plan', str(base), '--probe-ticks', str(plan['point']['tick']), '--opening-tick', '0',
+         '--fast', '--exact-seek', '--seek-timescale', '.01', '--weapon-identity', '--paired-owner-inventory',
+         '--observer-modes', '3', '--fps-limit', '30', '--label-boundaries', '--gait-joints', '--run-timescale', '.125',
+         '--fixed-frame-time', '.0078125', '--fixed-frame-time-during-run', '--observer-preroll-ticks', '2',
+         '--run-sample-limit', '1500', '--run-seconds', '3.6', '--out', str(args.out)], reader_class=OwnedReader,
+        observer_validator=validate_observer_modes, capture_family='2000948', adapter_source=Path(__file__),
+        adapter_dependencies=deps, task_readers={'identity': weapon_identity}, console_control=Control(1),
+        exact_seek_waiter=wait_exact_seek, preroll_runner=advance_followed)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
+    jobs = parser.add_subparsers(dest='job', required=True)
+    check = jobs.add_parser('prepare')
+    for name in ('prior', 'clock', 'signals', 'out'):
+        check.add_argument('--' + name, type=Path, required=True)
+    for name in ('pawn', 'first', 'stop'):
+        check.add_argument('--' + name, type=int, required=True)
+    play = jobs.add_parser('observe')
+    for name in ('plan', 'out'):
+        play.add_argument('--' + name, type=Path, required=True)
+    play.add_argument('--edit', type=Path)
+    args = parser.parse_args()
+    return prepare(args) if args.job == 'prepare' else observe(args)
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())
