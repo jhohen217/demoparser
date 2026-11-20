@@ -21,7 +21,7 @@ from .dockcase_output_path_v1 import fresh_directory
 from .extract_legacy_timing_signals_v1 import role,SOURCE_TIMING_JSON_LIMIT
 from .installed_item_models_v1 import item_models
 from .legacy_ready_gun_seed_v1 import ready_gun_seed
-from . import legacy_awp_reload_v1 as legacy_awp
+from . import legacy_draw_reload_v1 as draw_reload
 from . import legacy_primary_knife_clock_v1 as legacy_knife_clock
 from . import legacy_glock_timing_v1 as legacy_glock
 from .plan_source_weapon_probes_v1 import class_and_packet_index
@@ -63,9 +63,11 @@ def trace_producer_matches(ref):
         sha256='EE6B442E4FA081C621E23155398B653E47F0BF054291EE4331A3BD7BBB075720')
     before_draw_reload=dict(current,bytes=40327,
         sha256='42BDEF972E792E4CC4E8798762718B0EF4C4180C6D9643108BD29A3305FFFC39')
+    before_shared_draw_reload=dict(current,bytes=41749,
+        sha256='B453034957B27B424C3E0DFCA591E45787312B7A000D6FEFF5EB672FCA4E1539')
     return ref in (current,before_ssg08,before_economy_opening,before_armored_contacts,
                    before_proof_driven_contacts,before_primary_attacks,before_legacy_knife_clocks,
-                   before_glock_timing,before_draw_reload)
+                   before_glock_timing,before_draw_reload,before_shared_draw_reload)
 
 
 def append_span(spans,tick,status,reason):
@@ -153,7 +155,7 @@ def main(argv=None):
         sequence_type = primary_sequence_type(sequence_type)
     legacy_viewmodel_supported = reconcile_primary and legacy_glock.supports(bank,signals['interval'])
     glock_subshots = []
-    awp_draw_reloads = []
+    draw_reloads = []
     if legacy_viewmodel_supported:
         sequence_type = legacy_glock.glock_sequence_type(sequence_type)
     action_data=WeaponActionData(bank)
@@ -257,7 +259,7 @@ def main(argv=None):
                 interval=signals['interval'],action_scale=1,empty_overlay_tracks=True,**options)
         for tick in range(first,last+1):
             burst_timestamp = None
-            awp_reload_timestamp = None
+            draw_reload_timestamp = None
             if next_observed and next_observed['tick']==tick:
                 state=next_observed;next_observed=next(stream,None)
             while holds[wire][hold_at]['end']<tick:hold_at+=1
@@ -394,13 +396,13 @@ def main(argv=None):
                             sequence.armored_contact=armored_item
                         if primary_profiles:
                             sequence.primary_attack=primary_attack
-                        if (legacy_viewmodel_supported and weapon == legacy_awp.WEAPON and action == 'reload'
+                        if (legacy_viewmodel_supported and weapon in draw_reload.WEAPONS and action == 'reload'
                                 and not changed and previous is not None and not scope_input
                                 and tick in observed and tick-1 in observed and sequence.clock is not None
                                 and sequence.clock.phase == 'draw_return'):
-                            awp_reload_timestamp = legacy_awp.admit_legacy_reload(sequence.clock,tick,fields,
+                            draw_reload_timestamp = draw_reload.admit_legacy_reload(sequence.clock,tick,fields,
                                 previous['weapon'] or {},server_tick=signals['origin']+tick,
-                                rule=reload_profile['weapons'][weapon])
+                                rule=reload_profile['weapons'].get(weapon),action_data=action_data.get(weapon))
                         row=sequence.advance(tick=tick,identity=identity,weapon_handle=state['handle'],weapon=weapon,
                             ammo=fields.get('m_iClip1'),action=action,seed=seed,outgoing_disposition=disposition,
                             server_tick=signals['origin']+tick,throw_strength=fields.get('m_flThrowStrength'),**scope_args)
@@ -445,10 +447,10 @@ def main(argv=None):
                         timestamps[state['handle']] = burst_timestamp
                         glock_subshots.append(dict(pawn=actor['pawn'],tick=tick,handle=state['handle'],
                             timestamp=burst_timestamp,ammo=fields['m_iClip1']))
-                    elif awp_reload_timestamp is not None:
-                        timestamps[state['handle']] = awp_reload_timestamp
-                        awp_draw_reloads.append(dict(pawn=actor['pawn'],tick=tick,handle=state['handle'],
-                            draw_tick=sequence.clock.first,timestamp=awp_reload_timestamp))
+                    elif draw_reload_timestamp is not None:
+                        timestamps[state['handle']] = draw_reload_timestamp
+                        draw_reloads.append(dict(pawn=actor['pawn'],tick=tick,handle=state['handle'],weapon=weapon,
+                            draw_tick=sequence.clock.first,timestamp=draw_reload_timestamp))
                     elif (action or seed or scope_input or placement or state['handle']not in timestamps
                         or last_record is not None and last_record.get('state')!=row['gameplay_state']):
                         data=action_data.get(weapon)
@@ -569,8 +571,8 @@ def main(argv=None):
         result['clock_sources'].append(io.pin(legacy_knife_clock.__file__))
     if legacy_viewmodel_supported:
         result['glock_burst_subshots'] = glock_subshots
-        result['awp_draw_reloads'] = awp_draw_reloads
-        result['clock_sources'].extend(io.pin(module.__file__) for module in (legacy_glock,legacy_awp))
+        result['draw_reloads'] = draw_reloads
+        result['clock_sources'].extend(io.pin(module.__file__) for module in (legacy_glock,draw_reload))
     (args.out/'trace.json').write_text(json.dumps(result,indent=2)+'\n')
     print(json.dumps(dict(counts=dict(totals),gap_reasons=dict(reasons),gap_examples=examples)))
 

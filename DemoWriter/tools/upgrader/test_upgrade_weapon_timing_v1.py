@@ -18,7 +18,8 @@ class PublicWeaponTiming(unittest.TestCase):
     def test_public_help(self):
         result = invoke('--help')
         self.assertEqual(result.returncode, 0, result.stderr)
-        for option in ('--base-receipt', '--timing-trace', '--resource-bank', '--vrf-library',
+        for option in ('--base-receipt', '--timing-trace', '--timing-receipt', '--body-composition',
+                       '--resource-bank', '--vrf-library',
                        '--economy-opening-evidence', '--armored-knife-contact-evidence',
                        '--primary-knife-attack-evidence'):
             self.assertIn(option, result.stdout)
@@ -70,6 +71,12 @@ class PublicWeaponTiming(unittest.TestCase):
                         '--base-receipt', 'base.json', '--threads', '4')
         self.assertEqual(result.returncode, 2)
         self.assertIn('apply only when building a fresh base', result.stderr)
+
+    def test_timing_resume_requires_exact_trace_and_base_inputs(self):
+        result = invoke('old.dem', '--out', 'candidate', '--timing-trace', 'trace.json',
+                        '--timing-receipt', 'pilot.json')
+        self.assertEqual(result.returncode, 2)
+        self.assertIn('requires its --timing-trace and --base-receipt', result.stderr)
 
 
 if __name__ == '__main__':

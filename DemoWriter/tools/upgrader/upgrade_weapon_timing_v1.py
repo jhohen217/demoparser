@@ -12,6 +12,7 @@ from . import build_legacy_timing_trace_v1 as trace_builder
 from . import extract_legacy_action_intents_v1 as intents_builder
 from . import extract_legacy_timing_signals_v1 as signals_builder
 from . import external_cs2_upgrader_v1 as external
+from . import reapply_verified_body_phase_v1 as body_phase
 from .current_capture_2000938 import destination_dockcase_v1 as io
 from .current_toolset_v1 import Toolset
 from .demo_file_io_v1 import pin_demo
@@ -66,6 +67,10 @@ def main(argv=None):
     parser.add_argument('--exe', type=Path, help='External converter for a fresh base')
     parser.add_argument('--threads', type=int, help='External converter threads for a fresh base')
     parser.add_argument('--timing-trace', type=Path, help='Reuse a checked source timing trace')
+    parser.add_argument('--timing-receipt', type=Path,
+                        help='Resume from verified timing output with its original base and trace')
+    parser.add_argument('--body-composition', type=Path,
+                        help='Reapply verified body phase repairs for the same source and conversion base')
     parser.add_argument('--resource-bank', type=Path, help='Installed animation cache for fresh timing extraction')
     parser.add_argument('--exporter', type=Path, help='GraphJson exporter DLL for fresh timing extraction')
     parser.add_argument('--vrf-library', type=Path, help='Directory containing the VRF DLLs for fresh extraction')
@@ -75,6 +80,8 @@ def main(argv=None):
     parser.add_argument('--primary-knife-attack-evidence', type=Path, nargs='+', metavar='PROOF',
                         help='Use native-verified primary knife clocks in fresh candidate tracing')
     args = parser.parse_args(argv)
+    if args.timing_receipt and (not args.timing_trace or not args.base_receipt):
+        parser.error('--timing-receipt requires its --timing-trace and --base-receipt')
     if args.base_receipt and (args.exe is not None or args.threads is not None):
         parser.error('--exe and --threads apply only when building a fresh base')
     trace_assets = (args.resource_bank, args.exporter, args.vrf_library)
@@ -165,12 +172,20 @@ def main(argv=None):
             trace_ref, _ = checked_trace(trace_dir/'trace.json', source, tools)
         receipt['timing_trace'] = trace_ref
         timing = args.out / 'timing'
-        timing_ref, result = invoke('apply-timing', timeline.main, [
-            '--trace', trace_ref['path'], '--out', str(timing), '--bounded-schedule',
-            '--external-base-receipt', base_ref['path'], *tool_args('writer', 'resident-auditor'),
-        ], timing/'pilot.json')
-        receipt['stage'] = 'verify'
-        save()
+        if args.timing_receipt:
+            timing_ref, result = io.document(args.timing_receipt)
+            producer = io.pin(Path(__file__).with_name('apply_bounded_timing_timeline_v1.py'))
+            io.require(result['schema'] == 'source-built-timing-timeline-pilot.v1' and result['producer'] == producer
+                       and all(result[name] == tools[name.replace('_', '-')] for name in
+                               ('writer', 'resident_auditor', 'schema_reader')),
+                       'Reviewed timing writer, auditor and schema reader required to resume')
+            timing = args.timing_receipt.parent
+            receipt['stages']['apply-timing'] = dict(producer=producer, receipt=timing_ref, reused=True)
+        else:
+            timing_ref, result = invoke('apply-timing', timeline.main, [
+                '--trace', trace_ref['path'], '--out', str(timing), '--bounded-schedule',
+                '--external-base-receipt', base_ref['path'], *tool_args('writer', 'resident-auditor'),
+            ], timing/'pilot.json')
         output = result['output']
         io.require(result['source'] == source and result['base'] == base_receipt['output']
                    and result['external_base_receipt'] == base_ref and result['trace'] == trace_ref
@@ -178,6 +193,18 @@ def main(argv=None):
                    and result['schedule_retired'] and result['temporary_raw_exports_retired']
                    and Path(output['path']) == timing/'pilot.dem' and pin_demo(output['path']) == output,
                    'The applied timing receipt differs from its verified inputs')
+        if args.body_composition:
+            phase = args.out/'body-phase'
+            phase_ref, applied = invoke('body-phase', body_phase.main, [
+                '--reference', str(args.body_composition), '--timing', timing_ref['path'], '--out', str(phase),
+            ], phase/'receipt.json')
+            io.require(applied['timing'] == timing_ref and applied['source'] == source
+                       and applied['events_preserved'] == result['original_event_count']
+                       and io.pin(phase_ref['path']) == phase_ref, 'Body phase input or events differ')
+            receipt['timing_output'] = output
+            output = applied['output']
+        receipt['stage'] = 'verify'
+        save()
         toolset = Toolset()
         checks = {}
         reader = str(toolset.tool('demo-writer'))
