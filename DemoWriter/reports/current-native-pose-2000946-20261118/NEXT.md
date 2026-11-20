@@ -1,3 +1,12 @@
+# Original Nuke matched camera on 1.40.8.8
+
+The untouched independent 14055 demo plays on the local 1.40.8.8 client. The historical seek request for 151456 gives two paused readbacks of 151457. The original, the 2000948 conversion and the 2000948 stock control all report the same free-camera pose. Among the 2,975 pixels near-black only in the converted view, none are near-black in the historical original. The original has 2,927 visible at RGB maximum 32 or above, with 2,295 within eight RGB levels of the stock control.
+
+High-contrast edge overlap is 90.44% between the two current-build views and 69.40% between the historical original and stock. The archived Nuke VPK has different world data, lightmaps and probe atlases. All four current traced mesh paths are absent from the historical archive. The result rules out an equally dark screen region in the tested original playback. It does not identify identical surfaces across map revisions or separate a conversion defect from the installed renderer's response to legacy state. Continue with the two installed-build views to isolate the differing draw or lighting inputs.
+
+All three compared clients closed normally. The original hash was verified after playback and all measurement pixels stayed in memory. Eighteen focused tests passed. No conversion rule changed. See `INDEPENDENT_NUKE_HISTORICAL_LIGHTING_14088_2000948.json`.
+
+
 # Dark region already present in raw external conversion
 
 The retained original rebuilt byte-for-byte with the external upgrader. The reproduced raw output passed structural verification and preserved all 19,885 source events. Typed readback and native playback both agree with the original living pawn and held AK-47 at 151457.

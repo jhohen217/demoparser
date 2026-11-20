@@ -1,0 +1,128 @@
+{
+  "schema": "independent-nuke-historical-lighting.14088-2000948.v1",
+  "original": {
+    "path": "D:\\demoparser\\src\\demoparser_rust\\testdemo\\1-1b284e17-e8de-4644-bf3d-19c705f5a08b.dem",
+    "bytes": 424563984,
+    "sha256": "102D5A6432ECA49C89185B94768B1A139573D17307D3C433FB5BDFE8AB5C0264"
+  },
+  "previous_upstream_localization": {
+    "path": "D:\\demoparser\\DemoWriter\\reports\\current-native-pose-2000946-20261118\\INDEPENDENT_NUKE_DARK_UPSTREAM_2000948.json",
+    "bytes": 8695,
+    "sha256": "77BA763FF363F4B7CDB31936473F272950FE79A17143466CC76E8905FD68D9A0"
+  },
+  "comparison": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-original-legacy-lighting-14088-v2\\comparison.json",
+    "bytes": 3192,
+    "sha256": "988BCD33CC3C04F0ACC0CD23C1F2CA2D0271309EDDD718B3DC87B22FC148004C"
+  },
+  "comparison_runner": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-original-legacy-lighting-14088-v2\\compare_from_owned_legacy.py",
+    "bytes": 7977,
+    "sha256": "3EAE35A6A061B07FCD7E158F75F5C3C07D6C352E4515E7C9B8A488DDFAF16015"
+  },
+  "historical_launcher": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-original-legacy-lighting-14088-v2\\compare_legacy.py",
+    "bytes": 8946,
+    "sha256": "6A497A66744F1B00498B981C4D4B4E38B6A660897AC6C46BF887FDAFB1BFD7B0"
+  },
+  "map_payloads": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-original-legacy-lighting-14088-v1\\map-payloads.json",
+    "bytes": 32853,
+    "sha256": "4D2AFAAA49DE56FE6A4590DFAE1BE8669F2D0AA9D470748D8621B293D7C1F141"
+  },
+  "map_payload_runner": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-original-legacy-lighting-14088-v1\\map_payloads.py",
+    "bytes": 2837,
+    "sha256": "F81C52A3A2976B333733F6C8D82B7EF053E085FE2138FF6DDBE3A4C049A96C5C"
+  },
+  "camera": [
+    "955.1",
+    "-280.0",
+    "-64.1",
+    "23.7",
+    "-105.9"
+  ],
+  "legacy_tick": 151457,
+  "converted_tick": 151457,
+  "stock_tick": 1519,
+  "historical_patch": "1.40.8.8 / 2000568",
+  "historical_launch": "Plain CS2 with +playdemo, -insecure, -nosound, -windowed -w 1136 -h 640. The built-in console handled seek and camera.",
+  "historical_requested_seek": 151456,
+  "historical_tick_and_pose_readback": [
+    "11/20 02:13:22 [Demo] Marked tick 151457 in 'codex_nuke_legacy_a8b5e8a2565a402db5a5f862673b2a54.dem'",
+    "11/20 02:13:26 [Demo] Marked tick 151457 in 'codex_nuke_legacy_a8b5e8a2565a402db5a5f862673b2a54.dem'",
+    "11/20 02:13:26 spec_goto 955.1 -280.0 -64.1 23.7 -105.9"
+  ],
+  "historical_display_controls_restored": true,
+  "original_verified_after_playback": true,
+  "stock_and_converted": {
+    "client_build": 2000948,
+    "stock_native": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-original-legacy-lighting-14088-v2\\stock\\result.json",
+      "bytes": 88415,
+      "sha256": "4050FC3B03C39E0C9AC694166977477B798BE2D86E82EC7883AB5BAEADA2F9AE"
+    },
+    "converted_native": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-original-legacy-lighting-14088-v2\\converted\\result.json",
+      "bytes": 131478,
+      "sha256": "C1908BD061A6B10143A04AF18C93FC5336E062EF4B9281604207862613227518"
+    }
+  },
+  "measurement": {
+    "stable_pixels": 528317,
+    "converted_dark_pixels": 2975,
+    "historical_dark_on_mask": 0,
+    "historical_visible_on_mask": 2927,
+    "historical_within_8_of_stock_on_mask": 2295,
+    "historical_to_stock_edges": {
+      "shared": 26709,
+      "union": 38484,
+      "overlap": 0.694028687246648
+    },
+    "historical_to_converted_edges": {
+      "shared": 24802,
+      "union": 38952,
+      "overlap": 0.6367323885808174
+    },
+    "converted_to_stock_edges": {
+      "shared": 33131,
+      "union": 36634,
+      "overlap": 0.9043784462521155
+    }
+  },
+  "map_archive_changes": {
+    "historical_sha256": "3927a8aa8295568e06d37341f7cdd484be2e6773f7cd8c48c32d241a8a517445",
+    "installed_sha256": "ab56860b13c86ead3f0f17f1488e4cec44ac0208dbfdda9f1fecb5d5e769d4a7",
+    "selected_shared_identical": 0,
+    "selected_shared_changed": [
+      "maps/de_nuke.vmap_c",
+      "maps/de_nuke/entities/default_ents.vents_c",
+      "maps/de_nuke/lightmaps/debug_chart_color.vtex_c",
+      "maps/de_nuke/lightmaps/direct_light_shadows.vtex_c",
+      "maps/de_nuke/lightmaps/directional_irradiance.vtex_c",
+      "maps/de_nuke/lightmaps/env_light_probe_volume_atlas.vtex_c",
+      "maps/de_nuke/lightmaps/env_light_probe_volume_atlas_dlshd.vtex_c",
+      "maps/de_nuke/lightmaps/irradiance.vtex_c",
+      "maps/de_nuke/lightmaps/lightmap_query_data.kv3",
+      "maps/de_nuke/world.vwrld_c"
+    ],
+    "historical_only_probe_octrees": 94,
+    "traced_current_mesh_paths_absent_in_historical_package": [
+      "maps/de_nuke/worldnodes/n0_lr0_agg_merge_hr_metal_floor_001_0.vmdl_c",
+      "maps/de_nuke/worldnodes/n0_lr0_agg_merge_hr_concrete_column_002_0.vmdl_c",
+      "maps/de_nuke/worldnodes/n0_lr0_agg_merge_nuke_bombsite_target01_color_0.vmdl_c",
+      "maps/de_nuke/worldnodes/n0_lr0_agg_merge_nuke_industrial_props_001_0.vmdl_c"
+    ]
+  },
+  "memory_read_count": 12,
+  "frames_saved": 0,
+  "compared_sessions_exited_cleanly": true,
+  "tests_passed": 18,
+  "production_change": false,
+  "promoted": false,
+  "limitations": [
+    "The original used the compatible 1.40.8.8 runtime and map. Its own 1.40.5.5 runtime was unavailable locally.",
+    "The original view addresses the same screen region at the exact source tick. Map content, rendering and high-contrast edge alignment differ across builds, so individual pixel counts do not establish identical surface binding or distinguish a conversion defect from a legacy playback interaction.",
+    "The 2000948 converted and stock observations control the installed build and map. One camera and checkpoint do not qualify map-wide lighting or the complete upgrader."
+  ]
+}
