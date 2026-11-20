@@ -5,6 +5,7 @@ from collections import defaultdict
 from dataclasses import asdict
 import json
 from pathlib import Path
+import re
 import subprocess
 from tempfile import TemporaryDirectory
 
@@ -29,6 +30,7 @@ from .task_resource_index_map_v2 import DEFAULT_PROFILE, ResourceIndexMap
 
 STATE = 'm_iWeaponGameplayAnimState'
 ATTACK = 'm_nNextPrimaryAttackTick'
+AIR_DIRECTION = re.compile(r'jump_(crouch_)?(n|ne|e|se|s|sw|w|nw|stand)_(?:knife|rifle)')
 
 
 def decoded_cells(topology,payload,context,mapping):
@@ -123,12 +125,35 @@ def vertical_steps(rows):
     return [b-a for a,b in zip(depths,depths[1:])]
 
 
+def source_air_trees(topology,payload,context,mapping):
+    """Translate the source-driven directional blends while rebinding the air clips."""
+    graph,fields,samples = decoded_cells(topology,payload,context,mapping)
+    trees = {}
+    for t in graph['tasks']:
+        i,deps = t['index'],t['dependencies']
+        if i in samples:
+            match = AIR_DIRECTION.fullmatch(samples[i][0])
+            if match:
+                trees[i] = bool(match[1]),match[2]
+        elif t['type_id']==7 and all(d in trees for d in deps):
+            (a,left),(b,right) = (trees[d] for d in deps)
+            if a==b:
+                io.require(fields[f'task{i}.blend.has_mask']==0, 'Source air direction must be unmasked')
+                trees[i] = a,(left,right,fields[f'task{i}.blend.weight_raw8'])
+    roots = [trees[d] for t in graph['tasks'] if t['index'] not in trees for d in t['dependencies'] if d in trees]
+    io.require(len(roots)==2 and {stance for stance,_ in roots}=={False,True},
+               'Two unambiguous source air direction operands required')
+    return tuple(tree for _,tree in sorted(roots))
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__,allow_abbrev=False)
     for name in ('parent','stock','state-audit','out'):
         p.add_argument('--'+name,required=True,type=Path)
     p.add_argument('--ledge-control',type=Path,help='Use the observed early-contact branch and land before rejoining')
+    p.add_argument('--source-directions',action='store_true',help='Carry the source-directed air branches through the ledge')
     args = p.parse_args(argv)
+    io.require(not args.source_directions or args.ledge_control,'Source direction route requires the ledge cohort')
     fresh_directory(args.out)
     parent_ref,parent = io.document(args.parent)
     stock_ref,stock = io.document(args.stock)
@@ -291,6 +316,7 @@ def main(argv=None):
                'Unchanged original first-fire unlock required')
     release_weights = RELEASE if args.ledge_control else release_curve(restore-release+1)
     output_frames,changes = [],[]
+    directions = None
     for row,motion,draw_weight in zip(base_rows[1:],motions,draw_weights,strict=True):
         tick = int(row['tick'])
         age = tick-edge+1
@@ -305,15 +331,17 @@ def main(argv=None):
         crouch = RAMP[min(age,len(RAMP))-1] if tick<release else release_weights[tick-release]
         landing = landing_plan.get(age,(None,None))[1]
         release_weight = None if tick<release or landing else 255-crouch
+        if args.source_directions and tick<contact:
+            directions = source_air_trees(top,payload,ctx,mapping)
         updated_top,updated_payload = compile_handoff(top,payload,ctx,mapping,direction=direction,motion=motion,
             crouch_weight=crouch,draw_weight=draw_weight,draw_clock=draw_clock,age=age,release_weight=release_weight,
-            landing=landing)
+            landing=landing,direction_trees=directions)
         slots = list(old['slots'])
         slots[old['slot']] = list(updated_top)
         output_frames.append(dict(tick=tick,slot=old['slot'],slots=slots,payload=list(updated_payload)))
         changes.append(dict(tick=tick,motion=asdict(motion),draw_weight=draw_weight,draw_clock=draw_clock,
                             crouch_weight=crouch,release_weight=release_weight,direction=direction,
-                            landing=asdict(landing) if landing else None))
+                            landing=asdict(landing) if landing else None,direction_trees=directions))
     output_frames.append(resident(before,restore))
     schedule = args.out/'schedule.json'
     schedule.write_text(json.dumps(dict(prior_schedule,base_sha256=base['sha256'],frames=output_frames),indent=2)+'\n',

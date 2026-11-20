@@ -2,7 +2,9 @@ import json
 import unittest
 
 from .animtask_context_codec_2000943_v1 import decode
+from .build_r22_airborne_draw_handoff_v1 import source_air_trees
 from .compile_airborne_draw_handoff_v1 import AirborneBlend, LandingBlend, compile_handoff, draw_exit_label
+from .compile_crouched_jump_body_v1 import compile_body_blend
 from .task_resource_index_map_v2 import DEFAULT_PROFILE, ResourceIndexMap
 
 
@@ -33,6 +35,17 @@ class AirborneDrawHandoffTests(unittest.TestCase):
                          'inair_n_rifle.vnmclip_c')
         pre = [f['raw'] for f in before['payload']['fields'] if '.aim.' in f['name'] or '.snap.' in f['name']]
         self.assertEqual(pre,[v for k,v in values.items() if '.aim.' in k or '.snap.' in k])
+
+        source = compile_body_blend(topology,payload,context,standing_root=5,
+            crouch_samples=[(252,5120),(947,5120)],direction_weight=135,crouch_weight=20)
+        trees = source_air_trees(*source,context,mapping)
+        self.assertEqual(trees,(('n','e',135),('n','e',135)))
+        directed = compile_handoff(topology,payload,context,mapping,direction=138,
+            motion=AirborneBlend(47530,40213,2879,230),crouch_weight=20,
+            draw_weight=235,draw_clock=60630,age=1,direction_trees=trees)
+        fields = {f['name']:f['raw'] for f in decode(*directed,context)['payload']['fields']}
+        self.assertEqual({k:(values[k],v) for k,v in fields.items() if v!=values[k]},
+                         {f'task{i}.blend.weight_raw8':(138,135) for i in (2,5,9,12)})
 
     def test_landing_keeps_the_target_ground_motion(self):
         topology = bytes.fromhex('3543382084234608a798700e3a2485701643aa05e49e832502')

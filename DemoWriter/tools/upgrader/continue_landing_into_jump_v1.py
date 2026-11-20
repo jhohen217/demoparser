@@ -10,6 +10,88 @@ LAND = 'jump_additive_land_rifle'
 AIR = re.compile(r'inair_(?:n|ne|e|se|s|sw|w|nw|stand)_rifle')
 START = re.compile(r'jump_(?:n|ne|e|se|s|sw|w|nw|stand)_rifle')
 GROUND = re.compile(r'(?:(?:walk|run)_(?:n|ne|e|se|s|sw|w|nw)|idle)_rifle')
+PLANTED = 'animation/anims/world/rifle/_default_rifle/planted_start_n_rifle.vnmclip_c'
+
+
+def task_samples(graph, fields, mapping, version):
+    return {
+        t['index']:mapping.resource_name(fields[f"task{t['index']}.sample.resource_index"]['raw'],
+                                          version).rsplit('/',1)[-1].removesuffix('.vnmclip_c')
+        for t in graph['tasks'] if t['type_id']==1
+    }
+
+
+def rebuild(graph, payload, context, redirect, overrides):
+    """Encode reachable nodes after a bounded task substitution."""
+    original = graph['tasks']
+    data = int.from_bytes(payload,'little')
+    live = {}
+
+    def trace(index):
+        active = redirect.get(index,index)
+        if active in live:
+            return
+        task = original[active]
+        kind,deps,parts = overrides.get(active,(task['type_id'],task['dependencies'],
+                                               (uncoupled_task_payload(data,task),)))
+        live[active] = kind,deps,parts
+        for d in deps:
+            trace(d)
+
+    trace(len(original)-1)
+    if not set(overrides)<=live.keys():
+        raise ValueError('Replacement must belong to the published task graph')
+    indexes = {old:new for new,old in enumerate(sorted(live))}
+    count_bits = graph['topology']['fields'][0]['raw']
+    topology = [(count_bits,4),(len(live),count_bits)]
+    fields = [(data&0xffffffff,32)]
+    for index in sorted(live):
+        kind,deps,parts = live[index]
+        topology.extend(((kind,5),*((indexes[redirect.get(d,d)],count_bits) for d in deps)))
+        fields.extend(parts)
+    stream = graph['payload']
+    fields.append((stream['opaque_tail_raw'],stream['opaque_tail_bits']))
+    result = pack(topology),pack(fields)
+    checked = decode(*result,context)
+    output = int.from_bytes(result[1],'little')
+    if checked['payload']['opaque_tail_raw']!=stream['opaque_tail_raw']:
+        raise ValueError('Locomotion edit changed the opaque suffix')
+    for old,new in indexes.items():
+        if old not in overrides and uncoupled_task_payload(data,original[old])!=uncoupled_task_payload(output,checked['tasks'][new]):
+            raise ValueError('Locomotion edit changed an unrelated task field')
+    return result
+
+
+def plant_ground_motion(topology, payload, context, mapping, *, phase, grounded):
+    """Replace the live locomotion under the landing or re-jump blend."""
+    graph = decode(topology,payload,context)
+    tasks = graph['tasks']
+    fields = {f['name']:f for f in graph['payload']['fields']}
+    version = context['recipe_version']
+    samples = task_samples(graph,fields,mapping,version)
+
+    def blend(index, kind, mask):
+        if tasks[index]['type_id']!=kind or fields[f'task{index}.blend.has_mask']['raw']!=mask:
+            raise ValueError('Unexpected plant body blend')
+        return tasks[index]['dependencies']
+
+    def ground_leaves(index):
+        if index in samples:
+            return bool(GROUND.fullmatch(samples[index]))
+        return all(ground_leaves(d) for d in blend(index,7,0))
+
+    if [(t['type_id'],t['dependencies']) for t in tasks[-2:]] != [(14,[len(tasks)-3]),(5,[len(tasks)-2])]:
+        raise ValueError('Expected current aim and weapon snap suffix')
+    upper,_ = blend(len(tasks)-3,8,0)
+    body,_ = blend(upper,8,1)
+    left,right = blend(body,7,0)
+    ground = right if grounded else left
+    if not ground_leaves(ground) or ground_leaves(right if ground==left else left):
+        raise ValueError('Expected a grounded locomotion operand beside an air pose')
+    if not 0 < phase < 65536:
+        raise ValueError('Expected a normalized plant clock')
+    parts = ((mapping.clip_index(PLANTED,version),context['resource_index_bits']),(phase,16))
+    return rebuild(graph,payload,context,{}, {ground:(1,(),parts)})
 
 
 def continue_landing(topology, payload, context, mapping, *, phase, first_jump_label):
@@ -22,11 +104,7 @@ def continue_landing(topology, payload, context, mapping, *, phase, first_jump_l
     tasks = graph['tasks']
     version = context['recipe_version']
     fields = {f['name']:f for f in graph['payload']['fields']}
-    samples = {
-        t['index']:mapping.resource_name(fields[f"task{t['index']}.sample.resource_index"]['raw'],
-                                          version).rsplit('/',1)[-1].removesuffix('.vnmclip_c')
-        for t in tasks if t['type_id']==1
-    }
+    samples = task_samples(graph,fields,mapping,version)
     land, = (index for index,name in samples.items() if name==LAND)
     clock = fields[f'task{land}.sample.normalized_time_raw16']
     if not 0 < phase < clock['raw'] or not 1616 <= clock['raw']-phase <= 1618:
@@ -62,40 +140,8 @@ def continue_landing(topology, payload, context, mapping, *, phase, first_jump_l
                 raise ValueError('Expected the stale first-flight branch ahead of real ground locomotion')
         redirect[previous] = ground
 
-    kept = set()
-
-    def trace(index):
-        active = redirect.get(index,index)
-        if active not in kept:
-            kept.add(active)
-            for child in tasks[active]['dependencies']:
-                trace(child)
-
-    trace(len(tasks)-1)
-    if land not in kept:
-        raise ValueError('Landing clock must belong to the published graph')
-    indexes = {old:new for new,old in enumerate(sorted(kept))}
-    count_bits = graph['topology']['fields'][0]['raw']
-    serialized_topology = [(count_bits,4),(len(kept),count_bits)]
-    data = int.from_bytes(payload,'little')
-    serialized_payload = [(data&0xffffffff,32)]
-    for index in sorted(kept):
-        task = tasks[index]
-        serialized_topology.extend(((task['type_id'],5),
-                                    *((indexes[redirect.get(d,d)],count_bits) for d in task['dependencies'])))
-        value,width = uncoupled_task_payload(data,task)
-        if index==land:
-            offset = clock['offset']-task['payload_start']
-            value = (value & ~(0xffff<<offset)) | (phase<<offset)
-        serialized_payload.append((value,width))
-    stream = graph['payload']
-    serialized_payload.append((stream['opaque_tail_raw'],stream['opaque_tail_bits']))
-    result = pack(serialized_topology),pack(serialized_payload)
-    checked = decode(*result,context)
-    output = int.from_bytes(result[1],'little')
-    if checked['payload']['opaque_tail_raw']!=stream['opaque_tail_raw']:
-        raise ValueError('Re-jump changed the opaque suffix')
-    for old,new in indexes.items():
-        if old!=land and uncoupled_task_payload(data,tasks[old])!=uncoupled_task_payload(output,checked['tasks'][new]):
-            raise ValueError('Re-jump changed an unrelated task field')
-    return result
+    task = tasks[land]
+    value,width = uncoupled_task_payload(int.from_bytes(payload,'little'),task)
+    offset = clock['offset']-task['payload_start']
+    value = (value & ~(0xffff<<offset)) | (phase<<offset)
+    return rebuild(graph,payload,context,redirect,{land:(1,(),((value,width),))})

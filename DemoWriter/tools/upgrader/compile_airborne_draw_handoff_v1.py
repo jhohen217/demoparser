@@ -37,7 +37,7 @@ def phase(age):
 
 
 def compile_handoff(topology, payload, context, mapping, *, direction, motion, crouch_weight,
-                    draw_weight, draw_clock, age, release_weight=None, landing=None):
+                    draw_weight, draw_clock, age, release_weight=None, landing=None, direction_trees=None):
     """Build the air body and action layers and preserve the frame's aim/snap bytes.
 
     The handoff starts one label after takeoff in this observed profile. Motion
@@ -114,6 +114,13 @@ def compile_handoff(topology, payload, context, mapping, *, direction, motion, c
         return sample(path+name+'.vnmclip_c',time)
 
     def air_direction(stance, time):
+        if direction_trees is not None:
+            def compose(tree):
+                if isinstance(tree,str):
+                    return layer(rifle,f'inair_{stance}{tree}_rifle',time)
+                left,right,weight = tree
+                return blend(compose(left),compose(right),weight)
+            return compose(direction_trees[int(bool(stance))])
         north = layer(rifle,f'inair_{stance}n_rifle',time)
         east = layer(rifle,f'inair_{stance}e_rifle',time)
         return blend(north,east,direction)

@@ -2,7 +2,7 @@ import json
 import unittest
 
 from .build_r22_airborne_draw_handoff_v1 import decoded_cells
-from .continue_landing_into_jump_v1 import LAND, continue_landing
+from .continue_landing_into_jump_v1 import LAND, continue_landing, plant_ground_motion
 from .task_resource_index_map_v2 import DEFAULT_PROFILE, ResourceIndexMap
 
 
@@ -30,6 +30,13 @@ class LandingContinuationTests(unittest.TestCase):
                          [v for k,v in new_fields.items() if '.aim.' in k or '.snap.' in k])
         with self.assertRaises(ValueError):
             continue_landing(top,payload,self.context,self.mapping,phase=3234,first_jump_label=True)
+        planted = plant_ground_motion(*compiled,self.context,self.mapping,phase=7680,grounded=False)
+        _,_,planted_samples = decoded_cells(*planted,self.context,self.mapping)
+        self.assertEqual(list(planted_samples.values()),[('planted_start_n_rifle',7680),*(
+            (name,time) for name,time in new_samples.values() if not name.startswith(('run_','walk_','idle_rifle'))
+        )])
+        with self.assertRaises(ValueError):
+            plant_ground_motion(*compiled,self.context,self.mapping,phase=7680,grounded=True)
 
     def test_following_frames_only_change_the_residual_landing_clock(self):
         top = bytes.fromhex('5543382084234638a484700e0a27a9635640ac85701e442e3a5926')
