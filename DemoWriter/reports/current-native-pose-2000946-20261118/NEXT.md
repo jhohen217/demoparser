@@ -1,3 +1,21 @@
+# Older SSG 08 native clock selection
+
+On CS2 2000948 with normal demo prediction, the converted SSG 08 responds to child key 350 during the sampled draw and fire. Three diagnostic demos shift the previous and current time fractions by half a cycle around four exact playback labels. Each shifts only one node's two fractions relative to its own unshifted control. The trials compare child key 350, child key 348 and the root. The model, item, gameplay state, timestamp, body recipes and original events remain identical.
+
+| Shifted clock | Max HUD arm position change | Max HUD weapon position change | Labels above 0.10 units |
+|---|---:|---:|---|
+| Legacy child 350 | 6.273 | 4.897 | 16100, 16209 |
+| Stock child 348 | 0.074 | 0.021 | None |
+| Root | 0.059 | 0.017 | None |
+
+Shifting key 350 changes the first-person layer footprint from 67,057 to 34,609 pixels at draw and from 60,688 to 84,578 pixels just after the shot. Its cached positions match the unshifted control at the two post-unzoom labels 16306 and 16320. The paired clock response supports using the legacy child for this observed older SSG 08 model and item during draw and fire. The selector across other item generations and the switch packets still need native qualification.
+
+Each output reads back 3,289 scheduled field writes and preserves all 19,885 events. All 188,282 packets round-trip for each output. All three owned clients restored controls, closed normally and saved zero frames. Twenty-four focused tests passed. The three diagnostic demos were retired after verification, freeing 1,021,318,004 bytes of generated output. The original demos, unshifted legacy probe, exact build inputs and numeric receipts remain on Dockcase.
+
+The v6 timing trace still has 5,491 gaps inside the 37 older SSG 08 holds, comprising 3,396 graph-selection rows and 2,095 scope rows. Pawn 230's 107640–108790 hold is a separate weapon generation with a recorded draw, three zoom events and five shots and no checkpoint in the hold. That gives the next independent test within this match before changing full-match timing admission. The incoming switch, outgoing switch and checkpoint vector handling require their own coverage. No public coverage count or promotion changes here.
+
+See `independent-ssg08-selector-operands-2000948-v1/clock-sensitivity-comparison.json` (SHA256 `5344BB874D1558250A35C3FCDF4E557BE5B6B8A926542956E9DBCDA78EC89C83`) and `whole-match-ssg08-timing-census.json` (SHA256 `43268950D6C9DDDD73BF6D12F8A47642661D3CAF5D730921B8D15451EDDE2930`) on Dockcase.
+
 # Older SSG 08 draw visibility and graph keys
 
 Typed reads at the two ends of 37 SSG 08 holds cover four older item generations. All 74 source and 74 converted observations agree on model handle, mesh mask, subclass, item ID and fallback fields. The current model's authored mask 2 selects `body_legacy`. The current stock control uses mask 1 for `body_hd` on the same model handle. The two groups also use different subclass IDs. This resolves the mesh distinction that was missing from the earlier model-handle comparison.
