@@ -1,0 +1,362 @@
+{
+  "schema": "independent-awp-attachment-diagnostic.2000948.v1",
+  "source": {
+    "path": "D:\\demoparser\\src\\demoparser_rust\\testdemo\\1-1b284e17-e8de-4644-bf3d-19c705f5a08b.dem",
+    "bytes": 424563984,
+    "sha256": "102D5A6432ECA49C89185B94768B1A139573D17307D3C433FB5BDFE8AB5C0264"
+  },
+  "candidate": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-upgrade-demo-final-candidate-2000948-v1\\candidate.dem",
+    "bytes": 340060231,
+    "sha256": "2B5B205D9C77E06FAAB501C05681BF716739438BF95CE93D3664B2D5D1DF80FD"
+  },
+  "wire_comparison": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-awp-wire-presentations-2000948-v1\\fields.json",
+    "bytes": 532953,
+    "sha256": "BCCDD53E1E66FFD07D9AC769D6E16304E6429EB57034473B1CDDF6961F3C1C67"
+  },
+  "token_trial": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-awp-attachment-token-trial-2000948-v2\\receipt.json",
+    "bytes": 4198,
+    "sha256": "D2A33FDF14AF4D33CCDC026BBFBF5FA7890622F078EB7ACCF9D3CBBF38E96071"
+  },
+  "control": {
+    "report": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-awp-attachment-token-control-native-2000948-v1\\result.json",
+      "bytes": 261398,
+      "sha256": "34151BF878DC1A9C3FD17A04474C3DD224A78DCD3FC15950685E6D3880C0A1A9"
+    },
+    "rows": [
+      {
+        "mode": 2,
+        "live_token": 973653956,
+        "attachment_bone": 15,
+        "proxy_parent": "held_weapon",
+        "raw_cached_geometry": {
+          "distance": 50.3483293320879,
+          "angle_degrees": 119.99999002512712
+        }
+      },
+      {
+        "mode": 3,
+        "live_token": 973653956,
+        "attachment_bone": 15,
+        "proxy_parent": "held_weapon",
+        "raw_cached_geometry": {
+          "distance": 50.34834888483011,
+          "angle_degrees": 119.99999232941853
+        }
+      }
+    ]
+  },
+  "treated": {
+    "report": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-awp-attachment-token-trial-native-2000948-v2\\result.json",
+      "bytes": 259102,
+      "sha256": "30AF3276E382F8B87E34A0D812BE501F4E39EA12E02D2DFC039DF21E9B3E6763"
+    },
+    "rows": [
+      {
+        "mode": 2,
+        "live_token": 973653956,
+        "attachment_bone": 15,
+        "proxy_parent": "held_weapon",
+        "raw_cached_geometry": {
+          "distance": 50.34838109759354,
+          "angle_degrees": 120.00000122618995
+        }
+      },
+      {
+        "mode": 3,
+        "live_token": 973653956,
+        "attachment_bone": 15,
+        "proxy_parent": "held_weapon",
+        "raw_cached_geometry": {
+          "distance": 50.348366085520496,
+          "angle_degrees": 119.99999971877779
+        }
+      }
+    ]
+  },
+  "max_paired_raw_geometry_delta": {
+    "distance": 5.1765505638456943e-05,
+    "angle_degrees": 1.1201062832810749e-05
+  },
+  "render_components": {
+    "candidate": {
+      "report": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-hud-render-components-2000948-v1\\result.json",
+        "bytes": 451478,
+        "sha256": "817A8A05F065CAC56D8FCE346E8CF773EE4951D4E7EB161543CA91887F8063FE"
+      },
+      "rows": [
+        {
+          "tick": 17907,
+          "mode": 2,
+          "proxy_parent": "hud_arms",
+          "roles": {
+            "pawn": {
+              "component_present": true,
+              "flags": {
+                "m_bIsRenderingWithViewModels": 0,
+                "m_bEnableRendering": 1,
+                "m_bInterpolationReadyToDraw": 1
+              }
+            },
+            "held_weapon": {
+              "component_present": true,
+              "flags": {
+                "m_bIsRenderingWithViewModels": 0,
+                "m_bEnableRendering": 1,
+                "m_bInterpolationReadyToDraw": 1
+              }
+            },
+            "hud_arms": {
+              "component_present": true,
+              "flags": {
+                "m_bIsRenderingWithViewModels": 1,
+                "m_bEnableRendering": 1,
+                "m_bInterpolationReadyToDraw": 1
+              }
+            },
+            "hud_weapon": {
+              "component_present": true,
+              "flags": {
+                "m_bIsRenderingWithViewModels": 1,
+                "m_bEnableRendering": 1,
+                "m_bInterpolationReadyToDraw": 1
+              }
+            }
+          },
+          "hud_scene_origin_gap": 0.0
+        },
+        {
+          "tick": 54567,
+          "mode": 2,
+          "proxy_parent": "held_weapon",
+          "roles": {
+            "pawn": {
+              "component_present": true,
+              "flags": {
+                "m_bIsRenderingWithViewModels": 0,
+                "m_bEnableRendering": 1,
+                "m_bInterpolationReadyToDraw": 1
+              }
+            },
+            "held_weapon": {
+              "component_present": true,
+              "flags": {
+                "m_bIsRenderingWithViewModels": 0,
+                "m_bEnableRendering": 1,
+                "m_bInterpolationReadyToDraw": 1
+              }
+            },
+            "hud_arms": {
+              "component_present": true,
+              "flags": {
+                "m_bIsRenderingWithViewModels": 1,
+                "m_bEnableRendering": 1,
+                "m_bInterpolationReadyToDraw": 1
+              }
+            },
+            "hud_weapon": {
+              "component_present": true,
+              "flags": {
+                "m_bIsRenderingWithViewModels": 1,
+                "m_bEnableRendering": 1,
+                "m_bInterpolationReadyToDraw": 1
+              }
+            }
+          },
+          "hud_scene_origin_gap": 0.0
+        },
+        {
+          "tick": 17907,
+          "mode": 3,
+          "proxy_parent": "hud_arms",
+          "roles": {
+            "pawn": {
+              "component_present": true,
+              "flags": {
+                "m_bIsRenderingWithViewModels": 0,
+                "m_bEnableRendering": 1,
+                "m_bInterpolationReadyToDraw": 1
+              }
+            },
+            "held_weapon": {
+              "component_present": true,
+              "flags": {
+                "m_bIsRenderingWithViewModels": 0,
+                "m_bEnableRendering": 1,
+                "m_bInterpolationReadyToDraw": 1
+              }
+            },
+            "hud_arms": {
+              "component_present": true,
+              "flags": {
+                "m_bIsRenderingWithViewModels": 1,
+                "m_bEnableRendering": 0,
+                "m_bInterpolationReadyToDraw": 1
+              }
+            },
+            "hud_weapon": {
+              "component_present": true,
+              "flags": {
+                "m_bIsRenderingWithViewModels": 1,
+                "m_bEnableRendering": 0,
+                "m_bInterpolationReadyToDraw": 1
+              }
+            }
+          },
+          "hud_scene_origin_gap": 0.0
+        },
+        {
+          "tick": 54567,
+          "mode": 3,
+          "proxy_parent": "held_weapon",
+          "roles": {
+            "pawn": {
+              "component_present": true,
+              "flags": {
+                "m_bIsRenderingWithViewModels": 0,
+                "m_bEnableRendering": 1,
+                "m_bInterpolationReadyToDraw": 1
+              }
+            },
+            "held_weapon": {
+              "component_present": true,
+              "flags": {
+                "m_bIsRenderingWithViewModels": 0,
+                "m_bEnableRendering": 1,
+                "m_bInterpolationReadyToDraw": 1
+              }
+            },
+            "hud_arms": {
+              "component_present": true,
+              "flags": {
+                "m_bIsRenderingWithViewModels": 1,
+                "m_bEnableRendering": 0,
+                "m_bInterpolationReadyToDraw": 1
+              }
+            },
+            "hud_weapon": {
+              "component_present": true,
+              "flags": {
+                "m_bIsRenderingWithViewModels": 1,
+                "m_bEnableRendering": 0,
+                "m_bInterpolationReadyToDraw": 1
+              }
+            }
+          },
+          "hud_scene_origin_gap": 40.0
+        }
+      ]
+    },
+    "genuine": {
+      "report": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\genuine-awp-hud-render-components-2000948-v1\\result.json",
+        "bytes": 243857,
+        "sha256": "F9262939DF9E75A49A958AB28E93934703F12F36A82724EF5EAAA6C5396E0CB2"
+      },
+      "rows": [
+        {
+          "tick": 2584,
+          "mode": 2,
+          "proxy_parent": "hud_arms",
+          "roles": {
+            "pawn": {
+              "component_present": true,
+              "flags": {
+                "m_bIsRenderingWithViewModels": 0,
+                "m_bEnableRendering": 1,
+                "m_bInterpolationReadyToDraw": 1
+              }
+            },
+            "held_weapon": {
+              "component_present": true,
+              "flags": {
+                "m_bIsRenderingWithViewModels": 0,
+                "m_bEnableRendering": 1,
+                "m_bInterpolationReadyToDraw": 1
+              }
+            },
+            "hud_arms": {
+              "component_present": true,
+              "flags": {
+                "m_bIsRenderingWithViewModels": 1,
+                "m_bEnableRendering": 1,
+                "m_bInterpolationReadyToDraw": 1
+              }
+            },
+            "hud_weapon": {
+              "component_present": true,
+              "flags": {
+                "m_bIsRenderingWithViewModels": 1,
+                "m_bEnableRendering": 1,
+                "m_bInterpolationReadyToDraw": 1
+              }
+            }
+          },
+          "hud_scene_origin_gap": 0.0
+        },
+        {
+          "tick": 2584,
+          "mode": 3,
+          "proxy_parent": "hud_arms",
+          "roles": {
+            "pawn": {
+              "component_present": true,
+              "flags": {
+                "m_bIsRenderingWithViewModels": 0,
+                "m_bEnableRendering": 1,
+                "m_bInterpolationReadyToDraw": 1
+              }
+            },
+            "held_weapon": {
+              "component_present": true,
+              "flags": {
+                "m_bIsRenderingWithViewModels": 0,
+                "m_bEnableRendering": 1,
+                "m_bInterpolationReadyToDraw": 1
+              }
+            },
+            "hud_arms": {
+              "component_present": true,
+              "flags": {
+                "m_bIsRenderingWithViewModels": 1,
+                "m_bEnableRendering": 0,
+                "m_bInterpolationReadyToDraw": 1
+              }
+            },
+            "hud_weapon": {
+              "component_present": true,
+              "flags": {
+                "m_bIsRenderingWithViewModels": 1,
+                "m_bEnableRendering": 0,
+                "m_bInterpolationReadyToDraw": 1
+              }
+            }
+          },
+          "hud_scene_origin_gap": 0.0
+        }
+      ]
+    }
+  },
+  "rejected_trial_demos": [
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-awp-attachment-token-trial-2000948-v1\\candidate.dem",
+      "bytes": 340061863,
+      "sha256": "E0F76E48C3A3276139AB622040885941A40767CF3D44378EEE3DDE69BE10D52B"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-awp-attachment-token-trial-2000948-v2\\candidate.dem",
+      "bytes": 340061582,
+      "sha256": "36C27F679A3147BAF7BABD248520EB38CD533C986F11E89951C8D9ED911F433C"
+    }
+  ],
+  "focused_tests": 15,
+  "frames_saved": 0,
+  "render_submission_qualified": false,
+  "conversion_qualified": false,
+  "promoted": false
+}

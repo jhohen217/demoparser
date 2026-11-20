@@ -23,6 +23,7 @@ def main(argv=None):
     parser.add_argument('--follow-player', required=True)
     parser.add_argument('--only-pawn', type=int)
     parser.add_argument('--ticks', type=int, nargs='+', required=True)
+    parser.add_argument('--hud-render-components', action='store_true')
     selected = parser.parse_args(args)
     io.require(bool(selected.demo) == bool(selected.sha256) and 1 <= len(set(selected.ticks)) == len(selected.ticks) <= 4,
                'Pin the r22 candidate and select at most four unique paused labels')
@@ -37,11 +38,17 @@ def main(argv=None):
     dependencies += [here.parent/name for name in (
         'profiles/observer_modes_2000948.json', 'profiles/hud_links_2000948.json', 'readonly_scene_metadata_v1.py',
     )]
-    return capture(args + ['--observer-modes', '2', '3', '--hud-pose-links', '--paired-owner-inventory',
+    hud_reader = hud_pose_links
+    if selected.hud_render_components:
+        from .readonly_hud_render_component_2000948_v1 import PROFILE, hud_render_pose_links
+        hud_reader = hud_render_pose_links
+        dependencies += [here/'readonly_hud_render_component_2000948_v1.py', PROFILE]
+    forwarded = [arg for arg in args if arg != '--hud-render-components']
+    return capture(forwarded + ['--observer-modes', '2', '3', '--hud-pose-links', '--paired-owner-inventory',
                           '--exact-seek', '--fast', '--fps-limit', '30'],
                    reader_class=OwnedReader, observer_validator=validate_observer_modes,
                    capture_family='2000948', adapter_source=Path(__file__), adapter_dependencies=dependencies,
-                   recording_validator=validate, task_readers={'hud': hud_pose_links})
+                   recording_validator=validate, task_readers={'hud': hud_reader})
 
 
 if __name__ == '__main__':

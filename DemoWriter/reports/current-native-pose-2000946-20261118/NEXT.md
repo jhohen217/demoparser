@@ -1,3 +1,13 @@
+# Independent AWP render-component and attachment-token checks on CS2 2000948
+
+At tick 54567 the independent AWP's recorded attachment token is zero in the source and converted demo. The client resolves it to 973653956 at bone 15. A two-packet trial writes the explicit token at 54309 and restores zero at 55159. Both are existing AWP deltas. Only the selected typed field changes, with exact resident and physical field readback, packet verification, roundtrip and all 19,885 events preserved. After eight ordinary playback ticks with the camera already following the pawn, the trial and control both retain the held-weapon parent in both camera modes. Cached distance and angle changes stay below 0.001.
+
+The ported schema-checked render probe finds the same component flags for the independent AWP, the independent M9 and the genuine Phoenix AWP in each camera mode. First-person arms and weapon scene origins coincide in all three. The parent convention still differs at the independent AWP label. This narrows the remaining presentation question to evaluated transforms and draw submission. The conversion keeps the original attachment token.
+
+Fifteen focused tests pass. The clients closed cleanly and saved no frames. The wire comparison, exact preroll and render measurements are pinned in `INDEPENDENT_AWP_ATTACHMENT_DIAGNOSTIC_2000948.json`. The candidates await promotion.
+
+---
+
 # Independent Nuke playback and stored model audit on CS2 2000948
 
 The independent match passes through the external upgrader workflow after resuming from its verified class-baseline checkpoint. Two repairs extend the public route to this recording. The first rewrites 18 of its 20 network baseline updates through the same typed model editor used for stored snapshots. All 20 update identities and their order survive. The second repairs 13 stored `CFuncBrush` model copies whose old registration had already been renamed. The final independent audit reads 815 stored baseline records and finds zero unresolved model handles in the checked archives. A fresh r22 run reproduces its established candidate byte for byte with both changes.

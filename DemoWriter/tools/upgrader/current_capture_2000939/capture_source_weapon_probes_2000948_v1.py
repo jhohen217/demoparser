@@ -23,6 +23,7 @@ def main(argv=None):
     selection.add_argument('--ticks', type=int, nargs='+')
     parser.add_argument('--follow-player')
     parser.add_argument('--hud-pose-links', action='store_true')
+    parser.add_argument('--hud-render-components', action='store_true')
     parser.add_argument('--out', type=Path, required=True)
     args = parser.parse_args(argv)
     if args.control_recording and not (args.follow_player and args.ticks):
@@ -31,6 +32,8 @@ def main(argv=None):
         parser.error('--plan supplies its own follow targets')
     if args.running_starts and args.hud_pose_links:
         parser.error('--hud-pose-links measures paused probes')
+    if args.hud_render_components and not args.hud_pose_links:
+        parser.error('--hud-render-components requires --hud-pose-links')
     here = Path(__file__).parent
     sources = [here/name for name in ('capture_readonly_pose_step_2000946_v4.py',
         'owned_demo_prediction_2000947_v1.py', 'readonly_observer_modes_2000948_v1.py',
@@ -49,6 +52,11 @@ def main(argv=None):
     if args.hud_pose_links:
         forwarded += ['--hud-pose-links']
         sources += [here/'readonly_hud_pose_2000948_v1.py', here.parent/'profiles/hud_links_2000948.json']
+    hud_reader = hud_pose_links
+    if args.hud_render_components:
+        from .readonly_hud_render_component_2000948_v1 import PROFILE, hud_render_pose_links
+        hud_reader = hud_render_pose_links
+        sources += [here/'readonly_hud_render_component_2000948_v1.py', PROFILE]
     if args.running_starts:
         forwarded += ['--probe-ticks', *map(str, args.running_starts), '--observer-modes', '3',
                       '--fps-limit', '120', '--label-boundaries', '--run-seconds', '3.2',
@@ -61,7 +69,7 @@ def main(argv=None):
             forwarded += ['--probe-ticks' if args.plan else '--ticks', *map(str, args.ticks)]
     return capture(forwarded, reader_class=OwnedReader, observer_validator=validate_observer_modes,
                    capture_family='2000948', adapter_source=Path(__file__), adapter_dependencies=sources,
-                   task_readers={'identity': weapon_identity, 'hud': hud_pose_links}, console_control=Control(1),
+                   task_readers={'identity': weapon_identity, 'hud': hud_reader}, console_control=Control(1),
                    exact_seek_waiter=wait_exact_seek)
 
 
