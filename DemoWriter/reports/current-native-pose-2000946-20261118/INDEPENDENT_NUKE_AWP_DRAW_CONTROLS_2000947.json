@@ -1,0 +1,339 @@
+{
+  "schema": "independent-nuke-awp-draw-control-progress.2000947.v1",
+  "installed_build": 2000947,
+  "candidate": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-nuke-legacy-precache-2000947-v1\\candidate.dem",
+    "bytes": 339922541,
+    "sha256": "1C0F76F252BE41697F409D60217C6DB9512610F98E1B073D5A4BBD3F824B3A5C"
+  },
+  "base_revision": "9fce6875",
+  "evidence": {
+    "plan": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-awp-draw-running-plan-2000947-v1.json",
+      "bytes": 25711,
+      "sha256": "49207914991838ED5463860B38BA9DFB444CBA759C338ACB56E79E325B9C9A96"
+    },
+    "source_draw_windows": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-awp-draw-source-windows-2000947-v1.json",
+      "bytes": 123620,
+      "sha256": "DC0C227A875E16EB05E157CC71D0E40288A78E572586C76E9E5EC5E5C9E43D2A"
+    },
+    "independent_observation": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-awp-draw-running-native-2000947-v1\\result.json",
+      "bytes": 2034550,
+      "sha256": "F97BCD8DB06B8AF1D78A50A0CBFAF93A4B9E3F6CD343BEABC21D7817052AAB45"
+    },
+    "independent_audit": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-awp-draw-running-audit-2000947-v1.json",
+      "bytes": 165527,
+      "sha256": "C7A69E8C3318EF1D346DEC416921F3AFCB06C3A5C4D92239C7A0511FE345E492"
+    },
+    "same_client_comparison": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-awp-draw-genuine-comparison-2000947-v2.json",
+      "bytes": 332806,
+      "sha256": "18EFEC10CD20BBB7208E4FB4DCA69B18F4CA2E38254E7FD8F964575C98C63B84"
+    },
+    "fresh_control_recording": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\genuine-ct-awp-settled-knife-control-2000947-v1\\result.json",
+      "bytes": 330940,
+      "sha256": "B6A9BEFF9ECB40FC0601B59ED3ACB9BC797D25CB9C5F4169557184F3304F9437"
+    },
+    "control_runs": [
+      {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\genuine-awp-draw-control-native-2000947-v1\\result.json",
+        "bytes": 2656474,
+        "sha256": "B8581BBEC3349B14DCEFB9DC50CA8D4EC6122A80DE711F4E326EC0C23B4D5940"
+      },
+      {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\genuine-ct-awp-long-knife-playback-native-2000947-v1\\result.json",
+        "bytes": 2640207,
+        "sha256": "3E795C882499A00E7D449FADCFBC21BDFB44C6B734ECA3CA20B350793768D02C"
+      }
+    ]
+  },
+  "converted_samples": 741,
+  "converted_draws": [
+    {
+      "pawn": 814,
+      "label": 26961,
+      "samples": 287,
+      "unsampled_labels": [],
+      "first_awp_tick": 0,
+      "first_awp_packet_tick": 1,
+      "first_awp_offset": [
+        16.962264733909468,
+        22.237979637039984
+      ],
+      "peak_awp_offset": 23.18938991736334,
+      "observed_settle_tick": 11,
+      "observed_settle_after_first_awp": 11
+    },
+    {
+      "pawn": 492,
+      "label": 65108,
+      "samples": 286,
+      "unsampled_labels": [],
+      "first_awp_tick": 0,
+      "first_awp_packet_tick": 1,
+      "first_awp_offset": [
+        14.197020716740319,
+        18.16331359999138
+      ],
+      "peak_awp_offset": 21.161457141682074,
+      "observed_settle_tick": 11,
+      "observed_settle_after_first_awp": 11
+    },
+    {
+      "pawn": 230,
+      "label": 125857,
+      "samples": 168,
+      "unsampled_labels": [
+        125849,
+        125874
+      ],
+      "first_awp_tick": 0,
+      "first_awp_packet_tick": 1,
+      "first_awp_offset": [
+        20.13916248937032,
+        23.534902734301205
+      ],
+      "peak_awp_offset": 26.425483316798786,
+      "observed_settle_tick": 11,
+      "observed_settle_after_first_awp": 11
+    }
+  ],
+  "genuine_draws": [
+    {
+      "label": 2572,
+      "samples": 256,
+      "unsampled_labels": [
+        2568
+      ],
+      "first_awp_tick": 0,
+      "first_awp_packet_tick": 1,
+      "first_awp_offset": [
+        17.192842146103818,
+        23.50175959031406
+      ],
+      "peak_awp_offset": 24.091192804490216,
+      "observed_settle_tick": 11,
+      "observed_settle_after_first_awp": 11
+    },
+    {
+      "label": 4022,
+      "samples": 257,
+      "unsampled_labels": [
+        4018
+      ],
+      "first_awp_tick": 0,
+      "first_awp_packet_tick": 0,
+      "first_awp_offset": [
+        17.068702557347518,
+        24.3609130551706
+      ],
+      "peak_awp_offset": 24.3609130551706,
+      "observed_settle_tick": 11,
+      "observed_settle_after_first_awp": 11
+    },
+    {
+      "label": 4386,
+      "samples": 258,
+      "unsampled_labels": [
+        4382
+      ],
+      "first_awp_tick": 0,
+      "first_awp_packet_tick": 1,
+      "first_awp_offset": [
+        17.04022559755733,
+        22.46257792793267
+      ],
+      "peak_awp_offset": 24.297527007591636,
+      "observed_settle_tick": 11,
+      "observed_settle_after_first_awp": 11
+    },
+    {
+      "label": 1065,
+      "samples": 288,
+      "unsampled_labels": [],
+      "first_awp_tick": -1,
+      "first_awp_packet_tick": 0,
+      "first_awp_offset": [
+        18.907183177952998,
+        18.989119868980293
+      ],
+      "peak_awp_offset": 20.639376954192198,
+      "observed_settle_tick": 10,
+      "observed_settle_after_first_awp": 11
+    },
+    {
+      "label": 1336,
+      "samples": 283,
+      "unsampled_labels": [
+        1328
+      ],
+      "first_awp_tick": -1,
+      "first_awp_packet_tick": 0,
+      "first_awp_offset": [
+        18.92473661750147,
+        18.979382833445992
+      ],
+      "peak_awp_offset": 20.74645859033539,
+      "observed_settle_tick": 10,
+      "observed_settle_after_first_awp": 11
+    },
+    {
+      "label": 1608,
+      "samples": 292,
+      "unsampled_labels": [],
+      "first_awp_tick": -1,
+      "first_awp_packet_tick": 0,
+      "first_awp_offset": [
+        18.92698739957573,
+        18.981674768480246
+      ],
+      "peak_awp_offset": 20.746080850433064,
+      "observed_settle_tick": 10,
+      "observed_settle_after_first_awp": 11
+    }
+  ],
+  "draw_class": "knife-to-AWP",
+  "settling_radius_units": 1,
+  "observed_settle_from_first_awp_ticks": 11,
+  "per_draw_clock_comparison": [
+    {
+      "switch": 26961,
+      "packet_clock_lead_disagreements": 3,
+      "out_of_focus_paired_clock": 4
+    },
+    {
+      "switch": 65108,
+      "packet_clock_lead_disagreements": 4,
+      "out_of_focus_paired_clock": 4
+    },
+    {
+      "switch": 125857,
+      "packet_clock_lead_disagreements": 4,
+      "out_of_focus_paired_clock": 1
+    }
+  ],
+  "converted_displayed_label_wrong_item_reads": 0,
+  "pose_step_extrema": [
+    {
+      "pawn": 814,
+      "peak_bone": {
+        "previous_lifetime_and_models_match": true,
+        "previous_pawn_lifetime_and_model_match": true,
+        "previous_weapon_lifetime_and_model_match": true,
+        "world_root_step": 0.0,
+        "root_relative_max_bone_step": 8.042258627414693,
+        "root_relative_max_bone": "finger_pinky_0_R",
+        "root_relative_max_angle_degrees": 50.073280834976984,
+        "named_joint_count": 21,
+        "root_relative_max_joint_step": 6.7709290602990055,
+        "root_relative_max_joint": "hand_R",
+        "root_relative_max_joint_angle_degrees": 35.37420069067905,
+        "previous_demo_label": 26966,
+        "demo_label": 26967,
+        "label_delta": 1
+      },
+      "peak_named_joint": {
+        "previous_lifetime_and_models_match": true,
+        "previous_pawn_lifetime_and_model_match": true,
+        "previous_weapon_lifetime_and_model_match": true,
+        "world_root_step": 0.0,
+        "root_relative_max_bone_step": 8.042258627414693,
+        "root_relative_max_bone": "finger_pinky_0_R",
+        "root_relative_max_angle_degrees": 50.073280834976984,
+        "named_joint_count": 21,
+        "root_relative_max_joint_step": 6.7709290602990055,
+        "root_relative_max_joint": "hand_R",
+        "root_relative_max_joint_angle_degrees": 35.37420069067905,
+        "previous_demo_label": 26966,
+        "demo_label": 26967,
+        "label_delta": 1
+      }
+    },
+    {
+      "pawn": 492,
+      "peak_bone": {
+        "previous_lifetime_and_models_match": true,
+        "previous_pawn_lifetime_and_model_match": true,
+        "previous_weapon_lifetime_and_model_match": true,
+        "world_root_step": 2.836063106064084,
+        "root_relative_max_bone_step": 109.15862523827771,
+        "root_relative_max_bone": "eye_target",
+        "root_relative_max_angle_degrees": 6.529918211885123,
+        "named_joint_count": 21,
+        "root_relative_max_joint_step": 2.3300683482258946,
+        "root_relative_max_joint": "ankle_L",
+        "root_relative_max_joint_angle_degrees": 4.89431016688177,
+        "previous_demo_label": 65102,
+        "demo_label": 65103,
+        "label_delta": 1
+      },
+      "peak_named_joint": {
+        "previous_lifetime_and_models_match": true,
+        "previous_pawn_lifetime_and_model_match": true,
+        "previous_weapon_lifetime_and_model_match": true,
+        "world_root_step": 2.9296675961955785,
+        "root_relative_max_bone_step": 6.859522559610534,
+        "root_relative_max_bone": "finger_pinky_0_R",
+        "root_relative_max_angle_degrees": 48.29266547483843,
+        "named_joint_count": 21,
+        "root_relative_max_joint_step": 5.622708515778784,
+        "root_relative_max_joint": "hand_R",
+        "root_relative_max_joint_angle_degrees": 35.684730734039576,
+        "previous_demo_label": 65113,
+        "demo_label": 65114,
+        "label_delta": 1
+      }
+    },
+    {
+      "pawn": 230,
+      "peak_bone": {
+        "previous_lifetime_and_models_match": true,
+        "previous_pawn_lifetime_and_model_match": true,
+        "previous_weapon_lifetime_and_model_match": true,
+        "world_root_step": 1.201587923228042,
+        "root_relative_max_bone_step": 9.79859314448539,
+        "root_relative_max_bone": "wpn",
+        "root_relative_max_angle_degrees": 27.090220353484536,
+        "named_joint_count": 21,
+        "root_relative_max_joint_step": 1.7036133798108626,
+        "root_relative_max_joint": "arm_lower_L",
+        "root_relative_max_joint_angle_degrees": 5.82796233702682,
+        "previous_demo_label": 125857,
+        "demo_label": 125858,
+        "label_delta": 1
+      },
+      "peak_named_joint": {
+        "previous_lifetime_and_models_match": true,
+        "previous_pawn_lifetime_and_model_match": true,
+        "previous_weapon_lifetime_and_model_match": true,
+        "world_root_step": 0.5897281356581322,
+        "root_relative_max_bone_step": 9.161640887822502,
+        "root_relative_max_bone": "ball_L",
+        "root_relative_max_angle_degrees": 15.88178787458102,
+        "named_joint_count": 21,
+        "root_relative_max_joint_step": 8.733784645189095,
+        "root_relative_max_joint": "ankle_L",
+        "root_relative_max_joint_angle_degrees": 15.88178787458102,
+        "previous_demo_label": 125881,
+        "demo_label": 125882,
+        "label_delta": 1
+      }
+    }
+  ],
+  "clocks_or_motions_globally_matched": false,
+  "rendering_qualified": false,
+  "full_seam_qualified": false,
+  "first_person_qualified": false,
+  "frames_saved": 0,
+  "owned_sessions_closed": true,
+  "focused_tests_passed": 21,
+  "preflight_guard_failure": "The first attempt hit an old single-pawn assertion before launch. The owned alias was recovered and removed. The running guard now runs before link creation.",
+  "superseded_summary_retired_bytes": 332023,
+  "retained_generated_control": "Untouched same-build SAS SourceTV calibration with three measured 64-tick knife holds.",
+  "conversion_qualified": false,
+  "promoted": false
+}

@@ -102,6 +102,7 @@ def main(argv=None, *, reader_class=OwnedReader, observer_validator=validate_obs
     parser.add_argument('--weapon-probe-plan',type=Path,help='Source-verified held windows; sample one point per class/subclass in this session')
     parser.add_argument('--source-weapon-plan',type=Path,help='Source-wide plan supplying its demo, exact roster and larger tick extent')
     parser.add_argument('--probe-classes',nargs='+',help='Explicit diagnostic subset of weapon classes from --weapon-probe-plan')
+    parser.add_argument('--probe-ticks', type=int, nargs='+', help='Exact subset of unique labels in a source-wide plan')
     args = parser.parse_args(argv)
     io.require(not args.task_factory or args.body_lifecycle and not args.run_seconds,
                'Task factory inspection requires paused lifecycle metadata only')
@@ -119,11 +120,16 @@ def main(argv=None, *, reader_class=OwnedReader, observer_validator=validate_obs
     io.require(not args.task_wire_data or args.task_wire_state,'Task byte observations require the bound wire-state header')
     if args.source_weapon_plan:
         io.require(not any((args.weapon_probe_plan,args.control_recording,args.map_model_receipt,
-                            args.demo,args.sha256,args.only_pawn,args.follow_player,args.run_seconds,
+                            args.demo,args.sha256,args.only_pawn,args.follow_player,
                             args.observer_probes)),
                    'Source-wide plan supplies the complete demo, roster and observation schedule')
         args.weapon_probe_plan=args.source_weapon_plan
     io.require(not args.probe_classes or args.weapon_probe_plan,'Probe classes require a source weapon plan')
+    io.require(not args.probe_ticks or (args.source_weapon_plan and not args.probe_classes),
+               'Tick selection requires a source-wide plan and excludes class selection')
+    io.require(not (args.source_weapon_plan and args.run_seconds) or
+               (args.probe_ticks and args.observer_modes == [CHASE] and args.label_boundaries and args.fast),
+               'Running source probes require exact planned starts and a single chase camera')
     if args.fixed_frame_time is not None:
         import math
         io.require(math.isfinite(args.fixed_frame_time)and .001<=args.fixed_frame_time<=.05,'Bounded fixed frame time required')
@@ -205,7 +211,8 @@ def main(argv=None, *, reader_class=OwnedReader, observer_validator=validate_obs
                'Followed weapon-state observation requires exactly one selected pawn')
     points=None;weapon_plan_ref=None
     if args.weapon_probe_plan:
-        io.require(not any((args.control_recording,args.map_model_receipt,args.observer_probes,args.only_pawn,args.follow_player,args.run_seconds)) and
+        io.require(not any((args.control_recording,args.map_model_receipt,args.observer_probes,args.only_pawn,args.follow_player)) and
+                   (not args.run_seconds or args.source_weapon_plan) and
                    args.exact_seek and args.weapon_identity and args.paired_owner_inventory,
                    'Weapon probe schedule requires exact seeks, weapon identity and paired inventory, without another selection mode')
         from .weapon_probe_schedule_2000943_v1 import select_points
@@ -214,6 +221,12 @@ def main(argv=None, *, reader_class=OwnedReader, observer_validator=validate_obs
         if args.probe_classes:
             from .weapon_probe_schedule_2000943_v1 import filter_classes
             points=filter_classes(points,args.probe_classes)
+        if args.probe_ticks:
+            from .weapon_probe_schedule_2000943_v1 import filter_ticks
+            points=filter_ticks(points,args.probe_ticks)
+    if args.run_seconds:
+        io.require(points or len(actors) == 1 and (args.follow_player or args.body_lifecycle),
+                   'Running windows require a planned probe or one explicitly selected pawn')
     io.require(not args.hud_pose_links or len(actors)==1 or points,'HUD pose links require one selected pawn')
     exe = io.GAME/'bin/win64/cs2.exe'; exe_ref = io.pin(exe)
     fps_recovery_ref=None;fps_restore_original=None
@@ -231,7 +244,6 @@ def main(argv=None, *, reader_class=OwnedReader, observer_validator=validate_obs
     args.out.mkdir()
     token = 'r22pose_'+uuid.uuid4().hex
     alias = io.GAME/'csgo'/(token+'.dem')
-    alias.hardlink_to(demo)
     process = None; connection = None; observer = None
     started = time.monotonic()
     import inspect
@@ -307,10 +319,9 @@ def main(argv=None, *, reader_class=OwnedReader, observer_validator=validate_obs
     if observer_probes:report['observer_probe_plan']=probe_ref
     if points:
         report.update(weapon_probe_plan=weapon_plan_ref,scheduled_weapon_probes=points,
-                      requested_probe_classes=args.probe_classes,
+                      requested_probe_classes=args.probe_classes, requested_probe_ticks=args.probe_ticks,
                       weapon_probe_scheduler=io.pin(Path(__file__).with_name('weapon_probe_schedule_2000943_v1.py')))
     if args.run_seconds:
-        io.require(len(actors)==1 and (args.follow_player or args.body_lifecycle), 'Running windows require one explicitly followed pawn or source lifecycle selection')
         report.update(running_windows=[],running_metrics=io.pin(Path(__file__).parents[1]/'readonly_pose_metrics_v1.py'))
     log = (args.out/'netcon.private.log').open('w', encoding='utf8')
 
@@ -341,6 +352,7 @@ def main(argv=None, *, reader_class=OwnedReader, observer_validator=validate_obs
         return result
 
     try:
+        alias.hardlink_to(demo)
         startup = subprocess.STARTUPINFO(); startup.dwFlags = subprocess.STARTF_USESHOWWINDOW; startup.wShowWindow = 0
         launch = [str(exe), '-insecure', '-novid', '-nojoy', '-nosound', '-windowed', '-w', '1136', '-h', '640',
                   '-console', '-netconport', str(PORT)]

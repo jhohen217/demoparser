@@ -1,5 +1,6 @@
 import unittest
 from .plan_source_weapon_probes_v1 import choose_points,field_paths
+from .current_capture_2000939.weapon_probe_schedule_2000943_v1 import filter_ticks
 
 
 class SourceWeaponProbePlanTests(unittest.TestCase):
@@ -22,6 +23,17 @@ class SourceWeaponProbePlanTests(unittest.TestCase):
         self.assertEqual(field_paths(rows,['m_hActiveWeapon']),{'m_hActiveWeapon':[91,3]})
         with self.assertRaisesRegex(ValueError,'Unique resident'):
             field_paths(rows+[dict(field_name='Other.m_hActiveWeapon',field_path=[2])],['m_hActiveWeapon'])
+
+    def test_running_start_selection_preserves_requested_order(self):
+        points = [dict(tick=4, pawn=10), dict(tick=8, pawn=20), dict(tick=12, pawn=30)]
+        self.assertEqual(filter_ticks(points, [12,4]), [points[2],points[0]])
+
+    def test_ambiguous_or_repeated_running_start_is_rejected(self):
+        points = [dict(tick=4, pawn=10), dict(tick=4, pawn=20), dict(tick=8, pawn=30)]
+        with self.assertRaisesRegex(ValueError, 'One unambiguous source probe'):
+            filter_ticks(points,[4])
+        with self.assertRaisesRegex(ValueError, 'Unique source probe ticks'):
+            filter_ticks(points,[8,8])
 
 
 if __name__=='__main__':unittest.main()

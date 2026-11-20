@@ -70,3 +70,13 @@ def filter_classes(points,names):
     io.require(names and len(names)==len(set(names)) and set(names)<=set(p['weapon_class'] for p in points),
                'Unique source weapon classes required for a probe subset')
     return [p for p in points if p['weapon_class'] in names]
+
+
+def filter_ticks(points, ticks):
+    io.require(ticks and len(ticks) == len(set(ticks)), 'Unique source probe ticks required')
+    selected = []
+    for tick in ticks:
+        matches = [point for point in points if point['tick'] == tick]
+        io.require(len(matches) == 1, 'One unambiguous source probe required at tick '+str(tick))
+        selected.append(matches[0])
+    return selected

@@ -1,3 +1,15 @@
+# Independent Nuke AWP draw continuity
+
+Three converted knife-to-AWP draws have 741 accepted numeric observations on build 2000947. The AWP first appears on the recorded switch label in each window and every accepted displayed-label sample has the source-held handle. Eleven reads at switch minus one still hold the knife while the raw client packet clock points to the upcoming switch. The two clocks retain separate results. Two labels in the late window have no pose sample.
+
+The converted peak attachment gaps are 23.19, 21.16 and 26.43 units. The first three genuine controls peak at 24.09–24.36 units after a four-tick knife hold. The fresh same-build SAS controls hold their knives for 64 recorded ticks and peak at 20.64–20.75 units. All nine draws settle within one unit 11 displayed ticks after the first observed AWP. The fresh SAS controls show their first AWP one displayed tick before the recorded label, with the raw client packet clock at the recorded switch. Motion and exact render phase differ across the trials, so the peak differences stay descriptive.
+
+The largest all-bone step in the converted runs, 109.16 units, is the `eye_target` at label 65103 while the knife is still active. The largest named joint step at that boundary is 2.33 units. The report preserves both metrics. The initial running preflight hit an old single-pawn guard before launch and left one owned alias. The alias was removed, and the guard now runs before alias creation. All owned runs closed, 21 tests passed, and no frames were saved.
+
+Evidence is in `INDEPENDENT_NUKE_AWP_DRAW_CONTROLS_2000947.json`. Continue source-driven body and viewmodel reconstruction, rendered light sampling, wider action checks and CLI integration. Promotion remains pending.
+
+---
+
 # Independent Nuke legacy precache and held-model checks
 
 The independent 14055 Nuke successor removes 24 additional legacy registrations. A whole-demo typed scan finds zero uses of the 22 removed models. The particle audit resolves all 9,241 recorded creates and classifies the other 233 messages as entity updates. The old casing and script have no recorded literal use in the inspected packet bodies or static references among the checked installed assets. The script registration belongs to the default map-load group, whose installed Nuke lump no longer links that script. The successor preserves all 19,885 game events and only the two manifest frames change. The header offsets are relocated.
