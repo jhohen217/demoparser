@@ -1,3 +1,11 @@
+# Independent Nuke lighting checkpoints on 2000948
+
+Five source-planned views at 17907, 27218, 54567, 130800 and 151457 preserve their held M9, Five-Seven, AWP, FAMAS and AK-47 identities. The genuine SourceTV control was recorded on 2000948. Seeking the converted match at 0.01× preserves the paused labels, then switching the camera controls to 1× while paused allows spectator placement. Seeking directly at 1× missed the exact opening label. Both route variants restore the spectator target by native generation and keep all pixel reads in memory.
+
+The free-camera match raises high-contrast edge overlap from 29–72% to 64–93% across the five pairs. The sample at 151457 has 90.17% edge overlap and 95.43% stable pixel agreement within eight RGB levels. It still contains 2,975 stable pixels near-black only in the conversion, clustered most strongly in tiles beginning at (720, 480) and (640, 480). The corresponding in-eye sample had 3,073. At 54567 the conversion instead measures about 50–54 levels brighter on average, with weaker geometric agreement. Keep the 151457 pose, labels and dark tiles for attribution against native object visibility and indirect-light response.
+
+The measurements locate a dark region but leave its mesh identity and lighting cause open. Thirteen focused tests passed, clients closed and settings were restored, and zero frames were saved. No conversion rule was changed. See `INDEPENDENT_NUKE_SCENE_LIGHTING_2000948.json`.
+
 # Matched r22 and genuine Nuke lighting views on 2000948
 
 The fixed-camera comparison now completes at r22 ticks 636 and 662 and genuine SourceTV ticks 2572 and 2584. The paused camera route first verifies a yaw change, follows the original pawn in chase, then places the free camera at the common coordinates. Repeating the position command from in-eye had left the camera at pawn height. The final console pose is identical across each pair and stays fixed through the three lighting states. Both clients restore the original spectator target by native handle, restore the console controls and close. All 20 pixel reads remain in memory.

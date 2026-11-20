@@ -1,0 +1,396 @@
+{
+  "schema": "independent-nuke-scene-lighting-verification.2000948.v1",
+  "client_sha256": "07103341BC9E0AE2C596B2929075C5094CB397D7E370EA00986C720ED72414E1",
+  "map": {
+    "path": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\maps\\de_nuke.vpk",
+    "bytes": 246935525,
+    "sha256": "AB56860B13C86EAD3F0F17F1488E4CEC44AC0208DBFDDA9F1FECB5D5E769D4A7"
+  },
+  "source": {
+    "path": "D:\\demoparser\\src\\demoparser_rust\\testdemo\\1-1b284e17-e8de-4644-bf3d-19c705f5a08b.dem",
+    "bytes": 424563984,
+    "sha256": "102D5A6432ECA49C89185B94768B1A139573D17307D3C433FB5BDFE8AB5C0264"
+  },
+  "demo": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-bounded-timing-pilot-2000948-v6\\pilot.dem",
+    "bytes": 492544368,
+    "sha256": "EEFA2B13A9FFB93BB14B5B81464904191644C88DC5F1875A10153C31D8C0D5D4"
+  },
+  "bindings": {
+    "path": "D:\\demoparser\\DemoWriter\\reports\\current-native-pose-2000946-20261118\\INDEPENDENT_V6_SCENE_BINDINGS_2000948.json",
+    "bytes": 6092,
+    "sha256": "6B59E0DE7CB51FBB858A310279DD6725FD5D042CAE5BCF49E4DECA707CB65C19"
+  },
+  "r22_comparison": {
+    "path": "D:\\demoparser\\DemoWriter\\reports\\current-native-pose-2000946-20261118\\R22_FIXED_CAMERA_LIGHTING_2000948.json",
+    "bytes": 19047,
+    "sha256": "A524D4DB7FFF6C6286A8361DAA82F4640309A9390D875AEFF0E404A6207C13FE"
+  },
+  "in_eye_comparison": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-fixed-camera-lighting-2000948-v3\\comparison.json",
+    "bytes": 31861,
+    "sha256": "2748EEAE813D81E55A1703DB2C5A8A82ED29C45F00159587550A4D9C155B095F"
+  },
+  "matched_comparison": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-fixed-camera-lighting-2000948-v5\\comparison.json",
+    "bytes": 32308,
+    "sha256": "51AD0A8581DFF3693B27D50DDD7FB609494B191A0BE9A4648894312ED0CE445B"
+  },
+  "runner": {
+    "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\capture_fixed_camera_source_plan_2000948_v1.py",
+    "bytes": 13118,
+    "sha256": "E8EACB7ED7DCDD96DADAEEFB5DBB0626D751F6928F06B5C04F65140D98F4A994"
+  },
+  "candidate_native": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-fixed-camera-lighting-2000948-v5\\candidate\\result.json",
+    "bytes": 437803,
+    "sha256": "F5AE11E51F00D189A445576206DCD571AD08A02AD165671245E0DFC88A40899B"
+  },
+  "genuine_native": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-fixed-camera-lighting-2000948-v5\\genuine\\result.json",
+    "bytes": 397080,
+    "sha256": "1C6570174763629A6C67DEC90D7D4848924DF65C095F5D0E0120DBBE52ACDD4F"
+  },
+  "source_plan": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-legacy-reload-v6-probe-plan-2000948-v1\\plan.json",
+    "bytes": 39855,
+    "sha256": "FA535193B9BBD1FC0376850C7F270D628525B5B2A644EFE0E35964CDE99FFF6D"
+  },
+  "failed_routes": {
+    "2": {
+      "result": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-fixed-camera-lighting-2000948-v2\\candidate\\result.json",
+        "bytes": 17714,
+        "sha256": "89609FF9018BD2AA3D4644562EDC667690EF9B99FFBE76EA71AAEE14869B802C"
+      },
+      "failures": [
+        "Camera move witness failed: ['-1874.0', '-1076.0', '-352.1', '4.4', '4.1'] versus ['-1874.0', '-1076.0', '-352.1', '4.4', '-15.9']"
+      ]
+    },
+    "4": {
+      "result": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-fixed-camera-lighting-2000948-v4\\candidate\\result.json",
+        "bytes": 13856,
+        "sha256": "C3AB183F6E05A4FDE48F60506A8B30B003DB45BC908D63D821B95CA1BEB46CA2"
+      },
+      "failures": [
+        "Exact paused seek label did not stabilize: 0"
+      ]
+    }
+  },
+  "samples": [
+    {
+      "candidate_tick": 17907,
+      "genuine_tick": 963,
+      "camera": [
+        "-1874.0",
+        "-1076.0",
+        "-352.1",
+        "4.4",
+        "4.1"
+      ],
+      "held": {
+        "tick": 17907,
+        "pawn": 941,
+        "weapon_class": "CKnife",
+        "item_definition": 508,
+        "active_handle": 1688475,
+        "weapon_model": "weapons/models/knife/knife_m9/weapon_knife_m9.vmdl"
+      },
+      "stable": 528319,
+      "edge_overlap": {
+        "in_eye_vs_free": 0.2930233803080794,
+        "free_vs_free": 0.8619122531026044
+      },
+      "enabled_close_fraction": 0.12944262841200108,
+      "mean_signed_rgb": [
+        5.041965176342323,
+        -6.231778527745548,
+        -13.354783757540426
+      ],
+      "candidate_only_near_black": {
+        "in_eye": 56,
+        "free": 51
+      },
+      "genuine_only_near_black": 0,
+      "both_indirect_response": 44616,
+      "largest_dark_tiles": [
+        {
+          "x": 640,
+          "y": 400,
+          "stable": 6400,
+          "candidate_only_black": 36,
+          "genuine_only_black": 0
+        },
+        {
+          "x": 560,
+          "y": 400,
+          "stable": 6400,
+          "candidate_only_black": 9,
+          "genuine_only_black": 0
+        }
+      ]
+    },
+    {
+      "candidate_tick": 27218,
+      "genuine_tick": 1092,
+      "camera": [
+        "2512.0",
+        "-504.0",
+        "-284.6",
+        "2.3",
+        "161.3"
+      ],
+      "held": {
+        "tick": 27218,
+        "pawn": 814,
+        "weapon_class": "CWeaponFiveSeven",
+        "item_definition": 3,
+        "active_handle": 4079806,
+        "weapon_model": "weapons/models/fiveseven/weapon_pist_fiveseven.vmdl"
+      },
+      "stable": 528320,
+      "edge_overlap": {
+        "in_eye_vs_free": 0.430769605040688,
+        "free_vs_free": 0.9282477216921277
+      },
+      "enabled_close_fraction": 0.016317761962447,
+      "mean_signed_rgb": [
+        14.113758706844337,
+        -4.637984554815263,
+        -20.238450181708057
+      ],
+      "candidate_only_near_black": {
+        "in_eye": 0,
+        "free": 0
+      },
+      "genuine_only_near_black": 0,
+      "both_indirect_response": 117397,
+      "largest_dark_tiles": []
+    },
+    {
+      "candidate_tick": 54567,
+      "genuine_tick": 1226,
+      "camera": [
+        "70.3",
+        "-1270.3",
+        "-352.1",
+        "1.4",
+        "-8.6"
+      ],
+      "held": {
+        "tick": 54567,
+        "pawn": 941,
+        "weapon_class": "CWeaponAWP",
+        "item_definition": 9,
+        "active_handle": 4719333,
+        "weapon_model": "weapons/models/awp/weapon_snip_awp.vmdl"
+      },
+      "stable": 528320,
+      "edge_overlap": {
+        "in_eye_vs_free": 0.4263913824057451,
+        "free_vs_free": 0.6387406616862327
+      },
+      "enabled_close_fraction": 0.24173606904906117,
+      "mean_signed_rgb": [
+        54.3685209721381,
+        51.28390369473047,
+        49.58764385221078
+      ],
+      "candidate_only_near_black": {
+        "in_eye": 0,
+        "free": 0
+      },
+      "genuine_only_near_black": 0,
+      "both_indirect_response": 127408,
+      "largest_dark_tiles": []
+    },
+    {
+      "candidate_tick": 130800,
+      "genuine_tick": 1372,
+      "camera": [
+        "2584.0",
+        "-504.0",
+        "-288.1",
+        "0.0",
+        "161.0"
+      ],
+      "held": {
+        "tick": 130800,
+        "pawn": 439,
+        "weapon_class": "CWeaponFamas",
+        "item_definition": 10,
+        "active_handle": 3424951,
+        "weapon_model": "weapons/models/famas/weapon_rif_famas.vmdl"
+      },
+      "stable": 528320,
+      "edge_overlap": {
+        "in_eye_vs_free": 0.7174511244615407,
+        "free_vs_free": 0.8669500866005353
+      },
+      "enabled_close_fraction": 0.014587749848576621,
+      "mean_signed_rgb": [
+        12.256234857662022,
+        -6.816410508782556,
+        -22.991577074500302
+      ],
+      "candidate_only_near_black": {
+        "in_eye": 201,
+        "free": 204
+      },
+      "genuine_only_near_black": 0,
+      "both_indirect_response": 107524,
+      "largest_dark_tiles": [
+        {
+          "x": 320,
+          "y": 320,
+          "stable": 6400,
+          "candidate_only_black": 118,
+          "genuine_only_black": 0
+        },
+        {
+          "x": 640,
+          "y": 480,
+          "stable": 6400,
+          "candidate_only_black": 30,
+          "genuine_only_black": 0
+        },
+        {
+          "x": 240,
+          "y": 320,
+          "stable": 6400,
+          "candidate_only_black": 23,
+          "genuine_only_black": 0
+        }
+      ]
+    },
+    {
+      "candidate_tick": 151457,
+      "genuine_tick": 1519,
+      "camera": [
+        "955.1",
+        "-280.0",
+        "-64.1",
+        "23.7",
+        "-105.9"
+      ],
+      "held": {
+        "tick": 151457,
+        "pawn": 875,
+        "weapon_class": "CAK47",
+        "item_definition": 7,
+        "active_handle": 164029,
+        "weapon_model": "weapons/models/ak47/weapon_rif_ak47.vmdl"
+      },
+      "stable": 528320,
+      "edge_overlap": {
+        "in_eye_vs_free": 0.35215058895401,
+        "free_vs_free": 0.9017317431792191
+      },
+      "enabled_close_fraction": 0.9543231374924288,
+      "mean_signed_rgb": [
+        -2.119779678982435,
+        -2.183865838885524,
+        -1.7642337976983646
+      ],
+      "candidate_only_near_black": {
+        "in_eye": 3073,
+        "free": 2975
+      },
+      "genuine_only_near_black": 0,
+      "both_indirect_response": 211491,
+      "largest_dark_tiles": [
+        {
+          "x": 720,
+          "y": 480,
+          "stable": 6400,
+          "candidate_only_black": 992,
+          "genuine_only_black": 0
+        },
+        {
+          "x": 640,
+          "y": 480,
+          "stable": 6400,
+          "candidate_only_black": 847,
+          "genuine_only_black": 0
+        },
+        {
+          "x": 640,
+          "y": 400,
+          "stable": 6400,
+          "candidate_only_black": 200,
+          "genuine_only_black": 0
+        }
+      ]
+    }
+  ],
+  "largest_dark_region": {
+    "candidate_tick": 151457,
+    "genuine_tick": 1519,
+    "camera": [
+      "955.1",
+      "-280.0",
+      "-64.1",
+      "23.7",
+      "-105.9"
+    ],
+    "held": {
+      "tick": 151457,
+      "pawn": 875,
+      "weapon_class": "CAK47",
+      "item_definition": 7,
+      "active_handle": 164029,
+      "weapon_model": "weapons/models/ak47/weapon_rif_ak47.vmdl"
+    },
+    "stable": 528320,
+    "edge_overlap": {
+      "in_eye_vs_free": 0.35215058895401,
+      "free_vs_free": 0.9017317431792191
+    },
+    "enabled_close_fraction": 0.9543231374924288,
+    "mean_signed_rgb": [
+      -2.119779678982435,
+      -2.183865838885524,
+      -1.7642337976983646
+    ],
+    "candidate_only_near_black": {
+      "in_eye": 3073,
+      "free": 2975
+    },
+    "genuine_only_near_black": 0,
+    "both_indirect_response": 211491,
+    "largest_dark_tiles": [
+      {
+        "x": 720,
+        "y": 480,
+        "stable": 6400,
+        "candidate_only_black": 992,
+        "genuine_only_black": 0
+      },
+      {
+        "x": 640,
+        "y": 480,
+        "stable": 6400,
+        "candidate_only_black": 847,
+        "genuine_only_black": 0
+      },
+      {
+        "x": 640,
+        "y": 400,
+        "stable": 6400,
+        "candidate_only_black": 200,
+        "genuine_only_black": 0
+      }
+    ]
+  },
+  "tests_passed": 13,
+  "frames_saved": 0,
+  "production_change": false,
+  "promoted": false,
+  "general_prop_lighting_qualified": false,
+  "limitations": [
+    "The old match and genuine recording have different dynamic entities.",
+    "Matching coordinates and improved edge overlap do not establish object identity.",
+    "The near-black region and the AWP scene brightness discrepancy remain to be attributed."
+  ]
+}
