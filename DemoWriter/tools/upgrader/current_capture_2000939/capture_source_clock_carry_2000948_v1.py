@@ -121,8 +121,9 @@ def observe(args):
                    (edit['pawn'], edit['first'], edit['restored_publication']) == (plan['pawn'], plan['first'], plan['stop']) and
                    edit['checks']['all_target_bytes_slots_topologies_resident_verified'] and
                    edit['checks']['untouched_frames_byte_exact'] and edit['checks']['non_entity_messages_equal'] and
-                   edit['checks']['events_preserved'] == 19885, 'Exact audited paired phase-only candidate required')
-        base = args.plan.with_name('edited-probe.json')
+                   edit['checks']['events_preserved'] == 19885, 'Exact audited paired candidate required')
+        base = args.edited_probe or args.plan.with_name('edited-probe.json')
+        io.ordinary_path(base.parent, (io.SCRATCH,))
         rebound = dict(base_doc, candidate=edit['candidate'], carry=edit_ref,
                        source_probe=base_ref, paired_plan=ref)
         if base.exists():
@@ -164,7 +165,10 @@ def main():
     for name in ('plan', 'out'):
         play.add_argument('--' + name, type=Path, required=True)
     play.add_argument('--edit', type=Path)
+    play.add_argument('--edited-probe', type=Path, help='Write a separate observer plan for another audited edit')
     args = parser.parse_args()
+    if args.job == 'observe':
+        io.require(not args.edited_probe or args.edit, 'A separate observer plan requires an audited edit')
     return prepare(args) if args.job == 'prepare' else observe(args)
 
 

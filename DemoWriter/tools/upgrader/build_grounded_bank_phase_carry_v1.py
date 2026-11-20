@@ -9,6 +9,7 @@ import subprocess
 
 from .animtask_context_codec_2000943_v1 import decode
 from .audit_locomotion_bank_transitions_v1 import ROLES
+from .braking_blend_response_v1 import edit_blend, prepare as prepare_braking
 from .build_phase_carry_window_v1 import audit_window, shifted
 from .build_r22_braking_probes_v1 import MAP_SHA256, WRITER_SHA256
 from .build_r22_running_phase_carry_probe_v1 import read_recipe
@@ -189,7 +190,10 @@ def source_cycle_admission(path, witness_ref, witness, edge):
 
 def build(args):
     first, stop, pawn = args.first, args.stop, args.pawn
+    braking_study = getattr(args, 'braking_study', None)
     fresh_directory(args.out)
+    io.require(not braking_study or (args.until_fade and args.phase_plan and args.source_cycle_proof),
+               'A braking study requires a source-confirmed fixed carry and authored release')
     extent = FADE_LOOKAHEAD if args.until_fade else LOOKAHEAD
     io.require(3 <= first < stop <= first+extent and 0 < pawn < 16384, 'One bounded grounded window required')
     parent, writer = pin_demo(args.demo), io.pin(args.writer)
@@ -274,6 +278,13 @@ def build(args):
         relaxation = dict(horizon_phase_counts=horizon, first_recorded_phase_tick=edit_stop,
                           peak_cadence_adjustment_numerator=1,
                           peak_cadence_adjustment_denominator=args.cadence_denominator)
+    braking, braking_path, braking_offsets, final_braking_extra = None, {}, {}, 0
+    if braking_study:
+        braking_path, braking_offsets, final_braking_extra, braking = prepare_braking(
+            braking_study, witness, edge, recipes[2:], mapping)
+        io.require(braking['restored_blend_at'] < fade['first'], 'Braking must precede the authored fade')
+        admission.extend(braking[key] for key in ('study', 'selection', 'source_trace', 'comparison', 'plan',
+                                                   'stock_native'))
     originals, targets, writes, changes = [], [], [], []
     previously_changed = set()
     for row, (recipe, _), (fields, names), correction in zip(
@@ -282,7 +293,12 @@ def build(args):
             break
         tick = int(row['tick'])
         topology, payload, _, _ = recipe
+        if braking and tick >= braking['cut']:
+            correction += braking_offsets.get(tick, final_braking_extra)
         edited, cells = shifted(recipe, fields, correction, context)
+        if tick in braking_path:
+            edited, blend_changes = edit_blend(topology, edited, context, braking_path[tick])
+            cells.extend(blend_changes)
         identity = dict(tick=tick, pawn=pawn, serial=serial, slot=int(row['slot']), topology=topology)
         originals.append(dict(identity, payload=payload))
         targets.append(dict(identity, payload=edited))
@@ -326,6 +342,8 @@ def build(args):
         result['fade_release'] = fade
     if source_cycle is not None:
         result['source_cycle'] = source_cycle
+    if braking is not None:
+        result['braking'] = braking
     with (args.out/'result.json').open('x', encoding='utf8', newline='\n') as stream:
         json.dump(result, stream, indent=2, allow_nan=False)
         stream.write('\n')
@@ -346,6 +364,7 @@ def main(argv=None):
     parser.add_argument('--phase-plan', type=Path)
     parser.add_argument('--source-cycle-proof', type=Path,
                         help='Require the exact original cycle to advance through the converted reset')
+    parser.add_argument('--braking-study', type=Path, help='Use a matched stock braking study inside a fixed carry')
     build(parser.parse_args(argv))
 
 

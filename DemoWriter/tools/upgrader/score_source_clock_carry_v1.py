@@ -39,11 +39,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     for name in ('plan', 'edit', 'base', 'variant', 'out'):
         parser.add_argument('--' + name, type=Path, required=True)
+    parser.add_argument('--edited-probe', type=Path)
     args = parser.parse_args()
     plan_ref, plan = document(args.plan)
     edit_ref, edit = document(args.edit)
     base_probe, _ = document(args.plan.with_name('base-probe.json'))
-    edited_probe, changed = document(args.plan.with_name('edited-probe.json'))
+    edited_probe, changed = document(args.edited_probe or args.plan.with_name('edited-probe.json'))
     io.require(changed['carry'] == edit_ref and changed['source_probe'] == base_probe and
                edit['parent'] == plan['parent'] and changed['paired_plan'] == plan_ref, 'Exact paired probe lineage required')
     base_ref, base = native(args.base, edit['parent'], plan, base_probe)
