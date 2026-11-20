@@ -13,6 +13,7 @@ from .build_grounded_bank_phase_carry_v1 import (
 from .build_phase_carry_window_v1 import complementary_fields, ordered_repair_checkpoints, verify_resident
 from .build_r22_running_phase_carry_probe_v1 import read_recipe
 from .collect_grounded_phase_windows_v1 import pose_row, steady_source_edge
+from .compose_grounded_fades_v1 import expected_frames, verify_composition
 from .current_capture_2000938 import destination_dockcase_v1 as io
 from .current_toolset_v1 import Toolset
 from .demo_file_io_v1 import pin_demo
@@ -51,10 +52,30 @@ def relaxed_window(row, projection, signal, mapping, class_id, denominator):
                 before=before,after=after,writes=writes,restoration_writes=restored)
 
 
+def screened_windows(path, cohort, plan, proposals):
+    ref,screen = document(path)
+    batch_ref,batch = document(screen['cohort']['path'])
+    measurements = {key(r):r for r in screen['windows']}
+    intended = {key(r):r for r in proposals}
+    io.require(screen['schema'] == 'relaxed-phase-batch-native-screen.v1' and
+               batch_ref == screen['cohort'] and batch['base_cohort'] == cohort and batch['relaxed_plan'] == plan and
+               set(map(tuple,batch['added_windows'])) == measurements.keys() == intended.keys() and
+               len(measurements) == len(screen['windows']) and pin_demo(batch['candidate']['path']) == batch['candidate'],
+               'Native screen must cover every addition of the exact tested batch')
+    io.require(all(r['stop'] == intended[k]['rejoin'] and r['checks'] and
+                   r['passes_paired_screen'] == all(r['checks'].values()) for k,r in measurements.items()),
+               'Native screen decisions or source intervals differ')
+    refs = [ref,batch_ref,screen['parent_native'],screen['native'],screen['producer']]
+    selected = [row for row in proposals if measurements[key(row)]['passes_paired_screen']]
+    return refs,batch['candidate'],selected
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__,allow_abbrev=False)
     for name in ('cohort','relaxed-plan','writer','out'):
         parser.add_argument('--'+name,type=Path,required=True)
+    parser.add_argument('--native-screen',type=Path,
+                        help='Rebuild only the additions that passed the complete paired native screen')
     args = parser.parse_args()
     fresh_directory(args.out)
     cohort_ref,cohort = document(args.cohort)
@@ -79,12 +100,16 @@ def main():
                'Exact original, receiver, plans and resources required')
     refs = [cohort_ref,plan_ref,collection_ref,clock_ref,witness_ref,schedule_ref,resource_ref,writer,
             *plan['queries'].values()]
-    io.require(all(io.pin(ref['path']) == ref for ref in refs), 'Sealed plan inputs changed')
     existing = list(cohort['components'])
     keys = {key(r) for r in existing}
     projected = {(r['edge']['pawn'],r['edge']['tick']):r for r in collection['windows']}
     original = {(r['pawn'],r['tick']):r for r in clock['rows']}
     selected = [r for r in plan['rows'] if r['disposition'] == 'source_confirmed' and key(r) not in keys]
+    tested = None
+    if args.native_screen:
+        evidence,tested,selected = screened_windows(args.native_screen,cohort_ref,plan_ref,selected)
+        refs.extend(evidence)
+    io.require(all(io.pin(ref['path']) == ref for ref in refs), 'Sealed plan or screen inputs changed')
     io.require(0 < len(selected) <= 16 and len({key(r) for r in selected}) == len(selected),
                'Distinct source-confirmed additions required')
     class_id = class_and_packet_index(parent['path'])[0]['CCSPlayerPawn']
@@ -111,6 +136,11 @@ def main():
     changes = verify_frames(base['path'],output,windows)
     changed,count = check_envelope(base['path'],output,windows[0]['first'])
     io.require(sum(sum(r.values()) for r in changes.values()) == changed,'Exact changed frame count required')
+    tested_frames = None
+    if tested:
+        frames = expected_frames([dict(window=part['window'],candidate=tested,pawn=part['pawn']) for part in windows])
+        tested_frames = verify_composition(base['path'],output,frames)
+        io.require(pin_demo(tested['path']) == tested, 'Native-tested batch changed during the comparison')
     reader = tools.tool('demo-writer')
     pairs = [(role,demo,row) for row in windows for role,demo in (('base',base['path']),('candidate',output))]
     with ThreadPoolExecutor(max_workers=4) as pool:
@@ -143,7 +173,8 @@ def main():
         components=sorted([*cohort['components'],*additions],key=lambda r:r['first']),
         added_windows=[list(key(row)) for row in additions],retained_frames_byte_exact=True,dependencies=refs,
         checks=dict(frame_count=count,additional_changed_frames=changed,events_preserved=len(events),resident=resident,
-                    complementary_fields=audits[::2],parent_outside_windows_byte_exact=True),
+                    complementary_fields=audits[::2],parent_outside_windows_byte_exact=True,
+                    native_tested_frames=tested_frames),
         compiler_argv=argv,promoted=False)),flush=True)
 
 
