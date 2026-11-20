@@ -1,3 +1,11 @@
+# Placed probe volumes at the independent Nuke dark-region camera
+
+At candidate tick 151457 and genuine tick 1519, both clients paused at the same free-camera pose used to reproduce the dark region. Two consecutive native reads per input agree on all 102 enabled volumes. Comparing physical volumes without process-local indices gives an exact match of origins, angles, scale, boxes, atlas cells, resource bindings and selection fields. The selection comparison includes priority, brightness, tint, cubemap-array index and edge fade.
+
+Four volumes contain the camera position in each input. Their handshakes are 207070779, 1372856373, 1372856406 and 1836523736. All four match. The dark region still needs surface identification and a check of how the renderer lights that surface. There is no observed probe-entity field difference to repair at this camera.
+
+Nineteen focused tests passed. Both exact paired sessions closed with settings restored and saved zero frames. See `INDEPENDENT_NUKE_DARK_CAMERA_PROBES_2000948.json`.
+
 # Independent Nuke dark-region lighting controls on 2000948
 
 The exact camera at independent tick 151457 reproduces 2,975 near-black pixels against both genuine labels 1519 and 1670. Those two genuine reads agree within eight RGB levels on 2,974 of the pixels. Switching off indirect lighting makes both genuine controls agree with the enabled conversion on 1,383 of the 2,974. The same switch changes 2,568 conversion pixels, and only 360 remain near-black. The response varies across the region and leaves a simple missing-indirect explanation incomplete.

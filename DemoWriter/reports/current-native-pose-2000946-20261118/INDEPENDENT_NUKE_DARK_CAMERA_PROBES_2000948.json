@@ -1,0 +1,890 @@
+{
+  "schema": "independent-dark-camera-probes.2000948.v1",
+  "client_sha256": "07103341BC9E0AE2C596B2929075C5094CB397D7E370EA00986C720ED72414E1",
+  "map": {
+    "path": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\maps\\de_nuke.vpk",
+    "bytes": 246935525,
+    "sha256": "AB56860B13C86EAD3F0F17F1488E4CEC44AC0208DBFDDA9F1FECB5D5E769D4A7"
+  },
+  "camera": [
+    "955.1",
+    "-280.0",
+    "-64.1",
+    "23.7",
+    "-105.9"
+  ],
+  "source": {
+    "path": "D:\\demoparser\\src\\demoparser_rust\\testdemo\\1-1b284e17-e8de-4644-bf3d-19c705f5a08b.dem",
+    "bytes": 424563984,
+    "sha256": "102D5A6432ECA49C89185B94768B1A139573D17307D3C433FB5BDFE8AB5C0264"
+  },
+  "comparison": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-dark-camera-placed-probes-2000948-v2\\result.json",
+    "bytes": 5865,
+    "sha256": "F78B3AD5B774BC05A6B2AFEA0917BE0677EA9E969A2E3B1676653A3D566ADD4D"
+  },
+  "earlier_placement_read": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-dark-camera-placed-probes-2000948-v1\\result.json",
+    "bytes": 5762,
+    "sha256": "CAEF4CCD764D58CD33379EC98225C0FDF6640D4BC783AA1B02141A5BEDF842BD"
+  },
+  "dark_region": {
+    "path": "D:\\demoparser\\DemoWriter\\reports\\current-native-pose-2000946-20261118\\INDEPENDENT_NUKE_DARK_REGION_2000948.json",
+    "bytes": 10939,
+    "sha256": "B339FCB22EBC415E25179E89B833A2B552B6791BE9A6B724D7730B19A9B9B386"
+  },
+  "localization": {
+    "path": "D:\\demoparser\\DemoWriter\\reports\\current-native-pose-2000946-20261118\\INDEPENDENT_NUKE_SCENE_LIGHTING_2000948.json",
+    "bytes": 11460,
+    "sha256": "D8640F717B0C332BA2D53B62E4BD78224F126CCE173FB34392C23A3F2599D6FE"
+  },
+  "producer": {
+    "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\capture_placed_light_probes_2000948_v1.py",
+    "bytes": 14191,
+    "sha256": "CD5C5F6819F59871733A0E1F9E606A654480151306FE11743856EF76F2713D49"
+  },
+  "witnesses": {
+    "candidate": {
+      "native": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-dark-camera-placed-probes-2000948-v2\\candidate\\result.json",
+        "bytes": 495188,
+        "sha256": "32650D3E280DB6DB479F5CBCAC44E006C6C427976F6A18C1082B872B45A2124C"
+      },
+      "demo": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-bounded-timing-pilot-2000948-v6\\pilot.dem",
+        "bytes": 492544368,
+        "sha256": "EEFA2B13A9FFB93BB14B5B81464904191644C88DC5F1875A10153C31D8C0D5D4"
+      },
+      "label": 151457,
+      "volumes": 102,
+      "classes": {
+        "C_EnvLightProbeVolume": 2,
+        "C_EnvCombinedLightProbeVolume": 100
+      },
+      "texture_statuses": {
+        "bound": 304,
+        "unset": 510
+      },
+      "covering_camera": [
+        {
+          "index": 17021,
+          "class_name": "C_EnvCombinedLightProbeVolume",
+          "enabled": 1,
+          "geometry": {
+            "m_Entity_nLightProbeSizeX": 38,
+            "m_Entity_nLightProbeSizeY": 38,
+            "m_Entity_nLightProbeSizeZ": 38,
+            "m_Entity_nLightProbeAtlasX": 1,
+            "m_Entity_nLightProbeAtlasY": 1,
+            "m_Entity_nLightProbeAtlasZ": 1,
+            "m_Entity_nHandshake": 207070779,
+            "m_Entity_vBoxMins": [
+              -2048.0,
+              -2048.0,
+              -2048.0
+            ],
+            "m_Entity_vBoxMaxs": [
+              2048.0,
+              2048.0,
+              2048.0
+            ]
+          },
+          "textures": {
+            "m_Entity_hLightProbeTexture_AmbientCube": {
+              "resource_id": "0xB43B0BD8B45CD521",
+              "flags": 129,
+              "type_index": 3,
+              "type_tag": "0x0000000078657476",
+              "name": "maps/ui/icon_generation_basic_nuke_bombsitea/lightmaps/env_light_probe_volume_atlas.vtex",
+              "status": "bound"
+            },
+            "m_Entity_hLightProbeTexture_SDF": {
+              "status": "unset"
+            },
+            "m_Entity_hLightProbeTexture_SH2_DC": {
+              "status": "unset"
+            },
+            "m_Entity_hLightProbeTexture_SH2_L1": {
+              "status": "unset"
+            },
+            "m_Entity_hLightProbeDirectLightIndicesTexture": {
+              "status": "unset"
+            },
+            "m_Entity_hLightProbeDirectLightScalarsTexture": {
+              "status": "unset"
+            },
+            "m_Entity_hLightProbeDirectLightShadowsTexture": {
+              "resource_id": "0x5B7B8C3FB1F81A3E",
+              "flags": 129,
+              "type_index": 3,
+              "type_tag": "0x0000000078657476",
+              "name": "maps/ui/icon_generation_basic_nuke_bombsitea/lightmaps/env_light_probe_volume_atlas_dlshd.vtex",
+              "status": "bound"
+            },
+            "m_Entity_hCubemapTexture": {
+              "resource_id": "0x3BCE0BE6A26C8AB6",
+              "flags": 129,
+              "type_index": 3,
+              "type_tag": "0x0000000078657476",
+              "name": "maps/ui/icon_generation_basic_nuke_bombsitea/cubemaps/env_cubemap_array.vtex",
+              "status": "bound"
+            }
+          },
+          "placement": {
+            "origin": [
+              0.0,
+              64.0,
+              0.0
+            ],
+            "angles": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "scale": 1.0
+          },
+          "selection": {
+            "m_Entity_bMoveable": 0,
+            "m_Entity_nPriority": 0,
+            "m_Entity_bStartDisabled": 0,
+            "m_Entity_Color": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "m_Entity_flBrightness": 1.0,
+            "m_Entity_bCustomCubemapTexture": 0,
+            "m_Entity_nEnvCubeMapArrayIndex": 0,
+            "m_Entity_flEdgeFadeDist": 0.0,
+            "m_Entity_vEdgeFadeDists": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "index": 16450,
+          "class_name": "C_EnvCombinedLightProbeVolume",
+          "enabled": 1,
+          "geometry": {
+            "m_Entity_nLightProbeSizeX": 32,
+            "m_Entity_nLightProbeSizeY": 54,
+            "m_Entity_nLightProbeSizeZ": 21,
+            "m_Entity_nLightProbeAtlasX": 129,
+            "m_Entity_nLightProbeAtlasY": 97,
+            "m_Entity_nLightProbeAtlasZ": 53,
+            "m_Entity_nHandshake": 1372856373,
+            "m_Entity_vBoxMins": [
+              -415.5,
+              -489.75,
+              -88.0
+            ],
+            "m_Entity_vBoxMaxs": [
+              350.5,
+              786.25,
+              412.0
+            ]
+          },
+          "textures": {
+            "m_Entity_hLightProbeTexture_AmbientCube": {
+              "resource_id": "0xCEF3409ACE428202",
+              "flags": 129,
+              "type_index": 3,
+              "type_tag": "0x0000000078657476",
+              "name": "maps/de_nuke/lightmaps/env_light_probe_volume_atlas.vtex",
+              "status": "bound"
+            },
+            "m_Entity_hLightProbeTexture_SDF": {
+              "status": "unset"
+            },
+            "m_Entity_hLightProbeTexture_SH2_DC": {
+              "status": "unset"
+            },
+            "m_Entity_hLightProbeTexture_SH2_L1": {
+              "status": "unset"
+            },
+            "m_Entity_hLightProbeDirectLightIndicesTexture": {
+              "status": "unset"
+            },
+            "m_Entity_hLightProbeDirectLightScalarsTexture": {
+              "status": "unset"
+            },
+            "m_Entity_hLightProbeDirectLightShadowsTexture": {
+              "resource_id": "0xA2CFDDBEB7302960",
+              "flags": 129,
+              "type_index": 3,
+              "type_tag": "0x0000000078657476",
+              "name": "maps/de_nuke/lightmaps/env_light_probe_volume_atlas_dlshd.vtex",
+              "status": "bound"
+            },
+            "m_Entity_hCubemapTexture": {
+              "resource_id": "0x4DE3AB65C27611BA",
+              "flags": 129,
+              "type_index": 3,
+              "type_tag": "0x0000000078657476",
+              "name": "maps/de_nuke/cubemaps/env_cubemap_array.vtex",
+              "status": "bound"
+            }
+          },
+          "placement": {
+            "origin": [
+              665.5,
+              -1046.25,
+              -340.0
+            ],
+            "angles": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "scale": 1.0
+          },
+          "selection": {
+            "m_Entity_bMoveable": 0,
+            "m_Entity_nPriority": 1,
+            "m_Entity_bStartDisabled": 0,
+            "m_Entity_Color": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "m_Entity_flBrightness": 1.0,
+            "m_Entity_bCustomCubemapTexture": 0,
+            "m_Entity_nEnvCubeMapArrayIndex": 24,
+            "m_Entity_flEdgeFadeDist": 0.0,
+            "m_Entity_vEdgeFadeDists": [
+              0.0,
+              4.0,
+              4.0
+            ]
+          }
+        },
+        {
+          "index": 16601,
+          "class_name": "C_EnvCombinedLightProbeVolume",
+          "enabled": 1,
+          "geometry": {
+            "m_Entity_nLightProbeSizeX": 128,
+            "m_Entity_nLightProbeSizeY": 72,
+            "m_Entity_nLightProbeSizeZ": 26,
+            "m_Entity_nLightProbeAtlasX": 69,
+            "m_Entity_nLightProbeAtlasY": 1,
+            "m_Entity_nLightProbeAtlasZ": 53,
+            "m_Entity_nHandshake": 1372856406,
+            "m_Entity_vBoxMins": [
+              -6771.5,
+              -4656.0,
+              -1806.0
+            ],
+            "m_Entity_vBoxMaxs": [
+              8460.5,
+              3968.0,
+              1298.0
+            ]
+          },
+          "textures": {
+            "m_Entity_hLightProbeTexture_AmbientCube": {
+              "resource_id": "0xCEF3409ACE428202",
+              "flags": 129,
+              "type_index": 3,
+              "type_tag": "0x0000000078657476",
+              "name": "maps/de_nuke/lightmaps/env_light_probe_volume_atlas.vtex",
+              "status": "bound"
+            },
+            "m_Entity_hLightProbeTexture_SDF": {
+              "status": "unset"
+            },
+            "m_Entity_hLightProbeTexture_SH2_DC": {
+              "status": "unset"
+            },
+            "m_Entity_hLightProbeTexture_SH2_L1": {
+              "status": "unset"
+            },
+            "m_Entity_hLightProbeDirectLightIndicesTexture": {
+              "status": "unset"
+            },
+            "m_Entity_hLightProbeDirectLightScalarsTexture": {
+              "status": "unset"
+            },
+            "m_Entity_hLightProbeDirectLightShadowsTexture": {
+              "resource_id": "0xA2CFDDBEB7302960",
+              "flags": 129,
+              "type_index": 3,
+              "type_tag": "0x0000000078657476",
+              "name": "maps/de_nuke/lightmaps/env_light_probe_volume_atlas_dlshd.vtex",
+              "status": "bound"
+            },
+            "m_Entity_hCubemapTexture": {
+              "resource_id": "0x4DE3AB65C27611BA",
+              "flags": 129,
+              "type_index": 3,
+              "type_tag": "0x0000000078657476",
+              "name": "maps/de_nuke/cubemaps/env_cubemap_array.vtex",
+              "status": "bound"
+            }
+          },
+          "placement": {
+            "origin": [
+              243.5,
+              -1424.0,
+              558.0
+            ],
+            "angles": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "scale": 1.0
+          },
+          "selection": {
+            "m_Entity_bMoveable": 0,
+            "m_Entity_nPriority": -2,
+            "m_Entity_bStartDisabled": 0,
+            "m_Entity_Color": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "m_Entity_flBrightness": 1.0,
+            "m_Entity_bCustomCubemapTexture": 0,
+            "m_Entity_nEnvCubeMapArrayIndex": 57,
+            "m_Entity_flEdgeFadeDist": 0.0,
+            "m_Entity_vEdgeFadeDists": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "index": 17048,
+          "class_name": "C_EnvCombinedLightProbeVolume",
+          "enabled": 1,
+          "geometry": {
+            "m_Entity_nLightProbeSizeX": 55,
+            "m_Entity_nLightProbeSizeY": 128,
+            "m_Entity_nLightProbeSizeZ": 32,
+            "m_Entity_nLightProbeAtlasX": 1,
+            "m_Entity_nLightProbeAtlasY": 1,
+            "m_Entity_nLightProbeAtlasZ": 1,
+            "m_Entity_nHandshake": 1836523736,
+            "m_Entity_vBoxMins": [
+              -537.3185424804688,
+              -2959.997314453125,
+              -784.0
+            ],
+            "m_Entity_vBoxMaxs": [
+              1863.9996337890625,
+              2591.997802734375,
+              624.0
+            ]
+          },
+          "textures": {
+            "m_Entity_hLightProbeTexture_AmbientCube": {
+              "resource_id": "0x7F49D5FDD3AFE08F",
+              "flags": 129,
+              "type_index": 3,
+              "type_tag": "0x0000000078657476",
+              "name": "maps/ui/match_mvp/lightmaps/env_light_probe_volume_atlas.vtex",
+              "status": "bound"
+            },
+            "m_Entity_hLightProbeTexture_SDF": {
+              "status": "unset"
+            },
+            "m_Entity_hLightProbeTexture_SH2_DC": {
+              "status": "unset"
+            },
+            "m_Entity_hLightProbeTexture_SH2_L1": {
+              "status": "unset"
+            },
+            "m_Entity_hLightProbeDirectLightIndicesTexture": {
+              "status": "unset"
+            },
+            "m_Entity_hLightProbeDirectLightScalarsTexture": {
+              "status": "unset"
+            },
+            "m_Entity_hLightProbeDirectLightShadowsTexture": {
+              "resource_id": "0x1935DB9E557CB34E",
+              "flags": 129,
+              "type_index": 3,
+              "type_tag": "0x0000000078657476",
+              "name": "maps/ui/match_mvp/lightmaps/env_light_probe_volume_atlas_dlshd.vtex",
+              "status": "bound"
+            },
+            "m_Entity_hCubemapTexture": {
+              "resource_id": "0xF8D7DF4AE8392CCB",
+              "flags": 129,
+              "type_index": 3,
+              "type_tag": "0x0000000078657476",
+              "name": "materials/editor/toolscene_lighting_de_dust_cubemap.vtex",
+              "status": "bound"
+            }
+          },
+          "placement": {
+            "origin": [
+              -48.0,
+              160.0,
+              128.0
+            ],
+            "angles": [
+              0.0,
+              90.0,
+              0.0
+            ],
+            "scale": 1.0
+          },
+          "selection": {
+            "m_Entity_bMoveable": 0,
+            "m_Entity_nPriority": 2,
+            "m_Entity_bStartDisabled": 0,
+            "m_Entity_Color": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "m_Entity_flBrightness": 1.0,
+            "m_Entity_bCustomCubemapTexture": 1,
+            "m_Entity_nEnvCubeMapArrayIndex": 0,
+            "m_Entity_flEdgeFadeDist": 0.0,
+            "m_Entity_vEdgeFadeDists": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      ]
+    },
+    "genuine": {
+      "native": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-dark-camera-placed-probes-2000948-v2\\genuine\\result.json",
+        "bytes": 457190,
+        "sha256": "6DBE36E9AF77A52DBC5E5CA10B33E4EE05D22516A795F12DE93B240D615A1954"
+      },
+      "demo": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\genuine-diagonal-awp-jump-2000948-v1\\source-control.dem",
+        "bytes": 518574,
+        "sha256": "B83630A2478863EDCFE9CDFC46B20F15837600833623EA7484BE7166BED55CF8"
+      },
+      "label": 1519,
+      "volumes": 102,
+      "classes": {
+        "C_EnvLightProbeVolume": 2,
+        "C_EnvCombinedLightProbeVolume": 100
+      },
+      "texture_statuses": {
+        "bound": 304,
+        "unset": 510
+      },
+      "covering_camera": [
+        {
+          "index": 16928,
+          "class_name": "C_EnvCombinedLightProbeVolume",
+          "enabled": 1,
+          "geometry": {
+            "m_Entity_nLightProbeSizeX": 38,
+            "m_Entity_nLightProbeSizeY": 38,
+            "m_Entity_nLightProbeSizeZ": 38,
+            "m_Entity_nLightProbeAtlasX": 1,
+            "m_Entity_nLightProbeAtlasY": 1,
+            "m_Entity_nLightProbeAtlasZ": 1,
+            "m_Entity_nHandshake": 207070779,
+            "m_Entity_vBoxMins": [
+              -2048.0,
+              -2048.0,
+              -2048.0
+            ],
+            "m_Entity_vBoxMaxs": [
+              2048.0,
+              2048.0,
+              2048.0
+            ]
+          },
+          "textures": {
+            "m_Entity_hLightProbeTexture_AmbientCube": {
+              "resource_id": "0xB43B0BD8B45CD521",
+              "flags": 129,
+              "type_index": 3,
+              "type_tag": "0x0000000078657476",
+              "name": "maps/ui/icon_generation_basic_nuke_bombsitea/lightmaps/env_light_probe_volume_atlas.vtex",
+              "status": "bound"
+            },
+            "m_Entity_hLightProbeTexture_SDF": {
+              "status": "unset"
+            },
+            "m_Entity_hLightProbeTexture_SH2_DC": {
+              "status": "unset"
+            },
+            "m_Entity_hLightProbeTexture_SH2_L1": {
+              "status": "unset"
+            },
+            "m_Entity_hLightProbeDirectLightIndicesTexture": {
+              "status": "unset"
+            },
+            "m_Entity_hLightProbeDirectLightScalarsTexture": {
+              "status": "unset"
+            },
+            "m_Entity_hLightProbeDirectLightShadowsTexture": {
+              "resource_id": "0x5B7B8C3FB1F81A3E",
+              "flags": 129,
+              "type_index": 3,
+              "type_tag": "0x0000000078657476",
+              "name": "maps/ui/icon_generation_basic_nuke_bombsitea/lightmaps/env_light_probe_volume_atlas_dlshd.vtex",
+              "status": "bound"
+            },
+            "m_Entity_hCubemapTexture": {
+              "resource_id": "0x3BCE0BE6A26C8AB6",
+              "flags": 129,
+              "type_index": 3,
+              "type_tag": "0x0000000078657476",
+              "name": "maps/ui/icon_generation_basic_nuke_bombsitea/cubemaps/env_cubemap_array.vtex",
+              "status": "bound"
+            }
+          },
+          "placement": {
+            "origin": [
+              0.0,
+              64.0,
+              0.0
+            ],
+            "angles": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "scale": 1.0
+          },
+          "selection": {
+            "m_Entity_bMoveable": 0,
+            "m_Entity_nPriority": 0,
+            "m_Entity_bStartDisabled": 0,
+            "m_Entity_Color": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "m_Entity_flBrightness": 1.0,
+            "m_Entity_bCustomCubemapTexture": 0,
+            "m_Entity_nEnvCubeMapArrayIndex": 0,
+            "m_Entity_flEdgeFadeDist": 0.0,
+            "m_Entity_vEdgeFadeDists": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "index": 16459,
+          "class_name": "C_EnvCombinedLightProbeVolume",
+          "enabled": 1,
+          "geometry": {
+            "m_Entity_nLightProbeSizeX": 32,
+            "m_Entity_nLightProbeSizeY": 54,
+            "m_Entity_nLightProbeSizeZ": 21,
+            "m_Entity_nLightProbeAtlasX": 129,
+            "m_Entity_nLightProbeAtlasY": 97,
+            "m_Entity_nLightProbeAtlasZ": 53,
+            "m_Entity_nHandshake": 1372856373,
+            "m_Entity_vBoxMins": [
+              -415.5,
+              -489.75,
+              -88.0
+            ],
+            "m_Entity_vBoxMaxs": [
+              350.5,
+              786.25,
+              412.0
+            ]
+          },
+          "textures": {
+            "m_Entity_hLightProbeTexture_AmbientCube": {
+              "resource_id": "0xCEF3409ACE428202",
+              "flags": 129,
+              "type_index": 3,
+              "type_tag": "0x0000000078657476",
+              "name": "maps/de_nuke/lightmaps/env_light_probe_volume_atlas.vtex",
+              "status": "bound"
+            },
+            "m_Entity_hLightProbeTexture_SDF": {
+              "status": "unset"
+            },
+            "m_Entity_hLightProbeTexture_SH2_DC": {
+              "status": "unset"
+            },
+            "m_Entity_hLightProbeTexture_SH2_L1": {
+              "status": "unset"
+            },
+            "m_Entity_hLightProbeDirectLightIndicesTexture": {
+              "status": "unset"
+            },
+            "m_Entity_hLightProbeDirectLightScalarsTexture": {
+              "status": "unset"
+            },
+            "m_Entity_hLightProbeDirectLightShadowsTexture": {
+              "resource_id": "0xA2CFDDBEB7302960",
+              "flags": 129,
+              "type_index": 3,
+              "type_tag": "0x0000000078657476",
+              "name": "maps/de_nuke/lightmaps/env_light_probe_volume_atlas_dlshd.vtex",
+              "status": "bound"
+            },
+            "m_Entity_hCubemapTexture": {
+              "resource_id": "0x4DE3AB65C27611BA",
+              "flags": 129,
+              "type_index": 3,
+              "type_tag": "0x0000000078657476",
+              "name": "maps/de_nuke/cubemaps/env_cubemap_array.vtex",
+              "status": "bound"
+            }
+          },
+          "placement": {
+            "origin": [
+              665.5,
+              -1046.25,
+              -340.0
+            ],
+            "angles": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "scale": 1.0
+          },
+          "selection": {
+            "m_Entity_bMoveable": 0,
+            "m_Entity_nPriority": 1,
+            "m_Entity_bStartDisabled": 0,
+            "m_Entity_Color": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "m_Entity_flBrightness": 1.0,
+            "m_Entity_bCustomCubemapTexture": 0,
+            "m_Entity_nEnvCubeMapArrayIndex": 24,
+            "m_Entity_flEdgeFadeDist": 0.0,
+            "m_Entity_vEdgeFadeDists": [
+              0.0,
+              4.0,
+              4.0
+            ]
+          }
+        },
+        {
+          "index": 16600,
+          "class_name": "C_EnvCombinedLightProbeVolume",
+          "enabled": 1,
+          "geometry": {
+            "m_Entity_nLightProbeSizeX": 128,
+            "m_Entity_nLightProbeSizeY": 72,
+            "m_Entity_nLightProbeSizeZ": 26,
+            "m_Entity_nLightProbeAtlasX": 69,
+            "m_Entity_nLightProbeAtlasY": 1,
+            "m_Entity_nLightProbeAtlasZ": 53,
+            "m_Entity_nHandshake": 1372856406,
+            "m_Entity_vBoxMins": [
+              -6771.5,
+              -4656.0,
+              -1806.0
+            ],
+            "m_Entity_vBoxMaxs": [
+              8460.5,
+              3968.0,
+              1298.0
+            ]
+          },
+          "textures": {
+            "m_Entity_hLightProbeTexture_AmbientCube": {
+              "resource_id": "0xCEF3409ACE428202",
+              "flags": 129,
+              "type_index": 3,
+              "type_tag": "0x0000000078657476",
+              "name": "maps/de_nuke/lightmaps/env_light_probe_volume_atlas.vtex",
+              "status": "bound"
+            },
+            "m_Entity_hLightProbeTexture_SDF": {
+              "status": "unset"
+            },
+            "m_Entity_hLightProbeTexture_SH2_DC": {
+              "status": "unset"
+            },
+            "m_Entity_hLightProbeTexture_SH2_L1": {
+              "status": "unset"
+            },
+            "m_Entity_hLightProbeDirectLightIndicesTexture": {
+              "status": "unset"
+            },
+            "m_Entity_hLightProbeDirectLightScalarsTexture": {
+              "status": "unset"
+            },
+            "m_Entity_hLightProbeDirectLightShadowsTexture": {
+              "resource_id": "0xA2CFDDBEB7302960",
+              "flags": 129,
+              "type_index": 3,
+              "type_tag": "0x0000000078657476",
+              "name": "maps/de_nuke/lightmaps/env_light_probe_volume_atlas_dlshd.vtex",
+              "status": "bound"
+            },
+            "m_Entity_hCubemapTexture": {
+              "resource_id": "0x4DE3AB65C27611BA",
+              "flags": 129,
+              "type_index": 3,
+              "type_tag": "0x0000000078657476",
+              "name": "maps/de_nuke/cubemaps/env_cubemap_array.vtex",
+              "status": "bound"
+            }
+          },
+          "placement": {
+            "origin": [
+              243.5,
+              -1424.0,
+              558.0
+            ],
+            "angles": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "scale": 1.0
+          },
+          "selection": {
+            "m_Entity_bMoveable": 0,
+            "m_Entity_nPriority": -2,
+            "m_Entity_bStartDisabled": 0,
+            "m_Entity_Color": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "m_Entity_flBrightness": 1.0,
+            "m_Entity_bCustomCubemapTexture": 0,
+            "m_Entity_nEnvCubeMapArrayIndex": 57,
+            "m_Entity_flEdgeFadeDist": 0.0,
+            "m_Entity_vEdgeFadeDists": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "index": 16990,
+          "class_name": "C_EnvCombinedLightProbeVolume",
+          "enabled": 1,
+          "geometry": {
+            "m_Entity_nLightProbeSizeX": 55,
+            "m_Entity_nLightProbeSizeY": 128,
+            "m_Entity_nLightProbeSizeZ": 32,
+            "m_Entity_nLightProbeAtlasX": 1,
+            "m_Entity_nLightProbeAtlasY": 1,
+            "m_Entity_nLightProbeAtlasZ": 1,
+            "m_Entity_nHandshake": 1836523736,
+            "m_Entity_vBoxMins": [
+              -537.3185424804688,
+              -2959.997314453125,
+              -784.0
+            ],
+            "m_Entity_vBoxMaxs": [
+              1863.9996337890625,
+              2591.997802734375,
+              624.0
+            ]
+          },
+          "textures": {
+            "m_Entity_hLightProbeTexture_AmbientCube": {
+              "resource_id": "0x7F49D5FDD3AFE08F",
+              "flags": 129,
+              "type_index": 3,
+              "type_tag": "0x0000000078657476",
+              "name": "maps/ui/match_mvp/lightmaps/env_light_probe_volume_atlas.vtex",
+              "status": "bound"
+            },
+            "m_Entity_hLightProbeTexture_SDF": {
+              "status": "unset"
+            },
+            "m_Entity_hLightProbeTexture_SH2_DC": {
+              "status": "unset"
+            },
+            "m_Entity_hLightProbeTexture_SH2_L1": {
+              "status": "unset"
+            },
+            "m_Entity_hLightProbeDirectLightIndicesTexture": {
+              "status": "unset"
+            },
+            "m_Entity_hLightProbeDirectLightScalarsTexture": {
+              "status": "unset"
+            },
+            "m_Entity_hLightProbeDirectLightShadowsTexture": {
+              "resource_id": "0x1935DB9E557CB34E",
+              "flags": 129,
+              "type_index": 3,
+              "type_tag": "0x0000000078657476",
+              "name": "maps/ui/match_mvp/lightmaps/env_light_probe_volume_atlas_dlshd.vtex",
+              "status": "bound"
+            },
+            "m_Entity_hCubemapTexture": {
+              "resource_id": "0xF8D7DF4AE8392CCB",
+              "flags": 129,
+              "type_index": 3,
+              "type_tag": "0x0000000078657476",
+              "name": "materials/editor/toolscene_lighting_de_dust_cubemap.vtex",
+              "status": "bound"
+            }
+          },
+          "placement": {
+            "origin": [
+              -48.0,
+              160.0,
+              128.0
+            ],
+            "angles": [
+              0.0,
+              90.0,
+              0.0
+            ],
+            "scale": 1.0
+          },
+          "selection": {
+            "m_Entity_bMoveable": 0,
+            "m_Entity_nPriority": 2,
+            "m_Entity_bStartDisabled": 0,
+            "m_Entity_Color": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "m_Entity_flBrightness": 1.0,
+            "m_Entity_bCustomCubemapTexture": 1,
+            "m_Entity_nEnvCubeMapArrayIndex": 0,
+            "m_Entity_flEdgeFadeDist": 0.0,
+            "m_Entity_vEdgeFadeDists": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "physical_probe_volumes_match": true,
+  "textures_and_selection_fields_match": true,
+  "tests_passed": 19,
+  "frames_saved": 0,
+  "production_change": false,
+  "promoted": false,
+  "limitations": [
+    "The camera point is a spatial witness.",
+    "These reader fields do not identify the surface in the dark pixels, the shader-selected probe, or the direct lights affecting the mesh."
+  ]
+}
