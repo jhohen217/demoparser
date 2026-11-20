@@ -1,3 +1,11 @@
+# Independent AWP takeoff idle blend on 2000948
+
+The independent uphill AWP window tests the same six-tick inner ground-to-idle fade that improved r22. Source readback confirms the original takeoff at 126895 and the same active AWP and owner throughout the window. The test zeros only the inner fade. It preserves the outer ground-to-jump weights and the active reload layer, including across the change from a three-sampler to a two-sampler jump subtree. The audit verifies both complete resident vectors at all six edited labels, 876 complementary field writes in the same packets, byte identity outside those frames, all 19,885 events and 188,282 exact packet round-trips.
+
+Two numeric playback repeats per input cover 67 contiguous displayed labels. In the phase-carry baseline and the idle-blend variant respectively, the largest root-relative named-joint step at takeoff is 2.42–2.48 and 2.52–2.53 units. At full-air entry it is 3.28–3.43 and 3.07–3.09 units. Whole-window p95 stays near 2.88 units. The r22 improvement at initial takeoff did not repeat in this uphill jump with an active reload. Keep the phase-carry baseline for the independent match. The two windows leave jump-direction mix and overlapping action layers as separate variables for diagnosis.
+
+Forty-two focused tests passed. Both owned sessions restored their settings, closed, and saved zero frames. The 492,549,172 bytes of trial demo and temporary pose export were retired after verification. The audited schedule, exact phase-carry parent, and numeric result remain. No production rule was enabled and no candidate was promoted. See `INDEPENDENT_AWP_IDLE_BLEND_2000948.json`.
+
 # r22 AWP jump handoff against diagonal stock controls on 2000948
 
 The original AWP pawn lands at 3921 and next takes off at 3962. At the bank change at 3956, the generic landing phase advances to 58208 and the newly introduced rifle landing phase starts at 1617. The whole r22 census finds eight such late starts while the source weapon is unchanged and an older landing sampler continues, with ages of 22–39 ticks across four pawns.
