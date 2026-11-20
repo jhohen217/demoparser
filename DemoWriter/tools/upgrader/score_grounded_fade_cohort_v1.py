@@ -45,7 +45,7 @@ def retained_observation(path, part, plan_ref, plan):
     return ref, native_case(run,plan['point'],pause,window,probe_ref)
 
 
-def change_metrics(before, after, first, stop):
+def change_metrics(before, after, first, stop, *, allow_short_release=False):
     io.require(before.keys() == after.keys(), 'Paired native labels differ')
     io.require(all(all(row[k] == after[t][k] for k in ('pawn_model','weapon_model','bone_order_sha256'))
                    for t,row in before.items()), 'Fade changed the paired rig or weapon model')
@@ -55,6 +55,10 @@ def change_metrics(before, after, first, stop):
     )
     phases = {}
     for name, start, end in ranges:
+        if allow_short_release:
+            end = min(end,max(before))
+            if end < start:
+                continue
         ticks = range(start,end+1)
         phases[name] = dict(first=start,last=end)
         for field in ('root_relative_max_joint_step','root_relative_max_bone_step'):

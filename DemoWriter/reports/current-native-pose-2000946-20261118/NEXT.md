@@ -1,3 +1,29 @@
+# Batch compilation of the remaining relaxed ground windows
+
+The relaxed planner supplies eight more source-confirmed windows in the independent 14055 Nuke match. All eight stay clear of checkpoints in both inputs and do not overlap the nine retained repairs. The new compiler reconstructs their typed phase-only writes from the sealed source-held plans and receiver recipes. It combines the original nine schedules and all additional windows in one indexed write. As a separate regression check, the same compilation function reproduces all 283 writes and the restoration tick of the previously tested AK window.
+
+The batch changes 609 ordinary packets and retains every other frame byte for byte. It compares 22,712 typed recipe fields and 120,408 complementary writes. A separate 11,685-field readback confirms the version, active entry and all 16 topology slots across all 615 edited and restoration ticks. All 188,282 packets round-trip and all 19,885 original events match. The build receipt is `independent-seventeen-grounded-repairs-2000948-v1/result.json` (SHA256 `07FA6B37E65B997CB100AE6BE4165F3E0FEA5BAF2E3A8ED23447E917713106DD`). The companion `full-pool-comparison.json` has SHA256 `BF6F5F3979531F4E0A1FE9C5C09448D738D9382142E5E7DB5B8B715C516C7B4B`.
+
+The paired native screen is set before capture. A switch peak must fall by at least half. Carry p95, carry peak and rejoin peak allow at most 0.10 units over the untouched conversion. The screen also checks the root, weapon attachment and return to the recorded pose. These local gates evaluate the eight additions. The rest of the independently identified motion, presentation and r22 validation stays in scope.
+
+Two owned 2000948 sessions observe all eight windows at normal prediction, with two consecutive frames per label. They close cleanly and save zero frames. The 742-label comparison passes one window. Seven native switch peaks fall by at least half. Six windows exceed the carry p95 bound and six exceed the carry peak bound.
+
+| Pawn and first packet | Switch peak | Carry p95 | Carry peak | Paired screen |
+|---|---:|---:|---:|---|
+| 769 at 20487 | 25.42 → 0.88 | 2.92 → 3.14 | 3.03 → 4.18 | Carry |
+| 814 at 35985 | 7.65 → 2.50 | 2.65 → 3.44 | 3.04 → 3.58 | Carry |
+| 875 at 54074 | 26.25 → 1.53 | 2.80 → 3.70 | 2.90 → 3.90 | Carry |
+| 492 at 114654 | 19.64 → 0.80 | 2.93 → 3.99 | 3.36 → 4.11 | Carry |
+| 492 at 124992 | 14.81 → 2.82 | 3.15 → 2.72 | 3.43 → 2.95 | Pass |
+| 814 at 126310 | 25.25 → 0.86 | 2.91 → 3.05 | 3.23 → 3.36 | Carry |
+| 203 at 129026 | 13.37 → 1.22 | 2.88 → 2.49 | 2.95 → 3.14 | Carry and incomplete held release |
+| 951 at 158489 | 5.75 → 2.92 | 3.09 → 3.76 | 3.86 → 3.90 | Switch and carry |
+
+The source switches pawn 203 from AK-47 to AWP at 129099. The held check ends at 129098, the first display label that can use the restored recipe. Both recordings bracket the switch with the correct weapon generations and both miss 129099 during the ownership transition. The next nine co-observed AWP labels have identical measured root and gait positions. Attachment distance differs by up to 0.00486 units and attachment angle by up to 0.157°. The original held-release screen remains incomplete. See `p203-weapon-handoff-observation.json` on Dockcase.
+
+The batch candidate remains diagnostic. The build and source inputs are on Dockcase. The native comparison is `independent-seventeen-grounded-repairs-2000948-v1/native-comparison.json` (SHA256 `7F6461BF01B34108E98FB1E9EAAD623781B9A3D0485270DD4512192146BF7674`). Retain the passing pawn 492 window at 124992–125081 for the next composed candidate and keep the seven other findings for further correction. Fifty-one focused tests pass.
+
+
 # Nine grounded repairs in one older Nuke conversion
 
 The indexed writer composes the eight-window split-turn schedule and the standalone AK rejoin at 176540–176578 in one pass from their common conversion parent. The 39 packets in the added window, including restoration, match the standalone build exactly. The 38 changed packets are the only differences from the eight-window candidate. Its other animations and the repaired checkpoint remain byte-exact. All 188,282 packets round-trip and all 19,885 original events match.
