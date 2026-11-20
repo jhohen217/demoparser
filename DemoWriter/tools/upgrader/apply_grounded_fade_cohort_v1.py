@@ -4,13 +4,14 @@ import argparse
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 import json
+import math
 import mmap
 from pathlib import Path
 import subprocess
 
 from .apply_bounded_timing_timeline_v1 import check_envelope
 from .build_grounded_bank_phase_carry_v1 import (
-    MAP_SHA256, WRITER_SHA256, carry_clock, fade_prefixes, publications,
+    MAP_SHA256, WRITER_SHA256, carry_clock, fade_prefixes, publications, relaxed_offsets,
 )
 from .build_phase_carry_window_v1 import complementary_fields, ordered_repair_checkpoints, verify_resident
 from .build_r22_running_phase_carry_probe_v1 import read_recipe
@@ -63,7 +64,39 @@ def retained(path, parent, source, writer, proof):
                 source_cycle_bound=bool(build.get('source_cycle')))
 
 
-def fresh_window(outcome, projection, mapping, class_id):
+def source_stop(trajectory, fade_first):
+    """Identify an axis stop or the first strong slowdown into the authored fade."""
+    rows = {r['tick']:r for r in trajectory['samples'] if r['position_delta'] is not None}
+    io.require(rows and all(r['flags']&1 for r in rows.values()) and
+               len({r['weapon'] for r in rows.values()})==1,'Grounded source stop requires a stable held weapon')
+    deltas = {t:r['position_delta'][:2] for t,r in rows.items()}
+    for t,d in deltas.items():
+        if t-2 in deltas and all(t+i in deltas for i in range(3)):
+            prior = deltas[t-2]
+            if any(abs(prior[k]) >= 1 and max(abs(deltas[t+i][k]) for i in range(3)) <= .025 and
+                   min(abs(d[1-k]),abs(prior[1-k])) >= 1 and d[1-k]*prior[1-k]>0
+                   for k in (0,1)):
+                return t,'axial_stop'
+    speeds = {t:math.hypot(*v) for t,v in deltas.items()}
+    if all(t in speeds for t in range(fade_first-2,fade_first+3)):
+        approach, step, stopped = (speeds[fade_first+i] for i in (-2,0,2))
+        if approach>=1 and step<=approach/2 and stopped<=.05:
+            return fade_first,'planted_stop'
+    raise ValueError('Source motion does not support early phase rejoin')
+
+
+def early_rejoin(phases, offset, first, deadline):
+    for denominator in (8,6,4,3):
+        offsets, horizon = relaxed_offsets(phases,offset,denominator)
+        if 0 in offsets:
+            stop = first+offsets.index(0)
+            if stop <= deadline-4:
+                return offsets,stop,dict(source_stop=deadline,phase_restored_at=stop,
+                                         horizon_phase_counts=horizon,cadence_denominator=denominator)
+    raise ValueError('Supported cadence does not reach recorded phase before the source stop')
+
+
+def fresh_window(outcome, projection, mapping, class_id, trajectory=None):
     first, stop, edge = outcome['first'], outcome['rejoin'], projection['edge']
     rows = [pose_row(row) for row in projection['rows'] if first-2 <= row['tick'] <= stop]
     io.require([r['tick'] for r in rows] == list(range(first-2,stop+1)) and
@@ -73,20 +106,33 @@ def fresh_window(outcome, projection, mapping, class_id):
     context = dict(mapping.context(2), recipe_version=2)
     recipes = [read_recipe(row,mapping) for row in rows]
     prefixes, contributions = fade_prefixes(recipes,context)
-    _, stride, offset = carry_clock(prefixes,edge)
+    phases, stride, offset = carry_clock(prefixes,edge)
     io.require((offset+32768) % 65536-32768 == outcome['phase_offset'] and
                [float(v) for v in contributions] == outcome['fade_contributions'],
                'Compiled phase or release fade differs from source-confirmed plan')
+    offsets, edit_stop = [offset]*(stop-first),stop
+    adaptation = None
+    if trajectory is not None:
+        io.require(all(r['weapon']==outcome['weapon'] and first<r['tick']<stop
+                       for r in trajectory['samples']), 'Source stop must be inside the exact held phase window')
+        cut, kind = source_stop(trajectory,outcome['fade_first'])
+        offsets,edit_stop,adaptation = early_rejoin(phases[2:],offset,first,cut)
+        adaptation['kind'] = kind
     before, after, writes, _, restored = publications(
-        rows,recipes,prefixes,[offset]*(stop-first),edge=edge,edit_stop=stop,class_id=class_id,context=context)
-    return dict(pawn=outcome['pawn'],serial=outcome['serial'],first=first,stop=stop,checkpoints=[],
-                before=before,after=after,writes=writes,phase_stride=stride,phase_offset=offset,restoration_writes=restored)
+        rows,recipes,prefixes,offsets,edge=edge,edit_stop=edit_stop,class_id=class_id,context=context)
+    result = dict(pawn=outcome['pawn'],serial=outcome['serial'],first=first,stop=stop,checkpoints=[],
+                  before=before,after=after,writes=writes,phase_stride=stride,phase_offset=offset,
+                  restoration_writes=restored)
+    if adaptation is not None:
+        result['source_stop_adaptation'] = adaptation
+    return result
 
 
 def verify_frames(parent, candidate, windows):
     expected = {}
     for part in windows:
         first, stop = part['first'], part['stop']
+        stop = part.get('source_stop_adaptation',{}).get('phase_restored_at',stop)
         for k in ((7,t) for t in range(first,stop+1)):
             io.require(k not in expected,'Repair intervals share an ordinary frame')
             expected[k] = part
@@ -105,7 +151,8 @@ def verify_frames(parent, candidate, windows):
             if 'frames' in part:
                 io.require(edited[4] == part['frames'][coord], f'Retained packet differs at {coord}')
             else:
-                io.require(changed or coord[1] == part['stop'], f'Missing phase publication at {coord}')
+                restore_at = part.get('source_stop_adaptation',{}).get('phase_restored_at',part['stop'])
+                io.require(changed or coord[1] == restore_at, f'Missing phase publication at {coord}')
             if changed:
                 changes[key(part)][str(coord[0])] += 1
     io.require(not expected,'Some repair frames were not found')
@@ -120,6 +167,7 @@ def main():
     for name in ('phase-plan','source-clock','writer','out'):
         parser.add_argument('--'+name,type=Path,required=True)
     parser.add_argument('--retain',type=Path,action='append',default=[])
+    parser.add_argument('--source-stops',type=Path,help='Source-observed stops for an early phase-rejoin diagnostic')
     parser.add_argument('--audit-existing',action='store_true')
     args = parser.parse_args()
     if args.audit_existing:
@@ -155,6 +203,22 @@ def main():
         io.require((part['serial'],part['stop']) == (observed['serial'],observed['rejoin']),
                    'Retained repair interval differs from the fade plan')
     rederive = {key(part) for part in retained_parts if not part['source_cycle_bound']}
+    trajectories = {}
+    motion_ref = baseline_ref = baseline_cohort = None
+    if args.source_stops:
+        motion_ref,motion = document(args.source_stops)
+        baseline_ref,baseline_cohort = document(motion['cohort']['path'])
+        io.require(baseline_ref==motion['cohort'] and motion['original']==source and
+                   baseline_cohort['parent']==parent and baseline_cohort['phase_plan']==plan_ref and
+                   baseline_cohort['source_clock']==proof_ref and
+                   pin_demo(baseline_cohort['candidate']['path'])==baseline_cohort['candidate'],
+                   'Source stops must come from the exact fixed-phase cohort')
+        for route in motion['cases']:
+            matches = [k for k,r in carried.items() if k[0]==route['pawn'] and
+                       all(r['first']<p['tick']<r['rejoin'] for p in route['samples'])]
+            io.require(len(matches)==1 and matches[0] not in retained_keys and matches[0] not in trajectories,
+                       'Each source stop must identify one new, previously measured carry')
+            trajectories[matches[0]] = route
     pending = [dict(row,disposition='shape_candidate') for k,row in carried.items()
                if k not in retained_keys or k in rederive]
     for row in pending:
@@ -177,7 +241,14 @@ def main():
         io.require(args.audit_existing,'Unexpected source recheck directory')
     # Reuse the approved full-gap verification algorithm across all new intervals at once.
     recheck = proof_dir/'result.json'
-    if args.audit_existing and recheck.exists():
+    if baseline_cohort:
+        previous_recheck = Path(baseline_ref['path']).parent/'source-recheck/result.json'
+        recheck_ref,evidence = document(previous_recheck)
+        queries = evidence['queries']
+        io.require(evidence['phase_plan']==plan_ref and evidence['keys']==[list(key(r)) for r in pending] and
+                   all(ref in baseline_cohort['dependencies'] and io.pin(ref['path'])==ref for ref in queries.values()),
+                   'Exact fixed-cohort source recheck required')
+    elif args.audit_existing and recheck.exists():
         _, evidence = document(recheck)
         queries = evidence['queries']
         io.require(evidence['phase_plan'] == plan_ref and evidence['keys'] == [list(key(row)) for row in pending] and
@@ -186,7 +257,8 @@ def main():
         queries = confirm_source(tools,schemareader,dict(source=source,demo=parent),pending,proof_dir)
         io.require(all(row['disposition'] == 'source_confirmed' for row in pending),'Source recheck failed')
         dump(recheck,dict(phase_plan=plan_ref,keys=[key(row) for row in pending],queries=queries))
-    compiled = {key(row):fresh_window(row,projections[key(row)],mapping,class_id) for row in pending}
+    compiled = {key(row):fresh_window(row,projections[key(row)],mapping,class_id,trajectories.get(key(row)))
+                for row in pending}
     io.require(all(compiled[key(part)]['writes'] == part['writes']
                    for part in retained_parts if key(part) in rederive),
                'Retained early repair must regenerate from the current source-cycle proof')
@@ -237,6 +309,21 @@ def main():
     tools.check_unchanged()
     refs = [plan_ref,collection_ref,witness_ref,proof_ref,writer,schedule_ref,mapping_ref,schemareader,
             *queries.values(),*(part[k] for part in retained_parts for k in ('build','schedule'))]
+    comparison = None
+    if baseline_cohort:
+        refs.extend((motion_ref,baseline_ref,recheck_ref))
+        base = baseline_cohort['candidate']
+        differences = 0
+        scoped = {t for k in trajectories for t in range(compiled[k]['first'],compiled[k]['stop']+1)}
+        with Path(base['path']).open('rb') as a, candidate.open('rb') as b, \
+                mmap.mmap(a.fileno(),0,access=mmap.ACCESS_READ) as left, mmap.mmap(b.fileno(),0,access=mmap.ACCESS_READ) as right:
+            for old,new in zip(wire.frames(left),wire.frames(right),strict=True):
+                io.require((old[1]&~64,old[2])==(new[1]&~64,new[2]),'Fixed-cohort frame order changed')
+                if old[4]!=new[4]:
+                    io.require(old[1]&~64==7 and old[2] in scoped,'Source stop changed an unrelated publication')
+                    differences += 1
+        io.require(differences and pin_demo(base['path'])==base,'Exact fixed-phase comparison required')
+        comparison = dict(fixed_cohort=baseline_ref,motion=motion_ref,changed_ordinary_frames=differences)
     io.require(all(io.pin(ref['path']) == ref for ref in refs) and
                all(pin_demo(ref['path']) == ref for ref in (source,parent,output,*(p['candidate'] for p in retained_parts))),
                'Cohort input changed during the build')
@@ -245,6 +332,7 @@ def main():
     print(dump(args.out/'result.json',dict(schema='grounded-fade-cohort.v1',producer=io.pin(__file__),
             parent=parent,original=source,candidate=output,schedule=schedule_ref,phase_plan=plan_ref,
             source_clock=proof_ref,dependencies=refs,components=components,retained_frames_byte_exact=True,
+            source_stop_comparison=comparison,
             checks=dict(frame_count=frames,changed_frames=changed,events_preserved=len(original_events),
                         parent_outside_windows_byte_exact=True,parent=baseline,candidate=edited),
             promoted=False)),flush=True)

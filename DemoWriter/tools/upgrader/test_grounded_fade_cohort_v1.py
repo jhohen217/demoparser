@@ -4,10 +4,31 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from .apply_grounded_fade_cohort_v1 import verify_frames
+from .apply_grounded_fade_cohort_v1 import early_rejoin, source_stop, verify_frames
 
 
 class GroundedFadeCohortTests(unittest.TestCase):
+    def test_source_trajectories_distinguish_axis_and_planted_stops(self):
+        def samples(deltas):
+            return {'samples':[dict(tick=t,position_delta=xy,flags=1,weapon=7)
+                               for t,xy in enumerate(deltas,11)]}
+
+        self.assertEqual(source_stop(samples([[1.9,-2.7],[1.4,-2.7],[0,-2.7],[0,-2.7],[0,-2.7]]),15),
+                         (13,'axial_stop'))
+        self.assertEqual(source_stop(samples([[.25,1.2],[.2,.8],[.14,.44],[.08,.06],[.01,0]]),13),
+                         (13,'planted_stop'))
+        with self.assertRaisesRegex(ValueError,'does not support'):
+            source_stop(samples([[1.1,1.1]]*5),13)
+
+    def test_early_rejoin_uses_the_slowest_bound_that_meets_the_source_deadline(self):
+        phase = [(tick*1200)%65536 for tick in range(120)]
+        offsets, stop, policy = early_rejoin(phase,20000,100,190)
+        self.assertEqual(policy['cadence_denominator'],3)
+        self.assertEqual(stop,100+offsets.index(0))
+        self.assertLessEqual(stop,186)
+        with self.assertRaisesRegex(ValueError,'before the source stop'):
+            early_rejoin(phase,20000,100,150)
+
     def test_retained_checkpoint_and_fresh_window_keep_separate_counts(self):
         header = b'PBDEMS2\0' + b'\0' * 8
 
