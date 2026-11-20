@@ -206,12 +206,22 @@ def main(argv=None):
         receipt['status']='MAP_MODEL_REPAIR_FAILED';save()
         raise
     if repair_baselines:
+        baseline_candidate = args.out/'class-baselines.dem'
         try:
             receipt['class_model_baselines'] = repair_class_baselines(
-                source, map_candidate, args.out/'class-model-baselines', candidate)
+                source, map_candidate, args.out/'class-model-baselines', baseline_candidate)
             receipt['status']='CLASS_MODEL_BASELINES_CHECKED';save()
         except Exception:
             receipt['status']='CLASS_MODEL_BASELINE_REPAIR_FAILED';save()
+            raise
+        try:
+            from .repair_nuke_legacy_precache_v1 import repair_precache
+
+            receipt['legacy_precache'] = repair_precache(
+                baseline_candidate, candidate, args.out/'legacy-precache', toolset)
+            receipt['status'] = 'LEGACY_PRECACHE_CHECKED';save()
+        except Exception:
+            receipt['status'] = 'LEGACY_PRECACHE_REPAIR_FAILED';save()
             raise
     receipt['output'] = pin_demo(candidate)
     old_events, new_events = event_rows(args.demo), event_rows(candidate)

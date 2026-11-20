@@ -12,8 +12,6 @@ import zlib
 
 from .current_capture_2000938 import destination_dockcase_v1 as io
 from .weapon_model_resources_v1 import vpk_entries
-from .port import port_client_static as static
-from .current_capture_2000939.readonly_pose_2000943_v1 import CLIENT_SHA
 from tools.source2_resource_id import resource_id
 
 
@@ -72,6 +70,9 @@ def match_geometry(value,models):
 
 
 def main():
+    from .current_capture_2000939.readonly_pose_2000943_v1 import CLIENT_SHA
+    from .port import port_client_static as static
+
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--control',type=Path,required=True)
     parser.add_argument('--reader',type=Path,required=True)

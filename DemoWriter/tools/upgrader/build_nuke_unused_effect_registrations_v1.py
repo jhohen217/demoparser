@@ -10,7 +10,6 @@ import subprocess
 
 import cramjam
 
-from audit_manifest_runtime_bindings import scan_demo
 from replace_resource_manifest_paths import digest, manifest_inventory, repair
 from resource_manifest_codec import decode_manifest
 from restore_probe import fields, frames, messages
@@ -88,6 +87,8 @@ def map_lump(cli, path):
 
 
 def main():
+    from audit_manifest_runtime_bindings import scan_demo
+
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     for name in ('model-probe', 'asset-identities', 'historical-map', 'out'):
         parser.add_argument('--'+name, type=Path, required=True)

@@ -6,8 +6,6 @@ import re
 import subprocess
 from .current_capture_2000938 import destination_dockcase_v1 as io
 from .weapon_model_resources_v1 import vpk_entries,read_vpk_entry
-from .audit_cross_model_current_skeleton_v1 import CLI,parse_names,parse_parents,compare
-from .audit_cross_model_bind_pose_v1 import vectors
 
 PHOENIX='agents/models/tm_phoenix/tm_phoenix.vmdl'
 BALKAN='agents/models/tm_balkan/tm_balkan_variantg.vmdl'
@@ -29,6 +27,9 @@ def graph_bindings(text):
 
 
 def prove():
+    from .audit_cross_model_bind_pose_v1 import vectors
+    from .audit_cross_model_current_skeleton_v1 import CLI,parse_names,parse_parents,compare
+
     vpk=io.GAME/'csgo/pak01_dir.vpk';index=io.pin(vpk)
     cli_refs=[io.pin(CLI)]+[io.pin(CLI.with_name(n))for n in
         ('Source2Viewer-CLI.dll','ValveResourceFormat.dll','ValveKeyValue.dll')]

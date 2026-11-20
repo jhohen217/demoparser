@@ -11,7 +11,6 @@ import cramjam
 from tools import restore_probe as wire
 
 from .checkpoint_field_observations_v1 import reconcile
-from .current_capture_2000935.current_factory_identity_catalog_v1 import token
 from .current_capture_2000938 import destination_dockcase_v1 as io
 from .current_toolset_v1 import Toolset
 from .demo_file_io_v1 import pin_demo, read_demo
@@ -151,6 +150,8 @@ def store(path, value):
 
 
 def main(argv=None):
+    from .current_capture_2000935.current_factory_identity_catalog_v1 import token
+
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument('--plan', type=Path, required=True)
     parser.add_argument('--evidence', type=Path, required=True)
