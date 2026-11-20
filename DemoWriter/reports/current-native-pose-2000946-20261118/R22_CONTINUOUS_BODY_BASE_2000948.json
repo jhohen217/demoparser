@@ -32,6 +32,20 @@
     "audit_uses_pinned_encoding_context": true,
     "retired_final_pose_csv_bytes": 1855244
   },
-  "scope": "The latest asset repairs and bounded weapon timing writes preserve the serialized continuous-body recipes. Installed low2 table agreement, physical seams, full native playback and rendered lighting require independent checks.",
+  "native_low2_resources": {
+    "path": "D:/demoparser/.scratch/demo-upgrader/r22-continuous-body-native-resource-comparison-2000948-v1.json",
+    "sha256": "945A1ACF8BF0901ECB57A7636C6B0FCE65C38372697B30CF078ACE0F3DD9B688",
+    "pawn": 152,
+    "exact_paused_ticks": [428, 433, 435, 436, 456, 457],
+    "prediction": 1,
+    "slots_per_label": 976,
+    "all_slot_names_ids_and_order_match_encoding_map": true,
+    "resource_index_bits": 10,
+    "mask_count": 12,
+    "mask_index_bits": 4,
+    "exit_code": 0,
+    "frames_saved": 0
+  },
+  "scope": "The current asset repairs and bounded timing writes preserve the serialized body recipes. Exact paused playback confirms the low2 resource order and index widths in the sampled window. Mask identities, physical seams, full native playback and rendered lighting require independent checks.",
   "promoted": false
 }

@@ -19,6 +19,33 @@ def create(path,value):
     return io.pin(path)
 
 
+def bind_resource_runtime(client, resource, rows, profile):
+    porter = static.Porter(resource, resource)
+    getters = {slot: int(rows[name]['matches'][0]['rva'], 16) for slot, name in (
+        (33, 'binding_id_getter'), (34, 'binding_name_getter'), (36, 'binding_type_getter'))}
+    system = []
+    for ref in porter.old_abs_refs(getters[33]):
+        table = ref-33*8
+        if (porter.rtti_kind(resource, table) == ('vtable','.?AVCResourceSystem@@',0,0)
+                and all(resource.u64(table+slot*8)-resource.base == rva for slot, rva in getters.items())):
+            system.append(table)
+    io.require(len(system) == 1, 'Unique named resource primary vtable and all three metadata slots required')
+    profile['system_vtable_rva'] = system[0]
+    thunk = int(rows['type_utils_thunk']['matches'][0]['rva'], 16)
+    utils = [ref-7*8 for ref in porter.old_abs_refs(thunk)
+             if porter.rtti_kind(resource, ref-7*8) == ('vtable','.?AVCResourceSystem@@',profile['utils_in_system'],0)]
+    io.require(len(utils) == 1, 'Unique named resource-utils subobject vtable required')
+    profile['utils_vtable_rva'] = utils[0]
+    for field, name in [('system_global_rva','resource_system_query_callsite'),
+                        ('utils_global_rva','resource_utils_type_callsite')]:
+        instruction = client.decode(int(rows[name]['matches'][0]['rva'], 16))
+        targets = static.rip_targets(client, instruction)
+        io.require(instruction.mnemonic == 'mov' and len(targets) == 1, 'Unique current resource global load required')
+        profile[field] = targets[0]
+    io.require(getters == {33:0x13270,34:0x13350,36:0x13380}, 'Changed resource slot code requires reader implementation')
+    profile['derived_metadata_slots'] = {str(slot): hex(rva) for slot, rva in getters.items()}
+
+
 def main():
     evidence,p=io.document(io.SCRATCH/'task-reader-static-candidates-2000947-v1.json')
     io.require(not p['unresolved']and all(io.pin(r['path'])==r for r in p['current_modules']+p['old_profiles']),
@@ -37,27 +64,8 @@ def main():
             if key in current:
                 current[key]=[dict(name=w['name'],**rows[w['name']]['matches'][0])for w in document[key]]
         profiles[family]=current
-    rp=profiles['resources'];porter=static.Porter(r,r)
-    getters={33:int(rows['binding_id_getter']['matches'][0]['rva'],16),
-             34:int(rows['binding_name_getter']['matches'][0]['rva'],16),
-             36:int(rows['binding_type_getter']['matches'][0]['rva'],16)}
-    candidates=[]
-    for ref in porter.old_abs_refs(getters[33]):
-        table=ref-33*8;kind=porter.rtti_kind(r,table)
-        if kind==('vtable','.?AVCResourceSystem@@',0,0)and all(r.u64(table+k*8)-r.base==v for k,v in getters.items()):candidates.append(table)
-    io.require(len(candidates)==1,'Unique named resource primary vtable and all three metadata slots required')
-    rp['system_vtable_rva']=candidates[0]
-    thunk=int(rows['type_utils_thunk']['matches'][0]['rva'],16);candidates=[]
-    for ref in porter.old_abs_refs(thunk):
-        table=ref-7*8
-        if porter.rtti_kind(r,table)==('vtable','.?AVCResourceSystem@@',rp['utils_in_system'],0):candidates.append(table)
-    io.require(len(candidates)==1,'Unique named resource-utils subobject vtable required');rp['utils_vtable_rva']=candidates[0]
-    for field,name in [('system_global_rva','resource_system_query_callsite'),('utils_global_rva','resource_utils_type_callsite')]:
-        ins=c.decode(int(rows[name]['matches'][0]['rva'],16));targets=static.rip_targets(c,ins)
-        io.require(ins.mnemonic=='mov'and len(targets)==1,'Unique current resource global load required');rp[field]=targets[0]
-    # The reader's three literal slots remain valid only if derived current entry points agree.
-    io.require(getters=={33:0x13270,34:0x13350,36:0x13380},'Changed resource slot code requires reader implementation')
-    rp['derived_metadata_slots']={str(k):hex(v)for k,v in getters.items()}
+    rp=profiles['resources']
+    bind_resource_runtime(c, r, rows, rp)
     ref=create(PROFILES/'task_resource_bindings_2000947.json',rp);outputs.append(ref)
     profiles['masks']['resource_profile']=ref
     mapping={'context':('animtask_context_2000947_v2.json','readonly_animtask_context'),

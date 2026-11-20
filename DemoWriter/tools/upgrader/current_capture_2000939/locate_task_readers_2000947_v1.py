@@ -31,11 +31,11 @@ def candidates(image,witness):
             for h in scan(text,raw,mask)]
 
 
-def main():
-    out=io.SCRATCH/'task-reader-static-candidates-2000947-v1.json'
+def main(*, build=2000947, client_sha='9E0FD6AA19A8CB491C45AE5E9CE3D13716892A42C578E0C4911CF9C3FFAA67EE'):
+    out=io.SCRATCH/f'task-reader-static-candidates-{build}-v1.json'
     io.require(not out.exists(),'Fresh task-reader discovery required')
     client=io.pin(io.GAME/'csgo/bin/win64/client.dll');resource=io.pin(io.GAME/'bin/win64/resourcesystem.dll')
-    io.require(client['sha256']=='9E0FD6AA19A8CB491C45AE5E9CE3D13716892A42C578E0C4911CF9C3FFAA67EE','Exact current client required')
+    io.require(client['sha256']==client_sha,'Exact current client required')
     c=static.Image(client['path'],client['sha256']);r=static.Image(resource['path'],resource['sha256'])
     groups={};refs=[]
     for family,filename in [('context','animtask_context_2000943_v2.json'),
@@ -74,7 +74,7 @@ def main():
         if containing:
             utils['containing_function_witness']='sample_indexes_resource_table1f8'
             utils['matches']=[x for x in utils['matches']if containing[0]<=int(x['rva'],16)<containing[1]]
-    report=dict(schema='task-reader-static-candidates.2000947.v1',producer=io.pin(__file__),
+    report=dict(schema=f'task-reader-static-candidates.{build}.v1',producer=io.pin(__file__),
         current_modules=[client,resource],old_profiles=refs,groups=groups,
         unresolved=[row['name']for rows in groups.values()for row in rows if len(row['matches'])!=1],
         native_execution=False,profiles_admitted=False,

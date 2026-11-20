@@ -1,0 +1,69 @@
+{
+  "schema": "readonly-task-resource-bindings-profile.2000948.v1",
+  "client_sha256": "07103341BC9E0AE2C596B2929075C5094CB397D7E370EA00986C720ED72414E1",
+  "module": {
+    "path": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\bin\\win64\\resourcesystem.dll",
+    "bytes": 532632,
+    "sha256": "1FAEDE75EF6649AFAFE81D74E3C1E211C69F3FEA663696425BAC02D20F3B7A82"
+  },
+  "system_global_rva": 41483120,
+  "utils_global_rva": 41483128,
+  "system_vtable_rva": 414536,
+  "utils_vtable_rva": 415848,
+  "utils_in_system": 48,
+  "resource_id_vtable_slot": 33,
+  "resource_name_vtable_slot": 34,
+  "resource_type_vtable_slot": 36,
+  "binding_data_offset": 0,
+  "binding_name_offset": 8,
+  "binding_id_offset": 16,
+  "binding_flags_offset": 24,
+  "binding_type_index_offset": 28,
+  "type_table_offset": 80,
+  "type_record_size": 168,
+  "witnesses": [
+    {
+      "name": "binding_id_getter",
+      "rva": "0x13270",
+      "bytes": "4d85c0741b410fb74018660fbae008720fa840750b498b4010488902488bc2c3"
+    },
+    {
+      "name": "binding_name_getter",
+      "rva": "0x13350",
+      "bytes": "488b4208498bc84885c00f84d0000200488b00488d15e00705004885c0480f"
+    },
+    {
+      "name": "binding_type_getter",
+      "rva": "0x13380",
+      "bytes": "4885d2741d480fbe421c3cff74144869c0a80000004883c0504803c17404488b00c333"
+    },
+    {
+      "name": "type_utils_thunk",
+      "rva": "0x13250",
+      "bytes": "488b41d04883c1d048ffa02001"
+    }
+  ],
+  "client_witnesses": [
+    {
+      "name": "resource_system_query_callsite",
+      "rva": "0x12e7b55",
+      "bytes": "488b0d14804a01488d557f488b01ff900801000049637d00"
+    },
+    {
+      "name": "resource_utils_type_callsite",
+      "rva": "0x1391abf",
+      "bytes": "488b0db2e03f01488bd7488b01ff503848"
+    }
+  ],
+  "scope": "Read static metadata through the bound current task table; no resource data/poses dereferenced, no native virtual calls. The current module/code and live primary/utils vtables must match.",
+  "relocation_evidence": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\task-reader-static-candidates-2000948-v1.json",
+    "bytes": 15453,
+    "sha256": "3897D44A921B4080B8FCB34542FE57AC6A16CD3519BCEC8C296346076C9445B0"
+  },
+  "derived_metadata_slots": {
+    "33": "0x13270",
+    "34": "0x13350",
+    "36": "0x13380"
+  }
+}

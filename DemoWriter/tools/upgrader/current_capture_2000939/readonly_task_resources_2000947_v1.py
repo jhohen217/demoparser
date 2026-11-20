@@ -38,9 +38,10 @@ def loaded_resource_module(observer,profile):
     return found[0]
 
 
-def task_resources(observer,actor,context,allowed_resources,indices=None):
-    ref,p=io.document(PROFILE)
-    io.require(ref['sha256']==PROFILE_SHA and p['schema']=='readonly-task-resource-bindings-profile.2000947.v1',
+def task_resources(observer,actor,context,allowed_resources,indices=None, *, profile_path=PROFILE,
+                   profile_sha=PROFILE_SHA, schema='readonly-task-resource-bindings-profile.2000947.v1'):
+    ref,p=io.document(profile_path)
+    io.require(ref['sha256']==profile_sha and p['schema']==schema,
                'Exact task-resource profile required')
     io.require(observer.modules['client.dll']['sha256']==p['client_sha256'],
                'Task-resource client build differs')

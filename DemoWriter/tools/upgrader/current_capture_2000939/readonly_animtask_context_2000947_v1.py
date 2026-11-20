@@ -14,9 +14,10 @@ PROFILE=Path(__file__).parents[1]/'profiles/animtask_context_2000947_v2.json'
 PROFILE_SHA='3822CC5602C579802C0C805FA9FF3A782BC751A75970C8629C82DC0D08259AF3'
 
 
-def task_context(observer, actor):
-    ref,p=io.document(PROFILE)
-    io.require(ref['sha256']==PROFILE_SHA and p['schema']=='readonly-animtask-context-profile.2000947.v2',
+def task_context(observer, actor, *, profile_path=PROFILE, profile_sha=PROFILE_SHA,
+                 schema='readonly-animtask-context-profile.2000947.v2'):
+    ref,p=io.document(profile_path)
+    io.require(ref['sha256']==profile_sha and p['schema']==schema,
                'Exact current task-context profile required')
     io.require(observer.modules['client.dll']['sha256']==p['client']['sha256'],
                'Task-context client build differs')
