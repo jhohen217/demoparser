@@ -15,13 +15,14 @@ from .current_capture_2000938 import destination_dockcase_v1 as io
 from .current_toolset_v1 import Toolset
 from .demo_file_io_v1 import pin_demo
 from .dockcase_output_path_v1 import fresh_directory
-from .extract_legacy_action_intents_v1 import scalar, path_map
+from .extract_legacy_action_intents_v1 import scalar, path_map, serializer_paths
 from .external_cs2_upgrader_v1 import one_field, payload, wire, source_weapon_events
 from .plan_source_weapon_probes_v1 import class_and_packet_index
 from .prove_source_draw_timing_v1 import timing_field
 from .build_viewmodel_draw_timing_v1 import f32
 from .timing_signal_deltas_v1 import expand_signals
 from .stream_entity_audit_v1 import run as stream_audit
+from .stream_entity_audit_v1 import read_json_lines, write_query_groups
 
 
 def timeline(actor, ticks):
@@ -72,10 +73,12 @@ def reset_disposition(requesters,owners,*,source_override):
 
 def verify_timing_packets(data, signals):
     """Verify the timing clock and checkpoints before using another conversion as the base."""
+    first = 0 if 0 in signals['checkpoints'] else 1
+    expected = ([0] if first == 0 else []) + signals['observed_ticks']
     observed = []
     for frame in wire.frames(data):
         kind, tick = frame[1] & ~64, frame[2]
-        if kind not in (7, 13) or tick <= 0:
+        if kind not in (7, 13) or tick < first:
             continue
         packet = one_field(payload(frame), 2) if kind == 13 else payload(frame)
         clocks = [value for msg, body, _, _ in wire.messages(one_field(packet, 3)) if msg == 4
@@ -85,8 +88,8 @@ def verify_timing_packets(data, signals):
     io.require([tick for kind, tick in observed if kind == 13] == signals['checkpoints'],
                'Target checkpoint labels differ from the original timing signals')
     io.require(len(set(observed)) == len(observed)
-               and list(dict.fromkeys(tick for _, tick in observed)) == signals['observed_ticks'],
-               'Target positive packet labels differ from the original timing signals')
+               and list(dict.fromkeys(tick for _, tick in observed)) == expected,
+               'Target packet labels differ from the original timing signals')
     return observed
 
 
@@ -111,6 +114,8 @@ def main(argv=None):
     p=argparse.ArgumentParser(description=__doc__,allow_abbrev=False)
     for key in ('trace','writer','out'): p.add_argument('--'+key,type=Path,required=True)
     p.add_argument('--writer-sha256',required=True)
+    p.add_argument('--resident-auditor',type=Path)
+    p.add_argument('--resident-auditor-sha256')
     bases = p.add_mutually_exclusive_group()
     bases.add_argument('--rebuilt-base-receipt', type=Path,
                        help='Use a checked continuous-body rebuild as the timing target')
@@ -119,6 +124,11 @@ def main(argv=None):
     p.add_argument('--reference-timing-receipt', type=Path,
                    help='Bind a retained timing trace to the audited run that consumed it')
     a=p.parse_args(argv); fresh_directory(a.out)
+    io.require(bool(a.resident_auditor)==bool(a.resident_auditor_sha256),
+               'Resident auditor path and digest must be supplied together')
+    resident_auditor=io.pin(a.resident_auditor) if a.resident_auditor else None
+    if resident_auditor:
+        io.require(resident_auditor['sha256']==a.resident_auditor_sha256.upper(),'Resident auditor changed')
     tr, trace = io.document(a.trace)
     prior_ref = None
     if a.reference_timing_receipt is not None:
@@ -138,6 +148,9 @@ def main(argv=None):
         pin_demo(trace['source']['path']) == trace['source'], 'Original source binding changed')
     ir, intents = io.document(signals['intents']['path'])
     io.require(ir == signals['intents'], 'Intents changed')
+    schema_reader=intents.get('extra_tools',{}).get('schema_reader')
+    if schema_reader:
+        io.require(io.pin(schema_reader['path'])==schema_reader,'Source serializer reader changed')
     base = intents['candidate']
     rebuilt_receipt = None
     external_receipt = None
@@ -158,13 +171,30 @@ def main(argv=None):
     pc, timing = timing_field(base['path']); checkpoints = set(signals['checkpoints'])
     life = Lifetimes(json.loads(subprocess.check_output([str(tools.tool('inspect-entity-events')),base['path']],timeout=60)))
     ticks = signals['observed_ticks']; io.require(ticks[0] == 1 and len(ticks) <= 10000, 'Bounded original timeline required')
-    a.out.mkdir(); qp = a.out/'audit-query.json'; audit_count = 0; duplicate_rows = 0
+    a.out.mkdir(); qp = a.out/'audit-query.json'; stream_qp=a.out/'audit-query.jsonl'
+    audit_count = 0; duplicate_rows = 0
 
     def query(t, identity, paths):
         return dict(tick=t,entity_id=identity[0],class_id=identity[1],serial=identity[2],field_paths=paths)
 
     def audit(demo, queries, batch=2048):
         nonlocal audit_count,duplicate_rows
+        if resident_auditor and queries:
+            with stream_qp.open('w',encoding='utf-8') as query_file:
+                write_query_groups(query_file,sorted(queries,key=lambda q:q['tick']))
+            audit_count+=1
+            seen={};previous_tick=None
+            for row in stream_audit([str(a.resident_auditor),str(demo),str(stream_qp)],
+                                   a.out/'audit-stderr.log',timeout=900,decode=read_json_lines):
+                if row['tick']!=previous_tick:
+                    seen.clear();previous_tick=row['tick']
+                key=(row['entity_id'],row['class_id'],row['serial'],tuple(row['field_path']))
+                if key in seen:
+                    io.require(row==seen[key],'Sequential/checkpoint resident values disagree: '+str(key))
+                    duplicate_rows+=1
+                else:
+                    seen[key]=row;yield row
+            return
         for start in range(0,len(queries),batch):
             qp.write_text(json.dumps(dict(queries=queries[start:start+batch])))
             audit_count += 1
@@ -181,14 +211,18 @@ def main(argv=None):
                     seen[key]=row;yield row
 
     actors=[]; handles={}; guard_queries=[]
+    schema_active=(serializer_paths(schema_reader['path'],base['path'],'CCSPlayerPawn',('m_hActiveWeapon',))['m_hActiveWeapon']
+                   if schema_reader else None)
     for entry in trace['actors']:
         ar, actor = io.document(entry['trace']['path']); io.require(ar == entry['trace'], 'Actor changed')
         rr, source = io.document(actor['source_signals']['path']); io.require(rr == actor['source_signals'], 'Signals changed')
         pawn = actor['actor']; identity=(pawn['pawn'],pc,pawn['pawn_wire']>>14)
         rows=list(timeline(actor,ticks)); observations={r['tick']:r for r in expand_signals(source['changes'],ticks)}
         io.require(all(life.present(t,identity) for t in [0]+ticks), 'Target pawn lifetime/checkpoint missing')
-        discovered=list(audit(base['path'],[query(1,identity,[])]))
-        active=path_map(discovered,('m_hActiveWeapon',))['m_hActiveWeapon']
+        active=schema_active
+        if active is None:
+            discovered=list(audit(base['path'],[query(ticks[0],identity,[])]))
+            active=path_map(discovered,('m_hActiveWeapon',))['m_hActiveWeapon']
         for row in rows:
             t=row['tick']; guard_queries.append(query(t,identity,[timing,active]))
             if row['status'] != 'built_pending_native': continue
@@ -214,9 +248,16 @@ def main(argv=None):
             active_checked+=1
     io.require(roots_checked == active_checked == len(actors)*len(ticks), 'Missing source guards')
     wanted=('m_iWeaponGameplayAnimState','m_flWeaponGameplayAnimStateTimestamp','m_hOwnerEntity','m_hParent')
+    class_names={cls:name for name,cls in classes.items()};schema_paths={}
     for h,g in handles.items():
-        fields=list(audit(base['path'],[query(g['first'],g['identity'],[])]))
-        paths=path_map(fields,wanted)
+        cls=g['identity'][1]
+        if schema_reader:
+            if cls not in schema_paths:
+                schema_paths[cls]=serializer_paths(schema_reader['path'],base['path'],class_names[cls],wanted)
+            paths=schema_paths[cls]
+        else:
+            fields=list(audit(base['path'],[query(g['first'],g['identity'],[])]))
+            paths=path_map(fields,wanted)
         io.require(set(wanted[:2]) <= set(paths), 'Target gameplay schema incomplete')
         g['paths']=paths
     owner_checks=[]; owners={}
@@ -351,6 +392,12 @@ def main(argv=None):
     if external_receipt is not None:
         io.require(io.pin(a.external_base_receipt) == external_receipt, 'Public upgrade receipt changed')
         report['external_base_receipt'] = external_receipt
+    if resident_auditor:
+        io.require(io.pin(a.resident_auditor)==resident_auditor,'Resident auditor changed')
+        report['resident_auditor']=resident_auditor
+    if schema_reader:
+        io.require(io.pin(schema_reader['path'])==schema_reader,'Source serializer reader changed')
+        report['schema_reader']=schema_reader
     if prior_ref is not None:
         io.require(io.pin(a.reference_timing_receipt) == prior_ref, 'Reference timing receipt changed')
         report['reference_timing_receipt'] = prior_ref

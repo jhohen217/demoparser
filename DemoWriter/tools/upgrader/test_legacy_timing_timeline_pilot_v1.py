@@ -36,6 +36,12 @@ class TimelinePilotTests(unittest.TestCase):
         shared = dict(signals, checkpoints=[1, 3])
         self.assertEqual(verify_timing_packets(header + opening + later + packet(13, 3, 903), shared),
                          [(13, 1), (7, 3), (13, 3)])
+        match = dict(signals, checkpoints=[0], observed_ticks=[3])
+        full_opening = packet(7, 0, 900) + packet(13, 0, 900)
+        self.assertEqual(verify_timing_packets(header + full_opening + later, match),
+                         [(7, 0), (13, 0), (7, 3)])
+        with self.assertRaisesRegex(ValueError, 'network clock'):
+            verify_timing_packets(header + packet(13, 0, 899) + later, match)
 
     def test_old_owner_reset_does_not_clobber_the_current_owners_weapon(self):
         self.assertEqual(reset_disposition({152},{213},source_override=True),'skip_transferred_owner')

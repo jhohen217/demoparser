@@ -33,5 +33,42 @@
     "remaining_gaps": 155,
     "remaining_switch_context_gaps": 5
   },
-  "scope": "Current-build native control and source-derived r22 trace coverage. The prior candidate's full playback evidence predates this additional row."
+  "candidate": {
+    "path": "D:/demoparser/.scratch/demo-upgrader/r22-source-viewmodel-timeline-2000948-v2/pilot.dem",
+    "bytes": 19031102,
+    "sha256": "E80E308685AF2A66F81ECFEAC45168F67FCFB8B59EA1D9409A5F1885AD1B8EF3",
+    "changed_entity_packets_from_previous_candidate": [2739, 2740],
+    "resident_written_fields_verified": 216766,
+    "complete_observed_vectors_verified": 65660,
+    "resident_vector_fields_verified": 956895,
+    "equal_ordinary_and_checkpoint_rows": 352,
+    "original_events_preserved": 768,
+    "byte_exact_roundtrip_packets": 6578
+  },
+  "indexed_writer_parity": {
+    "path": "D:/demoparser/.scratch/demo-upgrader/r22-indexed-writer-parity-2000948-v1/result.json",
+    "writer_sha256": "C69781FA33B293723D55C7651F77386D0537D28B3E1639C78947F45306B47750",
+    "candidate_bytes_identical": true,
+    "elapsed_seconds": 2.5497315
+  },
+  "native_1x_playback": {
+    "path": "D:/demoparser/.scratch/demo-upgrader/r22-c4-candidate-playback-2000948-v1/result.json",
+    "sha256": "324E81B29B392AAC8F845B1AC5D23D918879354B5C96DB5D9822A43C0F9D58B1",
+    "natural_end_observed": true,
+    "acknowledged_seek_and_resume": [1, 2738, 2739, 2740, 2741, 3840, 3841, 3842, 6200, 2739],
+    "clean_close": true,
+    "frames_saved": 0
+  },
+  "native_in_eye": {
+    "path": "D:/demoparser/.scratch/demo-upgrader/r22-c4-2739-hud-2000948-v1/result.json",
+    "sha256": "C2600C0BE70DC0DE49C3D0AD812CECB314794A7483B9535BFBBA3A26ACD24358",
+    "exact_paused_ticks": [2738, 2739, 2740, 2741],
+    "active_wire_handles": [13631990, 934129, 934129, 934129],
+    "first_person_layer_toggle_pixels": [81452, 5004, 10186, 14331],
+    "repeat_variation_pixels": [907, 395, 396, 380],
+    "ak_model_resolved": [2739, 2740, 2741],
+    "clean_close": true,
+    "frames_saved": 0
+  },
+  "scope": "Current-build native control, source-derived trace, complete candidate traversal and sampled in-eye visibility. The pixel toggle measures the entire first-person layer. Body pose, weapon alignment and per-object lighting require separate validation."
 }

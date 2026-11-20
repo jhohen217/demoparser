@@ -18,7 +18,7 @@ from .current_capture_2000938 import destination_dockcase_v1 as io
 from .current_graph_resource_bank_v1 import ResourceBank
 from .demo_file_io_v1 import pin_demo
 from .dockcase_output_path_v1 import fresh_directory
-from .extract_legacy_timing_signals_v1 import role
+from .extract_legacy_timing_signals_v1 import role,SOURCE_TIMING_JSON_LIMIT
 from .installed_item_models_v1 import item_models
 from .legacy_ready_gun_seed_v1 import ready_gun_seed
 from .plan_source_weapon_probes_v1 import class_and_packet_index
@@ -83,7 +83,8 @@ def main(argv=None):
     p.add_argument('--only-pawn',type=int,help='Construct one explicitly selected source pawn')
     p.add_argument('--emit-body-action-intents',action='store_true',help='Separately export known current phases, retaining all outgoing graft gaps')
     args=p.parse_args(argv);fresh_directory(args.out)
-    signals_ref,signals=io.document(args.signals);_,intents=io.document(signals['intents']['path'])
+    signals_ref,signals=io.document(args.signals,maximum=SOURCE_TIMING_JSON_LIMIT)
+    _,intents=io.document(signals['intents']['path'],maximum=SOURCE_TIMING_JSON_LIMIT)
     io.require(signals['schema']=='legacy-timing-signals.v1' and signals['sparse_roundtrip_exact']
         and signals['controller_conflict_count']==0 and pin_demo(signals['source']['path'])==signals['source']
         and io.pin(signals['intents']['path'])==signals['intents'],'Unchanged complete original signal binding required')
@@ -96,7 +97,8 @@ def main(argv=None):
     original_lifetimes=json.loads(deletion_raw);deletion_proofs=[]
     loaded=[];items=set()
     for entry in signals['actors']:
-        ref,actor=io.document(entry['signals']['path']);io.require(ref==entry['signals'],'Original actor signals changed')
+        ref,actor=io.document(entry['signals']['path'],maximum=SOURCE_TIMING_JSON_LIMIT)
+        io.require(ref==entry['signals'],'Original actor signals changed')
         loaded.append((entry,actor))
         for row in actor['changes']:
             if row.get('weapon',{}):
@@ -126,6 +128,9 @@ def main(argv=None):
         nonlocal scope_profile_ref
         if weapon is None:return False
         if weapon not in scope_cache:
+            if kind_of(weapon)[0]!='gun':
+                scope_cache[weapon]=False
+                return False
             data=action_data.get(weapon)
             if data.get('m_nZoomLevels',0)<=0:scope_cache[weapon]=False
             else:

@@ -1,0 +1,42 @@
+{
+  "schema": "independent-source-weapon-timing.2000948.v1",
+  "original": {
+    "path": "D:/demoparser/src/demoparser_rust/testdemo/1-1b284e17-e8de-4644-bf3d-19c705f5a08b.dem",
+    "bytes": 424563984,
+    "sha256": "102D5A6432ECA49C89185B94768B1A139573D17307D3C433FB5BDFE8AB5C0264"
+  },
+  "packet_clock": {
+    "path": "D:/demoparser/.scratch/demo-upgrader/independent-viewmodel-clock-admission-2000948-v1.json",
+    "sha256": "070F6F51B590AF3FD11D023D40A140A6E35C6066B17DEFEA86F6A48B4E30AA03",
+    "origin": 5701,
+    "positive_labels": 188221,
+    "checkpoints": 50,
+    "matching_packet_and_checkpoint_frames": 188272,
+    "ordinary_and_checkpoint_tick_zero_matched": true
+  },
+  "action_intents": {
+    "path": "D:/demoparser/.scratch/demo-upgrader/independent-source-action-intents-2000948-v3/intents.json",
+    "bytes": 25437907,
+    "sha256": "1B0A45914117F49D2A0C06CA72A0D3545EE410284B0F90B12806A94AA18D7D6C",
+    "players": 10,
+    "weapon_serializer_classes": 20,
+    "action_count": 5911,
+    "completed_packet_operands": 5905,
+    "previous_packet_operands": 6,
+    "hold_intervals": 6145,
+    "unresolved_events": 0,
+    "unresolved_hold_generations": 0,
+    "preserved_previous_operand_identities": 5897,
+    "recovered_galil_item_13_events": [113737, 113743, 113749, 113754, 113760, 118457, 118463, 118469, 118475, 118480, 118486, 118526, 118532, 118538]
+  },
+  "stream_reader_parity": {
+    "independent_query_count": 288,
+    "independent_resident_rows_exact": 4568,
+    "r22_actor_files_byte_identical": 10,
+    "r22_source_snapshots_exact": 65660,
+    "r22_schema_trace_rows_exact": 65660,
+    "old_r22_source_replays": 54,
+    "streamed_r22_source_replays": 3
+  },
+  "scope": "Packet clock and original action identity. Full-match signal extraction, timing writes, and native presentation require separate verification."
+}

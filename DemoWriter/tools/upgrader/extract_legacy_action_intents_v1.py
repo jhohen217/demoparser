@@ -24,6 +24,7 @@ from .external_cs2_upgrader_v1 import wire,payload,one_field,source_weapon_event
 from .plan_source_weapon_probes_v1 import class_and_packet_index
 from .prove_source_draw_timing_v1 import interval_from_source
 from .installed_item_models_v1 import item_models
+from .stream_entity_audit_v1 import read_json_lines,run,write_query_groups
 
 
 PAWN_FIELDS=('m_hController','m_hActiveWeapon','m_iHealth','m_lifeState','m_fFlags',
@@ -154,6 +155,17 @@ def path_map(rows,names):
     return result
 
 
+def serializer_paths(reader,demo,class_name,names):
+    """Resolve paths from the source class even when its first instance omits their values."""
+    raw=subprocess.check_output([str(reader),'class-paths',str(demo),'--class',class_name],timeout=90)
+    io.require(0<len(raw)<=2*1024**2,'Bounded source serializer required')
+    rows=[]
+    for line in raw.decode('utf-8').splitlines():
+        name,path=line.split('\t',1)
+        rows.append(dict(field_name=name,field_path=json.loads(path)))
+    return path_map(rows,names)
+
+
 def values_by_point(rows,paths):
     names={tuple(path):name for name,path in paths.items()};result=collections.defaultdict(dict)
     for row in rows:
@@ -164,26 +176,79 @@ def values_by_point(rows,paths):
     return result
 
 
+def audit_query_batches(queries, *, field_budget=48000):
+    """Shard exact resident queries by expected output size while retaining input order."""
+    batch=[];fields=0
+    for query in queries:
+        # An all-fields query returns a whole resident entity, including nested vectors.
+        size=len(query['field_paths']) or 1024
+        if batch and fields+size>field_budget:
+            yield batch
+            batch=[];fields=0
+        batch.append(query);fields+=size
+    if batch:yield batch
+
+
+def action_operands(event,current,previous,matches):
+    """Admit an owned exact-generation operand, including a grenade's last held snapshot."""
+    choices=[]
+    for phase,item in (('completed_event_packet',current),('predecessor_packet',previous)):
+        if not item or not item['ownership_verified']:
+            continue
+        if event['name']=='weapon_fire':
+            if not matches(item,event['keys']['weapon']):continue
+        elif phase!='completed_event_packet':
+            continue
+        if choices and choices[0][1]['handle']==item['handle']:
+            continue
+        choices.append((phase,item))
+    return choices
+
+
 def main(argv=None):
     parser=argparse.ArgumentParser(description=__doc__,allow_abbrev=False)
     parser.add_argument('--source',type=Path,required=True)
     parser.add_argument('--candidate',type=Path)
     parser.add_argument('--out',type=Path,required=True)
+    parser.add_argument('--resident-auditor',type=Path)
+    parser.add_argument('--resident-auditor-sha256')
+    parser.add_argument('--schema-reader',type=Path)
+    parser.add_argument('--schema-reader-sha256')
     args=parser.parse_args(argv);fresh_directory(args.out)
+    extra_tools={}
+    for name in ('resident_auditor','schema_reader'):
+        path,digest=getattr(args,name),getattr(args,name+'_sha256')
+        io.require(bool(path)==bool(digest),'Source tool path and digest must be supplied together')
+        if path:
+            ref=io.pin(path);io.require(ref['sha256']==digest.upper(),'Source tool changed: '+name)
+            extra_tools[name]=ref
     source=pin_demo(args.source);classes,packets=class_and_packet_index(args.source)
     origin,clocks,checkpoints=actual_clocks(args.source);interval=interval_from_source(args.source)
     tools=Toolset();args.out.mkdir()
     def audit(queries,name,demo=args.source):
+        if args.resident_auditor:
+            query=args.out/(name+'-query.jsonl')
+            with query.open('x',encoding='utf-8') as stream:
+                write_query_groups(stream,sorted(queries,key=lambda row:row['tick']))
+            return list(run([str(args.resident_auditor),str(demo),str(query)],args.out/'resident-audit.log',
+                            timeout=180,decode=read_json_lines))
         query=args.out/(name+'-query.json');io.require(not query.exists(),'Fresh source query required')
-        query.write_text(json.dumps(dict(queries=queries)))
-        raw=subprocess.check_output([str(tools.tool('audit-entity-fields')),str(demo),str(query)],timeout=180)
-        io.require(len(raw)<=32*1024**2,'Bounded resident source export required')
-        return json.loads(raw)
+        rows=[]
+        for batch in audit_query_batches(queries):
+            query.write_text(json.dumps(dict(queries=batch)))
+            raw=subprocess.check_output([str(tools.tool('audit-entity-fields')),str(demo),str(query)],timeout=180)
+            io.require(len(raw)<=32*1024**2,'Bounded resident source export required')
+            rows.extend(json.loads(raw))
+        return rows
     def request(tick,generation,paths=()):
         return dict(tick=tick,entity_id=generation['entity'],serial=generation['serial'],
                     class_id=generation['class_id'],field_paths=list(paths))
     raw=subprocess.check_output([str(tools.tool('inspect-entity-events')),str(args.source)],timeout=180)
     io.require(len(raw)<=32*1024**2,'Bounded source lifecycle required');life=json.loads(raw)
+    life_by_entity=collections.defaultdict(list)
+    for event in life:life_by_entity[event['entity']].append(event)
+    def generation_at(entity,tick):
+        return lifecycle_at(life_by_entity.get(entity,()),entity,tick)
     first=packets[0]
     controllers={row['entity']:row for row in life if row['class_name']=='CCSPlayerController'
                  and row['kind']=='create' and row['tick']<=first}
@@ -193,21 +258,21 @@ def main(argv=None):
     cv=values_by_point(controller_rows,controller_paths);roster=[]
     for (_,entity,serial),state in cv.items():
         if not state['m_steamID'] or state['m_hPlayerPawn']==0xffffff:continue
-        handle=state['m_hPlayerPawn'];pawn=lifecycle_at(life,handle&16383,first)
+        handle=state['m_hPlayerPawn'];pawn=generation_at(handle&16383,first)
         io.require(pawn and pawn['serial']==handle>>14 and pawn['class_name']=='CCSPlayerPawn',
                    'Controller opening pawn generation differs')
         roster.append(dict(controller=entity,controller_serial=serial,player=state['m_iszPlayerName'],
             steam_id=str(state['m_steamID']),pawn=pawn['entity'],pawn_wire=handle,team=state['m_iTeamNum']))
     io.require(len(roster)==10 and len({r['pawn_wire'] for r in roster})==10,'Ten exact opening player generations required')
-    pawn_discovery=audit([request(first,lifecycle_at(life,roster[0]['pawn'],first))],'pawn-discovery')
+    pawn_discovery=audit([request(first,generation_at(roster[0]['pawn'],first))],'pawn-discovery')
     pawn_paths=path_map(pawn_discovery,PAWN_FIELDS)
     io.require(set(PAWN_FIELDS)<=set(pawn_paths),'Required original pawn state fields absent')
     events=[e for e in source_weapon_events.read_events(args.source)
             if e['name'] in ('weapon_fire','weapon_reload','weapon_zoom') and e['tick']>=first]
-    io.require(events and len(events)<=4096,'Bounded original action event window required')
+    io.require(events,'Original weapon action events required')
     controller_queries={};bound=[]
     for event in events:
-        controller=lifecycle_at(life,event['keys']['userid']+1,event['tick'])
+        controller=generation_at(event['keys']['userid']+1,event['tick'])
         io.require(controller and controller['class_name']=='CCSPlayerController','Source event controller not resident')
         key=(event['tick'],controller['entity'],controller['serial'])
         controller_queries[key]=request(event['tick'],controller,controller_paths.values())
@@ -219,20 +284,20 @@ def main(argv=None):
         projection=event_projection(event['keys']['userid_pawn'])
         io.require((projection['index15'],projection['serial_low10'])==(handle&16383,handle>>14),
                    'Source event projection and authoritative controller pawn disagree')
-        pawn=lifecycle_at(life,handle&16383,event['tick'])
+        pawn=generation_at(handle&16383,event['tick'])
         io.require(pawn and pawn['serial']==handle>>14 and pawn['class_name']=='CCSPlayerPawn','Source pawn generation differs')
         previous=predecessor_packet(packets,event['tick'])
         row.update(pawn=pawn,pawn_wire=handle,event_projection=projection,previous_tick=previous)
         for tick in (event['tick'],previous):
             if tick is None:continue
-            g=lifecycle_at(life,pawn['entity'],tick)
+            g=generation_at(pawn['entity'],tick)
             if g and g['serial']==pawn['serial']:
                 pawn_queries[tick,g['entity'],g['serial']]=request(tick,g,pawn_paths.values())
     for actor in roster:
-        g=lifecycle_at(life,actor['pawn'],first);pawn_queries[first,g['entity'],g['serial']]=request(first,g,pawn_paths.values())
+        g=generation_at(actor['pawn'],first);pawn_queries[first,g['entity'],g['serial']]=request(first,g,pawn_paths.values())
         for tick in checkpoints:
             if tick<=0:continue
-            g=lifecycle_at(life,actor['pawn'],tick)
+            g=generation_at(actor['pawn'],tick)
             io.require(g and g['serial']==actor['pawn_wire']>>14,'Checkpoint pawn generation differs from opening roster')
             pawn_queries[tick,g['entity'],g['serial']]=request(tick,g,pawn_paths.values())
     ps=values_by_point(audit(list(pawn_queries.values()),'action-pawns'),pawn_paths)
@@ -243,7 +308,7 @@ def main(argv=None):
         if state is None:return None
         active=state['m_hActiveWeapon']
         if active==0xffffff:return None
-        g=lifecycle_at(life,active&16383,tick)
+        g=generation_at(active&16383,tick)
         if not g or g['serial']!=active>>14:return None
         key=(tick,g['entity'],g['serial'])
         io.require(key not in operands or operands[key]['pawn_wire']==pawn_wire,
@@ -259,15 +324,23 @@ def main(argv=None):
         row['previous_operand']=operand(row['previous_tick'],pawn,row['pawn_wire'])
     opening=[]
     for actor in roster:
-        pawn=lifecycle_at(life,actor['pawn'],first);key=operand(first,pawn,actor['pawn_wire'])
+        pawn=generation_at(actor['pawn'],first);key=operand(first,pawn,actor['pawn_wire'])
         opening.append(dict(actor=actor,operand=key,pawn_state=ps[first,pawn['entity'],pawn['serial']]))
     # Discover only once per class; all later snapshots request selected fields.
     discovery={}
     for key,op in operands.items():discovery.setdefault(op['generation']['class_id'],weapon_queries[key])
-    wr=audit(list(discovery.values()),'weapon-discovery')
-    by_class=collections.defaultdict(list)
-    for row in wr:by_class[row['class_id']].append(row)
-    weapon_paths={cls:path_map(rows,WEAPON_FIELDS) for cls,rows in by_class.items()}
+    if args.schema_reader:
+        class_names={cls:name for name,cls in classes.items()}
+        weapon_paths={cls:serializer_paths(args.schema_reader,args.source,class_names[cls],WEAPON_FIELDS)
+                      for cls in discovery}
+        required={'m_hOuter','m_hOwnerEntity','m_hParent','m_iItemDefinitionIndex','m_nSubclassID'}
+        io.require(all(required<=set(paths) for paths in weapon_paths.values()),
+                   'Source weapon ownership and identity serializer fields are absent')
+    else:
+        wr=audit(list(discovery.values()),'weapon-discovery')
+        by_class=collections.defaultdict(list)
+        for row in wr:by_class[row['class_id']].append(row)
+        weapon_paths={cls:path_map(rows,WEAPON_FIELDS) for cls,rows in by_class.items()}
     selected_queries=[]
     for key,op in operands.items():
         selected_queries.append(request(key[0],op['generation'],weapon_paths[op['generation']['class_id']].values()))
@@ -278,10 +351,9 @@ def main(argv=None):
         if key is None:return None
         op=operands[key];state=weapon_state.get(key,{})
         owner=state.get('m_hOwnerEntity');parent=state.get('m_hParent')
-        io.require(owner==op['pawn_wire'] or parent==op['pawn_wire'],'Source active weapon lacks matching ownership/parent link')
         io.require(state.get('m_hOuter',op['handle'])==op['handle'],'Source weapon self handle differs')
         return dict(tick=key[0],handle=op['handle'],generation=op['generation'],fields=state,
-                    ownership_verified=True,full_generation_verified=True)
+                    ownership_verified=op['pawn_wire'] in (owner,parent),full_generation_verified=True)
     # Engine class spelling is not an item-name table (e.g. incendiary versus
     # incgrenade). Resolve exceptional spellings through actual item IDs and
     # the installed inherited item schema instead of adding class aliases.
@@ -302,13 +374,9 @@ def main(argv=None):
     actions=[]
     for row in bound:
         event=row['event'];current=witness(row['current_operand']);previous=witness(row['previous_operand'])
-        choices=[(label,item) for label,item in (('completed_event_packet',current),('predecessor_packet',previous))
-                 if item and (event['name']!='weapon_fire' or matches(item,event['keys']['weapon']))]
-        if current and previous and current['handle']==previous['handle']:
-            choices=[x for x in choices if x[0]=='completed_event_packet']
-        if event['name']!='weapon_fire':choices=[x for x in choices if x[0]=='completed_event_packet']
+        choices=action_operands(event,current,previous,matches)
         if len(choices)!=1:
-            unresolved.append(dict(event=event,reason='Action operand is absent or ambiguous across the source packet boundary',current=current,previous=previous));continue
+            unresolved.append(dict(event=event,reason='No unique owned action operand across the source packet boundary',current=current,previous=previous));continue
         phase,weapon=choices[0]
         actions.append(dict(kind=event['name'],tick=event['tick'],event=event,
             pawn_wire=row['pawn_wire'],pawn_generation=row['pawn'],controller_generation=row['controller'],
@@ -360,7 +428,7 @@ def main(argv=None):
     for row in changes:
         tick=int(row['tick']);pawn=int(row['pawn_entity']);handle=int(row['handle'])
         if tick<seed:continue
-        generation=lifecycle_at(life,pawn,tick)
+        generation=generation_at(pawn,tick)
         io.require(generation and generation['class_name']=='CCSPlayerPawn','Timeline source pawn lifetime missing')
         observations.append(dict(tick=tick,pawn=pawn,pawn_wire=pawn|(generation['serial']<<14),handle=handle,restore_point=False,
             origin='source_weapon_timeline',weapon_class=row['weapon_class'],subclass_id=row['subclass_id']))
@@ -378,7 +446,7 @@ def main(argv=None):
         handle=hold['handle']
         if handle==0xffffff:
             hold['weapon_generation']=None;continue
-        generation=lifecycle_at(life,handle&16383,hold['start'])
+        generation=generation_at(handle&16383,hold['start'])
         if not generation or generation['serial']!=handle>>14:
             unresolved_holds.append(dict(pawn=hold['pawn'],start=hold['start'],handle=handle,
                                          reason='Source active handle has no matching resident generation'))
@@ -391,6 +459,7 @@ def main(argv=None):
         io.require(len(matches)==1 and matches[0]['handle']==action['weapon']['handle'],
                    'Reconciled source hold timeline disagrees with an audited action operand')
     tools.check_unchanged()
+    for ref in extra_tools.values():io.require(io.pin(ref['path'])==ref,'Source tool changed during extraction')
     source_only=dict(schema='legacy-source-action-intents.v1',producer=io.pin(__file__),source=source,
         toolset=tools.receipt(),origin=origin,interval=interval,first_observed_packet=first,last_packet=packets[-1],
         checkpoints=checkpoints,roster=roster,opening=opening,actions=actions,unresolved_actions=unresolved,
@@ -403,6 +472,7 @@ def main(argv=None):
         source_unchanged=pin_demo(args.source)==source,full_raw_field_exports_retained=False,
         candidate_unchanged=not args.candidate or pin_demo(args.candidate)==candidate,
         legacy_opening_animation_qualified=False,native_execution=False,conversion_qualified=False,promoted=False)
+    if extra_tools:source_only['extra_tools']=extra_tools
     (args.out/'intents.json').write_text(json.dumps(source_only,indent=2)+'\n')
     print(json.dumps(dict(events=len(events),bound=len(actions),unresolved=len(unresolved),
                          holds=len(holds),unresolved_hold_generations=len(unresolved_holds),

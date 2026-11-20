@@ -11,13 +11,16 @@ import json
 import os
 from pathlib import Path
 import subprocess
+from contextlib import closing, nullcontext
+from itertools import groupby
 
 from .current_capture_2000938 import destination_dockcase_v1 as io
 from .current_toolset_v1 import Toolset
 from .demo_file_io_v1 import pin_demo
 from .dockcase_output_path_v1 import fresh_directory
-from .extract_legacy_action_intents_v1 import actual_clocks,path_map,scalar,lifecycle_at
+from .extract_legacy_action_intents_v1 import actual_clocks,path_map,scalar,lifecycle_at,serializer_paths
 from .plan_source_weapon_probes_v1 import class_and_packet_index
+from .stream_entity_audit_v1 import read_json_lines,run,write_query_groups
 from .timing_signal_deltas_v1 import SignalDeltas,canonical_sample,expand_signals
 
 
@@ -30,6 +33,8 @@ WEAPON=('m_hOuter','m_hOwnerEntity','m_hParent','m_iItemDefinitionIndex','m_nSub
     'm_nNextSecondaryAttackTick','m_flNextSecondaryAttackTickRatio','m_flTimeSilencerSwitchComplete',
     'm_bPinPulled','m_fThrowTime','m_flThrowStrength','m_bRedraw','m_bStartedArming','m_fArmedTime','m_bBombPlacedAnimation')
 
+SOURCE_TIMING_JSON_LIMIT=32*1024**2
+
 
 def role(handle,pawn,weapon,pawn_wire):
     alive=pawn.get('m_iHealth',0)>0 and pawn.get('m_lifeState')==0
@@ -41,8 +46,18 @@ def role(handle,pawn,weapon,pawn_wire):
 def main(argv=None):
     p=argparse.ArgumentParser(description=__doc__,allow_abbrev=False)
     p.add_argument('--intents',type=Path,required=True);p.add_argument('--out',type=Path,required=True)
+    p.add_argument('--resident-auditor',type=Path,help='Use the single-pass resident-field reader')
+    p.add_argument('--resident-auditor-sha256')
     args=p.parse_args(argv);fresh_directory(args.out)
-    ref,source=io.document(args.intents)
+    io.require(bool(args.resident_auditor)==bool(args.resident_auditor_sha256),
+        'Resident auditor path and digest must be supplied together')
+    resident_auditor=io.pin(args.resident_auditor) if args.resident_auditor else None
+    if resident_auditor:
+        io.require(resident_auditor['sha256']==args.resident_auditor_sha256.upper(), 'Resident auditor changed')
+    ref,source=io.document(args.intents,maximum=SOURCE_TIMING_JSON_LIMIT)
+    schema_reader=source.get('extra_tools',{}).get('schema_reader')
+    if schema_reader:
+        io.require(io.pin(schema_reader['path'])==schema_reader,'Source serializer reader changed')
     io.require(source['schema']=='legacy-source-action-intents.v1'
         and pin_demo(source['source']['path'])==source['source'] and not source['unresolved_hold_generations'],
         'Unchanged exact-generation original inputs required')
@@ -83,8 +98,16 @@ def main(argv=None):
         for h in intervals:
             if h['weapon_generation']:
                 g=h['weapon_generation'];discoveries.setdefault(g['class_id'],request(h['start'],g['entity'],g['serial'],g['class_id'],[]))
-    rows=audit(list(discoveries.values()))
-    maps={cls:path_map([r for r in rows if r['class_id']==cls],WEAPON) for cls in discoveries}
+    if schema_reader:
+        class_names={cls:name for name,cls in classes.items()}
+        maps={cls:serializer_paths(schema_reader['path'],source['source']['path'],class_names[cls],WEAPON)
+              for cls in discoveries}
+        required={'m_hOuter','m_hOwnerEntity','m_hParent','m_iItemDefinitionIndex','m_nSubclassID'}
+        io.require(all(required<=set(paths) for paths in maps.values()),
+                   'Source weapon ownership and identity serializer fields are absent')
+    else:
+        rows=audit(list(discoveries.values()))
+        maps={cls:path_map([r for r in rows if r['class_id']==cls],WEAPON) for cls in discoveries}
     if 'CC4'in classes and classes['CC4']in maps:
         io.require('m_bBombPlacedAnimation'in maps[classes['CC4']],'Source C4 placement field is absent')
     pawn_class=classes['CCSPlayerPawn'];one=next(iter(actors.values()))
@@ -92,31 +115,54 @@ def main(argv=None):
     io.require(set(PAWN)<=set(pm),'Original pawn timing flags are absent')
     decoders={cls:{tuple(path):name for name,path in mapping.items()} for cls,mapping in maps.items()}
     decoders[pawn_class]={tuple(path):name for name,path in pm.items()}
-    encoders={wire:SignalDeltas() for wire in actors};cursor={wire:0 for wire in actors}
+    encoders={wire:SignalDeltas() for wire in actors}
     roles=collections.Counter();unknown=collections.Counter();controller_links=collections.Counter()
     controller_conflicts=[];controller_conflict_count=0;snapshots=0;departures=collections.Counter()
-    for offset in range(0,len(ticks),128):
-        selected=ticks[offset:offset+128];queries={};active={};outgoing={}
-        for tick in selected:
-            for wire,actor in actors.items():
-                while holds[wire][cursor[wire]]['end']<tick:cursor[wire]+=1
-                h=holds[wire][cursor[wire]];active[tick,wire]=h
-                key=(tick,actor['pawn'],wire>>14,pawn_class)
-                queries[key]=request(*key,list(pm.values()))
-                if h['weapon_generation']:
-                    g=h['weapon_generation'];key=(tick,g['entity'],g['serial'],g['class_id'])
-                    queries[key]=request(*key,list(maps[g['class_id']].values()))
-                if tick==h['start'] and cursor[wire]>0:
-                    previous=holds[wire][cursor[wire]-1]
-                    if previous['weapon_generation']:
-                        old=previous['weapon_generation'];resident=lifecycle_at(life_by_entity[old['entity']],old['entity'],tick)
-                        present=resident is not None and all(resident[k]==old[k] for k in ('class_id','serial'))
-                        outgoing[tick,wire]=dict(handle=previous['handle'],generation=old,present=present)
-                        if present:
-                            key=(tick,old['entity'],old['serial'],old['class_id'])
-                            queries[key]=request(*key,list(maps[old['class_id']].values()))
+    batch_size=128
+
+    def plans():
+        cursor=dict.fromkeys(actors,0)
+        for offset in range(0,len(ticks),batch_size):
+            selected=ticks[offset:offset+batch_size];queries={};active={};outgoing={}
+            for tick in selected:
+                for wire,actor in actors.items():
+                    while holds[wire][cursor[wire]]['end']<tick:cursor[wire]+=1
+                    h=holds[wire][cursor[wire]];active[tick,wire]=h
+                    key=(tick,actor['pawn'],wire>>14,pawn_class)
+                    queries[key]=request(*key,list(pm.values()))
+                    if h['weapon_generation']:
+                        g=h['weapon_generation'];key=(tick,g['entity'],g['serial'],g['class_id'])
+                        queries[key]=request(*key,list(maps[g['class_id']].values()))
+                    if tick==h['start'] and cursor[wire]>0:
+                        previous=holds[wire][cursor[wire]-1]
+                        if previous['weapon_generation']:
+                            old=previous['weapon_generation'];resident=lifecycle_at(life_by_entity[old['entity']],old['entity'],tick)
+                            present=resident is not None and all(resident[k]==old[k] for k in ('class_id','serial'))
+                            outgoing[tick,wire]=dict(handle=previous['handle'],generation=old,present=present)
+                            if present:
+                                key=(tick,old['entity'],old['serial'],old['class_id'])
+                                queries[key]=request(*key,list(maps[old['class_id']].values()))
+            yield selected,queries,active,outgoing
+
+    stream_query=args.out/'resident-query.jsonl'
+    if resident_auditor:
+        with stream_query.open('x',encoding='utf-8') as query_stream:
+            write_query_groups(query_stream,(q for _,queries,_,_ in plans() for q in queries.values()))
+    def row_batches(reader):
+        if reader is None:
+            for selected,queries,active,outgoing in plans():
+                yield selected,active,outgoing,audit(list(queries.values()))
+        else:
+            batches={tick:offset//batch_size for offset,tick in enumerate(ticks)}
+            for expected,((selected,_,active,outgoing),(actual,rows)) in enumerate(
+                zip(plans(),groupby(reader,key=lambda row:batches[row['tick']]),strict=True)):
+                io.require(actual==expected,'Resident stream skipped or reordered a packet batch')
+                yield selected,active,outgoing,rows
+
+    def accept_batch(selected,active,outgoing,rows):
+        nonlocal controller_conflict_count,snapshots
         points=collections.defaultdict(dict)
-        for row in audit(list(queries.values())):
+        for row in rows:
             value=None if row['value']=='<absent/default>' else scalar(row['value'])
             name=decoders[row['class_id']][tuple(row['field_path'])]
             points[row['tick'],row['entity_id'],row['serial'],row['class_id']][name]=value
@@ -152,7 +198,17 @@ def main(argv=None):
                     else:departure.update(fields=previous_state,field_tick=previous_tick,role='deleted_predecessor')
                     io.require(record is not None and 'handle' in record,'Departure has no matching active-handle change')
                     record['outgoing']=departure;departures[departure['role']]+=1
-        if offset//128%12==11:print(json.dumps(dict(audited_packet_ticks=offset+len(selected))),flush=True)
+    context=(closing(run([str(args.resident_auditor),source['source']['path'],str(stream_query)],
+        args.out/'resident-audit.log',timeout=900,decode=read_json_lines)) if resident_auditor else nullcontext())
+    audited=0
+    with context as reader:
+        for batch,(selected,active,outgoing,rows) in enumerate(row_batches(reader),1):
+            accept_batch(selected,active,outgoing,rows);audited+=len(selected)
+            if batch%12==0:print(json.dumps(dict(audited_packet_ticks=audited)),flush=True)
+    io.require(audited==len(ticks),'Resident timing extraction ended before the last packet')
+    if resident_auditor:
+        io.require(io.pin(args.resident_auditor)==resident_auditor,'Resident auditor changed')
+        audit_batches+=1
     outputs=[]
     for wire,encoder in encoders.items():
         digest=hashlib.sha256()
@@ -161,14 +217,18 @@ def main(argv=None):
         io.require(digest.digest()==encoder.digest.digest(),'Sparse source signal roundtrip differs')
         actor=actors[wire];data=dict(schema='legacy-actor-timing-signals.v1',actor=actor,
             changes=encoder.records,observed_samples=encoder.samples,source_digest=encoder.digest.hexdigest().upper())
-        raw=(json.dumps(data,indent=2)+'\n').encode();io.require(len(raw)<=2*1024**2,'Bounded actor signal file required')
+        raw=(json.dumps(data,indent=2)+'\n').encode()
+        io.require(len(raw)<=SOURCE_TIMING_JSON_LIMIT,'Bounded actor signal file required')
         path=args.out/(str(actor['pawn'])+'-'+str(wire>>14)+'.json');path.write_bytes(raw)
         outputs.append(dict(actor=actor,signals=io.pin(path),observed_samples=encoder.samples,
                             change_records=len(encoder.records),source_digest=data['source_digest']))
     tools.check_unchanged();io.require(pin_demo(source['source']['path'])==source['source'],'Original changed')
-    io.ordinary_path(batch_query,(args.out,))
-    subprocess.run(['powershell.exe','-NoProfile','-Command','Remove-Item -LiteralPath $env:TIMING_SIGNAL_QUERY -ErrorAction Stop'],
-        env={**os.environ,'TIMING_SIGNAL_QUERY':str(batch_query)},check=True,capture_output=True)
+    if schema_reader:
+        io.require(io.pin(schema_reader['path'])==schema_reader,'Source serializer reader changed')
+    for query_path in (batch_query,stream_query) if resident_auditor else (batch_query,):
+        io.ordinary_path(query_path,(args.out,))
+        subprocess.run(['powershell.exe','-NoProfile','-Command','Remove-Item -LiteralPath $env:TIMING_SIGNAL_QUERY -ErrorAction Stop'],
+            env={**os.environ,'TIMING_SIGNAL_QUERY':str(query_path)},check=True,capture_output=True)
     result=dict(schema='legacy-timing-signals.v1',producer=io.pin(__file__),intents=ref,source=source['source'],
         origin=origin,interval=source['interval'],observed_ticks=ticks,checkpoints=checkpoints,actors=outputs,
         source_field_paths=dict(pawn=pm,weapons={str(k):v for k,v in maps.items()}),
@@ -181,8 +241,11 @@ def main(argv=None):
         full_raw_field_exports_retained=False,batch_query_removed=not batch_query.exists(),
         source_unchanged=True,native_execution=False,conversion_qualified=False,promoted=False,
         dependencies=[io.pin(Path(__file__).with_name(n)) for n in ('timing_signal_deltas_v1.py','extract_legacy_action_intents_v1.py')])
+    if resident_auditor:
+        result.update(resident_auditor=resident_auditor,stream_query_removed=not stream_query.exists())
+    if schema_reader:result['schema_reader']=schema_reader
     manifest=args.out/'signals.json';encoded=(json.dumps(result,indent=2)+'\n').encode()
-    io.require(len(encoded)<=2*1024**2,'Bounded source timing manifest required');manifest.write_bytes(encoded)
+    io.require(len(encoded)<=SOURCE_TIMING_JSON_LIMIT,'Bounded source timing manifest required');manifest.write_bytes(encoded)
     print(json.dumps(dict(manifest=io.pin(manifest),snapshots=snapshots,roles=dict(roles),
                          change_records=sum(x['change_records'] for x in outputs),controller_conflicts=controller_conflict_count,
                          controller_links=dict(controller_links),departures=dict(departures))))

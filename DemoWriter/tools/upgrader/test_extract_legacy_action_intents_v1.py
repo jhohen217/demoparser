@@ -1,11 +1,43 @@
 import unittest
+from unittest.mock import patch
 
 from .extract_legacy_action_intents_v1 import (
-    class_matches_token,event_projection,hold_intervals,lifecycle_at,path_map,predecessor_packet,scalar,
+    action_operands,audit_query_batches,class_matches_token,event_projection,hold_intervals,lifecycle_at,
+    path_map,predecessor_packet,scalar,serializer_paths,
 )
 
 
 class LegacyActionIntentsTests(unittest.TestCase):
+    def test_serializer_discovery_includes_fields_missing_from_a_resident_sample(self):
+        schema=(b'CWeaponGalilAR.m_hOwnerEntity\t[2]\r\n'
+                b'CWeaponGalilAR.CBodyComponentBaseAnimGraph.m_hParent\t[4, 6]\r\n'
+                b'CWeaponGalilAR.m_iItemDefinitionIndex\t[80]\r\n')
+        with patch('subprocess.check_output',return_value=schema) as reader:
+            self.assertEqual(serializer_paths('writer','original.dem','CWeaponGalilAR',
+                ('m_hOwnerEntity','m_hParent','m_iItemDefinitionIndex')),
+                {'m_hOwnerEntity':[2],'m_hParent':[4,6],'m_iItemDefinitionIndex':[80]})
+        reader.assert_called_once_with(['writer','class-paths','original.dem','--class','CWeaponGalilAR'],timeout=90)
+
+    def test_resident_query_batches_preserve_exact_order_and_field_paths(self):
+        queries = [dict(tick=3, field_paths=[[1], [2]]), dict(tick=4, field_paths=[]),
+                   dict(tick=4, field_paths=[[3]]), dict(tick=5, field_paths=[[1], [4]])]
+        self.assertEqual(list(audit_query_batches(queries, field_budget=1026)), [queries[:2], queries[2:]])
+        self.assertEqual(list(audit_query_batches([])), [])
+
+    def test_detached_active_handle_can_only_bind_to_an_owned_fire_predecessor(self):
+        fire = dict(name='weapon_fire', keys={'weapon': 'weapon_smokegrenade'})
+        previous = dict(handle=170, owner=814, ownership_verified=True)
+        detached = dict(handle=170, owner=0xffffff, ownership_verified=False)
+        transferred = dict(handle=171, owner=13, ownership_verified=False)
+        def matches(item, token):
+            return token == 'weapon_smokegrenade'
+
+        for current in (detached, transferred):
+            self.assertEqual(action_operands(fire,current,previous,matches), [('predecessor_packet',previous)])
+            self.assertEqual(action_operands(dict(name='weapon_reload'),current,previous,matches), [])
+        self.assertEqual(action_operands(fire,previous,previous,matches), [('completed_event_packet',previous)])
+        self.assertEqual(action_operands(fire,detached,None,matches), [])
+
     def test_first_observed_action_has_no_future_predecessor(self):
         self.assertIsNone(predecessor_packet([2,3,5],2))
         self.assertEqual(predecessor_packet([2,3,5],5),3)

@@ -1,6 +1,8 @@
 """Consume entity-auditor JSON arrays without retaining a full raw export."""
 import codecs
+import itertools
 import json
+from operator import itemgetter
 import subprocess
 import threading
 
@@ -39,7 +41,22 @@ def rows(stream, *, maximum=64*1024**2, item_limit=2*1024**2, chunk_size=65536):
         buffer+=text_decoder.decode(block,final=eof)
 
 
-def run(command, error_path, *, timeout=120):
+def read_json_lines(stream, *, row_limit=2*1024**2):
+    while line := stream.readline(row_limit+1):
+        if len(line)>row_limit or not line.endswith(b'\n'):
+            raise ValueError('Oversize or incomplete resident audit row')
+        row=json.loads(line)
+        if not isinstance(row,dict):raise ValueError('Resident audit row must be an object')
+        yield row
+
+
+def write_query_groups(stream,queries):
+    """Write an ordered iterator without materializing a match-wide query list."""
+    for _,group in itertools.groupby(queries,key=itemgetter('tick')):
+        stream.write(json.dumps(dict(queries=list(group)),separators=(',',':'))+'\n')
+
+
+def run(command, error_path, *, timeout=120, decode=rows):
     """A deadline kills only this owned auditor; errors never leave it running."""
     expired=threading.Event()
     with error_path.open('wb') as error_stream:
@@ -49,7 +66,7 @@ def run(command, error_path, *, timeout=120):
             if process.poll() is None:process.kill()
         timer=threading.Timer(timeout,expire);timer.daemon=True;timer.start()
         try:
-            yield from rows(process.stdout)
+            yield from decode(process.stdout)
             code=process.wait()
             if expired.is_set():raise ValueError('Owned entity audit timed out')
             if code:

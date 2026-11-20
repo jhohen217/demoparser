@@ -38,7 +38,6 @@ def ordinary_path(path, roots):
 
 def opened(path, maximum=MAX_FILE, *, keep=False, roots=None):
     require(type(maximum) is int and 0 < maximum <= MAX_FILE, 'Bounded file read required')
-    require(not keep or maximum <= 2*1024**2, 'JSON allocation limited to 2 MiB')
     path = ordinary_path(path, (ROOT, GAME, BUNDLE, SCRATCH, LEGACY_SCRATCH, HISTORICAL_PUBLIC_SCRATCH) if roots is None else roots)
     digest, total, chunks = hashlib.sha256(), 0, []
     with path.open('rb') as stream:
@@ -78,8 +77,8 @@ def unique_pairs(pairs):
     return result
 
 
-def document(path):
-    ref, raw = opened(path, 2*1024**2, keep=True)
+def document(path, *, maximum=2*1024**2):
+    ref, raw = opened(path, maximum, keep=True)
     value = json.loads(raw, object_pairs_hook=unique_pairs,
                        parse_constant=lambda _: (_ for _ in ()).throw(ValueError('Nonfinite JSON')))
     return ref, value
