@@ -1,0 +1,224 @@
+{
+  "schema": "continuous-r22-aim-full-progress.2000947.v1",
+  "installed_build": 2000947,
+  "goal_status": "active",
+  "full_objective_unchanged": true,
+  "baseline": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-body-window-precache-2000947-v1\\candidate.dem",
+    "bytes": 19608066,
+    "sha256": "3F81A9DB42D27B1C482A16C436EBDE65EF91819223AB08CFDA08AA46F42D599C"
+  },
+  "candidate": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-aim-full-candidate-2000947-v3\\candidate.dem",
+    "bytes": 23511841,
+    "sha256": "74527938315ACC66E9C5254D51678287F838E950B08E3A5EB95B8F03D2D89BC7"
+  },
+  "evidence": {
+    "construction": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-aim-full-candidate-2000947-v3\\result.json",
+      "bytes": 28015,
+      "sha256": "73C9F7C57EB7D4FC0CA1D70C554CF536B27F2A7672A9C8CB1E7E511776ABF8CA"
+    },
+    "emission": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-aim-cache-emission-plan-2000947-v1\\result.json",
+      "bytes": 27374,
+      "sha256": "BCCD3EA12182F4B27BA816D5ACC602F6003F234A411ACB834949C203D98CBCC2"
+    },
+    "native": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-aim-full-native-2000947-v1\\comparison.json",
+      "bytes": 65865,
+      "sha256": "CFA30C84B5966811F5202AB96AF8E4DB4768A4C4BD191938FB298301C7FAE67F"
+    },
+    "initial_native": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-aim-full-native-2000947-v1\\comparison-initial.json",
+      "bytes": 37854,
+      "sha256": "D000A09BC723ED4F16946663ABB5561112EFFCB4A08D13EEFB781206C8EAB5D4"
+    },
+    "retention": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-aim-full-native-2000947-v1\\scratch-retention.json",
+      "bytes": 18816,
+      "sha256": "3DA41AB2F70FC56F6F125946C0ED1745363DF71542B7E569EFD3E448CF72C502"
+    },
+    "original_warning_inventory": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-aim-cohort-native-2000947-v1\\resource-warning-controls.json",
+      "bytes": 8569,
+      "sha256": "675DE25E88C0E961FCB1F001F0D0086AEF1876EBC9A8BE0E4BB87B8A51B2E542"
+    },
+    "full_packet_roundtrip": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-aim-full-candidate-2000947-v3\\roundtrip.log",
+      "bytes": 115,
+      "sha256": "04599D5293E6A8045671575AAD77272D5899DCC6B7736BA5A852B12CEFCFAF09"
+    }
+  },
+  "source_files": [
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\build_continuous_aim_candidate_v1.py",
+      "bytes": 19084,
+      "sha256": "D7857B28207559E90B9A447119BCA87C9D1114F4F5D24D12E60A3B89E80D23A8"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\audit_continuous_aim_playback_v1.py",
+      "bytes": 14570,
+      "sha256": "5C69BF0A4D00123A075FB0A6789FD34D55D3458006B4931349654DCFE98DC084"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\test_build_continuous_aim_candidate_v1.py",
+      "bytes": 2018,
+      "sha256": "C73C923B3DA846994780A801F3B61707BBD70369142C390260B6B97B1A139BA5"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\capture_readonly_aim_through_checkpoint_2000947_v1.py",
+      "bytes": 4025,
+      "sha256": "69263C0B382DF9D5DC5FBAE9E02489D3B234747EFD4E6D33B3277F05267B1DF4"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\capture_readonly_aim_from_checkpoint_2000947_v1.py",
+      "bytes": 3433,
+      "sha256": "17BD20D92C99264498B644C489D801C46EABFD42676E3B8B5211E84B37D2AB9E"
+    }
+  ],
+  "emission": {
+    "high1_labels": 33259,
+    "retained_original_living_recipes": 8387,
+    "scheduled_scalars": 1354341,
+    "version_readbacks": 33276,
+    "checkpoint_label": 3841,
+    "checkpoint_high1_pawns": 6,
+    "boundary_readback_count": 57,
+    "changed_frame_kinds": {
+      "7": 6158,
+      "13": 1
+    },
+    "restored_low2": 3,
+    "unchanged_zero_resets": 8,
+    "complementary_wire_digest": {
+      "sha256": "D237A9A3096AC5675837C2DA92C97DB2A799E1E1794CFD76C34B14B49CD24208",
+      "field_keys": 634431,
+      "field_writes": 634672,
+      "packet_tick_blocks": 6567
+    },
+    "events_preserved": 768
+  },
+  "verified_unchanged_pose_rows": 32401,
+  "closed_native_runs": 6,
+  "native_exact_task_vector_reads": 21,
+  "exact_and_resumed_seek_labels": [
+    1,
+    833,
+    835,
+    1281,
+    1285,
+    2893,
+    2947,
+    3039,
+    3045,
+    3100,
+    3170,
+    3188,
+    3230,
+    3840,
+    3841,
+    3842,
+    5529,
+    5585,
+    6051,
+    6200
+  ],
+  "native_playback_1x_ended": true,
+  "direct_seek_833_initial_clock_moved": true,
+  "direct_seek_repeat_all_clocks_stable": true,
+  "matched_direct_vs_stepped_pose_labels": 0,
+  "matched_checkpoint_entry_label": 3876,
+  "checkpoint_comparison": {
+    "matched_clock": true,
+    "both_pause_clocks_stable": true,
+    "matched_graph_epoch": true,
+    "matched_context_epoch": true,
+    "equal_cache_locals": true,
+    "pawn": {
+      "model": "agents/models/tm_phoenix/tm_phoenix.vmdl",
+      "bones": 86,
+      "world_root_distance": 0.0,
+      "world_root_rotation_degrees": 0.0,
+      "complete_world_records_identical": false,
+      "maximum_relative_distance": {
+        "name": "root_motion",
+        "relative_distance": 0.0,
+        "relative_rotation_degrees": 0.0
+      },
+      "maximum_relative_rotation": {
+        "name": "arm_upper_R_TWIST1",
+        "relative_distance": 0.0,
+        "relative_rotation_degrees": 3.3110570461814085e-05
+      },
+      "binds": [
+        {
+          "name": "hand_L",
+          "relative_distance": 0.0,
+          "relative_rotation_degrees": 0.0
+        },
+        {
+          "name": "hand_R",
+          "relative_distance": 0.0,
+          "relative_rotation_degrees": 0.0
+        },
+        {
+          "name": "wpn",
+          "relative_distance": 0.0,
+          "relative_rotation_degrees": 0.0
+        }
+      ]
+    },
+    "weapon": {
+      "model": "weapons/models/awp/weapon_snip_awp.vmdl",
+      "bones": 7,
+      "world_root_distance": 0.010096522918791718,
+      "world_root_rotation_degrees": 0.35294795526172096,
+      "complete_world_records_identical": false,
+      "maximum_relative_distance": {
+        "name": "bolt_action",
+        "relative_distance": 5.042931830559848e-05,
+        "relative_rotation_degrees": 1.7075472925031877e-06
+      },
+      "maximum_relative_rotation": {
+        "name": "clip",
+        "relative_distance": 2.5291530600660555e-05,
+        "relative_rotation_degrees": 2.4148365394514667e-06
+      },
+      "binds": [
+        {
+          "name": "ag1_hand_r",
+          "relative_distance": 4.4345375510343126e-05,
+          "relative_rotation_degrees": 0.0
+        }
+      ]
+    }
+  },
+  "matched_checkpoint_native_tick": 140543,
+  "matched_checkpoint_native_time": 2195.984375,
+  "resource_warning_count": 30,
+  "resource_warning_paths_unchanged": true,
+  "completed_focused_tests": 37,
+  "scratch_file_count_removed": 74,
+  "scratch_removed_bytes": 640057981.0,
+  "scratch_candidate_aliases_retired": [
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-aim-full-candidate-2000947-v1\\candidate.dem",
+      "bytes": 23511841,
+      "sha256": "74527938315ACC66E9C5254D51678287F838E950B08E3A5EB95B8F03D2D89BC7"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-aim-full-candidate-2000947-v2\\candidate.dem",
+      "bytes": 23511841,
+      "sha256": "74527938315ACC66E9C5254D51678287F838E950B08E3A5EB95B8F03D2D89BC7"
+    }
+  ],
+  "frames_saved": 0,
+  "promotion_pending": true,
+  "conversion_qualified": false,
+  "next_work": [
+    "Recover the unresolved scalar history and cache-entry gaps on the original source without reducing the ten-pawn scope.",
+    "Qualify continuous body and attachment seams using genuine controls at matched native clocks, including first person, weapons, recoil and retained low2 boundaries.",
+    "Resolve presentation and lighting, run independent 14055 Nuke matches, and integrate the qualified conversion into upgrade_demo.py."
+  ]
+}
