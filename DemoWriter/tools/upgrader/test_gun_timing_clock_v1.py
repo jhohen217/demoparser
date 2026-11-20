@@ -5,6 +5,7 @@ from .gun_timing_clock_v1 import GunTimingClock,ReloadDuringReturnClock
 from .source_action_timing_v1 import LinearClipTransitionClock
 from .build_viewmodel_draw_timing_v1 import fraction_time
 from .network_anim_timing_v1 import decode
+from .ssg08_timing_clock_v1 import StockSSG08TimingClock
 from .test_source_action_timing_v1 import gun_fixture
 
 
@@ -82,6 +83,11 @@ class GunTimingClockTests(unittest.TestCase):
         with self.assertRaises(ValueError):clock.advance(1549,action='reload')
         with self.assertRaises(ValueError):clock.snapshot()
         with self.assertRaises(ValueError):clock.advance(1549,action='fire')
+
+    def test_ssg08_clock_refuses_an_unqualified_weapon(self):
+        root,graph,_=gun_fixture()
+        with self.assertRaisesRegex(ValueError,'Stock SSG 08 weapon required'):
+            StockSSG08TimingClock(root,graph,{},'weapon_fiveseven')
 
 
 if __name__=='__main__':unittest.main()

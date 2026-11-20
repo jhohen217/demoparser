@@ -1,3 +1,14 @@
+# Stock SSG 08 scope return and opening knife gap census
+
+The 32,444 timing gaps in the independent v6 trace include 14,108 at match opening. Five economy knives cover all of those opening gaps. The source has the ordered spawn, equip and pickup events and matching initial weapon handles and clocks. The five default-knife openings already have a current-client seed. Economy-knife controls still need to establish the first evaluation and starting timestamp at spawn. The existing after-spawn controls cover draw, attack and idle behavior. See `independent-timing-gap-openings-2000948-v1.json` on Dockcase.
+
+The stock SSG 08 graph selects node 348 through the installed inverse of `weapon_is_legacy_model`. An accepted zoom while the shot clock is active ends that clock on the same tick. It preserves the previous output and advances the existing compiled return to idle. The scope timestamp still follows the verified 0.3-second secondary lock. The new clock extends the existing gun clock without changing any of the 27 pinned dependencies of the public v6 trace.
+
+The earlier recording matches all 790 scored stock timing vectors and gameplay states with the scope-return rule. A fresh held-out SourceTV recording matches all 816 scored rows. With the rule disabled, the same replays disagree on 50 and 47 rows respectively. Eleven accepted zoom timestamps match exactly, including five during an active shot. The recordings exclude the six incoming draw packets from this single-weapon test because those packets also carry the outgoing graph. The shortest held-out zoom request had no corresponding accepted input in the recorded packets. The owned client closed cleanly with zero saved frames. The duplicate planning CSV was removed.
+
+The proof is `ssg08-stock-scope-return-heldout-reference-2000948-v1/proof-v3.json` (SHA256 `812AEB5C4908AD948B82AD1C73CD9E3FEE1D9258BD64DDD991D883826C828AEC`). Thirty-two focused tests passed. The source and converted selectors still need to bind the stock and legacy branches across the older item generations. No converted coverage count or current candidate changes in this step.
+
+
 # Public full-match rebuild from the original Nuke demo
 
 `upgrade_demo.py --weapon-timing` rebuilt the independent protocol-14055/header-10231 Nuke match from its original recording. The run reused the pinned source timing trace and built the base from scratch. The map audit found 414 legacy window references and the writer applied 224 create and checkpoint model writes. Readback found zero remaining references to those window models. The public route also repaired 12 class baselines, redirected the 65 weapon registrations and removed the 24 obsolete registrations. Its base is byte-identical to the earlier separately prepared base.
