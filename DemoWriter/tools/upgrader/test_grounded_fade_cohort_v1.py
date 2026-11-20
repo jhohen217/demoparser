@@ -4,10 +4,38 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from .apply_grounded_fade_cohort_v1 import early_rejoin, source_stop, verify_frames
+from .apply_grounded_fade_cohort_v1 import deferred_rejoin, direction_handoff, early_rejoin, source_stop, verify_frames
 
 
 class GroundedFadeCohortTests(unittest.TestCase):
+    def test_deferred_rejoin_preserves_the_full_turn_and_stays_within_cap(self):
+        first = 100
+        phases = [(k*1200)%65536 for k in range(100)]
+        for offset in (8000,-8000):
+            values, restore, policy = deferred_rejoin(phases,offset,first,120,151)
+            self.assertEqual(restore,150)
+            self.assertEqual(values[:21],[offset]*21)
+            self.assertEqual(values[50:],[0]*50)
+            self.assertTrue(all(abs(b-a)<=400 for a,b in zip(values,values[1:])))
+            self.assertLess(abs(values[21]-values[20]),400)
+            self.assertLess(abs(values[50]-values[49]),400)
+            self.assertGreaterEqual(policy['capacity_counts'],abs(offset))
+        with self.assertRaisesRegex(ValueError,'cadence budget'):
+            deferred_rejoin(phases,13000,first,120,151)
+
+    def test_handoff_uses_source_heading_and_gait_roles(self):
+        old = [(r,'rifle') for r in ('run_n','walk_n','run_nw')]
+        new = [(r,'rifle') for r in ('run_ne','walk_n','run_n')]
+        first = 100
+        prefixes = [(None,old)]*8 + [(None,new)]*10
+        trace = {'rows':[dict(source_tick=t,position_velocity=[x,180,0],source_eye=110,source_body=110)
+                         for t,x in zip(range(102,112),range(-135,-35,10))]}
+        result = direction_handoff(trace,prefixes,first)
+        self.assertEqual((result['tick'],result['protected_through']),(106,109))
+        trace['rows'][-3]['source_eye'] = 125
+        with self.assertRaisesRegex(ValueError,'direction handoff'):
+            direction_handoff(trace,prefixes,first)
+
     def test_source_trajectories_distinguish_axis_and_planted_stops(self):
         def samples(deltas):
             return {'samples':[dict(tick=t,position_delta=xy,flags=1,weapon=7)

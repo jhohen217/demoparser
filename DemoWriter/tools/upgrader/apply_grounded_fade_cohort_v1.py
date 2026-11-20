@@ -3,6 +3,7 @@
 import argparse
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
+from fractions import Fraction
 import json
 import math
 import mmap
@@ -96,7 +97,63 @@ def early_rejoin(phases, offset, first, deadline):
     raise ValueError('Supported cadence does not reach recorded phase before the source stop')
 
 
-def fresh_window(outcome, projection, mapping, class_id, trajectory=None):
+def direction_handoff(trace, prefixes, first):
+    """Find a run-direction swap during a source turn with little view movement."""
+    samples = {r['source_tick']:r for r in trace['rows']}
+    matches = []
+    for tick in sorted(samples):
+        if not all(t in samples for t in range(tick-2,tick+4)):
+            continue
+        offset = tick-first+2
+        before, after = (set(prefixes[i][1]) for i in (offset-1,offset))
+        if len(before)!=3 or len(after)!=3 or len(before & after)!=2:
+            continue
+        outgoing, = before-after
+        incoming, = after-before
+        if outgoing[1]!=incoming[1] or not all(role.startswith('run_') for role,_ in (outgoing,incoming)):
+            continue
+        a,b = samples[tick-2],samples[tick+3]
+        vectors = [a['position_velocity'],b['position_velocity']]
+        if not all(v is not None and math.hypot(*v[:2])>=160 for v in vectors):
+            continue
+        heading = [math.degrees(math.atan2(v[1],v[0])) for v in vectors]
+        turn = abs((heading[1]-heading[0]+180)%360-180)
+        yaw_changes = [abs((b[field]-a[field]+180)%360-180) for field in ('source_eye','source_body')]
+        if turn>=8 and max(yaw_changes)<=3:
+            matches.append(dict(tick=tick,protected_through=tick+3,heading_change_degrees=turn,
+                                eye_change_degrees=yaw_changes[0],body_change_degrees=yaw_changes[1],
+                                outgoing=outgoing[0],incoming=incoming[0]))
+    io.require(len(matches)==1,'One source-observed running direction handoff required')
+    return matches[0]
+
+
+def deferred_rejoin(phases, offset, first, hold, deadline):
+    """Spend bounded phase correction after a held turn, with tapered cadence at both ends."""
+    ramp, denominator = 3,3
+    restore = deadline-1
+    io.require(first<hold<restore<first+len(phases) and restore-hold>=2*ramp,
+               'Deferred phase rejoin requires room for the bounded cadence ramp')
+    signed = (offset+32768)%65536-32768
+    strides = [(b-a)%65536 for a,b in zip(phases,phases[1:])]
+    io.require(signed and all(0<stride<2048 for stride in strides),'One advancing gait phase required')
+    weights = [(strides[t-first-1]//denominator)*min(t-hold,restore+1-t,ramp)//ramp
+               for t in range(hold+1,restore+1)]
+    capacity = sum(weights)
+    io.require(capacity>=abs(signed),'Deferred correction exceeds the recorded cadence budget')
+    offsets = [signed]*(hold-first+1)
+    accumulated = 0
+    for weight in weights:
+        accumulated += weight
+        offsets.append(signed-round(signed*Fraction(accumulated,capacity)))
+    offsets.extend([0]*(len(phases)-len(offsets)))
+    io.require(offsets[restore-first]==0 and all(abs(b-a)<=s//denominator
+               for a,b,s in zip(offsets,offsets[1:],strides)),
+               'Deferred phase rejoin exceeds the cadence limit')
+    return offsets,restore,dict(source_stop=deadline,phase_restored_at=restore,
+                                cadence_denominator=denominator,capacity_counts=capacity,ramp_ticks=ramp)
+
+
+def fresh_window(outcome, projection, mapping, class_id, trajectory=None, turn_trace=None):
     first, stop, edge = outcome['first'], outcome['rejoin'], projection['edge']
     rows = [pose_row(row) for row in projection['rows'] if first-2 <= row['tick'] <= stop]
     io.require([r['tick'] for r in rows] == list(range(first-2,stop+1)) and
@@ -116,7 +173,12 @@ def fresh_window(outcome, projection, mapping, class_id, trajectory=None):
         io.require(all(r['weapon']==outcome['weapon'] and first<r['tick']<stop
                        for r in trajectory['samples']), 'Source stop must be inside the exact held phase window')
         cut, kind = source_stop(trajectory,outcome['fade_first'])
-        offsets,edit_stop,adaptation = early_rejoin(phases[2:],offset,first,cut)
+        if turn_trace is None:
+            offsets,edit_stop,adaptation = early_rejoin(phases[2:],offset,first,cut)
+        else:
+            handoff = direction_handoff(turn_trace,prefixes,first)
+            offsets,edit_stop,adaptation = deferred_rejoin(phases[2:],offset,first,handoff['protected_through'],cut)
+            adaptation['direction_handoff'] = handoff
         adaptation['kind'] = kind
     before, after, writes, _, restored = publications(
         rows,recipes,prefixes,offsets,edge=edge,edit_stop=edit_stop,class_id=class_id,context=context)
@@ -162,12 +224,26 @@ def verify_frames(parent, candidate, windows):
     return changes
 
 
+def compare_ordinary_scope(base, candidate, labels):
+    diff = 0
+    with Path(base['path']).open('rb') as a, candidate.open('rb') as b, \
+            mmap.mmap(a.fileno(),0,access=mmap.ACCESS_READ) as left, mmap.mmap(b.fileno(),0,access=mmap.ACCESS_READ) as right:
+        for old,new in zip(wire.frames(left),wire.frames(right),strict=True):
+            io.require((old[1]&~64,old[2])==(new[1]&~64,new[2]),'Predecessor frame order changed')
+            if old[4]!=new[4]:
+                io.require(old[1]&~64==7 and old[2] in labels,'Adaptation changed an unrelated publication')
+                diff += 1
+    io.require(diff and pin_demo(base['path'])==base,'Exact predecessor comparison required')
+    return diff
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__,allow_abbrev=False)
     for name in ('phase-plan','source-clock','writer','out'):
         parser.add_argument('--'+name,type=Path,required=True)
     parser.add_argument('--retain',type=Path,action='append',default=[])
     parser.add_argument('--source-stops',type=Path,help='Source-observed stops for an early phase-rejoin diagnostic')
+    parser.add_argument('--turn-trace',type=Path,help='Source turn to preserve before rejoining the recorded phase')
     parser.add_argument('--audit-existing',action='store_true')
     args = parser.parse_args()
     if args.audit_existing:
@@ -219,6 +295,20 @@ def main():
             io.require(len(matches)==1 and matches[0] not in retained_keys and matches[0] not in trajectories,
                        'Each source stop must identify one new, previously measured carry')
             trajectories[matches[0]] = route
+    turn_ref = turn_predecessor_ref = turn_predecessor = turn = turn_key = None
+    if args.turn_trace:
+        turn_ref,turn = document(args.turn_trace)
+        turn_predecessor_ref,turn_predecessor = document(turn['cohort']['path'])
+        matches = [k for k in trajectories if all(carried[k]['first']<r['source_tick']<carried[k]['rejoin']
+                                                  for r in turn['rows'])]
+        io.require(len(matches)==1 and turn['rows'] and turn['source']==source and
+                   turn['collection']==collection_ref and turn['resources']==mapping_ref and
+                   turn_predecessor_ref==turn['cohort'] and
+                   turn_predecessor['source_stop_comparison']['motion']==motion_ref and
+                   turn_predecessor['source_stop_comparison']['fixed_cohort']==baseline_ref and
+                   pin_demo(turn_predecessor['candidate']['path'])==turn_predecessor['candidate'],
+                   'Exact source turn and early-rejoin predecessor required')
+        turn_key = matches[0]
     pending = [dict(row,disposition='shape_candidate') for k,row in carried.items()
                if k not in retained_keys or k in rederive]
     for row in pending:
@@ -257,7 +347,8 @@ def main():
         queries = confirm_source(tools,schemareader,dict(source=source,demo=parent),pending,proof_dir)
         io.require(all(row['disposition'] == 'source_confirmed' for row in pending),'Source recheck failed')
         dump(recheck,dict(phase_plan=plan_ref,keys=[key(row) for row in pending],queries=queries))
-    compiled = {key(row):fresh_window(row,projections[key(row)],mapping,class_id,trajectories.get(key(row)))
+    compiled = {key(row):fresh_window(row,projections[key(row)],mapping,class_id,trajectories.get(key(row)),
+                                     turn if key(row)==turn_key else None)
                 for row in pending}
     io.require(all(compiled[key(part)]['writes'] == part['writes']
                    for part in retained_parts if key(part) in rederive),
@@ -312,18 +403,16 @@ def main():
     comparison = None
     if baseline_cohort:
         refs.extend((motion_ref,baseline_ref,recheck_ref))
-        base = baseline_cohort['candidate']
-        differences = 0
         scoped = {t for k in trajectories for t in range(compiled[k]['first'],compiled[k]['stop']+1)}
-        with Path(base['path']).open('rb') as a, candidate.open('rb') as b, \
-                mmap.mmap(a.fileno(),0,access=mmap.ACCESS_READ) as left, mmap.mmap(b.fileno(),0,access=mmap.ACCESS_READ) as right:
-            for old,new in zip(wire.frames(left),wire.frames(right),strict=True):
-                io.require((old[1]&~64,old[2])==(new[1]&~64,new[2]),'Fixed-cohort frame order changed')
-                if old[4]!=new[4]:
-                    io.require(old[1]&~64==7 and old[2] in scoped,'Source stop changed an unrelated publication')
-                    differences += 1
-        io.require(differences and pin_demo(base['path'])==base,'Exact fixed-phase comparison required')
-        comparison = dict(fixed_cohort=baseline_ref,motion=motion_ref,changed_ordinary_frames=differences)
+        comparison = dict(fixed_cohort=baseline_ref,motion=motion_ref,
+                          changed_ordinary_frames=compare_ordinary_scope(baseline_cohort['candidate'],candidate,scoped))
+    turn_comparison = None
+    if turn_predecessor:
+        refs.extend((turn_ref,turn_predecessor_ref))
+        row = compiled[turn_key]
+        scoped = range(row['first'],row['stop']+1)
+        turn_comparison = dict(trace=turn_ref,early_cohort=turn_predecessor_ref,
+                               changed_ordinary_frames=compare_ordinary_scope(turn_predecessor['candidate'],candidate,scoped))
     io.require(all(io.pin(ref['path']) == ref for ref in refs) and
                all(pin_demo(ref['path']) == ref for ref in (source,parent,output,*(p['candidate'] for p in retained_parts))),
                'Cohort input changed during the build')
@@ -332,7 +421,7 @@ def main():
     print(dump(args.out/'result.json',dict(schema='grounded-fade-cohort.v1',producer=io.pin(__file__),
             parent=parent,original=source,candidate=output,schedule=schedule_ref,phase_plan=plan_ref,
             source_clock=proof_ref,dependencies=refs,components=components,retained_frames_byte_exact=True,
-            source_stop_comparison=comparison,
+            source_stop_comparison=comparison,source_turn_comparison=turn_comparison,
             checks=dict(frame_count=frames,changed_frames=changed,events_preserved=len(original_events),
                         parent_outside_windows_byte_exact=True,parent=baseline,candidate=edited),
             promoted=False)),flush=True)

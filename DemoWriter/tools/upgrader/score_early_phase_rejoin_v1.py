@@ -20,6 +20,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__,allow_abbrev=False)
     for name in ('cohort','parent-native','fixed-native','early-native','out'):
         parser.add_argument('--'+name,type=Path,required=True)
+    parser.add_argument('--turn-reference',type=Path,help='Native observations of the prior early rejoin')
     args = parser.parse_args()
     early_ref, early = document(args.cohort)
     fixed_ref, fixed = document(early['source_stop_comparison']['fixed_cohort']['path'])
@@ -30,6 +31,14 @@ def main():
     refs['fixed'], previous = observed(args.fixed_native,fixed['candidate'],fixed_ref)
     refs['early'], edited = observed(args.early_native,early['candidate'],early_ref)
     parts = {key(r):r for r in early['components'] if 'source_stop_adaptation' in r}
+    earlier = {}
+    turn = early.get('source_turn_comparison')
+    io.require(bool(turn)==bool(args.turn_reference),'Deferred turn requires its measured early predecessor')
+    if turn:
+        prior_ref,prior = document(turn['early_cohort']['path'])
+        io.require(prior_ref==turn['early_cohort'],'Exact early-rejoin predecessor required')
+        refs['prior_early'],earlier = observed(args.turn_reference,prior['candidate'],prior_ref)
+        parts = {k:r for k,r in parts.items() if 'direction_handoff' in r['source_stop_adaptation']}
     io.require(edited.keys()==parts.keys() and parts.keys() <= previous.keys() & parent.keys(),
                'Every adapted window needs matched original and fixed references')
     cases = []
@@ -41,13 +50,22 @@ def main():
         io.require(rows['plan']==parent[k]['plan']==previous[k]['plan'] and base.keys()==new.keys()==old.keys(),
                    'Paired native source and cadence must match')
         measures = dict(parent=base,fixed=old,early=new)
+        extra = {}
+        if turn:
+            io.require(earlier[k]['plan']==rows['plan'],'Early predecessor observed a different source window')
+            measures['prior_early'] = earlier[k]['rows']
+            hold = adaptation['direction_handoff']
+            protected = sorted(t for t in new if t<=hold['protected_through']+1)
+            extra = dict(against_early=change_metrics(measures['prior_early'],new,part['first'],part['stop']),
+                         through_handoff=differences({t:old[t] for t in protected},{t:new[t] for t in protected}),
+                         direction_handoff_steps=local_steps(measures,hold['tick'],hold['protected_through']+1))
         after = sorted(t for t in new if t>=restore+4)
         cases.append(dict(pawn=k[0],first=k[1],last=part['stop'],adaptation=adaptation,
                           against_original=change_metrics(base,new,part['first'],part['stop']),
                           against_fixed=change_metrics(old,new,part['first'],part['stop']),
                           rejoin_steps=local_steps(measures,restore-1,restore+3),
                           source_stop_steps=local_steps(measures,cut,cut+2),
-                          after_rejoin=differences({t:base[t] for t in after},{t:new[t] for t in after})))
+                          after_rejoin=differences({t:base[t] for t in after},{t:new[t] for t in after}),**extra))
     io.ordinary_path(args.out.parent,(io.SCRATCH,))
     print(dump(args.out,dict(schema='early-phase-rejoin-native-comparison.v1',producer=io.pin(__file__),
                             cohort=early_ref,fixed_cohort=fixed_ref,native=refs,cases=cases)),flush=True)
