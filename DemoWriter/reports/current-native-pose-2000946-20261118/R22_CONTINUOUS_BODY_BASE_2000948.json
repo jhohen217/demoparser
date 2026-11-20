@@ -1,0 +1,37 @@
+{
+  "schema": "r22-continuous-body-and-weapon-timing-validation.2000948.v1",
+  "prepared_base": {
+    "path": "D:/demoparser/.scratch/demo-upgrader/r22-continuous-body-checked-base-2000948-v1/receipt.json",
+    "sha256": "271C70EA8BC1E731D44AF8D06A1E5F81B7A57D6AD9D0819601B5B7B1553BE357",
+    "recoil_ticks_verified": 275,
+    "class_model_baselines_repaired": 14,
+    "asset_paths_replaced": 73,
+    "obsolete_registrations_removed": 24
+  },
+  "timing_receipt": {
+    "path": "D:/demoparser/.scratch/demo-upgrader/r22-continuous-body-timing-2000948-v1/pilot.json",
+    "sha256": "08DFF68649DBA8A26A5E19BB41125B4FD570E4B11055B4052AC1544F69E69B4D"
+  },
+  "candidate": {
+    "path": "D:/demoparser/.scratch/demo-upgrader/r22-continuous-body-timing-2000948-v1/pilot.dem",
+    "sha256": "E37324B8F5786F2D52FA31926D93C562FEB20535B9CDB480EBE5FE6734A3A915"
+  },
+  "offline_checks": {
+    "original_events_unchanged": 768,
+    "resident_timing_fields_verified": 216766,
+    "observed_actor_vectors_checked": 65660,
+    "observed_living_actor_ticks_rebuilt": 41491,
+    "byte_exact_packet_roundtrips": 6578,
+    "ambient_cube_serializer_binding": true,
+    "temporary_schedule_and_queries_retired": true
+  },
+  "resident_body_recipe_audit": {
+    "path": "D:/demoparser/.scratch/demo-upgrader/r22-continuous-body-timing-recipes-2000948-v2/result.json",
+    "sha256": "33DE7F5C8284A41F8FA6D7CCA02C38B7D3A8FFCACF757CAAF71B99F9B6D7BCED",
+    "living_recipes_equal_to_rebuild": 41646,
+    "audit_uses_pinned_encoding_context": true,
+    "retired_final_pose_csv_bytes": 1855244
+  },
+  "scope": "The latest asset repairs and bounded weapon timing writes preserve the serialized continuous-body recipes. Installed low2 table agreement, physical seams, full native playback and rendered lighting require independent checks.",
+  "promoted": false
+}

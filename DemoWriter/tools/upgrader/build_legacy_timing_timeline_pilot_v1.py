@@ -113,15 +113,16 @@ def external_timing_base(receipt, signals):
         io.require(receipt['events']['identical_order_and_values']
                    and receipt['structural']['exit_code'] == receipt['packet_roundtrip']['exit_code'] == 0,
                    'Public upgrade verification did not pass')
-    elif receipt['schema'] == 'independent-nuke-baseline-complete-candidate.2000948.v1':
+    elif receipt['schema'] in ('independent-nuke-baseline-complete-candidate.2000948.v1',
+                               'continuous-body-checked-timing-base.v1'):
         for check in ('structural', 'packet_roundtrip'):
             proof = receipt['checks'][check]
             io.require(proof['exit_code'] == 0 and proof['command'][-1] == base['path']
-                       and io.pin(proof['log']['path']) == proof['log'], 'Independent base proof changed: '+check)
+                       and io.pin(proof['log']['path']) == proof['log'], 'Prepared base proof changed: '+check)
         events = event_rows(Path(signals['source']['path']))
         io.require(len(events) == receipt['preserved_game_events']
                    and event_rows(Path(base['path'])) == events,
-                   'Independent base events differ from the original')
+                   'Prepared base events differ from the original')
     else:
         raise ValueError('Unrecognized public base receipt')
     io.require(pin_demo(base['path']) == base, 'Public upgrade output changed')
@@ -144,7 +145,7 @@ def main(argv=None):
     bases.add_argument('--rebuilt-base-receipt', type=Path,
                        help='Use a checked continuous-body rebuild as the timing target')
     bases.add_argument('--external-base-receipt', type=Path,
-                       help='Use a checked public conversion of the same original demo')
+                       help='Use a checked public conversion or prepared body rebuild of the same original demo')
     p.add_argument('--reference-timing-receipt', type=Path,
                    help='Bind a retained timing trace to the audited run that consumed it')
     a=p.parse_args(argv); fresh_directory(a.out)

@@ -30,6 +30,8 @@ def main(argv=None):
         parser.add_argument('--' + name, type=Path, required=True)
     parser.add_argument('--actions', type=Path)
     parser.add_argument('--history-plan', type=Path)
+    parser.add_argument('--recorded-context', action='store_true',
+                        help='Check byte preservation using the context pinned by the original rebuild')
     args = parser.parse_args(argv)
     fresh_directory(args.out)
     rebuild_ref, rebuilt = document(args.rebuild)
@@ -42,7 +44,15 @@ def main(argv=None):
     demo = pin_demo(args.demo)
     clocks = [(row['label'], row['server_tick']) for row in encoded['clock']]
     dict_clock = dict(clocks)
-    mapping = ResourceIndexMap.current()
+    if args.recorded_context:
+        io.require(not args.actions and not args.history_plan,
+                   'Installed resource bindings are required for action history')
+        mapping_ref, mapping_doc = document(Path(rebuilt['resource_map']['path']))
+        io.require(mapping_ref == rebuilt['resource_map'], 'Recorded recipe resource map changed')
+        mapping = ResourceIndexMap(mapping_doc)
+        mapping.reference = mapping_ref
+    else:
+        mapping = ResourceIndexMap.current()
     context = dict(mapping.context(2), recipe_version=2)
     io.require(context == rebuilt['context'] and mapping.reference == rebuilt['resource_map'],
                'Exact rebuilt resource context required')
@@ -194,6 +204,7 @@ def main(argv=None):
     receipt = dict(schema='continuous-body-recipe-role-audit.v1', producer=io.pin(__file__), demo=demo,
                    rebuild=rebuild_ref, encoded=encoded_ref, original=original_ref, actors=actors,
                    all_living_recipes_byte_exact=True, temporary_pose_export=io.pin(raw), history_inputs=dependencies,
+                   recorded_resource_context_only=args.recorded_context, resource_map=mapping.reference,
                    aim_axis_comparison='Compare draft recoil-adjusted Aim and original raw eye angles against the EXE. Both use the same decoded converted wire body angle and publication label.',
                    aim_changes_applied=False, conversion_qualified=False)
     output = args.out / 'result.json'

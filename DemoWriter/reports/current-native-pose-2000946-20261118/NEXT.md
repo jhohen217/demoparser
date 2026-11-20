@@ -18,6 +18,8 @@ The v6 trace requires a dense reload edge, matching attack locks and corroborati
 
 The installed 2000948 controls match all four native reload-start timestamps per weapon, including three partial magazines and one empty magazine for each. The combined control completed its MP9 sequence before its switch to the AWP selected the wrong model. A standalone AWP control completed and passed. The audit scores the MP9 recording through its completed sequence. Both clients closed cleanly and saved zero frames. Native validation of the converted v6 demo remains pending.
 
+The r22 continuous-body rebuild now passes through the current recoil, class model, precache and bounded weapon-timing stages. The repaired demo preserves all 768 events and all 41,646 rebuilt living body recipes. The readback checks 216,766 timing writes and all 65,660 observed actor vectors. All 6,578 packets round-trip and both ambient-cube fields are present. The offline recipe comparison uses the exact encoding context from the rebuild. Installed resource order, native seams and rendering still require their own measurements. See `R22_CONTINUOUS_BODY_BASE_2000948.json`.
+
 ---
 
 # Full-match weapon timing application on CS2 2000948
