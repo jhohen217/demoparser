@@ -1,3 +1,19 @@
+# First continuous Aim cache read on CS2 build 2000947
+
+The source projection reproduced all ten living actor digests and 33,355 admitted scalar publications. It found 117 first-read candidates following three cache-independent publications. Every candidate has at least one modeled difference in the four common Aim fields across the six scanned labels. Pawn 177 at the MP9-to-knife switch has three entry labels whose common fields exactly match the existing recipes.
+
+The probe adds high1 Aim fields on labels 2274–2280 and selects slot 7. The first three labels have hand weight 255. At the first dependent recipe on label 2277, the source model supplies weight 242 with a clear hand flag. The writer restores version 2 at 2281, verifies 4,290 subsequent pose rows and preserves all 768 events. The paired control changes only the six-bit cache ID on label 2277, from 7 to 8, and restores the selected ID at 2278.
+
+Prediction-1 native playback confirms that slot 7 contains non-reference transforms at entry, before the first dependent recipe and after it. A direct seek to label 2277 and ordinary steps to that label produce identical post-evaluation cache bytes. The seek lands on global tick 138945 and the stepped phase lands on 138944. The left hand differs by 1.415 units. The low2 baseline reproduces that exact left-hand difference at the two different clock phases. Slot 7 is also present at the observed low2 restoration label.
+
+The matched stepped controls read global tick 138944 at time 2171.0. Selecting slot 8 preserves the old slot 7 content from label 2276 and creates a different post-evaluation pose in slot 8. The sampled pawn positions and weapon transforms match those of the seeded arm. The largest pawn rotation difference is below 0.00003 degrees. The seeded replay repeats the prior stepped pose records exactly. The phase-matched low2 and high1 samples also agree in pawn positions. Frame-level input consumption and pose parity at arbitrary seeks still require separate evidence.
+
+Seven sessions produced 14 exact native recipe reads. All owned clients closed normally and restored FPS and prediction controls. No frames were saved. Thirty-five tests passed. Cleanup retired 10 temporary files totaling 10,458,235 bytes. The checkpoint is `R22_CONTINUOUS_CACHE_PROGRESS_2000947.json`.
+
+Qualify wider high1 coverage by source history, matching native endpoint clocks for cache-dependent blends, and measure checkpoint and graph-epoch behavior. Preserve the measured seek-phase differences. Complete the body, legacy recoil, weapon and presentation work, independent 14055 Nuke demos and integration in `upgrade_demo.py`.
+
+---
+
 # Continuous weapon draw playback on CS2 build 2000947
 
 Seven owned prediction-1 sessions produced 4,555 numeric observations across 13 continuous windows. The r22 AK attachment offset appears during 1× playback and in every slower run. The exact paused seek measured about 32 units at label 409. During 0.25× playback the baseline peaks at 31.29 units and the subtype probe peaks at 31.22. In every r22 AK window, all samples from label 420 through 431 are below 0.21 units. The 1× runs skipped labels 409 and 410. Both slower baselines and the subtype probe cover every label in the focus window.

@@ -1,0 +1,595 @@
+{
+  "schema": "r22-continuous-aim-cache-progress.2000947.v1",
+  "build": 2000947,
+  "prediction_mode": 1,
+  "evidence": {
+    "build": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-cache-probe-2000947-v1\\result.json",
+      "bytes": 22747,
+      "sha256": "D24E267A34AEF67466494964F67DC0A678C877B82227EEF75A63DC706EB05301"
+    },
+    "unseeded_control_build": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-cache-unseeded-2000947-v1\\result.json",
+      "bytes": 3367,
+      "sha256": "F661FAC31020988CB6A92367CEB0B46A501EC92F0554A24716251A9ADEFA1674"
+    },
+    "entry_and_seek_audit": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-cache-native-2000947-v1\\comparison.json",
+      "bytes": 74097,
+      "sha256": "479EB987632933F0C69445B160CC103E87F93EA22AF7884431EEC6D9B91E52B3"
+    },
+    "matched_cache_id_audit": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-cache-id-native-2000947-v1\\comparison.json",
+      "bytes": 42800,
+      "sha256": "23C659AAD9B69519D0534D05DDF0EFB89EADE8694DC594B5828E8EE27AA9F391"
+    },
+    "retention": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-cache-id-native-2000947-v1\\scratch-retention.json",
+      "bytes": 2745,
+      "sha256": "6D128A2D0B53D6A1E7D98860FA69226AB908232238359718FABC7DEE9008097A"
+    }
+  },
+  "native_runs": {
+    "cold-first-read": {
+      "ref": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-cache-native-2000947-v1\\cold-first-read\\result.json",
+        "bytes": 91201,
+        "sha256": "BD94A90601CD7FFD211BAD763E4271DEB8B220D80FDF23DCB5086896AA358FDB"
+      },
+      "labels": [
+        2277
+      ],
+      "exit_code": 0,
+      "restored": true
+    },
+    "cold-around": {
+      "ref": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-cache-native-2000947-v1\\cold-around\\result.json",
+        "bytes": 411891,
+        "sha256": "79DDDB0F7B7A6A979F057C964A230BEDAED3D39E8BF8CC022DC266EDCA67BDC4"
+      },
+      "labels": [
+        2273,
+        2274,
+        2276,
+        2278,
+        2281
+      ],
+      "exit_code": 0,
+      "restored": true
+    },
+    "warm": {
+      "ref": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-cache-native-2000947-v1\\warm\\result.json",
+        "bytes": 374894,
+        "sha256": "C13686A69D16D6B1FBD836F9365CB385B5A75399ACAECDCB7BC3E77330DF4DFB"
+      },
+      "labels": [
+        2274,
+        2276,
+        2277,
+        2278
+      ],
+      "exit_code": 0,
+      "restored": true
+    },
+    "baseline": {
+      "ref": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-cache-native-2000947-v1\\baseline\\result.json",
+        "bytes": 86855,
+        "sha256": "B8FBE124D0A845B538F1F8800203B7485379CA3492EF019D6557D5AFE311301B"
+      },
+      "labels": [
+        2277
+      ],
+      "exit_code": 0,
+      "restored": true
+    },
+    "seeded": {
+      "ref": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-cache-id-native-2000947-v1\\seeded\\result.json",
+        "bytes": 102972,
+        "sha256": "21F27FAEA0C88A8C828CA270678E0AF6824CF6CCB063833B3B4DEF237B59C931"
+      },
+      "labels": [
+        2277
+      ],
+      "exit_code": 0,
+      "restored": true
+    },
+    "unseeded": {
+      "ref": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-cache-id-native-2000947-v1\\unseeded\\result.json",
+        "bytes": 107248,
+        "sha256": "97A6151E474CB01483F846B3FAA54CD5465F4FDA5F6C8DCA69AE9A6D7470AC8C"
+      },
+      "labels": [
+        2277
+      ],
+      "exit_code": 0,
+      "restored": true
+    },
+    "baseline-warm": {
+      "ref": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-cache-id-native-2000947-v1\\baseline-warm\\result.json",
+        "bytes": 98806,
+        "sha256": "29BA997DADD558620C8B70B9232310B7D311FA186F5EABB5FD71E68149F4E131"
+      },
+      "labels": [
+        2277
+      ],
+      "exit_code": 0,
+      "restored": true
+    }
+  },
+  "exact_native_recipe_reads": 14,
+  "selection": {
+    "replayed_living_actor_histories": 10,
+    "admitted_scalar_publications": 33355,
+    "cache_read_entries_after_three_cache_independent_source_publications": 117,
+    "all_prefix_fields_match_at_all_six_labels": 0,
+    "chosen_actor": {
+      "controller": 5,
+      "controller_serial": 492,
+      "player": "MichaelS",
+      "steam_id": "76561198150015289",
+      "pawn": 177,
+      "pawn_wire": 2228401,
+      "team": 3
+    },
+    "first": 2274,
+    "first_read": 2277,
+    "last": 2280,
+    "restores_version2_at": 2281,
+    "cache_id": 7,
+    "unseeded_id": 8
+  },
+  "accepted_wire_checks": {
+    "edited_high1_recipes": 7,
+    "exact_original_event_count": 768,
+    "complete_post_restore_pose_rows": 4290,
+    "alternate_only_changes_cache_id": true,
+    "alternate_restored_at": 2278
+  },
+  "compared_cache_roles": {
+    "seeded": {
+      "runtime": {
+        "path": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\bin\\win64\\cs2.exe",
+        "bytes": 2968216,
+        "sha256": "3020E5EE5D625BEBB971E7A853ACF9BC3C70F77ADE540FFC2A04EE2669280BA2"
+      },
+      "graph_iteration": 1,
+      "context_iteration": 25,
+      "native_global_clock": [
+        138944,
+        2171.0
+      ],
+      "exact_native_wire": true,
+      "seed_slot": {
+        "present": true,
+        "populated": true,
+        "non_reference": true,
+        "status_hex": "07010100",
+        "primary_skeleton_present": true,
+        "bone_count": 75,
+        "pose_state_raw": 1,
+        "local_sha256": "29705B9FB34B9177126B9023A1E339974FF6378392F9F90B4C59C9B2B5EDC471",
+        "model_sha256": null,
+        "reference_sha256": "88481D96984B6160BD9D511AD5BAC8DB6EA6ABE01F803012A468A80AE9A2A97E",
+        "different_reference_bones": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73
+        ]
+      },
+      "alternate_slot": {
+        "present": false,
+        "populated": false,
+        "non_reference": false
+      },
+      "selected_cache_id": 7
+    },
+    "unseeded": {
+      "runtime": {
+        "path": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\bin\\win64\\cs2.exe",
+        "bytes": 2968216,
+        "sha256": "3020E5EE5D625BEBB971E7A853ACF9BC3C70F77ADE540FFC2A04EE2669280BA2"
+      },
+      "graph_iteration": 1,
+      "context_iteration": 25,
+      "native_global_clock": [
+        138944,
+        2171.0
+      ],
+      "exact_native_wire": true,
+      "seed_slot": {
+        "present": true,
+        "populated": true,
+        "non_reference": true,
+        "status_hex": "07010000",
+        "primary_skeleton_present": true,
+        "bone_count": 75,
+        "pose_state_raw": 1,
+        "local_sha256": "6C36D267363C4E2DA7A38FBA481A026D869C45AC1C6D4780B440479444374AF5",
+        "model_sha256": null,
+        "reference_sha256": "88481D96984B6160BD9D511AD5BAC8DB6EA6ABE01F803012A468A80AE9A2A97E",
+        "different_reference_bones": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73
+        ]
+      },
+      "alternate_slot": {
+        "present": true,
+        "populated": true,
+        "non_reference": true,
+        "status_hex": "08010100",
+        "primary_skeleton_present": true,
+        "bone_count": 75,
+        "pose_state_raw": 1,
+        "local_sha256": "E7F7DD47734E142EE178C3D01E4B566B73E5FDDA3107D5199638C3B83898815E",
+        "model_sha256": null,
+        "reference_sha256": "88481D96984B6160BD9D511AD5BAC8DB6EA6ABE01F803012A468A80AE9A2A97E",
+        "different_reference_bones": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73
+        ]
+      },
+      "selected_cache_id": 8
+    },
+    "baseline-warm": {
+      "runtime": {
+        "path": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\bin\\win64\\cs2.exe",
+        "bytes": 2968216,
+        "sha256": "3020E5EE5D625BEBB971E7A853ACF9BC3C70F77ADE540FFC2A04EE2669280BA2"
+      },
+      "graph_iteration": 1,
+      "context_iteration": 25,
+      "native_global_clock": [
+        138944,
+        2171.0
+      ],
+      "exact_native_wire": true,
+      "seed_slot": {
+        "present": false,
+        "populated": false,
+        "non_reference": false
+      },
+      "alternate_slot": {
+        "present": false,
+        "populated": false,
+        "non_reference": false
+      },
+      "selected_cache_id": null
+    },
+    "baseline-cold": {
+      "runtime": {
+        "path": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\bin\\win64\\cs2.exe",
+        "bytes": 2968216,
+        "sha256": "3020E5EE5D625BEBB971E7A853ACF9BC3C70F77ADE540FFC2A04EE2669280BA2"
+      },
+      "graph_iteration": 1,
+      "context_iteration": 25,
+      "native_global_clock": [
+        138945,
+        2171.010986328125
+      ],
+      "exact_native_wire": true,
+      "seed_slot": {
+        "present": false,
+        "populated": false,
+        "non_reference": false
+      },
+      "alternate_slot": {
+        "present": false,
+        "populated": false,
+        "non_reference": false
+      },
+      "selected_cache_id": null
+    }
+  },
+  "warm_vs_cold_first_read": {
+    "cache_bytes_equal": true,
+    "same_native_clock": false,
+    "warm_tick": 138944,
+    "cold_tick": 138945,
+    "hand_deltas": {
+      "hand_L": {
+        "name": "hand_L",
+        "relative_distance": 1.414943939997618,
+        "relative_rotation_degrees": 7.042815052858268
+      },
+      "hand_R": {
+        "name": "hand_R",
+        "relative_distance": 0.1335510587241121,
+        "relative_rotation_degrees": 0.4907351885208926
+      },
+      "wpn": {
+        "name": "wpn",
+        "relative_distance": 0.7675673050882239,
+        "relative_rotation_degrees": 1.315059939469474
+      }
+    },
+    "maximum_pawn_delta": {
+      "name": "finger_pinky_1_L",
+      "relative_distance": 1.6470332113353277,
+      "relative_rotation_degrees": 12.891956052079902
+    }
+  },
+  "paired_slot_control": {
+    "same_clock": true,
+    "previous_slot_retains_preceding_pose": true,
+    "matching_repeat_seeded_poses": true,
+    "selected_cache_bytes_equal": false,
+    "pawn_maximum_root_relative_distance": {
+      "name": "root_motion",
+      "relative_distance": 0.0,
+      "relative_rotation_degrees": 0.0
+    },
+    "pawn_maximum_root_relative_rotation": {
+      "name": "arm_upper_L_TWIST",
+      "relative_distance": 0.0,
+      "relative_rotation_degrees": 2.922850154468323e-05
+    },
+    "weapon_records_equal": true
+  },
+  "baseline_timing_control": {
+    "same_native_clock": false,
+    "hand_deltas": {
+      "hand_L": {
+        "name": "hand_L",
+        "relative_distance": 1.414943939997618,
+        "relative_rotation_degrees": 7.042815052858268
+      },
+      "hand_R": {
+        "name": "hand_R",
+        "relative_distance": 1.3439740771078947,
+        "relative_rotation_degrees": 4.942837666842493
+      },
+      "wpn": {
+        "name": "wpn",
+        "relative_distance": 1.8344458607759337,
+        "relative_rotation_degrees": 5.328117350422209
+      }
+    },
+    "maximum_pawn_delta": {
+      "name": "wpn",
+      "relative_distance": 1.8344458607759337,
+      "relative_rotation_degrees": 5.328117350422209
+    },
+    "same_phase_high1_vs_low2_position_distance": 0.0
+  },
+  "scope": "One source-proven MP9-to-knife switch on build 2000947. Exact-stepped playback and direct seek have different engine display clocks. Actual cache write and retained previous slot are distinguished independently of the final visible pose.",
+  "source_cache_window_qualified_for_native_observation": true,
+  "arbitrary_seek_pose_equivalence_qualified": false,
+  "dependent_output_pose_effect_in_this_slot_control": false,
+  "next_checks": [
+    "Use fixed native-step endpoint clocks for pose comparisons, and keep full seek phase differences measurable.",
+    "Expand source-proven high1 through more weapon switches and first dependent blends, including samples with a measurable cache effect. Qualify graph-epoch and checkpoint handling.",
+    "Complete independent 14055 Nuke demo checks, recoil, body, presentation and weapon behavior, and integrate the qualified pipeline into upgrade_demo.py."
+  ],
+  "focused_tests": 35,
+  "frames_saved": 0,
+  "conversion_qualified": false,
+  "promoted": false,
+  "scratch": {
+    "removed": 10,
+    "bytes": 10458235,
+    "refusals": 0,
+    "dockcase_free_bytes": 307900620800
+  }
+}
