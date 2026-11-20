@@ -1,3 +1,11 @@
+# r22 AWP HUD links on CS2 2000948
+
+On the repaired public r22 output, the AWP HUD proxy is parented to the HUD arms at the switch tick 624 and again at 636. Both first-person and chase observations pass on each tick. The separately recorded SAS AWP control has the same parent roles on both control ticks and in both cameras. Both recordings have three typed HUD weapon scenes and exactly one matches the held AWP. Those scene counts leave draw submission and third-person weapon alignment open.
+
+Both owned sessions closed with their settings restored and saved no frames. Eleven focused tests passed. Evidence is in `R22_AWP_HUD_PROBE_2000948.json`. This observation covers one r22 AWP draw. The independent AWP, knife identity, continuous attachment and lighting gates remain open.
+
+---
+
 # r22 loaded model bindings on CS2 2000948
 
 The public upgrader's repaired r22 candidate passes the paired native scene census at exact paused labels 64, 1549, 3502, 3841 and 6200. Across 2,238 model-scene observations, all non-null model bindings are named and resolved. There are zero `error.vmdl` names, anonymous or error-mask bindings, named unbound scenes, name mismatches, invalid bone counts or reader refusals. The same basic reader also captures both exact poses in the separate genuine control at labels 1967 and 1998.
