@@ -1,0 +1,37 @@
+{
+  "schema": "r22-c4-draw-drop-control.2000948.v1",
+  "build": 2000948,
+  "control": {
+    "path": "D:/demoparser/.scratch/demo-upgrader/r22-c4-draw-drop-control-2000948-v1/source-control.dem",
+    "bytes": 442238,
+    "sha256": "59B24C057D9D77B874C40EA2C7B722577071B6D0B48D9A8BDD07FDE0023848C6",
+    "window": [860, 1240],
+    "drop_ticks": [886, 1037, 1190],
+    "c4_draw_age_ticks": [9, 13, 17],
+    "outgoing_state": 1,
+    "incoming_ak_state": 11,
+    "full_vectors_exact": 381,
+    "gameplay_states_exact": 381,
+    "source_state_timestamp_checks": 370,
+    "native_recipe_bytes_used_as_inputs": false,
+    "native_gameplay_state_used_as_input": false,
+    "frames_saved": 0
+  },
+  "proof": {
+    "path": "D:/demoparser/.scratch/demo-upgrader/r22-c4-draw-drop-proof-2000948-v1/proof.json",
+    "sha256": "1E318CBB6BF20464977A492EED71B7A1ED34F67529BF5058EE04F5245A931D24"
+  },
+  "r22_trace": {
+    "path": "D:/demoparser/.scratch/demo-upgrader/r22-source-viewmodel-trace-2000948-v3/trace.json",
+    "sha256": "62F90DEE9C8557D6E7BFF9BF3705EEB6090100ACC2C3AEF80BC92FFC0AFB6EAD",
+    "changed_observed_rows": 1,
+    "pawn": 302,
+    "tick": 2739,
+    "incoming_timing_hex": "0000040000040001c7000000000000040217008019000000",
+    "built_living_actor_ticks": 41524,
+    "living_actor_ticks": 41679,
+    "remaining_gaps": 155,
+    "remaining_switch_context_gaps": 5
+  },
+  "scope": "Current-build native control and source-derived r22 trace coverage. The prior candidate's full playback evidence predates this additional row."
+}

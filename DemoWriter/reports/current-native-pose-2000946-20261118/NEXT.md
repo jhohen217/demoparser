@@ -6,6 +6,8 @@ The rebuilt r22 source trace covers 41,523 of 41,679 living actor-ticks. The 156
 
 The r22 candidate applies timing at 41,490 observed actor-ticks and reads back 216,768 written fields. All 768 events survive, and the packet comparison preserves every other network message and both checkpoint string-table snapshots. Plain CS2 plays the file to the end at 1× and passes 26 seek-and-resume checks plus five exact paused seeks. In-eye Tec-9 toggle measurements at 3840, 3841 and 3842 rise from 136, 79 and 115 pixels to 85,089, 83,416 and 78,987. The AWP at 636 also shows a visible change with the new timing. These samples measure the whole first-person layer. All owned clients closed and saved zero frames. The current r22 timing candidate and its build inputs are retained for additional body and presentation qualification. See `R22_CONTINUOUS_VIEWMODEL_2000948.json`.
 
+The C4 draw-drop control matches all 381 timing vectors and gameplay states, with 370 exact state timestamp checks. Across three C4 drops to the AK, the outgoing C4 state resets to 1 and the incoming draw vector has only its AK child. The refreshed r22 trace changes just pawn 302 at tick 2739 and raises coverage to 41,524 of 41,679 living actor-ticks. See `R22_C4_DRAW_DROP_2000948.json`. Five switch gaps remain. The knife idle variation precedes the switches at 2434, 2891 and 3249, and its return phase precedes the switch at 3036. At 5305 the player switches from a charging flashbang to the MP9. Those switches and the opening histories still need controls.
+
 ---
 
 # Source-derived Five-Seven timing on CS2 2000948

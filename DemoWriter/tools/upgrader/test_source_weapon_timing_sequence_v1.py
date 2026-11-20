@@ -1,5 +1,5 @@
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 from .source_weapon_timing_sequence_v1 import SourceWeaponTimingSequence
 from .test_source_action_timing_v1 import gun_fixture
@@ -26,6 +26,22 @@ def advance(sequence,tick=1,**values):
 
 
 class SourceWeaponTimingSequenceTests(unittest.TestCase):
+    def test_dropped_c4_draw_rule_only_applies_to_qualified_ak_switch(self):
+        sequence,_=fixture()
+        sequence.kind='c4'
+        sequence.clock=Mock()
+        sequence.clock.advance.return_value={'payload':b'embedded'}
+        for weapon,phase in [('weapon_m4a1','draw'),('weapon_ak47','draw_return'),('weapon_ak47','idle')]:
+            with self.subTest(weapon=weapon,phase=phase):
+                sequence.last={'phase':phase}
+                with self.assertRaisesRegex(ValueError,'Outgoing C4'):
+                    sequence._outgoing(11,'gun','dropped_outgoing',20000,None,weapon)
+        sequence.clock.advance.assert_not_called()
+        sequence.last={'phase':'draw'}
+        self.assertEqual(sequence._outgoing(11,'gun','dropped_outgoing',20000,None,'weapon_ak47'),
+                         (b'embedded','drop_embedded_c4_draw'))
+        sequence.clock.advance.assert_called_once_with(11)
+
     def test_reload_to_grenade_does_not_accept_an_unqualified_dropped_gun(self):
         sequence,profile=fixture()
         with patch('tools.upgrader.gun_timing_clock_v1.gun_action_profile',return_value=profile):

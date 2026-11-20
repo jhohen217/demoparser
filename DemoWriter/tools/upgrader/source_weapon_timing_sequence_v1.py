@@ -100,7 +100,7 @@ class SourceWeaponTimingSequence:
         return dict(tick=tick,phase=self.clock.phase,payload=data,current_time=self.clock.output_time,
                     gameplay_state=50 if tick>=self.clock.completion else 11)
 
-    def _outgoing(self,tick,incoming_kind,disposition,server_tick,incoming_strength):
+    def _outgoing(self,tick,incoming_kind,disposition,server_tick,incoming_strength,incoming_weapon):
         if disposition=='deleted_predecessor' and self.kind=='c4' and self.last['phase']=='plant' and incoming_kind=='gun':
             # The embedded C4 graph has no referenced branch to serialize at
             # the switch. The caller proves the exact deletion; no current C4
@@ -134,13 +134,16 @@ class SourceWeaponTimingSequence:
                   'restart_owned_'+self.kind+'_draw')
             return data,mode
         if self.kind=='c4':
-            if (disposition!='owned' or incoming_kind not in('gun','knife','grenade')
-                or self.last['phase']not in('draw','draw_return','idle')):
+            phase=self.last['phase']
+            owned_switch=disposition=='owned' and incoming_kind in ('gun','knife','grenade') and phase in ('draw','draw_return','idle')
+            draw_drop=disposition=='dropped_outgoing' and incoming_weapon=='weapon_ak47' and phase=='draw'
+            if not (owned_switch or draw_drop):
                 raise ValueError('Outgoing C4 phase/ownership needs native qualification')
             # Embedded C4 contributes no referenced child to the composed
             # vector. Advance its source clock once; the incoming graph owns
             # the root clock. Keep ownership/scalar handling explicit.
-            return self.clock.advance(tick)['payload'],'leave_embedded_c4_'+self.last['phase']
+            mode='drop_embedded_c4_draw' if draw_drop else 'leave_embedded_c4_'+phase
+            return self.clock.advance(tick)['payload'],mode
         if self.kind=='gun':
             if self.last['phase']=='draw_return' and incoming_kind in ('gun','knife','grenade','c4'):
                 return self.clock.advance(tick)['payload'],'continue_gun_draw_return'
@@ -206,7 +209,7 @@ class SourceWeaponTimingSequence:
                 if kind=='knife' and action is not None and seed!='knife_attack':
                     raise ValueError('Knife draw/switch coincides with an unqualified attack')
                 if self.handle is not None:
-                    payload,mode=self._outgoing(tick,kind,outgoing_disposition,server_tick,throw_strength)
+                    payload,mode=self._outgoing(tick,kind,outgoing_disposition,server_tick,throw_strength,weapon)
                     outgoing=(self.handle,tick,payload)
                 if seed!='draw_history' and seed_start_tick is not None:raise ValueError('Unexpected source history seed')
                 self.clock=self._new(weapon,kind,tick,seed,ammo,seed_start_tick,action,weapon_handle)
