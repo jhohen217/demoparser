@@ -13,11 +13,16 @@ def pin_demo(path,maximum=MAX_DEMO):
     path=Path(path)
     io.require(path.suffix.lower()=='.dem' and type(maximum) is int and 0<maximum<=MAX_DEMO,
                'Bounded DEMO file required')
+    return pin_large_file(path,maximum,kind='DEMO')
+
+
+def pin_large_file(path,maximum,*,kind='regular file'):
+    io.require(type(maximum) is int and 0<maximum<=MAX_DEMO,'Bounded streamed file required')
     roots=(io.ROOT,io.GAME,io.BUNDLE,io.SCRATCH,io.LEGACY_SCRATCH,io.HISTORICAL_PUBLIC_SCRATCH)
     path=io.ordinary_path(path,roots);digest=hashlib.sha256();total=0
     with path.open('rb') as stream:
         before=os.fstat(stream.fileno())
-        io.require(stat.S_ISREG(before.st_mode) and 0<before.st_size<=maximum,'Opened bounded DEMO required')
+        io.require(stat.S_ISREG(before.st_mode) and 0<before.st_size<=maximum,f'Opened bounded {kind} required')
         while total<before.st_size:
             block=stream.read(min(1024**2,before.st_size-total))
             io.require(block,'Truncated DEMO input');total+=len(block);digest.update(block)

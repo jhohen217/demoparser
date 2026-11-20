@@ -3,6 +3,7 @@ import io
 import json
 from bitarray.util import int2ba
 from .build_legacy_timing_timeline_pilot_v1 import timeline,Lifetimes,reset_disposition,verify_timing_packets,wire
+from .apply_bounded_timing_timeline_v1 import ABSENT, expectations, plans
 from .stream_entity_audit_v1 import rows
 from .current_capture_2000939.follow_observer_target_v1 import follow
 
@@ -105,6 +106,30 @@ class TimelinePilotTests(unittest.TestCase):
         self.assertFalse(life.present(3,(8,9,7)))
         self.assertFalse(life.present(4,(8,9,7)))
         self.assertTrue(life.present(4,(8,9,8)))
+
+    def test_full_match_opening_does_not_backdate_a_recipe_and_checkpoint_reseeds(self):
+        pawn, weapon, timing, active = (62, 9, 4), (18, 2, 1), (3, 1), (8,)
+        handle = weapon[0] | weapon[2] << 14
+        trace = dict(spans=[dict(start=2, end=4, status='built_pending_native', reason=None),
+                             dict(start=5, end=5, status='gap', reason='unknown')],
+                     recipes=[dict(tick=2, hex='0123', handle=handle, state=50, timestamp=1.5, outgoing_handle=None)])
+        change = dict(tick=2, handle=handle, weapon_reset=True, weapon={},
+                      pawn={'m_iHealth': 100, 'm_lifeState': 0})
+        life = Lifetimes([dict(tick=tick, entity=e, class_id=c, serial=s, kind='create', checkpoint=check)
+                          for tick, check in ((0, False), (4, True)) for e,c,s in (pawn, weapon)])
+        actor = (pawn, pawn[0] | pawn[2] << 14, trace, [change])
+        rows = list(plans([actor], [2,3,4,5], {0,4}, timing, active,
+                          {handle: (weapon, ((5,), (6,)), ((0,),))}, life))
+        self.assertEqual([r[0] for r in rows], [2,3,4,5])
+        first, second, checkpoint, reset = (r[4] for r in rows)
+        self.assertEqual(first, checkpoint)
+        self.assertEqual(first[pawn, timing], ('u32', 2))
+        self.assertNotIn((pawn, timing), second)
+        self.assertEqual(reset[pawn, timing], ('u32', 0))
+        self.assertIn(weapon, rows[-1][3])
+        checked = expectations(timing, reset, rows[-1][5])
+        self.assertEqual(checked[pawn, (*timing, 0)], ('absent', ABSENT))
+        self.assertEqual(checked[pawn, (*timing, 1)], ('absent', ABSENT))
 
 
 if __name__=='__main__':unittest.main()

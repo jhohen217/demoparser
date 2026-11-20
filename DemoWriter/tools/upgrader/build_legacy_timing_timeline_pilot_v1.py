@@ -17,7 +17,7 @@ from .demo_file_io_v1 import pin_demo
 from .dockcase_output_path_v1 import fresh_directory
 from .extract_legacy_action_intents_v1 import scalar, path_map, serializer_paths
 from .extract_legacy_timing_signals_v1 import SOURCE_TIMING_JSON_LIMIT
-from .external_cs2_upgrader_v1 import one_field, payload, wire, source_weapon_events
+from .external_cs2_upgrader_v1 import event_rows, one_field, payload, wire, source_weapon_events
 from .plan_source_weapon_probes_v1 import class_and_packet_index
 from .prove_source_draw_timing_v1 import timing_field
 from .build_viewmodel_draw_timing_v1 import f32
@@ -55,12 +55,22 @@ class Lifetimes:
             if r['checkpoint']:
                 if r['kind'] == 'create': self.checkpoints[r['tick']].add(identity)
             else: self.rows[r['entity']].append(r)
+        self.ordered_ticks = {}
+        for entity, rows in self.rows.items():
+            ticks = [r['tick'] for r in rows]
+            if all(a <= b for a, b in zip(ticks, ticks[1:])):
+                self.ordered_ticks[entity] = ticks
 
     def present(self, tick, identity):
         if tick in self.checkpoints and identity not in self.checkpoints[tick]: return False
-        rows = [r for r in self.rows[identity[0]] if r['tick'] <= tick]
-        if not rows: return False
-        last = rows[-1]
+        entity = identity[0]
+        rows = self.rows.get(entity, ())
+        if entity in self.ordered_ticks:
+            offset = bisect.bisect_right(self.ordered_ticks[entity], tick)
+            last = rows[offset-1] if offset else None
+        else:
+            last = next((r for r in reversed(rows) if r['tick'] <= tick), None)
+        if last is None: return False
         return last['kind'] == 'create' and (last['entity'],last['class_id'],last['serial']) == identity
 
 
@@ -95,13 +105,25 @@ def verify_timing_packets(data, signals):
 
 
 def external_timing_base(receipt, signals):
-    io.require(receipt['schema'] == 'external-cs2-upgrade.v1'
-               and receipt['source'] == signals['source']
-               and receipt['status'] == 'OFFLINE_CHECKED_CANDIDATE'
-               and receipt['events']['identical_order_and_values']
-               and receipt['structural']['exit_code'] == receipt['packet_roundtrip']['exit_code'] == 0,
+    io.require(receipt['source'] == signals['source']
+               and receipt['status'] == 'OFFLINE_CHECKED_CANDIDATE',
                'Checked public upgrade output for the same original required')
     base = receipt['output']
+    if receipt['schema'] == 'external-cs2-upgrade.v1':
+        io.require(receipt['events']['identical_order_and_values']
+                   and receipt['structural']['exit_code'] == receipt['packet_roundtrip']['exit_code'] == 0,
+                   'Public upgrade verification did not pass')
+    elif receipt['schema'] == 'independent-nuke-baseline-complete-candidate.2000948.v1':
+        for check in ('structural', 'packet_roundtrip'):
+            proof = receipt['checks'][check]
+            io.require(proof['exit_code'] == 0 and proof['command'][-1] == base['path']
+                       and io.pin(proof['log']['path']) == proof['log'], 'Independent base proof changed: '+check)
+        events = event_rows(Path(signals['source']['path']))
+        io.require(len(events) == receipt['preserved_game_events']
+                   and event_rows(Path(base['path'])) == events,
+                   'Independent base events differ from the original')
+    else:
+        raise ValueError('Unrecognized public base receipt')
     io.require(pin_demo(base['path']) == base, 'Public upgrade output changed')
     with Path(signals['source']['path']).open('rb') as stream, mmap.mmap(stream.fileno(), 0, access=mmap.ACCESS_READ) as data:
         original_order = verify_timing_packets(data, signals)
@@ -117,6 +139,7 @@ def main(argv=None):
     p.add_argument('--writer-sha256',required=True)
     p.add_argument('--resident-auditor',type=Path)
     p.add_argument('--resident-auditor-sha256')
+    p.add_argument('--bounded-schedule',action='store_true',help='Plan and verify writes in packet order')
     bases = p.add_mutually_exclusive_group()
     bases.add_argument('--rebuilt-base-receipt', type=Path,
                        help='Use a checked continuous-body rebuild as the timing target')
@@ -171,6 +194,14 @@ def main(argv=None):
     tools = Toolset(); classes, _ = class_and_packet_index(base['path'])
     pc, timing = timing_field(base['path']); checkpoints = set(signals['checkpoints'])
     life = Lifetimes(json.loads(subprocess.check_output([str(tools.tool('inspect-entity-events')),base['path']],timeout=60)))
+    if a.bounded_schedule:
+        from .apply_bounded_timing_timeline_v1 import apply_timeline
+        io.require(resident_auditor and schema_reader and external_receipt,
+                   'Bounded scheduling requires an exact resident auditor, source schema reader, and checked public base')
+        return apply_timeline(a.out, trace_pin=tr, trace=trace, signals=signals, base=base,
+                              writer=writer, resident_auditor=resident_auditor, schema_reader=schema_reader,
+                              external_receipt=external_receipt, tools=tools, classes=classes,
+                              pawn_class=pc, timing_path=timing, lifetimes=life)
     ticks = signals['observed_ticks']; io.require(ticks[0] == 1 and len(ticks) <= 10000, 'Bounded original timeline required')
     a.out.mkdir(); qp = a.out/'audit-query.json'; stream_qp=a.out/'audit-query.jsonl'
     audit_count = 0; duplicate_rows = 0
