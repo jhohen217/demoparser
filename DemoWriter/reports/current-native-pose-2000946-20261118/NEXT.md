@@ -1,3 +1,15 @@
+# Source-model baseline batch and public upgrader stage
+
+The batch repair restores model handles directly from the original recording's matching class and typed field. Fresh derivation reproduced all 12 independent routes and all 14 r22 routes. Independent readback checked 156 repaired copies across the independent demo and 42 in r22. It confirmed unchanged entity packet messages and exact frame offset relocation. A startup census of both outputs found zero unresolved model handles in the checked archives. The repaired copies retain the converted body-group, skin, subclass, and other non-model baseline values.
+
+Build 2000947 reached the end of r22 at 1× with all 26 seek-and-resume checks. The independent Nuke match reached the end at 16× with all nine seek-and-resume checks, including the 53760 checkpoint and AWP probe at 54567. The recorded event comparisons preserve all 768 and 19,885 game events respectively. Both native runs emit exactly the same six distinct resource warnings as their respective pre-repair controls, with zero fatal lines.
+
+The `upgrade_demo.py --external-upgrader` route now derives and repairs class baselines automatically for Nuke 14055/10231 inputs. A fresh r22 invocation repaired 14 classes, preserved the 768 game events, passed the structural, packet roundtrip and structural light-probe binding checks, and replayed four stable exact paused seeks at 1, 3840, 3841 and 6200. This separate output still emits 103 resource warning paths, including the six shared paths and 97 additional ones. The proven precache cleanup from the two batch inputs remains to be wired into the entry point. Full traversal of the fresh public output and presentation and render qualification remain pending.
+
+All owned clients closed and saved zero frames. Thirty-eight focused tests passed. Cleanup retired the superseded single-AWP baseline output and four reproducible integration intermediates totaling 401,422,340 bytes. The three final copies remain available for native regression work. Evidence is in `NUKE_SOURCE_CLASS_MODEL_BASELINE_BATCH_2000947.json`. The goal remains active.
+
+---
+
 # Source model baseline routes and AWP mesh trial
 
 The original recordings resolve all 13 independent and 15 r22 model rows in their first startup class baselines against the installed archives. Every unresolved row introduced by the converted baselines has a unique replacement from the same class and typed model field in its original recording. The route table covers 12 independent rows and 14 r22 rows. The independent conversion has 20 network baseline updates, and none targets a mapped class. The retained r22 conversion has zero network baseline updates. The routes are in `NUKE_ORIGINAL_CLASS_BASELINE_MODEL_ROUTES_2000947.json`. This establishes startup reference mapping and recorded update scope. The remaining snapshot copies and full playback need the batch repair and readback.
