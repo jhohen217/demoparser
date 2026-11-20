@@ -1,3 +1,15 @@
+# Independent Nuke legacy precache and held-model checks
+
+The independent 14055 Nuke successor removes 24 additional legacy registrations. A whole-demo typed scan finds zero uses of the 22 removed models. The particle audit resolves all 9,241 recorded creates and classifies the other 233 messages as entity updates. The old casing and script have no recorded literal use in the inspected packet bodies or static references among the checked installed assets. The script registration belongs to the default map-load group, whose installed Nuke lump no longer links that script. The successor preserves all 19,885 game events and only the two manifest frames change. The header offsets are relocated.
+
+Build 2000947 completes the 188,322-tick match at 16× and passes all seven resumed and separately fenced exact seeks. The full logs contain only the six warnings shared by genuine Nuke controls. The previous independent conversion emitted 96 and the intermediate 66-registration repair emitted 30. The owned clients closed and no frames were saved.
+
+Twenty paused probes on the intermediate build cover AWP, AK, MP9 and seven knife variants in both camera modes. Every source-held handle and observed item/model agrees, and every sample contains an arm scene and matching weapon proxy. Twelve proxies attach under the arms and eight under the held weapon. The largest measured weapon-anchor gap is 0.000288 units, with 0.000122 on the sampled AWP. None of the older-build comparison pairs shares an exact native time, so no cross-build bone-delta claim is scored. The first attempt selected the older reader and refused its module version. The retry explicitly used the 2000947 adapter.
+
+Three source knife-to-AWP draws at labels 26961, 65108, 125857 have full 40-tick input windows. All 1,800 compared fields agree with the manifest-only successor. Those windows support running pose and attachment checks. All 120 sampled recipe versions are still version 2. First-person render submission, body transition fidelity, light sampling and CLI integration remain open. Thirty-eight focused tests passed and one optional fixture skipped. Evidence is in `INDEPENDENT_NUKE_LEGACY_PRECACHE_AND_HELD_POSES_2000947.json`. The diagnostic remains unpromoted.
+
+---
+
 # Independent Nuke traversal, action state and model registrations
 
 The independent 14055/header 10231 Nuke conversion reaches the end at 16× on client 2000947 and passes all seven seek-and-resume checks. The same candidate also passes the seven separately fenced exact paused seeks. All 19,885 source events are preserved. The action audit selects 82 source fire events across 28 exact weapon names and compares 246 adjacent packet cells. All 3,690 resident source and converted values agree. Of the 246 sampled AG2 publications, 242 use version 2 and four clear the recipe on a recorded death tick or the following tick. This compares network values and identifies source-led anchors for native pose tests.

@@ -1,0 +1,295 @@
+{
+  "schema": "independent-nuke-legacy-precache-and-held-poses.2000947.v1",
+  "parent": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-nuke-model-registrations-2000947-v1\\candidate.dem",
+    "bytes": 339922670,
+    "sha256": "2C42F46173CE949FF2480DC958BAFF59818F30D8DFB0FB13199D67F9A2D23A6F"
+  },
+  "candidate": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-nuke-legacy-precache-2000947-v1\\candidate.dem",
+    "bytes": 339922541,
+    "sha256": "1C0F76F252BE41697F409D60217C6DB9512610F98E1B073D5A4BBD3F824B3A5C"
+  },
+  "source": {
+    "path": "D:\\demoparser\\src\\demoparser_rust\\testdemo\\1-1b284e17-e8de-4644-bf3d-19c705f5a08b.dem",
+    "bytes": 424563984,
+    "sha256": "102D5A6432ECA49C89185B94768B1A139573D17307D3C433FB5BDFE8AB5C0264"
+  },
+  "installed_build": 2000947,
+  "evidence": {
+    "construction": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-nuke-legacy-precache-2000947-v1\\result.json",
+      "bytes": 7062,
+      "sha256": "860B6064D1688338E94E36C7FFD6D8B4F5043AC760920C8824ACBDC28194A872"
+    },
+    "current_traversal": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-nuke-legacy-precache-native-2000947-v1\\result.json",
+      "bytes": 40022,
+      "sha256": "9C494A8ABF01F3F5CD8480F5777EB9B66CDDB6E0E77ED6E3C15E5AB0CCE4FB33"
+    },
+    "new_exact": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-nuke-legacy-precache-exact-2000947-v1\\result.json",
+      "bytes": 29029,
+      "sha256": "90857F6E18401BEF1F6148EC1F6A77E5974FBFEB83BA34B7090E20F445D53DA0"
+    },
+    "parent_exact": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-nuke-model-reg-exact-2000947-v1\\result.json",
+      "bytes": 34361,
+      "sha256": "5576CC69B33B799862A5C375F7127E7F27F87F2BBF8877E8EB1B853DCF7FCF82"
+    },
+    "pose_comparison": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-current-focus-weapon-comparison-2000947-v3.json",
+      "bytes": 22447,
+      "sha256": "92CA272AE5872532F9F2DED89EB92B9BEE9D99DEA7EAA8978B64AF97D307F4AC"
+    },
+    "older_reader_refusal": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-current-focus-weapon-native-2000947-v1\\result.json",
+      "bytes": 10696,
+      "sha256": "558A8ABD881BF0F65DACC19D71C571F14D84BBB5FC95699BD6F5BDC0E8E1F1CC"
+    },
+    "dependency_census": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-nuke-legacy-dependencies-2000947-v1.json",
+      "bytes": 23759,
+      "sha256": "6925FC163BE016CBDEB5618BE11A197DAE6DBD5ADA42156233507740369308C4"
+    },
+    "typed_model_use": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-nuke-legacy-model-audit-2000947-v1\\result.json",
+      "bytes": 3107,
+      "sha256": "D6FDC8601638834F3D22B102C5A21FF323EFECC6143E39A62AFC886706146B49"
+    },
+    "source_draw_windows": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-awp-draw-source-windows-2000947-v1.json",
+      "bytes": 123620,
+      "sha256": "DC0C227A875E16EB05E157CC71D0E40288A78E572586C76E9E5EC5E5C9E43D2A"
+    },
+    "warning_controls": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-aim-cohort-native-2000947-v1\\resource-warning-controls.json",
+      "bytes": 8569,
+      "sha256": "675DE25E88C0E961FCB1F001F0D0086AEF1876EBC9A8BE0E4BB87B8A51B2E542"
+    }
+  },
+  "logs": {
+    "parent_exact": {
+      "netcon.private.log": {
+        "file": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-nuke-model-reg-exact-2000947-v1\\netcon.private.log",
+          "bytes": 69928,
+          "sha256": "90C6DB262741574BC57FDCF7D038DCD253CBB84D2506F7F6ABF1F84529AB2D4F"
+        },
+        "counts": {
+          "panorama/images/map_icons/screenshots/720p/de_boulder_png.vtex_c": 1,
+          "panorama/images/map_icons/screenshots/720p/de_fachwerk_png.vtex_c": 1,
+          "panorama/images/map_icons/screenshots/720p/cs_shelter_png.vtex_c": 1,
+          "panorama/images/econ/set_icons/.vsvg_c": 1,
+          "panorama/images/econ/set_icons/_small_png.vtex_c": 1,
+          "models/weapons/v_bumpmine.vmdl_c": 1,
+          "models/weapons/v_spanner.vmdl_c": 1,
+          "models/weapons/v_hammer.vmdl_c": 1,
+          "models/weapons/v_axe.vmdl_c": 1,
+          "models/weapons/v_tablet.vmdl_c": 1,
+          "models/weapons/v_breachcharge.vmdl_c": 1,
+          "models/weapons/v_fists.vmdl_c": 1,
+          "models/weapons/v_sonar_bomb.vmdl_c": 1,
+          "models/weapons/v_shield.vmdl_c": 1,
+          "models/weapons/v_repulsor.vmdl_c": 1,
+          "particles/weapons/cs_weapon_fx/weapon_shell_casing_50cal.vpcf_c": 1,
+          "source_ts/2v2_enable.vts_c": 1,
+          "models/weapons/w_eq_fists.vmdl_c": 1,
+          "models/weapons/shield_gibs/shield_gib10.vmdl_c": 1,
+          "models/weapons/shield_gibs/shield_gib9.vmdl_c": 1,
+          "models/weapons/shield_gibs/shield_gib8.vmdl_c": 1,
+          "models/weapons/shield_gibs/shield_gib7.vmdl_c": 1,
+          "models/weapons/shield_gibs/shield_gib6.vmdl_c": 1,
+          "models/weapons/shield_gibs/shield_gib5.vmdl_c": 1,
+          "models/weapons/shield_gibs/shield_gib4.vmdl_c": 1,
+          "models/weapons/shield_gibs/shield_gib3.vmdl_c": 1,
+          "models/weapons/shield_gibs/shield_gib2.vmdl_c": 1,
+          "models/weapons/shield_gibs/shield_gib1.vmdl_c": 1,
+          "models/weapons/w_eq_shield.vmdl_c": 1,
+          "maps/prefabs/misc/terrorist_team_intro_variant2/world_visibility.vvis_c": 1
+        }
+      },
+      "console.private.log": {
+        "file": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-nuke-model-reg-exact-2000947-v1\\console.private.log",
+          "bytes": 76840,
+          "sha256": "2284D83DDEB201BC0EE819B4AC04AF44C7D95D33EF47EB9BC3B858418EEC53D5"
+        },
+        "counts": {
+          "panorama/images/map_icons/screenshots/720p/de_boulder_png.vtex_c": 1,
+          "panorama/images/map_icons/screenshots/720p/de_fachwerk_png.vtex_c": 1,
+          "panorama/images/map_icons/screenshots/720p/cs_shelter_png.vtex_c": 1,
+          "panorama/images/econ/set_icons/.vsvg_c": 1,
+          "panorama/images/econ/set_icons/_small_png.vtex_c": 1,
+          "models/weapons/v_bumpmine.vmdl_c": 1,
+          "models/weapons/v_spanner.vmdl_c": 1,
+          "models/weapons/v_hammer.vmdl_c": 1,
+          "models/weapons/v_axe.vmdl_c": 1,
+          "models/weapons/v_tablet.vmdl_c": 1,
+          "models/weapons/v_breachcharge.vmdl_c": 1,
+          "models/weapons/v_fists.vmdl_c": 1,
+          "models/weapons/v_sonar_bomb.vmdl_c": 1,
+          "models/weapons/v_shield.vmdl_c": 1,
+          "models/weapons/v_repulsor.vmdl_c": 1,
+          "particles/weapons/cs_weapon_fx/weapon_shell_casing_50cal.vpcf_c": 1,
+          "source_ts/2v2_enable.vts_c": 1,
+          "models/weapons/w_eq_fists.vmdl_c": 1,
+          "models/weapons/shield_gibs/shield_gib10.vmdl_c": 1,
+          "models/weapons/shield_gibs/shield_gib9.vmdl_c": 1,
+          "models/weapons/shield_gibs/shield_gib8.vmdl_c": 1,
+          "models/weapons/shield_gibs/shield_gib7.vmdl_c": 1,
+          "models/weapons/shield_gibs/shield_gib6.vmdl_c": 1,
+          "models/weapons/shield_gibs/shield_gib5.vmdl_c": 1,
+          "models/weapons/shield_gibs/shield_gib4.vmdl_c": 1,
+          "models/weapons/shield_gibs/shield_gib3.vmdl_c": 1,
+          "models/weapons/shield_gibs/shield_gib2.vmdl_c": 1,
+          "models/weapons/shield_gibs/shield_gib1.vmdl_c": 1,
+          "models/weapons/w_eq_shield.vmdl_c": 1,
+          "maps/prefabs/misc/terrorist_team_intro_variant2/world_visibility.vvis_c": 1
+        }
+      }
+    },
+    "new_traversal": {
+      "netcon.private.log": {
+        "file": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-nuke-legacy-precache-native-2000947-v1\\netcon.private.log",
+          "bytes": 93915,
+          "sha256": "E74632DAF438A04D651A7407F2798422F5F59A6637E48FAA98BCECBA6E157A68"
+        },
+        "counts": {
+          "panorama/images/map_icons/screenshots/720p/cs_shelter_png.vtex_c": 2,
+          "panorama/images/map_icons/screenshots/720p/de_fachwerk_png.vtex_c": 2,
+          "panorama/images/map_icons/screenshots/720p/de_boulder_png.vtex_c": 2,
+          "panorama/images/econ/set_icons/.vsvg_c": 1,
+          "panorama/images/econ/set_icons/_small_png.vtex_c": 2,
+          "maps/prefabs/misc/terrorist_team_intro_variant2/world_visibility.vvis_c": 2
+        }
+      },
+      "console.private.log": {
+        "file": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-nuke-legacy-precache-native-2000947-v1\\console.private.log",
+          "bytes": 122498,
+          "sha256": "83AC250312935DA279A89007F2C30B695D30415A4E46A8429F7CD04DF26B0CBD"
+        },
+        "counts": {
+          "panorama/images/map_icons/screenshots/720p/cs_shelter_png.vtex_c": 2,
+          "panorama/images/map_icons/screenshots/720p/de_fachwerk_png.vtex_c": 2,
+          "panorama/images/map_icons/screenshots/720p/de_boulder_png.vtex_c": 2,
+          "panorama/images/econ/set_icons/.vsvg_c": 1,
+          "panorama/images/econ/set_icons/_small_png.vtex_c": 2,
+          "maps/prefabs/misc/terrorist_team_intro_variant2/world_visibility.vvis_c": 2
+        }
+      }
+    },
+    "new_exact": {
+      "netcon.private.log": {
+        "file": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-nuke-legacy-precache-exact-2000947-v1\\netcon.private.log",
+          "bytes": 73246,
+          "sha256": "C6D985EB2254FB925D685F0B3FA9485AAB746485D2690091FD195BE7C86B7B4C"
+        },
+        "counts": {
+          "panorama/images/map_icons/screenshots/720p/cs_shelter_png.vtex_c": 1,
+          "panorama/images/map_icons/screenshots/720p/de_fachwerk_png.vtex_c": 1,
+          "panorama/images/map_icons/screenshots/720p/de_boulder_png.vtex_c": 1,
+          "panorama/images/econ/set_icons/.vsvg_c": 1,
+          "panorama/images/econ/set_icons/_small_png.vtex_c": 1,
+          "maps/prefabs/misc/terrorist_team_intro_variant2/world_visibility.vvis_c": 1
+        }
+      },
+      "console.private.log": {
+        "file": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-nuke-legacy-precache-exact-2000947-v1\\console.private.log",
+          "bytes": 82207,
+          "sha256": "BED5FA6E1EBDF64C68C80582AB6F43602DDEE5C661594E028F4D13642EFAA9C5"
+        },
+        "counts": {
+          "panorama/images/map_icons/screenshots/720p/cs_shelter_png.vtex_c": 1,
+          "panorama/images/map_icons/screenshots/720p/de_fachwerk_png.vtex_c": 1,
+          "panorama/images/map_icons/screenshots/720p/de_boulder_png.vtex_c": 1,
+          "panorama/images/econ/set_icons/.vsvg_c": 1,
+          "panorama/images/econ/set_icons/_small_png.vtex_c": 1,
+          "maps/prefabs/misc/terrorist_team_intro_variant2/world_visibility.vvis_c": 1
+        }
+      }
+    }
+  },
+  "removed_warning_paths": [
+    "models/weapons/shield_gibs/shield_gib1.vmdl_c",
+    "models/weapons/shield_gibs/shield_gib10.vmdl_c",
+    "models/weapons/shield_gibs/shield_gib2.vmdl_c",
+    "models/weapons/shield_gibs/shield_gib3.vmdl_c",
+    "models/weapons/shield_gibs/shield_gib4.vmdl_c",
+    "models/weapons/shield_gibs/shield_gib5.vmdl_c",
+    "models/weapons/shield_gibs/shield_gib6.vmdl_c",
+    "models/weapons/shield_gibs/shield_gib7.vmdl_c",
+    "models/weapons/shield_gibs/shield_gib8.vmdl_c",
+    "models/weapons/shield_gibs/shield_gib9.vmdl_c",
+    "models/weapons/v_axe.vmdl_c",
+    "models/weapons/v_breachcharge.vmdl_c",
+    "models/weapons/v_bumpmine.vmdl_c",
+    "models/weapons/v_fists.vmdl_c",
+    "models/weapons/v_hammer.vmdl_c",
+    "models/weapons/v_repulsor.vmdl_c",
+    "models/weapons/v_shield.vmdl_c",
+    "models/weapons/v_sonar_bomb.vmdl_c",
+    "models/weapons/v_spanner.vmdl_c",
+    "models/weapons/v_tablet.vmdl_c",
+    "models/weapons/w_eq_fists.vmdl_c",
+    "models/weapons/w_eq_shield.vmdl_c",
+    "particles/weapons/cs_weapon_fx/weapon_shell_casing_50cal.vpcf_c",
+    "source_ts/2v2_enable.vts_c"
+  ],
+  "warning_paths": [
+    "maps/prefabs/misc/terrorist_team_intro_variant2/world_visibility.vvis_c",
+    "panorama/images/econ/set_icons/.vsvg_c",
+    "panorama/images/econ/set_icons/_small_png.vtex_c",
+    "panorama/images/map_icons/screenshots/720p/cs_shelter_png.vtex_c",
+    "panorama/images/map_icons/screenshots/720p/de_boulder_png.vtex_c",
+    "panorama/images/map_icons/screenshots/720p/de_fachwerk_png.vtex_c"
+  ],
+  "events_preserved": 19885,
+  "final_distinct_warnings": 6,
+  "upgrade_specific_warnings": 0,
+  "natural_eof_timescale": 16,
+  "resumed_labels": [
+    100,
+    3840,
+    3841,
+    96000,
+    153600,
+    1000,
+    187500
+  ],
+  "exact_labels": [
+    100,
+    3840,
+    3841,
+    96000,
+    153600,
+    1000,
+    187500
+  ],
+  "checked_pose_samples": 20,
+  "held_item_and_model_agreement": 20,
+  "max_weapon_anchor_offset": 0.00028790225622731333,
+  "max_awp_anchor_offset": 0.0001220703125,
+  "matching_clock_pairs": 0,
+  "hud_scene_pairs": 20,
+  "hud_proxy_parents": {
+    "arms": 12,
+    "held_weapon": 8
+  },
+  "asset_payloads_outside_rerl_scan": 43,
+  "retained_large_inputs": "Keep the independent source, the legacy conversion, the model-registration predecessor used by the held-pose controls, and the current candidate for reproduction.",
+  "cold_and_warm_continuous_seams_qualified": false,
+  "first_person_submission_qualified": false,
+  "lighting_qualified": false,
+  "frames_saved": 0,
+  "focused_tests_passed": 38,
+  "optional_skips": 1,
+  "temporary_reports_removed": 2,
+  "temporary_bytes_removed": 36044,
+  "conversion_qualified": false,
+  "promoted": false
+}
