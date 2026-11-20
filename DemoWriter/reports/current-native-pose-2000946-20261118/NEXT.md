@@ -1,3 +1,11 @@
+# Dark-region inheritance across independent weapon timing
+
+At the exact independent label 151457, the checked timing base and its weapon-timing successor have the same 2,975 near-black pixels against current genuine label 1519. No pixel in that mask changes by more than eight RGB levels. Only 35 of 528,319 other stable scene pixels change above that threshold. The dark region is already present on the checked base, before the weapon-timing stage.
+
+The original, converted and genuine recordings agree on all 36 inspected current sky and postprocessing field values across three live network entities per input. The current sky and Nuke postprocessing resources resolve to the expected installed paths. Four legacy postprocessing fields are absent from the current serializers. In separate matched fullbright runs, 1,557 of 1,729 retained dark-region pixels still differ by more than eight RGB levels. These checks put the next comparison upstream of weapon timing, at the model or resource conversion and renderer inputs.
+
+Twenty-five focused tests passed and all five owned sessions closed with controls restored. Zero frames were saved. No production change was made. See `INDEPENDENT_NUKE_DARK_STAGE_LOCALIZATION_2000948.json`.
+
 # Surface candidates under the independent Nuke dark region
 
 The same paused camera again yields 2,975 candidate-only dark pixels against genuine playback. A 43-pixel sparse sample was traced through the installed Nuke world export with 85°, 90° and 95° 4:3 horizontal fields of view. Eighteen nearest meshes agree across all three projections. Eight rays point at the metal floor material, four at a concrete column, four at the bombsite target and two at industrial props. The compiled resources identify the four material paths and use baked lightmaps for every recorded draw call on those meshes. The ray result identifies likely surfaces. It has no native object-ID readback.

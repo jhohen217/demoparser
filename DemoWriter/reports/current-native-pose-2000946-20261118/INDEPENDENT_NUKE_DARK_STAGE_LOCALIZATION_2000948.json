@@ -1,0 +1,328 @@
+{
+  "schema": "independent-nuke-dark-scene-stage-localization.2000948.v1",
+  "client_sha256": "07103341BC9E0AE2C596B2929075C5094CB397D7E370EA00986C720ED72414E1",
+  "map": {
+    "path": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\maps\\de_nuke.vpk",
+    "bytes": 246935525,
+    "sha256": "AB56860B13C86EAD3F0F17F1488E4CEC44AC0208DBFDDA9F1FECB5D5E769D4A7"
+  },
+  "source": {
+    "path": "D:\\demoparser\\src\\demoparser_rust\\testdemo\\1-1b284e17-e8de-4644-bf3d-19c705f5a08b.dem",
+    "bytes": 424563984,
+    "sha256": "102D5A6432ECA49C89185B94768B1A139573D17307D3C433FB5BDFE8AB5C0264"
+  },
+  "localization": {
+    "path": "D:\\demoparser\\DemoWriter\\reports\\current-native-pose-2000946-20261118\\INDEPENDENT_NUKE_SCENE_LIGHTING_2000948.json",
+    "bytes": 11460,
+    "sha256": "D8640F717B0C332BA2D53B62E4BD78224F126CCE173FB34392C23A3F2599D6FE"
+  },
+  "surface_rays": {
+    "path": "D:\\demoparser\\DemoWriter\\reports\\current-native-pose-2000946-20261118\\INDEPENDENT_NUKE_DARK_SURFACE_RAYS_2000948.json",
+    "bytes": 14642,
+    "sha256": "6F5C0F543884569C86E9003107E2F7FE388F4BEC19BB45DBA18678872E2D0BA1"
+  },
+  "camera": [
+    "955.1",
+    "-280.0",
+    "-64.1",
+    "23.7",
+    "-105.9"
+  ],
+  "native_sessions": {
+    "fullbright": {
+      "candidate": {
+        "native": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-dark-scene-fullbright-pair-2000948-v1\\candidate\\result.json",
+          "bytes": 128396,
+          "sha256": "D42BD623815F82197017F87641FB649F06C1ACC2BD4A0BD0735DC15C1281C5E4"
+        },
+        "demo": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-bounded-timing-pilot-2000948-v6\\pilot.dem",
+          "bytes": 492544368,
+          "sha256": "EEFA2B13A9FFB93BB14B5B81464904191644C88DC5F1875A10153C31D8C0D5D4"
+        },
+        "label": 151457
+      },
+      "genuine": {
+        "native": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-dark-scene-fullbright-pair-2000948-v1\\genuine\\result.json",
+          "bytes": 89223,
+          "sha256": "ECB1C3C2C10F66A4592921CD9729B6562F022F3849415AB71D8DA1340A307A75"
+        },
+        "demo": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\genuine-diagonal-awp-jump-2000948-v1\\source-control.dem",
+          "bytes": 518574,
+          "sha256": "B83630A2478863EDCFE9CDFC46B20F15837600833623EA7484BE7166BED55CF8"
+        },
+        "label": 1519
+      }
+    },
+    "timing": {
+      "base": {
+        "native": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-dark-scene-timing-lineage-2000948-v1\\base\\result.json",
+          "bytes": 126402,
+          "sha256": "36F02850321F04BD9B38F80264470323BB3ABFF7749993F087C207590BD33B0D"
+        },
+        "demo": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-upgrade-demo-final-candidate-2000948-v1\\candidate.dem",
+          "bytes": 340060231,
+          "sha256": "2B5B205D9C77E06FAAB501C05681BF716739438BF95CE93D3664B2D5D1DF80FD"
+        },
+        "label": 151457
+      },
+      "timed": {
+        "native": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-dark-scene-timing-lineage-2000948-v1\\timed\\result.json",
+          "bytes": 126951,
+          "sha256": "625F3E7284EFECFED1D010580B4FEB088FCD89AD9943B27EE4F22B0AF4D21B12"
+        },
+        "demo": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-bounded-timing-pilot-2000948-v6\\pilot.dem",
+          "bytes": 492544368,
+          "sha256": "EEFA2B13A9FFB93BB14B5B81464904191644C88DC5F1875A10153C31D8C0D5D4"
+        },
+        "label": 151457
+      },
+      "genuine": {
+        "native": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-dark-scene-timing-lineage-2000948-v1\\genuine\\result.json",
+          "bytes": 88409,
+          "sha256": "1407CD5E4D4034F33B860E016C4D1CF07473C52FD6214FDF2A7274902366908A"
+        },
+        "demo": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\genuine-diagonal-awp-jump-2000948-v1\\source-control.dem",
+          "bytes": 518574,
+          "sha256": "B83630A2478863EDCFE9CDFC46B20F15837600833623EA7484BE7166BED55CF8"
+        },
+        "label": 1519
+      }
+    }
+  },
+  "recorded_environment": {
+    "report": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\nuke-scene-environment-2000948-v1\\comparison.json",
+      "bytes": 16538,
+      "sha256": "1930391E93F2BFA8D3FE00554701B2BEC6B583EE6E8E52EF505736D5B6F94DE2"
+    },
+    "common_field_values": 36,
+    "included": [
+      {
+        "class_name": "CEnvSky",
+        "fields": {
+          "m_hSkyMaterial": [
+            68
+          ],
+          "m_hSkyMaterialLightingOnly": [
+            69
+          ],
+          "m_bStartDisabled": [
+            70
+          ],
+          "m_vTintColor": [
+            71
+          ],
+          "m_vTintColorLightingOnly": [
+            72
+          ],
+          "m_flBrightnessScale": [
+            73
+          ],
+          "m_nFogType": [
+            74
+          ],
+          "m_flFogMinStart": [
+            75
+          ],
+          "m_flFogMinEnd": [
+            76
+          ],
+          "m_flFogMaxStart": [
+            77
+          ],
+          "m_flFogMaxEnd": [
+            78
+          ],
+          "m_bEnabled": [
+            79
+          ]
+        }
+      },
+      {
+        "class_name": "CPostProcessingVolume",
+        "fields": {
+          "m_hPostSettings": [
+            70
+          ],
+          "m_flFadeDuration": [
+            71
+          ],
+          "m_flMinLogExposure": [
+            72
+          ],
+          "m_flMaxLogExposure": [
+            73
+          ],
+          "m_flMinExposure": [
+            74
+          ],
+          "m_flMaxExposure": [
+            75
+          ],
+          "m_flExposureCompensation": [
+            76
+          ],
+          "m_flExposureFadeSpeedUp": [
+            77
+          ],
+          "m_flExposureFadeSpeedDown": [
+            78
+          ],
+          "m_flTonemapEVSmoothingRange": [
+            79
+          ],
+          "m_bMaster": [
+            80
+          ],
+          "m_bExposureControl": [
+            81
+          ]
+        }
+      }
+    ],
+    "original_only_field_names": {
+      "CEnvSky": [],
+      "CPostProcessingVolume": [
+        "m_flRate",
+        "m_flTonemapMinAvgLum",
+        "m_flTonemapPercentBrightPixels",
+        "m_flTonemapPercentTarget"
+      ],
+      "CWorld": []
+    },
+    "visible_assets": {
+      "sky": "materials/skybox/sky_de_nuke.vmat",
+      "post_settings": "lighting/postprocessing/de_nuke_prefab/de_nuke_post.vpost"
+    },
+    "recorded_fields_match": true
+  },
+  "fullbright": {
+    "receipt": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-dark-scene-fullbright-pair-2000948-v1\\result.json",
+      "bytes": 2772,
+      "sha256": "A2C0D32B81E0B5B18883187863E92867F9AA00384C71034794345B638591E94C"
+    },
+    "measurement": {
+      "stable_pixels": 415645,
+      "dark_pixels": 1729,
+      "scene_edges_normal": {
+        "shared": 25097,
+        "union": 26227,
+        "overlap": 0.95691462996149
+      },
+      "scene_edges_fullbright": {
+        "shared": 38075,
+        "union": 39928,
+        "overlap": 0.9535914646363455
+      },
+      "dark_pixels_equal_fullbright": 172,
+      "dark_pixels_both_visible_fullbright": 993,
+      "dark_pixels_converted_still_dark": 177,
+      "dark_pixels_genuine_dark_fullbright": 666,
+      "dark_region_normal": {
+        "pixels": 1729,
+        "changed": 1729,
+        "enabled_mean_rgb": [
+          4.2706766917293235,
+          2.1839213418160788,
+          3.924233661075766
+        ],
+        "disabled_mean_rgb": [
+          94.57142857142857,
+          91.43262001156738,
+          76.83863504916137
+        ],
+        "enabled_near_black": 1.0,
+        "disabled_near_black": 0.0,
+        "mean_signed_rgb": [
+          -90.30075187969925,
+          -89.2486986697513,
+          -72.9144013880856
+        ]
+      },
+      "dark_region_fullbright": {
+        "pixels": 1729,
+        "changed": 1557,
+        "enabled_mean_rgb": [
+          38.01908617698091,
+          22.880855986119144,
+          39.89994216310006
+        ],
+        "disabled_mean_rgb": [
+          108.07518796992481,
+          102.4517061885483,
+          90.35338345864662
+        ],
+        "enabled_near_black": 0.10237131289762869,
+        "disabled_near_black": 0.38519375361480623,
+        "mean_signed_rgb": [
+          -70.05610179294389,
+          -79.57085020242916,
+          -50.45344129554656
+        ]
+      }
+    }
+  },
+  "timing_lineage": {
+    "receipt": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-dark-scene-timing-lineage-2000948-v1\\result.json",
+      "bytes": 4220,
+      "sha256": "A0DEA68237DAF721EEB97BC036BE0EC7266455AA11F6B71EBF29231EC0BAC270"
+    },
+    "base": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-upgrade-demo-final-candidate-2000948-v1\\candidate.dem",
+      "bytes": 340060231,
+      "sha256": "2B5B205D9C77E06FAAB501C05681BF716739438BF95CE93D3664B2D5D1DF80FD"
+    },
+    "timed": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-bounded-timing-pilot-2000948-v6\\pilot.dem",
+      "bytes": 492544368,
+      "sha256": "EEFA2B13A9FFB93BB14B5B81464904191644C88DC5F1875A10153C31D8C0D5D4"
+    },
+    "measurement": {
+      "stable_pixels": 528319,
+      "dark_base": 2975,
+      "dark_timed": 2975,
+      "dark_both": 2975,
+      "dark_base_only": 0,
+      "dark_timed_only": 0,
+      "base_to_timed_changed": 35,
+      "dark_union_changed": 0,
+      "base_to_timed_edges": {
+        "shared": 34157,
+        "union": 34182,
+        "overlap": 0.9992686209115909
+      },
+      "base_to_genuine_edges": {
+        "shared": 33134,
+        "union": 36639,
+        "overlap": 0.9043369087584268
+      },
+      "timed_to_genuine_edges": {
+        "shared": 33127,
+        "union": 36645,
+        "overlap": 0.9039978168917997
+      }
+    }
+  },
+  "dark_region_present_before_weapon_timing": true,
+  "tests_passed": 25,
+  "frames_saved": 0,
+  "production_change": false,
+  "promoted": false,
+  "limitations": [
+    "Fullbright is a renderer control and does not identify the mesh at each sampled pixel.",
+    "The trace covers one paused camera in one old match and a genuine control.",
+    "The sky and exposure comparison covers explicitly recorded fields at the selected labels."
+  ]
+}
