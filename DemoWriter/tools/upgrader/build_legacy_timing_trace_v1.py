@@ -21,6 +21,7 @@ from .dockcase_output_path_v1 import fresh_directory
 from .extract_legacy_timing_signals_v1 import role,SOURCE_TIMING_JSON_LIMIT
 from .installed_item_models_v1 import item_models
 from .legacy_ready_gun_seed_v1 import ready_gun_seed
+from . import legacy_primary_knife_clock_v1 as legacy_knife_clock
 from .plan_source_weapon_probes_v1 import class_and_packet_index
 from .source_action_timing_v1 import select_action_clip
 from .source_weapon_timing_sequence_v1 import SourceWeaponTimingSequence,compiled_kind
@@ -54,8 +55,10 @@ def trace_producer_matches(ref):
         sha256='0B3429C08C6FBAC195A6CC13FC2BDF0B6B925F2315BCA847FB929DF75108001A')
     before_primary_attacks=dict(current,bytes=34636,
         sha256='3BBD58F5D68D8DFFBB7C634B8206A8739C51C9C0477750E2E097C41C251A8C2B')
+    before_legacy_knife_clocks=dict(current,bytes=36960,
+        sha256='06F1EE83746B8D780231C0DA7CFF0DCD40105B4C919B63E0AA9D5DD2079A6EE6')
     return ref in (current,before_ssg08,before_economy_opening,before_armored_contacts,
-                   before_proof_driven_contacts,before_primary_attacks)
+                   before_proof_driven_contacts,before_primary_attacks,before_legacy_knife_clocks)
 
 
 def append_span(spans,tick,status,reason):
@@ -113,6 +116,8 @@ def main(argv=None):
     io.require(signals['schema']=='legacy-timing-signals.v1' and signals['sparse_roundtrip_exact']
         and signals['controller_conflict_count']==0 and pin_demo(signals['source']['path'])==signals['source']
         and io.pin(signals['intents']['path'])==signals['intents'],'Unchanged complete original signal binding required')
+    reconcile_primary = legacy_knife_clock.qualified_source(signals['source']['path'])
+    legacy_primary_adjustments = []
     bank_type=ResourceBank
     sequence_type=SourceWeaponTimingSequence
     ssg08_ref=None
@@ -285,16 +290,23 @@ def main(argv=None):
                         try:
                             if action not in (None,'fire'):raise ValueError('Knife action is not an accepted attack')
                             contact=damage.get((wire,tick))
+                            classifier_fields, clock_adjustment = (fields, None)
+                            if reconcile_primary and action == 'fire':
+                                classifier_fields, clock_adjustment = legacy_knife_clock.reconciled_primary_fields(
+                                    fields, interval=signals['interval'])
                             if armored_profiles:
-                                action,armored_item=contact_intent(old_fields,fields,primary_fire=action=='fire',
+                                action,armored_item=contact_intent(old_fields,classifier_fields,primary_fire=action=='fire',
                                     server_tick=signals['origin']+tick,interval=signals['interval'],damage=contact,
                                     profiles=armored_profiles)
                             else:
-                                action=knife_intent(old_fields,fields,primary_fire=action=='fire',
+                                action=knife_intent(old_fields,classifier_fields,primary_fire=action=='fire',
                                     server_tick=signals['origin']+tick,interval=signals['interval'],
                                     damage=contact[0] if contact else None)
                             if action:knife_actions.append(dict(tick=tick,handle=state['handle'],
                                 item=fields['m_iItemDefinitionIndex'],intent=action))
+                            if clock_adjustment is not None:
+                                legacy_primary_adjustments.append(dict(pawn=wire,tick=tick,handle=state['handle'],
+                                    item=fields['m_iItemDefinitionIndex'],intent=action,damage=contact,**clock_adjustment))
                             key = (fields['m_iItemDefinitionIndex'], action, contact)
                             if key in primary_profiles:
                                 primary_attack = key
@@ -507,6 +519,9 @@ def main(argv=None):
         result['clock_sources'].extend(io.pin(Path(__file__).with_name(name)) for name in (
             'primary_knife_attack_policy_v1.py','prove_primary_knife_attack_2000948_v1.py'))
         result['clock_sources'].extend(primary_refs)
+    if reconcile_primary:
+        result['legacy_primary_knife_clocks'] = legacy_primary_adjustments
+        result['clock_sources'].append(io.pin(legacy_knife_clock.__file__))
     (args.out/'trace.json').write_text(json.dumps(result,indent=2)+'\n')
     print(json.dumps(dict(counts=dict(totals),gap_reasons=dict(reasons),gap_examples=examples)))
 

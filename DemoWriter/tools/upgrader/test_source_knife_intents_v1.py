@@ -3,6 +3,7 @@ import unittest
 from .source_knife_intents_v1 import knife_intent
 from .build_viewmodel_draw_timing_v1 import f32
 from .knife_attack_timing_v1 import idle_limit
+from .legacy_primary_knife_clock_v1 import reconciled_primary_fields
 
 
 def fields(shot,end):
@@ -26,6 +27,23 @@ class SourceKnifeIntentTests(unittest.TestCase):
         accepted=137036.50625
         self.assertEqual(knife_intent(fields(0,1),fields(f32(accepted/64),accepted+32),
             primary_fire=True,server_tick=137037,interval=1/64),'primary_hit')
+
+    def test_legacy_primary_reconciliation_preserves_the_recorded_shot(self):
+        recorded = fields(120.11572, 7719.4000001)
+        source_fields = dict(recorded)
+        aligned, witness = reconciled_primary_fields(recorded, interval=1/64)
+        self.assertEqual(recorded, source_fields)
+        self.assertEqual(aligned['m_fLastShotTime'], recorded['m_fLastShotTime'])
+        self.assertEqual(witness['nominal_duration'], .5)
+        self.assertEqual(knife_intent(fields(0, 1), aligned, primary_fire=True,
+                                     server_tick=7688, interval=1/64), 'primary_hit')
+
+    def test_legacy_rule_leaves_distinct_cooldowns_and_disagreeing_deadlines_for_refusal(self):
+        unusual = fields(1004.125, 64276.6000004)
+        disagreement = dict(fields(120.11572, 7719.4000001), m_flNextSecondaryAttackTickRatio=.6)
+        for recorded in (unusual, disagreement):
+            with self.subTest(recorded=recorded):
+                self.assertEqual(reconciled_primary_fields(recorded, interval=1/64), (recorded, None))
 
     def test_damage_and_cooldowns_must_agree_and_unknown_scales_are_gaps(self):
         before=fields(0,1)
