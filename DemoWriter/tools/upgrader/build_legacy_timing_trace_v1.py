@@ -50,7 +50,9 @@ def trace_producer_matches(ref):
         sha256='466250FF2D2472216F69C72D088817AF3555F1D7F77A2D4A336D40B058B57099')
     before_armored_contacts=dict(current,bytes=31842,
         sha256='4FDFEA98DD5734E808C67E46D505926B86D278774B70C25D414F0EE371D789ED')
-    return ref in (current,before_ssg08,before_economy_opening,before_armored_contacts)
+    before_proof_driven_contacts=dict(current,bytes=34262,
+        sha256='0B3429C08C6FBAC195A6CC13FC2BDF0B6B925F2315BCA847FB929DF75108001A')
+    return ref in (current,before_ssg08,before_economy_opening,before_armored_contacts,before_proof_driven_contacts)
 
 
 def append_span(spans,tick,status,reason):
@@ -98,8 +100,8 @@ def main(argv=None):
     p.add_argument('--emit-body-action-intents',action='store_true',help='Separately export known current phases, retaining all outgoing graft gaps')
     p.add_argument('--ssg08-bindings',type=Path,help='Bind the verified legacy SSG 08 graph to exact holds')
     p.add_argument('--economy-opening-evidence',type=Path,help='Use measured economy knife opening clocks for a candidate')
-    p.add_argument('--armored-knife-contact-evidence',type=Path,nargs=3,metavar='PROOF',
-                   help='Use measured Bayonet, Shadow Daggers and Survival Knife armored secondary clocks')
+    p.add_argument('--armored-knife-contact-evidence',type=Path,nargs='+',metavar='PROOF',
+                   help='Use armored secondary clocks with reproducible native measurements')
     args=p.parse_args(argv);fresh_directory(args.out)
     signals_ref,signals=io.document(args.signals,maximum=SOURCE_TIMING_JSON_LIMIT)
     _,intents=io.document(signals['intents']['path'],maximum=SOURCE_TIMING_JSON_LIMIT)
@@ -117,7 +119,8 @@ def main(argv=None):
         ssg08_ref=bank.bind_ssg08(args.ssg08_bindings,signals_ref,signals['source'])
     armored_refs, armored_profiles, armored_contacts = [], {}, []
     if args.armored_knife_contact_evidence:
-        from .armored_knife_contact_policy_v1 import armored_sequence_type, contact_intent, measured_contacts
+        from .armored_knife_contact_policy_v1 import contact_intent
+        from .armored_knife_contact_policy_v2 import armored_sequence_type, measured_contacts
         from .upgrade_weapon_timing_v1 import source_identity
         io.require(source_identity(Path(signals['source']['path'])) == signals['source'] and signals['interval'] == 1/64,
                    'Original 64 Hz Nuke demo required for measured armored contacts')
@@ -468,7 +471,10 @@ def main(argv=None):
     if armored_refs:
         io.require(all(io.pin(ref['path']) == ref for ref in armored_refs),'Armored knife evidence changed during reconstruction')
         result.update(armored_knife_contact_evidence=armored_refs,armored_knife_contacts=armored_contacts)
-        result['clock_sources'].extend([io.pin(Path(__file__).with_name('armored_knife_contact_policy_v1.py')),*armored_refs])
+        result['clock_sources'].extend(io.pin(Path(__file__).with_name(name)) for name in (
+            'armored_knife_contact_policy_v1.py','armored_knife_contact_policy_v2.py',
+            'prove_armored_knife_contact_2000948_v1.py'))
+        result['clock_sources'].extend(armored_refs)
     (args.out/'trace.json').write_text(json.dumps(result,indent=2)+'\n')
     print(json.dumps(dict(counts=dict(totals),gap_reasons=dict(reasons),gap_examples=examples)))
 

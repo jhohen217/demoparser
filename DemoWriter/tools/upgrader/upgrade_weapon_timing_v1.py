@@ -70,8 +70,8 @@ def main(argv=None):
     parser.add_argument('--exporter', type=Path, help='GraphJson exporter DLL for fresh timing extraction')
     parser.add_argument('--vrf-library', type=Path, help='Directory containing the VRF DLLs for fresh extraction')
     parser.add_argument('--economy-opening-evidence', type=Path, help='Use verified economy model clocks in fresh candidate tracing')
-    parser.add_argument('--armored-knife-contact-evidence', type=Path, nargs=3, metavar='PROOF',
-                        help='Use the three verified armored heavy-hit clocks in fresh candidate tracing')
+    parser.add_argument('--armored-knife-contact-evidence', type=Path, nargs='+', metavar='PROOF',
+                        help='Use native-verified armored heavy-hit clocks in fresh candidate tracing')
     args = parser.parse_args(argv)
     if args.base_receipt and (args.exe is not None or args.threads is not None):
         parser.error('--exe and --threads apply only when building a fresh base')
