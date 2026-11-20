@@ -55,6 +55,23 @@
     "exit_code": 0,
     "frames_saved": 0
   },
-  "scope": "The current asset repairs and bounded timing writes preserve the serialized body recipes. Exact paused playback confirms the low2 resource order and index widths in the sampled window. The candidate reaches the end at 1× and passes all seek-and-resume checks. Mask identities, physical seams and rendered lighting require independent checks.",
+  "native_opening_motion": {
+    "path": "D:/demoparser/.scratch/demo-upgrader/r22-continuous-body-opening-motion-comparison-2000948-v1.json",
+    "sha256": "8ACE599B77BBF6D0DCDBD77E782B396D7D5646B579D166DBA2D2025403B3A4A1",
+    "pawn": 152,
+    "prediction": 1,
+    "all_sampled_labels_428_through_459": true,
+    "observed_label_extent": [428, 464],
+    "running_observations": 292,
+    "same_lifetime_consecutive_pairs": 36,
+    "largest_root_relative_step_in_selected_pairs": [
+      {"pair": [435, 436], "bone": "ankle_R", "units": 4.669598070557846},
+      {"pair": [456, 457], "bone": "ball_R", "units": 6.363923546105029}
+    ],
+    "initial_preroll_refusal_sha256": "5F7072695D1734BA1D6FEC5420190A159E532BE88DBEB3AAB123FB24273C3449",
+    "preroll_retry": "ordinary demo_step_tick from a verified paused label",
+    "frames_saved": 0
+  },
+  "scope": "The current asset repairs and bounded timing writes preserve the serialized body recipes. Exact paused playback confirms the low2 resource order and index widths in the sampled window. The candidate reaches the end at 1× and passes all seek-and-resume checks. Running pose measurements cover the earlier seam window. The full control-based seam gate, mask identities and rendered lighting still require validation.",
   "promoted": false
 }

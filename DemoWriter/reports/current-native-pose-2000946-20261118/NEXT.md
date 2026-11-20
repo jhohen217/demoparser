@@ -20,6 +20,8 @@ The installed 2000948 controls match all four native reload-start timestamps per
 
 The r22 continuous-body rebuild now passes through the current recoil, class model, precache and bounded weapon-timing stages. The repaired demo preserves all 768 events and all 41,646 rebuilt living body recipes. The readback checks 216,766 timing writes and all 65,660 observed actor vectors. All 6,578 packets round-trip and both ambient-cube fields are present. The offline recipe comparison uses the exact encoding context from the rebuild. The loaded 2000948 resource table matches all 976 names, IDs and indices at six exact paused labels around the prior seam failures. Both index widths agree and the owned numerical probe closed cleanly with prediction and FPS settings restored. The candidate also played to the end at 1× and passed 16 seek-and-resume checks. Dynamic seams and rendered lighting remain open. See `R22_CONTINUOUS_BODY_BASE_2000948.json`.
 
+The running r22 opening probe with prediction enabled observes every label from 428 through 459 for pawn 152. It measures a 4.67-unit right-ankle step across 435–436 and a 6.36-unit right-foot step across 456–457. The first run refused a mismatched preroll playhead. Two ordinary demo steps from the verified start land exactly and let the retry collect 292 running observations. Both clients closed and saved zero frames. The full seam gate still needs matched current-build controls.
+
 ---
 
 # Full-match weapon timing application on CS2 2000948
