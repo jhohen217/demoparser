@@ -12,7 +12,7 @@ from .extract_legacy_action_intents_v1 import event_projection
 from .installed_item_models_v1 import item_models
 from .source_weapon_timing_sequence_v1 import SourceWeaponTimingSequence
 from .source_action_timing_v1 import select_action_clip,gun_action_profile
-from .weapon_idle_driver_2000943_v1 import driver_profile
+from .weapon_idle_driver_v2 import driver_profile
 from .control_ready_gun_seed_v1 import ready_static_opening
 from .source_gameplay_timestamp_v1 import state_timestamp
 from .build_viewmodel_draw_timing_v1 import f32
@@ -189,7 +189,7 @@ def main(argv=None):
     sources=('source_weapon_timing_sequence_v1.py','gun_timing_clock_v1.py','source_action_timing_v1.py',
         'viewmodel_timing_sequence_v1.py','build_viewmodel_draw_timing_v1.py','network_anim_timing_v1.py',
         'source_fire_clip_selection_v1.py','source_reload_clip_selection_v1.py','installed_item_models_v1.py',
-        'knife_attack_timing_v1.py','knife_idle_timing_v1.py','weapon_idle_driver_2000943_v1.py','grenade_timing_clock_v1.py','c4_timing_clock_v1.py','knife_deploy_timing_v1.py','control_ready_gun_seed_v1.py','source_gameplay_timestamp_v1.py','installed_weapon_action_data_v1.py','scope_input_timing_v1.py')
+        'knife_attack_timing_v1.py','knife_idle_timing_v1.py','weapon_idle_driver_v2.py','grenade_timing_clock_v1.py','c4_timing_clock_v1.py','knife_deploy_timing_v1.py','control_ready_gun_seed_v1.py','source_gameplay_timestamp_v1.py','installed_weapon_action_data_v1.py','scope_input_timing_v1.py')
     result=dict(schema='source-weapon-timeline-proof.v1',producer=io.pin(__file__),
         sources=[io.pin(Path(__file__).with_name(n)) for n in sources],resource_bank=bank.receipt(),
         weapon_idle_driver=driver_profile(),results=results,

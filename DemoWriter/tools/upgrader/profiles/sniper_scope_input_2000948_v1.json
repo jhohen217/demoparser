@@ -1,0 +1,62 @@
+{
+  "schema": "sniper-scope-input-profile.v1",
+  "producer": {
+    "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\calibrate_scope_input_v1.py",
+    "bytes": 3888,
+    "sha256": "4F14EE4F655F77F1336A5B842A78CB9336DA29081494979778DF4AA88EF21430"
+  },
+  "client_sha256": "07103341BC9E0AE2C596B2929075C5094CB397D7E370EA00986C720ED72414E1",
+  "calibration_source": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\awp-scope-calibration-2000948-v1\\source-control.dem",
+    "bytes": 745438,
+    "sha256": "6425FE53480A60840A9B79FBF2DF58CD460182BE438A1DC21820F240C1E9B211"
+  },
+  "references": [
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\awp-scope-calibration-reference-2000948-v1a\\reference.json",
+      "bytes": 398422,
+      "sha256": "3A51AC72DEB7EE5EC88C27F8D9A4B5C7A79D618A712270A60B1D7F62AB542837"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\awp-scope-calibration-reference-2000948-v1b\\reference.json",
+      "bytes": 783017,
+      "sha256": "5056774A6F2EB1B7716FC98B71AE312FE1640785D06CF17F80D154A5AF73FA71"
+    }
+  ],
+  "calibration_count": 5,
+  "scope_cooldown_seconds": 0.30000001192092896,
+  "observations": [
+    {
+      "tick": 1425,
+      "cooldown_end": 25.19062501192093,
+      "native_state_time": 24.890625,
+      "difference": 0.30000001192092896
+    },
+    {
+      "tick": 1732,
+      "cooldown_end": 29.98750001192093,
+      "native_state_time": 29.6875,
+      "difference": 0.30000001192092896
+    },
+    {
+      "tick": 2041,
+      "cooldown_end": 34.81562501192093,
+      "native_state_time": 34.515625,
+      "difference": 0.30000001192092896
+    },
+    {
+      "tick": 2351,
+      "cooldown_end": 39.65937501192093,
+      "native_state_time": 39.359375,
+      "difference": 0.30000001192092896
+    },
+    {
+      "tick": 2662,
+      "cooldown_end": 44.51875001192093,
+      "native_state_time": 44.21875,
+      "difference": 0.30000001192092896
+    }
+  ],
+  "held_out_validation_required": true,
+  "frames_saved": 0
+}

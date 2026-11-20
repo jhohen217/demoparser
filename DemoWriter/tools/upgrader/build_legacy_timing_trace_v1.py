@@ -29,7 +29,7 @@ from .source_knife_intents_v1 import knife_intent
 from .knife_attack_timing_v1 import INTENT_STATES
 from .external_cs2_upgrader_v1 import source_weapon_events
 from .extract_legacy_action_intents_v1 import event_projection
-from .weapon_idle_driver_2000943_v1 import driver_profile
+from .weapon_idle_driver_v2 import driver_profile
 from .source_grenade_intents_v1 import grenade_intent
 from .source_c4_intents_v1 import c4_intent,c4_placement_edge
 from .source_gameplay_timestamp_v1 import state_timestamp
@@ -340,7 +340,7 @@ def main(argv=None):
         verified_source_deletions=deletion_proofs,
         clock_sources=[io.pin(Path(__file__).with_name(name)) for name in (
             'source_weapon_timing_sequence_v1.py','knife_attack_timing_v1.py','knife_idle_timing_v1.py',
-            'weapon_idle_driver_2000943_v1.py','gun_timing_clock_v1.py','source_action_timing_v1.py',
+            'weapon_idle_driver_v2.py','gun_timing_clock_v1.py','source_action_timing_v1.py',
             'source_fire_clip_selection_v1.py','source_reload_clip_selection_v1.py','viewmodel_timing_sequence_v1.py',
             'build_viewmodel_draw_timing_v1.py','network_anim_timing_v1.py','timing_signal_deltas_v1.py',
             'legacy_ready_gun_seed_v1.py','build_legacy_opening_idle_pilot_v1.py',

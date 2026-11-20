@@ -7,7 +7,7 @@ import math
 
 from .build_viewmodel_draw_timing_v1 import f32,fraction_time,pack_tree,sync_time
 from .source_action_timing_v1 import selected_clip_nodes
-from .weapon_idle_driver_2000943_v1 import driver_profile
+from .weapon_idle_driver_v2 import driver_profile
 
 
 def idle_profile(graph,clips):

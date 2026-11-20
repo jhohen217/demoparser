@@ -2,11 +2,13 @@
 from pathlib import Path
 
 from .current_capture_2000938 import destination_dockcase_v1 as io
-from .weapon_idle_driver_2000943_v1 import driver_profile
+from .weapon_idle_driver_2000943_v1 import CLIENT_SHA as LEGACY_SHA
+from .weapon_idle_driver_v2 import driver_profile
 from .source_action_timing_v1 import select_action_clip
 
 
 PROFILE=Path(__file__).parent/'profiles/sniper_scope_input_2000943_v1.json'
+CURRENT_PROFILE=PROFILE.with_name('sniper_scope_input_2000948_v1.json')
 
 
 def compatible_scope_clock(graph,weapon,data,clips):
@@ -45,7 +47,8 @@ def scope_change(before,after,before_pawn,after_pawn,*,action=None):
 
 
 def calibrated_scope_profile():
-    ref,data=io.document(PROFILE)
-    io.require(data['schema']=='sniper-scope-input-profile.v1'and data['client_sha256']==driver_profile()['client']['sha256']
+    client=driver_profile()['client']['sha256']
+    ref,data=io.document(PROFILE if client==LEGACY_SHA else CURRENT_PROFILE)
+    io.require(data['schema']=='sniper-scope-input-profile.v1'and data['client_sha256']==client
         and data['calibration_count']>=3,'Reviewed current-client scope input calibration required')
     return ref,data

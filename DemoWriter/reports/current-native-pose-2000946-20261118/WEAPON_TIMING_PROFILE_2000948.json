@@ -1,0 +1,99 @@
+{
+  "schema": "weapon-viewmodel-clocks.2000948.v1",
+  "client": {
+    "path": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\bin\\win64\\client.dll",
+    "bytes": 39143064,
+    "sha256": "07103341BC9E0AE2C596B2929075C5094CB397D7E370EA00986C720ED72414E1"
+  },
+  "idle_driver": {
+    "client": {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\bin\\win64\\client.dll",
+      "bytes": 39143064,
+      "sha256": "07103341BC9E0AE2C596B2929075C5094CB397D7E370EA00986C720ED72414E1"
+    },
+    "minimum_idle_seconds": 3.0,
+    "variation_increment": 1.0,
+    "timestamp_rate": 64.0,
+    "timestamp_rounding": 0.5,
+    "class_name": "CCS2WeaponGraphController",
+    "idle_seconds_member": 712,
+    "action_reset_binding": 224,
+    "idle_variation_binding": 488,
+    "static_proof": {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\weapon_idle_driver_2000948.json",
+      "bytes": 3118,
+      "sha256": "A4896B26DFC9DD4AEEA7E500469769C40930F2BC2A7877E31D6FE6B3A7CBC875"
+    }
+  },
+  "normalized_static_instructions": 436,
+  "scope_profile": {
+    "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\sniper_scope_input_2000948_v1.json",
+    "bytes": 2061,
+    "sha256": "13A07F0910B5B13243D19E375A74E76DBD5B4F285F066EAE33E0DE3C44830235"
+  },
+  "scope_seconds": 0.30000001192092896,
+  "scope_calibrated_inputs": 5,
+  "heldout_proof": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\awp-scope-heldout-proof-2000948-v1\\proof.json",
+    "bytes": 12389,
+    "sha256": "D4936258EBBA82103B4F9C0080ECAF2F61A77400FD7BFE6DA146CA4779592B69"
+  },
+  "heldout": {
+    "window": [
+      1459,
+      2289
+    ],
+    "ticks": 831,
+    "full_vectors_exact": 831,
+    "gameplay_states_exact": 831,
+    "source_state_timestamp_checks": 823,
+    "scoped_ticks": 432,
+    "scoped_shot_ticks": [
+      1540,
+      1850
+    ],
+    "scope_input_ticks": [
+      1467,
+      1775,
+      2085
+    ],
+    "scope_input_phases": {
+      "1467": "idle",
+      "1775": "idle",
+      "2085": "idle"
+    }
+  },
+  "owned_captures": [
+    {
+      "receipt": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\awp-scope-calibration-2000948-v1\\result.json",
+        "bytes": 725840,
+        "sha256": "59338AE3B151094254206DFA66B7E8D2929961CF2BDBD937C285CF1D613E7CE7"
+      },
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\awp-scope-calibration-2000948-v1\\source-control.dem",
+        "bytes": 745438,
+        "sha256": "6425FE53480A60840A9B79FBF2DF58CD460182BE438A1DC21820F240C1E9B211"
+      },
+      "closed": true,
+      "frames_saved": 0
+    },
+    {
+      "receipt": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\awp-scope-heldout-2000948-v1\\result.json",
+        "bytes": 570216,
+        "sha256": "6B508B2D946F63D6D363084F930EE6939F9E5471F17128B4B64DD4184EA350C0"
+      },
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\awp-scope-heldout-2000948-v1\\source-control.dem",
+        "bytes": 633707,
+        "sha256": "1FEA3F73974D3DDED88C1E5190970065954BE413E263A9BABEE62402AB606DD8"
+      },
+      "closed": true,
+      "frames_saved": 0
+    }
+  ],
+  "frames_saved": 0,
+  "conversion_qualified": false,
+  "promoted": false
+}

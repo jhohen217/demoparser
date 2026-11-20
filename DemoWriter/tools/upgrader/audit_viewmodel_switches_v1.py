@@ -16,11 +16,13 @@ from .demo_file_io_v1 import pin_demo
 from .dockcase_output_path_v1 import fresh_directory
 from .extract_legacy_action_intents_v1 import path_map,scalar,values_by_point
 from .network_anim_timing_v1 import decode
+from .numeric_report_io_v3 import document as numeric_document
 from .plan_source_weapon_probes_v1 import class_and_packet_index
 from .prove_source_draw_timing_v1 import interval_from_source,timing_field
 from .recorded_server_ticks_v1 import recorded_server_ticks
 from .extract_legacy_action_intents_v1 import lifecycle_at
 from .weapon_deletion_generation_v1 import exact_deletion
+from .current_capture_2000939.readonly_scene_owner_2000948_v1 import CLIENT_SHA as CLIENT_2000948
 
 
 def require_weapon_generation(row,tick,events):
@@ -49,10 +51,13 @@ def main(argv=None):
     p.add_argument('--from-tick',type=int,required=True);p.add_argument('--to-tick',type=int,required=True)
     p.add_argument('--allow-deleted-predecessor',action='store_true',help='Record exact same-tick deletion evidence; never synthesize current fields for the deleted weapon')
     args=p.parse_args(argv);fresh_directory(args.out)
-    capture_ref,capture=io.document(args.capture)
-    io.require(capture['schema']=='native-weapon-idle-control.2000943.v1'
+    capture_ref,capture=numeric_document(args.capture)
+    io.require(capture['schema'] in ('native-weapon-idle-control.2000943.v1','native-weapon-idle-control.2000948.v1')
         and capture['owned_process_closed'] and capture['process_exit_code']==0
         and capture['owned_record_retired'] and capture['runtime_unchanged'],'Closed owned control required')
+    if capture['schema']=='native-weapon-idle-control.2000948.v1':
+        io.require(capture['modules']['client.dll']['sha256']==CLIENT_2000948 and capture['frames_saved']==0,
+                   'Exact loaded 2000948 control required')
     source=capture['recorded_demo'];io.require(pin_demo(source['path'])==source,'Recorded source changed')
     classes,packets=class_and_packet_index(source['path'])
     first,last=args.from_tick,args.to_tick

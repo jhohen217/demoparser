@@ -1,0 +1,95 @@
+{
+  "schema": "weapon-idle-driver-static.2000948.v1",
+  "client": {
+    "path": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\bin\\win64\\client.dll",
+    "bytes": 39143064,
+    "sha256": "07103341BC9E0AE2C596B2929075C5094CB397D7E370EA00986C720ED72414E1"
+  },
+  "reference": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\weapon-idle-driver-static-2000943-v1\\driver.json",
+    "bytes": 68486,
+    "sha256": "90B0279F52A6B05CD85812E6289746BD34F99D7B6B007D425483DED33F8CC40F"
+  },
+  "windows": {
+    "parameter_registration": {
+      "start_rva": "0x8f8d3d",
+      "prior_start_rva": "0x8f829d",
+      "bytes": 458,
+      "sha256": "F4697C800DCA1E8DC357E08408D0AFF6EACAB0F04378BA848782B50F4AA3A0E8",
+      "instructions": 63
+    },
+    "event_and_idle_update": {
+      "start_rva": "0x90d190",
+      "prior_start_rva": "0x90c6f0",
+      "bytes": 1104,
+      "sha256": "098DB6547DA1A2D402A1B61A5E8DD46377590DB9E9DAB54A5822E50E9BC73210",
+      "instructions": 244
+    },
+    "timestamp_seed": {
+      "start_rva": "0x90e592",
+      "prior_start_rva": "0x90daf2",
+      "bytes": 59,
+      "sha256": "AC8A8D6FB2009AE7CC29BCA9655AAF6886895C9CE8EB40DE9BBCF58BDB7B7B4E",
+      "instructions": 12
+    },
+    "state_change_guard": {
+      "start_rva": "0x90e974",
+      "prior_start_rva": "0x90ded4",
+      "bytes": 33,
+      "sha256": "F1708EFEF856FC0AD67AD559765EBC7DB5733578D74BFA5105DF597E7F46C56A",
+      "instructions": 6
+    },
+    "idle_state_entry": {
+      "start_rva": "0x90ea5c",
+      "prior_start_rva": "0x90dfbc",
+      "bytes": 155,
+      "sha256": "F1D661614A09A2ED70309AF16950893E6F1C95B5902A21AF978CB74B9F5208B7",
+      "instructions": 38
+    },
+    "entity_index_lookup": {
+      "start_rva": "0x15db940",
+      "prior_start_rva": "0x15d89e0",
+      "bytes": 260,
+      "sha256": "E967438D51150C62EC2DBAAE04D4E7AF96E3FA0CE7A8DE79CA763CCFBFF67E38",
+      "instructions": 73
+    }
+  },
+  "constants": {
+    "minimum_idle_seconds": {
+      "instruction_rva": "0x90d518",
+      "data_rva": "0x1ac1ebc",
+      "value": 3.0
+    },
+    "variation_increment": {
+      "instruction_rva": "0x90d568",
+      "data_rva": "0x1ac1eb4",
+      "value": 1.0
+    },
+    "timestamp_rate": {
+      "instruction_rva": "0x90e5a9",
+      "data_rva": "0x1ac1ed4",
+      "value": 64.0
+    },
+    "timestamp_rounding": {
+      "instruction_rva": "0x90e5b4",
+      "data_rva": "0x1ac1eb0",
+      "value": 0.5
+    }
+  },
+  "profile": {
+    "client": {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\bin\\win64\\client.dll",
+      "bytes": 39143064,
+      "sha256": "07103341BC9E0AE2C596B2929075C5094CB397D7E370EA00986C720ED72414E1"
+    },
+    "minimum_idle_seconds": 3.0,
+    "variation_increment": 1.0,
+    "timestamp_rate": 64.0,
+    "timestamp_rounding": 0.5,
+    "class_name": "CCS2WeaponGraphController",
+    "idle_seconds_member": 712,
+    "action_reset_binding": 224,
+    "idle_variation_binding": 488
+  },
+  "comparison": "Instruction sizes, operands and relative jump targets, masking RIP displacements and direct call targets."
+}
