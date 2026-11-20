@@ -1,3 +1,15 @@
+# r22 precache and stored-model repair on CS2 2000948
+
+The Nuke 14055/10231 route in `upgrade_demo.py --external-upgrader` now checks model and effect usage before editing legacy precaches. It redirects 65 weapon and eight window registrations to installed counterparts and removes 22 obsolete model registrations, one unused casing registration and one unused map script registration. The original startup class repair still covers 14 r22 classes. A separate scan of network baseline creates and later snapshots found 16 additional stored model variants across 18 copies. Typed repair updates those model fields and preserves the other decoded fields. The independent storage readback checked 166 baseline records and found zero unresolved model handles in the four checked archives.
+
+Steam changed the installed asset index during one attempt. The input pin stopped that attempt, and the fresh public run used client 2000948 and patch 1.42.0.0. Its output passes the structure, full-packet roundtrip and structural light-probe checks and preserves all 768 events. CS2 reaches the end at 1× and passes 26 seek-and-resume checks plus five exact paused seeks. Both logs drop from 103 to six distinct resource-warning paths, with no added paths. Both native sessions close cleanly and save zero frames.
+
+The capture port has located the new entity globals and demo-player object. It reproduced 16 votes for the playhead clock and found all 425 named schema offsets unchanged. The exact client, engine and version bytes are retained on Dockcase for the port. Loaded-module and native scene and pose verification still need to run on 2000948. First-person rendering, attachment continuity and black-prop lighting are open.
+
+Forty-four focused tests passed. Code is in `61326a86`. Cleanup retired 23 generated intermediate demo paths and returned 299,765,760 bytes while retaining the original and the verified candidate. The independent full-match conversion through the public route is pending. See `R22_EXTERNAL_PRECACHE_2000948.json`. The goal remains active and the candidate awaits promotion.
+
+---
+
 # Source-model baseline batch and public upgrader stage
 
 The batch repair restores model handles directly from the original recording's matching class and typed field. Fresh derivation reproduced all 12 independent routes and all 14 r22 routes. Independent readback checked 156 repaired copies across the independent demo and 42 in r22. It confirmed unchanged entity packet messages and exact frame offset relocation. A startup census of both outputs found zero unresolved model handles in the checked archives. The repaired copies retain the converted body-group, skin, subclass, and other non-model baseline values.
