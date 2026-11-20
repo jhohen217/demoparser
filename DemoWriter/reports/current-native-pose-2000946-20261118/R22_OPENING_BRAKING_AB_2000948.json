@@ -1,0 +1,447 @@
+{
+  "schema": "r22-opening-braking-status.2000948.v1",
+  "native_comparison": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-opening-braking-ab-2000948-v1.json",
+    "bytes": 158552,
+    "sha256": "5ABD3C7A02F5F903F26AF882078CD4848C9D995A569718BBA15E702C53A5C4D3"
+  },
+  "probe_build": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-braking-blend-probes-2000948-v1\\result.json",
+    "bytes": 8208,
+    "sha256": "41D859E36EA8435E9620A729DEC8A97815AFF4114A596320EA02E4CD73FD33CE"
+  },
+  "original_trajectory": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\original-r22-braking-trajectory-2000947-v1.json",
+    "bytes": 162853,
+    "sha256": "B7DEA735935F97C9AAFD5BE1A571A6D17BD74363256F9DEEF6DFF198E4F1A717"
+  },
+  "reported_source_packets": [
+    {
+      "label": 454,
+      "server_tick": 137121,
+      "position": [
+        2099.298583984375,
+        -2210.25390625,
+        -415.96875
+      ],
+      "planar_displacement_per_source_tick": 3.119849156193375
+    },
+    {
+      "label": 455,
+      "server_tick": 137122,
+      "position": [
+        2102.377197265625,
+        -2210.794921875,
+        -415.96875
+      ],
+      "planar_displacement_per_source_tick": 3.1257891230828467
+    },
+    {
+      "label": 456,
+      "server_tick": 137123,
+      "position": [
+        2103.968505859375,
+        -2211.33544921875,
+        -415.96875
+      ],
+      "planar_displacement_per_source_tick": 1.6806049059442951
+    },
+    {
+      "label": 457,
+      "server_tick": 137124,
+      "position": [
+        2103.968017578125,
+        -2211.691162109375,
+        -415.96875
+      ],
+      "planar_displacement_per_source_tick": 0.3557132257526733
+    },
+    {
+      "label": 458,
+      "server_tick": 137125,
+      "position": [
+        2103.967529296875,
+        -2211.857666015625,
+        -415.96875
+      ],
+      "planar_displacement_per_source_tick": 0.16650462220337275
+    },
+    {
+      "label": 459,
+      "server_tick": 137126,
+      "position": [
+        2103.967041015625,
+        -2211.831298828125,
+        -415.96875
+      ],
+      "planar_displacement_per_source_tick": 0.026371708235138236
+    }
+  ],
+  "comparison_captures": [
+    {
+      "name": "previous",
+      "demo": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-upgrade-demo-precache-integration-2000948-v1\\candidate.dem",
+        "bytes": 13435298,
+        "sha256": "8B0418F0C304AFAC87648DDBFBD8AF0DE2CB57A9A5CD539C556DF8B7428C5C72"
+      },
+      "receipt": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-baseline-opening-motion-2000948-v1\\result.json",
+        "bytes": 610326,
+        "sha256": "F884E61FA44F9C5545F22973FF8039A3355C4CE996B06EE3471BC0BABEB37A23"
+      },
+      "observations": 292
+    },
+    {
+      "name": "previous",
+      "demo": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-upgrade-demo-precache-integration-2000948-v1\\candidate.dem",
+        "bytes": 13435298,
+        "sha256": "8B0418F0C304AFAC87648DDBFBD8AF0DE2CB57A9A5CD539C556DF8B7428C5C72"
+      },
+      "receipt": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-baseline-opening-motion-2000948-v2\\result.json",
+        "bytes": 609068,
+        "sha256": "AC7406445E3F5DBBFCBB6F8A4AC4318FE322F54B0988E2BB11802779C818BE6E"
+      },
+      "observations": 291
+    },
+    {
+      "name": "rebuilt",
+      "demo": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-continuous-body-timing-2000948-v1\\pilot.dem",
+        "bytes": 19622027,
+        "sha256": "E37324B8F5786F2D52FA31926D93C562FEB20535B9CDB480EBE5FE6734A3A915"
+      },
+      "receipt": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-continuous-body-opening-motion-2000948-v2\\result.json",
+        "bytes": 610600,
+        "sha256": "9E8A146C516C4DD8C94D3350171096E97B069807684340223489048655598E5D"
+      },
+      "observations": 292
+    },
+    {
+      "name": "rebuilt",
+      "demo": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-continuous-body-timing-2000948-v1\\pilot.dem",
+        "bytes": 19622027,
+        "sha256": "E37324B8F5786F2D52FA31926D93C562FEB20535B9CDB480EBE5FE6734A3A915"
+      },
+      "receipt": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-continuous-body-opening-motion-2000948-v3\\result.json",
+        "bytes": 610124,
+        "sha256": "8AA67D57944E03A67BF802AA8FA1400306B447D9D554D19A87E4D2027C6D8964"
+      },
+      "observations": 292
+    },
+    {
+      "name": "plant-muted",
+      "demo": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-braking-blend-probes-2000948-v1\\plant-muted\\candidate.dem",
+        "bytes": 19622028,
+        "sha256": "E94047AC58E69B72777400832419C9BEC42D9A8011D942F188AE6EF03B9163E9"
+      },
+      "receipt": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-braking-plant-muted-2000948-v1\\result.json",
+        "bytes": 609574,
+        "sha256": "036D799E756B7D6082A59ADC861ED79D827750AFE70D676BC69469EA5B7BB817"
+      },
+      "observations": 292
+    },
+    {
+      "name": "lateral-muted",
+      "demo": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-braking-blend-probes-2000948-v1\\lateral-muted\\candidate.dem",
+        "bytes": 19622043,
+        "sha256": "DE42E3D21B76685C5D08F8086E461B38765D4FD5566CD6FFDE303F1312141659"
+      },
+      "receipt": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-braking-lateral-muted-2000948-v1\\result.json",
+        "bytes": 609653,
+        "sha256": "5EE08A10B3749EF02EA4208D3C65959598C9884A2A4F6CA22A8BF205284AFB57"
+      },
+      "observations": 291
+    }
+  ],
+  "all_labels_per_capture": [
+    428,
+    463
+  ],
+  "observer_mode": 3,
+  "demo_prediction": 1,
+  "fps_limit": 30,
+  "native_client_sha256": "07103341BC9E0AE2C596B2929075C5094CB397D7E370EA00986C720ED72414E1",
+  "run_timescale": 0.125,
+  "pawn": 152,
+  "pawn_serial": 101,
+  "active_weapon_handle": 3736465,
+  "changed_recipe_publications": [
+    457,
+    458,
+    459
+  ],
+  "unedited_events_per_probe": 768,
+  "total_native_observations": 1750,
+  "named_joint_displacement_world_units": [
+    {
+      "labels": [
+        433,
+        434
+      ],
+      "baseline_range": [
+        6.88661181908479,
+        6.920810665358042
+      ],
+      "rebuilt_range": [
+        6.349345932877623,
+        6.374131686913273
+      ],
+      "probes": {
+        "plant-muted": 6.454789602815246,
+        "lateral-muted": 6.374131686913273
+      }
+    },
+    {
+      "labels": [
+        434,
+        435
+      ],
+      "baseline_range": [
+        5.324362021008333,
+        5.34718993295719
+      ],
+      "rebuilt_range": [
+        5.405381098123278,
+        5.492213284430275
+      ],
+      "probes": {
+        "plant-muted": 5.405381098123278,
+        "lateral-muted": 5.423319753134537
+      }
+    },
+    {
+      "labels": [
+        435,
+        436
+      ],
+      "baseline_range": [
+        5.53783160001574,
+        5.663850969159688
+      ],
+      "rebuilt_range": [
+        4.669598070557846,
+        4.669598070557846
+      ],
+      "probes": {
+        "plant-muted": 4.699512592792836,
+        "lateral-muted": 4.744154110429149
+      }
+    },
+    {
+      "labels": [
+        453,
+        454
+      ],
+      "baseline_range": [
+        1.163680977249496,
+        1.163680977249496
+      ],
+      "rebuilt_range": [
+        1.174919148112529,
+        1.177806088680879
+      ],
+      "probes": {
+        "plant-muted": 1.1605227783700727,
+        "lateral-muted": 1.1596742125410107
+      }
+    },
+    {
+      "labels": [
+        454,
+        455
+      ],
+      "baseline_range": [
+        1.672635687230609,
+        1.7032715539539338
+      ],
+      "rebuilt_range": [
+        1.7654589220172916,
+        1.7893081320857882
+      ],
+      "probes": {
+        "plant-muted": 1.7576977231904554,
+        "lateral-muted": 1.7893081320857882
+      }
+    },
+    {
+      "labels": [
+        455,
+        456
+      ],
+      "baseline_range": [
+        1.7955697409800133,
+        1.8240256775686419
+      ],
+      "rebuilt_range": [
+        1.7327232315265795,
+        1.7846283622193257
+      ],
+      "probes": {
+        "plant-muted": 1.8421313375457276,
+        "lateral-muted": 1.7846283622193257
+      }
+    },
+    {
+      "labels": [
+        456,
+        457
+      ],
+      "baseline_range": [
+        6.122423432216742,
+        6.219223237832964
+      ],
+      "rebuilt_range": [
+        4.725217382770225,
+        4.842834164186696
+      ],
+      "probes": {
+        "plant-muted": 4.885622007620096,
+        "lateral-muted": 4.914634916687626
+      }
+    },
+    {
+      "labels": [
+        457,
+        458
+      ],
+      "baseline_range": [
+        8.187682550808344,
+        8.450407311460701
+      ],
+      "rebuilt_range": [
+        7.4805552814747465,
+        7.858995030875211
+      ],
+      "probes": {
+        "plant-muted": 12.231676431027717,
+        "lateral-muted": 9.332599881990207
+      }
+    },
+    {
+      "labels": [
+        458,
+        459
+      ],
+      "baseline_range": [
+        5.0169470726865235,
+        5.0951585898746625
+      ],
+      "rebuilt_range": [
+        5.03691354265317,
+        5.115439743177812
+      ],
+      "probes": {
+        "plant-muted": 0.9304984167825269,
+        "lateral-muted": 5.707360135780314
+      }
+    },
+    {
+      "labels": [
+        459,
+        460
+      ],
+      "baseline_range": [
+        5.01724276952471,
+        5.018716846520154
+      ],
+      "rebuilt_range": [
+        5.03461814729277,
+        5.109682288486797
+      ],
+      "probes": {
+        "plant-muted": 0.9060350838529841,
+        "lateral-muted": 5.526294430617515
+      }
+    },
+    {
+      "labels": [
+        460,
+        461
+      ],
+      "baseline_range": [
+        4.390583397107959,
+        5.011887394726995
+      ],
+      "rebuilt_range": [
+        4.947958985063723,
+        5.023827403183388
+      ],
+      "probes": {
+        "plant-muted": 19.677839018265292,
+        "lateral-muted": 5.430273812969911
+      }
+    },
+    {
+      "labels": [
+        461,
+        462
+      ],
+      "baseline_range": [
+        5.047422754903374,
+        5.056945692356982
+      ],
+      "rebuilt_range": [
+        4.445737012159293,
+        5.059567441841765
+      ],
+      "probes": {
+        "plant-muted": 4.988912272835554,
+        "lateral-muted": 5.300100858274713
+      }
+    },
+    {
+      "labels": [
+        462,
+        463
+      ],
+      "baseline_range": [
+        4.279344439354137,
+        4.814931097951477
+      ],
+      "rebuilt_range": [
+        4.388124803165565,
+        4.896921606226017
+      ],
+      "probes": {
+        "plant-muted": 4.75574790262199,
+        "lateral-muted": 4.610765056256265
+      }
+    }
+  ],
+  "measurement_limits": [
+    "One pawn and one opening window per run. Each probe ran once.",
+    "Display labels are observation boundaries. The exact interpolation and body-evaluation times are unresolved.",
+    "The source position plateau does not establish a collision or original bone transforms.",
+    "Labels after 459 include restoration of the original publications, with interpolation delay."
+  ],
+  "next_diagnostic": "Isolate the prior publication 456 run-to-idle transition and bind the current body history clock before attempting a general repair.",
+  "focused_tests": {
+    "passed": 33,
+    "suites": [
+      "test_animtask_context_codec_2000943_v1",
+      "test_audit_body_aim_wire_bits_v1",
+      "test_landing_causal_probes_v1",
+      "test_sampled_root_motion_v1"
+    ]
+  },
+  "retired_temporary_exports": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-opening-braking-ab-retention-2000948-v1.json",
+    "bytes": 1303,
+    "sha256": "CFAFAF5A366820F96414CA2DD8B6AB132907DCEF8BC231C0E47A2E3A1D1E6995"
+  },
+  "retention": "Keep distinct probe demos and exact numeric receipts for replay and comparison against the next diagnosis.",
+  "frames_saved": 0,
+  "full_seam_qualified": false,
+  "conversion_qualified": false,
+  "promoted": false
+}

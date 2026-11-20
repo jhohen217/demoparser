@@ -1,3 +1,13 @@
+# r22 braking pose comparison on CS2 2000948
+
+Two runs each of the previous and rebuilt r22 demos cover every label from 428 through 463 for pawn 152 with normal demo prediction, 30 FPS and 0.125× playback. The largest named-joint step at 456–457 drops from 6.12–6.22 to 4.73–4.84 units at the right ankle. The left-ankle step at 457–458 remains larger at 7.48–7.86 units on the rebuild. The original packets show a sharp fall in planar displacement from 3.13 to 1.68 to 0.36 units per tick as X reaches a plateau.
+
+Two test copies preserve packet clocks and all 768 events. They change only the specified locomotion weights in pawn 152's publications 457–459. Zeroing the planted-foot weight raises the left-ankle step at 457–458 to 12.23 units. Zeroing the lateral weights raises it to 9.33. The earlier right-ankle step remains near the repeated controls in both probes. Restoring the planted-foot weights after the probe produces a separate 19.68-unit step at 460–461. Keep the existing weights and isolate the preceding run-to-idle recipe switch at publication 456. Test that switch against matched genuine movement before adopting a production rule.
+
+Each blend probe ran once. The comparison uses first accepted poses at display labels, with small differences in sampling phase. Exact body sampler times, original bone transforms and the full seam gate remain open. All owned sessions restored settings and closed with zero saved frames. Thirty-three focused tests passed. See `R22_OPENING_BRAKING_AB_2000948.json`.
+
+---
+
 # Opening knife timing on CS2 2000948
 
 The independent v3 demo applies timing at 1,209,436 observed living actor-ticks. Complete resident readback verifies 6,772,649 scheduled fields and preserves all 19,885 original events. All 188,282 packets round-trip. CS2 reaches the end at 16× and acknowledges nine seek-and-resume checks. The owned client closed cleanly and saved zero frames. See `INDEPENDENT_BOUNDED_TIMING_V3_2000948.json`.
