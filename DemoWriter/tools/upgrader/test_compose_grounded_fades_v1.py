@@ -5,9 +5,23 @@ import tempfile
 import unittest
 
 from .compose_grounded_fades_v1 import merge, verify_composition
+from .extend_grounded_phase_cohort_v1 import combine_schedule
 
 
 class CompositionTests(unittest.TestCase):
+    def test_relaxed_window_inserts_before_later_repairs_and_checks_restoration(self):
+        cohort = dict(components=[dict(first=4,stop=6,checkpoints=[]),dict(first=12,stop=16,checkpoints=[13])])
+        part = dict(first=7,restored_publication=11,pawn=439,serial=716)
+        base = [dict(tick=5),dict(tick=13)]
+        write = dict(tick=11,entity_index=439,serial=716,field_path=[9,33,7],value=dict(type='u32',value=42))
+        self.assertEqual(combine_schedule(cohort,base,part,[write]),[base[0],write,base[1]])
+        with self.assertRaisesRegex(ValueError,'overlap'):
+            combine_schedule(cohort,base,dict(part,restored_publication=12),[write])
+        with self.assertRaisesRegex(ValueError,'invalid recipe write'):
+            combine_schedule(cohort,base,part,[dict(write,serial=717)])
+        with self.assertRaisesRegex(ValueError,'unique'):
+            combine_schedule(cohort,base,part,[write,write])
+
     def test_shared_restore_packet_is_rejected(self):
         part = dict(source='old', parent='base', writer='indexed', event_count=9)
         with self.assertRaisesRegex(ValueError, 'windows overlap'):

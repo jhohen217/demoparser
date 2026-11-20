@@ -71,8 +71,11 @@ def prepare(args):
     io.require(pin_demo(source['path']) == source and pin_demo(parent['path']) == parent and
                io.pin(witness['schemareader']['path']) == witness['schemareader'], 'Probe inputs changed')
     pawn = args.pawn
-    start, first, stop, end = args.first - 9, args.first, args.stop, args.stop + 10
-    io.require(0 < start < first < stop < end and stop - first <= FADE_LOOKAHEAD,
+    first, stop = args.first, args.stop
+    start = first - 9 if args.observation_start is None else args.observation_start
+    end = stop + 10 if args.observation_end is None else args.observation_end
+    io.require(0 < start < first < stop < end and stop - first <= FADE_LOOKAHEAD and
+               first-start <= 64 and end-stop <= 64,
                'Bounded held-state probe required')
     observation, = (r for r in clock['rows'] if (r['pawn'], r['tick']) == (pawn, first))
     io.require(observation['status'] == 'continuous_source_cycle', 'Source cycle does not support carrying phase')
@@ -194,6 +197,8 @@ def main():
         check.add_argument('--' + name, type=Path, required=True)
     for name in ('pawn', 'first', 'stop'):
         check.add_argument('--' + name, type=int, required=True)
+    check.add_argument('--observation-start', type=int, help='Paused label before the phase window')
+    check.add_argument('--observation-end', type=int, help='Last compared label after phase restoration')
     play = jobs.add_parser('observe')
     for name in ('plan', 'out'):
         play.add_argument('--' + name, type=Path, required=True)
