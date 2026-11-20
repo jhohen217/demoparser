@@ -1,0 +1,344 @@
+{
+  "schema": "independent-nuke-render-layer-audit.2000948.v1",
+  "reference": {
+    "bytes": 11460,
+    "path": "D:\\demoparser\\DemoWriter\\reports\\current-native-pose-2000946-20261118\\INDEPENDENT_NUKE_SCENE_LIGHTING_2000948.json",
+    "sha256": "D8640F717B0C332BA2D53B62E4BD78224F126CCE173FB34392C23A3F2599D6FE"
+  },
+  "historical_comparison": {
+    "path": "D:\\demoparser\\DemoWriter\\reports\\current-native-pose-2000946-20261118\\INDEPENDENT_NUKE_HISTORICAL_LIGHTING_14088_2000948.json",
+    "bytes": 5992,
+    "sha256": "65C4495F26A944E86BF9D0930841B1B803F4E9B79EE059764ADDCDAA700A5278"
+  },
+  "installed_map": {
+    "bytes": 246935525,
+    "path": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\maps\\de_nuke.vpk",
+    "sha256": "AB56860B13C86EAD3F0F17F1488E4CEC44AC0208DBFDDA9F1FECB5D5E769D4A7"
+  },
+  "camera": [
+    "955.1",
+    "-280.0",
+    "-64.1",
+    "23.7",
+    "-105.9"
+  ],
+  "candidate_tick": 151457,
+  "stock_tick": 1519,
+  "candidate": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-bounded-timing-pilot-2000948-v6\\pilot.dem",
+    "bytes": 492544368,
+    "sha256": "EEFA2B13A9FFB93BB14B5B81464904191644C88DC5F1875A10153C31D8C0D5D4"
+  },
+  "stock": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\genuine-diagonal-awp-jump-2000948-v1\\source-control.dem",
+    "bytes": 518574,
+    "sha256": "B83630A2478863EDCFE9CDFC46B20F15837600833623EA7484BE7166BED55CF8"
+  },
+  "layer_receipt": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-dark-scene-layers-2000948-v1\\result.json",
+    "bytes": 5310,
+    "sha256": "389521D44C9ADBEF2A478296F82AA29714742B5704843EB0F25FEF518BCCDC75"
+  },
+  "geometry_receipt": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-dark-scene-geometry-2000948-v1\\result.json",
+    "bytes": 3837,
+    "sha256": "06625A04EB21CCDB70805D7BB79026A77FAE0CE2C8521278B8B595C66F23B05D"
+  },
+  "layer_controls": {
+    "candidate": {
+      "r_csgo_enable_tonemapping": {
+        "actual": "0",
+        "original": "1",
+        "requested": "0",
+        "restored": true
+      },
+      "r_csgo_gpu_culling": {
+        "original": null,
+        "requested": "0",
+        "unavailable": ""
+      },
+      "r_csgo_render_translucent": {
+        "actual": "0",
+        "original": "1",
+        "requested": "0",
+        "restored": true
+      },
+      "r_directlighting": {
+        "actual": "0",
+        "original": "1",
+        "requested": "0",
+        "restored": true
+      },
+      "r_draw3dskybox": {
+        "original": null,
+        "requested": "0",
+        "unavailable": ""
+      },
+      "r_drawworld": {
+        "actual": "0",
+        "original": "1",
+        "requested": "0",
+        "restored": true
+      },
+      "r_shadows": {
+        "actual": "0",
+        "original": "1",
+        "requested": "0",
+        "restored": true
+      },
+      "r_ssao": {
+        "original": null,
+        "requested": "0",
+        "unavailable": ""
+      }
+    },
+    "stock": {
+      "r_csgo_enable_tonemapping": {
+        "actual": "0",
+        "original": "1",
+        "requested": "0",
+        "restored": true
+      },
+      "r_csgo_gpu_culling": {
+        "original": null,
+        "requested": "0",
+        "unavailable": ""
+      },
+      "r_csgo_render_translucent": {
+        "actual": "0",
+        "original": "1",
+        "requested": "0",
+        "restored": true
+      },
+      "r_directlighting": {
+        "actual": "0",
+        "original": "1",
+        "requested": "0",
+        "restored": true
+      },
+      "r_draw3dskybox": {
+        "original": null,
+        "requested": "0",
+        "unavailable": ""
+      },
+      "r_drawworld": {
+        "actual": "0",
+        "original": "1",
+        "requested": "0",
+        "restored": true
+      },
+      "r_shadows": {
+        "actual": "0",
+        "original": "1",
+        "requested": "0",
+        "restored": true
+      },
+      "r_ssao": {
+        "original": null,
+        "requested": "0",
+        "unavailable": ""
+      }
+    }
+  },
+  "geometry_controls": {
+    "candidate": {
+      "mat_overdraw": {
+        "actual": "1",
+        "original": "0",
+        "requested": "1",
+        "restored": true
+      },
+      "mat_wireframe": {
+        "actual": "1",
+        "original": "0",
+        "requested": "1",
+        "restored": true
+      },
+      "r_drawparticles": {
+        "actual": "0",
+        "original": "1",
+        "requested": "0",
+        "restored": true
+      }
+    },
+    "stock": {
+      "mat_overdraw": {
+        "actual": "1",
+        "original": "0",
+        "requested": "1",
+        "restored": true
+      },
+      "mat_wireframe": {
+        "actual": "1",
+        "original": "0",
+        "requested": "1",
+        "restored": true
+      },
+      "r_drawparticles": {
+        "actual": "0",
+        "original": "1",
+        "requested": "0",
+        "restored": true
+      }
+    }
+  },
+  "measurements": {
+    "layer": {
+      "common_baseline": 415646,
+      "controls": {
+        "r_csgo_enable_tonemapping": {
+          "candidate_becomes_visible": 0,
+          "candidate_dark_mask_changed": 0,
+          "candidate_scene_changed": 0,
+          "dark_mask_stable": 1729,
+          "pair_within_8": 0,
+          "stable_pixels": 415646,
+          "stock_becomes_near_black": 0,
+          "stock_dark_mask_changed": 0,
+          "stock_scene_changed": 0
+        },
+        "r_csgo_render_translucent": {
+          "candidate_becomes_visible": 0,
+          "candidate_dark_mask_changed": 0,
+          "candidate_scene_changed": 24,
+          "dark_mask_stable": 1729,
+          "pair_within_8": 0,
+          "stable_pixels": 415646,
+          "stock_becomes_near_black": 0,
+          "stock_dark_mask_changed": 0,
+          "stock_scene_changed": 0
+        },
+        "r_directlighting": {
+          "candidate_becomes_visible": 0,
+          "candidate_dark_mask_changed": 0,
+          "candidate_scene_changed": 5423,
+          "dark_mask_stable": 1729,
+          "pair_within_8": 0,
+          "stable_pixels": 415646,
+          "stock_becomes_near_black": 0,
+          "stock_dark_mask_changed": 0,
+          "stock_scene_changed": 5371
+        },
+        "r_drawworld": {
+          "candidate_becomes_visible": 0,
+          "candidate_dark_mask_changed": 0,
+          "candidate_scene_changed": 0,
+          "dark_mask_stable": 1729,
+          "pair_within_8": 0,
+          "stable_pixels": 415646,
+          "stock_becomes_near_black": 0,
+          "stock_dark_mask_changed": 0,
+          "stock_scene_changed": 0
+        },
+        "r_shadows": {
+          "candidate_becomes_visible": 0,
+          "candidate_dark_mask_changed": 0,
+          "candidate_scene_changed": 13614,
+          "dark_mask_stable": 1729,
+          "pair_within_8": 0,
+          "stable_pixels": 415646,
+          "stock_becomes_near_black": 0,
+          "stock_dark_mask_changed": 13,
+          "stock_scene_changed": 13750
+        }
+      },
+      "dark_baseline": 1729
+    },
+    "geometry": {
+      "common_baseline": 415647,
+      "controls": {
+        "mat_overdraw": {
+          "candidate_becomes_visible": 0,
+          "candidate_dark_mask_changed": 0,
+          "candidate_scene_changed": 0,
+          "dark_mask_stable": 1729,
+          "frame_edges": {
+            "overlap": 0.9566145634769349,
+            "shared": 25092,
+            "union": 26230
+          },
+          "pair_within_8": 0,
+          "stable_pixels": 415647,
+          "stock_becomes_near_black": 0,
+          "stock_dark_mask_changed": 0,
+          "stock_scene_changed": 0
+        },
+        "mat_wireframe": {
+          "candidate_becomes_visible": 0,
+          "candidate_dark_mask_changed": 0,
+          "candidate_scene_changed": 0,
+          "dark_mask_stable": 1729,
+          "frame_edges": {
+            "overlap": 0.9566145634769349,
+            "shared": 25092,
+            "union": 26230
+          },
+          "pair_within_8": 0,
+          "stable_pixels": 415647,
+          "stock_becomes_near_black": 0,
+          "stock_dark_mask_changed": 0,
+          "stock_scene_changed": 0
+        },
+        "r_drawparticles": {
+          "candidate_becomes_visible": 0,
+          "candidate_dark_mask_changed": 0,
+          "candidate_scene_changed": 235,
+          "dark_mask_stable": 1729,
+          "frame_edges": {
+            "overlap": 0.9595569982814588,
+            "shared": 25126,
+            "union": 26185
+          },
+          "pair_within_8": 0,
+          "stable_pixels": 415647,
+          "stock_becomes_near_black": 0,
+          "stock_dark_mask_changed": 0,
+          "stock_scene_changed": 0
+        }
+      },
+      "dark_baseline": 1729
+    }
+  },
+  "selected_effect_events": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-dark-scene-layers-2000948-v1\\effect-events.json",
+    "bytes": 1571,
+    "sha256": "16F22CC6914C7E1FD8F29A209ECCFAE4AC34570E0113BC3D916524DF51BE5E0B"
+  },
+  "effect_event_observation": "Only the same inferno start and expiry occur within 1,536 labels of the candidate camera in original and converted input. The expiry is 984 labels earlier and approximately 1,529 world units away. Event absence alone does not verify active particles.",
+  "diagnostic_crash": {
+    "command": "r_csgo_render_opaque 0",
+    "exit_code": 3221225477,
+    "evidence": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-dark-scene-opaque-2000948-v1\\candidate\\result.json",
+      "bytes": 21206,
+      "sha256": "E3A6579F3F7B8815E6B4675156183B030A7CA8A2383B21F84EB632317A33C371"
+    },
+    "failing_runner": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-dark-scene-opaque-2000948-v1\\failed-audit-dark-scene-layers.py",
+      "bytes": 8886,
+      "sha256": "7D11B27AABBC571836602D0FA75635D49012EA764F8683AAF6CC0E3FC38C72B6"
+    },
+    "failing_controls": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-dark-scene-opaque-2000948-v1\\failed-render-controls.py",
+      "bytes": 11689,
+      "sha256": "BFBC7E062C257750D1B78DA30FB3305827635228397E989E1E7B6A32EEFDCE16"
+    },
+    "owned_process_closed": true,
+    "alias_removed": true,
+    "fps_cap_after_crash": 60.0,
+    "restored_fps_cap": 120.0,
+    "next_client_fps_cap": 120.0,
+    "recovery_opaque_enabled": true
+  },
+  "closed_successful_native_runs": 4,
+  "memory_reads_successful_runs": 44,
+  "frames_saved": 0,
+  "tests_passed": 15,
+  "production_change": false,
+  "promoted": false,
+  "limitations": [
+    "A matched console value establishes that CS2 accepted a setting. A measurable image response is required to interpret the switch.",
+    "The two runs each retain 1,729 near-black pixels after repeated read and restoration checks. The result covers one fixed view and controls tested independently.",
+    "The renderer debug modes do not identify the actual draw calls, bound material resources or sampler values on the affected surfaces."
+  ]
+}

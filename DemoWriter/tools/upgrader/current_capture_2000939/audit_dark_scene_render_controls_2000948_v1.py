@@ -38,7 +38,7 @@ def read_control(send, read, name):
     return {'true':'1', 'false':'0'}.get(match[0], match[0]), None
 
 
-def render_variants(process, send, read, point, position):
+def render_variants(process, send, read, point, position, *, overrides=None):
     player, wire = point['player'], point['pawn_wire_handle']
     names = ('spec_autodirector', 'cl_drawhud', 'r_drawviewmodel', 'sv_cheats')
     original = {name: boolean(send, read, name) for name in names}
@@ -50,11 +50,11 @@ def render_variants(process, send, read, point, position):
         exchange(send, read, [f'{name} {int(value)}'])
         io.require(boolean(send, read, name) == value, f'Owned console refused {name}')
 
-    def snap():
+    def snap(*, allow_blank=False):
         nonlocal memory_reads
         io.require(camera(send, read) == position, 'Camera drifted')
         frame = rgb(read_window(process))
-        io.require(int(frame.max()) >= 32, 'Owned window is blank')
+        io.require(allow_blank or int(frame.max()) >= 32, 'Owned window is blank')
         memory_reads += 1
         return frame
 
@@ -72,7 +72,7 @@ def render_variants(process, send, read, point, position):
             baseline = snap(), snap()
             if not original['sv_cheats']:
                 neutral('sv_cheats', True)
-            for name, value in RENDER_OVERRIDES.items():
+            for name, value in (RENDER_OVERRIDES if overrides is None else overrides).items():
                 old, detail = read_control(send, read, name)
                 settings[name] = dict(original=old, requested=value)
                 if old in (None, value):
@@ -84,7 +84,8 @@ def render_variants(process, send, read, point, position):
                     settings[name]['actual'] = actual
                     if actual == value:
                         read(.6)
-                        variants[name] = (snap(), snap())
+                        allow_blank = name == 'r_drawworld' and value == '0'
+                        variants[name] = (snap(allow_blank=allow_blank), snap(allow_blank=allow_blank))
                     else:
                         settings[name]['unavailable'] = detail or 'Requested value not applied'
                 finally:

@@ -1,3 +1,12 @@
+# Same-build render controls at the independent Nuke dark region
+
+Both comparisons use the exact 2000948 camera at converted label 151457 and stock label 1519. They each retain 1,729 candidate-only near-black pixels after sampling repeats and restoring controls. Disabling shadows changes 13,614 converted and 13,750 stock stable scene pixels, including 13 stock pixels in the dark region. Direct lighting changes 5,423 converted and 5,371 stock pixels elsewhere. Neither makes any of the converted dark pixels visible or gives an RGB match to stock there.
+
+The translucent and particle switches change 24 and 235 converted pixels elsewhere, respectively, with no changes in the dark region. Tonemapping, world draw, wireframe and overdraw accept their requested values and produce zero measured scene changes. The 3D skybox, ambient occlusion and GPU culling switches have no numeric readback. These observations leave the material and lighting inputs to the affected draw calls open.
+
+Disabling the opaque pass caused a client access violation. The failed test removed its alias, preserved the original and closed. The recovery verified normal opaque rendering, restored the FPS cap from 60 to its prior 120, and the next client confirmed 120. Four paired test sessions closed normally. Fifteen focused tests passed and zero frames were saved. See `INDEPENDENT_NUKE_RENDER_LAYERS_2000948.json`.
+
+
 # Original Nuke matched camera on 1.40.8.8
 
 The untouched independent 14055 demo plays on the local 1.40.8.8 client. The historical seek request for 151456 gives two paused readbacks of 151457. The original, the 2000948 conversion and the 2000948 stock control all report the same free-camera pose. Among the 2,975 pixels near-black only in the converted view, none are near-black in the historical original. The original has 2,927 visible at RGB maximum 32 or above, with 2,295 within eight RGB levels of the stock control.
