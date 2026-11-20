@@ -1,3 +1,13 @@
+# Source model baseline routes and AWP mesh trial
+
+The original recordings resolve all 13 independent and 15 r22 model rows in their first startup class baselines against the installed archives. Every unresolved row introduced by the converted baselines has a unique replacement from the same class and typed model field in its original recording. The route table covers 12 independent rows and 14 r22 rows. The independent conversion has 20 network baseline updates, and none targets a mapped class. The retained r22 conversion has zero network baseline updates. The routes are in `NUKE_ORIGINAL_CLASS_BASELINE_MODEL_ROUTES_2000947.json`. This establishes startup reference mapping and recorded update scope. The remaining snapshot copies and full playback need the batch repair and readback.
+
+The independent source AWP has the installed model ID and mesh mask 2 in its baseline. The HD trial changes the converted mask and body choice to 1 and 0 across the same 13 baseline copies, preserving all other baseline fields, recorded entity packets and economy data. Four exact native observations show the AWP proxy uses mask 1 and still attaches to the held weapon in both cameras. The M9 Bayonet check is unchanged. Keep the original legacy mesh selection in production. The HD trial and subclass trial each hold the other fields fixed, so the results apply to those individual changes at the tested labels.
+
+Twenty-eight focused tests passed. The owned native session closed and saved no frames. The reproducible HD trial demo was retired after numeric validation, returning 339,922,539 bytes. Its exact inputs, schedule data and numeric report remain. Evidence is in `INDEPENDENT_NUKE_AWP_MESH_BASELINE_TRIAL_2000947.json`. The goal remains active, with batch baseline repairs, first-person attachment and render verification, and final upgrader integration outstanding.
+
+---
+
 # Nuke class baseline model references
 
 The original independent Nuke conversion's AWP class baseline contains model ID 4967919617512630734, which has no matching model in the checked installed archives. The effective held entity and genuine Phoenix control both use installed model ID 8629077258365044185. A physical write at the converted AWP create overrides the inherited model before the effective field audit reads it. The earlier ERROR-model result covered effective entity state and explicit packet writes. It left the stored baseline values outside its scope.

@@ -1,0 +1,465 @@
+{
+  "schema": "nuke-original-class-baseline-model-routes.2000947.v1",
+  "converted_census": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\nuke-class-baseline-model-census-2000947-v2\\result.json",
+    "bytes": 18931,
+    "sha256": "D9DE1E6C107F36739B08F13EFB3486EF46CC7518C986A628C24CD87C7F3811C5"
+  },
+  "original_census": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\nuke-original-class-baseline-model-census-2000947-v1\\result.json",
+    "bytes": 18940,
+    "sha256": "514DAA55F78E2123699C77EF9C95C795722AF7F37ADE48C9E4B1AE4A66F2932B"
+  },
+  "routes": [
+    {
+      "fixture": "independent",
+      "parent": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-nuke-legacy-precache-2000947-v1\\candidate.dem",
+        "bytes": 339922541,
+        "sha256": "1C0F76F252BE41697F409D60217C6DB9512610F98E1B073D5A4BBD3F824B3A5C"
+      },
+      "source": {
+        "path": "D:\\demoparser\\src\\demoparser_rust\\testdemo\\1-1b284e17-e8de-4644-bf3d-19c705f5a08b.dem",
+        "bytes": 424563984,
+        "sha256": "102D5A6432ECA49C89185B94768B1A139573D17307D3C433FB5BDFE8AB5C0264"
+      },
+      "mappings": [
+        {
+          "class_name": "CKnife",
+          "old": 4624415764235331466,
+          "source": 13929529211340486978,
+          "installed_model": "weapons/models/knife/knife_canis/weapon_knife_canis.vmdl_c",
+          "converted_baseline_key": "102",
+          "source_baseline_key": "104",
+          "before_path": [
+            4,
+            16
+          ],
+          "source_path": [
+            4,
+            16
+          ]
+        },
+        {
+          "class_name": "CWeaponGlock",
+          "old": 15632887399002453278,
+          "source": 684303739459326743,
+          "installed_model": "weapons/models/glock18/weapon_pist_glock18.vmdl_c",
+          "converted_baseline_key": "186",
+          "source_baseline_key": "192",
+          "before_path": [
+            4,
+            16
+          ],
+          "source_path": [
+            4,
+            16
+          ]
+        },
+        {
+          "class_name": "CWeaponHKP2000",
+          "old": 11864135679474839925,
+          "source": 17091342652682188953,
+          "installed_model": "weapons/models/usp_silencer/weapon_pist_usp_silencer.vmdl_c",
+          "converted_baseline_key": "187",
+          "source_baseline_key": "193",
+          "before_path": [
+            4,
+            16
+          ],
+          "source_path": [
+            4,
+            16
+          ]
+        },
+        {
+          "class_name": "CSmokeGrenade",
+          "old": 11731888040959015203,
+          "source": 8528019637059176743,
+          "installed_model": "weapons/models/grenade/smokegrenade/weapon_smokegrenade.vmdl_c",
+          "converted_baseline_key": "148",
+          "source_baseline_key": "151",
+          "before_path": [
+            4,
+            16
+          ],
+          "source_path": [
+            4,
+            16
+          ]
+        },
+        {
+          "class_name": "CFlashbang",
+          "old": 2941652739274285096,
+          "source": 9853755889653058876,
+          "installed_model": "weapons/models/grenade/flashbang/weapon_flashbang.vmdl_c",
+          "converted_baseline_key": "69",
+          "source_baseline_key": "73",
+          "before_path": [
+            4,
+            16
+          ],
+          "source_path": [
+            4,
+            16
+          ]
+        },
+        {
+          "class_name": "CAK47",
+          "old": 1664147507124241195,
+          "source": 13735004462736315425,
+          "installed_model": "weapons/models/ak47/weapon_rif_ak47.vmdl_c",
+          "converted_baseline_key": "0",
+          "source_baseline_key": "0",
+          "before_path": [
+            4,
+            16
+          ],
+          "source_path": [
+            4,
+            16
+          ]
+        },
+        {
+          "class_name": "CWeaponM4A1",
+          "old": 8717347222862949279,
+          "source": 6864879375045474858,
+          "installed_model": "weapons/models/m4a1_silencer/weapon_rif_m4a1_silencer.vmdl_c",
+          "converted_baseline_key": "189",
+          "source_baseline_key": "195",
+          "before_path": [
+            4,
+            16
+          ],
+          "source_path": [
+            4,
+            16
+          ]
+        },
+        {
+          "class_name": "CMolotovGrenade",
+          "old": 12207146950386554291,
+          "source": 7715198341845107231,
+          "installed_model": "weapons/models/grenade/molotov/weapon_molotov.vmdl_c",
+          "converted_baseline_key": "110",
+          "source_baseline_key": "114",
+          "before_path": [
+            4,
+            16
+          ],
+          "source_path": [
+            4,
+            16
+          ]
+        },
+        {
+          "class_name": "CSmokeGrenadeProjectile",
+          "old": 11731888040959015203,
+          "source": 8528019637059176743,
+          "installed_model": "weapons/models/grenade/smokegrenade/weapon_smokegrenade.vmdl_c",
+          "converted_baseline_key": "149",
+          "source_baseline_key": "152",
+          "before_path": [
+            4,
+            15
+          ],
+          "source_path": [
+            3,
+            15
+          ]
+        },
+        {
+          "class_name": "CWeaponSSG08",
+          "old": 17845006049725235081,
+          "source": 16214968262010341058,
+          "installed_model": "weapons/models/ssg08/weapon_snip_ssg08.vmdl_c",
+          "converted_baseline_key": "204",
+          "source_baseline_key": "211",
+          "before_path": [
+            4,
+            16
+          ],
+          "source_path": [
+            4,
+            16
+          ]
+        },
+        {
+          "class_name": "CDEagle",
+          "old": 10406367278026137867,
+          "source": 15812557147169818340,
+          "installed_model": "weapons/models/deagle/weapon_pist_deagle.vmdl_c",
+          "converted_baseline_key": "44",
+          "source_baseline_key": "46",
+          "before_path": [
+            4,
+            16
+          ],
+          "source_path": [
+            4,
+            16
+          ]
+        },
+        {
+          "class_name": "CWeaponAWP",
+          "old": 4967919617512630734,
+          "source": 8629077258365044185,
+          "installed_model": "weapons/models/awp/weapon_snip_awp.vmdl_c",
+          "converted_baseline_key": "178",
+          "source_baseline_key": "184",
+          "before_path": [
+            4,
+            16
+          ],
+          "source_path": [
+            4,
+            16
+          ]
+        }
+      ]
+    },
+    {
+      "fixture": "r22",
+      "parent": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-unused-effects-probe-2000947-v1\\candidate.dem",
+        "bytes": 23671908,
+        "sha256": "863F8166EBCC49AED872074D793B4143319B37F3E19EE47185CD04AEEDA61F83"
+      },
+      "source": {
+        "path": "D:\\_codex_migration\\demo-upgrader-20261028\\portable\\drive-D\\December24\\1-000c7846-8d63-4884-9805-223186f7018d_r22.dem",
+        "bytes": 21434325,
+        "sha256": "0B21DFAEBA3FE50AB26F3F548D6D6B2DB8639627BEAE370D9930A628B8B180E8"
+      },
+      "mappings": [
+        {
+          "class_name": "CKnife",
+          "old": 1562997140064712158,
+          "source": 7398392065489137260,
+          "installed_model": "weapons/models/knife/knife_default_t/weapon_knife_default_t.vmdl_c",
+          "converted_baseline_key": "102",
+          "source_baseline_key": "104",
+          "before_path": [
+            4,
+            16
+          ],
+          "source_path": [
+            4,
+            16
+          ]
+        },
+        {
+          "class_name": "CWeaponGlock",
+          "old": 15632887399002453278,
+          "source": 684303739459326743,
+          "installed_model": "weapons/models/glock18/weapon_pist_glock18.vmdl_c",
+          "converted_baseline_key": "186",
+          "source_baseline_key": "192",
+          "before_path": [
+            4,
+            16
+          ],
+          "source_path": [
+            4,
+            16
+          ]
+        },
+        {
+          "class_name": "CWeaponHKP2000",
+          "old": 11864135679474839925,
+          "source": 17091342652682188953,
+          "installed_model": "weapons/models/usp_silencer/weapon_pist_usp_silencer.vmdl_c",
+          "converted_baseline_key": "187",
+          "source_baseline_key": "193",
+          "before_path": [
+            4,
+            16
+          ],
+          "source_path": [
+            4,
+            16
+          ]
+        },
+        {
+          "class_name": "CSmokeGrenade",
+          "old": 11731888040959015203,
+          "source": 8528019637059176743,
+          "installed_model": "weapons/models/grenade/smokegrenade/weapon_smokegrenade.vmdl_c",
+          "converted_baseline_key": "148",
+          "source_baseline_key": "151",
+          "before_path": [
+            4,
+            16
+          ],
+          "source_path": [
+            4,
+            16
+          ]
+        },
+        {
+          "class_name": "CSmokeGrenadeProjectile",
+          "old": 11731888040959015203,
+          "source": 8528019637059176743,
+          "installed_model": "weapons/models/grenade/smokegrenade/weapon_smokegrenade.vmdl_c",
+          "converted_baseline_key": "149",
+          "source_baseline_key": "152",
+          "before_path": [
+            4,
+            15
+          ],
+          "source_path": [
+            3,
+            15
+          ]
+        },
+        {
+          "class_name": "CAK47",
+          "old": 1664147507124241195,
+          "source": 13735004462736315425,
+          "installed_model": "weapons/models/ak47/weapon_rif_ak47.vmdl_c",
+          "converted_baseline_key": "0",
+          "source_baseline_key": "0",
+          "before_path": [
+            4,
+            16
+          ],
+          "source_path": [
+            4,
+            16
+          ]
+        },
+        {
+          "class_name": "CDEagle",
+          "old": 10406367278026137867,
+          "source": 15812557147169818340,
+          "installed_model": "weapons/models/deagle/weapon_pist_deagle.vmdl_c",
+          "converted_baseline_key": "44",
+          "source_baseline_key": "46",
+          "before_path": [
+            4,
+            16
+          ],
+          "source_path": [
+            4,
+            16
+          ]
+        },
+        {
+          "class_name": "CWeaponAWP",
+          "old": 4967919617512630734,
+          "source": 8629077258365044185,
+          "installed_model": "weapons/models/awp/weapon_snip_awp.vmdl_c",
+          "converted_baseline_key": "178",
+          "source_baseline_key": "184",
+          "before_path": [
+            4,
+            16
+          ],
+          "source_path": [
+            4,
+            16
+          ]
+        },
+        {
+          "class_name": "CHEGrenade",
+          "old": 7194752011711050966,
+          "source": 5178294830165861005,
+          "installed_model": "weapons/models/grenade/hegrenade/weapon_hegrenade.vmdl_c",
+          "converted_baseline_key": "87",
+          "source_baseline_key": "90",
+          "before_path": [
+            4,
+            16
+          ],
+          "source_path": [
+            4,
+            16
+          ]
+        },
+        {
+          "class_name": "CIncendiaryGrenade",
+          "old": 6670343291075039457,
+          "source": 12910967535364078964,
+          "installed_model": "weapons/models/grenade/incendiary/weapon_incendiarygrenade.vmdl_c",
+          "converted_baseline_key": "92",
+          "source_baseline_key": "95",
+          "before_path": [
+            4,
+            16
+          ],
+          "source_path": [
+            4,
+            16
+          ]
+        },
+        {
+          "class_name": "CFlashbang",
+          "old": 2941652739274285096,
+          "source": 9853755889653058876,
+          "installed_model": "weapons/models/grenade/flashbang/weapon_flashbang.vmdl_c",
+          "converted_baseline_key": "69",
+          "source_baseline_key": "73",
+          "before_path": [
+            4,
+            16
+          ],
+          "source_path": [
+            4,
+            16
+          ]
+        },
+        {
+          "class_name": "CWeaponM4A1",
+          "old": 8717347222862949279,
+          "source": 6864879375045474858,
+          "installed_model": "weapons/models/m4a1_silencer/weapon_rif_m4a1_silencer.vmdl_c",
+          "converted_baseline_key": "189",
+          "source_baseline_key": "195",
+          "before_path": [
+            4,
+            16
+          ],
+          "source_path": [
+            4,
+            16
+          ]
+        },
+        {
+          "class_name": "CMolotovProjectile",
+          "old": 6670343291075039457,
+          "source": 12910967535364078964,
+          "installed_model": "weapons/models/grenade/incendiary/weapon_incendiarygrenade.vmdl_c",
+          "converted_baseline_key": "111",
+          "source_baseline_key": "115",
+          "before_path": [
+            4,
+            15
+          ],
+          "source_path": [
+            3,
+            15
+          ]
+        },
+        {
+          "class_name": "CHEGrenadeProjectile",
+          "old": 7194752011711050966,
+          "source": 5178294830165861005,
+          "installed_model": "weapons/models/grenade/hegrenade/weapon_hegrenade.vmdl_c",
+          "converted_baseline_key": "88",
+          "source_baseline_key": "91",
+          "before_path": [
+            4,
+            15
+          ],
+          "source_path": [
+            3,
+            15
+          ]
+        }
+      ]
+    }
+  ],
+  "update_coverage_qualified": false,
+  "applied": false,
+  "native_qualified": false,
+  "promoted": false
+}

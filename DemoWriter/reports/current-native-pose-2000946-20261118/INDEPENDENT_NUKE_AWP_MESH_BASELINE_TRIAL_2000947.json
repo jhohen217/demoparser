@@ -1,0 +1,77 @@
+{
+  "schema": "independent-nuke-awp-mesh-native-trial.2000947.v1",
+  "offline_trial": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-awp-hd-baseline-trial-2000947-v1\\receipt.json",
+    "bytes": 3841,
+    "sha256": "02B0869A21438841A3E4EE4AD500323241AF565B19618B7ED31E1FAFB14DEE74"
+  },
+  "prior_hud_audit": {
+    "path": "D:\\demoparser\\DemoWriter\\reports\\current-native-pose-2000946-20261118\\INDEPENDENT_NUKE_HUD_LINKS_2000947.json",
+    "bytes": 32732,
+    "sha256": "1D79715846CCF6363E8475CC9E507F34A9C9CA5A023FBA9C9EB9D7B53F602E83"
+  },
+  "trial_hud_audit": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-awp-hd-baseline-native-2000947-v1\\hud-audit.json",
+    "bytes": 32746,
+    "sha256": "26B554B5046803649222ACA01B9F4567033B01F7A49085ACE8290784FB5BD019"
+  },
+  "original_awp_baseline": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-original-awp-mesh-baseline-2000947-v1\\result.json",
+    "bytes": 1053,
+    "sha256": "B83E958C05AFD728457A597BAA370A0735BC1B0FA9A7FAB419E53771705AE312"
+  },
+  "original_model_routes": {
+    "path": "D:\\demoparser\\DemoWriter\\reports\\current-native-pose-2000946-20261118\\NUKE_ORIGINAL_CLASS_BASELINE_MODEL_ROUTES_2000947.json",
+    "bytes": 13558,
+    "sha256": "430942FE73F83A960A9B1D2C431D49C55135F68474E1E5B497DCD176F5BCC644"
+  },
+  "network_update_coverage": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\nuke-class-baseline-route-update-coverage-2000947-v1.json",
+    "bytes": 1443,
+    "sha256": "F789304CB5C4278F23DB6F70DE232931D89061FA6D104874CBDFBD64736BFCF7"
+  },
+  "observations": [
+    {
+      "tick": 17907,
+      "mode": 2,
+      "item": 508,
+      "mesh_before": 18446744073709551615,
+      "mesh_after": 18446744073709551615,
+      "attachment": "hud_arms"
+    },
+    {
+      "tick": 17907,
+      "mode": 3,
+      "item": 508,
+      "mesh_before": 18446744073709551615,
+      "mesh_after": 18446744073709551615,
+      "attachment": "hud_arms"
+    },
+    {
+      "tick": 54567,
+      "mode": 2,
+      "item": 9,
+      "mesh_before": 2,
+      "mesh_after": 1,
+      "attachment": "held_weapon"
+    },
+    {
+      "tick": 54567,
+      "mode": 3,
+      "item": 9,
+      "mesh_before": 2,
+      "mesh_after": 1,
+      "attachment": "held_weapon"
+    }
+  ],
+  "attachment_changed": false,
+  "temporary_demo_retired": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-awp-hd-baseline-trial-2000947-v1\\candidate.dem",
+    "bytes": 339922539,
+    "sha256": "3675A7086B0AC32E5E5A4177123FE8C2CC69DA596A0F8872133E8EB1BA333D91"
+  },
+  "retirement_reason": "Reproducible negative mesh diagnostic. Native numeric evidence and exact seeds remain.",
+  "frames_saved": 0,
+  "conversion_qualified": false,
+  "promoted": false
+}
