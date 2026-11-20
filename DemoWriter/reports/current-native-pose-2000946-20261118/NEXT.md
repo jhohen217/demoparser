@@ -1,3 +1,14 @@
+# Public full-match rebuild from the original Nuke demo
+
+`upgrade_demo.py --weapon-timing` rebuilt the independent protocol-14055/header-10231 Nuke match from its original recording. The run reused the pinned source timing trace and built the base from scratch. The map audit found 414 legacy window references and the writer applied 224 create and checkpoint model writes. Readback found zero remaining references to those window models. The public route also repaired 12 class baselines, redirected the 65 weapon registrations and removed the 24 obsolete registrations. Its base is byte-identical to the earlier separately prepared base.
+
+The timing stage verified 6,899,263 changed fields and 1,882,210 complete resident vectors. All 19,885 original events match, and all 188,282 packets round-trip exactly. The output is byte-identical to the retained v6 demo (`EEFA2B13A9FFB93BB14B5B81464904191644C88DC5F1875A10153C31D8C0D5D4`). The earlier native receipt for those exact bytes reaches natural EOF at 16× and resumes from all 13 seeks on build 2000948. The fresh route receipt is `independent-public-fresh-base-plus-timing-2000948-v1/upgrade-receipt.json` (SHA256 `7E4A08A6DE82BE21440AFF09E87F1A25AD3D73FC62B7BDDEC7372A3B6C68ED69`).
+
+The fresh base passes nine exact paused seeks, including checkpoint 53760 and backward seeks to 54567 and 2. The initial test targeted tick 1. The original and both base demos have packets at 0 and 2 with no packet at 1, and the client showed 2. The corrected run logs the same six resource warning paths as v6 and zero fatal lines. Both owned clients closed with zero frames saved. See `independent-public-fresh-base-exact-2000948-v2/result.json` (SHA256 `E5A46EE9EBFE69F6624EB2B8D93645A4A24BF9A03910F9B57670AD2D7729E9BC`).
+
+Twenty-one focused route, repair and playback tests pass. Cleanup retires 13 temporary demos and hardlinks the two byte-identical results to the preserved canonical files, keeping the new receipt paths usable. Dockcase recovers about 3.30 GB from the run and another 676 MB from the separate auditor build cache. The retention receipt is `independent-public-fresh-base-plus-timing-2000948-v1/retention.json`. The public timing output still has 32,444 timing gaps. The ten-repair demo stays the current animation candidate. Broader animation and presentation qualification, r22 completion and promotion remain open.
+
+
 # Faster full-match resource audit
 
 The full-match model check used to scan the complete sorted field set for each create snapshot. It now seeks to the first possible path for that tick, entity and serial, then verifies the identity. Explicit field-path queries keep their exact membership checks. This changes lookup cost while preserving which queries pass.
