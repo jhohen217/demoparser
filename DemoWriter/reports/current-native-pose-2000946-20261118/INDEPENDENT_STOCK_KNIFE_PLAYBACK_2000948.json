@@ -1,0 +1,152 @@
+{
+  "schema": "independent-stock-knife-playback-validation.2000948.v1",
+  "candidate": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-bounded-timing-pilot-2000948-v4\\pilot.dem",
+    "bytes": 492251121,
+    "sha256": "72ACE066FDE60C6E7EBD308549A22235AD952BE22F45077E64D958A01FFC219E"
+  },
+  "original": {
+    "path": "D:\\demoparser\\src\\demoparser_rust\\testdemo\\1-1b284e17-e8de-4644-bf3d-19c705f5a08b.dem",
+    "bytes": 424563984,
+    "sha256": "102D5A6432ECA49C89185B94768B1A139573D17307D3C433FB5BDFE8AB5C0264"
+  },
+  "trace": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-source-viewmodel-trace-2000948-v4\\trace.json",
+    "bytes": 287808,
+    "sha256": "580DED10AC9357879A9D7AB100423945738585EE8F1C776A364A2DC9D64BE080"
+  },
+  "offline": {
+    "receipt": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-bounded-timing-pilot-2000948-v4\\pilot.json",
+      "bytes": 4114,
+      "sha256": "44C8A38AE83753A0210C533F56FD994E73623B9509F56866E1DDF3FB48DB6979"
+    },
+    "scheduled_fields_verified": 6842408,
+    "complete_resident_vectors_verified": 1882210,
+    "complete_audit_fields_verified": 30242838,
+    "original_events_unchanged": 19885,
+    "packet_roundtrip_frames": 188282,
+    "tick_zero_frames_preserved": true,
+    "schedule_and_raw_exports_retired": true,
+    "packet_roundtrip_log": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-bounded-timing-pilot-2000948-v4\\packet-roundtrip.log",
+      "bytes": 121,
+      "sha256": "20CB4DF19F4B09B1D8992B048CB732F1BD4B211D0F60D68A48E39321FBCF2E1E"
+    },
+    "structural_log": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-bounded-timing-pilot-2000948-v4\\structural.log",
+      "bytes": 792,
+      "sha256": "5D35EDCD7B1D9BD74F7C80B1D2E4AC1F3D5493F2ECEEC201308772B250C43FDE"
+    }
+  },
+  "observed_living_actor_ticks": {
+    "available": 1258879,
+    "built": 1220633,
+    "opening_gains": 11197,
+    "base_fallback": 38246
+  },
+  "native": {
+    "receipt": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-bounded-timing-v4-playback-2000948-v1\\result.json",
+      "bytes": 42363,
+      "sha256": "1CFDCA63ECF336DFB4D16DE2B4515E3001012D0CAD6769E3825B14B94372DF24"
+    },
+    "build": 2000948,
+    "timescale": 16,
+    "reached_end": true,
+    "seek_and_resume": [
+      0,
+      2,
+      17907,
+      27218,
+      54567,
+      93364,
+      151457,
+      186000,
+      27218
+    ],
+    "owned_exit_code": 0,
+    "alias_removed": true,
+    "frames_saved": 0
+  },
+  "exact_in_eye_comparison": {
+    "receipt": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-stock-opening-native-comparison-2000948-v1.json",
+      "bytes": 2550,
+      "sha256": "19265658238624EAFE46448C2A12F18117B75CF2402951B23FFF26DDB9B80DF7"
+    },
+    "predeclared_pixel_rule": {
+      "minimum_toggle": 1000,
+      "minimum_ratio_to_repeat": 10
+    },
+    "observations": [
+      {
+        "tick": 2,
+        "pawn": 439,
+        "item": 42,
+        "held_model": "weapons/models/knife/knife_default_ct/weapon_knife_default_ct.vmdl",
+        "baseline": {
+          "toggle_pixels": 70,
+          "repeat_pixels": 117,
+          "clear_first_person_layer": false
+        },
+        "stock_spawn_timing": {
+          "toggle_pixels": 61,
+          "repeat_pixels": 137,
+          "clear_first_person_layer": false
+        }
+      },
+      {
+        "tick": 19,
+        "pawn": 951,
+        "item": 59,
+        "held_model": "weapons/models/knife/knife_default_t/weapon_knife_default_t.vmdl",
+        "baseline": {
+          "toggle_pixels": 37,
+          "repeat_pixels": 115,
+          "clear_first_person_layer": false
+        },
+        "stock_spawn_timing": {
+          "toggle_pixels": 79498,
+          "repeat_pixels": 91,
+          "clear_first_person_layer": true
+        }
+      },
+      {
+        "tick": 33,
+        "pawn": 439,
+        "item": 42,
+        "held_model": "weapons/models/knife/knife_default_ct/weapon_knife_default_ct.vmdl",
+        "baseline": {
+          "toggle_pixels": 56,
+          "repeat_pixels": 162,
+          "clear_first_person_layer": false
+        },
+        "stock_spawn_timing": {
+          "toggle_pixels": 85833,
+          "repeat_pixels": 128,
+          "clear_first_person_layer": true
+        }
+      },
+      {
+        "tick": 54,
+        "pawn": 951,
+        "item": 59,
+        "held_model": "weapons/models/knife/knife_default_t/weapon_knife_default_t.vmdl",
+        "baseline": {
+          "toggle_pixels": 69609,
+          "repeat_pixels": 99,
+          "clear_first_person_layer": true
+        },
+        "stock_spawn_timing": {
+          "toggle_pixels": 69549,
+          "repeat_pixels": 170,
+          "clear_first_person_layer": true
+        }
+      }
+    ]
+  },
+  "focused_tests": 95,
+  "scope": "Playback and first-person layer checks cover this timing candidate. Full body seams, weapon attachment accuracy, rendered lighting, and complete converter qualification remain open.",
+  "promoted": false
+}
