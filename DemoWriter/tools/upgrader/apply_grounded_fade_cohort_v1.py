@@ -184,7 +184,38 @@ def deferred_rejoin(phases, offset, first, hold, deadline):
                                 cadence_denominator=denominator,capacity_counts=capacity,ramp_ticks=ramp)
 
 
-def fresh_window(outcome, projection, mapping, class_id, trajectory=None, turn_trace=None, walk_handoff=False):
+def split_turn_rejoin(phases, offset, first, turn, walk):
+    """Adjust cadence on both sides of the turn and hold the offset constant through it."""
+    ramp, denominator = 4,4
+    restore = walk['first_mixed']-1
+    zones = ((first+4,turn['tick']-3),(turn['protected_through']+1,restore))
+    io.require(all(first<a<=b<first+len(phases) and b-a+1>=2*ramp for a,b in zones) and
+               zones[0][1]+1<zones[1][0], 'Both sides of the turn need room for a cadence ramp')
+    signed = (offset+32768)%65536-32768
+    strides = [(b-a)%65536 for a,b in zip(phases,phases[1:])]
+    io.require(signed and all(0<stride<2048 for stride in strides),'One advancing gait phase required')
+    weights = [0]*len(strides)
+    for a,b in zones:
+        for t in range(a,b+1):
+            i = t-first-1
+            weights[i] = (strides[i]//denominator)*min(t-a+1,b-t+1,ramp)//ramp
+    capacity = sum(weights)
+    io.require(capacity>=abs(signed),'Split turn correction exceeds the recorded cadence budget')
+    offsets = [signed]
+    accumulated = 0
+    for weight in weights:
+        accumulated += weight
+        offsets.append(signed-round(signed*Fraction(accumulated,capacity)))
+    io.require(offsets[restore-first]==0 and all(abs(b-a)<=w for a,b,w in zip(offsets,offsets[1:],weights)),
+               'Split turn correction exceeds the declared correction ramp')
+    peak_stride = max(stride+b-a for a,b,stride in zip(offsets,offsets[1:],strides))
+    return offsets,restore,dict(phase_restored_at=restore,cadence_denominator=denominator,
+                                capacity_counts=capacity,ramp_ticks=ramp,correction_zones=zones,
+                                held_turn_offset=offsets[turn['tick']-first],peak_phase_stride=peak_stride)
+
+
+def fresh_window(outcome, projection, mapping, class_id, trajectory=None, turn_trace=None,
+                 walk_handoff=False, split_turn=False):
     first, stop, edge = outcome['first'], outcome['rejoin'], projection['edge']
     rows = [pose_row(row) for row in projection['rows'] if first-2 <= row['tick'] <= stop]
     io.require([r['tick'] for r in rows] == list(range(first-2,stop+1)) and
@@ -211,7 +242,13 @@ def fresh_window(outcome, projection, mapping, class_id, trajectory=None, turn_t
             offsets,edit_stop,adaptation = early_rejoin(phases[2:],offset,first,cut)
         else:
             handoff = direction_handoff(turn_trace,prefixes,first)
-            offsets,edit_stop,adaptation = deferred_rejoin(phases[2:],offset,first,handoff['protected_through'],cut)
+            if split_turn:
+                io.require(kind=='planted_stop','Split turn correction requires a source-observed planted stop')
+                _,_,walk = walking_handoff(trajectory,prefixes,first,cut)
+                offsets,edit_stop,adaptation = split_turn_rejoin(phases[2:],offset,first,handoff,walk)
+                adaptation.update(source_stop=cut,split_turn_walk_boundary=walk)
+            else:
+                offsets,edit_stop,adaptation = deferred_rejoin(phases[2:],offset,first,handoff['protected_through'],cut)
             adaptation['direction_handoff'] = handoff
         adaptation['kind'] = kind
     before, after, writes, _, restored = publications(
@@ -280,10 +317,14 @@ def main():
     parser.add_argument('--turn-trace',type=Path,help='Source turn to preserve before rejoining the recorded phase')
     parser.add_argument('--walk-handoff',action='store_true',
                         help='Transfer phase during an authored run-to-walk blend before a source stop')
+    parser.add_argument('--split-turn-rejoin',action='store_true',
+                        help='Use cadence ramps on both sides of the observed turn')
     parser.add_argument('--audit-existing',action='store_true')
     args = parser.parse_args()
     if args.walk_handoff and (not args.source_stops or args.turn_trace):
         parser.error('--walk-handoff requires --source-stops and excludes --turn-trace')
+    if args.split_turn_rejoin and not (args.source_stops and args.turn_trace):
+        parser.error('--split-turn-rejoin requires --source-stops and --turn-trace')
     if args.audit_existing:
         io.ordinary_path(args.out,(io.SCRATCH,))
         io.require(not (args.out/'result.json').exists(),'Existing cohort is already sealed')
@@ -386,7 +427,7 @@ def main():
         io.require(all(row['disposition'] == 'source_confirmed' for row in pending),'Source recheck failed')
         dump(recheck,dict(phase_plan=plan_ref,keys=[key(row) for row in pending],queries=queries))
     compiled = {key(row):fresh_window(row,projections[key(row)],mapping,class_id,trajectories.get(key(row)),
-                                     turn if key(row)==turn_key else None,args.walk_handoff)
+                                     turn if key(row)==turn_key else None,args.walk_handoff,args.split_turn_rejoin)
                 for row in pending}
     io.require(all(compiled[key(part)]['writes'] == part['writes']
                    for part in retained_parts if key(part) in rederive),

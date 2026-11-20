@@ -5,11 +5,26 @@ import tempfile
 import unittest
 
 from .apply_grounded_fade_cohort_v1 import (
-    deferred_rejoin, direction_handoff, early_rejoin, source_stop, verify_frames, walking_handoff,
+    deferred_rejoin, direction_handoff, early_rejoin, source_stop, split_turn_rejoin, verify_frames, walking_handoff,
 )
 
 
 class GroundedFadeCohortTests(unittest.TestCase):
+    def test_split_rejoin_preserves_cadence_during_turn_and_restores_before_walk(self):
+        first = 100
+        phases = [(k*1200)%65536 for k in range(100)]
+        turn = dict(tick=136,protected_through=139)
+        walk = dict(first_mixed=176)
+        for initial in (-16000,16000):
+            offsets,restore,policy = split_turn_rejoin(phases,initial,first,turn,walk)
+            self.assertEqual((restore,policy['correction_zones']), (175,((104,133),(140,175))))
+            self.assertEqual(offsets[:4],[initial]*4)
+            self.assertEqual(len(set(offsets[33:40])),1)
+            self.assertEqual(offsets[75:],[0]*25)
+            self.assertTrue(all(0<=(b-a)*(-1 if initial>0 else 1)<=300 for a,b in zip(offsets,offsets[1:])))
+        with self.assertRaisesRegex(ValueError,'cadence budget'):
+            split_turn_rejoin(phases,20000,first,turn,walk)
+
     def test_walking_handoff_keeps_only_the_outgoing_run_clock(self):
         first = 100
         run = ([0, 1], [('run_e', 'rifle'), ('run_ne', 'rifle')])
