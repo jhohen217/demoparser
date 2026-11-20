@@ -1,3 +1,11 @@
+# Independent Nuke dark-region lighting controls on 2000948
+
+The exact camera at independent tick 151457 reproduces 2,975 near-black pixels against both genuine labels 1519 and 1670. Those two genuine reads agree within eight RGB levels on 2,974 of the pixels. Switching off indirect lighting makes both genuine controls agree with the enabled conversion on 1,383 of the 2,974. The same switch changes 2,568 conversion pixels, and only 360 remain near-black. The response varies across the region and leaves a simple missing-indirect explanation incomplete.
+
+An independent render-control session retains 1,729 dark pixels after checking baseline restoration. The player and decal switches take their requested values but produce no detectable scene change in that view. Fullbright makes 1,450 of the 1,729 pixels reach a visible level and brings one pixel within eight RGB levels of the genuine enabled view. This localizes a shading difference and leaves the affected mesh, material and probe bindings to be identified before changing the conversion.
+
+Sixteen focused tests passed. All four owned sessions closed with settings restored. Zero frames were saved. See `INDEPENDENT_NUKE_DARK_REGION_2000948.json`.
+
 # Independent Nuke lighting checkpoints on 2000948
 
 Five source-planned views at 17907, 27218, 54567, 130800 and 151457 preserve their held M9, Five-Seven, AWP, FAMAS and AK-47 identities. The genuine SourceTV control was recorded on 2000948. Seeking the converted match at 0.01× preserves the paused labels, then switching the camera controls to 1× while paused allows spectator placement. Seeking directly at 1× missed the exact opening label. Both route variants restore the spectator target by native generation and keep all pixel reads in memory.

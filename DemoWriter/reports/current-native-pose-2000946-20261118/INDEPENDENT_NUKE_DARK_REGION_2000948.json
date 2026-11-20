@@ -1,0 +1,391 @@
+{
+  "schema": "independent-nuke-dark-region-2000948.v1",
+  "client_sha256": "07103341BC9E0AE2C596B2929075C5094CB397D7E370EA00986C720ED72414E1",
+  "scene_localization": {
+    "path": "D:\\demoparser\\DemoWriter\\reports\\current-native-pose-2000946-20261118\\INDEPENDENT_NUKE_SCENE_LIGHTING_2000948.json",
+    "bytes": 11460,
+    "sha256": "D8640F717B0C332BA2D53B62E4BD78224F126CCE173FB34392C23A3F2599D6FE"
+  },
+  "candidate": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-bounded-timing-pilot-2000948-v6\\pilot.dem",
+    "bytes": 492544368,
+    "sha256": "EEFA2B13A9FFB93BB14B5B81464904191644C88DC5F1875A10153C31D8C0D5D4"
+  },
+  "original": {
+    "path": "D:\\demoparser\\src\\demoparser_rust\\testdemo\\1-1b284e17-e8de-4644-bf3d-19c705f5a08b.dem",
+    "bytes": 424563984,
+    "sha256": "102D5A6432ECA49C89185B94768B1A139573D17307D3C433FB5BDFE8AB5C0264"
+  },
+  "map": {
+    "path": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\maps\\de_nuke.vpk",
+    "bytes": 246935525,
+    "sha256": "AB56860B13C86EAD3F0F17F1488E4CEC44AC0208DBFDDA9F1FECB5D5E769D4A7"
+  },
+  "camera": [
+    "955.1",
+    "-280.0",
+    "-64.1",
+    "23.7",
+    "-105.9"
+  ],
+  "native_runs": {
+    "indirect": {
+      "candidate": {
+        "receipt": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-nuke-dark-region-response-2000948-v1\\candidate\\result.json",
+          "bytes": 126411,
+          "sha256": "A308AECD8CF2BC7F53CA89BCC131B32EBC16693ABB768A1803AF5303CD97724B"
+        },
+        "labels": [
+          151457
+        ],
+        "clean_exit": true
+      },
+      "genuine": {
+        "receipt": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-nuke-dark-region-response-2000948-v1\\genuine\\result.json",
+          "bytes": 165541,
+          "sha256": "6C310DBCE16CF5ECBBF236167E8A3EB648EDD4D5C288F5DF18A032C8BBA3DE33"
+        },
+        "labels": [
+          1519,
+          1670
+        ],
+        "clean_exit": true
+      }
+    },
+    "render_controls": {
+      "candidate": {
+        "receipt": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-nuke-dark-region-render-controls-2000948-v1\\candidate\\result.json",
+          "bytes": 126978,
+          "sha256": "883A0FA928A8C14EA6AD4B25EFF05CD6B4A9AC6FBA3AEFEDCA06AFE0AF6BBEAD"
+        },
+        "labels": [
+          151457
+        ],
+        "clean_exit": true
+      },
+      "genuine": {
+        "receipt": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-nuke-dark-region-render-controls-2000948-v1\\genuine\\result.json",
+          "bytes": 88401,
+          "sha256": "B158377F26B4A36490EBC6C135D4DC2FF7FD53BD6CADAD182F158D0ED54BDB53"
+        },
+        "labels": [
+          1519
+        ],
+        "clean_exit": true
+      }
+    }
+  },
+  "indirect_receipt": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-nuke-dark-region-response-2000948-v1\\result.json",
+    "bytes": 18508,
+    "sha256": "437243CA458AA7E6DCA415B88BA7BE574DFCE4001671914381515263F0C474CA"
+  },
+  "render_controls_receipt": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-nuke-dark-region-render-controls-2000948-v1\\result.json",
+    "bytes": 4987,
+    "sha256": "3B922A96446675CB3765D9951712031BDFC7233571FDFB3EF8CABF8173961E90"
+  },
+  "indirect": {
+    "common_stable": 528318,
+    "primary_dark": {
+      "pixels": 2975,
+      "box_xyxy": [
+        625,
+        379,
+        785,
+        590
+      ]
+    },
+    "dark_against_both": {
+      "pixels": 2975,
+      "box_xyxy": [
+        625,
+        379,
+        785,
+        590
+      ]
+    },
+    "dark_against_agreeing_controls": {
+      "pixels": 2974,
+      "box_xyxy": [
+        625,
+        379,
+        785,
+        590
+      ]
+    },
+    "candidate_stays_near_black": 360,
+    "either_control_changes_with_indirect": 1897,
+    "both_controls_below_visible_without_indirect": 1664,
+    "candidate_matches_both_controls_without_indirect": 1383,
+    "local_candidate": {
+      "pixels": 2974,
+      "changed": 2568,
+      "enabled_mean_rgb": [
+        3.7895090786819097,
+        1.8429724277067923,
+        4.053463349024883
+      ],
+      "disabled_mean_rgb": [
+        0.7296570275722932,
+        4.632145258910558,
+        30.497310020174847
+      ],
+      "enabled_near_black": 1.0,
+      "disabled_near_black": 0.121049092131809,
+      "mean_signed_rgb": [
+        3.0598520511096168,
+        -2.789172831203766,
+        -26.443846671149966
+      ]
+    },
+    "local_genuine": {
+      "pixels": 2974,
+      "changed": 1897,
+      "enabled_mean_rgb": [
+        100.58238063214526,
+        96.86180228648286,
+        81.08507061197041
+      ],
+      "disabled_mean_rgb": [
+        38.90416946872899,
+        34.131136516476126,
+        23.329522528581034
+      ],
+      "enabled_near_black": 0.0,
+      "disabled_near_black": 0.46402151983860124,
+      "mean_signed_rgb": [
+        61.67821116341627,
+        62.73066577000672,
+        57.75554808338937
+      ]
+    },
+    "local_other_genuine": {
+      "pixels": 2974,
+      "changed": 1896,
+      "enabled_mean_rgb": [
+        100.57565568258238,
+        96.86045729657027,
+        81.08238063214526
+      ],
+      "disabled_mean_rgb": [
+        38.90484196368527,
+        34.132145258910555,
+        23.329186281102892
+      ],
+      "enabled_near_black": 0.0,
+      "disabled_near_black": 0.46402151983860124,
+      "mean_signed_rgb": [
+        61.67081371889711,
+        62.72831203765972,
+        57.75319435104237
+      ]
+    },
+    "controls": {
+      "pixels": 2975,
+      "changed": 1,
+      "enabled_mean_rgb": [
+        100.58084033613446,
+        96.86050420168067,
+        81.08470588235294
+      ],
+      "disabled_mean_rgb": [
+        100.570756302521,
+        96.85579831932773,
+        81.07865546218487
+      ],
+      "enabled_near_black": 0.0,
+      "disabled_near_black": 0.0,
+      "mean_signed_rgb": [
+        0.010084033613445379,
+        0.004705882352941176,
+        0.006050420168067227
+      ]
+    }
+  },
+  "registration": {
+    "candidate_genuine": {
+      "edges": {
+        "shared": 33134,
+        "union": 36645,
+        "overlap": 0.904188838859326
+      },
+      "stable_pixels": 528318
+    },
+    "candidate_other": {
+      "edges": {
+        "shared": 33146,
+        "union": 36638,
+        "overlap": 0.9046891205851848
+      },
+      "stable_pixels": 528320
+    },
+    "genuine_repeat_view": {
+      "edges": {
+        "shared": 35526,
+        "union": 35689,
+        "overlap": 0.9954327663986102
+      },
+      "stable_pixels": 528318
+    }
+  },
+  "controls": {
+    "r_drawcsplayers": {
+      "original": "1",
+      "requested": "0",
+      "actual": "0",
+      "restored": true
+    },
+    "r_csgo_render_decals": {
+      "original": "1",
+      "requested": "0",
+      "actual": "0",
+      "restored": true
+    },
+    "r_drawdecals": {
+      "original": "1",
+      "requested": "0",
+      "actual": "0",
+      "restored": true
+    },
+    "mat_fullbright": {
+      "original": "0",
+      "requested": "1",
+      "actual": "1",
+      "restored": true
+    }
+  },
+  "renderer": {
+    "common_stable": 415645,
+    "dark_pixels": 1729,
+    "variants": {
+      "r_drawcsplayers": {
+        "dark_pixels_stable": 1729,
+        "dark_pixels_still_near_black": 1729,
+        "dark_pixels_visible": 0,
+        "dark_pixels_matching_genuine": 0,
+        "stable_scene_changes": 0,
+        "local_response": {
+          "pixels": 1729,
+          "changed": 0,
+          "enabled_mean_rgb": [
+            4.2706766917293235,
+            2.1839213418160788,
+            3.924233661075766
+          ],
+          "disabled_mean_rgb": [
+            4.2706766917293235,
+            2.1839213418160788,
+            3.924233661075766
+          ],
+          "enabled_near_black": 1.0,
+          "disabled_near_black": 1.0,
+          "mean_signed_rgb": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "r_csgo_render_decals": {
+        "dark_pixels_stable": 1729,
+        "dark_pixels_still_near_black": 1729,
+        "dark_pixels_visible": 0,
+        "dark_pixels_matching_genuine": 0,
+        "stable_scene_changes": 0,
+        "local_response": {
+          "pixels": 1729,
+          "changed": 0,
+          "enabled_mean_rgb": [
+            4.2706766917293235,
+            2.1839213418160788,
+            3.924233661075766
+          ],
+          "disabled_mean_rgb": [
+            4.2706766917293235,
+            2.1839213418160788,
+            3.924233661075766
+          ],
+          "enabled_near_black": 1.0,
+          "disabled_near_black": 1.0,
+          "mean_signed_rgb": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "r_drawdecals": {
+        "dark_pixels_stable": 1729,
+        "dark_pixels_still_near_black": 1729,
+        "dark_pixels_visible": 0,
+        "dark_pixels_matching_genuine": 0,
+        "stable_scene_changes": 0,
+        "local_response": {
+          "pixels": 1729,
+          "changed": 0,
+          "enabled_mean_rgb": [
+            4.2706766917293235,
+            2.1839213418160788,
+            3.924233661075766
+          ],
+          "disabled_mean_rgb": [
+            4.2706766917293235,
+            2.1839213418160788,
+            3.924233661075766
+          ],
+          "enabled_near_black": 1.0,
+          "disabled_near_black": 1.0,
+          "mean_signed_rgb": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "mat_fullbright": {
+        "dark_pixels_stable": 1729,
+        "dark_pixels_still_near_black": 177,
+        "dark_pixels_visible": 1450,
+        "dark_pixels_matching_genuine": 1,
+        "stable_scene_changes": 402882,
+        "local_response": {
+          "pixels": 1729,
+          "changed": 1543,
+          "enabled_mean_rgb": [
+            4.2706766917293235,
+            2.1839213418160788,
+            3.924233661075766
+          ],
+          "disabled_mean_rgb": [
+            38.01908617698091,
+            22.880855986119144,
+            39.89994216310006
+          ],
+          "enabled_near_black": 1.0,
+          "disabled_near_black": 0.10237131289762869,
+          "mean_signed_rgb": [
+            -33.74840948525159,
+            -20.696934644303067,
+            -35.97570850202429
+          ]
+        }
+      }
+    }
+  },
+  "tests_passed": 16,
+  "frames_saved": 0,
+  "affected_mesh_identified": false,
+  "production_change": false,
+  "promoted": false,
+  "limitations": [
+    "The local controls share coordinates within one genuine SourceTV recording.",
+    "The render-switch audit uses its own smaller post-restoration stability mask.",
+    "Player and decal switches had no measurable screen response in this camera, although their console values were accepted.",
+    "Fullbright is a diagnostic intervention. Its positive response does not prove a specific light probe or material is defective."
+  ]
+}
