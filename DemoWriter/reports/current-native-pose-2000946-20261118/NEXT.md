@@ -1,3 +1,17 @@
+# Economy knife opening reconstruction
+
+The local inventory reads headers from 2,047 demos. The 42 recordings with protocol 14200 and header 10955 contain no pickup event for any of the five target economy item IDs. The failed Bowie loadout recording equips the default knife. The first new pickup recording selects the correct models but usually leaves the preceding knife active before pickup. The fresh-round recording corrects that setup and confirms a null active handle before all 12 pickups.
+
+The fresh-round test covers the stock CT knife and all five economy knife models twice. All 1,032 scored rows match the compiled draw and idle vectors and the observed gameplay states. The incoming child and root also match at the first evaluation one tick after equip, and all 24 state-change timestamps match the packet clock. Eleven first evaluations include an outgoing child despite the preceding null handle. The engine retains the previous vector on the equip packet itself. The economy variants use current subclass controls and record item 42, so this evidence covers acquisition timing for the models. The paid-item spawn path still needs a witness.
+
+The diagnostic runs the stock spawn seed with the five measured model clocks on the original match's exact spawn, equip and pickup events. It builds all 14,108 original held labels for the Bayonet, M9 Bayonet, Bowie, Shadow Daggers and Survival Knife. All 99,170 writes passed resident readback. All 19,885 original events match and 188,282 packets round-trip. The writer preserves the tick-zero packets and restores the base at each hold exit.
+
+Normal-prediction playback on CS2 2000948 reaches ten exact labels on both the base and rebuilt demo. At the five draw labels the base yields 5–79 stable first-person layer pixels, and the rebuilt demo yields 47,049–111,390. The rebuilt runs resolve the original economy item, source subclass, held model and HUD weapon model at all ten labels. They match all ten expected gameplay states and timestamps, up from five in the base. The two playback clients restore their controls, close normally and save zero frames.
+
+See `fresh-round-knife-clock-proof-2000948-v2/proof.json` (SHA256 `67A242B4AACEEE751DB4A05B38C5266982BB2284BF76351A4076BC935335FB3E`), its `first-evaluation-branch-proof.json` (SHA256 `1FB75B4FD6261628378720A992E0BAE72482C4CD99404EB6F8406CBF6D218E20`), and `independent-economy-knife-opening-cohort-2000948-v1/native-comparison.json` (SHA256 `A13BE66025C4869B4027ADD1CBAF673A90EBC66215801B262FEEA65C77812310`). The 343,028,051-byte diagnostic demo was retired after verification. The exact source, compact control recordings, build inputs and reports remain on Dockcase. Forty-five focused tests passed.
+
+The public v7 trace still reports 26,926 timing gaps. Whole-match tracing must carry the five clocks through their outgoing switches, then verify the combined output with sustained playback and player and weapon presentation checks. Genuine economy-spawn and independent old-match evidence remain open. No candidate was promoted.
+
 # Continuous legacy SSG 08 timing
 
 The dense graph binding reads the model handle, mesh mask, item and subclass at each observed SSG 08 hold label on the original and the exact converted base. All 5,491 observations across 37 holds agree with the native legacy model witness. Both readers also agree across all 12 duplicate checkpoint fields in each demo. The binding uses the installed Nuke build's model payload and compiled child key 350. It retains one compact record per hold on Dockcase.
