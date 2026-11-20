@@ -1,0 +1,231 @@
+{
+  "schema": "independent-nuke-dark-scene-upstream.2000948.v1",
+  "earliest_native": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-dark-scene-map-lineage-2000948-v1\\result.json",
+    "bytes": 6028,
+    "sha256": "BCA5D85A33D468F2AA32069A0449A276E27920FD597EF7555558E081FBFB6AE0"
+  },
+  "previous_timing_comparison": {
+    "path": "D:\\demoparser\\DemoWriter\\reports\\current-native-pose-2000946-20261118\\INDEPENDENT_NUKE_DARK_STAGE_LOCALIZATION_2000948.json",
+    "bytes": 10470,
+    "sha256": "134B9FEC3CB0DDF5D1B2E400ED8F7239D025F23D25098FE5429561D13FEE48E7"
+  },
+  "client_sha256": "07103341BC9E0AE2C596B2929075C5094CB397D7E370EA00986C720ED72414E1",
+  "source": {
+    "path": "D:\\demoparser\\src\\demoparser_rust\\testdemo\\1-1b284e17-e8de-4644-bf3d-19c705f5a08b.dem",
+    "bytes": 424563984,
+    "sha256": "102D5A6432ECA49C89185B94768B1A139573D17307D3C433FB5BDFE8AB5C0264"
+  },
+  "map": {
+    "path": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\maps\\de_nuke.vpk",
+    "bytes": 246935525,
+    "sha256": "AB56860B13C86EAD3F0F17F1488E4CEC44AC0208DBFDDA9F1FECB5D5E769D4A7"
+  },
+  "raw_rebuild": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-raw-external-lighter-2000948-v1\\result.json",
+    "bytes": 1540,
+    "sha256": "BC8F7EAE3EAF6C414659264EBA613A714B5D61CA4E46B2FF05B97D700D9E35C2"
+  },
+  "raw_admission": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-raw-external-lighter-2000948-v1\\native-admission.json",
+    "bytes": 2121,
+    "sha256": "C41639FFB3BFEE19626B158C9375CF17E24DD8CE7F684820A9BF0D0355BDE8C2"
+  },
+  "spawn_groups": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-raw-external-lighter-2000948-v1\\spawn-lighting-metadata.json",
+    "bytes": 25064,
+    "sha256": "BA2EC969CD31FA4CD2FB95ADA9CE8A0E802BEED62D950392C818FE2C91BF5E2C"
+  },
+  "identical_declared_world_sky_and_lighting_paths": {
+    "raw": {
+      "world": "de_nuke",
+      "world_flags": 152,
+      "sky": "maps/prefabs/de_nuke/de_nuke_skybox02",
+      "lighting_paths": [
+        "lighting/postprocessing/de_nuke_prefab/de_nuke_post.vpost",
+        "maps/de_nuke/lightmaps/env_light_probe_volume_atlas.vtex",
+        "maps/de_nuke/lightmaps/env_light_probe_volume_atlas_dlshd.vtex"
+      ],
+      "map_resource_entries": 273
+    },
+    "mapped": {
+      "world": "de_nuke",
+      "world_flags": 152,
+      "sky": "maps/prefabs/de_nuke/de_nuke_skybox02",
+      "lighting_paths": [
+        "lighting/postprocessing/de_nuke_prefab/de_nuke_post.vpost",
+        "maps/de_nuke/lightmaps/env_light_probe_volume_atlas.vtex",
+        "maps/de_nuke/lightmaps/env_light_probe_volume_atlas_dlshd.vtex"
+      ],
+      "map_resource_entries": 273
+    },
+    "checked": {
+      "world": "de_nuke",
+      "world_flags": 152,
+      "sky": "maps/prefabs/de_nuke/de_nuke_skybox02",
+      "lighting_paths": [
+        "lighting/postprocessing/de_nuke_prefab/de_nuke_post.vpost",
+        "maps/de_nuke/lightmaps/env_light_probe_volume_atlas.vtex",
+        "maps/de_nuke/lightmaps/env_light_probe_volume_atlas_dlshd.vtex"
+      ],
+      "map_resource_entries": 272
+    },
+    "genuine": {
+      "world": "de_nuke",
+      "world_flags": 152,
+      "sky": "maps/prefabs/de_nuke/de_nuke_skybox02",
+      "lighting_paths": [
+        "lighting/postprocessing/de_nuke_prefab/de_nuke_post.vpost",
+        "maps/de_nuke/lightmaps/env_light_probe_volume_atlas.vtex",
+        "maps/de_nuke/lightmaps/env_light_probe_volume_atlas_dlshd.vtex"
+      ],
+      "map_resource_entries": 122
+    }
+  },
+  "exact_native_camera": [
+    "955.1",
+    "-280.0",
+    "-64.1",
+    "23.7",
+    "-105.9"
+  ],
+  "native": {
+    "raw_external": {
+      "native": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-dark-scene-map-lineage-2000948-v1\\raw_external\\result.json",
+        "bytes": 126933,
+        "sha256": "9629810B4B08B7F2B33F0D06FD2847A583151577011CA76AFF10F7CA5FAA6B56"
+      },
+      "demo": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-raw-external-lighter-2000948-v1\\converted.dem",
+        "bytes": 336891776,
+        "sha256": "84437107F03B315F9462120D4BF10710D16362EFECF83C2194B6CA11B516B8AC"
+      },
+      "label": 151457,
+      "plan": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-raw-external-lighter-2000948-v1\\plan.json",
+        "bytes": 23288,
+        "sha256": "48EF497FE37E81DC83FEC1939691227355E0AAB8B9319D0DCA3D6873D55C7C53"
+      }
+    },
+    "map_repaired": {
+      "native": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-dark-scene-map-lineage-2000948-v1\\map_repaired\\result.json",
+        "bytes": 126215,
+        "sha256": "70C459EA7888DEF9AF4FFE841D2BD88603D4E08CA208597C32F7902DF96FA785"
+      },
+      "demo": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-nuke-full-public-20261116-v1\\candidate.dem",
+        "bytes": 339922735,
+        "sha256": "816F423586B51ACD0861835720B337A0194ACFF953C9DA10EC9544FD73DFF66C"
+      },
+      "label": 151457,
+      "plan": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-source-weapon-probe-plan-2000943-v1\\plan.json",
+        "bytes": 23928,
+        "sha256": "9B418330F8B4FEFD43BF52DD2C9F91A8C9D1FAE86DDF92160C35AD58DCCC019B"
+      }
+    },
+    "checked": {
+      "native": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-dark-scene-map-lineage-2000948-v1\\checked\\result.json",
+        "bytes": 127527,
+        "sha256": "E0953FAC033680508E82034A94E5AF8C6C559789CD62E203C8511405F92D17C0"
+      },
+      "demo": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-upgrade-demo-final-candidate-2000948-v1\\candidate.dem",
+        "bytes": 340060231,
+        "sha256": "2B5B205D9C77E06FAAB501C05681BF716739438BF95CE93D3664B2D5D1DF80FD"
+      },
+      "label": 151457,
+      "plan": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-final-source-probe-plan-2000948-v2\\plan.json",
+        "bytes": 26483,
+        "sha256": "5DD301EA1953E500F00579D31844BD9A01A130FD65150939F9530F5DDA547B47"
+      }
+    },
+    "genuine": {
+      "native": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-dark-scene-map-lineage-2000948-v1\\genuine\\result.json",
+        "bytes": 88410,
+        "sha256": "928B333810B48EBEC7FBA6A580E8526CC2A2491195114991FA3619FC39D91E9B"
+      },
+      "demo": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\genuine-diagonal-awp-jump-2000948-v1\\source-control.dem",
+        "bytes": 518574,
+        "sha256": "B83630A2478863EDCFE9CDFC46B20F15837600833623EA7484BE7166BED55CF8"
+      },
+      "label": 1519
+    }
+  },
+  "comparisons": [
+    {
+      "earlier": "raw_external",
+      "later": "map_repaired",
+      "measurement": {
+        "stable_pixels": 528317,
+        "dark_base": 2975,
+        "dark_timed": 2975,
+        "dark_both": 2975,
+        "dark_base_only": 0,
+        "dark_timed_only": 0,
+        "base_to_timed_changed": 43,
+        "dark_union_changed": 0,
+        "base_to_timed_edges": {
+          "shared": 34160,
+          "union": 34190,
+          "overlap": 0.999122550453349
+        },
+        "base_to_genuine_edges": {
+          "shared": 33129,
+          "union": 36647,
+          "overlap": 0.9040030561846809
+        },
+        "timed_to_genuine_edges": {
+          "shared": 33132,
+          "union": 36648,
+          "overlap": 0.904060248853962
+        }
+      }
+    },
+    {
+      "earlier": "map_repaired",
+      "later": "checked",
+      "measurement": {
+        "stable_pixels": 528317,
+        "dark_base": 2975,
+        "dark_timed": 2970,
+        "dark_both": 2970,
+        "dark_base_only": 5,
+        "dark_timed_only": 0,
+        "base_to_timed_changed": 699,
+        "dark_union_changed": 0,
+        "base_to_timed_edges": {
+          "shared": 33985,
+          "union": 34409,
+          "overlap": 0.9876776424772589
+        },
+        "base_to_genuine_edges": {
+          "shared": 33132,
+          "union": 36648,
+          "overlap": 0.904060248853962
+        },
+        "timed_to_genuine_edges": {
+          "shared": 32959,
+          "union": 36861,
+          "overlap": 0.8941428610184206
+        }
+      }
+    }
+  ],
+  "dark_region_present_in_raw_external_output": true,
+  "tests_passed": 25,
+  "frames_saved": 0,
+  "production_change": false,
+  "promoted": false,
+  "limitations": [
+    "The exact original legacy rendering is not observed.",
+    "The genuine recording supplies a current visual control from a different match.",
+    "Matching named light resources does not measure their use on the affected surfaces."
+  ]
+}

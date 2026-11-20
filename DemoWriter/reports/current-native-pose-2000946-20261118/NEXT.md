@@ -1,3 +1,11 @@
+# Dark region already present in raw external conversion
+
+The retained original rebuilt byte-for-byte with the external upgrader. The reproduced raw output passed structural verification and preserved all 19,885 source events. Typed readback and native playback both agree with the original living pawn and held AK-47 at 151457.
+
+The raw output and the seven-window map repair each show the same 2,975 near-black pixels against genuine 1519, with zero changes above eight RGB levels in the dark mask. The later checked base retains 2,970 of the same pixels, with five crossing the near-black cutoff and zero above-threshold changes in that mask. The affected view is already present before those resource corrections. The compared spawn groups declare matching Nuke world and sky names, world flags, probe atlases and postprocessing resource.
+
+The exact original legacy rendering remains unmeasured. Test a compatible historical reference or a closer genuine match before attributing the raw difference to the external converter. All four owned sessions closed with controls restored, 25 focused tests passed, and zero frames were saved. The 336,891,776-byte diagnostic raw output was retired after capturing its rebuild command and numeric evidence. See `INDEPENDENT_NUKE_DARK_UPSTREAM_2000948.json`.
+
 # Dark-region inheritance across independent weapon timing
 
 At the exact independent label 151457, the checked timing base and its weapon-timing successor have the same 2,975 near-black pixels against current genuine label 1519. No pixel in that mask changes by more than eight RGB levels. Only 35 of 528,319 other stable scene pixels change above that threshold. The dark region is already present on the checked base, before the weapon-timing stage.
