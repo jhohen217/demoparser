@@ -1,3 +1,11 @@
+# Surface candidates under the independent Nuke dark region
+
+The same paused camera again yields 2,975 candidate-only dark pixels against genuine playback. A 43-pixel sparse sample was traced through the installed Nuke world export with 85°, 90° and 95° 4:3 horizontal fields of view. Eighteen nearest meshes agree across all three projections. Eight rays point at the metal floor material, four at a concrete column, four at the bombsite target and two at industrial props. The compiled resources identify the four material paths and use baked lightmaps for every recorded draw call on those meshes. The ray result identifies likely surfaces. It has no native object-ID readback.
+
+The accepted `r_csgo_directional_lightmaps` override changes 5,374 stable pixels elsewhere in the scene. It leaves all 1,729 retained dark pixels near-black, with zero changes above eight RGB levels in the dark mask. The other directional-lightmaps control had no convar readback. The maps and volumes still match. The evidence leaves the render inputs or lightmap use at the traced surfaces open.
+
+Twenty-three focused tests passed and all owned sessions closed with controls restored. Zero frames were saved. The 242,554,020 bytes of reproducible glTF exports were retired after the ray and resource audit. Keep the VRF command, pinned input map, exact pixel witnesses and compact results. See `INDEPENDENT_NUKE_DARK_SURFACE_RAYS_2000948.json`.
+
 # Placed probe volumes at the independent Nuke dark-region camera
 
 At candidate tick 151457 and genuine tick 1519, both clients paused at the same free-camera pose used to reproduce the dark region. Two consecutive native reads per input agree on all 102 enabled volumes. Comparing physical volumes without process-local indices gives an exact match of origins, angles, scale, boxes, atlas cells, resource bindings and selection fields. The selection comparison includes priority, brightness, tint, cubemap-array index and edge fade.

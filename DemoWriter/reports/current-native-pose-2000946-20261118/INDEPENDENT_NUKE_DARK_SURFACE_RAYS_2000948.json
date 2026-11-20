@@ -1,0 +1,476 @@
+{
+  "schema": "independent-nuke-dark-region-surfaces.2000948.v1",
+  "localization": {
+    "path": "D:\\demoparser\\DemoWriter\\reports\\current-native-pose-2000946-20261118\\INDEPENDENT_NUKE_SCENE_LIGHTING_2000948.json",
+    "bytes": 11460,
+    "sha256": "D8640F717B0C332BA2D53B62E4BD78224F126CCE173FB34392C23A3F2599D6FE"
+  },
+  "probe_audit": {
+    "path": "D:\\demoparser\\DemoWriter\\reports\\current-native-pose-2000946-20261118\\INDEPENDENT_NUKE_DARK_CAMERA_PROBES_2000948.json",
+    "bytes": 29215,
+    "sha256": "62745C524D653F60F5166ABF78C70CFFE59F019D2C15F6602ED46F8C6B634387"
+  },
+  "dark_region_audit": {
+    "path": "D:\\demoparser\\DemoWriter\\reports\\current-native-pose-2000946-20261118\\INDEPENDENT_NUKE_DARK_REGION_2000948.json",
+    "bytes": 10939,
+    "sha256": "B339FCB22EBC415E25179E89B833A2B552B6791BE9A6B724D7730B19A9B9B386"
+  },
+  "ray_report": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-dark-region-surface-2000948-v1\\result.json",
+    "bytes": 225951,
+    "sha256": "75D84BFFDEAF8B66162AB274803600489789C4BC4B8088821DB4A9720CAAF990"
+  },
+  "lightmap_test": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-dark-directional-lightmaps-2000948-v1\\result.json",
+    "bytes": 2379,
+    "sha256": "863C1DA95159924AAC4FFAE46F682C4489D0EF07E48316BFFDBFFB08DD7C2F28"
+  },
+  "asset_receipt": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\nuke-dark-region-map-geometry-2000948-v1\\assets-verified.json",
+    "bytes": 3580,
+    "sha256": "A3AE79B6857355C73CA4D6DBA28C3FBB3E03B9F3C59D9BFD7DF16D6C8C9BD2E3"
+  },
+  "geometry_export": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\nuke-dark-region-map-geometry-2000948-v1\\de_nuke.glb",
+    "bytes": 242100284,
+    "sha256": "6E8AAE6908D7DC32EBFAFDD8768777C02DD1B9C112A788128FCC9C5CEAEC29AF"
+  },
+  "export_command": [
+    "D:\\demoparser\\DemoWriter\\.scratch\\upgrader-target\\current-vrf238\\bin\\CLI\\debug\\Source2Viewer-CLI.exe",
+    "-i",
+    "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\maps\\de_nuke.vpk",
+    "--game",
+    "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\gameinfo.gi",
+    "-f",
+    "maps/de_nuke.vmap_c",
+    "-d",
+    "--gltf_export_format",
+    "glb",
+    "-o",
+    "D:\\demoparser\\.scratch\\demo-upgrader\\nuke-dark-region-map-geometry-2000948-v1\\de_nuke.glb"
+  ],
+  "vrf": {
+    "path": "D:\\demoparser\\DemoWriter\\.scratch\\upgrader-target\\current-vrf238\\bin\\CLI\\debug\\Source2Viewer-CLI.exe",
+    "bytes": 284160,
+    "sha256": "623897A0C2D7A53C370CF83C8AAD57FB541B98D481F2CDA6F597D12192124DB6"
+  },
+  "map": {
+    "path": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\maps\\de_nuke.vpk",
+    "bytes": 246935525,
+    "sha256": "AB56860B13C86EAD3F0F17F1488E4CEC44AC0208DBFDDA9F1FECB5D5E769D4A7"
+  },
+  "client_sha256": "07103341BC9E0AE2C596B2929075C5094CB397D7E370EA00986C720ED72414E1",
+  "camera": [
+    "955.1",
+    "-280.0",
+    "-64.1",
+    "23.7",
+    "-105.9"
+  ],
+  "native_sessions": {
+    "ray_sample": {
+      "candidate": {
+        "receipt": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-dark-region-surface-2000948-v1\\candidate\\result.json",
+          "bytes": 126401,
+          "sha256": "397781D43B3C6FDB546B4065D401A358200B410E84C3B367AE6BCF3AC3FEF384"
+        },
+        "label": 151457,
+        "demo": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-bounded-timing-pilot-2000948-v6\\pilot.dem",
+          "bytes": 492544368,
+          "sha256": "EEFA2B13A9FFB93BB14B5B81464904191644C88DC5F1875A10153C31D8C0D5D4"
+        }
+      },
+      "genuine": {
+        "receipt": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-dark-region-surface-2000948-v1\\genuine\\result.json",
+          "bytes": 88415,
+          "sha256": "D25B3473E7A4FFB7B6759113E71A4B34A04F75A40054A8D0FDC5F6017D75B13C"
+        },
+        "label": 1519,
+        "demo": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\genuine-diagonal-awp-jump-2000948-v1\\source-control.dem",
+          "bytes": 518574,
+          "sha256": "B83630A2478863EDCFE9CDFC46B20F15837600833623EA7484BE7166BED55CF8"
+        }
+      }
+    },
+    "lightmap_test": {
+      "candidate": {
+        "receipt": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-dark-directional-lightmaps-2000948-v1\\candidate\\result.json",
+          "bytes": 127729,
+          "sha256": "973116F06AEC7E6B193477B17194353C8EBD0392102758791524DE23CB86C0C2"
+        },
+        "label": 151457,
+        "demo": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-bounded-timing-pilot-2000948-v6\\pilot.dem",
+          "bytes": 492544368,
+          "sha256": "EEFA2B13A9FFB93BB14B5B81464904191644C88DC5F1875A10153C31D8C0D5D4"
+        }
+      },
+      "genuine": {
+        "receipt": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-dark-directional-lightmaps-2000948-v1\\genuine\\result.json",
+          "bytes": 88405,
+          "sha256": "CD027B9276B29275D2FA63E96B78C6988797CC1208B0D6D94D58F494703647B8"
+        },
+        "label": 1519,
+        "demo": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\genuine-diagonal-awp-jump-2000948-v1\\source-control.dem",
+          "bytes": 518574,
+          "sha256": "B83630A2478863EDCFE9CDFC46B20F15837600833623EA7484BE7166BED55CF8"
+        }
+      }
+    }
+  },
+  "source_camera_dark_pixels": 2975,
+  "sampled": 43,
+  "assumed_fov_4by3": [
+    85,
+    90,
+    95
+  ],
+  "nearest_by_fov": {
+    "85": {
+      "n0_lr0_agg_merge_nuke_bombsite_target01_color_0": 7,
+      "n0_lr0_agg_merge_hr_metal_floor_001_0": 20,
+      "n0_lr0_agg_merge_hr_metal_floor_003_0": 2,
+      "n0_lr0_agg_merge_nuke_industrial_props_002b_0": 3,
+      "n0_lr0_agg_merge_nuke_bombsite_trolley_color_0": 1,
+      "n0_lr0_agg_merge_hr_concrete_wall_006_0": 2,
+      "n0_lr0_agg_merge_nuke_industrial_props_001_0": 3,
+      "n0_lr0_agg_merge_nuke_industrial_props_002_0": 1,
+      "n0_lr0_agg_merge_hr_concrete_column_002_0": 4
+    },
+    "90": {
+      "n0_lr0_agg_merge_nuke_bombsite_target01_color_0": 5,
+      "n0_lr0_agg_merge_hr_metal_floor_001_0": 15,
+      "n0_lr0_agg_merge_nuke_industrial_props_002b_0": 3,
+      "n0_lr0_agg_merge_hr_concrete_column_002_0": 11,
+      "n0_lr0_agg_merge_hr_concrete_wall_006_0": 3,
+      "n0_lr0_agg_merge_nuke_bombsite_trolley_color_0": 2,
+      "n0_lr0_agg_merge_nuke_industrial_props_001_0": 3,
+      "n0_lr0_agg_merge_hr_metal_floor_003_0": 1
+    },
+    "95": {
+      "n0_lr0_agg_merge_nuke_bombsite_target01_color_0": 4,
+      "n0_lr0_agg_merge_nuke_industrial_props_002b_0": 2,
+      "n0_lr0_agg_merge_hr_concrete_column_002_0": 17,
+      "n0_lr0_agg_merge_hr_metal_floor_001_0": 10,
+      "n0_lr0_agg_merge_nuke_bombsite_trolley_color_0": 1,
+      "n0_lr0_agg_merge_hr_concrete_wall_006_0": 2,
+      "n0_lr0_agg_merge_hazard_stripe_001_trim_metal_0": 1,
+      "n0_lr0_agg_merge_nuke_industrial_props_002_0": 1,
+      "n0_lr0_agg_merge_hr_metal_floor_003_0": 3,
+      "n0_lr0_agg_merge_nuke_industrial_props_001_0": 2
+    }
+  },
+  "shared_nearest_surfaces": {
+    "n0_lr0_agg_merge_hr_metal_floor_001_0": {
+      "rays": 8,
+      "materials": [
+        "materials/metal/hr_metal/hr_metal_floor_001.vmat"
+      ],
+      "resource": "maps/de_nuke/worldnodes/n0_lr0_agg_merge_hr_metal_floor_001_0.vmdl_c",
+      "baked_draw_calls": 29,
+      "representative_points": [
+        {
+          "pixel": [
+            659,
+            468
+          ],
+          "nominal_hit": [
+            759.9029273503763,
+            -600.3753710133537,
+            -399.9999752486175
+          ]
+        },
+        {
+          "pixel": [
+            666,
+            495
+          ],
+          "nominal_hit": [
+            770.4132322669197,
+            -564.3717055367995,
+            -400.392953453617
+          ]
+        },
+        {
+          "pixel": [
+            660,
+            524
+          ],
+          "nominal_hit": [
+            789.523569620096,
+            -538.9890694010963,
+            -406.5198034579958
+          ]
+        },
+        {
+          "pixel": [
+            679,
+            451
+          ],
+          "nominal_hit": [
+            725.2060625579453,
+            -618.7168733993507,
+            -399.9999764189929
+          ]
+        },
+        {
+          "pixel": [
+            678,
+            458
+          ],
+          "nominal_hit": [
+            732.0964005284899,
+            -608.700777612742,
+            -399.9999751979973
+          ]
+        },
+        {
+          "pixel": [
+            683,
+            493
+          ],
+          "nominal_hit": [
+            752.2347971964405,
+            -562.394425285373,
+            -400.87022852671595
+          ]
+        },
+        {
+          "pixel": [
+            683,
+            517
+          ],
+          "nominal_hit": [
+            764.4035734434177,
+            -540.0179261207913,
+            -406.27145845695395
+          ]
+        },
+        {
+          "pixel": [
+            713,
+            515
+          ],
+          "nominal_hit": [
+            734.2483239622478,
+            -535.0063073608505,
+            -407.4811608793945
+          ]
+        }
+      ]
+    },
+    "n0_lr0_agg_merge_hr_concrete_column_002_0": {
+      "rays": 4,
+      "materials": [
+        "materials/concrete/hr_c/hr_concrete_column_002.vmat"
+      ],
+      "resource": "maps/de_nuke/worldnodes/n0_lr0_agg_merge_hr_concrete_column_002_0.vmdl_c",
+      "baked_draw_calls": 3,
+      "representative_points": [
+        {
+          "pixel": [
+            732,
+            588
+          ],
+          "nominal_hit": [
+            919.0169252336603,
+            -314.736390883811,
+            -128.00000847217953
+          ]
+        },
+        {
+          "pixel": [
+            756,
+            588
+          ],
+          "nominal_hit": [
+            915.482923620479,
+            -313.7297038980637,
+            -128.00000826675918
+          ]
+        },
+        {
+          "pixel": [
+            776,
+            567
+          ],
+          "nominal_hit": [
+            910.1110687767261,
+            -315.7823392155558,
+            -128.0000086856107
+          ]
+        },
+        {
+          "pixel": [
+            780,
+            581
+          ],
+          "nominal_hit": [
+            911.1560190291315,
+            -313.6541800509666,
+            -128.00000825134788
+          ]
+        }
+      ]
+    },
+    "n0_lr0_agg_merge_nuke_bombsite_target01_color_0": {
+      "rays": 4,
+      "materials": [
+        "materials/models/props/de_nuke/hr_nuke/nuke_bombsite_target/nuke_bombsite_target01_color.vmat"
+      ],
+      "resource": "maps/de_nuke/worldnodes/n0_lr0_agg_merge_nuke_bombsite_target01_color_0.vmdl_c",
+      "baked_draw_calls": 5,
+      "representative_points": [
+        {
+          "pixel": [
+            631,
+            379
+          ],
+          "nominal_hit": [
+            784.6508415737909,
+            -633.8114739675614,
+            -302.528387043941
+          ]
+        },
+        {
+          "pixel": [
+            631,
+            394
+          ],
+          "nominal_hit": [
+            783.3850306685385,
+            -633.8939588882885,
+            -321.53030796850123
+          ]
+        },
+        {
+          "pixel": [
+            637,
+            414
+          ],
+          "nominal_hit": [
+            776.8105233602303,
+            -629.1978259362048,
+            -345.5262840390626
+          ]
+        },
+        {
+          "pixel": [
+            666,
+            405
+          ],
+          "nominal_hit": [
+            735.5103288340129,
+            -640.4112160386945,
+            -349.2640009336973
+          ]
+        }
+      ]
+    },
+    "n0_lr0_agg_merge_nuke_industrial_props_001_0": {
+      "rays": 2,
+      "materials": [
+        "materials/models/props/de_nuke/hr_nuke/nuke_industrial_props/nuke_industrial_props_001.vmat"
+      ],
+      "resource": "maps/de_nuke/worldnodes/n0_lr0_agg_merge_nuke_industrial_props_001_0.vmdl_c",
+      "baked_draw_calls": 18,
+      "representative_points": [
+        {
+          "pixel": [
+            729,
+            479
+          ],
+          "nominal_hit": [
+            683.9071108067046,
+            -578.9391173880712,
+            -415.89814737899974
+          ]
+        },
+        {
+          "pixel": [
+            745,
+            500
+          ],
+          "nominal_hit": [
+            685.846247475176,
+            -548.6983085938887,
+            -415.7499754755165
+          ]
+        }
+      ]
+    }
+  },
+  "world_lightmap_settings": [
+    "m_nLightmapVersionNumber = 0",
+    "m_nLightmapGameVersionNumber = 0",
+    "m_vLightmapUvScale = [ 1.0, 1.0 ]",
+    "m_bHasLightmaps = false",
+    "m_nLightmapEncoding = -1",
+    "m_nLightmapVersionNumber = 8",
+    "m_nLightmapGameVersionNumber = 2",
+    "m_vLightmapUvScale = [ 1.14284, 1.14284 ]",
+    "m_bHasLightmaps = true",
+    "m_nLightmapEncoding = 0",
+    "resource:\"maps/de_nuke/lightmaps/direct_light_shadows.vtex\",",
+    "resource:\"maps/de_nuke/lightmaps/irradiance.vtex\",",
+    "resource:\"maps/de_nuke/lightmaps/debug_chart_color.vtex\",",
+    "resource:\"maps/de_nuke/lightmaps/directional_irradiance.vtex\","
+  ],
+  "cvar_controls": {
+    "r_csgo_directional_lightmaps": {
+      "original": "1",
+      "requested": "0",
+      "actual": "0",
+      "restored": true
+    },
+    "r_directional_lightmaps": {
+      "original": null,
+      "requested": "0",
+      "unavailable": ""
+    }
+  },
+  "directional_response": {
+    "dark_pixels_stable": 1729,
+    "dark_pixels_still_near_black": 1729,
+    "dark_pixels_visible": 0,
+    "dark_pixels_matching_genuine": 0,
+    "stable_scene_changes": 5374,
+    "local_response": {
+      "pixels": 1729,
+      "changed": 0,
+      "enabled_mean_rgb": [
+        4.2706766917293235,
+        2.1839213418160788,
+        3.924233661075766
+      ],
+      "disabled_mean_rgb": [
+        4.2706766917293235,
+        2.1839213418160788,
+        3.9022556390977443
+      ],
+      "enabled_near_black": 1.0,
+      "disabled_near_black": 1.0,
+      "mean_signed_rgb": [
+        0.0,
+        0.0,
+        0.02197802197802198
+      ]
+    }
+  },
+  "tests_passed": 23,
+  "frames_saved": 0,
+  "production_change": false,
+  "promoted": false,
+  "limitations": [
+    "Eighteen rays have the same closest exported mesh across all three assumed FOVs.",
+    "The geometry export can include occluded meshes and lacks the renderer object-ID output.",
+    "Directional-lightmap readback verifies a renderer control, while the sampled dark region remained unchanged."
+  ]
+}
