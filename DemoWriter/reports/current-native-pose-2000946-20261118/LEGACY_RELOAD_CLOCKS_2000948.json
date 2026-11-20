@@ -1,0 +1,32 @@
+{
+  "schema": "legacy-reload-clock-validation.14055.2000948.v1",
+  "source_clock_inversion": {
+    "path": "D:/demoparser/.scratch/demo-upgrader/independent-reload-clock-inversion-2000948-v1.json",
+    "sha256": "732D29B47A22C3816AB735E8CF736647181A984EB8C38AE6F4476BE889A4C487",
+    "weapons": [
+      {"weapon": "weapon_mp9", "source_lock_seconds": 2.1666666666666665, "consistent_edges": 30, "used_starts": 29},
+      {"weapon": "weapon_awp", "source_lock_seconds": 3.7, "consistent_edges": 11, "used_starts": 6}
+    ]
+  },
+  "independent_trace_comparison": {
+    "path": "D:/demoparser/.scratch/demo-upgrader/independent-legacy-reload-comparison-2000948-v1.json",
+    "sha256": "96D25540765BDC9134ED3C07DA4E8C3BB95BC5DD4EE1CC07AB92983F4A5F8ED8",
+    "observed_living_actor_ticks_gained": 5269,
+    "observed_living_actor_ticks_lost": 0,
+    "previously_built_rows_with_only_timestamp_changes": 5466,
+    "unchanged_vector_and_gameplay_state_on_previously_built_rows": true,
+    "constructed_observed_living_actor_ticks": 1226435,
+    "available_observed_living_actor_ticks": 1258879,
+    "remaining_observed_living_actor_tick_gaps": 32444
+  },
+  "r22_regression": {
+    "path": "D:/demoparser/.scratch/demo-upgrader/r22-source-timing-reload-regression-2000948-v1.json",
+    "sha256": "436D7F6EC9327A89F962326F76A48183C7FB5C5134BAF5C5030D00E7C3C64F3B",
+    "byte_identical_actor_traces": 10,
+    "constructed_observed_living_actor_ticks": 41524,
+    "remaining_observed_living_actor_tick_gaps": 155
+  },
+  "focused_tests": 96,
+  "scope": "The historical source reload locks and an offline full-match trace pass. Native playback and reload presentation of the v6 candidate remain pending.",
+  "promoted": false
+}

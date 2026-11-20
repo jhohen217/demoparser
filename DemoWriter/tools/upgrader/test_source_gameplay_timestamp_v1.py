@@ -1,6 +1,6 @@
 import unittest
 
-from .source_gameplay_timestamp_v1 import state_timestamp
+from .source_gameplay_timestamp_v1 import legacy_reload_start, state_timestamp
 
 
 class SourceGameplayTimestampTests(unittest.TestCase):
@@ -69,6 +69,18 @@ class SourceGameplayTimestampTests(unittest.TestCase):
         self.assertEqual(value,39.307498931884766)
         with self.assertRaises(ValueError):state_timestamp('gun','reload',**args)
         with self.assertRaises(ValueError):state_timestamp('gun','reload',**args,action_data=dict(m_flDisallowAttackAfterReloadStartDuration=3))
+
+    def test_legacy_reload_clock_requires_a_corroborated_source_edge(self):
+        fields = dict(m_iItemDefinitionIndex=34, m_bInReload=True, m_flSeqStartTime=286.1875,
+                      m_nNextPrimaryAttackTick=18454, m_flNextPrimaryAttackTickRatio=.66667175,
+                      m_nNextSecondaryAttackTick=18454, m_flNextSecondaryAttackTickRatio=.66667175)
+        previous = dict(m_bInReload=False)
+        args = dict(server_tick=18316, interval=1/64, rule=dict(item=34, reload_lock_seconds=65/30))
+        self.assertEqual(legacy_reload_start(fields, previous, **args), 286.1875)
+        self.assertIsNone(legacy_reload_start(fields, dict(m_bInReload=True), **args))
+        for key, mismatch in (('m_nNextSecondaryAttackTick', 18455), ('m_flSeqStartTime', 286.18),
+                              ('m_iItemDefinitionIndex', 9)):
+            self.assertIsNone(legacy_reload_start(dict(fields, **{key: mismatch}), previous, **args))
 
     def test_deploy_uses_modern_tick_or_explicit_legacy_handle_edge_without_inverting_stale_cooldown(self):
         args=dict(server_tick=640,interval=1/64,deploy=True)

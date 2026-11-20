@@ -33,7 +33,7 @@ from .extract_legacy_action_intents_v1 import event_projection
 from .weapon_idle_driver_v2 import driver_profile
 from .source_grenade_intents_v1 import grenade_intent
 from .source_c4_intents_v1 import c4_intent,c4_placement_edge
-from .source_gameplay_timestamp_v1 import state_timestamp
+from .source_gameplay_timestamp_v1 import legacy_reload_start, state_timestamp
 from .installed_weapon_action_data_v1 import WeaponActionData
 from .scope_input_timing_v1 import compatible_scope_clock,scope_change,calibrated_scope_profile
 from .timing_signal_deltas_v1 import expand_signals
@@ -116,6 +116,11 @@ def main(argv=None):
     spawn_profile_ref, spawn_profile = opening_profile(bank) if 0 in signals['checkpoints'] else (None,None)
     spawn_anchors = source_spawns(events,signals,intents,{int(item) for item in spawn_profile['items']}) if spawn_profile else {}
     spawn_seeds = []
+    reload_ref, reload_profile = io.document(Path(__file__).with_name('profiles')/'legacy_reload_locks_14055.json')
+    io.require((reload_profile['schema'],reload_profile['protocol'],reload_profile['header'],reload_profile['interval'])
+        == ('source-reload-locks.14055.10231.v1',14055,10231,signals['interval']),
+        'An exact legacy reload lock profile is required')
+    legacy_reload_starts = []
     for event in events:
         if event['name']!='player_hurt' or 'knife' not in event['keys'].get('weapon',''):continue
         pawn=event_projection(event['keys']['attacker_pawn'])
@@ -311,9 +316,19 @@ def main(argv=None):
                         data=action_data.get(weapon)
                         if scope_input:
                             _,profile=calibrated_scope_profile();data=dict(data,scope_cooldown_seconds=profile['scope_cooldown_seconds'])
-                        timestamps[state['handle']]=state_timestamp(kind,'c4_place'if placement else'scope'if scope_input else action,
-                            server_tick=signals['origin']+tick,previous_server_tick=signals['origin']+tick-1 if tick-1 in observed else None,
-                            interval=signals['interval'],fields=fields,action_data=data,deploy=seed=='draw')
+                        source_reload = None
+                        if (kind=='gun' and action=='reload' and not scope_input and previous
+                                and previous['handle']==state['handle'] and tick in observed and tick-1 in observed):
+                            source_reload = legacy_reload_start(fields,previous['weapon'] or {},
+                                server_tick=signals['origin']+tick,interval=signals['interval'],
+                                rule=reload_profile['weapons'].get(weapon))
+                        if source_reload is not None:
+                            timestamps[state['handle']]=source_reload
+                            legacy_reload_starts.append(dict(pawn=actor['pawn'],weapon=weapon,tick=tick,timestamp=source_reload))
+                        else:
+                            timestamps[state['handle']]=state_timestamp(kind,'c4_place'if placement else'scope'if scope_input else action,
+                                server_tick=signals['origin']+tick,previous_server_tick=signals['origin']+tick-1 if tick-1 in observed else None,
+                                interval=signals['interval'],fields=fields,action_data=data,deploy=seed=='draw')
                 except(ValueError,KeyError)as error:
                     reason='gameplay_timestamp';examples.setdefault(reason,str(error));status='gap';sequence=None
             if status=='built_pending_native':
@@ -372,9 +387,10 @@ def main(argv=None):
             'legacy_ready_gun_seed_v1.py','build_legacy_opening_idle_pilot_v1.py',
             'grenade_timing_clock_v1.py','source_grenade_intents_v1.py','c4_timing_clock_v1.py','source_c4_intents_v1.py',
             'knife_deploy_timing_v1.py','source_gameplay_timestamp_v1.py','installed_weapon_action_data_v1.py','scope_input_timing_v1.py',
-            'weapon_deletion_generation_v1.py','source_knife_opening_v1.py')]+[io.pin(ECONOMY_PROOF)]
+            'weapon_deletion_generation_v1.py','source_knife_opening_v1.py')]+[io.pin(ECONOMY_PROOF),reload_ref]
             +([spawn_profile_ref] if spawn_profile else []),
         opening_knife_spawn_seeds=spawn_seeds,opening_knife_spawn_profile=spawn_profile_ref if spawn_profile else None,
+        legacy_reload_starts=legacy_reload_starts,legacy_reload_profile=reload_ref,
         weapon_action_data=action_data.receipt(names.values()),
         scope_input_profile=scope_profile_ref,
         legacy_deploy_timestamp_policy='When m_nDeployTick is absent, the observed active-handle edge starts the new template at the source server tick; no original input subtick is claimed.',

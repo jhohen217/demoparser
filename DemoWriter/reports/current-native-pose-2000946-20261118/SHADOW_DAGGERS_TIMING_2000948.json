@@ -28,7 +28,26 @@
     "owned_exit_code": 0,
     "frames_saved": 0
   },
+  "independent_v5_validation": {
+    "candidate_sha256": "459D03EFF5E0BD33910823A04DD8CDBD239C11B51F8FF95B6256EC824E79FC07",
+    "build_receipt": {
+      "path": "D:/demoparser/.scratch/demo-upgrader/independent-bounded-timing-pilot-2000948-v5/pilot.json",
+      "sha256": "B750DAFE26E3A45FD3ACBBEB3A40AAC3CB4323286CED566CB12038F9E37AEC88"
+    },
+    "native_playback": {
+      "path": "D:/demoparser/.scratch/demo-upgrader/independent-bounded-timing-v5-playback-2000948-v1/result.json",
+      "sha256": "DBB0ABF756E6D4DAF89AF15CE2ACB5E2ADCCA89B2A73170F3F662D504621C61B"
+    },
+    "resident_write_readback": 6847777,
+    "original_events_preserved": 19885,
+    "exact_packet_roundtrips": 188282,
+    "playback_timescale": 16,
+    "natural_end_observed": true,
+    "seek_and_resume": [0, 2, 6372, 6380, 6420, 17907, 27218, 54567, 93364, 151457, 186000, 27218],
+    "owned_exit_code": 0,
+    "frames_saved": 0
+  },
   "focused_tests": 72,
-  "scope": "The production clock scores the recorded attack types and first idle variation. The independent v5 trace has packet-level timing coverage. Economy spawn clocks, player-hit fidelity and native evaluation of the v5 output remain open.",
+  "scope": "The production clock scores the recorded attack types and first idle variation. The independent v5 demo passes whole playback and seeks, including three labels in the rebuilt Shadow Daggers interval. Economy spawn clocks, player-hit fidelity and in-eye rendering at those three labels remain open.",
   "promoted": false
 }

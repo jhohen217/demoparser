@@ -4,6 +4,30 @@ import math
 from .build_viewmodel_draw_timing_v1 import f32
 
 
+def legacy_reload_start(fields, previous, *, server_tick, interval, rule):
+    """Invert a historical reload lock when both packet clocks corroborate it."""
+    if (rule is None or interval != 1/64 or fields.get('m_iItemDefinitionIndex') != rule['item']
+            or fields.get('m_bInReload') is not True or previous.get('m_bInReload') is not False):
+        return None
+    lock = []
+    for side in ('Primary', 'Secondary'):
+        tick = fields.get('m_nNext'+side+'AttackTick')
+        ratio = fields.get('m_flNext'+side+'AttackTickRatio')
+        if type(tick) is not int or type(ratio) not in (int, float) or not 0 <= ratio < 1:
+            return None
+        lock.append(tick+f32(ratio))
+    raw_sequence = fields.get('m_flSeqStartTime')
+    if abs(lock[0]-lock[1]) > 1e-5 or type(raw_sequence) not in (int, float) or not math.isfinite(raw_sequence):
+        return None
+    sequence = f32(raw_sequence)
+    candidate = f32(lock[0]*interval-f32(rule['reload_lock_seconds']))
+    step = math.ldexp(1, math.frexp(abs(sequence))[1]-24)
+    if (sequence <= 0 or abs(sequence-candidate) > step
+            or not f32((server_tick-1)*interval) <= candidate <= f32((server_tick+1)*interval)):
+        return None
+    return candidate
+
+
 def state_timestamp(kind,action,*,server_tick,interval,fields,action_data=None,deploy=False,previous_server_tick=None):
     if type(server_tick)is not int or server_tick<0 or not math.isfinite(interval)or not 0<interval<=.1:
         raise ValueError('Exact source server clock required for gameplay timestamp')

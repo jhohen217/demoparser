@@ -1,0 +1,11 @@
+{
+  "schema": "source-reload-locks.14055.10231.v1",
+  "protocol": 14055,
+  "header": 10231,
+  "interval": 0.015625,
+  "source_evidence_sha256": "732D29B47A22C3816AB735E8CF736647181A984EB8C38AE6F4476BE889A4C487",
+  "weapons": {
+    "weapon_mp9": {"item": 34, "reload_lock_seconds": 2.1666666666666665, "consistent_edges": 30},
+    "weapon_awp": {"item": 9, "reload_lock_seconds": 3.7, "consistent_edges": 11}
+  }
+}
