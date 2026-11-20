@@ -1,3 +1,21 @@
+# Grounded AWP gait controls on 2000948
+
+The new trace replays three straight and six northeast AWP run-ups from genuine current-build SourceTV demos. The held weapon and Phoenix model match the converted AWP comparison. Ground state comes from the stock demo, and the admitted steps have a source horizontal speed of 190 to 205 units per second and at most 0.1 units of vertical travel. The source motion admits 17 straight steps and 122 diagonal steps. One run-up was replayed starting two labels earlier after its first requested label was absent from the running trace. The replay covers the full scored span.
+
+| Playback | Steps | Lower ankle horizontal step p95 | Both ankles pooled horizontal step p95 | Maximum named-joint step p95 |
+| --- | ---: | ---: | ---: | ---: |
+| Genuine straight | 17 | 1.17 | 4.98 | 2.62 |
+| Genuine northeast | 122 | 4.97 | 5.11 | 2.41 |
+| Converted baseline, during carry interval | 109 | 4.61 | 5.33 | 2.57 |
+| Converted one-fifth correction, during carry interval | 109 | 4.48 | 5.52 | 3.08 |
+
+The lower-ankle column selects the ankle at least one unit below the other at both endpoints. The pooled column uses both ankles on every label. The named-joint column measures the per-step maximum relative to the root. On the 66 labels where both converted runs select the same lower ankle, median horizontal travel rises from 0.82 to 1.58 and p95 rises from 4.09 to 4.61 units. Per-run lower-ankle selection can make the retiming look better by changing the samples being compared. Its large straight-versus-diagonal difference also rules out using a single lower-ankle threshold as a planted-foot test.
+
+The genuine diagonal control improves movement coverage but only samples one direction relative to view. It does not match the old player's continuous turn and changing sampler weights. The retimed window still fails the established seam checks. The next phase test should compare native trajectories at matched directional blend and phase, with any paired ankle measurement using the same labels and joint on each output.
+
+Three owned sessions closed and restored their controls. Zero frames were saved. Twenty-eight focused tests passed. Four temporary source exports totaling 732,228 bytes were retired after the audit. The exact per-label data, native input references and checked motion counts are in `D:/demoparser/.scratch/demo-upgrader/genuine-awp-gait-calibration-2000948-v2/result.json` (SHA-256 `8DEDA5CA62D8CE06293B65E492F5F0418B91C9F75C2C9ADACE447FA47262B61C`). The companion `retired-exports.json` records cleanup.
+
+
 # Native ankle trajectories for the held-out AWP correction on 2000948
 
 An opt-in path in the read-only capture keeps world and root-relative positions for the pelvis, lower legs and ankles on the first accepted pose of each label. The paired chase captures follow pawn 203, holding the same AWP and using the same skeleton, for every displayed label from 108725 to 108861. Both sessions restored their controls and closed normally. Twenty-eight focused tests passed. Zero frames were saved.
