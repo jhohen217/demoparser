@@ -34,14 +34,14 @@ class LegacyPrecache(unittest.TestCase):
         tail.frombytes(wire.encvar(resource_id(target)))
         value.extend(tail)
 
-        def replay(_, *, observe_value):
+        def replay(_, *, observe_value, observe_update):
             observe_value(1, 'create', b'18', value.tobytes())
             observe_value(2, 'snapshot', b'18', value.tobytes())
             observe_value(3, 'update', b'18', b'\0')
 
         with patch('tools.upgrader.repair_nuke_legacy_precache_v1.replay', replay):
             self.assertEqual(baseline_uses(b'', {target}),
-                             ({(b'18', value.tobytes(), target): {'create', 'snapshot'}}, 2))
+                             ({(b'18', value.tobytes(), target): {'create', 'snapshot'}}, 2, {}))
 
     def test_particle_creation_and_entity_control_update(self):
         def demo(*messages):

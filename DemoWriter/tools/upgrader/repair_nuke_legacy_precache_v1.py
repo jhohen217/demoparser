@@ -17,7 +17,7 @@ from .audit_nuke_precache_dependencies_v1 import ARCHIVES, compiled, dependency_
 from .build_nuke_unused_effect_registrations_v1 import CASING, SCRIPT, script_manifest
 from .demo_file_io_v1 import pin_demo, read_demo
 from .external_cs2_upgrader_v1 import payload, wire
-from .repair_nuke_class_model_baselines_v1 import inspect_baseline, rewrite, startup
+from .repair_nuke_class_model_baselines_v1 import inspect_baseline, rewrite, rewrite_update, startup
 from .weapon_model_resources_v1 import read_vpk_entry, registered_before_playback
 
 
@@ -79,6 +79,7 @@ def baseline_uses(data, paths):
     encodings = {path: bits(wire.encvar(resource_id(path))) for path in paths}
     checked = {}
     uses = defaultdict(set)
+    update_sites = {}
 
     def visit(_, origin, key, value):
         if value not in checked:
@@ -87,11 +88,16 @@ def baseline_uses(data, paths):
         for path in checked[value]:
             uses[(key, value, path)].add(origin)
 
-    replay(data, observe_value=visit)
-    return dict(uses), len(checked)
+    def update(frame, index, body, fmt, position, key, entry):
+        if checked[entry.value]:
+            _, _, rows = update_sites.setdefault((frame, index), (body, fmt, []))
+            rows.append((position, key, entry))
+
+    replay(data, observe_value=visit, observe_update=update)
+    return dict(uses), len(checked), update_sites
 
 
-def repair_alias_baselines(data, uses, mapping, output):
+def repair_alias_baselines(data, uses, update_sites, mapping, output):
     prefix, _ = startup(data)
     classes = class_names(prefix)
     schema = output/'schema-prefix.dem'
@@ -102,8 +108,8 @@ def repair_alias_baselines(data, uses, mapping, output):
     before = output/'baseline-in.bin'
     edits, details = {}, []
     for (key, value, path), origins in uses.items():
-        io.require(path in mapping and key is not None and 'update' not in origins
-                   and (key, value) not in edits, 'Unsupported stored baseline resource: '+path)
+        io.require(path in mapping and key is not None and (key, value) not in edits,
+                   'Unsupported stored baseline resource: '+path)
         class_id = int(key.split(b':')[0])
         old, new = resource_id(path), resource_id(mapping[path])
         before.write_bytes(value)
@@ -124,11 +130,18 @@ def repair_alias_baselines(data, uses, mapping, output):
         edits[key, value] = after.read_bytes()
         details.append(dict(key=key.decode('ascii'), class_name=classes[class_id], old=path,
                             new=mapping[path], origins=sorted(origins), field_path=model['path']))
+    updates = defaultdict(dict)
+    for (frame, index), (prior, fmt, entries) in update_sites.items():
+        replacements = {position: (entry, edits[key, entry.value]) for position, key, entry in entries}
+        after = rewrite_update(prior, fmt, replacements)
+        updates[frame][index] = (prior, after, [key for _, key, _ in entries])
     path = output/'alias-baselines.dem'
-    changes, copies = rewrite(data, path, lambda key, value: edits.get((key, value), value))
+    changes, copies = rewrite(data, path, lambda key, value: edits.get((key, value), value), updates)
     io.require(all(io.pin(ref['path']) == ref for ref in tools), 'Baseline tools changed')
     return path, dict(tools=tools, replacements=details, frames=len(changes),
-                      copies=sum(copies.values()), intermediate=pin_demo(path))
+                      copies=sum(copies.values()), update_messages=sum(map(len, updates.values())),
+                      update_copies=sum(n for (kind, _), n in copies.items() if kind == 'update'),
+                      intermediate=pin_demo(path))
 
 
 def packet_use(data, targets, particle_ids=None):
@@ -235,11 +248,11 @@ def repair_precache(source, candidate, output, toolset):
     particle_counts = packet_use(data, targets, particle_ids)
     models = {p for p in targets if p.endswith('.vmdl')}
     typed = typed_uses(parent, models, toolset, output) if models else None
-    hits, baseline_values = baseline_uses(data, models) if models else ({}, 0)
+    hits, baseline_values, updates = baseline_uses(data, models) if models else ({}, 0, {})
     baseline_repair = None
     stage_input = parent
     if hits:
-        alias_stage, baseline_repair = repair_alias_baselines(data, hits, replacements, output)
+        alias_stage, baseline_repair = repair_alias_baselines(data, hits, updates, replacements, output)
         stage_input = baseline_repair['intermediate']
         del data
         data = read_demo(alias_stage)

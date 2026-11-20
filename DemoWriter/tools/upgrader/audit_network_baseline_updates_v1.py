@@ -11,7 +11,7 @@ from tools.inventory_animated_assets import class_names
 from .current_capture_2000938 import destination_dockcase_v1 as io
 
 
-def replay(raw, *, observe_value=None):
+def replay(raw, *, observe_value=None, observe_update=None):
     formats, table_items = [], []
     snapshot_items = None
     events, values = [], {}
@@ -40,7 +40,7 @@ def replay(raw, *, observe_value=None):
         stream = b._one(packet, 3, 2, required=False) if packet is not None else None
         if stream is None:
             continue
-        for message, body, *_ in b.messages(stream):
+        for message_index, (message, body, *_) in enumerate(b.messages(stream)):
             if message == 51:
                 formats.clear(); table_items.clear()
                 snapshot_items = None
@@ -69,7 +69,7 @@ def replay(raw, *, observe_value=None):
                 count = int(b._one(body, 2, 0))
                 data = bytes(b._one(body, 3, 2))
                 items = table_items[table_id]
-                for entry in b.decode_entries(fmt, data, count):
+                for position, entry in enumerate(b.decode_entries(fmt, data, count)):
                     while len(items) <= entry.index:
                         items.append((None, None))
                     key, value = items[entry.index]
@@ -83,8 +83,10 @@ def replay(raw, *, observe_value=None):
                                        value_sha256=hashlib.sha256(value).hexdigest().upper() if value is not None else None))
                     if value is not None:
                         values[len(events) - 1] = value
-                        if observe_value is not None:
+                        if observe_value is not None and entry.value is not None:
                             observe_value(ordinal, 'update', key, value)
+                        if observe_update is not None and entry.value is not None:
+                            observe_update(ordinal, message_index, body, fmt, position, key, entry)
     return events, values
 
 

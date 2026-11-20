@@ -91,17 +91,43 @@ def rewrite_create(body, transform):
     return result
 
 
-def rewrite_frame(data, kind, transform):
+def rewrite_update(body, fmt, replacements):
+    count = wire._one(body, 2, 0)
+    original = wire._one(body, 3, 2)
+    entries = wire.decode_entries(fmt, original, count)
+    updated = entries.copy()
+    for position, (expected, value) in replacements.items():
+        io.require(0 <= position < len(entries) and entries[position] == expected
+                   and expected.value is not None and expected.value != value,
+                   'Recorded update entry differs from the typed repair plan')
+        io.require(not fmt.fixed or len(value)*8 == fmt.size_bits, 'Fixed-size baseline changed width')
+        updated[position] = replace(expected, value=value, bit_count=len(value)*8)
+    encoded = wire.encode_entries(fmt, updated)
+    decoded = wire.decode_entries(fmt, encoded, count)
+    semantic = lambda rows: [(r.index, r.key, r.value, r.compressed) for r in rows]
+    io.require(semantic(decoded) == semantic(updated) and encoded != original,
+               'Network update entries failed roundtrip')
+    return wire._replace_fields(body, 3, 2, lambda _: encoded)[0]
+
+
+def rewrite_frame(data, kind, transform, updates=()):
+    pending = dict(updates)
+
     def stream_edit(stream):
         rows = list(wire.messages(stream))
         result = wire.bitarray(endian='little')
-        changed = False
-        for tag, body, bits, _ in rows:
+        changed = set()
+        for index, (tag, body, bits, _) in enumerate(rows):
+            target = body
             if tag == 44 and wire._text_field(body, 1) == wire.TABLE_NAME:
                 target = rewrite_create(body, lambda key, value: transform('create', key, value))
-                if target != body:
-                    bits = wire._encode_network_message(tag, target)
-                    changed = True
+            if index in pending:
+                prior, updated, _ = pending.pop(index)
+                io.require(tag == 45 and prior == body and prior != updated, 'Pinned baseline update differs')
+                target = updated
+            if target != body:
+                bits = wire._encode_network_message(tag, target)
+                changed.add(index)
             result.extend(bits)
         if not changed:
             return stream
@@ -111,8 +137,8 @@ def rewrite_frame(data, kind, transform):
         after = result.tobytes()
         verified = list(wire.messages(after))
         io.require(len(rows) == len(verified) and all(
-            a[0] == b[0] and (a[2] == b[2] or (a[0] == 44 and wire._text_field(a[1], 1) == wire.TABLE_NAME))
-            for a, b in zip(rows, verified)), 'Unrelated packet message changed')
+            a[0] == b[0] and (a[2] == b[2] or index in changed)
+            for index, (a, b) in enumerate(zip(rows, verified))), 'Unrelated packet message changed')
         return after
 
     def snapshot(blob):
@@ -122,18 +148,22 @@ def rewrite_frame(data, kind, transform):
         return wire._replace_fields(blob, 3, 2, stream_edit, required=False)[0]
 
     if kind == 6:
-        return snapshot(data)
-    if kind == 13:
+        rewritten = snapshot(data)
+    elif kind == 13:
         after, _ = wire._replace_fields(data, 1, 2, snapshot, required=False)
-        return wire._replace_fields(after, 2, 2, packet, required=False)[0]
-    return packet(data)
+        rewritten = wire._replace_fields(after, 2, 2, packet, required=False)[0]
+    else:
+        rewritten = packet(data)
+    io.require(not pending, 'Planned network update missing')
+    return rewritten
 
 
-def rewrite(source, target, transform):
+def rewrite(source, target, transform, updates=()):
     offsets = struct.unpack_from('<II', source, 8)
     relocated = {0: 0}
     changes = []
     counts = Counter()
+    update_frames = dict(updates)
     with target.open('xb') as stream:
         stream.write(source[:16])
         for i, (offset, command, tick, payload, raw) in enumerate(wire.frames(source)):
@@ -142,6 +172,7 @@ def rewrite(source, target, transform):
             if command & ~64 in (6, 7, 8, 13):
                 decoded = bytes(wire.cramjam.snappy.decompress_raw(payload)) if command & 64 else payload
                 records = []
+                current_updates = update_frames.pop(i, {})
 
                 def change(location, key, value):
                     updated = transform(key, value)
@@ -151,14 +182,20 @@ def rewrite(source, target, transform):
                         records.append(dict(location=location, key=name))
                     return updated
 
-                after = rewrite_frame(decoded, command & ~64, change)
+                after = rewrite_frame(decoded, command & ~64, change, current_updates)
+                for _, _, keys in current_updates.values():
+                    for key in keys:
+                        name = key.decode('ascii')
+                        counts[('update', name)] += 1
+                        records.append(dict(location='update', key=name))
                 io.require(bool(records) == (after != decoded), 'Baseline changes differ from frame changes')
                 if records:
                     payload = bytes(wire.cramjam.snappy.compress_raw(after)) if command & 64 else after
                     raw = wire.encvar(command)+wire.encvar(tick)+wire.encvar(len(payload))+payload
                     changes.append(dict(frame=i, tick=tick, kind=command & ~64, replacements=records))
             stream.write(raw)
-        io.require(changes and all(offset in relocated for offset in offsets), 'Changed baselines and frame offsets required')
+        io.require(changes and not update_frames and all(offset in relocated for offset in offsets),
+                   'Changed baselines, planned updates and frame offsets required')
         stream.seek(8)
         stream.write(struct.pack('<II', *(relocated[offset] for offset in offsets)))
     return changes, counts
