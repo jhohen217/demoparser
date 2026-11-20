@@ -1,0 +1,223 @@
+{
+  "schema": "native-five-seven-timing-causality.2000948.v1",
+  "client_sha256": "07103341BC9E0AE2C596B2929075C5094CB397D7E370EA00986C720ED72414E1",
+  "trial_build": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\fiveseven-source-timing-2000948-v3\\receipt.json",
+    "bytes": 6371,
+    "sha256": "00F45E3E1411F8313B2EFD8B06F9974F4A7F192DB207602C97F6F450BFF904AC"
+  },
+  "source_timing_proof": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\fiveseven-source-timing-2000948-v3\\source-proof\\proof.json",
+    "bytes": 6413,
+    "sha256": "1365ED6E233635F3BBC821DD3DDCCCB06FB2AA05F5E0AB6613CFC0555773F267"
+  },
+  "frame_envelope": {
+    "frames": 188290,
+    "unchanged_raw_frames": 188289,
+    "unchanged_raw_frame_digest": "54E37C03D7886EBA256239C16E77C379094057A4615B1F1D0047130F0D2749B6",
+    "changed": [
+      {
+        "frame": 27220,
+        "tick": 27218,
+        "old_command": 71,
+        "new_command": 7,
+        "changed_message": 55,
+        "changed_message_fields": [
+          7,
+          13
+        ]
+      }
+    ],
+    "examined_changed_packet_messages": 12,
+    "all_other_network_messages_exact": true,
+    "packet_clocks_and_entity_metadata_exact": true,
+    "file_offsets_relocated_exactly": true
+  },
+  "equal_other_physical_fields": 61,
+  "payload_hex": "000028000028000131000000240000280217008019000000",
+  "source_transition": {
+    "tick": "27209",
+    "pawn_entity": "814",
+    "handle": "4079806",
+    "weapon_entity": "190",
+    "weapon_class": "CWeaponFiveSeven",
+    "subclass_id": "3661698933",
+    "item_def_index": "",
+    "resolution": "exact_handle",
+    "handle_proof": "entity_serial"
+  },
+  "native_comparison": [
+    {
+      "role": "baseline",
+      "demo": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-upgrade-demo-final-candidate-2000948-v1\\candidate.dem",
+        "bytes": 340060231,
+        "sha256": "2B5B205D9C77E06FAAB501C05681BF716739438BF95CE93D3664B2D5D1DF80FD"
+      },
+      "native": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-weapons-window-render-2000948-v1\\result.json",
+        "bytes": 548610,
+        "sha256": "A520A1A2D881857ABC66613C8E231EF39781A9BD483B0BAED2674834169539F9"
+      },
+      "actor": {
+        "index": 814,
+        "pawn_wire": 2310958,
+        "weapon_wire": 4079806,
+        "values": {
+          "m_iItemDefinitionIndex": 3,
+          "m_nSubclassID": 3661698933,
+          "item_initialized": true,
+          "attributes_initialized": true,
+          "m_nFallbackPaintKit": 0,
+          "m_nFallbackSeed": 0,
+          "m_flFallbackWear": 0.0,
+          "m_nFallbackStatTrak": -1
+        },
+        "pawn_model": "agents/models/ctm_sas/ctm_sas.vmdl",
+        "weapon_model": "weapons/models/fiveseven/weapon_pist_fiveseven.vmdl"
+      },
+      "probe": {
+        "tick": 27218,
+        "width": 1136,
+        "height": 640,
+        "viewmodel_control_restored": true,
+        "measured_in_memory": 3,
+        "frames_saved": 0,
+        "repeat_changed_gt8": 473,
+        "toggle_changed_gt8": 62,
+        "enabled_max_channel": 255,
+        "disabled_max_channel": 255,
+        "bounds": [
+          513,
+          20,
+          540,
+          28
+        ],
+        "enabled_mean_rgb": [
+          44.354838709677416,
+          69.25806451612904,
+          69.59677419354838
+        ],
+        "enabled_near_black_fraction": 0.6774193548387096
+      },
+      "hud_pose_relation": {
+        "distance": 50.6993367468069,
+        "angle_degrees": 120.00000354484378
+      },
+      "source_point": {
+        "pawn": 814,
+        "tick": 27218,
+        "start": 27209,
+        "end": 27227,
+        "handle": 4079806,
+        "weapon_class": "CWeaponFiveSeven",
+        "subclass": 3661698933,
+        "player": "LethalxWow",
+        "pawn_wire_handle": 2310958,
+        "source_snapshot": {
+          "m_iHealth": 100,
+          "m_lifeState": 0,
+          "m_hActiveWeapon": 4079806,
+          "m_fFlags": 65665
+        },
+        "candidate_snapshot": {
+          "m_iHealth": 100,
+          "m_lifeState": 0,
+          "m_hActiveWeapon": 4079806,
+          "m_fFlags": 65665
+        }
+      },
+      "cleaned_exit": true
+    },
+    {
+      "role": "source_timing",
+      "demo": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\fiveseven-source-timing-2000948-v3\\candidate.dem",
+        "bytes": 340060897,
+        "sha256": "77667D66EEAB54ACFEFF95C0D407E10D94E5B938575B902C189DBF44C63E4252"
+      },
+      "native": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\fiveseven-source-timing-window-render-2000948-v1\\result.json",
+        "bytes": 143316,
+        "sha256": "A09CDB76E97E0A64E186330544E1F8718B08F0A274E4A2DFB3AF384F8824D01B"
+      },
+      "actor": {
+        "index": 814,
+        "pawn_wire": 2310958,
+        "weapon_wire": 4079806,
+        "values": {
+          "m_iItemDefinitionIndex": 3,
+          "m_nSubclassID": 3661698933,
+          "item_initialized": true,
+          "attributes_initialized": true,
+          "m_nFallbackPaintKit": 0,
+          "m_nFallbackSeed": 0,
+          "m_flFallbackWear": 0.0,
+          "m_nFallbackStatTrak": -1
+        },
+        "pawn_model": "agents/models/ctm_sas/ctm_sas.vmdl",
+        "weapon_model": "weapons/models/fiveseven/weapon_pist_fiveseven.vmdl"
+      },
+      "probe": {
+        "tick": 27218,
+        "width": 1136,
+        "height": 640,
+        "viewmodel_control_restored": true,
+        "measured_in_memory": 3,
+        "frames_saved": 0,
+        "repeat_changed_gt8": 84,
+        "toggle_changed_gt8": 44104,
+        "enabled_max_channel": 255,
+        "disabled_max_channel": 255,
+        "bounds": [
+          349,
+          18,
+          1126,
+          640
+        ],
+        "enabled_mean_rgb": [
+          35.69340649374207,
+          35.47644204607292,
+          37.81917739887538
+        ],
+        "enabled_near_black_fraction": 0.0021539996372211137
+      },
+      "hud_pose_relation": {
+        "distance": 44.828086462287686,
+        "angle_degrees": 119.99999764742203
+      },
+      "source_point": {
+        "pawn": 814,
+        "tick": 27218,
+        "start": 27209,
+        "end": 27227,
+        "handle": 4079806,
+        "weapon_class": "CWeaponFiveSeven",
+        "subclass": 3661698933,
+        "player": "LethalxWow",
+        "pawn_wire_handle": 2310958,
+        "source_snapshot": {
+          "m_iHealth": 100,
+          "m_lifeState": 0,
+          "m_hActiveWeapon": 4079806,
+          "m_fFlags": 65665
+        },
+        "candidate_snapshot": {
+          "m_iHealth": 100,
+          "m_lifeState": 0,
+          "m_hActiveWeapon": 4079806,
+          "m_fFlags": 65665
+        }
+      },
+      "cleaned_exit": true
+    }
+  ],
+  "scoped_effect": "Visible first-person layer at tick 27218",
+  "limitations": [
+    "The viewmodel mask covers the full in-eye layer.",
+    "This diagnostic does not measure weapon-only coverage or pose parity.",
+    "Continuous timing export, checkpoint behavior and production integration remain open."
+  ],
+  "frames_saved": 0,
+  "promoted": false
+}

@@ -1,3 +1,13 @@
+# Source-derived Five-Seven timing on CS2 2000948
+
+An isolated 24-byte `m_networkAnimTiming` vector restores the first-person layer at independent Nuke tick 27218. The same source pawn, Five-Seven item 3, in-eye camera, paused tick, and prediction mode 1 produce 62 toggle-dependent pixels on the baseline and 44,104 on the trial. Repeat-enabled variation is 473 and 84 pixels respectively. The measured HUD weapon-to-arm relation still differs from exact alignment, so weapon-only visibility and correct attachment remain open.
+
+The vector comes from the original equip at 27209 and the installed graph and clip assets. The builder regenerated the prior verified schedule from those inputs. Packet verification found one changed frame and 25 timing writes, with all 61 other field writes in that frame preserved. Non-entity messages, packet order, and the other frames are preserved. Structure and full-packet roundtrip pass. See `FIVE_SEVEN_TIMING_CAUSALITY_2000948.json`.
+
+The owned run closed normally and saved zero frames. The one-packet trial was retired after the comparison to free 340,060,897 bytes. Its reproducible build inputs and numeric evidence remain on Dockcase. Sixty-six focused timing and render tests pass. The old finished-draw test imported a helper superseded by the source-ready opening guard, whose tests are in the suite. The next build needs the continuous source-driven weapon timeline and checkpoint restoration wired into the public upgrader. Both full demo candidates await promotion.
+
+---
+
 # First-person viewmodel pixels on CS2 2000948
 
 The plain client now measures the visible effect of `r_drawviewmodel` at an exact paused in-eye tick. The probe reads three window buffers into memory and compares disabled pixels against both enabled reads. The second enabled read measures repeat variation. It writes only numeric results and restores the console setting.
