@@ -69,12 +69,15 @@ def main(argv=None):
     parser.add_argument('--resource-bank', type=Path, help='Installed animation cache for fresh timing extraction')
     parser.add_argument('--exporter', type=Path, help='GraphJson exporter DLL for fresh timing extraction')
     parser.add_argument('--vrf-library', type=Path, help='Directory containing the VRF DLLs for fresh extraction')
+    parser.add_argument('--economy-opening-evidence', type=Path, help='Use verified economy model clocks in fresh candidate tracing')
     args = parser.parse_args(argv)
     if args.base_receipt and (args.exe is not None or args.threads is not None):
         parser.error('--exe and --threads apply only when building a fresh base')
     trace_assets = (args.resource_bank, args.exporter, args.vrf_library)
     if args.timing_trace and any(trace_assets):
         parser.error('Choose a retained --timing-trace or the three fresh extraction arguments')
+    if args.timing_trace and args.economy_opening_evidence:
+        parser.error('Economy opening evidence is applied when constructing the trace')
     if not args.timing_trace and not all(trace_assets):
         parser.error('Fresh extraction requires --resource-bank, --exporter, and --vrf-library')
     if args.vrf_library is not None and not all(
@@ -141,10 +144,12 @@ def main(argv=None):
             invoke('source-signals', signals_builder.main,
                    ['--intents', str(intents_dir/'intents.json'), '--out', str(signals_dir),
                     *tool_args('resident-auditor')], signals_dir/'signals.json')
-            invoke('source-timing', trace_builder.main,
-                   ['--signals', str(signals_dir/'signals.json'), '--out', str(trace_dir),
-                    '--resource-bank', str(args.resource_bank), '--exporter', str(args.exporter),
-                    '--vrf-library', str(args.vrf_library)], trace_dir/'trace.json')
+            trace_args = ['--signals', str(signals_dir/'signals.json'), '--out', str(trace_dir),
+                          '--resource-bank', str(args.resource_bank), '--exporter', str(args.exporter),
+                          '--vrf-library', str(args.vrf_library)]
+            if args.economy_opening_evidence:
+                trace_args.extend(('--economy-opening-evidence', str(args.economy_opening_evidence)))
+            invoke('source-timing', trace_builder.main, trace_args, trace_dir/'trace.json')
             trace_ref, _ = checked_trace(trace_dir/'trace.json', source, tools)
         receipt['timing_trace'] = trace_ref
         timing = args.out / 'timing'

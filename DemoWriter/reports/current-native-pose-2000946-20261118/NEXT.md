@@ -1,3 +1,17 @@
+# Whole-match economy knife timing
+
+The optional `--economy-opening-evidence` input admits candidate opening clocks through the current source trace builder and the fresh public timing route. It checks the installed stock spawn profile, both native opening observations and the repeated model pickup controls. The actual source still needs exact spawn, equip, pickup, owner and generation evidence for each opening seed. Historical v6 and v7 traces retain their original producer and clock pins.
+
+The combined v8 trace adds all 14,108 proven opening rows. Every rebuilt vector, item handle, state and timestamp agrees with the earlier native diagnostic's input through the tested spans. The rest of the match retains its v7 timing coverage and recipes, including the legacy SSG 08 clock. The remaining observed gaps drop from 26,926 to 12,818. The audit is `independent-source-viewmodel-trace-2000948-v8-opening/opening-continuity-audit.json` (SHA256 `CC7CACF505898C736271AEC95514180EBFB98B23CC71FD37AB6A5D2C7E3CC6CB`).
+
+The five diagnostic span ends are timing gaps or action edges. The original held generations continue beyond those points. Four first held generations end with the player dead and the active handle cleared. The Bayonet remains held until a live switch at 4004. Its outgoing recipe is still missing after an unqualified armored knife hit at 3331.
+
+The Bayonet, Shadow Daggers and Survival Knife each reproduce the recorded 55-health and 4-armor secondary contact three times in the current local client. Each of the nine 96-tick observations matches the compiled heavy-hit clock, gameplay state and source-derived timestamp at every tick. The first control attempt refused a valid armor setting because of its readback literal. The next used an earlier build's entity global for the bot position. The corrected recorder uses the loaded 2000948 layout and exact console readback. All owned clients closed and saved zero frames. The obsolete failed diagnostic demo was retired.
+
+The original match has 15 contacts with the same damage fields and a source-confirmed secondary-hit cooldown. The three economy models above cover six of those contacts. The other nine use the stock CT knife, stock T knife or M9 Bayonet. See `armored-knife-source-events.json` in the v8 trace directory (SHA256 `9748863E0A3E38558050EDB2A975673DB2877E71C0B6CF5173AC0C9A7BF48EC3`) and `armored-clock-proof.json` in the `armored-bayonet-contact-reference-2000948-v3`, `armored-push-contact-reference-2000948-v1` and `armored-canis-contact-reference-2000948-v1` directories. The armored contact rules are separate from the v8 build.
+
+The search of retained original-name demos at least 64 MiB on Dockcase found only the existing whole 14055/10231 Nuke match with these openings. A separate original match still needs qualification. Forty-six focused tests passed.
+
 # Economy knife opening reconstruction
 
 The local inventory reads headers from 2,047 demos. The 42 recordings with protocol 14200 and header 10955 contain no pickup event for any of the five target economy item IDs. The failed Bowie loadout recording equips the default knife. The first new pickup recording selects the correct models but usually leaves the preceding knife active before pickup. The fresh-round recording corrects that setup and confirms a null active handle before all 12 pickups.

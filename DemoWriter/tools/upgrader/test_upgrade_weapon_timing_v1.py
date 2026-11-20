@@ -18,7 +18,8 @@ class PublicWeaponTiming(unittest.TestCase):
     def test_public_help(self):
         result = invoke('--help')
         self.assertEqual(result.returncode, 0, result.stderr)
-        for option in ('--base-receipt', '--timing-trace', '--resource-bank', '--vrf-library'):
+        for option in ('--base-receipt', '--timing-trace', '--resource-bank', '--vrf-library',
+                       '--economy-opening-evidence'):
             self.assertIn(option, result.stdout)
 
     def test_conflicting_routes(self):
@@ -38,6 +39,12 @@ class PublicWeaponTiming(unittest.TestCase):
         result = invoke('old.dem', '--out', 'candidate', '--resource-bank', 'animations')
         self.assertEqual(result.returncode, 2)
         self.assertIn('Fresh extraction requires', result.stderr)
+
+    def test_economy_opening_evidence_requires_trace_construction(self):
+        result = invoke('old.dem', '--out', 'candidate', '--timing-trace', 'trace.json',
+                        '--economy-opening-evidence', 'comparison.json')
+        self.assertEqual(result.returncode, 2)
+        self.assertIn('applied when constructing the trace', result.stderr)
 
     def test_vrf_argument_requires_the_dll_directory(self):
         result = invoke('old.dem', '--out', 'candidate', '--resource-bank', 'animations',

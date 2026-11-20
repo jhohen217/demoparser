@@ -43,11 +43,12 @@ from .current_toolset_v1 import Toolset
 
 def trace_producer_matches(ref):
     current=io.pin(__file__)
-    # Keep existing reviewed v1 traces consumable after the optional
-    # legacy SSG 08 selector was added to the source builder.
+    # Keep reviewed historical traces usable with unchanged clock-source pins.
     before_ssg08=dict(current,bytes=28867,
         sha256='B0FC811F8BC1F556CD145499934FA6C262C8F3346836E64D656321E682B1F609')
-    return ref in (current,before_ssg08)
+    before_economy_opening=dict(current,bytes=30617,
+        sha256='466250FF2D2472216F69C72D088817AF3555F1D7F77A2D4A336D40B058B57099')
+    return ref in (current,before_ssg08,before_economy_opening)
 
 
 def append_span(spans,tick,status,reason):
@@ -94,6 +95,7 @@ def main(argv=None):
     p.add_argument('--only-pawn',type=int,help='Construct one explicitly selected source pawn')
     p.add_argument('--emit-body-action-intents',action='store_true',help='Separately export known current phases, retaining all outgoing graft gaps')
     p.add_argument('--ssg08-bindings',type=Path,help='Bind the verified legacy SSG 08 graph to exact holds')
+    p.add_argument('--economy-opening-evidence',type=Path,help='Use measured economy knife opening clocks for a candidate')
     args=p.parse_args(argv);fresh_directory(args.out)
     signals_ref,signals=io.document(args.signals,maximum=SOURCE_TIMING_JSON_LIMIT)
     _,intents=io.document(signals['intents']['path'],maximum=SOURCE_TIMING_JSON_LIMIT)
@@ -131,8 +133,17 @@ def main(argv=None):
     for action in intents['actions']:all_actions[action['pawn_wire'],action['tick']].append(action)
     damage={}
     events=source_weapon_events.read_events(Path(signals['source']['path']))
-    spawn_profile_ref, spawn_profile = opening_profile(bank) if 0 in signals['checkpoints'] else (None,None)
-    spawn_anchors = source_spawns(events,signals,intents,{int(item) for item in spawn_profile['items']}) if spawn_profile else {}
+    spawn_profile_ref, spawn_profile = opening_profile(bank) if 0 in signals['checkpoints'] or args.economy_opening_evidence else (None,None)
+    economy_ref = None
+    spawn_items = {int(item) for item in spawn_profile['items']} if spawn_profile else set()
+    if args.economy_opening_evidence:
+        from .economy_knife_opening_policy_v1 import measured_items
+        from .upgrade_weapon_timing_v1 import source_identity
+        io.require(spawn_profile and source_identity(Path(signals['source']['path'])) == signals['source'],
+                   'Original compatible Nuke demo and installed spawn profile required')
+        economy_ref, economy_items = measured_items(args.economy_opening_evidence,bank,spawn_profile_ref,spawn_profile)
+        spawn_items.update(economy_items)
+    spawn_anchors = source_spawns(events,signals,intents,spawn_items)
     spawn_seeds = []
     reload_ref, reload_profile = io.document(Path(__file__).with_name('profiles')/'legacy_reload_locks_14055.json')
     io.require((reload_profile['schema'],reload_profile['protocol'],reload_profile['header'],reload_profile['interval'])
@@ -425,6 +436,10 @@ def main(argv=None):
         result['clock_sources'].extend(io.pin(Path(__file__).with_name(name)) for name in (
             'legacy_ssg08_timing_policy_v1.py','ssg08_timing_clock_v1.py',
             'compare_ssg08_graph_variants_2000948_v1.py','prove_ssg08_scope_return_2000948_v1.py'))
+    if economy_ref:
+        io.require(io.pin(economy_ref['path']) == economy_ref, 'Economy opening evidence changed during construction')
+        result.update(economy_opening_evidence=economy_ref,economy_opening_candidate_items=sorted(economy_items))
+        result['clock_sources'].extend((io.pin(Path(__file__).with_name('economy_knife_opening_policy_v1.py')),economy_ref))
     (args.out/'trace.json').write_text(json.dumps(result,indent=2)+'\n')
     print(json.dumps(dict(counts=dict(totals),gap_reasons=dict(reasons),gap_examples=examples)))
 
