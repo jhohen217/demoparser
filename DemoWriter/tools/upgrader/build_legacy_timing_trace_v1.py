@@ -22,6 +22,7 @@ from .extract_legacy_timing_signals_v1 import role,SOURCE_TIMING_JSON_LIMIT
 from .installed_item_models_v1 import item_models
 from .legacy_ready_gun_seed_v1 import ready_gun_seed
 from . import legacy_draw_reload_v1 as draw_reload
+from . import legacy_aug_timing_v1 as aug_timing
 from . import legacy_primary_knife_clock_v1 as legacy_knife_clock
 from . import legacy_glock_timing_v1 as legacy_glock
 from .plan_source_weapon_probes_v1 import class_and_packet_index
@@ -65,9 +66,11 @@ def trace_producer_matches(ref):
         sha256='42BDEF972E792E4CC4E8798762718B0EF4C4180C6D9643108BD29A3305FFFC39')
     before_shared_draw_reload=dict(current,bytes=41749,
         sha256='B453034957B27B424C3E0DFCA591E45787312B7A000D6FEFF5EB672FCA4E1539')
+    before_aug_scope=dict(current,bytes=41963,
+        sha256='DF4EB2B3C158BF8BE6B006D8B4B362EFE615B4F4D4C71F47D48BA1FAA76B5868')
     return ref in (current,before_ssg08,before_economy_opening,before_armored_contacts,
                    before_proof_driven_contacts,before_primary_attacks,before_legacy_knife_clocks,
-                   before_glock_timing,before_draw_reload,before_shared_draw_reload)
+                   before_glock_timing,before_draw_reload,before_shared_draw_reload,before_aug_scope)
 
 
 def append_span(spans,tick,status,reason):
@@ -156,8 +159,10 @@ def main(argv=None):
     legacy_viewmodel_supported = reconcile_primary and legacy_glock.supports(bank,signals['interval'])
     glock_subshots = []
     draw_reloads = []
+    aug_scope_edges = []
     if legacy_viewmodel_supported:
         sequence_type = legacy_glock.glock_sequence_type(sequence_type)
+        sequence_type = aug_timing.aug_sequence_type(sequence_type)
     action_data=WeaponActionData(bank)
     classes,_=class_and_packet_index(signals['source']['path']);pawn_class=classes['CCSPlayerPawn']
     deletion_tools=Toolset()
@@ -220,6 +225,9 @@ def main(argv=None):
                 return False
             data=action_data.get(weapon)
             if data.get('m_nZoomLevels',0)<=0:scope_cache[weapon]=False
+            elif legacy_viewmodel_supported and weapon == aug_timing.WEAPON:
+                scope_cache[weapon]=True
+                scope_profile_ref,_=calibrated_scope_profile()
             else:
                 _,graph,clips=bank.weapon(weapon)
                 scope_cache[weapon]=compatible_scope_clock(graph,weapon,data,clips)
@@ -271,8 +279,10 @@ def main(argv=None):
             else:
                 weapon=names.get(fields.get('m_iItemDefinitionIndex'))
                 use_legacy_ssg08=ssg08_ref is not None and weapon=='weapon_ssg08'
+                use_aug=legacy_viewmodel_supported and weapon == aug_timing.WEAPON
                 actions=all_actions.get((wire,tick),[]);action=None;scope_input=False;placement=False;armored_item=None
                 primary_attack=None
+                aug_scoped=None
                 matches=[a for a in actions if a['weapon']['handle']==state['handle']]
                 if len(matches)>1:reason='same_tick_actions'
                 elif matches:
@@ -301,6 +311,11 @@ def main(argv=None):
                     kind,kind_error=kind_of(weapon)
                     if kind_error:
                         reason,message=kind_error;examples.setdefault(reason,message)
+                if use_aug and not reason:
+                    try:
+                        aug_scoped=aug_timing.scope_mode(pawn,fields)
+                    except ValueError as error:
+                        reason='scope_source_intent';examples.setdefault(reason,str(error))
                 if not reason and kind=='knife' and tick==first and wire in spawn_anchors:
                     spawn_seed=legacy_spawn_seed(spawn_anchors[wire],state,pawn=wire,origin=signals['origin'],
                         interval=signals['interval'],draw_delay=spawn_profile['first_evaluated_tick_after_spawn'])
@@ -357,6 +372,9 @@ def main(argv=None):
                             placement=c4_placement_edge(old_fields,fields)
                         except (ValueError,KeyError) as error:
                             reason='c4_source_intent';examples.setdefault(reason,str(error))
+                scope_args=dict(scope_input=scope_input) if use_legacy_ssg08 else {}
+                if use_aug:
+                    scope_args=dict(aug_scoped=aug_scoped,aug_scope_input=scope_input)
                 if reason:sequence=None;status='gap'
                 elif sequence is None and kind in ('knife','grenade','c4') and not (
                     spawn_seed or tick==hold['start'] and hold['draw_intent_observed'] or action in INTENT_STATES
@@ -391,7 +409,6 @@ def main(argv=None):
                             else:ready(weapon,state,wire,tick);seed='static_idle'
                             if sequence is None:sequence=new_sequence()
                         elif changed:seed='draw'
-                        scope_args=dict(scope_input=scope_input) if use_legacy_ssg08 else {}
                         if armored_profiles:
                             sequence.armored_contact=armored_item
                         if primary_profiles:
@@ -420,7 +437,7 @@ def main(argv=None):
                                 sequence=new_sequence()
                                 row=sequence.advance(tick=tick,identity=identity,weapon_handle=state['handle'],
                                     weapon=weapon,ammo=fields.get('m_iClip1'),action=action,seed='draw',server_tick=signals['origin']+tick,
-                                    throw_strength=fields.get('m_flThrowStrength'))
+                                    throw_strength=fields.get('m_flThrowStrength'),**(scope_args if use_aug else {}))
                                 seed='draw'
                                 reason='unknown_outgoing_context'
                             except (ValueError,KeyError) as recovery_error:
@@ -438,7 +455,7 @@ def main(argv=None):
                     reason='gameplay_timestamp';examples.setdefault(reason,str(error));sequence=None
             if status=='built_pending_native':
                 try:
-                    if scope_input and row['phase']not in('idle','draw_return') and not row.get('ssg08_scope_interrupted'):
+                    if scope_input and not use_aug and row['phase']not in('idle','draw_return') and not row.get('ssg08_scope_interrupted'):
                         raise ValueError('Scope input interrupts unqualified source phase: '+row['phase'])
                     if spawn_seed:
                         timestamps[state['handle']]=spawn_seed['timestamp']
@@ -469,6 +486,9 @@ def main(argv=None):
                             timestamps[state['handle']]=state_timestamp(kind,'c4_place'if placement else'scope'if scope_input else action,
                                 server_tick=signals['origin']+tick,previous_server_tick=signals['origin']+tick-1 if tick-1 in observed else None,
                                 interval=signals['interval'],fields=fields,action_data=data,deploy=seed=='draw')
+                        if use_aug and scope_input:
+                            aug_scope_edges.append(dict(pawn=actor['pawn'],tick=tick,handle=state['handle'],
+                                scoped=aug_scoped,timestamp=timestamps[state['handle']]))
                 except(ValueError,KeyError)as error:
                     reason='gameplay_timestamp';examples.setdefault(reason,str(error));status='gap';sequence=None
             if status=='built_pending_native':
@@ -572,7 +592,8 @@ def main(argv=None):
     if legacy_viewmodel_supported:
         result['glock_burst_subshots'] = glock_subshots
         result['draw_reloads'] = draw_reloads
-        result['clock_sources'].extend(io.pin(module.__file__) for module in (legacy_glock,draw_reload))
+        result['aug_scope_edges'] = aug_scope_edges
+        result['clock_sources'].extend(io.pin(module.__file__) for module in (legacy_glock,draw_reload,aug_timing))
     (args.out/'trace.json').write_text(json.dumps(result,indent=2)+'\n')
     print(json.dumps(dict(counts=dict(totals),gap_reasons=dict(reasons),gap_examples=examples)))
 
