@@ -172,17 +172,12 @@ def model_at(fields, path, class_name):
     return found
 
 
-def main(argv=None):
-    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
-    parser.add_argument('--routes', type=Path, required=True)
-    parser.add_argument('--fixture', choices=('r22', 'independent'), required=True)
-    parser.add_argument('--out', type=Path, required=True)
-    args = parser.parse_args(argv)
-    out = fresh_directory(args.out)
-    routes_ref, document = io.document(args.routes)
+def repair_routes(routes_path, fixture, output):
+    out = fresh_directory(output)
+    routes_ref, document = io.document(routes_path)
     io.require(document['schema'] == 'nuke-original-class-baseline-model-routes.2000947.v1',
                'Source-derived class baseline routes required')
-    route, = [r for r in document['routes'] if r['fixture'] == args.fixture]
+    route, = [r for r in document['routes'] if r['fixture'] == fixture]
     parent, original = route['parent'], route['source']
     io.require(pin_demo(parent['path']) == parent and pin_demo(original['path']) == original,
                'Original/converted fixture inputs differ')
@@ -286,14 +281,25 @@ def main(argv=None):
                and pin_demo(parent['path']) == parent and pin_demo(original['path']) == original,
                'Baseline repair input changed')
     candidate = pin_demo(candidate_path)
-    receipt = store(out/'receipt.json', dict(schema='nuke-class-model-baseline-repair.v1', producer=io.pin(__file__),
-        routes=routes_ref, fixture=args.fixture, parent=parent, original=original, candidate=candidate,
+    report = dict(schema='nuke-class-model-baseline-repair.v1', producer=io.pin(__file__),
+        routes=routes_ref, fixture=fixture, parent=parent, original=original, candidate=candidate,
         payloads=payloads, tools=tools, repaired_classes=len(routes), preserved_network_updates=len(updates),
         typed_replacements=details, frames=changes, copies=[dict(kind=k, key=key, count=n)
                                               for (k, key), n in sorted(counts.items())],
         preserved_game_events=len(before_events), static_baseline_only=True, conversion_qualified=False,
-        promoted=False))
-    print(json.dumps(dict(receipt=receipt, candidate=candidate, classes=len(routes), frames=len(changes))))
+        promoted=False)
+    return store(out/'receipt.json', report), report
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
+    parser.add_argument('--routes', type=Path, required=True)
+    parser.add_argument('--fixture', choices=('r22', 'independent'), required=True)
+    parser.add_argument('--out', type=Path, required=True)
+    args = parser.parse_args(argv)
+    receipt, report = repair_routes(args.routes, args.fixture, args.out)
+    print(json.dumps(dict(receipt=receipt, candidate=report['candidate'], classes=report['repaired_classes'],
+                          frames=len(report['frames']))))
 
 
 if __name__ == '__main__':

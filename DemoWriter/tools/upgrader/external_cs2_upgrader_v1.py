@@ -124,6 +124,26 @@ def event_rows(path):
             for r in source_weapon_events.read_events(path)]
 
 
+def repair_class_baselines(original, parent, output, candidate):
+    from .build_awp_subclass_trial_2000947_v1 import store
+    from .derive_nuke_class_model_baseline_routes_v1 import derive
+    from .repair_nuke_class_model_baselines_v1 import repair_routes
+
+    output.mkdir()
+    fixture = 'r22' if original['sha256'] == R22_SHA else 'independent'
+    routes = derive(original['path'], parent, output, fixture)
+    routes_path = output/'routes.json'
+    ref = store(routes_path, routes)
+    rows = routes['routes'][0]['mappings']
+    if rows:
+        repair_ref, report = repair_routes(routes_path, fixture, output/'repair')
+        candidate.hardlink_to(Path(report['candidate']['path']))
+    else:
+        repair_ref = None
+        candidate.hardlink_to(parent)
+    return dict(routes=ref, repair=repair_ref, repaired_classes=len(rows), output=pin_demo(candidate))
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument('demo', type=Path)
@@ -138,12 +158,17 @@ def main(argv=None):
     toolset = Toolset()
     data = read_demo(args.demo)
     io.require(sha(data) == source['sha256'], 'Source changed')
+    file_header = next((payload(f) for f in wire.frames(data) if f[1] & ~64 == 1), b'')
+    source_header = {n: v for n, _, v, _ in wire.fields(file_header)}
+    repair_baselines = (source_header.get(2), source_header.get(5), source_header.get(13)) == \
+                       (14055, b'de_nuke', 10231)
     adapted, normalization = normalize_opening(data) if needs_opening_adapter(data) else (data, None)
     args.out.mkdir()
     prepared = args.out/'prepared.dem'
     converted = args.out/'converted.dem'
     weapons = args.out/'weapons.dem'
     candidate = args.out/'candidate.dem'
+    map_candidate = args.out/'map-models.dem' if repair_baselines else candidate
     prepared.write_bytes(adapted)
     del data,adapted
     receipt = dict(schema='external-cs2-upgrade.v1', producer=io.pin(__file__), source=source, converter=tool,
@@ -173,13 +198,21 @@ def main(argv=None):
         raise
     try:
         from .repair_nuke_brush_models_v1 import repair as repair_brushes
-        map_ref,map_report=repair_brushes(weapons,args.out/'map-models',candidate,
+        map_ref,map_report=repair_brushes(weapons,args.out/'map-models',map_candidate,
                                          Path(__file__).parent/'profiles/nuke_windows_2000943.json',toolset=toolset)
         receipt['map_models']=dict(receipt=map_ref,writes=map_report['writes'],status=map_report['status'])
         receipt['status']='MAP_MODELS_CHECKED';save()
     except Exception:
         receipt['status']='MAP_MODEL_REPAIR_FAILED';save()
         raise
+    if repair_baselines:
+        try:
+            receipt['class_model_baselines'] = repair_class_baselines(
+                source, map_candidate, args.out/'class-model-baselines', candidate)
+            receipt['status']='CLASS_MODEL_BASELINES_CHECKED';save()
+        except Exception:
+            receipt['status']='CLASS_MODEL_BASELINE_REPAIR_FAILED';save()
+            raise
     receipt['output'] = pin_demo(candidate)
     old_events, new_events = event_rows(args.demo), event_rows(candidate)
     receipt['events'] = dict(source=len(old_events), candidate=len(new_events),
