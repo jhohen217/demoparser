@@ -63,6 +63,27 @@
     "sparse_roundtrip_exact": true,
     "temporary_query_bytes_removed": 463475886
   },
+  "full_timing_construction": {
+    "path": "D:/demoparser/.scratch/demo-upgrader/independent-source-viewmodel-trace-2000948-v2/trace.json",
+    "sha256": "64EFF5AA9C88A331C7513A19B169BF18059160F32E330B24E41C1A7C787472A6",
+    "observed_living_actor_ticks": 1258879,
+    "observed_constructed_actor_ticks": 1177139,
+    "observed_gap_ticks": 81740,
+    "observed_constructed_living_fraction": 0.9350692163424761,
+    "logical_gap_ticks": 81797,
+    "logical_opening_knife_gap_ticks": 25305,
+    "logical_economy_knife_clock_gap_ticks": 35034,
+    "economy_knife_clock_gaps_by_item": {
+      "514": 9861,
+      "518": 9451,
+      "500": 8080,
+      "508": 6535,
+      "516": 1107
+    },
+    "gap_context_path": "D:/demoparser/.scratch/demo-upgrader/independent-source-viewmodel-trace-2000948-v2/gap-context.json",
+    "candidate_written": false,
+    "native_playback_qualified": false
+  },
   "ssg08_stock_selector": {
     "path": "D:/demoparser/.scratch/demo-upgrader/ssg08-stock-selector-reference-2000948-v1/selector-proof.json",
     "sha256": "04AB5DA7E854598BAB099499D448AFB835EBFA507B58BD346B3A2B2AE223D3BB",
@@ -76,6 +97,13 @@
     "shot_ticks": [1067, 1397, 1726],
     "independent_event_count": 37,
     "independent_weapon_generations": 4,
+    "independent_model_sample": {
+      "path": "D:/demoparser/.scratch/demo-upgrader/independent-ssg08-model-identity-2000948-v1/result.json",
+      "sha256": "EAAD88BBA478AA369B669E80E72B389B2A00ADCF7EBF656962E4AE1CD12E18AD",
+      "source_matched_ticks": [14841, 19075, 93364, 107258],
+      "all_four_model_ids_equal_to_stock_control": true,
+      "selector_binding_qualified": false
+    },
     "stock_clock_diagnostic": {
       "path": "D:/demoparser/.scratch/demo-upgrader/ssg08-stock-selector-diagnostic-bank-2000948-v1/scope-phase-diagnostic.json",
       "prefix_window": [860, 1158],
@@ -90,5 +118,5 @@
     "legacy_model_branch_qualified": false,
     "branch_selection_wired_in_builder": false
   },
-  "scope": "Packet clock, original action identity and full original timing inputs. Constructed timing, full-match timing writes and native presentation require separate verification."
+  "scope": "Packet clock, full original field extraction and offline timing construction. Full-match timing application and native presentation require separate verification."
 }
