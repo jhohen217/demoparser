@@ -2417,6 +2417,16 @@ impl<'a> EntityEditor<'a> {
             (ScheduledScalar::U64(value), decoder) => encode_scheduled_u64(value, &decoder),
             (ScheduledScalar::U32(value), Decoder::UnsignedDecoder | Decoder::BaseDecoder
                 | Decoder::CentityHandleDecoder) => Ok(encode_varint(value)),
+            (ScheduledScalar::U32(value), Decoder::FixedUnsignedDecoder(width)) => {
+                ensure!(
+                    (1..=32).contains(&width) && u64::from(value) < (1u64 << width),
+                    "scheduled U32 does not fit fixed unsigned width {width}"
+                );
+                Ok(Bits {
+                    bytes: value.to_le_bytes()[..usize::from(width).div_ceil(8)].to_vec(),
+                    len: usize::from(width),
+                })
+            }
             // zigzag, as read_varint32 decodes it
             (ScheduledScalar::I32(value), Decoder::SignedDecoder) =>
                 Ok(encode_varint(((value << 1) ^ (value >> 31)) as u32)),

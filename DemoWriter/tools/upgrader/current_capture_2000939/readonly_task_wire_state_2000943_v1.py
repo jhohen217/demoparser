@@ -13,7 +13,12 @@ CLIENT_SHA='99A6720B29D8B477D55F0A2D7FD4333B5DF13F354BA723804E996BEAD1231AA8'
 
 
 def task_wire_state(observer,actor,*,read_data=False):
-    io.require(observer.modules['client.dll']['sha256']==CLIENT_SHA,'Task wire-state client differs')
+    return read_paired_wire_state(observer,actor,client_sha=CLIENT_SHA,controller_offset=0x510,
+                                  read_data=read_data)
+
+
+def read_paired_wire_state(observer,actor,*,client_sha,controller_offset,read_data=False):
+    io.require(observer.modules['client.dll']['sha256']==client_sha,'Task wire-state client differs')
     owner=observer.field('C_BaseEntity','m_CBodyComponent')
     dynamic=observer.field('CBaseAnimGraphController','m_SerializePoseRecipeAG2Dynamic')
     version=observer.field('CBaseAnimGraphController','m_nSerializePoseRecipeVersionAG2')
@@ -23,7 +28,7 @@ def task_wire_state(observer,actor,*,read_data=False):
         current=observer.bound_actor(actor['index'],actor['source_wire_handle'])
         io.require(all(current[k]==actor[k]for k in keys),'Task wire-state actor generation changed')
     def take():
-        body=pointer(observer,actor['pawn_entity']+owner);controller=body+0x510
+        body=pointer(observer,actor['pawn_entity']+owner);controller=body+controller_offset
         raw=read(observer,controller+dynamic,24)
         result=dict(body_component=body,controller=controller,dynamic_field_offset=dynamic,
                     version=number(observer,controller+version,'i'),dynamic_header_hex=raw.hex(),

@@ -193,7 +193,8 @@ def main(argv=None, *, reader_class=OwnedReader, observer_validator=validate_obs
             actors={control['local_player']['pawn_index']:control['local_player']['pawn_wire_handle']}
         else:
             recording_provenance=recording_validator(control,boundary_ref)
-            io.require(recording_provenance['kind']in('genuine','derived_model_only'),'Explicit recording provenance required')
+            io.require(recording_provenance['kind']in('genuine','derived_model_only','derived_recipe_only'),
+                       'Explicit recording provenance required')
             demo=Path(recording_provenance['demo']['path']);expected_sha=recording_provenance['demo']['sha256']
             actors=recording_provenance['actors']
     else:
@@ -271,7 +272,7 @@ def main(argv=None, *, reader_class=OwnedReader, observer_validator=validate_obs
     if adapter_source is not None:report['adapter_sources'].append(io.pin(adapter_source))
     report['adapter_sources'].extend(io.pin(p) for p in adapter_dependencies)
     if args.control_recording:
-        kind='derived'if recording_provenance and recording_provenance['kind']=='derived_model_only'else'genuine'
+        kind='derived'if recording_provenance and recording_provenance['kind']!='genuine'else'genuine'
         report['schema']='owned-readonly-'+kind+'-control-playback.'+capture_family+'.v1'
         if recording_provenance is not None:report['recording_provenance']=recording_provenance
     if args.source_weapon_plan:

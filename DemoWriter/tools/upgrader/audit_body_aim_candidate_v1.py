@@ -17,7 +17,8 @@ def audit(tools,source,candidate,expected,*,class_id,target_version,scopes,last_
         for row in json.loads(blob):resident[row['tick'],row['entity_id']][tuple(row['field_path'])]=row['value']
         for row in batch:
             got=resident[row['tick'],row['pawn']]
-            B.io.require(got[9,35]==f'I32({target_version})'and got[9,34]==f"U32({row['slot']})"and
+            version=row.get('version',target_version)
+            B.io.require(got[9,35]==f'I32({version})'and got[9,34]==f"U32({row['slot']})"and
                 got[9,33]==f"U32({len(row['payload'])})"and bytes(json.loads(got[9,32,row['slot'],0][7:-1]))==row['topology']and
                 bytes(int(got[9,33,i][4:-1])for i in range(len(row['payload'])))==row['payload'],'Resident target differs')
         print('resident history verified',min(offset+512,len(expected)),flush=True)
