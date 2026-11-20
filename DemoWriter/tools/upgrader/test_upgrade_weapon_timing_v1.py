@@ -10,7 +10,7 @@ ENTRY = Path(__file__).with_name('upgrade_demo.py')
 
 
 def invoke(*args):
-    return subprocess.run([sys.executable, str(ENTRY), '--weapon-timing', *args],
+    return subprocess.run([sys.executable, '-B', str(ENTRY), '--weapon-timing', *args],
                           capture_output=True, text=True, timeout=30)
 
 
@@ -19,7 +19,8 @@ class PublicWeaponTiming(unittest.TestCase):
         result = invoke('--help')
         self.assertEqual(result.returncode, 0, result.stderr)
         for option in ('--base-receipt', '--timing-trace', '--resource-bank', '--vrf-library',
-                       '--economy-opening-evidence', '--armored-knife-contact-evidence'):
+                       '--economy-opening-evidence', '--armored-knife-contact-evidence',
+                       '--primary-knife-attack-evidence'):
             self.assertIn(option, result.stdout)
 
     def test_conflicting_routes(self):
@@ -51,6 +52,12 @@ class PublicWeaponTiming(unittest.TestCase):
                         '--armored-knife-contact-evidence', 'bayonet.json', 'push.json', 'canis.json')
         self.assertEqual(result.returncode, 2)
         self.assertIn('Armored knife evidence is applied when constructing the trace', result.stderr)
+
+    def test_primary_attack_evidence_requires_trace_construction(self):
+        result = invoke('old.dem', '--out', 'candidate', '--timing-trace', 'trace.json',
+                        '--primary-knife-attack-evidence', 'canis.json', 'push.json')
+        self.assertEqual(result.returncode, 2)
+        self.assertIn('Primary knife evidence is applied when constructing the trace', result.stderr)
 
     def test_vrf_argument_requires_the_dll_directory(self):
         result = invoke('old.dem', '--out', 'candidate', '--resource-bank', 'animations',

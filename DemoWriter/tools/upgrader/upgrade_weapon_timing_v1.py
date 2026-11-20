@@ -72,6 +72,8 @@ def main(argv=None):
     parser.add_argument('--economy-opening-evidence', type=Path, help='Use verified economy model clocks in fresh candidate tracing')
     parser.add_argument('--armored-knife-contact-evidence', type=Path, nargs='+', metavar='PROOF',
                         help='Use native-verified armored heavy-hit clocks in fresh candidate tracing')
+    parser.add_argument('--primary-knife-attack-evidence', type=Path, nargs='+', metavar='PROOF',
+                        help='Use native-verified primary knife clocks in fresh candidate tracing')
     args = parser.parse_args(argv)
     if args.base_receipt and (args.exe is not None or args.threads is not None):
         parser.error('--exe and --threads apply only when building a fresh base')
@@ -82,6 +84,8 @@ def main(argv=None):
         parser.error('Economy opening evidence is applied when constructing the trace')
     if args.timing_trace and args.armored_knife_contact_evidence:
         parser.error('Armored knife evidence is applied when constructing the trace')
+    if args.timing_trace and args.primary_knife_attack_evidence:
+        parser.error('Primary knife evidence is applied when constructing the trace')
     if not args.timing_trace and not all(trace_assets):
         parser.error('Fresh extraction requires --resource-bank, --exporter, and --vrf-library')
     if args.vrf_library is not None and not all(
@@ -155,6 +159,8 @@ def main(argv=None):
                 trace_args.extend(('--economy-opening-evidence', str(args.economy_opening_evidence)))
             if args.armored_knife_contact_evidence:
                 trace_args.extend(('--armored-knife-contact-evidence', *map(str,args.armored_knife_contact_evidence)))
+            if args.primary_knife_attack_evidence:
+                trace_args.extend(('--primary-knife-attack-evidence', *map(str,args.primary_knife_attack_evidence)))
             invoke('source-timing', trace_builder.main, trace_args, trace_dir/'trace.json')
             trace_ref, _ = checked_trace(trace_dir/'trace.json', source, tools)
         receipt['timing_trace'] = trace_ref

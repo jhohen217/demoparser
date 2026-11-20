@@ -52,7 +52,10 @@ def trace_producer_matches(ref):
         sha256='4FDFEA98DD5734E808C67E46D505926B86D278774B70C25D414F0EE371D789ED')
     before_proof_driven_contacts=dict(current,bytes=34262,
         sha256='0B3429C08C6FBAC195A6CC13FC2BDF0B6B925F2315BCA847FB929DF75108001A')
-    return ref in (current,before_ssg08,before_economy_opening,before_armored_contacts,before_proof_driven_contacts)
+    before_primary_attacks=dict(current,bytes=34636,
+        sha256='3BBD58F5D68D8DFFBB7C634B8206A8739C51C9C0477750E2E097C41C251A8C2B')
+    return ref in (current,before_ssg08,before_economy_opening,before_armored_contacts,
+                   before_proof_driven_contacts,before_primary_attacks)
 
 
 def append_span(spans,tick,status,reason):
@@ -102,6 +105,8 @@ def main(argv=None):
     p.add_argument('--economy-opening-evidence',type=Path,help='Use measured economy knife opening clocks for a candidate')
     p.add_argument('--armored-knife-contact-evidence',type=Path,nargs='+',metavar='PROOF',
                    help='Use armored secondary clocks with reproducible native measurements')
+    p.add_argument('--primary-knife-attack-evidence',type=Path,nargs='+',metavar='PROOF',
+                   help='Use native-verified primary knife attack clocks')
     args=p.parse_args(argv);fresh_directory(args.out)
     signals_ref,signals=io.document(args.signals,maximum=SOURCE_TIMING_JSON_LIMIT)
     _,intents=io.document(signals['intents']['path'],maximum=SOURCE_TIMING_JSON_LIMIT)
@@ -126,6 +131,14 @@ def main(argv=None):
                    'Original 64 Hz Nuke demo required for measured armored contacts')
         armored_refs, armored_profiles = measured_contacts(args.armored_knife_contact_evidence,bank)
         sequence_type = armored_sequence_type(sequence_type)
+    primary_refs, primary_profiles, primary_attacks = [], {}, []
+    if args.primary_knife_attack_evidence:
+        from .primary_knife_attack_policy_v1 import measured_primary_attacks, primary_sequence_type
+        from .upgrade_weapon_timing_v1 import source_identity
+        io.require(source_identity(Path(signals['source']['path'])) == signals['source'] and signals['interval'] == 1/64,
+                   'Original 64 Hz Nuke demo required for measured primary attacks')
+        primary_refs, primary_profiles = measured_primary_attacks(args.primary_knife_attack_evidence,bank)
+        sequence_type = primary_sequence_type(sequence_type)
     action_data=WeaponActionData(bank)
     classes,_=class_and_packet_index(signals['source']['path']);pawn_class=classes['CCSPlayerPawn']
     deletion_tools=Toolset()
@@ -220,6 +233,8 @@ def main(argv=None):
         body_actions=[];last_body_action=None;body_counts=collections.Counter()
         def new_sequence():
             options = dict(armored_profiles=armored_profiles) if armored_profiles else {}
+            if primary_profiles:
+                options['primary_profiles'] = primary_profiles
             return sequence_type(bank,pawn_index=actor['pawn'],class_id=pawn_class,serial=wire>>14,
                 interval=signals['interval'],action_scale=1,empty_overlay_tracks=True,**options)
         for tick in range(first,last+1):
@@ -235,6 +250,7 @@ def main(argv=None):
                 weapon=names.get(fields.get('m_iItemDefinitionIndex'))
                 use_legacy_ssg08=ssg08_ref is not None and weapon=='weapon_ssg08'
                 actions=all_actions.get((wire,tick),[]);action=None;scope_input=False;placement=False;armored_item=None
+                primary_attack=None
                 matches=[a for a in actions if a['weapon']['handle']==state['handle']]
                 if len(matches)>1:reason='same_tick_actions'
                 elif matches:
@@ -279,6 +295,9 @@ def main(argv=None):
                                     damage=contact[0] if contact else None)
                             if action:knife_actions.append(dict(tick=tick,handle=state['handle'],
                                 item=fields['m_iItemDefinitionIndex'],intent=action))
+                            key = (fields['m_iItemDefinitionIndex'], action, contact)
+                            if key in primary_profiles:
+                                primary_attack = key
                         except (ValueError,KeyError) as error:
                             reason='knife_source_intent';examples.setdefault(reason,str(error))
                     if kind=='grenade' and tick in observed:
@@ -331,6 +350,8 @@ def main(argv=None):
                         scope_args=dict(scope_input=scope_input) if use_legacy_ssg08 else {}
                         if armored_profiles:
                             sequence.armored_contact=armored_item
+                        if primary_profiles:
+                            sequence.primary_attack=primary_attack
                         row=sequence.advance(tick=tick,identity=identity,weapon_handle=state['handle'],weapon=weapon,
                             ammo=fields.get('m_iClip1'),action=action,seed=seed,outgoing_disposition=disposition,
                             server_tick=signals['origin']+tick,throw_strength=fields.get('m_flThrowStrength'),**scope_args)
@@ -401,6 +422,11 @@ def main(argv=None):
                 if armored_item is not None:
                     armored_contacts.append(dict(pawn=wire,tick=tick,item=armored_item,handle=state['handle'],
                                                  state=row['gameplay_state'],timestamp=timestamps[state['handle']]))
+                if primary_attack is not None:
+                    item, intent, contact = primary_attack
+                    primary_attacks.append(dict(pawn=wire,tick=tick,item=item,intent=intent,damage=contact,
+                                                handle=state['handle'],state=row['gameplay_state'],
+                                                timestamp=timestamps[state['handle']]))
                 digest.update(struct.pack('<i',tick)+row['payload'])
                 comparable={k:v for k,v in sample.items() if k!='tick'}
                 if (tick in observed and (comparable!=last_record or tick in signals['checkpoints'])):
@@ -475,6 +501,12 @@ def main(argv=None):
             'armored_knife_contact_policy_v1.py','armored_knife_contact_policy_v2.py',
             'prove_armored_knife_contact_2000948_v1.py'))
         result['clock_sources'].extend(armored_refs)
+    if primary_refs:
+        io.require(all(io.pin(ref['path']) == ref for ref in primary_refs),'Primary knife evidence changed during reconstruction')
+        result.update(primary_knife_attack_evidence=primary_refs,primary_knife_attacks=primary_attacks)
+        result['clock_sources'].extend(io.pin(Path(__file__).with_name(name)) for name in (
+            'primary_knife_attack_policy_v1.py','prove_primary_knife_attack_2000948_v1.py'))
+        result['clock_sources'].extend(primary_refs)
     (args.out/'trace.json').write_text(json.dumps(result,indent=2)+'\n')
     print(json.dumps(dict(counts=dict(totals),gap_reasons=dict(reasons),gap_examples=examples)))
 
