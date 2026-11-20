@@ -1,0 +1,263 @@
+{
+  "schema": "r22-obsolete-precache-native-progress.2000947.v1",
+  "parent_revision": "8782f8cf",
+  "installed_build": 2000947,
+  "scope": "Diagnostic removal of obsolete model registrations from the r22 sign-on precache.",
+  "evidence": {
+    "dependency_audit": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\nuke-precache-dependencies-2000947-v1.json",
+      "bytes": 36026,
+      "sha256": "602C0548E6C6C634BE8B2A42911A7D543E40E8D7451A5FF45A4ADE7E96B625AD"
+    },
+    "construction": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-obsolete-precache-probe-2000947-v1\\result.json",
+      "bytes": 4744,
+      "sha256": "D61E7EB99302C265F4C1403D5A5F681CCD415FAC9C9F99BBE0B350AEC620F0DE"
+    },
+    "structural_check": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-obsolete-precache-probe-2000947-v1\\structural-verification.json",
+      "bytes": 3912,
+      "sha256": "C15548E2091E94A2790EDA1FB7E3500224FA26AD414FB4AF0784B78B19FFDDE6"
+    },
+    "prior_traversal": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-aim-draw-native-2000947-v1\\traversal\\result.json",
+      "bytes": 76569,
+      "sha256": "8702FB948C1E6598C275F477369793637C85A7567B2E90F91FD99E34C4ADDFDB"
+    },
+    "diagnostic_traversal": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-obsolete-precache-native-2000947-v1\\result.json",
+      "bytes": 73226,
+      "sha256": "9976D60A4489528061D9737E61164FAB4031F560CC5A3F3B30590DA29D6109C7"
+    },
+    "independent_original_and_candidate": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-nuke-warning-manifests-2000947-v1.json",
+      "bytes": 6185,
+      "sha256": "E37C311D52708A22A1E520BFEB9DD9ABDF1CE8A75E0176E54172C18BD1BF5CFB"
+    },
+    "remaining_resource_identities": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-particle-and-wingman-resource-identities-2000947-v1.json",
+      "bytes": 2751,
+      "sha256": "990B46B35E417E9DEA86821B5F9C495E48E628F63AA528CD540551CFFCF32850"
+    },
+    "full_console_recovery": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-obsolete-precache-native-2000947-v1\\console-recovery.json",
+      "bytes": 1111,
+      "sha256": "B74F1F03DA53387CD698AB638E6FB952E1A2BC49A49E71D2956C6E153C384031"
+    }
+  },
+  "candidate": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-obsolete-precache-probe-2000947-v1\\candidate.dem",
+    "bytes": 23671862,
+    "sha256": "5598531B01707452DBC2421AC8B284D640383CEE58FA33C8977E8924DF582B93"
+  },
+  "untouched_parent": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-aim-draw-candidate-2000947-v1\\candidate.dem",
+    "bytes": 23672037,
+    "sha256": "B079B5B4493FAE8E695CF594012CA5B7635FA242823EABA6B43CEA051BC2D597"
+  },
+  "audited_model_registrations": 22,
+  "effective_typed_uses": 0,
+  "dependency_paths_visited": 10144,
+  "crc_and_rerl_checked": {
+    "game": 8967,
+    "low_violence": 223,
+    "map": 820,
+    "core": 78
+  },
+  "unresolved_by_reason": {
+    "Unsupported resource block table": 3,
+    "Bounded VPK payload required": 39,
+    "Truncated resource header": 1
+  },
+  "full_mounted_or_runtime_dependency_closure_qualified": false,
+  "typed_rendered_model_equivalence_qualified": false,
+  "removed_compiled_paths": [
+    "models/weapons/shield_gibs/shield_gib1.vmdl_c",
+    "models/weapons/shield_gibs/shield_gib10.vmdl_c",
+    "models/weapons/shield_gibs/shield_gib2.vmdl_c",
+    "models/weapons/shield_gibs/shield_gib3.vmdl_c",
+    "models/weapons/shield_gibs/shield_gib4.vmdl_c",
+    "models/weapons/shield_gibs/shield_gib5.vmdl_c",
+    "models/weapons/shield_gibs/shield_gib6.vmdl_c",
+    "models/weapons/shield_gibs/shield_gib7.vmdl_c",
+    "models/weapons/shield_gibs/shield_gib8.vmdl_c",
+    "models/weapons/shield_gibs/shield_gib9.vmdl_c",
+    "models/weapons/v_axe.vmdl_c",
+    "models/weapons/v_breachcharge.vmdl_c",
+    "models/weapons/v_bumpmine.vmdl_c",
+    "models/weapons/v_fists.vmdl_c",
+    "models/weapons/v_hammer.vmdl_c",
+    "models/weapons/v_repulsor.vmdl_c",
+    "models/weapons/v_shield.vmdl_c",
+    "models/weapons/v_sonar_bomb.vmdl_c",
+    "models/weapons/v_spanner.vmdl_c",
+    "models/weapons/v_tablet.vmdl_c",
+    "models/weapons/w_eq_fists.vmdl_c",
+    "models/weapons/w_eq_shield.vmdl_c"
+  ],
+  "distinct_warnings_before": 30,
+  "distinct_warnings_after": 8,
+  "current_control_warning_paths": [
+    "maps/prefabs/misc/terrorist_team_intro_variant2/world_visibility.vvis_c",
+    "panorama/images/econ/set_icons/.vsvg_c",
+    "panorama/images/econ/set_icons/_small_png.vtex_c",
+    "panorama/images/map_icons/screenshots/720p/cs_shelter_png.vtex_c",
+    "panorama/images/map_icons/screenshots/720p/de_boulder_png.vtex_c",
+    "panorama/images/map_icons/screenshots/720p/de_fachwerk_png.vtex_c"
+  ],
+  "unresolved_converted_only_warnings": [
+    "particles/weapons/cs_weapon_fx/weapon_shell_casing_50cal.vpcf_c",
+    "source_ts/2v2_enable.vts_c"
+  ],
+  "logs": {
+    "netcon.private.log": {
+      "before": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-aim-draw-native-2000947-v1\\traversal\\netcon.private.log",
+        "bytes": 104670,
+        "sha256": "C32040E5C5831EACD61F2F712B600A8A08C193FE9D272EE170F31766751107CF"
+      },
+      "after": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-obsolete-precache-native-2000947-v1\\netcon.private.log",
+        "bytes": 100595,
+        "sha256": "869B3099B0F329763DC4819BCBC3528B2ACE9F94449A35AC52D16D535F78B004"
+      },
+      "occurrences_before": {
+        "panorama/images/map_icons/screenshots/720p/de_boulder_png.vtex_c": 2,
+        "panorama/images/map_icons/screenshots/720p/de_fachwerk_png.vtex_c": 2,
+        "panorama/images/map_icons/screenshots/720p/cs_shelter_png.vtex_c": 2,
+        "panorama/images/econ/set_icons/.vsvg_c": 1,
+        "panorama/images/econ/set_icons/_small_png.vtex_c": 2,
+        "source_ts/2v2_enable.vts_c": 2,
+        "models/weapons/v_bumpmine.vmdl_c": 2,
+        "models/weapons/v_spanner.vmdl_c": 2,
+        "models/weapons/v_hammer.vmdl_c": 2,
+        "models/weapons/v_axe.vmdl_c": 2,
+        "models/weapons/v_tablet.vmdl_c": 2,
+        "models/weapons/v_breachcharge.vmdl_c": 2,
+        "models/weapons/v_fists.vmdl_c": 2,
+        "models/weapons/v_sonar_bomb.vmdl_c": 2,
+        "models/weapons/v_shield.vmdl_c": 2,
+        "models/weapons/v_repulsor.vmdl_c": 2,
+        "particles/weapons/cs_weapon_fx/weapon_shell_casing_50cal.vpcf_c": 2,
+        "models/weapons/w_eq_fists.vmdl_c": 2,
+        "models/weapons/shield_gibs/shield_gib10.vmdl_c": 2,
+        "models/weapons/shield_gibs/shield_gib9.vmdl_c": 2,
+        "models/weapons/shield_gibs/shield_gib8.vmdl_c": 2,
+        "models/weapons/shield_gibs/shield_gib7.vmdl_c": 2,
+        "models/weapons/shield_gibs/shield_gib6.vmdl_c": 2,
+        "models/weapons/shield_gibs/shield_gib4.vmdl_c": 2,
+        "models/weapons/shield_gibs/shield_gib5.vmdl_c": 2,
+        "models/weapons/shield_gibs/shield_gib3.vmdl_c": 2,
+        "models/weapons/shield_gibs/shield_gib2.vmdl_c": 2,
+        "models/weapons/shield_gibs/shield_gib1.vmdl_c": 2,
+        "models/weapons/w_eq_shield.vmdl_c": 2,
+        "maps/prefabs/misc/terrorist_team_intro_variant2/world_visibility.vvis_c": 2
+      },
+      "occurrences_after": {
+        "panorama/images/map_icons/screenshots/720p/de_boulder_png.vtex_c": 2,
+        "panorama/images/map_icons/screenshots/720p/de_fachwerk_png.vtex_c": 2,
+        "panorama/images/map_icons/screenshots/720p/cs_shelter_png.vtex_c": 2,
+        "panorama/images/econ/set_icons/.vsvg_c": 1,
+        "panorama/images/econ/set_icons/_small_png.vtex_c": 2,
+        "particles/weapons/cs_weapon_fx/weapon_shell_casing_50cal.vpcf_c": 2,
+        "source_ts/2v2_enable.vts_c": 2,
+        "maps/prefabs/misc/terrorist_team_intro_variant2/world_visibility.vvis_c": 2
+      }
+    },
+    "console.private.log": {
+      "before": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-aim-draw-native-2000947-v1\\traversal\\console.private.log",
+        "bytes": 132203,
+        "sha256": "2051CF63A3782E3D1F2718438C14D8F700B5FD2D4DB26AB13EA54C836BF94F5E"
+      },
+      "after": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-obsolete-precache-native-2000947-v1\\console-full.private.log",
+        "bytes": 126939,
+        "sha256": "750983BB162D143E42803E82EB8CFB904C43AAF6FDDA5CB9DAC7DE7BE1E736AE"
+      },
+      "occurrences_before": {
+        "panorama/images/map_icons/screenshots/720p/de_boulder_png.vtex_c": 2,
+        "panorama/images/map_icons/screenshots/720p/de_fachwerk_png.vtex_c": 2,
+        "panorama/images/map_icons/screenshots/720p/cs_shelter_png.vtex_c": 2,
+        "panorama/images/econ/set_icons/.vsvg_c": 1,
+        "panorama/images/econ/set_icons/_small_png.vtex_c": 2,
+        "source_ts/2v2_enable.vts_c": 2,
+        "models/weapons/v_bumpmine.vmdl_c": 2,
+        "models/weapons/v_spanner.vmdl_c": 2,
+        "models/weapons/v_hammer.vmdl_c": 2,
+        "models/weapons/v_axe.vmdl_c": 2,
+        "models/weapons/v_tablet.vmdl_c": 2,
+        "models/weapons/v_breachcharge.vmdl_c": 2,
+        "models/weapons/v_fists.vmdl_c": 2,
+        "models/weapons/v_sonar_bomb.vmdl_c": 2,
+        "models/weapons/v_shield.vmdl_c": 2,
+        "models/weapons/v_repulsor.vmdl_c": 2,
+        "particles/weapons/cs_weapon_fx/weapon_shell_casing_50cal.vpcf_c": 2,
+        "models/weapons/w_eq_fists.vmdl_c": 2,
+        "models/weapons/shield_gibs/shield_gib10.vmdl_c": 2,
+        "models/weapons/shield_gibs/shield_gib9.vmdl_c": 2,
+        "models/weapons/shield_gibs/shield_gib8.vmdl_c": 2,
+        "models/weapons/shield_gibs/shield_gib7.vmdl_c": 2,
+        "models/weapons/shield_gibs/shield_gib6.vmdl_c": 2,
+        "models/weapons/shield_gibs/shield_gib4.vmdl_c": 2,
+        "models/weapons/shield_gibs/shield_gib5.vmdl_c": 2,
+        "models/weapons/shield_gibs/shield_gib3.vmdl_c": 2,
+        "models/weapons/shield_gibs/shield_gib2.vmdl_c": 2,
+        "models/weapons/shield_gibs/shield_gib1.vmdl_c": 2,
+        "models/weapons/w_eq_shield.vmdl_c": 2,
+        "maps/prefabs/misc/terrorist_team_intro_variant2/world_visibility.vvis_c": 2
+      },
+      "occurrences_after": {
+        "panorama/images/map_icons/screenshots/720p/de_boulder_png.vtex_c": 2,
+        "panorama/images/map_icons/screenshots/720p/de_fachwerk_png.vtex_c": 2,
+        "panorama/images/map_icons/screenshots/720p/cs_shelter_png.vtex_c": 2,
+        "panorama/images/econ/set_icons/.vsvg_c": 1,
+        "panorama/images/econ/set_icons/_small_png.vtex_c": 2,
+        "particles/weapons/cs_weapon_fx/weapon_shell_casing_50cal.vpcf_c": 2,
+        "source_ts/2v2_enable.vts_c": 2,
+        "maps/prefabs/misc/terrorist_team_intro_variant2/world_visibility.vvis_c": 2
+      }
+    }
+  },
+  "all_other_demo_frames_byte_exact": true,
+  "retained_events": 768,
+  "native_normal_1x_eof": true,
+  "seek_and_resume_labels": [
+    1,
+    833,
+    835,
+    1281,
+    1285,
+    1369,
+    1603,
+    2096,
+    2115,
+    2144,
+    2163,
+    2893,
+    2947,
+    3039,
+    3045,
+    3100,
+    3170,
+    3188,
+    3230,
+    3840,
+    3841,
+    3842,
+    5529,
+    5585,
+    6051,
+    6200
+  ],
+  "client_exit_code": 0,
+  "exact_paused_seek_gate_run_for_this_candidate": false,
+  "retained_independent_manifest_warning_paths": 24,
+  "independent_variant_built": false,
+  "black_props_or_lighting_qualified": false,
+  "frames_saved": 0,
+  "focused_tests_passed": 29,
+  "optional_tests_skipped": 1,
+  "conversion_qualified": false,
+  "promoted": false
+}

@@ -1,3 +1,13 @@
+# r22 obsolete precache model control
+
+On build 2000947 a diagnostic r22 copy omits 22 unavailable legacy model registrations from the sign-on manifest. The whole-demo typed scan found zero uses of their resource IDs. Installed Nuke and game archive traversal checked 10,088 payload copies and found no RERL reference to the removed models among the checked payloads. The scan recorded 39 oversized payloads and four non-resource map entries outside that check. The diagnostic changes only the sign-on manifest and relocates the demo header offsets. All 768 events and every other frame are byte-identical.
+
+At 1× the client reaches EOF and passes the same 26 seek-and-resume checks as the parent. Both logs drop from 30 to eight distinct resource warnings, and no new paths appear. The runner's console slice missed startup, so the report pins the full owned console file recovered before another launch. Six of the remaining warnings also occur in the three genuine Nuke controls. The two restored-demo-specific paths are the old casing particle in sign-on and the 2v2 script in a map spawn group. VRF confirms that the script enables Wingman entities and that the archived casing uses a different mesh from the installed AWP and Deagle effects. The independent 14055 Nuke original and its retained conversion still contain all 24 legacy registrations. Their runtime use remains open.
+
+Keep the diagnostic and the unchanged parent for comparison. Continue the two outstanding resource lookups, then measure rendered model and light-probe parity with genuine controls. The model warning reduction leaves black-prop and weapon lighting open. All owned sessions closed and no frames were saved. Twenty-nine focused tests passed and one optional historical fixture test skipped. The evidence is in `R22_OBSOLETE_PRECACHE_PROGRESS_2000947.json`. Promotion remains pending.
+
+---
+
 # r22 knife-to-MP9 continuity
 
 The source Aim builder carries settled knife context through both MP9 draws. It fills 38 rows at labels 2096–2114 and 2144–2162, bringing coverage to **34,565 of 41,646** living recipes. All 34,527 prior payloads and all 768 events are preserved. The incoming subtype and blend timing come from the source projection. For the unknown saved knife subtype, the builder emits 0 without filling in the private history.

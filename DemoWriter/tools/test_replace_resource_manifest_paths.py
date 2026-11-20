@@ -97,6 +97,16 @@ class ManifestRepairTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "part of"):
             repair(original, {OLD: NEW, "not/present.vmdl": "also/not.vmdl"}, digest(original), digest(manifest))
 
+    def test_removal_roundtrips_and_relocates_header(self):
+        original, manifest = demo()
+        result, report = repair(original, {}, digest(original), digest(manifest), remove=[OLD])
+        self.assertEqual(report['changed_frames'], [0, 1, 2])
+        self.assertTrue(all(row['paths'] == [] for row in manifest_inventory(result)))
+        after = list(frames(result))
+        self.assertEqual(list(frames(original))[-1][4], after[-1][4])
+        self.assertEqual(struct.unpack_from('<II', result, 8), (after[3][0], after[2][0]))
+        self.assertTrue(all(r['removed_paths'] == [OLD] for r in report['manifest_receipts']))
+
     def test_no_matching_mapping_cannot_claim_success(self):
         original, manifest = demo()
         with self.assertRaisesRegex(ValueError, "no pinned target"):

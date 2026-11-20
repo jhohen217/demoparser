@@ -61,11 +61,14 @@ def manifest_inventory(data):
     return result
 
 
-def repair(data, replacements, expected_source_hash, expected_manifest_hash):
+def repair(data, replacements, expected_source_hash, expected_manifest_hash, *, remove=()):
     if digest(data) != expected_source_hash.upper():
         raise ValueError("source demo pin mismatch")
-    if not replacements or any(old == new for old, new in replacements.items()):
-        raise ValueError("require nonempty, actual path replacements")
+    remove = frozenset(remove)
+    if (not (replacements or remove) or replacements.keys() & remove
+            or any(old == new or new in remove for old, new in replacements.items())):
+        raise ValueError("require nonempty, disjoint manifest edits")
+    targets = replacements.keys() | remove
     receipts = []
 
     def manifest(blob, context):
@@ -73,22 +76,28 @@ def repair(data, replacements, expected_source_hash, expected_manifest_hash):
             return blob
         parsed = decode_manifest(blob)
         before = parsed.paths()
-        hits = set(before) & set(replacements)
+        hits = set(before) & targets
         if not hits:
             return blob
-        if hits != set(replacements):
+        if hits != targets:
             raise ValueError("target manifest contains only part of the pinned path mapping")
         if digest(blob) != expected_manifest_hash.upper():
             raise ValueError("target manifest blob pin mismatch")
-        changed = passthrough_if_unchanged(parsed, replacements)
+        if remove:
+            parsed.replace_paths(replacements)
+            parsed.entries = [entry for path, entry in zip(before, parsed.entries, strict=True) if path not in remove]
+            changed = parsed.encode_uncompressed()
+        else:
+            changed = passthrough_if_unchanged(parsed, replacements)
         decoded = decode_manifest(changed)
-        expected = [replacements.get(path, path) for path in before]
+        expected = [replacements.get(path, path) for path in before if path not in remove]
         if decoded.paths() != expected or len(decoded.entries) != len(parsed.entries):
             raise ValueError("manifest path/order/count roundtrip failed")
         receipts.append({**context, "before_sha256": digest(blob),
                          "after_sha256": digest(changed), "resources": len(before),
                          "replaced_records": sum(path in replacements for path in before),
-                         "replacement_paths": replacements})
+                         "replacement_paths": replacements,
+                         **({"removed_paths": sorted(remove)} if remove else {})})
         return changed
 
     def stream(raw, context):
