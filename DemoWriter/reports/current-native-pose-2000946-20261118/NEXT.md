@@ -1,3 +1,16 @@
+# r22 completed draw and first-airborne timing
+
+The original pawn equips the AWP at 3876 and holds it continuously through the jump. The converted masked draw sampler reaches phase 65535 at 3957 and remains active through 3967. The new diagnostic shortens its recorded fade from the observed weight 235 at 3956 to zero at 3961. It changes only the eleven intended draw-weight packets relative to the exact direct-jump reference. The source and packet audits preserve all 768 events and all 6,578 packet round-trips.
+
+Both native repeats measure a 4.207-unit takeoff step versus 4.218 in the direct-jump reference and a 4.018-unit limit. The other five gates pass. The draw-fade change is too small to explain the remaining seam.
+
+The nearest-phase stock jump and r22 have different initial launch motion. In the packet record, the first airborne r22 label rises 3.375 units, versus 4.578 in stock. The next rises are 4.438 and 4.375. The first accepted native pose at the flagged takeoff rises 0.264 in r22 and 4.621 in stock. At the next displayed label, r22 rises 3.458. This leaves a takeoff timing mismatch despite the similar run speed, clip clocks and jump blend weights. A control with a matching partial first step would let us test the pose difference at the same stage of lift-off.
+
+The source serializer exposes jump bookkeeping but has no last-jump fraction field. The checked r22 converted labels expose the new fraction fields as absent/default. The recorded forced-subtick value is already present before takeoff and lies about 115 ticks behind the original takeoff clock. These values provide no verified timestamp for the jump in this window.
+
+Thirty-four focused tests passed. Both CS2 sessions restored their controls, closed normally and saved zero frames. The two temporary demos and two pose exports totaling 39,257,979 bytes were retired. The reproducible schedules, native comparison and typed takeoff readback remain under `D:/demoparser/.scratch/demo-upgrader/r22-jump-completed-draw-fade-2000948-v1`.
+
+
 # r22 landing fade before the AWP takeoff
 
 A full decode of r22 and the nearest-phase genuine northeast control shows the same effective rifle run/walk weights at takeoff (184 run, 71 walk). The first jump samplers start at 2560 in both, the whole-body jump blend starts at 40, and the jump-start additive clock starts at 1707. The genuine ground phase is 717 counts ahead at takeoff. R22 also retains an outgoing landing additive and a completed masked AWP draw layer.

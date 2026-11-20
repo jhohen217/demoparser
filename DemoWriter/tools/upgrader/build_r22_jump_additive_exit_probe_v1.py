@@ -12,7 +12,7 @@ from .build_grounded_bank_phase_carry_v1 import phase_byte_writes
 from .build_phase_carry_window_v1 import audit_window
 from .build_r22_braking_probes_v1 import MAP_SHA256, WRITER_SHA256
 from .build_r22_jump_handoff_probes_v1 import GENERIC, LAND_END, RIFLE, edit
-from .build_r22_running_phase_carry_probe_v1 import AWP, FIRST, PAWN, SERIAL, TAKEOFF, read_recipe
+from .build_r22_running_phase_carry_probe_v1 import AWP, FIRST, PAWN, SERIAL, STOP, TAKEOFF, read_recipe
 from .current_capture_2000938 import destination_dockcase_v1 as io
 from .current_toolset_v1 import Toolset
 from .demo_file_io_v1 import pin_demo
@@ -77,7 +77,28 @@ def fade_grounded_landing(recipe, clips, tick, context):
     return output, [changed]
 
 
-def check_grounded_source(base, start):
+def completed_draw_weight(recipe, clips, context):
+    topology, payload, _, fields = recipe
+    tasks = decode(topology, payload, context)['tasks']
+    sampler, = (i for i, name in clips.items() if name == 'draw_awp')
+    blend, = (task for task in tasks if task['type_id'] == 10 and task['dependencies'][1:] == [sampler])
+    key = f"task{blend['index']}.blend"
+    io.require(fields[key+'.has_mask']['raw'] == 1 and fields[key+'.weight_raw8']['raw'] > 0,
+               'Expected active masked AWP draw layer')
+    return fields[f'task{sampler}.sample.normalized_time_raw16']['raw'], fields[key+'.weight_raw8']
+
+
+def fade_completed_draw(recipe, clips, tick, initial_weight, context):
+    phase, weight = completed_draw_weight(recipe, clips, context)
+    io.require(FIRST < tick < STOP and phase == 65535 and 0 < weight['raw'] <= initial_weight,
+               'Expected terminal draw sample within its recorded exit')
+    remaining = Fraction(max(0, TAKEOFF-1-tick), TAKEOFF-1-FIRST)
+    desired = round(initial_weight * remaining**2 * (3-2*remaining))
+    io.require(desired < weight['raw'], 'The trial must only shorten the recorded draw fade')
+    return edit(recipe, weight, desired, context)
+
+
+def check_grounded_source(base, start, *, exact_equip=False):
     catalog_ref, catalog = document(base['original_catalog']['path'])
     actor_ref, actor = document(base['original_actor']['path'])
     io.require(catalog_ref == base['original_catalog'] and actor_ref == base['original_actor']
@@ -87,7 +108,14 @@ def check_grounded_source(base, start):
                'Exact original source and pawn generation required')
     clocks = [(row['label'], row['server_tick']) for row in catalog['clock']]
     verify(actor['records'], clocks, actor['source_digest'], actor['samples'])
-    observed = {tick: row for tick, _, row in expand(actor['records'], clocks) if start <= tick <= LAND_END}
+    observed = {tick: row for tick, _, row in expand(actor['records'], clocks)
+                if (3875 if exact_equip else start) <= tick <= LAND_END}
+    if exact_equip:
+        io.require(list(observed) == list(range(3875, LAND_END+1)) and observed[3875]['m_hActiveWeapon'] != AWP
+                   and all(row['m_iHealth'] > 0 and row['m_lifeState'] == 0 and row['m_hActiveWeapon'] == AWP
+                           for tick, row in observed.items() if tick >= 3876),
+                   'Exact source equip at 3876 and uninterrupted held AWP required')
+        observed = {tick: row for tick, row in observed.items() if tick >= start}
     io.require(list(observed) == list(range(start, LAND_END+1)) and all(
         row['m_iHealth'] > 0 and row['m_lifeState'] == 0 and row['m_hActiveWeapon'] == AWP
         and bool(row['m_fFlags'] & 1) == (tick < TAKEOFF) for tick, row in observed.items()),
@@ -99,8 +127,11 @@ def main(argv=None):
     parser=argparse.ArgumentParser(description=__doc__,allow_abbrev=False)
     for name in ('idle-base','writer','out'):
         parser.add_argument('--'+name,type=Path,required=True)
-    parser.add_argument('--grounded-landing-fade', action='store_true',
-                        help='Test the existing direct jump start after fading the landing additive before takeoff')
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--grounded-landing-fade', action='store_true',
+                      help='Test the existing direct jump start after fading the landing additive before takeoff')
+    mode.add_argument('--completed-draw-fade', action='store_true',
+                      help='Test a faster exit for the completed masked draw layer before the direct jump start')
     args=parser.parse_args(argv)
     fresh_directory(args.out)
     ref,base=io.document(args.idle_base)
@@ -115,19 +146,25 @@ def main(argv=None):
     context=dict(mapping.context(2),recipe_version=2)
     classes,_=class_and_packet_index(parent['path'])
     pawn_class=classes['CCSPlayerPawn']
-    start = FIRST+1 if args.grounded_landing_fade else TAKEOFF
-    source_admission = check_grounded_source(base, start) if args.grounded_landing_fade else []
+    restore = args.grounded_landing_fade or args.completed_draw_fade
+    start = FIRST+1 if restore else TAKEOFF
+    first_export = FIRST if args.completed_draw_fade else start
+    source_admission = check_grounded_source(base, start, exact_equip=args.completed_draw_fade) if restore else []
     args.out.mkdir()
     export=args.out/'temporary-pose.csv'
     subprocess.run([str(tools.tool('demo-writer')),'pose',parent['path'],'--entity',str(PAWN),
-                    '--from',str(start),'--to',str(LAND_END),'--output',str(export)],
+                    '--from',str(first_export),'--to',str(LAND_END),'--output',str(export)],
                    check=True,capture_output=True,timeout=180)
     with export.open(newline='',encoding='utf8') as file:
         rows=list(csv.DictReader(file))
-    io.require([int(r['tick']) for r in rows]==list(range(start,LAND_END+1))
+    io.require([int(r['tick']) for r in rows]==list(range(first_export,LAND_END+1))
                and all(r['life_state']=='0' and int(r['active_weapon_handle'])==AWP
                        and bool(int(r['flags'])&1)==(int(r['tick'])<TAKEOFF) for r in rows),
                'Exact ground state and held AWP required')
+    if args.completed_draw_fade:
+        phase, bound = completed_draw_weight(*read_recipe(rows.pop(0), mapping), context)
+        io.require(0 < phase < 65535, 'The original draw must finish after the unedited bank-change packet')
+        initial_weight = bound['raw']
     end_recipe, end_clips=read_recipe(rows[-1],mapping)
     io.require(not any(c.startswith('jump_additive_land') for c in end_clips.values())
                and 'jump_additive_start_rifle' in end_clips.values(), 'Natural completed landing exit required')
@@ -137,20 +174,30 @@ def main(argv=None):
         tick=int(row['tick'])
         recipe,clips=read_recipe(row,mapping)
         topology,old,_,_=recipe
-        if tick < TAKEOFF:
-            new, edits = fade_grounded_landing(recipe, clips, tick, context)
-        else:
+        new, edits = old, []
+        if tick >= TAKEOFF:
             new, edits = replace_mix(topology,old,clips,context)
+        elif args.grounded_landing_fade:
+            new, edits = fade_grounded_landing(recipe, clips, tick, context)
+        if args.completed_draw_fade:
+            if tick < STOP:
+                stream = decode(topology, new, context)['payload']
+                fields = {field['name']: field for field in stream['fields']}
+                new, draw_edit = fade_completed_draw((topology, new, stream, fields), clips, tick,
+                                                     initial_weight, context)
+                edits.append(draw_edit)
+            else:
+                io.require('draw_awp' not in clips.values(), 'Recorded draw layer must have exited')
         cell=dict(tick=tick,pawn=PAWN,serial=SERIAL,slot=int(row['slot']),topology=topology)
         before.append(dict(cell,payload=old));after.append(dict(cell,payload=new))
         changes.append(dict(tick=tick,fields=edits))
-        if args.grounded_landing_fade:
+        if restore:
             cells, changed_bytes = phase_byte_writes(old, new, changed_bytes)
         else:
             cells = [(i, byte) for i, byte in enumerate(new) if byte != old[i]]
         writes.extend(dict(tick=tick,entity_index=PAWN,class_id=pawn_class,serial=SERIAL,
                            field_path=[9,33,i],value=dict(type='u32',value=v)) for i,v in cells)
-    if args.grounded_landing_fade:
+    if restore:
         topology, payload, _, _ = end_recipe
         restored = dict(tick=LAND_END, pawn=PAWN, serial=SERIAL, slot=int(rows[-1]['slot']),
                         topology=topology, payload=payload)
@@ -167,7 +214,7 @@ def main(argv=None):
     (args.out/'writer.log').write_bytes(run.stdout+run.stderr)
     run.check_returncode()
     audit=audit_window(tools,Path(parent['path']),candidate,before,after,pawn_class,PAWN,start,LAND_END,args.out,
-                       verify_restoration=args.grounded_landing_fade)
+                       verify_restoration=restore)
     tools.check_unchanged()
     io.require(pin_demo(parent['path'])==parent and io.pin(args.idle_base)==ref
                and io.pin(args.writer)==wr and io.pin(DEFAULT_PROFILE)==mp
@@ -178,6 +225,9 @@ def main(argv=None):
              temporary_pose=io.pin(export),diagnostic_only=True)
     if args.grounded_landing_fade:
         out.update(grounded_landing_fade=True, source_admission=source_admission)
+    if args.completed_draw_fade:
+        out.update(completed_draw_fade=True, source_admission=source_admission, source_equip=3876,
+                   original_draw_exit=STOP, initial_draw_weight=initial_weight)
     path=args.out/'result.json'
     path.write_text(json.dumps(out,indent=2,allow_nan=False)+'\n',encoding='utf8')
     print(io.pin(path))
