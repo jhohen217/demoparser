@@ -26,7 +26,25 @@
     "constructed_observed_living_actor_ticks": 41524,
     "remaining_observed_living_actor_tick_gaps": 155
   },
+  "installed_build_reload_controls": [
+    {
+      "weapon": "weapon_mp9",
+      "proof": "D:/demoparser/.scratch/demo-upgrader/legacy-reload-mp9-current-prefix-proof-2000948-v1/proof.json",
+      "sha256": "DAEB61C6A1F778316D49FEF5E3948692B1767996608DA24B1D4DBAB9078B5EB5",
+      "exact_timestamps": 4,
+      "ammo_before_reload": [28, 29, 29, 0],
+      "completed_prefix_only": true
+    },
+    {
+      "weapon": "weapon_awp",
+      "proof": "D:/demoparser/.scratch/demo-upgrader/legacy-reload-awp-current-control-proof-2000948-v1/proof.json",
+      "sha256": "6B9567C28385F479B5090738F0C23954A8A7EE4ABFE6DEEE82BF86F5C5DD2ECE",
+      "exact_timestamps": 4,
+      "ammo_before_reload": [4, 4, 4, 0],
+      "completed_prefix_only": false
+    }
+  ],
   "focused_tests": 96,
-  "scope": "The historical source reload locks and an offline full-match trace pass. Native playback and reload presentation of the v6 candidate remain pending.",
+  "scope": "The historical source reload locks and an offline full-match trace pass. Current-build controls match all eight reload-start timestamps. Native playback and reload presentation of the v6 candidate remain pending.",
   "promoted": false
 }

@@ -16,6 +16,8 @@ The independent v5 gap census separates economy knife openings from weapon clock
 
 The v6 trace requires a dense reload edge, matching attack locks and corroboration from the original sequence-start clock. It uses the old duration at 29 MP9 and six AWP starts, adds 5,269 observed living ticks and changes only timestamps on 5,466 existing rows. The new coverage is 1,226,435 of 1,258,879 observed living actor-ticks, or 97.42%. All ten r22 actor traces reproduce byte for byte. The v6 demo build is underway. See `LEGACY_RELOAD_CLOCKS_2000948.json`.
 
+The installed 2000948 controls match all four native reload-start timestamps per weapon, including three partial magazines and one empty magazine for each. The combined control completed its MP9 sequence before its switch to the AWP selected the wrong model. A standalone AWP control completed and passed. The audit scores the MP9 recording through its completed sequence. Both clients closed cleanly and saved zero frames. Native validation of the converted v6 demo remains pending.
+
 ---
 
 # Full-match weapon timing application on CS2 2000948
