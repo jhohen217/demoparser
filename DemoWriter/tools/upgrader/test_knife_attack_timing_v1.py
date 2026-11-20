@@ -1,7 +1,8 @@
 import copy
 import unittest
+from unittest.mock import patch
 
-from .knife_attack_timing_v1 import attack_profile,KnifeAttackClock
+from .knife_attack_timing_v1 import attack_profile,certified_economy_attack,KnifeAttackClock
 
 
 def fixture():
@@ -43,10 +44,24 @@ class KnifeAttackTimingTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'completion choices differ'):attack_profile(graph,clips)
 
     def test_paid_designs_and_unknown_hit_intents_are_not_mapped_to_default_misses(self):
-        for weapon,intent in (('weapon_knife_ursus','primary_miss'),('weapon_knife','hit'),
-                              ('weapon_knife','primary')):
-            with self.assertRaisesRegex(ValueError,'default-knife attack intent'):
-                KnifeAttackClock(None,weapon,tick=0,interval=1/64,action_scale=1,intent=intent)
+        with self.assertRaisesRegex(ValueError,'needs a native control'):
+            KnifeAttackClock(None,'weapon_knife_ursus',tick=0,interval=1/64,action_scale=1,intent='primary_miss')
+        for intent in ('hit','primary'):
+            with self.assertRaisesRegex(ValueError,'explicit knife attack intent'):
+                KnifeAttackClock(None,'weapon_knife',tick=0,interval=1/64,action_scale=1,intent=intent)
+
+    def test_economy_evidence_binds_intent_and_runtime(self):
+        weapon = 'weapon_knife_survival_bowie'
+        proof = {'weapons': {weapon: {'intents': ['primary_miss']}}, 'vpk_sha256': 'installed', 'client_sha256': 'reviewed'}
+        bank = type('Bank', (), {'vpk_ref': {'sha256': 'installed'}})()
+        with (patch('tools.upgrader.knife_attack_timing_v1.economy_attack_proof',return_value=(None,proof)),
+              patch('tools.upgrader.knife_attack_timing_v1.driver_profile',return_value={'client':{'sha256':'reviewed'}})):
+            self.assertEqual(certified_economy_attack(bank,weapon,'primary_miss'),proof['weapons'][weapon])
+            with self.assertRaisesRegex(ValueError,'needs a native control'):
+                certified_economy_attack(bank,weapon,'primary_hit')
+            bank.vpk_ref['sha256']='other'
+            with self.assertRaisesRegex(ValueError,'reviewed client and assets'):
+                certified_economy_attack(bank,weapon,'primary_miss')
 
 
 if __name__=='__main__':unittest.main()

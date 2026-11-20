@@ -89,7 +89,7 @@ class SourceWeaponTimingSequenceTests(unittest.TestCase):
             advance(sequence,seed='knife_attack',action='primary_miss')
         sequence,_=fixture()
         with patch('tools.upgrader.source_weapon_timing_sequence_v1.compiled_kind',return_value='knife'):
-            with self.assertRaisesRegex(ValueError,'explicit default-knife attack intent'):
+            with self.assertRaisesRegex(ValueError,'explicit knife attack intent'):
                 advance(sequence,weapon='weapon_knife',seed='knife_attack',action='fire')
 
     def test_checkpoint_is_read_only_and_a_source_seed_is_explicit(self):

@@ -1,0 +1,39 @@
+{
+  "schema": "economy-knife-attack-timing.2000948.v1",
+  "client_sha256": "07103341BC9E0AE2C596B2929075C5094CB397D7E370EA00986C720ED72414E1",
+  "vpk_sha256": "7DB4D2F43E24CDA87887A8ACCE37D967464C92421E15D297AA1B8C749222432C",
+  "weapons": {
+    "weapon_bayonet": {
+      "item": 500,
+      "intents": ["primary_miss", "secondary_miss"],
+      "attack_seconds": 1.166700005531311,
+      "source_sha256": "768934A9BA358F94C20F545DC454353D2C8A35BB04FF19389CFF1FB65FE1DC48",
+      "proof_sha256": "FDAC21FDC584374338A63B162559CCC7702F35623FB079CCDD8D288B1EC1CFCC",
+      "exact_ticks": 1064
+    },
+    "weapon_knife_m9_bayonet": {
+      "item": 508,
+      "intents": ["primary_miss", "secondary_miss"],
+      "attack_seconds": 1.166700005531311,
+      "source_sha256": "768934A9BA358F94C20F545DC454353D2C8A35BB04FF19389CFF1FB65FE1DC48",
+      "proof_sha256": "422485D9220FCDB3911F0D5B697FA494B06DD649EB5CB4E9F94B81DCBFA6F82C",
+      "exact_ticks": 1062
+    },
+    "weapon_knife_survival_bowie": {
+      "item": 514,
+      "intents": ["primary_miss", "secondary_miss"],
+      "attack_seconds": 1.1332999467849731,
+      "source_sha256": "1E2E2B9B0157CA1405CC161F6E86E175E981BA9615394C97750D1E687A427B49",
+      "proof_sha256": "7C316F33FE3C923CA3B07E802ED03CE91EC25C8EB02E83EAF923CB9D71B3F7BA",
+      "exact_ticks": 1605
+    },
+    "weapon_knife_canis": {
+      "item": 518,
+      "intents": ["primary_miss", "secondary_miss"],
+      "attack_seconds": 1.166700005531311,
+      "source_sha256": "768934A9BA358F94C20F545DC454353D2C8A35BB04FF19389CFF1FB65FE1DC48",
+      "proof_sha256": "43AE190C28622D2553EF932AE1643D06308D927585998A7FFEB9686ABAD512F0",
+      "exact_ticks": 1060
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "schema": "economy-knife-timing-validation.2000948.v1",
+  "production_controls": {
+    "path": "D:/demoparser/.scratch/demo-upgrader/economy-knife-cohort-proof-2000948-v1/production-proofs-final.json",
+    "sha256": "F38C65D1A358DD64942CEF273134CAA66C9299DDF07DA1B1151B263D6CE44FC1",
+    "full_vectors_and_gameplay_states_exact": 4791,
+    "native_controls": [
+      {"item": 500, "weapon": "weapon_bayonet", "ticks": 1064},
+      {"item": 508, "weapon": "weapon_knife_m9_bayonet", "ticks": 1062},
+      {"item": 514, "weapon": "weapon_knife_survival_bowie", "ticks": 1605},
+      {"item": 518, "weapon": "weapon_knife_canis", "ticks": 1060}
+    ],
+    "primary_misses_per_item": 4,
+    "secondary_misses_per_item": 4,
+    "idle_variations_per_item": 2,
+    "both_owned_clients_closed": true,
+    "frames_saved": 0
+  },
+  "independent_trace": {
+    "path": "D:/demoparser/.scratch/demo-upgrader/independent-source-viewmodel-trace-2000948-v3/trace.json",
+    "sha256": "016AB79FDC757F4D0BDA1AB0B8E3DBA2C2F79B208D60BBA4B97006ACC4FCE8B6",
+    "observed_living_actor_ticks": 1258879,
+    "constructed_observed_actor_ticks": 1209436,
+    "remaining_observed_gap_ticks": 49443,
+    "newly_constructed_actor_ticks": 32297,
+    "previously_constructed_rows_changed": 0,
+    "constructed_observed_living_fraction": 0.9607245811551388
+  },
+  "scope": "Native controls qualify the recorded miss inputs and their subsequent idle timing on exact installed assets. Shadow Daggers requires a clip selection rule for distinct attack timings. Hit and backstab intents require their own controls. The independent coverage figures measure offline recipe construction."
+}

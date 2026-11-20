@@ -26,7 +26,7 @@ from .source_action_timing_v1 import select_action_clip
 from .source_weapon_timing_sequence_v1 import SourceWeaponTimingSequence,compiled_kind
 from .source_knife_intents_v1 import knife_cooldown_without_fire
 from .source_knife_intents_v1 import knife_intent
-from .knife_attack_timing_v1 import INTENT_STATES
+from .knife_attack_timing_v1 import ECONOMY_PROOF,INTENT_STATES
 from .external_cs2_upgrader_v1 import source_weapon_events
 from .extract_legacy_action_intents_v1 import event_projection
 from .weapon_idle_driver_v2 import driver_profile
@@ -56,6 +56,7 @@ def feature_gap(pawn,weapon,*,allow_scope=False):
 def error_code(error):
     message=str(error)
     for needle,code in (('Knife action','knife_action'),('clip variant','clip_variant'),
+        ('Economy knife attack','knife_attack_evidence'),
         ('Knife idle-breaker','knife_idle_breaker'),
         ('Outgoing grenade','outgoing_grenade_phase'),('Grenade','grenade_clock'),
         ('Outgoing gun action/draw','outgoing_gun_phase'),('Outgoing knife','outgoing_knife_phase'),
@@ -352,7 +353,7 @@ def main(argv=None):
             'legacy_ready_gun_seed_v1.py','build_legacy_opening_idle_pilot_v1.py',
             'grenade_timing_clock_v1.py','source_grenade_intents_v1.py','c4_timing_clock_v1.py','source_c4_intents_v1.py',
             'knife_deploy_timing_v1.py','source_gameplay_timestamp_v1.py','installed_weapon_action_data_v1.py','scope_input_timing_v1.py',
-            'weapon_deletion_generation_v1.py')],
+            'weapon_deletion_generation_v1.py')]+[io.pin(ECONOMY_PROOF)],
         weapon_action_data=action_data.receipt(names.values()),
         scope_input_profile=scope_profile_ref,
         legacy_deploy_timestamp_policy='When m_nDeployTick is absent, the observed active-handle edge starts the new template at the source server tick; no original input subtick is claimed.',

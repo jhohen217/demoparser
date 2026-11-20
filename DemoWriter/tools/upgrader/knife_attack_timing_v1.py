@@ -1,18 +1,43 @@
-"""Resource-derived default-knife timing, with explicit accepted inputs.
+"""Resource-derived knife timing, with explicit accepted inputs.
 
 This emits sync times, not a selected clip or a body pose. Several knife clips
 may share one timing signature. That equivalence never licenses choosing an
 unknown attack type, hit result, paid-knife variation, or outgoing switch.
 """
+from functools import lru_cache
+import math
+from pathlib import Path
+
 from .build_viewmodel_draw_timing_v1 import sync_time
+from .current_capture_2000938 import destination_dockcase_v1 as io
 from .source_action_timing_v1 import select_action_clip
 from .viewmodel_timing_sequence_v1 import DrawIdleClock
 from .knife_idle_timing_v1 import KnifeIdleClock
-import math
+from .weapon_idle_driver_v2 import driver_profile
 
 
 INTENT_STATES=dict(primary_hit=500,primary_miss=501,secondary_hit=502,
                    secondary_miss=503,primary_backstab=504,secondary_backstab=505)
+ECONOMY_PROOF = Path(__file__).with_name('profiles')/'economy_knife_attacks_2000948.json'
+
+
+@lru_cache(maxsize=1)
+def economy_attack_proof():
+    ref, document = io.document(ECONOMY_PROOF)
+    io.require(document['schema'] == 'economy-knife-attack-timing.2000948.v1',
+               'Unknown economy knife attack proof')
+    return ref, document
+
+
+def certified_economy_attack(bank, weapon, intent):
+    _, proof = economy_attack_proof()
+    entry = proof['weapons'].get(weapon)
+    io.require(entry is not None and intent in entry['intents'],
+               'Economy knife attack intent needs a native control')
+    io.require(bank.vpk_ref['sha256'] == proof['vpk_sha256']
+               and driver_profile()['client']['sha256'] == proof['client_sha256'],
+               'Economy knife attack proof requires the reviewed client and assets')
+    return entry
 
 
 def idle_limit(graph,idle,completion,interval,action_scale):
@@ -78,14 +103,16 @@ def attack_profile(graph, clips):
 class KnifeAttackClock:
     """An accepted attack resets its own state-machine previous time.
 
-    Explicit primary/secondary miss, hit and backstab intents have native
-    controls. This does not infer an intent or qualify other knife designs.
+    Each accepted economy intent has a native exact-vector control.
     """
     def __init__(self, bank, weapon, *, tick, interval, action_scale, intent,weapon_index=None):
-        if weapon not in ('weapon_knife', 'weapon_knife_t') or intent not in INTENT_STATES:
-            raise ValueError('An explicit default-knife attack intent is required')
+        io.require(intent in INTENT_STATES, 'An explicit knife attack intent is required')
+        evidence = None if weapon in ('weapon_knife', 'weapon_knife_t') else certified_economy_attack(bank,weapon,intent)
         root, graph, clips = bank.weapon(weapon)
         self.profile = attack_profile(graph, clips)
+        if evidence is not None:
+            io.require(self.profile['attack']['m_flDuration'] == evidence['attack_seconds'],
+                       'Economy knife attack timing differs from the native control')
         self.state = INTENT_STATES[intent]
         self.clock = DrawIdleClock(root, graph, self.profile['attack'], self.profile['idle'],
             self.profile['state'], self.profile['transition'], weapon,
