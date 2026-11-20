@@ -1,0 +1,361 @@
+{
+  "schema": "public-timing-native-resource-warning-parity.2000948.v1",
+  "producer": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\audit-timing-resource-warnings-2000948-v1.py",
+    "bytes": 5369,
+    "sha256": "EB7EE3D3AACEE9094652030013C697D2A40D47A34A0F69B6B0B000F69DD043C4"
+  },
+  "installed_client_sha256": "07103341BC9E0AE2C596B2929075C5094CB397D7E370EA00986C720ED72414E1",
+  "current_timing_evidence": {
+    "path": "D:\\demoparser\\DemoWriter\\reports\\current-native-pose-2000946-20261118\\PUBLIC_WEAPON_TIMING_2000948.json",
+    "bytes": 9214,
+    "sha256": "6C9C9CB2A98BBCE35B50B823E04BED65C99667156224BA27618109B13C228241"
+  },
+  "candidate_traversals": [
+    {
+      "native": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-continuous-body-playback-2000948-v1\\result.json",
+        "bytes": 58632,
+        "sha256": "2D68BBD119E232838F4107DE1D4D1DF6AD68D449E440EB8726E2F4CCAB56F6DC"
+      },
+      "demo": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-continuous-body-timing-2000948-v1\\pilot.dem",
+        "bytes": 19622027,
+        "sha256": "E37324B8F5786F2D52FA31926D93C562FEB20535B9CDB480EBE5FE6734A3A915"
+      },
+      "logs": {
+        "console": {
+          "log": {
+            "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-continuous-body-playback-2000948-v1\\console.private.log",
+            "bytes": 113758,
+            "sha256": "F5DFDA55F176A48366A22D25441D0EFE027A95815753F7BA08FFD16F55652EDD"
+          },
+          "failed_paths": [
+            "maps/prefabs/misc/terrorist_team_intro_variant2/world_visibility.vvis_c",
+            "panorama/images/econ/set_icons/.vsvg_c",
+            "panorama/images/econ/set_icons/_small_png.vtex_c",
+            "panorama/images/map_icons/screenshots/720p/cs_shelter_png.vtex_c",
+            "panorama/images/map_icons/screenshots/720p/de_boulder_png.vtex_c",
+            "panorama/images/map_icons/screenshots/720p/de_fachwerk_png.vtex_c"
+          ]
+        },
+        "netcon": {
+          "log": {
+            "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-continuous-body-playback-2000948-v1\\netcon.private.log",
+            "bytes": 88776,
+            "sha256": "6E2C859D897C924A7133E9C0114E4BB5B5A37D5290DFA72DEF78BF45B44B2A31"
+          },
+          "failed_paths": [
+            "maps/prefabs/misc/terrorist_team_intro_variant2/world_visibility.vvis_c",
+            "panorama/images/econ/set_icons/.vsvg_c",
+            "panorama/images/econ/set_icons/_small_png.vtex_c",
+            "panorama/images/map_icons/screenshots/720p/cs_shelter_png.vtex_c",
+            "panorama/images/map_icons/screenshots/720p/de_boulder_png.vtex_c",
+            "panorama/images/map_icons/screenshots/720p/de_fachwerk_png.vtex_c"
+          ]
+        }
+      },
+      "speed": 1,
+      "acknowledged_seeks": 16
+    },
+    {
+      "native": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-public-external-timing-playback-2000948-v1\\result.json",
+        "bytes": 55522,
+        "sha256": "8F0E45C9653604C672732AF615D904B230B4E1274F70C3263AD6BAE849418816"
+      },
+      "demo": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-public-external-plus-timing-2000948-v1\\timing\\pilot.dem",
+        "bytes": 19031102,
+        "sha256": "E80E308685AF2A66F81ECFEAC45168F67FCFB8B59EA1D9409A5F1885AD1B8EF3"
+      },
+      "logs": {
+        "console": {
+          "log": {
+            "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-public-external-timing-playback-2000948-v1\\console.private.log",
+            "bytes": 106930,
+            "sha256": "9EDF4D310402E8DD5CEBED92AC915F32B027D298FE46FEA167EF055BAB74C537"
+          },
+          "failed_paths": [
+            "maps/prefabs/misc/terrorist_team_intro_variant2/world_visibility.vvis_c",
+            "panorama/images/econ/set_icons/.vsvg_c",
+            "panorama/images/econ/set_icons/_small_png.vtex_c",
+            "panorama/images/map_icons/screenshots/720p/cs_shelter_png.vtex_c",
+            "panorama/images/map_icons/screenshots/720p/de_boulder_png.vtex_c",
+            "panorama/images/map_icons/screenshots/720p/de_fachwerk_png.vtex_c"
+          ]
+        },
+        "netcon": {
+          "log": {
+            "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-public-external-timing-playback-2000948-v1\\netcon.private.log",
+            "bytes": 83994,
+            "sha256": "F509D7FB7C1D455214EDF1C76410CE3495967FFB83A1C70EE92BB8DF11579FEA"
+          },
+          "failed_paths": [
+            "maps/prefabs/misc/terrorist_team_intro_variant2/world_visibility.vvis_c",
+            "panorama/images/econ/set_icons/.vsvg_c",
+            "panorama/images/econ/set_icons/_small_png.vtex_c",
+            "panorama/images/map_icons/screenshots/720p/cs_shelter_png.vtex_c",
+            "panorama/images/map_icons/screenshots/720p/de_boulder_png.vtex_c",
+            "panorama/images/map_icons/screenshots/720p/de_fachwerk_png.vtex_c"
+          ]
+        }
+      },
+      "speed": 8,
+      "acknowledged_seeks": 16
+    },
+    {
+      "native": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-public-external-timing-normal-2000948-v1\\result.json",
+        "bytes": 34719,
+        "sha256": "E45126D45498159590ADAAEAB142674359BE666C7184169BA2D88E95D0D32B3F"
+      },
+      "demo": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-public-external-plus-timing-2000948-v1\\timing\\pilot.dem",
+        "bytes": 19031102,
+        "sha256": "E80E308685AF2A66F81ECFEAC45168F67FCFB8B59EA1D9409A5F1885AD1B8EF3"
+      },
+      "logs": {
+        "console": {
+          "log": {
+            "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-public-external-timing-normal-2000948-v1\\console.private.log",
+            "bytes": 92817,
+            "sha256": "4065CB24A7B6E52217C9675436C8AA9C17DF46D7796AA6CDF6F872A302C334D8"
+          },
+          "failed_paths": [
+            "maps/prefabs/misc/terrorist_team_intro_variant2/world_visibility.vvis_c",
+            "panorama/images/econ/set_icons/.vsvg_c",
+            "panorama/images/econ/set_icons/_small_png.vtex_c",
+            "panorama/images/map_icons/screenshots/720p/cs_shelter_png.vtex_c",
+            "panorama/images/map_icons/screenshots/720p/de_boulder_png.vtex_c",
+            "panorama/images/map_icons/screenshots/720p/de_fachwerk_png.vtex_c"
+          ]
+        },
+        "netcon": {
+          "log": {
+            "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-public-external-timing-normal-2000948-v1\\netcon.private.log",
+            "bytes": 71145,
+            "sha256": "C4FFFDBC703074F1388637581CAAA10B0B3AFDD57D1D68408E847E773F51637B"
+          },
+          "failed_paths": [
+            "maps/prefabs/misc/terrorist_team_intro_variant2/world_visibility.vvis_c",
+            "panorama/images/econ/set_icons/.vsvg_c",
+            "panorama/images/econ/set_icons/_small_png.vtex_c",
+            "panorama/images/map_icons/screenshots/720p/cs_shelter_png.vtex_c",
+            "panorama/images/map_icons/screenshots/720p/de_boulder_png.vtex_c",
+            "panorama/images/map_icons/screenshots/720p/de_fachwerk_png.vtex_c"
+          ]
+        }
+      },
+      "speed": 1,
+      "acknowledged_seeks": 6
+    },
+    {
+      "native": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-bounded-timing-v6-playback-2000948-v1\\result.json",
+        "bytes": 52206,
+        "sha256": "A8EA7D88BA58D2E25C4509957E1A2A540A4C34DA6D32C2910DCEE4414087A523"
+      },
+      "demo": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-bounded-timing-pilot-2000948-v6\\pilot.dem",
+        "bytes": 492544368,
+        "sha256": "EEFA2B13A9FFB93BB14B5B81464904191644C88DC5F1875A10153C31D8C0D5D4"
+      },
+      "logs": {
+        "console": {
+          "log": {
+            "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-bounded-timing-v6-playback-2000948-v1\\console.private.log",
+            "bytes": 126813,
+            "sha256": "27155D643438CDB25F0CA4A7E28DE6DD9347BEFDE2463E3EB52B20660F6222E8"
+          },
+          "failed_paths": [
+            "maps/prefabs/misc/terrorist_team_intro_variant2/world_visibility.vvis_c",
+            "panorama/images/econ/set_icons/.vsvg_c",
+            "panorama/images/econ/set_icons/_small_png.vtex_c",
+            "panorama/images/map_icons/screenshots/720p/cs_shelter_png.vtex_c",
+            "panorama/images/map_icons/screenshots/720p/de_boulder_png.vtex_c",
+            "panorama/images/map_icons/screenshots/720p/de_fachwerk_png.vtex_c"
+          ]
+        },
+        "netcon": {
+          "log": {
+            "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-bounded-timing-v6-playback-2000948-v1\\netcon.private.log",
+            "bytes": 98894,
+            "sha256": "FC75140972DE22B5E6F03361C28B588F6E01E2D0A7DEB8616D67445AF6AD6E01"
+          },
+          "failed_paths": [
+            "maps/prefabs/misc/terrorist_team_intro_variant2/world_visibility.vvis_c",
+            "panorama/images/econ/set_icons/.vsvg_c",
+            "panorama/images/econ/set_icons/_small_png.vtex_c",
+            "panorama/images/map_icons/screenshots/720p/cs_shelter_png.vtex_c",
+            "panorama/images/map_icons/screenshots/720p/de_boulder_png.vtex_c",
+            "panorama/images/map_icons/screenshots/720p/de_fachwerk_png.vtex_c"
+          ]
+        }
+      },
+      "speed": 16,
+      "acknowledged_seeks": 13
+    }
+  ],
+  "genuine_playback_controls": [
+    {
+      "native": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\indirect-render-control-2000948-v1\\result.json",
+        "bytes": 88844,
+        "sha256": "475DB1277085D22886FDAC309F2D068541C18168642028E0802EBD24FAE16FC0"
+      },
+      "demo": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\early-draw-strafe-aim-control-2000946-v6\\source-control.dem",
+        "bytes": 1597123,
+        "sha256": "D0DB059F56E9E90BB6228B98A8D5FAF88D0B27494A2B2255549BFC5504A1A135"
+      },
+      "recording": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\early-draw-strafe-aim-control-2000946-v6\\result.json",
+        "bytes": 785090,
+        "sha256": "EEAEAA3DD64ED84C41B484DB9662FDDAE44D34C4E63C61DBA52F9C018EBED7BA"
+      },
+      "log": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\indirect-render-control-2000948-v1\\netcon.private.log",
+        "bytes": 60348,
+        "sha256": "D5219601A8BD94B0B486ED5A65858D4367FD570A7692F91B81A0E4E51D9A1DFD"
+      },
+      "failed_paths": [
+        "maps/prefabs/misc/terrorist_team_intro_variant2/world_visibility.vvis_c",
+        "panorama/images/econ/set_icons/.vsvg_c",
+        "panorama/images/econ/set_icons/_small_png.vtex_c",
+        "panorama/images/map_icons/screenshots/720p/cs_shelter_png.vtex_c",
+        "panorama/images/map_icons/screenshots/720p/de_boulder_png.vtex_c",
+        "panorama/images/map_icons/screenshots/720p/de_fachwerk_png.vtex_c"
+      ]
+    },
+    {
+      "native": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\genuine-ct-awp-hud-2000948-v1\\result.json",
+        "bytes": 454115,
+        "sha256": "31B721122D0C4714604DE075E89BC64B3C9D2B7E143DE532DD5812424C22EE1C"
+      },
+      "demo": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\genuine-ct-awp-settled-knife-control-2000947-v1\\source-control.dem",
+        "bytes": 508299,
+        "sha256": "D715222FE103D490F54ABF3F9DD0D4CDDCFA33C1A3D81733D57A073BB0119F54"
+      },
+      "recording": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\genuine-ct-awp-settled-knife-control-2000947-v1\\result.json",
+        "bytes": 330940,
+        "sha256": "B6A9BEFF9ECB40FC0601B59ED3ACB9BC797D25CB9C5F4169557184F3304F9437"
+      },
+      "log": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\genuine-ct-awp-hud-2000948-v1\\netcon.private.log",
+        "bytes": 55465,
+        "sha256": "1BDC07DDB4C797F105A8AA950CFA34F80488BD4AFF242E7B0B59FF4E8CF46BE2"
+      },
+      "failed_paths": [
+        "maps/prefabs/misc/terrorist_team_intro_variant2/world_visibility.vvis_c",
+        "panorama/images/econ/set_icons/.vsvg_c",
+        "panorama/images/econ/set_icons/_small_png.vtex_c",
+        "panorama/images/map_icons/screenshots/720p/cs_shelter_png.vtex_c",
+        "panorama/images/map_icons/screenshots/720p/de_boulder_png.vtex_c",
+        "panorama/images/map_icons/screenshots/720p/de_fachwerk_png.vtex_c"
+      ]
+    },
+    {
+      "native": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-tec9-strafe-genuine-playback-2000948-v1\\result.json",
+        "bytes": 2948079,
+        "sha256": "DF9BA3DA5E116446B89FCEF0998A2AFF8D4DF45E8C3642141BAA891940EF787F"
+      },
+      "demo": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-tec9-strafe-genuine-2000948-v2\\source-control.dem",
+        "bytes": 599656,
+        "sha256": "6D0A1636F12973EE4EF786D41596952C9E1B1C61169AA92B65D874A7B7601C20"
+      },
+      "recording": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-tec9-strafe-genuine-2000948-v2\\result.json",
+        "bytes": 178022,
+        "sha256": "76B6B7EE5BDF10431677F1D7301A7083B682DB29F79CFDD3480C321543F81D2B"
+      },
+      "log": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-tec9-strafe-genuine-playback-2000948-v1\\netcon.private.log",
+        "bytes": 75987,
+        "sha256": "E0A2F82D6CA0FC5ADDD5560931E1DD117F4B61CA61DB8F8F902981C07C0B31FC"
+      },
+      "failed_paths": [
+        "maps/prefabs/misc/terrorist_team_intro_variant2/world_visibility.vvis_c",
+        "panorama/images/econ/set_icons/.vsvg_c",
+        "panorama/images/econ/set_icons/_small_png.vtex_c",
+        "panorama/images/map_icons/screenshots/720p/cs_shelter_png.vtex_c",
+        "panorama/images/map_icons/screenshots/720p/de_boulder_png.vtex_c",
+        "panorama/images/map_icons/screenshots/720p/de_fachwerk_png.vtex_c"
+      ]
+    }
+  ],
+  "shared_warning_paths": [
+    "maps/prefabs/misc/terrorist_team_intro_variant2/world_visibility.vvis_c",
+    "panorama/images/econ/set_icons/.vsvg_c",
+    "panorama/images/econ/set_icons/_small_png.vtex_c",
+    "panorama/images/map_icons/screenshots/720p/cs_shelter_png.vtex_c",
+    "panorama/images/map_icons/screenshots/720p/de_boulder_png.vtex_c",
+    "panorama/images/map_icons/screenshots/720p/de_fachwerk_png.vtex_c"
+  ],
+  "shared_warning_profiles_equal": true,
+  "fixed_camera_refusals": [
+    {
+      "native": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\fixed-lighting-r22-2000948-v1\\result.json",
+        "bytes": 11707,
+        "sha256": "6123E602091CEBA5ED45F84001BE347752B808D14B84BEE68EFCD014989BDC9B"
+      },
+      "failure": "Requested spectator camera did not settle",
+      "log": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\fixed-lighting-r22-2000948-v1\\netcon.private.log",
+        "bytes": 81537,
+        "sha256": "DCD2E81F687552ED6965295175A14BAED8D635ECAF607FEE369C2C2458A1D3D9"
+      }
+    },
+    {
+      "native": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\fixed-lighting-r22-2000948-v2\\result.json",
+        "bytes": 11808,
+        "sha256": "8FBE515DAF67E9C1CA69AD7C12DEBC4A3136C51F04EDE08FACF73295EDAE18E7"
+      },
+      "failure": "Requested spectator camera did not settle: ['856.0', '-2389.9', '-361.0', '9.3', '167.4'] versus ['856.0', '-2390.0', '-297.0', '9.3', '167.4']",
+      "log": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\fixed-lighting-r22-2000948-v2\\netcon.private.log",
+        "bytes": 64684,
+        "sha256": "F97107AC25CE5463B0999957365A53D82C9A911991DBB4B9C0A3A9678D5322A9"
+      }
+    },
+    {
+      "native": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\fixed-lighting-r22-2000948-v3\\result.json",
+        "bytes": 11809,
+        "sha256": "5B3DD7CCD88F8AE967EEA977B8B7AEC69423FC4DA15D8FE2767620675959D86E"
+      },
+      "failure": "Requested spectator camera did not settle: ['856.0', '-2389.9', '-361.0', '9.3', '167.4'] versus ['856.0', '-2390.0', '-297.0', '9.3', '167.4']",
+      "log": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\fixed-lighting-r22-2000948-v3\\netcon.private.log",
+        "bytes": 80956,
+        "sha256": "B0799040AC4CA9BF6E14B2532AF9788223F402CD70500020149BD99AB6139159"
+      }
+    },
+    {
+      "native": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\fixed-lighting-r22-2000948-v4\\result.json",
+        "bytes": 11809,
+        "sha256": "129523A84963FAECF714FE79A30B46D051B3470A19ADCA5D863307FFA23F2AEE"
+      },
+      "failure": "Requested spectator camera did not settle: ['856.0', '-2389.9', '-361.0', '9.3', '167.4'] versus ['856.0', '-2390.0', '-297.0', '9.3', '167.4']",
+      "log": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\fixed-lighting-r22-2000948-v4\\netcon.private.log",
+        "bytes": 80136,
+        "sha256": "2812D0D70752B43265686E341CC5219B1C379431BED916E149FECF093CC12EA7"
+      }
+    }
+  ],
+  "frames_saved": 0,
+  "rendered_lighting_qualified": false,
+  "limits": [
+    "The full-match log checks match the common resource-warning paths at each tested speed.",
+    "Free-camera placement failed before any image pair. Current native light-probe field evidence remains separate."
+  ]
+}

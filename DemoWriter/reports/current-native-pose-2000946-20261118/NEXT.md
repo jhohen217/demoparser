@@ -1,3 +1,11 @@
+# Independent held models and current resource warnings on 2000948
+
+The source-plan scene census checks the latest independent 14055 Nuke timing output at labels 17907, 27218, 54567, 130800 and 151457. It confirms the original held handles and current native items for the M9 Bayonet, Five-Seven, AWP, FAMAS and AK-47. Across 2,387 model-scene observations, all 552 sampled resource bindings resolve to named models. No explicit ERROR model, mismatched name, named unbound scene or reader refusal appeared. The owned session used normal prediction, closed cleanly and saved zero frames. Twenty-seven focused tests passed. See `INDEPENDENT_V6_SCENE_BINDINGS_2000948.json`.
+
+Four full traversals cover the continuous-body r22, public external-plus-timing r22 and independent timing output at 1×, 8× and 16×. Each console capture and NetCon log contains the same six unique resource-warning paths as the three genuine Nuke playback controls, including a SourceTV recording from 2000948. No additional path appears on those outputs. See `PUBLIC_TIMING_RESOURCE_WARNING_PARITY_2000948.json`.
+
+The same-camera lighting comparison stopped before measuring pixels. In-eye readback gave the requested camera at tick 636. The roaming commands, including a local-cheats retry, returned a view about 64 units below the requested height. All four owned attempts restored their settings and closed. The prototype remains on Dockcase. The native presentation checks still require a verified rendered camera or equivalent matched SourceTV scene to isolate black props. Broader attachment, animation seams and complete upgrader qualification remain open.
+
 # First-person visibility and native indirect lighting on 2000948
 
 `INDIRECT_RENDER_RESPONSE_2000948.json` records a matched independent Five-Seven check at tick 27218. The converted base produced zero stable first-person layer pixels. Its weapon-timing successor produced 31,180 in two owned runs. Both inputs followed pawn 814, weapon handle 4079806, with the same item identity, sampled native gameplay state and timestamp, and world pawn and weapon bones. The measurement combines the arms and weapon. It verifies this missing layer was restored and leaves the responsible timing field or preceding update undetermined.

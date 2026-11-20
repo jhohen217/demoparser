@@ -1,0 +1,192 @@
+{
+  "schema": "independent-timing-scene-binding-census.2000948.v1",
+  "producer": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\summarize-independent-scene-binding-2000948-v1.py",
+    "bytes": 4100,
+    "sha256": "224EF4C5E8ADEEDA03B719D02C39772443F5AE587E625B814D0AAB88FADD8395"
+  },
+  "source": {
+    "path": "D:\\demoparser\\src\\demoparser_rust\\testdemo\\1-1b284e17-e8de-4644-bf3d-19c705f5a08b.dem",
+    "bytes": 424563984,
+    "sha256": "102D5A6432ECA49C89185B94768B1A139573D17307D3C433FB5BDFE8AB5C0264"
+  },
+  "demo": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-bounded-timing-pilot-2000948-v6\\pilot.dem",
+    "bytes": 492544368,
+    "sha256": "EEFA2B13A9FFB93BB14B5B81464904191644C88DC5F1875A10153C31D8C0D5D4"
+  },
+  "source_plan": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-legacy-reload-v6-probe-plan-2000948-v1\\plan.json",
+    "bytes": 39855,
+    "sha256": "FA535193B9BBD1FC0376850C7F270D628525B5B2A644EFE0E35964CDE99FFF6D"
+  },
+  "installed_client_sha256": "07103341BC9E0AE2C596B2929075C5094CB397D7E370EA00986C720ED72414E1",
+  "native": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-v6-scene-binding-2000948-v1\\result.json",
+    "bytes": 7279524,
+    "sha256": "6A945D5DFD93079ABE4EBA1BBA67028C3553A82798FCADD576300FDD3E1586A8"
+  },
+  "audit": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-v6-scene-binding-2000948-v1\\scene-audit.json",
+    "bytes": 3726,
+    "sha256": "3A349F0DDF1075966C319F6673B5FB1314135A853005B758ACC7A93EC33B49C5"
+  },
+  "held": [
+    {
+      "tick": 17907,
+      "pawn": 941,
+      "weapon_class": "CKnife",
+      "item_definition": 508,
+      "active_handle": 1688475,
+      "weapon_model": "weapons/models/knife/knife_m9/weapon_knife_m9.vmdl"
+    },
+    {
+      "tick": 27218,
+      "pawn": 814,
+      "weapon_class": "CWeaponFiveSeven",
+      "item_definition": 3,
+      "active_handle": 4079806,
+      "weapon_model": "weapons/models/fiveseven/weapon_pist_fiveseven.vmdl"
+    },
+    {
+      "tick": 54567,
+      "pawn": 941,
+      "weapon_class": "CWeaponAWP",
+      "item_definition": 9,
+      "active_handle": 4719333,
+      "weapon_model": "weapons/models/awp/weapon_snip_awp.vmdl"
+    },
+    {
+      "tick": 130800,
+      "pawn": 439,
+      "weapon_class": "CWeaponFamas",
+      "item_definition": 10,
+      "active_handle": 3424951,
+      "weapon_model": "weapons/models/famas/weapon_rif_famas.vmdl"
+    },
+    {
+      "tick": 151457,
+      "pawn": 875,
+      "weapon_class": "CAK47",
+      "item_definition": 7,
+      "active_handle": 164029,
+      "weapon_model": "weapons/models/ak47/weapon_rif_ak47.vmdl"
+    }
+  ],
+  "samples": [
+    {
+      "requested_tick": 17907,
+      "actual_paused_label": 17907,
+      "census_present": true,
+      "paired_equal": true,
+      "entity_records_examined": 1026,
+      "base_entity_roots": 1026,
+      "scenes_visited": 1026,
+      "model_scenes": 478,
+      "unique_bindings": 114,
+      "named_bindings": 114,
+      "unresolved_bindings": [],
+      "anonymous_or_error_bindings": [],
+      "explicit_error_names": [],
+      "named_unbound_scenes": [],
+      "declared_resolved_name_mismatches": [],
+      "invalid_model_bone_counts": [],
+      "refusal_count": 0,
+      "refusals": [],
+      "passed": true
+    },
+    {
+      "requested_tick": 27218,
+      "actual_paused_label": 27218,
+      "census_present": true,
+      "paired_equal": true,
+      "entity_records_examined": 1049,
+      "base_entity_roots": 1049,
+      "scenes_visited": 1049,
+      "model_scenes": 501,
+      "unique_bindings": 114,
+      "named_bindings": 114,
+      "unresolved_bindings": [],
+      "anonymous_or_error_bindings": [],
+      "explicit_error_names": [],
+      "named_unbound_scenes": [],
+      "declared_resolved_name_mismatches": [],
+      "invalid_model_bone_counts": [],
+      "refusal_count": 0,
+      "refusals": [],
+      "passed": true
+    },
+    {
+      "requested_tick": 54567,
+      "actual_paused_label": 54567,
+      "census_present": true,
+      "paired_equal": true,
+      "entity_records_examined": 1018,
+      "base_entity_roots": 1018,
+      "scenes_visited": 1018,
+      "model_scenes": 470,
+      "unique_bindings": 113,
+      "named_bindings": 113,
+      "unresolved_bindings": [],
+      "anonymous_or_error_bindings": [],
+      "explicit_error_names": [],
+      "named_unbound_scenes": [],
+      "declared_resolved_name_mismatches": [],
+      "invalid_model_bone_counts": [],
+      "refusal_count": 0,
+      "refusals": [],
+      "passed": true
+    },
+    {
+      "requested_tick": 130800,
+      "actual_paused_label": 130800,
+      "census_present": true,
+      "paired_equal": true,
+      "entity_records_examined": 1036,
+      "base_entity_roots": 1036,
+      "scenes_visited": 1036,
+      "model_scenes": 488,
+      "unique_bindings": 107,
+      "named_bindings": 107,
+      "unresolved_bindings": [],
+      "anonymous_or_error_bindings": [],
+      "explicit_error_names": [],
+      "named_unbound_scenes": [],
+      "declared_resolved_name_mismatches": [],
+      "invalid_model_bone_counts": [],
+      "refusal_count": 0,
+      "refusals": [],
+      "passed": true
+    },
+    {
+      "requested_tick": 151457,
+      "actual_paused_label": 151457,
+      "census_present": true,
+      "paired_equal": true,
+      "entity_records_examined": 1000,
+      "base_entity_roots": 1000,
+      "scenes_visited": 1000,
+      "model_scenes": 450,
+      "unique_bindings": 104,
+      "named_bindings": 104,
+      "unresolved_bindings": [],
+      "anonymous_or_error_bindings": [],
+      "explicit_error_names": [],
+      "named_unbound_scenes": [],
+      "declared_resolved_name_mismatches": [],
+      "invalid_model_bone_counts": [],
+      "refusal_count": 0,
+      "refusals": [],
+      "passed": true
+    }
+  ],
+  "frames_saved": 0,
+  "normal_prediction": 1,
+  "total_model_observations": 2387,
+  "total_named_bindings": 552,
+  "all_paired_censuses_passed": true,
+  "full_match_renderer_qualified": false,
+  "dark_props_qualified": false,
+  "conversion_qualified": false,
+  "promoted": false
+}
