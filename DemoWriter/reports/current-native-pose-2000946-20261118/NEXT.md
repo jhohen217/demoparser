@@ -1,3 +1,11 @@
+# Continuous weapon timing on CS2 2000948
+
+The installed idle driver matches the retained instruction shapes in six checked regions. The comparison checks operands, branch destinations and the four referenced float constants, with relocated RIP displacements and direct calls masked. A fresh 2000948 AWP recording establishes the 0.3-second scope input cooldown from five observations. A separate recording matches the complete timing vectors and gameplay state on all 831 checked ticks, including three scope inputs and two shots confirmed scoped in the source snapshots. See `WEAPON_TIMING_PROFILE_2000948.json`.
+
+The rebuilt r22 source trace covers 41,523 of 41,679 living actor-ticks. The 156 gaps comprise 95 opening knife ticks, 55 opening transient ticks, and six switch ticks with unknown outgoing context. The timing writer can now bind the public conversion by original identity, recorded network clock and the exact order of ordinary and checkpoint frames. Tick 3841 contains both frame kinds, so their separate restore paths are preserved.
+
+---
+
 # Source-derived Five-Seven timing on CS2 2000948
 
 An isolated 24-byte `m_networkAnimTiming` vector restores the first-person layer at independent Nuke tick 27218. The same source pawn, Five-Seven item 3, in-eye camera, paused tick, and prediction mode 1 produce 62 toggle-dependent pixels on the baseline and 44,104 on the trial. Repeat-enabled variation is 473 and 84 pixels respectively. The measured HUD weapon-to-arm relation still differs from exact alignment, so weapon-only visibility and correct attachment remain open.

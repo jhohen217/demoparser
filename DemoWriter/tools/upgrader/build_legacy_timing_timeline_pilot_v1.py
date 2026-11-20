@@ -16,7 +16,7 @@ from .current_toolset_v1 import Toolset
 from .demo_file_io_v1 import pin_demo
 from .dockcase_output_path_v1 import fresh_directory
 from .extract_legacy_action_intents_v1 import scalar, path_map
-from .external_cs2_upgrader_v1 import wire, source_weapon_events
+from .external_cs2_upgrader_v1 import one_field, payload, wire, source_weapon_events
 from .plan_source_weapon_probes_v1 import class_and_packet_index
 from .prove_source_draw_timing_v1 import timing_field
 from .build_viewmodel_draw_timing_v1 import f32
@@ -70,12 +70,52 @@ def reset_disposition(requesters,owners,*,source_override):
     return 'restore_base'
 
 
+def verify_timing_packets(data, signals):
+    """Verify the timing clock and checkpoints before using another conversion as the base."""
+    observed = []
+    for frame in wire.frames(data):
+        kind, tick = frame[1] & ~64, frame[2]
+        if kind not in (7, 13) or tick <= 0:
+            continue
+        packet = one_field(payload(frame), 2) if kind == 13 else payload(frame)
+        clocks = [value for msg, body, _, _ in wire.messages(one_field(packet, 3)) if msg == 4
+                  for tag, encoding, value, _ in wire.fields(body) if tag == 1 and encoding == 0]
+        io.require(clocks == [signals['origin'] + tick], 'Target network clock differs at tick '+str(tick))
+        observed.append((kind, tick))
+    io.require([tick for kind, tick in observed if kind == 13] == signals['checkpoints'],
+               'Target checkpoint labels differ from the original timing signals')
+    io.require(len(set(observed)) == len(observed)
+               and list(dict.fromkeys(tick for _, tick in observed)) == signals['observed_ticks'],
+               'Target positive packet labels differ from the original timing signals')
+    return observed
+
+
+def external_timing_base(receipt, signals):
+    io.require(receipt['schema'] == 'external-cs2-upgrade.v1'
+               and receipt['source'] == signals['source']
+               and receipt['status'] == 'OFFLINE_CHECKED_CANDIDATE'
+               and receipt['events']['identical_order_and_values']
+               and receipt['structural']['exit_code'] == receipt['packet_roundtrip']['exit_code'] == 0,
+               'Checked public upgrade output for the same original required')
+    base = receipt['output']
+    io.require(pin_demo(base['path']) == base, 'Public upgrade output changed')
+    with Path(signals['source']['path']).open('rb') as stream, mmap.mmap(stream.fileno(), 0, access=mmap.ACCESS_READ) as data:
+        original_order = verify_timing_packets(data, signals)
+    with Path(base['path']).open('rb') as stream, mmap.mmap(stream.fileno(), 0, access=mmap.ACCESS_READ) as data:
+        io.require(verify_timing_packets(data, signals) == original_order,
+                   'Target ordinary and checkpoint frame order differs')
+    return base
+
+
 def main(argv=None):
     p=argparse.ArgumentParser(description=__doc__,allow_abbrev=False)
     for key in ('trace','writer','out'): p.add_argument('--'+key,type=Path,required=True)
     p.add_argument('--writer-sha256',required=True)
-    p.add_argument('--rebuilt-base-receipt', type=Path,
-                   help='Use a checked continuous-body rebuild as the timing target')
+    bases = p.add_mutually_exclusive_group()
+    bases.add_argument('--rebuilt-base-receipt', type=Path,
+                       help='Use a checked continuous-body rebuild as the timing target')
+    bases.add_argument('--external-base-receipt', type=Path,
+                       help='Use a checked public conversion of the same original demo')
     p.add_argument('--reference-timing-receipt', type=Path,
                    help='Bind a retained timing trace to the audited run that consumed it')
     a=p.parse_args(argv); fresh_directory(a.out)
@@ -100,6 +140,7 @@ def main(argv=None):
     io.require(ir == signals['intents'], 'Intents changed')
     base = intents['candidate']
     rebuilt_receipt = None
+    external_receipt = None
     if a.rebuilt_base_receipt is not None:
         rebuilt_receipt, rebuilt = io.document(a.rebuilt_base_receipt)
         io.require(rebuilt['schema'] == 'continuous-body-model-base.v1'
@@ -108,6 +149,9 @@ def main(argv=None):
                    and rebuilt['packet_envelope_matches_original_timing_base'],
                    'Rebuilt base must bind the same original timeline')
         base = rebuilt['output']
+    elif a.external_base_receipt is not None:
+        external_receipt, external = io.document(a.external_base_receipt)
+        base = external_timing_base(external, signals)
     io.require(pin_demo(base['path']) == base, 'Base changed')
     writer = io.pin(a.writer); io.require(writer['sha256'] == a.writer_sha256.upper(), 'Exact reviewed writer required')
     tools = Toolset(); classes, _ = class_and_packet_index(base['path'])
@@ -286,7 +330,8 @@ def main(argv=None):
                 io.require(x[1]&~64 in (7,13), 'Non-entity packet changed')
                 changed.append(x[2])
     tools.check_unchanged()
-    io.require(pin_demo(base['path'])==base and io.pin(a.writer)==writer, 'Input changed')
+    io.require(pin_demo(base['path'])==base and io.pin(a.writer)==writer
+               and pin_demo(trace['source']['path'])==trace['source'], 'Input changed')
     if rebuilt_receipt is not None:
         io.require(io.pin(a.rebuilt_base_receipt) == rebuilt_receipt, 'Rebuilt base receipt changed')
     report=dict(schema='source-built-timing-timeline-pilot.v1',producer=io.pin(__file__),trace=tr,source=trace['source'],base=base,
@@ -303,6 +348,9 @@ def main(argv=None):
         fallback_ticks_qualified=False,native_qualified=False,usable_whole_match=False,conversion_qualified=False,promoted=False)
     if rebuilt_receipt is not None:
         report['rebuilt_base_receipt'] = rebuilt_receipt
+    if external_receipt is not None:
+        io.require(io.pin(a.external_base_receipt) == external_receipt, 'Public upgrade receipt changed')
+        report['external_base_receipt'] = external_receipt
     if prior_ref is not None:
         io.require(io.pin(a.reference_timing_receipt) == prior_ref, 'Reference timing receipt changed')
         report['reference_timing_receipt'] = prior_ref

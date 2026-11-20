@@ -1,12 +1,42 @@
 import unittest
 import io
 import json
-from .build_legacy_timing_timeline_pilot_v1 import timeline,Lifetimes,reset_disposition
+from bitarray.util import int2ba
+from .build_legacy_timing_timeline_pilot_v1 import timeline,Lifetimes,reset_disposition,verify_timing_packets,wire
 from .stream_entity_audit_v1 import rows
 from .current_capture_2000939.follow_observer_target_v1 import follow
 
 
 class TimelinePilotTests(unittest.TestCase):
+    def test_rebased_output_requires_exact_packet_clock_and_checkpoint_layout(self):
+        def field(tag, data):
+            return wire.encvar((tag << 3) | 2) + wire.encvar(len(data)) + data
+
+        def packet(kind, tick, server_tick):
+            clock = b'\x08' + wire.encvar(server_tick)
+            stream = int2ba(4, length=6, endian='little')
+            stream.frombytes(wire.encvar(len(clock)) + clock)
+            data = field(3, stream.tobytes())
+            if kind == 13:
+                data = field(2, data)
+            return wire.encvar(kind) + wire.encvar(tick) + wire.encvar(len(data)) + data
+
+        header = b'PBDEMS2\0' + bytes(8)
+        signals = dict(origin=900, checkpoints=[1], observed_ticks=[1, 3])
+        opening = packet(13, 1, 901)
+        later = packet(7, 3, 903)
+        verify_timing_packets(header + opening + later, signals)
+        with self.assertRaisesRegex(ValueError, 'network clock'):
+            verify_timing_packets(header + opening + packet(7, 3, 904), signals)
+        with self.assertRaisesRegex(ValueError, 'checkpoint labels'):
+            verify_timing_packets(header + packet(7, 1, 901) + later, signals)
+        for alternate in (later + opening, opening + later + later, opening):
+            with self.assertRaisesRegex(ValueError, 'packet labels'):
+                verify_timing_packets(header + alternate, signals)
+        shared = dict(signals, checkpoints=[1, 3])
+        self.assertEqual(verify_timing_packets(header + opening + later + packet(13, 3, 903), shared),
+                         [(13, 1), (7, 3), (13, 3)])
+
     def test_old_owner_reset_does_not_clobber_the_current_owners_weapon(self):
         self.assertEqual(reset_disposition({152},{213},source_override=True),'skip_transferred_owner')
         self.assertEqual(reset_disposition({152},{213},source_override=False),'skip_transferred_owner')

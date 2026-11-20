@@ -6,6 +6,7 @@ import sys
 
 from ..current_capture_2000938 import destination_dockcase_v1 as io
 from .capture_readonly_pose_step_2000946_v4 import main as capture
+from .owned_demo_prediction_2000947_v1 import Control
 from .readonly_hud_pose_2000948_v1 import hud_pose_links
 from .readonly_observer_modes_2000948_v1 import validate_observer_modes
 from .readonly_pose_2000948_v1 import OwnedReader
@@ -24,6 +25,7 @@ def main(argv=None):
     parser.add_argument('--only-pawn', type=int)
     parser.add_argument('--ticks', type=int, nargs='+', required=True)
     parser.add_argument('--hud-render-components', action='store_true')
+    parser.add_argument('--window-viewmodel', action='store_true', help='Measure visible in-eye viewmodel pixels in RAM')
     selected = parser.parse_args(args)
     io.require(bool(selected.demo) == bool(selected.sha256) and 1 <= len(set(selected.ticks)) == len(selected.ticks) <= 4,
                'Pin the r22 candidate and select at most four unique paused labels')
@@ -43,12 +45,21 @@ def main(argv=None):
         from .readonly_hud_render_component_2000948_v1 import PROFILE, hud_render_pose_links
         hud_reader = hud_render_pose_links
         dependencies += [here/'readonly_hud_render_component_2000948_v1.py', PROFILE]
-    forwarded = [arg for arg in args if arg != '--hud-render-components']
-    return capture(forwarded + ['--observer-modes', '2', '3', '--hud-pose-links', '--paired-owner-inventory',
+    paused_render_probe = None
+    if selected.window_viewmodel:
+        from .readonly_viewmodel_window_2000948_v1 import paused_viewmodel
+        paused_render_probe = paused_viewmodel
+        dependencies += [here/name for name in ('readonly_viewmodel_window_2000948_v1.py', 'owned_window_pixels_v1.py',
+                                               'owned_frame_time_2000943_v1.py', 'owned_demo_prediction_2000947_v1.py')]
+    modes = ['2'] if selected.window_viewmodel else ['2', '3']
+    forwarded = [arg for arg in args if arg not in ('--hud-render-components', '--window-viewmodel')]
+    return capture(forwarded + ['--observer-modes', *modes, '--hud-pose-links', '--paired-owner-inventory',
                           '--exact-seek', '--fast', '--fps-limit', '30'],
                    reader_class=OwnedReader, observer_validator=validate_observer_modes,
                    capture_family='2000948', adapter_source=Path(__file__), adapter_dependencies=dependencies,
-                   recording_validator=validate, task_readers={'hud': hud_reader})
+                   recording_validator=validate, task_readers={'hud': hud_reader},
+                   console_control=Control(1) if selected.window_viewmodel else None,
+                   paused_render_probe=paused_render_probe)
 
 
 if __name__ == '__main__':
