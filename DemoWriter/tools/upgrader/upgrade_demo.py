@@ -9,6 +9,7 @@ Airtight contract (UPGRADER_DESIGN.md, goal U):
 * a stage that is not built yet, or that needs a native CS2 run this invocation is not authorized to make, stops the
   run with status 'stopped' and the exact stage name - never a partial file presented as a result;
 * the legacy default route uses Dockcase scratch and retains its original target contract;
+* --weapon-timing composes the checked Nuke conversion base and source weapon timing on Dockcase.
 * --dockcase-source-preflight writes source-preparation scratch on D: and does not promote a demo.
 * --dockcase-source-movement-edges reports recorded movement-edge evidence without synthesizing input.
 * --dockcase-known-usercmd-window extracts known source command fields for investigation, not native execution.
@@ -25,9 +26,11 @@ from __future__ import annotations
 # Dispatch before importing legacy survey/executor modules, including for --help.
 if __name__ == '__main__':
     import sys as _current_sys
-    if '--external-upgrader' in _current_sys.argv[1:]:
+    _public_routes = ('--external-upgrader', '--weapon-timing')
+    _chosen = [arg for arg in _current_sys.argv[1:] if arg in _public_routes]
+    if _chosen:
         from pathlib import Path as _external_path
-        if _current_sys.argv[1:].count('--external-upgrader') != 1 or any(
+        if len(_chosen) != 1 or any(
                 x.startswith('--dockcase-') or x == '--current-closed-products' for x in _current_sys.argv[1:]):
             raise SystemExit('Choose exactly one conversion route')
         _external_root = _external_path(__file__).resolve().parents[2]
@@ -37,10 +40,13 @@ if __name__ == '__main__':
             _external_deps = _external_root.parent / '.scratch' / 'demo-upgrader' / 'python-deps-py312-v1'
             if _external_deps.is_dir():
                 _current_sys.path.insert(0, str(_external_deps))
-        from tools.upgrader.external_cs2_upgrader_v1 import main as _external_main
+        if _chosen[0] == '--weapon-timing':
+            from tools.upgrader.upgrade_weapon_timing_v1 import main as _public_main
+        else:
+            from tools.upgrader.external_cs2_upgrader_v1 import main as _public_main
         _external_args = _current_sys.argv[1:]
-        _external_args.remove('--external-upgrader')
-        raise SystemExit(_external_main(_external_args))
+        _external_args.remove(_chosen[0])
+        raise SystemExit(_public_main(_external_args))
     _motion_routes = ('--dockcase-source-motion-composite', '--dockcase-source-motion-overlap')
     if sum(_current_sys.argv[1:].count(route) for route in _motion_routes) > 1:
         raise SystemExit('Choose exactly one source motion route')

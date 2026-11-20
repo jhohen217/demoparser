@@ -1,0 +1,200 @@
+"""Build and audit source-derived weapon timing for a legacy Nuke conversion."""
+
+import argparse
+import json
+import mmap
+from pathlib import Path
+import subprocess
+import sys
+
+from . import build_legacy_timing_timeline_pilot_v1 as timeline
+from . import build_legacy_timing_trace_v1 as trace_builder
+from . import extract_legacy_action_intents_v1 as intents_builder
+from . import extract_legacy_timing_signals_v1 as signals_builder
+from . import external_cs2_upgrader_v1 as external
+from .current_capture_2000938 import destination_dockcase_v1 as io
+from .current_toolset_v1 import Toolset
+from .demo_file_io_v1 import pin_demo
+from .dockcase_output_path_v1 import fresh_directory
+
+
+TOOL_ROOT = io.SCRATCH / 'cargo-network-reader-v1/release'
+TIMING_TOOLS = {
+    'writer': ('schedule-entity-fields-indexed.exe', 'C69781FA33B293723D55C7651F77386D0537D28B3E1639C78947F45306B47750'),
+    'resident-auditor': ('stream-resident-entity-fields.exe', '4A7153A7E555A4D90A04FB102260D1E9245CBB65ECDDA572FF0F28EB6C2663F6'),
+    'schema-reader': ('demo-writer.exe', '491EA220D004EE3143D7B46677A659D3FD798C462E8BE87D60A70205076E2C30'),
+}
+
+
+def source_identity(path):
+    source = pin_demo(path)
+    with path.open('rb') as stream, mmap.mmap(stream.fileno(), 0, access=mmap.ACCESS_READ) as data:
+        header = next((external.payload(frame) for frame in external.wire.frames(data) if frame[1] & ~64 == 1), b'')
+    fields = {number: value for number, _, value, _ in external.wire.fields(header)}
+    io.require((fields.get(2), fields.get(5), fields.get(13)) == (14055, b'de_nuke', 10231),
+               'Weapon timing requires a protocol 14055, demo header 10231 de_nuke source')
+    return source
+
+
+def checked_trace(path, source, tools):
+    trace_ref, trace = io.document(path)
+    io.require(trace.get('schema') == 'legacy-built-timing-trace.v1' and trace.get('source') == source
+               and trace.get('producer') == io.pin(Path(trace_builder.__file__)),
+               'A current timing trace for this exact source is required')
+    signal_ref, signals = io.document(trace['signals']['path'], maximum=timeline.SOURCE_TIMING_JSON_LIMIT)
+    intents_ref, intents = io.document(signals['intents']['path'], maximum=timeline.SOURCE_TIMING_JSON_LIMIT)
+    io.require(signal_ref == trace['signals'] and signals.get('source') == source
+               and intents_ref == signals['intents'] and intents.get('source') == source,
+               'Source timing dependencies differ')
+    io.require(intents['extra_tools'].get('schema_reader') == tools['schema-reader'],
+               'The reviewed serializer reader must be bound to the trace')
+    actor_handles = [row['actor']['pawn_wire'] for row in trace['actors']]
+    signal_handles = {row['actor']['pawn_wire'] for row in signals['actors']}
+    io.require(len(actor_handles) == len(signal_handles) and set(actor_handles) == signal_handles,
+               'The weapon timing trace must cover the full source roster')
+    vpk = trace['item_catalog']['vpk']
+    io.require(trace['resource_bank']['environment']['vpk'] == vpk and io.pin(vpk['path']) == vpk,
+               'Installed timing assets differ from the trace')
+    return trace_ref, signals
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
+    parser.add_argument('demo', type=Path, help='Original 14055/10231 de_nuke demo')
+    parser.add_argument('--out', type=Path, required=True)
+    parser.add_argument('--base-receipt', type=Path, help='Reuse a checked base for this source')
+    parser.add_argument('--exe', type=Path, help='External converter for a fresh base')
+    parser.add_argument('--threads', type=int, help='External converter threads for a fresh base')
+    parser.add_argument('--timing-trace', type=Path, help='Reuse a checked source timing trace')
+    parser.add_argument('--resource-bank', type=Path, help='Installed animation cache for fresh timing extraction')
+    parser.add_argument('--exporter', type=Path, help='GraphJson exporter DLL for fresh timing extraction')
+    parser.add_argument('--vrf-library', type=Path, help='Directory containing the VRF DLLs for fresh extraction')
+    args = parser.parse_args(argv)
+    if args.base_receipt and (args.exe is not None or args.threads is not None):
+        parser.error('--exe and --threads apply only when building a fresh base')
+    trace_assets = (args.resource_bank, args.exporter, args.vrf_library)
+    if args.timing_trace and any(trace_assets):
+        parser.error('Choose a retained --timing-trace or the three fresh extraction arguments')
+    if not args.timing_trace and not all(trace_assets):
+        parser.error('Fresh extraction requires --resource-bank, --exporter, and --vrf-library')
+    if args.vrf_library is not None and not all(
+            (args.vrf_library / name).is_file() for name in ('ValveResourceFormat.dll', 'ValveKeyValue.dll')):
+        parser.error('--vrf-library must be the directory containing ValveResourceFormat.dll and ValveKeyValue.dll')
+    if args.threads is not None and not 1 <= args.threads <= 16:
+        parser.error('--threads must be between 1 and 16')
+    fresh_directory(args.out)
+    source = source_identity(args.demo)
+    tools = {name: io.pin(TOOL_ROOT / file) for name, (file, _) in TIMING_TOOLS.items()}
+    io.require(all(tools[name]['sha256'] == digest for name, (_, digest) in TIMING_TOOLS.items()),
+               'Installed timing tool binaries differ from the reviewed build')
+    if args.timing_trace:
+        trace_ref, signals = checked_trace(args.timing_trace, source, tools)
+    if args.base_receipt:
+        base_ref, base_receipt = io.document(args.base_receipt)
+        io.require(base_receipt.get('source') == source
+                   and base_receipt.get('status') == 'OFFLINE_CHECKED_CANDIDATE',
+                   'A checked base for this exact source is required')
+        if args.timing_trace:
+            timeline.external_timing_base(base_receipt, signals)
+    args.out.mkdir()
+    path = args.out / 'upgrade-receipt.json'
+    receipt = dict(schema='weapon-timing-upgrade.v1', source=source, producer=io.pin(__file__),
+                   tools=tools, stages={}, status='RUNNING', conversion_qualified=False,
+                   native_playback_qualified=False, promoted=False)
+
+    def save():
+        temp = path.with_suffix('.tmp')
+        temp.write_text(json.dumps(receipt, indent=2, allow_nan=False)+'\n', encoding='utf8')
+        temp.replace(path)
+
+    def invoke(stage, handler, options, manifest):
+        receipt['stage'] = stage
+        receipt['stages'][stage] = dict(producer=io.pin(handler.__code__.co_filename), arguments=options)
+        save()
+        io.require(handler(options) in (None, 0), stage+' failed')
+        ref, record = io.document(manifest, maximum=timeline.SOURCE_TIMING_JSON_LIMIT)
+        receipt['stages'][stage]['receipt'] = ref
+        save()
+        return ref, record
+
+    def tool_args(*names):
+        return [part for name in names
+                for part in ('--'+name, tools[name]['path'], '--'+name+'-sha256', tools[name]['sha256'])]
+
+    try:
+        if not args.base_receipt:
+            base_dir = args.out / 'base'
+            options = [source['path'], '--out', str(base_dir)]
+            if args.exe is not None:
+                options.extend(['--exe', str(args.exe)])
+            if args.threads is not None:
+                options.extend(['--threads', str(args.threads)])
+            base_ref, base_receipt = invoke('base', external.main, options, base_dir/'receipt.json')
+        receipt['base_receipt'] = base_ref
+        if not args.timing_trace:
+            intents_dir = args.out / 'source-intents'
+            signals_dir = args.out / 'source-signals'
+            trace_dir = args.out / 'source-timing'
+            invoke('source-intents', intents_builder.main,
+                   ['--source', source['path'], '--out', str(intents_dir),
+                    *tool_args('resident-auditor', 'schema-reader')], intents_dir/'intents.json')
+            invoke('source-signals', signals_builder.main,
+                   ['--intents', str(intents_dir/'intents.json'), '--out', str(signals_dir),
+                    *tool_args('resident-auditor')], signals_dir/'signals.json')
+            invoke('source-timing', trace_builder.main,
+                   ['--signals', str(signals_dir/'signals.json'), '--out', str(trace_dir),
+                    '--resource-bank', str(args.resource_bank), '--exporter', str(args.exporter),
+                    '--vrf-library', str(args.vrf_library)], trace_dir/'trace.json')
+            trace_ref, _ = checked_trace(trace_dir/'trace.json', source, tools)
+        receipt['timing_trace'] = trace_ref
+        timing = args.out / 'timing'
+        timing_ref, result = invoke('apply-timing', timeline.main, [
+            '--trace', trace_ref['path'], '--out', str(timing), '--bounded-schedule',
+            '--external-base-receipt', base_ref['path'], *tool_args('writer', 'resident-auditor'),
+        ], timing/'pilot.json')
+        receipt['stage'] = 'verify'
+        save()
+        output = result['output']
+        io.require(result['source'] == source and result['base'] == base_receipt['output']
+                   and result['external_base_receipt'] == base_ref and result['trace'] == trace_ref
+                   and result['original_events_unchanged'] and result['resident_written_fields_verified'] > 0
+                   and result['schedule_retired'] and result['temporary_raw_exports_retired']
+                   and Path(output['path']) == timing/'pilot.dem' and pin_demo(output['path']) == output,
+                   'The applied timing receipt differs from its verified inputs')
+        toolset = Toolset()
+        checks = {}
+        reader = str(toolset.tool('demo-writer'))
+        for name, command in (
+            ('structural', [reader, 'verify', output['path']]),
+            ('packet_roundtrip', [reader, 'roundtrip', '--limit', '100000000', '--include-full-packets',
+                                  output['path']]),
+            ('light_probe_binding', [sys.executable, str(Path(__file__).with_name('validate_light_probe_binding_v1.py')),
+                                     output['path'], '--sha256', output['sha256']]),
+        ):
+            run = subprocess.run(command, capture_output=True, timeout=300)
+            log = args.out/(name+'.log')
+            log.write_bytes(run.stdout + run.stderr)
+            checks[name] = dict(command=command, exit_code=run.returncode, log=io.pin(log))
+            receipt['verification'] = checks
+            save()
+            io.require(run.returncode == 0, name+' failed; see '+log.name)
+        toolset.check_unchanged()
+        io.require(pin_demo(args.demo) == source and io.pin(base_ref['path']) == base_ref
+                   and io.pin(trace_ref['path']) == trace_ref and io.pin(timing_ref['path']) == timing_ref
+                   and pin_demo(output['path']) == output, 'Weapon timing input or output changed')
+        receipt.update(status='OFFLINE_CHECKED_CANDIDATE', output=output, stage='complete',
+                       timing=result['logical_counts'], gap_reasons=result['gap_reasons'],
+                       observed_timing_actor_ticks=result['observed_built_actor_ticks'],
+                       preserved_events=result['original_event_count'],
+                       resident_fields_verified=result['resident_written_fields_verified'])
+        save()
+    except Exception as error:
+        receipt.update(status='FAILED', error=str(error))
+        save()
+        parser.exit(1, f'Weapon timing failed at {receipt["stage"]}: {error}\n')
+    print(json.dumps(dict(receipt=io.pin(path), output=receipt['output'], status=receipt['status'])))
+    return 0
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

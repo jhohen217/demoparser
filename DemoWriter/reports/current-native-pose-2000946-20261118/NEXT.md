@@ -1,3 +1,19 @@
+# Public weapon timing route
+
+`upgrade_demo.py --weapon-timing` now chains checked Nuke conversion, source timing reconstruction, bounded packet writes and final readback. It accepts an existing checked base via `--base-receipt` or builds one with the existing converter. Supply the animation cache, GraphJson DLL and VRF DLL directory to derive a trace from the original match. Supply `--timing-trace` to reuse an exact trace with the same source roster and installed assets.
+
+```powershell
+python -B D:/demoparser/DemoWriter/tools/upgrader/upgrade_demo.py --weapon-timing $original --timing-trace $trace --out $freshDockcaseDirectory
+```
+
+The route writes an `upgrade-receipt.json` with stage results, event totals, verified fields and remaining timing gaps. Successful offline runs point to `timing/pilot.dem` after structural, packet round-trip and ambient-cube schema checks. Native playback and promotion remain separate checks. The earlier public converter still works with `--external-upgrader`.
+
+Fresh extraction on the checked continuous-body r22 base reproduces all ten actor payloads and the exact demo previously played through at 1×. A separate run builds a fresh external base and applies the retained trace. It reaches the end on 2000948 at 8× and 1×, with 16 and six seek-and-resume checks respectively. Both public r22 paths read back 216,766 timing fields and preserve all 768 events.
+
+The independent full match reproduces the prior v6 demo by SHA-256. Its CLI run reads back 6,899,263 timing fields and 1,882,210 complete resident vectors, preserves all 19,885 events and checks all 188,282 packet round-trips. The prior native playback of the same bytes reached the end at 16× and passed 13 seek-and-resume checks. Thirty-three focused tests pass. The owned clients close with zero frames saved. The retention receipt records the seven byte-identical copies removed and their canonical paths. See `PUBLIC_WEAPON_TIMING_2000948.json`.
+
+---
+
 # r22 Tec-9 locomotion phase on CS2 2000948
 
 Three audited test copies vary the locomotion phase, clip bank or both at publications 3467–3468. Each changes two delta packets and preserves the overlay, all other recipe bits and all 768 events. At display labels 3467–3468, the rebuilt demo measures 9.84 units. Carrying the old phase forward at its observed 1024-count stride measures 3.98 and 4.05 units over two repeats. Holding the knife clips with the reset preserved measures 10.01 units. Changing both measures 3.99 units. The phase-only runs remain at or below 4.05 units through label 3476, after the original recipe resumes.

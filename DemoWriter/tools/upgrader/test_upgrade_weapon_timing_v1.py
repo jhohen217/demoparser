@@ -1,0 +1,56 @@
+"""Exercise the public timing route without starting a native client."""
+
+from pathlib import Path
+import subprocess
+import sys
+import unittest
+
+
+ENTRY = Path(__file__).with_name('upgrade_demo.py')
+
+
+def invoke(*args):
+    return subprocess.run([sys.executable, str(ENTRY), '--weapon-timing', *args],
+                          capture_output=True, text=True, timeout=30)
+
+
+class PublicWeaponTiming(unittest.TestCase):
+    def test_public_help(self):
+        result = invoke('--help')
+        self.assertEqual(result.returncode, 0, result.stderr)
+        for option in ('--base-receipt', '--timing-trace', '--resource-bank', '--vrf-library'):
+            self.assertIn(option, result.stdout)
+
+    def test_conflicting_routes(self):
+        for other in ('--external-upgrader', '--weapon-timing', '--dockcase-current-base-2000942'):
+            with self.subTest(route=other):
+                result = invoke(other, '--help')
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn('Choose exactly one', result.stderr)
+
+    def test_trace_modes_are_exclusive(self):
+        result = invoke('old.dem', '--out', 'candidate', '--timing-trace', 'trace.json',
+                        '--resource-bank', 'animations')
+        self.assertEqual(result.returncode, 2)
+        self.assertIn('Choose a retained --timing-trace', result.stderr)
+
+    def test_fresh_extraction_requires_all_its_inputs(self):
+        result = invoke('old.dem', '--out', 'candidate', '--resource-bank', 'animations')
+        self.assertEqual(result.returncode, 2)
+        self.assertIn('Fresh extraction requires', result.stderr)
+
+    def test_vrf_argument_requires_the_dll_directory(self):
+        result = invoke('old.dem', '--out', 'candidate', '--resource-bank', 'animations',
+                        '--exporter', 'GraphJson.dll', '--vrf-library', 'ValveResourceFormat.dll')
+        self.assertEqual(result.returncode, 2)
+        self.assertIn('must be the directory', result.stderr)
+
+    def test_base_options_cannot_be_ignored(self):
+        result = invoke('old.dem', '--out', 'candidate', '--timing-trace', 'trace.json',
+                        '--base-receipt', 'base.json', '--threads', '4')
+        self.assertEqual(result.returncode, 2)
+        self.assertIn('apply only when building a fresh base', result.stderr)
+
+
+if __name__ == '__main__':
+    unittest.main()

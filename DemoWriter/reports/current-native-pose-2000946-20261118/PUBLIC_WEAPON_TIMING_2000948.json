@@ -1,0 +1,222 @@
+{
+  "schema": "public-weapon-timing-evidence.2000948.v1",
+  "producer": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\summarize-public-weapon-timing-2000948-v1.py",
+    "bytes": 5336,
+    "sha256": "688BBEE0A11B1A0EAA2F131A01B3B5D3BA8AF09E5F962A930F2388438FE24197"
+  },
+  "runs": [
+    {
+      "name": "r22-public-weapon-timing-2000948-v2",
+      "receipt": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-public-weapon-timing-2000948-v2\\upgrade-receipt.json",
+        "bytes": 9785,
+        "sha256": "C0D6CBE19681D63CBC90B3D6C7FFD41D334ABC5AEF8BE0FB0B4CF7D14BF6F4B5"
+      },
+      "source": {
+        "path": "D:\\_codex_migration\\demo-upgrader-20261028\\portable\\drive-D\\December24\\1-000c7846-8d63-4884-9805-223186f7018d_r22.dem",
+        "bytes": 21434325,
+        "sha256": "0B21DFAEBA3FE50AB26F3F548D6D6B2DB8639627BEAE370D9930A628B8B180E8"
+      },
+      "output": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-public-weapon-timing-2000948-v2\\timing\\pilot.dem",
+        "bytes": 19622027,
+        "sha256": "E37324B8F5786F2D52FA31926D93C562FEB20535B9CDB480EBE5FE6734A3A915"
+      },
+      "input_base": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-continuous-body-checked-base-2000948-v1\\receipt.json",
+        "bytes": 71011,
+        "sha256": "271C70EA8BC1E731D44AF8D06A1E5F81B7A57D6AD9D0819601B5B7B1553BE357"
+      },
+      "trace": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-public-weapon-timing-2000948-v2\\source-timing\\trace.json",
+        "bytes": 40118,
+        "sha256": "6CC3AF18E029C384583E3AD5B2F1C76A9B3F3639B76FECD375196052EF561C29"
+      },
+      "stages": [
+        "source-intents",
+        "source-signals",
+        "source-timing",
+        "apply-timing"
+      ],
+      "observed_actor_ticks": 41491,
+      "timing": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-public-weapon-timing-2000948-v2\\timing\\pilot.json",
+        "bytes": 3744,
+        "sha256": "6DA77B52467A41C09EF13CD92690DB3BE276E2CAE1C72920C7FB2E29F84739D3"
+      },
+      "timing_counts": {
+        "not_required_dead": 24021,
+        "built_pending_native": 41524,
+        "gap": 155
+      },
+      "field_readback": 216766,
+      "events": 768,
+      "complete_vectors": 65660,
+      "tick_zero": "clip_seed"
+    },
+    {
+      "name": "r22-public-external-plus-timing-2000948-v1",
+      "receipt": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-public-external-plus-timing-2000948-v1\\upgrade-receipt.json",
+        "bytes": 6957,
+        "sha256": "376CD762C319F71D1B632DD702A2A48CAC515C9F1617800DBAFDF000E3F7892C"
+      },
+      "source": {
+        "path": "D:\\_codex_migration\\demo-upgrader-20261028\\portable\\drive-D\\December24\\1-000c7846-8d63-4884-9805-223186f7018d_r22.dem",
+        "bytes": 21434325,
+        "sha256": "0B21DFAEBA3FE50AB26F3F548D6D6B2DB8639627BEAE370D9930A628B8B180E8"
+      },
+      "output": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-public-external-plus-timing-2000948-v1\\timing\\pilot.dem",
+        "bytes": 19031102,
+        "sha256": "E80E308685AF2A66F81ECFEAC45168F67FCFB8B59EA1D9409A5F1885AD1B8EF3"
+      },
+      "input_base": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-public-external-plus-timing-2000948-v1\\base\\receipt.json",
+        "bytes": 74965,
+        "sha256": "09E5297BC9D6C291A83DECB1C15ABCF3984B0B7C0B90F9E53FDCFFFF67C3F0EE"
+      },
+      "trace": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-source-viewmodel-trace-2000948-v7\\trace.json",
+        "bytes": 39980,
+        "sha256": "45A8B2AD969DC9F8AC23A4947659C244ACDFBC913AAAEC8873CA6595EEEF0DBC"
+      },
+      "stages": [
+        "base",
+        "apply-timing"
+      ],
+      "observed_actor_ticks": 41491,
+      "timing": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-public-external-plus-timing-2000948-v1\\timing\\pilot.json",
+        "bytes": 3755,
+        "sha256": "C75E9B934FCF3EF7A10269DD5F256A5B6D9E100863C8261627E25848B3DEBF07"
+      },
+      "timing_counts": {
+        "not_required_dead": 24021,
+        "built_pending_native": 41524,
+        "gap": 155
+      },
+      "field_readback": 216766,
+      "events": 768,
+      "complete_vectors": 65660,
+      "tick_zero": "clip_seed"
+    },
+    {
+      "name": "independent-public-weapon-timing-2000948-v1",
+      "receipt": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-public-weapon-timing-2000948-v1\\upgrade-receipt.json",
+        "bytes": 6518,
+        "sha256": "2F44CDCA562BB15B48E19D96768E6BC0672FBD975258E3AEFE9D3D55F0A0038B"
+      },
+      "source": {
+        "path": "D:\\demoparser\\src\\demoparser_rust\\testdemo\\1-1b284e17-e8de-4644-bf3d-19c705f5a08b.dem",
+        "bytes": 424563984,
+        "sha256": "102D5A6432ECA49C89185B94768B1A139573D17307D3C433FB5BDFE8AB5C0264"
+      },
+      "output": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-public-weapon-timing-2000948-v1\\timing\\pilot.dem",
+        "bytes": 492544368,
+        "sha256": "EEFA2B13A9FFB93BB14B5B81464904191644C88DC5F1875A10153C31D8C0D5D4"
+      },
+      "input_base": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-upgrade-demo-final-candidate-2000948-v1\\receipt.json",
+        "bytes": 3538,
+        "sha256": "CE0E44D76E111F98E61B37C1775C409335AD53C334E14B47741AEF015A827217"
+      },
+      "trace": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-source-viewmodel-trace-2000948-v6\\trace.json",
+        "bytes": 292480,
+        "sha256": "00790814E38EE5D70AA92BA6AACD928437BE63D3A87D606B438D4FED2D09E10A"
+      },
+      "stages": [
+        "apply-timing"
+      ],
+      "observed_actor_ticks": 1226435,
+      "timing": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-public-weapon-timing-2000948-v1\\timing\\pilot.json",
+        "bytes": 4129,
+        "sha256": "65F045DE4E1FE22FC8B3DF886F1CE6D68788794FCA5F4BE21479CCDBD6AA02AD"
+      },
+      "timing_counts": {
+        "gap": 32444,
+        "not_required_dead": 623345,
+        "built_pending_native": 1227421
+      },
+      "field_readback": 6899263,
+      "events": 19885,
+      "complete_vectors": 1882210,
+      "tick_zero": "preserve"
+    }
+  ],
+  "byte_identical_existing_candidates": [
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-continuous-body-timing-2000948-v1\\pilot.dem",
+      "bytes": 19622027,
+      "sha256": "E37324B8F5786F2D52FA31926D93C562FEB20535B9CDB480EBE5FE6734A3A915"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-bounded-timing-pilot-2000948-v6\\pilot.dem",
+      "bytes": 492544368,
+      "sha256": "EEFA2B13A9FFB93BB14B5B81464904191644C88DC5F1875A10153C31D8C0D5D4"
+    }
+  ],
+  "r22_actor_payloads_reproduced": 10,
+  "native_playback": [
+    {
+      "receipt": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-continuous-body-playback-2000948-v1\\result.json",
+        "bytes": 58632,
+        "sha256": "2D68BBD119E232838F4107DE1D4D1DF6AD68D449E440EB8726E2F4CCAB56F6DC"
+      },
+      "rate": 1,
+      "seek_count": 16,
+      "output_sha256": "E37324B8F5786F2D52FA31926D93C562FEB20535B9CDB480EBE5FE6734A3A915",
+      "new_run": false
+    },
+    {
+      "receipt": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-public-external-timing-playback-2000948-v1\\result.json",
+        "bytes": 55522,
+        "sha256": "8F0E45C9653604C672732AF615D904B230B4E1274F70C3263AD6BAE849418816"
+      },
+      "rate": 8,
+      "seek_count": 16,
+      "output_sha256": "E80E308685AF2A66F81ECFEAC45168F67FCFB8B59EA1D9409A5F1885AD1B8EF3",
+      "new_run": true
+    },
+    {
+      "receipt": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-public-external-timing-normal-2000948-v1\\result.json",
+        "bytes": 34719,
+        "sha256": "E45126D45498159590ADAAEAB142674359BE666C7184169BA2D88E95D0D32B3F"
+      },
+      "rate": 1,
+      "seek_count": 6,
+      "output_sha256": "E80E308685AF2A66F81ECFEAC45168F67FCFB8B59EA1D9409A5F1885AD1B8EF3",
+      "new_run": true
+    },
+    {
+      "receipt": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-bounded-timing-v6-playback-2000948-v1\\result.json",
+        "bytes": 52206,
+        "sha256": "A8EA7D88BA58D2E25C4509957E1A2A540A4C34DA6D32C2910DCEE4414087A523"
+      },
+      "rate": 16,
+      "seek_count": 13,
+      "output_sha256": "EEFA2B13A9FFB93BB14B5B81464904191644C88DC5F1875A10153C31D8C0D5D4",
+      "new_run": false
+    }
+  ],
+  "initial_vrf_argument_failure": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-public-weapon-timing-2000948-v1\\upgrade-receipt.json",
+    "bytes": 5386,
+    "sha256": "D3B271DB37585200DD348EFD5DBB6B4D99B14A7E9D595774099F8B5A17D8A360"
+  },
+  "tests_passed": 33,
+  "frames_saved": 0,
+  "full_animation_seams_qualified": false,
+  "renderer_lighting_qualified": false,
+  "conversion_qualified": false,
+  "promoted": false
+}
