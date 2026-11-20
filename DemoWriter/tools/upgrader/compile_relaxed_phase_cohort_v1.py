@@ -21,6 +21,7 @@ from .dockcase_output_path_v1 import fresh_directory
 from .extend_grounded_phase_cohort_v1 import combine_schedule
 from .external_cs2_upgrader_v1 import event_rows
 from .numeric_report_io_v1 import document
+from .plan_grounded_phase_carries_v1 import slowdown_hold
 from .plan_source_weapon_probes_v1 import class_and_packet_index
 from .task_resource_index_map_v2 import DEFAULT_PROFILE, ResourceIndexMap
 
@@ -41,7 +42,8 @@ def relaxed_window(row, projection, signal, mapping, class_id, denominator):
     recipes = [read_recipe(r,mapping) for r in rows]
     prefixes = [grounded_prefix(recipe,clips,context) for recipe,clips in recipes]
     phases,stride,offset = carry_clock(prefixes,edge)
-    offsets,horizon = relaxed_offsets(phases[2:],offset,denominator)
+    hold_through = row.get('hold_through',first)
+    offsets,horizon = relaxed_offsets(phases[2:],offset,denominator,hold_ticks=hold_through-first)
     io.require((offsets[0],offsets[-1],horizon) == (row['phase_offset'],0,row['horizon']) and
                0 not in offsets[:-1] and len(offsets) == stop-first+1, 'Planned relaxation does not reproduce')
     before,after,writes,_,restored = publications(
@@ -49,7 +51,8 @@ def relaxed_window(row, projection, signal, mapping, class_id, denominator):
     return dict(pawn=row['pawn'],serial=row['serial'],first=first,stop=stop,window=[first,stop],
                 checkpoints=[],restored_publication=stop,phase_offset=offsets[0],
                 horizon_phase_counts=horizon,phase_stride=stride,cadence_denominator=denominator,
-                before=before,after=after,writes=writes,restoration_writes=restored)
+                before=before,after=after,writes=writes,restoration_writes=restored,
+                **({'hold_through':hold_through} if hold_through>first else {}))
 
 
 def screened_windows(path, cohort, plan_binding, proposals):
@@ -146,6 +149,16 @@ def main():
     refs = [cohort_ref,collection_ref,clock_ref,witness_ref,schedule_ref,resource_ref,writer,*input_refs]
     for ref,p in plans:
         refs.extend([ref,*p['queries'].values()])
+    held = [row for row in selected if 'hold_through' in row]
+    studies = [p['slowdown_study'] for _,p in plans if 'slowdown_study' in p]
+    if held or studies:
+        row, = held
+        study, = studies
+        ref, actor, before, through = slowdown_hold(Path(study['path']),source)
+        io.require(ref==study and actor==(row['pawn'],row['serial']) and
+                   row['first']<before<row['hold_through']==through<row['rejoin'],
+                   'Compiled cadence hold does not match the source-approved transition')
+        refs.append(ref)
     projected = {(r['edge']['pawn'],r['edge']['tick']):r for r in collection['windows']}
     original = {(r['pawn'],r['tick']):r for r in clock['rows']}
     tested = None

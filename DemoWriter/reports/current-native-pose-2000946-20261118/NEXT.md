@@ -1,3 +1,14 @@
+# Holding cadence through the Nuke ramp slowdown
+
+The source-driven planner can hold the initial phase offset through a stock-matched walk transition and start the smooth rejoin after it. Pawn 769 keeps the recorded cadence from the rifle-bank reset at 20487 through the walk switch and four following packets at 20516. The 20,114-count offset then tapers to zero at 20605. The original and converted packet reads confirm the grounded AK state and recipe version throughout the repair. The longer playback plan compares 966 pawn and weapon fields across 138 paired labels.
+
+The indexed write changes 119 ordinary packets, including restoration. All other packet frames equal the ten-repair candidate. The typed readback and complementary-field audit pass, all 188,282 packets round-trip and all 19,885 original events match. See `independent-ak-slope-held-repair-2000948-v1/result.json` (SHA256 `58126F9A4CACBE8E669584FA11E24414618D3923F860E52A855AB5283F5A79B4`).
+
+Two native runs on 2000948 compare 136 labels with normal prediction. The entry peak drops from 25.42 to 0.88 units. The rejoin, held weapon, pose root and post-rejoin checks all pass. Over the full carry, p95 rises from 2.92 to 3.27 and the peak from 4.04 to 5.15, exceeding both original bounds. The 5.15-unit left-ankle step is at 20513, one displayed label after the walk switch. The next three steps are 0.74–0.89 units. They are smaller than all corresponding measurements in the six stock networked controls. Holding cadence through the switch still leaves a large response to the carried absolute phase. Use the recorded phase and actual sampler selection together when investigating the full transition. The native gate and prior rejections stand.
+
+Both owned sessions closed cleanly with zero frames saved. The 492,563,684-byte rejected demo was retired after validating its schedule and capture receipts. The numerical evidence is in `native-comparison.json` (SHA256 `675E60B7FC9B3AEF141A0198F3CB37FF953F27220548F7F527FD6B9C2B7FBEDA`) and `walk-and-peak-witness.json` in the same Dockcase directory. Fifty-five focused tests pass. The ten-repair candidate stays current and unpromoted. The full animation, r22, presentation and public upgrader qualification remain open.
+
+
 # Matched Nuke ramp slowdown
 
 The original pawn 769 holds the AK on the same descending ramp through the walk switch at packet 20512. Its grade is about −0.311. Planar speed falls through 153.17, 140.73 and 129.29 units/s in the preceding three packets, then settles at 111.8 with the walk flag set. The old recorded gait cycle advances through the conversion's knife-to-rifle recipe reset at 20487 and wraps normally at 20507. Its advance changes from 0.02466 cycles at 20511 to 0.01919 at 20512. This confirms continuity and a change in rate. The source clock still needs an absolute phase mapping to AG2. See `original-ak-slope-clock-2000948-v1/result.json` on Dockcase.

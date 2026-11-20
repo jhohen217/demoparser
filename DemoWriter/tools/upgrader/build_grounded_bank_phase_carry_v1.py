@@ -28,21 +28,23 @@ DEFAULT_CADENCE_DENOMINATOR = 3
 FADED_CONTRIBUTION_LIMIT = Fraction(1, 8)
 
 
-def relaxed_offsets(phases, offset, cadence_denominator=DEFAULT_CADENCE_DENOMINATOR):
-    """Rejoin the recorded phase with zero slope at both ends of the correction."""
+def relaxed_offsets(phases, offset, cadence_denominator=DEFAULT_CADENCE_DENOMINATOR, *, hold_ticks=0):
+    """Keep the initial offset through hold_ticks, then smoothly rejoin recorded phase."""
     half_cycle = PHASE_CYCLE // 2
     signed = (offset + half_cycle) % PHASE_CYCLE - half_cycle
-    io.require(phases and signed and type(cadence_denominator) is int and cadence_denominator >= 3,
+    io.require(phases and signed and type(cadence_denominator) is int and cadence_denominator >= 3
+               and type(hold_ticks) is int and 0 <= hold_ticks < len(phases),
                'One nonzero cyclic phase correction and a cadence bound of one third or less required')
     # The cubic curve has slope at most 3/2. Set the horizon so the
     # instantaneous cadence adjustment stays within the requested bound.
     horizon = max(half_cycle, (3 * cadence_denominator * abs(signed) + 1) // 2)
     travelled = 0
     offsets = [signed]
-    for previous, phase in zip(phases, phases[1:]):
+    for index, (previous, phase) in enumerate(zip(phases, phases[1:]), 1):
         stride = (phase - previous) % PHASE_CYCLE
         io.require(0 < stride < 2048, 'A single advancing recorded phase is required')
-        travelled += stride
+        if index > hold_ticks:
+            travelled += stride
         progress = Fraction(min(travelled, horizon), horizon)
         corrected = round(signed * (1 - progress) ** 2 * (1 + 2 * progress))
         io.require((offsets[-1] - corrected) * signed >= 0

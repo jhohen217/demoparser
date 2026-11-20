@@ -97,6 +97,17 @@ class GroundedBankPhaseCarryTests(unittest.TestCase):
         self.assertGreater(later.index(0), earlier.index(0))
         self.assertTrue(all(abs(b-a) <= 256 for a, b in zip(later, later[1:])))
 
+    def test_hold_preserves_recorded_cadence_then_replays_the_bounded_release(self):
+        phases = [(60000 + 1024*i) % 65536 for i in range(120)]
+        hold_ticks = 29
+        release, horizon = relaxed_offsets(phases[hold_ticks:],20114)
+        held, held_horizon = relaxed_offsets(phases,20114,hold_ticks=hold_ticks)
+        self.assertEqual(held_horizon,horizon)
+        self.assertEqual(held,[20114]*hold_ticks+release)
+        self.assertEqual(held[-1],0)
+        with self.assertRaises(ValueError):
+            relaxed_offsets(phases,20114,hold_ticks=len(phases))
+
     def test_carry_survives_three_to_two_to_three_sampler_change(self):
         samples = (
             ('b4211c88706402a20acace6149',

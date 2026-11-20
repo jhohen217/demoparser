@@ -22,7 +22,7 @@ from .task_resource_index_map_v2 import DEFAULT_PROFILE, ResourceIndexMap
 
 
 def observe(window, mapping, cadence_denominator=DEFAULT_CADENCE_DENOMINATOR, *, until_fade=False,
-            lookahead=LOOKAHEAD):
+            lookahead=LOOKAHEAD, hold_through=None):
     edge, rows = window['edge'], window['rows']
     first = edge['tick']
     outcome = dict(pawn=edge['pawn'], serial=edge['serial'], first=first, weapon=edge['source_active_weapon'],
@@ -84,13 +84,35 @@ def observe(window, mapping, cadence_denominator=DEFAULT_CADENCE_DENOMINATOR, *,
         return dict(result, disposition='shape_candidate', rejoin=stop, changed_ticks=stop-first,
                     phase_offset=(offset+32768) % 65536-32768, fade_first=stop-len(contributions),
                     fade_contributions=[float(value) for value in contributions])
-    offsets, horizon = relaxed_offsets(phases[2:], offset, cadence_denominator)
+    hold_ticks = 0
+    if hold_through is not None:
+        hold_ticks = hold_through-first
+        io.require(not until_fade and hold_ticks>0, 'Expected a slowdown after the bank reset')
+        outcome['hold_through'] = hold_through
+        if hold_ticks >= len(phases)-2:
+            return dict(outcome,disposition='slowdown_extent_unverified',barrier=barrier,observed=len(phases))
+    offsets, horizon = relaxed_offsets(phases[2:], offset, cadence_denominator, hold_ticks=hold_ticks)
     result = dict(outcome, barrier=barrier, observed=len(phases), phase_offset=offsets[0],
                   horizon=horizon, last_phase_offset=offsets[-1])
     if offsets[-1]:
         return dict(result, disposition='insufficient_grounded_phase')
     stop = first + offsets.index(0)
     return dict(result, disposition='shape_candidate', rejoin=stop, changed_ticks=stop-first)
+
+
+def slowdown_hold(path, source):
+    ref, study = document(path)
+    source_ref, trace = document(study['source']['path'])
+    cut = trace['cut']
+    samples = {r['tick']:r for r in trace['samples']}
+    span = range(cut-8,cut+5)
+    io.require(study['schema']=='stock-ak-slope-slowdown-selection.v1' and
+               trace['schema']=='source-ak-slope-slowdown.v1' and source_ref==study['source'] and
+               trace['source']==source and len(set(study['matched_labels']))>=3 and
+               all(t in samples and samples[t]['flags']&1 and samples[t]['duck']==0 and
+                   samples[t]['held']==samples[cut]['held'] and samples[t]['walking']==(t>=cut)
+                   for t in span), 'Matched slowdown of the exact source demo required')
+    return ref, (trace['pawn'],trace['serial']), cut-8, cut+4
 
 
 def audit_fields(tools, demo, paths, rows, out, role):
@@ -152,6 +174,8 @@ def main(argv=None):
     parser.add_argument('--cadence-denominator', type=int, default=DEFAULT_CADENCE_DENOMINATOR,
                         help='The maximum correction rate as a reciprocal fraction of the recorded phase stride')
     parser.add_argument('--until-fade', action='store_true', help='Find a decoded, source-confirmed authored release')
+    parser.add_argument('--slowdown-study',type=Path,
+                        help='Hold recorded cadence through the matched source walk transition')
     parser.add_argument('--lookahead',type=int,choices=(LOOKAHEAD,FADE_LOOKAHEAD),
                         help='Use a bounded extent already present in the source projection')
     args = parser.parse_args(argv)
@@ -176,8 +200,17 @@ def main(argv=None):
     mapping, tools = ResourceIndexMap(resources), Toolset()
     schemareader = witness['schemareader']
     io.require(io.pin(schemareader['path'])==schemareader, 'Reviewed source schema reader required')
+    windows = collection['windows']
+    hold_through = None
+    if args.slowdown_study:
+        io.require(not args.until_fade,'Slowdown hold needs a relaxed rejoin')
+        study, actor, before, hold_through = slowdown_hold(args.slowdown_study,collection['source'])
+        matches = [w for w in windows if (w['edge']['pawn'],w['edge']['serial'])==actor and
+                   0 < before-w['edge']['tick'] < lookahead and hold_through-w['edge']['tick'] < lookahead]
+        only, = matches
+        windows = [only]
     results = [observe(window, mapping, args.cadence_denominator, until_fade=args.until_fade,
-                       lookahead=lookahead) for window in collection['windows']]
+                       lookahead=lookahead,hold_through=hold_through) for window in windows]
     args.out.mkdir()
     queries = confirm_source(tools, schemareader, collection, results, args.out)
     tools.check_unchanged()
@@ -186,7 +219,7 @@ def main(argv=None):
                and io.pin(witness_ref['path'])==witness_ref and io.pin(schemareader['path'])==schemareader,
                'Phase-plan inputs changed')
     counts = Counter(row['disposition'] for row in results)
-    counts['outside_steady_source_scope'] = collection['input_edges']-len(results)
+    counts['outside_steady_source_scope'] = collection['input_edges']-len(collection['windows'])
     report = dict(schema='grounded-phase-carry-plan.v1', producer=io.pin(__file__), collection=collection_ref,
                   source_witness=collection['source_witness'], source=collection['source'], demo=collection['demo'],
                   resource_mapping=mapping_ref, schemareader=schemareader, toolset=tools.receipt(), queries=queries,
@@ -195,6 +228,9 @@ def main(argv=None):
         report.update(release_mode='fade', lookahead=lookahead)
     elif args.lookahead:
         report['lookahead'] = lookahead
+    if args.slowdown_study:
+        io.require(io.pin(args.slowdown_study)==study,'Slowdown study changed')
+        report['slowdown_study'] = study
     path = args.out/'result.json'
     with path.open('x',encoding='utf8',newline='\n') as stream:
         json.dump(report,stream,indent=2,allow_nan=False)
