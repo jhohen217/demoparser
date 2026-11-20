@@ -1,3 +1,11 @@
+# r22 loaded light-probe textures on CS2 2000948
+
+The repaired r22 at ticks 1549 and 3841 matches the genuine Nuke recording at 2572 and 2584. Each paired snapshot has 102 enabled volumes, including two standalone and 100 combined. All 304 populated texture slots are loaded. The remaining 510 slots are unset in both recordings. The comparison matches by class, geometry, atlas coordinates, handshake and named resource identity, retaining multiplicity when volumes share geometry.
+
+Both owned clients closed cleanly, restored their settings and saved zero frames. `R22_NATIVE_LIGHT_PROBE_BINDINGS_2000948.json` records the exact client, map, demos and capture hashes. This establishes the loaded probe-volume inventory at the sampled labels. Per-object probe selection and confirmed lighting at the rendered surface remain open.
+
+---
+
 # Independent AWP render-component and attachment-token checks on CS2 2000948
 
 At tick 54567 the independent AWP's recorded attachment token is zero in the source and converted demo. The client resolves it to 973653956 at bone 15. A two-packet trial writes the explicit token at 54309 and restores zero at 55159. Both are existing AWP deltas. Only the selected typed field changes, with exact resident and physical field readback, packet verification, roundtrip and all 19,885 events preserved. After eight ordinary playback ticks with the camera already following the pawn, the trial and control both retain the held-weapon parent in both camera modes. Cached distance and angle changes stay below 0.001.

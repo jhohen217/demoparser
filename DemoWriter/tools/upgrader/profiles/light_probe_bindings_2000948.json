@@ -1,0 +1,269 @@
+{
+  "schema": "native-light-probe-binding-layout.2000948.v1",
+  "client": {
+    "path": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\bin\\win64\\client.dll",
+    "bytes": 39143064,
+    "sha256": "07103341BC9E0AE2C596B2929075C5094CB397D7E370EA00986C720ED72414E1"
+  },
+  "classes": {
+    "C_EnvLightProbeVolume": {
+      "class_record_rva": "0x21ba0a0",
+      "size": 1824,
+      "field_count": 20,
+      "fields": [
+        {
+          "name": "m_Entity_hLightProbeTexture_AmbientCube",
+          "offset": 1688,
+          "hex": "0x698",
+          "field_record_rva": "0x21b9a80",
+          "raw_record": "b8e1ac810100000059000000000000f098060000000000000000000000000000"
+        },
+        {
+          "name": "m_Entity_hLightProbeTexture_SDF",
+          "offset": 1696,
+          "hex": "0x6a0",
+          "field_record_rva": "0x21b9aa0",
+          "raw_record": "e8e1ac810100000059000000000000f0a0060000000000000000000000000000"
+        },
+        {
+          "name": "m_Entity_hLightProbeTexture_SH2_DC",
+          "offset": 1704,
+          "hex": "0x6a8",
+          "field_record_rva": "0x21b9ac0",
+          "raw_record": "08e2ac810100000059000000000000f0a8060000000000000000000000000000"
+        },
+        {
+          "name": "m_Entity_hLightProbeTexture_SH2_L1",
+          "offset": 1712,
+          "hex": "0x6b0",
+          "field_record_rva": "0x21b9ae0",
+          "raw_record": "60e2ac810100000059000000000000f0b0060000000000000000000000000000"
+        },
+        {
+          "name": "m_Entity_hLightProbeDirectLightIndicesTexture",
+          "offset": 1720,
+          "hex": "0x6b8",
+          "field_record_rva": "0x21b9b00",
+          "raw_record": "88e2ac810100000059000000000000f0b8060000000000000000000000000000"
+        },
+        {
+          "name": "m_Entity_hLightProbeDirectLightScalarsTexture",
+          "offset": 1728,
+          "hex": "0x6c0",
+          "field_record_rva": "0x21b9b20",
+          "raw_record": "b8e2ac810100000059000000000000f0c0060000000000000000000000000000"
+        },
+        {
+          "name": "m_Entity_hLightProbeDirectLightShadowsTexture",
+          "offset": 1736,
+          "hex": "0x6c8",
+          "field_record_rva": "0x21b9b40",
+          "raw_record": "f0e2ac810100000059000000000000f0c8060000000000000000000000000000"
+        },
+        {
+          "name": "m_Entity_vBoxMins",
+          "offset": 1744,
+          "hex": "0x6d0",
+          "field_record_rva": "0x21b9b60",
+          "raw_record": "20e3ac810100000012000000000000f0d0060000000000000000000000000000"
+        },
+        {
+          "name": "m_Entity_vBoxMaxs",
+          "offset": 1756,
+          "hex": "0x6dc",
+          "field_record_rva": "0x21b9b80",
+          "raw_record": "38e3ac810100000012000000000000f0dc060000000000000000000000000000"
+        },
+        {
+          "name": "m_Entity_nHandshake",
+          "offset": 1772,
+          "hex": "0x6ec",
+          "field_record_rva": "0x21b9bc0",
+          "raw_record": "68e3ac81010000000a000000000000f0ec060000000000000000000000000000"
+        },
+        {
+          "name": "m_Entity_nLightProbeSizeX",
+          "offset": 1784,
+          "hex": "0x6f8",
+          "field_record_rva": "0x21b9c20",
+          "raw_record": "00e4ac81010000000a000000000000f0f8060000000000000000000000000000"
+        },
+        {
+          "name": "m_Entity_nLightProbeSizeY",
+          "offset": 1788,
+          "hex": "0x6fc",
+          "field_record_rva": "0x21b9c40",
+          "raw_record": "20e4ac81010000000a000000000000f0fc060000000000000000000000000000"
+        },
+        {
+          "name": "m_Entity_nLightProbeSizeZ",
+          "offset": 1792,
+          "hex": "0x700",
+          "field_record_rva": "0x21b9c60",
+          "raw_record": "40e4ac81010000000a000000000000f000070000000000000000000000000000"
+        },
+        {
+          "name": "m_Entity_nLightProbeAtlasX",
+          "offset": 1796,
+          "hex": "0x704",
+          "field_record_rva": "0x21b9c80",
+          "raw_record": "60e4ac81010000000a000000000000f004070000000000000000000000000000"
+        },
+        {
+          "name": "m_Entity_nLightProbeAtlasY",
+          "offset": 1800,
+          "hex": "0x708",
+          "field_record_rva": "0x21b9ca0",
+          "raw_record": "80e4ac81010000000a000000000000f008070000000000000000000000000000"
+        },
+        {
+          "name": "m_Entity_nLightProbeAtlasZ",
+          "offset": 1804,
+          "hex": "0x70c",
+          "field_record_rva": "0x21b9cc0",
+          "raw_record": "a0e4ac81010000000a000000000000f00c070000000000000000000000000000"
+        },
+        {
+          "name": "m_Entity_bEnabled",
+          "offset": 1817,
+          "hex": "0x719",
+          "field_record_rva": "0x21b9ce0",
+          "raw_record": "00e5ac810100000010000000000000f019070000000000000000000000000000"
+        }
+      ]
+    },
+    "C_EnvCombinedLightProbeVolume": {
+      "class_record_rva": "0x21b6cf0",
+      "size": 2008,
+      "field_count": 27,
+      "fields": [
+        {
+          "name": "m_Entity_hCubemapTexture",
+          "offset": 1824,
+          "hex": "0x720",
+          "field_record_rva": "0x21b69c0",
+          "raw_record": "78e1ac810100000059000000000000f020070000000000000000000000000000"
+        },
+        {
+          "name": "m_Entity_hLightProbeTexture_AmbientCube",
+          "offset": 1840,
+          "hex": "0x730",
+          "field_record_rva": "0x21b6a00",
+          "raw_record": "b8e1ac810100000059000000000000f030070000000000000000000000000000"
+        },
+        {
+          "name": "m_Entity_hLightProbeTexture_SDF",
+          "offset": 1848,
+          "hex": "0x738",
+          "field_record_rva": "0x21b6a20",
+          "raw_record": "e8e1ac810100000059000000000000f038070000000000000000000000000000"
+        },
+        {
+          "name": "m_Entity_hLightProbeTexture_SH2_DC",
+          "offset": 1856,
+          "hex": "0x740",
+          "field_record_rva": "0x21b6a40",
+          "raw_record": "08e2ac810100000059000000000000f040070000000000000000000000000000"
+        },
+        {
+          "name": "m_Entity_hLightProbeTexture_SH2_L1",
+          "offset": 1864,
+          "hex": "0x748",
+          "field_record_rva": "0x21b6a60",
+          "raw_record": "60e2ac810100000059000000000000f048070000000000000000000000000000"
+        },
+        {
+          "name": "m_Entity_hLightProbeDirectLightIndicesTexture",
+          "offset": 1872,
+          "hex": "0x750",
+          "field_record_rva": "0x21b6a80",
+          "raw_record": "88e2ac810100000059000000000000f050070000000000000000000000000000"
+        },
+        {
+          "name": "m_Entity_hLightProbeDirectLightScalarsTexture",
+          "offset": 1880,
+          "hex": "0x758",
+          "field_record_rva": "0x21b6aa0",
+          "raw_record": "b8e2ac810100000059000000000000f058070000000000000000000000000000"
+        },
+        {
+          "name": "m_Entity_hLightProbeDirectLightShadowsTexture",
+          "offset": 1888,
+          "hex": "0x760",
+          "field_record_rva": "0x21b6ac0",
+          "raw_record": "f0e2ac810100000059000000000000f060070000000000000000000000000000"
+        },
+        {
+          "name": "m_Entity_vBoxMins",
+          "offset": 1896,
+          "hex": "0x768",
+          "field_record_rva": "0x21b6ae0",
+          "raw_record": "20e3ac810100000012000000000000f068070000000000000000000000000000"
+        },
+        {
+          "name": "m_Entity_vBoxMaxs",
+          "offset": 1908,
+          "hex": "0x774",
+          "field_record_rva": "0x21b6b00",
+          "raw_record": "38e3ac810100000012000000000000f074070000000000000000000000000000"
+        },
+        {
+          "name": "m_Entity_nHandshake",
+          "offset": 1924,
+          "hex": "0x784",
+          "field_record_rva": "0x21b6b40",
+          "raw_record": "68e3ac81010000000a000000000000f084070000000000000000000000000000"
+        },
+        {
+          "name": "m_Entity_nLightProbeSizeX",
+          "offset": 1956,
+          "hex": "0x7a4",
+          "field_record_rva": "0x21b6c00",
+          "raw_record": "00e4ac81010000000a000000000000f0a4070000000000000000000000000000"
+        },
+        {
+          "name": "m_Entity_nLightProbeSizeY",
+          "offset": 1960,
+          "hex": "0x7a8",
+          "field_record_rva": "0x21b6c20",
+          "raw_record": "20e4ac81010000000a000000000000f0a8070000000000000000000000000000"
+        },
+        {
+          "name": "m_Entity_nLightProbeSizeZ",
+          "offset": 1964,
+          "hex": "0x7ac",
+          "field_record_rva": "0x21b6c40",
+          "raw_record": "40e4ac81010000000a000000000000f0ac070000000000000000000000000000"
+        },
+        {
+          "name": "m_Entity_nLightProbeAtlasX",
+          "offset": 1968,
+          "hex": "0x7b0",
+          "field_record_rva": "0x21b6c60",
+          "raw_record": "60e4ac81010000000a000000000000f0b0070000000000000000000000000000"
+        },
+        {
+          "name": "m_Entity_nLightProbeAtlasY",
+          "offset": 1972,
+          "hex": "0x7b4",
+          "field_record_rva": "0x21b6c80",
+          "raw_record": "80e4ac81010000000a000000000000f0b4070000000000000000000000000000"
+        },
+        {
+          "name": "m_Entity_nLightProbeAtlasZ",
+          "offset": 1976,
+          "hex": "0x7b8",
+          "field_record_rva": "0x21b6ca0",
+          "raw_record": "a0e4ac81010000000a000000000000f0b8070000000000000000000000000000"
+        },
+        {
+          "name": "m_Entity_bEnabled",
+          "offset": 2001,
+          "hex": "0x7d1",
+          "field_record_rva": "0x21b6cc0",
+          "raw_record": "00e5ac810100000010000000000000f0d1070000000000000000000000000000"
+        }
+      ]
+    }
+  }
+}
