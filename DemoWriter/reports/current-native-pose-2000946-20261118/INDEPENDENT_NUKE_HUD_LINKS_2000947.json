@@ -1,0 +1,963 @@
+{
+  "schema": "numeric-current-hud-links-comparison.2000947.v1",
+  "producer": {
+    "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\audit_current_hud_links_2000947_v1.py",
+    "bytes": 7180,
+    "sha256": "841422A41331FEBC5166E6F8761D259EF1F5A2EF3EE2834D5BACFA1448DD7746"
+  },
+  "controls": [
+    {
+      "report": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\genuine-ct-awp-hud-links-2000947-v2\\result.json",
+        "bytes": 470964,
+        "sha256": "773FE45D024D5B298C88FBB2D4813448BAAC5188755068D98D0A543089DC6730"
+      },
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\genuine-ct-awp-settled-knife-control-2000947-v1\\result.json",
+        "bytes": 330940,
+        "sha256": "B6A9BEFF9ECB40FC0601B59ED3ACB9BC797D25CB9C5F4169557184F3304F9437"
+      },
+      "demo": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\genuine-ct-awp-settled-knife-control-2000947-v1\\source-control.dem",
+        "bytes": 508299,
+        "sha256": "D715222FE103D490F54ABF3F9DD0D4CDDCFA33C1A3D81733D57A073BB0119F54"
+      },
+      "runtime": {
+        "path": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\bin\\win64\\cs2.exe",
+        "bytes": 2968216,
+        "sha256": "3020E5EE5D625BEBB971E7A853ACF9BC3C70F77ADE540FFC2A04EE2669280BA2"
+      },
+      "rows": [
+        {
+          "tick": 1096,
+          "pawn": 421,
+          "mode": 2,
+          "links": {
+            "hud_arms": {
+              "field": "m_hHudModelArms",
+              "full_handle": 3403924128,
+              "status": "matching_model",
+              "typed_scene_count": 1,
+              "matching_scene_count": 1,
+              "selection": "explicit"
+            },
+            "hud_weapon": {
+              "field": "m_hViewmodelAttachment",
+              "full_handle": 4294967295,
+              "status": "unset",
+              "typed_scene_count": 3,
+              "matching_scene_count": 1,
+              "selection": "unique_typed_scene"
+            }
+          },
+          "models": {
+            "hud_arms": {
+              "model_name": "agents/models/ctm_sas/ctm_sas.vmdl",
+              "parent_role": "pawn",
+              "dormant": false,
+              "render_with_viewmodels": true,
+              "mesh_group_mask": 17,
+              "parent_attachment": -1,
+              "bone_count": 94,
+              "zero_position_count": 0
+            },
+            "hud_weapon": {
+              "model_name": "weapons/models/awp/weapon_snip_awp.vmdl",
+              "parent_role": "hud_arms",
+              "dormant": false,
+              "render_with_viewmodels": true,
+              "mesh_group_mask": 1,
+              "parent_attachment": -1,
+              "bone_count": 7,
+              "zero_position_count": 1
+            }
+          },
+          "item": 9,
+          "economy": {
+            "m_iItemDefinitionIndex": 9,
+            "m_nSubclassID": 1995180608,
+            "item_initialized": true,
+            "attributes_initialized": true,
+            "m_nFallbackPaintKit": 0,
+            "m_nFallbackSeed": 0,
+            "m_flFallbackWear": 0.0,
+            "m_nFallbackStatTrak": -1
+          },
+          "held_model": "weapons/models/awp/weapon_snip_awp.vmdl",
+          "cached_anchor_difference": {
+            "distance": 48.31935973343097,
+            "angle_degrees": 120.00000304881121
+          }
+        },
+        {
+          "tick": 1367,
+          "pawn": 421,
+          "mode": 2,
+          "links": {
+            "hud_arms": {
+              "field": "m_hHudModelArms",
+              "full_handle": 453001898,
+              "status": "matching_model",
+              "typed_scene_count": 1,
+              "matching_scene_count": 1,
+              "selection": "explicit"
+            },
+            "hud_weapon": {
+              "field": "m_hViewmodelAttachment",
+              "full_handle": 4294967295,
+              "status": "unset",
+              "typed_scene_count": 3,
+              "matching_scene_count": 1,
+              "selection": "unique_typed_scene"
+            }
+          },
+          "models": {
+            "hud_arms": {
+              "model_name": "agents/models/ctm_sas/ctm_sas.vmdl",
+              "parent_role": "pawn",
+              "dormant": false,
+              "render_with_viewmodels": true,
+              "mesh_group_mask": 17,
+              "parent_attachment": -1,
+              "bone_count": 94,
+              "zero_position_count": 0
+            },
+            "hud_weapon": {
+              "model_name": "weapons/models/awp/weapon_snip_awp.vmdl",
+              "parent_role": "hud_arms",
+              "dormant": false,
+              "render_with_viewmodels": true,
+              "mesh_group_mask": 1,
+              "parent_attachment": -1,
+              "bone_count": 7,
+              "zero_position_count": 1
+            }
+          },
+          "item": 9,
+          "economy": {
+            "m_iItemDefinitionIndex": 9,
+            "m_nSubclassID": 1995180608,
+            "item_initialized": true,
+            "attributes_initialized": true,
+            "m_nFallbackPaintKit": 0,
+            "m_nFallbackSeed": 0,
+            "m_flFallbackWear": 0.0,
+            "m_nFallbackStatTrak": -1
+          },
+          "held_model": "weapons/models/awp/weapon_snip_awp.vmdl",
+          "cached_anchor_difference": {
+            "distance": 48.31622129690069,
+            "angle_degrees": 120.00000492974354
+          }
+        },
+        {
+          "tick": 1096,
+          "pawn": 421,
+          "mode": 3,
+          "links": {
+            "hud_arms": {
+              "field": "m_hHudModelArms",
+              "full_handle": 215302836,
+              "status": "matching_model",
+              "typed_scene_count": 1,
+              "matching_scene_count": 1,
+              "selection": "explicit"
+            },
+            "hud_weapon": {
+              "field": "m_hViewmodelAttachment",
+              "full_handle": 4294967295,
+              "status": "unset",
+              "typed_scene_count": 3,
+              "matching_scene_count": 1,
+              "selection": "unique_typed_scene"
+            }
+          },
+          "models": {
+            "hud_arms": {
+              "model_name": "agents/models/ctm_sas/ctm_sas.vmdl",
+              "parent_role": "pawn",
+              "dormant": false,
+              "render_with_viewmodels": true,
+              "mesh_group_mask": 17,
+              "parent_attachment": -1,
+              "bone_count": 94,
+              "zero_position_count": 0
+            },
+            "hud_weapon": {
+              "model_name": "weapons/models/awp/weapon_snip_awp.vmdl",
+              "parent_role": "hud_arms",
+              "dormant": false,
+              "render_with_viewmodels": true,
+              "mesh_group_mask": 1,
+              "parent_attachment": -1,
+              "bone_count": 7,
+              "zero_position_count": 1
+            }
+          },
+          "item": 9,
+          "economy": {
+            "m_iItemDefinitionIndex": 9,
+            "m_nSubclassID": 1995180608,
+            "item_initialized": true,
+            "attributes_initialized": true,
+            "m_nFallbackPaintKit": 0,
+            "m_nFallbackSeed": 0,
+            "m_flFallbackWear": 0.0,
+            "m_nFallbackStatTrak": -1
+          },
+          "held_model": "weapons/models/awp/weapon_snip_awp.vmdl",
+          "cached_anchor_difference": {
+            "distance": 48.315794813907424,
+            "angle_degrees": 119.99999923041428
+          }
+        },
+        {
+          "tick": 1367,
+          "pawn": 421,
+          "mode": 3,
+          "links": {
+            "hud_arms": {
+              "field": "m_hHudModelArms",
+              "full_handle": 3823452862,
+              "status": "matching_model",
+              "typed_scene_count": 1,
+              "matching_scene_count": 1,
+              "selection": "explicit"
+            },
+            "hud_weapon": {
+              "field": "m_hViewmodelAttachment",
+              "full_handle": 4294967295,
+              "status": "unset",
+              "typed_scene_count": 3,
+              "matching_scene_count": 1,
+              "selection": "unique_typed_scene"
+            }
+          },
+          "models": {
+            "hud_arms": {
+              "model_name": "agents/models/ctm_sas/ctm_sas.vmdl",
+              "parent_role": "pawn",
+              "dormant": false,
+              "render_with_viewmodels": true,
+              "mesh_group_mask": 17,
+              "parent_attachment": -1,
+              "bone_count": 94,
+              "zero_position_count": 94
+            },
+            "hud_weapon": {
+              "model_name": "weapons/models/awp/weapon_snip_awp.vmdl",
+              "parent_role": "hud_arms",
+              "dormant": false,
+              "render_with_viewmodels": true,
+              "mesh_group_mask": 1,
+              "parent_attachment": -1,
+              "bone_count": 7,
+              "zero_position_count": 5
+            }
+          },
+          "item": 9,
+          "economy": {
+            "m_iItemDefinitionIndex": 9,
+            "m_nSubclassID": 1995180608,
+            "item_initialized": true,
+            "attributes_initialized": true,
+            "m_nFallbackPaintKit": 0,
+            "m_nFallbackSeed": 0,
+            "m_flFallbackWear": 0.0,
+            "m_nFallbackStatTrak": -1
+          },
+          "held_model": "weapons/models/awp/weapon_snip_awp.vmdl",
+          "cached_anchor_difference": {
+            "distance": 2261.580496863499,
+            "angle_degrees": 179.99999499104388
+          }
+        }
+      ],
+      "sendtable_descriptors": 1630,
+      "sendtable_field_counts": {
+        "m_hHudModelArms": 0,
+        "m_hViewmodelAttachment": 0,
+        "m_hActiveWeapon": 1,
+        "m_hOwnerEntity": 1
+      }
+    },
+    {
+      "report": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\genuine-phoenix-awp-hud-links-2000947-v1\\result.json",
+        "bytes": 695951,
+        "sha256": "1F6AC56B583E892F42FAB3F70CA60DFA07C2532AF2F043EF25723A78F31AC362"
+      },
+      "source": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\genuine-phoenix-awp-hud-control-2000947-v1\\result.json",
+        "bytes": 304262,
+        "sha256": "6E30AFFDB6D4D068DE2AFB59536D376F5612338234A5B00CE35B1A9DA23DB4F0"
+      },
+      "demo": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\genuine-phoenix-awp-hud-control-2000947-v1\\source-control.dem",
+        "bytes": 511682,
+        "sha256": "98F7C6100CB375F314D63C7DC200C894DAED625D0A0A8430AA26821C2AA6715F"
+      },
+      "runtime": {
+        "path": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\bin\\win64\\cs2.exe",
+        "bytes": 2968216,
+        "sha256": "3020E5EE5D625BEBB971E7A853ACF9BC3C70F77ADE540FFC2A04EE2669280BA2"
+      },
+      "rows": [
+        {
+          "tick": 1101,
+          "pawn": 421,
+          "mode": 2,
+          "links": {
+            "hud_arms": {
+              "field": "m_hHudModelArms",
+              "full_handle": 197575329,
+              "status": "matching_model",
+              "typed_scene_count": 1,
+              "matching_scene_count": 1,
+              "selection": "explicit"
+            },
+            "hud_weapon": {
+              "field": "m_hViewmodelAttachment",
+              "full_handle": 4294967295,
+              "status": "unset",
+              "typed_scene_count": 4,
+              "matching_scene_count": 1,
+              "selection": "unique_typed_scene"
+            }
+          },
+          "models": {
+            "hud_arms": {
+              "model_name": "agents/models/tm_phoenix/tm_phoenix.vmdl",
+              "parent_role": "pawn",
+              "dormant": false,
+              "render_with_viewmodels": true,
+              "mesh_group_mask": 4,
+              "parent_attachment": -1,
+              "bone_count": 86,
+              "zero_position_count": 0
+            },
+            "hud_weapon": {
+              "model_name": "weapons/models/awp/weapon_snip_awp.vmdl",
+              "parent_role": "hud_arms",
+              "dormant": false,
+              "render_with_viewmodels": true,
+              "mesh_group_mask": 1,
+              "parent_attachment": -1,
+              "bone_count": 7,
+              "zero_position_count": 1
+            }
+          },
+          "item": 9,
+          "economy": {
+            "m_iItemDefinitionIndex": 9,
+            "m_nSubclassID": 1995180608,
+            "item_initialized": true,
+            "attributes_initialized": true,
+            "m_nFallbackPaintKit": 0,
+            "m_nFallbackSeed": 0,
+            "m_flFallbackWear": 0.0,
+            "m_nFallbackStatTrak": -1
+          },
+          "held_model": "weapons/models/awp/weapon_snip_awp.vmdl",
+          "cached_anchor_difference": {
+            "distance": 48.315888350421844,
+            "angle_degrees": 119.99999970442346
+          }
+        },
+        {
+          "tick": 1375,
+          "pawn": 421,
+          "mode": 2,
+          "links": {
+            "hud_arms": {
+              "field": "m_hHudModelArms",
+              "full_handle": 2348499628,
+              "status": "matching_model",
+              "typed_scene_count": 1,
+              "matching_scene_count": 1,
+              "selection": "explicit"
+            },
+            "hud_weapon": {
+              "field": "m_hViewmodelAttachment",
+              "full_handle": 4294967295,
+              "status": "unset",
+              "typed_scene_count": 4,
+              "matching_scene_count": 1,
+              "selection": "unique_typed_scene"
+            }
+          },
+          "models": {
+            "hud_arms": {
+              "model_name": "agents/models/tm_phoenix/tm_phoenix.vmdl",
+              "parent_role": "pawn",
+              "dormant": false,
+              "render_with_viewmodels": true,
+              "mesh_group_mask": 4,
+              "parent_attachment": -1,
+              "bone_count": 86,
+              "zero_position_count": 0
+            },
+            "hud_weapon": {
+              "model_name": "weapons/models/awp/weapon_snip_awp.vmdl",
+              "parent_role": "hud_arms",
+              "dormant": false,
+              "render_with_viewmodels": true,
+              "mesh_group_mask": 1,
+              "parent_attachment": -1,
+              "bone_count": 7,
+              "zero_position_count": 1
+            }
+          },
+          "item": 9,
+          "economy": {
+            "m_iItemDefinitionIndex": 9,
+            "m_nSubclassID": 1995180608,
+            "item_initialized": true,
+            "attributes_initialized": true,
+            "m_nFallbackPaintKit": 0,
+            "m_nFallbackSeed": 0,
+            "m_flFallbackWear": 0.0,
+            "m_nFallbackStatTrak": -1
+          },
+          "held_model": "weapons/models/awp/weapon_snip_awp.vmdl",
+          "cached_anchor_difference": {
+            "distance": 48.31588235975555,
+            "angle_degrees": 119.99999537697303
+          }
+        },
+        {
+          "tick": 1645,
+          "pawn": 421,
+          "mode": 2,
+          "links": {
+            "hud_arms": {
+              "field": "m_hHudModelArms",
+              "full_handle": 3195388599,
+              "status": "matching_model",
+              "typed_scene_count": 1,
+              "matching_scene_count": 1,
+              "selection": "explicit"
+            },
+            "hud_weapon": {
+              "field": "m_hViewmodelAttachment",
+              "full_handle": 4294967295,
+              "status": "unset",
+              "typed_scene_count": 4,
+              "matching_scene_count": 1,
+              "selection": "unique_typed_scene"
+            }
+          },
+          "models": {
+            "hud_arms": {
+              "model_name": "agents/models/tm_phoenix/tm_phoenix.vmdl",
+              "parent_role": "pawn",
+              "dormant": false,
+              "render_with_viewmodels": true,
+              "mesh_group_mask": 4,
+              "parent_attachment": -1,
+              "bone_count": 86,
+              "zero_position_count": 0
+            },
+            "hud_weapon": {
+              "model_name": "weapons/models/awp/weapon_snip_awp.vmdl",
+              "parent_role": "hud_arms",
+              "dormant": false,
+              "render_with_viewmodels": true,
+              "mesh_group_mask": 1,
+              "parent_attachment": -1,
+              "bone_count": 7,
+              "zero_position_count": 1
+            }
+          },
+          "item": 9,
+          "economy": {
+            "m_iItemDefinitionIndex": 9,
+            "m_nSubclassID": 1995180608,
+            "item_initialized": true,
+            "attributes_initialized": true,
+            "m_nFallbackPaintKit": 0,
+            "m_nFallbackSeed": 0,
+            "m_flFallbackWear": 0.0,
+            "m_nFallbackStatTrak": -1
+          },
+          "held_model": "weapons/models/awp/weapon_snip_awp.vmdl",
+          "cached_anchor_difference": {
+            "distance": 48.31867106112141,
+            "angle_degrees": 119.99999687713591
+          }
+        },
+        {
+          "tick": 1101,
+          "pawn": 421,
+          "mode": 3,
+          "links": {
+            "hud_arms": {
+              "field": "m_hHudModelArms",
+              "full_handle": 3458384578,
+              "status": "matching_model",
+              "typed_scene_count": 1,
+              "matching_scene_count": 1,
+              "selection": "explicit"
+            },
+            "hud_weapon": {
+              "field": "m_hViewmodelAttachment",
+              "full_handle": 4294967295,
+              "status": "unset",
+              "typed_scene_count": 4,
+              "matching_scene_count": 1,
+              "selection": "unique_typed_scene"
+            }
+          },
+          "models": {
+            "hud_arms": {
+              "model_name": "agents/models/tm_phoenix/tm_phoenix.vmdl",
+              "parent_role": "pawn",
+              "dormant": false,
+              "render_with_viewmodels": true,
+              "mesh_group_mask": 4,
+              "parent_attachment": -1,
+              "bone_count": 86,
+              "zero_position_count": 0
+            },
+            "hud_weapon": {
+              "model_name": "weapons/models/awp/weapon_snip_awp.vmdl",
+              "parent_role": "hud_arms",
+              "dormant": false,
+              "render_with_viewmodels": true,
+              "mesh_group_mask": 1,
+              "parent_attachment": -1,
+              "bone_count": 7,
+              "zero_position_count": 1
+            }
+          },
+          "item": 9,
+          "economy": {
+            "m_iItemDefinitionIndex": 9,
+            "m_nSubclassID": 1995180608,
+            "item_initialized": true,
+            "attributes_initialized": true,
+            "m_nFallbackPaintKit": 0,
+            "m_nFallbackSeed": 0,
+            "m_flFallbackWear": 0.0,
+            "m_nFallbackStatTrak": -1
+          },
+          "held_model": "weapons/models/awp/weapon_snip_awp.vmdl",
+          "cached_anchor_difference": {
+            "distance": 48.315888350421844,
+            "angle_degrees": 120.00000596866771
+          }
+        },
+        {
+          "tick": 1375,
+          "pawn": 421,
+          "mode": 3,
+          "links": {
+            "hud_arms": {
+              "field": "m_hHudModelArms",
+              "full_handle": 3224027853,
+              "status": "matching_model",
+              "typed_scene_count": 1,
+              "matching_scene_count": 1,
+              "selection": "explicit"
+            },
+            "hud_weapon": {
+              "field": "m_hViewmodelAttachment",
+              "full_handle": 4294967295,
+              "status": "unset",
+              "typed_scene_count": 4,
+              "matching_scene_count": 1,
+              "selection": "unique_typed_scene"
+            }
+          },
+          "models": {
+            "hud_arms": {
+              "model_name": "agents/models/tm_phoenix/tm_phoenix.vmdl",
+              "parent_role": "pawn",
+              "dormant": false,
+              "render_with_viewmodels": true,
+              "mesh_group_mask": 4,
+              "parent_attachment": -1,
+              "bone_count": 86,
+              "zero_position_count": 86
+            },
+            "hud_weapon": {
+              "model_name": "weapons/models/awp/weapon_snip_awp.vmdl",
+              "parent_role": "hud_arms",
+              "dormant": false,
+              "render_with_viewmodels": true,
+              "mesh_group_mask": 1,
+              "parent_attachment": -1,
+              "bone_count": 7,
+              "zero_position_count": 5
+            }
+          },
+          "item": 9,
+          "economy": {
+            "m_iItemDefinitionIndex": 9,
+            "m_nSubclassID": 1995180608,
+            "item_initialized": true,
+            "attributes_initialized": true,
+            "m_nFallbackPaintKit": 0,
+            "m_nFallbackSeed": 0,
+            "m_flFallbackWear": 0.0,
+            "m_nFallbackStatTrak": -1
+          },
+          "held_model": "weapons/models/awp/weapon_snip_awp.vmdl",
+          "cached_anchor_difference": {
+            "distance": 2262.176369485205,
+            "angle_degrees": 179.99999499104388
+          }
+        },
+        {
+          "tick": 1645,
+          "pawn": 421,
+          "mode": 3,
+          "links": {
+            "hud_arms": {
+              "field": "m_hHudModelArms",
+              "full_handle": 1949287128,
+              "status": "matching_model",
+              "typed_scene_count": 1,
+              "matching_scene_count": 1,
+              "selection": "explicit"
+            },
+            "hud_weapon": {
+              "field": "m_hViewmodelAttachment",
+              "full_handle": 4294967295,
+              "status": "unset",
+              "typed_scene_count": 4,
+              "matching_scene_count": 1,
+              "selection": "unique_typed_scene"
+            }
+          },
+          "models": {
+            "hud_arms": {
+              "model_name": "agents/models/tm_phoenix/tm_phoenix.vmdl",
+              "parent_role": "pawn",
+              "dormant": false,
+              "render_with_viewmodels": true,
+              "mesh_group_mask": 4,
+              "parent_attachment": -1,
+              "bone_count": 86,
+              "zero_position_count": 86
+            },
+            "hud_weapon": {
+              "model_name": "weapons/models/awp/weapon_snip_awp.vmdl",
+              "parent_role": "hud_arms",
+              "dormant": false,
+              "render_with_viewmodels": true,
+              "mesh_group_mask": 1,
+              "parent_attachment": -1,
+              "bone_count": 7,
+              "zero_position_count": 5
+            }
+          },
+          "item": 9,
+          "economy": {
+            "m_iItemDefinitionIndex": 9,
+            "m_nSubclassID": 1995180608,
+            "item_initialized": true,
+            "attributes_initialized": true,
+            "m_nFallbackPaintKit": 0,
+            "m_nFallbackSeed": 0,
+            "m_flFallbackWear": 0.0,
+            "m_nFallbackStatTrak": -1
+          },
+          "held_model": "weapons/models/awp/weapon_snip_awp.vmdl",
+          "cached_anchor_difference": {
+            "distance": 2262.46071013958,
+            "angle_degrees": 179.99999499104388
+          }
+        }
+      ],
+      "sendtable_descriptors": 1630,
+      "sendtable_field_counts": {
+        "m_hHudModelArms": 0,
+        "m_hViewmodelAttachment": 0,
+        "m_hActiveWeapon": 1,
+        "m_hOwnerEntity": 1
+      }
+    }
+  ],
+  "candidate": {
+    "report": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-awp-knife-hud-links-2000947-v1\\result.json",
+      "bytes": 443994,
+      "sha256": "7D002E8ECC21940FAEEE6787F0ABA0CFE09DBF6DE9FDEAA95246E256EFB3991A"
+    },
+    "source": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-awp-draw-running-plan-2000947-v1.json",
+      "bytes": 25711,
+      "sha256": "49207914991838ED5463860B38BA9DFB444CBA759C338ACB56E79E325B9C9A96"
+    },
+    "demo": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-nuke-legacy-precache-2000947-v1\\candidate.dem",
+      "bytes": 339922541,
+      "sha256": "1C0F76F252BE41697F409D60217C6DB9512610F98E1B073D5A4BBD3F824B3A5C"
+    },
+    "runtime": {
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\bin\\win64\\cs2.exe",
+      "bytes": 2968216,
+      "sha256": "3020E5EE5D625BEBB971E7A853ACF9BC3C70F77ADE540FFC2A04EE2669280BA2"
+    },
+    "rows": [
+      {
+        "tick": 17907,
+        "pawn": 941,
+        "mode": 2,
+        "links": {
+          "hud_arms": {
+            "field": "m_hHudModelArms",
+            "full_handle": 2786575220,
+            "status": "matching_model",
+            "typed_scene_count": 1,
+            "matching_scene_count": 1,
+            "selection": "explicit"
+          },
+          "hud_weapon": {
+            "field": "m_hViewmodelAttachment",
+            "full_handle": 4294967295,
+            "status": "unset",
+            "typed_scene_count": 2,
+            "matching_scene_count": 1,
+            "selection": "unique_typed_scene"
+          }
+        },
+        "models": {
+          "hud_arms": {
+            "model_name": "agents/models/tm_phoenix/tm_phoenix.vmdl",
+            "parent_role": "pawn",
+            "dormant": false,
+            "render_with_viewmodels": true,
+            "mesh_group_mask": 4,
+            "parent_attachment": -1,
+            "bone_count": 86,
+            "zero_position_count": 0
+          },
+          "hud_weapon": {
+            "model_name": "weapons/models/knife/knife_m9/weapon_knife_m9.vmdl",
+            "parent_role": "hud_arms",
+            "dormant": false,
+            "render_with_viewmodels": true,
+            "mesh_group_mask": 18446744073709551615,
+            "parent_attachment": -1,
+            "bone_count": 3,
+            "zero_position_count": 1
+          }
+        },
+        "item": 508,
+        "economy": {
+          "m_iItemDefinitionIndex": 508,
+          "m_nSubclassID": 1638561588,
+          "item_initialized": true,
+          "attributes_initialized": true,
+          "m_nFallbackPaintKit": 0,
+          "m_nFallbackSeed": 0,
+          "m_flFallbackWear": 0.0,
+          "m_nFallbackStatTrak": -1
+        },
+        "held_model": "weapons/models/knife/knife_m9/weapon_knife_m9.vmdl",
+        "cached_anchor_difference": {
+          "distance": 54.452921432055774,
+          "angle_degrees": 119.9999986683622
+        }
+      },
+      {
+        "tick": 54567,
+        "pawn": 941,
+        "mode": 2,
+        "links": {
+          "hud_arms": {
+            "field": "m_hHudModelArms",
+            "full_handle": 4279387095,
+            "status": "matching_model",
+            "typed_scene_count": 1,
+            "matching_scene_count": 1,
+            "selection": "explicit"
+          },
+          "hud_weapon": {
+            "field": "m_hViewmodelAttachment",
+            "full_handle": 4294967295,
+            "status": "unset",
+            "typed_scene_count": 5,
+            "matching_scene_count": 1,
+            "selection": "unique_typed_scene"
+          }
+        },
+        "models": {
+          "hud_arms": {
+            "model_name": "agents/models/tm_phoenix/tm_phoenix.vmdl",
+            "parent_role": "pawn",
+            "dormant": false,
+            "render_with_viewmodels": true,
+            "mesh_group_mask": 4,
+            "parent_attachment": -1,
+            "bone_count": 86,
+            "zero_position_count": 0
+          },
+          "hud_weapon": {
+            "model_name": "weapons/models/awp/weapon_snip_awp.vmdl",
+            "parent_role": "held_weapon",
+            "dormant": false,
+            "render_with_viewmodels": true,
+            "mesh_group_mask": 2,
+            "parent_attachment": -1,
+            "bone_count": 7,
+            "zero_position_count": 1
+          }
+        },
+        "item": 9,
+        "economy": {
+          "m_iItemDefinitionIndex": 9,
+          "m_nSubclassID": 2473296462,
+          "item_initialized": true,
+          "attributes_initialized": true,
+          "m_nFallbackPaintKit": 0,
+          "m_nFallbackSeed": 0,
+          "m_flFallbackWear": 0.0,
+          "m_nFallbackStatTrak": -1
+        },
+        "held_model": "weapons/models/awp/weapon_snip_awp.vmdl",
+        "cached_anchor_difference": {
+          "distance": 50.34825498296768,
+          "angle_degrees": 120.00000366520287
+        }
+      },
+      {
+        "tick": 17907,
+        "pawn": 941,
+        "mode": 3,
+        "links": {
+          "hud_arms": {
+            "field": "m_hHudModelArms",
+            "full_handle": 259048154,
+            "status": "matching_model",
+            "typed_scene_count": 1,
+            "matching_scene_count": 1,
+            "selection": "explicit"
+          },
+          "hud_weapon": {
+            "field": "m_hViewmodelAttachment",
+            "full_handle": 4294967295,
+            "status": "unset",
+            "typed_scene_count": 2,
+            "matching_scene_count": 1,
+            "selection": "unique_typed_scene"
+          }
+        },
+        "models": {
+          "hud_arms": {
+            "model_name": "agents/models/tm_phoenix/tm_phoenix.vmdl",
+            "parent_role": "pawn",
+            "dormant": false,
+            "render_with_viewmodels": true,
+            "mesh_group_mask": 4,
+            "parent_attachment": -1,
+            "bone_count": 86,
+            "zero_position_count": 0
+          },
+          "hud_weapon": {
+            "model_name": "weapons/models/knife/knife_m9/weapon_knife_m9.vmdl",
+            "parent_role": "hud_arms",
+            "dormant": false,
+            "render_with_viewmodels": true,
+            "mesh_group_mask": 18446744073709551615,
+            "parent_attachment": -1,
+            "bone_count": 3,
+            "zero_position_count": 1
+          }
+        },
+        "item": 508,
+        "economy": {
+          "m_iItemDefinitionIndex": 508,
+          "m_nSubclassID": 1638561588,
+          "item_initialized": true,
+          "attributes_initialized": true,
+          "m_nFallbackPaintKit": 0,
+          "m_nFallbackSeed": 0,
+          "m_flFallbackWear": 0.0,
+          "m_nFallbackStatTrak": -1
+        },
+        "held_model": "weapons/models/knife/knife_m9/weapon_knife_m9.vmdl",
+        "cached_anchor_difference": {
+          "distance": 54.452921432055774,
+          "angle_degrees": 119.9999986683622
+        }
+      },
+      {
+        "tick": 54567,
+        "pawn": 941,
+        "mode": 3,
+        "links": {
+          "hud_arms": {
+            "field": "m_hHudModelArms",
+            "full_handle": 4070425401,
+            "status": "matching_model",
+            "typed_scene_count": 1,
+            "matching_scene_count": 1,
+            "selection": "explicit"
+          },
+          "hud_weapon": {
+            "field": "m_hViewmodelAttachment",
+            "full_handle": 4294967295,
+            "status": "unset",
+            "typed_scene_count": 5,
+            "matching_scene_count": 1,
+            "selection": "unique_typed_scene"
+          }
+        },
+        "models": {
+          "hud_arms": {
+            "model_name": "agents/models/tm_phoenix/tm_phoenix.vmdl",
+            "parent_role": "pawn",
+            "dormant": false,
+            "render_with_viewmodels": true,
+            "mesh_group_mask": 4,
+            "parent_attachment": -1,
+            "bone_count": 86,
+            "zero_position_count": 86
+          },
+          "hud_weapon": {
+            "model_name": "weapons/models/awp/weapon_snip_awp.vmdl",
+            "parent_role": "held_weapon",
+            "dormant": false,
+            "render_with_viewmodels": true,
+            "mesh_group_mask": 2,
+            "parent_attachment": -1,
+            "bone_count": 7,
+            "zero_position_count": 5
+          }
+        },
+        "item": 9,
+        "economy": {
+          "m_iItemDefinitionIndex": 9,
+          "m_nSubclassID": 2473296462,
+          "item_initialized": true,
+          "attributes_initialized": true,
+          "m_nFallbackPaintKit": 0,
+          "m_nFallbackSeed": 0,
+          "m_flFallbackWear": 0.0,
+          "m_nFallbackStatTrak": -1
+        },
+        "held_model": "weapons/models/awp/weapon_snip_awp.vmdl",
+        "cached_anchor_difference": {
+          "distance": 1324.5150832450797,
+          "angle_degrees": 0.880279541508203
+        }
+      }
+    ],
+    "sendtable_descriptors": 1573,
+    "sendtable_field_counts": {
+      "m_hHudModelArms": 0,
+      "m_hViewmodelAttachment": 0,
+      "m_hActiveWeapon": 1,
+      "m_hOwnerEntity": 1
+    }
+  },
+  "frames_saved": 0,
+  "scope": "Exact paused scene links and cached transforms at selected source labels.",
+  "coordinate_space_qualified": false,
+  "renderer_submission_qualified": false,
+  "conversion_qualified": false,
+  "promoted": false
+}

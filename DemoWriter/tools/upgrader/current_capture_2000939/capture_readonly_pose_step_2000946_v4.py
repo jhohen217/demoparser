@@ -52,7 +52,8 @@ def main(argv=None, *, reader_class=OwnedReader, observer_validator=validate_obs
         'resources':('readonly_task_resources_2000943_v1','task_resources'),
         'masks':('readonly_task_masks_2000943_v1','task_masks'),
         'cache':('readonly_task_pose_cache_2000943_v1','task_pose_cache'),
-        'identity':('readonly_weapon_identity_2000943_v1','weapon_identity')}
+        'identity':('readonly_weapon_identity_2000943_v1','weapon_identity'),
+        'hud':('readonly_hud_pose_2000943_v1','hud_pose_links')}
     def selected_task_reader(name):
         if task_readers is not None:
             io.require(name in task_readers,'Unported selected native reader: '+name)
@@ -141,6 +142,7 @@ def main(argv=None, *, reader_class=OwnedReader, observer_validator=validate_obs
     io.require(not (args.skip_owner_inventory and args.paired_owner_inventory),'Paired inventory cannot be skipped')
     io.require(not args.hud_pose_links or (args.paired_owner_inventory and (args.follow_player or args.weapon_probe_plan)),
                'HUD poses require a followed player and paired owner inventory')
+    hud_reader = selected_task_reader('hud') if args.hud_pose_links else None
     fresh_directory(args.out)
     io.require(1 <= len(args.ticks) <= 64 and all(2 <= t <= (8192 if args.control_recording else 6500) for t in args.ticks), 'Bounded r22/control labels required')
     io.require(0 <= args.settle <= 5, 'Bounded paused rendering interval required')
@@ -587,10 +589,9 @@ def main(argv=None, *, reader_class=OwnedReader, observer_validator=validate_obs
                     sample['owned_model_inventory_error'] = str(error)
             if args.hud_pose_links:
                 try:
-                    from .readonly_hud_pose_2000943_v1 import hud_pose_links
                     io.require(len(sample['actors'])==1 and sample.get('owner_inventory_two_pass_equal'),
                                'HUD poses need the requested actor and paired inventory')
-                    sample['hud_pose_links']=hud_pose_links(observer,sample['actors'][0],sample['owned_model_inventory'])
+                    sample['hud_pose_links']=hud_reader(observer,sample['actors'][0],sample['owned_model_inventory'])
                 except (ValueError,OSError) as error:
                     sample['hud_pose_links_error']=str(error)
             after = observer.clock()

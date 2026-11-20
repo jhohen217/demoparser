@@ -496,6 +496,23 @@ class OwnedReader:
         return dict(two_pass_equal=True, raw_clock=before, after_clock=after, **first,
                     native_clock_phase_qualified=False, renderer_submission_qualified=False)
 
+    def reread_object_pose(self, prior):
+        """Refresh pose arrays against previously validated model metadata."""
+        entity=prior['entity']; scene=pointer(self,entity+0x330)
+        io.require(scene==prior['scene'] and pointer(self,scene+0x30)==entity and
+                   pointer(self,scene+0x1e0)==prior['model_binding'] and
+                   pointer(self,prior['model_binding'])==prior['model_object'] and
+                   number(self,prior['model_object']+0x178,'i')==prior['bone_count'] and
+                   number(self,scene+0x1d4,'H')==prior['bone_count'],'Cached model identity/count changed')
+        array=pointer(self,scene+0x1c0); count=prior['bone_count']
+        raw=read(self,array,count*32)
+        records=[list(struct.unpack_from('<8f',raw,i*32)) for i in range(count)]
+        io.require(all(math.isfinite(v) for row in records for v in row) and
+                   all(.8<=sum(v*v for v in row[4:8])<=1.2 for row in records),'Invalid fast pose records')
+        io.require(pointer(self,scene+0x1c0)==array,'Pose array changed during read')
+        return dict(prior,array=array,records=records,
+                    scene_origin=list(struct.unpack('<3f',read(self,scene+0xc8,12))))
+
     def fast_actor(self, cached):
         """Re-read poses using previously validated immutable model metadata.
 
@@ -512,22 +529,7 @@ class OwnedReader:
             io.require(all(bound[name]==cached[name] for name in
                            ('pawn_full_handle','active_weapon_full_handle','pawn_entity','weapon_entity')),
                        'Cached actor or active-weapon lifetime changed')
-            poses={}
-            for role in ('pawn','weapon'):
-                prior=cached[role]; entity=bound[role+'_entity']; scene=pointer(self,entity+0x330)
-                io.require(scene==prior['scene'] and pointer(self,scene+0x30)==entity and
-                           pointer(self,scene+0x1e0)==prior['model_binding'] and
-                           pointer(self,prior['model_binding'])==prior['model_object'] and
-                           number(self,prior['model_object']+0x178,'i')==prior['bone_count'] and
-                           number(self,scene+0x1d4,'H')==prior['bone_count'],'Cached model identity/count changed')
-                array=pointer(self,scene+0x1c0); count=prior['bone_count']
-                raw=read(self,array,count*32)
-                records=[list(struct.unpack_from('<8f',raw,i*32)) for i in range(count)]
-                io.require(all(math.isfinite(v) for row in records for v in row) and
-                           all(.8<=sum(v*v for v in row[4:8])<=1.2 for row in records),'Invalid fast pose records')
-                io.require(pointer(self,scene+0x1c0)==array,'Pose array changed during read')
-                poses[role]=dict(prior,array=array,records=records,
-                                 scene_origin=list(struct.unpack('<3f',read(self,scene+0xc8,12))))
+            poses={role:self.reread_object_pose(cached[role]) for role in ('pawn','weapon')}
             graph=pointer(self,bound['pawn_entity']+0x30)+0x510
             values={name:number(self,graph+self._graph_offsets[name],fmt) for name,fmt in
                     zip(fields,('I','i','I','i'))}

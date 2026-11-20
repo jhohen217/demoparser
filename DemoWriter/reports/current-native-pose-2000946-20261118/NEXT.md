@@ -1,3 +1,15 @@
+# Independent Nuke first-person weapon links
+
+On client 2000947, 14 exact paused observations cover converted Phoenix AWP and M9 Bayonet playback and genuine SAS and Phoenix AWP controls in both spectator modes. Every sample resolves the pawn's explicit arm handle and has one typed proxy matching the held weapon. The explicit weapon attachment handle is unset in all 14. Neither client HUD handle appears in the three demos' sendtables. The active-weapon and owner fields appear in each.
+
+At converted label 54567 the AWP proxy sits under the held weapon in both modes. All ten genuine AWP observations put the proxy under the HUD arms, including six with the same Phoenix and AWP resources. The converted sample preserves the source AWP subclass 2473296462 and uses mesh group mask 2. Both control recordings use subclass 1995180608 and mask 1. Item definition 9 and the fallback paint fields agree. The converted M9 proxy sits under the HUD arms. These are separate observations of subclass, mesh group and parent. A controlled test must vary the subclass before we can attribute the difference to it.
+
+Four chase-camera samples have every cached arm position at zero, three from the controls and one from the converted AWP. Cached anchor distances from those rows cannot score grip or visibility. The first genuine playback attempt also missed the same-frame read boundary. Reusing the validated model metadata let the paired observations pass on retry. The clients closed and restored their settings. Twenty-eight focused tests passed. The compact report is `INDEPENDENT_NUKE_HUD_LINKS_2000947.json`. The genuine Phoenix source timeline is retained under Dockcase scratch as `genuine-phoenix-awp-hud-source-timeline-2000947-v1.json`.
+
+Next, test the recorded-to-current AWP subclass mapping on a separate copy with exact checkpoints and ordinary packet readback, using the same Phoenix observation and a genuine match AWP for comparison. A prior r22 diagnostic already used the 2473296462 to 1995180608 mapping on selected carrier lifetimes. The current comparison leaves render submission, continuous first-person transitions, HUD icon parity and lighting open. The candidates remain unpromoted.
+
+---
+
 # Independent Nuke AWP draw continuity
 
 Three converted knife-to-AWP draws have 741 accepted numeric observations on build 2000947. The AWP first appears on the recorded switch label in each window and every accepted displayed-label sample has the source-held handle. Eleven reads at switch minus one still hold the knife while the raw client packet clock points to the upcoming switch. The two clocks retain separate results. Two labels in the late window have no pose sample.
