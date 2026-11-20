@@ -1,3 +1,12 @@
+# Native ankle trajectories for the held-out AWP correction on 2000948
+
+An opt-in path in the read-only capture keeps world and root-relative positions for the pelvis, lower legs and ankles on the first accepted pose of each label. The paired chase captures follow pawn 203, holding the same AWP and using the same skeleton, for every displayed label from 108725 to 108861. Both sessions restored their controls and closed normally. Twenty-eight focused tests passed. Zero frames were saved.
+
+The comparison reproduces all 19 previously identified increases greater than one unit in root-relative ankle motion. Only four of those same ankle steps increase in world space. Across the 109 labels after the reset and before rejoin, world-space ankle step p95 still rises from 5.23 to 5.37 units on the left and 5.43 to 5.62 on the right. Root position differs by at most 0.37 units. On 21 labels the higher ankle switches sides by at least one unit of height difference in each run. The correction changed the timing of the leg motion relative to the player and the world. Ankle height alone cannot establish sole contact, and this paired test does not establish which gait is closer to genuine playback.
+
+The tested variant still fails its existing seam gates. Future scoring can use the same trace on genuine current-build rifle runs to calibrate world-space ankle travel during stance alongside root-relative discontinuities. The comparison with pinned native input references (`gait-comparison.json`) and cleanup receipt (`gait-retirement.json`) are under `D:/demoparser/.scratch/demo-upgrader/independent-awp-cadence5-variant-2000948-v1`. The rebuild hash matched the previous variant, and the temporary 492,545,287-byte demo was removed after the audit.
+
+
 # Slower grounded AWP phase correction on 2000948
 
 The planner and compiler accept a tighter cadence limit and verify that both use the same value. At one fifth of the recorded phase stride, six independent Nuke windows remain source-confirmed. Pawn 203's AWP correction rejoins 49 ticks later at 108847. The paired source and conversion witness covers 137 exact labels. The writer changes 111 phase publications and restores three recipe bytes at rejoin. Only 112 delta packets differ. All 18,206 complementary writes and 19,885 events are preserved, and all 188,282 packets round-trip exactly.

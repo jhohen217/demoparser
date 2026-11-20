@@ -1,7 +1,9 @@
 import copy
 import math
 import unittest
-from .readonly_pose_metrics_v1 import compact_pose, multiply, rotate,LabelPoseTracker
+from .readonly_pose_metrics_v1 import (
+    GAIT_JOINTS, LabelPoseTracker, compact_pose, gait_joint_positions, multiply, rotate,
+)
 
 
 def actor():
@@ -13,6 +15,25 @@ def actor():
 
 
 class PoseMetricTests(unittest.TestCase):
+    def test_gait_joints_preserve_world_positions_and_remove_root_rotation(self):
+        q = [0, 0, math.sqrt(.5), math.sqrt(.5)]
+        root = [10, 20, 30]
+        relative = [0, 2, 3]
+        joint = [v + t for v, t in zip(rotate(q, relative), root)]
+        pose = {
+            'names': ['root', *GAIT_JOINTS],
+            'records': [[*root, 1, *q], *[[*joint, 1, *q] for _ in GAIT_JOINTS]],
+        }
+        positions = gait_joint_positions(pose)
+        self.assertEqual(tuple(positions), GAIT_JOINTS)
+        for position in positions.values():
+            self.assertEqual(position['world'], joint)
+            for actual, expected in zip(position['root_relative'], relative):
+                self.assertAlmostEqual(actual, expected)
+        pose['names'].pop()
+        with self.assertRaisesRegex(ValueError, 'ankle_R'):
+            gait_joint_positions(pose)
+
     def test_world_translation_and_turn_do_not_create_body_seam(self):
         before=actor();after=copy.deepcopy(before);q=[0,0,math.sqrt(.5),math.sqrt(.5)]
         for role in ('pawn','weapon'):

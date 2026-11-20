@@ -7,6 +7,7 @@ import math
 JOINTS = frozenset(['pelvis', 'spine_0', 'spine_1', 'spine_2', 'spine_3', 'neck_0', 'head_0']+
                    [name+'_'+side for name in ('clavicle','arm_upper','arm_lower','hand',
                                                'leg_upper','leg_lower','ankle') for side in ('L','R')])
+GAIT_JOINTS = ('pelvis', 'leg_lower_L', 'leg_lower_R', 'ankle_L', 'ankle_R')
 
 
 def unit(q):
@@ -38,6 +39,23 @@ def relative_records(pose):
     root=pose['records'][0]; inverse=conjugate(unit(root[4:8]))
     return [(rotate(inverse,[row[i]-root[i] for i in range(3)]),
              multiply(inverse,unit(row[4:8]))) for row in pose['records']]
+
+
+def gait_joint_positions(pose):
+    """Measure world and root-relative positions from the same cached pose."""
+    root = pose['records'][0]
+    inverse = conjugate(unit(root[4:8]))
+    by_name = dict(zip(pose['names'], pose['records']))
+    result = {}
+    for name in GAIT_JOINTS:
+        if name not in by_name:
+            raise ValueError(f'Gait trace requires joint {name}')
+        world = list(by_name[name][:3])
+        result[name] = {
+            'world': world,
+            'root_relative': rotate(inverse, [world[i] - root[i] for i in range(3)]),
+        }
+    return result
 
 
 def compact_pose(actor, previous=None):
