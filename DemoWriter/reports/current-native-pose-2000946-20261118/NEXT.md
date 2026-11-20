@@ -1,3 +1,17 @@
+# Nuke class baseline model references
+
+The original independent Nuke conversion's AWP class baseline contains model ID 4967919617512630734, which has no matching model in the checked installed archives. The effective held entity and genuine Phoenix control both use installed model ID 8629077258365044185. A physical write at the converted AWP create overrides the inherited model before the effective field audit reads it. The earlier ERROR-model result covered effective entity state and explicit packet writes. It left the stored baseline values outside its scope.
+
+The first available baseline snapshot has 12 unresolved nonzero model references in the independent conversion and 14 in r22, counting model rows with no match in the installed core, CS2, low-violence and Nuke map archives. These are stored references. Whether the client tries to use a particular one depends on the recorded create and its overrides.
+
+The AWP trial replaces the same 72-bit model value in one network baseline create, the standalone startup table and eleven checkpoint snapshot copies. Independent decode confirms every other field in the AWP baseline, including the original mesh and body-group choice. The other 188,277 frames, all entity lifecycle records and the 20 network baseline updates are preserved. The snapshot itself differs from the genuine control in more fields than the model, so the diagnostic does not import the genuine baseline.
+
+Four exact numeric observations on build 2000947 show the same held and proxy resources, mesh groups and parent roles as the original conversion. The AWP still attaches to the held weapon in both camera modes. The M9 Bayonet comparison is unchanged. The client closed cleanly. No frames were saved. Twenty-seven focused tests passed.
+
+The next attachment trial can change the authored mesh choice while preserving the model and subclass. Separately, derive exact old-to-current resource mappings for the remaining class baseline rows and audit their network updates before repairing them. The baseline copy remains available for tool and playback regression checks. The compact evidence is `INDEPENDENT_NUKE_AWP_MODEL_BASELINE_TRIAL_2000947.json`. Neither candidate is promoted.
+
+---
+
 # Independent Nuke AWP subclass trial
 
 The selected AWP lifetime starts at 33064 and ends at 72145. Its ordinary create and ten checkpoint creates each publish the same old subclass. The trial rewrites those eleven scalar values from 2473296462 to 1995180608. The new value comes from installed item definition 9 and matches the same-model genuine Phoenix controls. Independent readback confirms the value at every create and at the held probe. Each changed entity payload has exactly one changed 40-bit field. The other 188,279 raw frames and all 25,036 entity lifecycle records are preserved. The initial scheduler pass expanded the ordinary create. The final copy uses an equal-width bit replacement for that frame and retains the scheduler for the checkpoint creates.

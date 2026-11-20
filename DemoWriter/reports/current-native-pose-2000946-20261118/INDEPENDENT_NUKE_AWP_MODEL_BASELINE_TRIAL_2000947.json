@@ -1,0 +1,70 @@
+{
+  "schema": "nuke-awp-model-baseline-native-trial.2000947.v1",
+  "offline_trial": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-awp-baseline-model-trial-2000947-v1\\receipt.json",
+    "bytes": 6660,
+    "sha256": "260F856E3F846EA9AF75F07B102C6382147A8850B907777BF882161F98EA6990"
+  },
+  "before_native_audit": {
+    "path": "D:\\demoparser\\DemoWriter\\reports\\current-native-pose-2000946-20261118\\INDEPENDENT_NUKE_HUD_LINKS_2000947.json",
+    "bytes": 32732,
+    "sha256": "1D79715846CCF6363E8475CC9E507F34A9C9CA5A023FBA9C9EB9D7B53F602E83"
+  },
+  "after_native_audit": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-awp-baseline-model-native-2000947-v1\\hud-audit.json",
+    "bytes": 32758,
+    "sha256": "116E7B55C1B2BDF383FCA14A94DBC53ADCD35A0667536E3344C0561A6BCA29AD"
+  },
+  "startup_class_baseline_census": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\nuke-class-baseline-model-census-2000947-v2\\result.json",
+    "bytes": 18931,
+    "sha256": "D9DE1E6C107F36739B08F13EFB3486EF46CC7518C986A628C24CD87C7F3811C5"
+  },
+  "unresolved_in_first_startup_snapshot": {
+    "independent": 12,
+    "r22": 14
+  },
+  "old_model": 4967919617512630734,
+  "replacement": 8629077258365044185,
+  "snapshot_copies": 12,
+  "network_create_copies": 1,
+  "unrelated_network_baseline_updates": 20,
+  "observations": [
+    {
+      "label": 17907,
+      "mode": 2,
+      "item": 508,
+      "parent": "hud_arms",
+      "mesh_mask": 18446744073709551615,
+      "matching_proxies": 1
+    },
+    {
+      "label": 17907,
+      "mode": 3,
+      "item": 508,
+      "parent": "hud_arms",
+      "mesh_mask": 18446744073709551615,
+      "matching_proxies": 1
+    },
+    {
+      "label": 54567,
+      "mode": 2,
+      "item": 9,
+      "parent": "held_weapon",
+      "mesh_mask": 2,
+      "matching_proxies": 1
+    },
+    {
+      "label": 54567,
+      "mode": 3,
+      "item": 9,
+      "parent": "held_weapon",
+      "mesh_mask": 2,
+      "matching_proxies": 1
+    }
+  ],
+  "attachment_changed": false,
+  "frames_saved": 0,
+  "conversion_qualified": false,
+  "promoted": false
+}
