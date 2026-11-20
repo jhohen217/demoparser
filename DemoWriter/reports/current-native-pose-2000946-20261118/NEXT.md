@@ -1,3 +1,13 @@
+# Glock respawn timing receipt on CS2 2000948
+
+The native reader verifies the loaded client schema and reads the followed pawn's complete 24-byte weapon timing vector before and after measuring first-person visibility. It confirms the exact expected vector at ticks 4007 and 4012 on the round-respawn diagnostic. Both trials use normal demo prediction, eight ordinary playback ticks before the sample and a matched camera at each label.
+
+The edited diagnostic delivers the tick 4012 vector at tick 4007, changing the live root fraction from 3,072 to 8,192. Both variants have the same held Glock generation, native gameplay state and timestamp, and loaded arms and Glock models. The toggle measures zero first-person pixels on both at 4007 and 44,502 and 44,490 at 4012. Live delivery is verified for all four samples. The one-packet phase substitution has no visibility effect at the earlier tick.
+
+A genuine current-build knife-to-Glock respawn plays through the same eight-tick preroll with the HUD hidden during measurement. The genuine and converted samples match the complete timing vector and models three and eight ticks after spawn. Both show zero first-person pixels at the earlier sample. At the later sample the genuine demo shows 38,009 and the conversion 44,502. The cached weapon root rises about 7.1 units relative to the camera in both. The two recordings have different cameras. The older genuine pause-only result used a different measurement protocol, so retain it as a separate observation. This control supports the converted Glock draw at these two ticks. Full first-person visibility and direct seeks still need their own checks. See `glock-genuine-camera-timing-2000948-v1/camera-timing-comparison.json` (SHA256 `990A5910C965CB13D9C3A542358C3654EEA635FFF6B6A378D243981F927F8C35`).
+
+All three clients closed normally, restored the measured controls and saved zero frames. Thirty focused tests passed. The phase substitution receipts, producer, source proof and build are pinned in `glock-live-timing-edited-2000948-v1/comparison.json` (SHA256 `62E1DA98448C80C5DEA654AA3A81D2EBFA2F59C16B53FA4988DB6DF941C738D8`). The 493,265,361-byte duplicate diagnostic was retired after hash verification. The retained builder and inputs reproduce it. Continue with the unresolved source knife attack clocks and full presentation checks.
+
 # All measured armored contact models
 
 The public `--armored-knife-contact-evidence` option now accepts a set of native proofs and replays each proof against the installed resources. Admission follows the exact item and observed model in each recording. It supports all six measured models without a fixed list of item IDs. The previous three-model trace and its clock-source pins remain valid.
