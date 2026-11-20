@@ -1,3 +1,25 @@
+# Older SSG 08 draw visibility and graph keys
+
+Typed reads at the two ends of 37 SSG 08 holds cover four older item generations. All 74 source and 74 converted observations agree on model handle, mesh mask, subclass, item ID and fallback fields. The current model's authored mask 2 selects `body_legacy`. The current stock control uses mask 1 for `body_hd` on the same model handle. The two groups also use different subclass IDs. This resolves the mesh distinction that was missing from the earlier model-handle comparison.
+
+The installed legacy graph uses key 350 and the stock graph uses key 348. The same two recorded control timelines drive both compiled graphs. The independently generated timing trees agree on all 1,606 scored rows after changing only the child key. All tested gameplay states and scope timestamps agree. This comparison covers draw, scope, fire and the interrupted return. See `independent-ssg08-selector-operands-2000948-v1/graph-variant-comparison.json` (SHA256 `76A4FAC62FB42CC7C16035EB2836058D91F076A03D4575939DBF989848E4D66C`).
+
+Two reversible probes reconstruct pawn 814's source timing from the observed draw at 16059. They write 561 held labels and restore the base at 16621. The entry packet retains its previous weapon behavior. The recorded unzoom at 16304 interrupts the shot clock and starts the compiled return. The probes differ only in whether the timing tree names key 350 or 348. Each reads back 3,285 scheduled fields and 562 complete vectors and preserves all 19,885 source events. All 188,282 packets round-trip on both outputs.
+
+All three native observations bind the same SSG 08 model and item at four exact labels. Both probes reproduce the scheduled gameplay state and timestamp at all four labels, including after the shot and unzoom. Pixel counts measure the whole first-person layer using an enabled/disabled/enabled comparison in memory.
+
+| Label | Unmodified base | Legacy key 350 | Stock key 348 |
+|---|---:|---:|---:|
+| 16100 | 25 | 67,057 | 67,073 |
+| 16209 | 55,715 | 60,688 | 60,682 |
+| 16306 | 60,939 | 53,048 | 53,076 |
+| 16320 | 62,453 | 54,657 | 54,635 |
+
+The bounded timing repair restores first-person visibility at the initial draw. Both keys produce similar counts at every sample. The sampled HUD arm cache positions differ by at most 0.0054 units. A deliberate change to child time with root timing and gameplay scalars held fixed is needed to identify the active first-person graph key before a source-wide rule is admitted.
+
+See `independent-ssg08-selector-operands-2000948-v1/native-key-and-visibility-comparison.json` (SHA256 `2357340AE356E6DA469662A9BDEABCF2D5628BD0BF537C20F7B4DFE33C6EB62E`). All three owned clients close cleanly and save zero frames. The 340,439,319-byte stock-key counterfactual was retired after verification. The legacy-key probe and both pinned source plans and build scripts remain on Dockcase for a child-time sensitivity test. Twenty-four focused tests passed. The test remains unpromoted and outside the public coverage count.
+
+
 # Stock SSG 08 scope return and opening knife gap census
 
 The 32,444 timing gaps in the independent v6 trace include 14,108 at match opening. Five economy knives cover all of those opening gaps. The source has the ordered spawn, equip and pickup events and matching initial weapon handles and clocks. The five default-knife openings already have a current-client seed. Economy-knife controls still need to establish the first evaluation and starting timestamp at spawn. The existing after-spawn controls cover draw, attack and idle behavior. See `independent-timing-gap-openings-2000948-v1.json` on Dockcase.
