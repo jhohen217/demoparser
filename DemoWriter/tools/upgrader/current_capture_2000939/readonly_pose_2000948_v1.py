@@ -43,6 +43,8 @@ def leaf_i32_member(code):
 
 
 class OwnedReader:
+    ADDITIONAL_MODULES = {}
+
     def __init__(self, process):
         io.require(isinstance(process, subprocess.Popen) and process.poll() is None,
                    'Retained live caller-owned Popen required')
@@ -108,6 +110,9 @@ class OwnedReader:
         return bytes(raw)
 
     def loaded_modules(self):
+        expected = {'client.dll': (io.GAME/'csgo/bin/win64/client.dll', CLIENT_SHA),
+                    'engine2.dll': (io.GAME/'bin/win64/engine2.dll', ENGINE_SHA),
+                    **self.ADDITIONAL_MODULES}
         modules = (W.HMODULE*2048)(); needed = W.DWORD()
         io.require(self.kernel.K32EnumProcessModulesEx(self.handle, modules, C.sizeof(modules), C.byref(needed), 3)
                    and needed.value <= C.sizeof(modules), 'Bounded module list unavailable')
@@ -116,15 +121,13 @@ class OwnedReader:
             name = C.create_unicode_buffer(32768)
             io.require(self.kernel.K32GetModuleFileNameExW(self.handle, module, name, len(name)), 'Loaded module path unavailable')
             path = Path(name.value)
-            if path.name.lower() not in ('client.dll', 'engine2.dll'):
+            if path.name.lower() not in expected:
                 continue
             info = ModuleInfo()
             io.require(self.kernel.K32GetModuleInformation(self.handle, module, C.byref(info), C.sizeof(info)), 'Module extent unavailable')
             ref = io.pin(path)
             io.require(path.name.lower() not in result, 'Duplicate target module')
             result[path.name.lower()] = dict(base=info.base, image_size=info.size, **ref)
-        expected = {'client.dll': (io.GAME/'csgo/bin/win64/client.dll', CLIENT_SHA),
-                    'engine2.dll': (io.GAME/'bin/win64/engine2.dll', ENGINE_SHA)}
         for name, (path, digest) in expected.items():
             io.require(name in result and Path(result[name]['path']).resolve() == path.resolve()
                        and result[name]['sha256'] == digest, 'Current loaded module differs: '+name)

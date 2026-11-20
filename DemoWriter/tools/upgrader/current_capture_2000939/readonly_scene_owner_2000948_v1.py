@@ -8,11 +8,11 @@ CLIENT_SHA='07103341BC9E0AE2C596B2929075C5094CB397D7E370EA00986C720ED72414E1'
 CHUNKS=0x2361860
 
 
-def object_rtti(reader,entity):
-    module=reader.modules['client.dll'];base=reader.client;size=module['image_size']
-    io.require(module['sha256']==CLIENT_SHA,'Scene owner witness requires the current client')
+def object_rtti(reader,entity,*,module_name='client.dll',module_sha=CLIENT_SHA):
+    module=reader.modules[module_name];base=module['base'];size=module['image_size']
+    io.require(module['sha256']==module_sha,'Object RTTI witness requires the exact loaded module')
     def inside(address,width):
-        io.require(base<=address and address+width<=base+size,'Owner RTTI outside the loaded client')
+        io.require(base<=address and address+width<=base+size,'Object RTTI outside the selected module')
         return address
     table=inside(pointer(reader,entity),8);inside(table-8,8)
     if not hasattr(reader,'_scene_owner_rtti'):reader._scene_owner_rtti={}
@@ -26,9 +26,10 @@ def object_rtti(reader,entity):
         name=string(reader,descriptor+16,126)
         io.require(re.fullmatch(r'\.\?A[UV][A-Za-z_?][A-Za-z0-9_?@$]*@@',name),
                    'Bounded named owner RTTI required')
+        digest_key='client_sha256' if module_name=='client.dll' else 'module_sha256'
         reader._scene_owner_rtti[table]=dict(type_name=name,vtable_rva=hex(table-base),
             locator_rva=hex(locator-base),type_descriptor_rva=hex(type_rva),hierarchy_rva=hex(hierarchy),
-            locator_bytes=raw.hex(),client_sha256=module['sha256'])
+            locator_bytes=raw.hex(),**{digest_key:module['sha256']})
     io.require(pointer(reader,entity)==table,'Object vtable changed across RTTI reads')
     return reader._scene_owner_rtti[table]
 

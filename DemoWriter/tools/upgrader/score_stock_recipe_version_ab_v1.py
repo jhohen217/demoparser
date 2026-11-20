@@ -17,13 +17,13 @@ VERSION = 'm_nSerializePoseRecipeVersionAG2'
 LABELS = range(FIRST - 2, RESTORE + 7)
 
 
-def measure(path, demo, study, version):
+def measure(path, demo, study, version, *, prediction=1):
     ref, run = document(path)
     io.require(run['demo'] == demo and run['state'] == 'observations_collected' and not run['failures'] and
                run['modules']['client.dll']['sha256'] == CLIENT_SHA and
                run['process_exit_code'] == run['frames_saved'] == run['process_memory_writes'] == 0 and
                run['engine_function_calls'] == 0 and not run['dll_injection'] and
-               run['demo_prediction_control']['actual'] == 1 and run['fps_limit'] == 30 and
+               run['demo_prediction_control']['actual'] == prediction and run['fps_limit'] == 30 and
                run['requested_observer_modes'] == [3] and run['selected_pawns'] == [study['pawn']] and
                all(run[key] for key in ('owned_process_closed', 'alias_removed',
                    'demo_prediction_control_restored', 'fps_limit_controls_restored', 'source_unchanged',
@@ -63,7 +63,12 @@ def compare(stock, probe):
         root_errors = [math.dist(a['pawn_root'], b['pawn_root']) for a, b in zip(reference, candidate, strict=True)]
         joints = {joint: math.dist(a['gait_joint_positions'][joint]['root_relative'],
                                    b['gait_joint_positions'][joint]['root_relative']) for joint in GAIT_JOINTS}
+        named_a, named_b = a.get('named_joint_positions', {}), b.get('named_joint_positions', {})
+        io.require(named_a.keys() == named_b.keys(), 'Comparable named joint observations required')
+        named = {joint: math.dist(named_a[joint]['root_relative'], named_b[joint]['root_relative'])
+                 for joint in named_a}
         rows.append(dict(tick=tick, root_errors=root_errors, joint_errors=joints,
+                         named_joint_errors=named,
                          stock_joint_step=a['label_boundary']['root_relative_max_joint_step'],
                          probe_joint_step=b['label_boundary']['root_relative_max_joint_step'],
                          stock_bone_step=a['label_boundary']['root_relative_max_bone_step'],

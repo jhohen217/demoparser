@@ -43,11 +43,15 @@ def relative_records(pose):
 
 def gait_joint_positions(pose):
     """Measure world and root-relative positions from the same cached pose."""
+    return joint_positions(pose, GAIT_JOINTS)
+
+
+def joint_positions(pose, names):
     root = pose['records'][0]
     inverse = conjugate(unit(root[4:8]))
     by_name = dict(zip(pose['names'], pose['records']))
     result = {}
-    for name in GAIT_JOINTS:
+    for name in names:
         if name not in by_name:
             raise ValueError(f'Gait trace requires joint {name}')
         world = list(by_name[name][:3])

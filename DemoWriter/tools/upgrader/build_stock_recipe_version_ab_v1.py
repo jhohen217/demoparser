@@ -24,9 +24,10 @@ HIGH_ONLY = frozenset(('aim.member8c.raw8', 'aim.member90.raw8', 'aim.member95.r
                        'aim.member96.raw5', 'aim.member70.raw6', 'aim.member94.raw1'))
 FIRST, TAKEOFF, RESTORE, LAST = 1210, 1213, 1214, 2160
 POSITIVE_PHASE_SHIFT = 8192
+PROBE_ROLES = ('65538', '2', '2-phase', '65539-phase', '65539-draw')
 
 
-def project(topology, payload, context, version, *, phase_control=False):
+def project(topology, payload, context, version, *, phase_control=False, draw_control=False):
     source = decode(topology, payload, dict(context, recipe_version=65539))
     stream = source['payload']
     fields, removed, offset = [], [], 0
@@ -43,24 +44,30 @@ def project(topology, payload, context, version, *, phase_control=False):
     reread = decode(topology, edited, dict(context, recipe_version=version))
     io.require(reread['payload'] == projected and reread['topology'] == source['topology'],
                'Common fields, topology, encoded size or opaque tail differ')
-    io.require((version == 65538 and edited == payload) or
+    io.require((version in (65538, 65539) and edited == payload) or
                (version == 2 and stream['consumed_bits'] - offset == 31),
                'Diff exceeds the selected recipe-version change')
     if phase_control:
-        io.require(version == 2, 'Sensitivity control uses the tested low version')
         samplers = {f['name']: f for f in fields if f['name'].startswith(('task0.', 'task1.'))}
         io.require([samplers[f'task{n}.sample.resource_index']['raw'] for n in (0, 1)] == [996, 530],
                    'Expected northeast run and walk clips for phase control')
         for n in (0, 1):
             field = samplers[f'task{n}.sample.normalized_time_raw16']
             field['raw'] = (field['raw'] + POSITIVE_PHASE_SHIFT) % 65536
+    if draw_control:
+        values = {field['name']: field for field in fields}
+        draw, = [field for field in fields if field['name'].endswith('.sample.resource_index') and field['raw'] == 581]
+        phase = values[draw['name'].partition('.')[0] + '.sample.normalized_time_raw16']
+        io.require(phase['raw'] > 32768, 'Expected active AWP draw sampler near its end')
+        phase['raw'] = 0
+    if phase_control or draw_control:
         edited = encode_fields(projected)
-        io.require(decode(topology, edited, dict(context, recipe_version=2))['payload'] == projected,
+        io.require(decode(topology, edited, dict(context, recipe_version=version))['payload'] == projected,
                    'Phase control stream differs')
     return edited, removed, source
 
 
-def build(recording, writer_path, writer_sha256, out, *, positive_only=False):
+def build(recording, writer_path, writer_sha256, out, *, roles=('65538', '2')):
     fresh_directory(out)
     receipt_ref, receipt = io.document(recording)
     source = pin_demo(receipt['recorded_demo']['path'])
@@ -104,9 +111,10 @@ def build(recording, writer_path, writer_sha256, out, *, positive_only=False):
     io.require(sorted((r['tick'], r['serial'], r['value']) for r in versions) ==
                [(tick, serial, 'I32(65539)') for tick in labels], 'Original typed stock version differs')
     probes = {}
-    for role in (('2-phase',) if positive_only else ('65538', '2')):
-        phase_control = role == '2-phase'
-        version = 2 if phase_control else int(role)
+    for role in roles:
+        phase_control = role.endswith('-phase')
+        draw_control = role.endswith('-draw')
+        version = int(role.partition('-')[0])
         folder = out / role
         folder.mkdir()
         targets, writes, differences = [], [], []
@@ -117,7 +125,7 @@ def build(recording, writer_path, writer_sha256, out, *, positive_only=False):
                 continue
             if tick < RESTORE:
                 edited, removed, parsed = project(r['topology'], old, context, version,
-                                                  phase_control=phase_control)
+                                                  phase_control=phase_control, draw_control=draw_control)
                 samples = [dict(index=f['raw'], name=mapping.resource_name(f['raw'], 65539))
                            for f in parsed['payload']['fields'] if f['name'].endswith('.sample.resource_index')]
                 differences.append(dict(tick=tick, samples=samples, removed_fields=removed,
@@ -128,7 +136,7 @@ def build(recording, writer_path, writer_sha256, out, *, positive_only=False):
             targets.append(dict(r, payload=edited, version=resident_version))
             common = dict(tick=tick, entity_index=pawn, class_id=cid, serial=serial)
             writes.append(dict(common, field_path=[9, 35], value=dict(type='i32', value=resident_version)))
-            if version == 2:
+            if version == 2 or phase_control or draw_control:
                 prior_bytes = old if tick == FIRST else None
                 writes.extend(dict(common, field_path=[9, 33, i], value=dict(type='u32', value=byte))
                               for i, byte in enumerate(edited) if prior_bytes is None or byte != prior_bytes[i])
@@ -145,7 +153,8 @@ def build(recording, writer_path, writer_sha256, out, *, positive_only=False):
         checks['envelope'] = check_envelope(demo, candidate, FIRST)
         probes[role] = dict(candidate=pin_demo(candidate), schedule=io.pin(schedule),
                             checks=checks, changes=differences,
-                            sampler_phase_offset=POSITIVE_PHASE_SHIFT if phase_control else 0)
+                            sampler_phase_offset=POSITIVE_PHASE_SHIFT if phase_control else 0,
+                            draw_phase_override=0 if draw_control else None)
     tools.check_unchanged()
     io.require(pin_demo(demo) == source and io.pin(writer_path) == writer and io.pin(recording) == receipt_ref
                and io.pin(DEFAULT_PROFILE) == map_ref, 'Diagnostic inputs changed')
@@ -159,10 +168,12 @@ def main():
     for name in ('recording', 'writer', 'out'):
         parser.add_argument('--' + name, required=True, type=Path)
     parser.add_argument('--writer-sha256', required=True)
-    parser.add_argument('--positive-only', action='store_true')
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument('--positive-only', action='store_true')
+    modes.add_argument('--roles', nargs='+', choices=PROBE_ROLES)
     args = parser.parse_args()
     report = build(args.recording, args.writer, args.writer_sha256, args.out,
-                   positive_only=args.positive_only)
+                   roles=('2-phase',) if args.positive_only else args.roles or ('65538', '2'))
     (args.out / 'result.json').write_text(json.dumps(report, indent=2) + '\n', encoding='utf8')
 
 

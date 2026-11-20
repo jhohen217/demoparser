@@ -19,7 +19,7 @@ from ..dockcase_output_path_v1 import fresh_directory
 from ..demo_file_io_v1 import pin_demo
 from ..read_netcon_tcp_rows_winapi_v1 import read_netcon_tcp_rows
 from .readonly_pose_2000943_v1 import OwnedReader
-from ..readonly_pose_metrics_v1 import compact_pose, gait_joint_positions, LabelPoseTracker
+from ..readonly_pose_metrics_v1 import JOINTS, compact_pose, gait_joint_positions, joint_positions, LabelPoseTracker
 from .readonly_observer_modes_2000943_v1 import IN_EYE,CHASE,validate_observer_modes,require_follow_target
 
 
@@ -87,6 +87,7 @@ def main(argv=None, *, reader_class=OwnedReader, observer_validator=validate_obs
     parser.add_argument('--run-sample-limit',type=int,default=1000,help='Bounded numeric observations per running window (1..6000)')
     parser.add_argument('--label-boundaries',action='store_true',help='Measure first accepted poses across running demo labels')
     parser.add_argument('--gait-joints', action='store_true', help='Retain pelvis, lower-leg and ankle positions on the first accepted pose of each running label')
+    parser.add_argument('--named-joints', action='store_true', help='Retain named body joints on the first accepted pose of each running label')
     parser.add_argument('--seek-timescale',type=float,default=1,help='Playback rate after seek until the paused observation')
     parser.add_argument('--observer-modes',type=int,nargs='+',choices=[IN_EYE,CHASE],default=[CHASE],help='Requested modes: 2=in-eye, 3=chase')
     parser.add_argument('--weapon-state',action='store_true',help='Include paired schema-guarded active-weapon state reads')
@@ -112,7 +113,8 @@ def main(argv=None, *, reader_class=OwnedReader, observer_validator=validate_obs
     args = parser.parse_args(argv)
     io.require(not args.task_factory or args.body_lifecycle and not args.run_seconds,
                'Task factory inspection requires paused lifecycle metadata only')
-    io.require(not args.gait_joints or (args.run_seconds > 0 and args.label_boundaries and not args.body_lifecycle),
+    io.require(not (args.gait_joints or args.named_joints) or
+               (args.run_seconds > 0 and args.label_boundaries and not args.body_lifecycle),
                'Gait trace requires running pose label boundaries')
     if args.body_lifecycle:
         io.require(args.only_pawn is not None and args.skip_owner_inventory and args.exact_seek and
@@ -704,6 +706,9 @@ def main(argv=None, *, reader_class=OwnedReader, observer_validator=validate_obs
                             row=compact_pose(value,previous)
                             if args.gait_joints and tick != previous_tick:
                                 row['gait_joint_positions'] = gait_joint_positions(value['pawn'])
+                            if args.named_joints and tick != previous_tick:
+                                names = sorted(JOINTS.intersection(value['pawn']['names']))
+                                row['named_joint_positions'] = joint_positions(value['pawn'], names)
                             if args.label_boundaries:
                                 boundary=label_tracker.observe(value,tick)
                                 if boundary is not None:row['label_boundary']=boundary

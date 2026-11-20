@@ -3,16 +3,54 @@
 import argparse
 from pathlib import Path
 
-from ..build_stock_recipe_version_ab_v1 import FIRST, RESTORE, SOURCE_SHA256, TAKEOFF
+from ..build_stock_recipe_version_ab_v1 import FIRST, PROBE_ROLES, RESTORE, SOURCE_SHA256, TAKEOFF
 from ..current_capture_2000938 import destination_dockcase_v1 as io
 from ..demo_file_io_v1 import pin_demo
 from ..exact_seek_console_barrier_v1 import wait_exact_seek
+from ..readonly_scene_metadata_v1 import number, pointer, read
 from .capture_readonly_pose_step_2000946_v4 import main as capture
 from .normal_step_preroll_2000946_v2 import advance_followed
 from .owned_demo_prediction_2000947_v1 import Control
+from .owned_frame_time_2000943_v1 import exchange
+from .readonly_active_task_samples_2000948_v1 import TaskReader, active_samples
+from .readonly_animtask_context_2000947_v1 import task_context
 from .readonly_observer_modes_2000948_v1 import validate_observer_modes
-from .readonly_pose_2000948_v1 import CLIENT_SHA, OwnedReader
+from .readonly_pose_2000948_v1 import CLIENT_SHA
 from .readonly_task_wire_state_2000943_v1 import read_paired_wire_state
+
+
+CONTEXT_PROFILE = Path(__file__).parents[1] / 'profiles/animtask_context_2000948_v2.json'
+CONTEXT_SHA = 'EE79B8948339111403272FEEB13853DD4D90CDB8EC23E6C9B81B7B656BE5EACE'
+CONTEXT_SETTING = 'ag2_use_networked_serialization_context_demo'
+
+
+class ObserveContextControl(Control):
+    def apply(self, send, read, record):
+        super().apply(send, read, record)
+        record['demo_task_context_readback'] = exchange(send, read, [CONTEXT_SETTING])[-4096:]
+
+
+def current_context(observer, actor):
+    context = task_context(observer, actor, profile_path=CONTEXT_PROFILE, profile_sha=CONTEXT_SHA,
+                           schema='readonly-animtask-context-profile.2000948.v2')
+    selector = bytes.fromhex('488b05131ec0017507488b05fa1dc0010fb6485884c9742a')
+    io.require(read(observer, observer.client + 0x929146, len(selector)) == selector,
+               'Loaded demo/game task-context selector differs')
+
+    def value_at(rva):
+        field = observer.client + rva
+        descriptor = pointer(observer, field)
+        value = number(observer, descriptor + 0x58, 'B')
+        io.require(value in (0, 1) and pointer(observer, field) == descriptor,
+                   'Unstable native task-context boolean')
+        return value
+
+    before = observer.clock()
+    demo, game = value_at(0x252af60), value_at(0x252af50)
+    io.require((demo, game) == (value_at(0x252af60), value_at(0x252af50)) and
+               before == observer.clock() == context['after_clock'], 'Task-context selector snapshot changed')
+    return dict(context, demo_context_value=demo, game_context_value=game,
+                active_tasks=active_samples(observer, actor, context))
 
 
 def current_wire(observer, actor, *, read_data=False):
@@ -23,9 +61,10 @@ def current_wire(observer, actor, *, read_data=False):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument('--study', type=Path, required=True)
-    parser.add_argument('--role', choices=('stock', '65538', '2', '2-phase'), required=True)
+    parser.add_argument('--role', choices=('stock', *PROBE_ROLES), required=True)
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--wire-only', action='store_true')
+    parser.add_argument('--prediction-mode', type=int, choices=(0, 1), default=1)
     args = parser.parse_args()
     study_ref, study = io.document(args.study)
     record_ref, record = io.document(study['recording']['path'])
@@ -53,33 +92,40 @@ def main():
         return dict(kind='derived_recipe_only', demo=probe['candidate'], actors=actors,
                     study=study_ref, original=study['source'],
                     target_recipe_version=int(args.role.partition('-')[0]),
-                    sampler_phase_offset=probe.get('sampler_phase_offset', 0))
+                    sampler_phase_offset=probe.get('sampler_phase_offset', 0),
+                    draw_phase_override=probe.get('draw_phase_override'))
 
     scripts = Path(__file__).parent
     deps = [scripts / name for name in (
         'normal_step_preroll_2000946_v2.py', 'owned_demo_prediction_2000947_v1.py',
         'readonly_pose_2000947_v1.py', 'readonly_scene_owner_2000948_v1.py',
         'observer_preroll_2000943_v1.py', 'follow_observer_target_v1.py',
-        'readonly_task_wire_state_2000943_v1.py',
+        'readonly_task_wire_state_2000943_v1.py', 'owned_frame_time_2000943_v1.py',
+        'readonly_animtask_context_2000947_v1.py', 'readonly_pose_2000948_v1.py',
     )]
     deps += [scripts.parent / name for name in (
         'exact_seek_console_barrier_v1.py', 'readonly_pose_metrics_v1.py',
         'profiles/observer_modes_2000948.json',
     )]
     if args.wire_only:
-        observations = ['--ticks', str(FIRST + 1), str(RESTORE), '--task-wire-state', '--task-wire-data']
+        observations = ['--ticks', str(FIRST + 1), str(RESTORE), '--task-wire-state', '--task-wire-data',
+                        '--task-context']
     else:
-        observations = ['--ticks', str(TAKEOFF - 8), '--fast', '--label-boundaries', '--gait-joints',
+        observations = ['--ticks', str(TAKEOFF - 8), str(FIRST + 1), '--fast', '--label-boundaries',
+                        '--gait-joints', '--named-joints', '--task-wire-state', '--task-wire-data',
                         '--run-timescale', '.125', '--fixed-frame-time', '.0078125',
-                        '--fixed-frame-time-during-run', '--run-seconds', '1.9', '--run-sample-limit', '1500']
+                        '--fixed-frame-time-during-run', '--run-seconds', '1.9', '--run-sample-limit', '1500',
+                        '--task-context']
     return capture(
         ['--control-recording', record_ref['path'], '--follow-player', 'NotJimmy', '--only-pawn',
          str(study['pawn']), '--observer-modes', '3', '--fps-limit', '30', '--exact-seek',
          '--seek-timescale', '.01', '--observer-preroll-ticks', '2', '--skip-owner-inventory',
-         '--out', str(args.out), *observations], reader_class=OwnedReader,
+         '--out', str(args.out), *observations], reader_class=TaskReader,
         observer_validator=validate_observer_modes, capture_family='2000948', adapter_source=Path(__file__),
-        adapter_dependencies=[*deps, args.study], console_control=Control(1), exact_seek_waiter=wait_exact_seek,
-        preroll_runner=advance_followed, recording_validator=validate, task_readers={'wire': current_wire})
+        adapter_dependencies=[*deps, CONTEXT_PROFILE, args.study],
+        console_control=ObserveContextControl(args.prediction_mode),
+        exact_seek_waiter=wait_exact_seek, preroll_runner=advance_followed, recording_validator=validate,
+        task_readers={'wire': current_wire, 'context': current_context})
 
 
 if __name__ == '__main__':
