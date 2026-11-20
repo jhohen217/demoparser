@@ -1,3 +1,13 @@
+# r22 run-to-idle publication on CS2 2000948
+
+Holding the preceding run blend at publication 456 changes two clip indices and two weights. The sample phase, task topology, slot and recipe clock stay the same. The resident readback checks the full recipe, and the wire audit limits changes to one packet. All 768 events and the full packet round-trip pass.
+
+Both native repeats cover labels 428–463 at normal prediction, 30 FPS and 0.125×. The maximum named-joint step at 456–457 falls from 4.73–4.84 to 1.61 units. At 457–458 it falls from 7.48–7.86 to 5.07–5.65 units. Both repeats stay at or below 5.09 units at boundaries 458–459 through 462–463. The post-switch step persists, and the exact sampled animation clock and legacy pose still need evidence. These are numeric measurements of a one-publication test copy.
+
+The full r22 census decodes all 41,646 living low2 recipes and finds ten same-topology run-to-idle-plus-walk transitions with dense grounded standing packets and a stable weapon. Publication 456 has the largest drop at the switch. Pawn 143 at 662 uses the same leg clips on both sides and slows one packet later. Use that case and genuine current-build abrupt-braking controls to test a source-derived rule. The census has no production threshold. Both owned sessions restore settings and close with zero saved frames. Thirty-six focused tests passed. See `R22_RUN_TO_IDLE_PROBE_2000948.json`.
+
+---
+
 # r22 braking pose comparison on CS2 2000948
 
 Two runs each of the previous and rebuilt r22 demos cover every label from 428 through 463 for pawn 152 with normal demo prediction, 30 FPS and 0.125× playback. The largest named-joint step at 456–457 drops from 6.12–6.22 to 4.73–4.84 units at the right ankle. The left-ankle step at 457–458 remains larger at 7.48–7.86 units on the rebuild. The original packets show a sharp fall in planar displacement from 3.13 to 1.68 to 0.36 units per tick as X reaches a plateau.
