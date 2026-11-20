@@ -72,6 +72,8 @@ def main(argv=None, *, reader_class=OwnedReader, observer_validator=validate_obs
     parser.add_argument('--settle', type=float, default=0, help='Additional paused rendering seconds after the seek')
     parser.add_argument('--fixed-frame-time',type=float,
                         help='Optional host_framerate frame-time control in seconds (.001 to.05), read back and restored before close')
+    parser.add_argument('--fixed-frame-time-during-run', action='store_true',
+                        help='Apply the requested frame time only after exact paused preroll for each pose window')
     parser.add_argument('--fps-limit',type=int,help='Optional owned fps_max cap (30..300), read back and restored')
     parser.add_argument('--fps-restore-from',type=Path,help='Recover the recorded original FPS value from a closed owned run')
     parser.add_argument('--skip-owner-inventory', action='store_true')
@@ -139,6 +141,9 @@ def main(argv=None, *, reader_class=OwnedReader, observer_validator=validate_obs
     if args.fixed_frame_time is not None:
         import math
         io.require(math.isfinite(args.fixed_frame_time)and .001<=args.fixed_frame_time<=.05,'Bounded fixed frame time required')
+    io.require(not args.fixed_frame_time_during_run or
+               (args.fixed_frame_time is not None and args.run_seconds > 0 and not args.body_lifecycle and args.exact_seek),
+               'Running-only frame timing requires a fixed value and an exact-seek pose window')
     io.require(args.fps_limit is None or 30<=args.fps_limit<=300,'Bounded owned FPS limit required')
     io.require(not args.fps_restore_from or args.fps_limit is not None,'FPS recovery needs an owned cap test')
     io.require(0<=args.observer_preroll_ticks<=128 and (not args.observer_preroll_ticks or
@@ -291,6 +296,8 @@ def main(argv=None, *, reader_class=OwnedReader, observer_validator=validate_obs
     if args.observer_preroll_ticks:
         report['observer_preroll_source']=io.pin(Path(__file__).with_name('observer_preroll_2000943_v1.py'))
     report['fixed_frame_time']=args.fixed_frame_time
+    if args.fixed_frame_time_during_run:
+        report['fixed_frame_time_scope'] = 'running_pose_windows'
     report['run_sample_limit']=args.run_sample_limit
     report['fps_limit']=args.fps_limit
     if fps_recovery_ref:report['fps_limit_recovery_source']=fps_recovery_ref
@@ -390,7 +397,7 @@ def main(argv=None, *, reader_class=OwnedReader, observer_validator=validate_obs
                 break
         else:
             raise ValueError('Owned console not ready')
-        if args.fixed_frame_time is not None:
+        if args.fixed_frame_time is not None and not args.fixed_frame_time_during_run:
             from .owned_frame_time_2000943_v1 import apply as apply_frame_time
             apply_frame_time(send,read,args.fixed_frame_time,frame_controls);save()
         if args.fps_limit is not None:
@@ -666,6 +673,12 @@ def main(argv=None, *, reader_class=OwnedReader, observer_validator=validate_obs
                             refusal_examples=[],timescale=args.run_timescale,wall_seconds=args.run_seconds,
                             renderer_submission_qualified=False,native_animation_phase_qualified=False)
                 report['running_windows'].append(window)
+                if args.fixed_frame_time_during_run:
+                    from .owned_frame_time_2000943_v1 import apply as apply_frame_time
+                    apply_frame_time(send,read,args.fixed_frame_time,frame_controls)
+                    window['frame_time_control'] = frame_controls[-1]
+                    io.require(observer.demo_clock()['normalized_tick_readonly_candidate']==actual,
+                               'Frame-time setup changed the exact paused playhead')
                 cached=None;local=None;previous=None;previous_tick=None;previous_frame=None
                 label_tracker=LabelPoseTracker()
                 refused=collections.Counter();send('demo_timescale '+str(args.run_timescale),'demo_resume')
@@ -721,6 +734,9 @@ def main(argv=None, *, reader_class=OwnedReader, observer_validator=validate_obs
                               paused_end_clock_matches_console=len(end_labels)==1 and
                               end_before['normalized_tick_readonly_candidate']==int(end_labels[0])==
                               end_after['normalized_tick_readonly_candidate'])
+                if args.fixed_frame_time_during_run:
+                    from .owned_frame_time_2000943_v1 import restore as restore_frame_time
+                    restore_frame_time(send,read,[window['frame_time_control']])
                 save()
                 io.require(window['rows'] and window['paused_end_clock_matches_console'],
                            'Running window needs accepted poses and a console-calibrated ending playhead')
@@ -740,13 +756,15 @@ def main(argv=None, *, reader_class=OwnedReader, observer_validator=validate_obs
                 report['state']='failed';report['failures'].append('Demo-prediction restoration: '+str(error))
             report['demo_prediction_control_restored']=prediction_control_record.get('restored',False);save()
         if frame_controls:
-            try:
-                io.require(process is not None and process.poll()is None and connection is not None,
-                           'Owned client unavailable for frame-time restoration')
-                from .owned_frame_time_2000943_v1 import restore as restore_frame_time
-                restore_frame_time(send,read,frame_controls)
-            except Exception as error:
-                report['state']='failed';report['failures'].append('Frame-time restoration: '+str(error))
+            pending = [record for record in frame_controls if not record['restored']]
+            if pending:
+                try:
+                    io.require(process is not None and process.poll()is None and connection is not None,
+                               'Owned client unavailable for frame-time restoration')
+                    from .owned_frame_time_2000943_v1 import restore as restore_frame_time
+                    restore_frame_time(send,read,pending)
+                except Exception as error:
+                    report['state']='failed';report['failures'].append('Frame-time restoration: '+str(error))
             report['frame_time_controls_restored']=all(x['restored']for x in frame_controls);save()
         if fps_controls:
             try:

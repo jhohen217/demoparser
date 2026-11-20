@@ -41,3 +41,12 @@ class CrouchedJumpBodyTests(unittest.TestCase):
             self.assertEqual(post.pop(f'task{i+4 if i>=6 else i}.{member}'),value)
         self.assertEqual(post,{})
         self.assertEqual(old['payload']['opaque_tail_raw'],new['payload']['opaque_tail_raw'])
+
+        full_topology, full_payload = compile_body_blend(
+            topology, payload, OLD, standing_root=5, crouch_samples=[(252,5120), (947,5120)],
+            direction_weight=135, crouch_weight=255,
+        )
+        full = decode(full_topology, full_payload, OLD)
+        full_fields = {cell['name']:cell['raw'] for cell in full['payload']['fields']}
+        self.assertEqual(full_topology, new_topology)
+        self.assertEqual(full_fields['task9.blend.weight_raw8'], 255)

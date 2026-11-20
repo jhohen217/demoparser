@@ -37,8 +37,8 @@ def compile_body_blend(topology, payload, context, *, standing_root, crouch_samp
     consumer, = consumers
     if tasks[consumer]['type_id'] == 8 and tasks[consumer]['dependencies'][0] != standing_root:
         raise ValueError('Standing jump must feed the primary body pose')
-    if not 0 < crouch_weight < 255 or not 0 <= direction_weight <= 255:
-        raise ValueError('Expected an active partial crouch mix')
+    if not 0 < crouch_weight <= 255 or not 0 <= direction_weight <= 255:
+        raise ValueError('Expected an active crouch mix')
 
     width = context['resource_index_bits']
     phases = {phase for _,phase in crouch_samples}
