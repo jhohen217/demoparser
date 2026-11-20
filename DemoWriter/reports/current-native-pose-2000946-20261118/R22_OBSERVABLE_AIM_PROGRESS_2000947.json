@@ -1,0 +1,461 @@
+{
+  "schema": "expanded-r22-observable-aim-progress.2000947.v1",
+  "goal_status": "active",
+  "full_objective_unchanged": true,
+  "installed_build": 2000947,
+  "candidate": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-aim-observable-candidate-2000947-v1\\candidate.dem",
+    "bytes": 23667430,
+    "sha256": "843A42E8FD14F411708AB45362CA5AFB05045B820D641CE54C1D55BC92947352"
+  },
+  "previous_candidate": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-aim-full-candidate-2000947-v3\\candidate.dem",
+    "bytes": 23511841,
+    "sha256": "74527938315ACC66E9C5254D51678287F838E950B08E3A5EB95B8F03D2D89BC7"
+  },
+  "previous_source_revision": "7f7feb5d",
+  "evidence": {
+    "plan": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-aim-observable-plan-2000947-v1\\result.json",
+      "bytes": 35156,
+      "sha256": "DB3905641C65A98326AC55AEDA1EFB1A772AFEE0448464054A1E171B1F4E845D"
+    },
+    "construction": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-aim-observable-candidate-2000947-v1\\result.json",
+      "bytes": 29456,
+      "sha256": "FC5307A12196CBD938F79D2E4FC0A6C58C926D314CBE8102197742994B6C54E2"
+    },
+    "prior_construction": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-aim-full-candidate-2000947-v3\\result.json",
+      "bytes": 28015,
+      "sha256": "73C9F7C57EB7D4FC0CA1D70C554CF536B27F2A7672A9C8CB1E7E511776ABF8CA"
+    },
+    "subtype_control": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-aim-knife-control-2000947-v1\\result.json",
+      "bytes": 5143,
+      "sha256": "BB5117A30720B04600E20EF133DF9EA0E91BE82E1A446A9EAB45F73613B821AB"
+    },
+    "native": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-aim-observable-native-2000947-v1\\comparison.json",
+      "bytes": 10837,
+      "sha256": "62130640B52C275914C07DF0894BF2DD39EA996AB2F179466D860E025E0FA821"
+    },
+    "traversal": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-aim-observable-native-2000947-v1\\traversal\\result.json",
+      "bytes": 72431,
+      "sha256": "0E324989FD9113C407F37597D7BD24144EAB2E5B215D4C8575EE50EA25E9D168"
+    },
+    "exact": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-aim-observable-native-2000947-v1\\exact\\result.json",
+      "bytes": 72577,
+      "sha256": "8550FD6CBC7C4A234884CA726A1E866B914E515BD285402385421A2D76459C13"
+    },
+    "retention": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-aim-observable-native-2000947-v1\\scratch-retention.json",
+      "bytes": 14105,
+      "sha256": "671E7C66E111D86B9EB732B98761C0B5DECFCC84835B3A589A5F76FCDD03DD55"
+    },
+    "resource_inventory": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-aim-cohort-native-2000947-v1\\resource-warning-controls.json",
+      "bytes": 8569,
+      "sha256": "675DE25E88C0E961FCB1F001F0D0086AEF1876EBC9A8BE0E4BB87B8A51B2E542"
+    },
+    "resource_log": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-aim-observable-native-2000947-v1\\traversal\\netcon.private.log",
+      "bytes": 101980,
+      "sha256": "0BB0D6FFD410D8E75A009660CA0893CD6DAB2169B2AE00B4FC113298D2F001B1"
+    }
+  },
+  "source_files": [
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\project_continuous_body_aim_v1.py",
+      "bytes": 9311,
+      "sha256": "B0025A09F9470D6C8ABE3B1411667E598C9ADA97CB654762627D9533112EDFA3"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\build_continuous_aim_candidate_v1.py",
+      "bytes": 21012,
+      "sha256": "105E7A789DE711A53796C926E58F9EDB6F6C9A5E8C896326BB013D879E082419"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\project_observable_aim_2000947_v1.py",
+      "bytes": 11289,
+      "sha256": "E10FA80ECC7903588081D59CFDC19086BD169F67D73B2AEE43BE69197D0A66DF"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\validate_settled_knife_subtype_2000947_v1.py",
+      "bytes": 12926,
+      "sha256": "B6368EEC7E9CE26006AAE3D1D6162ACB96B41A6AA44176029D0AF0C38949BB18"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\test_observable_aim_knife_history_v1.py",
+      "bytes": 1487,
+      "sha256": "7CC661303D87A895BAB38D93F0DEDC1FE908029C46499BA179C44E7F361E887E"
+    }
+  ],
+  "living_recipe_count": 41646,
+  "previous_emitted": 33259,
+  "modeled_recipes": 34642,
+  "emitted_recipes": 34527,
+  "retained_low2": 7119,
+  "unresolved_scalar_inputs": 7004,
+  "awaiting_independent_cache_entry": 115,
+  "original_gap_attribution": {
+    "action_or_aim_unavailable": 150,
+    "action+grip+hand+recovery": 178,
+    "action+grip+recovery": 48,
+    "grip+recovery": 162,
+    "recovery": 3602,
+    "action+context+grip+hand+recovery": 272,
+    "action+context+grip+recovery": 60,
+    "context+grip+recovery": 2161,
+    "grip": 133,
+    "context+grip": 1493,
+    "grip+hand+recovery": 12,
+    "action+context+grip+hand": 10,
+    "action+context+grip": 10
+  },
+  "recently_modeled_by_rule": {
+    "settled_knife_subtype_equivalence": 1268,
+    "known_previous_context_switch": 19
+  },
+  "additional_emitted_by_rule": {
+    "settled_knife_subtype_equivalence": 1268
+  },
+  "original_events_preserved": 768,
+  "previous_high1_recipe_bytes_preserved": true,
+  "full_playback_at_normal_speed": true,
+  "resumed_and_exact_seeks": [
+    1,
+    833,
+    835,
+    1281,
+    1285,
+    1369,
+    1603,
+    2893,
+    2947,
+    3039,
+    3045,
+    3100,
+    3170,
+    3188,
+    3230,
+    3840,
+    3841,
+    3842,
+    5529,
+    5585,
+    6051,
+    6200
+  ],
+  "native_subtype_pairs": [
+    {
+      "pawn": 177,
+      "label": 1608,
+      "matched_clock": true,
+      "clock": {
+        "pointer": 6421066875024,
+        "frame_candidate": 576,
+        "tick_candidate": 138275,
+        "time_candidate": 2160.546875
+      },
+      "held_handle": 3539150,
+      "model": "weapons/models/knife/knife_default_ct/weapon_knife_default_ct.vmdl",
+      "matched_epochs": true,
+      "equal_cache_locals": true,
+      "pawn_pose": {
+        "model": "agents/models/ctm_sas/ctm_sas.vmdl",
+        "bones": 94,
+        "world_root_distance": 0.0,
+        "world_root_rotation_degrees": 2.4148365394514667e-06,
+        "complete_world_records_identical": false,
+        "maximum_relative_distance": {
+          "name": "root_motion",
+          "relative_distance": 0.0,
+          "relative_rotation_degrees": 0.0
+        },
+        "maximum_relative_rotation": {
+          "name": "arm_lower_L_TWIST1",
+          "relative_distance": 0.0,
+          "relative_rotation_degrees": 2.8623708520629015e-05
+        },
+        "binds": [
+          {
+            "name": "hand_L",
+            "relative_distance": 0.0,
+            "relative_rotation_degrees": 0.0
+          },
+          {
+            "name": "hand_R",
+            "relative_distance": 0.0,
+            "relative_rotation_degrees": 0.0
+          },
+          {
+            "name": "wpn",
+            "relative_distance": 0.0,
+            "relative_rotation_degrees": 0.0
+          }
+        ]
+      },
+      "weapon_pose": {
+        "model": "weapons/models/knife/knife_default_ct/weapon_knife_default_ct.vmdl",
+        "bones": 3,
+        "world_root_distance": 0.0,
+        "world_root_rotation_degrees": 0.0,
+        "complete_world_records_identical": true,
+        "maximum_relative_distance": {
+          "name": "weapon",
+          "relative_distance": 0.0,
+          "relative_rotation_degrees": 0.0
+        },
+        "maximum_relative_rotation": {
+          "name": "weapon",
+          "relative_distance": 0.0,
+          "relative_rotation_degrees": 0.0
+        },
+        "binds": [
+          {
+            "name": "ag1_hand_r",
+            "relative_distance": 0.0,
+            "relative_rotation_degrees": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "pawn": 177,
+      "label": 2088,
+      "matched_clock": true,
+      "clock": {
+        "pointer": 6421066875024,
+        "frame_candidate": 834,
+        "tick_candidate": 138755,
+        "time_candidate": 2168.046875
+      },
+      "held_handle": 3539150,
+      "model": "weapons/models/knife/knife_default_ct/weapon_knife_default_ct.vmdl",
+      "matched_epochs": true,
+      "equal_cache_locals": true,
+      "pawn_pose": {
+        "model": "agents/models/ctm_sas/ctm_sas.vmdl",
+        "bones": 94,
+        "world_root_distance": 0.0,
+        "world_root_rotation_degrees": 0.0,
+        "complete_world_records_identical": true,
+        "maximum_relative_distance": {
+          "name": "root_motion",
+          "relative_distance": 0.0,
+          "relative_rotation_degrees": 0.0
+        },
+        "maximum_relative_rotation": {
+          "name": "clavicle_R",
+          "relative_distance": 0.0,
+          "relative_rotation_degrees": 1.7075472925031877e-06
+        },
+        "binds": [
+          {
+            "name": "hand_L",
+            "relative_distance": 0.0,
+            "relative_rotation_degrees": 0.0
+          },
+          {
+            "name": "hand_R",
+            "relative_distance": 0.0,
+            "relative_rotation_degrees": 0.0
+          },
+          {
+            "name": "wpn",
+            "relative_distance": 0.0,
+            "relative_rotation_degrees": 0.0
+          }
+        ]
+      },
+      "weapon_pose": {
+        "model": "weapons/models/knife/knife_default_ct/weapon_knife_default_ct.vmdl",
+        "bones": 3,
+        "world_root_distance": 0.0,
+        "world_root_rotation_degrees": 1.7075472925031877e-06,
+        "complete_world_records_identical": true,
+        "maximum_relative_distance": {
+          "name": "weapon",
+          "relative_distance": 0.0,
+          "relative_rotation_degrees": 0.0
+        },
+        "maximum_relative_rotation": {
+          "name": "weapon",
+          "relative_distance": 0.0,
+          "relative_rotation_degrees": 0.0
+        },
+        "binds": [
+          {
+            "name": "ag1_hand_r",
+            "relative_distance": 0.0,
+            "relative_rotation_degrees": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "pawn": 381,
+      "label": 1374,
+      "matched_clock": true,
+      "clock": {
+        "pointer": 4982354673808,
+        "frame_candidate": 617,
+        "tick_candidate": 138041,
+        "time_candidate": 2156.890625
+      },
+      "held_handle": 16613569,
+      "model": "weapons/models/knife/knife_ursus/weapon_knife_ursus.vmdl",
+      "matched_epochs": true,
+      "equal_cache_locals": true,
+      "pawn_pose": {
+        "model": "agents/models/ctm_sas/ctm_sas.vmdl",
+        "bones": 94,
+        "world_root_distance": 0.0,
+        "world_root_rotation_degrees": 1.7075472925031877e-06,
+        "complete_world_records_identical": false,
+        "maximum_relative_distance": {
+          "name": "root_motion",
+          "relative_distance": 0.0,
+          "relative_rotation_degrees": 0.0
+        },
+        "maximum_relative_rotation": {
+          "name": "arm_lower_L_TWIST1",
+          "relative_distance": 0.0,
+          "relative_rotation_degrees": 2.9821031431209247e-05
+        },
+        "binds": [
+          {
+            "name": "hand_L",
+            "relative_distance": 0.0,
+            "relative_rotation_degrees": 0.0
+          },
+          {
+            "name": "hand_R",
+            "relative_distance": 0.0,
+            "relative_rotation_degrees": 0.0
+          },
+          {
+            "name": "wpn",
+            "relative_distance": 0.0,
+            "relative_rotation_degrees": 0.0
+          }
+        ]
+      },
+      "weapon_pose": {
+        "model": "weapons/models/knife/knife_ursus/weapon_knife_ursus.vmdl",
+        "bones": 3,
+        "world_root_distance": 0.0,
+        "world_root_rotation_degrees": 0.0,
+        "complete_world_records_identical": true,
+        "maximum_relative_distance": {
+          "name": "weapon",
+          "relative_distance": 0.0,
+          "relative_rotation_degrees": 0.0
+        },
+        "maximum_relative_rotation": {
+          "name": "weapon",
+          "relative_distance": 0.0,
+          "relative_rotation_degrees": 0.0
+        },
+        "binds": [
+          {
+            "name": "ag1_hand_r",
+            "relative_distance": 0.0,
+            "relative_rotation_degrees": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "pawn": 381,
+      "label": 2135,
+      "matched_clock": true,
+      "clock": {
+        "pointer": 4982354673808,
+        "frame_candidate": 871,
+        "tick_candidate": 138802,
+        "time_candidate": 2168.78125
+      },
+      "held_handle": 16613569,
+      "model": "weapons/models/knife/knife_ursus/weapon_knife_ursus.vmdl",
+      "matched_epochs": true,
+      "equal_cache_locals": true,
+      "pawn_pose": {
+        "model": "agents/models/ctm_sas/ctm_sas.vmdl",
+        "bones": 94,
+        "world_root_distance": 0.0,
+        "world_root_rotation_degrees": 0.0,
+        "complete_world_records_identical": false,
+        "maximum_relative_distance": {
+          "name": "root_motion",
+          "relative_distance": 0.0,
+          "relative_rotation_degrees": 0.0
+        },
+        "maximum_relative_rotation": {
+          "name": "arm_upper_L_TWIST",
+          "relative_distance": 0.0,
+          "relative_rotation_degrees": 3.0449930155107498e-05
+        },
+        "binds": [
+          {
+            "name": "hand_L",
+            "relative_distance": 0.0,
+            "relative_rotation_degrees": 0.0
+          },
+          {
+            "name": "hand_R",
+            "relative_distance": 0.0,
+            "relative_rotation_degrees": 0.0
+          },
+          {
+            "name": "wpn",
+            "relative_distance": 0.0,
+            "relative_rotation_degrees": 0.0
+          }
+        ]
+      },
+      "weapon_pose": {
+        "model": "weapons/models/knife/knife_ursus/weapon_knife_ursus.vmdl",
+        "bones": 3,
+        "world_root_distance": 0.0,
+        "world_root_rotation_degrees": 1.7075472925031877e-06,
+        "complete_world_records_identical": true,
+        "maximum_relative_distance": {
+          "name": "weapon",
+          "relative_distance": 0.0,
+          "relative_rotation_degrees": 0.0
+        },
+        "maximum_relative_rotation": {
+          "name": "weapon",
+          "relative_distance": 0.0,
+          "relative_rotation_degrees": 0.0
+        },
+        "binds": [
+          {
+            "name": "ag1_hand_r",
+            "relative_distance": 0.0,
+            "relative_rotation_degrees": 0.0
+          }
+        ]
+      }
+    }
+  ],
+  "native_runs_closed": 6,
+  "warnings_unchanged": 30,
+  "frames_saved": 0,
+  "focused_tests_passed": 38,
+  "scratch_files_removed": 56,
+  "scratch_bytes_removed": 283623597.0,
+  "hidden_original_subtype_inferred": false,
+  "whole_match_pose_fidelity_qualified": false,
+  "conversion_qualified": false,
+  "promotion_pending": true,
+  "next_work": [
+    "Carry settled subtype-insensitive knife context through its next visible grip transition and test seams into the assigned weapon.",
+    "Resolve the remaining recovery and source context histories, legacy recoil and presentation issues.",
+    "Run genuine pose and seam controls, independent old 14055 Nuke demos and qualified upgrade_demo.py integration."
+  ]
+}

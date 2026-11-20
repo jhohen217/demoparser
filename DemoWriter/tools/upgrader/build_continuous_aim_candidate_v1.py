@@ -156,11 +156,25 @@ def main(argv=None):
     for name in ('emission-plan', 'action-trace', 'history-plan', 'writer', 'out'):
         parser.add_argument('--'+name, required=True, type=Path)
     parser.add_argument('--writer-sha256', required=True)
+    parser.add_argument('--previous-build', type=Path)
     args = parser.parse_args(argv)
     fresh_directory(args.out)
     plan_ref, plan = document(args.emission_plan)
     io.require(plan['schema'] == 'continuous-r22-aim-cache-emission-plan.2000947.v1', 'Exact emission plan required')
-    projection = Projection(Path(plan['role_audit']['path']), args.action_trace, args.history_plan)
+    projector = Projection
+    previous_build = None
+    policy = plan.get('projection_policy')
+    if policy is not None:
+        from .project_observable_aim_2000947_v1 import ObservableProjection, POLICY
+        io.require(policy == POLICY and args.previous_build is not None, 'Reference build required for expansion')
+        projector = ObservableProjection
+        previous_ref, previous_build = document(args.previous_build)
+        io.require(previous_build['emission_plan'] == plan['prior_plan'] and
+                   pin_demo(previous_build['candidate']['path']) == previous_build['candidate'],
+                   'Exact earlier high1 candidate required')
+    else:
+        io.require(args.previous_build is None, 'Previous-build audit applies only to an expanded plan')
+    projection = projector(Path(plan['role_audit']['path']), args.action_trace, args.history_plan)
     io.require(projection.audit_ref == plan['role_audit'] and projection.demo == plan['source'],
                'Exact playback base and audited rules required')
     original = pinned_document(projection.audit['original'])
@@ -168,6 +182,9 @@ def main(argv=None):
     writer = io.pin(args.writer)
     io.require(writer['sha256'] == args.writer_sha256.upper(), 'Exact indexed writer required')
     projection.dependencies.extend((plan_ref, reader, writer, projection.audit['cache_static_audit']))
+    if previous_build:
+        io.require(plan['installed_knife_witness'] == projection.witness, 'Installed subtype binding changed')
+        projection.dependencies.extend((previous_ref, previous_build['candidate']))
     io.require(io.pin(reader['path']) == reader, 'Exact packet-indexed readback tool required')
     labels = sorted(projection.clock)
     checkpoints = set(original['checkpoints'])
@@ -187,6 +204,7 @@ def main(argv=None):
     restore_headers = read_restore_headers(base_restores)
     context = dict(projection.context, recipe_version=HIGH1)
     expected, scope, actors = {}, [], []
+    prior_actors = {a['actor']['pawn']: a for a in previous_build['actors']} if previous_build else {}
     schedule = args.out/'temporary-schedule.json'
     total = 0
     temporary = []
@@ -210,6 +228,10 @@ def main(argv=None):
                         lhs[t] = pose_payload(row)
             io.require(lhs.keys() == restores[pawn], 'Every baseline restoration needs a physical pose row')
             digest = hashlib.sha256()
+            old_digest = hashlib.sha256()
+            previous = prior_actors.get(pawn)
+            previous_labels = {t for span in previous['spans'] for t in range(span['first'], span['last']+1)} if previous else set()
+            io.require(previous_labels <= active[pawn], 'Expansion dropped an earlier high1 recipe')
             for label in sorted(active[pawn] | restores[pawn]):
                 key = (wire_id, label)
                 if label in active[pawn]:
@@ -220,7 +242,10 @@ def main(argv=None):
                                and result['non_target_fields_preserved'], 'Exact high1 extension required')
                     target = result['payload']
                     expected[key] = dict(version=HIGH1, payload=target, slot=row['slot'], topology=row['topology'])
-                    digest.update(struct.pack('<iI', label, len(target))+row['topology']+target)
+                    hashed_row = struct.pack('<iI', label, len(target))+row['topology']+target
+                    digest.update(hashed_row)
+                    if label in previous_labels:
+                        old_digest.update(hashed_row)
                 else:
                     version, n, slot = restore_headers[key]
                     target = lhs[label]
@@ -231,6 +256,9 @@ def main(argv=None):
                 # complete vector. Leave its exact physical writes intact.
                 if version != 0:
                     total += append_writes(stream, key, version, target, cid, total)
+            if previous:
+                io.require(old_digest.hexdigest().upper() == previous['high1_digest'],
+                           'Expansion changed an earlier high1 recipe')
             cuts = [dict(first=s['first'], last=s['last'], next_publication=following[pawn][s['last']])
                     for s in actor_plan['spans']]
             scope.extend((pawn, s['first'], s['last']) for s in actor_plan['spans'])
@@ -320,6 +348,7 @@ def main(argv=None):
                   unchanged_zero_resets=len([row for row in restore_headers.values() if row[0] == 0]),
                   complementary_wire_digest=before, events_preserved=len(events), dependencies=projection.dependencies,
                   temporary_files=[schedule_ref]+[io.pin(path) for path in temporary],
+                  observable_projection_policy=policy, previous_high1_payload_digests_preserved=bool(previous_build),
                   conversion_qualified=False, promoted=False)
     out = args.out/'result.json'
     with out.open('x', encoding='utf8') as file:

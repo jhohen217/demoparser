@@ -58,7 +58,8 @@ class Projection:
         self.dependencies = [self.audit_ref, act_ref, plan_ref, source, self.audit['rebuild'],
                              self.audit['original'], self.mapping.reference] + dependencies
 
-    def actor_rows(self, pawn, raw):
+    def actor_rows(self, pawn, raw, *, observe=None):
+        """Replay the admitted projection and optionally report every living input."""
         actor = self.actors[pawn]['actor']
         handle = actor['pawn_wire']
         action_ref = self.actions[handle]
@@ -90,6 +91,7 @@ class Projection:
                 io.require(header == self.clock[label], 'Pose publication must be bound to the source server tick')
                 if last_label is not None and (label != last_label + 1 or header < last_header):
                     model = certificate = None
+                starts_run = model is None
                 updated = header != last_header
                 last_label, last_header = label, header
                 changes = actions['changes']
@@ -99,6 +101,8 @@ class Projection:
                 aims = [task for task in decoded['tasks'] if task['type_id'] == 14]
                 if len(aims) != 1 or not action['current_phase_available'] or action['tick'] > label:
                     model = certificate = None
+                    if observe is not None:
+                        observe(label, action=action, reason='action_or_aim_unavailable')
                     continue
                 if updated:
                     if model is None:
@@ -119,20 +123,31 @@ class Projection:
                                                phase=action['phase'], samples=samples)
                     except ValueError:
                         model = certificate = None
+                        if observe is not None:
+                            observe(label, action=action, reason='source_model_refusal')
                         continue
                     flags = {key: values['event_inputs'][key]
                              for key in ('hand_enabled', 'action_active', 'action_ending')}
                     certificate.advance(label, weapon=action['weapon'], **flags)
-                if certificate is None or not certificate.ready:
+                if certificate is None:
                     continue
                 proposed = model.last['fields']
                 prefix = f"task{aims[0]['index']}.aim."
                 original = {key: fields[prefix + key] for key in COMMON_FIELDS}
+                record = dict(tick=label, header=header, slot=int(row['slot']), fields=proposed,
+                              original_common=original, weapon=action['weapon'], handle=action['handle'],
+                              topology=topology, payload=payload)
+                if observe is not None:
+                    observe(label, action=action, reason=None, known=tuple(sorted(certificate.known_at)),
+                            flags=model.last['event_inputs'], proposed=proposed, original=original,
+                            categories=frozenset(c for c, _ in certificate.contexts),
+                            pitch=fields[prefix + 'member78.raw16'], header=header, starts_run=starts_run,
+                            record=record)
+                if not certificate.ready:
+                    continue
                 io.require(original['member97.raw3'] == proposed['member97.raw3'],
                            'Category mismatch must be resolved before cache testing')
-                admitted[label] = dict(tick=label, header=header, slot=int(row['slot']), fields=proposed,
-                                       original_common=original, weapon=action['weapon'], handle=action['handle'],
-                                       topology=topology, payload=payload)
+                admitted[label] = record
         audited = self.actors[pawn]
         io.require(digest.hexdigest().upper() == audited['living_recipe_digest']
                    and len(admitted) == audited['history_counts']['forced_grip_history_admitted'],

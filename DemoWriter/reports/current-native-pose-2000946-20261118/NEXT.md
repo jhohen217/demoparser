@@ -1,3 +1,19 @@
+# r22 settled knife history expansion
+
+The gap audit accounts for all 8,291 recipes that previously lacked sufficient scalar history. Recovery alone was unknown for 3,602. None of those rows met the adjusted-pitch recovery bypass in the census. In 1,493 recipes the unknown components were grip and context, with 1,338 in the knife category.
+
+The installed knife settings path ignores the inherited subtype. The task still compares current and previous context before deciding whether to blend. For settled knife rows, every possible prior subtype reaches a state where the previous and current context agree and the grip blend is zero. The builder emits subtype 0 on both sides of that equality while leaving the underlying source history unchanged. The original hidden subtype remains unknown. Another 19 rows have exact grip history after a switch between two known contexts and still await a cache-independent entry.
+
+The candidate emits **34,527 of 41,646** living recipes, up by 1,268. Of the added rows, 493 belong to the default CT knife and 775 to the Ursus history. All 33,259 previous high1 payloads retain their digests. The verifier checks 34,546 resident versions, both physical round-checkpoint copies, all 768 events and non-target packet data. There are 7,004 rows with unresolved scalar inputs and 115 more awaiting cache entry. The exact candidate is `continuous-aim-observable-candidate-2000947-v1/candidate.dem`, SHA-256 `843A42E8FD14F411708AB45362CA5AFB05045B820D641CE54C1D55BC92947352`.
+
+Native playback on 2000947 reaches EOF at 1× and passes 22 exact and 22 resumed seeks, including both new span starts. Eight exact task-vector reads compare subtype 0 with 31 at four matched clocks across the default CT and Ursus models. The held handles, graph and context iterations, and cached local transforms match in all four pairs. Pawn bone positions and knife-root positions are identical. The maximum pawn rotation difference is below 0.000031 degrees. This covers the sampled settled knife recipes. Transfer into a different grip and genuine whole-match pose fidelity remain open.
+
+All six owned clients close normally, 38 focused tests pass, and the 30 warning paths remain the same. No frames were saved. Cleanup reclaims 283,623,597 bytes across 56 temporary files. The old build remains reproducible from revision `7f7feb5d`. The new checkpoint is `R22_OBSERVABLE_AIM_PROGRESS_2000947.json`.
+
+Next, carry the verified knife context into the following weapon transitions, then measure seams across those edges. Continue unresolved recovery, source context, legacy recoil, first-person, resource and lighting work, and qualify independent 14055 Nuke demos before integrating the completed route into `upgrade_demo.py`. Promotion remains pending.
+
+---
+
 # Full r22 Aim candidate and native checkpoint playback
 
 The ten-pawn build emits 33,259 source-derived high1 recipes in the 20 planned spans. It retains 8,387 live low2 recipes, including 8,291 with unresolved scalar history and 96 awaiting independent cache entry. The writer applies 1,354,341 scalar fields in one pass. It restores three low2 vectors on the next physical source publication after a packet gap and preserves the original eight version-0 death resets. The same candidate bytes reproduced across three builds. The first audit exposed CSV column padding when a longer vector widens the export. The next audit reached receipt generation and exposed the ordinary evidence size limit on the 157.7 MB schedule. The final build compares actual vectors and uses the repository's bounded large-evidence reader for the schedule.
