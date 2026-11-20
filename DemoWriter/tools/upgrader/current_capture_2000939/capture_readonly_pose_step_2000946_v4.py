@@ -96,7 +96,9 @@ def main(argv=None, *, reader_class=OwnedReader, observer_validator=validate_obs
     parser.add_argument('--task-resource-indices',type=int,nargs='+',help='Optional explicit subset instead of the full task resource table')
     parser.add_argument('--task-mask-bindings',action='store_true',help='Observe bound skeleton/graph identities and mask-name definition lookups')
     parser.add_argument('--task-pose-cache',action='store_true',help='Observe persistent native pose-cache groups using read-only ID lookup')
-    parser.add_argument('--exact-seek',action='store_true',help='Rewind to checkpoint1, then seek with the engine pause flag and require the exact label')
+    parser.add_argument('--exact-seek',action='store_true',help='Rewind to the opening checkpoint and require the exact paused label')
+    parser.add_argument('--opening-tick',type=int,choices=(0,1),default=1,
+                        help='First checkpoint used for exact seek playback')
     parser.add_argument('--observer-preroll-ticks',type=int,default=0,
                         help='Preselect pawn/camera this many ticks before the final exact seek (up to128); no rendered-phase claim')
     parser.add_argument('--observer-probes',type=Path,help='Pinned named observer entities to inspect independently of living pawn poses')
@@ -273,6 +275,7 @@ def main(argv=None, *, reader_class=OwnedReader, observer_validator=validate_obs
         report['body_lifecycle_dependencies']=([io.pin(Path(__file__).with_name('readonly_task_factory_2000943_v1.py')),
             io.pin(Path(__file__).parents[1]/'profiles/task_factory_2000943.json')]if args.task_factory else [])
     report.update(follow_player=args.follow_player,selected_pawns=list(actors),paused_settle_seconds=args.settle,
+                  opening_tick=args.opening_tick,
                   fast_mode=args.fast,seek_timescale=args.seek_timescale,requested_observer_modes=args.observer_modes,
                   exact_seek=args.exact_seek,label_boundaries=args.label_boundaries,paired_owner_inventory=args.paired_owner_inventory,
                   hud_pose_links=args.hud_pose_links)
@@ -416,13 +419,21 @@ def main(argv=None, *, reader_class=OwnedReader, observer_validator=validate_obs
                 args.follow_player=point['player']
             seek_labels=[];actual=None
             for seek_attempt in range(5 if args.exact_seek else 1):
-                preroll_start=max(1,target-args.observer_preroll_ticks)if args.observer_preroll_ticks else None
-                destinations=([1,preroll_start]if preroll_start>1 else[1])if preroll_start else([1,target]if args.exact_seek else[target])
+                opening=args.opening_tick
+                preroll_start=max(opening,target-args.observer_preroll_ticks)if args.observer_preroll_ticks else None
+                if preroll_start is not None:
+                    destinations=[opening,preroll_start] if preroll_start>opening else [opening]
+                else:
+                    destinations=[opening,target] if args.exact_seek else [target]
                 for destination in destinations:
                     if args.exact_seek:
                         send('demo_timescale '+str(args.seek_timescale),'demo_goto '+str(destination)+' 0 1')
                     else:
                         send('demo_timescale '+str(args.seek_timescale), 'demo_gototick '+str(destination), 'demo_resume')
+                    if args.exact_seek and opening==0 and exact_seek_waiter is not None:
+                        witness = exact_seek_waiter(send, read, destination)
+                        report.setdefault('exact_seek_fences', []).append(witness)
+                        continue
                     text = ''; deadline = time.monotonic()+30
                     while time.monotonic() < deadline:
                         text += read(.05)

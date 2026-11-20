@@ -22,6 +22,8 @@ def main(argv=None):
     selection.add_argument('--running-starts', type=int, nargs='+')
     selection.add_argument('--ticks', type=int, nargs='+')
     parser.add_argument('--follow-player')
+    parser.add_argument('--opening-tick', type=int, choices=(0, 1), default=1,
+                        help='First full checkpoint in the recording')
     parser.add_argument('--hud-pose-links', action='store_true')
     parser.add_argument('--hud-render-components', action='store_true')
     parser.add_argument('--window-viewmodel', action='store_true', help='Measure viewmodel visibility in memory in-eye')
@@ -46,6 +48,8 @@ def main(argv=None):
                 here.parent/'profiles/weapon_identity_2000948.json',
                 here.parent/'readonly_pose_metrics_v1.py']
     forwarded = ['--exact-seek', '--weapon-identity', '--paired-owner-inventory', '--fast', '--out', str(args.out)]
+    if args.opening_tick == 0:
+        forwarded += ['--opening-tick', '0', '--seek-timescale', '.01']
     if args.plan:
         forwarded += ['--source-weapon-plan', str(args.plan)]
     else:

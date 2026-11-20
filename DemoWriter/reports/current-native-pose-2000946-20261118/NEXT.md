@@ -8,6 +8,8 @@ The v4 trace applies the stock rule to five exact knife generations. It adds 11,
 
 The Shadow Daggers clock now follows the compiled attack-type selector through both alternating slash states. The production builder matches all 994 vectors and gameplay states in the recorded four primary world hits and four secondary misses. The v5 trace adds 533 observed ticks for pawn 769 from tick 6372 and preserves every previously built observed row. It covers 1,221,166 of 1,258,879 observed living actor-ticks, or 97.00%. The Bowie spawn control equipped the stock CT knife despite the server setting. See `SHADOW_DAGGERS_TIMING_2000948.json`.
 
+The first v3 opening probe acknowledged a seek to tick two and then paused at tick three. Its retry rewinds to checkpoint zero at 0.01× and requires two stable label reads at each stop. Ticks 2, 19, 33 and 54 now give exact baseline measurements. At the first three, the viewmodel toggle changes fewer pixels than the repeated enabled read. At tick 54 it changes 69,609 pixels against 99 repeat changes. Both runs closed and saved zero frames. See `STOCK_KNIFE_OPENING_SEEKS_2000948.json`.
+
 ---
 
 # Full-match weapon timing application on CS2 2000948

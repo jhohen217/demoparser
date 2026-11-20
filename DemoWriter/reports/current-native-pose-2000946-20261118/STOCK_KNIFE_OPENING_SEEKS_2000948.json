@@ -1,0 +1,32 @@
+{
+  "schema": "stock-knife-opening-seeks-validation.2000948.v1",
+  "baseline_demo_sha256": "C36C70B7D9D33F83186C6FB2E342CB55B31C8E48CA1722DAA0AC232161323ABD",
+  "initial_refusal": {
+    "path": "D:/demoparser/.scratch/demo-upgrader/independent-stock-opening-v3-native-2000948-v1/result.json",
+    "sha256": "73399CC656EE6D9859EE24152E8147F413BC729B9A3FBA8487474A7ED17309CF",
+    "acknowledged_target": 2,
+    "observed_paused_label": 3,
+    "restriction_on_retry": "Missing seek acknowledgement 2",
+    "clean_owned_close": true
+  },
+  "baseline_retest": {
+    "path": "D:/demoparser/.scratch/demo-upgrader/independent-stock-opening-v3-native-2000948-v2/result.json",
+    "sha256": "27897E4D6C2FC2FDFCFFA120A8CAADCD68ADEA883D0DBE203398096126942572",
+    "opening_checkpoint": 0,
+    "seek_timescale": 0.01,
+    "stable_fences": 8,
+    "consecutive_restored_label_reads_per_fence": 2,
+    "capture_rows": [
+      {"tick": 2, "pawn": 439, "item": 42, "toggle_pixels": 70, "repeat_pixels": 117},
+      {"tick": 19, "pawn": 951, "item": 59, "toggle_pixels": 37, "repeat_pixels": 115},
+      {"tick": 33, "pawn": 439, "item": 42, "toggle_pixels": 56, "repeat_pixels": 162},
+      {"tick": 54, "pawn": 951, "item": 59, "toggle_pixels": 69609, "repeat_pixels": 99}
+    ],
+    "fps_and_prediction_restored": true,
+    "owned_exit_code": 0,
+    "frames_saved": 0
+  },
+  "focused_tests": 25,
+  "scope": "The exact-label retry recovers four baseline first-person-layer measurements on the v3 demo. A paired observation of the v4 stock-knife timeline is pending.",
+  "promoted": false
+}
