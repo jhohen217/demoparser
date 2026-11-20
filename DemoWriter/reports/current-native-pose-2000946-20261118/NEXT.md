@@ -4,6 +4,8 @@ The installed idle driver matches the retained instruction shapes in six checked
 
 The rebuilt r22 source trace covers 41,523 of 41,679 living actor-ticks. The 156 gaps comprise 95 opening knife ticks, 55 opening transient ticks, and six switch ticks with unknown outgoing context. The timing writer can now bind the public conversion by original identity, recorded network clock and the exact order of ordinary and checkpoint frames. Tick 3841 contains both frame kinds, so their separate restore paths are preserved.
 
+The r22 candidate applies timing at 41,490 observed actor-ticks and reads back 216,768 written fields. All 768 events survive, and the packet comparison preserves every other network message and both checkpoint string-table snapshots. Plain CS2 plays the file to the end at 1× and passes 26 seek-and-resume checks plus five exact paused seeks. In-eye Tec-9 toggle measurements at 3840, 3841 and 3842 rise from 136, 79 and 115 pixels to 85,089, 83,416 and 78,987. The AWP at 636 also shows a visible change with the new timing. These samples measure the whole first-person layer. All owned clients closed and saved zero frames. The current r22 timing candidate and its build inputs are retained for additional body and presentation qualification. See `R22_CONTINUOUS_VIEWMODEL_2000948.json`.
+
 ---
 
 # Source-derived Five-Seven timing on CS2 2000948

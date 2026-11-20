@@ -1,0 +1,223 @@
+{
+  "schema": "r22-continuous-viewmodel-timing-validation.2000948.v1",
+  "original": {
+    "path": "D:\\_codex_migration\\demo-upgrader-20261028\\portable\\drive-D\\December24\\1-000c7846-8d63-4884-9805-223186f7018d_r22.dem",
+    "bytes": 21434325,
+    "sha256": "0B21DFAEBA3FE50AB26F3F548D6D6B2DB8639627BEAE370D9930A628B8B180E8"
+  },
+  "candidate": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-source-viewmodel-timeline-2000948-v1\\pilot.dem",
+    "bytes": 19031114,
+    "sha256": "EAE036B5F0B8BAC5B39B90C2AB33511976399A183E751FDED796D8430772E9DF"
+  },
+  "base": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-upgrade-demo-precache-integration-2000948-v1\\candidate.dem",
+    "bytes": 13435298,
+    "sha256": "8B0418F0C304AFAC87648DDBFBD8AF0DE2CB57A9A5CD539C556DF8B7428C5C72"
+  },
+  "build_receipt": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-source-viewmodel-timeline-2000948-v1\\pilot.json",
+    "bytes": 17651,
+    "sha256": "5485C79753F778420AACFB9E38561E5091D991476F81FA65E7B5CD9749240346"
+  },
+  "trace": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-source-viewmodel-trace-2000948-v2\\trace.json",
+    "bytes": 39062,
+    "sha256": "9F7924625AB032548B6A8BCDACCA17181E15E014269F7C42C389266F3080108B"
+  },
+  "envelope": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-source-viewmodel-timeline-2000948-v1\\packet-envelope.json",
+    "bytes": 1049,
+    "sha256": "1BA6C573532B6DCF565457B3FB04AEFEC968AE1D6CA56252D914EFAAAF55E82E"
+  },
+  "stats": {
+    "actors": 10,
+    "observed_built_actor_ticks": 41490,
+    "resident_written_fields_verified": 216768,
+    "resident_vector_fields_verified": 956871,
+    "complete_observed_vectors_verified": 65660,
+    "identical_sequential_checkpoint_rows_verified": 352,
+    "logical_counts": {
+      "not_required_dead": 24021,
+      "built_pending_native": 41523,
+      "gap": 156
+    },
+    "gap_reasons": {
+      "unknown_outgoing_context": 6,
+      "opening_knife_phase": 95,
+      "opening_transient": 55
+    },
+    "original_events_unchanged": true,
+    "original_event_count": 768
+  },
+  "frame_checks": {
+    "structural": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-source-viewmodel-timeline-2000948-v1\\structure.log",
+      "bytes": 788,
+      "sha256": "79C0A959C5B025B781A6A25E86F72AFCF5B4A2C93B86CA3268FA3BF52AFD625D"
+    },
+    "roundtrip": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-source-viewmodel-timeline-2000948-v1\\roundtrip.log",
+      "bytes": 120,
+      "sha256": "7D900B1EF8FDE9548951FBA24696FB89612FEC22FA56761DA6E9C1E1607E80B9"
+    }
+  },
+  "baseline_viewmodel": {
+    "receipt": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-viewmodel-timeline-baseline-pixels-2000948-v1\\result.json",
+      "bytes": 513470,
+      "sha256": "7603A15598B615B70B91C888B89A0FE3FB9FB58CF326AA56B6F90E1794ADCC57"
+    },
+    "demo": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-upgrade-demo-precache-integration-2000948-v1\\candidate.dem",
+      "bytes": 13435298,
+      "sha256": "8B0418F0C304AFAC87648DDBFBD8AF0DE2CB57A9A5CD539C556DF8B7428C5C72"
+    },
+    "samples": [
+      {
+        "tick": 636,
+        "pawn": 143,
+        "pawn_wire": 13877391,
+        "weapon_wire": 14107372,
+        "model": "weapons/models/awp/weapon_snip_awp.vmdl",
+        "toggle_pixels": 5274,
+        "repeat_pixels": 20136
+      },
+      {
+        "tick": 3840,
+        "pawn": 143,
+        "pawn_wire": 13877391,
+        "weapon_wire": 1541042,
+        "model": "weapons/models/tec9/weapon_pist_tec9.vmdl",
+        "toggle_pixels": 136,
+        "repeat_pixels": 833
+      },
+      {
+        "tick": 3841,
+        "pawn": 143,
+        "pawn_wire": 13877391,
+        "weapon_wire": 1541042,
+        "model": "weapons/models/tec9/weapon_pist_tec9.vmdl",
+        "toggle_pixels": 79,
+        "repeat_pixels": 787
+      },
+      {
+        "tick": 3842,
+        "pawn": 143,
+        "pawn_wire": 13877391,
+        "weapon_wire": 1541042,
+        "model": "weapons/models/tec9/weapon_pist_tec9.vmdl",
+        "toggle_pixels": 115,
+        "repeat_pixels": 809
+      }
+    ]
+  },
+  "patched_viewmodel": {
+    "receipt": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-viewmodel-timeline-patched-pixels-2000948-v1\\result.json",
+      "bytes": 513475,
+      "sha256": "56474187E0797C40EE9088BD5856B3B60CD855C9719D29A06C410EB5B53B67BD"
+    },
+    "demo": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-source-viewmodel-timeline-2000948-v1\\pilot.dem",
+      "bytes": 19031114,
+      "sha256": "EAE036B5F0B8BAC5B39B90C2AB33511976399A183E751FDED796D8430772E9DF"
+    },
+    "samples": [
+      {
+        "tick": 636,
+        "pawn": 143,
+        "pawn_wire": 13877391,
+        "weapon_wire": 14107372,
+        "model": "weapons/models/awp/weapon_snip_awp.vmdl",
+        "toggle_pixels": 58932,
+        "repeat_pixels": 20207
+      },
+      {
+        "tick": 3840,
+        "pawn": 143,
+        "pawn_wire": 13877391,
+        "weapon_wire": 1541042,
+        "model": "weapons/models/tec9/weapon_pist_tec9.vmdl",
+        "toggle_pixels": 85089,
+        "repeat_pixels": 857
+      },
+      {
+        "tick": 3841,
+        "pawn": 143,
+        "pawn_wire": 13877391,
+        "weapon_wire": 1541042,
+        "model": "weapons/models/tec9/weapon_pist_tec9.vmdl",
+        "toggle_pixels": 83416,
+        "repeat_pixels": 752
+      },
+      {
+        "tick": 3842,
+        "pawn": 143,
+        "pawn_wire": 13877391,
+        "weapon_wire": 1541042,
+        "model": "weapons/models/tec9/weapon_pist_tec9.vmdl",
+        "toggle_pixels": 78987,
+        "repeat_pixels": 795
+      }
+    ]
+  },
+  "natural_playback": {
+    "receipt": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-viewmodel-timeline-native-2000948-v1\\result.json",
+      "bytes": 70718,
+      "sha256": "F5A1B114D471461A36041EB6D508B786417FCD2DAAA8C5538ED94299301590F2"
+    },
+    "seeks": [
+      1,
+      833,
+      835,
+      1281,
+      1285,
+      1369,
+      1603,
+      2096,
+      2115,
+      2144,
+      2163,
+      2893,
+      2947,
+      3039,
+      3045,
+      3100,
+      3170,
+      3188,
+      3230,
+      3840,
+      3841,
+      3842,
+      5529,
+      5585,
+      6051,
+      6200
+    ],
+    "timescale": 1,
+    "natural_end": true,
+    "seconds": 112.65625
+  },
+  "exact_seeks": {
+    "receipt": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-viewmodel-timeline-native-exact-2000948-v1\\result.json",
+      "bytes": 23508,
+      "sha256": "675028A9E851FB95506C6649A9356631E4BC6836E9AECAF6FFC75592D8FA1BD8"
+    },
+    "seeks": [
+      1,
+      3840,
+      3841,
+      3842,
+      6200
+    ]
+  },
+  "retention_reason": "Current reproducible all-player r22 timing candidate for body and presentation qualification.",
+  "scope": "Numeric full playback and seek traversal, sampled in-eye rendering, and exact offline resident timing vectors. Per-object lighting and remaining source timing gaps are open.",
+  "frames_saved": 0,
+  "provisionally_comparable": true,
+  "conversion_qualified": false,
+  "promoted": false
+}
