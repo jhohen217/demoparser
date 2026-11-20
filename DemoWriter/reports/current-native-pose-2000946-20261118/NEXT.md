@@ -1,3 +1,18 @@
+# Source-timed r22 jump with a separate crouch transition
+
+The held-out AWP takeoff at 6196 uses the original press at 35/64 of a tick. The outgoing landing began only three labels earlier. A separate crouch starts at 6200 and introduces its own landing and jump-start samplers. The compiler identifies the outer landing-to-start mix from its leaves and preserves the incoming and outgoing subtrees and their clocks.
+
+Carrying the timing change through the full landing mix improves takeoff from 4.93 to 3.12–3.19 units. The second repeat increases the crouch step to 4.46 against its frozen limit of 4.11. The follow-up uses the recorded crouch onset as the rejoin point. It edits four packets at 6196–6199, eases out the time correction across those ticks and restores the complete original recipe at 6200. It preserves all 476 complementary field writes, all 768 events and 6,578 exact packet round-trips.
+
+Both rejoin repeats pass all eight frozen checks over 51 consecutive playback labels. Takeoff measures 3.65–3.90 units versus 4.45–4.93 on the two original-conversion runs. Crouch measures 3.79–3.84 against the 4.11 limit. The later original landing branch exits normally at 6208. Thirty-eight focused tests passed.
+
+The combined candidate applies both proven r22 windows. The earlier interval contributes 44 packets and the later one four. Every frame matches the corresponding frame from one of the separately tested inputs. The combined file preserves all 768 source events and all 6,578 packet round-trips. Build and pose evidence are under `D:/demoparser/.scratch/demo-upgrader` in `r22-nested-awp-jump-timing-2000948-v1`, `r22-crouch-rejoin-awp-jump-timing-2000948-v1` and `r22-combined-awp-jump-timing-2000948-v1`.
+
+The combined file (SHA256 `9E2F869FE30B1F4585A535E86F355A14A1B1620D5F590223A5019027C85880E9`) finished 1× native playback in 103.1 seconds on build 2000948. It passed eight seek-and-resume checks and eight separate stable paused seeks at the same labels. The combined pose run passed all 18 frozen gates across 114 consecutive-label observations in the two windows. The takeoff steps were 3.392 and 2.717 units. The later crouch step was 3.969 units against a 4.112 limit. All three owned sessions closed cleanly and saved zero frames. The full, exact-seek and pose records are in the matching `r22-combined-awp-jump-*-2000948-v1` directories. Retain the pose record to reproduce the scores and the passing demos to reproduce the combined candidate. A rejected demo and three temporary CSV exports totaling 19,687,901 bytes were retired.
+
+The remaining AWP takeoffs at 6164, 6240 and 6274 have distinct recipe shapes. Current-build fractional control parity, broader animation and presentation checks, and production integration remain open. The combined candidate has not been promoted.
+
+
 # Source-timed r22 AWP jump blends
 
 The new mode interpolates the existing whole-body jump blend and direct jump-start additive at the original press time, 17/64 into label 3962. The first recorded weights change from 40 to 29 and from 20 to 15. The delayed body fade still completes before the ground branch exits. The additive crosses its original plateau at the next label. All sampled jump directions, including later stand and west clips, inherit the shared offset. Other blends, task topology and events remain intact.
