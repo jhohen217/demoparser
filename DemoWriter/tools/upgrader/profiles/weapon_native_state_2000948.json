@@ -1,0 +1,52 @@
+{
+  "class_record_rva": "0x220f070",
+  "size": 8032,
+  "field_count": 57,
+  "fields": [
+    {
+      "name": "m_iWeaponGameplayAnimState",
+      "offset": 6632,
+      "hex": "0x19e8",
+      "field_record_rva": "0x220f5a0",
+      "raw_record": "98fdbc81010000000000000000000000e8190000000000000000000000000000"
+    },
+    {
+      "name": "m_flWeaponGameplayAnimStateTimestamp",
+      "offset": 6636,
+      "hex": "0x19ec",
+      "field_record_rva": "0x220f5c0",
+      "raw_record": "b8fdbc81010000000000000000000000ec190000000000000000000000000000"
+    },
+    {
+      "name": "m_nDeployTick",
+      "offset": 6784,
+      "hex": "0x1a80",
+      "field_record_rva": "0x220f860",
+      "raw_record": "8800bd81010000000000000000000000801a0000000000000000000000000000"
+    },
+    {
+      "name": "m_flWeaponActionPlaybackRate",
+      "offset": 6820,
+      "hex": "0x1aa4",
+      "field_record_rva": "0x220f9a0",
+      "raw_record": "7801bd81010000000e000000000000f0a41a0000000000000000000000000000"
+    }
+  ],
+  "schema": "native-weapon-state-schema.2000948.v1",
+  "producer": {
+    "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\port\\prove_weapon_state_2000948_v1.py",
+    "bytes": 1659,
+    "sha256": "EA315C108C0D804147B9372F44028DE3F45F28EACBD3ED0C547CDB73D053194A"
+  },
+  "previous_profile": {
+    "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\weapon_native_state_2000943.json",
+    "bytes": 1376,
+    "sha256": "0B9BD6E114E953A0B5B0855F4534AFAD7B55F3CEA9D8DE163FD78BDD1267E038"
+  },
+  "client": {
+    "path": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\bin\\win64\\client.dll",
+    "bytes": 39143064,
+    "sha256": "07103341BC9E0AE2C596B2929075C5094CB397D7E370EA00986C720ED72414E1"
+  },
+  "class_name": "C_CSWeaponBase"
+}

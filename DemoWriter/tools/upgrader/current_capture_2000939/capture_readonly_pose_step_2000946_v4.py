@@ -145,6 +145,9 @@ def main(argv=None, *, reader_class=OwnedReader, observer_validator=validate_obs
     io.require(not args.hud_pose_links or (args.paired_owner_inventory and (args.follow_player or args.weapon_probe_plan)),
                'HUD poses require a followed player and paired owner inventory')
     hud_reader = selected_task_reader('hud') if args.hud_pose_links else None
+    state_reader = task_readers.get('state') if task_readers else None
+    if args.weapon_state and state_reader is None:
+        from .readonly_weapon_state_2000943_v1 import weapon_state as state_reader
     fresh_directory(args.out)
     io.require(1 <= len(args.ticks) <= 64 and all(2 <= t <= (8192 if args.control_recording else 6500) for t in args.ticks), 'Bounded r22/control labels required')
     io.require(0 <= args.settle <= 5, 'Bounded paused rendering interval required')
@@ -562,8 +565,7 @@ def main(argv=None, *, reader_class=OwnedReader, observer_validator=validate_obs
                                     value['task_resources']=task_resources(observer,value,value['task_serialization_context'],
                                         task_resource_names,args.task_resource_indices)
                             if args.weapon_state:
-                                from .readonly_weapon_state_2000943_v1 import weapon_state
-                                value['native_weapon_state']=weapon_state(observer,value)
+                                value['native_weapon_state']=state_reader(observer,value)
                             if args.weapon_identity:
                                 weapon_identity=selected_task_reader('identity')
                                 value['native_weapon_identity']=weapon_identity(observer,value)

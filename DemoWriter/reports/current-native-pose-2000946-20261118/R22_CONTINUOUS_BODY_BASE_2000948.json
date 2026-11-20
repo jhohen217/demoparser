@@ -46,6 +46,15 @@
     "exit_code": 0,
     "frames_saved": 0
   },
-  "scope": "The current asset repairs and bounded timing writes preserve the serialized body recipes. Exact paused playback confirms the low2 resource order and index widths in the sampled window. Mask identities, physical seams, full native playback and rendered lighting require independent checks.",
+  "native_playback": {
+    "path": "D:/demoparser/.scratch/demo-upgrader/r22-continuous-body-playback-2000948-v1/result.json",
+    "sha256": "2D68BBD119E232838F4107DE1D4D1DF6AD68D449E440EB8726E2F4CCAB56F6DC",
+    "playback_timescale": 1,
+    "natural_end_observed": true,
+    "seek_and_resume": [1, 435, 456, 2893, 2947, 3039, 3045, 3100, 3170, 3188, 3230, 3841, 5529, 5585, 6051, 6200],
+    "exit_code": 0,
+    "frames_saved": 0
+  },
+  "scope": "The current asset repairs and bounded timing writes preserve the serialized body recipes. Exact paused playback confirms the low2 resource order and index widths in the sampled window. The candidate reaches the end at 1× and passes all seek-and-resume checks. Mask identities, physical seams and rendered lighting require independent checks.",
   "promoted": false
 }

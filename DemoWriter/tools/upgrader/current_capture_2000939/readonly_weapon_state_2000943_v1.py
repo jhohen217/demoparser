@@ -9,10 +9,11 @@ FORMATS={'m_iWeaponGameplayAnimState':'I','m_flWeaponGameplayAnimStateTimestamp'
          'm_nDeployTick':'i','m_flWeaponActionPlaybackRate':'f'}
 
 
-def weapon_state(reader, actor):
-    if not hasattr(reader,'_weapon_state_fields'):
-        ref,profile=io.document(PROFILE)
-        io.require(profile['schema']=='native-weapon-state-schema.2000943.v1' and
+def weapon_state(reader, actor, *, profile_path=PROFILE, schema='native-weapon-state-schema.2000943.v1'):
+    cached = getattr(reader, '_weapon_state_fields', None)
+    if cached is None or cached[0] != (profile_path, schema):
+        ref,profile=io.document(profile_path)
+        io.require(profile['schema']==schema and
                    profile['class_name']=='C_CSWeaponBase','Expected weapon schema witness required')
         io.require(profile['client']['sha256']==reader.modules['client.dll']['sha256'],
                    'Native weapon schema belongs to a different client')
@@ -29,8 +30,8 @@ def weapon_state(reader, actor):
                        0<=field['offset']<=profile['size']-4,'Loaded weapon state field differs')
             offsets[field['name']]=field['offset']
         io.require(set(offsets)==set(FORMATS),'Complete weapon-state field witness required')
-        reader._weapon_state_fields=(ref,offsets)
-    ref,offsets=reader._weapon_state_fields
+        reader._weapon_state_fields=((profile_path,schema),ref,offsets)
+    _,ref,offsets=reader._weapon_state_fields
     before=reader.bound_actor(actor['index'],actor['source_wire_handle'])
     io.require(before['active_weapon_full_handle']==actor['active_weapon_full_handle'] and
                before['weapon_entity']==actor['weapon_entity'],'Native weapon state lifetime differs from pose')

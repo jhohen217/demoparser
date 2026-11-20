@@ -21,10 +21,11 @@ def main(argv=None):
     args = parser.parse_args(argv)
     fresh_directory(args.out)
     base_ref, base = io.document(args.body_base)
+    io.require(base.get('schema') == 'continuous-body-model-base.v1'
+               and base.get('packet_envelope_matches_original_timing_base') is True,
+               'Checked continuous body base required')
     audit_ref, audit = io.document(base['rebuild_audit']['path'])
-    io.require(base['schema'] == 'continuous-body-model-base.v1'
-               and base['packet_envelope_matches_original_timing_base']
-               and audit_ref == base['rebuild_audit'] and audit['rebuild'] == base['rebuild']
+    io.require(audit_ref == base['rebuild_audit'] and audit['rebuild'] == base['rebuild']
                and audit['all_rebuilt_body_roles_exact'] and audit['all_living_source_labels_exact'],
                'Checked continuous body history required')
     original = base['original']

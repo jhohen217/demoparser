@@ -44,7 +44,39 @@
       "completed_prefix_only": false
     }
   ],
-  "focused_tests": 96,
-  "scope": "The historical source reload locks and an offline full-match trace pass. Current-build controls match all eight reload-start timestamps. Native playback and reload presentation of the v6 candidate remain pending.",
+  "independent_v6_playback": {
+    "candidate_sha256": "EEFA2B13A9FFB93BB14B5B81464904191644C88DC5F1875A10153C31D8C0D5D4",
+    "build_receipt": {
+      "path": "D:/demoparser/.scratch/demo-upgrader/independent-bounded-timing-pilot-2000948-v6/pilot.json",
+      "sha256": "62161C0B26A8A47662B5ED9F3C7F9F595FD0B777AF8D511517D2D828DF49F905"
+    },
+    "native_playback": {
+      "path": "D:/demoparser/.scratch/demo-upgrader/independent-bounded-timing-v6-playback-2000948-v1/result.json",
+      "sha256": "A8EA7D88BA58D2E25C4509957E1A2A540A4C34DA6D32C2910DCEE4414087A523"
+    },
+    "complete_resident_vectors_checked": 1882210,
+    "scheduled_fields_read_back": 6899263,
+    "original_events_preserved": 19885,
+    "byte_exact_packet_roundtrips": 188282,
+    "playback_timescale": 16,
+    "natural_end_observed": true,
+    "seek_and_resume": [0, 2, 6372, 12615, 12676, 27218, 54567, 93364, 119057, 119118, 151457, 186000, 119057],
+    "owned_exit_code": 0,
+    "frames_saved": 0
+  },
+  "independent_v6_exact_reload_probes": {
+    "path": "D:/demoparser/.scratch/demo-upgrader/independent-legacy-reload-native-comparison-2000948-v1.json",
+    "sha256": "98309B715889D9EEB9407E4E5832E08694CAF016329C9C597738E3A6F182766C",
+    "prediction": 1,
+    "mp9_ticks": [12615, 12630, 12676],
+    "awp_ticks": [119057, 119072, 119118],
+    "matching_gameplay_states": 6,
+    "matching_gameplay_timestamps": 6,
+    "pawn_and_weapon_world_translation_identical_to_v5_at_all_samples": true,
+    "clear_first_person_layer_in_both_candidates_at_all_samples": true,
+    "frames_saved": 0
+  },
+  "focused_tests": 122,
+  "scope": "Current-build controls match all eight reload-start timestamps. The rebuilt v6 demo preserves the original events and passes whole playback and seeks. The native reload fields match at all six exact selected labels. The pixel toggle observes the entire first-person layer. Continuous pose and presentation fidelity need separate validation.",
   "promoted": false
 }
