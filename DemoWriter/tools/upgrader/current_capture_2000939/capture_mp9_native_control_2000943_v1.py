@@ -446,16 +446,25 @@ def main(argv=None, *, reader_class=OwnedReader, capture_family='2000943',
             cached=observer.actor_once(index,wire)
             # Test the current map rather than treating command input as proof of motion.
             for candidate in [(-1947,-965,-400,180)]:
+                probe=dict(runway=list(candidate),rows=[],refusals=[],settle_frame_refusals=0)
+                report['runway_probes'].append(probe)
                 send(*runway_commands(candidate));read(.8)
                 settle_deadline=time.monotonic()+3
-                while True:
-                    current=observer.fast_actor(cached)['pawn']['scene_origin']
-                    if math.dist(current[:2],candidate[:2])<1:break
-                    io.require(time.monotonic()<settle_deadline,'Runway setpos was not observed')
+                while time.monotonic()<settle_deadline:
+                    try:
+                        current=observer.fast_actor(cached)['pawn']['scene_origin']
+                    except ValueError as error:
+                        if str(error)!='Fast pose/frame changed across paired reads':
+                            raise
+                        probe['settle_frame_refusals']+=1
+                    else:
+                        if math.dist(current[:2],candidate[:2])<1:
+                            break
                     read(.1)
+                else:
+                    raise ValueError('Runway setpos was not observed')
                 send('+forward')
-                probe=dict(runway=list(candidate),rows=[],refusals=[])
-                report['runway_probes'].append(probe);probe_started=time.monotonic();deadline=probe_started+8
+                probe_started=time.monotonic();deadline=probe_started+8
                 try:
                     while time.monotonic()<deadline:
                         try:

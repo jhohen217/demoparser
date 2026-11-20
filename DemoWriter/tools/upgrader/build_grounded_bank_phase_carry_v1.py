@@ -91,10 +91,18 @@ def fading_prefix(parsed, clips, context):
         parsed, {i: clips[i] for i in prefix_samples if i in clips}, context,
     )
     overlay, aim, snap = tasks[-3:]
-    base, upper = overlay['dependencies']
     io.require(overlay['type_id'] == 8 and aim['type_id'] == 14 and snap['type_id'] == 5
                and aim['dependencies'] == [overlay['index']] and snap['dependencies'] == [aim['index']]
-               and fields[f"task{overlay['index']}.blend.has_mask"]['raw'] == 1
+               and fields[f"task{overlay['index']}.blend.has_mask"]['raw'] == 1,
+               'Expected masked weapon layer over a whole-body fade')
+    base, upper = overlay['dependencies']
+    if clips.get(upper) == 'breathing':
+        # The independently sampled breathing layer sits above the weapon layer.
+        overlay = tasks[base]
+        io.require(overlay['type_id'] == 8 and fields[f"task{overlay['index']}.blend.has_mask"]['raw'] == 1,
+                   'Expected a masked weapon layer below breathing')
+        base, upper = overlay['dependencies']
+    io.require(clips.get(upper) != 'breathing'
                and base > prefix_samples[-1] and upper in clips and upper not in prefix_samples,
                'Expected masked weapon layer over a whole-body fade')
     influence = {}
@@ -112,6 +120,9 @@ def fading_prefix(parsed, clips, context):
 
 
 def carried_prefix(recipe, clips, context):
+    # A valid gait prefix may feed a later blend into an authored planted pose.
+    if any(name.startswith('planted_') for name in clips.values()):
+        return fading_prefix(recipe, clips, context)
     try:
         return grounded_prefix(recipe, clips, context), Fraction(1)
     except ValueError:

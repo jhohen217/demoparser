@@ -38,6 +38,29 @@ class GroundedBankPhaseCarryTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'must fade'):
             fade_prefixes([*recipes[:2], recipes[-1]], context)
 
+    def test_planted_fade_attenuates_valid_gait_prefix_below_breathing(self):
+        samples = (
+            ('b4211c887064c2a10ac8ce6149',
+             'c4a00000b255305b58c1dc03f30a6602c60378a8790e00e07f0000006afafd0300680f04'),
+            ('d4211c887064c2a10ac82e204ca76501',
+             'c6a00000b255505b5841dd03f30a6a02c607b47c7a0e00e07f0030290af03f600000f1fcfe0100b00702'),
+            ('b4211c887064c2a10ac8ce6149',
+             'c9a00000b255805b5801de03f30a7002c6070ebd7b0e00e07f0000007ef9fd0300540f04'),
+            ('d31010e25406',
+             'caa00000c6072c3d0700f03f00feff9efcfe0100aa0702'),
+        )
+        mapping = ResourceIndexMap(document(DEFAULT_PROFILE)[1])
+        context = dict(mapping.context(2), recipe_version=2)
+        recipes = []
+        for topology, packed in samples:
+            payload = bytes.fromhex(packed)
+            recipes.append(read_recipe(dict(topology_hex=topology, payload_len=len(payload),
+                                             **{f'b{i}': byte for i, byte in enumerate(payload)}), mapping))
+        prefixes, contributions = fade_prefixes(recipes, context)
+        self.assertEqual(contributions, [Fraction(149, 255), Fraction(96, 255), Fraction(16, 255)])
+        self.assertEqual([[field['raw'] for field in fields] for fields, _ in prefixes],
+                         [[52245]*3, [54293]*3, [57365]*3])
+
     def test_sparse_publication_restores_previously_changed_byte(self):
         original = bytes([138, 4])
         writes, changed = phase_byte_writes(original, bytes([10, 4]), set())

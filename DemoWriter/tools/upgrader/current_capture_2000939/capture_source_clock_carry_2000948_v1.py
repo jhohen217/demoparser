@@ -6,6 +6,7 @@ import json
 import math
 from pathlib import Path
 
+from ..collect_grounded_phase_windows_v1 import FADE_LOOKAHEAD
 from ..current_capture_2000938 import destination_dockcase_v1 as io
 from ..current_toolset_v1 import Toolset
 from ..demo_file_io_v1 import pin_demo
@@ -65,7 +66,8 @@ def prepare(args):
                io.pin(witness['schemareader']['path']) == witness['schemareader'], 'Probe inputs changed')
     pawn = args.pawn
     start, first, stop, end = args.first - 9, args.first, args.stop, args.stop + 10
-    io.require(0 < start < first < stop < end and end - start <= 160, 'Bounded held-state probe required')
+    io.require(0 < start < first < stop < end and stop - first <= FADE_LOOKAHEAD,
+               'Bounded held-state probe required')
     observation, = (r for r in clock['rows'] if (r['pawn'], r['tick']) == (pawn, first))
     io.require(observation['status'] == 'continuous_source_cycle', 'Source cycle does not support carrying phase')
     roster, = (r for r in plan['roster'] if r['pawn'] == pawn)
