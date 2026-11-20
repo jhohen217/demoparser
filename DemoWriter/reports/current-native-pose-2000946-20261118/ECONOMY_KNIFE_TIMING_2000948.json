@@ -26,5 +26,15 @@
     "previously_constructed_rows_changed": 0,
     "constructed_observed_living_fraction": 0.9607245811551388
   },
-  "scope": "Native controls qualify the recorded miss inputs and their subsequent idle timing on exact installed assets. Shadow Daggers requires a clip selection rule for distinct attack timings. Hit and backstab intents require their own controls. The independent coverage figures measure offline recipe construction."
+  "shadow_daggers_diagnostic": {
+    "path": "D:/demoparser/.scratch/demo-upgrader/economy-knife-cohort-proof-2000948-v1/516-typed-clock-diagnostic.json",
+    "sha256": "8DDC331C7CBAF503683B1E54791941022F54272540C6758DC12BDD27F0F18C38",
+    "exact_vectors_and_gameplay_states": 994,
+    "matched_primary_world_hits": 4,
+    "matched_secondary_misses": 4,
+    "primary_group_seconds": 1.1332999467849731,
+    "secondary_group_seconds": 0.7666999697685242,
+    "typed_selector_wired_in_builder": false
+  },
+  "scope": "Native controls qualify the recorded miss inputs and their subsequent idle timing on exact installed assets. The Shadow Daggers diagnostic uses separate compiled attack groups. The independent coverage figures measure offline recipe construction."
 }

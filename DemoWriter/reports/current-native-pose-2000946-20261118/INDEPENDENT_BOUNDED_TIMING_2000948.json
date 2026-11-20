@@ -1,0 +1,68 @@
+{
+  "schema": "independent-bounded-timing-validation.2000948.v1",
+  "candidate": {
+    "path": "D:/demoparser/.scratch/demo-upgrader/independent-bounded-timing-pilot-2000948-v2/pilot.dem",
+    "bytes": 488971209,
+    "sha256": "F0B4EE5BB2DF88605369117489ECFEAA7F53BCBF28CCB0F5E9E46BDAA512959A"
+  },
+  "build_receipt": {
+    "path": "D:/demoparser/.scratch/demo-upgrader/independent-bounded-timing-pilot-2000948-v2/pilot.json",
+    "sha256": "6EDA6B385BA5A0430AB3C263B81ED22453D0920A0851998C3287A4CDE3E8CF16"
+  },
+  "original_timing_trace_sha256": "64EFF5AA9C88A331C7513A19B169BF18059160F32E330B24E41C1A7C787472A6",
+  "offline": {
+    "scheduled_fields_verified": 6511303,
+    "complete_resident_vectors_verified": 1882210,
+    "complete_audit_fields_verified": 29372210,
+    "observed_living_actor_ticks_with_timing": 1177139,
+    "observed_living_actor_ticks_with_base_fallback": 81740,
+    "equal_ordinary_and_checkpoint_rows": 8781,
+    "base_scalars_restored_at_gap": 1917,
+    "reset_skipped_for_new_owner": 17,
+    "unchanged_order_and_values_original_events": 19885,
+    "changed_entity_frames": 176848,
+    "frames": 188290,
+    "byte_exact_roundtrip_packets": 188282,
+    "checkpoints": 50,
+    "both_tick_zero_frames_preserved": true,
+    "non_entity_messages_preserved": true,
+    "temporary_schedule_retired": true,
+    "retired_schedule_bytes": 775626626
+  },
+  "r22_bounded_writer_parity": {
+    "path": "D:/demoparser/.scratch/demo-upgrader/r22-bounded-timing-pilot-2000948-v1/pilot.json",
+    "sha256": "69F00C958901BAA379FDAE94608C0981DA36C72142DE1B2CDBE60F9F75422C8D",
+    "same_candidate_sha256": "E80E308685AF2A66F81ECFEAC45168F67FCFB8B59EA1D9409A5F1885AD1B8EF3",
+    "scheduled_fields_verified": 216766,
+    "duplicate_dem_retired": true
+  },
+  "native_traversal": {
+    "path": "D:/demoparser/.scratch/demo-upgrader/independent-bounded-timing-playback-2000948-v1/result.json",
+    "sha256": "FDED42A4430D4AD1F1BCFEB9AD52AC6AA7B04B5E4F75405F316BC2B52CF703CC",
+    "build": 2000948,
+    "timescale": 16,
+    "natural_end_observed": true,
+    "acknowledged_seek_and_resume": [0, 2, 17907, 27218, 54567, 93364, 151457, 186000, 27218],
+    "clean_close": true,
+    "frames_saved": 0
+  },
+  "native_in_eye": {
+    "path": "D:/demoparser/.scratch/demo-upgrader/independent-bounded-timing-viewmodel-2000948-v1/result.json",
+    "sha256": "154197A43FB4F6DB08BC3F6B1921B3B20F1097FB5F3774C79EAEC76900BC9FB5",
+    "exact_points_in_rebound_source_plan": 35,
+    "plan_sha256": "93DDFAD13394494039A0599985BBABBF997223653364FE5D5C13A5F5EFA0FFF4",
+    "observations": [
+      {"tick": 17907, "pawn": 941, "item": 508, "weapon": "M9 Bayonet", "toggle_pixels": 49038, "repeat_pixels": 126},
+      {"tick": 27218, "pawn": 814, "item": 3, "weapon": "Five-Seven", "toggle_pixels": 36508, "repeat_pixels": 93},
+      {"tick": 54567, "pawn": 941, "item": 9, "weapon": "AWP", "toggle_pixels": 75208, "repeat_pixels": 127},
+      {"tick": 151457, "pawn": 875, "item": 7, "weapon": "AK-47", "toggle_pixels": 69978, "repeat_pixels": 99}
+    ],
+    "five_seven_base_toggle_pixels": 62,
+    "five_seven_base_repeat_pixels": 473,
+    "owned_settings_restored": true,
+    "clean_close": true,
+    "frames_saved": 0
+  },
+  "scope": "Full-match timing application with explicit base fallbacks, complete resident readback, native traversal and four sampled in-eye first-person layer measurements. Full body-seam, model attachment and per-object lighting qualification remain open.",
+  "promoted": false
+}
