@@ -13,9 +13,12 @@ from .score_r22_network_contact_v1 import label_rows, paired_run
 
 def native(path, demo, plan, probe_ref):
     ref, run = paired_run(path, demo, 1)
-    point = plan['point']
     window, = run['running_windows']
     pause, = run['samples']
+    return ref, native_case(run, plan['point'], pause, window, probe_ref)
+
+
+def native_case(run, point, pause, window, probe_ref):
     actor, = pause['actors']
     weapon = actor['native_weapon_identity']
     io.require(run['weapon_probe_plan'] == probe_ref and window['paused_start_label'] == point['start'] and
@@ -26,7 +29,7 @@ def native(path, demo, plan, probe_ref):
                weapon['values']['m_nSubclassID'] == point['subclass'], 'Exact paired native held state required')
     model = actor['weapon']['model_name']
     labels = set(range(point['start'] + 2, point['end'] + 1))
-    return ref, label_rows(window, labels, point['pawn_wire_handle'], point['handle'], weapon_model=model)
+    return label_rows(window, labels, point['pawn_wire_handle'], point['handle'], weapon_model=model)
 
 
 def summary(values):
