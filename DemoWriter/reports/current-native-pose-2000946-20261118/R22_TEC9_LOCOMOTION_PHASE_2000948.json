@@ -1,0 +1,672 @@
+{
+  "schema": "r22-tec9-locomotion-phase.2000948.v1",
+  "producer": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\summarize-r22-tec9-locomotion-2000948-v1.py",
+    "bytes": 7743,
+    "sha256": "5F724700600628345BA1767113B2B1012F3593DB5941083837869724EC2EA2B7"
+  },
+  "causal_probe": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-tec9-phase-bank-native-comparison-2000948-v1.json",
+    "bytes": 47536,
+    "sha256": "6D9B36478F758987228B1579612D4CF703A3572AC2B5FF8E646B1801CAA83566"
+  },
+  "r22_peak_joint_steps": {
+    "baseline": {
+      "cutover": [
+        9.83688735286086
+      ],
+      "peak_through_3476": [
+        9.83688735286086
+      ],
+      "runs": 1
+    },
+    "phase": {
+      "cutover": [
+        3.9837104647858514,
+        4.045550317730452
+      ],
+      "peak_through_3476": [
+        3.9837104647858514,
+        4.045550317730452
+      ],
+      "runs": 2
+    },
+    "bank": {
+      "cutover": [
+        10.012117764668712
+      ],
+      "peak_through_3476": [
+        10.012117764668712
+      ],
+      "runs": 1
+    },
+    "both": {
+      "cutover": [
+        3.992613699216821
+      ],
+      "peak_through_3476": [
+        3.992613699216821
+      ],
+      "runs": 1
+    }
+  },
+  "genuine_source_audit": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-tec9-strafe-genuine-audit-2000948-v1\\result.json",
+    "bytes": 217448,
+    "sha256": "B1A29EA05FBBC042C40418F5215DC0E0495C98F7B546F3BA637CB823DB8BCB40"
+  },
+  "genuine_capture": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-tec9-strafe-genuine-2000948-v2\\result.json",
+    "bytes": 178022,
+    "sha256": "76B6B7EE5BDF10431677F1D7301A7083B682DB29F79CFDD3480C321543F81D2B"
+  },
+  "genuine_recording": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-tec9-strafe-genuine-2000948-v2\\source-control.dem",
+    "bytes": 599656,
+    "sha256": "6D0A1636F12973EE4EF786D41596952C9E1B1C61169AA92B65D874A7B7601C20"
+  },
+  "genuine_native_playback": [
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-tec9-strafe-genuine-playback-2000948-v1\\result.json",
+      "bytes": 2948079,
+      "sha256": "DF9BA3DA5E116446B89FCEF0998A2AFF8D4DF45E8C3642141BAA891940EF787F"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-tec9-strafe-genuine-brake-2000948-v1\\result.json",
+      "bytes": 1485458,
+      "sha256": "5FC28C9F6503BA479D8FBDDA469E559347BCCE7FD629336D2AD2D43B8129DB36"
+    }
+  ],
+  "verified_genuine_resource_tables": [
+    {
+      "label": 1426,
+      "resource_slots_compared": 1041,
+      "resource_width": 11,
+      "mask_width": 4
+    },
+    {
+      "label": 1637,
+      "resource_slots_compared": 1041,
+      "resource_width": 11,
+      "mask_width": 4
+    },
+    {
+      "label": 1218,
+      "resource_slots_compared": 1041,
+      "resource_width": 11,
+      "mask_width": 4
+    }
+  ],
+  "genuine_controls": [
+    {
+      "case": 1,
+      "genuine_active_label": 952,
+      "signed_source_steps_at_draw_plus_56_to_58": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "motion": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-tec9-strafe-native-source-motion-2000948-v1\\case-1.json",
+        "bytes": 48519,
+        "sha256": "3F698905DCC3B7CD955B18E561EB511E675482D36F865128935154818F4F0484"
+      },
+      "transition": {
+        "tick": 1009,
+        "since_active": 57,
+        "previous": {
+          "version": 65539,
+          "header": 1145,
+          "locomotion": [
+            {
+              "clip": "idle_knife",
+              "phase": 0
+            }
+          ],
+          "draw_tec9": [
+            58367
+          ],
+          "active_weapon": 11403743
+        },
+        "current": {
+          "version": 65539,
+          "header": 1146,
+          "locomotion": [
+            {
+              "clip": "idle_pistol",
+              "phase": 0
+            }
+          ],
+          "draw_tec9": [
+            59391
+          ],
+          "active_weapon": 11403743
+        }
+      },
+      "reversing_relative_tick": null,
+      "native_observation": {}
+    },
+    {
+      "case": 2,
+      "genuine_active_label": 1168,
+      "signed_source_steps_at_draw_plus_56_to_58": [
+        2.8349595364283044,
+        2.282447864038595,
+        1.774682489880806
+      ],
+      "motion": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-tec9-strafe-native-source-motion-2000948-v1\\case-2.json",
+        "bytes": 50804,
+        "sha256": "FA9A537AB55261246ABBC66FF1E07060722F9AF42158040CE53D82787DB7CD00"
+      },
+      "transition": {
+        "tick": 1225,
+        "since_active": 57,
+        "previous": {
+          "version": 65539,
+          "header": 1361,
+          "locomotion": [
+            {
+              "clip": "walk_w_knife",
+              "phase": 37783
+            },
+            {
+              "clip": "run_w_knife",
+              "phase": 37783
+            }
+          ],
+          "draw_tec9": [
+            58367
+          ],
+          "active_weapon": 11403743
+        },
+        "current": {
+          "version": 65539,
+          "header": 1362,
+          "locomotion": [],
+          "draw_tec9": [
+            59391
+          ],
+          "active_weapon": 11403743
+        }
+      },
+      "reversing_relative_tick": 63,
+      "native_observation": {
+        "54": {
+          "previous": 1221,
+          "label": 1222,
+          "joint_step": 4.113584057393362,
+          "joint": "hand_R",
+          "bone_step": 6.094961682253182,
+          "root_step": 3.7670054956277625
+        },
+        "55": {
+          "previous": 1222,
+          "label": 1223,
+          "joint_step": 2.4746375684949866,
+          "joint": "hand_R",
+          "bone_step": 3.589813795784558,
+          "root_step": 3.4501253526398656
+        },
+        "56": {
+          "previous": 1223,
+          "label": 1224,
+          "joint_step": 1.1756611585278585,
+          "joint": "ankle_R",
+          "bone_step": 1.371022108864264,
+          "root_step": 2.8439020549160996
+        },
+        "57": {
+          "previous": 1224,
+          "label": 1225,
+          "joint_step": 0.6289505367279475,
+          "joint": "ankle_L",
+          "bone_step": 1.2330242985114674,
+          "root_step": 2.2880593305747055
+        },
+        "58": {
+          "previous": 1225,
+          "label": 1226,
+          "joint_step": 6.185591913983912,
+          "joint": "leg_lower_R",
+          "bone_step": 6.185591913983912,
+          "root_step": 1.7563091202395917
+        },
+        "59": {
+          "previous": 1226,
+          "label": 1227,
+          "joint_step": 3.759501889007628,
+          "joint": "hand_R",
+          "bone_step": 5.874245922412879,
+          "root_step": 1.2772006406184186
+        },
+        "60": {
+          "previous": 1227,
+          "label": 1228,
+          "joint_step": 4.001838202336739,
+          "joint": "hand_R",
+          "bone_step": 5.769223090438077,
+          "root_step": 0.8395097756031061
+        },
+        "61": {
+          "previous": 1228,
+          "label": 1229,
+          "joint_step": 3.4755370559213246,
+          "joint": "hand_R",
+          "bone_step": 4.843652624475262,
+          "root_step": 0.41573498359031247
+        },
+        "62": {
+          "previous": 1229,
+          "label": 1230,
+          "joint_step": 2.737861843554154,
+          "joint": "hand_R",
+          "bone_step": 3.556127254549999,
+          "root_step": 0.009983726686374261
+        }
+      }
+    },
+    {
+      "case": 3,
+      "genuine_active_label": 1376,
+      "signed_source_steps_at_draw_plus_56_to_58": [
+        3.749867649594807,
+        3.749867649594807,
+        3.749867649594807
+      ],
+      "motion": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-tec9-strafe-native-source-motion-2000948-v1\\case-3.json",
+        "bytes": 50784,
+        "sha256": "E72A80B17D38163397A1B8FBBBC2CE6799569A4D94931B6681D951DE3CFB8DAB"
+      },
+      "transition": {
+        "tick": 1433,
+        "since_active": 57,
+        "previous": {
+          "version": 65539,
+          "header": 1569,
+          "locomotion": [
+            {
+              "clip": "run_w_knife",
+              "phase": 39327
+            }
+          ],
+          "draw_tec9": [
+            58367
+          ],
+          "active_weapon": 11403743
+        },
+        "current": {
+          "version": 65539,
+          "header": 1570,
+          "locomotion": [
+            {
+              "clip": "run_w_pistol",
+              "phase": 40724
+            }
+          ],
+          "draw_tec9": [
+            59391
+          ],
+          "active_weapon": 11403743
+        }
+      },
+      "reversing_relative_tick": 68,
+      "native_observation": {
+        "54": {
+          "previous": 1429,
+          "label": 1430,
+          "joint_step": 4.08230183459753,
+          "joint": "hand_R",
+          "bone_step": 6.052200193565787,
+          "root_step": 3.77595389417603
+        },
+        "55": {
+          "previous": 1430,
+          "label": 1431,
+          "joint_step": 2.4423071614754837,
+          "joint": "hand_R",
+          "bone_step": 3.545026033095562,
+          "root_step": 3.76542803293851
+        },
+        "56": {
+          "previous": 1431,
+          "label": 1432,
+          "joint_step": 1.1682706270529544,
+          "joint": "ankle_R",
+          "bone_step": 1.3574628515885399,
+          "root_step": 3.7759708291053506
+        },
+        "57": {
+          "previous": 1432,
+          "label": 1433,
+          "joint_step": 1.1007092885084713,
+          "joint": "ankle_R",
+          "bone_step": 1.207087449988365,
+          "root_step": 3.760852537712951
+        },
+        "58": {
+          "previous": 1433,
+          "label": 1434,
+          "joint_step": 13.335468121992534,
+          "joint": "ankle_L",
+          "bone_step": 13.638325245395684,
+          "root_step": 3.7855639063797235
+        },
+        "59": {
+          "previous": 1434,
+          "label": 1435,
+          "joint_step": 3.9114482965814936,
+          "joint": "hand_R",
+          "bone_step": 6.016432063116449,
+          "root_step": 3.7591217977560336
+        },
+        "60": {
+          "previous": 1435,
+          "label": 1436,
+          "joint_step": 4.067944250048831,
+          "joint": "hand_R",
+          "bone_step": 5.841234162993287,
+          "root_step": 3.4120662062250053
+        },
+        "61": {
+          "previous": 1436,
+          "label": 1437,
+          "joint_step": 3.5885227378346047,
+          "joint": "hand_R",
+          "bone_step": 4.856591775935267,
+          "root_step": 2.7937778638473882
+        },
+        "62": {
+          "previous": 1437,
+          "label": 1438,
+          "joint_step": 2.7230733290066422,
+          "joint": "hand_R",
+          "bone_step": 3.4878923248981515,
+          "root_step": 2.25586651975359
+        }
+      }
+    },
+    {
+      "case": 4,
+      "genuine_active_label": 1587,
+      "signed_source_steps_at_draw_plus_56_to_58": [
+        3.7498764665382307,
+        3.749994355320107,
+        3.7498764665382307
+      ],
+      "motion": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-tec9-strafe-native-source-motion-2000948-v1\\case-4.json",
+        "bytes": 50758,
+        "sha256": "1CA847D74752DAA300C6E5DDA29F13BE007D40BE1FBB61CB1B267E4A56E605AF"
+      },
+      "transition": {
+        "tick": 1644,
+        "since_active": 57,
+        "previous": {
+          "version": 65539,
+          "header": 1780,
+          "locomotion": [
+            {
+              "clip": "run_w_knife",
+              "phase": 37913
+            }
+          ],
+          "draw_tec9": [
+            58367
+          ],
+          "active_weapon": 11403743
+        },
+        "current": {
+          "version": 65539,
+          "header": 1781,
+          "locomotion": [
+            {
+              "clip": "run_w_pistol",
+              "phase": 39309
+            }
+          ],
+          "draw_tec9": [
+            59391
+          ],
+          "active_weapon": 11403743
+        }
+      },
+      "reversing_relative_tick": 72,
+      "native_observation": {
+        "54": {
+          "previous": 1640,
+          "label": 1641,
+          "joint_step": 4.077175445952589,
+          "joint": "hand_R",
+          "bone_step": 6.038463220376603,
+          "root_step": 3.785246335381962
+        },
+        "55": {
+          "previous": 1641,
+          "label": 1642,
+          "joint_step": 2.422717162767023,
+          "joint": "hand_R",
+          "bone_step": 3.5134202472184715,
+          "root_step": 3.7658958828562383
+        },
+        "56": {
+          "previous": 1642,
+          "label": 1643,
+          "joint_step": 1.1570560699932897,
+          "joint": "ankle_R",
+          "bone_step": 1.3334218919126455,
+          "root_step": 3.757783031769402
+        },
+        "57": {
+          "previous": 1643,
+          "label": 1644,
+          "joint_step": 1.2043089556544375,
+          "joint": "ankle_R",
+          "bone_step": 1.2598490229066563,
+          "root_step": 3.760861359612192
+        },
+        "58": {
+          "previous": 1644,
+          "label": 1645,
+          "joint_step": 13.178234834372812,
+          "joint": "ankle_L",
+          "bone_step": 13.47218471989363,
+          "root_step": 3.7637186510550094
+        },
+        "59": {
+          "previous": 1645,
+          "label": 1646,
+          "joint_step": 3.9245140190392096,
+          "joint": "hand_R",
+          "bone_step": 6.032932289250186,
+          "root_step": 3.7924580894459208
+        },
+        "60": {
+          "previous": 1646,
+          "label": 1647,
+          "joint_step": 4.027257554546415,
+          "joint": "hand_R",
+          "bone_step": 5.794332505560497,
+          "root_step": 3.752716823862241
+        },
+        "61": {
+          "previous": 1647,
+          "label": 1648,
+          "joint_step": 3.47436262569178,
+          "joint": "hand_R",
+          "bone_step": 4.837531460523913,
+          "root_step": 3.760893046786366
+        },
+        "62": {
+          "previous": 1648,
+          "label": 1649,
+          "joint_step": 2.8175123663011616,
+          "joint": "hand_R",
+          "bone_step": 3.6323661484165526,
+          "root_step": 3.7906934596908535
+        }
+      }
+    },
+    {
+      "case": 5,
+      "genuine_active_label": 1804,
+      "signed_source_steps_at_draw_plus_56_to_58": [
+        3.749867649594807,
+        3.749867649594807,
+        3.749867649594807
+      ],
+      "motion": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-tec9-strafe-native-source-motion-2000948-v1\\case-5.json",
+        "bytes": 50804,
+        "sha256": "FA825E579B4BB0886C461CBB0C831BE0EF8AE29CF990D2B125464D71503FCC7D"
+      },
+      "transition": {
+        "tick": 1861,
+        "since_active": 57,
+        "previous": {
+          "version": 65539,
+          "header": 1997,
+          "locomotion": [
+            {
+              "clip": "run_w_knife",
+              "phase": 39327
+            }
+          ],
+          "draw_tec9": [
+            58367
+          ],
+          "active_weapon": 11403743
+        },
+        "current": {
+          "version": 65539,
+          "header": 1998,
+          "locomotion": [
+            {
+              "clip": "run_w_pistol",
+              "phase": 40724
+            }
+          ],
+          "draw_tec9": [
+            59391
+          ],
+          "active_weapon": 11403743
+        }
+      },
+      "reversing_relative_tick": 67,
+      "native_observation": {}
+    },
+    {
+      "case": 6,
+      "genuine_active_label": 2015,
+      "signed_source_steps_at_draw_plus_56_to_58": [
+        3.7498764665382307,
+        3.749994355320107,
+        3.7498764665382307
+      ],
+      "motion": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-tec9-strafe-native-source-motion-2000948-v1\\case-6.json",
+        "bytes": 50758,
+        "sha256": "1ED073C9E2A9CB8B333B4F44BF1CEC84BAF4EA78DD89F92FB8F7C8D22FB0A865"
+      },
+      "transition": {
+        "tick": 2072,
+        "since_active": 57,
+        "previous": {
+          "version": 65539,
+          "header": 2208,
+          "locomotion": [
+            {
+              "clip": "run_w_knife",
+              "phase": 37913
+            }
+          ],
+          "draw_tec9": [
+            58367
+          ],
+          "active_weapon": 11403743
+        },
+        "current": {
+          "version": 65539,
+          "header": 2209,
+          "locomotion": [
+            {
+              "clip": "run_w_pistol",
+              "phase": 39309
+            }
+          ],
+          "draw_tec9": [
+            59391
+          ],
+          "active_weapon": 11403743
+        }
+      },
+      "reversing_relative_tick": 72,
+      "native_observation": {}
+    }
+  ],
+  "closest_braking_samples": {
+    "1224": [
+      {
+        "clip": "walk_w_knife",
+        "phase": 37783
+      },
+      {
+        "clip": "run_w_knife",
+        "phase": 37783
+      },
+      {
+        "clip": "planted_w2e_crossleg_knife",
+        "phase": 3840
+      },
+      {
+        "clip": "idle_tec9",
+        "phase": 0
+      },
+      {
+        "clip": "draw_tec9",
+        "phase": 58367
+      }
+    ],
+    "1225": [
+      {
+        "clip": "planted_slow_w2e_crossleg_pistol",
+        "phase": 2924
+      },
+      {
+        "clip": "idle_tec9",
+        "phase": 0
+      },
+      {
+        "clip": "draw_tec9",
+        "phase": 59391
+      }
+    ],
+    "1226": [
+      {
+        "clip": "planted_slow_w2e_crossleg_pistol",
+        "phase": 4844
+      },
+      {
+        "clip": "idle_tec9",
+        "phase": 0
+      },
+      {
+        "clip": "draw_tec9",
+        "phase": 60415
+      }
+    ]
+  },
+  "first_genuine_capture_failure": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-tec9-strafe-genuine-2000948-v1\\result.json",
+    "bytes": 175753,
+    "sha256": "1843752D37E6411F7A2B2C5F8DC5178011B22782E7908F2C53082F34F3CD2ACD"
+  },
+  "tests_passed": 36,
+  "frames_saved": 0,
+  "original_legacy_pose_available": false,
+  "source_equivalent_motion_proved": false,
+  "production_rule_applied": false,
+  "full_seam_qualified": false,
+  "promoted": false
+}

@@ -1,3 +1,13 @@
+# r22 Tec-9 locomotion phase on CS2 2000948
+
+Three audited test copies vary the locomotion phase, clip bank or both at publications 3467–3468. Each changes two delta packets and preserves the overlay, all other recipe bits and all 768 events. At display labels 3467–3468, the rebuilt demo measures 9.84 units. Carrying the old phase forward at its observed 1024-count stride measures 3.98 and 4.05 units over two repeats. Holding the knife clips with the reset preserved measures 10.01 units. Changing both measures 3.99 units. The phase-only runs remain at or below 4.05 units through label 3476, after the original recipe resumes.
+
+Six current-build SourceTV controls draw the Tec-9 from a Molotov. Four moving draws keep the same directional run clip across the switch and advance phase by 1396–1397 counts. In the closest braking control, the current game enters `planted_slow_w2e_crossleg_pistol` at draw plus 57. At the following display boundary its named-joint step is 6.19 units. The two measured steady-running controls step 13.18–13.34 units at that boundary despite phase continuity. Exact native reads verify all 1,041 version-65539 resource slots at three labels. Source motion confirms grounded lateral travel and reversal, with different speeds and draw timing from r22.
+
+The phase reset drives the measured r22 discontinuity in this case. Production still needs to distinguish sustained locomotion from the planted transition using source evidence, then validate the resulting branch across independent demos. The first SourceTV attempt failed to equip the Molotov. The retry separates the grant and slot selection and records all six draws. All owned processes closed and saved zero frames. Thirty-six focused tests passed. See `R22_TEC9_LOCOMOTION_PHASE_2000948.json`.
+
+---
+
 # r22 run-blend hold across two more transitions on CS2 2000948
 
 One test copy holds the preceding locomotion clips and weights at all ten audited r22 transitions. Readback verifies every edited recipe and unchanged non-target bits. Exactly ten delta packets change, all 768 events match, and all packets round-trip. Two native runs each of the unchanged and edited demos cover both pawn 143 windows with normal prediction, 30 FPS and 0.125×.
