@@ -1,3 +1,13 @@
+# First-person visibility and native indirect lighting on 2000948
+
+`INDIRECT_RENDER_RESPONSE_2000948.json` records a matched independent Five-Seven check at tick 27218. The converted base produced zero stable first-person layer pixels. Its weapon-timing successor produced 31,180 in two owned runs. Both inputs followed pawn 814, weapon handle 4079806, with the same item identity, sampled native gameplay state and timestamp, and world pawn and weapon bones. The measurement combines the arms and weapon. It verifies this missing layer was restored and leaves the responsible timing field or preceding update undetermined.
+
+The global indirect-lighting switch changed 37,750 of 68,340 stable layer pixels on a genuine AWP view, 31,426 of 53,512 and 34,436 of 90,547 on r22 AWP views, and 45,611, 14,010, and 68,912 on the independent M9, Five-Seven and AWP views. Native readback confirms both console controls restored. Captures were numeric only with zero frames retained.
+
+`R22_NATIVE_AMBIENT_CONTROL_2000948.json` records a narrower comparison on the exact r22 AWP view. Packet changes clear only the two live demo-networked ambient-cube handles at 633 and restore them at 638. All 768 events survive. Native readback confirms the ambient fields on entities 812 and 852 are unset at 636 and rebound at 641, with the same profiles for the other 100 native volumes and identical sampled world bones. At 636, the stable-layer mean changed by less than 0.03 in every 8-bit RGB channel. The global indirect toggle still changed 31,366 stable layer pixels when the handles were unset. The regional masks were selected within each run. This bounds the effect of those two fields at this camera and leaves the actual black-prop case and per-object shader sampling open. Keep the 19.6 MB diagnostic on Dockcase as the reproducible input for this comparison.
+
+Eleven focused tests passed. Continue with a camera that reproduces a dark prop and match it to the genuine current-build scene before deriving a prop or lighting rule. Continue body seams, held/HUD/economy and full old-match qualification. The diagnostic is excluded from the conversion path and no candidate was promoted.
+
 # Public weapon timing route
 
 `upgrade_demo.py --weapon-timing` now chains checked Nuke conversion, source timing reconstruction, bounded packet writes and final readback. It accepts an existing checked base via `--base-receipt` or builds one with the existing converter. Supply the animation cache, GraphJson DLL and VRF DLL directory to derive a trace from the original match. Supply `--timing-trace` to reuse an exact trace with the same source roster and installed assets.

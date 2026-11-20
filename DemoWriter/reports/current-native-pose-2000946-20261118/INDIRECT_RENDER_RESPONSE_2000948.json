@@ -1,0 +1,1181 @@
+{
+  "schema": "native-indirect-render-response.2000948.v1",
+  "producer": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\summarize-indirect-render-2000948-v1.py",
+    "bytes": 5929,
+    "sha256": "47ABD152CB91B6A4A1D2F731D7DF93D12E1CFD7D69EE00678D17F0B832772077"
+  },
+  "loaded_client_sha256": "07103341BC9E0AE2C596B2929075C5094CB397D7E370EA00986C720ED72414E1",
+  "cohorts": {
+    "control": {
+      "native": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\indirect-render-control-2000948-v1\\result.json",
+        "bytes": 88844,
+        "sha256": "475DB1277085D22886FDAC309F2D068541C18168642028E0802EBD24FAE16FC0"
+      },
+      "demo": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\early-draw-strafe-aim-control-2000946-v6\\source-control.dem",
+        "bytes": 1597123,
+        "sha256": "D0DB059F56E9E90BB6228B98A8D5FAF88D0B27494A2B2255549BFC5504A1A135"
+      },
+      "adapter": [
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_observer_modes_2000948_v1.py",
+          "bytes": 1965,
+          "sha256": "4EEE9DDE6EF1DDBA9495F0679FC44701105C12F8ABA91188D657B9F1D72B5E39"
+        },
+        {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\capture-indirect-render-2000948-v1.py",
+          "bytes": 3690,
+          "sha256": "ABB4B0C95F15795DBDF3CD5F460F0D47B28C5EC5D303A284071E25E5F729A52E"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\capture_readonly_pose_step_2000946_v4.py",
+          "bytes": 62797,
+          "sha256": "ACD26701729067E64DA3DDA7D606C6804FAC429E14C57778AEE21D6EEA2BAC39"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\owned_demo_prediction_2000947_v1.py",
+          "bytes": 1703,
+          "sha256": "020B0A62CD6EDD9020217043313D07F56738EFF9B26ECE4D5EB77CA84C0BD22B"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_observer_modes_2000948_v1.py",
+          "bytes": 1965,
+          "sha256": "4EEE9DDE6EF1DDBA9495F0679FC44701105C12F8ABA91188D657B9F1D72B5E39"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_pose_2000947_v1.py",
+          "bytes": 36994,
+          "sha256": "1A2BE2BA423C9E97AD6502D1E228FB772C9E9E19228AA55CBAC29DE70D34CBAF"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_pose_2000948_v1.py",
+          "bytes": 36930,
+          "sha256": "65D714096CC31E37D151BE078DF3E36A407EB9D5CB578807C933F36927A9381D"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_scene_owner_2000948_v1.py",
+          "bytes": 2634,
+          "sha256": "5CF7FCFBA64CC748DFFB6938D9A232F286AE98F408567BCA8A6BD94B87357FAB"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_weapon_identity_2000948_v1.py",
+          "bytes": 3797,
+          "sha256": "341C685C2ECB3E17D5B145B90EE168A82F7C3E7A3BE560AA63E2D20359AF1CC0"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\follow_observer_target_v1.py",
+          "bytes": 1654,
+          "sha256": "AD07BD327B8CC4D935A0067F6FFC5A6EA099B67703ECD2739A144899FD30580C"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\weapon_probe_schedule_2000943_v1.py",
+          "bytes": 6820,
+          "sha256": "DC67B6041E77A14A77685509F2A1A78BE8EC053690EA86C595EB9BB6522CD54A"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_indirect_window_2000948_v1.py",
+          "bytes": 4563,
+          "sha256": "AADDD041F5FEC4CBEC48ED99291FF3FE51FB526F7FA3C473B3F96FD1E3BD9DBC"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_viewmodel_window_2000948_v1.py",
+          "bytes": 2504,
+          "sha256": "2AA0D9676C9C37012951F404F3891CFA1A6BF8C2A42E821F0A7997552E8CD597"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\owned_window_pixels_v1.py",
+          "bytes": 3986,
+          "sha256": "E813D9DD157EAEAAB73B678D1852818FA95FD994514378CFF20AD30E04016675"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\owned_frame_time_2000943_v1.py",
+          "bytes": 2196,
+          "sha256": "35E6D080A8733B3AAB2B6211152FBA5C0586CDC95903A27D77E28A111AE92D4A"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\validate_recorded_reference_2000947_v1.py",
+          "bytes": 5609,
+          "sha256": "33AB4308544B2A4EC22B1A29DFBD08B3DA91CE0551CA704F55B78EDFA9769FF2"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\exact_seek_console_barrier_v1.py",
+          "bytes": 2021,
+          "sha256": "B8966115439EB843B5458FBF9FEC661B7E83D690A3330717850CE9988CCD6913"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\observer_modes_2000948.json",
+          "bytes": 2037,
+          "sha256": "3E8F435FB92EE27FAB7E35C834036FB525113F1A5159BAB5F1D6A107D7D9B9A8"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\weapon_identity_2000948.json",
+          "bytes": 3847,
+          "sha256": "395E79FD652FB5FE71C2F27B1F3F08C73C103888191A9217CB8044DA51168E87"
+        }
+      ],
+      "samples": [
+        {
+          "tick": 2584,
+          "pawn": 421,
+          "weapon_handle": 3097055,
+          "weapon_model": "weapons/models/awp/weapon_snip_awp.vmdl",
+          "render": {
+            "tick": 2584,
+            "width": 1136,
+            "height": 640,
+            "frames_saved": 0,
+            "memory_reads": 9,
+            "controls_restored": true,
+            "change_threshold": 8,
+            "viewmodel_pixels_with_indirect": 68958,
+            "viewmodel_pixels_without_indirect": 68613,
+            "restored_viewmodel_pixels": 68962,
+            "baseline_repeat_pixels": 362,
+            "restored_repeat_pixels": 331,
+            "stable_viewmodel": {
+              "pixels": 68340,
+              "changed": 37750,
+              "enabled_mean_rgb": [
+                56.6897570968686,
+                59.0921568627451,
+                57.87377816798361
+              ],
+              "disabled_mean_rgb": [
+                43.42001755926251,
+                47.72013462101258,
+                51.7623207491952
+              ],
+              "enabled_near_black": 0.0030143400643839625,
+              "disabled_near_black": 0.013944980977465613,
+              "mean_signed_rgb": [
+                13.269739537606087,
+                11.372022241732514,
+                6.111457418788411
+              ]
+            },
+            "stable_background": {
+              "pixels": 479370,
+              "changed": 98581,
+              "enabled_mean_rgb": [
+                96.93193775163235,
+                114.64274985919019,
+                126.54125831820932
+              ],
+              "disabled_mean_rgb": [
+                91.38611719548574,
+                109.09659344556397,
+                121.13007488995974
+              ],
+              "enabled_near_black": 0.0007572438825959072,
+              "disabled_near_black": 0.001802365604856374,
+              "mean_signed_rgb": [
+                5.545820556146609,
+                5.546156413626218,
+                5.411183428249577
+              ]
+            }
+          }
+        }
+      ],
+      "clean_restore": true
+    },
+    "r22": {
+      "native": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\indirect-render-r22-2000948-v1\\result.json",
+        "bytes": 152951,
+        "sha256": "E71E0726DC2D946423FDE9F2B60D864F94826220741627E5649F8A0E6D31C975"
+      },
+      "demo": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-continuous-body-timing-2000948-v1\\pilot.dem",
+        "bytes": 19622027,
+        "sha256": "E37324B8F5786F2D52FA31926D93C562FEB20535B9CDB480EBE5FE6734A3A915"
+      },
+      "adapter": [
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_observer_modes_2000948_v1.py",
+          "bytes": 1965,
+          "sha256": "4EEE9DDE6EF1DDBA9495F0679FC44701105C12F8ABA91188D657B9F1D72B5E39"
+        },
+        {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\capture-indirect-render-2000948-v1.py",
+          "bytes": 3690,
+          "sha256": "ABB4B0C95F15795DBDF3CD5F460F0D47B28C5EC5D303A284071E25E5F729A52E"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\capture_readonly_pose_step_2000946_v4.py",
+          "bytes": 62797,
+          "sha256": "ACD26701729067E64DA3DDA7D606C6804FAC429E14C57778AEE21D6EEA2BAC39"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\owned_demo_prediction_2000947_v1.py",
+          "bytes": 1703,
+          "sha256": "020B0A62CD6EDD9020217043313D07F56738EFF9B26ECE4D5EB77CA84C0BD22B"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_observer_modes_2000948_v1.py",
+          "bytes": 1965,
+          "sha256": "4EEE9DDE6EF1DDBA9495F0679FC44701105C12F8ABA91188D657B9F1D72B5E39"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_pose_2000947_v1.py",
+          "bytes": 36994,
+          "sha256": "1A2BE2BA423C9E97AD6502D1E228FB772C9E9E19228AA55CBAC29DE70D34CBAF"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_pose_2000948_v1.py",
+          "bytes": 36930,
+          "sha256": "65D714096CC31E37D151BE078DF3E36A407EB9D5CB578807C933F36927A9381D"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_scene_owner_2000948_v1.py",
+          "bytes": 2634,
+          "sha256": "5CF7FCFBA64CC748DFFB6938D9A232F286AE98F408567BCA8A6BD94B87357FAB"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_weapon_identity_2000948_v1.py",
+          "bytes": 3797,
+          "sha256": "341C685C2ECB3E17D5B145B90EE168A82F7C3E7A3BE560AA63E2D20359AF1CC0"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\follow_observer_target_v1.py",
+          "bytes": 1654,
+          "sha256": "AD07BD327B8CC4D935A0067F6FFC5A6EA099B67703ECD2739A144899FD30580C"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\weapon_probe_schedule_2000943_v1.py",
+          "bytes": 6820,
+          "sha256": "DC67B6041E77A14A77685509F2A1A78BE8EC053690EA86C595EB9BB6522CD54A"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_indirect_window_2000948_v1.py",
+          "bytes": 4563,
+          "sha256": "AADDD041F5FEC4CBEC48ED99291FF3FE51FB526F7FA3C473B3F96FD1E3BD9DBC"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_viewmodel_window_2000948_v1.py",
+          "bytes": 2504,
+          "sha256": "2AA0D9676C9C37012951F404F3891CFA1A6BF8C2A42E821F0A7997552E8CD597"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\owned_window_pixels_v1.py",
+          "bytes": 3986,
+          "sha256": "E813D9DD157EAEAAB73B678D1852818FA95FD994514378CFF20AD30E04016675"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\owned_frame_time_2000943_v1.py",
+          "bytes": 2196,
+          "sha256": "35E6D080A8733B3AAB2B6211152FBA5C0586CDC95903A27D77E28A111AE92D4A"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\validate_recorded_reference_2000947_v1.py",
+          "bytes": 5609,
+          "sha256": "33AB4308544B2A4EC22B1A29DFBD08B3DA91CE0551CA704F55B78EDFA9769FF2"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\exact_seek_console_barrier_v1.py",
+          "bytes": 2021,
+          "sha256": "B8966115439EB843B5458FBF9FEC661B7E83D690A3330717850CE9988CCD6913"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\observer_modes_2000948.json",
+          "bytes": 2037,
+          "sha256": "3E8F435FB92EE27FAB7E35C834036FB525113F1A5159BAB5F1D6A107D7D9B9A8"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\weapon_identity_2000948.json",
+          "bytes": 3847,
+          "sha256": "395E79FD652FB5FE71C2F27B1F3F08C73C103888191A9217CB8044DA51168E87"
+        }
+      ],
+      "samples": [
+        {
+          "tick": 636,
+          "pawn": 143,
+          "weapon_handle": 14107372,
+          "weapon_model": "weapons/models/awp/weapon_snip_awp.vmdl",
+          "render": {
+            "tick": 636,
+            "width": 1136,
+            "height": 640,
+            "frames_saved": 0,
+            "memory_reads": 9,
+            "controls_restored": true,
+            "change_threshold": 8,
+            "viewmodel_pixels_with_indirect": 57701,
+            "viewmodel_pixels_without_indirect": 56753,
+            "restored_viewmodel_pixels": 57820,
+            "baseline_repeat_pixels": 21010,
+            "restored_repeat_pixels": 22662,
+            "stable_viewmodel": {
+              "pixels": 53512,
+              "changed": 31426,
+              "enabled_mean_rgb": [
+                43.52575123336822,
+                64.60141650470922,
+                65.58966213185828
+              ],
+              "disabled_mean_rgb": [
+                33.0550530722081,
+                49.370963522200626,
+                52.72699581402302
+              ],
+              "enabled_near_black": 0.008203767379279414,
+              "disabled_near_black": 0.1044625504559725,
+              "mean_signed_rgb": [
+                10.470698161160113,
+                15.230452982508597,
+                12.862666317835252
+              ]
+            },
+            "stable_background": {
+              "pixels": 470794,
+              "changed": 218411,
+              "enabled_mean_rgb": [
+                132.30299663971928,
+                135.37043590190189,
+                145.0489364775252
+              ],
+              "disabled_mean_rgb": [
+                120.35636180580042,
+                119.42112898635072,
+                126.73394308338679
+              ],
+              "enabled_near_black": 0.0,
+              "disabled_near_black": 0.03914875720591172,
+              "mean_signed_rgb": [
+                11.94663483391887,
+                15.949306915551174,
+                18.314993394138412
+              ]
+            }
+          }
+        },
+        {
+          "tick": 662,
+          "pawn": 143,
+          "weapon_handle": 14107372,
+          "weapon_model": "weapons/models/awp/weapon_snip_awp.vmdl",
+          "render": {
+            "tick": 662,
+            "width": 1136,
+            "height": 640,
+            "frames_saved": 0,
+            "memory_reads": 9,
+            "controls_restored": true,
+            "change_threshold": 8,
+            "viewmodel_pixels_with_indirect": 91756,
+            "viewmodel_pixels_without_indirect": 90916,
+            "restored_viewmodel_pixels": 91593,
+            "baseline_repeat_pixels": 544,
+            "restored_repeat_pixels": 725,
+            "stable_viewmodel": {
+              "pixels": 90547,
+              "changed": 34436,
+              "enabled_mean_rgb": [
+                46.719714623344785,
+                75.452704120512,
+                75.00313649265023
+              ],
+              "disabled_mean_rgb": [
+                40.81848100986228,
+                68.43424961622141,
+                69.55154781494693
+              ],
+              "enabled_near_black": 0.006714744828652523,
+              "disabled_near_black": 0.07304493798800622,
+              "mean_signed_rgb": [
+                5.901233613482501,
+                7.018454504290589,
+                5.451588677703292
+              ]
+            },
+            "stable_background": {
+              "pixels": 461082,
+              "changed": 146820,
+              "enabled_mean_rgb": [
+                134.9277265215298,
+                128.3864648804334,
+                133.72687504608726
+              ],
+              "disabled_mean_rgb": [
+                130.21393157833097,
+                120.95391492185772,
+                124.41516476461888
+              ],
+              "enabled_near_black": 4.337623242720384e-06,
+              "disabled_near_black": 0.008104849029023036,
+              "mean_signed_rgb": [
+                4.713794943198824,
+                7.432549958575698,
+                9.311710281468372
+              ]
+            }
+          }
+        }
+      ],
+      "clean_restore": true
+    },
+    "independent": {
+      "native": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\indirect-render-independent-2000948-v1\\result.json",
+        "bytes": 248903,
+        "sha256": "FF43CAFC70052770E423A08DB66BCC3EE9E3280E9B286181F2A8AA04A7A9BC07"
+      },
+      "demo": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-bounded-timing-pilot-2000948-v6\\pilot.dem",
+        "bytes": 492544368,
+        "sha256": "EEFA2B13A9FFB93BB14B5B81464904191644C88DC5F1875A10153C31D8C0D5D4"
+      },
+      "adapter": [
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_observer_modes_2000948_v1.py",
+          "bytes": 1965,
+          "sha256": "4EEE9DDE6EF1DDBA9495F0679FC44701105C12F8ABA91188D657B9F1D72B5E39"
+        },
+        {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\capture-indirect-render-2000948-v1.py",
+          "bytes": 3690,
+          "sha256": "ABB4B0C95F15795DBDF3CD5F460F0D47B28C5EC5D303A284071E25E5F729A52E"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\capture_readonly_pose_step_2000946_v4.py",
+          "bytes": 62797,
+          "sha256": "ACD26701729067E64DA3DDA7D606C6804FAC429E14C57778AEE21D6EEA2BAC39"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\owned_demo_prediction_2000947_v1.py",
+          "bytes": 1703,
+          "sha256": "020B0A62CD6EDD9020217043313D07F56738EFF9B26ECE4D5EB77CA84C0BD22B"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_observer_modes_2000948_v1.py",
+          "bytes": 1965,
+          "sha256": "4EEE9DDE6EF1DDBA9495F0679FC44701105C12F8ABA91188D657B9F1D72B5E39"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_pose_2000947_v1.py",
+          "bytes": 36994,
+          "sha256": "1A2BE2BA423C9E97AD6502D1E228FB772C9E9E19228AA55CBAC29DE70D34CBAF"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_pose_2000948_v1.py",
+          "bytes": 36930,
+          "sha256": "65D714096CC31E37D151BE078DF3E36A407EB9D5CB578807C933F36927A9381D"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_scene_owner_2000948_v1.py",
+          "bytes": 2634,
+          "sha256": "5CF7FCFBA64CC748DFFB6938D9A232F286AE98F408567BCA8A6BD94B87357FAB"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_weapon_identity_2000948_v1.py",
+          "bytes": 3797,
+          "sha256": "341C685C2ECB3E17D5B145B90EE168A82F7C3E7A3BE560AA63E2D20359AF1CC0"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\follow_observer_target_v1.py",
+          "bytes": 1654,
+          "sha256": "AD07BD327B8CC4D935A0067F6FFC5A6EA099B67703ECD2739A144899FD30580C"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\weapon_probe_schedule_2000943_v1.py",
+          "bytes": 6820,
+          "sha256": "DC67B6041E77A14A77685509F2A1A78BE8EC053690EA86C595EB9BB6522CD54A"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_indirect_window_2000948_v1.py",
+          "bytes": 4563,
+          "sha256": "AADDD041F5FEC4CBEC48ED99291FF3FE51FB526F7FA3C473B3F96FD1E3BD9DBC"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_viewmodel_window_2000948_v1.py",
+          "bytes": 2504,
+          "sha256": "2AA0D9676C9C37012951F404F3891CFA1A6BF8C2A42E821F0A7997552E8CD597"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\owned_window_pixels_v1.py",
+          "bytes": 3986,
+          "sha256": "E813D9DD157EAEAAB73B678D1852818FA95FD994514378CFF20AD30E04016675"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\owned_frame_time_2000943_v1.py",
+          "bytes": 2196,
+          "sha256": "35E6D080A8733B3AAB2B6211152FBA5C0586CDC95903A27D77E28A111AE92D4A"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\validate_recorded_reference_2000947_v1.py",
+          "bytes": 5609,
+          "sha256": "33AB4308544B2A4EC22B1A29DFBD08B3DA91CE0551CA704F55B78EDFA9769FF2"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\exact_seek_console_barrier_v1.py",
+          "bytes": 2021,
+          "sha256": "B8966115439EB843B5458FBF9FEC661B7E83D690A3330717850CE9988CCD6913"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\observer_modes_2000948.json",
+          "bytes": 2037,
+          "sha256": "3E8F435FB92EE27FAB7E35C834036FB525113F1A5159BAB5F1D6A107D7D9B9A8"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\weapon_identity_2000948.json",
+          "bytes": 3847,
+          "sha256": "395E79FD652FB5FE71C2F27B1F3F08C73C103888191A9217CB8044DA51168E87"
+        }
+      ],
+      "samples": [
+        {
+          "tick": 17907,
+          "pawn": 941,
+          "weapon_handle": 1688475,
+          "weapon_model": "weapons/models/knife/knife_m9/weapon_knife_m9.vmdl",
+          "render": {
+            "tick": 17907,
+            "width": 1136,
+            "height": 640,
+            "frames_saved": 0,
+            "memory_reads": 9,
+            "controls_restored": true,
+            "change_threshold": 8,
+            "viewmodel_pixels_with_indirect": 49223,
+            "viewmodel_pixels_without_indirect": 79981,
+            "restored_viewmodel_pixels": 49192,
+            "baseline_repeat_pixels": 149,
+            "restored_repeat_pixels": 127,
+            "stable_viewmodel": {
+              "pixels": 47437,
+              "changed": 45611,
+              "enabled_mean_rgb": [
+                36.386639121360965,
+                35.58214052322027,
+                34.75535974028712
+              ],
+              "disabled_mean_rgb": [
+                83.16898201825579,
+                78.58047515652339,
+                74.34102072222105
+              ],
+              "enabled_near_black": 0.0027193962518709024,
+              "disabled_near_black": 0.018867129034298123,
+              "mean_signed_rgb": [
+                -46.78234289689483,
+                -42.99833463330312,
+                -39.585660981933934
+              ]
+            },
+            "stable_background": {
+              "pixels": 475125,
+              "changed": 65618,
+              "enabled_mean_rgb": [
+                112.03433412259932,
+                109.26080926072086,
+                103.86868297816365
+              ],
+              "disabled_mean_rgb": [
+                111.66599315969482,
+                108.73779742173112,
+                103.0673086029992
+              ],
+              "enabled_near_black": 0.0004209418574059458,
+              "disabled_near_black": 0.004470402525651144,
+              "mean_signed_rgb": [
+                0.3683409629044988,
+                0.5230118389897396,
+                0.8013743751644304
+              ]
+            }
+          }
+        },
+        {
+          "tick": 27218,
+          "pawn": 814,
+          "weapon_handle": 4079806,
+          "weapon_model": "weapons/models/fiveseven/weapon_pist_fiveseven.vmdl",
+          "render": {
+            "tick": 27218,
+            "width": 1136,
+            "height": 640,
+            "frames_saved": 0,
+            "memory_reads": 9,
+            "controls_restored": true,
+            "change_threshold": 8,
+            "viewmodel_pixels_with_indirect": 31838,
+            "viewmodel_pixels_without_indirect": 36186,
+            "restored_viewmodel_pixels": 31791,
+            "baseline_repeat_pixels": 437,
+            "restored_repeat_pixels": 417,
+            "stable_viewmodel": {
+              "pixels": 31180,
+              "changed": 14010,
+              "enabled_mean_rgb": [
+                34.46943553559974,
+                34.098364336112894,
+                36.43890314304041
+              ],
+              "disabled_mean_rgb": [
+                24.762123155869148,
+                26.210423348300193,
+                31.213245670301475
+              ],
+              "enabled_near_black": 0.0012187299550994227,
+              "disabled_near_black": 0.004874919820397691,
+              "mean_signed_rgb": [
+                9.707312379730597,
+                7.8879409878127005,
+                5.225657472738935
+              ]
+            },
+            "stable_background": {
+              "pixels": 497302,
+              "changed": 113397,
+              "enabled_mean_rgb": [
+                119.11766491990782,
+                118.18370125195555,
+                116.0085441039851
+              ],
+              "disabled_mean_rgb": [
+                109.38855464084199,
+                108.7223216476105,
+                106.91339065597967
+              ],
+              "enabled_near_black": 0.00023929121539828917,
+              "disabled_near_black": 0.006145159279472031,
+              "mean_signed_rgb": [
+                9.72911027906584,
+                9.461379604345046,
+                9.095153448005437
+              ]
+            }
+          }
+        },
+        {
+          "tick": 54567,
+          "pawn": 941,
+          "weapon_handle": 4719333,
+          "weapon_model": "weapons/models/awp/weapon_snip_awp.vmdl",
+          "render": {
+            "tick": 54567,
+            "width": 1136,
+            "height": 640,
+            "frames_saved": 0,
+            "memory_reads": 9,
+            "controls_restored": true,
+            "change_threshold": 8,
+            "viewmodel_pixels_with_indirect": 75185,
+            "viewmodel_pixels_without_indirect": 82331,
+            "restored_viewmodel_pixels": 75185,
+            "baseline_repeat_pixels": 157,
+            "restored_repeat_pixels": 129,
+            "stable_viewmodel": {
+              "pixels": 74583,
+              "changed": 68912,
+              "enabled_mean_rgb": [
+                145.68192483541827,
+                123.47124679886838,
+                105.04358902162691
+              ],
+              "disabled_mean_rgb": [
+                116.61263290562192,
+                108.75497097193731,
+                108.04212756258129
+              ],
+              "enabled_near_black": 0.0,
+              "disabled_near_black": 0.0,
+              "mean_signed_rgb": [
+                29.069291929796336,
+                14.71627582693107,
+                -2.9985385409543728
+              ]
+            },
+            "stable_background": {
+              "pixels": 466369,
+              "changed": 125882,
+              "enabled_mean_rgb": [
+                166.93954572452284,
+                140.3289562556688,
+                113.21579264487991
+              ],
+              "disabled_mean_rgb": [
+                159.80170422991236,
+                132.84691092246698,
+                105.00149023627213
+              ],
+              "enabled_near_black": 0.0,
+              "disabled_near_black": 0.0027145886626255174,
+              "mean_signed_rgb": [
+                7.137841494610491,
+                7.482045333201821,
+                8.214302408607777
+              ]
+            }
+          }
+        }
+      ],
+      "clean_restore": true
+    }
+  },
+  "five_seven": {
+    "before": {
+      "native": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\indirect-five-seven-before-2000948-v1\\result.json",
+        "bytes": 101993,
+        "sha256": "0BB00FC5FC62ACD8CA30A2F683BE18235025F1C3F26BF6B4EDCCE5AC9FEF42D9"
+      },
+      "demo": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-upgrade-demo-final-candidate-2000948-v1\\candidate.dem",
+        "bytes": 340060231,
+        "sha256": "2B5B205D9C77E06FAAB501C05681BF716739438BF95CE93D3664B2D5D1DF80FD"
+      },
+      "adapter": [
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_observer_modes_2000948_v1.py",
+          "bytes": 1965,
+          "sha256": "4EEE9DDE6EF1DDBA9495F0679FC44701105C12F8ABA91188D657B9F1D72B5E39"
+        },
+        {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\capture-five-seven-indirect-ab-2000948-v1.py",
+          "bytes": 3477,
+          "sha256": "06B82FEFFC8ECE7E71EB9F88AE433B237518E0628D23A16F0E19A1676CBA4690"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\capture_readonly_pose_step_2000946_v4.py",
+          "bytes": 62797,
+          "sha256": "ACD26701729067E64DA3DDA7D606C6804FAC429E14C57778AEE21D6EEA2BAC39"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\owned_demo_prediction_2000947_v1.py",
+          "bytes": 1703,
+          "sha256": "020B0A62CD6EDD9020217043313D07F56738EFF9B26ECE4D5EB77CA84C0BD22B"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_observer_modes_2000948_v1.py",
+          "bytes": 1965,
+          "sha256": "4EEE9DDE6EF1DDBA9495F0679FC44701105C12F8ABA91188D657B9F1D72B5E39"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_pose_2000947_v1.py",
+          "bytes": 36994,
+          "sha256": "1A2BE2BA423C9E97AD6502D1E228FB772C9E9E19228AA55CBAC29DE70D34CBAF"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_pose_2000948_v1.py",
+          "bytes": 36930,
+          "sha256": "65D714096CC31E37D151BE078DF3E36A407EB9D5CB578807C933F36927A9381D"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_scene_owner_2000948_v1.py",
+          "bytes": 2634,
+          "sha256": "5CF7FCFBA64CC748DFFB6938D9A232F286AE98F408567BCA8A6BD94B87357FAB"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_weapon_identity_2000948_v1.py",
+          "bytes": 3797,
+          "sha256": "341C685C2ECB3E17D5B145B90EE168A82F7C3E7A3BE560AA63E2D20359AF1CC0"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\follow_observer_target_v1.py",
+          "bytes": 1654,
+          "sha256": "AD07BD327B8CC4D935A0067F6FFC5A6EA099B67703ECD2739A144899FD30580C"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\weapon_probe_schedule_2000943_v1.py",
+          "bytes": 6820,
+          "sha256": "DC67B6041E77A14A77685509F2A1A78BE8EC053690EA86C595EB9BB6522CD54A"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_indirect_window_2000948_v1.py",
+          "bytes": 4563,
+          "sha256": "AADDD041F5FEC4CBEC48ED99291FF3FE51FB526F7FA3C473B3F96FD1E3BD9DBC"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_viewmodel_window_2000948_v1.py",
+          "bytes": 2504,
+          "sha256": "2AA0D9676C9C37012951F404F3891CFA1A6BF8C2A42E821F0A7997552E8CD597"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\owned_window_pixels_v1.py",
+          "bytes": 3986,
+          "sha256": "E813D9DD157EAEAAB73B678D1852818FA95FD994514378CFF20AD30E04016675"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\owned_frame_time_2000943_v1.py",
+          "bytes": 2196,
+          "sha256": "35E6D080A8733B3AAB2B6211152FBA5C0586CDC95903A27D77E28A111AE92D4A"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\validate_recorded_reference_2000947_v1.py",
+          "bytes": 5609,
+          "sha256": "33AB4308544B2A4EC22B1A29DFBD08B3DA91CE0551CA704F55B78EDFA9769FF2"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\exact_seek_console_barrier_v1.py",
+          "bytes": 2021,
+          "sha256": "B8966115439EB843B5458FBF9FEC661B7E83D690A3330717850CE9988CCD6913"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\observer_modes_2000948.json",
+          "bytes": 2037,
+          "sha256": "3E8F435FB92EE27FAB7E35C834036FB525113F1A5159BAB5F1D6A107D7D9B9A8"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\weapon_identity_2000948.json",
+          "bytes": 3847,
+          "sha256": "395E79FD652FB5FE71C2F27B1F3F08C73C103888191A9217CB8044DA51168E87"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_weapon_state_2000943_v1.py",
+          "bytes": 2992,
+          "sha256": "436C5FD164BE243338DE203E3F3EBA3EA21F7D40B36E23700A1C45C27DD55CBD"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\weapon_native_state_2000948.json",
+          "bytes": 1786,
+          "sha256": "A28D1E3EFBB6F71BBFE72F90E71ADA2A7701104FEFE3B80FCB41F2DA47D7541C"
+        }
+      ],
+      "samples": [
+        {
+          "tick": 27218,
+          "pawn": 814,
+          "weapon_handle": 4079806,
+          "weapon_model": "weapons/models/fiveseven/weapon_pist_fiveseven.vmdl",
+          "render": {
+            "tick": 27218,
+            "width": 1136,
+            "height": 640,
+            "frames_saved": 0,
+            "memory_reads": 9,
+            "controls_restored": true,
+            "change_threshold": 8,
+            "viewmodel_pixels_with_indirect": 36,
+            "viewmodel_pixels_without_indirect": 60,
+            "restored_viewmodel_pixels": 39,
+            "baseline_repeat_pixels": 140,
+            "restored_repeat_pixels": 86,
+            "stable_viewmodel": {
+              "pixels": 0
+            },
+            "stable_background": {
+              "pixels": 528319,
+              "changed": 113655,
+              "enabled_mean_rgb": [
+                117.34134679994473,
+                116.26616684238121,
+                114.0914050034165
+              ],
+              "disabled_mean_rgb": [
+                108.00463545698716,
+                107.16629347042223,
+                105.33052757898164
+              ],
+              "enabled_near_black": 0.00022524270374527512,
+              "disabled_near_black": 0.005784384055845048,
+              "mean_signed_rgb": [
+                9.33671134295757,
+                9.099873371958987,
+                8.760877424434858
+              ]
+            }
+          }
+        }
+      ],
+      "clean_restore": true
+    },
+    "after": {
+      "native": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\indirect-five-seven-after-2000948-v1\\result.json",
+        "bytes": 102027,
+        "sha256": "FA45B6210B5FA454346935D7E165E69E8FDF36D07993DBE13E3A9A4D84937283"
+      },
+      "demo": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-bounded-timing-pilot-2000948-v6\\pilot.dem",
+        "bytes": 492544368,
+        "sha256": "EEFA2B13A9FFB93BB14B5B81464904191644C88DC5F1875A10153C31D8C0D5D4"
+      },
+      "adapter": [
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_observer_modes_2000948_v1.py",
+          "bytes": 1965,
+          "sha256": "4EEE9DDE6EF1DDBA9495F0679FC44701105C12F8ABA91188D657B9F1D72B5E39"
+        },
+        {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\capture-five-seven-indirect-ab-2000948-v1.py",
+          "bytes": 3477,
+          "sha256": "06B82FEFFC8ECE7E71EB9F88AE433B237518E0628D23A16F0E19A1676CBA4690"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\capture_readonly_pose_step_2000946_v4.py",
+          "bytes": 62797,
+          "sha256": "ACD26701729067E64DA3DDA7D606C6804FAC429E14C57778AEE21D6EEA2BAC39"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\owned_demo_prediction_2000947_v1.py",
+          "bytes": 1703,
+          "sha256": "020B0A62CD6EDD9020217043313D07F56738EFF9B26ECE4D5EB77CA84C0BD22B"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_observer_modes_2000948_v1.py",
+          "bytes": 1965,
+          "sha256": "4EEE9DDE6EF1DDBA9495F0679FC44701105C12F8ABA91188D657B9F1D72B5E39"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_pose_2000947_v1.py",
+          "bytes": 36994,
+          "sha256": "1A2BE2BA423C9E97AD6502D1E228FB772C9E9E19228AA55CBAC29DE70D34CBAF"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_pose_2000948_v1.py",
+          "bytes": 36930,
+          "sha256": "65D714096CC31E37D151BE078DF3E36A407EB9D5CB578807C933F36927A9381D"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_scene_owner_2000948_v1.py",
+          "bytes": 2634,
+          "sha256": "5CF7FCFBA64CC748DFFB6938D9A232F286AE98F408567BCA8A6BD94B87357FAB"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_weapon_identity_2000948_v1.py",
+          "bytes": 3797,
+          "sha256": "341C685C2ECB3E17D5B145B90EE168A82F7C3E7A3BE560AA63E2D20359AF1CC0"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\follow_observer_target_v1.py",
+          "bytes": 1654,
+          "sha256": "AD07BD327B8CC4D935A0067F6FFC5A6EA099B67703ECD2739A144899FD30580C"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\weapon_probe_schedule_2000943_v1.py",
+          "bytes": 6820,
+          "sha256": "DC67B6041E77A14A77685509F2A1A78BE8EC053690EA86C595EB9BB6522CD54A"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_indirect_window_2000948_v1.py",
+          "bytes": 4563,
+          "sha256": "AADDD041F5FEC4CBEC48ED99291FF3FE51FB526F7FA3C473B3F96FD1E3BD9DBC"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_viewmodel_window_2000948_v1.py",
+          "bytes": 2504,
+          "sha256": "2AA0D9676C9C37012951F404F3891CFA1A6BF8C2A42E821F0A7997552E8CD597"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\owned_window_pixels_v1.py",
+          "bytes": 3986,
+          "sha256": "E813D9DD157EAEAAB73B678D1852818FA95FD994514378CFF20AD30E04016675"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\owned_frame_time_2000943_v1.py",
+          "bytes": 2196,
+          "sha256": "35E6D080A8733B3AAB2B6211152FBA5C0586CDC95903A27D77E28A111AE92D4A"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\validate_recorded_reference_2000947_v1.py",
+          "bytes": 5609,
+          "sha256": "33AB4308544B2A4EC22B1A29DFBD08B3DA91CE0551CA704F55B78EDFA9769FF2"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\exact_seek_console_barrier_v1.py",
+          "bytes": 2021,
+          "sha256": "B8966115439EB843B5458FBF9FEC661B7E83D690A3330717850CE9988CCD6913"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\observer_modes_2000948.json",
+          "bytes": 2037,
+          "sha256": "3E8F435FB92EE27FAB7E35C834036FB525113F1A5159BAB5F1D6A107D7D9B9A8"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\weapon_identity_2000948.json",
+          "bytes": 3847,
+          "sha256": "395E79FD652FB5FE71C2F27B1F3F08C73C103888191A9217CB8044DA51168E87"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_weapon_state_2000943_v1.py",
+          "bytes": 2992,
+          "sha256": "436C5FD164BE243338DE203E3F3EBA3EA21F7D40B36E23700A1C45C27DD55CBD"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\weapon_native_state_2000948.json",
+          "bytes": 1786,
+          "sha256": "A28D1E3EFBB6F71BBFE72F90E71ADA2A7701104FEFE3B80FCB41F2DA47D7541C"
+        }
+      ],
+      "samples": [
+        {
+          "tick": 27218,
+          "pawn": 814,
+          "weapon_handle": 4079806,
+          "weapon_model": "weapons/models/fiveseven/weapon_pist_fiveseven.vmdl",
+          "render": {
+            "tick": 27218,
+            "width": 1136,
+            "height": 640,
+            "frames_saved": 0,
+            "memory_reads": 9,
+            "controls_restored": true,
+            "change_threshold": 8,
+            "viewmodel_pixels_with_indirect": 31789,
+            "viewmodel_pixels_without_indirect": 36170,
+            "restored_viewmodel_pixels": 31801,
+            "baseline_repeat_pixels": 168,
+            "restored_repeat_pixels": 157,
+            "stable_viewmodel": {
+              "pixels": 31180,
+              "changed": 14010,
+              "enabled_mean_rgb": [
+                34.46943553559974,
+                34.098364336112894,
+                36.43890314304041
+              ],
+              "disabled_mean_rgb": [
+                24.762123155869148,
+                26.210423348300193,
+                31.213245670301475
+              ],
+              "enabled_near_black": 0.0012187299550994227,
+              "disabled_near_black": 0.004874919820397691,
+              "mean_signed_rgb": [
+                9.707312379730597,
+                7.8879409878127005,
+                5.225657472738935
+              ]
+            },
+            "stable_background": {
+              "pixels": 497313,
+              "changed": 113396,
+              "enabled_mean_rgb": [
+                119.1587591717892,
+                118.20372280636138,
+                116.04307548767075
+              ],
+              "disabled_mean_rgb": [
+                109.42989023009653,
+                108.74251628250217,
+                106.94813326818321
+              ],
+              "enabled_near_black": 0.00023928592254777173,
+              "disabled_near_black": 0.006145023355512524,
+              "mean_signed_rgb": [
+                9.728868941692657,
+                9.46120652385922,
+                9.094942219487526
+              ]
+            }
+          }
+        }
+      ],
+      "clean_restore": true
+    },
+    "timing_pilot": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-bounded-timing-pilot-2000948-v6\\pilot.json",
+      "bytes": 4113,
+      "sha256": "62161C0B26A8A47662B5ED9F3C7F9F595FD0B777AF8D511517D2D828DF49F905"
+    },
+    "identity": {
+      "m_iItemDefinitionIndex": 3,
+      "m_nSubclassID": 3661698933,
+      "item_initialized": true,
+      "attributes_initialized": true,
+      "m_nFallbackPaintKit": 0,
+      "m_nFallbackSeed": 0,
+      "m_flFallbackWear": 0.0,
+      "m_nFallbackStatTrak": -1
+    },
+    "sampled_native_weapon_state": {
+      "m_iWeaponGameplayAnimState": 11,
+      "m_flWeaponGameplayAnimStateTimestamp": 514.21875,
+      "m_nDeployTick": 32911,
+      "m_flWeaponActionPlaybackRate": 1.0
+    },
+    "matched_world_bones": true,
+    "source_weapon_probe": {
+      "pawn": 814,
+      "tick": 27218,
+      "start": 27209,
+      "end": 27227,
+      "handle": 4079806,
+      "weapon_class": "CWeaponFiveSeven",
+      "subclass": 3661698933,
+      "player": "LethalxWow",
+      "pawn_wire_handle": 2310958,
+      "source_snapshot": {
+        "m_iHealth": 100,
+        "m_lifeState": 0,
+        "m_hActiveWeapon": 4079806,
+        "m_fFlags": 65665
+      },
+      "candidate_snapshot": {
+        "m_iHealth": 100,
+        "m_lifeState": 0,
+        "m_hActiveWeapon": 4079806,
+        "m_fFlags": 65665
+      }
+    },
+    "independent_repeat": {
+      "tick": 27218,
+      "width": 1136,
+      "height": 640,
+      "frames_saved": 0,
+      "memory_reads": 9,
+      "controls_restored": true,
+      "change_threshold": 8,
+      "viewmodel_pixels_with_indirect": 31838,
+      "viewmodel_pixels_without_indirect": 36186,
+      "restored_viewmodel_pixels": 31791,
+      "baseline_repeat_pixels": 437,
+      "restored_repeat_pixels": 417,
+      "stable_viewmodel": {
+        "pixels": 31180,
+        "changed": 14010,
+        "enabled_mean_rgb": [
+          34.46943553559974,
+          34.098364336112894,
+          36.43890314304041
+        ],
+        "disabled_mean_rgb": [
+          24.762123155869148,
+          26.210423348300193,
+          31.213245670301475
+        ],
+        "enabled_near_black": 0.0012187299550994227,
+        "disabled_near_black": 0.004874919820397691,
+        "mean_signed_rgb": [
+          9.707312379730597,
+          7.8879409878127005,
+          5.225657472738935
+        ]
+      },
+      "stable_background": {
+        "pixels": 497302,
+        "changed": 113397,
+        "enabled_mean_rgb": [
+          119.11766491990782,
+          118.18370125195555,
+          116.0085441039851
+        ],
+        "disabled_mean_rgb": [
+          109.38855464084199,
+          108.7223216476105,
+          106.91339065597967
+        ],
+        "enabled_near_black": 0.00023929121539828917,
+        "disabled_near_black": 0.006145159279472031,
+        "mean_signed_rgb": [
+          9.72911027906584,
+          9.461379604345046,
+          9.095153448005437
+        ]
+      }
+    },
+    "stable_first_person_layer_restored": true
+  },
+  "frames_saved": 0,
+  "static_prop_lighting_qualified": false,
+  "particular_probe_sampling_qualified": false,
+  "limitations": [
+    "Indirect-lighting controls affect the whole render. The viewmodel mask combines the arms and weapon.",
+    "The background mask is not segmented by prop or material.",
+    "The Five-Seven measurement concerns one exact pause label and does not identify which timing field or preceding update caused it."
+  ]
+}

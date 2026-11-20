@@ -1,0 +1,854 @@
+{
+  "schema": "native-network-ambient-control.2000948.v1",
+  "producer": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\summarize-r22-ambient-control-2000948-v1.py",
+    "bytes": 6008,
+    "sha256": "6D29C5AF73912DE53718ACA8A089D991F3B8DFE0BB4978145CBF11F572301CDC"
+  },
+  "offline_diagnostic": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-ambient-probe-control-2000948-v1\\result.json",
+    "bytes": 3877,
+    "sha256": "3CE09DC6515AA1A04FB849F376EF3F8CE1164A5784B5C4E2A129821A279A753C"
+  },
+  "loaded_client_sha256": "07103341BC9E0AE2C596B2929075C5094CB397D7E370EA00986C720ED72414E1",
+  "runs": {
+    "bound": {
+      "native": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-native-ambient-bound-2000948-v1\\result.json",
+        "bytes": 685658,
+        "sha256": "A55C396C124148A9B4797A8E96330521353A516F749B78E15B6FC3DD83F5ECF3"
+      },
+      "demo": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-continuous-body-timing-2000948-v1\\pilot.dem",
+        "bytes": 19622027,
+        "sha256": "E37324B8F5786F2D52FA31926D93C562FEB20535B9CDB480EBE5FE6734A3A915"
+      },
+      "adapter": [
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_observer_modes_2000948_v1.py",
+          "bytes": 1965,
+          "sha256": "4EEE9DDE6EF1DDBA9495F0679FC44701105C12F8ABA91188D657B9F1D72B5E39"
+        },
+        {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\capture-r22-ambient-control-2000948-v1.py",
+          "bytes": 3231,
+          "sha256": "86494949089E9BFE5B02A71F972311687115729D18A7602C7A58580528E01770"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\capture_readonly_pose_step_2000946_v4.py",
+          "bytes": 62797,
+          "sha256": "ACD26701729067E64DA3DDA7D606C6804FAC429E14C57778AEE21D6EEA2BAC39"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\owned_demo_prediction_2000947_v1.py",
+          "bytes": 1703,
+          "sha256": "020B0A62CD6EDD9020217043313D07F56738EFF9B26ECE4D5EB77CA84C0BD22B"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_observer_modes_2000948_v1.py",
+          "bytes": 1965,
+          "sha256": "4EEE9DDE6EF1DDBA9495F0679FC44701105C12F8ABA91188D657B9F1D72B5E39"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_pose_2000947_v1.py",
+          "bytes": 36994,
+          "sha256": "1A2BE2BA423C9E97AD6502D1E228FB772C9E9E19228AA55CBAC29DE70D34CBAF"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_pose_2000948_v1.py",
+          "bytes": 36930,
+          "sha256": "65D714096CC31E37D151BE078DF3E36A407EB9D5CB578807C933F36927A9381D"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_scene_owner_2000948_v1.py",
+          "bytes": 2634,
+          "sha256": "5CF7FCFBA64CC748DFFB6938D9A232F286AE98F408567BCA8A6BD94B87357FAB"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_weapon_identity_2000948_v1.py",
+          "bytes": 3797,
+          "sha256": "341C685C2ECB3E17D5B145B90EE168A82F7C3E7A3BE560AA63E2D20359AF1CC0"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\follow_observer_target_v1.py",
+          "bytes": 1654,
+          "sha256": "AD07BD327B8CC4D935A0067F6FFC5A6EA099B67703ECD2739A144899FD30580C"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_indirect_window_2000948_v1.py",
+          "bytes": 4563,
+          "sha256": "AADDD041F5FEC4CBEC48ED99291FF3FE51FB526F7FA3C473B3F96FD1E3BD9DBC"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_viewmodel_window_2000948_v1.py",
+          "bytes": 2504,
+          "sha256": "2AA0D9676C9C37012951F404F3891CFA1A6BF8C2A42E821F0A7997552E8CD597"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\owned_window_pixels_v1.py",
+          "bytes": 3986,
+          "sha256": "E813D9DD157EAEAAB73B678D1852818FA95FD994514378CFF20AD30E04016675"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\owned_frame_time_2000943_v1.py",
+          "bytes": 2196,
+          "sha256": "35E6D080A8733B3AAB2B6211152FBA5C0586CDC95903A27D77E28A111AE92D4A"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_light_probe_bindings_2000948_v1.py",
+          "bytes": 4712,
+          "sha256": "B8BFEB717D3DEC3B20661E4598C6A7E5287BFC88E46AD06C5A4846796C90A534"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_scene_binding_census_2000948_v1.py",
+          "bytes": 1658,
+          "sha256": "39209A0651DD47122B4EC13ADE1A3D13AE811FEEA64DE3157FB33B89B3C58BD3"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_scene_binding_census_2000947_v1.py",
+          "bytes": 10874,
+          "sha256": "E8019974393CB3830D9053B5B56A25F997C3CDA588F05FB153E7C0C7D9FCC162"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_scene_binding_census_2000947_v2.py",
+          "bytes": 3069,
+          "sha256": "22FF1497B0D547AA1401D544E7590DD7C3039D706EDE811721101D5AF322C794"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_task_resources_2000947_v1.py",
+          "bytes": 7679,
+          "sha256": "C4912D1A6DC784ADC3C8FADADD2221C52BA794F020A61B498A61E6F513858C59"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\exact_seek_console_barrier_v1.py",
+          "bytes": 2021,
+          "sha256": "B8966115439EB843B5458FBF9FEC661B7E83D690A3330717850CE9988CCD6913"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\observer_modes_2000948.json",
+          "bytes": 2037,
+          "sha256": "3E8F435FB92EE27FAB7E35C834036FB525113F1A5159BAB5F1D6A107D7D9B9A8"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\weapon_identity_2000948.json",
+          "bytes": 3847,
+          "sha256": "395E79FD652FB5FE71C2F27B1F3F08C73C103888191A9217CB8044DA51168E87"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\scene_resource_bindings_2000948.json",
+          "bytes": 2001,
+          "sha256": "AAED51711A5FD8C6EED11E8521DD68AB0DBA9A1EF3F8DBBD8B0077C12E3BCE18"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\readonly_scene_metadata_v1.py",
+          "bytes": 3579,
+          "sha256": "7ECC4F54F484B8D5596023BD82E87AED61FA9C66A0346E98C611D6BF9E7D936D"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\port\\prove_light_probe_bindings_2000948_v1.py",
+          "bytes": 1985,
+          "sha256": "4F9CC21BB4895CC39747543582F8D8302F06060C36460DDB0925AE9375EA8A04"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\light_probe_bindings_2000948.json",
+          "bytes": 9658,
+          "sha256": "6C9EF98372FA225E7E42A73EC00D23B66C50DACE299A17EE1E32023EFE94BE92"
+        }
+      ],
+      "samples": [
+        {
+          "tick": 636,
+          "pawn": 143,
+          "weapon_handle": 14107372,
+          "weapon_model": "weapons/models/awp/weapon_snip_awp.vmdl",
+          "render": {
+            "tick": 636,
+            "width": 1136,
+            "height": 640,
+            "frames_saved": 0,
+            "memory_reads": 9,
+            "controls_restored": true,
+            "change_threshold": 8,
+            "viewmodel_pixels_with_indirect": 57761,
+            "viewmodel_pixels_without_indirect": 56775,
+            "restored_viewmodel_pixels": 57617,
+            "baseline_repeat_pixels": 20806,
+            "restored_repeat_pixels": 22763,
+            "stable_viewmodel": {
+              "pixels": 53505,
+              "changed": 31388,
+              "enabled_mean_rgb": [
+                43.52096065788244,
+                64.6061489580413,
+                65.59015045322867
+              ],
+              "disabled_mean_rgb": [
+                33.05186431174656,
+                49.38970189701897,
+                52.71161573684702
+              ],
+              "enabled_near_black": 0.00826091019530885,
+              "disabled_near_black": 0.1044949070180357,
+              "mean_signed_rgb": [
+                10.469096346135876,
+                15.216447061022334,
+                12.878534716381646
+              ]
+            },
+            "stable_background": {
+              "pixels": 470923,
+              "changed": 218469,
+              "enabled_mean_rgb": [
+                132.296778878925,
+                135.36611717839222,
+                145.04458903047845
+              ],
+              "disabled_mean_rgb": [
+                120.34349776927438,
+                119.41067435652963,
+                126.72016868999815
+              ],
+              "enabled_near_black": 0.0,
+              "disabled_near_black": 0.03913803318164541,
+              "mean_signed_rgb": [
+                11.953281109650622,
+                15.955442821862597,
+                18.32442034048029
+              ]
+            }
+          }
+        },
+        {
+          "tick": 641,
+          "pawn": 143,
+          "weapon_handle": 14107372,
+          "weapon_model": "weapons/models/awp/weapon_snip_awp.vmdl",
+          "render": {
+            "tick": 641,
+            "width": 1136,
+            "height": 640,
+            "frames_saved": 0,
+            "memory_reads": 9,
+            "controls_restored": true,
+            "change_threshold": 8,
+            "viewmodel_pixels_with_indirect": 78574,
+            "viewmodel_pixels_without_indirect": 78330,
+            "restored_viewmodel_pixels": 78271,
+            "baseline_repeat_pixels": 425,
+            "restored_repeat_pixels": 715,
+            "stable_viewmodel": {
+              "pixels": 77311,
+              "changed": 48999,
+              "enabled_mean_rgb": [
+                43.9852155579413,
+                74.13629367101706,
+                74.05480462029983
+              ],
+              "disabled_mean_rgb": [
+                32.24851573514765,
+                59.0441205003169,
+                61.15845093195018
+              ],
+              "enabled_near_black": 0.004449560864560023,
+              "disabled_near_black": 0.08793056615488093,
+              "mean_signed_rgb": [
+                11.736699822793652,
+                15.092173170700159,
+                12.896353688349652
+              ]
+            },
+            "stable_background": {
+              "pixels": 472672,
+              "changed": 154816,
+              "enabled_mean_rgb": [
+                129.19645970144202,
+                130.7724256990048,
+                140.39611189154425
+              ],
+              "disabled_mean_rgb": [
+                121.83704344661838,
+                120.50071296797779,
+                128.2924395775506
+              ],
+              "enabled_near_black": 0.0,
+              "disabled_near_black": 0.009403984158147721,
+              "mean_signed_rgb": [
+                7.359416254823641,
+                10.271712731027012,
+                12.103672313993636
+              ]
+            }
+          }
+        }
+      ],
+      "clean_restore": true
+    },
+    "cleared": {
+      "native": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-native-ambient-cleared-2000948-v1\\result.json",
+        "bytes": 685173,
+        "sha256": "DBD858E2DB10DFAD12F8A4AE911CDDD8910609A074A3BC1719BF0DF4B81E6F67"
+      },
+      "demo": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-ambient-probe-control-2000948-v1\\ambient-control.dem",
+        "bytes": 19622071,
+        "sha256": "89CF71137FD4942FCB15B943FDCA5E3D9A9CED709234637B0B33EBC2BCC31244"
+      },
+      "adapter": [
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_observer_modes_2000948_v1.py",
+          "bytes": 1965,
+          "sha256": "4EEE9DDE6EF1DDBA9495F0679FC44701105C12F8ABA91188D657B9F1D72B5E39"
+        },
+        {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\capture-r22-ambient-control-2000948-v1.py",
+          "bytes": 3231,
+          "sha256": "86494949089E9BFE5B02A71F972311687115729D18A7602C7A58580528E01770"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\capture_readonly_pose_step_2000946_v4.py",
+          "bytes": 62797,
+          "sha256": "ACD26701729067E64DA3DDA7D606C6804FAC429E14C57778AEE21D6EEA2BAC39"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\owned_demo_prediction_2000947_v1.py",
+          "bytes": 1703,
+          "sha256": "020B0A62CD6EDD9020217043313D07F56738EFF9B26ECE4D5EB77CA84C0BD22B"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_observer_modes_2000948_v1.py",
+          "bytes": 1965,
+          "sha256": "4EEE9DDE6EF1DDBA9495F0679FC44701105C12F8ABA91188D657B9F1D72B5E39"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_pose_2000947_v1.py",
+          "bytes": 36994,
+          "sha256": "1A2BE2BA423C9E97AD6502D1E228FB772C9E9E19228AA55CBAC29DE70D34CBAF"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_pose_2000948_v1.py",
+          "bytes": 36930,
+          "sha256": "65D714096CC31E37D151BE078DF3E36A407EB9D5CB578807C933F36927A9381D"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_scene_owner_2000948_v1.py",
+          "bytes": 2634,
+          "sha256": "5CF7FCFBA64CC748DFFB6938D9A232F286AE98F408567BCA8A6BD94B87357FAB"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_weapon_identity_2000948_v1.py",
+          "bytes": 3797,
+          "sha256": "341C685C2ECB3E17D5B145B90EE168A82F7C3E7A3BE560AA63E2D20359AF1CC0"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\follow_observer_target_v1.py",
+          "bytes": 1654,
+          "sha256": "AD07BD327B8CC4D935A0067F6FFC5A6EA099B67703ECD2739A144899FD30580C"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_indirect_window_2000948_v1.py",
+          "bytes": 4563,
+          "sha256": "AADDD041F5FEC4CBEC48ED99291FF3FE51FB526F7FA3C473B3F96FD1E3BD9DBC"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_viewmodel_window_2000948_v1.py",
+          "bytes": 2504,
+          "sha256": "2AA0D9676C9C37012951F404F3891CFA1A6BF8C2A42E821F0A7997552E8CD597"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\owned_window_pixels_v1.py",
+          "bytes": 3986,
+          "sha256": "E813D9DD157EAEAAB73B678D1852818FA95FD994514378CFF20AD30E04016675"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\owned_frame_time_2000943_v1.py",
+          "bytes": 2196,
+          "sha256": "35E6D080A8733B3AAB2B6211152FBA5C0586CDC95903A27D77E28A111AE92D4A"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_light_probe_bindings_2000948_v1.py",
+          "bytes": 4712,
+          "sha256": "B8BFEB717D3DEC3B20661E4598C6A7E5287BFC88E46AD06C5A4846796C90A534"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_scene_binding_census_2000948_v1.py",
+          "bytes": 1658,
+          "sha256": "39209A0651DD47122B4EC13ADE1A3D13AE811FEEA64DE3157FB33B89B3C58BD3"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_scene_binding_census_2000947_v1.py",
+          "bytes": 10874,
+          "sha256": "E8019974393CB3830D9053B5B56A25F997C3CDA588F05FB153E7C0C7D9FCC162"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_scene_binding_census_2000947_v2.py",
+          "bytes": 3069,
+          "sha256": "22FF1497B0D547AA1401D544E7590DD7C3039D706EDE811721101D5AF322C794"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\readonly_task_resources_2000947_v1.py",
+          "bytes": 7679,
+          "sha256": "C4912D1A6DC784ADC3C8FADADD2221C52BA794F020A61B498A61E6F513858C59"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\exact_seek_console_barrier_v1.py",
+          "bytes": 2021,
+          "sha256": "B8966115439EB843B5458FBF9FEC661B7E83D690A3330717850CE9988CCD6913"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\observer_modes_2000948.json",
+          "bytes": 2037,
+          "sha256": "3E8F435FB92EE27FAB7E35C834036FB525113F1A5159BAB5F1D6A107D7D9B9A8"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\weapon_identity_2000948.json",
+          "bytes": 3847,
+          "sha256": "395E79FD652FB5FE71C2F27B1F3F08C73C103888191A9217CB8044DA51168E87"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\scene_resource_bindings_2000948.json",
+          "bytes": 2001,
+          "sha256": "AAED51711A5FD8C6EED11E8521DD68AB0DBA9A1EF3F8DBBD8B0077C12E3BCE18"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\readonly_scene_metadata_v1.py",
+          "bytes": 3579,
+          "sha256": "7ECC4F54F484B8D5596023BD82E87AED61FA9C66A0346E98C611D6BF9E7D936D"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\port\\prove_light_probe_bindings_2000948_v1.py",
+          "bytes": 1985,
+          "sha256": "4F9CC21BB4895CC39747543582F8D8302F06060C36460DDB0925AE9375EA8A04"
+        },
+        {
+          "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\light_probe_bindings_2000948.json",
+          "bytes": 9658,
+          "sha256": "6C9EF98372FA225E7E42A73EC00D23B66C50DACE299A17EE1E32023EFE94BE92"
+        }
+      ],
+      "samples": [
+        {
+          "tick": 636,
+          "pawn": 143,
+          "weapon_handle": 14107372,
+          "weapon_model": "weapons/models/awp/weapon_snip_awp.vmdl",
+          "render": {
+            "tick": 636,
+            "width": 1136,
+            "height": 640,
+            "frames_saved": 0,
+            "memory_reads": 9,
+            "controls_restored": true,
+            "change_threshold": 8,
+            "viewmodel_pixels_with_indirect": 58371,
+            "viewmodel_pixels_without_indirect": 56979,
+            "restored_viewmodel_pixels": 57818,
+            "baseline_repeat_pixels": 20380,
+            "restored_repeat_pixels": 23007,
+            "stable_viewmodel": {
+              "pixels": 53511,
+              "changed": 31366,
+              "enabled_mean_rgb": [
+                43.49972902767655,
+                64.58550578385753,
+                65.60355814692306
+              ],
+              "disabled_mean_rgb": [
+                33.01999588869578,
+                49.380146138177196,
+                52.71159200911962
+              ],
+              "enabled_near_black": 0.008259983928538057,
+              "disabled_near_black": 0.10435237614696044,
+              "mean_signed_rgb": [
+                10.47973313898077,
+                15.205359645680327,
+                12.891966137803442
+              ]
+            },
+            "stable_background": {
+              "pixels": 470716,
+              "changed": 218386,
+              "enabled_mean_rgb": [
+                132.28894280202925,
+                135.35108430561104,
+                145.0295698467866
+              ],
+              "disabled_mean_rgb": [
+                120.33596903440716,
+                119.39632389806168,
+                126.70648119035681
+              ],
+              "enabled_near_black": 0.0,
+              "disabled_near_black": 0.03915524435115866,
+              "mean_signed_rgb": [
+                11.95297376762209,
+                15.954760407549351,
+                18.32308865642978
+              ]
+            }
+          }
+        },
+        {
+          "tick": 641,
+          "pawn": 143,
+          "weapon_handle": 14107372,
+          "weapon_model": "weapons/models/awp/weapon_snip_awp.vmdl",
+          "render": {
+            "tick": 641,
+            "width": 1136,
+            "height": 640,
+            "frames_saved": 0,
+            "memory_reads": 9,
+            "controls_restored": true,
+            "change_threshold": 8,
+            "viewmodel_pixels_with_indirect": 78207,
+            "viewmodel_pixels_without_indirect": 78677,
+            "restored_viewmodel_pixels": 78227,
+            "baseline_repeat_pixels": 797,
+            "restored_repeat_pixels": 708,
+            "stable_viewmodel": {
+              "pixels": 77318,
+              "changed": 49058,
+              "enabled_mean_rgb": [
+                43.98495822447554,
+                74.14483044051838,
+                74.05173439561293
+              ],
+              "disabled_mean_rgb": [
+                32.239685454874675,
+                59.03823171835795,
+                61.16225199824103
+              ],
+              "enabled_near_black": 0.0044750252205178614,
+              "disabled_near_black": 0.08792260534416306,
+              "mean_signed_rgb": [
+                11.745272769600868,
+                15.10659872216043,
+                12.889482397371893
+              ]
+            },
+            "stable_background": {
+              "pixels": 472653,
+              "changed": 154816,
+              "enabled_mean_rgb": [
+                129.1925619852196,
+                130.76866326882512,
+                140.39369262439888
+              ],
+              "disabled_mean_rgb": [
+                121.83282661910535,
+                120.49666245638979,
+                128.28976225687768
+              ],
+              "enabled_near_black": 0.0,
+              "disabled_near_black": 0.009404362185366432,
+              "mean_signed_rgb": [
+                7.359735366114253,
+                10.272000812435339,
+                12.103930367521205
+              ]
+            }
+          }
+        }
+      ],
+      "clean_restore": true
+    }
+  },
+  "samples": [
+    {
+      "tick": 636,
+      "full_handle": 28213996,
+      "world_bones_equal": true,
+      "native_probe_volumes": 102,
+      "equal_untargeted_probe_profiles": 100,
+      "changed_ambient_indices": [
+        812,
+        852
+      ],
+      "bound": {
+        "812": {
+          "resource_id": "0xCEF3409ACE428202",
+          "flags": 129,
+          "type_index": 3,
+          "type_tag": "0x0000000078657476",
+          "name": "maps/de_nuke/lightmaps/env_light_probe_volume_atlas.vtex",
+          "status": "bound"
+        },
+        "852": {
+          "resource_id": "0xCEF3409ACE428202",
+          "flags": 129,
+          "type_index": 3,
+          "type_tag": "0x0000000078657476",
+          "name": "maps/de_nuke/lightmaps/env_light_probe_volume_atlas.vtex",
+          "status": "bound"
+        }
+      },
+      "diagnostic": {
+        "812": {
+          "status": "unset"
+        },
+        "852": {
+          "status": "unset"
+        }
+      },
+      "render_aggregates": {
+        "stable_viewmodel": {
+          "bound": {
+            "pixels": 53505,
+            "changed": 31388,
+            "enabled_mean_rgb": [
+              43.52096065788244,
+              64.6061489580413,
+              65.59015045322867
+            ],
+            "disabled_mean_rgb": [
+              33.05186431174656,
+              49.38970189701897,
+              52.71161573684702
+            ],
+            "enabled_near_black": 0.00826091019530885,
+            "disabled_near_black": 0.1044949070180357,
+            "mean_signed_rgb": [
+              10.469096346135876,
+              15.216447061022334,
+              12.878534716381646
+            ]
+          },
+          "diagnostic": {
+            "pixels": 53511,
+            "changed": 31366,
+            "enabled_mean_rgb": [
+              43.49972902767655,
+              64.58550578385753,
+              65.60355814692306
+            ],
+            "disabled_mean_rgb": [
+              33.01999588869578,
+              49.380146138177196,
+              52.71159200911962
+            ],
+            "enabled_near_black": 0.008259983928538057,
+            "disabled_near_black": 0.10435237614696044,
+            "mean_signed_rgb": [
+              10.47973313898077,
+              15.205359645680327,
+              12.891966137803442
+            ]
+          },
+          "enabled_mean_rgb_delta": [
+            -0.021231630205889473,
+            -0.020643174183774704,
+            0.013407693694389877
+          ],
+          "enabled_near_black_fraction_delta": -9.262667707930078e-07
+        },
+        "stable_background": {
+          "bound": {
+            "pixels": 470923,
+            "changed": 218469,
+            "enabled_mean_rgb": [
+              132.296778878925,
+              135.36611717839222,
+              145.04458903047845
+            ],
+            "disabled_mean_rgb": [
+              120.34349776927438,
+              119.41067435652963,
+              126.72016868999815
+            ],
+            "enabled_near_black": 0.0,
+            "disabled_near_black": 0.03913803318164541,
+            "mean_signed_rgb": [
+              11.953281109650622,
+              15.955442821862597,
+              18.32442034048029
+            ]
+          },
+          "diagnostic": {
+            "pixels": 470716,
+            "changed": 218386,
+            "enabled_mean_rgb": [
+              132.28894280202925,
+              135.35108430561104,
+              145.0295698467866
+            ],
+            "disabled_mean_rgb": [
+              120.33596903440716,
+              119.39632389806168,
+              126.70648119035681
+            ],
+            "enabled_near_black": 0.0,
+            "disabled_near_black": 0.03915524435115866,
+            "mean_signed_rgb": [
+              11.95297376762209,
+              15.954760407549351,
+              18.32308865642978
+            ]
+          },
+          "enabled_mean_rgb_delta": [
+            -0.007836076895756605,
+            -0.01503287278117682,
+            -0.015019183691862281
+          ],
+          "enabled_near_black_fraction_delta": 0.0
+        }
+      }
+    },
+    {
+      "tick": 641,
+      "full_handle": 28213996,
+      "world_bones_equal": true,
+      "native_probe_volumes": 102,
+      "equal_untargeted_probe_profiles": 100,
+      "changed_ambient_indices": [],
+      "bound": {
+        "812": {
+          "resource_id": "0xCEF3409ACE428202",
+          "flags": 129,
+          "type_index": 3,
+          "type_tag": "0x0000000078657476",
+          "name": "maps/de_nuke/lightmaps/env_light_probe_volume_atlas.vtex",
+          "status": "bound"
+        },
+        "852": {
+          "resource_id": "0xCEF3409ACE428202",
+          "flags": 129,
+          "type_index": 3,
+          "type_tag": "0x0000000078657476",
+          "name": "maps/de_nuke/lightmaps/env_light_probe_volume_atlas.vtex",
+          "status": "bound"
+        }
+      },
+      "diagnostic": {
+        "812": {
+          "resource_id": "0xCEF3409ACE428202",
+          "flags": 129,
+          "type_index": 3,
+          "type_tag": "0x0000000078657476",
+          "name": "maps/de_nuke/lightmaps/env_light_probe_volume_atlas.vtex",
+          "status": "bound"
+        },
+        "852": {
+          "resource_id": "0xCEF3409ACE428202",
+          "flags": 129,
+          "type_index": 3,
+          "type_tag": "0x0000000078657476",
+          "name": "maps/de_nuke/lightmaps/env_light_probe_volume_atlas.vtex",
+          "status": "bound"
+        }
+      },
+      "render_aggregates": {
+        "stable_viewmodel": {
+          "bound": {
+            "pixels": 77311,
+            "changed": 48999,
+            "enabled_mean_rgb": [
+              43.9852155579413,
+              74.13629367101706,
+              74.05480462029983
+            ],
+            "disabled_mean_rgb": [
+              32.24851573514765,
+              59.0441205003169,
+              61.15845093195018
+            ],
+            "enabled_near_black": 0.004449560864560023,
+            "disabled_near_black": 0.08793056615488093,
+            "mean_signed_rgb": [
+              11.736699822793652,
+              15.092173170700159,
+              12.896353688349652
+            ]
+          },
+          "diagnostic": {
+            "pixels": 77318,
+            "changed": 49058,
+            "enabled_mean_rgb": [
+              43.98495822447554,
+              74.14483044051838,
+              74.05173439561293
+            ],
+            "disabled_mean_rgb": [
+              32.239685454874675,
+              59.03823171835795,
+              61.16225199824103
+            ],
+            "enabled_near_black": 0.0044750252205178614,
+            "disabled_near_black": 0.08792260534416306,
+            "mean_signed_rgb": [
+              11.745272769600868,
+              15.10659872216043,
+              12.889482397371893
+            ]
+          },
+          "enabled_mean_rgb_delta": [
+            -0.0002573334657611781,
+            0.008536769501318986,
+            -0.0030702246869083183
+          ],
+          "enabled_near_black_fraction_delta": 2.5464355957838074e-05
+        },
+        "stable_background": {
+          "bound": {
+            "pixels": 472672,
+            "changed": 154816,
+            "enabled_mean_rgb": [
+              129.19645970144202,
+              130.7724256990048,
+              140.39611189154425
+            ],
+            "disabled_mean_rgb": [
+              121.83704344661838,
+              120.50071296797779,
+              128.2924395775506
+            ],
+            "enabled_near_black": 0.0,
+            "disabled_near_black": 0.009403984158147721,
+            "mean_signed_rgb": [
+              7.359416254823641,
+              10.271712731027012,
+              12.103672313993636
+            ]
+          },
+          "diagnostic": {
+            "pixels": 472653,
+            "changed": 154816,
+            "enabled_mean_rgb": [
+              129.1925619852196,
+              130.76866326882512,
+              140.39369262439888
+            ],
+            "disabled_mean_rgb": [
+              121.83282661910535,
+              120.49666245638979,
+              128.28976225687768
+            ],
+            "enabled_near_black": 0.0,
+            "disabled_near_black": 0.009404362185366432,
+            "mean_signed_rgb": [
+              7.359735366114253,
+              10.272000812435339,
+              12.103930367521205
+            ]
+          },
+          "enabled_mean_rgb_delta": [
+            -0.003897716222411418,
+            -0.0037624301796768123,
+            -0.0024192671453704406
+          ],
+          "enabled_near_black_fraction_delta": 0.0
+        }
+      }
+    }
+  ],
+  "native_probe_unsetting_and_restore_verified": true,
+  "frames_saved": 0,
+  "conversion_qualified": false,
+  "promoted": false,
+  "limitations": [
+    "The two edited records are the only demo-networked probe volumes at tick 636. The other 100 volumes have matching enabled flags, geometry, handshakes and texture bindings. Client entity indices may differ across launches.",
+    "Regional statistics use independently selected stable masks and do not measure pixelwise equality.",
+    "Global indirect response persists after the two handles are cleared. This does not identify a per-object probe or prove static prop lighting."
+  ]
+}
