@@ -1,7 +1,7 @@
 import unittest
 
 from .animtask_context_codec_2000943_v1 import decode
-from .build_r22_jump_additive_exit_probe_v1 import replace_mix
+from .build_r22_jump_additive_exit_probe_v1 import fade_grounded_landing, replace_mix
 from .test_animtask_context_codec_2000943_v1 import OLD
 
 
@@ -14,6 +14,24 @@ CLIPS = {15:'jump_additive_land',16:'jump_additive_land_rifle',18:'jump_additive
 
 
 class JumpAdditiveExitTests(unittest.TestCase):
+    def test_grounded_fade_edits_only_the_outer_landing_weight(self):
+        topology = bytes.fromhex('f4211c88706402a20aca2e84938a701d9706')
+        payload = bytes.fromhex(
+            '52250200164ce93232a57b24a8295d00450200fc0f0014ffff5f0780ad53f624106540f907004836f80f00f03910'
+        )
+        clips = {9: 'jump_additive_land', 10: 'jump_additive_land_rifle'}
+        for tick, weight in zip(range(3957, 3962), (228, 165, 90, 27, 0), strict=True):
+            with self.subTest(tick=tick):
+                before = decode(topology, payload, OLD)['payload']
+                fields = {cell['name']: cell for cell in before['fields']}
+                expected = {name: cell['raw'] for name, cell in fields.items()}
+                edited, changes = fade_grounded_landing((topology, payload, before, fields), clips, tick, OLD)
+                after = decode(topology, edited, OLD)['payload']
+                expected['task12.blend.weight_raw8'] = weight
+                self.assertEqual([cell['name'] for cell in changes], ['task12.blend.weight_raw8'])
+                self.assertEqual({cell['name']: cell['raw'] for cell in after['fields']}, expected)
+                self.assertEqual(after['opaque_tail_raw'], before['opaque_tail_raw'])
+
     def test_moves_the_start_share_to_the_outer_additive(self):
         edited, changes = replace_mix(TOPOLOGY, PAYLOAD, CLIPS, OLD)
         before = decode(TOPOLOGY, PAYLOAD, OLD)['payload']

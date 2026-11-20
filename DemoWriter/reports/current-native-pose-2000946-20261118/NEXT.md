@@ -1,10 +1,28 @@
+# r22 landing fade before the AWP takeoff
+
+A full decode of r22 and the nearest-phase genuine northeast control shows the same effective rifle run/walk weights at takeoff (184 run, 71 walk). The first jump samplers start at 2560 in both, the whole-body jump blend starts at 40, and the jump-start additive clock starts at 1707. The genuine ground phase is 717 counts ahead at takeoff. R22 also retains an outgoing landing additive and a completed masked AWP draw layer.
+
+The diagnostic fades the unmasked landing layer over source labels 3957–3961 before the previously tested direct jump-start composition. The weights follow 228, 165, 90, 27 and 0. It preserves the bank-change packet at 3956. An exact rebuild of the direct-jump reference differs only at the five intended grounded packets. The source audit confirms the same living pawn and held AWP through the grounded approach and takeoff. Against the idle-blend parent, the output differs in 17 expected delta packets, preserves all 768 events and 3,180 complementary field writes, and passes all 6,578 packet round-trips.
+
+In both 29-label native repeats, the bank step stays at 2.23–2.26 units and five of six gates pass. The takeoff peak is 4.33 units in both runs versus 4.22 in the direct-jump reference and a predeclared limit of 4.02. Fading the landing contribution during the approach does not close the remaining takeoff gap. The masked draw layer and the pose-dependent jump composition remain candidates for a separately controlled test.
+
+Thirty-three focused tests passed. Both CS2 sessions closed with controls restored and zero frames saved. The two reproducible diagnostic demos and three temporary pose exports totaling 39,270,126 bytes were removed. The audited parent, schedules and numeric reports remain. See `D:/demoparser/.scratch/demo-upgrader/r22-jump-grounded-landing-fade-2000948-v1/native-comparison.json` and `D:/demoparser/.scratch/demo-upgrader/r22-awp-jump-clock-comparison-2000948-v1/recipe-comparison.json`.
+
+
+# End-to-end playback of the independent AWP fade candidate
+
+The exact candidate used in the 281-label seam comparison and the eight paused seeks also plays from the opening to the end on installed CS2 build 2000948. The client reports completion after 186.4 seconds at 16×. After reloading, it acknowledges 11 requested seeks and resumes at normal speed for two seconds after each one. The checks cover the opening, the bank switch, the run, the authored fade, the release, the dark-region checkpoint and a late-match label.
+
+The owned 1136×640 muted client reports no fatal lines, exits normally, removes its temporary hardlink and saves zero frames. The candidate and runtime hashes remain unchanged. This establishes end-to-end traversal at 16× for this exact candidate. The separate exact-seek and quarter-speed seam checks cover the edited interval. Whole-demo presentation and production integration remain open. See `D:/demoparser/.scratch/demo-upgrader/independent-awp-fade-full-playback-2000948-v1/result.json` (SHA-256 `AED68EECA0111EC8A9474DE3D942FD781A1699A549E6883588706AE1D0471015`).
+
+
 # Source-confirmed authored fade planning on 2000948
 
 The phase-window collector can project 384 labels past each steady source-witnessed bank reset. The fade planner uses the same recipe checks as the compiler, then verifies the original grounded pawn generation, active weapon and converted recipe version from before the reset through the release. The compiler accepts the resulting plan and still audits the source and output. Historical relaxed plans remain usable in relaxed mode.
 
 The extended independent projection retains 13,643 rows across 36 steady windows. One window passes source admission, the previously verified AWP release at 108997. Seventeen reach a decoded recipe without a verified fade, ten lack an admissible terminal recipe and eight lack the required initial restart. The other 320 source-witnessed independent edges fall outside the steady window criteria. Nine of the seventeen decoded barriers still sample a same-bank phase consistent with the prior clock advancing. Those need blend and task support before the planner can follow them further. The r22 steady window exits the grounded scope at takeoff. Its jump handoff needs a different rule.
 
-The plan-driven rebuild produces the same schedule and candidate hash as the manual AWP diagnostic. Its typed and field preservation checks pass, including all 19,885 events and 188,282 packet round-trips. Eight exact paused seeks on the installed client cover the bank switch, the edited run and both sides of release. The owned client closed normally and saved zero frames. Full traversal of the retained candidate and production integration remain open.
+The plan-driven rebuild produces the same schedule and candidate hash as the manual AWP diagnostic. Its typed and field preservation checks pass, including all 19,885 events and 188,282 packet round-trips. Eight exact paused seeks on the installed client cover the bank switch, the edited run and both sides of release. The owned client closed normally and saved zero frames.
 
 Thirty focused tests passed. The compact projection, source plan, decoded barrier evidence and seek receipt are under `D:/demoparser/.scratch/demo-upgrader` in `independent-grounded-fade-windows-2000948-v1`, `independent-grounded-fade-plan-2000948-v1` and `independent-awp-fade-exact-seeks-2000948-v1`. Ten temporary pose exports totaling 269,576,301 bytes and the 492,548,865-byte duplicate were retired after verification. The rebuild directory `independent-grounded-fade-plan-rebuild-2000948-v1` retains the verified schedule, audit and cleanup receipt.
 
