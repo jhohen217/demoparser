@@ -30,6 +30,22 @@ LAND_FADE_TICKS = 12
 REJOIN_TICKS = 4
 
 
+def direction_signature(root, tasks, fields, clips):
+    task = tasks[root]
+    prefix = f'task{root}'
+    if task['type_id'] == 1:
+        return (
+            clips[root], fields[prefix+'.sample.resource_index']['raw'],
+            fields[prefix+'.sample.normalized_time_raw16']['raw'],
+        )
+    io.require(task['type_id'] == 7 and fields[prefix+'.blend.has_mask']['raw'] == 0,
+               'Expected unmasked directional jump blend')
+    return (
+        fields[prefix+'.blend.weight_raw8']['raw'],
+        tuple(direction_signature(dep, tasks, fields, clips) for dep in task['dependencies']),
+    )
+
+
 def jump_layers(recipe, clips, context):
     topology, payload, _, fields = recipe
     tasks = decode(topology, payload, context)['tasks']
@@ -46,12 +62,31 @@ def jump_layers(recipe, clips, context):
         if task['type_id'] != 7:
             continue
         left, right = (leaves[dep] for dep in deps)
-        if right and all(BODY_CLIP.fullmatch(clip) for clip in right) and not any(
+        if left and right and all(BODY_CLIP.fullmatch(clip) for clip in right) and not all(
             BODY_CLIP.fullmatch(clip) for clip in left
         ):
-            body.append(weight(task))
+            body.append(task)
         if left and left <= LANDING_CLIPS and right and right <= START_CLIPS:
             mixes.append(task)
+    if len(body) == 2:
+        inner, outer = body
+        earlier_air, inner_direction = inner['dependencies']
+        outgoing_mix, outer_direction = outer['dependencies']
+        outgoing = tasks[outgoing_mix]
+        io.require(
+            outgoing['type_id'] == 7 and outgoing['dependencies'][0] == inner['index']
+            and all(clip.startswith('inair_') for clip in leaves[earlier_air])
+            and not any(clip.startswith(('jump_', 'inair_')) for clip in leaves[outgoing['dependencies'][1]])
+            and direction_signature(inner_direction, tasks, fields, clips)
+            == direction_signature(outer_direction, tasks, fields, clips),
+            'Expected an outgoing in-air mix with the same directional jump pose',
+        )
+        weight(inner)
+        weight(outgoing)
+        body = [outer]
+    elif len(body) == 1:
+        io.require(not any(BODY_CLIP.fullmatch(clip) for clip in leaves[body[0]['dependencies'][0]]),
+                   'Unrecognized outgoing jump contribution')
     io.require(len(body) <= 1 and len(mixes) <= 1, 'Ambiguous incoming jump layers')
     incoming = None
     if mixes:
@@ -60,7 +95,7 @@ def jump_layers(recipe, clips, context):
         io.require(len(consumers) == 1 and weight(consumers[0])['raw'] == 255,
                    'Preserve the full-strength additive that consumes both landing and start')
         incoming = weight(mixed)
-    return (body[0] if body else None), incoming
+    return (weight(body[0]) if body else None), incoming
 
 
 def timed_weights(recipe, clips, elapsed, fraction, prior, context, *, rejoin_elapsed=None):
@@ -162,12 +197,12 @@ def main(argv=None):
     context = dict(mapping.context(2), recipe_version=2)
     pawn, first, serial = edge['pawn'], edge['label'], edge['wire'] >> 14
     release = first+LAND_FADE_TICKS
-    restored = release-1
+    planned_restore = release-1
     rejoin_elapsed = None
     if args.rejoin_at_crouch:
         io.require(crouch is not None and first+2 <= crouch < first+GROUND_FADE_TICKS,
                    'One separately recorded early crouch onset required')
-        restored = crouch
+        planned_restore = crouch
         rejoin_elapsed = crouch-first
     class_id = class_and_packet_index(parent['path'])[0]['CCSPlayerPawn']
     writer = io.pin(args.writer)
@@ -184,12 +219,11 @@ def main(argv=None):
         for row in rows), 'Exact airborne candidate with the source-held AWP required')
     before, after, edits, schedule, prior = [], [], [], [], {}
     previous_bytes = set()
-    for elapsed, row in enumerate(rows[:restored-first+1]):
+    for elapsed, row in enumerate(rows[:planned_restore-first+1]):
         tick = int(row['tick'])
         recipe, clips = read_recipe(row, mapping)
         topology, original, _, _ = recipe
         edited, changes = timed_weights(recipe, clips, elapsed, fraction, prior, context, rejoin_elapsed=rejoin_elapsed)
-        io.require(bool(changes) == (tick < restored), 'Last mix must rejoin the original before release')
         target = dict(tick=tick, pawn=pawn, serial=serial, slot=int(row['slot']), topology=topology)
         before.append(dict(target, payload=original))
         after.append(dict(target, payload=edited))
@@ -198,6 +232,12 @@ def main(argv=None):
         cells, previous_bytes = phase_byte_writes(original, edited, previous_bytes)
         schedule.extend(dict(tick=tick, entity_index=pawn, class_id=class_id, serial=serial, field_path=[9,33,i],
                              value=dict(type='u32', value=byte)) for i, byte in cells)
+    io.require(bool(edits), 'Press fraction must change at least one quantized weight')
+    restored = edits[-1]['tick'] + 1
+    io.require(restored <= planned_restore and [row['tick'] for row in edits] == list(range(first, restored)),
+               'Expected a continuous timing edit followed by an unedited tail before release')
+    before = before[:restored-first+1]
+    after = after[:restored-first+1]
     ending, end_clips = read_recipe(rows[-1], mapping)
     io.require(jump_layers(ending, end_clips, context) == (None, None)
                and not LANDING_CLIPS.intersection(end_clips.values()), 'Original landing branch must fully exit')
@@ -212,11 +252,12 @@ def main(argv=None):
     io.require(all(io.pin(ref['path']) == ref for ref in inputs) and pin_demo(parent['path']) == parent
                and pin_demo(cmd['source']['path']) == cmd['source'], 'Conversion inputs changed')
     report = dict(schema='r22-nested-awp-jump-timing.v1', inputs=inputs, producer=io.pin(__file__),
-                  first=first, restored=restored, landing_release=release, pawn=pawn, jump_press=float(fraction),
+                  first=first, restored=restored, planned_restore=planned_restore, landing_release=release,
+                  pawn=pawn, jump_press=float(fraction),
                   source=cmd['source'], parent=parent, candidate=pin_demo(candidate), schedule=io.pin(path),
                   changes=edits, temporary_pose=io.pin(export), checks=checks, diagnostic_only=True)
     if rejoin_elapsed is not None:
-        report['source_crouch_rejoin'] = restored
+        report['source_crouch_rejoin'] = planned_restore
     result = args.out/'result.json'
     with result.open('x', encoding='utf-8') as stream:
         json.dump(report, stream, indent=2, allow_nan=False)
