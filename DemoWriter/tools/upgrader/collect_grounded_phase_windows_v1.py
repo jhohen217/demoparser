@@ -17,6 +17,7 @@ from .numeric_report_io_v1 import document
 
 
 LOOKAHEAD = 128
+FADE_LOOKAHEAD = 384
 
 
 def steady_source_edge(edge):
@@ -33,19 +34,19 @@ def pose_row(observation):
                 **{f'b{i}': value for i,value in enumerate(payload)})
 
 
-def collect_actor(demo, tools, out, pawn, edges):
+def collect_actor(demo, tools, out, pawn, edges, lookahead=LOOKAHEAD):
     """Export one actor once and project the requested windows in wire order."""
     export = out/f'pose-{pawn}.csv'
     first = min(edge['tick'] for edge in edges)
     last = max(edge['tick'] for edge in edges)
     subprocess.run([str(tools.tool('demo-writer')), 'pose', demo['path'], '--entity', str(pawn),
-                    '--from', str(first-2), '--to', str(last+LOOKAHEAD), '--output', str(export)],
+                    '--from', str(first-2), '--to', str(last+lookahead), '--output', str(export)],
                    check=True, capture_output=True, timeout=300)
     windows = {edge['tick']: [] for edge in edges}
     with export.open(newline='', encoding='utf8') as stream:
         for row in csv.DictReader(stream):
             label = int(row['tick'])
-            matching = [tick for tick in windows if tick-2 <= label <= tick+LOOKAHEAD]
+            matching = [tick for tick in windows if tick-2 <= label <= tick+lookahead]
             if not matching:
                 continue
             cells = [row[f'b{i}'] for i in range(int(row['payload_len'] or '0'))]
@@ -65,6 +66,7 @@ def main(argv=None):
     parser.add_argument('--source-witness', type=Path, required=True)
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--workers', choices=(1, 2), type=int, default=1)
+    parser.add_argument('--lookahead', type=int, choices=(LOOKAHEAD, FADE_LOOKAHEAD), default=LOOKAHEAD)
     args = parser.parse_args(argv)
     fresh_directory(args.out)
     source_ref, witness = document(args.source_witness)
@@ -80,7 +82,7 @@ def main(argv=None):
     tools = Toolset()
     args.out.mkdir()
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
-        jobs = [pool.submit(collect_actor, demo, tools, args.out, pawn, edges)
+        jobs = [pool.submit(collect_actor, demo, tools, args.out, pawn, edges, args.lookahead)
                 for pawn, edges in sorted(actors.items())]
         windows, exports = [], []
         for future in jobs:
@@ -92,7 +94,7 @@ def main(argv=None):
                and io.pin(args.source_witness) == source_ref, 'Grounded collection inputs changed')
     result = dict(schema='grounded-phase-bank-windows.v1', producer=io.pin(__file__), source_witness=source_ref,
                   source=witness['source'], demo=demo, input_edges=len(witness['rows']),
-                  toolset=tools.receipt(), windows=windows, temporary_exports=exports)
+                  toolset=tools.receipt(), lookahead=args.lookahead, windows=windows, temporary_exports=exports)
     path = args.out/'result.json'
     with path.open('x', encoding='utf8', newline='\n') as stream:
         json.dump(result, stream, separators=(',', ':'), allow_nan=False)

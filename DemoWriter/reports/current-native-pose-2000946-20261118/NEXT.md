@@ -1,3 +1,14 @@
+# Source-confirmed authored fade planning on 2000948
+
+The phase-window collector can project 384 labels past each steady source-witnessed bank reset. The fade planner uses the same recipe checks as the compiler, then verifies the original grounded pawn generation, active weapon and converted recipe version from before the reset through the release. The compiler accepts the resulting plan and still audits the source and output. Historical relaxed plans remain usable in relaxed mode.
+
+The extended independent projection retains 13,643 rows across 36 steady windows. One window passes source admission, the previously verified AWP release at 108997. Seventeen reach a decoded recipe without a verified fade, ten lack an admissible terminal recipe and eight lack the required initial restart. The other 320 source-witnessed independent edges fall outside the steady window criteria. Nine of the seventeen decoded barriers still sample a same-bank phase consistent with the prior clock advancing. Those need blend and task support before the planner can follow them further. The r22 steady window exits the grounded scope at takeoff. Its jump handoff needs a different rule.
+
+The plan-driven rebuild produces the same schedule and candidate hash as the manual AWP diagnostic. Its typed and field preservation checks pass, including all 19,885 events and 188,282 packet round-trips. Eight exact paused seeks on the installed client cover the bank switch, the edited run and both sides of release. The owned client closed normally and saved zero frames. Full traversal of the retained candidate and production integration remain open.
+
+Thirty focused tests passed. The compact projection, source plan, decoded barrier evidence and seek receipt are under `D:/demoparser/.scratch/demo-upgrader` in `independent-grounded-fade-windows-2000948-v1`, `independent-grounded-fade-plan-2000948-v1` and `independent-awp-fade-exact-seeks-2000948-v1`. Ten temporary pose exports totaling 269,576,301 bytes and the 492,548,865-byte duplicate were retired after verification. The rebuild directory `independent-grounded-fade-plan-rebuild-2000948-v1` retains the verified schedule, audit and cleanup receipt.
+
+
 # AWP phase carry through an authored fade on 2000948
 
 The independent AWP case has a longer grounded run than the original 128-publication search covered. Its rifle locomotion branch advances from the bank change at 108736 through 108996. At 108987 it starts fading into idle and then a planted start. Across ten publications, unmasked blends reduce the outgoing branch's coefficient from 92.16% to 9.21% before its phase clock disappears at 108997.

@@ -1,13 +1,15 @@
-"""Find source-confirmed phase corrections that can finish within one grounded run."""
+"""Find source-confirmed phase corrections through a rejoin or authored fade."""
 
 import argparse
 from collections import Counter, defaultdict
 import json
 from pathlib import Path
 
-from .build_grounded_bank_phase_carry_v1 import DEFAULT_CADENCE_DENOMINATOR, grounded_prefix, relaxed_offsets
+from .build_grounded_bank_phase_carry_v1 import (
+    DEFAULT_CADENCE_DENOMINATOR, carried_prefix, fade_prefixes, grounded_prefix, relaxed_offsets,
+)
 from .build_r22_running_phase_carry_probe_v1 import read_recipe
-from .collect_grounded_phase_windows_v1 import pose_row, steady_source_edge
+from .collect_grounded_phase_windows_v1 import FADE_LOOKAHEAD, LOOKAHEAD, pose_row, steady_source_edge
 from .current_capture_2000938 import destination_dockcase_v1 as io
 from .current_toolset_v1 import Toolset
 from .demo_file_io_v1 import pin_demo
@@ -19,15 +21,16 @@ from .stream_entity_audit_v1 import run
 from .task_resource_index_map_v2 import DEFAULT_PROFILE, ResourceIndexMap
 
 
-def observe(window, mapping, cadence_denominator=DEFAULT_CADENCE_DENOMINATOR):
+def observe(window, mapping, cadence_denominator=DEFAULT_CADENCE_DENOMINATOR, *, until_fade=False,
+            lookahead=LOOKAHEAD):
     edge, rows = window['edge'], window['rows']
     first = edge['tick']
     outcome = dict(pawn=edge['pawn'], serial=edge['serial'], first=first, weapon=edge['source_active_weapon'],
                    bank_pair=edge['banks'])
     context = dict(mapping.context(2), recipe_version=2)
-    phases, directions = [], []
+    phases, directions, recipes = [], [], []
     barrier = 'lookahead_exhausted'
-    for expected, row in enumerate(rows, first-2):
+    for expected, row in zip(range(first-2, first+lookahead+1), rows):
         if row['tick'] != expected:
             barrier = 'pose_gap'
             break
@@ -40,7 +43,11 @@ def observe(window, mapping, cadence_denominator=DEFAULT_CADENCE_DENOMINATOR):
             break
         try:
             parsed, clips = read_recipe(pose_row(row), mapping)
-            fields, roles = grounded_prefix(parsed, clips, context)
+            if until_fade:
+                recipes.append((parsed, clips))
+                (fields, roles), _ = carried_prefix(parsed, clips, context)
+            else:
+                fields, roles = grounded_prefix(parsed, clips, context)
         except ValueError:
             barrier = 'unsupported_recipe'
             break
@@ -63,6 +70,20 @@ def observe(window, mapping, cadence_denominator=DEFAULT_CADENCE_DENOMINATOR):
     offset = (phases[1]+stride-phases[2]) % 65536
     if not offset:
         return dict(outcome, disposition='phase_already_continuous', barrier=barrier, observed=len(phases))
+    if until_fade:
+        # The terminal row must itself be a decoded, grounded, same-weapon recipe.
+        # A gap or state change cannot silently turn into a release.
+        result = dict(outcome, barrier=barrier, observed=len(phases))
+        if len(recipes) != len(phases)+1:
+            return dict(result, disposition='fade_release_unobserved')
+        try:
+            _, contributions = fade_prefixes(recipes, context)
+        except ValueError as error:
+            return dict(result, disposition='fade_release_unverified', reason=str(error))
+        stop = first + len(phases) - 2
+        return dict(result, disposition='shape_candidate', rejoin=stop, changed_ticks=stop-first,
+                    phase_offset=(offset+32768) % 65536-32768, fade_first=stop-len(contributions),
+                    fade_contributions=[float(value) for value in contributions])
     offsets, horizon = relaxed_offsets(phases[2:], offset, cadence_denominator)
     result = dict(outcome, barrier=barrier, observed=len(phases), phase_offset=offsets[0],
                   horizon=horizon, last_phase_offset=offsets[-1])
@@ -130,6 +151,7 @@ def main(argv=None):
     parser.add_argument('--out',type=Path,required=True)
     parser.add_argument('--cadence-denominator', type=int, default=DEFAULT_CADENCE_DENOMINATOR,
                         help='The maximum correction rate as a reciprocal fraction of the recorded phase stride')
+    parser.add_argument('--until-fade', action='store_true', help='Find a decoded, source-confirmed authored release')
     args = parser.parse_args(argv)
     io.require(args.cadence_denominator >= 3, 'Cadence bound of one third or less required')
     fresh_directory(args.out)
@@ -144,11 +166,14 @@ def main(argv=None):
     admitted = sorted((r for r in witness['rows'] if steady_source_edge(r)), key=lambda r:(r['pawn'],r['tick']))
     io.require(window_edges==admitted and collection['input_edges']==len(witness['rows']),
                'Complete source-witnessed collection required')
+    lookahead = collection.get('lookahead', LOOKAHEAD) if args.until_fade else LOOKAHEAD
+    io.require(lookahead in (LOOKAHEAD, FADE_LOOKAHEAD), 'Bounded projected phase windows required')
     mapping_ref, resources = io.document(DEFAULT_PROFILE)
     mapping, tools = ResourceIndexMap(resources), Toolset()
     schemareader = witness['schemareader']
     io.require(io.pin(schemareader['path'])==schemareader, 'Reviewed source schema reader required')
-    results = [observe(window,mapping,args.cadence_denominator) for window in collection['windows']]
+    results = [observe(window, mapping, args.cadence_denominator, until_fade=args.until_fade,
+                       lookahead=lookahead) for window in collection['windows']]
     args.out.mkdir()
     queries = confirm_source(tools, schemareader, collection, results, args.out)
     tools.check_unchanged()
@@ -162,6 +187,8 @@ def main(argv=None):
                   source_witness=collection['source_witness'], source=collection['source'], demo=collection['demo'],
                   resource_mapping=mapping_ref, schemareader=schemareader, toolset=tools.receipt(), queries=queries,
                   cadence_denominator=args.cadence_denominator, counts=counts, rows=results, native_qualified=False)
+    if args.until_fade:
+        report.update(release_mode='fade', lookahead=lookahead)
     path = args.out/'result.json'
     with path.open('x',encoding='utf8',newline='\n') as stream:
         json.dump(report,stream,indent=2,allow_nan=False)

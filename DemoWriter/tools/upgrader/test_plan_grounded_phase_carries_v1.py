@@ -1,4 +1,5 @@
 import unittest
+from fractions import Fraction
 from unittest.mock import Mock, patch
 
 from . import plan_grounded_phase_carries_v1 as plan
@@ -42,3 +43,31 @@ class GroundedPhasePlanTests(unittest.TestCase):
         result = plan.observe(fixture, Mock(context=lambda _: {}))
         self.assertEqual(result['disposition'], 'insufficient_grounded_phase')
         self.assertEqual(result['barrier'], 'pose_gap')
+
+    @patch.object(plan, 'read_recipe', side_effect=recipe)
+    def test_fade_requires_a_decoded_grounded_terminal_recipe(self, _recipe):
+        fixture = window()
+        fixture['rows'] = fixture['rows'][:6]
+
+        def carried(value, bank_flag, context):
+            if value == 5500:
+                raise ValueError('Outgoing clock omitted')
+            return prefix(value, bank_flag, context), Fraction(1)
+
+        mapping = Mock(context=lambda _: {})
+        with patch.object(plan, 'carried_prefix', side_effect=carried), patch.object(
+            plan, 'fade_prefixes', return_value=([], [Fraction(1, 2), Fraction(1, 10)]),
+        ) as fade_check:
+            result = plan.observe(fixture, mapping, until_fade=True)
+            self.assertEqual(result['disposition'], 'shape_candidate')
+            self.assertEqual((result['first'], result['fade_first'], result['rejoin']), (100, 101, 103))
+            self.assertEqual(result['phase_offset'], 20000)
+            self.assertEqual(len(fade_check.call_args.args[0]), 6)
+
+            for change in ({'flags': '0'}, {'active_weapon_handle': '999'}, {'tick': 104}):
+                with self.subTest(terminal_change=change):
+                    fade_check.reset_mock()
+                    rows = [*fixture['rows'][:-1], dict(fixture['rows'][-1], **change)]
+                    refused = plan.observe(dict(fixture, rows=rows), mapping, until_fade=True)
+                    self.assertEqual(refused['disposition'], 'fade_release_unobserved')
+                    fade_check.assert_not_called()

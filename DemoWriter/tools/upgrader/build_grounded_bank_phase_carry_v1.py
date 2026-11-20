@@ -12,7 +12,7 @@ from .audit_locomotion_bank_transitions_v1 import ROLES
 from .build_phase_carry_window_v1 import audit_window, shifted
 from .build_r22_braking_probes_v1 import MAP_SHA256, WRITER_SHA256
 from .build_r22_running_phase_carry_probe_v1 import read_recipe
-from .collect_grounded_phase_windows_v1 import pose_row, steady_source_edge
+from .collect_grounded_phase_windows_v1 import FADE_LOOKAHEAD, LOOKAHEAD, pose_row, steady_source_edge
 from .current_capture_2000938 import destination_dockcase_v1 as io
 from .current_toolset_v1 import Toolset
 from .demo_file_io_v1 import pin_demo
@@ -111,15 +111,18 @@ def fading_prefix(parsed, clips, context):
     return (phase_fields, names), influence[base]
 
 
+def carried_prefix(recipe, clips, context):
+    try:
+        return grounded_prefix(recipe, clips, context), Fraction(1)
+    except ValueError:
+        return fading_prefix(recipe, clips, context)
+
+
 def fade_prefixes(recipes, context):
     """Carry to a verified fade-out, with the terminal recipe left unedited."""
     prefixes, fade = [], []
     for recipe, clips in recipes[:-1]:
-        try:
-            prefix = grounded_prefix(recipe, clips, context)
-            contribution = Fraction(1)
-        except ValueError:
-            prefix, contribution = fading_prefix(recipe, clips, context)
+        prefix, contribution = carried_prefix(recipe, clips, context)
         if contribution < 1 or fade:
             io.require(0 <= contribution < (fade[-1] if fade else 1),
                        'Outgoing locomotion contribution must decrease until removal')
@@ -139,15 +142,17 @@ def fade_prefixes(recipes, context):
     return prefixes, fade
 
 
-def planned_rows(path, parent, witness_ref, edge, stop, cadence_denominator):
+def planned_rows(path, parent, witness_ref, edge, stop, cadence_denominator, *, until_fade=False):
     plan_ref, plan = document(path)
+    mode = 'fade' if until_fade else 'relax'
     io.require(plan['schema']=='grounded-phase-carry-plan.v1' and plan['demo']==parent
                and plan['source_witness']==witness_ref
-               and plan.get('cadence_denominator',DEFAULT_CADENCE_DENOMINATOR)==cadence_denominator,
-               'Exact phase admission plan and matching cadence bound required')
+               and plan.get('release_mode', 'relax') == mode
+               and (until_fade or plan.get('cadence_denominator',DEFAULT_CADENCE_DENOMINATOR)==cadence_denominator),
+               'Exact phase admission plan and matching release mode required')
     accepted, = [item for item in plan['rows'] if item['disposition']=='source_confirmed'
                  and (item['pawn'],item['serial'],item['first'])==(edge['pawn'],edge['serial'],edge['tick'])]
-    io.require(accepted['rejoin']==stop, 'Requested end differs from confirmed rejoin')
+    io.require(accepted['rejoin']==stop, 'Requested end differs from confirmed release')
     collection_ref, collection = document(plan['collection']['path'])
     io.require(collection_ref==plan['collection'] and collection['demo']==parent
                and collection['source_witness']==witness_ref, 'Exact projected pose windows required')
@@ -158,7 +163,7 @@ def planned_rows(path, parent, witness_ref, edge, stop, cadence_denominator):
 def build(args):
     first, stop, pawn = args.first, args.stop, args.pawn
     fresh_directory(args.out)
-    extent = 384 if args.until_fade else 128
+    extent = FADE_LOOKAHEAD if args.until_fade else LOOKAHEAD
     io.require(3 <= first < stop <= first+extent and 0 < pawn < 16384, 'One bounded grounded window required')
     parent, writer = pin_demo(args.demo), io.pin(args.writer)
     witness_ref, witness = document(args.source_witness)
@@ -179,8 +184,9 @@ def build(args):
     args.out.mkdir()
     admission = []
     if args.phase_plan:
-        io.require(args.relax_phase, 'A phase plan supplies a relaxed correction')
-        rows, admission = planned_rows(args.phase_plan, parent, witness_ref, edge, stop, args.cadence_denominator)
+        io.require(args.relax_phase or args.until_fade, 'A phase plan supplies a relaxed correction or authored release')
+        rows, admission = planned_rows(args.phase_plan, parent, witness_ref, edge, stop,
+                                       args.cadence_denominator, until_fade=args.until_fade)
     else:
         export = args.out/'temporary-pose.csv'
         subprocess.run([str(tools.tool('demo-writer')), 'pose', parent['path'], '--entity', str(pawn),
