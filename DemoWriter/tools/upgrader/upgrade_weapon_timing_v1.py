@@ -39,8 +39,8 @@ def source_identity(path):
 def checked_trace(path, source, tools):
     trace_ref, trace = io.document(path)
     io.require(trace.get('schema') == 'legacy-built-timing-trace.v1' and trace.get('source') == source
-               and trace.get('producer') == io.pin(Path(trace_builder.__file__)),
-               'A current timing trace for this exact source is required')
+               and trace_builder.trace_producer_matches(trace.get('producer')),
+               'A verified timing trace for this exact source is required')
     signal_ref, signals = io.document(trace['signals']['path'], maximum=timeline.SOURCE_TIMING_JSON_LIMIT)
     intents_ref, intents = io.document(signals['intents']['path'], maximum=timeline.SOURCE_TIMING_JSON_LIMIT)
     io.require(signal_ref == trace['signals'] and signals.get('source') == source

@@ -1,3 +1,22 @@
+# Continuous legacy SSG 08 timing
+
+The dense graph binding reads the model handle, mesh mask, item and subclass at each observed SSG 08 hold label on the original and the exact converted base. All 5,491 observations across 37 holds agree with the native legacy model witness. Both readers also agree across all 12 duplicate checkpoint fields in each demo. The binding uses the installed Nuke build's model payload and compiled child key 350. It retains one compact record per hold on Dockcase.
+
+The continuous trace uses those bindings to resolve the SSG 08 through the shared gun sequence. The sequence composes the outgoing and incoming graph on each supported switch and carries the evaluated clock across checkpoint publication. It consumes source-confirmed zoom events and interrupts an active shot clock using the verified scope rule. The trace accepts the exact earlier v6 producer fingerprint for historical replay and applies the new selector only when given a checked binding.
+
+| Source-trace check | Result |
+|---|---:|
+| SSG 08 held rows filled | 5,485 of 5,491 |
+| Complete incoming and outgoing switches | 31 incoming and 33 outgoing |
+| Held checkpoint vectors carrying key 350 | 3 of 3 |
+| Rows matching both earlier native probe builds | 1,710 of 1,710 |
+| Lost prior coverage or changes outside SSG 08 holds and their switch ticks | 0 |
+| Remaining whole-match weapon timing gaps | 26,926, down from 32,444 |
+
+Six incoming switch rows and one outgoing switch row still have an unknown outgoing context. Three outgoing edges are source deaths with no required weapon recipe. The checkpoint labels are 15360, 19200 and 107520. The new trace exactly reproduces the earlier bounded recipes, weapon states and timestamps, and still requires installed-client validation across the whole-match output and its checkpoint and switch boundaries.
+
+See `independent-ssg08-dense-bindings-2000948-v1/bindings.json` (SHA256 `06014258692971123285BFE8F83C8E9A854F4784BE855527AD18F39DCA544798`) and `independent-source-viewmodel-trace-2000948-v7-ssg08/ssg08-coverage-audit.json` (SHA256 `83866CA2B63044BC54564F32D92A349E4131DB17A41669974C16AE542600912B`). Forty-five focused existing tests passed. No candidate promotion or full qualification.
+
 # Older SSG 08 held-out draw and action playback
 
 The source-derived legacy SSG 08 clock rebuilds 1,149 interior labels for pawn 230's distinct item generation at 107640–108790. It derives the draw from the active-handle edge, the five shots from the original shot timestamps, and the three zoom inputs from the recorded zoom changes and secondary cooldown. The incoming switch is outside the patch and the last held label restores the base. The patch changes 1,150 packets, verifies 6,951 field writes, preserves all 19,885 events, and round-trips all 188,282 packets.

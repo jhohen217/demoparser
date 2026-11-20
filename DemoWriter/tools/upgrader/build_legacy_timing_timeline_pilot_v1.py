@@ -165,8 +165,8 @@ def main(argv=None):
                    and pin_demo(prior['output']['path']) == prior['output'],
                    'Exact audited historical timing replay required')
     else:
-        io.require(trace['producer'] == io.pin(Path(__file__).with_name('build_legacy_timing_trace_v1.py')),
-                   'Current trace producer required')
+        from .build_legacy_timing_trace_v1 import trace_producer_matches
+        io.require(trace_producer_matches(trace['producer']), 'Recognized trace producer required')
     for ref in trace['clock_sources']: io.require(io.pin(ref['path']) == ref, 'Changed trace source')
     sr, signals = io.document(trace['signals']['path'], maximum=SOURCE_TIMING_JSON_LIMIT)
     io.require(sr == trace['signals'] and signals['source'] == trace['source'] and
@@ -191,6 +191,12 @@ def main(argv=None):
         external_receipt, external = io.document(a.external_base_receipt)
         base = external_timing_base(external, signals)
     io.require(pin_demo(base['path']) == base, 'Base changed')
+    if trace.get('legacy_ssg08_bindings'):
+        binding_ref, binding = io.document(trace['legacy_ssg08_bindings']['path'])
+        io.require(binding_ref == trace['legacy_ssg08_bindings'] and binding['signals'] == sr and
+                   binding['source'] == trace['source'] and
+                   (binding['target']['sha256'], binding['target']['bytes']) == (base['sha256'], base['bytes']),
+                   'Legacy SSG 08 graph evidence must match the exact timing target bytes')
     writer = io.pin(a.writer); io.require(writer['sha256'] == a.writer_sha256.upper(), 'Exact reviewed writer required')
     tools = Toolset(); classes, _ = class_and_packet_index(base['path'])
     pc, timing = timing_field(base['path']); checkpoints = set(signals['checkpoints'])

@@ -41,6 +41,15 @@ from .weapon_deletion_generation_v1 import exact_deletion
 from .current_toolset_v1 import Toolset
 
 
+def trace_producer_matches(ref):
+    current=io.pin(__file__)
+    # Keep existing reviewed v1 traces consumable after the optional
+    # legacy SSG 08 selector was added to the source builder.
+    before_ssg08=dict(current,bytes=28867,
+        sha256='B0FC811F8BC1F556CD145499934FA6C262C8F3346836E64D656321E682B1F609')
+    return ref in (current,before_ssg08)
+
+
 def append_span(spans,tick,status,reason):
     if spans and spans[-1]['end']+1==tick and (spans[-1]['status'],spans[-1]['reason'])==(status,reason):
         spans[-1]['end']=tick
@@ -84,13 +93,22 @@ def main(argv=None):
     for key in ('signals','resource-bank','exporter','vrf-library','out'):p.add_argument('--'+key,type=Path,required=True)
     p.add_argument('--only-pawn',type=int,help='Construct one explicitly selected source pawn')
     p.add_argument('--emit-body-action-intents',action='store_true',help='Separately export known current phases, retaining all outgoing graft gaps')
+    p.add_argument('--ssg08-bindings',type=Path,help='Bind the verified legacy SSG 08 graph to exact holds')
     args=p.parse_args(argv);fresh_directory(args.out)
     signals_ref,signals=io.document(args.signals,maximum=SOURCE_TIMING_JSON_LIMIT)
     _,intents=io.document(signals['intents']['path'],maximum=SOURCE_TIMING_JSON_LIMIT)
     io.require(signals['schema']=='legacy-timing-signals.v1' and signals['sparse_roundtrip_exact']
         and signals['controller_conflict_count']==0 and pin_demo(signals['source']['path'])==signals['source']
         and io.pin(signals['intents']['path'])==signals['intents'],'Unchanged complete original signal binding required')
-    bank=ResourceBank(args.resource_bank,exporter=args.exporter,vrf_library=args.vrf_library)
+    bank_type=ResourceBank
+    sequence_type=SourceWeaponTimingSequence
+    ssg08_ref=None
+    if args.ssg08_bindings:
+        from .legacy_ssg08_timing_policy_v1 import LegacySSG08Bank,LegacySSG08Sequence
+        bank_type,sequence_type=LegacySSG08Bank,LegacySSG08Sequence
+    bank=bank_type(args.resource_bank,exporter=args.exporter,vrf_library=args.vrf_library)
+    if args.ssg08_bindings:
+        ssg08_ref=bank.bind_ssg08(args.ssg08_bindings,signals_ref,signals['source'])
     action_data=WeaponActionData(bank)
     classes,_=class_and_packet_index(signals['source']['path']);pawn_class=classes['CCSPlayerPawn']
     deletion_tools=Toolset()
@@ -175,7 +193,7 @@ def main(argv=None):
         lost_handle=loss_reason=None
         body_actions=[];last_body_action=None;body_counts=collections.Counter()
         def new_sequence():
-            return SourceWeaponTimingSequence(bank,pawn_index=actor['pawn'],class_id=pawn_class,serial=wire>>14,
+            return sequence_type(bank,pawn_index=actor['pawn'],class_id=pawn_class,serial=wire>>14,
                 interval=signals['interval'],action_scale=1,empty_overlay_tracks=True)
         for tick in range(first,last+1):
             if next_observed and next_observed['tick']==tick:
@@ -188,6 +206,7 @@ def main(argv=None):
             elif status!='live_owned':sequence=None;reason='source_'+status;status='gap'
             else:
                 weapon=names.get(fields.get('m_iItemDefinitionIndex'))
+                use_legacy_ssg08=ssg08_ref is not None and weapon=='weapon_ssg08'
                 actions=all_actions.get((wire,tick),[]);action=None;scope_input=False;placement=False
                 matches=[a for a in actions if a['weapon']['handle']==state['handle']]
                 if len(matches)>1:reason='same_tick_actions'
@@ -195,6 +214,7 @@ def main(argv=None):
                     action={'weapon_fire':'fire','weapon_reload':'reload'}.get(matches[0]['kind'])
                     if matches[0]['kind']=='weapon_zoom'and not scope_allowed(weapon):reason='scope'
                 if not reason:reason=feature_gap(pawn,fields,allow_scope=scope_allowed(weapon)if weapon else False)
+                if use_legacy_ssg08 and not bank.admits(hold):reason='graph_selection'
                 if weapon is None:reason='item_identity'
                 kind=None
                 if not reason:
@@ -212,7 +232,10 @@ def main(argv=None):
                         if action not in (None,'reload'):reason='same_tick_actions'
                         else:action='reload'
                     if kind=='gun'and tick in observed and scope_allowed(weapon):
-                        try:scope_input=scope_change(old_fields,fields,previous['pawn'],pawn,action=action)
+                        try:
+                            scope_input=scope_change(old_fields,fields,previous['pawn'],pawn,action=action)
+                            if use_legacy_ssg08 and scope_input!=any(r['kind']=='weapon_zoom' for r in matches):
+                                raise ValueError('Legacy SSG 08 scope requires its exact accepted source event')
                         except(ValueError,KeyError)as error:
                             reason='scope_source_intent';examples.setdefault(reason,str(error))
                     if kind=='knife' and tick in observed:
@@ -271,9 +294,10 @@ def main(argv=None):
                             else:ready(weapon,state,wire,tick);seed='static_idle'
                             if sequence is None:sequence=new_sequence()
                         elif changed:seed='draw'
+                        scope_args=dict(scope_input=scope_input) if use_legacy_ssg08 else {}
                         row=sequence.advance(tick=tick,identity=identity,weapon_handle=state['handle'],weapon=weapon,
                             ammo=fields.get('m_iClip1'),action=action,seed=seed,outgoing_disposition=disposition,
-                            server_tick=signals['origin']+tick,throw_strength=fields.get('m_flThrowStrength'))
+                            server_tick=signals['origin']+tick,throw_strength=fields.get('m_flThrowStrength'),**scope_args)
                         if row['gameplay_state'] is None:raise ValueError('Gameplay stage is not source-qualified')
                         status='built_pending_native'
                         if seed=='draw' and previous and previous['handle']!=0xffffff and row['outgoing_mode'] is None:
@@ -306,7 +330,7 @@ def main(argv=None):
                     reason='gameplay_timestamp';examples.setdefault(reason,str(error));sequence=None
             if status=='built_pending_native':
                 try:
-                    if scope_input and row['phase']not in('idle','draw_return'):
+                    if scope_input and row['phase']not in('idle','draw_return') and not row.get('ssg08_scope_interrupted'):
                         raise ValueError('Scope input interrupts unqualified source phase: '+row['phase'])
                     if spawn_seed:
                         timestamps[state['handle']]=spawn_seed['timestamp']
@@ -396,6 +420,11 @@ def main(argv=None):
         legacy_deploy_timestamp_policy='When m_nDeployTick is absent, the observed active-handle edge starts the new template at the source server tick; no original input subtick is claimed.',
         weapon_idle_driver=driver_profile(),full_coverage=totals['gap']==0,
         native_qualified=False,DEM_written=False,conversion_qualified=False,promoted=False)
+    if ssg08_ref:
+        result['legacy_ssg08_bindings']=ssg08_ref
+        result['clock_sources'].extend(io.pin(Path(__file__).with_name(name)) for name in (
+            'legacy_ssg08_timing_policy_v1.py','ssg08_timing_clock_v1.py',
+            'compare_ssg08_graph_variants_2000948_v1.py','prove_ssg08_scope_return_2000948_v1.py'))
     (args.out/'trace.json').write_text(json.dumps(result,indent=2)+'\n')
     print(json.dumps(dict(counts=dict(totals),gap_reasons=dict(reasons),gap_examples=examples)))
 

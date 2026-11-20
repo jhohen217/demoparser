@@ -21,6 +21,7 @@ from .plan_source_weapon_probes_v1 import class_and_packet_index
 from .prove_source_draw_timing_v1 import timing_field
 from .build_viewmodel_draw_timing_v1 import f32
 from .timing_signal_deltas_v1 import expand_signals
+from .build_legacy_timing_trace_v1 import trace_producer_matches
 
 
 def expanded_prefix(actor, through):
@@ -43,9 +44,8 @@ def main(argv=None):
     p.add_argument('--out', type=Path, required=True)
     a = p.parse_args(argv); fresh_directory(a.out)
     trace_ref, trace = io.document(a.trace)
-    io.require(trace['schema'] == 'legacy-built-timing-trace.v1' and
-        trace['producer'] == io.pin(Path(__file__).with_name('build_legacy_timing_trace_v1.py')),
-        'Current source-built trace required')
+    io.require(trace['schema'] == 'legacy-built-timing-trace.v1' and trace_producer_matches(trace['producer'])
+        and not trace.get('legacy_ssg08_bindings'), 'Recognized opening trace without a target-bound graph required')
     for ref in trace['clock_sources']:
         io.require(io.pin(ref['path']) == ref, 'Trace clock source changed')
     signals_ref, signals = io.document(trace['signals']['path'])
