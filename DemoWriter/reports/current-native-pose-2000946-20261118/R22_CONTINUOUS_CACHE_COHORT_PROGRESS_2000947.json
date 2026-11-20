@@ -1,0 +1,231 @@
+{
+  "schema": "r22-continuous-aim-cache-cohort-progress.2000947.v1",
+  "installed_build": 2000947,
+  "goal_status": "active",
+  "full_objective_unchanged": true,
+  "prediction_mode": 1,
+  "baseline": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-body-window-precache-2000947-v1\\candidate.dem",
+    "bytes": 19608066,
+    "sha256": "3F81A9DB42D27B1C482A16C436EBDE65EF91819223AB08CFDA08AA46F42D599C"
+  },
+  "variants": {
+    "seeded": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-aim-cohort-2000947-v2\\seeded\\candidate.dem",
+      "bytes": 19611878,
+      "sha256": "6E5DCDA06FD67511279F35505F3B7FBBBA727C7310B5F3FCC98FA7829770F03D"
+    },
+    "alternate": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-aim-cohort-2000947-v2\\alternate\\candidate.dem",
+      "bytes": 19611878,
+      "sha256": "9EF202F50D0ADB483EB3DF7D73DAF8938DC00BD18710F7CED61C4A18815C10E5"
+    }
+  },
+  "evidence": {
+    "construction": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-aim-cohort-2000947-v2\\result.json",
+      "bytes": 58138,
+      "sha256": "E95FAE5AEA0847B418965FB274B5B4A5D29009EF1977D8C44185B835AE6F266A"
+    },
+    "native": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-aim-cohort-native-2000947-v1\\comparison.json",
+      "bytes": 81704,
+      "sha256": "2BB0D34887EE39E94A7A3D2D026CB6E4E70B4D84BED429FB7508DE7231CB6D31"
+    },
+    "emission_plan": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-aim-cache-emission-plan-2000947-v1\\result.json",
+      "bytes": 27374,
+      "sha256": "BCCD3EA12182F4B27BA816D5ACC602F6003F234A411ACB834949C203D98CBCC2"
+    },
+    "resource_warning_control_comparison": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-aim-cohort-native-2000947-v1\\resource-warning-controls.json",
+      "bytes": 8569,
+      "sha256": "675DE25E88C0E961FCB1F001F0D0086AEF1876EBC9A8BE0E4BB87B8A51B2E542"
+    },
+    "retention": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-aim-cohort-native-2000947-v1\\scratch-retention-v2.json",
+      "bytes": 9796,
+      "sha256": "81728673D1A7962E0ED0F274420A032374F926865235EC028A5CADE4B1F6437C"
+    },
+    "first_retention_attempt": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-aim-cohort-native-2000947-v1\\scratch-retention.json",
+      "bytes": 7308,
+      "sha256": "AA30E9726B02811C6C4F4B353093C87A935B15F2493E81C5A2580E02B7E080BD"
+    }
+  },
+  "source_files": [
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\audit_continuous_aim_cache_cohort_v1.py",
+      "bytes": 9433,
+      "sha256": "D8895221DD457D8893627D99074C28A37E0D84EA2165CE3CCA317956BFD018D2"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\build_continuous_aim_cache_cohort_v1.py",
+      "bytes": 11011,
+      "sha256": "9CC43E2EE8126639684301E934FB169A20384BB42C4113AC26A9ED8CAC7E8F10"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\current_capture_2000939\\capture_readonly_aim_cache_2000947_v2.py",
+      "bytes": 3613,
+      "sha256": "51BF5DE1148D1A8100735B911D8282A94B432A7775A8A4C98ED154D4761552D3"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\plan_continuous_aim_cache_v1.py",
+      "bytes": 4499,
+      "sha256": "9C1C9A8CDDA8CBA1D79733AB2C10ADA8151E69C701DC3A3306E8698988AF450A"
+    },
+    {
+      "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\test_plan_continuous_aim_cache_v1.py",
+      "bytes": 1634,
+      "sha256": "966D7746B3580A2941240CAE6C717AD4BE5FF8DE66717B9C9EE1DA5CF845C98B"
+    }
+  ],
+  "sampled_cases": [
+    {
+      "pawn": 152,
+      "weapon": "weapon_ak47",
+      "item_definition": 7,
+      "switch": 1760,
+      "endpoint": 1764,
+      "source_field_changes": {
+        "member98.raw5": 9,
+        "member80.raw8": 6
+      },
+      "clock": [
+        138431,
+        2162.984375
+      ],
+      "context_epochs": [
+        23,
+        24,
+        24
+      ],
+      "cache_entry_animated": true,
+      "alternate_retains_previous_seed": true,
+      "alternate_slot_animated": true,
+      "alternate_slot_differs_from_seeded_endpoint": true,
+      "baseline_to_rebuilt_max_pawn_bone_units": 8.875835381536202,
+      "baseline_to_rebuilt_max_pawn_bone_degrees": 28.351787797162277,
+      "seeded_to_alternate_max_pawn_bone_units": 0.0,
+      "seeded_to_alternate_max_pawn_bone_degrees": 2.8521662889138495e-05,
+      "seeded_to_alternate_weapon_root_units": 0.0009341569741829814,
+      "seeded_to_alternate_weapon_root_degrees": 0.02081804147884807
+    },
+    {
+      "pawn": 143,
+      "weapon": "weapon_awp",
+      "item_definition": 9,
+      "switch": 624,
+      "endpoint": 628,
+      "source_field_changes": {
+        "member98.raw5": 9,
+        "member80.raw8": 6
+      },
+      "clock": [
+        137295,
+        2145.234375
+      ],
+      "context_epochs": [
+        25,
+        26,
+        26
+      ],
+      "cache_entry_animated": true,
+      "alternate_retains_previous_seed": true,
+      "alternate_slot_animated": true,
+      "alternate_slot_differs_from_seeded_endpoint": true,
+      "baseline_to_rebuilt_max_pawn_bone_units": 12.415120665224206,
+      "baseline_to_rebuilt_max_pawn_bone_degrees": 49.0372079305942,
+      "seeded_to_alternate_max_pawn_bone_units": 0.0,
+      "seeded_to_alternate_max_pawn_bone_degrees": 2.9476836521720326e-05,
+      "seeded_to_alternate_weapon_root_units": 0.0030062525283263554,
+      "seeded_to_alternate_weapon_root_degrees": 0.3062179478885762
+    },
+    {
+      "pawn": 95,
+      "weapon": "weapon_hegrenade",
+      "item_definition": 44,
+      "switch": 2558,
+      "endpoint": 2562,
+      "source_field_changes": {
+        "member98.raw5": 9,
+        "member80.raw8": 6,
+        "member84.raw8": 6
+      },
+      "clock": [
+        139229,
+        2175.453125
+      ],
+      "context_epochs": [
+        28,
+        29,
+        29
+      ],
+      "cache_entry_animated": true,
+      "alternate_retains_previous_seed": true,
+      "alternate_slot_animated": true,
+      "alternate_slot_differs_from_seeded_endpoint": true,
+      "baseline_to_rebuilt_max_pawn_bone_units": 2.283973924731347,
+      "baseline_to_rebuilt_max_pawn_bone_degrees": 9.978705183961106,
+      "seeded_to_alternate_max_pawn_bone_units": 0.0,
+      "seeded_to_alternate_max_pawn_bone_degrees": 2.4148365394514667e-06,
+      "seeded_to_alternate_weapon_root_units": 0.0,
+      "seeded_to_alternate_weapon_root_degrees": 0.0
+    }
+  ],
+  "exact_resident_task_samples": 15,
+  "native_closed_runs": 9,
+  "restored_settings_runs": 9,
+  "frames_saved": 0,
+  "original_events_preserved": 768,
+  "edited_recipes_per_variant": 27,
+  "untouched_pose_rows_at_and_after_restores_per_variant": 14749,
+  "alternate_packet_differences": [
+    {
+      "frame": 644,
+      "command": 7,
+      "label": 628
+    },
+    {
+      "frame": 1776,
+      "command": 7,
+      "label": 1764
+    },
+    {
+      "frame": 2574,
+      "command": 7,
+      "label": 2562
+    }
+  ],
+  "proposed_emission": {
+    "living": 41646,
+    "admitted": 33355,
+    "eligible": 33259,
+    "unmodeled": 8291,
+    "awaiting_entry": 96,
+    "spans": 20,
+    "classifications": {
+      "history_boundaries": 20,
+      "awaiting_entry_cache_dependent": 61,
+      "awaiting_entry_zero_weight_without_hand_flag": 35,
+      "cache_independent": 30430,
+      "cache_dependent": 2004,
+      "zero_weight_without_hand_flag": 825
+    },
+    "qualified_for_continuous_generation": false
+  },
+  "warnings": {
+    "retained": 30,
+    "shared_with_all_three_genuine_nuke_controls": 6,
+    "only_in_r22_manifest_in_these_logs": 24
+  },
+  "focused_tests_passed": 28,
+  "scratch_removed_bytes": 80470856.0,
+  "conversion_qualified": false,
+  "promoted": false,
+  "next_work": [
+    "Emit the planned chronological spans with complete vector restoration, then measure the entire span lifecycle and both sides of checkpoint seeks. Retain the 96 entry gaps and 8,291 unresolved source recipes.",
+    "Validate matched-phase animation, attachments and seams with genuine controls and held-out legacy demos. Keep the earlier recorded seam failures and fixed limits.",
+    "Investigate the 24 warnings listed in the r22 manifest and qualify black props and lighting separately. Finish legacy recoil, full weapon and presentation rules, independent old 14055 Nuke demos and upgrade_demo.py integration."
+  ]
+}

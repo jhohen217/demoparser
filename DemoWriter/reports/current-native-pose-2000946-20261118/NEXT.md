@@ -1,3 +1,21 @@
+# r22 cache controls across AK, AWP and HE grenade switches
+
+Two diagnostic variants emit source-derived high1 Aim recipes on the same nine labels per pawn. Each restores the original context and vector immediately afterward. All 768 source events and 14,749 pose rows from the restorations onward match the baseline in each variant. The variants differ in exactly three delta packets, at 628, 1764 and 2562. The only resident recipe difference is the cache ID selected four labels after each switch.
+
+Nine owned 2000947 sessions produced 15 exact task readbacks at prediction mode 1. Each warm sample stepped from before its first patched publication. The sampled held handles and typed item definitions match across roles. At each comparison endpoint the native global tick, time, graph iteration and context iteration match. Slot 7 contains animated transforms at entry and before and after the endpoint in all three cases. The slot 8 arm retains the exact prior slot 7 local pose and writes a different animated local pose to slot 8.
+
+The source-derived recipes move the most affected root-relative pawn bone by 8.88 units on the AK, 12.42 on the AWP and 2.28 on the HE grenade relative to the low2 baseline. The slot-only controls have identical pawn positions at all three endpoints. The maximum pawn rotation difference is below 0.00003 degrees. The largest slot-only weapon-root difference is 0.0031 units and 0.307 degrees, both on the AWP. These are post-evaluation observations at matched clocks. Pose accuracy against a genuine reference, cache use within a frame and cold-seek parity across full spans are still open.
+
+The full r22 emission plan accounts for all 41,646 live recipes. Source history models 33,355. Of those, 33,259 have a cache-independent entry in one of 20 continuous spans under the planner's boundary rules, with 2,004 subsequent cache-dependent publications. Another 61 dependent and 35 zero-weight recipes await a valid entry. The remaining 8,291 recipes lack sufficient source history. The plan splits at source checkpoints and gaps in labels or packet clocks. It measures input coverage and leaves native graph lifetime and complete coverage open.
+
+The current r22 traversal logs show the same 30 resource warnings as the prior inventory. Six also appear in all three genuine current-build Nuke control logs. The other 24 are in the r22 precache manifest. The log comparison leaves removal safety, active resource use and black-prop and weapon lighting open.
+
+All nine sessions closed normally and restored prediction and FPS settings. No frames were saved. Twenty-eight focused tests pass. Cleanup reclaimed 80,470,856 bytes from 39 temporary exports, schedule files and queries, with zero remaining refusals. The exact candidates and numeric receipts are pinned in `R22_CONTINUOUS_CACHE_COHORT_PROGRESS_2000947.json`.
+
+Next, emit the continuous spans with complete boundary restoration and test warm playback alongside cold checkpoint seeks and genuine controls. Resolve the uncovered source history, remaining weapon and presentation rules, and the legacy recoil input. Keep the existing seam evidence and limits, qualify independent 14055 Nuke demos, and integrate the qualified stages into `upgrade_demo.py`. The goal remains active and promotion is pending.
+
+---
+
 # First continuous Aim cache read on CS2 build 2000947
 
 The source projection reproduced all ten living actor digests and 33,355 admitted scalar publications. It found 117 first-read candidates following three cache-independent publications. Every candidate has at least one modeled difference in the four common Aim fields across the six scanned labels. Pawn 177 at the MP9-to-knife switch has three entry labels whose common fields exactly match the existing recipes.
