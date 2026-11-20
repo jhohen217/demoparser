@@ -1,0 +1,2097 @@
+{
+  "schema": "r22-cohort-run-blend-native.2000948.v1",
+  "producer": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\audit-r22-run-blend-cohort-2000948-v1.py",
+    "bytes": 8025,
+    "sha256": "F25DFC2C4E9ABB842A6653490CD95424CED4E7C148295516027378C89B6DB4A8"
+  },
+  "candidate": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-run-blend-cohort-2000948-v3\\candidate.dem",
+    "bytes": 19622030,
+    "sha256": "41DD952BCDFB4C5D81A4E40360027BEBAFB06CC8B2A6BEE3AF69EC59A5918B6D"
+  },
+  "build": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-run-blend-cohort-2000948-v3\\result.json",
+    "bytes": 13495,
+    "sha256": "47307D7C99CCFA54BD91393EEC72E9F600DE0009FB08A70D251B94B0E9EF5D24"
+  },
+  "client_sha256": "07103341BC9E0AE2C596B2929075C5094CB397D7E370EA00986C720ED72414E1",
+  "pawn": 143,
+  "pawn_serial": 847,
+  "bank_scan": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-knife-pistol-bank-census-2000948-v1\\result.json",
+    "bytes": 6038,
+    "sha256": "E0115D9DB32BED4EF3EE1B7768CBFBABCDC771352BBACC61D088B16CFDB8C921"
+  },
+  "bank_switches": [
+    {
+      "pawn": 143,
+      "pawn_wire": 13877391,
+      "slot_unchanged": false,
+      "previous": {
+        "topology": "f4211c887064423865882e28cc80741d9706",
+        "slot": 13,
+        "header": 139694,
+        "clips": [
+          "walk_n_knife",
+          "walk_nw_knife",
+          "run_nw_knife"
+        ],
+        "direction_roles": [
+          "walk_n",
+          "walk_nw",
+          "run_nw"
+        ],
+        "bank": "knife",
+        "phases": [
+          5000,
+          5000,
+          5000
+        ],
+        "weights": [
+          250,
+          123
+        ],
+        "tick": 3027,
+        "weapon": 1541042
+      },
+      "current": {
+        "topology": "5543382084234608a798700e422485701653aa85701e442e3a5926",
+        "slot": 14,
+        "header": 139695,
+        "clips": [
+          "walk_n_pistol",
+          "walk_nw_pistol",
+          "run_nw_pistol"
+        ],
+        "direction_roles": [
+          "walk_n",
+          "walk_nw",
+          "run_nw"
+        ],
+        "bank": "pistol",
+        "phases": [
+          1201,
+          1201,
+          1201
+        ],
+        "weights": [
+          163,
+          141
+        ],
+        "tick": 3028,
+        "weapon": 16269497
+      },
+      "source_weapon_unchanged": false,
+      "grounded_both": true
+    },
+    {
+      "pawn": 143,
+      "pawn_wire": 13877391,
+      "slot_unchanged": true,
+      "previous": {
+        "topology": "b4211c88706402a20acace6149",
+        "slot": 3,
+        "header": 140133,
+        "clips": [
+          "idle_knife",
+          "walk_sw_knife",
+          "walk_w_knife"
+        ],
+        "direction_roles": [
+          "idle",
+          "walk_sw",
+          "walk_w"
+        ],
+        "bank": "knife",
+        "phases": [
+          20121,
+          20121,
+          20121
+        ],
+        "weights": [
+          2,
+          219
+        ],
+        "tick": 3466,
+        "weapon": 1541042
+      },
+      "current": {
+        "topology": "b4211c88706402a20acace6149",
+        "slot": 3,
+        "header": 140134,
+        "clips": [
+          "idle_pistol",
+          "walk_sw_pistol",
+          "walk_w_pistol"
+        ],
+        "direction_roles": [
+          "idle",
+          "walk_sw",
+          "walk_w"
+        ],
+        "bank": "pistol",
+        "phases": [
+          1024,
+          1024,
+          1024
+        ],
+        "weights": [
+          1,
+          163
+        ],
+        "tick": 3467,
+        "weapon": 1541042
+      },
+      "source_weapon_unchanged": true,
+      "grounded_both": true
+    }
+  ],
+  "sessions": {
+    "baseline": [
+      {
+        "receipt": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-run-blend-cohort-baseline-2000948-v1\\result.json",
+          "bytes": 1223364,
+          "sha256": "ECEE5C71A3E0235D0958384528E49BE72F1F92C0E3D52D6B6A130452DFE6D812"
+        },
+        "observations": [
+          {
+            "cutover": 662,
+            "labels": [
+              651,
+              687
+            ],
+            "samples": 292
+          },
+          {
+            "cutover": 3466,
+            "labels": [
+              3454,
+              3490
+            ],
+            "samples": 292
+          }
+        ]
+      },
+      {
+        "receipt": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-run-blend-cohort-baseline-2000948-v2\\result.json",
+          "bytes": 1224544,
+          "sha256": "6285482DCE5AA5882746A06E0462CA12D960C53B98C8EDAE1514B774C7570BCB"
+        },
+        "observations": [
+          {
+            "cutover": 662,
+            "labels": [
+              651,
+              687
+            ],
+            "samples": 292
+          },
+          {
+            "cutover": 3466,
+            "labels": [
+              3454,
+              3490
+            ],
+            "samples": 293
+          }
+        ]
+      }
+    ],
+    "edited": [
+      {
+        "receipt": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-run-blend-cohort-edited-2000948-v1\\result.json",
+          "bytes": 1223341,
+          "sha256": "3A1267346966793BB4953D00A9EDA72FFC7D68038E5220511BFE017D5F2771B7"
+        },
+        "observations": [
+          {
+            "cutover": 662,
+            "labels": [
+              651,
+              687
+            ],
+            "samples": 292
+          },
+          {
+            "cutover": 3466,
+            "labels": [
+              3454,
+              3490
+            ],
+            "samples": 292
+          }
+        ]
+      },
+      {
+        "receipt": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-run-blend-cohort-edited-2000948-v2\\result.json",
+          "bytes": 1222274,
+          "sha256": "49DC5AD83E2A29CC24FB75F3A051437B5B5DDB7E46755268566E3BE7AC379EDE"
+        },
+        "observations": [
+          {
+            "cutover": 662,
+            "labels": [
+              651,
+              687
+            ],
+            "samples": 292
+          },
+          {
+            "cutover": 3466,
+            "labels": [
+              3454,
+              3490
+            ],
+            "samples": 292
+          }
+        ]
+      }
+    ]
+  },
+  "comparisons": [
+    {
+      "cutover": 662,
+      "weapon_model": "weapons/models/awp/weapon_snip_awp.vmdl",
+      "original_source_steps": [
+        2.2428827977162658,
+        1.8567126882730711,
+        0.5027468191472557
+      ],
+      "recipe_context": [
+        {
+          "publication": 660,
+          "slot": 4,
+          "header": 137327,
+          "clips": [
+            {
+              "clip": "walk_s_knife",
+              "phase_raw16": 4625
+            },
+            {
+              "clip": "run_s_knife",
+              "phase_raw16": 4625
+            },
+            {
+              "clip": "run_sw_knife",
+              "phase_raw16": 4625
+            },
+            {
+              "clip": "idle_awp",
+              "phase_raw16": 0
+            },
+            {
+              "clip": "draw_awp",
+              "phase_raw16": 29911
+            },
+            {
+              "clip": "jump_additive_land",
+              "phase_raw16": 6468
+            }
+          ],
+          "weights": [
+            17,
+            15,
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "publication": 661,
+          "slot": 4,
+          "header": 137328,
+          "clips": [
+            {
+              "clip": "run_se_knife",
+              "phase_raw16": 5678
+            },
+            {
+              "clip": "run_s_knife",
+              "phase_raw16": 5678
+            },
+            {
+              "clip": "walk_s_knife",
+              "phase_raw16": 5678
+            },
+            {
+              "clip": "idle_awp",
+              "phase_raw16": 0
+            },
+            {
+              "clip": "draw_awp",
+              "phase_raw16": 30719
+            },
+            {
+              "clip": "jump_additive_land",
+              "phase_raw16": 8084
+            }
+          ],
+          "weights": [
+            194,
+            229,
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "publication": 662,
+          "slot": 4,
+          "header": 137329,
+          "clips": [
+            {
+              "clip": "idle_knife",
+              "phase_raw16": 6702
+            },
+            {
+              "clip": "walk_se_knife",
+              "phase_raw16": 6702
+            },
+            {
+              "clip": "walk_s_knife",
+              "phase_raw16": 6702
+            },
+            {
+              "clip": "idle_awp",
+              "phase_raw16": 0
+            },
+            {
+              "clip": "draw_awp",
+              "phase_raw16": 31528
+            },
+            {
+              "clip": "jump_additive_land",
+              "phase_raw16": 9701
+            }
+          ],
+          "weights": [
+            176,
+            187,
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "publication": 663,
+          "slot": 5,
+          "header": 137330,
+          "clips": [
+            {
+              "clip": "walk_e_knife",
+              "phase_raw16": 7726
+            },
+            {
+              "clip": "walk_se_knife",
+              "phase_raw16": 7726
+            },
+            {
+              "clip": "idle_knife",
+              "phase_raw16": 7726
+            },
+            {
+              "clip": "planted_s2n_crossleg_knife",
+              "phase_raw16": 1920
+            },
+            {
+              "clip": "idle_awp",
+              "phase_raw16": 0
+            },
+            {
+              "clip": "draw_awp",
+              "phase_raw16": 32336
+            },
+            {
+              "clip": "jump_additive_land",
+              "phase_raw16": 11318
+            }
+          ],
+          "weights": [
+            25,
+            193,
+            40,
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "publication": 664,
+          "slot": 5,
+          "header": 137331,
+          "clips": [
+            {
+              "clip": "walk_e_knife",
+              "phase_raw16": 8750
+            },
+            {
+              "clip": "walk_se_knife",
+              "phase_raw16": 8750
+            },
+            {
+              "clip": "idle_knife",
+              "phase_raw16": 8750
+            },
+            {
+              "clip": "planted_s2n_crossleg_knife",
+              "phase_raw16": 3840
+            },
+            {
+              "clip": "idle_awp",
+              "phase_raw16": 0
+            },
+            {
+              "clip": "draw_awp",
+              "phase_raw16": 33144
+            },
+            {
+              "clip": "jump_additive_land",
+              "phase_raw16": 12935
+            }
+          ],
+          "weights": [
+            25,
+            193,
+            80,
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "publication": 665,
+          "slot": 5,
+          "header": 137332,
+          "clips": [
+            {
+              "clip": "walk_e_knife",
+              "phase_raw16": 9774
+            },
+            {
+              "clip": "walk_se_knife",
+              "phase_raw16": 9774
+            },
+            {
+              "clip": "idle_knife",
+              "phase_raw16": 9774
+            },
+            {
+              "clip": "planted_s2n_crossleg_knife",
+              "phase_raw16": 5760
+            },
+            {
+              "clip": "idle_awp",
+              "phase_raw16": 0
+            },
+            {
+              "clip": "draw_awp",
+              "phase_raw16": 33953
+            },
+            {
+              "clip": "jump_additive_land",
+              "phase_raw16": 14552
+            }
+          ],
+          "weights": [
+            25,
+            193,
+            120,
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "publication": 666,
+          "slot": 5,
+          "header": 137333,
+          "clips": [
+            {
+              "clip": "walk_e_knife",
+              "phase_raw16": 10798
+            },
+            {
+              "clip": "walk_se_knife",
+              "phase_raw16": 10798
+            },
+            {
+              "clip": "idle_knife",
+              "phase_raw16": 10798
+            },
+            {
+              "clip": "planted_s2n_crossleg_knife",
+              "phase_raw16": 7680
+            },
+            {
+              "clip": "idle_awp",
+              "phase_raw16": 0
+            },
+            {
+              "clip": "draw_awp",
+              "phase_raw16": 34761
+            },
+            {
+              "clip": "jump_additive_land",
+              "phase_raw16": 16169
+            }
+          ],
+          "weights": [
+            25,
+            193,
+            159,
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "publication": 667,
+          "slot": 5,
+          "header": 137334,
+          "clips": [
+            {
+              "clip": "walk_e_knife",
+              "phase_raw16": 11822
+            },
+            {
+              "clip": "walk_se_knife",
+              "phase_raw16": 11822
+            },
+            {
+              "clip": "idle_knife",
+              "phase_raw16": 11822
+            },
+            {
+              "clip": "planted_s2n_crossleg_knife",
+              "phase_raw16": 9601
+            },
+            {
+              "clip": "idle_awp",
+              "phase_raw16": 0
+            },
+            {
+              "clip": "draw_awp",
+              "phase_raw16": 35570
+            },
+            {
+              "clip": "jump_additive_land",
+              "phase_raw16": 17786
+            }
+          ],
+          "weights": [
+            25,
+            193,
+            199,
+            255,
+            255,
+            255
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "display_boundary": [
+            658,
+            659
+          ],
+          "baseline": [
+            {
+              "world_root_step": 2.2922045426882542,
+              "root_relative_max_joint_step": 6.754124062813161,
+              "root_relative_max_joint": "ankle_R",
+              "root_relative_max_bone_step": 7.866651382049234,
+              "root_relative_max_bone": "ball_R",
+              "root_relative_max_angle_degrees": 23.96900896605119,
+              "root_relative_max_joint_angle_degrees": 23.96900896605119
+            },
+            {
+              "world_root_step": 2.326389972734357,
+              "root_relative_max_joint_step": 6.87035798183827,
+              "root_relative_max_joint": "ankle_R",
+              "root_relative_max_bone_step": 7.994557743410723,
+              "root_relative_max_bone": "ball_R",
+              "root_relative_max_angle_degrees": 24.094148634967585,
+              "root_relative_max_joint_angle_degrees": 24.094148634967585
+            }
+          ],
+          "edited": [
+            {
+              "world_root_step": 2.2929151494651516,
+              "root_relative_max_joint_step": 6.747203505870189,
+              "root_relative_max_joint": "ankle_R",
+              "root_relative_max_bone_step": 7.86346647531286,
+              "root_relative_max_bone": "ball_R",
+              "root_relative_max_angle_degrees": 24.0963542479672,
+              "root_relative_max_joint_angle_degrees": 24.0963542479672
+            },
+            {
+              "world_root_step": 2.3287563372020013,
+              "root_relative_max_joint_step": 6.849773449655424,
+              "root_relative_max_joint": "ankle_R",
+              "root_relative_max_bone_step": 7.985705641638327,
+              "root_relative_max_bone": "ball_R",
+              "root_relative_max_angle_degrees": 24.47613442071337,
+              "root_relative_max_joint_angle_degrees": 24.47613442071337
+            }
+          ]
+        },
+        {
+          "display_boundary": [
+            659,
+            660
+          ],
+          "baseline": [
+            {
+              "world_root_step": 2.252523577448446,
+              "root_relative_max_joint_step": 7.218822226558172,
+              "root_relative_max_joint": "ankle_R",
+              "root_relative_max_bone_step": 7.968331518344874,
+              "root_relative_max_bone": "ball_R",
+              "root_relative_max_angle_degrees": 20.143846750243664,
+              "root_relative_max_joint_angle_degrees": 20.143846750243664
+            },
+            {
+              "world_root_step": 2.251696291567927,
+              "root_relative_max_joint_step": 7.1049813838975515,
+              "root_relative_max_joint": "ankle_R",
+              "root_relative_max_bone_step": 7.836700079448963,
+              "root_relative_max_bone": "ball_R",
+              "root_relative_max_angle_degrees": 19.8487959969115,
+              "root_relative_max_joint_angle_degrees": 19.8487959969115
+            }
+          ],
+          "edited": [
+            {
+              "world_root_step": 2.2530586063586604,
+              "root_relative_max_joint_step": 7.27549546451196,
+              "root_relative_max_joint": "ankle_R",
+              "root_relative_max_bone_step": 8.033630407402152,
+              "root_relative_max_bone": "ball_R",
+              "root_relative_max_angle_degrees": 20.291402836840778,
+              "root_relative_max_joint_angle_degrees": 20.291402836840778
+            },
+            {
+              "world_root_step": 2.2530586063586604,
+              "root_relative_max_joint_step": 7.27549546451196,
+              "root_relative_max_joint": "ankle_R",
+              "root_relative_max_bone_step": 8.033630407402152,
+              "root_relative_max_bone": "ball_R",
+              "root_relative_max_angle_degrees": 20.291402836840778,
+              "root_relative_max_joint_angle_degrees": 20.291402836840778
+            }
+          ]
+        },
+        {
+          "display_boundary": [
+            660,
+            661
+          ],
+          "baseline": [
+            {
+              "world_root_step": 2.272875490232288,
+              "root_relative_max_joint_step": 3.646958644271575,
+              "root_relative_max_joint": "ankle_R",
+              "root_relative_max_bone_step": 4.14787240465247,
+              "root_relative_max_bone": "ball_L",
+              "root_relative_max_angle_degrees": 14.232453074746541,
+              "root_relative_max_joint_angle_degrees": 13.613906094167085
+            },
+            {
+              "world_root_step": 2.2380035529373186,
+              "root_relative_max_joint_step": 3.5575610802221167,
+              "root_relative_max_joint": "ankle_R",
+              "root_relative_max_bone_step": 4.04507832245333,
+              "root_relative_max_bone": "ball_L",
+              "root_relative_max_angle_degrees": 13.894935022366665,
+              "root_relative_max_joint_angle_degrees": 13.288488633641078
+            }
+          ],
+          "edited": [
+            {
+              "world_root_step": 2.2381378980071607,
+              "root_relative_max_joint_step": 3.6537747686783852,
+              "root_relative_max_joint": "ankle_R",
+              "root_relative_max_bone_step": 4.154315167953072,
+              "root_relative_max_bone": "ball_L",
+              "root_relative_max_angle_degrees": 14.228834777965552,
+              "root_relative_max_joint_angle_degrees": 13.617696457008648
+            },
+            {
+              "world_root_step": 2.2381378980071607,
+              "root_relative_max_joint_step": 3.6537747686783852,
+              "root_relative_max_joint": "ankle_R",
+              "root_relative_max_bone_step": 4.154315167953072,
+              "root_relative_max_bone": "ball_L",
+              "root_relative_max_angle_degrees": 14.228848214968076,
+              "root_relative_max_joint_angle_degrees": 13.617696457008648
+            }
+          ]
+        },
+        {
+          "display_boundary": [
+            661,
+            662
+          ],
+          "baseline": [
+            {
+              "world_root_step": 2.2180386228932916,
+              "root_relative_max_joint_step": 1.932562818143141,
+              "root_relative_max_joint": "hand_L",
+              "root_relative_max_bone_step": 2.181993400692419,
+              "root_relative_max_bone": "finger_thumb_2_L",
+              "root_relative_max_angle_degrees": 9.041949238900203,
+              "root_relative_max_joint_angle_degrees": 8.84380007175329
+            },
+            {
+              "world_root_step": 2.2117856592630547,
+              "root_relative_max_joint_step": 1.9312597059265297,
+              "root_relative_max_joint": "hand_L",
+              "root_relative_max_bone_step": 2.181311809046972,
+              "root_relative_max_bone": "finger_thumb_2_L",
+              "root_relative_max_angle_degrees": 9.017280648311022,
+              "root_relative_max_joint_angle_degrees": 8.81491013534747
+            }
+          ],
+          "edited": [
+            {
+              "world_root_step": 2.259133295793382,
+              "root_relative_max_joint_step": 1.9511271656343931,
+              "root_relative_max_joint": "hand_L",
+              "root_relative_max_bone_step": 2.2034688885795344,
+              "root_relative_max_bone": "finger_thumb_2_L",
+              "root_relative_max_angle_degrees": 9.209352902969007,
+              "root_relative_max_joint_angle_degrees": 9.012822451735977
+            },
+            {
+              "world_root_step": 2.2303311761493974,
+              "root_relative_max_joint_step": 1.9265173420250583,
+              "root_relative_max_joint": "hand_L",
+              "root_relative_max_bone_step": 2.1745394413078976,
+              "root_relative_max_bone": "finger_thumb_2_L",
+              "root_relative_max_angle_degrees": 9.09138817802341,
+              "root_relative_max_joint_angle_degrees": 8.901901832684892
+            }
+          ]
+        },
+        {
+          "display_boundary": [
+            662,
+            663
+          ],
+          "baseline": [
+            {
+              "world_root_step": 1.747756977657295,
+              "root_relative_max_joint_step": 2.678656326311623,
+              "root_relative_max_joint": "ankle_L",
+              "root_relative_max_bone_step": 2.9618765084665206,
+              "root_relative_max_bone": "ball_L",
+              "root_relative_max_angle_degrees": 11.887639296241638,
+              "root_relative_max_joint_angle_degrees": 7.180838277162569
+            },
+            {
+              "world_root_step": 1.7206090074361307,
+              "root_relative_max_joint_step": 2.950585036341708,
+              "root_relative_max_joint": "ankle_L",
+              "root_relative_max_bone_step": 3.300070479713481,
+              "root_relative_max_bone": "ball_L",
+              "root_relative_max_angle_degrees": 12.495868437088177,
+              "root_relative_max_joint_angle_degrees": 7.900419554832027
+            }
+          ],
+          "edited": [
+            {
+              "world_root_step": 1.7749430036544434,
+              "root_relative_max_joint_step": 1.6273373064933698,
+              "root_relative_max_joint": "hand_L",
+              "root_relative_max_bone_step": 1.9041282141406206,
+              "root_relative_max_bone": "finger_index_1_L",
+              "root_relative_max_angle_degrees": 7.523712293524836,
+              "root_relative_max_joint_angle_degrees": 7.144012583267479
+            },
+            {
+              "world_root_step": 1.803936460406409,
+              "root_relative_max_joint_step": 1.6524576143392273,
+              "root_relative_max_joint": "hand_L",
+              "root_relative_max_bone_step": 1.9332790795434056,
+              "root_relative_max_bone": "finger_index_1_L",
+              "root_relative_max_angle_degrees": 7.64427017126265,
+              "root_relative_max_joint_angle_degrees": 7.258969985903616
+            }
+          ]
+        },
+        {
+          "display_boundary": [
+            663,
+            664
+          ],
+          "baseline": [
+            {
+              "world_root_step": 0.5184938822583547,
+              "root_relative_max_joint_step": 18.112113915124315,
+              "root_relative_max_joint": "ankle_L",
+              "root_relative_max_bone_step": 22.005828717908614,
+              "root_relative_max_bone": "ball_L",
+              "root_relative_max_angle_degrees": 53.18980700417618,
+              "root_relative_max_joint_angle_degrees": 53.18980700417618
+            },
+            {
+              "world_root_step": 0.5200197604899729,
+              "root_relative_max_joint_step": 17.7752304049232,
+              "root_relative_max_joint": "ankle_L",
+              "root_relative_max_bone_step": 21.59405776990505,
+              "root_relative_max_bone": "ball_L",
+              "root_relative_max_angle_degrees": 52.152259678031236,
+              "root_relative_max_joint_angle_degrees": 52.152259678031236
+            }
+          ],
+          "edited": [
+            {
+              "world_root_step": 0.5169069689016969,
+              "root_relative_max_joint_step": 20.53116643341486,
+              "root_relative_max_joint": "ankle_L",
+              "root_relative_max_bone_step": 24.762565816901805,
+              "root_relative_max_bone": "ball_L",
+              "root_relative_max_angle_degrees": 61.36803836009492,
+              "root_relative_max_joint_angle_degrees": 59.30906842650595
+            },
+            {
+              "world_root_step": 0.5075075591104575,
+              "root_relative_max_joint_step": 20.583554718111454,
+              "root_relative_max_joint": "ankle_L",
+              "root_relative_max_bone_step": 24.825725277121283,
+              "root_relative_max_bone": "ball_L",
+              "root_relative_max_angle_degrees": 61.38218820801485,
+              "root_relative_max_joint_angle_degrees": 59.455393641659875
+            }
+          ]
+        },
+        {
+          "display_boundary": [
+            664,
+            665
+          ],
+          "baseline": [
+            {
+              "world_root_step": 0.6116945308212247,
+              "root_relative_max_joint_step": 4.834519962733936,
+              "root_relative_max_joint": "ankle_L",
+              "root_relative_max_bone_step": 5.274218758973803,
+              "root_relative_max_bone": "ball_L",
+              "root_relative_max_angle_degrees": 9.661893198513091,
+              "root_relative_max_joint_angle_degrees": 9.661893198513091
+            },
+            {
+              "world_root_step": 0.6133424795163546,
+              "root_relative_max_joint_step": 4.836196747353337,
+              "root_relative_max_joint": "ankle_L",
+              "root_relative_max_bone_step": 5.278912794541834,
+              "root_relative_max_bone": "ball_L",
+              "root_relative_max_angle_degrees": 9.667668483818472,
+              "root_relative_max_joint_angle_degrees": 9.667668483818472
+            }
+          ],
+          "edited": [
+            {
+              "world_root_step": 0.6101686524023301,
+              "root_relative_max_joint_step": 4.823657687472482,
+              "root_relative_max_joint": "ankle_L",
+              "root_relative_max_bone_step": 5.262274703551436,
+              "root_relative_max_bone": "ball_L",
+              "root_relative_max_angle_degrees": 9.66959155817782,
+              "root_relative_max_joint_angle_degrees": 9.66959155817782
+            },
+            {
+              "world_root_step": 0.6085207037126691,
+              "root_relative_max_joint_step": 4.822798596745041,
+              "root_relative_max_joint": "ankle_L",
+              "root_relative_max_bone_step": 5.258362938592096,
+              "root_relative_max_bone": "ball_L",
+              "root_relative_max_angle_degrees": 9.669471148637873,
+              "root_relative_max_joint_angle_degrees": 9.669471148637873
+            }
+          ]
+        },
+        {
+          "display_boundary": [
+            665,
+            666
+          ],
+          "baseline": [
+            {
+              "world_root_step": 0.7128297570776545,
+              "root_relative_max_joint_step": 4.8942303813146,
+              "root_relative_max_joint": "ankle_L",
+              "root_relative_max_bone_step": 5.505598845865654,
+              "root_relative_max_bone": "ball_L",
+              "root_relative_max_angle_degrees": 9.981052053088279,
+              "root_relative_max_joint_angle_degrees": 9.981052053088279
+            },
+            {
+              "world_root_step": 0.7144166707686824,
+              "root_relative_max_joint_step": 4.893000609186358,
+              "root_relative_max_joint": "ankle_L",
+              "root_relative_max_bone_step": 5.506425311782785,
+              "root_relative_max_bone": "ball_L",
+              "root_relative_max_angle_degrees": 9.97709252266978,
+              "root_relative_max_joint_angle_degrees": 9.97709252266978
+            }
+          ],
+          "edited": [
+            {
+              "world_root_step": 0.7112428433882843,
+              "root_relative_max_joint_step": 4.881539957563612,
+              "root_relative_max_joint": "ankle_L",
+              "root_relative_max_bone_step": 5.49272474953908,
+              "root_relative_max_bone": "ball_L",
+              "root_relative_max_angle_degrees": 9.97885888779993,
+              "root_relative_max_joint_angle_degrees": 9.97885888779993
+            },
+            {
+              "world_root_step": 0.7096559297005827,
+              "root_relative_max_joint_step": 4.88284158994563,
+              "root_relative_max_joint": "ankle_L",
+              "root_relative_max_bone_step": 5.491940137413795,
+              "root_relative_max_bone": "ball_L",
+              "root_relative_max_angle_degrees": 9.982686855686218,
+              "root_relative_max_joint_angle_degrees": 9.982686855686218
+            }
+          ]
+        },
+        {
+          "display_boundary": [
+            666,
+            667
+          ],
+          "baseline": [
+            {
+              "world_root_step": 0.8145143065125501,
+              "root_relative_max_joint_step": 4.863693668920485,
+              "root_relative_max_joint": "ankle_L",
+              "root_relative_max_bone_step": 5.602878800105583,
+              "root_relative_max_bone": "ball_L",
+              "root_relative_max_angle_degrees": 10.2477967913373,
+              "root_relative_max_joint_angle_degrees": 10.2477967913373
+            },
+            {
+              "world_root_step": 0.8161012202904593,
+              "root_relative_max_joint_step": 4.86484582574378,
+              "root_relative_max_joint": "ankle_L",
+              "root_relative_max_bone_step": 5.604171375373579,
+              "root_relative_max_bone": "ball_L",
+              "root_relative_max_angle_degrees": 10.2516374470124,
+              "root_relative_max_joint_angle_degrees": 10.2516374470124
+            }
+          ],
+          "edited": [
+            {
+              "world_root_step": 0.812927392735752,
+              "root_relative_max_joint_step": 4.85305596912311,
+              "root_relative_max_joint": "ankle_L",
+              "root_relative_max_bone_step": 5.593368192405037,
+              "root_relative_max_bone": "ball_L",
+              "root_relative_max_angle_degrees": 10.266485605005839,
+              "root_relative_max_joint_angle_degrees": 10.266485605005839
+            },
+            {
+              "world_root_step": 0.8113404789600714,
+              "root_relative_max_joint_step": 4.851471377478165,
+              "root_relative_max_joint": "ankle_L",
+              "root_relative_max_bone_step": 5.5916528083978605,
+              "root_relative_max_bone": "ball_L",
+              "root_relative_max_angle_degrees": 10.26258212082003,
+              "root_relative_max_joint_angle_degrees": 10.26258212082003
+            }
+          ]
+        },
+        {
+          "display_boundary": [
+            667,
+            668
+          ],
+          "baseline": [
+            {
+              "world_root_step": 0.9318848935477709,
+              "root_relative_max_joint_step": 5.019547503997968,
+              "root_relative_max_joint": "ankle_L",
+              "root_relative_max_bone_step": 5.780805032269624,
+              "root_relative_max_bone": "ball_L",
+              "root_relative_max_angle_degrees": 10.636998233069988,
+              "root_relative_max_joint_angle_degrees": 10.636998233069988
+            },
+            {
+              "world_root_step": 0.9176637041239619,
+              "root_relative_max_joint_step": 4.942753527191907,
+              "root_relative_max_joint": "ankle_L",
+              "root_relative_max_bone_step": 5.692483619760007,
+              "root_relative_max_bone": "ball_L",
+              "root_relative_max_angle_degrees": 10.47309881954128,
+              "root_relative_max_joint_angle_degrees": 10.47309881954128
+            }
+          ],
+          "edited": [
+            {
+              "world_root_step": 0.9302369445556408,
+              "root_relative_max_joint_step": 5.013970986565658,
+              "root_relative_max_joint": "ankle_L",
+              "root_relative_max_bone_step": 5.776293823359949,
+              "root_relative_max_bone": "ball_L",
+              "root_relative_max_angle_degrees": 10.662386864654144,
+              "root_relative_max_joint_angle_degrees": 10.662386864654144
+            },
+            {
+              "world_root_step": 0.9287110658599412,
+              "root_relative_max_joint_step": 5.014505720939935,
+              "root_relative_max_joint": "ankle_L",
+              "root_relative_max_bone_step": 5.776552935844002,
+              "root_relative_max_bone": "ball_L",
+              "root_relative_max_angle_degrees": 10.660253950653797,
+              "root_relative_max_joint_angle_degrees": 10.660253950653797
+            }
+          ]
+        },
+        {
+          "display_boundary": [
+            668,
+            669
+          ],
+          "baseline": [
+            {
+              "world_root_step": 1.0192261911793397,
+              "root_relative_max_joint_step": 4.639438271906247,
+              "root_relative_max_joint": "ankle_L",
+              "root_relative_max_bone_step": 5.36516157976793,
+              "root_relative_max_bone": "ball_L",
+              "root_relative_max_angle_degrees": 10.516528349716026,
+              "root_relative_max_joint_angle_degrees": 10.516528349716026
+            },
+            {
+              "world_root_step": 1.0365601735984542,
+              "root_relative_max_joint_step": 4.669161538832256,
+              "root_relative_max_joint": "ankle_L",
+              "root_relative_max_bone_step": 5.400183919982695,
+              "root_relative_max_bone": "ball_L",
+              "root_relative_max_angle_degrees": 10.607254799626206,
+              "root_relative_max_joint_angle_degrees": 10.607254799626206
+            }
+          ],
+          "edited": [
+            {
+              "world_root_step": 1.0350342948617477,
+              "root_relative_max_joint_step": 4.712688451292669,
+              "root_relative_max_joint": "ankle_L",
+              "root_relative_max_bone_step": 5.451061587736862,
+              "root_relative_max_bone": "ball_L",
+              "root_relative_max_angle_degrees": 10.748193882340706,
+              "root_relative_max_joint_angle_degrees": 10.748193882340706
+            },
+            {
+              "world_root_step": 1.0160523634196879,
+              "root_relative_max_joint_step": 4.729518679210473,
+              "root_relative_max_joint": "ankle_L",
+              "root_relative_max_bone_step": 5.469056541928453,
+              "root_relative_max_bone": "ball_L",
+              "root_relative_max_angle_degrees": 10.737661669968672,
+              "root_relative_max_joint_angle_degrees": 10.737661669968672
+            }
+          ]
+        },
+        {
+          "display_boundary": [
+            669,
+            670
+          ],
+          "baseline": [
+            {
+              "world_root_step": 1.1397095772524537,
+              "root_relative_max_joint_step": 1.7386510787762324,
+              "root_relative_max_joint": "ankle_L",
+              "root_relative_max_bone_step": 2.0431250080284857,
+              "root_relative_max_bone": "ball_L",
+              "root_relative_max_angle_degrees": 9.85700872238049,
+              "root_relative_max_joint_angle_degrees": 6.376444404656396
+            },
+            {
+              "world_root_step": 1.1413575263201823,
+              "root_relative_max_joint_step": 1.7077996305397884,
+              "root_relative_max_joint": "ankle_L",
+              "root_relative_max_bone_step": 2.0073747670279745,
+              "root_relative_max_bone": "ball_L",
+              "root_relative_max_angle_degrees": 9.847152316459828,
+              "root_relative_max_joint_angle_degrees": 6.369959095251859
+            }
+          ],
+          "edited": [
+            {
+              "world_root_step": 1.1207886805807228,
+              "root_relative_max_joint_step": 1.7406012667988935,
+              "root_relative_max_joint": "ankle_L",
+              "root_relative_max_bone_step": 2.0450489911900815,
+              "root_relative_max_bone": "ball_L",
+              "root_relative_max_angle_degrees": 9.713204089912779,
+              "root_relative_max_joint_angle_degrees": 6.284186512401697
+            },
+            {
+              "world_root_step": 1.117614852757772,
+              "root_relative_max_joint_step": 1.8021617862967316,
+              "root_relative_max_joint": "ankle_L",
+              "root_relative_max_bone_step": 2.116372246440923,
+              "root_relative_max_bone": "ball_L",
+              "root_relative_max_angle_degrees": 9.733094651623835,
+              "root_relative_max_joint_angle_degrees": 6.297474766398273
+            }
+          ]
+        },
+        {
+          "display_boundary": [
+            670,
+            671
+          ],
+          "baseline": [
+            {
+              "world_root_step": 1.244506931725873,
+              "root_relative_max_joint_step": 1.3346433537332518,
+              "root_relative_max_joint": "arm_lower_R",
+              "root_relative_max_bone_step": 1.3678284641229312,
+              "root_relative_max_bone": "finger_index_0_R",
+              "root_relative_max_angle_degrees": 8.856912276016052,
+              "root_relative_max_joint_angle_degrees": 6.101660989046585
+            },
+            {
+              "world_root_step": 1.2255249996157715,
+              "root_relative_max_joint_step": 1.3138106920904173,
+              "root_relative_max_joint": "arm_lower_R",
+              "root_relative_max_bone_step": 1.3465111155326703,
+              "root_relative_max_bone": "finger_index_0_R",
+              "root_relative_max_angle_degrees": 8.716139900791825,
+              "root_relative_max_joint_angle_degrees": 6.007310202018715
+            }
+          ],
+          "edited": [
+            {
+              "world_root_step": 1.222351171743338,
+              "root_relative_max_joint_step": 1.3169512048760372,
+              "root_relative_max_joint": "arm_lower_R",
+              "root_relative_max_bone_step": 1.3497534218194716,
+              "root_relative_max_bone": "finger_index_0_R",
+              "root_relative_max_angle_degrees": 8.782829493223531,
+              "root_relative_max_joint_angle_degrees": 6.015801166022142
+            },
+            {
+              "world_root_step": 1.219177343872219,
+              "root_relative_max_joint_step": 1.318298510806609,
+              "root_relative_max_joint": "arm_lower_R",
+              "root_relative_max_bone_step": 1.351611856223638,
+              "root_relative_max_bone": "finger_index_0_R",
+              "root_relative_max_angle_degrees": 8.85020564153101,
+              "root_relative_max_joint_angle_degrees": 6.024338147664153
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "cutover": 3466,
+      "weapon_model": "weapons/models/tec9/weapon_pist_tec9.vmdl",
+      "original_source_steps": [
+        2.3426222193875845,
+        1.8302011112670602,
+        1.3591172217809862
+      ],
+      "recipe_context": [
+        {
+          "publication": 3464,
+          "slot": 3,
+          "header": 140131,
+          "clips": [
+            {
+              "clip": "walk_w_knife",
+              "phase_raw16": 18028
+            },
+            {
+              "clip": "run_sw_knife",
+              "phase_raw16": 18028
+            },
+            {
+              "clip": "run_w_knife",
+              "phase_raw16": 18028
+            },
+            {
+              "clip": "idle_tec9",
+              "phase_raw16": 0
+            },
+            {
+              "clip": "draw_tec9",
+              "phase_raw16": 62464
+            }
+          ],
+          "weights": [
+            1,
+            163,
+            255,
+            255
+          ]
+        },
+        {
+          "publication": 3465,
+          "slot": 3,
+          "header": 140132,
+          "clips": [
+            {
+              "clip": "walk_w_knife",
+              "phase_raw16": 19097
+            },
+            {
+              "clip": "run_sw_knife",
+              "phase_raw16": 19097
+            },
+            {
+              "clip": "run_w_knife",
+              "phase_raw16": 19097
+            },
+            {
+              "clip": "idle_tec9",
+              "phase_raw16": 0
+            },
+            {
+              "clip": "draw_tec9",
+              "phase_raw16": 63488
+            }
+          ],
+          "weights": [
+            0,
+            40,
+            255,
+            255
+          ]
+        },
+        {
+          "publication": 3466,
+          "slot": 3,
+          "header": 140133,
+          "clips": [
+            {
+              "clip": "idle_knife",
+              "phase_raw16": 20121
+            },
+            {
+              "clip": "walk_sw_knife",
+              "phase_raw16": 20121
+            },
+            {
+              "clip": "walk_w_knife",
+              "phase_raw16": 20121
+            },
+            {
+              "clip": "idle_tec9",
+              "phase_raw16": 0
+            },
+            {
+              "clip": "draw_tec9",
+              "phase_raw16": 64512
+            }
+          ],
+          "weights": [
+            2,
+            219,
+            255,
+            255
+          ]
+        },
+        {
+          "publication": 3467,
+          "slot": 3,
+          "header": 140134,
+          "clips": [
+            {
+              "clip": "idle_pistol",
+              "phase_raw16": 1024
+            },
+            {
+              "clip": "walk_sw_pistol",
+              "phase_raw16": 1024
+            },
+            {
+              "clip": "walk_w_pistol",
+              "phase_raw16": 1024
+            },
+            {
+              "clip": "idle_tec9",
+              "phase_raw16": 0
+            },
+            {
+              "clip": "draw_tec9",
+              "phase_raw16": 65535
+            }
+          ],
+          "weights": [
+            1,
+            163,
+            255,
+            235
+          ]
+        },
+        {
+          "publication": 3468,
+          "slot": 3,
+          "header": 140135,
+          "clips": [
+            {
+              "clip": "idle_pistol",
+              "phase_raw16": 2048
+            },
+            {
+              "clip": "walk_sw_pistol",
+              "phase_raw16": 2048
+            },
+            {
+              "clip": "walk_w_pistol",
+              "phase_raw16": 2048
+            },
+            {
+              "clip": "idle_tec9",
+              "phase_raw16": 0
+            },
+            {
+              "clip": "draw_tec9",
+              "phase_raw16": 65535
+            }
+          ],
+          "weights": [
+            0,
+            111,
+            255,
+            215
+          ]
+        },
+        {
+          "publication": 3469,
+          "slot": 2,
+          "header": 140136,
+          "clips": [
+            {
+              "clip": "idle_pistol",
+              "phase_raw16": 3072
+            },
+            {
+              "clip": "walk_sw_pistol",
+              "phase_raw16": 3072
+            },
+            {
+              "clip": "walk_w_pistol",
+              "phase_raw16": 3072
+            },
+            {
+              "clip": "planted_w2e_pistol",
+              "phase_raw16": 1920
+            },
+            {
+              "clip": "idle_tec9",
+              "phase_raw16": 0
+            },
+            {
+              "clip": "draw_tec9",
+              "phase_raw16": 65535
+            }
+          ],
+          "weights": [
+            0,
+            60,
+            40,
+            255,
+            195
+          ]
+        },
+        {
+          "publication": 3470,
+          "slot": 2,
+          "header": 140137,
+          "clips": [
+            {
+              "clip": "idle_pistol",
+              "phase_raw16": 4096
+            },
+            {
+              "clip": "walk_sw_pistol",
+              "phase_raw16": 4096
+            },
+            {
+              "clip": "walk_w_pistol",
+              "phase_raw16": 4096
+            },
+            {
+              "clip": "planted_w2e_pistol",
+              "phase_raw16": 3840
+            },
+            {
+              "clip": "idle_tec9",
+              "phase_raw16": 0
+            },
+            {
+              "clip": "draw_tec9",
+              "phase_raw16": 65535
+            }
+          ],
+          "weights": [
+            0,
+            60,
+            80,
+            255,
+            175
+          ]
+        },
+        {
+          "publication": 3471,
+          "slot": 2,
+          "header": 140138,
+          "clips": [
+            {
+              "clip": "idle_pistol",
+              "phase_raw16": 5120
+            },
+            {
+              "clip": "walk_sw_pistol",
+              "phase_raw16": 5120
+            },
+            {
+              "clip": "walk_w_pistol",
+              "phase_raw16": 5120
+            },
+            {
+              "clip": "planted_w2e_pistol",
+              "phase_raw16": 5760
+            },
+            {
+              "clip": "idle_tec9",
+              "phase_raw16": 0
+            },
+            {
+              "clip": "draw_tec9",
+              "phase_raw16": 65535
+            }
+          ],
+          "weights": [
+            0,
+            60,
+            120,
+            255,
+            155
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "display_boundary": [
+            3462,
+            3463
+          ],
+          "baseline": [
+            {
+              "world_root_step": 3.7475372517627297,
+              "root_relative_max_joint_step": 0.675449356677165,
+              "root_relative_max_joint": "leg_lower_R",
+              "root_relative_max_bone_step": 0.675449356677165,
+              "root_relative_max_bone": "leg_lower_R",
+              "root_relative_max_angle_degrees": 5.348934389945536,
+              "root_relative_max_joint_angle_degrees": 3.7238537201457382
+            },
+            {
+              "world_root_step": 3.7450630099830415,
+              "root_relative_max_joint_step": 0.6755505371965027,
+              "root_relative_max_joint": "leg_lower_R",
+              "root_relative_max_bone_step": 0.6755505371965027,
+              "root_relative_max_bone": "leg_lower_R",
+              "root_relative_max_angle_degrees": 5.382840387573303,
+              "root_relative_max_joint_angle_degrees": 3.742811276673806
+            }
+          ],
+          "edited": [
+            {
+              "world_root_step": 3.7450630099830415,
+              "root_relative_max_joint_step": 0.6755505371965027,
+              "root_relative_max_joint": "leg_lower_R",
+              "root_relative_max_bone_step": 0.6755505371965027,
+              "root_relative_max_bone": "leg_lower_R",
+              "root_relative_max_angle_degrees": 5.382840387573303,
+              "root_relative_max_joint_angle_degrees": 3.742811276673806
+            },
+            {
+              "world_root_step": 3.8012068535972965,
+              "root_relative_max_joint_step": 0.6859015244695758,
+              "root_relative_max_joint": "leg_lower_R",
+              "root_relative_max_bone_step": 0.6859015244695758,
+              "root_relative_max_bone": "leg_lower_R",
+              "root_relative_max_angle_degrees": 5.499802250658049,
+              "root_relative_max_joint_angle_degrees": 3.819651182958916
+            }
+          ]
+        },
+        {
+          "display_boundary": [
+            3463,
+            3464
+          ],
+          "baseline": [
+            {
+              "world_root_step": 3.5836595633656776,
+              "root_relative_max_joint_step": 0.6579837088460149,
+              "root_relative_max_joint": "leg_lower_R",
+              "root_relative_max_bone_step": 0.789264759848759,
+              "root_relative_max_bone": "ball_L",
+              "root_relative_max_angle_degrees": 7.32473072913572,
+              "root_relative_max_joint_angle_degrees": 4.984195944369801
+            },
+            {
+              "world_root_step": 3.5746310017168836,
+              "root_relative_max_joint_step": 0.6368046407164051,
+              "root_relative_max_joint": "leg_lower_R",
+              "root_relative_max_bone_step": 0.7814847958419273,
+              "root_relative_max_bone": "ball_L",
+              "root_relative_max_angle_degrees": 7.15669574526774,
+              "root_relative_max_joint_angle_degrees": 5.000743103417573
+            }
+          ],
+          "edited": [
+            {
+              "world_root_step": 3.6216827231742474,
+              "root_relative_max_joint_step": 0.6262641707609848,
+              "root_relative_max_joint": "leg_lower_R",
+              "root_relative_max_bone_step": 0.7873107054257288,
+              "root_relative_max_bone": "ball_L",
+              "root_relative_max_angle_degrees": 7.1077932477459385,
+              "root_relative_max_joint_angle_degrees": 5.097859484843706
+            },
+            {
+              "world_root_step": 3.5655388817983535,
+              "root_relative_max_joint_step": 0.6157616739820269,
+              "root_relative_max_joint": "leg_lower_R",
+              "root_relative_max_bone_step": 0.7747223211684079,
+              "root_relative_max_bone": "ball_L",
+              "root_relative_max_angle_degrees": 6.99091002666056,
+              "root_relative_max_joint_angle_degrees": 5.020368696993799
+            }
+          ]
+        },
+        {
+          "display_boundary": [
+            3464,
+            3465
+          ],
+          "baseline": [
+            {
+              "world_root_step": 3.0381024691893104,
+              "root_relative_max_joint_step": 1.6185291162825186,
+              "root_relative_max_joint": "ankle_R",
+              "root_relative_max_bone_step": 1.6190768972493714,
+              "root_relative_max_bone": "ball_L",
+              "root_relative_max_angle_degrees": 11.488173438125552,
+              "root_relative_max_joint_angle_degrees": 11.488173438125552
+            },
+            {
+              "world_root_step": 3.02761853847552,
+              "root_relative_max_joint_step": 1.6321761287052814,
+              "root_relative_max_joint": "ankle_R",
+              "root_relative_max_bone_step": 1.6321761287052814,
+              "root_relative_max_bone": "ankle_R",
+              "root_relative_max_angle_degrees": 11.52011893115005,
+              "root_relative_max_joint_angle_degrees": 11.52011893115005
+            }
+          ],
+          "edited": [
+            {
+              "world_root_step": 2.980566817010164,
+              "root_relative_max_joint_step": 1.6077226257350195,
+              "root_relative_max_joint": "ankle_R",
+              "root_relative_max_bone_step": 1.6077226257350195,
+              "root_relative_max_bone": "ankle_R",
+              "root_relative_max_angle_degrees": 11.343360499863799,
+              "root_relative_max_joint_angle_degrees": 11.343360499863799
+            },
+            {
+              "world_root_step": 2.980566817010164,
+              "root_relative_max_joint_step": 1.6077226257350195,
+              "root_relative_max_joint": "ankle_R",
+              "root_relative_max_bone_step": 1.6077226257350195,
+              "root_relative_max_bone": "ankle_R",
+              "root_relative_max_angle_degrees": 11.343360499863799,
+              "root_relative_max_joint_angle_degrees": 11.343360499863799
+            }
+          ]
+        },
+        {
+          "display_boundary": [
+            3465,
+            3466
+          ],
+          "baseline": [
+            {
+              "world_root_step": 2.326617564194779,
+              "root_relative_max_joint_step": 2.4475541154548575,
+              "root_relative_max_joint": "ankle_R",
+              "root_relative_max_bone_step": 2.4475541154548575,
+              "root_relative_max_bone": "ankle_R",
+              "root_relative_max_angle_degrees": 14.761372165342118,
+              "root_relative_max_joint_angle_degrees": 14.761372165342118
+            },
+            {
+              "world_root_step": 2.318607870569605,
+              "root_relative_max_joint_step": 2.443417420801258,
+              "root_relative_max_joint": "ankle_R",
+              "root_relative_max_bone_step": 2.443417420801258,
+              "root_relative_max_bone": "ankle_R",
+              "root_relative_max_angle_degrees": 14.682298689231382,
+              "root_relative_max_joint_angle_degrees": 14.682298689231382
+            }
+          ],
+          "edited": [
+            {
+              "world_root_step": 2.318607870569605,
+              "root_relative_max_joint_step": 2.353971201778879,
+              "root_relative_max_joint": "ankle_R",
+              "root_relative_max_bone_step": 2.353971201778879,
+              "root_relative_max_bone": "ankle_R",
+              "root_relative_max_angle_degrees": 14.44153352888616,
+              "root_relative_max_joint_angle_degrees": 14.44153352888616
+            },
+            {
+              "world_root_step": 2.318607870569605,
+              "root_relative_max_joint_step": 2.353971201778879,
+              "root_relative_max_joint": "ankle_R",
+              "root_relative_max_bone_step": 2.353971201778879,
+              "root_relative_max_bone": "ankle_R",
+              "root_relative_max_angle_degrees": 14.44153352888616,
+              "root_relative_max_joint_angle_degrees": 14.44153352888616
+            }
+          ]
+        },
+        {
+          "display_boundary": [
+            3466,
+            3467
+          ],
+          "baseline": [
+            {
+              "world_root_step": 1.8154851495603073,
+              "root_relative_max_joint_step": 3.370777683626233,
+              "root_relative_max_joint": "ankle_L",
+              "root_relative_max_bone_step": 3.994410020894011,
+              "root_relative_max_bone": "ball_L",
+              "root_relative_max_angle_degrees": 9.474866416389643,
+              "root_relative_max_joint_angle_degrees": 9.474866416389643
+            },
+            {
+              "world_root_step": 1.8081259942003598,
+              "root_relative_max_joint_step": 3.4650754337735967,
+              "root_relative_max_joint": "ankle_L",
+              "root_relative_max_bone_step": 4.0883286804609416,
+              "root_relative_max_bone": "ball_L",
+              "root_relative_max_angle_degrees": 9.232000046281334,
+              "root_relative_max_joint_angle_degrees": 9.232000046281334
+            }
+          ],
+          "edited": [
+            {
+              "world_root_step": 1.8293737974189797,
+              "root_relative_max_joint_step": 2.2731475626488944,
+              "root_relative_max_joint": "ankle_L",
+              "root_relative_max_bone_step": 2.3985088593370394,
+              "root_relative_max_bone": "ball_L",
+              "root_relative_max_angle_degrees": 5.618629974324262,
+              "root_relative_max_joint_angle_degrees": 5.61123603153428
+            },
+            {
+              "world_root_step": 1.8081259942003598,
+              "root_relative_max_joint_step": 1.9740977255173415,
+              "root_relative_max_joint": "ankle_L",
+              "root_relative_max_bone_step": 2.10354204025516,
+              "root_relative_max_bone": "ball_L",
+              "root_relative_max_angle_degrees": 5.379905152839677,
+              "root_relative_max_joint_angle_degrees": 5.372178502784571
+            }
+          ]
+        },
+        {
+          "display_boundary": [
+            3467,
+            3468
+          ],
+          "baseline": [
+            {
+              "world_root_step": 1.345599208637689,
+              "root_relative_max_joint_step": 10.012886713526798,
+              "root_relative_max_joint": "ankle_R",
+              "root_relative_max_bone_step": 10.263802572113743,
+              "root_relative_max_bone": "ball_L",
+              "root_relative_max_angle_degrees": 24.63422084186978,
+              "root_relative_max_joint_angle_degrees": 24.63422084186978
+            },
+            {
+              "world_root_step": 1.3388487567126903,
+              "root_relative_max_joint_step": 9.83688735286086,
+              "root_relative_max_joint": "ankle_R",
+              "root_relative_max_bone_step": 10.107869749604395,
+              "root_relative_max_bone": "ball_L",
+              "root_relative_max_angle_degrees": 24.1837774765651,
+              "root_relative_max_joint_angle_degrees": 24.1837774765651
+            }
+          ],
+          "edited": [
+            {
+              "world_root_step": 1.33208119565842,
+              "root_relative_max_joint_step": 17.513159563393245,
+              "root_relative_max_joint": "ankle_L",
+              "root_relative_max_bone_step": 17.513159563393245,
+              "root_relative_max_bone": "ankle_L",
+              "root_relative_max_angle_degrees": 54.54510138313884,
+              "root_relative_max_joint_angle_degrees": 54.54510138313884
+            },
+            {
+              "world_root_step": 1.3533290161402647,
+              "root_relative_max_joint_step": 17.79399362383788,
+              "root_relative_max_joint": "ankle_L",
+              "root_relative_max_bone_step": 17.79399362383788,
+              "root_relative_max_bone": "ankle_L",
+              "root_relative_max_angle_degrees": 55.42530617503258,
+              "root_relative_max_joint_angle_degrees": 55.42530617503258
+            }
+          ]
+        },
+        {
+          "display_boundary": [
+            3468,
+            3469
+          ],
+          "baseline": [
+            {
+              "world_root_step": 0.9132727652419521,
+              "root_relative_max_joint_step": 2.0172895747830384,
+              "root_relative_max_joint": "ankle_L",
+              "root_relative_max_bone_step": 2.144701149132664,
+              "root_relative_max_bone": "ball_L",
+              "root_relative_max_angle_degrees": 5.996153749275237,
+              "root_relative_max_joint_angle_degrees": 5.996153749275237
+            },
+            {
+              "world_root_step": 0.9066548927964441,
+              "root_relative_max_joint_step": 2.0050161526855326,
+              "root_relative_max_joint": "ankle_L",
+              "root_relative_max_bone_step": 2.1257934636028386,
+              "root_relative_max_bone": "ball_L",
+              "root_relative_max_angle_degrees": 5.8979048400731235,
+              "root_relative_max_joint_angle_degrees": 5.8979048400731235
+            }
+          ],
+          "edited": [
+            {
+              "world_root_step": 0.8999904277949781,
+              "root_relative_max_joint_step": 3.222218550327844,
+              "root_relative_max_joint": "hand_L",
+              "root_relative_max_bone_step": 3.7392794434634853,
+              "root_relative_max_bone": "finger_middle_1_L",
+              "root_relative_max_angle_degrees": 16.725661021034917,
+              "root_relative_max_joint_angle_degrees": 9.798233809018328
+            },
+            {
+              "world_root_step": 0.8999904277949781,
+              "root_relative_max_joint_step": 3.222218550327844,
+              "root_relative_max_joint": "hand_L",
+              "root_relative_max_bone_step": 3.7392794434634853,
+              "root_relative_max_bone": "finger_middle_1_L",
+              "root_relative_max_angle_degrees": 16.725661021034917,
+              "root_relative_max_joint_angle_degrees": 9.798233809018328
+            }
+          ]
+        },
+        {
+          "display_boundary": [
+            3469,
+            3470
+          ],
+          "baseline": [
+            {
+              "world_root_step": 0.4893171242113419,
+              "root_relative_max_joint_step": 1.9758830299668095,
+              "root_relative_max_joint": "ankle_L",
+              "root_relative_max_bone_step": 1.9758830299668095,
+              "root_relative_max_bone": "ankle_L",
+              "root_relative_max_angle_degrees": 7.227777457735825,
+              "root_relative_max_joint_angle_degrees": 5.652085973514449
+            },
+            {
+              "world_root_step": 0.48269927996063566,
+              "root_relative_max_joint_step": 1.965485500243394,
+              "root_relative_max_joint": "ankle_L",
+              "root_relative_max_bone_step": 1.965485500243394,
+              "root_relative_max_bone": "ankle_L",
+              "root_relative_max_angle_degrees": 7.183273492691186,
+              "root_relative_max_joint_angle_degrees": 5.611334371884633
+            }
+          ],
+          "edited": [
+            {
+              "world_root_step": 0.4761281948791273,
+              "root_relative_max_joint_step": 3.136213140605915,
+              "root_relative_max_joint": "ankle_L",
+              "root_relative_max_bone_step": 3.136213140605915,
+              "root_relative_max_bone": "ankle_L",
+              "root_relative_max_angle_degrees": 12.814731161511396,
+              "root_relative_max_joint_angle_degrees": 12.814731161511396
+            },
+            {
+              "world_root_step": 0.4761281948791273,
+              "root_relative_max_joint_step": 3.136213140605915,
+              "root_relative_max_joint": "ankle_L",
+              "root_relative_max_bone_step": 3.136213140605915,
+              "root_relative_max_bone": "ankle_L",
+              "root_relative_max_angle_degrees": 12.814731161511396,
+              "root_relative_max_joint_angle_degrees": 12.814731161511396
+            }
+          ]
+        },
+        {
+          "display_boundary": [
+            3470,
+            3471
+          ],
+          "baseline": [
+            {
+              "world_root_step": 0.06701827090604046,
+              "root_relative_max_joint_step": 2.2771741201607374,
+              "root_relative_max_joint": "ankle_L",
+              "root_relative_max_bone_step": 2.366791178949393,
+              "root_relative_max_bone": "ball_L",
+              "root_relative_max_angle_degrees": 6.9383555405587485,
+              "root_relative_max_joint_angle_degrees": 6.9383555405587485
+            },
+            {
+              "world_root_step": 0.06108037418031105,
+              "root_relative_max_joint_step": 2.278409078565637,
+              "root_relative_max_joint": "ankle_L",
+              "root_relative_max_bone_step": 2.363571817144827,
+              "root_relative_max_bone": "ball_L",
+              "root_relative_max_angle_degrees": 6.922076565690959,
+              "root_relative_max_joint_angle_degrees": 6.922076565690959
+            }
+          ],
+          "edited": [
+            {
+              "world_root_step": 0.05515717724461069,
+              "root_relative_max_joint_step": 2.938822553464633,
+              "root_relative_max_joint": "ankle_L",
+              "root_relative_max_bone_step": 2.938822553464633,
+              "root_relative_max_bone": "ankle_L",
+              "root_relative_max_angle_degrees": 11.491166412470559,
+              "root_relative_max_joint_angle_degrees": 11.491166412470559
+            },
+            {
+              "world_root_step": 0.05515717724461069,
+              "root_relative_max_joint_step": 2.938822553464633,
+              "root_relative_max_joint": "ankle_L",
+              "root_relative_max_bone_step": 2.938822553464633,
+              "root_relative_max_bone": "ankle_L",
+              "root_relative_max_angle_degrees": 11.491166412470559,
+              "root_relative_max_joint_angle_degrees": 11.491166412470559
+            }
+          ]
+        },
+        {
+          "display_boundary": [
+            3471,
+            3472
+          ],
+          "baseline": [
+            {
+              "world_root_step": 0.3064743915617013,
+              "root_relative_max_joint_step": 2.3614236059273956,
+              "root_relative_max_joint": "ankle_L",
+              "root_relative_max_bone_step": 2.3614236059273956,
+              "root_relative_max_bone": "ankle_L",
+              "root_relative_max_angle_degrees": 5.904969692462727,
+              "root_relative_max_joint_angle_degrees": 5.904969692462727
+            },
+            {
+              "world_root_step": 0.31805313921283074,
+              "root_relative_max_joint_step": 2.400061911618797,
+              "root_relative_max_joint": "ankle_L",
+              "root_relative_max_bone_step": 2.400061911618797,
+              "root_relative_max_bone": "ankle_L",
+              "root_relative_max_angle_degrees": 5.964003676360458,
+              "root_relative_max_joint_angle_degrees": 5.964003676360458
+            }
+          ],
+          "edited": [
+            {
+              "world_root_step": 0.3133744878745716,
+              "root_relative_max_joint_step": 3.3092251725495063,
+              "root_relative_max_joint": "ankle_L",
+              "root_relative_max_bone_step": 3.3092251725495063,
+              "root_relative_max_bone": "ankle_L",
+              "root_relative_max_angle_degrees": 10.982515866553245,
+              "root_relative_max_joint_angle_degrees": 10.982515866553245
+            },
+            {
+              "world_root_step": 0.3133744878745716,
+              "root_relative_max_joint_step": 3.3092251725495063,
+              "root_relative_max_joint": "ankle_L",
+              "root_relative_max_bone_step": 3.3092251725495063,
+              "root_relative_max_bone": "ankle_L",
+              "root_relative_max_angle_degrees": 10.982515866553245,
+              "root_relative_max_joint_angle_degrees": 10.982515866553245
+            }
+          ]
+        },
+        {
+          "display_boundary": [
+            3472,
+            3473
+          ],
+          "baseline": [
+            {
+              "world_root_step": 0.5271881015098048,
+              "root_relative_max_joint_step": 2.434980016915265,
+              "root_relative_max_joint": "ankle_L",
+              "root_relative_max_bone_step": 2.434980016915265,
+              "root_relative_max_bone": "ankle_L",
+              "root_relative_max_angle_degrees": 6.299515141135978,
+              "root_relative_max_joint_angle_degrees": 6.299515141135978
+            },
+            {
+              "world_root_step": 0.5340588178348669,
+              "root_relative_max_joint_step": 2.435006634349671,
+              "root_relative_max_joint": "ankle_L",
+              "root_relative_max_bone_step": 2.435006634349671,
+              "root_relative_max_bone": "ankle_L",
+              "root_relative_max_angle_degrees": 6.301836401376985,
+              "root_relative_max_joint_angle_degrees": 6.301836401376985
+            }
+          ],
+          "edited": [
+            {
+              "world_root_step": 0.5340588178348669,
+              "root_relative_max_joint_step": 3.4821518074295943,
+              "root_relative_max_joint": "ankle_L",
+              "root_relative_max_bone_step": 3.4821518074295943,
+              "root_relative_max_bone": "ankle_L",
+              "root_relative_max_angle_degrees": 10.67700853752547,
+              "root_relative_max_joint_angle_degrees": 10.67700853752547
+            },
+            {
+              "world_root_step": 0.5340588178348669,
+              "root_relative_max_joint_step": 3.4821518074295943,
+              "root_relative_max_joint": "ankle_L",
+              "root_relative_max_bone_step": 3.4821518074295943,
+              "root_relative_max_bone": "ankle_L",
+              "root_relative_max_angle_degrees": 10.67700853752547,
+              "root_relative_max_joint_angle_degrees": 10.67700853752547
+            }
+          ]
+        },
+        {
+          "display_boundary": [
+            3473,
+            3474
+          ],
+          "baseline": [
+            {
+              "world_root_step": 0.7479095034048179,
+              "root_relative_max_joint_step": 2.433102568693362,
+              "root_relative_max_joint": "ankle_L",
+              "root_relative_max_bone_step": 2.8426021872525253,
+              "root_relative_max_bone": "eye_target",
+              "root_relative_max_angle_degrees": 6.648156373391416,
+              "root_relative_max_joint_angle_degrees": 6.396150773761277
+            },
+            {
+              "world_root_step": 0.7548155760832296,
+              "root_relative_max_joint_step": 2.433637830346326,
+              "root_relative_max_joint": "ankle_L",
+              "root_relative_max_bone_step": 2.824308853435421,
+              "root_relative_max_bone": "eye_target",
+              "root_relative_max_angle_degrees": 6.6650464949839305,
+              "root_relative_max_joint_angle_degrees": 6.402796108215973
+            }
+          ],
+          "edited": [
+            {
+              "world_root_step": 0.7698312673181921,
+              "root_relative_max_joint_step": 3.640740814678999,
+              "root_relative_max_joint": "ankle_L",
+              "root_relative_max_bone_step": 3.90339713522611,
+              "root_relative_max_bone": "eye_target",
+              "root_relative_max_angle_degrees": 14.496002780183872,
+              "root_relative_max_joint_angle_degrees": 11.836846067334202
+            },
+            {
+              "world_root_step": 0.7548155760832296,
+              "root_relative_max_joint_step": 3.584924256776919,
+              "root_relative_max_joint": "ankle_L",
+              "root_relative_max_bone_step": 3.8434951755477056,
+              "root_relative_max_bone": "eye_target",
+              "root_relative_max_angle_degrees": 14.198186765366062,
+              "root_relative_max_joint_angle_degrees": 11.648399112509564
+            }
+          ]
+        },
+        {
+          "display_boundary": [
+            3474,
+            3475
+          ],
+          "baseline": [
+            {
+              "world_root_step": 0.9869946073990921,
+              "root_relative_max_joint_step": 2.4225075345516727,
+              "root_relative_max_joint": "ankle_L",
+              "root_relative_max_bone_step": 3.01351194883737,
+              "root_relative_max_bone": "eye_target",
+              "root_relative_max_angle_degrees": 7.104025113416114,
+              "root_relative_max_joint_angle_degrees": 7.043629747409591
+            },
+            {
+              "world_root_step": 0.9754161901832178,
+              "root_relative_max_joint_step": 2.3620170313473334,
+              "root_relative_max_joint": "ankle_L",
+              "root_relative_max_bone_step": 3.0065061855763466,
+              "root_relative_max_bone": "eye_target",
+              "root_relative_max_angle_degrees": 6.934316818509618,
+              "root_relative_max_joint_angle_degrees": 6.870506843845139
+            }
+          ],
+          "edited": [
+            {
+              "world_root_step": 0.9788719517591389,
+              "root_relative_max_joint_step": 3.676580001646914,
+              "root_relative_max_joint": "hand_L",
+              "root_relative_max_bone_step": 4.2062206974116085,
+              "root_relative_max_bone": "finger_middle_1_L",
+              "root_relative_max_angle_degrees": 18.28619223174445,
+              "root_relative_max_joint_angle_degrees": 11.718855186112895
+            },
+            {
+              "world_root_step": 0.9754161901832178,
+              "root_relative_max_joint_step": 3.705427316210717,
+              "root_relative_max_joint": "hand_L",
+              "root_relative_max_bone_step": 4.2396968918065046,
+              "root_relative_max_bone": "finger_middle_1_L",
+              "root_relative_max_angle_degrees": 18.42077893433687,
+              "root_relative_max_joint_angle_degrees": 11.830718635960892
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "demo_prediction": 1,
+  "run_timescale": 0.125,
+  "fps_limit": 30,
+  "frames_saved": 0,
+  "exact_sampler_time_verified": false,
+  "per_actor_complete_cohort": false,
+  "production_rule_applied": false,
+  "conversion_qualified": false,
+  "promoted": false
+}

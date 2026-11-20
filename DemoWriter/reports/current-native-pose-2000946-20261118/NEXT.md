@@ -1,3 +1,13 @@
+# r22 run-blend hold across two more transitions on CS2 2000948
+
+One test copy holds the preceding locomotion clips and weights at all ten audited r22 transitions. Readback verifies every edited recipe and unchanged non-target bits. Exactly ten delta packets change, all 768 events match, and all packets round-trip. Two native runs each of the unchanged and edited demos cover both pawn 143 windows with normal prediction, 30 FPS and 0.125×.
+
+At the AWP transition the edited step at 662–663 falls from 2.68–2.95 to 1.63–1.65 units. The next ankle step rises from 17.78–18.11 to 20.53–20.58 units. At the Tec-9 transition the edited step at 3466–3467 falls from 3.37–3.47 to 1.97–2.27 units. The next ankle step rises from 9.84–10.01 to 17.51–17.79 units. These results rule out applying the one-publication hold to every transition in this family.
+
+The AWP recipe next changes direction clips and adds a planted-foot clip. The Tec-9 recipe changes three samples from the knife bank to matching pistol directions and resets their normalized phase from 20121 to 1024 at publication 3467. The full r22 census finds two such same-direction bank changes and only one with the same grounded source weapon on both packets. The next causal comparison should vary clip bank and phase separately while preserving the overlay and weapon. Four owned sessions closed and restored settings with zero frames saved. Thirty-six focused tests passed. See `R22_RUN_BLEND_COHORT_2000948.json`.
+
+---
+
 # r22 run-to-idle publication on CS2 2000948
 
 Holding the preceding run blend at publication 456 changes two clip indices and two weights. The sample phase, task topology, slot and recipe clock stay the same. The resident readback checks the full recipe, and the wire audit limits changes to one packet. All 768 events and the full packet round-trip pass.
