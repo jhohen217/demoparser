@@ -1,0 +1,120 @@
+{
+  "schema": "native-weapon-identity-schema.2000948.v1",
+  "producer": {
+    "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\port\\prove_weapon_identity_2000948_v1.py",
+    "bytes": 1552,
+    "sha256": "59B70B3A77AB88403BC9F969CBE00259AE9F157C13E7EC3BE9FCB823F7431118"
+  },
+  "previous_profile": {
+    "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\profiles\\weapon_identity_2000947.json",
+    "bytes": 3847,
+    "sha256": "AA86DF6B6BA6DC6A6607C62F11E3579D37BF638655B532A4E17F8D03A300C976"
+  },
+  "client": {
+    "path": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\bin\\win64\\client.dll",
+    "bytes": 39143064,
+    "sha256": "07103341BC9E0AE2C596B2929075C5094CB397D7E370EA00986C720ED72414E1"
+  },
+  "classes": {
+    "C_BaseEntity": {
+      "class_record_rva": "0x21e8f80",
+      "size": 1536,
+      "field_count": 82,
+      "fields": [
+        {
+          "name": "m_nSubclassID",
+          "offset": 896,
+          "hex": "0x380",
+          "field_record_rva": "0x21e7990",
+          "raw_record": "3815b18101000000000000000000000080030000000000000000000000000000"
+        }
+      ]
+    },
+    "C_EconEntity": {
+      "class_record_rva": "0x2247720",
+      "size": 6424,
+      "field_count": 20,
+      "fields": [
+        {
+          "name": "m_bAttributesInitialized",
+          "offset": 4744,
+          "hex": "0x1288",
+          "field_record_rva": "0x2248450",
+          "raw_record": "404eca810100000010000000000000f088120000000000000000000000000000"
+        },
+        {
+          "name": "m_AttributeManager",
+          "offset": 4752,
+          "hex": "0x1290",
+          "field_record_rva": "0x2248470",
+          "raw_record": "005bc98101000000000000000000000090120000000000000000000000000000"
+        },
+        {
+          "name": "m_nFallbackPaintKit",
+          "offset": 6312,
+          "hex": "0x18a8",
+          "field_record_rva": "0x22484d0",
+          "raw_record": "6893d081010000000a000000000000f0a8180000000000000000000000000000"
+        },
+        {
+          "name": "m_nFallbackSeed",
+          "offset": 6316,
+          "hex": "0x18ac",
+          "field_record_rva": "0x22484f0",
+          "raw_record": "8093d081010000000a000000000000f0ac180000000000000000000000000000"
+        },
+        {
+          "name": "m_flFallbackWear",
+          "offset": 6320,
+          "hex": "0x18b0",
+          "field_record_rva": "0x2248510",
+          "raw_record": "9093d081010000000e000000000000f0b0180000000000000000000000000000"
+        },
+        {
+          "name": "m_nFallbackStatTrak",
+          "offset": 6324,
+          "hex": "0x18b4",
+          "field_record_rva": "0x2248530",
+          "raw_record": "a893d081010000000a000000000000f0b4180000000000000000000000000000"
+        }
+      ]
+    },
+    "C_AttributeContainer": {
+      "class_record_rva": "0x2247b60",
+      "size": 1552,
+      "field_count": 3,
+      "fields": [
+        {
+          "name": "m_Item",
+          "offset": 80,
+          "hex": "0x50",
+          "field_record_rva": "0x2247af0",
+          "raw_record": "2077d08101000000000000000000000050000000000000000000000000000000"
+        }
+      ]
+    },
+    "C_EconItemView": {
+      "class_record_rva": "0x224a030",
+      "size": 1456,
+      "field_count": 31,
+      "fields": [
+        {
+          "name": "m_iItemDefinitionIndex",
+          "offset": 442,
+          "hex": "0x1ba",
+          "field_record_rva": "0x2249d00",
+          "raw_record": "d07ad181010000000000000000000000ba010000000000000000000000000000"
+        },
+        {
+          "name": "m_bInitialized",
+          "offset": 488,
+          "hex": "0x1e8",
+          "field_record_rva": "0x2249e00",
+          "raw_record": "687bd1810100000010000000000000f0e8010000000000000000000000000000"
+        }
+      ]
+    }
+  },
+  "native_execution": false,
+  "capture_admitted": false
+}

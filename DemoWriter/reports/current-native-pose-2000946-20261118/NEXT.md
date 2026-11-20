@@ -1,3 +1,15 @@
+# Independent Nuke playback and stored model audit on CS2 2000948
+
+The independent match passes through the external upgrader workflow after resuming from its verified class-baseline checkpoint. Two repairs extend the public route to this recording. The first rewrites 18 of its 20 network baseline updates through the same typed model editor used for stored snapshots. All 20 update identities and their order survive. The second repairs 13 stored `CFuncBrush` model copies whose old registration had already been renamed. The final independent audit reads 815 stored baseline records and finds zero unresolved model handles in the checked archives. A fresh r22 run reproduces its established candidate byte for byte with both changes.
+
+The final independent candidate passes packet verification and full-packet roundtrip, preserves all 19,885 events, reaches EOF at 16× and passes nine seek-and-resume checks plus four exact paused seeks on 2000948. The two logs drop from 96 to the same six resource warning paths with no new paths. The structural light-probe field check passes. Native lighting and draw submission remain open.
+
+Source and candidate resident fields agree at 35 exact held-weapon points. At the two native probe labels, with `cl_demo_predict 1`, the held model and item agree in both camera modes. The M9 Bayonet at 17907 uses item 508 and its matching HUD proxy is parented to the arms. The AWP at 54567 uses item 9 and its matching HUD proxy still parents to the held weapon. The AWP's world weapon root is 0.000122 units from the pawn's weapon anchor at that label. The first-person parent difference needs its own repair and render validation.
+
+All owned clients closed and saved no frames. Cleanup returned 2,560,278,528 bytes from 15 intermediate paths and retains the originals, final candidates, independent class-baseline checkpoint and compact receipts. Fifty-six focused upgrader tests and twelve source-probe tests passed. Evidence is in `INDEPENDENT_NUKE_UPGRADER_2000948.json`. Both candidates await promotion. The goal remains active for the independent AWP presentation, broader weapon and full animation-seam checks, and lighting.
+
+---
+
 # r22 AWP HUD links on CS2 2000948
 
 On the repaired public r22 output, the AWP HUD proxy is parented to the HUD arms at the switch tick 624 and again at 636. Both first-person and chase observations pass on each tick. The separately recorded SAS AWP control has the same parent roles on both control ticks and in both cameras. Both recordings have three typed HUD weapon scenes and exactly one matches the held AWP. Those scene counts leave draw submission and third-person weapon alignment open.
