@@ -6,11 +6,13 @@ from fractions import Fraction
 import hashlib
 import json
 from pathlib import Path
+import re
 import subprocess
 
 from .animtask_context_codec_2000943_v1 import decode, encode_fields
 from .build_grounded_bank_phase_carry_v1 import phase_byte_writes
 from .build_phase_carry_window_v1 import audit_window
+from .build_r22_jump_handoff_probes_v1 import edit
 from .build_r22_running_phase_carry_probe_v1 import AWP, PAWN, SERIAL, TAKEOFF, read_recipe
 from .current_capture_2000938 import destination_dockcase_v1 as io
 from .current_toolset_v1 import Toolset
@@ -23,6 +25,7 @@ from .task_resource_index_map_v2 import DEFAULT_PROFILE, ResourceIndexMap
 
 
 JUMP_BODY = ('jump_n_rifle', 'jump_e_rifle')
+BODY_CLIP = re.compile(r'jump_(?:n|ne|e|se|s|sw|w|nw|stand)_rifle')
 JUMP_START = 'jump_additive_start_rifle'
 SATURATED = 65535
 STOP = 4000
@@ -57,6 +60,73 @@ def retime(recipe, clips, offsets, context):
     io.require(changes and difference and not difference & ~mask and len(output) == len(payload)
                and decode(topology, output, context)['payload'] == stream, 'Only jump sampler clocks may change')
     return output, changes
+
+
+def jump_blend_fields(recipe, clips, context):
+    """Find the rising whole-body blend and the direct jump-start additive."""
+    topology, payload, _, fields = recipe
+    tasks = decode(topology, payload, context)['tasks']
+    start, = (index for index, clip in clips.items() if clip == JUMP_START)
+
+    def weight(task):
+        key = f"task{task['index']}.blend"
+        io.require(fields[key+'.has_mask']['raw'] == 0, 'Jump mix must be unmasked')
+        return fields[key+'.weight_raw8']
+
+    nested = [task for task in tasks if task['type_id'] == 7 and task['dependencies'][1:] == [start]]
+    if nested:
+        mix, = nested
+        io.require(weight(mix)['raw'] == 255, 'Outgoing landing branch must already be bypassed')
+        start = mix['index']
+    additive, = (task for task in tasks if task['type_id'] == 8 and task['dependencies'][1:] == [start])
+    selected = {'additive': weight(additive)}
+    jump_subtrees, contains_jump = set(), set()
+    for task in tasks:
+        index, dependencies = task['index'], task['dependencies']
+        if task['type_id'] == 1 and BODY_CLIP.fullmatch(clips[index]):
+            jump_subtrees.add(index)
+            contains_jump.add(index)
+        if task['type_id'] == 7:
+            left, right = dependencies
+            if left in jump_subtrees and right in jump_subtrees:
+                jump_subtrees.add(index)
+            elif left not in contains_jump and right in jump_subtrees:
+                io.require('body' not in selected, 'One ground-to-jump blend required')
+                selected['body'] = weight(task)
+        if contains_jump.intersection(dependencies):
+            contains_jump.add(index)
+    return selected
+
+
+def shifted_blend(weight, previous, fraction):
+    io.require(0 <= previous <= weight <= 255 and 0 < fraction < 1,
+               'One observed increasing blend interval required')
+    return round(weight - (weight-previous)*fraction)
+
+
+def time_blends(recipe, clips, prior, fraction, tick, context):
+    topology, payload, _, _ = recipe
+    targets = jump_blend_fields(recipe, clips, context)
+    io.require(('body' in targets) == (tick < TAKEOFF+6), 'Expected six published whole-body jump weights')
+    if tick == TAKEOFF+6:
+        # The source body has exited. Its last observed step must still
+        # reach full weight before the topology drops the ground branch.
+        penultimate, last = prior['body']
+        next_full = last + (last-penultimate)*(1-fraction)
+        io.require(next_full >= 255, 'Delayed body fade must complete before the ground branch exits')
+    changes = []
+    for name, field in targets.items():
+        raw = field['raw']
+        previous = prior.get(name, (0, 0))[1]
+        value = shifted_blend(raw, previous, fraction)
+        prior[name] = (previous, raw)
+        if raw == value:
+            continue
+        stream = decode(topology, payload, context)['payload']
+        fields = {cell['name']: cell for cell in stream['fields']}
+        payload, change = edit((topology, payload, stream, fields), fields[field['name']], value, context)
+        changes.append(dict(change, blend=name))
+    return payload, changes
 
 
 def source_press(source, witness):
@@ -102,6 +172,8 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     for name in ('direct-jump-build', 'source-commands', 'out'):
         parser.add_argument('--'+name, type=Path, required=True)
+    parser.add_argument('--time-blends', action='store_true',
+                        help='Test the same source clock on the body and additive fade weights')
     args = parser.parse_args(argv)
     fresh_directory(args.out)
     direct_ref, direct = io.document(args.direct_jump_build)
@@ -149,11 +221,14 @@ def main(argv=None):
     offsets = jump_offsets(fraction, first_clocks)
     before, after, writes, changes, previous_bytes = [], [], [], [], set()
     previous_clocks = {}
+    prior_blends = {}
     for row, (recipe, clips) in zip(rows[1:], recipes[1:], strict=True):
         tick = int(row['tick'])
         topology, payload, _, fields = recipe
         identity = dict(tick=tick, pawn=PAWN, serial=SERIAL, slot=int(row['slot']), topology=topology)
         if tick == STOP:
+            io.require(not args.time_blends or prior_blends.get('additive') == (255, 255),
+                       'The delayed additive fade must finish before the clock release')
             live = {name: fields[f'task{i}.sample.normalized_time_raw16']['raw']
                     for i, name in clips.items() if name in offsets}
             io.require(live.keys() == {JUMP_START} and live[JUMP_START] == SATURATED
@@ -161,13 +236,29 @@ def main(argv=None):
                        'The delayed jump-start clock must also reach saturation at release')
             edited = payload
         else:
-            edited, edits = retime(recipe, clips, offsets, context)
-            io.require(any(change['clip'] == JUMP_START for change in edits), 'Continuous jump-start clock required')
+            timing_offsets = offsets
+            if args.time_blends:
+                # Direction choices can change mid-air. Apply the same clock
+                # offset to all clips sampling that shared body phase.
+                timing_offsets = dict(offsets, **{name: offsets[JUMP_BODY[0]] for name in clips.values()
+                                                 if BODY_CLIP.fullmatch(name)})
+            edited, edits = retime(recipe, clips, timing_offsets, context)
+            clocks = {}
+            for change in edits:
+                name, raw = change['clip'], change['raw']
+                if args.time_blends and BODY_CLIP.fullmatch(name):
+                    name = JUMP_BODY[0]
+                io.require(clocks.setdefault(name, raw) == raw, 'Each sampler family must share one clock')
+            io.require(JUMP_START in clocks, 'Continuous jump-start clock required')
             if tick != TAKEOFF:
-                io.require(all(change['clip'] in previous_clocks
-                               and abs(change['raw']-previous_clocks[change['clip']]-first_clocks[change['clip']]) <= 2
-                               for change in edits), 'Jump samplers must retain their recorded cadence before saturation')
-            previous_clocks = {change['clip']: change['raw'] for change in edits}
+                io.require(all(name in previous_clocks and abs(raw-previous_clocks[name]-first_clocks[name]) <= 2
+                               for name, raw in clocks.items()), 'Jump samplers must retain their recorded cadence before saturation')
+            previous_clocks = clocks
+            if args.time_blends and prior_blends.get('additive') != (255, 255):
+                stream = decode(topology, edited, context)['payload']
+                timed_recipe = (topology, edited, stream, {field['name']: field for field in stream['fields']})
+                edited, blend_edits = time_blends(timed_recipe, clips, prior_blends, fraction, tick, context)
+                edits.extend(blend_edits)
             changes.append(dict(tick=tick, fields=edits))
         cells, previous_bytes = phase_byte_writes(payload, edited, previous_bytes)
         writes.extend(dict(tick=tick, entity_index=PAWN, class_id=class_id, serial=SERIAL,
@@ -187,6 +278,8 @@ def main(argv=None):
                   source=direct['source'], parent=parent_ref, candidate=pin_demo(candidate), checks=checks,
                   first=TAKEOFF, stop=STOP, source_server_tick=server, jump_press=float(fraction), offsets=offsets,
                   changes=changes, schedule=io.pin(schedule_path), temporary_pose=io.pin(export), diagnostic_only=True)
+    if args.time_blends:
+        report['time_blends'] = True
     target = args.out/'result.json'
     with target.open('x', encoding='utf-8') as stream:
         json.dump(report, stream, indent=2, allow_nan=False)

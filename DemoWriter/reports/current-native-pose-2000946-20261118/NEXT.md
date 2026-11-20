@@ -1,3 +1,16 @@
+# Source-timed r22 AWP jump blends
+
+The new mode interpolates the existing whole-body jump blend and direct jump-start additive at the original press time, 17/64 into label 3962. The first recorded weights change from 40 to 29 and from 20 to 15. The delayed body fade still completes before the ground branch exits. The additive crosses its original plateau at the next label. All sampled jump directions, including later stand and west clips, inherit the shared offset. Other blends, task topology and events remain intact.
+
+Both 63-label runs pass all ten frozen checks. The takeoff step drops from 4.213 units on the direct-jump reference and 4.187–4.192 with clocks alone to 3.280–3.301 with the new weights. Timing around the later body clip exit, additive saturation and next landing stays within the original limits. The same held AWP stays on its world attachment across the observed labels, with at most 0.0021 units and 0.0044 degrees between weapon root and the pawn weapon anchor.
+
+The offline audit finds 38 intended changed delta packets, all 8,034 complementary writes and all 768 events preserved, and 6,578 exact packet round-trips. Thirty-seven focused tests passed. The native and build receipts are under `D:/demoparser/.scratch/demo-upgrader/r22-fractional-jump-blends-2000948-v1`.
+
+The exact output plays to the end at 1× on installed build 2000948 in 103.1 seconds. It passes ten seek-and-resume checks and a separate ten-label exact paused seek pass, including the jump, phase exits, landing and a late label. Both playback runs and both pose runs closed cleanly and saved zero frames. The sampler-only invocation still reproduces its previous demo and schedule byte for byte. Three temporary demos and three exports totaling 58,968,874 bytes were removed, and the tested candidate stays on Dockcase for broader qualification. The full and exact seek receipts are pinned in `retired-exports.json`.
+
+The stock diagonal recording contains six decoded jump commands on the six takeoff labels. All six have a press fraction of zero, so matched fractional stock parity remains open. The other four r22 AWP takeoffs have generic/crouch starts or blends that still include an outgoing landing layer. They require separate admission before these timing rules can be applied more broadly. See `stock-jump-inputs.json` and `held-out-awp-recipe-shapes.json`.
+
+
 # r22 source-timed AWP jump sampler clocks
 
 The original user command records the jump press at fraction 0.265625 of label 3962. Its executed server tick is 140629, matching the source packet where the pawn leaves the ground. The previous command has no held jump or press edge. This gives an exact input timestamp even though the entity fields lack a jump fraction. A roster scan finds five living, held-AWP takeoffs with a first rise above one unit. All five have a decoded press at the same packet and server tick, with fractions ranging from 0.046875 to 0.546875.
