@@ -27,6 +27,17 @@
       "proof_sha256": "7C316F33FE3C923CA3B07E802ED03CE91EC25C8EB02E83EAF923CB9D71B3F7BA",
       "exact_ticks": 1605
     },
+    "weapon_knife_push": {
+      "item": 516,
+      "intents": ["primary_hit", "secondary_miss"],
+      "attack_groups": {
+        "primary_hit": {"attack_id": "attack_knife_lighthit", "attack_seconds": 1.1332999467849731},
+        "secondary_miss": {"attack_id": "attack_knife_heavymiss", "attack_seconds": 0.7666999697685242}
+      },
+      "source_sha256": "768934A9BA358F94C20F545DC454353D2C8A35BB04FF19389CFF1FB65FE1DC48",
+      "proof_sha256": "8DDC331C7CBAF503683B1E54791941022F54272540C6758DC12BDD27F0F18C38",
+      "exact_ticks": 994
+    },
     "weapon_knife_canis": {
       "item": 518,
       "intents": ["primary_miss", "secondary_miss"],

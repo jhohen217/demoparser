@@ -54,22 +54,63 @@ def idle_limit(graph,idle,completion,interval,action_scale):
     return completion+math.ceil((idle['m_flDuration']-events[0]['m_flTimeValueSeconds'])/(interval*action_scale))
 
 
-def attack_profile(graph, clips):
+def typed_attack_clips(nodes, states, attack_id):
+    """Resolve the attack type through both alternating slash states."""
+    def linked(index, kind=None):
+        if type(index) is not int or not 0 <= index < len(nodes):
+            raise ValueError('Knife attack node index is unresolved')
+        path, node = nodes[index]
+        if node['m_nNodeIdx'] != index or (kind is not None and node['_class'] != kind):
+            raise ValueError('Knife attack node type is unresolved')
+        return path, node
+
+    choices = []
+    for state in states:
+        _, machine = linked(state['m_nChildNodeIdx'], 'CNmStateMachineNode::CDefinition')
+        branches = []
+        for entry in machine['m_stateDefinitions']:
+            if entry['m_nEntryConditionNodeIdx'] == -1:
+                continue
+            _, condition = linked(entry['m_nEntryConditionNodeIdx'], 'CNmIDComparisonNode::CDefinition')
+            if condition['m_comparison'] != 'Matches' or attack_id not in condition['m_comparisionIDs']:
+                continue
+            path, _ = linked(condition['m_nInputValueNodeIdx'], 'CNmControlParameterIDNode::CDefinition')
+            if path == 'attack_type':
+                branches.append(entry['m_nStateNodeIdx'])
+        if len(branches) != 1:
+            raise ValueError('One compiled knife branch required for '+attack_id)
+        _, branch = linked(branches[0], 'CNmStateNode::CDefinition')
+        path, child = linked(branch['m_nChildNodeIdx'])
+        if child['_class'] == 'CNmParameterizedSelectorNode::CDefinition':
+            parameter, _ = linked(child['m_parameterNodeIdx'], 'CNmControlParameterFloatNode::CDefinition')
+            if parameter != 'attack_variation' or not child['m_optionNodeIndices']:
+                raise ValueError('Knife attack variation is unresolved')
+            choices.extend(linked(i, 'CNmClipNode::CDefinition') for i in child['m_optionNodeIndices'])
+        elif child['_class'] == 'CNmClipNode::CDefinition':
+            choices.append((path, child))
+        else:
+            raise ValueError('Knife attack clip selector is unresolved')
+    return choices
+
+
+def attack_profile(graph, clips, *, attack_id=None):
     nodes = list(zip(graph['m_nodePaths'], graph['m_nodes']))
     def node(path):
         found = [n for p, n in nodes if p == path]
         if len(found) != 1:
             raise ValueError('One compiled knife state or transition required: '+path)
         return found[0]
-    choices = [(p, n) for p, n in nodes if p.startswith('actions/Attack/')
-               and n['_class'] == 'CNmClipNode::CDefinition' and n['m_nDataSlotIdx'] >= 0]
+    states = [node('actions/Attack/SM/KnifeSlashOptions'+str(i)) for i in (0, 1)]
+    choices = (typed_attack_clips(nodes, states, attack_id) if attack_id else
+               [(p, n) for p, n in nodes if p.startswith('actions/Attack/')
+                and n['_class'] == 'CNmClipNode::CDefinition' and n['m_nDataSlotIdx'] >= 0])
     if not choices:
         raise ValueError('No installed knife attack clips')
     signatures = []
     resources = set()
     for path, clip_node in choices:
         index = clip_node['m_nDataSlotIdx']
-        if (type(index) is not int or index >= len(graph['m_resources'])
+        if (type(index) is not int or not 0 <= index < len(graph['m_resources'])
                 or clip_node['m_flSpeedMultiplier'] != 1 or clip_node['m_nStartSyncEventOffset'] != 0
                 or clip_node['m_nResetTimeValueNodeIdx'] != -1
                 or clip_node['m_nPlayInReverseValueNodeIdx'] != -1 or clip_node['m_bAllowLooping']):
@@ -83,7 +124,6 @@ def attack_profile(graph, clips):
         resources.add(resource)
     if any(value != signatures[0] for value in signatures):
         raise ValueError('Knife attack choices have different timing signatures')
-    states = [node('actions/Attack/SM/KnifeSlashOptions'+str(i)) for i in (0, 1)]
     for state in states:
         events = state['m_timedRemainingEvents']
         if (state['_class'] != 'CNmStateNode::CDefinition'
@@ -109,9 +149,11 @@ class KnifeAttackClock:
         io.require(intent in INTENT_STATES, 'An explicit knife attack intent is required')
         evidence = None if weapon in ('weapon_knife', 'weapon_knife_t') else certified_economy_attack(bank,weapon,intent)
         root, graph, clips = bank.weapon(weapon)
-        self.profile = attack_profile(graph, clips)
+        group = evidence.get('attack_groups', {}).get(intent) if evidence is not None else None
+        self.profile = attack_profile(graph, clips, attack_id=group['attack_id'] if group else None)
         if evidence is not None:
-            io.require(self.profile['attack']['m_flDuration'] == evidence['attack_seconds'],
+            expected_seconds = group['attack_seconds'] if group else evidence['attack_seconds']
+            io.require(self.profile['attack']['m_flDuration'] == expected_seconds,
                        'Economy knife attack timing differs from the native control')
         self.state = INTENT_STATES[intent]
         self.clock = DrawIdleClock(root, graph, self.profile['attack'], self.profile['idle'],

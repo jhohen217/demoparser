@@ -33,6 +33,35 @@ class KnifeAttackTimingTests(unittest.TestCase):
         clips['b']['m_flDuration']=.8
         with self.assertRaisesRegex(ValueError,'different timing signatures'):attack_profile(graph,clips)
 
+    def test_compiled_attack_types_select_independent_timing_groups(self):
+        graph, clips = fixture()
+        nodes, paths = graph['m_nodes'], graph['m_nodePaths']
+        for index, value in enumerate(nodes):
+            value['m_nNodeIdx'] = index
+
+        def add(path, kind, **fields):
+            index = len(nodes)
+            paths.append(path)
+            nodes.append(dict(fields, _class=kind, m_nNodeIdx=index))
+            return index
+
+        parameter = add('attack_type', 'CNmControlParameterIDNode::CDefinition')
+        entries = []
+        for token, clip_index in (('light', 0), ('heavy', 2)):
+            check = add(token+'/condition', 'CNmIDComparisonNode::CDefinition',
+                        m_nInputValueNodeIdx=parameter, m_comparison='Matches', m_comparisionIDs=[token])
+            state = add(token+'/state', 'CNmStateNode::CDefinition', m_nChildNodeIdx=clip_index)
+            entries.append(dict(m_nStateNodeIdx=state, m_nEntryConditionNodeIdx=check))
+        for slot in (1, 3):
+            nodes[slot]['m_nChildNodeIdx'] = add(str(slot)+'/machine', 'CNmStateMachineNode::CDefinition',
+                                                m_stateDefinitions=entries)
+        clips['b']['m_flDuration'] = .8
+        self.assertEqual(attack_profile(graph, clips, attack_id='light')['timing_equivalent_resources'], ['a'])
+        self.assertEqual(attack_profile(graph, clips, attack_id='heavy')['attack']['m_flDuration'], .8)
+        paths[parameter] = 'other_parameter'
+        with self.assertRaisesRegex(ValueError, 'One compiled knife branch'):
+            attack_profile(graph, clips, attack_id='light')
+
     def test_offset_speed_and_reset_parameters_cannot_be_ignored(self):
         for key,value in (('m_nStartSyncEventOffset',1),('m_flSpeedMultiplier',2),
                           ('m_nResetTimeValueNodeIdx',7),('m_bAllowLooping',True)):

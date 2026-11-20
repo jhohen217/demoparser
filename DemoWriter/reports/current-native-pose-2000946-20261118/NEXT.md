@@ -4,7 +4,9 @@ The independent v3 demo applies timing at 1,209,436 observed living actor-ticks.
 
 The old match records ten ordered spawn, equip and knife pickup sequences at tick zero. The ordinary packet and checkpoint agree with the held knife and owner recorded at tick two. On current CS2, separate CT and T stock-knife recordings each match all 1,000 vectors and gameplay states when the draw first evaluates one tick after spawn. The gameplay timestamp begins at the spawn packet itself.
 
-The v4 trace applies the stock rule to five exact knife generations. It adds 11,197 observed actor-ticks and preserves every previously built row. Coverage is 1,220,633 of 1,258,879 observed living actor-ticks, or 96.96%. See `KNIFE_SPAWN_OPENING_2000948.json`. The v4 demo write and native playback tests are pending. Economy-knife spawn timing and continuous body, attachment and lighting checks remain open.
+The v4 trace applies the stock rule to five exact knife generations. It adds 11,197 observed actor-ticks and preserves every previously built row. Coverage is 1,220,633 of 1,258,879 observed living actor-ticks, or 96.96%. See `KNIFE_SPAWN_OPENING_2000948.json`. The v4 demo has been written and all 188,282 packets round-trip. Full resident readback and native playback tests are pending. Economy-knife spawn timing and continuous body, attachment and lighting checks remain open.
+
+The Shadow Daggers clock now follows the compiled attack-type selector through both alternating slash states. The production builder matches all 994 vectors and gameplay states in the recorded four primary world hits and four secondary misses. The v5 trace adds 533 observed ticks for pawn 769 from tick 6372 and preserves every previously built observed row. It covers 1,221,166 of 1,258,879 observed living actor-ticks, or 97.00%. The Bowie spawn control equipped the stock CT knife despite the server setting. See `SHADOW_DAGGERS_TIMING_2000948.json`.
 
 ---
 

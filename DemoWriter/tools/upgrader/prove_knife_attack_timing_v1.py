@@ -142,7 +142,8 @@ def prove(reference, bank,*,idle_control=False,economy_item=None):
         idle_control=idle_control,idle_events=list(idle_events.values()),
         gap_ticks=gaps,whole_scored_window_qualified=not gaps,
         native_recipe_bytes_used_as_inputs=False, native_gameplay_state_used_as_input=False,
-        source_input_to_net_tick_lag=lag, clip_choice_resolved=False, miss_only_control=not damage,
+        source_input_to_net_tick_lag=lag, clip_choice_resolved=False,
+        miss_only_control=all(action.endswith('_miss') for action in actions.values()),
         source_knife_damage=damage,frames_saved=0)
 
 

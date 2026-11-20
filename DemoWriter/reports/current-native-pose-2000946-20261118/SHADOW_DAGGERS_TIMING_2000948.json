@@ -1,0 +1,34 @@
+{
+  "schema": "shadow-daggers-source-timing-validation.2000948.v1",
+  "production_clock_proof": {
+    "path": "D:/demoparser/.scratch/demo-upgrader/economy-knife-516-production-proof-2000948-v2/proof.json",
+    "sha256": "3C65B357636D53C76E255C307AA7DDEB4BBF1DB664242BDF250C01E678715D2E",
+    "item": 516,
+    "primary_world_hits": 4,
+    "secondary_misses": 4,
+    "exact_vectors": 994,
+    "exact_gameplay_states": 994
+  },
+  "independent_trace_comparison": {
+    "path": "D:/demoparser/.scratch/demo-upgrader/independent-shadow-daggers-comparison-2000948-v1.json",
+    "sha256": "C5C7C0AF8FE2931DDC6A881FFE102BF2B4AF3EE14C6EF50FC1E32C91DF5B4E4B",
+    "first_recovered_tick": 6372,
+    "pawn": 769,
+    "observed_actor_ticks_recovered": 533,
+    "previously_constructed_observed_rows_changed": 0,
+    "available_observed_living_actor_ticks": 1258879,
+    "constructed_observed_living_actor_ticks": 1221166,
+    "remaining_observed_living_actor_tick_gaps": 37713
+  },
+  "bowie_spawn_negative_control": {
+    "path": "D:/demoparser/.scratch/demo-upgrader/spawn-knife-bowie-opening-2000948-v1/result.json",
+    "sha256": "3F5036E4C48BBBB75696F19317F941680119EAA2601A78D9D4C14E3D2DF426FD",
+    "server_melee_readback": "weapon_knife_survival_bowie",
+    "actual_spawn_model": "weapons/models/knife/knife_default_ct/weapon_knife_default_ct.vmdl",
+    "owned_exit_code": 0,
+    "frames_saved": 0
+  },
+  "focused_tests": 72,
+  "scope": "The production clock scores the recorded attack types and first idle variation. The independent v5 trace has packet-level timing coverage. Economy spawn clocks, player-hit fidelity and native evaluation of the v5 output remain open.",
+  "promoted": false
+}
