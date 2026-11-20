@@ -1,3 +1,13 @@
+# r22 loaded model bindings on CS2 2000948
+
+The public upgrader's repaired r22 candidate passes the paired native scene census at exact paused labels 64, 1549, 3502, 3841 and 6200. Across 2,238 model-scene observations, all non-null model bindings are named and resolved. There are zero `error.vmdl` names, anonymous or error-mask bindings, named unbound scenes, name mismatches, invalid bone counts or reader refusals. The same basic reader also captures both exact poses in the separate genuine control at labels 1967 and 1998.
+
+The port checks the loaded client, entity-system witness, observer enum and resource bindings. The resource module is byte-identical to the previous build. Moving the two client resource globals required 22 and 19 agreeing static references respectively. Two diagnostic attempts exposed an omitted census call and a duplicate Windows structure type. The closed attempts are recorded, and the corrected runner requires the complete census to pass. Sixteen focused harness tests passed, and all owned clients closed and restored their settings without saving frames.
+
+Evidence is in `R22_NATIVE_SCENE_BINDINGS_2000948.json`. The result covers loaded model references at those five labels. Whole-match rendering, black-prop lighting, first-person weapon attachment and pose history still need validation. The goal stays active.
+
+---
+
 # r22 precache and stored-model repair on CS2 2000948
 
 The Nuke 14055/10231 route in `upgrade_demo.py --external-upgrader` now checks model and effect usage before editing legacy precaches. It redirects 65 weapon and eight window registrations to installed counterparts and removes 22 obsolete model registrations, one unused casing registration and one unused map script registration. The original startup class repair still covers 14 r22 classes. A separate scan of network baseline creates and later snapshots found 16 additional stored model variants across 18 copies. Typed repair updates those model fields and preserves the other decoded fields. The independent storage readback checked 166 baseline records and found zero unresolved model handles in the four checked archives.

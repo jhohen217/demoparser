@@ -1,0 +1,204 @@
+{
+  "schema": "r22-public-native-scene-binding.2000948.v1",
+  "candidate": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-upgrade-demo-precache-integration-2000948-v1\\candidate.dem",
+    "bytes": 13435298,
+    "sha256": "8B0418F0C304AFAC87648DDBFBD8AF0DE2CB57A9A5CD539C556DF8B7428C5C72"
+  },
+  "pose_control": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\basic-pose-port-2000948-v1\\result.json",
+    "bytes": 131827,
+    "sha256": "CB2E1FB89AB04D398E77A986001C5CDFB3010DBB104F5B1380C5A91FA0977169"
+  },
+  "native_census": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-precached-scene-binding-2000948-v3\\result.json",
+    "bytes": 8859823,
+    "sha256": "AB21D7E041A8743F8F8C71BFBF9619677DAA51C92E3C00F1D4B7CDC2979026CC"
+  },
+  "census_audit": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-precached-scene-binding-2000948-v3\\scene-audit.json",
+    "bytes": 3451,
+    "sha256": "C1DFB1A95AAD07BE66D81976E9D901796EBC4D5E213C9D4C8353F5D82249FD57"
+  },
+  "current_modules": {
+    "engine2.dll": {
+      "base": 140725391261696,
+      "image_size": 10526720,
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\bin\\win64\\engine2.dll",
+      "bytes": 7457432,
+      "sha256": "EDB6AB58C84727CE6F1EC0EDBFFD8155C16BEBEB4EC641449A7EAB5D83DFEA0E"
+    },
+    "client.dll": {
+      "base": 140725062336512,
+      "image_size": 43573248,
+      "path": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\bin\\win64\\client.dll",
+      "bytes": 39143064,
+      "sha256": "07103341BC9E0AE2C596B2929075C5094CB397D7E370EA00986C720ED72414E1"
+    }
+  },
+  "static_port": {
+    "entity_resource_witnesses": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\readonly-locator-port-2000948-v1\\entity-resource-witnesses.json",
+      "bytes": 10546,
+      "sha256": "A0358E10D3A161EE012150B50BA3D82DFC4B6C19718C962957CD841F9DE82A10"
+    },
+    "initial_basic_reader_lineage": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\readonly-locator-port-2000948-v1\\basic-reader-source-lineage.json",
+      "bytes": 4862,
+      "sha256": "7082348DD3F3ED31A1EBA0B8BE617C58D9129CFE470CF75D0FC339FB7347A763"
+    }
+  },
+  "exact_labels": [
+    64,
+    1549,
+    3502,
+    3841,
+    6200
+  ],
+  "native_census_audit": {
+    "role": "candidate",
+    "session_pass": true,
+    "samples": [
+      {
+        "requested_tick": 64,
+        "actual_paused_label": 64,
+        "census_present": true,
+        "paired_equal": true,
+        "entity_records_examined": 955,
+        "base_entity_roots": 955,
+        "scenes_visited": 955,
+        "model_scenes": 407,
+        "unique_bindings": 95,
+        "named_bindings": 95,
+        "unresolved_bindings": [],
+        "anonymous_or_error_bindings": [],
+        "explicit_error_names": [],
+        "named_unbound_scenes": [],
+        "declared_resolved_name_mismatches": [],
+        "invalid_model_bone_counts": [],
+        "refusal_count": 0,
+        "refusals": [],
+        "passed": true
+      },
+      {
+        "requested_tick": 1549,
+        "actual_paused_label": 1549,
+        "census_present": true,
+        "paired_equal": true,
+        "entity_records_examined": 1000,
+        "base_entity_roots": 1000,
+        "scenes_visited": 1000,
+        "model_scenes": 451,
+        "unique_bindings": 100,
+        "named_bindings": 100,
+        "unresolved_bindings": [],
+        "anonymous_or_error_bindings": [],
+        "explicit_error_names": [],
+        "named_unbound_scenes": [],
+        "declared_resolved_name_mismatches": [],
+        "invalid_model_bone_counts": [],
+        "refusal_count": 0,
+        "refusals": [],
+        "passed": true
+      },
+      {
+        "requested_tick": 3502,
+        "actual_paused_label": 3502,
+        "census_present": true,
+        "paired_equal": true,
+        "entity_records_examined": 1041,
+        "base_entity_roots": 1041,
+        "scenes_visited": 1041,
+        "model_scenes": 493,
+        "unique_bindings": 102,
+        "named_bindings": 102,
+        "unresolved_bindings": [],
+        "anonymous_or_error_bindings": [],
+        "explicit_error_names": [],
+        "named_unbound_scenes": [],
+        "declared_resolved_name_mismatches": [],
+        "invalid_model_bone_counts": [],
+        "refusal_count": 0,
+        "refusals": [],
+        "passed": true
+      },
+      {
+        "requested_tick": 3841,
+        "actual_paused_label": 3841,
+        "census_present": true,
+        "paired_equal": true,
+        "entity_records_examined": 1004,
+        "base_entity_roots": 1004,
+        "scenes_visited": 1004,
+        "model_scenes": 456,
+        "unique_bindings": 100,
+        "named_bindings": 100,
+        "unresolved_bindings": [],
+        "anonymous_or_error_bindings": [],
+        "explicit_error_names": [],
+        "named_unbound_scenes": [],
+        "declared_resolved_name_mismatches": [],
+        "invalid_model_bone_counts": [],
+        "refusal_count": 0,
+        "refusals": [],
+        "passed": true
+      },
+      {
+        "requested_tick": 6200,
+        "actual_paused_label": 6200,
+        "census_present": true,
+        "paired_equal": true,
+        "entity_records_examined": 979,
+        "base_entity_roots": 979,
+        "scenes_visited": 979,
+        "model_scenes": 431,
+        "unique_bindings": 100,
+        "named_bindings": 100,
+        "unresolved_bindings": [],
+        "anonymous_or_error_bindings": [],
+        "explicit_error_names": [],
+        "named_unbound_scenes": [],
+        "declared_resolved_name_mismatches": [],
+        "invalid_model_bone_counts": [],
+        "refusal_count": 0,
+        "refusals": [],
+        "passed": true
+      }
+    ],
+    "all_requested_labels_observed": true,
+    "passed": true
+  },
+  "model_scene_observations": 2238,
+  "control_labels": [
+    1967,
+    1998
+  ],
+  "frames_saved": 0,
+  "focused_native_harness_tests": 16,
+  "superseded_attempts": [
+    {
+      "report": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-precached-scene-binding-2000948-v1\\result.json",
+        "bytes": 2426438,
+        "sha256": "827A7411AAEF565C852C1CA6CCFA14740720460628B1A2D95850425366D36832"
+      },
+      "reason": "The inherited inventory omitted the census call. The corrected harness requires a complete census."
+    },
+    {
+      "report": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-precached-scene-binding-2000948-v2\\result.json",
+        "bytes": 8662,
+        "sha256": "356A1B49730D83BD3ACE19C876373E2FA1AD31CBFA019BE2F4CF973E66368065"
+      },
+      "reason": "The resource enumerator and reader used different ctypes ModuleInfo types. The reader now reuses the enumerator type.",
+      "failures": [
+        "argument 3: TypeError: expected LP_ModuleInfo instance instead of pointer to ModuleInfo"
+      ]
+    }
+  ],
+  "whole_match_rendering_qualified": false,
+  "black_prop_lighting_qualified": false,
+  "full_pose_history_qualified": false,
+  "conversion_qualified": false,
+  "promoted": false
+}
