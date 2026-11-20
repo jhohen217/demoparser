@@ -1,3 +1,12 @@
+# Held-out grounded AK-47 bank change on 2000948
+
+At the independent Nuke label 176540, pawn 439 holds the same AK-47 and runs at about 215 units per second as the knife locomotion bank gives way to the rifle bank. The original and converted demos agree on the living pawn, grounding, weapon identity and owner across 94 exact source labels. The carry covers 65 publications, including the two- and three-sampler layouts, and terminates when a planted turn replaces the locomotion samplers. It leaves the planted recipe byte-identical. Readback verifies all edited and original payloads, 18,630 complementary writes, all 19,885 events and 188,282 packet round-trips.
+
+Across two native repeats per input, the named-joint step at displayed labels 176540–176541 falls from 20.24 to 2.18 units. The first two transitions into the two-sampler layout also improve. The return to three samplers increases from 0.55–0.72 to 2.62–3.02 units across its two adjacent pairs. The largest step after the bank change rises from about 4.68 to 5.11–5.13 units during deceleration. Over the scored window, p95 changes from 3.72–3.73 to 3.74–3.80 units. The planted-turn handoff stays close to baseline at 3.06–3.09 versus 3.14–3.18 units.
+
+Four owned sessions closed normally with their settings restored. Fourteen tests passed and zero frames were saved. The temporary pose export was removed. The edited demo stays on Dockcase to compare later phase rules against the observed regressions. Production integration and promotion remain open. See `INDEPENDENT_AK_GROUNDED_PHASE_2000948.json`.
+
+
 # Same-build render controls at the independent Nuke dark region
 
 Both comparisons use the exact 2000948 camera at converted label 151457 and stock label 1519. They each retain 1,729 candidate-only near-black pixels after sampling repeats and restoring controls. Disabling shadows changes 13,614 converted and 13,750 stock stable scene pixels, including 13 stock pixels in the dark region. Direct lighting changes 5,423 converted and 5,371 stock pixels elsewhere. Neither makes any of the converted dark pixels visible or gives an RGB match to stock there.
