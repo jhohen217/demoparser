@@ -1,3 +1,14 @@
+# Grounded phase planning and held-out AWP playback on 2000948
+
+The planner checks all 356 source-witnessed independent Nuke bank resets and the 10 r22 resets. Of the 36 steady independent windows, 15 rejoin the recorded phase within the verified grounded run, 13 run out of phase travel, and eight fail the expected restart shape. Typed checks confirm the same living pawn generation, grounded state, held weapon and converted recipe version throughout all 15 admitted windows. This covers 11 AK-47 and four AWP cases. R22 has one steady source window. It reaches takeoff before the correction can converge.
+
+From the same plan, the compiler reads the retained pose projection and builds the held-out AWP case at 108736–108798 with a signed correction of −17,691 counts. Five explicit restoration writes leave the rejoin packet byte-identical. The edit changes 62 delta packets and preserves 9,998 complementary fields, all 19,885 events, and 188,282 byte-exact round-trips.
+
+Two native repeats per input cover 88 contiguous display labels. The bank step drops from 24.00–24.21 to 0.72–0.73 units. The rejoin stays near 1.13 units and the later maximum falls. P95 rises from 2.66–2.68 to 3.36 units, failing the predeclared comparison in both repeats. The curve accelerates this opposite-sign correction, and its maximum pacing change is about one third of the recorded stride. A slower curve bounded at one sixth would need 159,219 phase counts. The observed 128-tick lookahead supplies 150,265. A longer source-confirmed window is needed to test that choice.
+
+Four owned sessions closed normally, 19 tests passed, and zero frames were saved. The raw pose CSVs and rejected AWP demo were removed. The compact plans, rebuild schedule, and native observations remain. Production integration remains open. See `GROUNDED_PHASE_COHORT_2000948.json`.
+
+
 # Bounded AK-47 phase correction on 2000948
 
 The grounded AK-47 test now eases the phase correction back over recorded gait progress. The signed curve starts at the same 11,367-count offset and caps the cadence adjustment at one third. It has zero slope at both ends and rejoins the recorded phase at 176578. The two AWP trajectories reach their jump handoff before this bound allows convergence. They need a separate transition rule.

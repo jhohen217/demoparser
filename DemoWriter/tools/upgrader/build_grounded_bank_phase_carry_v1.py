@@ -1,4 +1,4 @@
-"""Carry a verified grounded locomotion restart until a planted-foot recipe takes over."""
+"""Carry a grounded locomotion restart through a verified release boundary."""
 
 import argparse
 import csv
@@ -12,6 +12,7 @@ from .audit_locomotion_bank_transitions_v1 import ROLES
 from .build_phase_carry_window_v1 import audit_window, shifted
 from .build_r22_braking_probes_v1 import MAP_SHA256, WRITER_SHA256
 from .build_r22_running_phase_carry_probe_v1 import read_recipe
+from .collect_grounded_phase_windows_v1 import pose_row, steady_source_edge
 from .current_capture_2000938 import destination_dockcase_v1 as io
 from .current_toolset_v1 import Toolset
 from .demo_file_io_v1 import pin_demo
@@ -75,6 +76,20 @@ def grounded_prefix(parsed, clips, context):
     return phase_fields, names
 
 
+def planned_rows(path, parent, witness_ref, edge, stop):
+    plan_ref, plan = document(path)
+    io.require(plan['schema']=='grounded-phase-carry-plan.v1' and plan['demo']==parent
+               and plan['source_witness']==witness_ref, 'Exact phase admission plan required')
+    accepted, = [item for item in plan['rows'] if item['disposition']=='source_confirmed'
+                 and (item['pawn'],item['serial'],item['first'])==(edge['pawn'],edge['serial'],edge['tick'])]
+    io.require(accepted['rejoin']==stop, 'Requested end differs from confirmed rejoin')
+    collection_ref, collection = document(plan['collection']['path'])
+    io.require(collection_ref==plan['collection'] and collection['demo']==parent
+               and collection['source_witness']==witness_ref, 'Exact projected pose windows required')
+    window, = [item for item in collection['windows'] if item['edge']==edge]
+    return [pose_row(row) for row in window['rows'] if edge['tick']-2<=row['tick']<=stop], [plan_ref,collection_ref]
+
+
 def build(args):
     first, stop, pawn = args.first, args.stop, args.pawn
     fresh_directory(args.out)
@@ -87,10 +102,7 @@ def build(args):
                and (writer['sha256'], resource_ref['sha256']) == (WRITER_SHA256, MAP_SHA256),
                'Exact paired source and tools required')
     edge, = [r for r in witness['rows'] if (r['pawn'], r['tick']) == (pawn, first)]
-    speeds = edge['speed_64hz']
-    io.require(edge['version'] == [2, 2] and edge['all_grounded'] and edge['held_stable']
-               and not edge['has_source_sequence_change'] and not edge['has_nonzero_source_fixed_cycle']
-               and len(speeds) == 6 and min(speeds) > 150 and max(speeds)-min(speeds) < .1,
+    io.require(steady_source_edge(edge),
                'Steady source motion and exact source-held weapon required at the restart')
     before_bank, after_bank = edge['banks']
     weapon, serial = edge['source_active_weapon'], edge['serial']
@@ -99,21 +111,27 @@ def build(args):
     classes, _ = class_and_packet_index(args.demo)
     class_id = classes['CCSPlayerPawn']
     args.out.mkdir()
-    export = args.out/'temporary-pose.csv'
-    subprocess.run([str(tools.tool('demo-writer')), 'pose', parent['path'], '--entity', str(pawn),
-                    '--from', str(first-2), '--to', str(stop), '--output', str(export)],
-                   check=True, capture_output=True, timeout=240)
-    with export.open(newline='', encoding='utf8') as stream:
-        rows = list(csv.DictReader(stream))
+    admission = []
+    if args.phase_plan:
+        io.require(args.relax_phase, 'A phase plan supplies a relaxed correction')
+        rows, admission = planned_rows(args.phase_plan, parent, witness_ref, edge, stop)
+    else:
+        export = args.out/'temporary-pose.csv'
+        subprocess.run([str(tools.tool('demo-writer')), 'pose', parent['path'], '--entity', str(pawn),
+                        '--from', str(first-2), '--to', str(stop), '--output', str(export)],
+                       check=True, capture_output=True, timeout=240)
+        with export.open(newline='', encoding='utf8') as stream:
+            rows = list(csv.DictReader(stream))
     io.require([int(r['tick']) for r in rows] == list(range(first-2, stop+1))
                and all(r['life_state'] == '0' and int(r['active_weapon_handle']) == weapon
                        and int(r['flags']) & 1 for r in rows), 'Exact dense grounded held window required')
     recipes = [read_recipe(row, mapping) for row in rows]
     _, final_clips = recipes[-1]
-    io.require(final_clips.get(0, '').startswith('planted_')
-               and not any(ROLES.fullmatch(name) for name in final_clips.values()),
-               'The terminal planted-foot recipe must retire all phase samplers')
-    prefixes = [grounded_prefix(parsed, clips, context) for parsed, clips in recipes[:-1]]
+    planted_end = (final_clips.get(0, '').startswith('planted_')
+                   and not any(ROLES.fullmatch(name) for name in final_clips.values()))
+    io.require(args.relax_phase or planted_end, 'Fixed carry requires a terminal planted-foot recipe')
+    sampled_recipes = recipes[:-1] if planted_end else recipes
+    prefixes = [grounded_prefix(parsed, clips, context) for parsed, clips in sampled_recipes]
     io.require([name for name, _ in prefixes[1][1]] == [name for name, _ in prefixes[2][1]] == edge['directions']
                and all(all(bank == (before_bank if i < 2 else after_bank) for _, bank in names)
                        for i, (_, names) in enumerate(prefixes)),
@@ -129,14 +147,14 @@ def build(args):
     edit_stop = stop
     if args.relax_phase:
         offsets, horizon = relaxed_offsets(phases[2:], offset)
-        io.require(offsets[-1] == 0, 'Correction must rejoin the recorded phase before the planted turn')
+        io.require(offsets[-1] == 0, 'Correction must rejoin the recorded phase in the grounded window')
         edit_stop = first + offsets.index(0)
         relaxation = dict(horizon_phase_counts=horizon, first_recorded_phase_tick=edit_stop,
                           peak_cadence_adjustment_numerator=1, peak_cadence_adjustment_denominator=3)
     originals, targets, writes, changes = [], [], [], []
     previously_changed = set()
     for row, (recipe, _), (fields, names), correction in zip(
-            rows[2:-1], recipes[2:-1], prefixes[2:], offsets, strict=True):
+            rows[2:len(prefixes)], sampled_recipes[2:], prefixes[2:], offsets, strict=True):
         if int(row['tick']) == edit_stop:
             break
         tick = int(row['tick'])
@@ -172,14 +190,15 @@ def build(args):
     io.require(pin_demo(args.demo) == parent and pin_demo(candidate) == output_ref
                and pin_demo(witness['source']['path']) == witness['source']
                and io.pin(args.source_witness) == witness_ref and io.pin(DEFAULT_PROFILE) == resource_ref
-               and io.pin(args.writer) == writer, 'Grounded phase diagnostic inputs changed')
+               and io.pin(args.writer) == writer and all(io.pin(ref['path'])==ref for ref in admission),
+               'Grounded phase diagnostic inputs changed')
     result = dict(schema='grounded-bank-phase-carry-window.v1', producer=io.pin(__file__),
                   original=witness['source'], parent=parent, candidate=output_ref, source_witness=witness_ref,
                   pawn=pawn, serial=serial, weapon=weapon, first=first, stop=stop, phase_offset=offset,
                   phase_stride=stride, relaxation=relaxation, restored_publication=edit_stop,
                   restoration_writes=len(restore_cells), changed_publications=changes, terminal_clip=final_clips[0],
                   writer=writer, resource_map=resource_ref, schedule=io.pin(schedule), checks=checks,
-                  diagnostic_only=True)
+                  admission=admission, diagnostic_only=True)
     with (args.out/'result.json').open('x', encoding='utf8', newline='\n') as stream:
         json.dump(result, stream, indent=2, allow_nan=False)
         stream.write('\n')
@@ -193,6 +212,7 @@ def main(argv=None):
     for name in ('pawn', 'first', 'stop'):
         parser.add_argument('--'+name, type=int, required=True)
     parser.add_argument('--relax-phase', action='store_true')
+    parser.add_argument('--phase-plan', type=Path)
     build(parser.parse_args(argv))
 
 

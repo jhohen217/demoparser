@@ -1,0 +1,243 @@
+{
+  "schema": "grounded-phase-planning-and-held-out-awp.2000948.v1",
+  "previous_ak_result": {
+    "path": "D:\\demoparser\\DemoWriter\\reports\\current-native-pose-2000946-20261118\\INDEPENDENT_AK_RELAXED_PHASE_2000948.json",
+    "bytes": 12277,
+    "sha256": "AB465336CED15BB21002CF420C651F5941C18E6384927D8262EA225E984138CE"
+  },
+  "independent_plan": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-grounded-phase-plan-2000948-v2\\result.json",
+    "bytes": 17705,
+    "sha256": "7B83B0A9CF1BE02CA0395BE96797E94D5B6529066C76DBC0B235E78C57CB1F72"
+  },
+  "independent_counts": {
+    "source_confirmed": 15,
+    "insufficient_grounded_phase": 13,
+    "unverified_bank_restart": 8,
+    "outside_steady_source_scope": 320
+  },
+  "independent_weapon_classes": {
+    "CAK47": 11,
+    "CWeaponAWP": 4
+  },
+  "r22_plan": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-grounded-phase-plan-2000948-v3\\result.json",
+    "bytes": 4016,
+    "sha256": "D9C71A0F2BC02866C36AF340FD515EEF65DB42C27894D69BD2BF92DD0E14482A"
+  },
+  "r22_counts": {
+    "insufficient_grounded_phase": 1,
+    "outside_steady_source_scope": 9
+  },
+  "projections": [
+    {
+      "collection": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-grounded-phase-windows-2000948-v1\\result.json",
+        "bytes": 33304,
+        "sha256": "A85B60ED9BB290B6F2F29AC36A6F1CC9136E3D0E945281172E26A84D1F49DDF4"
+      },
+      "collector_as_run": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-grounded-phase-windows-2000948-v1\\collector-as-run.py",
+        "bytes": 4681,
+        "sha256": "2F4180C8DA43A6D5C99A928C9D47E9EA314EE2D45D08A795B5226ECE540DBB24"
+      },
+      "cleanup": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-grounded-phase-windows-2000948-v1\\cleanup.json",
+        "bytes": 333,
+        "sha256": "3461E55461356381A37AC54B885CA9B59F2700DDAF44DDA9D47730BAD6CC91B1"
+      }
+    },
+    {
+      "collection": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-grounded-phase-windows-2000948-v1\\result.json",
+        "bytes": 1069136,
+        "sha256": "CEF2C803245674DCF3BD8874767FBD2CE4406CCC93E50BEEADEE2AB31D2C2343"
+      },
+      "collector_as_run": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-grounded-phase-windows-2000948-v1\\collector-as-run.py",
+        "bytes": 4681,
+        "sha256": "2F4180C8DA43A6D5C99A928C9D47E9EA314EE2D45D08A795B5226ECE540DBB24"
+      },
+      "cleanup": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-grounded-phase-windows-2000948-v1\\cleanup.json",
+        "bytes": 2536,
+        "sha256": "6060E0F448FC243D851E21E268AF11F6BEC0CB5EFE886B5991822D027D177088"
+      }
+    }
+  ],
+  "held_out_case": {
+    "pawn": 203,
+    "weapon": "CWeaponAWP",
+    "first": 108736,
+    "rejoin": 108798,
+    "build": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-awp-grounded-phase-variant-2000948-v1\\result.json",
+      "bytes": 43610,
+      "sha256": "B27EF09A07B89EEB62114D96D57FE62E8A3145D3809E47690EF422640EA999CE"
+    },
+    "held": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-awp-grounded-phase-native-plan-2000948-v1\\held.json",
+      "bytes": 31296,
+      "sha256": "1A9BBA4683EB294A8F9145500F5622DB7A44794ED4058EA0C92791FCD927FCC6"
+    },
+    "native": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-awp-grounded-phase-variant-2000948-v1\\native-comparison.json",
+      "bytes": 153520,
+      "sha256": "4AC79DDA0363F0C915686D9168ACC2BCCC4B94B894C606AEB81DC58FC7A54DF5"
+    },
+    "schedule": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-awp-grounded-phase-variant-2000948-v1\\schedule.json",
+      "bytes": 129258,
+      "sha256": "5D4929A36D9A2033C0904E7D5B43FFA4989D4C62019300FA6EF668E041B4A1DE"
+    },
+    "checks": {
+      "all_target_bytes_slots_topologies_resident_verified": true,
+      "resident": {
+        "base": {
+          "fields": 2328,
+          "query": {
+            "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-awp-grounded-phase-variant-2000948-v1\\phase-base-readback.json",
+            "bytes": 34372,
+            "sha256": "5F6901C0F1F54206D468D27F88448F8FA80A6382C3ABF3FC8D98849D427BF94D"
+          }
+        },
+        "edited": {
+          "fields": 2328,
+          "query": {
+            "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-awp-grounded-phase-variant-2000948-v1\\phase-edited-readback.json",
+            "bytes": 34372,
+            "sha256": "5F6901C0F1F54206D468D27F88448F8FA80A6382C3ABF3FC8D98849D427BF94D"
+          }
+        }
+      },
+      "events_preserved": 19885,
+      "changed_packet_kinds": {
+        "7": 62
+      },
+      "frame_count": 188290,
+      "untouched_frames_byte_exact": true,
+      "non_entity_messages_equal": true,
+      "unchanged_fields_and_wire_bits_in_changed_frames": {
+        "sha256": "AEDA19E9F40A6A450D16911AD35AC5924266BD7846799BDE62EC2BAD302BF91B",
+        "field_keys": 9998,
+        "field_writes": 9998,
+        "packet_tick_blocks": 63
+      }
+    },
+    "thresholds": {
+      "bank_step": 8.398984570698182,
+      "rejoin_max": 1.4170591045585892,
+      "p95": 2.979616589962422,
+      "later_peak": 5.556533618448207
+    },
+    "measurements": {
+      "base": [
+        {
+          "native": {
+            "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-awp-grounded-phase-base-native-2000948-v1\\result.json",
+            "bytes": 1565300,
+            "sha256": "40D95A0F1775808497DCDE0305F88301CA2144A281DB2C35B39F556277E745A3"
+          },
+          "display_extent": [
+            108725,
+            108812
+          ],
+          "bank_step": 24.21291186629506,
+          "rejoin_max": 1.1165925796416754,
+          "p95": 2.6796165899624222,
+          "later_peak": 5.056533618448207,
+          "checks": null
+        },
+        {
+          "native": {
+            "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-awp-grounded-phase-base-native-2000948-v2\\result.json",
+            "bytes": 1563673,
+            "sha256": "A805AFF84EFBA921C3FAB756AC724658BB8E126E64123E8153CC11FF1315EA44"
+          },
+          "display_extent": [
+            108725,
+            108812
+          ],
+          "bank_step": 23.99709877342338,
+          "rejoin_max": 1.1170591045585891,
+          "p95": 2.6644545827709796,
+          "later_peak": 4.76039237701293,
+          "checks": null
+        }
+      ],
+      "relaxed": [
+        {
+          "native": {
+            "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-awp-grounded-phase-relaxed-native-2000948-v1\\result.json",
+            "bytes": 1563776,
+            "sha256": "6866A48DE69A2561E0BFFCD699FBB641E3F83DF95E4734F07FA7DE753D587990"
+          },
+          "display_extent": [
+            108725,
+            108812
+          ],
+          "bank_step": 0.7247992281439939,
+          "rejoin_max": 1.1326313456393842,
+          "p95": 3.3572068558284385,
+          "later_peak": 4.575556383253548,
+          "checks": {
+            "bank_step": true,
+            "rejoin_max": true,
+            "p95": false,
+            "later_peak": true
+          }
+        },
+        {
+          "native": {
+            "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-awp-grounded-phase-relaxed-native-2000948-v2\\result.json",
+            "bytes": 1562175,
+            "sha256": "4306DEAF037833A8A5E06238588DCF1F6C0E3384E764E11EE8421663BB8C3CD0"
+          },
+          "display_extent": [
+            108725,
+            108812
+          ],
+          "bank_step": 0.7300964551843105,
+          "rejoin_max": 1.1327426618161645,
+          "p95": 3.363624508685881,
+          "later_peak": 4.686328998372931,
+          "checks": {
+            "bank_step": true,
+            "rejoin_max": true,
+            "p95": false,
+            "later_peak": true
+          }
+        }
+      ]
+    }
+  },
+  "cadence": {
+    "signed_offset": -17691,
+    "horizon_phase_counts": 79610,
+    "longer_curve_preflight": {
+      "first": 108736,
+      "last": 108864,
+      "available_counts": 150265,
+      "counts_for_one_sixth_cadence_bound": 159219,
+      "shape_can_fit": false,
+      "phase_observations": 129,
+      "original_extended_source_window_verified": false
+    }
+  },
+  "cleanup": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-awp-grounded-phase-variant-2000948-v1\\cleanup.json",
+    "bytes": 984,
+    "sha256": "A8D05568A68219317E2A67F880A2C3E320B758B33D0726472B7823CEF366E8FA"
+  },
+  "owned_sessions_closed": 4,
+  "frames_saved": 0,
+  "tests_passed": 19,
+  "all_held_out_checks_passed": false,
+  "production_change": false,
+  "promoted": false,
+  "limitations": [
+    "The source-confirmed count is packet and lifetime coverage, with native quality measured on the earlier AK-47 and this held-out AWP.",
+    "The one-third maximum cadence adjustment fails the held-out AWP p95 check in both repeats.",
+    "The r22 handoff needs a jump-specific solution. The slower AWP curve needs a longer verified run than the current lookahead provides."
+  ]
+}

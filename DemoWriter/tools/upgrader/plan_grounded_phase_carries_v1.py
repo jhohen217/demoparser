@@ -1,0 +1,170 @@
+"""Find source-confirmed phase corrections that can finish within one grounded run."""
+
+import argparse
+from collections import Counter, defaultdict
+import json
+from pathlib import Path
+
+from .build_grounded_bank_phase_carry_v1 import grounded_prefix, relaxed_offsets
+from .build_r22_running_phase_carry_probe_v1 import read_recipe
+from .collect_grounded_phase_windows_v1 import pose_row, steady_source_edge
+from .current_capture_2000938 import destination_dockcase_v1 as io
+from .current_toolset_v1 import Toolset
+from .demo_file_io_v1 import pin_demo
+from .dockcase_output_path_v1 import fresh_directory
+from .extract_legacy_action_intents_v1 import scalar, serializer_paths
+from .numeric_report_io_v1 import document
+from .plan_source_weapon_probes_v1 import class_and_packet_index
+from .stream_entity_audit_v1 import run
+from .task_resource_index_map_v2 import DEFAULT_PROFILE, ResourceIndexMap
+
+
+def observe(window, mapping):
+    edge, rows = window['edge'], window['rows']
+    first = edge['tick']
+    outcome = dict(pawn=edge['pawn'], serial=edge['serial'], first=first, weapon=edge['source_active_weapon'],
+                   bank_pair=edge['banks'])
+    context = dict(mapping.context(2), recipe_version=2)
+    phases, directions = [], []
+    barrier = 'lookahead_exhausted'
+    for expected, row in enumerate(rows, first-2):
+        if row['tick'] != expected:
+            barrier = 'pose_gap'
+            break
+        if (row['life_state'] != '0' or not (int(row['flags'] or 0) & 1)
+                or int(row['active_weapon_handle'] or 0) != edge['source_active_weapon']):
+            barrier = 'ground_or_weapon_changed'
+            break
+        if row['payload'] is None or not row['topology']:
+            barrier = 'incomplete_recipe'
+            break
+        try:
+            parsed, clips = read_recipe(pose_row(row), mapping)
+            fields, roles = grounded_prefix(parsed, clips, context)
+        except ValueError:
+            barrier = 'unsupported_recipe'
+            break
+        bank = edge['banks'][int(expected >= first)]
+        if any(role_bank != bank for _, role_bank in roles):
+            barrier = 'bank_changed'
+            break
+        phase = fields[0]['raw']
+        if expected > first and not 0 < (phase-phases[-1]) % 65536 < 2048:
+            barrier = 'additional_phase_discontinuity'
+            break
+        phases.append(phase)
+        directions.append([direction for direction, _ in roles])
+    if len(phases) < 3:
+        return dict(outcome, disposition='unverified_bank_restart', barrier=barrier, observed=len(phases))
+    stride = (phases[1]-phases[0]) % 65536
+    if directions[1] != edge['directions'] or directions[2] != edge['directions'] or not (
+            0 < stride < 2048 and abs(phases[2]-stride) <= 2):
+        return dict(outcome, disposition='unverified_bank_restart', barrier=barrier, observed=len(phases))
+    offset = (phases[1]+stride-phases[2]) % 65536
+    if not offset:
+        return dict(outcome, disposition='phase_already_continuous', barrier=barrier, observed=len(phases))
+    offsets, horizon = relaxed_offsets(phases[2:], offset)
+    result = dict(outcome, barrier=barrier, observed=len(phases), phase_offset=offsets[0],
+                  horizon=horizon, last_phase_offset=offsets[-1])
+    if offsets[-1]:
+        return dict(result, disposition='insufficient_grounded_phase')
+    stop = first + offsets.index(0)
+    return dict(result, disposition='shape_candidate', rejoin=stop, changed_ticks=stop-first)
+
+
+def audit_fields(tools, demo, paths, rows, out, role):
+    classes, packet_labels = class_and_packet_index(demo['path'])
+    class_id = classes['CCSPlayerPawn']
+    labels = set(packet_labels)
+    requested = {(t, r['pawn'], r['serial']) for r in rows
+                 for t in range(r['first']-2, r['rejoin']+1) if t in labels}
+    query = out/f'{role}-query.json'
+    mapping = {tuple(path):name for name, path in paths.items()}
+    with query.open('x',encoding='utf8') as stream:
+        json.dump(dict(queries=[dict(tick=t,entity_id=pawn,serial=serial,class_id=class_id,
+                                     field_paths=list(paths.values()))
+                                for t,pawn,serial in sorted(requested)]), stream, separators=(',',':'))
+    values = defaultdict(dict)
+    for row in run([str(tools.tool('audit-entity-fields')),demo['path'],str(query)],
+                   out/f'{role}-reader.log',timeout=300):
+        key = row['tick'], row['entity_id'], row['serial']
+        name = mapping[tuple(row['field_path'])]
+        raw = row['value']
+        io.require(key in requested and row['class_id']==class_id
+                   and (name not in values[key] or values[key][name]==raw),
+                   'Unexpected or ambiguous exact-generation readback')
+        values[key][name] = raw
+    return {key:{name:None if value=='<absent/default>' else scalar(value) for name,value in fields.items()}
+            for key,fields in values.items()}, io.pin(query)
+
+
+def confirm_source(tools, schemareader, collection, results, out):
+    shaped = [r for r in results if r['disposition']=='shape_candidate']
+    if not shaped:
+        return {}
+    names = ('m_fFlags','m_hActiveWeapon','m_lifeState','m_iHealth')
+    original = collection['source']
+    source_paths = serializer_paths(schemareader['path'], original['path'], 'CCSPlayerPawn', names)
+    source, source_ref = audit_fields(tools, original, source_paths, shaped, out, 'source')
+    converted, version_ref = audit_fields(tools, collection['demo'], {'version':[9,35]}, shaped, out, 'converted')
+    for row in shaped:
+        ticks = range(row['first']-2, row['rejoin']+1)
+        keys = [(tick,row['pawn'],row['serial']) for tick in ticks]
+        if not all(converted.get(key,{}).get('version')==2 for key in keys):
+            row['disposition'] = 'converted_version_or_lifetime_unverified'
+            continue
+        matches = []
+        for key in keys:
+            state = source.get(key,{})
+            matches.append(set(state)==set(names) and all(state[name] is not None for name in names)
+                           and state['m_fFlags']&1 and state['m_hActiveWeapon']==row['weapon']
+                           and state['m_lifeState']==0 and state['m_iHealth']>0)
+        row['disposition'] = 'source_confirmed' if all(matches) else 'source_ground_or_weapon_unverified'
+        row['source_verified_ticks'] = sum(bool(ok) for ok in matches)
+    return dict(source=source_ref, converted=version_ref)
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__,allow_abbrev=False)
+    parser.add_argument('--windows',type=Path,required=True)
+    parser.add_argument('--out',type=Path,required=True)
+    args = parser.parse_args(argv)
+    fresh_directory(args.out)
+    collection_ref, collection = document(args.windows)
+    witness_ref, witness = document(collection['source_witness']['path'])
+    io.require(collection['schema']=='grounded-phase-bank-windows.v1'
+               and witness_ref==collection['source_witness']
+               and witness['schema']=='locomotion-source-edge-witness.2000948.v1'
+               and all(pin_demo(collection[key]['path'])==witness[key]==collection[key] for key in ('source','demo')),
+               'Exact witnessed bank windows required')
+    window_edges = sorted((window['edge'] for window in collection['windows']), key=lambda r:(r['pawn'],r['tick']))
+    admitted = sorted((r for r in witness['rows'] if steady_source_edge(r)), key=lambda r:(r['pawn'],r['tick']))
+    io.require(window_edges==admitted and collection['input_edges']==len(witness['rows']),
+               'Complete source-witnessed collection required')
+    mapping_ref, resources = io.document(DEFAULT_PROFILE)
+    mapping, tools = ResourceIndexMap(resources), Toolset()
+    schemareader = witness['schemareader']
+    io.require(io.pin(schemareader['path'])==schemareader, 'Reviewed source schema reader required')
+    results = [observe(window,mapping) for window in collection['windows']]
+    args.out.mkdir()
+    queries = confirm_source(tools, schemareader, collection, results, args.out)
+    tools.check_unchanged()
+    io.require(all(pin_demo(collection[key]['path'])==collection[key] for key in ('source','demo'))
+               and io.pin(DEFAULT_PROFILE)==mapping_ref and io.pin(args.windows)==collection_ref
+               and io.pin(witness_ref['path'])==witness_ref and io.pin(schemareader['path'])==schemareader,
+               'Phase-plan inputs changed')
+    counts = Counter(row['disposition'] for row in results)
+    counts['outside_steady_source_scope'] = collection['input_edges']-len(results)
+    report = dict(schema='grounded-phase-carry-plan.v1', producer=io.pin(__file__), collection=collection_ref,
+                  source_witness=collection['source_witness'], source=collection['source'], demo=collection['demo'],
+                  resource_mapping=mapping_ref, schemareader=schemareader, toolset=tools.receipt(), queries=queries,
+                  counts=counts, rows=results, native_qualified=False)
+    path = args.out/'result.json'
+    with path.open('x',encoding='utf8',newline='\n') as stream:
+        json.dump(report,stream,indent=2,allow_nan=False)
+        stream.write('\n')
+    print(json.dumps(dict(report=io.pin(path), counts=counts)),flush=True)
+
+
+if __name__=='__main__':
+    main()
