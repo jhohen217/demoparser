@@ -1,3 +1,24 @@
+# Matched Nuke ramp slowdown
+
+The original pawn 769 holds the AK on the same descending ramp through the walk switch at packet 20512. Its grade is about −0.311. Planar speed falls through 153.17, 140.73 and 129.29 units/s in the preceding three packets, then settles at 111.8 with the walk flag set. The old recorded gait cycle advances through the conversion's knife-to-rifle recipe reset at 20487 and wraps normally at 20507. Its advance changes from 0.02466 cycles at 20511 to 0.01919 at 20512. This confirms continuity and a change in rate. The source clock still needs an absolute phase mapping to AG2. See `original-ak-slope-clock-2000948-v1/result.json` on Dockcase.
+
+Twelve genuine 2000948 SourceTV trials reproduce the approach on the installed ramp. Six meet the preset bounds for speed, heading, view, grade, body yaw and map position. All six use idle and walk samplers three packets before the walk switch. Two briefly return to a run/walk blend on the next packet. The conversion first uses idle and walk one packet before the switch. At the switch, the converted idle, northwest walk and north walk weights differ from the stock medians by at most 1.7 percentage points once sampler order is accounted for. Stock and the untouched conversion advance the gait clock 1,024 counts per packet from the switch through the next three packets. The earlier quarter-rate correction slows it to 826 and 822 counts at the switch and first following packet. The six matched controls start the walk at different absolute sampler phases. See `genuine-ak-slope-slowdown-audit-2000948-v1/result.json` and `converted-and-stock-blend-response.json`.
+
+Both stock replays measure the same 48 labels with two observations per label. The largest named-joint step in each case is at the left ankle, one label after the walk switch. Its size depends on the playback path.
+
+| Playback path | Largest joint step one label after switch | Next three steps |
+|---|---:|---:|
+| Stock, networked recipes, prediction 0 | 3.71–4.23 | 1.28–1.70 |
+| Stock, normal prediction 1 | 1.58 | 1.11–1.22 |
+| Untouched conversion, normal prediction 1 | 1.67 | 1.39–1.47 |
+| One-third correction, normal prediction 1 | 4.04 | 0.29–0.56 |
+| One-quarter correction, normal prediction 1 | 4.66 | 0.34–0.47 |
+
+Use prediction 0 to study the stock networked task path and keep prediction 1 for acceptance playback. Stock normal prediction can use a different animation path than an old-header conversion on the same setting, as the earlier active-task readback showed. The one-third trial approaches the stock networked step at one label, then leaves the stock range on all three following labels. Both previous corrections still fail their original carry limits. A follow-up should preserve the verified walk cadence through the transition and evaluate the full trajectory and the release. Neither the absolute phase nor an improved repair is qualified.
+
+The paired report is `genuine-ak-slope-slowdown-audit-2000948-v1/playback-comparison.json` (SHA256 `8BA66AB55FB85A6E12DBC02E5230B88C9556C779D2D855610F16BE1C19792868`). The stock recording and both playback sessions closed cleanly with zero frames saved. The 924,359-byte temporary pose export was retired after verification. The stock demo and numeric reports remain on Dockcase. Fifty-one focused tests pass. The ten-repair candidate stays current and unpromoted. The remaining animation repairs, r22, presentation and `upgrade_demo.py` integration stay open.
+
+
 # Mixed-cadence retries of four grounded repairs
 
 One indexed write keeps the ten retained windows and adds the four source-confirmed retries. The bounded cadence is one quarter for pawn 769 at 20487, one sixth for pawn 875 at 54074 and pawn 492 at 114654, and one fifth for pawn 814 at 126310. The compiler verifies each cadence and restoration against its sealed source plan and earlier screen result before writing. It compares 14,181 recipe fields and 75,271 complementary writes, including the topology slots. Exactly 394 ordinary packets change. All other frames match the ten-window candidate, all 188,282 packets round-trip and all 19,885 events match. The build receipt is `independent-four-slower-grounded-repairs-2000948-v1/result.json` (SHA256 `612F9323BD2B0BF87E72361DC7AECB97CEB1671EB6489F0E7806F0E296ABAC35`).

@@ -1,4 +1,4 @@
-"""Measure networked stock AK turn poses at three admitted motion controls."""
+"""Measure networked stock AK poses in admitted turn or slowdown controls."""
 
 import argparse
 from pathlib import Path
@@ -23,15 +23,18 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__,allow_abbrev=False)
     parser.add_argument('--study',type=Path,required=True)
     parser.add_argument('--player',required=True)
+    parser.add_argument('--prediction',type=int,choices=(0,1),default=0)
     parser.add_argument('--out',type=Path,required=True)
     args = parser.parse_args()
     ref,study = document(args.study)
-    rec_ref,recording = document(study['recording']['path'])
+    slope = study['schema']=='stock-ak-slope-slowdown-selection.v1'
+    record_source = study['control' if slope else 'recording']
+    rec_ref,recording = document(record_source['path'])
     matches = sorted(study['matched_labels'])
-    io.require(study['schema']=='stock-ak-turn-study.2000948.v1' and rec_ref==study['recording'] and
-               recording['recorded_demo']==study['demo'] and len(matches)>=3 and len(set(matches))==len(matches),
-               'Exact matched stock turn recording required')
-    chosen = [matches[0],matches[len(matches)//2],matches[-1]]
+    io.require((slope or study['schema']=='stock-ak-turn-study.2000948.v1') and rec_ref==record_source and
+               recording['recorded_demo']==study['demo'] and 3<=len(matches)<=16 and len(set(matches))==len(matches),
+               'Exact matched stock recording required')
+    chosen = matches if slope else [matches[0],matches[len(matches)//2],matches[-1]]
     starts = [n-5 for n in chosen]
     data = Path(study['demo']['path']).read_bytes()
     last = max(t for _,cmd,t,_,_ in wire.frames(data) if cmd&~64==7)
@@ -45,10 +48,10 @@ def main():
          '--run-seconds',str(labels/32),'--run-sample-limit','150','--out',str(args.out)],
         reader_class=OwnedReader,observer_validator=validate_observer_modes,capture_family='2000948',
         adapter_source=Path(__file__),adapter_dependencies=[args.study,Path(rec_ref['path'])],
-        console_control=Control(0),exact_seek_waiter=wait_exact_seek,preroll_runner=advance_followed)
+        console_control=Control(args.prediction),exact_seek_waiter=wait_exact_seek,preroll_runner=advance_followed)
     if code:
         return code
-    native_ref,native = paired_run(args.out/'result.json',study['demo'],0)
+    native_ref,native = paired_run(args.out/'result.json',study['demo'],args.prediction)
     cases = []
     for cut,paused,window in zip(chosen,native['samples'],native['running_windows'],strict=True):
         actor, = paused['actors']
@@ -59,10 +62,12 @@ def main():
         chosen_rows = label_rows(window,set(range(cut-3,cut+5)),pawn,weapon,weapon_model=AK)
         cases.append(dict(cut=cut,labels=[
             dict(label=t,named_step=r['label_boundary']['root_relative_max_joint_step'],
-                 bone_step=r['label_boundary']['root_relative_max_bone_step'])
+                 bone_step=r['label_boundary']['root_relative_max_bone_step'],
+                 **({'joint':r['label_boundary']['root_relative_max_joint']} if slope else {}))
             for t,r in sorted(chosen_rows.items())]))
-    print(dump(args.out/'turn-pose-comparison.json',dict(schema='stock-ak-turn-pose.2000948.v1',producer=io.pin(__file__),
-                native=native_ref,study=ref,networked_prediction=0,cases=cases)),flush=True)
+    name = 'slowdown' if slope else 'turn'
+    print(dump(args.out/f'{name}-pose-comparison.json',dict(schema=f'stock-ak-{name}-pose.2000948.v1',producer=io.pin(__file__),
+                native=native_ref,study=ref,networked_prediction=args.prediction,cases=cases)),flush=True)
     return 0
 
 
