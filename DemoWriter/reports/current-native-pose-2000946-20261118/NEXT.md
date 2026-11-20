@@ -1,3 +1,13 @@
+# Independent Nuke traversal, action state and model registrations
+
+The independent 14055/header 10231 Nuke conversion reaches the end at 16× on client 2000947 and passes all seven seek-and-resume checks. The same candidate also passes the seven separately fenced exact paused seeks. All 19,885 source events are preserved. The action audit selects 82 source fire events across 28 exact weapon names and compares 246 adjacent packet cells. All 3,690 resident source and converted values agree. Of the 246 sampled AG2 publications, 242 use version 2 and four clear the recipe on a recorded death tick or the following tick. This compares network values and identifies source-led anchors for native pose tests.
+
+The parent emits 96 distinct resource warnings. Ninety are in two manifest frames. The typed audits find zero uses of the 65 obsolete weapon model IDs and the old window ID. The successor changes those 66 registrations and relocates the header. The successor preserves all 19,885 events and keeps every other frame byte-identical to the parent. On seven comparable exact seeks, the successor emits 30 warning paths, all present on the parent. No frames were saved, and both owned clients exited cleanly.
+
+The retained 30 include six warnings shared with current Nuke recordings and the 24 legacy model, casing and Wingman registrations previously isolated in r22. The independent successor still needs its full traversal, resource-use checks for those 24 and end-to-end body, first-person and weapon attachment qualification. Integration and promotion remain pending. Evidence is in `INDEPENDENT_NUKE_TRAVERSAL_AND_ACTION_STATE_2000947.json` and `INDEPENDENT_NUKE_MODEL_REGISTRATION_2000947.json`.
+
+---
+
 # r22 casing and Wingman registrations
 
 The r22 probe removes the old .50-cal casing registration from sign-on and the obsolete Wingman script registration from the default Nuke spawn group. All 298 recorded particle creates resolve to six current effects. None uses the old casing. The historical Nuke entity lump calls the old script and the installed lump no longer does. It still contains both Wingman intro entities. Relative to the unpruned r22 candidate, only the two manifest-bearing frames and header offsets change. All 768 game events are preserved.
