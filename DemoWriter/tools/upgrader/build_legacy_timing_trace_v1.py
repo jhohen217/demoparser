@@ -22,6 +22,7 @@ from .extract_legacy_timing_signals_v1 import role,SOURCE_TIMING_JSON_LIMIT
 from .installed_item_models_v1 import item_models
 from .legacy_ready_gun_seed_v1 import ready_gun_seed
 from . import legacy_primary_knife_clock_v1 as legacy_knife_clock
+from . import legacy_glock_timing_v1 as legacy_glock
 from .plan_source_weapon_probes_v1 import class_and_packet_index
 from .source_action_timing_v1 import select_action_clip
 from .source_weapon_timing_sequence_v1 import SourceWeaponTimingSequence,compiled_kind
@@ -57,8 +58,10 @@ def trace_producer_matches(ref):
         sha256='3BBD58F5D68D8DFFBB7C634B8206A8739C51C9C0477750E2E097C41C251A8C2B')
     before_legacy_knife_clocks=dict(current,bytes=36960,
         sha256='06F1EE83746B8D780231C0DA7CFF0DCD40105B4C919B63E0AA9D5DD2079A6EE6')
+    before_glock_timing=dict(current,bytes=38157,
+        sha256='EE6B442E4FA081C621E23155398B653E47F0BF054291EE4331A3BD7BBB075720')
     return ref in (current,before_ssg08,before_economy_opening,before_armored_contacts,
-                   before_proof_driven_contacts,before_primary_attacks,before_legacy_knife_clocks)
+                   before_proof_driven_contacts,before_primary_attacks,before_legacy_knife_clocks,before_glock_timing)
 
 
 def append_span(spans,tick,status,reason):
@@ -67,10 +70,10 @@ def append_span(spans,tick,status,reason):
     else:spans.append(dict(start=tick,end=tick,status=status,reason=reason))
 
 
-def feature_gap(pawn,weapon,*,allow_scope=False):
+def feature_gap(pawn,weapon,*,allow_scope=False,allow_burst=False):
     if pawn.get('m_bIsScoped')and not allow_scope:return 'scope'
     if pawn.get('m_bIsLookingAtWeapon') or pawn.get('m_bIsHoldingLookAtWeapon'):return 'inspect'
-    if weapon.get('m_bBurstMode'):return 'burst_mode'
+    if weapon.get('m_bBurstMode') and not allow_burst:return 'burst_mode'
     return None
 
 
@@ -144,6 +147,10 @@ def main(argv=None):
                    'Original 64 Hz Nuke demo required for measured primary attacks')
         primary_refs, primary_profiles = measured_primary_attacks(args.primary_knife_attack_evidence,bank)
         sequence_type = primary_sequence_type(sequence_type)
+    glock_supported = reconcile_primary and legacy_glock.supports(bank,signals['interval'])
+    glock_subshots = []
+    if glock_supported:
+        sequence_type = legacy_glock.glock_sequence_type(sequence_type)
     action_data=WeaponActionData(bank)
     classes,_=class_and_packet_index(signals['source']['path']);pawn_class=classes['CCSPlayerPawn']
     deletion_tools=Toolset()
@@ -235,6 +242,7 @@ def main(argv=None):
         next_observed=next(stream);state=None;previous=None;sequence=None;hold_at=0
         spans=[];records=[];last_record=None;timestamps={};digest=hashlib.sha256();counts=collections.Counter()
         lost_handle=loss_reason=None
+        burst = legacy_glock.BurstInputs() if glock_supported else None
         body_actions=[];last_body_action=None;body_counts=collections.Counter()
         def new_sequence():
             options = dict(armored_profiles=armored_profiles) if armored_profiles else {}
@@ -243,6 +251,7 @@ def main(argv=None):
             return sequence_type(bank,pawn_index=actor['pawn'],class_id=pawn_class,serial=wire>>14,
                 interval=signals['interval'],action_scale=1,empty_overlay_tracks=True,**options)
         for tick in range(first,last+1):
+            burst_timestamp = None
             if next_observed and next_observed['tick']==tick:
                 state=next_observed;next_observed=next(stream,None)
             while holds[wire][hold_at]['end']<tick:hold_at+=1
@@ -261,7 +270,22 @@ def main(argv=None):
                 elif matches:
                     action={'weapon_fire':'fire','weapon_reload':'reload'}.get(matches[0]['kind'])
                     if matches[0]['kind']=='weapon_zoom'and not scope_allowed(weapon):reason='scope'
-                if not reason:reason=feature_gap(pawn,fields,allow_scope=scope_allowed(weapon)if weapon else False)
+                continuing_glock = (glock_supported and weapon == legacy_glock.WEAPON
+                    and sequence is not None and sequence.handle == state['handle']
+                    and isinstance(sequence.clock, legacy_glock.GlockTimingClock)
+                    and previous is not None and previous['handle'] == state['handle'])
+                if continuing_glock and not reason and (burst.pending is not None
+                        or fields.get('m_bBurstMode') or (previous['weapon'] or {}).get('m_bBurstMode')):
+                    try:
+                        action, burst_timestamp = burst.advance(previous['weapon'],fields,action=action,
+                            phase=sequence.clock.phase,packet=tick in observed,previous_packet=tick-1 in observed,
+                            server_tick=signals['origin']+tick,interval=signals['interval'])
+                    except (ValueError, KeyError) as error:
+                        reason='burst_source_intent';examples.setdefault(reason,str(error))
+                elif burst is not None:
+                    burst.pending = None
+                if not reason:reason=feature_gap(pawn,fields,allow_scope=scope_allowed(weapon)if weapon else False,
+                    allow_burst=continuing_glock)
                 if use_legacy_ssg08 and not bank.admits(hold):reason='graph_selection'
                 if weapon is None:reason='item_identity'
                 kind=None
@@ -404,6 +428,10 @@ def main(argv=None):
                     if spawn_seed:
                         timestamps[state['handle']]=spawn_seed['timestamp']
                         spawn_seeds.append(dict(spawn_seed,pawn=actor['pawn'],first_observed=tick))
+                    elif burst_timestamp is not None:
+                        timestamps[state['handle']] = burst_timestamp
+                        glock_subshots.append(dict(pawn=actor['pawn'],tick=tick,handle=state['handle'],
+                            timestamp=burst_timestamp,ammo=fields['m_iClip1']))
                     elif (action or seed or scope_input or placement or state['handle']not in timestamps
                         or last_record is not None and last_record.get('state')!=row['gameplay_state']):
                         data=action_data.get(weapon)
@@ -522,6 +550,9 @@ def main(argv=None):
     if reconcile_primary:
         result['legacy_primary_knife_clocks'] = legacy_primary_adjustments
         result['clock_sources'].append(io.pin(legacy_knife_clock.__file__))
+    if glock_supported:
+        result['glock_burst_subshots'] = glock_subshots
+        result['clock_sources'].append(io.pin(legacy_glock.__file__))
     (args.out/'trace.json').write_text(json.dumps(result,indent=2)+'\n')
     print(json.dumps(dict(counts=dict(totals),gap_reasons=dict(reasons),gap_examples=examples)))
 
