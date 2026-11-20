@@ -3,6 +3,7 @@
 import argparse
 from collections import defaultdict
 import json
+import math
 from pathlib import Path
 
 from ..current_capture_2000938 import destination_dockcase_v1 as io
@@ -134,12 +135,16 @@ def observe(args):
              'observer_preroll_2000943_v1.py', 'follow_observer_target_v1.py', 'weapon_probe_schedule_2000943_v1.py')]
     deps += [scripts.parent / name for name in ('readonly_pose_metrics_v1.py', 'exact_seek_console_barrier_v1.py',
              'profiles/weapon_identity_2000948.json', 'profiles/observer_modes_2000948.json')]
+    # Fixed cadence produces 32 labels per wall second. Leave room for startup
+    # and the post-rejoin labels without increasing the capture for short probes.
+    span = plan['point']['end'] - plan['point']['start']
+    seconds = max(3.6, math.ceil((span + 16) * 10 / 32) / 10)
     return capture(
         ['--source-weapon-plan', str(base), '--probe-ticks', str(plan['point']['tick']), '--opening-tick', '0',
          '--fast', '--exact-seek', '--seek-timescale', '.01', '--weapon-identity', '--paired-owner-inventory',
          '--observer-modes', '3', '--fps-limit', '30', '--label-boundaries', '--gait-joints', '--run-timescale', '.125',
          '--fixed-frame-time', '.0078125', '--fixed-frame-time-during-run', '--observer-preroll-ticks', '2',
-         '--run-sample-limit', '1500', '--run-seconds', '3.6', '--out', str(args.out)], reader_class=OwnedReader,
+         '--run-sample-limit', '1500', '--run-seconds', str(seconds), '--out', str(args.out)], reader_class=OwnedReader,
         observer_validator=validate_observer_modes, capture_family='2000948', adapter_source=Path(__file__),
         adapter_dependencies=deps, task_readers={'identity': weapon_identity}, console_control=Control(1),
         exact_seek_waiter=wait_exact_seek, preroll_runner=advance_followed)
