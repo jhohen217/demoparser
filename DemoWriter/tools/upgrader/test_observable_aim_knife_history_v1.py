@@ -27,6 +27,23 @@ class KnifeSubtypeHistoryTests(unittest.TestCase):
                                                   'member96_raw5': knife['type']})
                         self.assertEqual(grip.previous, grip.current)
 
+    def test_switch_uses_same_alpha_for_every_outgoing_knife_subtype(self):
+        interval = 1/64
+        seconds = .3
+        duration = settling_updates(seconds, interval)
+        incoming = {'category': 3, 'type': 2}
+        states = [AimContextTransition(transition_seconds=seconds,
+                                      initial_context={'category': 1, 'type': i}) for i in range(32)]
+        for _ in range(duration-1):
+            fields = [model.step(interval, incoming) for model in states]
+            self.assertEqual({f['member95_raw3'] for f in fields}, {1})
+            self.assertEqual([f['member96_raw5'] for f in fields], list(range(32)))
+            alphas = {f['member90_raw8'] for f in fields}
+            self.assertEqual(len(alphas), 1)
+            self.assertTrue(0 < next(iter(alphas)) < 255)
+        self.assertEqual([state.step(interval, incoming) for state in states],
+                         [{'member90_raw8': 255, 'member95_raw3': 3, 'member96_raw5': 2}]*32)
+
 
 if __name__ == '__main__':
     unittest.main()

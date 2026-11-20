@@ -165,9 +165,11 @@ def main(argv=None):
     previous_build = None
     policy = plan.get('projection_policy')
     if policy is not None:
-        from .project_observable_aim_2000947_v1 import ObservableProjection, POLICY
-        io.require(policy == POLICY and args.previous_build is not None, 'Reference build required for expansion')
-        projector = ObservableProjection
+        from functools import partial
+        from .project_observable_aim_2000947_v1 import ObservableProjection, POLICY, BRIDGE_POLICY
+        io.require(policy in (POLICY, BRIDGE_POLICY) and args.previous_build is not None,
+                   'Reference build required for expansion')
+        projector = partial(ObservableProjection, bridge_knife_draws=policy == BRIDGE_POLICY)
         previous_ref, previous_build = document(args.previous_build)
         io.require(previous_build['emission_plan'] == plan['prior_plan'] and
                    pin_demo(previous_build['candidate']['path']) == previous_build['candidate'],

@@ -18,21 +18,29 @@ from .demo_file_io_v1 import pin_demo
 from .dockcase_output_path_v1 import fresh_directory
 from .numeric_report_io_v1 import document
 from .numeric_report_io_v3 import document as native_document
+from .port import port_client_static as static
 from .project_continuous_body_aim_v1 import io, pinned_document
 from .source_state_deltas_v1 import expand, verify
 
 
-def change_subtype(topology, payload, context):
+def change_subtype(topology, payload, context, *, outgoing=False):
     decoded = decode(topology, payload, context)
     fields = {f['name'].split('.aim.', 1)[1]: f for f in decoded['payload']['fields'] if '.aim.' in f['name']}
     def raw(name):
         return fields[name]['raw']
-    io.require(raw('member97.raw3') == raw('member95.raw3') == 1 and raw('member90.raw8') == 0
-               and raw('member98.raw5') == raw('member96.raw5') == 0 and
-               (raw('member80.raw8') == 255 or raw('member94.raw1') == 1),
-               'Settled, cache-independent canonical knife recipe required')
+    if outgoing:
+        io.require(raw('member97.raw3') != 1 and raw('member95.raw3') == 1
+                   and 0 < raw('member90.raw8') < 255 and raw('member96.raw5') == 0,
+                   'Partially blended outgoing knife with a different incoming category required')
+        targets = ('member96.raw5',)
+    else:
+        io.require(raw('member97.raw3') == raw('member95.raw3') == 1 and raw('member90.raw8') == 0
+                   and raw('member98.raw5') == raw('member96.raw5') == 0 and
+                   (raw('member80.raw8') == 255 or raw('member94.raw1') == 1),
+                   'Settled, cache-independent canonical knife recipe required')
+        targets = ('member98.raw5', 'member96.raw5')
     mask = 0
-    for name in ('member98.raw5', 'member96.raw5'):
+    for name in targets:
         field = fields[name]
         io.require(field['width'] == 5, 'Exact typed subtype widths required')
         field['raw'] = 31
@@ -40,8 +48,26 @@ def change_subtype(topology, payload, context):
     alternate = encode_fields(decoded['payload'])
     io.require(len(payload) == len(alternate) and
                int.from_bytes(payload, 'little') ^ int.from_bytes(alternate, 'little') == mask,
-               'Only the two subtype fields may differ')
+               'Only the selected subtype fields may differ')
     return alternate
+
+
+def outgoing_witness(witness):
+    # Validate the exact category inequality path into the previous settings
+    # call and its alpha. The settled-knife proof already binds the target.
+    client = witness['client']
+    image = static.Image(Path(client['path']), client['sha256'])
+    body, external = static.cfg(image, 0x703f80)
+    code = {ins.address-image.base: ins for ins in body}
+    known = {0x704068: ('cmp', 'dl, byte ptr [rbx + 0x97]'),
+             0x70406e: ('jne', '0x18070407f'),
+             0x704090: ('movzx', 'r8d, byte ptr [rbx + 0x96]'),
+             0x70409e: ('call', '0x1806fe2e0'),
+             0x7040a3: ('movss', 'xmm2, dword ptr [rbx + 0x90]'),
+             0x7040b3: ('call', '0x180702760')}
+    io.require(not external and all((code[at].mnemonic, code[at].op_str) == pair for at, pair in known.items()),
+               'Alternate-category previous-settings and blend call changed')
+    return [static.row(image, code[at]) for at in known]
 
 
 def build_control(args):
@@ -59,10 +85,14 @@ def build_control(args):
     source = Path(baseline['path'])
     cid = class_id(source.read_bytes(), 'CCSPlayerPawn')
     context = construction['candidates_context']['high1']
+    requested = args.point or []
+    if args.outgoing:
+        io.require(not requested, 'Outgoing control covers every added draw label')
+        requested = [(a['actor']['pawn'], t) for a in expanded['actors'] for t in a['added_draw_labels']]
     groups = defaultdict(set)
-    for pawn, tick in args.point:
+    for pawn, tick in requested:
         groups[pawn].add(tick)
-    io.require(sum(map(len, groups.values())) == len(args.point), 'Unique declared points required')
+    io.require(groups and sum(map(len, groups.values())) == len(requested), 'Unique declared points required')
     args.out.mkdir()
     scopes, rows, writes, temporary = [], [], [], []
     raw_by_pawn = {}
@@ -71,8 +101,12 @@ def build_control(args):
         old, = [a for a in prior['actors'] if a['actor']['pawn'] == pawn]
         new_labels = {t for span in now['spans'] for t in range(span['first'], span['last']+1)}
         old_labels = {t for span in old['spans'] for t in range(span['first'], span['last']+1)}
-        io.require(ticks <= new_labels-old_labels and now['additional_eligible_by_rule'].keys() ==
-                   {'settled_knife_subtype_equivalence'}, 'Only new settled knife rows are admitted')
+        if args.outgoing:
+            io.require(ticks == set(now['added_draw_labels']) and ticks <= new_labels-old_labels,
+                       'Every newly emitted outgoing-knife row required')
+        else:
+            io.require(ticks <= new_labels-old_labels and now['additional_eligible_by_rule'].keys() ==
+                       {'settled_knife_subtype_equivalence'}, 'Only new settled knife rows are admitted')
         serial = now['actor']['pawn_wire'] >> 14
         raw, = [r for r in construction['temporary_files'] if Path(r['path']).name == f'temporary-output-{pawn}.csv']
         io.require(io.pin(raw['path']) == raw, 'Exact checked pose export required')
@@ -88,7 +122,7 @@ def build_control(args):
                     continue
                 topology = bytes.fromhex(row['topology_hex'])
                 canon = pose_payload(row)
-                variant = change_subtype(topology, canon, context)
+                variant = change_subtype(topology, canon, context, outgoing=args.outgoing)
                 handle = int(row['active_weapon_handle'])
                 io.require(source_state[label]['m_hActiveWeapon'] == handle and row['life_state'] == '0',
                            'Expanded candidate held handle differs from the original')
@@ -99,7 +133,7 @@ def build_control(args):
                     if a != b:
                         writes.append(dict(tick=label, entity_index=pawn, class_id=cid, serial=serial,
                                            field_path=[9, 33, i], value=dict(type='u32', value=b)))
-    io.require(len(rows) == len(args.point), 'Every requested subtype control point required')
+    io.require(len(rows) == len(requested), 'Every requested subtype control point required')
     schedule = args.out/'temporary-schedule.json'
     schedule.write_text(json.dumps(dict(writes=writes)), encoding='utf8')
     alternate = args.out/'candidate.dem'
@@ -124,6 +158,8 @@ def build_control(args):
                and io.pin(writer['path']) == writer, 'Construction or writer changed')
     report = dict(schema='settled-knife-subtype-control.2000947.v1', producer=io.pin(__file__),
                   construction=construction_ref, variants=variants, changed_packets=differences, checks=checks,
+                  outgoing_control=args.outgoing,
+                  outgoing_settings_code=outgoing_witness(expanded['installed_knife_witness']) if args.outgoing else [],
                   context=context, points=[dict(row, topology=row['topology'].hex(), payload=row['payload'].hex(),
                                                canonical=row['canonical'].hex()) for row in rows],
                   actors={str(a['actor']['pawn']): a['actor'] for a in expanded['actors'] if a['actor']['pawn'] in groups},
@@ -152,6 +188,9 @@ def compare_native(args):
     capture_environment = None
     for key, actor in control['actors'].items():
         points = {row['tick']: row for row in control['points'] if row['pawn'] == actor['pawn']}
+        if control.get('outgoing_control'):
+            labels = sorted(points)
+            points = {t: points[t] for t in (labels[0], labels[4], labels[10], labels[-1])}
         rows = {}
         for role, demo in control['variants'].items():
             path = args.captures/f'{key}-{role}'/'result.json'
@@ -200,7 +239,8 @@ def main(argv=None):
     build = sub.add_parser('build')
     build.add_argument('--construction', type=Path, required=True)
     build.add_argument('--out', type=Path, required=True)
-    build.add_argument('--point', type=int, nargs=2, action='append', required=True)
+    build.add_argument('--point', type=int, nargs=2, action='append')
+    build.add_argument('--outgoing', action='store_true')
     build.set_defaults(run=build_control)
     compare = sub.add_parser('compare')
     for name in ('control', 'captures', 'out'):

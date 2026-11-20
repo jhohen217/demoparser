@@ -11,6 +11,7 @@ from .readonly_pose_2000947_v1 import OwnedReader
 from .readonly_task_pose_cache_2000947_v1 import task_pose_cache
 from .readonly_task_wire_state_2000947_v1 import task_wire_state
 from ..current_capture_2000938 import destination_dockcase_v1 as io
+from .. import exact_seek_console_barrier_v1
 
 
 def main(argv=None):
@@ -21,6 +22,7 @@ def main(argv=None):
     parser.add_argument('--follow-player', required=True)
     parser.add_argument('--ticks', type=int, nargs='+', required=True)
     parser.add_argument('--warm-steps', type=int, choices=range(9), default=0)
+    parser.add_argument('--fenced-seek', action='store_true')
     parser.add_argument('--out', type=Path, required=True)
     args = parser.parse_args(argv)
     io.require(1 <= len(args.ticks) <= 8 and len(set(args.ticks)) == len(args.ticks)
@@ -31,6 +33,8 @@ def main(argv=None):
     io.require(all(io.pin(entry['path']) == entry for entry in prepared['outputs']),
                'Prepared task reader family changed')
     dependencies = [Path(entry['path']) for entry in prepared['outputs']]
+    if args.fenced_seek:
+        dependencies.append(Path(exact_seek_console_barrier_v1.__file__))
     dependencies += [root/name for name in (
         'capture_readonly_pose_step_2000946_v4.py', 'normal_step_preroll_2000947_v4.py',
         'normal_step_preroll_2000947_v2.py', 'normal_step_preroll_2000946_v2.py',
@@ -46,7 +50,8 @@ def main(argv=None):
     return capture(forwarded, reader_class=OwnedReader, observer_validator=validate_observer_modes,
                    capture_family='2000947', adapter_source=Path(__file__), adapter_dependencies=dependencies,
                    task_readers=dict(context=task_context, cache=task_pose_cache, wire=task_wire_state),
-                   preroll_runner=advance_followed, console_control=Control(1))
+                   preroll_runner=advance_followed, console_control=Control(1),
+                   exact_seek_waiter=exact_seek_console_barrier_v1.wait_exact_seek if args.fenced_seek else None)
 
 
 if __name__ == '__main__':

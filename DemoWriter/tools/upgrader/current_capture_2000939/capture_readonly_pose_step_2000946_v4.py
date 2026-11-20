@@ -43,7 +43,8 @@ def retryable_pose_error(error):
 
 def main(argv=None, *, reader_class=OwnedReader, observer_validator=validate_observer_modes,
          capture_family='2000943', adapter_source=None, adapter_dependencies=(),
-         task_readers=None, task_inventory=None, lifecycle_module=None,recording_validator=None,preroll_runner=None,console_control=None):
+         task_readers=None, task_inventory=None, lifecycle_module=None,recording_validator=None,preroll_runner=None,console_control=None,
+         exact_seek_waiter=None):
     import importlib
     task_defaults={
         'context':('readonly_animtask_context_2000943_v1','task_context'),
@@ -411,7 +412,15 @@ def main(argv=None, *, reader_class=OwnedReader, observer_validator=validate_obs
                     text = ''; deadline = time.monotonic()+30
                     while time.monotonic() < deadline:
                         text += read(.05)
-                        if f'finished at tick {destination}' in text:
+                        if re.search(rf'finished at tick {destination}\b', text):
+                            break
+                        if (args.exact_seek and exact_seek_waiter is not None and
+                                re.search(rf'Demo paused at engine time [^,\r\n]+, demo tick {destination}\b', text)):
+                            # Normal completion remains the primary route. The
+                            # fallback is for an explicit paused-at-destination
+                            # message when the skip acknowledgement is absent.
+                            witness = exact_seek_waiter(send, read, destination)
+                            report.setdefault('exact_seek_fences', []).append(witness)
                             break
                     else:
                         raise ValueError('Missing seek acknowledgement '+str(destination))

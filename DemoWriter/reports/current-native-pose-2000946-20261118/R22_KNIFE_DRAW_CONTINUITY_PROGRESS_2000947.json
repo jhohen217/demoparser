@@ -1,0 +1,186 @@
+{
+  "schema": "demo-upgrader-r22-knife-draw-continuity.2000947.v1",
+  "prior_publication_revision": "951f3c67",
+  "installed_build": 2000947,
+  "evidence": {
+    "plan": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-aim-draw-plan-2000947-v1\\result.json",
+      "bytes": 35664,
+      "sha256": "9C91E2B8730FDC9FDF7E7CD180F3AD345E012A9B8B664F3B0AC6EF8076A52DF3"
+    },
+    "construction": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-aim-draw-candidate-2000947-v1\\result.json",
+      "bytes": 29068,
+      "sha256": "12F82D72B9AA28C2D0754116FE4F88F41C36F60018C7CCBA507C884023E8908B"
+    },
+    "control": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-aim-outgoing-knife-control-2000947-v1\\result.json",
+      "bytes": 21694,
+      "sha256": "9A39D3FF186C9FEE25DBE26192D3247F6F11633F770F1B635C3BB9CC69E593E4"
+    },
+    "full_r22_playback": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-aim-draw-native-2000947-v1\\traversal\\result.json",
+      "bytes": 76569,
+      "sha256": "8702FB948C1E6598C275F477369793637C85A7567B2E90F91FD99E34C4ADDFDB"
+    },
+    "running_comparison": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-aim-draw-native-2000947-v1\\running-comparison.json",
+      "bytes": 184200,
+      "sha256": "4557640B12F1F407D6E458CA38FB56197CBDD8A962A5408464B7F8095B990507"
+    },
+    "outgoing_subtype_comparison": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-aim-draw-native-2000947-v1\\outgoing-comparison.json",
+      "bytes": 20128,
+      "sha256": "C52BC03260A1CB1EFF063653F22DF8701E3C1CD67F7B85D4F7957FB7B14ED23F"
+    },
+    "capture_role_index": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-aim-draw-recovered-2000947-v1\\comparison-inputs.json",
+      "bytes": 1383,
+      "sha256": "2FDF3B1C5C80D579C36C38F297022E189D8F8F4BE769F7FA1D7E00467B799CEC"
+    },
+    "independent_offline": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-nuke-current-preflight-2000947-v1.json",
+      "bytes": 1534,
+      "sha256": "255C69F0CB60625C93496825A7DAECC055CD85F978DB1D65C875F0B8EF28E498"
+    },
+    "independent_seeks": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-nuke-exact-2000947-v1\\result.json",
+      "bytes": 39864,
+      "sha256": "A7E0ABDB02AD3BF38EE2DAE03C2F6B73A32FB2DD27F4BCBAC52092DB2A4B08B2"
+    },
+    "resource_warning_controls": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-aim-cohort-native-2000947-v1\\resource-warning-controls.json",
+      "bytes": 8569,
+      "sha256": "675DE25E88C0E961FCB1F001F0D0086AEF1876EBC9A8BE0E4BB87B8A51B2E542"
+    },
+    "scratch_retention": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-aim-draw-native-2000947-v1\\scratch-retention.json",
+      "bytes": 9214,
+      "sha256": "A43DE010F7DA5118A9E16AC5454DDDEB1AFBFE5F572346BA3EB97C1F3F1C97FF"
+    },
+    "early_fence_opening_failures": [
+      {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-aim-draw-fenced-2000947-v1\\177-seeded\\result.json",
+        "bytes": 12491,
+        "sha256": "6494D3F06A8C433028987982ECA092EAEF549A771BB7572369E5125970A0CD91"
+      },
+      {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-aim-draw-fenced-2000947-v1\\177-alternate\\result.json",
+        "bytes": 12556,
+        "sha256": "EB1897C4E32E60FF3D597FD4A6CEAE499F7353481636248127B2881E485D5B0A"
+      }
+    ],
+    "original_missing_ack": [
+      {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-aim-draw-native-2000947-v1\\177-seeded\\result.json",
+        "bytes": 281337,
+        "sha256": "E3925C595F80CB95F74C43060211FD2E9B6DEFD3177B65912B30D87C95BECC48"
+      },
+      {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-aim-draw-native-2000947-v1\\177-alternate\\result.json",
+        "bytes": 279506,
+        "sha256": "DF3FD1821A8511FA9F30E0A2B01F09EE7324D5C5D0A04D2D70D6AEF2CABB1CC1"
+      },
+      {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-aim-draw-native-2000947-v1\\381-seeded\\result.json",
+        "bytes": 262856,
+        "sha256": "6756BFE96245C76ED1DF4494B6C07CDB240A71749A6873509B435785E2F1463E"
+      },
+      {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-aim-draw-native-2000947-v1\\381-alternate\\result.json",
+        "bytes": 263494,
+        "sha256": "175731F5E0BD76CE6C3D8101CD0AD27D3D9E3B6E006DCA5D7FB286F61B2274FB"
+      }
+    ]
+  },
+  "candidate": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\continuous-aim-draw-candidate-2000947-v1\\candidate.dem",
+    "bytes": 23672037,
+    "sha256": "B079B5B4493FAE8E695CF594012CA5B7635FA242823EABA6B43CEA051BC2D597"
+  },
+  "source_recipes": {
+    "living": 41646,
+    "emitted": 34565,
+    "previously_emitted_preserved": 34527,
+    "added": 38,
+    "scalar_unresolved": 6966,
+    "awaiting_cache_entry": 115,
+    "legacy_retained": 7081,
+    "added_ranges": {
+      "177": [
+        2096,
+        2114
+      ],
+      "381": [
+        2144,
+        2162
+      ]
+    },
+    "events_preserved": 768,
+    "resident_versions": 34582,
+    "exact_packet_roundtrips": 6578,
+    "scheduled_fields": 1402104,
+    "boundary_readbacks": 57,
+    "death_resets": 8,
+    "legacy_restores": 3
+  },
+  "knife_draw_policy": "Default CT knife and Ursus to MP9. The outgoing category is known and the incoming context and the blend advance are determined. The emitted outgoing knife subtype is 0. The private inherited value remains unknown.",
+  "current_native": {
+    "end_of_demo_1x": true,
+    "resumed_seeks": 26,
+    "known_resource_warning_paths": 30,
+    "outgoing_pair_count": 8,
+    "exact_task_reads": 16,
+    "aligned_raw_clocks": 8,
+    "epochs_and_cache_locals_equal": 8,
+    "pawn_max_relative_position_delta": 0,
+    "pawn_max_relative_rotation_degrees": 2.9772104357351613e-05,
+    "weapon_world_root_max_distance": 0.00054931640625,
+    "weapon_world_root_max_rotation_degrees": 0.02964561189491485,
+    "running_samples": 842,
+    "first_mp9_at_source_switch": true,
+    "ticks_to_settle_within_one_unit": 11,
+    "peak_weapon_offset_before_after": {
+      "177": [
+        21.80654,
+        21.6221
+      ],
+      "381": [
+        26.11318,
+        27.20306
+      ]
+    },
+    "consistent_visual_improvement_demonstrated": false,
+    "frames_saved": 0,
+    "owned_sessions_closed": true
+  },
+  "seek_reader": "The normal exact completion acknowledgement remains the first path. If it is absent and CS2 explicitly reports pausing at the requested label, the reader requires two matching fenced reads before the usual paused-start checks. The four earlier runs missed the acknowledgement at pre-roll 2106 or 2154. The initial all-seek fence was too strict at opening label 1. All final roles completed.",
+  "independent_fixture": {
+    "old_protocol": 14055,
+    "old_header_version": 10231,
+    "map": "de_nuke",
+    "exact_paused_seeks": [
+      100,
+      3840,
+      3841,
+      96000,
+      153600,
+      1000,
+      187500
+    ],
+    "events_preserved": 19885,
+    "newer_source_body_rebuild_run": false,
+    "current_native_full_eof_run": false
+  },
+  "focused_tests_passed": 44,
+  "temporary_files_retired": 36,
+  "temporary_bytes_retired": 237482381,
+  "d_free_bytes": 307689660416,
+  "open_scope": [
+    "Unresolved source Aim recovery and entry history, body and attachment fidelity",
+    "First-person, skins, model and lighting completeness, and 30 logged resource paths",
+    "Independent matches through the full updated upgrader, integration and qualification"
+  ],
+  "conversion_qualified": false,
+  "promoted": false
+}

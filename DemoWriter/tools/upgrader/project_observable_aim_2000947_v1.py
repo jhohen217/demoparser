@@ -16,6 +16,8 @@ from .source_body_history_admission_v1 import settling_updates
 
 
 POLICY = 'known-grip-switch-and-settled-knife-subtype.2000947.v1'
+BRIDGE_POLICY = 'known-grip-switch-and-knife-draw-continuity.2000947.v2'
+DRAW_RULE = 'outgoing_knife_subtype_equivalence'
 STATE = frozenset(('action', 'context', 'grip', 'hand', 'recovery'))
 
 
@@ -91,12 +93,13 @@ def knife_subtype_witness(client):
 
 
 class ObservableProjection(Projection):
-    def __init__(self, *args):
+    def __init__(self, *args, bridge_knife_draws=False):
         super().__init__(*args)
         self.witness = knife_subtype_witness(self.contexts.client)
         self.dependencies.extend([io.pin(__file__), io.pin(Path(Projection.actor_rows.__code__.co_filename))])
         self.gaps = {}
         self.recovered = {}
+        self.bridge_knife_draws = bridge_knife_draws
 
     def actor_rows(self, pawn, raw, *, observe=None):
         candidate = {}
@@ -105,14 +108,18 @@ class ObservableProjection(Projection):
         stable_knife_updates = 0
         previous_context = None
         grip_known_from_switch = False
+        outgoing_knife = None
+        previous_settled_knife = False
         required = 2*settling_updates(self.settings['transition_seconds'], self.interval)+2
 
         def check(label, *, action, reason, **metadata):
             nonlocal stable_knife_updates, previous_context, grip_known_from_switch
+            nonlocal outgoing_knife, previous_settled_knife
             if observe is not None:
                 observe(label, action=action, reason=reason, **metadata)
             if reason is not None or metadata['starts_run']:
                 stable_knife_updates, previous_context, grip_known_from_switch = 0, None, False
+                outgoing_knife, previous_settled_knife = None, False
             if reason is not None:
                 gap_counts[reason] += 1
                 return
@@ -121,6 +128,14 @@ class ObservableProjection(Projection):
             if missing:
                 gap_counts['+'.join(sorted(missing))] += 1
             context = (fields['member97.raw3'], fields['member98.raw5']) if 'context' not in missing else None
+            # This is a forced change from category 1, even if the old subtype
+            # was never observable. The incoming alpha is reset on every path.
+            # Keep the outgoing proof only while the exact new context persists.
+            if outgoing_knife != context:
+                outgoing_knife = None
+            if self.bridge_knife_draws and previous_settled_knife and context is not None and context[0] != 1:
+                outgoing_knife = context
+            previous_settled_knife = False
             if previous_context is not None and context is not None and previous_context != context:
                 # An exact known current context becomes the saved previous
                 # context, and the new incoming blend always starts at zero.
@@ -147,6 +162,13 @@ class ObservableProjection(Projection):
                            metadata['proposed']['member95.raw3'] == 1 and
                            metadata['proposed']['member96.raw5'] == metadata['proposed']['member98.raw5'],
                            'Modeled grip must itself be settled at the canonical row')
+                previous_settled_knife = True
+            elif missing == {'grip'} and outgoing_knife is not None and fields['member95.raw3'] == 1:
+                # Different categories already force the old-settings branch.
+                # The saved knife subtype can be represented canonically while
+                # the incoming category, subtype and elapsed alpha stay exact.
+                fields = dict(fields, **{'member96.raw5': 0})
+                role = DRAW_RULE
             else:
                 return
             candidate[label] = dict(metadata['record'], fields=fields)
@@ -163,10 +185,14 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     for name in ('prior-plan', 'action-trace', 'history-plan', 'out'):
         parser.add_argument('--'+name, required=True, type=Path)
+    parser.add_argument('--bridge-knife-draws', action='store_true')
     args = parser.parse_args(argv)
     fresh_directory(args.out)
     prior_ref, prior = document(args.prior_plan)
-    p = ObservableProjection(Path(prior['role_audit']['path']), args.action_trace, args.history_plan)
+    if args.bridge_knife_draws:
+        io.require(prior.get('projection_policy') == POLICY, 'Previous settled-knife plan required for expansion')
+    p = ObservableProjection(Path(prior['role_audit']['path']), args.action_trace, args.history_plan,
+                             bridge_knife_draws=args.bridge_knife_draws)
     io.require(prior['source'] == p.demo and prior['role_audit'] == p.audit_ref, 'Exact prior emission plan required')
     original = pinned_document(p.audit['original'])
     checkpoints = set(original['checkpoints'])
@@ -183,17 +209,21 @@ def main(argv=None):
         next_plan = plan_actor(rows, checkpoints)
         active = {t for span in next_plan['spans'] for t in range(span['first'], span['last']+1)}
         before = {t for span in old['spans'] for t in range(span['first'], span['last']+1)}
-        io.require(before <= active and len(rows) == old['admitted']+len(p.recovered[pawn])
-                   and sum(p.gaps[pawn].values()) == old['living']-old['admitted'], 'No prior coverage may regress')
+        starting_admitted = p.actors[pawn]['history_counts']['forced_grip_history_admitted']
+        io.require(before <= active and len(rows) >= old['admitted']
+                   and len(rows) == starting_admitted+len(p.recovered[pawn])
+                   and sum(p.gaps[pawn].values()) == old['living']-starting_admitted, 'No prior coverage may regress')
         eligible_by_role = Counter(p.recovered[pawn].get(t, 'earlier_cache_entry') for t in active-before)
         actors.append(dict(actor=old['actor'], living=old['living'], admitted=len(rows), **next_plan,
                            original_gap_reasons=p.gaps[pawn], recovered_by_rule=dict(Counter(p.recovered[pawn].values())),
                            additional_eligible_by_rule=dict(eligible_by_role), previously_eligible=old['eligible_labels'],
+                           added_draw_labels=sorted(t for t in active-before if p.recovered[pawn].get(t) == DRAW_RULE),
                            first_recovered=min(active-before, default=None)))
         print(pawn, len(rows)-old['admitted'], dict(eligible_by_role), flush=True)
     p.check_unchanged()
     result = dict(schema=prior['schema'], producer=io.pin(__file__), source=p.demo, role_audit=p.audit_ref,
-                  projection_policy=POLICY, prior_plan=prior_ref, installed_knife_witness=p.witness,
+                  projection_policy=BRIDGE_POLICY if args.bridge_knife_draws else POLICY,
+                  prior_plan=prior_ref, installed_knife_witness=p.witness,
                   source_checkpoints=sorted(checkpoints), actors=actors, dependencies=p.dependencies,
                   living=prior['living'], admitted=sum(a['admitted'] for a in actors),
                   eligible_labels=sum(a['eligible_labels'] for a in actors), temporary_files=temporary,

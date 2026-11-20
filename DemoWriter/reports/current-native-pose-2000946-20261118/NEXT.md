@@ -1,3 +1,17 @@
+# r22 knife-to-MP9 continuity
+
+The source Aim builder carries settled knife context through both MP9 draws. It fills 38 rows at labels 2096–2114 and 2144–2162, bringing coverage to **34,565 of 41,646** living recipes. All 34,527 prior payloads and all 768 events are preserved. The incoming subtype and blend timing come from the source projection. For the unknown saved knife subtype, the builder emits 0 without filling in the private history.
+
+Build 2000947 reaches EOF at 1× and passes all 26 seek-and-resume checks. In eight matched-clock comparisons across both draws, saved subtype 0 and subtype 31 give identical pawn positions and cached local transforms. Maximum pawn bone rotation differs by less than 0.000030 degrees. Maximum MP9 root shifts are 0.00055 units and 0.030 degrees. The running samples reach the source switch with the recorded MP9 and settle within one unit of the weapon anchor by tick +11 on both builds. Peak offset moved in opposite directions for the two pawns, so these runs leave the visual impact open.
+
+One exact capture sequence lacked CS2's usual completion acknowledgement. The updated reader accepts the explicit pause message only after two matching label reads. All final exact comparisons passed. The retained independent protocol 14055 Nuke conversion passed seven exact seeks on 2000947, and all 19,885 events match its original. That fixture still needs the new body and Aim passes and full current-build traversal.
+
+The 30 resource-warning paths remain unchanged. The known ERROR-model audit remains clean in its measured scope. Broad rendering and lighting still require verification. All 44 focused tests passed. No frames were saved. Cleanup removed 36 generated files totaling 237,482,381 bytes. The candidate and evidence hashes are in `R22_KNIFE_DRAW_CONTINUITY_PROGRESS_2000947.json`.
+
+Continue source-state recovery, current-build presentation and independent legacy conversion gates before completing the `upgrade_demo.py` integration. Promotion remains pending.
+
+---
+
 # r22 settled knife history expansion
 
 The gap audit accounts for all 8,291 recipes that previously lacked sufficient scalar history. Recovery alone was unknown for 3,602. None of those rows met the adjusted-pitch recovery bypass in the census. In 1,493 recipes the unknown components were grip and context, with 1,338 in the knife category.
