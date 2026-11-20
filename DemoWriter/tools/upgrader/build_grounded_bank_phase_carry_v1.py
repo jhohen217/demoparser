@@ -2,6 +2,7 @@
 
 import argparse
 import csv
+from fractions import Fraction
 import json
 from pathlib import Path
 import subprocess
@@ -18,6 +19,40 @@ from .dockcase_output_path_v1 import fresh_directory
 from .numeric_report_io_v1 import document
 from .plan_source_weapon_probes_v1 import class_and_packet_index
 from .task_resource_index_map_v2 import DEFAULT_PROFILE, ResourceIndexMap
+
+
+PHASE_CYCLE = 65536
+
+
+def relaxed_offsets(phases, offset):
+    """Rejoin the recorded phase with zero slope at both ends of the correction."""
+    half_cycle = PHASE_CYCLE // 2
+    signed = (offset + half_cycle) % PHASE_CYCLE - half_cycle
+    io.require(phases and signed, 'One nonzero cyclic phase correction required')
+    # The cubic curve has slope at most 3/2. This horizon caps the
+    # instantaneous cadence adjustment at one third, before quantization.
+    horizon = max(half_cycle, (9 * abs(signed) + 1) // 2)
+    travelled = 0
+    offsets = [signed]
+    for previous, phase in zip(phases, phases[1:]):
+        stride = (phase - previous) % PHASE_CYCLE
+        io.require(0 < stride < 2048, 'A single advancing recorded phase is required')
+        travelled += stride
+        progress = Fraction(min(travelled, horizon), horizon)
+        corrected = round(signed * (1 - progress) ** 2 * (1 + 2 * progress))
+        io.require((offsets[-1] - corrected) * signed >= 0
+                   and abs(corrected - offsets[-1]) <= (stride + 2) // 3,
+                   'Rounded phase correction exceeds cadence limit')
+        offsets.append(corrected)
+    return offsets, horizon
+
+
+def phase_byte_writes(original, edited, previously_changed):
+    """Restore any resident byte that was edited on the preceding publication."""
+    changed = {index for index, (before, after) in enumerate(zip(original, edited, strict=True))
+               if before != after}
+    writes = [(index, edited[index]) for index in sorted(changed | previously_changed) if index < len(edited)]
+    return writes, changed
 
 
 def grounded_prefix(parsed, clips, context):
@@ -75,7 +110,7 @@ def build(args):
                        and int(r['flags']) & 1 for r in rows), 'Exact dense grounded held window required')
     recipes = [read_recipe(row, mapping) for row in rows]
     _, final_clips = recipes[-1]
-    io.require(any(name.startswith('planted_') for name in final_clips.values())
+    io.require(final_clips.get(0, '').startswith('planted_')
                and not any(ROLES.fullmatch(name) for name in final_clips.values()),
                'The terminal planted-foot recipe must retire all phase samplers')
     prefixes = [grounded_prefix(parsed, clips, context) for parsed, clips in recipes[:-1]]
@@ -88,19 +123,42 @@ def build(args):
     io.require(0 < stride < 2048 and abs(phases[2]-stride) <= 2 and
                all(0 < (current-last) % 65536 < 2048 for last, current in zip(phases[2:], phases[3:])),
                'One reset followed by a continuously advancing shared phase required')
-    offset = (phases[1]+stride-phases[2]) % 65536
+    offset = (phases[1]+stride-phases[2]) % PHASE_CYCLE
+    offsets = [offset] * (stop-first)
+    relaxation = None
+    edit_stop = stop
+    if args.relax_phase:
+        offsets, horizon = relaxed_offsets(phases[2:], offset)
+        io.require(offsets[-1] == 0, 'Correction must rejoin the recorded phase before the planted turn')
+        edit_stop = first + offsets.index(0)
+        relaxation = dict(horizon_phase_counts=horizon, first_recorded_phase_tick=edit_stop,
+                          peak_cadence_adjustment_numerator=1, peak_cadence_adjustment_denominator=3)
     originals, targets, writes, changes = [], [], [], []
-    for row, (recipe, _), (fields, names) in zip(rows[2:-1], recipes[2:-1], prefixes[2:], strict=True):
+    previously_changed = set()
+    for row, (recipe, _), (fields, names), correction in zip(
+            rows[2:-1], recipes[2:-1], prefixes[2:], offsets, strict=True):
+        if int(row['tick']) == edit_stop:
+            break
         tick = int(row['tick'])
         topology, payload, _, _ = recipe
-        edited, cells = shifted(recipe, fields, offset, context)
+        edited, cells = shifted(recipe, fields, correction, context)
         identity = dict(tick=tick, pawn=pawn, serial=serial, slot=int(row['slot']), topology=topology)
         originals.append(dict(identity, payload=payload))
         targets.append(dict(identity, payload=edited))
-        changes.append(dict(tick=tick, sampler_count=len(names), edits=cells))
+        changes.append(dict(tick=tick, sampler_count=len(names), phase_correction=correction, edits=cells))
+        cells, previously_changed = phase_byte_writes(payload, edited, previously_changed)
         writes.extend(dict(tick=tick, entity_index=pawn, class_id=class_id, serial=serial,
-                           field_path=[9,33,i], value=dict(type='u32', value=value))
-                      for i, value in enumerate(edited) if value != payload[i])
+                           field_path=[9,33,i], value=dict(type='u32', value=value)) for i, value in cells)
+    restoration_index = edit_stop-first+2
+    restored_row = rows[restoration_index]
+    (topology, payload, _, _), _ = recipes[restoration_index]
+    restored = dict(tick=edit_stop, pawn=pawn, serial=serial, slot=int(restored_row['slot']),
+                    topology=topology, payload=payload)
+    originals.append(restored)
+    targets.append(restored)
+    restore_cells, _ = phase_byte_writes(payload, payload, previously_changed)
+    writes.extend(dict(tick=edit_stop, entity_index=pawn, class_id=class_id, serial=serial,
+                       field_path=[9,33,i], value=dict(type='u32', value=value)) for i, value in restore_cells)
     schedule, candidate = args.out/'schedule.json', args.out/'candidate.dem'
     schedule.write_text(json.dumps(dict(writes=writes), indent=2)+'\n', encoding='utf8')
     applied = subprocess.run([writer['path'], '--replace-existing-delta-writes', '--allow-create-writes',
@@ -108,7 +166,8 @@ def build(args):
     (args.out/'writer.log').write_bytes(applied.stdout+applied.stderr)
     applied.check_returncode()
     output_ref = pin_demo(candidate)
-    checks = audit_window(tools, args.demo, candidate, originals, targets, class_id, pawn, first, stop, args.out)
+    checks = audit_window(tools, args.demo, candidate, originals, targets, class_id, pawn, first, edit_stop,
+                          args.out, verify_restoration=True)
     tools.check_unchanged()
     io.require(pin_demo(args.demo) == parent and pin_demo(candidate) == output_ref
                and pin_demo(witness['source']['path']) == witness['source']
@@ -117,7 +176,8 @@ def build(args):
     result = dict(schema='grounded-bank-phase-carry-window.v1', producer=io.pin(__file__),
                   original=witness['source'], parent=parent, candidate=output_ref, source_witness=witness_ref,
                   pawn=pawn, serial=serial, weapon=weapon, first=first, stop=stop, phase_offset=offset,
-                  phase_stride=stride, changed_publications=changes, terminal_clip=final_clips[0],
+                  phase_stride=stride, relaxation=relaxation, restored_publication=edit_stop,
+                  restoration_writes=len(restore_cells), changed_publications=changes, terminal_clip=final_clips[0],
                   writer=writer, resource_map=resource_ref, schedule=io.pin(schedule), checks=checks,
                   diagnostic_only=True)
     with (args.out/'result.json').open('x', encoding='utf8', newline='\n') as stream:
@@ -132,6 +192,7 @@ def main(argv=None):
         parser.add_argument('--'+name, type=Path, required=True)
     for name in ('pawn', 'first', 'stop'):
         parser.add_argument('--'+name, type=int, required=True)
+    parser.add_argument('--relax-phase', action='store_true')
     build(parser.parse_args(argv))
 
 

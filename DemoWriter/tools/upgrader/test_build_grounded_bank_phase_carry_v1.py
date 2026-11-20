@@ -1,7 +1,7 @@
 import unittest
 
 from .animtask_context_codec_2000943_v1 import decode
-from .build_grounded_bank_phase_carry_v1 import grounded_prefix
+from .build_grounded_bank_phase_carry_v1 import grounded_prefix, phase_byte_writes, relaxed_offsets
 from .build_phase_carry_window_v1 import shifted
 from .build_r22_running_phase_carry_probe_v1 import read_recipe
 from .current_capture_2000938.destination_dockcase_v1 import document
@@ -9,6 +9,33 @@ from .task_resource_index_map_v2 import DEFAULT_PROFILE, ResourceIndexMap
 
 
 class GroundedBankPhaseCarryTests(unittest.TestCase):
+    def test_sparse_publication_restores_previously_changed_byte(self):
+        original = bytes([138, 4])
+        writes, changed = phase_byte_writes(original, bytes([10, 4]), set())
+        self.assertEqual(writes, [(0, 10)])
+        self.assertEqual(changed, {0})
+        writes, changed = phase_byte_writes(original, original, changed)
+        self.assertEqual(writes, [(0, 138)])
+        self.assertEqual(changed, set())
+        self.assertEqual(phase_byte_writes(b'\x01', b'\x01', {2}), ([], set()))
+
+    def test_relaxation_keeps_cyclic_cadence_and_rejoins_recorded_phase(self):
+        phases = [(60000+1280*i) % 65536 for i in range(60)]
+        for correction in (11367, -11367):
+            with self.subTest(correction=correction):
+                offsets, horizon = relaxed_offsets(phases, correction % 65536)
+                self.assertEqual(horizon, 51152)
+                self.assertEqual(offsets[0], correction)
+                self.assertEqual(offsets[41:], [0]*19)
+                self.assertTrue(all(abs(a) >= abs(b) for a, b in zip(offsets, offsets[1:])))
+                self.assertTrue(all(abs(b-a) <= 427 for a, b in zip(offsets, offsets[1:])))
+                rendered = [(phase+offset) % 65536 for phase, offset in zip(phases, offsets, strict=True)]
+                self.assertTrue(all(853 <= (b-a) % 65536 <= 1707 for a, b in zip(rendered, rendered[1:])))
+
+    def test_relaxation_refuses_a_second_restart_inside_the_window(self):
+        with self.assertRaisesRegex(ValueError, 'advancing recorded phase'):
+            relaxed_offsets([1024, 2048, 1024], 11367)
+
     def test_carry_survives_three_to_two_to_three_sampler_change(self):
         samples = (
             ('b4211c88706402a20acace6149',

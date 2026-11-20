@@ -1,0 +1,321 @@
+{
+  "schema": "independent-ak-relaxed-phase-carry.2000948.v1",
+  "constant_carry": {
+    "path": "D:\\demoparser\\DemoWriter\\reports\\current-native-pose-2000946-20261118\\INDEPENDENT_AK_GROUNDED_PHASE_2000948.json",
+    "bytes": 26966,
+    "sha256": "9278D3C3625BCEEA6EF6C5750769A8C84C1DEF3D736B53762BFA0F6FBA662278"
+  },
+  "build": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-ak-relaxed-phase-2000948-v2\\result.json",
+    "bytes": 25700,
+    "sha256": "640722AFB96CE7108267C1DFF9283C064A8875A1591E0AB0200A6476CAA2D148"
+  },
+  "native_comparison": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-ak-relaxed-phase-2000948-v2\\native-comparison.json",
+    "bytes": 297943,
+    "sha256": "D32F1CFE244813A1A013FD6B3DC361372F1B00738AC5A9E61E8532BCC5BC5A5B"
+  },
+  "trajectory": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-ak-relaxed-phase-2000948-v2\\trajectory-audit.json",
+    "bytes": 42952,
+    "sha256": "2ACA827B7B84DC7C1AFC12370F385E12568FDB8C969FE597A29EC40898238A78"
+  },
+  "rejoin_scope": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-ak-relaxed-phase-2000948-v2\\rejoin-scope.json",
+    "bytes": 1065,
+    "sha256": "2369CB9EF32A6D8EAE0EF768C0666382954262E9B76F788E3BD37C3913384B8D"
+  },
+  "thresholds": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-ak-relaxed-phase-2000948-v2\\trial-checks.json",
+    "bytes": 857,
+    "sha256": "7161A71D14650A6653439D748F0FFDB9155AFD941046A59A1C4C841163B85791"
+  },
+  "trial": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-ak-relaxed-phase-2000948-v2\\trial-disposition.json",
+    "bytes": 1782,
+    "sha256": "D370C077AFEFC1A4EB43121A0AC64B1C5960D074A78453DCD0F74C605605E74D"
+  },
+  "source": {
+    "path": "D:\\demoparser\\src\\demoparser_rust\\testdemo\\1-1b284e17-e8de-4644-bf3d-19c705f5a08b.dem",
+    "bytes": 424563984,
+    "sha256": "102D5A6432ECA49C89185B94768B1A139573D17307D3C433FB5BDFE8AB5C0264"
+  },
+  "base": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-bounded-timing-pilot-2000948-v6\\pilot.dem",
+    "bytes": 492544368,
+    "sha256": "EEFA2B13A9FFB93BB14B5B81464904191644C88DC5F1875A10153C31D8C0D5D4"
+  },
+  "candidate": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-ak-relaxed-phase-2000948-v2\\candidate.dem",
+    "bytes": 492544472,
+    "sha256": "14715F5A6FD4BFC5291187177868E106E09A66E70A592E0C2ECC186A26ED0A45"
+  },
+  "schedule": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-ak-relaxed-phase-2000948-v2\\schedule.json",
+    "bytes": 71613,
+    "sha256": "9B4827D1C5A79F58969387971F1EC7F52B6A5B7321BE619F86D5A310534043E7"
+  },
+  "phase": {
+    "horizon_phase_counts": 51152,
+    "first_recorded_phase_tick": 176578,
+    "peak_cadence_adjustment_numerator": 1,
+    "peak_cadence_adjustment_denominator": 3
+  },
+  "restored_publication": 176578,
+  "restoration_writes": 4,
+  "checks": {
+    "all_target_bytes_slots_topologies_resident_verified": true,
+    "resident": {
+      "base": {
+        "fields": 1405,
+        "query": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-ak-relaxed-phase-2000948-v2\\phase-base-readback.json",
+          "bytes": 20801,
+          "sha256": "F4554F47607538BF547077289BFA361C97D59E2BE91CB05B18272BC816161F3A"
+        }
+      },
+      "edited": {
+        "fields": 1405,
+        "query": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-ak-relaxed-phase-2000948-v2\\phase-edited-readback.json",
+          "bytes": 20801,
+          "sha256": "F4554F47607538BF547077289BFA361C97D59E2BE91CB05B18272BC816161F3A"
+        }
+      }
+    },
+    "events_preserved": 19885,
+    "changed_packet_kinds": {
+      "7": 38
+    },
+    "frame_count": 188290,
+    "untouched_frames_byte_exact": true,
+    "non_entity_messages_equal": true,
+    "unchanged_fields_and_wire_bits_in_changed_frames": {
+      "sha256": "8269A5F6438A19A2CABBCB10BADB9C486190CB0F904109E66BF46671D7E02A5C",
+      "field_keys": 10692,
+      "field_writes": 10692,
+      "packet_tick_blocks": 39
+    }
+  },
+  "sparse_delta_witness": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-ak-relaxed-phase-2000948-v1\\sparse-source-176553.txt",
+    "bytes": 6523,
+    "sha256": "AB45189346DBD75B1766C9643A6D4D443EB200FB4D1C1FCD7AEF57B1BD29E019"
+  },
+  "sparse_delta_refused": {
+    "tick": 176553,
+    "pawn": 439,
+    "class_id": 38,
+    "serial": 716,
+    "field_path": [
+      9,
+      33,
+      12
+    ],
+    "expected": 138,
+    "previously_edited": 10
+  },
+  "failed_trial_cleanup": {
+    "reason": "The under-specified sparse byte schedule failed resident vector audit before native playback",
+    "mismatch": {
+      "tick": 176553,
+      "pawn": 439,
+      "class_id": 38,
+      "serial": 716,
+      "field_path": [
+        9,
+        33,
+        12
+      ],
+      "expected": 138,
+      "previously_edited": 10
+    },
+    "removed": [
+      {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-ak-relaxed-phase-2000948-v1\\candidate.dem",
+        "bytes": 492544463,
+        "sha256": "11034C57FA9A427B0503572762BA8BA8592AB645169B0F80BD33DD33F7D978D4"
+      },
+      {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-ak-relaxed-phase-2000948-v1\\temporary-pose.csv",
+        "bytes": 25559,
+        "sha256": "CB5EBF777847EBF25276719C7D42E91109F437971C27281C05E289BAA9CCA5CB"
+      }
+    ],
+    "free_bytes": 299261202432
+  },
+  "superseded_trial_cleanup": {
+    "reason": "Retire the superseded fixed-carry test demo and the temporary relaxed-pose export",
+    "replacement": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-ak-relaxed-phase-2000948-v2\\candidate.dem",
+      "bytes": 492544472,
+      "sha256": "14715F5A6FD4BFC5291187177868E106E09A66E70A592E0C2ECC186A26ED0A45"
+    },
+    "files": [
+      {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-ak-grounded-phase-2000948-v1\\candidate.dem",
+        "bytes": 492544813,
+        "sha256": "26AB077E3D2392782B7BB353610E4CB456CFA1E7ECEEF4086F72DCC89B7389C2"
+      },
+      {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-ak-relaxed-phase-2000948-v2\\temporary-pose.csv",
+        "bytes": 25559,
+        "sha256": "CB5EBF777847EBF25276719C7D42E91109F437971C27281C05E289BAA9CCA5CB"
+      }
+    ],
+    "fixed_rebuild_command": [
+      "D:\\demoparser\\.scratch\\demo-upgrader\\cargo-network-reader-v1\\release\\schedule-entity-fields-indexed.exe",
+      "--replace-existing-delta-writes",
+      "--allow-create-writes",
+      "D:\\demoparser\\.scratch\\demo-upgrader\\independent-bounded-timing-pilot-2000948-v6\\pilot.dem",
+      "D:\\demoparser\\.scratch\\demo-upgrader\\independent-ak-grounded-phase-2000948-v1\\schedule.json",
+      "D:\\demoparser\\.scratch\\demo-upgrader\\independent-ak-grounded-phase-2000948-v1\\candidate.dem"
+    ],
+    "before_free_bytes": 298764386304,
+    "after_free_bytes": 299256963072
+  },
+  "measurements": {
+    "base": [
+      {
+        "native": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-ak-phase-base-native-2000948-v1\\result.json",
+          "bytes": 1583180,
+          "sha256": "80180929D23B2495E53A0AB7822029438EC80A570E351F9E44B977742D166044"
+        },
+        "display_extent": [
+          176529,
+          176622
+        ],
+        "peak_named": 20.236441829595105,
+        "p95_named": 3.72272281289164,
+        "bank_step": 20.236441829595105,
+        "sampler_rejoin_steps": [
+          0.5463769274797279,
+          0.721678818888174,
+          0.8023974987560946
+        ],
+        "deceleration_step": 3.2740972554057235,
+        "planted_turn_step": 3.179717424717535
+      },
+      {
+        "native": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-ak-phase-base-native-2000948-v2\\result.json",
+          "bytes": 1577365,
+          "sha256": "89871DADC71334D34C24CD8975009256DBC0D013EBA65DAA09AD7B4028C1C069"
+        },
+        "display_extent": [
+          176529,
+          176622
+        ],
+        "peak_named": 20.236441829595105,
+        "p95_named": 3.72970007924455,
+        "bank_step": 20.236441829595105,
+        "sampler_rejoin_steps": [
+          0.6356841156783348,
+          0.722693113139667,
+          0.8007806665375783
+        ],
+        "deceleration_step": 3.274260747980715,
+        "planted_turn_step": 3.1419975563692377
+      }
+    ],
+    "carry": [
+      {
+        "native": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-ak-phase-carry-native-2000948-v1\\result.json",
+          "bytes": 1577911,
+          "sha256": "988F91EF75D7983D46F4D1CB6866FC1797F1C199D2493635A283B436BC513686"
+        },
+        "display_extent": [
+          176529,
+          176622
+        ],
+        "peak_named": 5.107732339568133,
+        "p95_named": 3.7989365990278734,
+        "bank_step": 2.176988900322368,
+        "sampler_rejoin_steps": [
+          3.0186505545745668,
+          2.6209008372705083,
+          3.0558854691361317
+        ],
+        "deceleration_step": 5.107732339568133,
+        "planted_turn_step": 3.064014968473188
+      },
+      {
+        "native": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-ak-phase-carry-native-2000948-v2\\result.json",
+          "bytes": 1579587,
+          "sha256": "AB427E3F3AC53D24C5EABE9B5E0D19EEEEB3DBA02CDB8D31EC95703C433BA7B9"
+        },
+        "display_extent": [
+          176529,
+          176622
+        ],
+        "peak_named": 5.132063101315062,
+        "p95_named": 3.7386030342629453,
+        "bank_step": 2.176988900322368,
+        "sampler_rejoin_steps": [
+          3.0195881022555797,
+          3.0009770402435936,
+          3.0380294530054064
+        ],
+        "deceleration_step": 5.132063101315062,
+        "planted_turn_step": 3.0931776117713583
+      }
+    ],
+    "relaxed": [
+      {
+        "native": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-ak-phase-relaxed-restored-native-2000948-v1\\result.json",
+          "bytes": 1577786,
+          "sha256": "B6713362DE6B78FED93C6B74E26B4AC6E73AAB2E570E88E609DB35803879735D"
+        },
+        "display_extent": [
+          176529,
+          176622
+        ],
+        "peak_named": 4.684177689124635,
+        "p95_named": 3.4836755866224696,
+        "bank_step": 2.173891203727949,
+        "sampler_rejoin_steps": [
+          0.5940352549073367,
+          0.7082618721397428,
+          0.7854146967453106
+        ],
+        "deceleration_step": 3.274403859238922,
+        "planted_turn_step": 3.179717424717535
+      },
+      {
+        "native": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-ak-phase-relaxed-restored-native-2000948-v2\\result.json",
+          "bytes": 1578442,
+          "sha256": "7A9666C675AF18341318AC6D0C9D638228A321F4BA2C20845B3C4F802E44738E"
+        },
+        "display_extent": [
+          176529,
+          176622
+        ],
+        "peak_named": 4.791037204053788,
+        "p95_named": 3.4745322222690547,
+        "bank_step": 2.173891203727949,
+        "sampler_rejoin_steps": [
+          0.5940352549073367,
+          0.7082618721397428,
+          0.7747981967633658
+        ],
+        "deceleration_step": 3.27459302754925,
+        "planted_turn_step": 3.2403919638189653
+      }
+    ]
+  },
+  "owned_sessions_closed": 2,
+  "frames_saved": 0,
+  "tests_passed": 17,
+  "production_change": false,
+  "promoted": false,
+  "retained_candidate_reason": "Use the improved grounded phase example for automatic scheduling and additional held-out checks.",
+  "limitations": [
+    "Native verification covers one grounded AK-47 sequence and two repeats with 94 contiguous display labels each.",
+    "The curve and one-third cadence bound are diagnostic choices. The known r22 and independent AWP trajectories do not reach zero offset before their jump recipes retire locomotion."
+  ]
+}

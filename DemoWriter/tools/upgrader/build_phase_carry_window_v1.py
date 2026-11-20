@@ -63,21 +63,26 @@ def changed_frames(parent, candidate):
                 if x[4] != y[4]]
 
 
-def audit_window(tools, parent, candidate, before, after, class_id, pawn, first, stop, out):
+def audit_window(tools, parent, candidate, before, after, class_id, pawn, first, stop, out,
+                 *, verify_restoration=False):
     resident = {
         'base': verify_resident(tools, parent, before, class_id, out/'phase-base-readback.json'),
         'edited': verify_resident(tools, candidate, after, class_id, out/'phase-edited-readback.json'),
     }
     changed, frame_count = check_envelope(parent,candidate,first)
-    io.require(changed == stop-first and changed_frames(parent,candidate) == [(7,t) for t in range(first,stop)],
+    expected_frames = [(7,t) for t in range(first,stop)]
+    actual_frames = changed_frames(parent, candidate)
+    allowed = [expected_frames, expected_frames+[(7,stop)]] if verify_restoration else [expected_frames]
+    io.require(changed == len(actual_frames) and actual_frames in allowed,
                'Only the exact intended packet frames may change')
+    last = stop if verify_restoration else stop-1
     reader = tools.tool('demo-writer')
     complement = {}
     for role, demo in (('base',parent),('edited',candidate)):
         raw = subprocess.check_output([str(reader),'fields','--entity=-1','--from',str(first),'--to',
-                                       str(stop-1),'--raw',str(demo)], timeout=240, encoding='utf8')
+                                       str(last),'--raw',str(demo)], timeout=240, encoding='utf8')
         io.require(len(raw) < 32*1024**2, 'Bounded changed-window field export required')
-        complement[role] = digest_lines(raw.splitlines(),targets=[(pawn,first,stop-1)])
+        complement[role] = digest_lines(raw.splitlines(),targets=[(pawn,first,last)])
     io.require(complement['base']==complement['edited'], 'Non-target fields or wire bits changed inside the window')
     original_events = event_rows(parent)
     io.require(event_rows(candidate)==original_events, 'All game events must match')

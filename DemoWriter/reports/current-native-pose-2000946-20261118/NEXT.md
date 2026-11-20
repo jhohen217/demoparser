@@ -1,3 +1,14 @@
+# Bounded AK-47 phase correction on 2000948
+
+The grounded AK-47 test now eases the phase correction back over recorded gait progress. The signed curve starts at the same 11,367-count offset and caps the cadence adjustment at one third. It has zero slope at both ends and rejoins the recorded phase at 176578. The two AWP trajectories reach their jump handoff before this bound allows convergence. They need a separate transition rule.
+
+The initial schedule failed typed readback. The parent publishes recipe byte 12 as 138 at 176552 and omits it at 176553. The first edit left 10 resident into 176553. The corrected writer restores bytes changed by the preceding publication and verifies the complete first restored recipe. Four restoration writes at 176578 reproduce the original packet bytes. The corrected demo changes only 38 delta packets and preserves all 19,885 events, 10,692 complementary writes and 188,282 exact packet round-trips.
+
+Both native repeats pass the predefined checks over 94 contiguous display labels. The bank step stays at 2.17 units versus 20.24 on the base. The rejoin steps are at or below 0.79 units versus 2.62–3.06 with the fixed phase offset. P95 is 3.47–3.48 versus 3.72–3.73 on the base and 3.74–3.80 with fixed carry. The peak after the bank change is 4.68–4.79 versus 5.11–5.13 with fixed carry.
+
+Both owned sessions closed normally with settings restored. Seventeen tests passed and zero frames were saved. The failed and superseded test demos and temporary pose exports were removed. Keep the new test demo and both previous rebuild schedules. Production integration and broader qualification remain open. See `INDEPENDENT_AK_RELAXED_PHASE_2000948.json`.
+
+
 # Held-out grounded AK-47 bank change on 2000948
 
 At the independent Nuke label 176540, pawn 439 holds the same AK-47 and runs at about 215 units per second as the knife locomotion bank gives way to the rifle bank. The original and converted demos agree on the living pawn, grounding, weapon identity and owner across 94 exact source labels. The carry covers 65 publications, including the two- and three-sampler layouts, and terminates when a planted turn replaces the locomotion samplers. It leaves the planted recipe byte-identical. Readback verifies all edited and original payloads, 18,630 complementary writes, all 19,885 events and 188,282 packet round-trips.
