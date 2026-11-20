@@ -24,14 +24,15 @@ def main(argv=None):
     parser.add_argument('--follow-player')
     parser.add_argument('--hud-pose-links', action='store_true')
     parser.add_argument('--hud-render-components', action='store_true')
+    parser.add_argument('--window-viewmodel', action='store_true', help='Measure viewmodel visibility in memory in-eye')
     parser.add_argument('--out', type=Path, required=True)
     args = parser.parse_args(argv)
     if args.control_recording and not (args.follow_player and args.ticks):
         parser.error('--control-recording requires --follow-player and --ticks')
     if args.plan and args.follow_player:
         parser.error('--plan supplies its own follow targets')
-    if args.running_starts and args.hud_pose_links:
-        parser.error('--hud-pose-links measures paused probes')
+    if args.running_starts and (args.hud_pose_links or args.window_viewmodel):
+        parser.error('--hud-pose-links and --window-viewmodel measure paused probes')
     if args.hud_render_components and not args.hud_pose_links:
         parser.error('--hud-render-components requires --hud-pose-links')
     here = Path(__file__).parent
@@ -57,12 +58,24 @@ def main(argv=None):
         from .readonly_hud_render_component_2000948_v1 import PROFILE, hud_render_pose_links
         hud_reader = hud_render_pose_links
         sources += [here/'readonly_hud_render_component_2000948_v1.py', PROFILE]
+    paused_render_probe = None
+    recording_validator = None
+    if args.window_viewmodel:
+        from .readonly_viewmodel_window_2000948_v1 import paused_viewmodel
+        paused_render_probe = paused_viewmodel
+        sources += [here/name for name in ('readonly_viewmodel_window_2000948_v1.py', 'owned_window_pixels_v1.py',
+                                           'owned_frame_time_2000943_v1.py')]
+        if args.control_recording:
+            from .validate_recorded_reference_2000947_v1 import validate
+            recording_validator = validate
+            sources.append(here/'validate_recorded_reference_2000947_v1.py')
     if args.running_starts:
         forwarded += ['--probe-ticks', *map(str, args.running_starts), '--observer-modes', '3',
                       '--fps-limit', '120', '--label-boundaries', '--run-seconds', '3.2',
                       '--run-timescale', '.25']
     else:
-        forwarded += ['--observer-modes', '2', '3', '--fps-limit', '60']
+        modes = ['2'] if args.window_viewmodel else ['2', '3']
+        forwarded += ['--observer-modes', *modes, '--fps-limit', '60']
         if args.classes:
             forwarded += ['--probe-classes', *args.classes]
         else:
@@ -70,7 +83,8 @@ def main(argv=None):
     return capture(forwarded, reader_class=OwnedReader, observer_validator=validate_observer_modes,
                    capture_family='2000948', adapter_source=Path(__file__), adapter_dependencies=sources,
                    task_readers={'identity': weapon_identity, 'hud': hud_reader}, console_control=Control(1),
-                   exact_seek_waiter=wait_exact_seek)
+                   exact_seek_waiter=wait_exact_seek, paused_render_probe=paused_render_probe,
+                   recording_validator=recording_validator)
 
 
 if __name__ == '__main__':

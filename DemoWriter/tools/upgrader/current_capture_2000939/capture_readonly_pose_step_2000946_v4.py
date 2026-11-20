@@ -44,7 +44,7 @@ def retryable_pose_error(error):
 def main(argv=None, *, reader_class=OwnedReader, observer_validator=validate_observer_modes,
          capture_family='2000943', adapter_source=None, adapter_dependencies=(),
          task_readers=None, task_inventory=None, lifecycle_module=None,recording_validator=None,preroll_runner=None,console_control=None,
-         exact_seek_waiter=None):
+         exact_seek_waiter=None, paused_render_probe=None):
     import importlib
     task_defaults={
         'context':('readonly_animtask_context_2000943_v1','task_context'),
@@ -594,6 +594,10 @@ def main(argv=None, *, reader_class=OwnedReader, observer_validator=validate_obs
                     sample['hud_pose_links']=hud_reader(observer,sample['actors'][0],sample['owned_model_inventory'])
                 except (ValueError,OSError) as error:
                     sample['hud_pose_links_error']=str(error)
+            if paused_render_probe is not None:
+                io.require(args.exact_seek and not args.run_seconds and mode == IN_EYE and len(sample['actors']) == 1,
+                           'Render probe requires one exact paused in-eye actor')
+                sample['render_probe'] = paused_render_probe(process, send, read, actual)
             after = observer.clock()
             try:
                 sample['demo_player_after'] = observer.demo_clock()

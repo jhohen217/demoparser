@@ -1,0 +1,440 @@
+{
+  "schema": "native-window-viewmodel-comparison.2000948.v1",
+  "client_sha256": "07103341BC9E0AE2C596B2929075C5094CB397D7E370EA00986C720ED72414E1",
+  "setting": "r_drawviewmodel",
+  "prediction_mode": 1,
+  "frames_saved": 0,
+  "render_method": "PrintWindow into RAM. Count RGB differences greater than 8 in both enabled captures versus disabled and greater than the repeat-enabled difference.",
+  "captures": [
+    {
+      "role": "genuine-awp",
+      "demo": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\early-draw-strafe-aim-control-2000946-v6\\source-control.dem",
+        "bytes": 1597123,
+        "sha256": "D0DB059F56E9E90BB6228B98A8D5FAF88D0B27494A2B2255549BFC5504A1A135"
+      },
+      "native": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\genuine-awp-window-render-2000948-v2\\result.json",
+        "bytes": 128691,
+        "sha256": "0F81009B38741A1C18F89FDD87181FDFEBBF0C1266B3562EC0595A40E17D0EBF"
+      },
+      "samples": [
+        {
+          "pawn": 421,
+          "model": "weapons/models/awp/weapon_snip_awp.vmdl",
+          "item": 9,
+          "tick": 2584,
+          "width": 1136,
+          "height": 640,
+          "viewmodel_control_restored": true,
+          "measured_in_memory": 3,
+          "frames_saved": 0,
+          "repeat_changed_gt8": 360,
+          "toggle_changed_gt8": 69195,
+          "enabled_max_channel": 255,
+          "disabled_max_channel": 255,
+          "bounds": [
+            662,
+            380,
+            1132,
+            640
+          ],
+          "enabled_mean_rgb": [
+            57.399002818122696,
+            59.75147048197124,
+            58.313881060770285
+          ],
+          "enabled_near_black_fraction": 0.002904834164318231
+        }
+      ],
+      "cleaned_exit": true
+    },
+    {
+      "role": "independent-awp-m9",
+      "demo": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-upgrade-demo-final-candidate-2000948-v1\\candidate.dem",
+        "bytes": 340060231,
+        "sha256": "2B5B205D9C77E06FAAB501C05681BF716739438BF95CE93D3664B2D5D1DF80FD"
+      },
+      "native": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-awp-window-render-2000948-v2\\result.json",
+        "bytes": 235484,
+        "sha256": "6AF967DC3F56B61B73C893AAEA871D7AC5C05F67D9C3C5050B39ACD50BE52F8B"
+      },
+      "samples": [
+        {
+          "pawn": 941,
+          "model": "weapons/models/awp/weapon_snip_awp.vmdl",
+          "item": 9,
+          "tick": 54567,
+          "width": 1136,
+          "height": 640,
+          "viewmodel_control_restored": true,
+          "measured_in_memory": 3,
+          "frames_saved": 0,
+          "repeat_changed_gt8": 307,
+          "toggle_changed_gt8": 78227,
+          "enabled_max_channel": 255,
+          "disabled_max_channel": 255,
+          "bounds": [
+            511,
+            20,
+            1126,
+            640
+          ],
+          "enabled_mean_rgb": [
+            161.66342822810537,
+            138.38877881038516,
+            121.35233359326064
+          ],
+          "enabled_near_black_fraction": 0.0
+        },
+        {
+          "pawn": 941,
+          "model": "weapons/models/knife/knife_m9/weapon_knife_m9.vmdl",
+          "item": 508,
+          "tick": 17907,
+          "width": 1136,
+          "height": 640,
+          "viewmodel_control_restored": true,
+          "measured_in_memory": 3,
+          "frames_saved": 0,
+          "repeat_changed_gt8": 110,
+          "toggle_changed_gt8": 53315,
+          "enabled_max_channel": 255,
+          "disabled_max_channel": 255,
+          "bounds": [
+            75,
+            17,
+            971,
+            640
+          ],
+          "enabled_mean_rgb": [
+            37.50966894870112,
+            36.7525837006471,
+            35.718203132326735
+          ],
+          "enabled_near_black_fraction": 0.003938853981055988
+        }
+      ],
+      "cleaned_exit": true
+    },
+    {
+      "role": "independent-other-weapons",
+      "demo": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-upgrade-demo-final-candidate-2000948-v1\\candidate.dem",
+        "bytes": 340060231,
+        "sha256": "2B5B205D9C77E06FAAB501C05681BF716739438BF95CE93D3664B2D5D1DF80FD"
+      },
+      "native": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-weapons-window-render-2000948-v1\\result.json",
+        "bytes": 548610,
+        "sha256": "A520A1A2D881857ABC66613C8E231EF39781A9BD483B0BAED2674834169539F9"
+      },
+      "samples": [
+        {
+          "pawn": 814,
+          "model": "weapons/models/fiveseven/weapon_pist_fiveseven.vmdl",
+          "item": 3,
+          "tick": 27218,
+          "width": 1136,
+          "height": 640,
+          "viewmodel_control_restored": true,
+          "measured_in_memory": 3,
+          "frames_saved": 0,
+          "repeat_changed_gt8": 473,
+          "toggle_changed_gt8": 62,
+          "enabled_max_channel": 255,
+          "disabled_max_channel": 255,
+          "bounds": [
+            513,
+            20,
+            540,
+            28
+          ],
+          "enabled_mean_rgb": [
+            44.354838709677416,
+            69.25806451612904,
+            69.59677419354838
+          ],
+          "enabled_near_black_fraction": 0.6774193548387096
+        },
+        {
+          "pawn": 615,
+          "model": "weapons/models/m4a4/weapon_rif_m4a4.vmdl",
+          "item": 16,
+          "tick": 43403,
+          "width": 1136,
+          "height": 640,
+          "viewmodel_control_restored": true,
+          "measured_in_memory": 3,
+          "frames_saved": 0,
+          "repeat_changed_gt8": 487,
+          "toggle_changed_gt8": 76137,
+          "enabled_max_channel": 255,
+          "disabled_max_channel": 255,
+          "bounds": [
+            13,
+            22,
+            986,
+            640
+          ],
+          "enabled_mean_rgb": [
+            22.4524606958509,
+            23.825380563983344,
+            21.862379657722265
+          ],
+          "enabled_near_black_fraction": 0.20949078634566637
+        },
+        {
+          "pawn": 814,
+          "model": "weapons/models/knife/knife_bayonet/weapon_knife_bayonet.vmdl",
+          "item": 500,
+          "tick": 112489,
+          "width": 1136,
+          "height": 640,
+          "viewmodel_control_restored": true,
+          "measured_in_memory": 3,
+          "frames_saved": 0,
+          "repeat_changed_gt8": 203,
+          "toggle_changed_gt8": 48119,
+          "enabled_max_channel": 255,
+          "disabled_max_channel": 255,
+          "bounds": [
+            240,
+            24,
+            1098,
+            640
+          ],
+          "enabled_mean_rgb": [
+            88.52505247407468,
+            84.93042249423304,
+            81.9630291568819
+          ],
+          "enabled_near_black_fraction": 0.00035329079989193456
+        },
+        {
+          "pawn": 875,
+          "model": "weapons/models/ak47/weapon_rif_ak47.vmdl",
+          "item": 7,
+          "tick": 151457,
+          "width": 1136,
+          "height": 640,
+          "viewmodel_control_restored": true,
+          "measured_in_memory": 3,
+          "frames_saved": 0,
+          "repeat_changed_gt8": 108,
+          "toggle_changed_gt8": 70012,
+          "enabled_max_channel": 255,
+          "disabled_max_channel": 255,
+          "bounds": [
+            567,
+            22,
+            1049,
+            640
+          ],
+          "enabled_mean_rgb": [
+            20.878092327029652,
+            16.004370679312117,
+            17.58214306118951
+          ],
+          "enabled_near_black_fraction": 0.34822601839684625
+        }
+      ],
+      "cleaned_exit": true
+    }
+  ],
+  "awp_wire_timing": {
+    "pawn_fields": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-awp-wire-presentations-2000948-v1\\fields.json",
+      "bytes": 532953,
+      "sha256": "BCCDD53E1E66FFD07D9AC769D6E16304E6429EB57034473B1CDDF6961F3C1C67"
+    },
+    "cases": [
+      {
+        "role": "independent",
+        "tick": 54567,
+        "demo": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\independent-upgrade-demo-final-candidate-2000948-v1\\candidate.dem",
+          "bytes": 340060231,
+          "sha256": "2B5B205D9C77E06FAAB501C05681BF716739438BF95CE93D3664B2D5D1DF80FD"
+        },
+        "class_id": 38,
+        "field_path": [
+          85,
+          4
+        ],
+        "observed_payload_bytes": 0,
+        "decoded": null,
+        "payload_hex": ""
+      },
+      {
+        "role": "r22",
+        "tick": 636,
+        "demo": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-upgrade-demo-precache-integration-2000948-v1\\candidate.dem",
+          "bytes": 13435298,
+          "sha256": "8B0418F0C304AFAC87648DDBFBD8AF0DE2CB57A9A5CD539C556DF8B7428C5C72"
+        },
+        "class_id": 38,
+        "field_path": [
+          85,
+          4
+        ],
+        "observed_payload_bytes": 0,
+        "decoded": null,
+        "payload_hex": ""
+      },
+      {
+        "role": "genuine",
+        "tick": 2584,
+        "demo": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\early-draw-strafe-aim-control-2000946-v6\\source-control.dem",
+          "bytes": 1597123,
+          "sha256": "D0DB059F56E9E90BB6228B98A8D5FAF88D0B27494A2B2255549BFC5504A1A135"
+        },
+        "class_id": 45,
+        "field_path": [
+          87,
+          4
+        ],
+        "observed_payload_bytes": 24,
+        "decoded": {
+          "root": {
+            "a": {
+              "code_u8": 0,
+              "fraction_u16": 10509
+            },
+            "b": {
+              "code_u8": 0,
+              "fraction_u16": 10509
+            },
+            "records": [],
+            "children": [
+              {
+                "key": 344,
+                "node": {
+                  "a": {
+                    "code_u8": 0,
+                    "fraction_u16": 9701
+                  },
+                  "b": {
+                    "code_u8": 0,
+                    "fraction_u16": 10509
+                  },
+                  "records": [
+                    {
+                      "key": 23,
+                      "tracks": []
+                    },
+                    {
+                      "key": 51,
+                      "tracks": []
+                    }
+                  ],
+                  "children": []
+                }
+              }
+            ]
+          },
+          "consumed_bits": 190,
+          "padding_bits": 2,
+          "padding_value": 0,
+          "byte_count": 24
+        },
+        "payload_hex": "000d29000d290001580100e525000d290217008019000000"
+      },
+      {
+        "role": "phoenix",
+        "tick": 1375,
+        "demo": {
+          "path": "D:\\demoparser\\.scratch\\demo-upgrader\\genuine-phoenix-awp-hud-control-2000947-v1\\source-control.dem",
+          "bytes": 511682,
+          "sha256": "98F7C6100CB375F314D63C7DC200C894DAED625D0A0A8430AA26821C2AA6715F"
+        },
+        "class_id": 45,
+        "field_path": [
+          87,
+          4
+        ],
+        "observed_payload_bytes": 24,
+        "decoded": {
+          "root": {
+            "a": {
+              "code_u8": 0,
+              "fraction_u16": 25868
+            },
+            "b": {
+              "code_u8": 0,
+              "fraction_u16": 25868
+            },
+            "records": [],
+            "children": [
+              {
+                "key": 344,
+                "node": {
+                  "a": {
+                    "code_u8": 0,
+                    "fraction_u16": 25060
+                  },
+                  "b": {
+                    "code_u8": 0,
+                    "fraction_u16": 25868
+                  },
+                  "records": [
+                    {
+                      "key": 23,
+                      "tracks": []
+                    },
+                    {
+                      "key": 51,
+                      "tracks": []
+                    }
+                  ],
+                  "children": []
+                }
+              }
+            ]
+          },
+          "consumed_bits": 190,
+          "padding_bits": 2,
+          "padding_value": 0,
+          "byte_count": 24
+        },
+        "payload_hex": "000c65000c650001580100e461000c650217008019000000"
+      }
+    ],
+    "causality_qualified": false
+  },
+  "hlae_startup": {
+    "release": "2.193.0",
+    "release_url": "https://github.com/advancedfx/advancedfx/releases/tag/v2.193.0",
+    "hook": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\nuke-model-fix-20261115\\hlae-2.193.0\\x64\\AfxHookSource2.dll",
+      "bytes": 5702656,
+      "sha256": "96A74F2DE4D5B3BB257234D7B18038C0A91B3358ECDB871F2AA3E74D5B5221AA"
+    },
+    "receipt": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\awp-render-2000948-v1\\genuine-in-eye\\result.json",
+      "bytes": 3009,
+      "sha256": "4039D642F5C6D3A084914E4335CF8039AC89B94BB0D76809297294A608D0CB0D"
+    },
+    "dialog": {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\awp-render-2000948-v1\\genuine-in-eye\\owned-startup-dialog.json",
+      "bytes": 250,
+      "sha256": "145247224AE73C5DE24A371BC76498044311A8C2C1ACE4E47EA0E44F65EB1861"
+    },
+    "dialog_text": [
+      "OK",
+      "Problem in C:\\_dev\\advancedfx\\AfxHookSource2\\ViewModel.cpp:75"
+    ],
+    "owned_stalled_process_closed": true,
+    "frames_saved": 0
+  },
+  "limitations": [
+    "The setting toggles the full first-person layer and may affect dependent pixels.",
+    "The cameras and backgrounds differ across recordings.",
+    "Weapon-only draw, attachment alignment, pose parity and per-object lighting remain unqualified."
+  ],
+  "promoted": false
+}

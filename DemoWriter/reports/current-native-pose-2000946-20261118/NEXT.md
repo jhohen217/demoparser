@@ -1,3 +1,13 @@
+# First-person viewmodel pixels on CS2 2000948
+
+The plain client now measures the visible effect of `r_drawviewmodel` at an exact paused in-eye tick. The probe reads three window buffers into memory and compares disabled pixels against both enabled reads. The second enabled read measures repeat variation. It writes only numeric results and restores the console setting.
+
+The genuine AWP, independent AWP, M9, M4A4, bayonet and AK all show a large viewmodel-dependent pixel change at their selected ticks. The independent Five-Seven at 27218 yields 62 changed pixels against 473 repeat changes. That reproduces the first-person failure at the previously recorded tick on the installed client. The comparison toggles the first-person layer as a whole. Weapon-only draw, shape, attachment, and lighting remain open. The independent and r22 AWP wire samples omit the timing-vector children that both genuine AWP samples carry, even though the converted AWP shows a first-person layer. The timing gap therefore needs case-specific causal validation.
+
+The published HLAE 2.193.0 package stopped on its AfxHookSource2 `ViewModel.cpp:75` dialog before demo playback. Only the stalled owned client was stopped, and the numeric runner removed its demo alias and restored HLAE's consumer configuration. The plain-client comparisons then closed normally, restored settings and saved zero frames. Twenty focused tests pass. See `NATIVE_VIEWMODEL_WINDOW_2000948.json`.
+
+---
+
 # r22 loaded light-probe textures on CS2 2000948
 
 The repaired r22 at ticks 1549 and 3841 matches the genuine Nuke recording at 2572 and 2584. Each paired snapshot has 102 enabled volumes, including two standalone and 100 combined. All 304 populated texture slots are loaded. The remaining 510 slots are unset in both recordings. The comparison matches by class, geometry, atlas coordinates, handshake and named resource identity, retaining multiplicity when volumes share geometry.
