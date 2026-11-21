@@ -26,6 +26,7 @@ from . import legacy_draw_reload_v1 as draw_reload
 from . import legacy_aug_timing_v1 as aug_timing
 from . import legacy_primary_knife_clock_v1 as legacy_knife_clock
 from . import legacy_knife_contact_policy_v1 as knife_contacts
+from . import legacy_knife_idle_switch_v1 as knife_idle_switch
 from . import legacy_glock_timing_v1 as legacy_glock
 from .plan_source_weapon_probes_v1 import class_and_packet_index
 from .source_action_timing_v1 import select_action_clip
@@ -76,10 +77,12 @@ def trace_producer_matches(ref):
         sha256='54A1823D3A1A87BED4947B47587C355768A334BEABE35C44ECF544C1A38AF2FC')
     before_knife_contacts=dict(current,bytes=46202,
         sha256='264E908AF47ADD208C1BFD1BFD5A2EC578F6E0D2D081B7279E414E2AF8B0C673')
+    before_knife_idle_switches=dict(current,bytes=47509,
+        sha256='D637949C98950DC9C413D12D5AD743E2CE78D1BAF6FC7D6E18C6C5B7862348C5')
     return ref in (current,before_ssg08,before_economy_opening,before_armored_contacts,
                    before_proof_driven_contacts,before_primary_attacks,before_legacy_knife_clocks,
                    before_glock_timing,before_draw_reload,before_shared_draw_reload,before_aug_scope,
-                   before_burst_redraw,before_ak_drop_he_reload,before_knife_contacts)
+                   before_burst_redraw,before_ak_drop_he_reload,before_knife_contacts,before_knife_idle_switches)
 
 
 def append_span(spans,tick,status,reason):
@@ -202,10 +205,12 @@ def main(argv=None):
     aug_scope_edges = []
     ak_draw_drops = []
     he_reload_noops = []
+    knife_idle_switches = []
     if legacy_viewmodel_supported:
         sequence_type = legacy_glock.glock_sequence_type(sequence_type)
         sequence_type = aug_timing.aug_sequence_type(sequence_type)
         sequence_type = ak_draw_drop.ak_draw_drop_sequence_type(sequence_type)
+        sequence_type = knife_idle_switch.knife_idle_switch_sequence_type(sequence_type)
     action_data=WeaponActionData(bank)
     classes,_=class_and_packet_index(signals['source']['path']);pawn_class=classes['CCSPlayerPawn']
     deletion_tools=Toolset()
@@ -550,6 +555,9 @@ def main(argv=None):
                 if row['outgoing_mode'] == 'restart_dropped_ak_draw':
                     ak_draw_drops.append(dict(pawn=actor['pawn'],tick=tick,handle=state['handle'],
                         outgoing_handle=previous['handle']))
+                if row['outgoing_mode'] == knife_idle_switch.MODE:
+                    knife_idle_switches.append(dict(pawn=actor['pawn'],tick=tick,handle=state['handle'],
+                        outgoing_handle=previous['handle']))
                 if burst_redraw:
                     glock_burst_redraws.append(dict(pawn=actor['pawn'],tick=tick,handle=state['handle'],
                         previous_handle=previous['handle'],timestamp=timestamps[state['handle']]))
@@ -660,7 +668,9 @@ def main(argv=None):
         result['aug_scope_edges'] = aug_scope_edges
         result['ak_draw_drops'] = ak_draw_drops
         result['he_reload_noops'] = he_reload_noops
-        result['clock_sources'].extend(io.pin(module.__file__) for module in (legacy_glock,draw_reload,aug_timing,ak_draw_drop))
+        result['knife_idle_switches'] = knife_idle_switches
+        result['clock_sources'].extend(io.pin(module.__file__) for module in
+            (legacy_glock,draw_reload,aug_timing,ak_draw_drop,knife_idle_switch))
     (args.out/'trace.json').write_text(json.dumps(result,indent=2)+'\n')
     print(json.dumps(dict(counts=dict(totals),gap_reasons=dict(reasons),gap_examples=examples)))
 

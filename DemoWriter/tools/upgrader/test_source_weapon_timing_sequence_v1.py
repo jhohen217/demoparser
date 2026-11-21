@@ -1,7 +1,10 @@
 import unittest
 from unittest.mock import Mock, patch
 
+from .knife_attack_timing_v1 import KnifeAttackClock
+from .knife_idle_timing_v1 import KnifeIdleClock
 from .legacy_ak_draw_drop_v1 import ak_draw_drop_sequence_type
+from .legacy_knife_idle_switch_v1 import MODE, knife_idle_switch_sequence_type
 from .source_weapon_timing_sequence_v1 import SourceWeaponTimingSequence
 from .test_source_action_timing_v1 import gun_fixture
 
@@ -27,6 +30,45 @@ def advance(sequence,tick=1,**values):
 
 
 class SourceWeaponTimingSequenceTests(unittest.TestCase):
+    def test_idle_variation_departure_advances_owned_knife_once(self):
+        sequence, _ = fixture()
+        legacy = knife_idle_switch_sequence_type(SourceWeaponTimingSequence)(sequence.bank,
+            pawn_index=421, class_id=45, serial=671, interval=1/64, action_scale=1, empty_overlay_tracks=True)
+        legacy.kind = 'knife'
+        legacy.weapon = 'weapon_knife_canis'
+        idle = Mock(spec=KnifeIdleClock)
+        for clock, phase, family, weapon in (
+                (idle, 'idle_breaker_enter', 'grenade', 'weapon_hegrenade'),
+                (idle, 'idle_breaker', 'c4', 'weapon_c4'),
+                (Mock(spec=KnifeAttackClock, idle=idle), 'idle_breaker_return', 'gun', 'weapon_ak47')):
+            with self.subTest(phase=phase):
+                clock.reset_mock()
+                clock.advance.return_value = {'payload': b'continued'}
+                legacy.clock = clock
+                legacy.last = {'phase': phase, 'gameplay_state': 50}
+                result = legacy._outgoing(401, family, 'owned', 1401, None, weapon)
+                self.assertEqual(result, (b'continued', MODE))
+                clock.advance.assert_called_once_with(401, server_tick=1401)
+
+    def test_idle_variation_departure_preserves_unqualified_contexts(self):
+        sequence, _ = fixture()
+        legacy = knife_idle_switch_sequence_type(SourceWeaponTimingSequence)(sequence.bank,
+            pawn_index=421, class_id=45, serial=671, interval=1/64, action_scale=1, empty_overlay_tracks=True)
+        legacy.kind = 'knife'
+        legacy.clock = Mock(spec=KnifeIdleClock)
+        with patch.object(SourceWeaponTimingSequence, '_outgoing', return_value=(b'base', 'unchanged')) as base:
+            for weapon, phase, family, role in (
+                    ('weapon_knife_canis', 'idle_breaker_enter', 'c4', 'owned'),
+                    ('weapon_knife_canis', 'idle_breaker', 'gun', 'dropped_outgoing'),
+                    ('weapon_knife_canis', 'attack_return', 'gun', 'owned'),
+                    ('weapon_knife_butterfly', 'idle_breaker', 'gun', 'owned')):
+                legacy.weapon = weapon
+                legacy.last = {'phase': phase, 'gameplay_state': 50}
+                self.assertEqual(legacy._outgoing(401, family, role, 1401, None, 'incoming'),
+                                 (b'base', 'unchanged'))
+                base.assert_called_with(401, family, role, 1401, None, 'incoming')
+        legacy.clock.advance.assert_not_called()
+
     def test_legacy_dropped_ak_reuses_draw_restart_only_on_the_measured_edge(self):
         sequence, _ = fixture()
         legacy = ak_draw_drop_sequence_type(SourceWeaponTimingSequence)(sequence.bank,
