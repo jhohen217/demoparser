@@ -10,6 +10,7 @@ from .build_legacy_timing_timeline_pilot_v1 import clock_source_matches
 from .elite_draw_timing_v1 import EliteDrawClock
 from .legacy_clipped_ak_deploy_v1 import OpeningDeploy, deploy_start
 from .legacy_clipped_awp_scope_v1 import settled_unscoped
+from .legacy_clipped_knife_attack_v1 import secondary_miss_start
 from .legacy_action_return_switch_v1 import retarget_fire_return
 from .legacy_cross_slot_gun_drop_v1 import MODE as GUN_DROP_MODE, cross_slot_gun_drop_sequence_type
 from .legacy_detached_equipment_v1 import C4_MODE, SMOKE_CONTINUE, SMOKE_RESTART, c4_drop_events, departure_mode
@@ -24,6 +25,16 @@ from .source_action_timing_v1 import LinearClipTransitionClock
 
 
 class LegacyTimingTraceTests(unittest.TestCase):
+    def test_clipped_secondary_miss_excludes_contacts_from_the_previous_primary_lock(self):
+        weapon = dict(m_iItemDefinitionIndex=59,m_ePlayerFireEventAttackType=2,m_iClip1=0,
+            m_bInReload=False,m_weaponMode=0,m_fLastShotTime=2134.8228,
+            m_nNextPrimaryAttackTick=136719,m_nNextSecondaryAttackTick=136719,
+            m_flNextPrimaryAttackTickRatio=.796875,m_flNextSecondaryAttackTickRatio=.796875)
+        self.assertEqual(secondary_miss_start(weapon,server_tick=136668),136655.796875)
+        self.assertIsNone(secondary_miss_start(dict(weapon,m_fLastShotTime=2134.5),server_tick=136668))
+        self.assertIsNone(secondary_miss_start(dict(weapon,m_flNextSecondaryAttackTickRatio=.75),server_tick=136668))
+        self.assertIsNone(secondary_miss_start(dict(weapon,m_ePlayerFireEventAttackType=0),server_tick=136668))
+
     def test_deleted_grenade_restart_requires_the_measured_throw_and_successor(self):
         class Base:
             _outgoing = Mock(return_value=(b'base', 'fallback'))

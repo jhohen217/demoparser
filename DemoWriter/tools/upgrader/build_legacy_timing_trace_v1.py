@@ -24,6 +24,7 @@ from .legacy_ready_gun_seed_v1 import ready_gun_seed
 from . import legacy_ak_draw_drop_v1 as ak_draw_drop
 from . import legacy_awp_scope_return_v1 as awp_scope_return
 from . import legacy_clipped_ak_deploy_v1 as clipped_ak_deploy
+from . import legacy_clipped_knife_attack_v1 as clipped_knife_attack
 from . import legacy_clipped_awp_scope_v1 as clipped_awp_scope
 from . import legacy_action_return_switch_v1 as action_return_switch
 from . import legacy_deleted_grenade_switch_v1 as deleted_grenade_switch
@@ -115,13 +116,16 @@ def trace_producer_matches(ref):
         sha256='500264D90D6347841CBCDFE2542D83B2C0DC5D2ACC9BB5263FE1612F681831C3')
     before_deleted_grenades=dict(current,bytes=63879,
         sha256='C78CC0ECA36418347EE5F6D8D26FFA025DF03345EF762788D256D36EBE068FA6')
+    before_clipped_knife=dict(current,bytes=64582,
+        sha256='0346BC7B8B76FE5F4457257C9C07C0B9F6659C595755ED29D471BE9D766A99F2')
     return ref in (current,before_ssg08,before_economy_opening,before_armored_contacts,
                    before_proof_driven_contacts,before_primary_attacks,before_legacy_knife_clocks,
                    before_glock_timing,before_draw_reload,before_shared_draw_reload,before_aug_scope,
                    before_burst_redraw,before_ak_drop_he_reload,before_knife_contacts,before_knife_idle_switches,
                    before_deagle_reload,before_awp_scope_return,before_rapid_smoke,before_round_replacement,
                    before_clipped_ak_deploy,before_clipped_awp_scope,before_owned_switches,before_detached_equipment,
-                   before_cross_slot_gun_drops,before_elite_draw,before_action_returns,before_deleted_grenades)
+                   before_cross_slot_gun_drops,before_elite_draw,before_action_returns,before_deleted_grenades,
+                   before_clipped_knife)
 
 
 def append_span(spans,tick,status,reason):
@@ -293,6 +297,7 @@ def main(argv=None):
         lifetimes_by_entity[event['entity']].append(event)
     round_replacements=[]
     clipped_ak_deploys=[]
+    clipped_knife_attacks=[]
     clipped_awp_scopes=[]
     spawn_profile_ref, spawn_profile = opening_profile(bank) if 0 in signals['checkpoints'] or args.economy_opening_evidence else (None,None)
     economy_ref = None
@@ -370,6 +375,7 @@ def main(argv=None):
         lost_handle=loss_reason=None
         pending_round=None
         opening_deploy=None
+        opening_knife=None
         burst = legacy_glock.BurstInputs() if legacy_viewmodel_supported else None
         body_actions=[];last_body_action=None;body_counts=collections.Counter()
         def new_sequence():
@@ -382,7 +388,7 @@ def main(argv=None):
             first_round_draw,pending_round=pending_round,None
             round_spawn=None
             round_unqualified=False
-            opening_deploy_timestamp=None
+            opening_timestamp=None
             clipped_scope=None
             burst_timestamp = None
             burst_redraw = False
@@ -394,8 +400,8 @@ def main(argv=None):
             hold=holds[wire][hold_at];pawn,fields=state['pawn'],state['weapon']
             status=role(state['handle'],pawn,fields,wire);reason=None;row=None;seed=None;spawn_seed=None
             if status=='dead_no_weapon':
-                sequence=None;opening_deploy=None;status='not_required_dead'
-            elif status!='live_owned':sequence=None;opening_deploy=None;reason='source_'+status;status='gap'
+                sequence=None;opening_deploy=None;opening_knife=None;status='not_required_dead'
+            elif status!='live_owned':sequence=None;opening_deploy=None;opening_knife=None;reason='source_'+status;status='gap'
             else:
                 weapon=names.get(fields.get('m_iItemDefinitionIndex'))
                 use_legacy_ssg08=ssg08_ref is not None and weapon=='weapon_ssg08'
@@ -506,9 +512,17 @@ def main(argv=None):
                 scope_args=dict(scope_input=scope_input) if use_legacy_ssg08 else {}
                 if use_aug:
                     scope_args=dict(aug_scoped=aug_scoped,aug_scope_input=scope_input)
-                if reason:sequence=None;opening_deploy=None;status='gap'
+                knife_start=None
+                if (not reason and clip_opening and tick==first and weapon==clipped_knife_attack.WEAPON
+                        and not (action or scope_input or placement)
+                        and fields.get('m_hOwnerEntity')==fields.get('m_hParent')==wire):
+                    knife_start=clipped_knife_attack.secondary_miss_start(fields,server_tick=signals['origin']+tick)
+                if opening_knife is not None and (changed or action is not None):
+                    opening_knife=None
+                if reason:sequence=None;opening_deploy=None;opening_knife=None;status='gap'
                 elif sequence is None and kind in ('knife','grenade','c4') and not (
-                    spawn_seed or tick==hold['start'] and hold['draw_intent_observed'] or action in INTENT_STATES
+                    opening_knife is not None or knife_start is not None or spawn_seed
+                    or tick==hold['start'] and hold['draw_intent_observed'] or action in INTENT_STATES
                     and previous is not None and previous['handle']==state['handle'] or action=='grenade_charge'
                     and previous is not None and previous['handle']==state['handle']):
                     reason=loss_reason if lost_handle==state['handle'] else 'opening_'+kind+'_phase'
@@ -520,6 +534,13 @@ def main(argv=None):
                         disposition={'owned':'owned','detached':'dropped_outgoing'}.get(departure['role'],departure['role'])
                     try:
                         server_tick=signals['origin']+tick
+                        if knife_start is not None:
+                            opening_knife=clipped_knife_attack.OpeningKnifeAttack(new_sequence(),identity=identity,
+                                accepted=knife_start,first_server_tick=server_tick,state=state)
+                            clipped_knife_attacks.append(dict(pawn=actor['pawn'],handle=state['handle'],
+                                first_observed=tick,accepted_server_tick=knife_start,
+                                first_evaluation_tick=opening_knife.first_evaluation_tick,
+                                timestamp=opening_knife.timestamp,intent=clipped_knife_attack.INTENT))
                         if (clip_opening and tick==first and weapon==clipped_ak_deploy.WEAPON
                                 and not (action or scope_input or placement)):
                             start=clipped_ak_deploy.deploy_start(state,pawn_wire=wire,server_tick=server_tick,
@@ -544,6 +565,9 @@ def main(argv=None):
                         if opening_deploy is not None:
                             io.require(not (changed or action or scope_input or placement),
                                 'Opening AK deploy requires an uninterrupted source hold')
+                        elif opening_knife is not None:
+                            io.require(not (changed or action or scope_input or placement),
+                                'Opening knife attack requires an uninterrupted source hold')
                         elif first_round_draw is not None:
                             io.require(sequence is not None and not (changed or action or scope_input or placement),
                                 'First round evaluation requires the same fresh weapon without action input')
@@ -608,7 +632,7 @@ def main(argv=None):
                                 rule=reload_profile['weapons'].get(weapon),action_data=action_data.get(weapon))
                         if opening_deploy is not None:
                             row=opening_deploy.advance(state,tick=tick,server_tick=server_tick)
-                            opening_deploy_timestamp=opening_deploy.timestamp
+                            opening_timestamp=opening_deploy.timestamp
                             if opening_deploy.ready_for_idle:
                                 sequence=new_sequence()
                                 settled=sequence.advance(tick=tick,identity=identity,weapon_handle=state['handle'],
@@ -617,8 +641,11 @@ def main(argv=None):
                                     'Opening AK deploy needs an exact static-idle rejoin')
                                 clipped_ak_deploys.append(dict(pawn=actor['pawn'],handle=state['handle'],
                                     before_clip_server_tick=opening_deploy.start,first_observed=first,
-                                    idle_rejoin=tick,idle_state_timestamp=opening_deploy_timestamp))
+                                    idle_rejoin=tick,idle_state_timestamp=opening_timestamp))
                                 opening_deploy=None
+                        elif opening_knife is not None:
+                            row=opening_knife.advance(state,tick=tick,server_tick=server_tick)
+                            opening_timestamp=opening_knife.timestamp
                         elif round_spawn is not None:
                             row=round_spawn.spawn_row()
                             pending_round=round_spawn
@@ -638,7 +665,7 @@ def main(argv=None):
                         if round_unqualified or (seed=='draw' and previous and previous['handle']!=0xffffff and row['outgoing_mode'] is None):
                             status='gap';reason='unknown_outgoing_context'
                     except (ValueError,KeyError) as error:
-                        sequence=None;opening_deploy=None;status='gap';reason=error_code(error)
+                        sequence=None;opening_deploy=None;opening_knife=None;status='gap';reason=error_code(error)
                         examples.setdefault(reason,str(error))
                         # An explicit new draw recovers the incoming context;
                         # never count the missing outgoing switch tick as built.
@@ -674,8 +701,8 @@ def main(argv=None):
                                 zoom_event=any(event['kind']=='weapon_zoom' for event in matches)))
                         if not awp_return_scope:
                             raise ValueError('Scope input interrupts unqualified source phase: '+row['phase'])
-                    if opening_deploy_timestamp is not None:
-                        timestamps[state['handle']]=opening_deploy_timestamp
+                    if opening_timestamp is not None:
+                        timestamps[state['handle']]=opening_timestamp
                     elif clipped_scope is not None:
                         timestamps[state['handle']]=clipped_scope['timestamp']
                         clipped_awp_scopes.append(dict(pawn=actor['pawn'],handle=state['handle'],first_observed=tick,
@@ -868,6 +895,7 @@ def main(argv=None):
         result['rapid_smoke_releases'] = rapid_smoke_releases
         result['round_replacements'] = round_replacements
         result['clipped_ak_deploys'] = clipped_ak_deploys
+        result['clipped_knife_attacks'] = clipped_knife_attacks
         result['clipped_awp_scopes'] = clipped_awp_scopes
         result['knife_idle_switches'] = knife_idle_switches
         result['flash_cancel_switches'] = flash_cancel_switches
@@ -879,7 +907,7 @@ def main(argv=None):
         result['clock_sources'].extend(io.pin(module.__file__) for module in
             (legacy_glock,draw_reload,aug_timing,ak_draw_drop,knife_idle_switch,deagle_reload,awp_scope_return,
              rapid_smoke,round_replacement,clipped_ak_deploy,clipped_awp_scope,owned_switch,detached_equipment,
-             cross_slot_gun_drop,elite_draw,action_return_switch,deleted_grenade_switch))
+             cross_slot_gun_drop,elite_draw,action_return_switch,deleted_grenade_switch,clipped_knife_attack))
     (args.out/'trace.json').write_text(json.dumps(result,indent=2)+'\n')
     print(json.dumps(dict(counts=dict(totals),gap_reasons=dict(reasons),gap_examples=examples)))
 
