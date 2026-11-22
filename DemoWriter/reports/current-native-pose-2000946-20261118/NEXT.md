@@ -1,3 +1,11 @@
+# Full-match Dual Berettas draw
+
+The source has one Dual Berettas hold at ticks 34400–34417. It starts with a Bowie idle variation and ends with an owned switch back to the AK at 34418. The installed Elite graph has a distinct default Actions branch. Its draw uses the shared compiled clip and only the layer visited by that branch. The two attack-only layers are inactive. The return advances the compiled transition into a static idle. The switch to the AK restarts the outgoing draw while retaining its previous sample.
+
+Eight current-build recordings match both switch edges and all 392 held samples, including return and idle. One recording has the same Bowie idle-variation departure and 18-tick Elite hold as the source. Both weapon states and timestamps match, and the first subsequent AK samples agree. The production source trace changes exactly those 19 ticks. It retains every earlier built row and reduces the remaining gaps to 112 observed actor-ticks across 116 logical ticks. See `independent-dual-berettas-draw-audit-2000948-v1/comparison-corrected.json` (SHA256 `2E1D6C79774DE69675FAEA00E2424AE6FDE92691542AAB98B6F8E5586924DC65`) and `independent-source-viewmodel-trace-2000948-elite-draw-v1/coverage-comparison.json` (SHA256 `34C0DC4FC0053C07F36EF98E545CE963445A0C39C5FCC420379F8791CF69179A`).
+
+The historical r22 trace and output rebuild byte for byte, preserving all 768 events and its 95 unresolved opening ticks. The verified duplicate and duplicate actor traces were retired. Seventy-six focused tests passed. The full-match public rebuild is running. See `r22-elite-clock-compatibility-2000948-v1/byte-identity.json` (SHA256 `14813F412B8D465D051932912E57E898CBEE8B6A7DCB0B4854D0102FCF92B9F7`).
+
 # Full-match C4 and smoke drops
 
 All 23 C4 departures have an original `bomb_dropped` event for the exact pawn projection and outgoing bomb slot. The 17 smoke departures retain the exact weapon generation with null owner and parent, a cleared pin and no scheduled throw. Twelve of the smoke switches leave a return or idle phase, and five interrupt draw. See `independent-source-viewmodel-trace-2000948-round-replacement-v3/detached-c4-smoke-source.json` (SHA256 `FE991203B0D62A0CA4179BB02F81645917FAFB76E3A679406FD7641F0E8D0D99`).

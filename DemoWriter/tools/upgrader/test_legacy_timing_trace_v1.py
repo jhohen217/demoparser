@@ -1,9 +1,12 @@
 import unittest
+from pathlib import Path
 from unittest.mock import Mock
 
 from .build_viewmodel_draw_timing_v1 import pack_tree
 from .build_legacy_timing_trace_v1 import append_span,feature_gap,error_code,knife_cooldown_without_fire,body_action_snapshot
 from .build_legacy_timing_trace_v1 import observed_burst_redraw, unchanged_inactive_he
+from .build_legacy_timing_timeline_pilot_v1 import clock_source_matches
+from .elite_draw_timing_v1 import EliteDrawClock
 from .legacy_clipped_ak_deploy_v1 import OpeningDeploy, deploy_start
 from .legacy_clipped_awp_scope_v1 import settled_unscoped
 from .legacy_cross_slot_gun_drop_v1 import MODE as GUN_DROP_MODE, cross_slot_gun_drop_sequence_type
@@ -17,6 +20,27 @@ from .source_knife_opening_v1 import legacy_spawn_seed, source_spawns
 
 
 class LegacyTimingTraceTests(unittest.TestCase):
+    def test_elite_restart_keeps_outgoing_sample_and_only_the_actions_layer(self):
+        clip = dict(m_flDuration=1.0, m_syncTrack=dict(m_nStartEventOffset=0, m_syncEvents=[
+            dict(m_startTime=dict(m_flValue=0), m_duration=dict(m_flValue=1)),
+        ]))
+        clock = EliteDrawClock((40, 90, clip, .1, .2), tick=101, interval=1/64, scale=1)
+        for tick in range(101, 119):
+            row = clock.advance(tick)
+        [held] = decode(row['payload'])['root']['children']
+        result = decode(clock.restart(119))['root']
+        [retiring] = result['children']
+        self.assertEqual(retiring['node']['a'], held['node']['b'])
+        self.assertEqual(retiring['node']['b']['fraction_u16'], 1024)
+        self.assertEqual(retiring['node']['records'], [dict(key=90, tracks=[])])
+
+    def test_exact_previous_clock_source_remains_valid(self):
+        path = Path(__file__).with_name('source_weapon_timing_sequence_v1.py').resolve()
+        old = dict(path=str(path), bytes=16910,
+            sha256='4EB7C2B4C58DF693831EB39260AE919C0E845B1D267FDDC1B772413712D27DB4')
+        self.assertTrue(clock_source_matches(old))
+        self.assertFalse(clock_source_matches(dict(old, sha256='0'*64)))
+
     def test_draw_drop_uses_measured_sampler_without_changing_unmeasured_departures(self):
         class Base:
             _outgoing = Mock(return_value=(b'word', 'restart_owned_gun_draw'))

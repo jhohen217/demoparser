@@ -49,6 +49,10 @@ def draw_clock(bank,weapon,kind,*,tick,interval,action_scale):
 
 
 class SourceWeaponTimingSequence:
+    @classmethod
+    def weapon_kind(cls, bank, weapon):
+        return compiled_kind(bank, weapon)
+
     def __init__(self,bank,*,pawn_index,class_id,serial,interval,action_scale,empty_overlay_tracks):
         if empty_overlay_tracks is not True:raise ValueError('Source-qualified inactive overlays required')
         self.bank,self.interval,self.scale=bank,interval,action_scale
@@ -199,7 +203,7 @@ class SourceWeaponTimingSequence:
             if changed:
                 if seed not in ('draw','static_idle','draw_history','knife_attack','grenade_charge','c4_plant') or self.handle is not None and seed!='draw':
                     raise ValueError('Explicit source opening seed or observed weapon draw required')
-                kind=compiled_kind(self.bank,weapon)
+                kind=self.weapon_kind(self.bank,weapon)
                 if seed=='knife_attack' and (kind!='knife' or self.handle is not None):
                     raise ValueError('Accepted knife attack can only seed an already-held opening context')
                 if seed=='grenade_charge' and (kind!='grenade' or action!='grenade_charge' or self.handle is not None):

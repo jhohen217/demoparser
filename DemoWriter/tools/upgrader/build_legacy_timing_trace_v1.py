@@ -28,6 +28,7 @@ from . import legacy_clipped_awp_scope_v1 as clipped_awp_scope
 from . import legacy_cross_slot_gun_drop_v1 as cross_slot_gun_drop
 from . import legacy_deagle_reload_v1 as deagle_reload
 from . import legacy_detached_equipment_v1 as detached_equipment
+from . import elite_draw_timing_v1 as elite_draw
 from . import legacy_draw_reload_v1 as draw_reload
 from . import legacy_aug_timing_v1 as aug_timing
 from . import legacy_primary_knife_clock_v1 as legacy_knife_clock
@@ -39,7 +40,7 @@ from . import legacy_round_replacement_v1 as round_replacement
 from . import legacy_glock_timing_v1 as legacy_glock
 from .plan_source_weapon_probes_v1 import class_and_packet_index
 from .source_action_timing_v1 import select_action_clip
-from .source_weapon_timing_sequence_v1 import SourceWeaponTimingSequence,compiled_kind
+from .source_weapon_timing_sequence_v1 import SourceWeaponTimingSequence
 from .source_knife_intents_v1 import knife_cooldown_without_fire
 from .source_knife_intents_v1 import knife_intent
 from .source_knife_opening_v1 import legacy_spawn_seed, opening_profile, source_spawns
@@ -106,13 +107,15 @@ def trace_producer_matches(ref):
         sha256='EB2711050EBD91204D4D2E0958287D0339D8375A32C1FDFAC20A4C83E1DC91A4')
     before_cross_slot_gun_drops=dict(current,bytes=61756,
         sha256='15D1F0A8A73ADB0927FA3D6B0BC59B28D841867F0254F7C4A39F112FF41A7619')
+    before_elite_draw=dict(current,bytes=62453,
+        sha256='AEED0FF6E4B33C8B84C665AFB85089DEA4EE3F5097DD5562F86BB37F468338A4')
     return ref in (current,before_ssg08,before_economy_opening,before_armored_contacts,
                    before_proof_driven_contacts,before_primary_attacks,before_legacy_knife_clocks,
                    before_glock_timing,before_draw_reload,before_shared_draw_reload,before_aug_scope,
                    before_burst_redraw,before_ak_drop_he_reload,before_knife_contacts,before_knife_idle_switches,
                    before_deagle_reload,before_awp_scope_return,before_rapid_smoke,before_round_replacement,
                    before_clipped_ak_deploy,before_clipped_awp_scope,before_owned_switches,before_detached_equipment,
-                   before_cross_slot_gun_drops)
+                   before_cross_slot_gun_drops,before_elite_draw)
 
 
 def append_span(spans,tick,status,reason):
@@ -241,6 +244,7 @@ def main(argv=None):
     flash_cancel_switches = []
     detached_equipment_switches = []
     cross_slot_gun_drops = []
+    elite_draw_switches = []
     if legacy_viewmodel_supported:
         sequence_type = legacy_glock.glock_sequence_type(sequence_type)
         sequence_type = aug_timing.aug_sequence_type(sequence_type)
@@ -249,6 +253,7 @@ def main(argv=None):
         sequence_type = knife_idle_switch.knife_idle_switch_sequence_type(sequence_type)
         sequence_type = owned_switch.owned_switch_sequence_type(sequence_type)
         sequence_type = detached_equipment.detached_equipment_sequence_type(sequence_type)
+        sequence_type = elite_draw.elite_draw_sequence_type(sequence_type)
     action_data=WeaponActionData(bank)
     classes,_=class_and_packet_index(signals['source']['path']);pawn_class=classes['CCSPlayerPawn']
     deletion_tools=Toolset()
@@ -331,7 +336,7 @@ def main(argv=None):
         return scope_cache[weapon]
     def kind_of(weapon):
         if weapon not in kind_cache:
-            try:kind_cache[weapon]=(compiled_kind(bank,weapon),None)
+            try:kind_cache[weapon]=(sequence_type.weapon_kind(bank,weapon),None)
             except ValueError as error:kind_cache[weapon]=(None,(error_code(error),str(error)))
         return kind_cache[weapon]
     def ready(weapon,state,wire,tick):
@@ -728,6 +733,9 @@ def main(argv=None):
                 if row['outgoing_mode'] == cross_slot_gun_drop.MODE:
                     cross_slot_gun_drops.append(dict(pawn=actor['pawn'],tick=tick,handle=state['handle'],
                         outgoing_handle=previous['handle']))
+                if row['outgoing_mode'] == elite_draw.MODE:
+                    elite_draw_switches.append(dict(pawn=actor['pawn'],tick=tick,handle=state['handle'],
+                        outgoing_handle=previous['handle']))
                 if burst_redraw:
                     glock_burst_redraws.append(dict(pawn=actor['pawn'],tick=tick,handle=state['handle'],
                         previous_handle=previous['handle'],timestamp=timestamps[state['handle']]))
@@ -847,9 +855,11 @@ def main(argv=None):
         result['flash_cancel_switches'] = flash_cancel_switches
         result['detached_equipment_switches'] = detached_equipment_switches
         result['cross_slot_gun_drops'] = cross_slot_gun_drops
+        result['elite_draw_switches'] = elite_draw_switches
         result['clock_sources'].extend(io.pin(module.__file__) for module in
             (legacy_glock,draw_reload,aug_timing,ak_draw_drop,knife_idle_switch,deagle_reload,awp_scope_return,
-             rapid_smoke,round_replacement,clipped_ak_deploy,clipped_awp_scope,owned_switch,detached_equipment,cross_slot_gun_drop))
+             rapid_smoke,round_replacement,clipped_ak_deploy,clipped_awp_scope,owned_switch,detached_equipment,
+             cross_slot_gun_drop,elite_draw))
     (args.out/'trace.json').write_text(json.dumps(result,indent=2)+'\n')
     print(json.dumps(dict(counts=dict(totals),gap_reasons=dict(reasons),gap_examples=examples)))
 
