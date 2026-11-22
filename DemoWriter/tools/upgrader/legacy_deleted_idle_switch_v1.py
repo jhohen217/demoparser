@@ -7,7 +7,8 @@ RESTART = 'restart_deleted_idle_gun_draw'
 CONTINUE = 'continue_deleted_idle_weapon'
 DRAW = 'restart_deleted_weapon_draw'
 DRAW_RETURN = 'continue_deleted_gun_draw_return'
-MODES = frozenset({RESTART, CONTINUE, DRAW, DRAW_RETURN})
+GRENADE_DRAW_RETURN = 'continue_deleted_grenade_draw_return'
+MODES = frozenset({RESTART, CONTINUE, DRAW, DRAW_RETURN, GRENADE_DRAW_RETURN})
 
 # Only routes with matching complete vectors at the native deletion edge and
 # the successor's next update are admitted. The old entity takes no writes.
@@ -50,6 +51,9 @@ def deleted_idle_switch_sequence_type(base):
                     return payload, DRAW
                 if phase == 'draw_return' and (self.weapon, incoming_weapon) in DRAW_RETURN_TARGETS:
                     return self.clock.advance(tick)['payload'], DRAW_RETURN
+                if (phase == 'transition' and self.last['gameplay_state'] == 50
+                        and (self.weapon, incoming_weapon) == ('weapon_molotov', 'weapon_ssg08')):
+                    return self.clock.advance(tick, strength=0)['payload'], GRENADE_DRAW_RETURN
             if (disposition == 'deleted_predecessor' and self.last['phase'] == 'idle'
                     and self.last['gameplay_state'] == 50):
                 if incoming_weapon in RESTART_TARGETS.get(self.weapon, ()):

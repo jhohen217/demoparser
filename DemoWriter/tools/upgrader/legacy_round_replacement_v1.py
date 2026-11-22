@@ -99,7 +99,9 @@ class RoundReplacement:
         phase, gameplay_state = sequence.last['phase'], sequence.last['gameplay_state']
         measured_attack = pair == (500, 4) and phase == 'attack' and gameplay_state == INTENT_STATES['secondary_miss']
         measured_draw = pair == (9, 61) and (phase, gameplay_state) == ('draw', 11)
-        if (phase, gameplay_state) != ('idle', 50) and not (measured_attack or measured_draw):
+        measured_fire = (pair == (4, 61) and (phase, gameplay_state) == ('fire', 100)
+                         and fields.get('m_iClip1') == 19 and fields.get('m_bBurstMode', False) is False)
+        if (phase, gameplay_state) != ('idle', 50) and not (measured_attack or measured_draw or measured_fire):
             return
         self.phase, self.gameplay_state = phase, gameplay_state
         if pair in SAME_GRAPH:

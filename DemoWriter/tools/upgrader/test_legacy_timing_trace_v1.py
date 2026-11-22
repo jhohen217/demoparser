@@ -15,7 +15,9 @@ from .legacy_action_return_switch_v1 import retarget_fire_return
 from .legacy_cross_slot_gun_drop_v1 import MODE as GUN_DROP_MODE, cross_slot_gun_drop_sequence_type
 from .legacy_detached_equipment_v1 import C4_MODE, MOLOTOV_RESTART, SMOKE_CONTINUE, SMOKE_RESTART, c4_drop_events, departure_mode
 from .legacy_deleted_grenade_switch_v1 import MODE as DELETED_GRENADE_MODE, deleted_grenade_switch_sequence_type
-from .legacy_deleted_idle_switch_v1 import CONTINUE, DRAW, DRAW_RETURN, RESTART, deleted_idle_switch_sequence_type
+from .legacy_deleted_idle_switch_v1 import (
+    CONTINUE, DRAW, DRAW_RETURN, GRENADE_DRAW_RETURN, RESTART, deleted_idle_switch_sequence_type,
+)
 from .legacy_reload_drop_switch_v1 import MODE as RELOAD_DROP_MODE, SAME_FIRE, SAME_IDLE, reload_drop_switch_sequence_type
 from .legacy_knife_c4_switch_v1 import MODE as KNIFE_C4_MODE, knife_c4_switch_sequence_type
 from .legacy_knife_c4_switch_v1 import C4_EXIT_MODE, owned_c4_exit
@@ -171,6 +173,12 @@ class LegacyTimingTraceTests(unittest.TestCase):
         sequence.clock.advance.return_value = dict(payload=b'continue')
         self.assertEqual(sequence._outgoing(*args), (b'continue', DRAW_RETURN))
         sequence.clock.advance.assert_called_once_with(81)
+        sequence.clock.advance.reset_mock()
+        sequence.kind, sequence.weapon = 'grenade', 'weapon_molotov'
+        sequence.last = dict(phase='transition', gameplay_state=50)
+        self.assertEqual(sequence._outgoing(*args[:-1], 'weapon_ssg08'), (b'continue', GRENADE_DRAW_RETURN))
+        self.assertEqual(sequence._outgoing(*args[:-1], 'weapon_awp'), (b'restart', 'restart_owned_gun_draw'))
+        sequence.clock.advance.assert_called_once_with(81, strength=0)
 
     def test_owned_fire_return_blends_to_draw_at_next_progress_and_finishes(self):
         step = 1/64
@@ -409,6 +417,23 @@ class LegacyTimingTraceTests(unittest.TestCase):
                                                   weapon='weapon_glock', ammo=20, server_tick=1000)
         with self.assertRaisesRegex(ValueError, 'exact first incoming draw'):
             edge.finish(independent, tick=82, handle=99, kind='gun')
+
+    def test_round_glock_fire_restarts_only_the_measured_single_shot_departure(self):
+        identity = (42, 45, 7)
+        sequence = Mock(handle=88, kind='gun', weapon='weapon_glock',
+                        last=dict(tick=79, phase='fire', gameplay_state=100))
+        sequence.advance.return_value = dict(phase='fire', gameplay_state=100, payload=b'fire')
+        fields = dict(m_iItemDefinitionIndex=4, m_iClip1=19, m_bBurstMode=False)
+        options = dict(identity=identity, tick=80, server_tick=1000, incoming_handle=99,
+                       incoming_item=61, incoming_kind='gun')
+        edge = RoundReplacement(sequence, outgoing=dict(handle=88, fields=fields), **options)
+        self.assertEqual(edge.mode, 'restart_child')
+        self.assertEqual(edge.spawn_row()['payload'], b'fire')
+        sequence.advance.assert_called_once_with(tick=80, identity=identity, weapon_handle=88,
+                                                  weapon='weapon_glock', ammo=19, server_tick=1000)
+        for unmeasured in (dict(fields, m_iClip1=18), dict(fields, m_bBurstMode=True)):
+            edge = RoundReplacement(sequence, outgoing=dict(handle=88, fields=unmeasured), **options)
+            self.assertIsNone(edge.mode)
 
     def test_known_incoming_phase_does_not_promote_an_unqualified_outgoing_recipe(self):
         row=dict(phase='draw')
