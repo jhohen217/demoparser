@@ -10,6 +10,7 @@ import sys
 from . import build_legacy_timing_timeline_pilot_v1 as timeline
 from . import build_legacy_timing_trace_v1 as trace_builder
 from . import bind_legacy_ssg08_graph_2000948_v1 as ssg08_binding
+from .check_native_body_switch_receipt_v1 import checked_body_switch
 from .check_native_playback_receipt_v1 import checked_playback
 from . import extract_legacy_action_intents_v1 as intents_builder
 from . import extract_legacy_timing_signals_v1 as signals_builder
@@ -76,6 +77,8 @@ def main(argv=None):
                         help='Reapply verified body phase repairs for the same source and conversion base')
     parser.add_argument('--body-switch-repair', type=Path, nargs=2, metavar=('BUILD', 'NATIVE'),
                         help='Reapply a paired native-tested gait repair for the same source and body recipes')
+    parser.add_argument('--native-body-switch-evidence', type=Path, nargs='+', metavar='COMPARISON',
+                        help='Recompute retained native switch measurements on the final output')
     parser.add_argument('--native-playback-evidence', type=Path, nargs=2, metavar=('RESULT', 'SEEK_PLAN'),
                         help='Verify retained native playback and exact seeks against the final output')
     parser.add_argument('--resource-bank', type=Path, help='Installed animation cache for fresh timing extraction')
@@ -89,6 +92,8 @@ def main(argv=None):
     parser.add_argument('--primary-knife-attack-evidence', type=Path, nargs='+', metavar='PROOF',
                         help='Use native-verified primary knife clocks in fresh candidate tracing')
     args = parser.parse_args(argv)
+    if args.native_body_switch_evidence and not args.body_switch_repair:
+        parser.error('--native-body-switch-evidence requires --body-switch-repair')
     if args.timing_receipt and (not args.timing_trace or not args.base_receipt):
         parser.error('--timing-receipt requires its --timing-trace and --base-receipt')
     if args.base_receipt and (args.exe is not None or args.threads is not None):
@@ -228,14 +233,14 @@ def main(argv=None):
         if args.body_switch_repair:
             build, native = args.body_switch_repair
             switch = args.out/'body-switch'
-            _, applied = invoke('body-switch', body_switch.main, [
+            _, switch_application = invoke('body-switch', body_switch.main, [
                 '--build', str(build), '--native', str(native), '--source', source['path'],
                 '--receiver', output['path'], '--out', str(switch),
             ], switch/'receipt.json')
-            io.require(applied['input'] == output and applied['source'] == source
-                       and applied['events_preserved'] == result['original_event_count'],
+            io.require(switch_application['input'] == output and switch_application['source'] == source
+                       and switch_application['events_preserved'] == result['original_event_count'],
                        'Weapon switch input or events differ')
-            output = applied['output']
+            output = switch_application['output']
         receipt['stage'] = 'verify'
         save()
         toolset = Toolset()
@@ -264,6 +269,10 @@ def main(argv=None):
             save()
             receipt['native_playback'] = checked_playback(output, *args.native_playback_evidence)
             receipt['native_playback_qualified'] = True
+        if args.native_body_switch_evidence:
+            receipt.update(stage='native-body-switch', output=output)
+            save()
+            receipt['native_body_switch'] = checked_body_switch(output, switch_application, args.native_body_switch_evidence)
         receipt.update(status='OFFLINE_CHECKED_CANDIDATE', output=output, stage='complete',
                        timing=result['logical_counts'], gap_reasons=result['gap_reasons'],
                        observed_timing_actor_ticks=result['observed_built_actor_ticks'],

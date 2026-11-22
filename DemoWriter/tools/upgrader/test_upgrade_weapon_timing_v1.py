@@ -4,7 +4,9 @@ from pathlib import Path
 import subprocess
 import sys
 import unittest
+from unittest.mock import patch
 
+from . import check_native_body_switch_receipt_v1 as body_evidence
 from .check_native_playback_receipt_v1 import check_observations
 
 
@@ -21,7 +23,7 @@ class PublicWeaponTiming(unittest.TestCase):
         result = invoke('--help')
         self.assertEqual(result.returncode, 0, result.stderr)
         for option in ('--base-receipt', '--timing-trace', '--timing-receipt', '--body-composition',
-                       '--body-switch-repair', '--native-playback-evidence',
+                       '--body-switch-repair', '--native-body-switch-evidence', '--native-playback-evidence',
                        '--resource-bank', '--vrf-library', '--ssg08-calibration',
                        '--economy-opening-evidence', '--armored-knife-contact-evidence',
                        '--primary-knife-attack-evidence'):
@@ -86,6 +88,25 @@ class PublicWeaponTiming(unittest.TestCase):
                         '--timing-receipt', 'pilot.json')
         self.assertEqual(result.returncode, 2)
         self.assertIn('requires its --timing-trace and --base-receipt', result.stderr)
+
+    def test_native_body_switch_evidence_requires_reapplied_repair(self):
+        result = invoke('old.dem', '--out', 'candidate', '--timing-trace', 'trace.json',
+                        '--native-body-switch-evidence', 'comparison.json')
+        self.assertEqual(result.returncode, 2)
+        self.assertIn('--native-body-switch-evidence requires --body-switch-repair', result.stderr)
+
+
+class NativeBodySwitchEvidence(unittest.TestCase):
+    def test_rejects_same_size_demo_with_different_content(self):
+        output = dict(path='rebuilt.dem', sha256='rebuilt', bytes=10)
+        observed = dict(path='observed.dem', sha256='observed', bytes=10)
+        producer = {'sha256': body_evidence.CLIENT_SHA}
+        report = dict(schema='reapplied-grounded-weapon-switch-native-comparison.v1',
+                      producer=producer, scoring=producer, promoted=False, output=observed)
+        with patch.object(body_evidence.io, 'pin', return_value=producer), \
+             patch.object(body_evidence, 'document', return_value=({}, report)):
+            with self.assertRaisesRegex(ValueError, 'target the final demo bytes'):
+                body_evidence.checked_body_switch(output, {'output': output}, [Path('comparison.json')])
 
 
 class NativePlaybackEvidence(unittest.TestCase):
