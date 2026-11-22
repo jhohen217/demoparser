@@ -29,30 +29,37 @@ PAWN_FIELDS = ('m_iHealth', 'm_lifeState', 'm_hActiveWeapon', 'm_fFlags')
 WEAPON_FIELDS = ('m_iItemDefinitionIndex', 'm_nSubclassID', 'm_hOwnerEntity')
 
 
-def state(demo, pawn, handle, weapon_class, labels, out, tools, schema, checkpoint_ticks=()):
+def state(demo, pawn, handle, weapon_class, labels, out, tools, schema, checkpoint_ticks=(), *, switch=None):
     classes, packets = class_and_packet_index(demo['path'])
     io.require(set(labels) <= set(packets), 'Probe labels missing from paired source/converted packets')
-    roles = (('CCSPlayerPawn', pawn, PAWN_FIELDS), (weapon_class, handle, WEAPON_FIELDS))
+    held = {label: switch['weapon'] if switch and label >= switch['tick'] else handle for label in labels}
+    roles = [('CCSPlayerPawn', pawn, PAWN_FIELDS, labels),
+             (weapon_class, handle, WEAPON_FIELDS, [t for t in labels if held[t] == handle])]
+    if switch:
+        roles.append((switch['weapon_class'], switch['weapon'], WEAPON_FIELDS,
+                      [t for t in labels if held[t] == switch['weapon']]))
+    expected = {(t, wire) for t in labels for wire in (pawn, held[t])}
     queries, lookup = [], {}
-    for name, wire, fields in roles:
+    for name, wire, fields, ticks in roles:
         paths = serializer_paths(schema, demo['path'], name, fields)
         class_id = classes[name]
         lookup[class_id] = {tuple(path): field for field, path in paths.items()}
         queries.extend(dict(tick=t, entity_id=wire & 16383, class_id=class_id, serial=wire >> 14,
-                            field_paths=list(paths.values())) for t in labels)
+                            field_paths=list(paths.values())) for t in ticks)
     out.write_text(json.dumps(dict(queries=queries)), encoding='utf8')
     values, counts = defaultdict(dict), Counter()
     for row in run([str(tools.tool('audit-entity-fields')), demo['path'], str(out)], out.with_suffix('.log'), timeout=240):
         key = (row['tick'], row['entity_id'] | (row['serial'] << 14))
         field = lookup[row['class_id']][tuple(row['field_path'])]
         value = scalar(row['value'])
-        io.require(row['tick'] in labels and key[1] in (pawn, handle) and
+        io.require(key in expected and
                    (field not in values[key] or (row['tick'] in checkpoint_ticks and values[key][field] == value)),
                    'Exact living source/converted field required')
         values[key][field] = value
         counts[key, field] += 1
-    io.require(set(values) == {(t, wire) for t in labels for wire in (pawn, handle)} and
-               all(values[t, pawn].keys() == set(PAWN_FIELDS) and values[t, handle].keys() == set(WEAPON_FIELDS) for t in labels),
+    io.require(set(values) == expected and
+               all(values[t, pawn].keys() == set(PAWN_FIELDS) and values[t, held[t]].keys() == set(WEAPON_FIELDS)
+                   for t in labels),
                'Missing held state in the observation window')
     io.require(all(n == (2 if tick in checkpoint_ticks else 1) for ((tick, _), _), n in counts.items()),
                'Expected matching held state in both the ordinary and checkpoint snapshots')
@@ -90,16 +97,39 @@ def prepare(args):
                'Matched source signals and ordered seek snapshots required')
     weapon = signals['weapon_generations'][str(handle)]
     io.require((weapon['entity'] | (weapon['serial'] << 14)) == handle, 'Exact weapon generation differs')
+    switch_ref, switch = None, None
+    if args.switch_edit:
+        switch_ref, edit = document(args.switch_edit)
+        observed = edit['weapon_switch']
+        io.require(edit['schema'] == 'grounded-bank-phase-carry-window.v1' and edit['parent'] == parent and
+                   edit['original'] == source and edit['source_cycle']['proof'] == clock_ref and
+                   (edit['pawn'], edit['serial'], edit['weapon'], edit['first'], edit['restored_publication']) ==
+                   (pawn, observation['serial'], handle, first, stop) and
+                   first < observed['tick'] < stop and not checkpoints,
+                   'Exact audited grounded switch and ordinary packets required')
+        replacement = signals['weapon_generations'][str(observed['weapon'])]
+        io.require((replacement['entity'] | (replacement['serial'] << 14)) == observed['weapon'] != handle,
+                   'Exact replacement weapon generation differs')
+        switch = dict(observed, weapon_class=replacement['class_name'])
     labels = range(start, end + 1)
     args.out.mkdir()
     tools = Toolset()
     a, b = (state(demo, pawn_wire, handle, weapon['class_name'], labels, args.out / f'{role}.json',
-                  tools, witness['schemareader']['path'], checkpoints)
+                  tools, witness['schemareader']['path'], checkpoints, switch=switch)
             for role, demo in (('source', source), ('parent', parent)))
     native_item = a[start, handle]
-    io.require(a == b and all(a[t, pawn_wire]['m_hActiveWeapon'] == handle and a[t, pawn_wire]['m_lifeState'] == 0 and
-                              a[t, pawn_wire]['m_iHealth'] > 0 and a[t, handle] == native_item for t in labels) and
-               native_item['m_hOwnerEntity'] == pawn_wire, 'Paired held state changes inside the probe')
+    switch_tick = switch['tick'] if switch else end+1
+    items = {handle: native_item}
+    if switch:
+        items[switch['weapon']] = a[switch_tick, switch['weapon']]
+    io.require(a == b and all(item['m_hOwnerEntity'] == pawn_wire for item in items.values()),
+               'Paired held weapon values or owners differ')
+    for t in labels:
+        active = handle if t < switch_tick else switch['weapon']
+        pawn_state = a[t, pawn_wire]
+        io.require(pawn_state['m_hActiveWeapon'] == active and pawn_state['m_lifeState'] == 0 and
+                   pawn_state['m_iHealth'] > 0 and a[t, active] == items[active],
+                   'Paired held state differs from the expected weapon timeline')
     point = dict(pawn=pawn, tick=start, start=start, end=end, handle=handle, weapon_class=weapon['class_name'],
                  subclass=native_item['m_nSubclassID'], player=roster['player'], pawn_wire_handle=pawn_wire,
                  source_snapshot=a[start, pawn_wire], candidate_snapshot=b[start, pawn_wire],
@@ -111,6 +141,8 @@ def prepare(args):
                     prior=plan_ref, signals=signals_ref, point=point, pawn=pawn, first=first, stop=stop,
                     paired_held_state=True, held_labels=len(labels), compared_cells=sum(map(len, a.values())),
                     queries=[io.pin(args.out / f'{role}.json') for role in ('source', 'parent')], source=source, parent=parent)
+    if switch:
+        evidence['weapon_switch'] = dict(switch, edit=switch_ref, expected_identity=items[switch['weapon']])
     if checkpoints:
         evidence['ordered_checkpoints'] = checkpoints
         seek_labels = sorted({stop + 1} | {t + offset for t in checkpoints for offset in (-1, 0, 1, 2)})
@@ -146,6 +178,12 @@ def observe(args):
                    edit['checks']['all_target_bytes_slots_topologies_resident_verified'] and
                    edit['checks']['untouched_frames_byte_exact'] and edit['checks']['non_entity_messages_equal'] and
                    edit['checks']['events_preserved'] == 19885, 'Exact audited paired candidate required')
+        if switch := plan.get('weapon_switch'):
+            io.require(switch['edit'] == edit_ref and
+                       all(switch[k] == edit['weapon_switch'][k] for k in ('tick', 'weapon', 'source_cycle')),
+                       'Weapon-switch probe differs from the audited candidate')
+        else:
+            io.require('weapon_switch' not in edit, 'Weapon-switch candidate requires its exact paired plan')
         base = args.edited_probe or args.plan.with_name(
             'checkpoint-seek-probe.json' if seek_points else 'edited-probe.json')
         io.ordinary_path(base.parent, (io.SCRATCH,))
@@ -199,6 +237,7 @@ def main():
         check.add_argument('--' + name, type=int, required=True)
     check.add_argument('--observation-start', type=int, help='Paused label before the phase window')
     check.add_argument('--observation-end', type=int, help='Last compared label after phase restoration')
+    check.add_argument('--switch-edit', type=Path, help='Audited grounded carry across one held-weapon switch')
     play = jobs.add_parser('observe')
     for name in ('plan', 'out'):
         play.add_argument('--' + name, type=Path, required=True)
