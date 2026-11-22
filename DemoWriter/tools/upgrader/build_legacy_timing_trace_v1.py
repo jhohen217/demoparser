@@ -127,6 +127,8 @@ def trace_producer_matches(ref):
         sha256='901E46C3CB460BE42A45A9AEF50C15386ECA330A1DDB0BD7B434CFF756C82706')
     before_knife_c4=dict(current,bytes=68118,
         sha256='859D92CBC5777F9C7D315411434E981287BAA03652989989937AE02C7BA3EA62')
+    before_draw_drops=dict(current,bytes=68735,
+        sha256='4F02B8D0E286DB16432675724641E3F419BF98E7CE3C4653727BD28BD41A2A9C')
     return ref in (current,before_ssg08,before_economy_opening,before_armored_contacts,
                    before_proof_driven_contacts,before_primary_attacks,before_legacy_knife_clocks,
                    before_glock_timing,before_draw_reload,before_shared_draw_reload,before_aug_scope,
@@ -134,7 +136,7 @@ def trace_producer_matches(ref):
                    before_deagle_reload,before_awp_scope_return,before_rapid_smoke,before_round_replacement,
                    before_clipped_ak_deploy,before_clipped_awp_scope,before_owned_switches,before_detached_equipment,
                    before_cross_slot_gun_drops,before_elite_draw,before_action_returns,before_deleted_grenades,
-                   before_clipped_knife,before_deleted_idle,before_reload_drops,before_knife_c4)
+                   before_clipped_knife,before_deleted_idle,before_reload_drops,before_knife_c4,before_draw_drops)
 
 
 def append_span(spans,tick,status,reason):
@@ -622,7 +624,7 @@ def main(argv=None):
                         prior_phase = sequence.last['phase'] if sequence is not None and sequence.last is not None else None
                         if (legacy_viewmodel_supported and prior_phase is not None and previous is not None
                                 and changed and kind == 'gun' and disposition == 'dropped_outgoing'
-                                and sequence.weapon in (detached_equipment.C4, detached_equipment.SMOKE)
+                                and sequence.weapon in detached_equipment.WEAPONS
                                 and tick in observed and tick - 1 in observed and not matches and action is None):
                             sequence.admit_detached_equipment(previous, departure, incoming=weapon,
                                 wire=wire, tick=tick, bomb_drops=bomb_drops)

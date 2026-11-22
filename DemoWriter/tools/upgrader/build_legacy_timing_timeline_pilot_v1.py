@@ -30,8 +30,8 @@ def clock_source_matches(ref):
     current = io.pin(ref['path'])
     if current == ref:
         return True
-    # The optional same-graph restart preserves earlier trace payloads.
-    # Bind compatibility to the reviewed current and predecessor artifacts.
+    # Bind compatibility to the exact reviewed successors and predecessor
+    # artifacts. These policy extensions preserve earlier trace payloads.
     successors = {
         'source_weapon_timing_sequence_v1.py': (
             (17165,'BEB1180E214B1720F218BEEFEFA1005A4C0F1D18ED6F6A739A318E4F38040859'),
@@ -40,6 +40,12 @@ def clock_source_matches(ref):
         'viewmodel_timing_sequence_v1.py': (
             (10469,'97436BAE1477F48056F1AF118A0F5537302E25E7CEDC3814C510801C85649591'),
             ((9658,'310976D61128554AFC0CF1B309BB5DF60492264B117B670E365B7B5E552F4B1C'),)),
+        'legacy_cross_slot_gun_drop_v1.py': (
+            (1989,'6E669C8412BF66CFBD9F5A40E1179CC967A996BF937D9B7B3A9339740770D542'),
+            ((1795,'132BF1B328FFF40A4E3CCD605192C4958F5603A2E2BB54A9086160FD7D402720'),)),
+        'legacy_detached_equipment_v1.py': (
+            (5258,'5D326EFA6CCCA68AB94DC3E863761CED3A46873F0C8F76775E46DD2C484B8059'),
+            ((4676,'0041F8553E66949B733AA7D6DE2E2D9B2E38773995426A544D1BE88DAD64828C'),)),
     }
     path = Path(current['path'])
     reviewed = successors.get(path.name)

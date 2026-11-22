@@ -13,7 +13,7 @@ from .legacy_clipped_awp_scope_v1 import settled_unscoped
 from .legacy_clipped_knife_attack_v1 import secondary_miss_start
 from .legacy_action_return_switch_v1 import retarget_fire_return
 from .legacy_cross_slot_gun_drop_v1 import MODE as GUN_DROP_MODE, cross_slot_gun_drop_sequence_type
-from .legacy_detached_equipment_v1 import C4_MODE, SMOKE_CONTINUE, SMOKE_RESTART, c4_drop_events, departure_mode
+from .legacy_detached_equipment_v1 import C4_MODE, MOLOTOV_RESTART, SMOKE_CONTINUE, SMOKE_RESTART, c4_drop_events, departure_mode
 from .legacy_deleted_grenade_switch_v1 import MODE as DELETED_GRENADE_MODE, deleted_grenade_switch_sequence_type
 from .legacy_deleted_idle_switch_v1 import CONTINUE, RESTART, deleted_idle_switch_sequence_type
 from .legacy_reload_drop_switch_v1 import MODE as RELOAD_DROP_MODE, reload_drop_switch_sequence_type
@@ -203,6 +203,20 @@ class LegacyTimingTraceTests(unittest.TestCase):
         self.assertIsNone(departure_mode(previous, drop, phase='transition', **opts))
         for bad in (dict(after, m_fThrowTime=1), dict(after, m_bPinPulled=True), dict(after, m_hParent=wire)):
             self.assertIsNone(departure_mode(previous, dict(drop, fields=bad), phase='draw', **opts))
+
+    def test_molotov_drop_requires_a_detached_unpinned_draw(self):
+        wire, handle = 72001, 98903
+        before = dict(m_hOuter=handle, m_hOwnerEntity=wire, m_hParent=wire, m_iItemDefinitionIndex=46,
+                      m_bPinPulled=False, m_fThrowTime=0, m_flThrowStrength=0)
+        after = dict(before, m_hOwnerEntity=0xffffff, m_hParent=0xffffff)
+        previous = dict(handle=handle, weapon=before)
+        drop = dict(role='detached', present=True, field_tick=125, handle=handle, fields=after,
+                    generation=dict(class_name='CMolotovGrenade'))
+        options = dict(weapon='weapon_molotov', incoming='weapon_ak47', wire=wire, tick=125, bomb_drops=set())
+        self.assertEqual(departure_mode(previous, drop, phase='draw', **options), MOLOTOV_RESTART)
+        self.assertIsNone(departure_mode(previous, drop, phase='idle', **options))
+        for bad in (dict(after, m_bPinPulled=True), dict(after, m_hOwnerEntity=wire), dict(after, m_hOuter=handle+1)):
+            self.assertIsNone(departure_mode(previous, dict(drop, fields=bad), phase='draw', **options))
 
     def test_flash_cancel_requires_same_owned_generation_and_no_scheduled_throw(self):
         handle, owner = 129 | (122 << 14), 11288902

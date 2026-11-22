@@ -1,4 +1,4 @@
-"""Compose source-confirmed drops of the C4 and smoke viewmodel graphs."""
+"""Compose source-confirmed drops of the C4 and grenade viewmodel graphs."""
 
 from .extract_legacy_action_intents_v1 import event_projection
 from .grenade_timing_clock_v1 import GrenadeTimingClock
@@ -6,10 +6,14 @@ from .grenade_timing_clock_v1 import GrenadeTimingClock
 
 C4 = 'weapon_c4'
 SMOKE = 'weapon_smokegrenade'
+MOLOTOV = 'weapon_molotov'
+WEAPONS = frozenset({C4, SMOKE, MOLOTOV})
 C4_MODE = 'drop_embedded_c4'
 SMOKE_RESTART = 'restart_dropped_smoke_draw'
 SMOKE_CONTINUE = 'continue_dropped_smoke'
-MODES = frozenset({C4_MODE, SMOKE_RESTART, SMOKE_CONTINUE})
+MOLOTOV_RESTART = 'restart_dropped_molotov_draw'
+GRENADE_RESTARTS = frozenset({SMOKE_RESTART, MOLOTOV_RESTART})
+MODES = GRENADE_RESTARTS | {C4_MODE, SMOKE_CONTINUE}
 
 # Each row names incoming graphs measured in the corresponding departure phase.
 # The underlying sequence already supports the C4 draw-to-AK control.
@@ -23,6 +27,10 @@ SMOKE_TARGETS = {
     'draw': frozenset({'weapon_ak47', 'weapon_awp'}),
     'transition': frozenset({'weapon_tec9'}),
     'idle': frozenset({'weapon_ak47', 'weapon_awp', 'weapon_tec9', 'weapon_ssg08'}),
+}
+GRENADE_DROPS = {
+    SMOKE: ('CSmokeGrenade', 45, SMOKE_TARGETS),
+    MOLOTOV: ('CMolotovGrenade', 46, {'draw': frozenset({'weapon_ak47'})}),
 }
 
 
@@ -66,10 +74,14 @@ def departure_mode(previous, departure, *, weapon, incoming, phase, wire, tick, 
         if (key in bomb_drops and departure['generation']['class_name'] == 'CC4'
                 and all(f.get('m_iItemDefinitionIndex') == 49 for f in (before, after))):
             return C4_MODE
-    if weapon == SMOKE and incoming in SMOKE_TARGETS.get(phase, ()):
-        if (departure['generation']['class_name'] == 'CSmokeGrenade'
-                and all(f.get('m_iItemDefinitionIndex') == 45 and f.get('m_bPinPulled') is False
+    grenade = GRENADE_DROPS.get(weapon)
+    if grenade:
+        class_name, item, targets = grenade
+        if (incoming in targets.get(phase, ()) and departure['generation']['class_name'] == class_name
+                and all(f.get('m_iItemDefinitionIndex') == item and f.get('m_bPinPulled') is False
                         and f.get('m_fThrowTime') == f.get('m_flThrowStrength') == 0 for f in (before, after))):
+            if weapon == MOLOTOV:
+                return MOLOTOV_RESTART
             return SMOKE_RESTART if phase == 'draw' else SMOKE_CONTINUE
     return None
 
@@ -91,8 +103,8 @@ def detached_equipment_sequence_type(base):
                 if mode == C4_MODE:
                     return self.clock.advance(tick)['payload'], mode
                 clock = self.clock
-                if mode == SMOKE_RESTART:
-                    clock = GrenadeTimingClock(self.bank, SMOKE, first_tick=tick,
+                if mode in GRENADE_RESTARTS:
+                    clock = GrenadeTimingClock(self.bank, self.weapon, first_tick=tick,
                         interval=self.interval, action_scale=self.scale)
                 return clock.advance(tick, strength=0)['payload'], mode
             return super()._outgoing(tick, incoming_kind, disposition, server_tick, incoming_strength, incoming_weapon)

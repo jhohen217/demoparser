@@ -4,13 +4,14 @@
 MODE = 'restart_dropped_gun_draw'
 TARGETS = {
     'weapon_ak47': frozenset({'weapon_glock', 'weapon_usp_silencer', 'weapon_deagle', 'weapon_p250'}),
-    'weapon_awp': frozenset({'weapon_glock', 'weapon_usp_silencer'}),
+    'weapon_awp': frozenset({'weapon_glock', 'weapon_usp_silencer', 'weapon_ak47', 'weapon_m4a1_silencer'}),
     'weapon_m4a1_silencer': frozenset({'weapon_usp_silencer'}),
     'weapon_mp9': frozenset({'weapon_usp_silencer'}),
     'weapon_mac10': frozenset({'weapon_p250'}),
     'weapon_p250': frozenset({'weapon_awp'}),
-    'weapon_usp_silencer': frozenset({'weapon_ak47'}),
-    'weapon_glock': frozenset({'weapon_knife_t'}),
+    'weapon_usp_silencer': frozenset({'weapon_ak47', 'weapon_bayonet'}),
+    'weapon_glock': frozenset({'weapon_knife_t', 'weapon_deagle', 'weapon_knife_survival_bowie'}),
+    'weapon_deagle': frozenset({'weapon_knife_canis'}),
 }
 
 
