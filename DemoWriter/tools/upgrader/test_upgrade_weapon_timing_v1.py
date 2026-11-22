@@ -5,6 +5,8 @@ import subprocess
 import sys
 import unittest
 
+from .check_native_playback_receipt_v1 import check_observations
+
 
 ENTRY = Path(__file__).with_name('upgrade_demo.py')
 
@@ -19,6 +21,7 @@ class PublicWeaponTiming(unittest.TestCase):
         result = invoke('--help')
         self.assertEqual(result.returncode, 0, result.stderr)
         for option in ('--base-receipt', '--timing-trace', '--timing-receipt', '--body-composition',
+                       '--native-playback-evidence',
                        '--resource-bank', '--vrf-library', '--ssg08-calibration',
                        '--economy-opening-evidence', '--armored-knife-contact-evidence',
                        '--primary-knife-attack-evidence'):
@@ -83,6 +86,68 @@ class PublicWeaponTiming(unittest.TestCase):
                         '--timing-receipt', 'pilot.json')
         self.assertEqual(result.returncode, 2)
         self.assertIn('requires its --timing-trace and --base-receipt', result.stderr)
+
+
+class NativePlaybackEvidence(unittest.TestCase):
+    def setUp(self):
+        self.output = {'sha256': 'demo-content'}
+        self.runtime = {'sha256': 'runtime-content'}
+        self.version = 'ClientVersion=2000948\n'
+        self.report = dict(
+            source_sha256=self.output['sha256'], runtime_sha256=self.runtime['sha256'],
+            steam_inf=self.version, exact_seeks=False, seeks_only=False, fatal_lines=[],
+            state='completed_observations', natural_end_observed=True, alias='owned.dem',
+            owned_process_closed=True, process_exit_code=0, source_unchanged=True,
+            runtime_unchanged=True, version_unchanged=True, alias_removed=True,
+            owned_shutdown={'quit_sent': True, 'netcon_eof': True},
+            frames_saved=0, dll_injection=False, process_memory_writes=0, engine_function_calls=0,
+            natural_opening_tick=1, natural_opening_barrier={
+                'destination': 1, 'stable_paused_label': True,
+                'observations': [{'actual_paused_label': 1}, {'actual_paused_label': 1}],
+            },
+            natural_traversal_seconds=2.5, natural_effective_timescale=41, natural_timescale=128,
+            seeks=[dict(target=tick, acknowledged=True, resumed_observation_seconds=1)
+                   for tick in (1, 2000, 1)],
+        )
+        load = 'SENT: playdemo owned\n'
+        self.log = (load + "Marked tick 1 in 'owned.dem'\n" * 2
+                    + 'SENT: demo_timescale 128\nSENT: demo_resume\nDemo playback finished (2s)\n'
+                    + load + ''.join(
+                        f"SENT: demo_goto {tick} 0 1\nDemo Skipping finished at tick {tick}\n"
+                        f"Marked tick {tick} in 'owned.dem'\nSENT: demo_timescale 1\nSENT: demo_resume\n"
+                        for tick in (1, 2000, 1))
+                    + 'SENT: quit\n')
+
+    def check(self):
+        check_observations(self.report, [1, 2000, 1], 1, self.output, self.runtime, self.version, self.log)
+
+    def test_accepts_ordered_seeks_including_a_repeated_label(self):
+        self.check()
+
+    def test_rejects_changed_demo_content(self):
+        self.output['sha256'] = 'changed'
+        with self.assertRaisesRegex(ValueError, 'different demo bytes'):
+            self.check()
+
+    def test_rejects_stale_executable(self):
+        self.runtime['sha256'] = 'changed'
+        with self.assertRaisesRegex(ValueError, 'different CS2 executable'):
+            self.check()
+
+    def test_rejects_seek_report_missing_a_planned_label(self):
+        self.report['seeks'].pop(1)
+        with self.assertRaisesRegex(ValueError, 'planned seeks'):
+            self.check()
+
+    def test_rejects_seek_with_a_different_native_mark(self):
+        self.log = self.log.replace('Marked tick 2000', 'Marked tick 2001')
+        with self.assertRaisesRegex(ValueError, 'Seek 2000 lacks its exact mark'):
+            self.check()
+
+    def test_rejects_transcript_without_natural_end(self):
+        self.log = self.log.replace('Demo playback finished (2s)\n', '')
+        with self.assertRaisesRegex(ValueError, 'natural EOF'):
+            self.check()
 
 
 if __name__ == '__main__':

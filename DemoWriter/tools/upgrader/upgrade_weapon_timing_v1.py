@@ -10,6 +10,7 @@ import sys
 from . import build_legacy_timing_timeline_pilot_v1 as timeline
 from . import build_legacy_timing_trace_v1 as trace_builder
 from . import bind_legacy_ssg08_graph_2000948_v1 as ssg08_binding
+from .check_native_playback_receipt_v1 import checked_playback
 from . import extract_legacy_action_intents_v1 as intents_builder
 from . import extract_legacy_timing_signals_v1 as signals_builder
 from . import external_cs2_upgrader_v1 as external
@@ -72,6 +73,8 @@ def main(argv=None):
                         help='Resume from verified timing output with its original base and trace')
     parser.add_argument('--body-composition', type=Path,
                         help='Reapply verified body phase repairs for the same source and conversion base')
+    parser.add_argument('--native-playback-evidence', type=Path, nargs=2, metavar=('RESULT', 'SEEK_PLAN'),
+                        help='Verify retained native playback and exact seeks against the final output')
     parser.add_argument('--resource-bank', type=Path, help='Installed animation cache for fresh timing extraction')
     parser.add_argument('--exporter', type=Path, help='GraphJson exporter DLL for fresh timing extraction')
     parser.add_argument('--vrf-library', type=Path, help='Directory containing the VRF DLLs for fresh extraction')
@@ -242,6 +245,11 @@ def main(argv=None):
         io.require(pin_demo(args.demo) == source and io.pin(base_ref['path']) == base_ref
                    and io.pin(trace_ref['path']) == trace_ref and io.pin(timing_ref['path']) == timing_ref
                    and pin_demo(output['path']) == output, 'Weapon timing input or output changed')
+        if args.native_playback_evidence:
+            receipt.update(stage='native-playback', output=output)
+            save()
+            receipt['native_playback'] = checked_playback(output, *args.native_playback_evidence)
+            receipt['native_playback_qualified'] = True
         receipt.update(status='OFFLINE_CHECKED_CANDIDATE', output=output, stage='complete',
                        timing=result['logical_counts'], gap_reasons=result['gap_reasons'],
                        observed_timing_actor_ticks=result['observed_built_actor_ticks'],
