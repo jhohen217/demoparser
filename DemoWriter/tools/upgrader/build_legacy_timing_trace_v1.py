@@ -30,6 +30,7 @@ from . import legacy_action_return_switch_v1 as action_return_switch
 from . import legacy_deleted_grenade_switch_v1 as deleted_grenade_switch
 from . import legacy_deleted_idle_switch_v1 as deleted_idle_switch
 from . import legacy_reload_drop_switch_v1 as reload_drop_switch
+from . import legacy_knife_c4_switch_v1 as knife_c4_switch
 from . import legacy_cross_slot_gun_drop_v1 as cross_slot_gun_drop
 from . import legacy_deagle_reload_v1 as deagle_reload
 from . import legacy_detached_equipment_v1 as detached_equipment
@@ -124,6 +125,8 @@ def trace_producer_matches(ref):
         sha256='B46B6B203BA710C75D257EF1B63EF6C81543FD633595B43DD9CB46C5B8968760')
     before_reload_drops=dict(current,bytes=67436,
         sha256='901E46C3CB460BE42A45A9AEF50C15386ECA330A1DDB0BD7B434CFF756C82706')
+    before_knife_c4=dict(current,bytes=68118,
+        sha256='859D92CBC5777F9C7D315411434E981287BAA03652989989937AE02C7BA3EA62')
     return ref in (current,before_ssg08,before_economy_opening,before_armored_contacts,
                    before_proof_driven_contacts,before_primary_attacks,before_legacy_knife_clocks,
                    before_glock_timing,before_draw_reload,before_shared_draw_reload,before_aug_scope,
@@ -131,7 +134,7 @@ def trace_producer_matches(ref):
                    before_deagle_reload,before_awp_scope_return,before_rapid_smoke,before_round_replacement,
                    before_clipped_ak_deploy,before_clipped_awp_scope,before_owned_switches,before_detached_equipment,
                    before_cross_slot_gun_drops,before_elite_draw,before_action_returns,before_deleted_grenades,
-                   before_clipped_knife,before_deleted_idle,before_reload_drops)
+                   before_clipped_knife,before_deleted_idle,before_reload_drops,before_knife_c4)
 
 
 def append_span(spans,tick,status,reason):
@@ -265,6 +268,7 @@ def main(argv=None):
     deleted_grenade_switches = []
     deleted_idle_switches = []
     reload_drop_switches = []
+    knife_c4_switches = []
     if legacy_viewmodel_supported:
         sequence_type = legacy_glock.glock_sequence_type(sequence_type)
         sequence_type = aug_timing.aug_sequence_type(sequence_type)
@@ -278,6 +282,7 @@ def main(argv=None):
         sequence_type = deleted_grenade_switch.deleted_grenade_switch_sequence_type(sequence_type)
         sequence_type = deleted_idle_switch.deleted_idle_switch_sequence_type(sequence_type)
         sequence_type = reload_drop_switch.reload_drop_switch_sequence_type(sequence_type)
+        sequence_type = knife_c4_switch.knife_c4_switch_sequence_type(sequence_type)
     action_data=WeaponActionData(bank)
     classes,_=class_and_packet_index(signals['source']['path']);pawn_class=classes['CCSPlayerPawn']
     deletion_tools=Toolset()
@@ -797,6 +802,9 @@ def main(argv=None):
                 if row['outgoing_mode'] in reload_drop_switch.MODES:
                     reload_drop_switches.append(dict(pawn=actor['pawn'],tick=tick,handle=state['handle'],
                         outgoing_handle=previous['handle'],mode=row['outgoing_mode']))
+                if row['outgoing_mode'] == knife_c4_switch.MODE:
+                    knife_c4_switches.append(dict(pawn=actor['pawn'],tick=tick,handle=state['handle'],
+                        outgoing_handle=previous['handle']))
                 if burst_redraw:
                     glock_burst_redraws.append(dict(pawn=actor['pawn'],tick=tick,handle=state['handle'],
                         previous_handle=previous['handle'],timestamp=timestamps[state['handle']]))
@@ -922,11 +930,12 @@ def main(argv=None):
         result['deleted_grenade_switches'] = deleted_grenade_switches
         result['deleted_idle_switches'] = deleted_idle_switches
         result['reload_drop_switches'] = reload_drop_switches
+        result['knife_c4_switches'] = knife_c4_switches
         result['clock_sources'].extend(io.pin(module.__file__) for module in
             (legacy_glock,draw_reload,aug_timing,ak_draw_drop,knife_idle_switch,deagle_reload,awp_scope_return,
              rapid_smoke,round_replacement,clipped_ak_deploy,clipped_awp_scope,owned_switch,detached_equipment,
              cross_slot_gun_drop,elite_draw,action_return_switch,deleted_grenade_switch,deleted_idle_switch,
-             clipped_knife_attack,reload_drop_switch))
+             clipped_knife_attack,reload_drop_switch,knife_c4_switch))
     (args.out/'trace.json').write_text(json.dumps(result,indent=2)+'\n')
     print(json.dumps(dict(counts=dict(totals),gap_reasons=dict(reasons),gap_examples=examples)))
 

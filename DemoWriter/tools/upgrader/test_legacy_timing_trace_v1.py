@@ -17,6 +17,8 @@ from .legacy_detached_equipment_v1 import C4_MODE, SMOKE_CONTINUE, SMOKE_RESTART
 from .legacy_deleted_grenade_switch_v1 import MODE as DELETED_GRENADE_MODE, deleted_grenade_switch_sequence_type
 from .legacy_deleted_idle_switch_v1 import CONTINUE, RESTART, deleted_idle_switch_sequence_type
 from .legacy_reload_drop_switch_v1 import MODE as RELOAD_DROP_MODE, reload_drop_switch_sequence_type
+from .legacy_knife_c4_switch_v1 import MODE as KNIFE_C4_MODE, knife_c4_switch_sequence_type
+from .knife_attack_timing_v1 import INTENT_STATES, KnifeAttackClock
 from .legacy_knife_contact_policy_v1 import measured_armored_primary
 from .legacy_owned_switch_v1 import flash_pin_cancel
 from .legacy_round_replacement_v1 import RoundReplacement, qualified_spawn, round_pickups
@@ -57,6 +59,25 @@ class LegacyTimingTraceTests(unittest.TestCase):
             self.assertEqual(sequence._outgoing(*args), ((('weapon_hegrenade', 7), 7, 1), DELETED_GRENADE_MODE))
             self.assertEqual(sequence._outgoing(*args[:-1], 'weapon_decoy'), (b'base', 'fallback'))
             self.assertEqual(sequence._outgoing(7, 'grenade', 'owned', 70, 1, 'weapon_flashbang'), (b'base', 'fallback'))
+
+    def test_c4_equip_carries_the_measured_owned_knife_miss(self):
+        class Base:
+            _outgoing = Mock(return_value=(b'base', 'fallback'))
+
+        sequence = knife_c4_switch_sequence_type(Base)()
+        sequence.kind, sequence.weapon = 'knife', 'weapon_knife_canis'
+        sequence.clock = Mock(spec=KnifeAttackClock)
+        sequence.clock.state = INTENT_STATES['secondary_miss']
+        sequence.clock.advance.return_value = dict(payload=b'knife')
+        sequence.last = dict(phase='attack',gameplay_state=sequence.clock.state)
+        args = (121,'c4','owned',16384,None,'weapon_c4')
+        self.assertEqual(sequence._outgoing(*args), (b'knife',KNIFE_C4_MODE))
+        sequence.clock.advance.assert_called_once_with(121,server_tick=16384)
+        drop = (121,'c4','dropped_outgoing',16384,None,'weapon_c4')
+        self.assertEqual(sequence._outgoing(*drop), (b'base','fallback'))
+        sequence.clock.state = INTENT_STATES['secondary_hit']
+        sequence.last['gameplay_state'] = sequence.clock.state
+        self.assertEqual(sequence._outgoing(*args), (b'base','fallback'))
 
     def test_reload_drop_uses_the_measured_gun_departure_sampler_only_during_reload(self):
         class Base:
