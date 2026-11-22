@@ -26,6 +26,7 @@ from . import legacy_awp_scope_return_v1 as awp_scope_return
 from . import legacy_clipped_ak_deploy_v1 as clipped_ak_deploy
 from . import legacy_clipped_awp_scope_v1 as clipped_awp_scope
 from . import legacy_deagle_reload_v1 as deagle_reload
+from . import legacy_detached_equipment_v1 as detached_equipment
 from . import legacy_draw_reload_v1 as draw_reload
 from . import legacy_aug_timing_v1 as aug_timing
 from . import legacy_primary_knife_clock_v1 as legacy_knife_clock
@@ -100,12 +101,14 @@ def trace_producer_matches(ref):
         sha256='70B83F918E82FCD7FAA8923B109624CC1591A2C4874E80E8009D60A37EC394C9')
     before_owned_switches=dict(current,bytes=59232,
         sha256='1C2D28B7B996FED399EBB8FF5A720FC17FE406949F80F0A4B341240B3B48E755')
+    before_detached_equipment=dict(current,bytes=60331,
+        sha256='EB2711050EBD91204D4D2E0958287D0339D8375A32C1FDFAC20A4C83E1DC91A4')
     return ref in (current,before_ssg08,before_economy_opening,before_armored_contacts,
                    before_proof_driven_contacts,before_primary_attacks,before_legacy_knife_clocks,
                    before_glock_timing,before_draw_reload,before_shared_draw_reload,before_aug_scope,
                    before_burst_redraw,before_ak_drop_he_reload,before_knife_contacts,before_knife_idle_switches,
                    before_deagle_reload,before_awp_scope_return,before_rapid_smoke,before_round_replacement,
-                   before_clipped_ak_deploy,before_clipped_awp_scope,before_owned_switches)
+                   before_clipped_ak_deploy,before_clipped_awp_scope,before_owned_switches,before_detached_equipment)
 
 
 def append_span(spans,tick,status,reason):
@@ -232,12 +235,14 @@ def main(argv=None):
     rapid_smoke_releases = []
     knife_idle_switches = []
     flash_cancel_switches = []
+    detached_equipment_switches = []
     if legacy_viewmodel_supported:
         sequence_type = legacy_glock.glock_sequence_type(sequence_type)
         sequence_type = aug_timing.aug_sequence_type(sequence_type)
         sequence_type = ak_draw_drop.ak_draw_drop_sequence_type(sequence_type)
         sequence_type = knife_idle_switch.knife_idle_switch_sequence_type(sequence_type)
         sequence_type = owned_switch.owned_switch_sequence_type(sequence_type)
+        sequence_type = detached_equipment.detached_equipment_sequence_type(sequence_type)
     action_data=WeaponActionData(bank)
     classes,_=class_and_packet_index(signals['source']['path']);pawn_class=classes['CCSPlayerPawn']
     deletion_tools=Toolset()
@@ -261,6 +266,7 @@ def main(argv=None):
     damage={}
     events=source_weapon_events.read_events(Path(signals['source']['path']))
     round_pickups=round_replacement.round_pickups(events,intents['roster']) if legacy_viewmodel_supported else {}
+    bomb_drops=detached_equipment.c4_drop_events(events) if legacy_viewmodel_supported else set()
     lifetimes_by_entity=collections.defaultdict(list)
     for event in original_lifetimes:
         lifetimes_by_entity[event['entity']].append(event)
@@ -554,6 +560,12 @@ def main(argv=None):
                         if primary_profiles and sequence is not None:
                             sequence.primary_attack=primary_attack
                         prior_phase = sequence.last['phase'] if sequence is not None and sequence.last is not None else None
+                        if (legacy_viewmodel_supported and prior_phase is not None and previous is not None
+                                and changed and kind == 'gun' and disposition == 'dropped_outgoing'
+                                and sequence.weapon in (detached_equipment.C4, detached_equipment.SMOKE)
+                                and tick in observed and tick - 1 in observed and not matches and action is None):
+                            sequence.admit_detached_equipment(previous, departure, incoming=weapon,
+                                wire=wire, tick=tick, bomb_drops=bomb_drops)
                         if (legacy_viewmodel_supported and sequence is not None and previous is not None
                                 and changed and weapon == owned_switch.MP9 and departure
                                 and tick in observed and tick - 1 in observed and not matches
@@ -704,6 +716,9 @@ def main(argv=None):
                 if row['outgoing_mode'] == owned_switch.FLASH_MODE:
                     flash_cancel_switches.append(dict(pawn=actor['pawn'],tick=tick,handle=state['handle'],
                         outgoing_handle=previous['handle']))
+                if row['outgoing_mode'] in detached_equipment.MODES:
+                    detached_equipment_switches.append(dict(pawn=actor['pawn'],tick=tick,handle=state['handle'],
+                        outgoing_handle=previous['handle'],mode=row['outgoing_mode']))
                 if burst_redraw:
                     glock_burst_redraws.append(dict(pawn=actor['pawn'],tick=tick,handle=state['handle'],
                         previous_handle=previous['handle'],timestamp=timestamps[state['handle']]))
@@ -821,9 +836,10 @@ def main(argv=None):
         result['clipped_awp_scopes'] = clipped_awp_scopes
         result['knife_idle_switches'] = knife_idle_switches
         result['flash_cancel_switches'] = flash_cancel_switches
+        result['detached_equipment_switches'] = detached_equipment_switches
         result['clock_sources'].extend(io.pin(module.__file__) for module in
             (legacy_glock,draw_reload,aug_timing,ak_draw_drop,knife_idle_switch,deagle_reload,awp_scope_return,
-             rapid_smoke,round_replacement,clipped_ak_deploy,clipped_awp_scope,owned_switch))
+             rapid_smoke,round_replacement,clipped_ak_deploy,clipped_awp_scope,owned_switch,detached_equipment))
     (args.out/'trace.json').write_text(json.dumps(result,indent=2)+'\n')
     print(json.dumps(dict(counts=dict(totals),gap_reasons=dict(reasons),gap_examples=examples)))
 

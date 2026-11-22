@@ -6,6 +6,7 @@ from .build_legacy_timing_trace_v1 import append_span,feature_gap,error_code,kni
 from .build_legacy_timing_trace_v1 import observed_burst_redraw, unchanged_inactive_he
 from .legacy_clipped_ak_deploy_v1 import OpeningDeploy, deploy_start
 from .legacy_clipped_awp_scope_v1 import settled_unscoped
+from .legacy_detached_equipment_v1 import C4_MODE, SMOKE_CONTINUE, SMOKE_RESTART, c4_drop_events, departure_mode
 from .legacy_knife_contact_policy_v1 import measured_armored_primary
 from .legacy_owned_switch_v1 import flash_pin_cancel
 from .legacy_round_replacement_v1 import RoundReplacement, qualified_spawn, round_pickups
@@ -15,6 +16,36 @@ from .source_knife_opening_v1 import legacy_spawn_seed, source_spawns
 
 
 class LegacyTimingTraceTests(unittest.TestCase):
+    def test_c4_drop_requires_unambiguous_pawn_and_bomb_event(self):
+        pawn, serial, entity = 230, 890, 253
+        wire, handle = pawn | (serial << 14), entity | (966 << 14)
+        before = dict(m_hOuter=handle, m_hOwnerEntity=wire, m_hParent=wire, m_iItemDefinitionIndex=49)
+        after = dict(before, m_hOwnerEntity=0xffffff, m_hParent=0xffffff)
+        previous = dict(handle=handle, weapon=before)
+        drop = dict(role='detached', present=True, field_tick=5101, handle=handle, fields=after,
+                    generation=dict(class_name='CC4'))
+        event = dict(name='bomb_dropped', tick=5101, keys=dict(userid_pawn=pawn | (serial << 15), entindex=entity))
+        opts = dict(weapon='weapon_c4', incoming='weapon_glock', phase='idle', wire=wire, tick=5101)
+        self.assertEqual(departure_mode(previous, drop, bomb_drops=c4_drop_events([event]), **opts), C4_MODE)
+        self.assertIsNone(departure_mode(previous, drop, bomb_drops=c4_drop_events([event, event]), **opts))
+        other_event = dict(event, keys=dict(event['keys'], entindex=entity+1))
+        self.assertIsNone(departure_mode(previous, drop, bomb_drops=c4_drop_events([other_event]), **opts))
+
+    def test_smoke_drop_changes_clock_only_for_measured_inactive_departures(self):
+        wire, handle = 30, 45 | (12 << 14)
+        before = dict(m_hOuter=handle, m_iItemDefinitionIndex=45, m_hOwnerEntity=wire, m_hParent=wire,
+                      m_bPinPulled=False, m_fThrowTime=0, m_flThrowStrength=0)
+        after = dict(before, m_hOwnerEntity=0xffffff, m_hParent=0xffffff)
+        previous = dict(handle=handle, weapon=before)
+        drop = dict(role='detached', present=True, field_tick=100, handle=handle, fields=after,
+                    generation=dict(class_name='CSmokeGrenade'))
+        opts = dict(weapon='weapon_smokegrenade', incoming='weapon_ak47', wire=wire, tick=100, bomb_drops=set())
+        self.assertEqual(departure_mode(previous, drop, phase='draw', **opts), SMOKE_RESTART)
+        self.assertEqual(departure_mode(previous, drop, phase='idle', **opts), SMOKE_CONTINUE)
+        self.assertIsNone(departure_mode(previous, drop, phase='transition', **opts))
+        for bad in (dict(after, m_fThrowTime=1), dict(after, m_bPinPulled=True), dict(after, m_hParent=wire)):
+            self.assertIsNone(departure_mode(previous, dict(drop, fields=bad), phase='draw', **opts))
+
     def test_flash_cancel_requires_same_owned_generation_and_no_scheduled_throw(self):
         handle, owner = 129 | (122 << 14), 11288902
         before = dict(m_hOuter=handle, m_hOwnerEntity=owner, m_hParent=owner, m_iItemDefinitionIndex=43,
