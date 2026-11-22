@@ -1,10 +1,25 @@
 import unittest
 
 from .legacy_deagle_reload_v1 import settled_reload_start
+from .legacy_rapid_smoke_v1 import release_timestamp
 from .source_gameplay_timestamp_v1 import legacy_reload_start, state_timestamp
 
 
 class SourceGameplayTimestampTests(unittest.TestCase):
+    def test_legacy_quick_smoke_release_uses_the_corroborated_last_shot_tick(self):
+        before = dict(m_iItemDefinitionIndex=45, m_bPinPulled=True, m_fThrowTime=0,
+                      m_fLastShotTime=2149.8594, m_flThrowStrength=1)
+        after = dict(before, m_bPinPulled=False, m_fThrowTime=2149.9438, m_nNextPrimaryAttackTick=137623,
+                     m_nNextSecondaryAttackTick=137623, m_flNextPrimaryAttackTickRatio=0,
+                     m_flNextSecondaryAttackTickRatio=0)
+        options = dict(server_tick=137592, interval=1/64, charge_ticks=2, fire_event=True)
+        self.assertEqual(release_timestamp(before, after, **options), 2149.859375)
+        for changes in ({'m_fThrowTime': 2149.9594}, {'m_fLastShotTime': 2149.8438},
+                        {'m_nNextSecondaryAttackTick': 137624}, {'m_flThrowStrength': .5}):
+            self.assertIsNone(release_timestamp(before, dict(after, **changes), **options))
+        for changes in ({'charge_ticks': 3}, {'fire_event': False}, {'interval': 1/128}):
+            self.assertIsNone(release_timestamp(before, after, **dict(options, **changes)))
+
     def test_native_grenade_input_clocks_include_soft_throws_without_shot_times(self):
         self.assertEqual(state_timestamp('grenade','grenade_charge',server_tick=1863,previous_server_tick=1862,
             interval=1/64,fields=dict(m_bPinPulled=True,m_fThrowTime=0,m_fLastShotTime=0)),29.09375)

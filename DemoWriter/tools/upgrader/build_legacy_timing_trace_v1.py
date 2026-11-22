@@ -29,6 +29,7 @@ from . import legacy_aug_timing_v1 as aug_timing
 from . import legacy_primary_knife_clock_v1 as legacy_knife_clock
 from . import legacy_knife_contact_policy_v1 as knife_contacts
 from . import legacy_knife_idle_switch_v1 as knife_idle_switch
+from . import legacy_rapid_smoke_v1 as rapid_smoke
 from . import legacy_glock_timing_v1 as legacy_glock
 from .plan_source_weapon_probes_v1 import class_and_packet_index
 from .source_action_timing_v1 import select_action_clip
@@ -85,11 +86,13 @@ def trace_producer_matches(ref):
         sha256='DCD3F911058891032DF26FB51D984C4C950DE5336006D75FCFF537FB6BAA1D33')
     before_awp_scope_return=dict(current,bytes=49006,
         sha256='D09A862D0631065189F19C8152A4E2991CA1B95FA3627DAB148B1692F0674121')
+    before_rapid_smoke=dict(current,bytes=50273,
+        sha256='E7B433F30BCAEF2CF388187FACCA0E3A428A05AB74CA0A450004709CD08241AF')
     return ref in (current,before_ssg08,before_economy_opening,before_armored_contacts,
                    before_proof_driven_contacts,before_primary_attacks,before_legacy_knife_clocks,
                    before_glock_timing,before_draw_reload,before_shared_draw_reload,before_aug_scope,
                    before_burst_redraw,before_ak_drop_he_reload,before_knife_contacts,before_knife_idle_switches,
-                   before_deagle_reload,before_awp_scope_return)
+                   before_deagle_reload,before_awp_scope_return,before_rapid_smoke)
 
 
 def append_span(spans,tick,status,reason):
@@ -213,6 +216,7 @@ def main(argv=None):
     awp_return_scope_edges = []
     ak_draw_drops = []
     he_reload_noops = []
+    rapid_smoke_releases = []
     knife_idle_switches = []
     if legacy_viewmodel_supported:
         sequence_type = legacy_glock.glock_sequence_type(sequence_type)
@@ -325,6 +329,7 @@ def main(argv=None):
             burst_timestamp = None
             burst_redraw = False
             draw_reload_timestamp = None
+            rapid_smoke_timestamp = None
             if next_observed and next_observed['tick']==tick:
                 state=next_observed;next_observed=next(stream,None)
             while holds[wire][hold_at]['end']<tick:hold_at+=1
@@ -482,6 +487,13 @@ def main(argv=None):
                         if primary_profiles:
                             sequence.primary_attack=primary_attack
                         prior_phase = sequence.last['phase'] if sequence.last is not None else None
+                        if (legacy_viewmodel_supported and weapon == rapid_smoke.WEAPON and action == 'grenade_throw'
+                                and not changed and previous is not None and prior_phase == 'charge'
+                                and tick in observed and tick-1 in observed and tick-2 in observed):
+                            rapid_smoke_timestamp = rapid_smoke.release_timestamp(
+                                previous['weapon'], fields, server_tick=signals['origin']+tick,
+                                interval=signals['interval'], charge_ticks=tick-sequence.clock.clock.first,
+                                fire_event=any(event['kind']=='weapon_fire' for event in matches))
                         if (legacy_viewmodel_supported and weapon in draw_reload.WEAPONS and action == 'reload'
                                 and not changed and previous is not None and not scope_input
                                 and tick in observed and tick-1 in observed and sequence.clock is not None
@@ -544,6 +556,10 @@ def main(argv=None):
                         timestamps[state['handle']] = draw_reload_timestamp
                         draw_reloads.append(dict(pawn=actor['pawn'],tick=tick,handle=state['handle'],weapon=weapon,
                             draw_tick=sequence.clock.first,timestamp=draw_reload_timestamp))
+                    elif rapid_smoke_timestamp is not None:
+                        timestamps[state['handle']] = rapid_smoke_timestamp
+                        rapid_smoke_releases.append(dict(pawn=actor['pawn'],tick=tick,handle=state['handle'],
+                            timestamp=rapid_smoke_timestamp))
                     elif (action or seed or scope_input or placement or state['handle']not in timestamps
                         or last_record is not None and last_record.get('state')!=row['gameplay_state']):
                         data=action_data.get(weapon)
@@ -694,9 +710,10 @@ def main(argv=None):
         result['awp_return_scope_edges'] = awp_return_scope_edges
         result['ak_draw_drops'] = ak_draw_drops
         result['he_reload_noops'] = he_reload_noops
+        result['rapid_smoke_releases'] = rapid_smoke_releases
         result['knife_idle_switches'] = knife_idle_switches
         result['clock_sources'].extend(io.pin(module.__file__) for module in
-            (legacy_glock,draw_reload,aug_timing,ak_draw_drop,knife_idle_switch,deagle_reload,awp_scope_return))
+            (legacy_glock,draw_reload,aug_timing,ak_draw_drop,knife_idle_switch,deagle_reload,awp_scope_return,rapid_smoke))
     (args.out/'trace.json').write_text(json.dumps(result,indent=2)+'\n')
     print(json.dumps(dict(counts=dict(totals),gap_reasons=dict(reasons),gap_examples=examples)))
 
