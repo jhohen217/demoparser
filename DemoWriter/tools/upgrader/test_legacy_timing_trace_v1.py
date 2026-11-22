@@ -5,6 +5,7 @@ from .build_viewmodel_draw_timing_v1 import pack_tree
 from .build_legacy_timing_trace_v1 import append_span,feature_gap,error_code,knife_cooldown_without_fire,body_action_snapshot
 from .build_legacy_timing_trace_v1 import observed_burst_redraw, unchanged_inactive_he
 from .legacy_clipped_ak_deploy_v1 import OpeningDeploy, deploy_start
+from .legacy_clipped_awp_scope_v1 import settled_unscoped
 from .legacy_knife_contact_policy_v1 import measured_armored_primary
 from .legacy_round_replacement_v1 import RoundReplacement, qualified_spawn, round_pickups
 from .extract_legacy_timing_signals_v1 import role
@@ -13,6 +14,22 @@ from .source_knife_opening_v1 import legacy_spawn_seed, source_spawns
 
 
 class LegacyTimingTraceTests(unittest.TestCase):
+    def test_clipped_awp_scope_clock_retains_observed_deadlines(self):
+        weapon = dict(m_iItemDefinitionIndex=9, m_hSequence=5, m_zoomLevel=0, m_weaponMode=0,
+                      m_bInReload=False, m_nNextPrimaryAttackTick=900, m_flNextPrimaryAttackTickRatio=0,
+                      m_nNextSecondaryAttackTick=990, m_flNextSecondaryAttackTickRatio=.5,
+                      m_fLastShotTime=800/64, m_flSeqStartTime=810/64, m_flTimeSilencerSwitchComplete=900/64)
+        state = dict(weapon=weapon, pawn=dict(m_bIsScoped=False))
+        options = dict(server_tick=1000, interval=1/64, profile=dict(scope_cooldown_seconds=.3))
+        result = settled_unscoped(state, **options)
+        self.assertAlmostEqual(result['timestamp'], 990.5/64 - .3, places=6)
+        self.assertEqual(result['readiness_weapon']['m_nNextSecondaryAttackTick'], 900)
+        self.assertEqual(weapon['m_nNextSecondaryAttackTick'], 990)
+        for field, value in (('m_zoomLevel', 1), ('m_hSequence', 21), ('m_bInReload', True),
+                             ('m_nNextSecondaryAttackTick', 1001), ('m_flTimeSilencerSwitchComplete', 901/64)):
+            with self.subTest(field=field):
+                self.assertIsNone(settled_unscoped(dict(state, weapon=dict(weapon, **{field: value})), **options))
+
     def test_clipped_ak_deploy_ignores_stale_reload_visual_only_with_reset_clock_evidence(self):
         weapon = dict(m_iItemDefinitionIndex=7, m_hOuter=9, m_hOwnerEntity=12, m_hSequence=3,
                       m_iClip1=30, m_bInReload=False, m_bReloadVisuallyComplete=True, m_bBurstMode=False,

@@ -24,6 +24,7 @@ from .legacy_ready_gun_seed_v1 import ready_gun_seed
 from . import legacy_ak_draw_drop_v1 as ak_draw_drop
 from . import legacy_awp_scope_return_v1 as awp_scope_return
 from . import legacy_clipped_ak_deploy_v1 as clipped_ak_deploy
+from . import legacy_clipped_awp_scope_v1 as clipped_awp_scope
 from . import legacy_deagle_reload_v1 as deagle_reload
 from . import legacy_draw_reload_v1 as draw_reload
 from . import legacy_aug_timing_v1 as aug_timing
@@ -94,12 +95,14 @@ def trace_producer_matches(ref):
         sha256='844C982FDB2F851F8BC3357BC3BB3E0084FA44E82D01A6A00EFCD6CF045B2835')
     before_clipped_ak_deploy=dict(current,bytes=54845,
         sha256='F8994EC70460FDAB33107B1F3722BD358CD641F691BCDCFE6FDAF0E581650FEF')
+    before_clipped_awp_scope=dict(current,bytes=57795,
+        sha256='70B83F918E82FCD7FAA8923B109624CC1591A2C4874E80E8009D60A37EC394C9')
     return ref in (current,before_ssg08,before_economy_opening,before_armored_contacts,
                    before_proof_driven_contacts,before_primary_attacks,before_legacy_knife_clocks,
                    before_glock_timing,before_draw_reload,before_shared_draw_reload,before_aug_scope,
                    before_burst_redraw,before_ak_drop_he_reload,before_knife_contacts,before_knife_idle_switches,
                    before_deagle_reload,before_awp_scope_return,before_rapid_smoke,before_round_replacement,
-                   before_clipped_ak_deploy)
+                   before_clipped_ak_deploy,before_clipped_awp_scope)
 
 
 def append_span(spans,tick,status,reason):
@@ -258,6 +261,7 @@ def main(argv=None):
         lifetimes_by_entity[event['entity']].append(event)
     round_replacements=[]
     clipped_ak_deploys=[]
+    clipped_awp_scopes=[]
     spawn_profile_ref, spawn_profile = opening_profile(bank) if 0 in signals['checkpoints'] or args.economy_opening_evidence else (None,None)
     economy_ref = None
     spawn_items = {int(item) for item in spawn_profile['items']} if spawn_profile else set()
@@ -289,6 +293,8 @@ def main(argv=None):
     args.out.mkdir();totals=collections.Counter();reasons=collections.Counter();examples={};outputs=[]
     ready_cache={};kind_cache={};scope_cache={};scope_profile_ref=None
     observed=set(signals['observed_ticks']);first,last=min(observed),max(observed)
+    clip_opening=(legacy_viewmodel_supported and first==1 and first in signals['checkpoints']
+                  and 0 not in signals['checkpoints'])
     def scope_allowed(weapon):
         nonlocal scope_profile_ref
         if weapon is None:return False
@@ -345,6 +351,7 @@ def main(argv=None):
             round_spawn=None
             round_unqualified=False
             opening_deploy_timestamp=None
+            clipped_scope=None
             burst_timestamp = None
             burst_redraw = False
             draw_reload_timestamp = None
@@ -481,8 +488,7 @@ def main(argv=None):
                         disposition={'owned':'owned','detached':'dropped_outgoing'}.get(departure['role'],departure['role'])
                     try:
                         server_tick=signals['origin']+tick
-                        if (legacy_viewmodel_supported and weapon==clipped_ak_deploy.WEAPON
-                                and first==tick==1 and first in signals['checkpoints'] and 0 not in signals['checkpoints']
+                        if (clip_opening and tick==first and weapon==clipped_ak_deploy.WEAPON
                                 and not (action or scope_input or placement)):
                             start=clipped_ak_deploy.deploy_start(state,pawn_wire=wire,server_tick=server_tick,
                                                                     interval=signals['interval'])
@@ -526,7 +532,16 @@ def main(argv=None):
                             elif kind=='grenade' and action=='grenade_charge' and previous is not None and previous['handle']==state['handle']:
                                 seed='grenade_charge'
                             elif tick==hold['start'] and hold['draw_intent_observed']:seed='draw'
-                            else:ready(weapon,state,wire,tick);seed='static_idle'
+                            else:
+                                ready_state=state
+                                if clip_opening and tick==first and weapon==clipped_awp_scope.WEAPON and scope_allowed(weapon):
+                                    _,scope_profile=calibrated_scope_profile()
+                                    clipped_scope=clipped_awp_scope.settled_unscoped(state,server_tick=server_tick,
+                                        interval=signals['interval'],profile=scope_profile)
+                                    if clipped_scope is not None:
+                                        ready_state=dict(state,weapon=clipped_scope['readiness_weapon'])
+                                ready(weapon,ready_state,wire,tick)
+                                seed='static_idle'
                             if sequence is None:sequence=new_sequence()
                         elif changed:seed='draw'
                         if armored_profiles and sequence is not None:
@@ -618,6 +633,10 @@ def main(argv=None):
                             raise ValueError('Scope input interrupts unqualified source phase: '+row['phase'])
                     if opening_deploy_timestamp is not None:
                         timestamps[state['handle']]=opening_deploy_timestamp
+                    elif clipped_scope is not None:
+                        timestamps[state['handle']]=clipped_scope['timestamp']
+                        clipped_awp_scopes.append(dict(pawn=actor['pawn'],handle=state['handle'],first_observed=tick,
+                                                       timestamp=clipped_scope['timestamp']))
                     elif spawn_seed:
                         timestamps[state['handle']]=spawn_seed['timestamp']
                         spawn_seeds.append(dict(spawn_seed,pawn=actor['pawn'],first_observed=tick))
@@ -786,10 +805,11 @@ def main(argv=None):
         result['rapid_smoke_releases'] = rapid_smoke_releases
         result['round_replacements'] = round_replacements
         result['clipped_ak_deploys'] = clipped_ak_deploys
+        result['clipped_awp_scopes'] = clipped_awp_scopes
         result['knife_idle_switches'] = knife_idle_switches
         result['clock_sources'].extend(io.pin(module.__file__) for module in
             (legacy_glock,draw_reload,aug_timing,ak_draw_drop,knife_idle_switch,deagle_reload,awp_scope_return,
-             rapid_smoke,round_replacement,clipped_ak_deploy))
+             rapid_smoke,round_replacement,clipped_ak_deploy,clipped_awp_scope))
     (args.out/'trace.json').write_text(json.dumps(result,indent=2)+'\n')
     print(json.dumps(dict(counts=dict(totals),gap_reasons=dict(reasons),gap_examples=examples)))
 
