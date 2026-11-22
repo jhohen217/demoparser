@@ -1,5 +1,6 @@
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
 from unittest.mock import Mock
 
 from .build_viewmodel_draw_timing_v1 import pack_tree
@@ -9,6 +10,7 @@ from .build_legacy_timing_timeline_pilot_v1 import clock_source_matches
 from .elite_draw_timing_v1 import EliteDrawClock
 from .legacy_clipped_ak_deploy_v1 import OpeningDeploy, deploy_start
 from .legacy_clipped_awp_scope_v1 import settled_unscoped
+from .legacy_action_return_switch_v1 import retarget_fire_return
 from .legacy_cross_slot_gun_drop_v1 import MODE as GUN_DROP_MODE, cross_slot_gun_drop_sequence_type
 from .legacy_detached_equipment_v1 import C4_MODE, SMOKE_CONTINUE, SMOKE_RESTART, c4_drop_events, departure_mode
 from .legacy_knife_contact_policy_v1 import measured_armored_primary
@@ -17,9 +19,26 @@ from .legacy_round_replacement_v1 import RoundReplacement, qualified_spawn, roun
 from .extract_legacy_timing_signals_v1 import role
 from .network_anim_timing_v1 import decode
 from .source_knife_opening_v1 import legacy_spawn_seed, source_spawns
+from .source_action_timing_v1 import LinearClipTransitionClock
 
 
 class LegacyTimingTraceTests(unittest.TestCase):
+    def test_owned_fire_return_blends_to_draw_at_next_progress_and_finishes(self):
+        step = 1/64
+        active = LinearClipTransitionClock(first_tick=10, source_duration=.5, target_duration=0,
+            transition_duration=.125, interval=step, action_scale=1, initial_time=0)
+        clock = SimpleNamespace(clock=active, step=step)
+        deploy = SimpleNamespace(draw={'m_flDuration':1}, draw_delta=step)
+        active.advance(10)
+        active.advance(11)
+        self.assertAlmostEqual(retarget_fire_return(clock, deploy, .25), .25+step/.6875)
+        for tick in range(12, 17):
+            active.advance(tick)
+        self.assertEqual(retarget_fire_return(clock, deploy, .25), step)
+        active.advance(17)
+        with self.assertRaisesRegex(ValueError, 'live fire return'):
+            retarget_fire_return(clock, deploy, .25)
+
     def test_elite_restart_keeps_outgoing_sample_and_only_the_actions_layer(self):
         clip = dict(m_flDuration=1.0, m_syncTrack=dict(m_nStartEventOffset=0, m_syncEvents=[
             dict(m_startTime=dict(m_flValue=0), m_duration=dict(m_flValue=1)),
