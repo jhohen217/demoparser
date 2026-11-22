@@ -15,7 +15,7 @@ from .legacy_action_return_switch_v1 import retarget_fire_return
 from .legacy_cross_slot_gun_drop_v1 import MODE as GUN_DROP_MODE, cross_slot_gun_drop_sequence_type
 from .legacy_detached_equipment_v1 import C4_MODE, MOLOTOV_RESTART, SMOKE_CONTINUE, SMOKE_RESTART, c4_drop_events, departure_mode
 from .legacy_deleted_grenade_switch_v1 import MODE as DELETED_GRENADE_MODE, deleted_grenade_switch_sequence_type
-from .legacy_deleted_idle_switch_v1 import CONTINUE, RESTART, deleted_idle_switch_sequence_type
+from .legacy_deleted_idle_switch_v1 import CONTINUE, DRAW, DRAW_RETURN, RESTART, deleted_idle_switch_sequence_type
 from .legacy_reload_drop_switch_v1 import MODE as RELOAD_DROP_MODE, reload_drop_switch_sequence_type
 from .legacy_knife_c4_switch_v1 import MODE as KNIFE_C4_MODE, knife_c4_switch_sequence_type
 from .knife_attack_timing_v1 import INTENT_STATES, KnifeAttackClock
@@ -118,6 +118,23 @@ class LegacyTimingTraceTests(unittest.TestCase):
         self.assertEqual(sequence._outgoing(*args), (b'continue', CONTINUE))
         self.assertEqual(sequence._outgoing(7, 'gun', 'owned', 70, None, 'weapon_usp_silencer'), (b'base', 'fallback'))
         sequence.clock.advance.assert_called_once_with(7, strength=0)
+
+    def test_exact_deleted_draw_preserves_restart_and_return_policies(self):
+        class Base:
+            _outgoing = Mock(return_value=(b'restart', 'restart_owned_gun_draw'))
+
+        sequence = deleted_idle_switch_sequence_type(Base)()
+        sequence.weapon, sequence.kind, sequence.last = 'weapon_awp', 'gun', dict(phase='draw')
+        args = (81, 'gun', 'deleted_predecessor', 181, None, 'weapon_usp_silencer')
+        self.assertEqual(sequence._outgoing(*args), (b'restart', DRAW))
+        Base._outgoing.assert_called_once_with(81, 'gun', 'owned', 181, None, 'weapon_usp_silencer')
+        self.assertEqual(sequence._outgoing(*args[:-1], 'weapon_deagle'), (b'restart', 'restart_owned_gun_draw'))
+        Base._outgoing.assert_called_with(*args[:-1], 'weapon_deagle')
+        sequence.weapon, sequence.last = 'weapon_famas', dict(phase='draw_return')
+        sequence.clock = Mock()
+        sequence.clock.advance.return_value = dict(payload=b'continue')
+        self.assertEqual(sequence._outgoing(*args), (b'continue', DRAW_RETURN))
+        sequence.clock.advance.assert_called_once_with(81)
 
     def test_owned_fire_return_blends_to_draw_at_next_progress_and_finishes(self):
         step = 1/64

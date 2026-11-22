@@ -46,6 +46,9 @@ def clock_source_matches(ref):
         'legacy_detached_equipment_v1.py': (
             (5258,'5D326EFA6CCCA68AB94DC3E863761CED3A46873F0C8F76775E46DD2C484B8059'),
             ((4676,'0041F8553E66949B733AA7D6DE2E2D9B2E38773995426A544D1BE88DAD64828C'),)),
+        'legacy_deleted_idle_switch_v1.py': (
+            (3392,'FF19B86FE677261F5C76B10E8F00367859AB71DB5B0CF683E613D6C75343EEDF'),
+            ((2012,'BE0428B10F69FA1C44DE9355EE983971B3E98D59E9ADE71040608474B2D07840'),)),
     }
     path = Path(current['path'])
     reviewed = successors.get(path.name)

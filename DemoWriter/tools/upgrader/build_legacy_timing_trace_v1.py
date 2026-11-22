@@ -129,6 +129,8 @@ def trace_producer_matches(ref):
         sha256='859D92CBC5777F9C7D315411434E981287BAA03652989989937AE02C7BA3EA62')
     before_draw_drops=dict(current,bytes=68735,
         sha256='4F02B8D0E286DB16432675724641E3F419BF98E7CE3C4653727BD28BD41A2A9C')
+    before_deleted_draw=dict(current,bytes=69806,
+        sha256='BB542BEE880FB2FB590A8655EE62F4D7C74D1B746B51487DCA502CDA004346C1')
     return ref in (current,before_ssg08,before_economy_opening,before_armored_contacts,
                    before_proof_driven_contacts,before_primary_attacks,before_legacy_knife_clocks,
                    before_glock_timing,before_draw_reload,before_shared_draw_reload,before_aug_scope,
@@ -136,7 +138,8 @@ def trace_producer_matches(ref):
                    before_deagle_reload,before_awp_scope_return,before_rapid_smoke,before_round_replacement,
                    before_clipped_ak_deploy,before_clipped_awp_scope,before_owned_switches,before_detached_equipment,
                    before_cross_slot_gun_drops,before_elite_draw,before_action_returns,before_deleted_grenades,
-                   before_clipped_knife,before_deleted_idle,before_reload_drops,before_knife_c4,before_draw_drops)
+                   before_clipped_knife,before_deleted_idle,before_reload_drops,before_knife_c4,before_draw_drops,
+                   before_deleted_draw)
 
 
 def append_span(spans,tick,status,reason):
