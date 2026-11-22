@@ -6,6 +6,7 @@ from .build_legacy_timing_trace_v1 import append_span,feature_gap,error_code,kni
 from .build_legacy_timing_trace_v1 import observed_burst_redraw, unchanged_inactive_he
 from .legacy_clipped_ak_deploy_v1 import OpeningDeploy, deploy_start
 from .legacy_clipped_awp_scope_v1 import settled_unscoped
+from .legacy_cross_slot_gun_drop_v1 import MODE as GUN_DROP_MODE, cross_slot_gun_drop_sequence_type
 from .legacy_detached_equipment_v1 import C4_MODE, SMOKE_CONTINUE, SMOKE_RESTART, c4_drop_events, departure_mode
 from .legacy_knife_contact_policy_v1 import measured_armored_primary
 from .legacy_owned_switch_v1 import flash_pin_cancel
@@ -16,6 +17,24 @@ from .source_knife_opening_v1 import legacy_spawn_seed, source_spawns
 
 
 class LegacyTimingTraceTests(unittest.TestCase):
+    def test_draw_drop_uses_measured_sampler_without_changing_unmeasured_departures(self):
+        class Base:
+            _outgoing = Mock(return_value=(b'word', 'restart_owned_gun_draw'))
+
+        sequence = cross_slot_gun_drop_sequence_type(Base)()
+        sequence.weapon, sequence.kind = 'weapon_ak47', 'gun'
+        sequence.last = dict(phase='draw')
+        args = (500, 'gun', 'dropped_outgoing', 10500, None, 'weapon_usp_silencer')
+        self.assertEqual(sequence._outgoing(*args), (b'word', GUN_DROP_MODE))
+        Base._outgoing.assert_called_once_with(500, 'gun', 'owned', 10500, None, 'weapon_usp_silencer')
+
+        for phase, target in (('draw', 'weapon_awp'), ('reload', 'weapon_usp_silencer')):
+            with self.subTest(phase=phase, target=target):
+                sequence.last = dict(phase=phase)
+                unknown = (*args[:-1], target)
+                self.assertEqual(sequence._outgoing(*unknown), (b'word', 'restart_owned_gun_draw'))
+                Base._outgoing.assert_called_with(*unknown)
+
     def test_c4_drop_requires_unambiguous_pawn_and_bomb_event(self):
         pawn, serial, entity = 230, 890, 253
         wire, handle = pawn | (serial << 14), entity | (966 << 14)
