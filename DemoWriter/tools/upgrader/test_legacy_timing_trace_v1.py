@@ -15,6 +15,7 @@ from .legacy_action_return_switch_v1 import retarget_fire_return
 from .legacy_cross_slot_gun_drop_v1 import MODE as GUN_DROP_MODE, cross_slot_gun_drop_sequence_type
 from .legacy_detached_equipment_v1 import C4_MODE, SMOKE_CONTINUE, SMOKE_RESTART, c4_drop_events, departure_mode
 from .legacy_deleted_grenade_switch_v1 import MODE as DELETED_GRENADE_MODE, deleted_grenade_switch_sequence_type
+from .legacy_deleted_idle_switch_v1 import CONTINUE, RESTART, deleted_idle_switch_sequence_type
 from .legacy_knife_contact_policy_v1 import measured_armored_primary
 from .legacy_owned_switch_v1 import flash_pin_cancel
 from .legacy_round_replacement_v1 import RoundReplacement, qualified_spawn, round_pickups
@@ -55,6 +56,29 @@ class LegacyTimingTraceTests(unittest.TestCase):
             self.assertEqual(sequence._outgoing(*args), ((('weapon_hegrenade', 7), 7, 1), DELETED_GRENADE_MODE))
             self.assertEqual(sequence._outgoing(*args[:-1], 'weapon_decoy'), (b'base', 'fallback'))
             self.assertEqual(sequence._outgoing(7, 'grenade', 'owned', 70, 1, 'weapon_flashbang'), (b'base', 'fallback'))
+
+    def test_exact_deletion_routes_use_only_the_measured_settled_graph(self):
+        class Base:
+            _outgoing = Mock(return_value=(b'base', 'fallback'))
+
+        sequence = deleted_idle_switch_sequence_type(Base)()
+        sequence.bank, sequence.weapon, sequence.kind = None, 'weapon_ak47', 'gun'
+        sequence.interval, sequence.scale, sequence.last = 1/64, 1, dict(phase='idle', gameplay_state=50)
+        sequence.clock = Mock()
+        sequence.clock.advance.return_value = dict(payload=b'continue')
+        args = (7, 'gun', 'deleted_predecessor', 70, None, 'weapon_usp_silencer')
+        with patch('tools.upgrader.legacy_deleted_idle_switch_v1.draw_clock') as draw:
+            draw.return_value.advance.return_value = b'restart'
+            self.assertEqual(sequence._outgoing(*args), (b'restart', RESTART))
+            self.assertEqual(sequence._outgoing(*args[:-1], 'weapon_deagle'), (b'base', 'fallback'))
+            sequence.last = dict(phase='return', gameplay_state=50)
+            self.assertEqual(sequence._outgoing(*args), (b'base', 'fallback'))
+            draw.assert_called_once_with(None, 'weapon_ak47', 'gun', tick=7, interval=1/64, action_scale=1)
+        sequence.kind, sequence.weapon = 'grenade', 'weapon_smokegrenade'
+        sequence.last = dict(phase='idle', gameplay_state=50)
+        self.assertEqual(sequence._outgoing(*args), (b'continue', CONTINUE))
+        self.assertEqual(sequence._outgoing(7, 'gun', 'owned', 70, None, 'weapon_usp_silencer'), (b'base', 'fallback'))
+        sequence.clock.advance.assert_called_once_with(7, strength=0)
 
     def test_owned_fire_return_blends_to_draw_at_next_progress_and_finishes(self):
         step = 1/64
