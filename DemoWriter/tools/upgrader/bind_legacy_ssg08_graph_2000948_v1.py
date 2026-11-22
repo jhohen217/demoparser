@@ -8,6 +8,7 @@ from pathlib import Path
 
 from .apply_bounded_timing_timeline_v1 import retire
 from .apply_grounded_fade_cohort_v1 import dump
+from .build_legacy_timing_timeline_pilot_v1 import external_timing_base
 from .current_capture_2000938 import destination_dockcase_v1 as io
 from .demo_file_io_v1 import pin_demo
 from .dockcase_output_path_v1 import fresh_directory
@@ -79,9 +80,18 @@ def main(argv=None):
     model_ref, model = document(args.model_payload)
     proof_ref = trace['proof']
     graph = load(proof_ref)
-    source, target = signals['source'], build['base']
-    schema_reader, resident = build['schema_reader'], build['resident_auditor']
-    io.require(build['original_events_unchanged'] and build['source'] == intents['source'] == source and
+    source = signals['source']
+    if build.get('schema') == 'source-built-timing-timeline-pilot.v1':
+        io.require(build['original_events_unchanged'], 'Timing base must preserve original events')
+        target = build['base']
+        schema_reader, resident = build['schema_reader'], build['resident_auditor']
+    else:
+        target = external_timing_base(build, signals)
+        schema_reader, resident = signals['schema_reader'], signals['resident_auditor']
+        io.require(all(operand == intents['extra_tools'][name] for name, operand in (
+            ('schema_reader', schema_reader), ('resident_auditor', resident))),
+            'Public base binding needs matching source extraction tools')
+    io.require(build['source'] == intents['source'] == source and
                pin_demo(source['path']) == source and pin_demo(target['path']) == target and
                signals['schema'] == 'legacy-timing-signals.v1' and signals['sparse_roundtrip_exact'] and
                not intents['unresolved_hold_generations'] and signals['controller_conflict_count'] == 0 and

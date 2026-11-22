@@ -19,7 +19,7 @@ class PublicWeaponTiming(unittest.TestCase):
         result = invoke('--help')
         self.assertEqual(result.returncode, 0, result.stderr)
         for option in ('--base-receipt', '--timing-trace', '--timing-receipt', '--body-composition',
-                       '--resource-bank', '--vrf-library',
+                       '--resource-bank', '--vrf-library', '--ssg08-calibration',
                        '--economy-opening-evidence', '--armored-knife-contact-evidence',
                        '--primary-knife-attack-evidence'):
             self.assertIn(option, result.stdout)
@@ -47,6 +47,12 @@ class PublicWeaponTiming(unittest.TestCase):
                         '--economy-opening-evidence', 'comparison.json')
         self.assertEqual(result.returncode, 2)
         self.assertIn('applied when constructing the trace', result.stderr)
+
+    def test_ssg08_calibration_requires_trace_construction(self):
+        result = invoke('old.dem', '--out', 'candidate', '--timing-trace', 'trace.json',
+                        '--ssg08-calibration', 'model.json', 'clock.json')
+        self.assertEqual(result.returncode, 2)
+        self.assertIn('SSG 08 calibration is applied when constructing the trace', result.stderr)
 
     def test_armored_contact_evidence_requires_trace_construction(self):
         result = invoke('old.dem', '--out', 'candidate', '--timing-trace', 'trace.json',

@@ -9,6 +9,7 @@ import sys
 
 from . import build_legacy_timing_timeline_pilot_v1 as timeline
 from . import build_legacy_timing_trace_v1 as trace_builder
+from . import bind_legacy_ssg08_graph_2000948_v1 as ssg08_binding
 from . import extract_legacy_action_intents_v1 as intents_builder
 from . import extract_legacy_timing_signals_v1 as signals_builder
 from . import external_cs2_upgrader_v1 as external
@@ -74,6 +75,8 @@ def main(argv=None):
     parser.add_argument('--resource-bank', type=Path, help='Installed animation cache for fresh timing extraction')
     parser.add_argument('--exporter', type=Path, help='GraphJson exporter DLL for fresh timing extraction')
     parser.add_argument('--vrf-library', type=Path, help='Directory containing the VRF DLLs for fresh extraction')
+    parser.add_argument('--ssg08-calibration', type=Path, nargs=2, metavar=('MODEL', 'CLOCK'),
+                        help='Bind legacy SSG 08 holds using the installed-model and native clock evidence')
     parser.add_argument('--economy-opening-evidence', type=Path, help='Use verified economy model clocks in fresh candidate tracing')
     parser.add_argument('--armored-knife-contact-evidence', type=Path, nargs='+', metavar='PROOF',
                         help='Use native-verified armored heavy-hit clocks in fresh candidate tracing')
@@ -87,6 +90,8 @@ def main(argv=None):
     trace_assets = (args.resource_bank, args.exporter, args.vrf_library)
     if args.timing_trace and any(trace_assets):
         parser.error('Choose a retained --timing-trace or the three fresh extraction arguments')
+    if args.timing_trace and args.ssg08_calibration:
+        parser.error('SSG 08 calibration is applied when constructing the trace')
     if args.timing_trace and args.economy_opening_evidence:
         parser.error('Economy opening evidence is applied when constructing the trace')
     if args.timing_trace and args.armored_knife_contact_evidence:
@@ -153,15 +158,26 @@ def main(argv=None):
             intents_dir = args.out / 'source-intents'
             signals_dir = args.out / 'source-signals'
             trace_dir = args.out / 'source-timing'
-            invoke('source-intents', intents_builder.main,
-                   ['--source', source['path'], '--out', str(intents_dir),
-                    *tool_args('resident-auditor', 'schema-reader')], intents_dir/'intents.json')
+            _, intents = invoke('source-intents', intents_builder.main,
+                                ['--source', source['path'], '--out', str(intents_dir),
+                                 *tool_args('resident-auditor', 'schema-reader')], intents_dir/'intents.json')
             invoke('source-signals', signals_builder.main,
                    ['--intents', str(intents_dir/'intents.json'), '--out', str(signals_dir),
                     *tool_args('resident-auditor')], signals_dir/'signals.json')
             trace_args = ['--signals', str(signals_dir/'signals.json'), '--out', str(trace_dir),
                           '--resource-bank', str(args.resource_bank), '--exporter', str(args.exporter),
                           '--vrf-library', str(args.vrf_library)]
+            if args.ssg08_calibration and any(
+                    hold.get('weapon_generation') and hold['weapon_generation']['class_name'] == ssg08_binding.CLASS_NAME
+                    for hold in intents['hold_intervals']):
+                model, clock = args.ssg08_calibration
+                folder = args.out/'source-ssg08'
+                bindings = folder/'bindings.json'
+                invoke('source-ssg08', ssg08_binding.main, [
+                    '--signals', str(signals_dir/'signals.json'), '--base-build', base_ref['path'],
+                    '--model-payload', str(model), '--clock-comparison', str(clock), '--out', str(folder),
+                ], bindings)
+                trace_args.extend(('--ssg08-bindings', str(bindings)))
             if args.economy_opening_evidence:
                 trace_args.extend(('--economy-opening-evidence', str(args.economy_opening_evidence)))
             if args.armored_knife_contact_evidence:
