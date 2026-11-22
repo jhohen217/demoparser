@@ -16,8 +16,9 @@ from .legacy_cross_slot_gun_drop_v1 import MODE as GUN_DROP_MODE, cross_slot_gun
 from .legacy_detached_equipment_v1 import C4_MODE, MOLOTOV_RESTART, SMOKE_CONTINUE, SMOKE_RESTART, c4_drop_events, departure_mode
 from .legacy_deleted_grenade_switch_v1 import MODE as DELETED_GRENADE_MODE, deleted_grenade_switch_sequence_type
 from .legacy_deleted_idle_switch_v1 import CONTINUE, DRAW, DRAW_RETURN, RESTART, deleted_idle_switch_sequence_type
-from .legacy_reload_drop_switch_v1 import MODE as RELOAD_DROP_MODE, reload_drop_switch_sequence_type
+from .legacy_reload_drop_switch_v1 import MODE as RELOAD_DROP_MODE, SAME_FIRE, SAME_IDLE, reload_drop_switch_sequence_type
 from .legacy_knife_c4_switch_v1 import MODE as KNIFE_C4_MODE, knife_c4_switch_sequence_type
+from .legacy_knife_c4_switch_v1 import C4_EXIT_MODE, owned_c4_exit
 from .knife_attack_timing_v1 import INTENT_STATES, KnifeAttackClock
 from .legacy_knife_contact_policy_v1 import measured_armored_primary
 from .legacy_owned_switch_v1 import flash_pin_cancel
@@ -80,6 +81,23 @@ class LegacyTimingTraceTests(unittest.TestCase):
         sequence.last['gameplay_state'] = sequence.clock.state
         self.assertEqual(sequence._outgoing(*args), (b'base','fallback'))
 
+    def test_owned_c4_exit_requires_a_live_unplaced_cancel_or_abort_return(self):
+        handle, wire = 92103, 180108
+        before = dict(m_hOuter=handle, m_hOwnerEntity=wire, m_hParent=wire, m_iItemDefinitionIndex=49,
+                      m_bStartedArming=True, m_bBombPlacedAnimation=False, m_fArmedTime=1025)
+        after = dict(before, m_bStartedArming=False)
+        previous = dict(handle=handle, weapon=before)
+        departure = dict(handle=handle, fields=after, role='owned', present=True, field_tick=507,
+                         generation=dict(class_name='CC4'))
+        self.assertEqual(owned_c4_exit(previous, departure, wire=wire, tick=507,
+                                     phase='plant', incoming='weapon_glock'), (C4_EXIT_MODE, 'c4_abort'))
+        self.assertEqual(owned_c4_exit(dict(previous, weapon=after), departure, wire=wire, tick=507,
+                                     phase='abort_return', incoming='weapon_deagle'), (C4_EXIT_MODE, None))
+        for bad in (dict(after, m_bBombPlacedAnimation=True), dict(after, m_hParent=0xffffff),
+                    dict(after, m_fArmedTime=1026)):
+            self.assertIsNone(owned_c4_exit(previous, dict(departure, fields=bad), wire=wire, tick=507,
+                                           phase='plant', incoming='weapon_glock'))
+
     def test_reload_drop_uses_the_measured_gun_departure_sampler_only_during_reload(self):
         class Base:
             _outgoing = Mock(return_value=(b'compiled', 'restart_gun_draw_owned'))
@@ -96,6 +114,23 @@ class LegacyTimingTraceTests(unittest.TestCase):
         sequence.last = dict(phase='idle')
         self.assertEqual(sequence._outgoing(*args), (b'compiled', 'restart_gun_draw_owned'))
         Base._outgoing.assert_called_with(*args)
+
+    def test_same_graph_fire_and_idle_drops_use_the_measured_sample(self):
+        class Base:
+            _outgoing = Mock(return_value=(b'restart', 'restart_gun_draw_owned'))
+
+        sequence = reload_drop_switch_sequence_type(Base)()
+        sequence.kind, sequence.weapon = 'gun', 'weapon_ak47'
+        drop = (121, 'gun', 'dropped_outgoing', 16384, None, 'weapon_ak47')
+        sequence.last = dict(phase='fire', current_time=.4)
+        self.assertEqual(sequence._outgoing(*drop), (b'restart', SAME_FIRE))
+        Base._outgoing.assert_called_with(121, 'gun', 'owned', 16384, None, 'weapon_ak47')
+        sequence.last = dict(phase='idle', current_time=0)
+        self.assertEqual(sequence._outgoing(*drop), (b'restart', SAME_IDLE))
+        self.assertTrue({SAME_FIRE,SAME_IDLE} <= sequence.same_graph_previous_modes)
+        sequence.last['current_time'] = .1
+        self.assertEqual(sequence._outgoing(*drop), (b'restart', 'restart_gun_draw_owned'))
+        Base._outgoing.assert_called_with(*drop)
 
     def test_exact_deletion_routes_use_only_the_measured_settled_graph(self):
         class Base:

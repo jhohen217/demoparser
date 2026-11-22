@@ -134,6 +134,10 @@ def trace_producer_matches(ref):
         sha256='BB542BEE880FB2FB590A8655EE62F4D7C74D1B746B51487DCA502CDA004346C1')
     before_grenade_cancel_and_round_draw=dict(current,bytes=69982,
         sha256='5578830285B9B04A5CCAEE42523B7E7B41AB066FF63716B12FB769EAA2DD0566')
+    before_fire_idle_c4=dict(current,bytes=71268,
+        sha256='AFE489FA21F1311D906396208D694190291BA5DC81AE6D4C935B79E364EA6F1A')
+    before_owned_c4_exit=dict(current,bytes=72213,
+        sha256='C3A0FEF2A939274E8B9CF2CF0124755CABFFEFF4E55B767FA24D931EFEB264DB')
     return ref in (current,before_ssg08,before_economy_opening,before_armored_contacts,
                    before_proof_driven_contacts,before_primary_attacks,before_legacy_knife_clocks,
                    before_glock_timing,before_draw_reload,before_shared_draw_reload,before_aug_scope,
@@ -142,7 +146,7 @@ def trace_producer_matches(ref):
                    before_clipped_ak_deploy,before_clipped_awp_scope,before_owned_switches,before_detached_equipment,
                    before_cross_slot_gun_drops,before_elite_draw,before_action_returns,before_deleted_grenades,
                    before_clipped_knife,before_deleted_idle,before_reload_drops,before_knife_c4,before_draw_drops,
-                   before_deleted_draw,before_grenade_cancel_and_round_draw)
+                   before_deleted_draw,before_grenade_cancel_and_round_draw,before_fire_idle_c4,before_owned_c4_exit)
 
 
 def append_span(spans,tick,status,reason):
@@ -278,6 +282,9 @@ def main(argv=None):
     reload_drop_switches = []
     knife_c4_switches = []
     grenade_cancel_switches = []
+    fire_idle_drop_switches = []
+    owned_c4_equip_switches = []
+    owned_c4_exit_switches = []
     if legacy_viewmodel_supported:
         sequence_type = legacy_glock.glock_sequence_type(sequence_type)
         sequence_type = aug_timing.aug_sequence_type(sequence_type)
@@ -646,6 +653,10 @@ def main(argv=None):
                                 and tick in observed and tick - 1 in observed and not matches and action is None):
                             sequence.admit_grenade_cancel(previous, departure, incoming=weapon, wire=wire,
                                                           tick=tick, server_tick=server_tick)
+                        if (legacy_viewmodel_supported and prior_phase in ('plant', 'abort_return')
+                                and previous is not None and changed and departure and disposition == 'owned'
+                                and kind == 'gun' and tick in observed and tick - 1 in observed and action is None):
+                            sequence.admit_owned_c4_exit(previous, departure, wire=wire, tick=tick, incoming=weapon)
                         if (legacy_viewmodel_supported and weapon == rapid_smoke.WEAPON and action == 'grenade_throw'
                                 and not changed and previous is not None and prior_phase == 'charge'
                                 and tick in observed and tick-1 in observed and tick-2 in observed):
@@ -817,9 +828,18 @@ def main(argv=None):
                 if row['outgoing_mode'] in reload_drop_switch.MODES:
                     reload_drop_switches.append(dict(pawn=actor['pawn'],tick=tick,handle=state['handle'],
                         outgoing_handle=previous['handle'],mode=row['outgoing_mode']))
+                if row['outgoing_mode'] in reload_drop_switch.FIRE_IDLE_MODES:
+                    fire_idle_drop_switches.append(dict(pawn=actor['pawn'],tick=tick,handle=state['handle'],
+                        outgoing_handle=previous['handle'],mode=row['outgoing_mode']))
                 if row['outgoing_mode'] == knife_c4_switch.MODE:
                     knife_c4_switches.append(dict(pawn=actor['pawn'],tick=tick,handle=state['handle'],
                         outgoing_handle=previous['handle']))
+                if row['outgoing_mode'] in (knife_c4_switch.GRENADE_MODE, knife_c4_switch.AK_ACTION_MODE):
+                    owned_c4_equip_switches.append(dict(pawn=actor['pawn'],tick=tick,handle=state['handle'],
+                        outgoing_handle=previous['handle'],mode=row['outgoing_mode']))
+                if row['outgoing_mode'] == knife_c4_switch.C4_EXIT_MODE:
+                    owned_c4_exit_switches.append(dict(pawn=actor['pawn'],tick=tick,handle=state['handle'],
+                        outgoing_handle=previous['handle'],mode=row['outgoing_mode']))
                 if row['outgoing_mode'] in grenade_cancel_switch.MODES:
                     grenade_cancel_switches.append(dict(pawn=actor['pawn'],tick=tick,handle=state['handle'],
                         outgoing_handle=previous['handle'],mode=row['outgoing_mode']))
@@ -950,6 +970,9 @@ def main(argv=None):
         result['reload_drop_switches'] = reload_drop_switches
         result['knife_c4_switches'] = knife_c4_switches
         result['grenade_cancel_switches'] = grenade_cancel_switches
+        result['fire_idle_drop_switches'] = fire_idle_drop_switches
+        result['owned_c4_equip_switches'] = owned_c4_equip_switches
+        result['owned_c4_exit_switches'] = owned_c4_exit_switches
         result['clock_sources'].extend(io.pin(module.__file__) for module in
             (legacy_glock,draw_reload,aug_timing,ak_draw_drop,knife_idle_switch,deagle_reload,awp_scope_return,
              rapid_smoke,round_replacement,clipped_ak_deploy,clipped_awp_scope,owned_switch,detached_equipment,

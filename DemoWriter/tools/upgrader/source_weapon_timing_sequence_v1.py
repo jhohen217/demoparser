@@ -49,7 +49,7 @@ def draw_clock(bank,weapon,kind,*,tick,interval,action_scale):
 
 
 class SourceWeaponTimingSequence:
-    same_graph_previous_mode = None
+    same_graph_previous_modes = frozenset()
 
     @classmethod
     def weapon_kind(cls, bank, weapon):
@@ -225,7 +225,7 @@ class SourceWeaponTimingSequence:
             row=self._advance(tick,None if seed=='knife_attack' else action,ammo,server_tick,weapon_handle,throw_strength)
             data=self.sequence.emit(tick=tick,identity=identity,weapon_handle=weapon_handle,
                                     incoming=row['payload'],outgoing=outgoing,embedded_root=self.kind=='c4',
-                                    same_graph_previous=mode is not None and mode==self.same_graph_previous_mode)
+                                    same_graph_previous=mode in self.same_graph_previous_modes)
             self.handle=weapon_handle
             self.last=dict(row,payload=data,weapon=weapon,weapon_handle=weapon_handle,outgoing_mode=mode,
                 outgoing_gameplay_state=(1 if outgoing_disposition=='dropped_outgoing' else 10)
