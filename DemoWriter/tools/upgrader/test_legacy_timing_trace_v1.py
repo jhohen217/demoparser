@@ -1,13 +1,73 @@
 import unittest
+from unittest.mock import Mock
 
+from .build_viewmodel_draw_timing_v1 import pack_tree
 from .build_legacy_timing_trace_v1 import append_span,feature_gap,error_code,knife_cooldown_without_fire,body_action_snapshot
 from .build_legacy_timing_trace_v1 import observed_burst_redraw, unchanged_inactive_he
 from .legacy_knife_contact_policy_v1 import measured_armored_primary
+from .legacy_round_replacement_v1 import RoundReplacement, qualified_spawn, round_pickups
 from .extract_legacy_timing_signals_v1 import role
+from .network_anim_timing_v1 import decode
 from .source_knife_opening_v1 import legacy_spawn_seed, source_spawns
 
 
 class LegacyTimingTraceTests(unittest.TestCase):
+    def test_round_pickup_must_follow_a_unique_spawn_for_the_same_pawn_generation(self):
+        wire = 42 | (7 << 14)
+        roster = [dict(pawn=42, pawn_wire=wire)]
+        opening = dict(tick=80, name='round_prestart', keys={})
+        spawn = dict(tick=80, name='player_spawn', keys=dict(userid=1, userid_pawn=42 | (7 << 15)))
+        equip = dict(tick=80, name='item_equip', keys=dict(userid=1, item='glock'))
+        pickup = dict(tick=80, name='item_pickup', keys=dict(userid=1, item='glock', defindex=4))
+        self.assertEqual(round_pickups([opening, spawn, equip, pickup], roster), {(wire, 80): {4}})
+        self.assertEqual(round_pickups([opening, pickup, spawn, equip], roster), {(wire, 80): set()})
+        self.assertEqual(round_pickups([opening, spawn, spawn, equip, pickup], roster), {})
+        self.assertEqual(round_pickups([spawn, opening, equip, pickup], roster), {})
+
+    def test_round_draw_requires_the_exact_create_and_original_creation_clock(self):
+        wire, handle, prior = 42, 12 | (7 << 14), 88
+        old = dict(handle=prior, role='deleted_predecessor', present=False, field_tick=79,
+                   fields=dict(m_hOuter=prior, m_hOwnerEntity=wire, m_iItemDefinitionIndex=4))
+        weapon = dict(m_hOuter=handle, m_hOwnerEntity=wire, m_iItemDefinitionIndex=4,
+                      m_hSequence=0, m_fLastShotTime=0, m_flSeqStartTime=999/64)
+        state = dict(handle=handle, pawn=dict(m_iHealth=100, m_lifeState=0), weapon=weapon)
+        create = dict(tick=80, kind='create', checkpoint=False, entity=12, serial=7)
+        options = dict(tick=80, server_tick=1000, wire=wire, state=state, outgoing=old,
+                       incoming_events=[create], pickup_items={4}, old_kind='gun')
+        self.assertTrue(qualified_spawn(**options))
+        self.assertFalse(qualified_spawn(**dict(options, incoming_events=[dict(create, serial=6)])))
+        self.assertFalse(qualified_spawn(**dict(options, outgoing=dict(old, field_tick=78))))
+        self.assertFalse(qualified_spawn(**dict(options, pickup_items={61})))
+        weapon['m_flSeqStartTime'] = 997/64
+        self.assertFalse(qualified_spawn(**options))
+
+    def test_same_graph_round_draw_carries_the_retiring_child_time_once(self):
+        def payload(a, b):
+            def time(value):
+                return dict(code_u8=0, fraction_u16=value)
+            child = dict(a=time(a), b=time(b), records=[], children=[])
+            return pack_tree(dict(a=time(b), b=time(b), records=[], children=[dict(key=34, node=child)]))
+
+        old = dict(handle=88, fields=dict(m_iItemDefinitionIndex=4, m_iClip1=20))
+        identity = (42, 45, 7)
+        sequence = Mock(handle=88, weapon='weapon_glock', last=dict(tick=79, phase='idle', gameplay_state=50))
+        retiring = payload(840, 1090)
+        sequence.advance.return_value = dict(phase='idle', gameplay_state=50, payload=retiring)
+        edge = RoundReplacement(sequence, identity=identity, tick=80, server_tick=1000,
+                                outgoing=old, incoming_handle=99, incoming_item=4, incoming_kind='gun')
+        spawn = edge.spawn_row()
+        self.assertEqual((spawn['payload'], spawn['gameplay_state']), (retiring, 11))
+        self.assertIsNone(spawn['outgoing_gameplay_state'])
+        independent = dict(phase='draw', gameplay_state=11, payload=payload(0, 1024), outgoing_gameplay_state=None)
+        first = edge.finish(independent, tick=81, handle=99, kind='gun')
+        [child] = decode(first['payload'])['root']['children']
+        self.assertEqual((child['node']['a']['fraction_u16'], child['node']['b']['fraction_u16']), (1090, 1024))
+        self.assertEqual(independent['payload'], payload(0, 1024))
+        sequence.advance.assert_called_once_with(tick=80, identity=identity, weapon_handle=88,
+                                                  weapon='weapon_glock', ammo=20, server_tick=1000)
+        with self.assertRaisesRegex(ValueError, 'exact first incoming draw'):
+            edge.finish(independent, tick=82, handle=99, kind='gun')
+
     def test_known_incoming_phase_does_not_promote_an_unqualified_outgoing_recipe(self):
         row=dict(phase='draw')
         result=body_action_snapshot(row,'gap','unknown_outgoing_context',seed='draw',

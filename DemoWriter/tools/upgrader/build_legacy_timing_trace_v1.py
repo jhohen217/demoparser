@@ -30,6 +30,7 @@ from . import legacy_primary_knife_clock_v1 as legacy_knife_clock
 from . import legacy_knife_contact_policy_v1 as knife_contacts
 from . import legacy_knife_idle_switch_v1 as knife_idle_switch
 from . import legacy_rapid_smoke_v1 as rapid_smoke
+from . import legacy_round_replacement_v1 as round_replacement
 from . import legacy_glock_timing_v1 as legacy_glock
 from .plan_source_weapon_probes_v1 import class_and_packet_index
 from .source_action_timing_v1 import select_action_clip
@@ -88,11 +89,13 @@ def trace_producer_matches(ref):
         sha256='D09A862D0631065189F19C8152A4E2991CA1B95FA3627DAB148B1692F0674121')
     before_rapid_smoke=dict(current,bytes=50273,
         sha256='E7B433F30BCAEF2CF388187FACCA0E3A428A05AB74CA0A450004709CD08241AF')
+    before_round_replacement=dict(current,bytes=51634,
+        sha256='844C982FDB2F851F8BC3357BC3BB3E0084FA44E82D01A6A00EFCD6CF045B2835')
     return ref in (current,before_ssg08,before_economy_opening,before_armored_contacts,
                    before_proof_driven_contacts,before_primary_attacks,before_legacy_knife_clocks,
                    before_glock_timing,before_draw_reload,before_shared_draw_reload,before_aug_scope,
                    before_burst_redraw,before_ak_drop_he_reload,before_knife_contacts,before_knife_idle_switches,
-                   before_deagle_reload,before_awp_scope_return,before_rapid_smoke)
+                   before_deagle_reload,before_awp_scope_return,before_rapid_smoke,before_round_replacement)
 
 
 def append_span(spans,tick,status,reason):
@@ -245,6 +248,11 @@ def main(argv=None):
     for action in intents['actions']:all_actions[action['pawn_wire'],action['tick']].append(action)
     damage={}
     events=source_weapon_events.read_events(Path(signals['source']['path']))
+    round_pickups=round_replacement.round_pickups(events,intents['roster']) if legacy_viewmodel_supported else {}
+    lifetimes_by_entity=collections.defaultdict(list)
+    for event in original_lifetimes:
+        lifetimes_by_entity[event['entity']].append(event)
+    round_replacements=[]
     spawn_profile_ref, spawn_profile = opening_profile(bank) if 0 in signals['checkpoints'] or args.economy_opening_evidence else (None,None)
     economy_ref = None
     spawn_items = {int(item) for item in spawn_profile['items']} if spawn_profile else set()
@@ -317,6 +325,7 @@ def main(argv=None):
         next_observed=next(stream);state=None;previous=None;sequence=None;hold_at=0
         spans=[];records=[];last_record=None;timestamps={};digest=hashlib.sha256();counts=collections.Counter()
         lost_handle=loss_reason=None
+        pending_round=None
         burst = legacy_glock.BurstInputs() if legacy_viewmodel_supported else None
         body_actions=[];last_body_action=None;body_counts=collections.Counter()
         def new_sequence():
@@ -326,6 +335,9 @@ def main(argv=None):
             return sequence_type(bank,pawn_index=actor['pawn'],class_id=pawn_class,serial=wire>>14,
                 interval=signals['interval'],action_scale=1,empty_overlay_tracks=True,**options)
         for tick in range(first,last+1):
+            first_round_draw,pending_round=pending_round,None
+            round_spawn=None
+            round_unqualified=False
             burst_timestamp = None
             burst_redraw = False
             draw_reload_timestamp = None
@@ -463,9 +475,25 @@ def main(argv=None):
                     try:
                         if disposition=='deleted_predecessor':
                             io.require(departure['field_tick']==tick-1,'Dense previous source snapshot required for deletion')
-                            proof=exact_deletion(original_lifetimes,departure['generation'],tick)
+                            proof=exact_deletion(lifetimes_by_entity[departure['generation']['entity']],departure['generation'],tick)
                             deletion_proofs.append(dict(pawn=actor['pawn'],handle=departure['handle'],**proof))
-                        if sequence is None:
+                            pickups=round_pickups.get((wire,tick))
+                            if pickups and changed and previous['handle']==departure['handle'] and not (
+                                action or scope_input or placement or burst_redraw) and tick==hold['start'] and hold['draw_intent_observed']:
+                                old_weapon=names.get(departure['fields'].get('m_iItemDefinitionIndex'))
+                                if old_weapon and round_replacement.qualified_spawn(tick=tick,server_tick=signals['origin']+tick,
+                                        wire=wire,state=state,outgoing=departure,old_kind=kind_of(old_weapon)[0],
+                                        incoming_events=lifetimes_by_entity[state['handle']&16383],pickup_items=pickups):
+                                    round_spawn=round_replacement.RoundReplacement(sequence,identity=identity,tick=tick,
+                                        server_tick=signals['origin']+tick,outgoing=departure,incoming_handle=state['handle'],
+                                        incoming_item=fields['m_iItemDefinitionIndex'],incoming_kind=kind)
+                        if first_round_draw is not None:
+                            io.require(sequence is not None and not (changed or action or scope_input or placement),
+                                'First round evaluation requires the same fresh weapon without action input')
+                        elif round_spawn is not None:
+                            sequence=new_sequence()
+                            seed='draw'
+                        elif sequence is None:
                             if spawn_seed:
                                 sequence=new_sequence()
                                 draw_tick=spawn_seed['draw_tick']
@@ -501,12 +529,23 @@ def main(argv=None):
                             draw_reload_timestamp = draw_reload.admit_legacy_reload(sequence.clock,tick,fields,
                                 previous['weapon'] or {},server_tick=signals['origin']+tick,
                                 rule=reload_profile['weapons'].get(weapon),action_data=action_data.get(weapon))
-                        row=sequence.advance(tick=tick,identity=identity,weapon_handle=state['handle'],weapon=weapon,
-                            ammo=fields.get('m_iClip1'),action=action,seed=seed,outgoing_disposition=disposition,
-                            server_tick=signals['origin']+tick,throw_strength=fields.get('m_flThrowStrength'),**scope_args)
+                        if round_spawn is not None:
+                            row=round_spawn.spawn_row()
+                            pending_round=round_spawn
+                            round_unqualified=round_spawn.mode is None
+                            round_replacements.append(dict(pawn=actor['pawn'],tick=tick,handle=state['handle'],
+                                retiring_handle=departure['handle'],first_draw_tick=tick+1,mode=round_spawn.mode))
+                        else:
+                            row=sequence.advance(tick=tick,identity=identity,weapon_handle=state['handle'],weapon=weapon,
+                                ammo=fields.get('m_iClip1'),action=action,seed='draw' if first_round_draw else seed,
+                                outgoing_disposition=disposition,server_tick=signals['origin']+tick,
+                                throw_strength=fields.get('m_flThrowStrength'),**scope_args)
+                            if first_round_draw is not None:
+                                row=first_round_draw.finish(row,tick=tick,handle=state['handle'],kind=kind)
+                                round_unqualified=first_round_draw.mode is None
                         if row['gameplay_state'] is None:raise ValueError('Gameplay stage is not source-qualified')
                         status='built_pending_native'
-                        if seed=='draw' and previous and previous['handle']!=0xffffff and row['outgoing_mode'] is None:
+                        if round_unqualified or (seed=='draw' and previous and previous['handle']!=0xffffff and row['outgoing_mode'] is None):
                             status='gap';reason='unknown_outgoing_context'
                     except (ValueError,KeyError) as error:
                         sequence=None;status='gap';reason=error_code(error)
@@ -591,7 +630,7 @@ def main(argv=None):
                                 after=sequence.clock.return_from,return_age=tick-sequence.clock.clock.first,
                                 timestamp=timestamps[state['handle']]))
                 except(ValueError,KeyError)as error:
-                    reason='gameplay_timestamp';examples.setdefault(reason,str(error));status='gap';sequence=None
+                    reason='gameplay_timestamp';examples.setdefault(reason,str(error));status='gap';sequence=None;pending_round=None
             if status=='built_pending_native':
                 if row['outgoing_mode'] == 'restart_dropped_ak_draw':
                     ak_draw_drops.append(dict(pawn=actor['pawn'],tick=tick,handle=state['handle'],
@@ -711,9 +750,10 @@ def main(argv=None):
         result['ak_draw_drops'] = ak_draw_drops
         result['he_reload_noops'] = he_reload_noops
         result['rapid_smoke_releases'] = rapid_smoke_releases
+        result['round_replacements'] = round_replacements
         result['knife_idle_switches'] = knife_idle_switches
         result['clock_sources'].extend(io.pin(module.__file__) for module in
-            (legacy_glock,draw_reload,aug_timing,ak_draw_drop,knife_idle_switch,deagle_reload,awp_scope_return,rapid_smoke))
+            (legacy_glock,draw_reload,aug_timing,ak_draw_drop,knife_idle_switch,deagle_reload,awp_scope_return,rapid_smoke,round_replacement))
     (args.out/'trace.json').write_text(json.dumps(result,indent=2)+'\n')
     print(json.dumps(dict(counts=dict(totals),gap_reasons=dict(reasons),gap_examples=examples)))
 
