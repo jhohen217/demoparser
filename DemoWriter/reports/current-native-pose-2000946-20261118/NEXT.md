@@ -228,6 +228,31 @@ The common mask admits only pixels that stay stable in all four variants and are
 
 The original body clock at 151457 is 0.9201349, advancing by 0.01814914. It has 87 fresh grounded advances across the 93-label source window. The clock wraps at 151409 and 151462, and foot marker 4096 rises at 151459 after the sample. This supplies continuous source motion on both sides of the test, with a different buildup from the stock walk starts. The stock phase therefore remains a diagnostic value. The next body check should bind current gait phase to source contact events with continuous matched motion. The presentation check should retain the measured pose and common mesh while isolating the scene or appearance difference that still darkens the weapon. Qualification still needs ordinary prediction and consecutive-label coverage. See `complete-legacy-dark-ak-source-cycle-2000948-v1/result.json` (SHA256 `A451D13367E8ED6AFA0CA1FB2C06003523F57E2ECB8C8653609BEC19AA093BA9`).
 
+The exact original 93-label window has zero `player_footstep` events, despite the recorded foot-marker rises. The genuine fixed-view recording has one event for the same stock pawn generation at label 1033, outside both selected moving trials. The installed rifle idle, southwest walk and west walk clip bytes match their saved metadata. Their sync tracks each contain one unnamed full-cycle marker. Only west walk has clip events, `USE_CROSSLEG` and `RinFront`. These inputs do not provide explicit foot-contact times for both active walk clips. Phase calibration needs observed foot motion tied to the original marker and the current sampled clock. See `complete-legacy-dark-ak-source-cycle-2000948-v1/footstep-event-witness.json` (SHA256 `4CCDE00C8274446E7B996A29B3EB9A64D8BC58C6AB8F7F0ACA2CAEE31B8DE660`) and `gait-clip-metadata-witness.json` (SHA256 `8EA7536695044E0E2F74EA26B91E4697D65BFE9265E1FB7D97D70F7AEE8DBC05`).
+
+The camera-distance diagnostic rebuilds the exact phase-aligned mask-1 demo and its mask-4 counterpart. The two files differ only at the ordinary world mesh activation packet at 151448. The field audit verifies the same 132 resident cells and an exact mesh restore at 151458. All game events match. The native views hold the same world AK generation, origin, evaluated weapon root, hand anchor and HUD model inventory. The initial sightline uses five camera positions, all with the original angles. See `complete-legacy-dark-ak-camera-distance-2000948-v1/build.json` (SHA256 `530F6CF1F728DA1D6A0F3EE908897B4E63E04326C2D665D6F983FE557C7A3F91`).
+
+| Back from original camera, world units | Pixels attributable to the converted world AK | Near-black pixels that hiding the AK reveals | Of those, lit in stock |
+| ---: | ---: | ---: | ---: |
+| 0 | 939 | 55 | 55 |
+| 16 | 6,624 | 1,212 | 3 |
+| 32 | 2,964 | 645 | 3 |
+| 64 | 76 | 0 | 0 |
+| 128 | 0 | 0 | 0 |
+
+Attribution requires a pixel change between otherwise identical world-mesh trials, agreement with dynamic rendering off and stability across repeated and restored reads. This is a stricter mask than the separate visible-versus-stock count of 1,688 at the near camera. The 923 near-black pixels in that separate stock comparison at 64 units are also present with the world AK hidden. AK influence on the original sightline falls to 76 pixels at 64 and zero at 128, so that ray supplies little reference at the farther camera positions. All three runs close cleanly, restore controls and save zero frames. See `complete-legacy-dark-ak-camera-distance-2000948-v1/native/comparison.json` (SHA256 `04EE2FCECC2BB94D6B335F69AC7229F274EF85D39A113F0735848E0C72B7B016`).
+
+Four side cameras aim at the held AK from 64–112 units horizontally. The first attempt closed after the cross-camera scene guard fired. The retry records the HUD model inventory separately at each camera. The visible and hidden trials both read eight HUD models at the first position and twelve at the following three. Each individually paired view has the same inventory, actor generation, scene origin and evaluated bones, and the phase-aligned pose matches the earlier readback exactly. All four side views have a measurable world-AK contribution.
+
+| Side camera | AK-attributable pixels | Near-black pixels that hiding the AK reveals | Of those, lit in stock |
+| --- | ---: | ---: | ---: |
+| West, 64 units | 4,470 | 336 | 63 |
+| West, 112 units | 1,461 | 93 | 17 |
+| West, positive Y, 64 units | 3,776 | 359 | 131 |
+| West, negative Y, 64 units | 2,913 | 186 | 49 |
+
+The dark AK difference therefore persists from a measurable side view with stock phase and mesh. Its magnitude depends on camera placement. The phase and mesh controls and both sightline tests concern one held AK at one packet label. The comparison keeps the source AK's cosmetics and the separate HUD hierarchy. Whether one of those appearance inputs explains the remaining black pixels is open. The better west-side views give a baseline for an appearance-only comparison at the same evaluated pose. All six scored sessions closed cleanly, restored controls and saved zero frames. The two temporary demos were retired, recovering 987,680,892 bytes. See `complete-legacy-dark-ak-camera-distance-2000948-v1/native-side-angles-v2/comparison.json` (SHA256 `8358E346C5DA04532105D4FAA943F903B13717858539C8501F0E27DFB4AEBDC6`).
+
 # r22 clipped knife recovery
 
 The opening stock T knife retains two identical cooldown deadlines at server tick 136,719 plus 0.796875. A one-second secondary miss puts the input at 136,655.796875. Either contact outcome uses the 1.1-second cooldown and would put the input at 136,649.396875. The same weapon records a preceding primary shot at 136,628.65625. Both attack clocks stay locked for at least 25.6 ticks after a primary, which leaves a 3.86-tick margin against contact after allowing one tick of tolerance. The miss also lies on the observed 1/64 input fraction grid. The reference audit checks both cooldowns on 96 recorded primary inputs and checks 136 secondary inputs, including a chained miss that inherited the preceding contact fraction. See `r22-source-viewmodel-trace-2000948-deleted-grenades-v1/clipped-knife-primary-lock.json` (SHA256 `36FDA36E4FBA9212B8A0C247889BD490265D621F660662FD7C88294B5AEF51C0`).
