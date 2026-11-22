@@ -22,6 +22,7 @@ from .legacy_reload_drop_switch_v1 import MODE as RELOAD_DROP_MODE, SAME_FIRE, S
 from .legacy_knife_c4_switch_v1 import MODE as KNIFE_C4_MODE, knife_c4_switch_sequence_type
 from .legacy_knife_c4_switch_v1 import C4_EXIT_MODE, owned_c4_exit
 from .knife_attack_timing_v1 import INTENT_STATES, KnifeAttackClock
+from .knife_idle_timing_v1 import KnifeIdleClock
 from .legacy_knife_contact_policy_v1 import measured_armored_primary
 from .legacy_owned_switch_v1 import flash_pin_cancel
 from .legacy_pin_cancel_switch_v1 import CONTINUE as CANCEL_CONTINUE, cancellation_mode
@@ -82,6 +83,12 @@ class LegacyTimingTraceTests(unittest.TestCase):
         sequence.clock.state = INTENT_STATES['secondary_hit']
         sequence.last['gameplay_state'] = sequence.clock.state
         self.assertEqual(sequence._outgoing(*args), (b'base','fallback'))
+        sequence.weapon = 'weapon_knife_m9_bayonet'
+        sequence.clock = Mock(spec=KnifeIdleClock)
+        sequence.clock.advance.return_value = dict(payload=b'primary_miss')
+        sequence.last = dict(phase='attack',gameplay_state=INTENT_STATES['primary_miss'])
+        self.assertEqual(sequence._outgoing(*args), (b'primary_miss',KNIFE_C4_MODE))
+        sequence.clock.advance.assert_called_once_with(121,server_tick=16384)
 
     def test_owned_c4_exit_requires_a_live_unplaced_cancel_or_abort_return(self):
         handle, wire = 92103, 180108
@@ -388,6 +395,12 @@ class LegacyTimingTraceTests(unittest.TestCase):
         self.assertFalse(qualified_spawn(**dict(options, incoming_events=[dict(create, serial=6)])))
         self.assertFalse(qualified_spawn(**dict(options, outgoing=dict(old, field_tick=78))))
         self.assertFalse(qualified_spawn(**dict(options, pickup_items={61})))
+        weapon['m_iItemDefinitionIndex'] = 32
+        for old_item in (1, 32):
+            departure = dict(old, fields=dict(old['fields'], m_iItemDefinitionIndex=old_item))
+            self.assertTrue(qualified_spawn(**dict(options, outgoing=departure, pickup_items={32})))
+        self.assertFalse(qualified_spawn(**dict(options, pickup_items={32})))
+        weapon['m_iItemDefinitionIndex'] = 4
         weapon['m_flSeqStartTime'] = 997/64
         self.assertFalse(qualified_spawn(**options))
 
@@ -434,6 +447,23 @@ class LegacyTimingTraceTests(unittest.TestCase):
         for unmeasured in (dict(fields, m_iClip1=18), dict(fields, m_bBurstMode=True)):
             edge = RoundReplacement(sequence, outgoing=dict(handle=88, fields=unmeasured), **options)
             self.assertIsNone(edge.mode)
+
+    def test_round_t_knife_carries_secondary_miss_and_secondary_hit_return(self):
+        identity = (42, 45, 7)
+        old = dict(handle=88, fields=dict(m_iItemDefinitionIndex=59, m_iClip1=0))
+        options = dict(identity=identity, tick=80, server_tick=1000, outgoing=old, incoming_handle=99,
+                       incoming_item=4, incoming_kind='gun')
+        miss, hit = INTENT_STATES['secondary_miss'], INTENT_STATES['secondary_hit']
+        for phase, state, attack, mode in (
+            ('attack', miss, miss, 'carry_child'),
+            ('attack_return', 50, hit, 'carry_child'),
+            ('attack_return', 50, miss, None),
+        ):
+            clock = Mock(spec=KnifeAttackClock, state=attack)
+            sequence = Mock(handle=88, kind='knife', weapon='weapon_knife_t', clock=clock,
+                            last=dict(tick=79, phase=phase, gameplay_state=state))
+            sequence.advance.return_value = dict(phase=phase, gameplay_state=state, payload=b'knife')
+            self.assertEqual(RoundReplacement(sequence, **options).mode, mode)
 
     def test_known_incoming_phase_does_not_promote_an_unqualified_outgoing_recipe(self):
         row=dict(phase='draw')

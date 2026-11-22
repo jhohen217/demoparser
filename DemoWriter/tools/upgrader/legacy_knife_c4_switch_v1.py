@@ -4,6 +4,7 @@ from .c4_timing_clock_v1 import C4TimingClock
 from .grenade_timing_clock_v1 import GrenadeTimingClock
 from .gun_timing_clock_v1 import GunTimingClock
 from .knife_attack_timing_v1 import INTENT_STATES, KnifeAttackClock
+from .knife_idle_timing_v1 import KnifeIdleClock
 from .source_c4_intents_v1 import c4_intent
 
 
@@ -72,9 +73,8 @@ def knife_c4_switch_sequence_type(base):
                 return self.clock.advance(tick)['payload'], AK_ACTION_MODE
             if (disposition == 'owned' and self.kind == 'knife'
                     and incoming_kind == 'c4' and incoming_weapon == 'weapon_c4'
-                    and self.last['phase'] == 'attack' and isinstance(self.clock, KnifeAttackClock)
-                    and self.clock.state == self.last['gameplay_state']
-                    and self.clock.state in TARGET_STATES.get(self.weapon, ())):
+                    and self.last['phase'] == 'attack' and isinstance(self.clock, (KnifeAttackClock, KnifeIdleClock))
+                    and self.last['gameplay_state'] in TARGET_STATES.get(self.weapon, ())):
                 # C4 is embedded in the root. The outgoing knife supplies the
                 # one referenced child for this switch update.
                 return self.clock.advance(tick, server_tick=server_tick)['payload'], MODE

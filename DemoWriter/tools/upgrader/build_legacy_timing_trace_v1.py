@@ -138,6 +138,8 @@ def trace_producer_matches(ref):
         sha256='AFE489FA21F1311D906396208D694190291BA5DC81AE6D4C935B79E364EA6F1A')
     before_owned_c4_exit=dict(current,bytes=72213,
         sha256='C3A0FEF2A939274E8B9CF2CF0124755CABFFEFF4E55B767FA24D931EFEB264DB')
+    before_freeze_m9=dict(current,bytes=73189,
+        sha256='C305570058949E47C82AA921C9BAF58E0C4643980B1D6E4AC3051FEF70703704')
     return ref in (current,before_ssg08,before_economy_opening,before_armored_contacts,
                    before_proof_driven_contacts,before_primary_attacks,before_legacy_knife_clocks,
                    before_glock_timing,before_draw_reload,before_shared_draw_reload,before_aug_scope,
@@ -146,7 +148,8 @@ def trace_producer_matches(ref):
                    before_clipped_ak_deploy,before_clipped_awp_scope,before_owned_switches,before_detached_equipment,
                    before_cross_slot_gun_drops,before_elite_draw,before_action_returns,before_deleted_grenades,
                    before_clipped_knife,before_deleted_idle,before_reload_drops,before_knife_c4,before_draw_drops,
-                   before_deleted_draw,before_grenade_cancel_and_round_draw,before_fire_idle_c4,before_owned_c4_exit)
+                   before_deleted_draw,before_grenade_cancel_and_round_draw,before_fire_idle_c4,before_owned_c4_exit,
+                   before_freeze_m9)
 
 
 def append_span(spans,tick,status,reason):
@@ -323,6 +326,7 @@ def main(argv=None):
     damage={}
     events=source_weapon_events.read_events(Path(signals['source']['path']))
     round_pickups=round_replacement.round_pickups(events,intents['roster']) if legacy_viewmodel_supported else {}
+    freeze_releases={e['tick'] for e in events if e['name']=='round_freeze_end'} if reconcile_primary else set()
     bomb_drops=detached_equipment.c4_drop_events(events) if legacy_viewmodel_supported else set()
     lifetimes_by_entity=collections.defaultdict(list)
     for event in original_lifetimes:
@@ -501,6 +505,10 @@ def main(argv=None):
                             if reconcile_primary and action == 'fire':
                                 classifier_fields, clock_adjustment = legacy_knife_clock.reconciled_primary_fields(
                                     fields, interval=signals['interval'])
+                                if (clock_adjustment is None and contact is None and tick - 1 in freeze_releases
+                                        and tick - 1 in observed and (508,'primary_miss',None) in primary_profiles):
+                                    classifier_fields, clock_adjustment = legacy_knife_clock.reconciled_freeze_m9_fields(
+                                        old_fields, fields, server_tick=signals['origin']+tick, interval=signals['interval'])
                             knife_args = dict(primary_fire=action=='fire', server_tick=signals['origin']+tick,
                                               interval=signals['interval'])
                             measured_primary = knife_contacts.measured_armored_primary(

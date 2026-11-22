@@ -4,14 +4,14 @@ from collections import Counter, defaultdict
 
 from .build_viewmodel_draw_timing_v1 import f32, pack_tree
 from .extract_legacy_action_intents_v1 import event_projection
-from .knife_attack_timing_v1 import INTENT_STATES
+from .knife_attack_timing_v1 import INTENT_STATES, KnifeAttackClock
 from .network_anim_timing_v1 import decode
 from .source_weapon_timing_sequence_v1 import draw_clock
 from .viewmodel_timing_sequence_v1 import compose_switch
 
 
-SAME_GRAPH = frozenset({(4, 4), (61, 61)})
-RESTART_CHILD = frozenset({(7, 61), (4, 61), (61, 4)})
+SAME_GRAPH = frozenset({(4, 4), (32, 32), (61, 61)})
+RESTART_CHILD = frozenset({(7, 61), (4, 61), (61, 4), (1, 32)})
 EMBEDDED_OUT = frozenset({(49, 4)})
 
 
@@ -57,7 +57,9 @@ def qualified_spawn(*, tick, server_tick, wire, state, outgoing, incoming_events
     handle = state['handle']
     item = fields.get('m_iItemDefinitionIndex')
     old = outgoing['fields']
-    if item not in pickup_items or item not in (4, 49, 61):
+    if item not in pickup_items or item not in (4, 32, 49, 61):
+        return False
+    if item == 32 and (old_kind != 'gun' or old.get('m_iItemDefinitionIndex') not in (1, 32)):
         return False
     if old_kind not in ('gun', 'knife', 'c4') or (item == 49 and old_kind == 'c4'):
         return False
@@ -98,10 +100,18 @@ class RoundReplacement:
             return
         phase, gameplay_state = sequence.last['phase'], sequence.last['gameplay_state']
         measured_attack = pair == (500, 4) and phase == 'attack' and gameplay_state == INTENT_STATES['secondary_miss']
+        measured_t_attack = (
+            pair == (59, 4) and isinstance(sequence.clock, KnifeAttackClock)
+            and (phase, gameplay_state, sequence.clock.state) in (
+                ('attack', INTENT_STATES['secondary_miss'], INTENT_STATES['secondary_miss']),
+                ('attack_return', 50, INTENT_STATES['secondary_hit']),
+            )
+        )
         measured_draw = pair == (9, 61) and (phase, gameplay_state) == ('draw', 11)
         measured_fire = (pair == (4, 61) and (phase, gameplay_state) == ('fire', 100)
                          and fields.get('m_iClip1') == 19 and fields.get('m_bBurstMode', False) is False)
-        if (phase, gameplay_state) != ('idle', 50) and not (measured_attack or measured_draw or measured_fire):
+        if (phase, gameplay_state) != ('idle', 50) and not (
+                measured_attack or measured_t_attack or measured_draw or measured_fire):
             return
         self.phase, self.gameplay_state = phase, gameplay_state
         if pair in SAME_GRAPH:

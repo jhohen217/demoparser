@@ -3,7 +3,7 @@ import unittest
 from .source_knife_intents_v1 import knife_intent
 from .build_viewmodel_draw_timing_v1 import f32
 from .knife_attack_timing_v1 import idle_limit
-from .legacy_primary_knife_clock_v1 import reconciled_primary_fields
+from .legacy_primary_knife_clock_v1 import reconciled_freeze_m9_fields, reconciled_primary_fields
 
 
 def fields(shot,end):
@@ -52,6 +52,20 @@ class SourceKnifeIntentTests(unittest.TestCase):
         for current,damage in ((fields(10,665.6),40),(fields(10,672),76),(fields(10,678),None)):
             with self.assertRaises(ValueError):knife_intent(before,current,primary_fire=True,
                 server_tick=641,interval=1/64,damage=damage)
+
+    def test_legacy_freeze_press_requires_a_held_m9_and_both_previous_deadlines(self):
+        context = dict(m_iItemDefinitionIndex=508, m_hSequence=19, m_flSeqStartTime=1002.75)
+        previous = dict(fields(0, 64251), **context)
+        recorded = dict(fields(1004.125, 64276.6000004), **context)
+        aligned, proof = reconciled_freeze_m9_fields(previous, recorded, server_tick=64264, interval=1/64)
+        self.assertEqual(proof['deadline_basis'], 'previous_cooldown_after_freeze')
+        self.assertEqual(aligned['m_fLastShotTime'], recorded['m_fLastShotTime'])
+        self.assertEqual(knife_intent(previous, aligned, primary_fire=True, server_tick=64264, interval=1/64),
+                         'primary_miss')
+        for unsupported in (dict(recorded, m_iItemDefinitionIndex=59), dict(recorded, m_hSequence=20),
+                            dict(recorded, m_flNextSecondaryAttackTickRatio=.5)):
+            self.assertEqual(reconciled_freeze_m9_fields(previous, unsupported, server_tick=64264, interval=1/64),
+                             (unsupported, None))
 
     def test_idle_clock_stops_at_resource_boundary_instead_of_looping_through_unknown_breakers(self):
         graph=dict(m_nodePaths=['actions/Idle/SM/Idle'],m_nodes=[dict(
