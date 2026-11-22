@@ -7,6 +7,7 @@ from .build_legacy_timing_trace_v1 import observed_burst_redraw, unchanged_inact
 from .legacy_clipped_ak_deploy_v1 import OpeningDeploy, deploy_start
 from .legacy_clipped_awp_scope_v1 import settled_unscoped
 from .legacy_knife_contact_policy_v1 import measured_armored_primary
+from .legacy_owned_switch_v1 import flash_pin_cancel
 from .legacy_round_replacement_v1 import RoundReplacement, qualified_spawn, round_pickups
 from .extract_legacy_timing_signals_v1 import role
 from .network_anim_timing_v1 import decode
@@ -14,6 +15,24 @@ from .source_knife_opening_v1 import legacy_spawn_seed, source_spawns
 
 
 class LegacyTimingTraceTests(unittest.TestCase):
+    def test_flash_cancel_requires_same_owned_generation_and_no_scheduled_throw(self):
+        handle, owner = 129 | (122 << 14), 11288902
+        before = dict(m_hOuter=handle, m_hOwnerEntity=owner, m_hParent=owner, m_iItemDefinitionIndex=43,
+                      m_bPinPulled=True, m_fThrowTime=0, m_flThrowStrength=1, m_fLastShotTime=2218.2969)
+        after = dict(before, m_bPinPulled=False, m_fLastShotTime=2218.3125, m_flSeqStartTime=2218.3125)
+        previous = dict(handle=handle, weapon=before)
+        departure = dict(handle=handle, fields=after, role='owned', field_tick=5305,
+                         present=True, generation=dict(class_name='CFlashbang'))
+        clock = dict(wire=owner, tick=5305, server_tick=141972)
+        self.assertTrue(flash_pin_cancel(previous, departure, **clock))
+        for field, value in (('m_bPinPulled', True), ('m_fThrowTime', 2218.4), ('m_flThrowStrength', 0.5),
+                             ('m_flSeqStartTime', 2218.2969), ('m_hParent', 0xffffff), ('m_hOuter', handle+1)):
+            with self.subTest(field=field):
+                self.assertFalse(flash_pin_cancel(previous, dict(departure, fields=dict(after, **{field: value})), **clock))
+        self.assertFalse(flash_pin_cancel(previous, dict(departure, present=False), **clock))
+        self.assertFalse(flash_pin_cancel(previous, dict(departure, field_tick=5304), **clock))
+        self.assertFalse(flash_pin_cancel(previous, dict(departure, role='detached'), **clock))
+
     def test_clipped_awp_scope_clock_retains_observed_deadlines(self):
         weapon = dict(m_iItemDefinitionIndex=9, m_hSequence=5, m_zoomLevel=0, m_weaponMode=0,
                       m_bInReload=False, m_nNextPrimaryAttackTick=900, m_flNextPrimaryAttackTickRatio=0,
