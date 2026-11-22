@@ -16,6 +16,7 @@ from .legacy_cross_slot_gun_drop_v1 import MODE as GUN_DROP_MODE, cross_slot_gun
 from .legacy_detached_equipment_v1 import C4_MODE, SMOKE_CONTINUE, SMOKE_RESTART, c4_drop_events, departure_mode
 from .legacy_deleted_grenade_switch_v1 import MODE as DELETED_GRENADE_MODE, deleted_grenade_switch_sequence_type
 from .legacy_deleted_idle_switch_v1 import CONTINUE, RESTART, deleted_idle_switch_sequence_type
+from .legacy_reload_drop_switch_v1 import MODE as RELOAD_DROP_MODE, reload_drop_switch_sequence_type
 from .legacy_knife_contact_policy_v1 import measured_armored_primary
 from .legacy_owned_switch_v1 import flash_pin_cancel
 from .legacy_round_replacement_v1 import RoundReplacement, qualified_spawn, round_pickups
@@ -56,6 +57,23 @@ class LegacyTimingTraceTests(unittest.TestCase):
             self.assertEqual(sequence._outgoing(*args), ((('weapon_hegrenade', 7), 7, 1), DELETED_GRENADE_MODE))
             self.assertEqual(sequence._outgoing(*args[:-1], 'weapon_decoy'), (b'base', 'fallback'))
             self.assertEqual(sequence._outgoing(7, 'grenade', 'owned', 70, 1, 'weapon_flashbang'), (b'base', 'fallback'))
+
+    def test_reload_drop_uses_the_measured_gun_departure_sampler_only_during_reload(self):
+        class Base:
+            _outgoing = Mock(return_value=(b'compiled', 'restart_gun_draw_owned'))
+
+        sequence = reload_drop_switch_sequence_type(Base)()
+        sequence.kind, sequence.weapon = 'gun', 'weapon_ak47'
+        sequence.last = dict(phase='reload')
+        args = (121, 'gun', 'dropped_outgoing', 16384, None, 'weapon_glock')
+        self.assertEqual(sequence._outgoing(*args), (b'compiled', RELOAD_DROP_MODE))
+        Base._outgoing.assert_called_once_with(121, 'gun', 'owned', 16384, None, 'weapon_glock')
+        unmeasured = (*args[:-1], 'weapon_aug')
+        self.assertEqual(sequence._outgoing(*unmeasured), (b'compiled', 'restart_gun_draw_owned'))
+        Base._outgoing.assert_called_with(*unmeasured)
+        sequence.last = dict(phase='idle')
+        self.assertEqual(sequence._outgoing(*args), (b'compiled', 'restart_gun_draw_owned'))
+        Base._outgoing.assert_called_with(*args)
 
     def test_exact_deletion_routes_use_only_the_measured_settled_graph(self):
         class Base:

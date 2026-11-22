@@ -104,18 +104,21 @@ class DrawIdleClock:
         return self.last
 
 
-def compose_switch(incoming, outgoing, *, incoming_embedded=False, outgoing_embedded=False):
+def compose_switch(incoming, outgoing, *, incoming_embedded=False, outgoing_embedded=False,
+                   same_graph_previous=False):
     """Serialize outgoing then incoming, as native evaluation visits them.
 
     Both vectors must already describe this update. The caller owns action
     selection, including a possible reset in the outgoing graph. Its old root
     clock is discarded; the incoming graph supplies the root clock. An explicit
     embedded layout (C4) has no referenced child to retain at the switch.
+    A qualified same-graph restart keeps one incoming child and carries the
+    prepared outgoing child's previous sample into it.
     """
     new = decode(incoming)
     old = decode(outgoing)
-    if type(incoming_embedded) is not bool or type(outgoing_embedded) is not bool:
-        raise ValueError('Explicit embedded-root layout flags required')
+    if any(type(flag) is not bool for flag in (incoming_embedded,outgoing_embedded,same_graph_previous)):
+        raise ValueError('Explicit switch layout flags required')
     if incoming_embedded and outgoing_embedded:
         raise ValueError('An embedded-to-embedded switch needs its own qualified reset rule')
     for document,embedded in ((old,outgoing_embedded),(new,incoming_embedded)):
@@ -123,6 +126,12 @@ def compose_switch(incoming, outgoing, *, incoming_embedded=False, outgoing_embe
                 or document['padding_value'] != 0 or document['padding_bits'] > 7):
             raise ValueError('One generated weapon branch with accounted-for padding required')
     root = new['root']
+    if same_graph_previous:
+        if (incoming_embedded or outgoing_embedded
+                or old['root']['children'][0]['key'] != root['children'][0]['key']):
+            raise ValueError('Previous-sample carry requires the same referenced graph')
+        root['children'][0]['node']['a'] = old['root']['children'][0]['node']['a']
+        return pack_tree(root)
     if not outgoing_embedded:
         old_child = old['root']['children'][0]
         if not incoming_embedded and old_child['key'] == root['children'][0]['key']:
@@ -141,7 +150,8 @@ class PawnTimingSequence:
         self.last_tick = self.weapon_handle = self.last = None
         self.embedded_root = False
 
-    def emit(self, *, tick, identity, weapon_handle, incoming, outgoing=None, embedded_root=False):
+    def emit(self, *, tick, identity, weapon_handle, incoming, outgoing=None, embedded_root=False,
+             same_graph_previous=False):
         if tuple(identity) != self.identity:
             raise ValueError('A new pawn generation needs a new sequence')
         if (type(tick) is not int or tick < 0 or
@@ -149,19 +159,21 @@ class PawnTimingSequence:
             raise ValueError('One chronological update per source tick required')
         if type(weapon_handle) is not int or not 0 <= weapon_handle < 0xffffff:
             raise ValueError('Exact non-null source weapon wire handle required')
-        if type(embedded_root) is not bool:
-            raise ValueError('Explicit embedded-root layout flag required')
+        if type(embedded_root) is not bool or type(same_graph_previous) is not bool:
+            raise ValueError('Explicit switch layout flags required')
         if self.weapon_handle==weapon_handle and self.embedded_root!=embedded_root:
             raise ValueError('Same weapon generation changed its timing layout')
         switched = self.weapon_handle is not None and self.weapon_handle != weapon_handle
         if switched != (outgoing is not None):
             raise ValueError('A switch requires this tick\'s outgoing graph and only on that tick')
+        if same_graph_previous and not switched:
+            raise ValueError('A same-graph carry requires an exact generation change')
         if switched:
             old_handle, old_tick, old_payload = outgoing
             if old_handle != self.weapon_handle or old_tick != tick:
                 raise ValueError('Outgoing graph must belong to the previous exact handle and current tick')
             result = compose_switch(incoming, old_payload,incoming_embedded=embedded_root,
-                                    outgoing_embedded=self.embedded_root)
+                                    outgoing_embedded=self.embedded_root,same_graph_previous=same_graph_previous)
         else:
             document = decode(incoming)
             if (len(document['root']['children']) != (0 if embedded_root else 1)

@@ -30,14 +30,22 @@ def clock_source_matches(ref):
     current = io.pin(ref['path'])
     if current == ref:
         return True
-    # The reviewed classifier hook leaves previous graph classifications
-    # intact. Keep the exact predecessor usable as evidence for those clocks.
-    sequence = Path(__file__).with_name('source_weapon_timing_sequence_v1.py').resolve()
-    return (Path(current['path']) == sequence
-            and current['bytes'] == 17014
-            and current['sha256'] == 'E3FE5D7FD9A93904A122B74E6E2222ABF7E242AF647DD7ABE8A31E14154CED64'
-            and ref == dict(current, bytes=16910,
-                            sha256='4EB7C2B4C58DF693831EB39260AE919C0E845B1D267FDDC1B772413712D27DB4'))
+    # The optional same-graph restart preserves earlier trace payloads.
+    # Bind compatibility to the reviewed current and predecessor artifacts.
+    successors = {
+        'source_weapon_timing_sequence_v1.py': (
+            (17165,'BEB1180E214B1720F218BEEFEFA1005A4C0F1D18ED6F6A739A318E4F38040859'),
+            ((17014,'E3FE5D7FD9A93904A122B74E6E2222ABF7E242AF647DD7ABE8A31E14154CED64'),
+             (16910,'4EB7C2B4C58DF693831EB39260AE919C0E845B1D267FDDC1B772413712D27DB4'))),
+        'viewmodel_timing_sequence_v1.py': (
+            (10469,'97436BAE1477F48056F1AF118A0F5537302E25E7CEDC3814C510801C85649591'),
+            ((9658,'310976D61128554AFC0CF1B309BB5DF60492264B117B670E365B7B5E552F4B1C'),)),
+    }
+    path = Path(current['path'])
+    reviewed = successors.get(path.name)
+    return (reviewed is not None and path == Path(__file__).with_name(path.name).resolve()
+            and (current['bytes'],current['sha256']) == reviewed[0]
+            and any(ref == dict(current, bytes=size, sha256=sha) for size,sha in reviewed[1]))
 
 
 def timeline(actor, ticks):

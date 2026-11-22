@@ -49,6 +49,8 @@ def draw_clock(bank,weapon,kind,*,tick,interval,action_scale):
 
 
 class SourceWeaponTimingSequence:
+    same_graph_previous_mode = None
+
     @classmethod
     def weapon_kind(cls, bank, weapon):
         return compiled_kind(bank, weapon)
@@ -222,7 +224,8 @@ class SourceWeaponTimingSequence:
                 raise ValueError('Same generation changed item identity or was reseeded')
             row=self._advance(tick,None if seed=='knife_attack' else action,ammo,server_tick,weapon_handle,throw_strength)
             data=self.sequence.emit(tick=tick,identity=identity,weapon_handle=weapon_handle,
-                                    incoming=row['payload'],outgoing=outgoing,embedded_root=self.kind=='c4')
+                                    incoming=row['payload'],outgoing=outgoing,embedded_root=self.kind=='c4',
+                                    same_graph_previous=mode is not None and mode==self.same_graph_previous_mode)
             self.handle=weapon_handle
             self.last=dict(row,payload=data,weapon=weapon,weapon_handle=weapon_handle,outgoing_mode=mode,
                 outgoing_gameplay_state=(1 if outgoing_disposition=='dropped_outgoing' else 10)

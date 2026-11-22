@@ -127,6 +127,26 @@ class ViewmodelTimingSequenceTests(unittest.TestCase):
         data = cursor.advance(0)
         with self.assertRaises(ValueError): compose_switch(data, data)
 
+    def test_qualified_same_graph_switch_carries_one_previous_sample(self):
+        cursor = DrawIdleClock(*clock_inputs(), first_held_tick=0, interval=1/64, action_scale=1)
+        first = cursor.advance(0)
+        cursor.advance(1)
+        retiring = cursor.advance(2)
+        identity = (421, 45, 671)
+        sequence = PawnTimingSequence(pawn_index=421, class_id=45, serial=671)
+        sequence.emit(tick=1,identity=identity,weapon_handle=9,incoming=first)
+        with self.assertRaisesRegex(ValueError,'exact generation change'):
+            sequence.emit(tick=2,identity=identity,weapon_handle=9,incoming=first,same_graph_previous=True)
+        result = sequence.emit(tick=2,identity=identity,weapon_handle=10,incoming=first,
+                               outgoing=(9,2,retiring),same_graph_previous=True)
+        root = decode(result)['root']
+        expected = decode(first)['root']
+        expected['children'][0]['node']['a'] = decode(retiring)['root']['children'][0]['node']['a']
+        self.assertEqual(root,expected)
+        knife = DrawIdleClock(*knife_inputs(), first_held_tick=2, interval=1/64,action_scale=1).advance(2)
+        with self.assertRaisesRegex(ValueError,'same referenced graph'):
+            compose_switch(knife,retiring,same_graph_previous=True)
+
     def test_embedded_c4_root_keeps_its_own_clock_and_only_retains_referenced_outgoing_child(self):
         from .build_viewmodel_draw_timing_v1 import pack_tree,fraction_time
         cursor=DrawIdleClock(*clock_inputs(),first_held_tick=0,interval=1/64,action_scale=1)
