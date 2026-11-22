@@ -1,5 +1,17 @@
 # Native playback of the zero-gap weapon timing build
 
+## r22 AWP jump repairs on the weapon-timing build
+
+Use `upgrade_demo.py --weapon-timing --r22-awp-jumps BUILD NATIVE` with the checked r22 timing inputs. Supply the combined jump build receipt and its passing native pose report. The upgrader copies 48 measured ordinary packets at 3956–3999 and 6196–6199 only after checking that the timing receiver retains the surrounding measured packet bytes. The readback compares 14,145 resident body fields across labels 3945–4014 and 6186–6238 before and after composition. All other packet bytes and all 768 original events are preserved.
+
+The public candidate `318979670EBA2A63B3A02A76AE9E812493982DB69AC4EBE6A4BDDAEF1FB20BCA` passed structural, packet round-trip and light-probe checks on Dockcase. CS2 2000948 reached EOF from label one in 2.313 seconds at requested 128×, then passed 45 planned seeks with 1× resumes. The native run closed cleanly and saved zero frames. See `r22-public-awp-jumps-2000948-v2/upgrade-receipt.json` (SHA256 `DD2D89175935262FD8EA164B72C573BE8351D0CDA48241712B2C04FE95A13D53`) and `native-playback-proof.json` (SHA256 `8EE3D7B173636AB38E70906687C982ED825913717D2EB2BBA93CABE0C4F3B70C`).
+
+The separate native pose run on those exact bytes passes all 18 original limits over 114 consecutive labels. The two measured takeoff steps are 3.26 and 3.65 units. The later crouch is 3.81 against its 4.11-unit limit. CS2 restores the observer controls and closes cleanly with zero saved frames. See `r22-public-awp-jumps-2000948-v2/native-comparison.json` (SHA256 `9F1C672A99B19AF2849B641F221D5E5578C6333994E524E978E301586F343536`). Full r22 body and rendered-presentation coverage remain open. The candidate awaits promotion.
+
+A second public build reproduced the same bytes and verified the retained playback transcript with `--native-playback-evidence`. Its duplicate file was replaced with a hardlink, retiring 19,628,727 redundant bytes. Thirty focused tests pass. See `r22-public-awp-jumps-playback-bound-2000948-v1/upgrade-receipt.json` (SHA256 `A2EDBB141CA11A50426A5627F21A9F0F9ABF9FBF56B74E9324404ABDD16B894F`).
+
+## Full-playback receipt
+
 The public `upgrade_demo.py --weapon-timing` route accepts `--native-playback-evidence RESULT SEEK_PLAN` after its structural, round-trip and light-probe checks. Supply the verifier's `result.json` alongside its `netcon.private.log`. The plan supplies `opening_tick` and ordered `labels`, or a list beginning with the opening label. The upgrader compares the output SHA256 and installed CS2 executable and version, then checks the console transcript for the exact opening label, natural EOF, each planned seek and 1× resume, and the owned quit. A byte-identical rebuild can reuse its earlier playback observation. General animation and rendered presentation still need validation, and promotion is pending.
 
 The public command verified all 37 planned r22 seeks and 28 full-match seeks on the exact output bytes. The r22 command rejected the full-match observation. The full-match reapplication produced the native-tested hash and its duplicate was replaced with a hardlink, freeing 493,840,103 bytes of duplicate data. See `r22-public-native-binding-2000948-v1/upgrade-receipt.json` (SHA256 `441516BB8B6DE8496C3A80E36089CC51C579B61E2E73160B7ECAD340D7DA7C2F`) and `independent-public-native-binding-2000948-v1/upgrade-receipt.json` (SHA256 `4CA48538252C2E3025D38E5764B8A71A0A0DAA326713B527798828B67306F479`).

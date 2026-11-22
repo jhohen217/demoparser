@@ -15,6 +15,7 @@ from .check_native_playback_receipt_v1 import checked_playback
 from . import extract_legacy_action_intents_v1 as intents_builder
 from . import extract_legacy_timing_signals_v1 as signals_builder
 from . import external_cs2_upgrader_v1 as external
+from . import reapply_r22_awp_jumps_v1 as r22_jumps
 from . import reapply_verified_body_phase_v1 as body_phase
 from . import reapply_verified_weapon_switch_v1 as body_switch
 from .current_capture_2000938 import destination_dockcase_v1 as io
@@ -75,6 +76,8 @@ def main(argv=None):
                         help='Resume from verified timing output with its original base and trace')
     parser.add_argument('--body-composition', type=Path,
                         help='Reapply verified body phase repairs for the same source and conversion base')
+    parser.add_argument('--r22-awp-jumps', type=Path, nargs=2, metavar=('BUILD', 'NATIVE'),
+                        help='Reapply the two measured r22 AWP body jump repairs')
     parser.add_argument('--body-switch-repair', type=Path, nargs=2, metavar=('BUILD', 'NATIVE'),
                         help='Reapply a paired native-tested gait repair for the same source and body recipes')
     parser.add_argument('--native-body-switch-evidence', type=Path, nargs='+', metavar='COMPARISON',
@@ -229,6 +232,17 @@ def main(argv=None):
                        and applied['events_preserved'] == result['original_event_count']
                        and io.pin(phase_ref['path']) == phase_ref, 'Body phase input or events differ')
             receipt['timing_output'] = output
+            output = applied['output']
+        if args.r22_awp_jumps:
+            build, native = args.r22_awp_jumps
+            jumps = args.out/'r22-awp-jumps'
+            _, applied = invoke('r22-awp-jumps', r22_jumps.main, [
+                '--build', str(build), '--native', str(native), '--source', source['path'],
+                '--receiver', output['path'], '--out', str(jumps),
+            ], jumps/'receipt.json')
+            io.require(applied['input'] == output and applied['source'] == source and
+                       applied['events_preserved'] == result['original_event_count'],
+                       'r22 jump input or events differ')
             output = applied['output']
         if args.body_switch_repair:
             build, native = args.body_switch_repair

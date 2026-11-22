@@ -2,12 +2,14 @@
 
 from pathlib import Path
 import subprocess
+import struct
 import sys
 import unittest
 from unittest.mock import patch
 
 from . import check_native_body_switch_receipt_v1 as body_evidence
 from .check_native_playback_receipt_v1 import check_observations
+from . import reapply_r22_awp_jumps_v1 as r22_jumps
 
 
 ENTRY = Path(__file__).with_name('upgrade_demo.py')
@@ -23,6 +25,7 @@ class PublicWeaponTiming(unittest.TestCase):
         result = invoke('--help')
         self.assertEqual(result.returncode, 0, result.stderr)
         for option in ('--base-receipt', '--timing-trace', '--timing-receipt', '--body-composition',
+                       '--r22-awp-jumps',
                        '--body-switch-repair', '--native-body-switch-evidence', '--native-playback-evidence',
                        '--resource-bank', '--vrf-library', '--ssg08-calibration',
                        '--economy-opening-evidence', '--armored-knife-contact-evidence',
@@ -107,6 +110,31 @@ class NativeBodySwitchEvidence(unittest.TestCase):
              patch.object(body_evidence, 'document', return_value=({}, report)):
             with self.assertRaisesRegex(ValueError, 'target the final demo bytes'):
                 body_evidence.checked_body_switch(output, {'output': output}, [Path('comparison.json')])
+
+
+class R22JumpComposition(unittest.TestCase):
+    @staticmethod
+    def demo(overrides):
+        wire = r22_jumps.wire
+        frames = []
+        for tick in (1, *(t for a, b in r22_jumps.WINDOWS for t in range(a, b+1))):
+            data = overrides.get(tick, b'original')
+            frames.append(b'\x07'+wire.encvar(tick)+wire.encvar(len(data))+data)
+        return b'PBDEMS2\0'+struct.pack('<II', 16+sum(map(len, frames[:-1])), 0)+b''.join(frames)
+
+    def test_preserves_timing_packets_and_adjusts_footer_offset(self):
+        prior = self.demo({})
+        repaired = self.demo({3956: b'rebuilt jump'})
+        receiver = self.demo({1: b'new timing'})
+        composed = r22_jumps.recompose(prior, repaired, receiver, {(7, 3956)})
+        self.assertEqual(composed, self.demo({1: b'new timing', 3956: b'rebuilt jump'}))
+
+    def test_rejects_timing_change_in_unchanged_part_of_native_window(self):
+        prior = self.demo({})
+        repaired = self.demo({3956: b'rebuilt jump'})
+        receiver = self.demo({4014: b'new timing'})
+        with self.assertRaisesRegex(ValueError, 'overlap the measured pose'):
+            r22_jumps.recompose(prior, repaired, receiver, {(7, 3956)})
 
 
 class NativePlaybackEvidence(unittest.TestCase):
