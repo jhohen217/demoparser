@@ -1,7 +1,9 @@
 """Keep loss of the weapon-switch label visible in the paired verdict."""
 
 import unittest
+from unittest.mock import patch
 
+from .current_capture_2000939 import capture_source_clock_carry_2000948_v1 as capture
 from .current_capture_2000939.readonly_pose_2000948_v1 import OwnedReader
 from .score_grounded_weapon_switch_v1 import score
 
@@ -61,3 +63,42 @@ class HeldSwitchPoseCache(unittest.TestCase):
                 OwnedReader.cached_weapon_pose(
                     self.cached, {'active_weapon_full_handle': full, 'weapon_entity': entity},
                 )
+
+
+class AppliedSwitchProof(unittest.TestCase):
+    def setUp(self):
+        source = {'path': 'original.dem'}
+        schedule = {'path': 'schedule.json'}
+        build_ref = {'path': 'build.json'}
+        native_ref = {'path': 'native.json'}
+        self.build = dict(schema='grounded-bank-phase-carry-window.v1', original=source,
+                          schedule=schedule, checks={'events_preserved': 10, 'frame_count': 50})
+        native = dict(edit=build_ref, passes_paired_screen=True, checks=dict.fromkeys(capture.reapplication.GATES, True))
+        self.applied = dict(schema='verified-weapon-switch-reapplication.v1', producer={'path': 'builder.py'},
+                            source=source, build=build_ref, native=native_ref, schedule=schedule,
+                            input={'path': 'receiver.dem', 'sha256': 'input'},
+                            output={'path': 'composed.dem', 'sha256': 'output'},
+                            events_preserved=10, frame_count=50)
+        self.documents = {
+            'applied.json': ({'path': 'applied.json'}, self.applied),
+            'build.json': (build_ref, self.build),
+            'native.json': (native_ref, native),
+        }
+
+    def load(self, output):
+        demos = {'receiver.dem': self.applied['input'], 'composed.dem': output}
+        with (
+            patch.object(capture, 'document', side_effect=self.documents.__getitem__),
+            patch.object(capture.io, 'pin', return_value=self.applied['producer']),
+            patch.object(capture, 'pin_demo', side_effect=demos.__getitem__),
+        ):
+            return capture.switch_edit('applied.json')
+
+    def test_uses_exact_public_receiver_and_output(self):
+        _, edit, _ = self.load(self.applied['output'])
+        self.assertEqual(edit['parent'], self.applied['input'])
+        self.assertEqual(edit['candidate'], self.applied['output'])
+
+    def test_refuses_playback_evidence_after_the_public_output_changes(self):
+        with self.assertRaisesRegex(ValueError, 'exact inputs, output and native gate'):
+            self.load(dict(self.applied['output'], sha256='changed'))

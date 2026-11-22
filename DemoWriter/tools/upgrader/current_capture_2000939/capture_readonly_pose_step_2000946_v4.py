@@ -714,6 +714,9 @@ def main(argv=None, *, reader_class=OwnedReader, observer_validator=validate_obs
                         frame=value['raw_clock']['frame_candidate']
                         if (tick,frame)!=(previous_tick,previous_frame):
                             row=compact_pose(value,previous)
+                            if prepare_running_actor is not None:
+                                row['pawn_scene_origin'] = value['pawn']['scene_origin']
+                                row['weapon_scene_origin'] = value['weapon']['scene_origin']
                             if args.gait_joints and tick != previous_tick:
                                 row['gait_joint_positions'] = gait_joint_positions(value['pawn'])
                             if args.named_joints and tick != previous_tick:

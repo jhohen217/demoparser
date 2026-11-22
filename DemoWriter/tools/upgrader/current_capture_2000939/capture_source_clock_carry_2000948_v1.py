@@ -16,6 +16,8 @@ from ..exact_seek_console_barrier_v1 import wait_exact_seek
 from ..extract_legacy_action_intents_v1 import scalar, serializer_paths
 from ..numeric_report_io_v1 import document
 from ..plan_source_weapon_probes_v1 import class_and_packet_index
+from .. import reapply_verified_weapon_switch_v1 as reapplication
+from ..score_grounded_weapon_switch_v1 import native_rows, score
 from ..stream_entity_audit_v1 import run
 from .capture_readonly_pose_step_2000946_v4 import main as capture
 from .normal_step_preroll_2000946_v2 import advance_followed
@@ -27,6 +29,26 @@ from .readonly_weapon_identity_2000948_v1 import weapon_identity
 
 PAWN_FIELDS = ('m_iHealth', 'm_lifeState', 'm_hActiveWeapon', 'm_fFlags')
 WEAPON_FIELDS = ('m_iItemDefinitionIndex', 'm_nSubclassID', 'm_hOwnerEntity')
+
+
+def switch_edit(path):
+    ref, edit = document(path)
+    if edit['schema'] != 'verified-weapon-switch-reapplication.v1':
+        return ref, edit, None
+    applied = edit
+    build_ref, build = document(applied['build']['path'])
+    native_ref, native = document(applied['native']['path'])
+    io.require(applied['producer'] == io.pin(reapplication.__file__) and
+               build_ref == applied['build'] and native_ref == applied['native'] and
+               build['schema'] == 'grounded-bank-phase-carry-window.v1' and
+               build['original'] == applied['source'] and build['schedule'] == applied['schedule'] and
+               native['edit'] == build_ref and native['passes_paired_screen'] is True and
+               native['checks'].keys() == reapplication.GATES and all(v is True for v in native['checks'].values()) and
+               applied['events_preserved'] == build['checks']['events_preserved'] and
+               applied['frame_count'] == build['checks']['frame_count'] and
+               all(pin_demo(x['path']) == x for x in (applied['input'], applied['output'])),
+               'Verified reapplication with exact inputs, output and native gate required')
+    return ref, dict(build, parent=applied['input'], candidate=applied['output']), applied
 
 
 def state(demo, pawn, handle, weapon_class, labels, out, tools, schema, checkpoint_ticks=(), *, switch=None):
@@ -77,6 +99,11 @@ def prepare(args):
     source, parent = plan['source'], plan['candidate']
     io.require(pin_demo(source['path']) == source and pin_demo(parent['path']) == parent and
                io.pin(witness['schemareader']['path']) == witness['schemareader'], 'Probe inputs changed')
+    switch_ref, edit, applied = None, None, None
+    if args.switch_edit:
+        switch_ref, edit, applied = switch_edit(args.switch_edit)
+        if applied:
+            parent = edit['parent']
     pawn = args.pawn
     first, stop = args.first, args.stop
     start = first - 9 if args.observation_start is None else args.observation_start
@@ -97,9 +124,8 @@ def prepare(args):
                'Matched source signals and ordered seek snapshots required')
     weapon = signals['weapon_generations'][str(handle)]
     io.require((weapon['entity'] | (weapon['serial'] << 14)) == handle, 'Exact weapon generation differs')
-    switch_ref, switch = None, None
-    if args.switch_edit:
-        switch_ref, edit = document(args.switch_edit)
+    switch = None
+    if edit:
         observed = edit['weapon_switch']
         io.require(edit['schema'] == 'grounded-bank-phase-carry-window.v1' and edit['parent'] == parent and
                    edit['original'] == source and edit['source_cycle']['proof'] == clock_ref and
@@ -150,7 +176,7 @@ def prepare(args):
             dict(point, tick=t, source_snapshot=a[t,pawn_wire], candidate_snapshot=b[t,pawn_wire])
             for t in seek_labels if t in labels
         ]
-    for name, data in (('result.json', evidence), ('base-probe.json', dict(plan, points=points, covered_groups=groups,
+    for name, data in (('result.json', evidence), ('base-probe.json', dict(plan, candidate=parent, points=points, covered_groups=groups,
                                                              source_class_subclass_groups=groups))):
         path = args.out / name
         with path.open('x', encoding='utf8') as file:
@@ -172,7 +198,7 @@ def observe(args):
     io.require(not args.checkpoint_seeks or (args.edit and checkpoints and seek_points),
                'Checkpoint seek observation needs an audited edit and paired seek points')
     if args.edit:
-        edit_ref, edit = document(args.edit)
+        edit_ref, edit, applied = switch_edit(args.edit)
         io.require(edit['original'] == plan['source'] and edit['parent'] == plan['parent'] and
                    edit['source_cycle']['proof'] == plan['clock'] and
                    (edit['pawn'], edit['first'], edit['restored_publication']) == (plan['pawn'], plan['first'], plan['stop']) and
@@ -199,6 +225,8 @@ def observe(args):
             with base.open('x', encoding='utf8') as file:
                 json.dump(rebound, file, indent=2, allow_nan=False)
         deps.extend([args.edit, base])
+        if applied:
+            deps.extend(Path(applied[key]['path']) for key in ('build', 'native'))
     scripts = Path(__file__).parent
     deps += [scripts / name for name in ('normal_step_preroll_2000946_v2.py', 'readonly_pose_2000947_v1.py',
              'readonly_scene_owner_2000948_v1.py', 'owned_demo_prediction_2000947_v1.py',
@@ -233,6 +261,36 @@ def observe(args):
         prepare_running_actor=prepare_running_actor)
 
 
+def score_applied(args):
+    edit_ref, edit, applied = switch_edit(args.edit)
+    plan_ref, plan = document(args.plan)
+    probe_ref, _ = document(args.plan.with_name('base-probe.json'))
+    io.require(applied and plan['weapon_switch']['edit'] == edit_ref and edit['parent'] == plan['parent'],
+               'Observation plan must bind the exact reapplication')
+    before_ref, before, before_omissions = native_rows(args.base, edit['parent'], plan, plan_ref, probe_ref)
+    after_ref, after, after_omissions = native_rows(args.variant, edit['candidate'], plan, plan_ref, probe_ref,
+                                                    edit_ref=edit_ref)
+    roots = []
+    for tick in sorted(before.keys() & after.keys()):
+        parent_root, candidate_root = before[tick]['pawn_root'], after[tick]['pawn_root']
+        if parent_root != candidate_root:
+            roots.append(dict(tick=tick, parent_root=parent_root, candidate_root=candidate_root,
+                              distance=math.dist(parent_root, candidate_root),
+                              matching_parent_neighbors=[n for n in (tick-1, tick+1)
+                                                         if n in before and before[n]['pawn_root'] == candidate_root],
+                              candidate_scene_origin=after[tick].get('pawn_scene_origin')))
+    result = dict(schema='reapplied-grounded-weapon-switch-native-comparison.v1', producer=io.pin(__file__),
+                  scoring=io.pin(score.__code__.co_filename), plan=plan_ref, reapplication=edit_ref,
+                  parent=before_ref, candidate=after_ref, output=edit['candidate'],
+                  parent_omissions=before_omissions, candidate_omissions=after_omissions,
+                  world_root_mismatches=roots, promoted=False, **score(plan, before, after))
+    io.ordinary_path(args.out.parent, (io.SCRATCH,))
+    with args.out.open('x', encoding='utf8') as stream:
+        json.dump(result, stream, indent=2, allow_nan=False)
+        stream.write('\n')
+    print(json.dumps(dict(report=io.pin(args.out), labels=result['labels'], checks=result['checks'])))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     jobs = parser.add_subparsers(dest='job', required=True)
@@ -243,16 +301,21 @@ def main():
         check.add_argument('--' + name, type=int, required=True)
     check.add_argument('--observation-start', type=int, help='Paused label before the phase window')
     check.add_argument('--observation-end', type=int, help='Last compared label after phase restoration')
-    check.add_argument('--switch-edit', type=Path, help='Audited grounded carry across one held-weapon switch')
+    check.add_argument('--switch-edit', type=Path, help='Audited grounded carry or checked public reapplication')
     play = jobs.add_parser('observe')
     for name in ('plan', 'out'):
         play.add_argument('--' + name, type=Path, required=True)
     play.add_argument('--edit', type=Path)
     play.add_argument('--edited-probe', type=Path, help='Write a separate observer plan for another audited edit')
     play.add_argument('--checkpoint-seeks', action='store_true', help='Read task bytes at the source-verified seek labels')
+    verify = jobs.add_parser('score-applied', help='Compare the exact input and output of a verified reapplication')
+    for name in ('plan', 'edit', 'base', 'variant', 'out'):
+        verify.add_argument('--'+name, type=Path, required=True)
     args = parser.parse_args()
     if args.job == 'observe':
         io.require(not args.edited_probe or args.edit, 'A separate observer plan requires an audited edit')
+    if args.job == 'score-applied':
+        return score_applied(args)
     return prepare(args) if args.job == 'prepare' else observe(args)
 
 
