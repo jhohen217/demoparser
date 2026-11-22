@@ -44,7 +44,7 @@ def retryable_pose_error(error):
 def main(argv=None, *, reader_class=OwnedReader, observer_validator=validate_observer_modes,
          capture_family='2000943', adapter_source=None, adapter_dependencies=(),
          task_readers=None, task_inventory=None, lifecycle_module=None,recording_validator=None,preroll_runner=None,console_control=None,
-         exact_seek_waiter=None, paused_render_probe=None, run_seconds_by_tick=None):
+         exact_seek_waiter=None, paused_render_probe=None, run_seconds_by_tick=None, prepare_running_actor=None):
     import importlib
     task_defaults={
         'context':('readonly_animtask_context_2000943_v1','task_context'),
@@ -689,6 +689,10 @@ def main(argv=None, *, reader_class=OwnedReader, observer_validator=validate_obs
                     io.require(observer.demo_clock()['normalized_tick_readonly_candidate']==actual,
                                'Frame-time setup changed the exact paused playhead')
                 cached=None;local=None;previous=None;previous_tick=None;previous_frame=None
+                if prepare_running_actor is not None:
+                    cached, window['preobserved_weapon'] = prepare_running_actor(observer, index, handle)
+                    io.require(observer.demo_clock()['normalized_tick_readonly_candidate'] == actual,
+                               'Weapon model preparation changed the exact paused playhead')
                 label_tracker=LabelPoseTracker()
                 refused=collections.Counter();send('demo_timescale '+str(args.run_timescale),'demo_resume')
                 begin=time.monotonic();deadline=begin+duration

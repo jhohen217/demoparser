@@ -513,11 +513,48 @@ class OwnedReader:
         return dict(prior,array=array,records=records,
                     scene_origin=list(struct.unpack('<3f',read(self,scene+0xc8,12))))
 
+    def prime_held_switch(self, index, pawn_wire_handle, next_weapon):
+        """Read the source-confirmed replacement's model metadata while playback is paused."""
+        cached = self.actor_once(index, pawn_wire_handle)
+        weapon_index = next_weapon & 0x3fff
+        io.require(weapon_index and next_weapon != cached['active_weapon_wire_handle'],
+                   'Distinct source replacement weapon required')
+        chunks = pointer(self, self.client+CHUNKS)
+        record = pointer(self, chunks+8*(weapon_index//512))+112*(weapon_index%512)
+        full = number(self, record+16, 'I')
+        io.require(full & 0x7fff == weapon_index and projected_handle(full) == next_weapon,
+                   'Replacement native/source generation differs')
+        entity, _ = resolve(self, chunks, full)
+        scene = pointer(self, entity+0x330)
+        owner = number(self, entity+0x520, 'I')
+        io.require(pointer(self, scene+0x30) == entity, 'Replacement weapon scene owner differs')
+        model = bone_order(self, scene)
+        io.require(resolve(self, chunks, full) == (entity, record) and pointer(self, entity+0x330) == scene
+                   and pointer(self, scene+0x30) == entity
+                   and number(self, entity+0x520, 'I') == owner,
+                   'Replacement weapon changed while reading metadata')
+        cached['alternate_weapon'] = dict(full=full, pose=dict(entity=entity, scene=scene, **model))
+        return cached, dict(weapon=next_weapon, model=model['model_name'], bone_order_sha256=model['bone_order_sha256'],
+                            owned_by_pawn_when_observed=owner == cached['pawn_full_handle'])
+
+    @staticmethod
+    def cached_weapon_pose(cached, bound):
+        if bound['active_weapon_full_handle'] == cached['active_weapon_full_handle']:
+            pose = cached['weapon']
+        else:
+            alternate = cached.get('alternate_weapon')
+            io.require(alternate is not None and bound['active_weapon_full_handle'] == alternate['full'],
+                       'Cached actor or active-weapon lifetime changed')
+            pose = alternate['pose']
+        io.require(bound['weapon_entity'] == pose['entity'], 'Cached actor or active-weapon lifetime changed')
+        return pose
+
     def fast_actor(self, cached):
         """Re-read poses using previously validated immutable model metadata.
 
         Full handles, owner links, scenes, model bindings/counts and array
-        pointers are rechecked. A weapon/model switch requires fresh metadata.
+        pointers are rechecked. A pre-observed weapon can reuse its validated
+        model metadata when its exact generation becomes active.
         """
         fields = ('m_nAnimationAlgorithm','m_nSecondarySkeletonMasterCount',
                   'm_nSerializePoseRecipeAG2ActiveSlot','m_nSerializePoseRecipeVersionAG2')
@@ -526,10 +563,10 @@ class OwnedReader:
 
         def take():
             bound=self.bound_actor(cached['index'],cached['source_wire_handle'])
-            io.require(all(bound[name]==cached[name] for name in
-                           ('pawn_full_handle','active_weapon_full_handle','pawn_entity','weapon_entity')),
+            io.require(all(bound[name]==cached[name] for name in ('pawn_full_handle','pawn_entity')),
                        'Cached actor or active-weapon lifetime changed')
-            poses={role:self.reread_object_pose(cached[role]) for role in ('pawn','weapon')}
+            weapon = self.cached_weapon_pose(cached, bound)
+            poses = dict(pawn=self.reread_object_pose(cached['pawn']), weapon=self.reread_object_pose(weapon))
             graph=pointer(self,bound['pawn_entity']+0x30)+0x510
             values={name:number(self,graph+self._graph_offsets[name],fmt) for name,fmt in
                     zip(fields,('I','i','I','i'))}

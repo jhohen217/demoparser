@@ -2,6 +2,7 @@
 
 import unittest
 
+from .current_capture_2000939.readonly_pose_2000948_v1 import OwnedReader
 from .score_grounded_weapon_switch_v1 import score
 
 
@@ -38,3 +39,25 @@ class GroundedWeaponSwitchScreen(unittest.TestCase):
         self.after[25]['weapon_model'] = 'knife'
         with self.assertRaisesRegex(ValueError, 'weapon model or rig changed'):
             score(self.plan, self.before, self.after)
+
+
+class HeldSwitchPoseCache(unittest.TestCase):
+    def setUp(self):
+        self.outgoing = {'entity': 0x1234}
+        self.incoming = {'entity': 0x2345}
+        self.cached = {
+            'active_weapon_full_handle': 0x12301, 'weapon': self.outgoing,
+            'alternate_weapon': {'full': 0x23503, 'pose': self.incoming},
+        }
+
+    def test_selects_metadata_for_the_exact_active_generation(self):
+        for full, pose in ((0x12301, self.outgoing), (0x23503, self.incoming)):
+            bound = {'active_weapon_full_handle': full, 'weapon_entity': pose['entity']}
+            self.assertIs(OwnedReader.cached_weapon_pose(self.cached, bound), pose)
+
+    def test_refuses_stale_generation_and_rebound_pointer(self):
+        for full, entity in ((0x2b503, self.incoming['entity']), (0x23503, self.outgoing['entity'])):
+            with self.subTest(full=full, entity=entity), self.assertRaisesRegex(ValueError, 'lifetime changed'):
+                OwnedReader.cached_weapon_pose(
+                    self.cached, {'active_weapon_full_handle': full, 'weapon_entity': entity},
+                )

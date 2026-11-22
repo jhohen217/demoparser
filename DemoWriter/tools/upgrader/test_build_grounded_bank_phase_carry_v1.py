@@ -2,7 +2,9 @@ import unittest
 from fractions import Fraction
 
 from .animtask_context_codec_2000943_v1 import decode
-from .build_grounded_bank_phase_carry_v1 import fade_prefixes, grounded_prefix, phase_byte_writes, relaxed_offsets
+from .build_grounded_bank_phase_carry_v1 import (
+    fade_prefixes, grounded_prefix, phase_byte_writes, ramped_rejoin_offsets, relaxed_offsets,
+)
 from .build_phase_carry_window_v1 import shifted
 from .build_r22_running_phase_carry_probe_v1 import read_recipe
 from .current_capture_2000938.destination_dockcase_v1 import document
@@ -87,6 +89,20 @@ class GroundedBankPhaseCarryTests(unittest.TestCase):
     def test_relaxation_refuses_a_second_restart_inside_the_window(self):
         with self.assertRaisesRegex(ValueError, 'advancing recorded phase'):
             relaxed_offsets([1024, 2048, 1024], 11367)
+
+    def test_ramped_rejoin_lands_at_zero_before_the_action_within_cadence(self):
+        phases = [(60000+1300*i) % 65536 for i in range(73)]
+        for offset in (20696, -20696):
+            with self.subTest(offset=offset):
+                samples, distance = ramped_rejoin_offsets(phases, offset, 4)
+                self.assertEqual(distance, 93600)
+                self.assertEqual((samples[0], samples[-1]), (offset, 0))
+                self.assertTrue(all(abs(b-a) <= 325 for a, b in zip(samples, samples[1:])))
+                self.assertTrue(all(abs(a) >= abs(b) for a, b in zip(samples, samples[1:])))
+                self.assertLess(abs(samples[1]-samples[0]), abs(samples[20]-samples[19]))
+                self.assertLess(abs(samples[-1]-samples[-2]), abs(samples[20]-samples[19]))
+        with self.assertRaisesRegex(ValueError, 'exceeds the cadence bound'):
+            ramped_rejoin_offsets(phases[:55], 20696, 4)
 
     def test_lower_cadence_bound_needs_more_phase_travel(self):
         phases = [(60000+1280*i) % 65536 for i in range(110)]

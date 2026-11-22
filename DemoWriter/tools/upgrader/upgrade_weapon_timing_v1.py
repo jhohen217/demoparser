@@ -15,6 +15,7 @@ from . import extract_legacy_action_intents_v1 as intents_builder
 from . import extract_legacy_timing_signals_v1 as signals_builder
 from . import external_cs2_upgrader_v1 as external
 from . import reapply_verified_body_phase_v1 as body_phase
+from . import reapply_verified_weapon_switch_v1 as body_switch
 from .current_capture_2000938 import destination_dockcase_v1 as io
 from .current_toolset_v1 import Toolset
 from .demo_file_io_v1 import pin_demo
@@ -73,6 +74,8 @@ def main(argv=None):
                         help='Resume from verified timing output with its original base and trace')
     parser.add_argument('--body-composition', type=Path,
                         help='Reapply verified body phase repairs for the same source and conversion base')
+    parser.add_argument('--body-switch-repair', type=Path, nargs=2, metavar=('BUILD', 'NATIVE'),
+                        help='Reapply a paired native-tested gait repair for the same source and body recipes')
     parser.add_argument('--native-playback-evidence', type=Path, nargs=2, metavar=('RESULT', 'SEEK_PLAN'),
                         help='Verify retained native playback and exact seeks against the final output')
     parser.add_argument('--resource-bank', type=Path, help='Installed animation cache for fresh timing extraction')
@@ -221,6 +224,17 @@ def main(argv=None):
                        and applied['events_preserved'] == result['original_event_count']
                        and io.pin(phase_ref['path']) == phase_ref, 'Body phase input or events differ')
             receipt['timing_output'] = output
+            output = applied['output']
+        if args.body_switch_repair:
+            build, native = args.body_switch_repair
+            switch = args.out/'body-switch'
+            _, applied = invoke('body-switch', body_switch.main, [
+                '--build', str(build), '--native', str(native), '--source', source['path'],
+                '--receiver', output['path'], '--out', str(switch),
+            ], switch/'receipt.json')
+            io.require(applied['input'] == output and applied['source'] == source
+                       and applied['events_preserved'] == result['original_event_count'],
+                       'Weapon switch input or events differ')
             output = applied['output']
         receipt['stage'] = 'verify'
         save()

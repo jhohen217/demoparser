@@ -54,6 +54,36 @@ def relaxed_offsets(phases, offset, cadence_denominator=DEFAULT_CADENCE_DENOMINA
     return offsets, horizon
 
 
+def ramped_rejoin_offsets(phases, offset, cadence_denominator, *, ramp_phase_counts=8192):
+    """Ease a bounded correction in and out over the phase available before an action."""
+    half_cycle = PHASE_CYCLE // 2
+    signed = (offset + half_cycle) % PHASE_CYCLE - half_cycle
+    strides = [(b-a) % PHASE_CYCLE for a, b in zip(phases, phases[1:])]
+    distance = sum(strides)
+    io.require(signed and type(cadence_denominator) is int and cadence_denominator >= 3
+               and type(ramp_phase_counts) is int and ramp_phase_counts > 0 and distance >= 2*ramp_phase_counts and
+               all(0 < step < 2048 for step in strides), 'Continuous pre-switch phase travel required')
+    area = distance-ramp_phase_counts
+    io.require(abs(signed)*cadence_denominator <= area, 'Pre-switch rejoin exceeds the cadence bound')
+
+    travelled = 0
+    offsets = [signed]
+    for stride in strides:
+        travelled += stride
+        if travelled < ramp_phase_counts:
+            integrated = Fraction(travelled**2, 2*ramp_phase_counts)
+        elif distance-travelled < ramp_phase_counts:
+            integrated = area-Fraction((distance-travelled)**2, 2*ramp_phase_counts)
+        else:
+            integrated = travelled-Fraction(ramp_phase_counts, 2)
+        correction = round(signed * (1-integrated/area))
+        io.require((offsets[-1]-correction)*signed >= 0 and
+                   abs(offsets[-1]-correction) <= (stride+cadence_denominator-1)//cadence_denominator,
+                   'Rounded pre-switch correction exceeds the cadence bound')
+        offsets.append(correction)
+    return offsets, distance
+
+
 def phase_byte_writes(original, edited, previously_changed):
     """Restore any resident byte that was edited on the preceding publication."""
     changed = {index for index, (before, after) in enumerate(zip(original, edited, strict=True))
@@ -259,9 +289,12 @@ def publications(rows, recipes, prefixes, offsets, *, edge, edit_stop, class_id,
 def build(args):
     first, stop, pawn = args.first, args.stop, args.pawn
     braking_study = getattr(args, 'braking_study', None)
+    pre_switch = getattr(args, 'rejoin_before_weapon_switch', False)
     fresh_directory(args.out)
     io.require(not braking_study or (args.until_fade and args.phase_plan and args.source_cycle_proof),
                'A braking study requires a source-confirmed fixed carry and authored release')
+    io.require(not pre_switch or (args.relax_phase and args.phase_plan and args.source_cycle_proof),
+               'Pre-switch rejoin requires a source-confirmed relaxed carry')
     extent = FADE_LOOKAHEAD if args.until_fade else LOOKAHEAD
     io.require(3 <= first < stop <= first+extent and 0 < pawn < 16384, 'One bounded grounded window required')
     parent, writer = pin_demo(args.demo), io.pin(args.writer)
@@ -309,6 +342,7 @@ def build(args):
                and all(r['life_state'] == '0'
                        and int(r['active_weapon_handle']) == held_at(weapon, int(r['tick']), handoff)
                        and int(r['flags']) & 1 for r in rows), 'Exact dense grounded held window required')
+    io.require(not pre_switch or handoff, 'Pre-switch rejoin requires an admitted weapon switch')
     recipes = [read_recipe(row, mapping) for row in rows]
     _, final_clips = recipes[-1]
     planted_end = (final_clips.get(0, '').startswith('planted_')
@@ -342,12 +376,19 @@ def build(args):
     relaxation = None
     edit_stop = stop
     if args.relax_phase:
-        offsets, horizon = relaxed_offsets(phases[2:], offset, args.cadence_denominator)
+        if pre_switch:
+            release = handoff['tick']-2
+            offsets, horizon = ramped_rejoin_offsets(phases[2:release-first+3], offset, args.cadence_denominator)
+            offsets += [0]*(len(phases)-2-len(offsets))
+        else:
+            offsets, horizon = relaxed_offsets(phases[2:], offset, args.cadence_denominator)
         io.require(offsets[-1] == 0, 'Correction must rejoin the recorded phase in the grounded window')
         edit_stop = first + offsets.index(0)
         relaxation = dict(horizon_phase_counts=horizon, first_recorded_phase_tick=edit_stop,
                           peak_cadence_adjustment_numerator=1,
                           peak_cadence_adjustment_denominator=args.cadence_denominator)
+        if pre_switch:
+            relaxation.update(rejoin_before_weapon_switch=True, ramp_phase_counts=8192, deadline=release)
     braking, braking_path, braking_offsets, final_braking_extra = None, {}, {}, 0
     if braking_study:
         braking_path, braking_offsets, final_braking_extra, braking = prepare_braking(
@@ -409,6 +450,8 @@ def main(argv=None):
     parser.add_argument('--cadence-denominator', type=int, default=DEFAULT_CADENCE_DENOMINATOR,
                         help='The maximum correction rate as a reciprocal fraction of the recorded phase stride')
     parser.add_argument('--phase-plan', type=Path)
+    parser.add_argument('--rejoin-before-weapon-switch', action='store_true',
+                        help='Use a bounded ramp to restore recorded phase before the admitted switch')
     parser.add_argument('--source-cycle-proof', type=Path,
                         help='Require the exact original cycle to advance through the converted reset')
     parser.add_argument('--braking-study', type=Path, help='Use a matched stock braking study inside a fixed carry')

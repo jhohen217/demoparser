@@ -21,7 +21,7 @@ class PublicWeaponTiming(unittest.TestCase):
         result = invoke('--help')
         self.assertEqual(result.returncode, 0, result.stderr)
         for option in ('--base-receipt', '--timing-trace', '--timing-receipt', '--body-composition',
-                       '--native-playback-evidence',
+                       '--body-switch-repair', '--native-playback-evidence',
                        '--resource-bank', '--vrf-library', '--ssg08-calibration',
                        '--economy-opening-evidence', '--armored-knife-contact-evidence',
                        '--primary-knife-attack-evidence'):

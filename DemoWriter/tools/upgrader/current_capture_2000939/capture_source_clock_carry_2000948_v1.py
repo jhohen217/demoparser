@@ -105,7 +105,7 @@ def prepare(args):
                    edit['original'] == source and edit['source_cycle']['proof'] == clock_ref and
                    (edit['pawn'], edit['serial'], edit['weapon'], edit['first'], edit['restored_publication']) ==
                    (pawn, observation['serial'], handle, first, stop) and
-                   first < observed['tick'] < stop and not checkpoints,
+                   first < observed['tick'] <= end-2 and not checkpoints,
                    'Exact audited grounded switch and ordinary packets required')
         replacement = signals['weapon_generations'][str(observed['weapon'])]
         io.require((replacement['entity'] | (replacement['serial'] << 14)) == observed['weapon'] != handle,
@@ -166,6 +166,7 @@ def observe(args):
                plan['point'] in base_doc['points'] and base_doc['candidate'] == plan['parent'],
                'Exact paired independent probe required')
     deps = [args.plan, base]
+    switch = plan.get('weapon_switch')
     checkpoints = plan.get('ordered_checkpoints', [])
     seek_points = plan.get('checkpoint_probes', []) if args.checkpoint_seeks else []
     io.require(not args.checkpoint_seeks or (args.edit and checkpoints and seek_points),
@@ -178,7 +179,7 @@ def observe(args):
                    edit['checks']['all_target_bytes_slots_topologies_resident_verified'] and
                    edit['checks']['untouched_frames_byte_exact'] and edit['checks']['non_entity_messages_equal'] and
                    edit['checks']['events_preserved'] == 19885, 'Exact audited paired candidate required')
-        if switch := plan.get('weapon_switch'):
+        if switch:
             io.require(switch['edit'] == edit_ref and
                        all(switch[k] == edit['weapon_switch'][k] for k in ('tick', 'weapon', 'source_cycle')),
                        'Weapon-switch probe differs from the audited candidate')
@@ -208,6 +209,10 @@ def observe(args):
                '--seek-timescale', '.01', '--weapon-identity', '--paired-owner-inventory',
                '--observer-modes', '3', '--fps-limit', '30', '--observer-preroll-ticks', '2', '--out', str(args.out)]
     readers = {'identity': weapon_identity}
+    prepare_running_actor = None
+    if switch:
+        def prepare_running_actor(reader, index, handle):
+            return reader.prime_held_switch(index, handle, switch['weapon'])
     if seek_points:
         from .capture_stock_recipe_version_ab_2000948_v1 import current_wire
         options += ['--task-wire-state', '--task-wire-data', '--probe-ticks', *(str(p['tick']) for p in seek_points)]
@@ -224,7 +229,8 @@ def observe(args):
         options, reader_class=OwnedReader,
         observer_validator=validate_observer_modes, capture_family='2000948', adapter_source=Path(__file__),
         adapter_dependencies=deps, task_readers=readers, console_control=Control(1),
-        exact_seek_waiter=wait_exact_seek, preroll_runner=advance_followed)
+        exact_seek_waiter=wait_exact_seek, preroll_runner=advance_followed,
+        prepare_running_actor=prepare_running_actor)
 
 
 def main():
