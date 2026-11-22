@@ -1,7 +1,7 @@
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 
 from .build_viewmodel_draw_timing_v1 import pack_tree
 from .build_legacy_timing_trace_v1 import append_span,feature_gap,error_code,knife_cooldown_without_fire,body_action_snapshot
@@ -13,6 +13,7 @@ from .legacy_clipped_awp_scope_v1 import settled_unscoped
 from .legacy_action_return_switch_v1 import retarget_fire_return
 from .legacy_cross_slot_gun_drop_v1 import MODE as GUN_DROP_MODE, cross_slot_gun_drop_sequence_type
 from .legacy_detached_equipment_v1 import C4_MODE, SMOKE_CONTINUE, SMOKE_RESTART, c4_drop_events, departure_mode
+from .legacy_deleted_grenade_switch_v1 import MODE as DELETED_GRENADE_MODE, deleted_grenade_switch_sequence_type
 from .legacy_knife_contact_policy_v1 import measured_armored_primary
 from .legacy_owned_switch_v1 import flash_pin_cancel
 from .legacy_round_replacement_v1 import RoundReplacement, qualified_spawn, round_pickups
@@ -23,6 +24,27 @@ from .source_action_timing_v1 import LinearClipTransitionClock
 
 
 class LegacyTimingTraceTests(unittest.TestCase):
+    def test_deleted_grenade_restart_requires_the_measured_throw_and_successor(self):
+        class Base:
+            _outgoing = Mock(return_value=(b'base', 'fallback'))
+
+        class Deploy:
+            def __init__(self, bank, weapon, *, first_tick, interval, action_scale):
+                self.seed = (weapon, first_tick)
+
+            def advance(self, tick, *, strength):
+                return dict(payload=(self.seed, tick, strength))
+
+        sequence = deleted_grenade_switch_sequence_type(Base)()
+        sequence.bank, sequence.weapon, sequence.kind = None, 'weapon_hegrenade', 'grenade'
+        sequence.interval, sequence.scale, sequence.last = 1/64, 1, dict(phase='throw')
+        sequence.clock = Deploy(None, 'weapon_hegrenade', first_tick=1, interval=1/64, action_scale=1)
+        with patch('tools.upgrader.legacy_deleted_grenade_switch_v1.GrenadeTimingClock', Deploy):
+            args = (7, 'grenade', 'deleted_predecessor', 70, 1, 'weapon_flashbang')
+            self.assertEqual(sequence._outgoing(*args), ((('weapon_hegrenade', 7), 7, 1), DELETED_GRENADE_MODE))
+            self.assertEqual(sequence._outgoing(*args[:-1], 'weapon_decoy'), (b'base', 'fallback'))
+            self.assertEqual(sequence._outgoing(7, 'grenade', 'owned', 70, 1, 'weapon_flashbang'), (b'base', 'fallback'))
+
     def test_owned_fire_return_blends_to_draw_at_next_progress_and_finishes(self):
         step = 1/64
         active = LinearClipTransitionClock(first_tick=10, source_duration=.5, target_duration=0,
