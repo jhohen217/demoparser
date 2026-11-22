@@ -45,6 +45,29 @@ class GroundedPhasePlanTests(unittest.TestCase):
         self.assertEqual(result['barrier'], 'pose_gap')
 
     @patch.object(plan, 'read_recipe', side_effect=recipe)
+    @patch.object(plan, 'grounded_prefix', side_effect=prefix)
+    def test_relaxed_plan_can_cross_one_stable_weapon_switch(self, _prefix, _recipe):
+        fixture = window()
+        for row in fixture['rows'][42:]:
+            row['active_weapon_handle'] = '908'
+        mapping = Mock(context=lambda _: {})
+        rejected = plan.observe(fixture, mapping)
+        self.assertEqual(rejected['disposition'], 'insufficient_grounded_phase')
+        result = plan.observe(fixture, mapping, allow_weapon_switch=True)
+        self.assertEqual(result['rejoin'], 160)
+        self.assertEqual(result['weapon_switch'], {'tick': 140, 'weapon': 908})
+        for value in ('439', '4294967295'):
+            with self.subTest(second_weapon=value):
+                fixture['rows'][52]['active_weapon_handle'] = value
+                rejected = plan.observe(fixture, mapping, allow_weapon_switch=True)
+                self.assertEqual(rejected['disposition'], 'insufficient_grounded_phase')
+
+    def test_source_cycle_must_advance_through_the_weapon_switch(self):
+        self.assertTrue(plan.continuous_handoff_cycle([.94, .96, .98, 0, .02, .04, .06]))
+        for phase in (.98, .3, None):
+            self.assertFalse(plan.continuous_handoff_cycle([.94, .96, .98, phase, .02, .04, .06]))
+
+    @patch.object(plan, 'read_recipe', side_effect=recipe)
     def test_fade_requires_a_decoded_grounded_terminal_recipe(self, _recipe):
         fixture = window()
         fixture['rows'] = fixture['rows'][:6]

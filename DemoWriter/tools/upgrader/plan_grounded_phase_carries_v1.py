@@ -4,9 +4,12 @@ import argparse
 from collections import Counter, defaultdict
 import json
 from pathlib import Path
+from statistics import median
 
+from .audit_legacy_locomotion_clock_v1 import PHASE, scalar as animation_scalar
+from .audit_source_cycle_edges_v1 import clean_packets
 from .build_grounded_bank_phase_carry_v1 import (
-    DEFAULT_CADENCE_DENOMINATOR, carried_prefix, fade_prefixes, grounded_prefix, relaxed_offsets,
+    DEFAULT_CADENCE_DENOMINATOR, carried_prefix, fade_prefixes, grounded_prefix, held_at, relaxed_offsets,
 )
 from .build_r22_running_phase_carry_probe_v1 import read_recipe
 from .collect_grounded_phase_windows_v1 import FADE_LOOKAHEAD, LOOKAHEAD, pose_row, steady_source_edge
@@ -22,20 +25,24 @@ from .task_resource_index_map_v2 import DEFAULT_PROFILE, ResourceIndexMap
 
 
 def observe(window, mapping, cadence_denominator=DEFAULT_CADENCE_DENOMINATOR, *, until_fade=False,
-            lookahead=LOOKAHEAD, hold_through=None):
+            lookahead=LOOKAHEAD, hold_through=None, allow_weapon_switch=False):
     edge, rows = window['edge'], window['rows']
     first = edge['tick']
     outcome = dict(pawn=edge['pawn'], serial=edge['serial'], first=first, weapon=edge['source_active_weapon'],
                    bank_pair=edge['banks'])
     context = dict(mapping.context(2), recipe_version=2)
     phases, directions, recipes = [], [], []
+    handoff = None
     barrier = 'lookahead_exhausted'
     for expected, row in zip(range(first-2, first+lookahead+1), rows):
         if row['tick'] != expected:
             barrier = 'pose_gap'
             break
+        weapon = int(row['active_weapon_handle'] or 0)
+        changed_weapon = weapon != held_at(outcome['weapon'], expected, handoff)
         if (row['life_state'] != '0' or not (int(row['flags'] or 0) & 1)
-                or int(row['active_weapon_handle'] or 0) != edge['source_active_weapon']):
+                or (changed_weapon and not (allow_weapon_switch and not until_fade
+                                             and handoff is None and expected > first and 0 < weapon < 0xffffffff))):
             barrier = 'ground_or_weapon_changed'
             break
         if row['payload'] is None or not row['topology']:
@@ -59,8 +66,14 @@ def observe(window, mapping, cadence_denominator=DEFAULT_CADENCE_DENOMINATOR, *,
         if expected > first and not 0 < (phase-phases[-1]) % 65536 < 2048:
             barrier = 'additional_phase_discontinuity'
             break
+        current_directions = [direction for direction, _ in roles]
+        if changed_weapon:
+            if current_directions != directions[-1]:
+                barrier = 'locomotion_roles_changed_at_weapon_switch'
+                break
+            handoff = dict(tick=expected, weapon=weapon)
         phases.append(phase)
-        directions.append([direction for direction, _ in roles])
+        directions.append(current_directions)
     if len(phases) < 3:
         return dict(outcome, disposition='unverified_bank_restart', barrier=barrier, observed=len(phases))
     stride = (phases[1]-phases[0]) % 65536
@@ -97,6 +110,10 @@ def observe(window, mapping, cadence_denominator=DEFAULT_CADENCE_DENOMINATOR, *,
     if offsets[-1]:
         return dict(result, disposition='insufficient_grounded_phase')
     stop = first + offsets.index(0)
+    if handoff and handoff['tick'] <= stop:
+        if handoff['tick'] + 3 > stop:
+            return dict(result, disposition='insufficient_weapon_switch_readback')
+        result['weapon_switch'] = handoff
     return dict(result, disposition='shape_candidate', rejoin=stop, changed_ticks=stop-first)
 
 
@@ -133,12 +150,22 @@ def audit_fields(tools, demo, paths, rows, out, role):
         key = row['tick'], row['entity_id'], row['serial']
         name = mapping[tuple(row['field_path'])]
         raw = row['value']
+        value = None
+        if raw != '<absent/default>':
+            value = animation_scalar(raw, 'F32', float) if name == 'legacy_cycle' else scalar(raw)
         io.require(key in requested and row['class_id']==class_id
-                   and (name not in values[key] or values[key][name]==raw),
+                   and (name not in values[key] or values[key][name]==value),
                    'Unexpected or ambiguous exact-generation readback')
-        values[key][name] = raw
-    return {key:{name:None if value=='<absent/default>' else scalar(value) for name,value in fields.items()}
-            for key,fields in values.items()}, io.pin(query)
+        values[key][name] = value
+    return values, io.pin(query)
+
+
+def continuous_handoff_cycle(phases):
+    if len(phases) != 7 or not all(phase is not None and 0 <= phase < 1 for phase in phases):
+        return False
+    deltas = [(b-a) % 1 for a,b in zip(phases, phases[1:])]
+    neighbor = median(deltas[:2] + deltas[3:])
+    return all(0 < d <= .05 and neighbor/2 <= d <= neighbor*2 for d in deltas)
 
 
 def confirm_source(tools, schemareader, collection, results, out):
@@ -148,6 +175,10 @@ def confirm_source(tools, schemareader, collection, results, out):
     names = ('m_fFlags','m_hActiveWeapon','m_lifeState','m_iHealth')
     original = collection['source']
     source_paths = serializer_paths(schemareader['path'], original['path'], 'CCSPlayerPawn', names)
+    with_handoff = any('weapon_switch' in row for row in shaped)
+    clean = clean_packets(original['path']) if with_handoff else None
+    if with_handoff:
+        source_paths['legacy_cycle'] = list(PHASE)
     source, source_ref = audit_fields(tools, original, source_paths, shaped, out, 'source')
     converted, version_ref = audit_fields(tools, collection['demo'], {'version':[9,35]}, shaped, out, 'converted')
     for row in shaped:
@@ -157,13 +188,21 @@ def confirm_source(tools, schemareader, collection, results, out):
             row['disposition'] = 'converted_version_or_lifetime_unverified'
             continue
         matches = []
+        handoff = row.get('weapon_switch')
         for key in keys:
             state = source.get(key,{})
-            matches.append(set(state)==set(names) and all(state[name] is not None for name in names)
-                           and state['m_fFlags']&1 and state['m_hActiveWeapon']==row['weapon']
+            matches.append(all(state.get(name) is not None for name in names)
+                           and state['m_fFlags']&1 and state['m_hActiveWeapon']==held_at(row['weapon'], key[0], handoff)
                            and state['m_lifeState']==0 and state['m_iHealth']>0)
         row['disposition'] = 'source_confirmed' if all(matches) else 'source_ground_or_weapon_unverified'
         row['source_verified_ticks'] = sum(bool(ok) for ok in matches)
+        if handoff and all(matches):
+            labels = range(handoff['tick']-3, handoff['tick']+4)
+            cycles = [source.get((tick,row['pawn'],row['serial']),{}).get('legacy_cycle') for tick in labels]
+            if not all(tick in clean for tick in ticks) or not continuous_handoff_cycle(cycles):
+                row['disposition'] = 'source_weapon_switch_cycle_unverified'
+            else:
+                handoff['source_cycle'] = cycles
     return dict(source=source_ref, converted=version_ref)
 
 
@@ -174,11 +213,15 @@ def main(argv=None):
     parser.add_argument('--cadence-denominator', type=int, default=DEFAULT_CADENCE_DENOMINATOR,
                         help='The maximum correction rate as a reciprocal fraction of the recorded phase stride')
     parser.add_argument('--until-fade', action='store_true', help='Find a decoded, source-confirmed authored release')
+    parser.add_argument('--allow-weapon-switch', action='store_true',
+                        help='Allow one source-confirmed switch with continuous grounded locomotion')
     parser.add_argument('--slowdown-study',type=Path,
                         help='Hold recorded cadence through the matched source walk transition')
     parser.add_argument('--lookahead',type=int,choices=(LOOKAHEAD,FADE_LOOKAHEAD),
                         help='Use a bounded extent already present in the source projection')
     args = parser.parse_args(argv)
+    if args.allow_weapon_switch and args.until_fade:
+        parser.error('--allow-weapon-switch requires a relaxed rejoin')
     io.require(args.cadence_denominator >= 3, 'Cadence bound of one third or less required')
     fresh_directory(args.out)
     collection_ref, collection = document(args.windows)
@@ -210,7 +253,8 @@ def main(argv=None):
         only, = matches
         windows = [only]
     results = [observe(window, mapping, args.cadence_denominator, until_fade=args.until_fade,
-                       lookahead=lookahead,hold_through=hold_through) for window in windows]
+                       lookahead=lookahead,hold_through=hold_through,
+                       allow_weapon_switch=args.allow_weapon_switch) for window in windows]
     args.out.mkdir()
     queries = confirm_source(tools, schemareader, collection, results, args.out)
     tools.check_unchanged()

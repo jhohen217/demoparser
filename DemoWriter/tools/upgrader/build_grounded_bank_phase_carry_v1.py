@@ -132,6 +132,10 @@ def carried_prefix(recipe, clips, context):
         return fading_prefix(recipe, clips, context)
 
 
+def held_at(weapon, tick, handoff):
+    return handoff['weapon'] if handoff and tick >= handoff['tick'] else weapon
+
+
 def fade_prefixes(recipes, context):
     """Carry to a verified fade-out, with the terminal recipe left unedited."""
     prefixes, fade = [], []
@@ -167,11 +171,22 @@ def planned_rows(path, parent, witness_ref, edge, stop, cadence_denominator, *, 
     accepted, = [item for item in plan['rows'] if item['disposition']=='source_confirmed'
                  and (item['pawn'],item['serial'],item['first'])==(edge['pawn'],edge['serial'],edge['tick'])]
     io.require(accepted['rejoin']==stop, 'Requested end differs from confirmed release')
+    handoff = accepted.get('weapon_switch')
+    if handoff:
+        from . import plan_grounded_phase_carries_v1 as planner
+        io.require(plan['producer'] == io.pin(planner.__file__) and not until_fade
+                   and edge['tick'] < handoff['tick'] <= stop-3 and 0 < handoff['weapon'] < 0xffffffff
+                   and handoff['weapon'] != edge['source_active_weapon']
+                   and accepted['source_verified_ticks'] == stop-edge['tick']+3
+                   and len(handoff['source_cycle']) == 7
+                   and planner.continuous_handoff_cycle(handoff['source_cycle']),
+                   'Reviewed source-confirmed grounded weapon switch required')
     collection_ref, collection = document(plan['collection']['path'])
     io.require(collection_ref==plan['collection'] and collection['demo']==parent
                and collection['source_witness']==witness_ref, 'Exact projected pose windows required')
     window, = [item for item in collection['windows'] if item['edge']==edge]
-    return [pose_row(row) for row in window['rows'] if edge['tick']-2<=row['tick']<=stop], [plan_ref,collection_ref]
+    return ([pose_row(row) for row in window['rows'] if edge['tick']-2<=row['tick']<=stop],
+            [plan_ref,collection_ref], handoff)
 
 
 def source_cycle_admission(path, witness_ref, witness, edge):
@@ -276,11 +291,13 @@ def build(args):
         admission.append(proof_ref)
         source_cycle = dict(proof=proof_ref, observation=observation)
     args.out.mkdir()
+    handoff = None
     if args.phase_plan:
         io.require(args.relax_phase or args.until_fade, 'A phase plan supplies a relaxed correction or authored release')
-        rows, plan_admission = planned_rows(args.phase_plan, parent, witness_ref, edge, stop,
-                                            args.cadence_denominator, until_fade=args.until_fade)
+        rows, plan_admission, handoff = planned_rows(args.phase_plan, parent, witness_ref, edge, stop,
+                                                     args.cadence_denominator, until_fade=args.until_fade)
         admission.extend(plan_admission)
+        io.require(not handoff or source_cycle, 'Grounded weapon switch requires source cycle evidence at entry')
     else:
         export = args.out/'temporary-pose.csv'
         subprocess.run([str(tools.tool('demo-writer')), 'pose', parent['path'], '--entity', str(pawn),
@@ -289,7 +306,8 @@ def build(args):
         with export.open(newline='', encoding='utf8') as stream:
             rows = list(csv.DictReader(stream))
     io.require([int(r['tick']) for r in rows] == list(range(first-2, stop+1))
-               and all(r['life_state'] == '0' and int(r['active_weapon_handle']) == weapon
+               and all(r['life_state'] == '0'
+                       and int(r['active_weapon_handle']) == held_at(weapon, int(r['tick']), handoff)
                        and int(r['flags']) & 1 for r in rows), 'Exact dense grounded held window required')
     recipes = [read_recipe(row, mapping) for row in rows]
     _, final_clips = recipes[-1]
@@ -315,6 +333,10 @@ def build(args):
         admission.extend([schemareader, *queries.values()])
     else:
         prefixes = [grounded_prefix(parsed, clips, context) for parsed, clips in sampled_recipes]
+    if handoff:
+        index = handoff['tick']-first+2
+        io.require(prefixes[index-1][1] == prefixes[index][1],
+                   'Grounded locomotion roles changed at the held switch')
     phases, stride, offset = carry_clock(prefixes, edge)
     offsets = [offset] * (stop-first)
     relaxation = None
@@ -365,6 +387,8 @@ def build(args):
         result['checkpoints'] = checkpoint_ticks
     if source_cycle is not None:
         result['source_cycle'] = source_cycle
+    if handoff:
+        result['weapon_switch'] = handoff
     if braking is not None:
         result['braking'] = braking
     with (args.out/'result.json').open('x', encoding='utf8', newline='\n') as stream:
