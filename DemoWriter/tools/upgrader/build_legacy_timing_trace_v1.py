@@ -22,6 +22,8 @@ from .extract_legacy_timing_signals_v1 import role,SOURCE_TIMING_JSON_LIMIT
 from .installed_item_models_v1 import item_models
 from .legacy_ready_gun_seed_v1 import ready_gun_seed
 from . import legacy_ak_draw_drop_v1 as ak_draw_drop
+from . import legacy_awp_scope_return_v1 as awp_scope_return
+from . import legacy_deagle_reload_v1 as deagle_reload
 from . import legacy_draw_reload_v1 as draw_reload
 from . import legacy_aug_timing_v1 as aug_timing
 from . import legacy_primary_knife_clock_v1 as legacy_knife_clock
@@ -79,10 +81,15 @@ def trace_producer_matches(ref):
         sha256='264E908AF47ADD208C1BFD1BFD5A2EC578F6E0D2D081B7279E414E2AF8B0C673')
     before_knife_idle_switches=dict(current,bytes=47509,
         sha256='D637949C98950DC9C413D12D5AD743E2CE78D1BAF6FC7D6E18C6C5B7862348C5')
+    before_deagle_reload=dict(current,bytes=48180,
+        sha256='DCD3F911058891032DF26FB51D984C4C950DE5336006D75FCFF537FB6BAA1D33')
+    before_awp_scope_return=dict(current,bytes=49006,
+        sha256='D09A862D0631065189F19C8152A4E2991CA1B95FA3627DAB148B1692F0674121')
     return ref in (current,before_ssg08,before_economy_opening,before_armored_contacts,
                    before_proof_driven_contacts,before_primary_attacks,before_legacy_knife_clocks,
                    before_glock_timing,before_draw_reload,before_shared_draw_reload,before_aug_scope,
-                   before_burst_redraw,before_ak_drop_he_reload,before_knife_contacts,before_knife_idle_switches)
+                   before_burst_redraw,before_ak_drop_he_reload,before_knife_contacts,before_knife_idle_switches,
+                   before_deagle_reload,before_awp_scope_return)
 
 
 def append_span(spans,tick,status,reason):
@@ -203,6 +210,7 @@ def main(argv=None):
     glock_burst_redraws = []
     draw_reloads = []
     aug_scope_edges = []
+    awp_return_scope_edges = []
     ak_draw_drops = []
     he_reload_noops = []
     knife_idle_switches = []
@@ -473,6 +481,7 @@ def main(argv=None):
                             sequence.armored_contact=armored_item
                         if primary_profiles:
                             sequence.primary_attack=primary_attack
+                        prior_phase = sequence.last['phase'] if sequence.last is not None else None
                         if (legacy_viewmodel_supported and weapon in draw_reload.WEAPONS and action == 'reload'
                                 and not changed and previous is not None and not scope_input
                                 and tick in observed and tick-1 in observed and sequence.clock is not None
@@ -515,8 +524,15 @@ def main(argv=None):
                     reason='gameplay_timestamp';examples.setdefault(reason,str(error));sequence=None
             if status=='built_pending_native':
                 try:
+                    awp_return_scope = False
                     if scope_input and not use_aug and row['phase']not in('idle','draw_return') and not row.get('ssg08_scope_interrupted'):
-                        raise ValueError('Scope input interrupts unqualified source phase: '+row['phase'])
+                        awp_return_scope = (legacy_viewmodel_supported and weapon == awp_scope_return.WEAPON
+                            and row['phase'] == 'return' and awp_scope_return.first_zoom_during_return(
+                                previous['weapon'],fields,previous['pawn'],pawn,prior_phase=prior_phase,
+                                return_from=sequence.clock.return_from,
+                                zoom_event=any(event['kind']=='weapon_zoom' for event in matches)))
+                        if not awp_return_scope:
+                            raise ValueError('Scope input interrupts unqualified source phase: '+row['phase'])
                     if spawn_seed:
                         timestamps[state['handle']]=spawn_seed['timestamp']
                         spawn_seeds.append(dict(spawn_seed,pawn=actor['pawn'],first_observed=tick))
@@ -539,6 +555,11 @@ def main(argv=None):
                             source_reload = legacy_reload_start(fields,previous['weapon'] or {},
                                 server_tick=signals['origin']+tick,interval=signals['interval'],
                                 rule=reload_profile['weapons'].get(weapon))
+                            if legacy_viewmodel_supported and weapon == deagle_reload.WEAPON:
+                                source_reload = deagle_reload.settled_reload_start(
+                                    fields, previous['weapon'] or {}, server_tick=signals['origin']+tick,
+                                    interval=signals['interval'], prior_phase=prior_phase,
+                                    reload_event=any(event['kind']=='weapon_reload' for event in matches))
                         if source_reload is not None:
                             timestamps[state['handle']]=source_reload
                             legacy_reload_starts.append(dict(pawn=actor['pawn'],weapon=weapon,tick=tick,timestamp=source_reload))
@@ -549,6 +570,10 @@ def main(argv=None):
                         if use_aug and scope_input:
                             aug_scope_edges.append(dict(pawn=actor['pawn'],tick=tick,handle=state['handle'],
                                 scoped=aug_scoped,timestamp=timestamps[state['handle']]))
+                        if awp_return_scope:
+                            awp_return_scope_edges.append(dict(pawn=actor['pawn'],tick=tick,handle=state['handle'],
+                                after=sequence.clock.return_from,return_age=tick-sequence.clock.clock.first,
+                                timestamp=timestamps[state['handle']]))
                 except(ValueError,KeyError)as error:
                     reason='gameplay_timestamp';examples.setdefault(reason,str(error));status='gap';sequence=None
             if status=='built_pending_native':
@@ -666,11 +691,12 @@ def main(argv=None):
         result['glock_burst_redraws'] = glock_burst_redraws
         result['draw_reloads'] = draw_reloads
         result['aug_scope_edges'] = aug_scope_edges
+        result['awp_return_scope_edges'] = awp_return_scope_edges
         result['ak_draw_drops'] = ak_draw_drops
         result['he_reload_noops'] = he_reload_noops
         result['knife_idle_switches'] = knife_idle_switches
         result['clock_sources'].extend(io.pin(module.__file__) for module in
-            (legacy_glock,draw_reload,aug_timing,ak_draw_drop,knife_idle_switch))
+            (legacy_glock,draw_reload,aug_timing,ak_draw_drop,knife_idle_switch,deagle_reload,awp_scope_return))
     (args.out/'trace.json').write_text(json.dumps(result,indent=2)+'\n')
     print(json.dumps(dict(counts=dict(totals),gap_reasons=dict(reasons),gap_examples=examples)))
 

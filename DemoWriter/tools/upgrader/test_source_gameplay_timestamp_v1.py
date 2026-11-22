@@ -1,5 +1,6 @@
 import unittest
 
+from .legacy_deagle_reload_v1 import settled_reload_start
 from .source_gameplay_timestamp_v1 import legacy_reload_start, state_timestamp
 
 
@@ -81,6 +82,19 @@ class SourceGameplayTimestampTests(unittest.TestCase):
         for key, mismatch in (('m_nNextSecondaryAttackTick', 18455), ('m_flSeqStartTime', 286.18),
                               ('m_iItemDefinitionIndex', 9)):
             self.assertIsNone(legacy_reload_start(dict(fields, **{key: mismatch}), previous, **args))
+
+    def test_legacy_deagle_uses_the_settled_source_reload_clock(self):
+        previous = dict(m_iItemDefinitionIndex=1, m_iClip1=2, m_bInReload=False, m_fLastShotTime=395.1631)
+        current = dict(previous, m_bInReload=True, m_flSeqStartTime=407.28125,
+                       m_nNextPrimaryAttackTick=26208, m_flNextPrimaryAttackTickRatio=.93333435,
+                       m_nNextSecondaryAttackTick=26208, m_flNextSecondaryAttackTickRatio=.93333435)
+        options = dict(server_tick=26066, interval=1/64, prior_phase='idle', reload_event=True)
+        self.assertEqual(settled_reload_start(current, previous, **options), 407.28125)
+        for changes in ({'m_iClip1': 3}, {'m_fLastShotTime': 407.28}, {'m_nNextSecondaryAttackTick': 26207},
+                        {'m_flSeqStartTime': 407.25}):
+            self.assertIsNone(settled_reload_start(dict(current, **changes), previous, **options))
+        for changes in ({'prior_phase': 'return'}, {'reload_event': False}, {'interval': 1/128}):
+            self.assertIsNone(settled_reload_start(current, previous, **dict(options, **changes)))
 
     def test_deploy_uses_modern_tick_or_explicit_legacy_handle_edge_without_inverting_stale_cooldown(self):
         args=dict(server_tick=640,interval=1/64,deploy=True)

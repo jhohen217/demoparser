@@ -1,5 +1,6 @@
 import unittest
 
+from .legacy_awp_scope_return_v1 import first_zoom_during_return
 from .scope_input_timing_v1 import scope_change,compatible_scope_clock
 
 
@@ -9,6 +10,19 @@ def weapon(level=0,end=100,reload=False):
 
 
 class ScopeInputTimingTests(unittest.TestCase):
+    def test_first_awp_zoom_during_measured_return_keeps_the_action_clock(self):
+        before = dict(weapon(), m_iItemDefinitionIndex=9)
+        after = dict(weapon(1, 120), m_iItemDefinitionIndex=9)
+        unscoped, scoped = dict(m_bIsScoped=False), dict(m_bIsScoped=True)
+        options = dict(prior_phase='return', return_from='reload', zoom_event=True)
+        for action in ('fire', 'reload'):
+            self.assertTrue(first_zoom_during_return(before, after, unscoped, scoped,
+                **dict(options, return_from=action)))
+        for changes in ({'prior_phase': 'reload'}, {'return_from': 'draw'}, {'zoom_event': False}):
+            self.assertFalse(first_zoom_during_return(before, after, unscoped, scoped, **dict(options, **changes)))
+        for changes in ({'m_zoomLevel': 2}, {'m_iItemDefinitionIndex': 40}, {'m_bInReload': True}):
+            self.assertFalse(first_zoom_during_return(before, dict(after, **changes), unscoped, scoped, **options))
+
     def test_secondary_cooldown_and_scope_edge_define_input_without_native_animation_state(self):
         a,b=weapon(),weapon(1,120)
         self.assertTrue(scope_change(a,b,dict(m_bIsScoped=False),dict(m_bIsScoped=True)))
