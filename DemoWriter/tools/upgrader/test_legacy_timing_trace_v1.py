@@ -4,6 +4,7 @@ from unittest.mock import Mock
 from .build_viewmodel_draw_timing_v1 import pack_tree
 from .build_legacy_timing_trace_v1 import append_span,feature_gap,error_code,knife_cooldown_without_fire,body_action_snapshot
 from .build_legacy_timing_trace_v1 import observed_burst_redraw, unchanged_inactive_he
+from .legacy_clipped_ak_deploy_v1 import OpeningDeploy, deploy_start
 from .legacy_knife_contact_policy_v1 import measured_armored_primary
 from .legacy_round_replacement_v1 import RoundReplacement, qualified_spawn, round_pickups
 from .extract_legacy_timing_signals_v1 import role
@@ -12,6 +13,41 @@ from .source_knife_opening_v1 import legacy_spawn_seed, source_spawns
 
 
 class LegacyTimingTraceTests(unittest.TestCase):
+    def test_clipped_ak_deploy_ignores_stale_reload_visual_only_with_reset_clock_evidence(self):
+        weapon = dict(m_iItemDefinitionIndex=7, m_hOuter=9, m_hOwnerEntity=12, m_hSequence=3,
+                      m_iClip1=30, m_bInReload=False, m_bReloadVisuallyComplete=True, m_bBurstMode=False,
+                      m_weaponMode=0, m_nNextPrimaryAttackTick=1064, m_nNextSecondaryAttackTick=1064,
+                      m_flNextPrimaryAttackTickRatio=0, m_flNextSecondaryAttackTickRatio=0,
+                      m_fLastShotTime=970/64, m_flSeqStartTime=990/64, m_flTimeSilencerSwitchComplete=1064/64)
+        state = dict(handle=9, pawn=dict(m_iHealth=46, m_lifeState=0, m_hActiveWeapon=9), weapon=weapon)
+        options = dict(pawn_wire=12, server_tick=1025, interval=1/64)
+        self.assertEqual(deploy_start(state, **options), 1000)
+        for field, value in (('m_bInReload', True), ('m_bReloadVisuallyComplete', False), ('m_hSequence', 20),
+                             ('m_nNextSecondaryAttackTick', 1063), ('m_flTimeSilencerSwitchComplete', 1063/64),
+                             ('m_hOuter', 8), ('m_fLastShotTime', 1000/64)):
+            with self.subTest(field=field):
+                self.assertIsNone(deploy_start(dict(state, weapon=dict(weapon, **{field: value})), **options))
+
+    def test_clipped_deploy_warms_on_server_time_and_waits_for_static_idle(self):
+        state = dict(handle=9, weapon=dict(m_iClip1=30))
+        identity = (12, 45, 7)
+        sequence = Mock()
+        sequence.advance.side_effect = lambda **args: dict(tick=args['tick'], payload=b'draw',
+            phase='draw' if args['tick']<1057 else 'idle', gameplay_state=11 if args['tick']<1057 else 50)
+        clock = OpeningDeploy(sequence, identity=identity, start=1000, first_server_tick=1056, state=state)
+        self.assertEqual(sequence.advance.call_args_list[0].kwargs['seed'], 'draw')
+        self.assertEqual(sequence.advance.call_args_list[-1].kwargs['tick'], 1055)
+        self.assertEqual(clock.advance(state, tick=1, server_tick=1056)['tick'], 1)
+        self.assertEqual(clock.timestamp, 1000/64)
+        self.assertEqual(clock.advance(state, tick=2, server_tick=1057)['gameplay_state'], 50)
+        self.assertEqual(clock.timestamp, 1057/64)
+        self.assertFalse(clock.ready_for_idle)
+        clock.advance(state, tick=3, server_tick=1058)
+        self.assertTrue(clock.ready_for_idle)
+        changed = dict(state, weapon=dict(m_iClip1=29))
+        with self.assertRaisesRegex(ValueError, 'unchanged source weapon state'):
+            clock.advance(changed, tick=4, server_tick=1059)
+
     def test_round_pickup_must_follow_a_unique_spawn_for_the_same_pawn_generation(self):
         wire = 42 | (7 << 14)
         roster = [dict(pawn=42, pawn_wire=wire)]
