@@ -21,6 +21,7 @@ from .legacy_knife_c4_switch_v1 import MODE as KNIFE_C4_MODE, knife_c4_switch_se
 from .knife_attack_timing_v1 import INTENT_STATES, KnifeAttackClock
 from .legacy_knife_contact_policy_v1 import measured_armored_primary
 from .legacy_owned_switch_v1 import flash_pin_cancel
+from .legacy_pin_cancel_switch_v1 import CONTINUE as CANCEL_CONTINUE, cancellation_mode
 from .legacy_round_replacement_v1 import RoundReplacement, qualified_spawn, round_pickups
 from .extract_legacy_timing_signals_v1 import role
 from .network_anim_timing_v1 import decode
@@ -252,6 +253,20 @@ class LegacyTimingTraceTests(unittest.TestCase):
         self.assertFalse(flash_pin_cancel(previous, dict(departure, present=False), **clock))
         self.assertFalse(flash_pin_cancel(previous, dict(departure, field_tick=5304), **clock))
         self.assertFalse(flash_pin_cancel(previous, dict(departure, role='detached'), **clock))
+
+    def test_weak_flash_cancel_requires_zero_shot_clock_and_unchanged_ownership(self):
+        handle, wire = 92103, 180108
+        before = dict(m_hOuter=handle, m_hOwnerEntity=wire, m_hParent=wire, m_iItemDefinitionIndex=43,
+                      m_bPinPulled=True, m_fThrowTime=0, m_flThrowStrength=0, m_fLastShotTime=0)
+        after = dict(before, m_bPinPulled=False, m_flSeqStartTime=1024)
+        previous = dict(handle=handle, weapon=before)
+        departure = dict(handle=handle, fields=after, role='owned', present=True, field_tick=507,
+                         generation=dict(class_name='CFlashbang'))
+        opts = dict(old='weapon_flashbang', new='weapon_awp', phase='ready', wire=wire, tick=507, server_tick=65536)
+        self.assertEqual(cancellation_mode(previous, departure, **opts), CANCEL_CONTINUE)
+        for bad in (dict(after, m_fLastShotTime=1024), dict(after, m_fThrowTime=1025),
+                    dict(after, m_hOwnerEntity=0xffffff), dict(after, m_bPinPulled=True)):
+            self.assertIsNone(cancellation_mode(previous, dict(departure, fields=bad), **opts))
 
     def test_clipped_awp_scope_clock_retains_observed_deadlines(self):
         weapon = dict(m_iItemDefinitionIndex=9, m_hSequence=5, m_zoomLevel=0, m_weaponMode=0,

@@ -98,7 +98,8 @@ class RoundReplacement:
             return
         phase, gameplay_state = sequence.last['phase'], sequence.last['gameplay_state']
         measured_attack = pair == (500, 4) and phase == 'attack' and gameplay_state == INTENT_STATES['secondary_miss']
-        if (phase, gameplay_state) != ('idle', 50) and not measured_attack:
+        measured_draw = pair == (9, 61) and (phase, gameplay_state) == ('draw', 11)
+        if (phase, gameplay_state) != ('idle', 50) and not (measured_attack or measured_draw):
             return
         self.phase, self.gameplay_state = phase, gameplay_state
         if pair in SAME_GRAPH:
@@ -108,7 +109,7 @@ class RoundReplacement:
             # These layouts share the same continued outgoing reference.
             # Each weapon clock still selects and evaluates its own installed graph.
             self.mode = 'carry_child'
-        elif pair in RESTART_CHILD:
+        elif measured_draw or pair in RESTART_CHILD:
             self.mode = 'restart_child'
         elif pair in EMBEDDED_OUT:
             self.mode = 'embedded_out'
