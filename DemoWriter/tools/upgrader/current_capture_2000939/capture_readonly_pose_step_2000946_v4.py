@@ -44,7 +44,8 @@ def retryable_pose_error(error):
 def main(argv=None, *, reader_class=OwnedReader, observer_validator=validate_observer_modes,
          capture_family='2000943', adapter_source=None, adapter_dependencies=(),
          task_readers=None, task_inventory=None, lifecycle_module=None,recording_validator=None,preroll_runner=None,console_control=None,
-         exact_seek_waiter=None, paused_render_probe=None, run_seconds_by_tick=None, prepare_running_actor=None):
+         exact_seek_waiter=None, paused_render_probe=None, run_seconds_by_tick=None, prepare_running_actor=None,
+         continuous_opening_probe=None):
     import importlib
     task_defaults={
         'context':('readonly_animtask_context_2000943_v1','task_context'),
@@ -111,6 +112,10 @@ def main(argv=None, *, reader_class=OwnedReader, observer_validator=validate_obs
     parser.add_argument('--probe-classes',nargs='+',help='Explicit diagnostic subset of weapon classes from --weapon-probe-plan')
     parser.add_argument('--probe-ticks', type=int, nargs='+', help='Exact subset of unique labels in a source-wide plan')
     args = parser.parse_args(argv)
+    if continuous_opening_probe is not None:
+        io.require(args.only_pawn is not None and not any((args.exact_seek, args.follow_player,
+                   args.run_seconds, args.control_recording, args.source_weapon_plan, args.map_model_receipt,
+                   args.observer_probes, args.weapon_probe_plan)), 'Continuous opening probe requires one source pawn')
     io.require(not args.task_factory or args.body_lifecycle and not args.run_seconds,
                'Task factory inspection requires paused lifecycle metadata only')
     io.require(not (args.gait_joints or args.named_joints) or
@@ -413,7 +418,8 @@ def main(argv=None, *, reader_class=OwnedReader, observer_validator=validate_obs
             apply_fps_limit(send,read,args.fps_limit,fps_controls,restore_original=fps_restore_original);save()
         if console_control is not None:
             console_control.apply(send,read,prediction_control_record);save()
-        send('demo_timescale 1', 'playdemo '+token)
+        start_rate = '0.125' if continuous_opening_probe is not None else '1'
+        send('demo_timescale '+start_rate, 'playdemo '+token)
         text = ''; paused = False; deadline = time.monotonic()+180
         while time.monotonic() < deadline:
             text += read(.5)
@@ -434,8 +440,13 @@ def main(argv=None, *, reader_class=OwnedReader, observer_validator=validate_obs
                        'Static-model native profile differs from loaded current client')
         report.update(modules=observer.modules, process_birth_filetime=observer.birth,
                       static_candidates=observer.report_ref, state='observing'); save()
-        schedule=([(p['tick'],m,p) for m in args.observer_modes for p in points] if points else
-                  [(t,m,None) for m in args.observer_modes for t in args.ticks])
+        if continuous_opening_probe is not None:
+            report['continuous_opening'] = dict(rows=[], seek_commands=0)
+            continuous_opening_probe(observer, actors, send, read, report['continuous_opening'], save)
+            schedule = []
+        else:
+            schedule=([(p['tick'],m,p) for m in args.observer_modes for p in points] if points else
+                      [(t,m,None) for m in args.observer_modes for t in args.ticks])
         for target,mode,point in schedule:
             if point:
                 actors={point['pawn']:point['pawn_wire_handle']}
@@ -883,13 +894,17 @@ def main(argv=None, *, reader_class=OwnedReader, observer_validator=validate_obs
             report.update(original_source_unchanged=pin_demo(source_plan['source']['path'])==source_plan['source'],
                           source_plan_unchanged=io.pin(args.source_weapon_plan)==boundary_ref)
             save()
-    print(json.dumps(dict(state=report['state'], failures=report['failures'],
+    summary = dict(state=report['state'], failures=report['failures'],
                           actor_observations=sum(len(s['actors']) for s in report['samples']),
                           running_observations=sum(len(w['rows']) for w in report.get('running_windows',[])),
                           model_observations=sum(len(s.get('map_models',[])) for s in report['samples']),
                           observer_model_observations=sum(len(s.get('observer_models',[])) for s in report['samples']),
-                          report=str(args.out/'result.json'), owned_process_closed=report['owned_process_closed'])))
+                          report=str(args.out/'result.json'), owned_process_closed=report['owned_process_closed'])
+    if continuous_opening_probe is not None:
+        summary['continuous_opening_observations'] = len(report.get('continuous_opening', {}).get('rows', []))
+    print(json.dumps(summary))
     accepted=any(s['actors'] or s.get('map_models') or s.get('observer_models')or s.get('body_lifecycle') for s in report['samples']) or any(w['rows'] for w in report.get('running_windows',[]))
+    accepted = accepted or bool(report.get('continuous_opening', {}).get('rows'))
     return 0 if report['state']=='observations_collected' and accepted else 1
 
 
