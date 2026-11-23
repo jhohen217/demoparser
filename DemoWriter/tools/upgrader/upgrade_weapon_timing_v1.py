@@ -23,6 +23,7 @@ from . import reapply_r22_awp_jumps_v1 as r22_jumps
 from . import reapply_verified_airborne_root_attachment_v1 as airborne_root_attachment
 from . import reapply_verified_body_phase_v1 as body_phase
 from . import reapply_verified_weapon_switch_v1 as body_switch
+from . import source_recoil_tick_repair_v2 as recoil_timestamps
 from .current_capture_2000938 import destination_dockcase_v1 as io
 from .current_toolset_v1 import Toolset
 from .demo_file_io_v1 import pin_demo
@@ -35,6 +36,8 @@ TIMING_TOOLS = {
     'resident-auditor': ('stream-resident-entity-fields.exe', '4A7153A7E555A4D90A04FB102260D1E9245CBB65ECDDA572FF0F28EB6C2663F6'),
     'schema-reader': ('demo-writer.exe', '491EA220D004EE3143D7B46677A659D3FD798C462E8BE87D60A70205076E2C30'),
 }
+RECOIL_PACKET_READER = io.SCRATCH / 'pose-baseline-source-build-20261117-v1/target/release/audit-source-packet-fields-v1.exe'
+RECOIL_PACKET_READER_SHA = '4068A71936CC71B841A52AA2F213AE6F09B3E39908C9F4E24BE709B0ACCC1B18'
 
 
 def source_identity(path):
@@ -95,6 +98,8 @@ def main(argv=None):
                         help='Reapply a paired native-tested gait repair for the same source and body recipes')
     parser.add_argument('--airborne-root-attachment-repair', type=Path, nargs=2, metavar=('BUILD', 'NATIVE'),
                         help='Reapply the paired native-tested airborne root fade and weapon correction')
+    parser.add_argument('--restore-recoil-timestamps', action='store_true',
+                        help='Restore source recoil timestamps and checkpoint state for a full legacy Nuke match')
     parser.add_argument('--native-body-switch-evidence', type=Path, nargs='+', metavar='COMPARISON',
                         help='Recompute retained native switch measurements on the final output')
     parser.add_argument('--native-playback-evidence', type=Path, nargs=2, metavar=('RESULT', 'SEEK_PLAN'),
@@ -147,6 +152,15 @@ def main(argv=None):
     tools = {name: io.pin(TOOL_ROOT / file) for name, (file, _) in TIMING_TOOLS.items()}
     io.require(all(tools[name]['sha256'] == digest for name, (_, digest) in TIMING_TOOLS.items()),
                'Installed timing tool binaries differ from the reviewed build')
+    if args.restore_recoil_timestamps:
+        header = external.read_header(args.demo)
+        io.require(external.recorded_map(header) == 'de_nuke'
+                   and any(kind == 13 and tick == 0
+                           for kind, tick, _ in recoil_timestamps.packet_layout(args.demo, {0}).values()),
+                   'Recoil timestamp restoration requires a full legacy Nuke match with a tick-zero checkpoint')
+        reader = io.pin(RECOIL_PACKET_READER)
+        io.require(reader['sha256'] == RECOIL_PACKET_READER_SHA, 'Reviewed recoil packet reader required')
+        tools['packet-reader'] = reader
     if args.timing_trace:
         trace_ref, signals = checked_trace(args.timing_trace, source, tools)
     if args.base_receipt:
@@ -332,6 +346,17 @@ def main(argv=None):
             io.require(applied['input'] == output and applied['source'] == source
                        and applied['events_preserved'] == result['original_event_count'],
                        'Airborne root and attachment input or events differ')
+            output = applied['output']
+        if args.restore_recoil_timestamps:
+            recoil = args.out/'recoil-timestamps'
+            _, applied = invoke('recoil-timestamps', recoil_timestamps.main, [
+                '--original', source['path'], '--candidate', output['path'], '--out', str(recoil),
+                *tool_args('writer', 'packet-reader'),
+            ], recoil/'result.json')
+            io.require(applied['parent'] == output and applied['source'] == source
+                       and applied['events_preserved'] == result['original_event_count']
+                       and applied['structural_and_fullpacket_roundtrip_passed'],
+                       'Recoil timestamp input, events or packet checks differ')
             output = applied['output']
         receipt['stage'] = 'verify'
         save()

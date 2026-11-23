@@ -28,7 +28,7 @@ class PublicWeaponTiming(unittest.TestCase):
         for option in ('--base-receipt', '--timing-trace', '--timing-receipt', '--body-composition',
                        '--r22-awp-jumps', '--r22-awp-bank-clock', '--r22-awp-crouch-fade', '--r22-awp-direction-fade',
                        '--r22-awp-crouch-attachment',
-                       '--body-switch-repair', '--airborne-root-attachment-repair',
+                       '--body-switch-repair', '--airborne-root-attachment-repair', '--restore-recoil-timestamps',
                        '--native-body-switch-evidence', '--native-playback-evidence',
                        '--resource-bank', '--vrf-library', '--ssg08-calibration',
                        '--economy-opening-evidence', '--armored-knife-contact-evidence',

@@ -229,8 +229,9 @@ def main(argv=None):
                and io.pin(args.packet_reader) == reader and io.pin(args.writer) == writer, 'Inputs changed during repair')
     tools.check_unchanged()
     retire(query_path, args.out)
+    repaired = pin_demo(output)
     report = dict(schema='full-nuke-source-recoil-tick-repair.v2', producer=io.pin(__file__), source=source, parent=parent,
-                  candidate=pin_demo(output), toolset=tools.receipt(), packet_reader=reader, writer=writer,
+                  candidate=repaired, output=repaired, toolset=tools.receipt(), packet_reader=reader, writer=writer,
                   source_path=old_leaf['path'], target_path=new_leaf['path'], origin=origin, last=last,
                   source_unique_writes=len(raw), source_duplicate_writes=duplicates,
                   schedule=io.pin(schedule_path), scheduled_writes=len(writes),
