@@ -48,3 +48,42 @@ def add_zero_publications(root_writes, cases, prior_writes=()):
             occupied.add(cell)
             writes.append(seed)
     return sorted(writes, key=field_cell)
+
+
+def interrupted_release_writes(clock, pawn_path, weapon_path, prior_writes=()):
+    """Use the recorded stance edge and receiver offset to preserve a midair release."""
+    tick, pawn, held = clock['crouch'], clock['body'], clock['held']
+    rows = clock['states']
+    lead = INITIALIZATION_LEAD
+    active = held['entity'] | (held['serial'] << 14)
+    offsets = list(range(-lead, len(rows) - lead))
+    io.require(len(rows) > lead + 2
+               and [(row['label'], row['offset']) for row in rows] == [(tick + dt, dt) for dt in offsets]
+               and all(row['active'] == active and row['resident_root'] == 0. for row in rows),
+               'Interrupted release requires one held generation and consecutive neutral source labels')
+
+    motion = [row['movement_root'] for row in rows]
+    curve = motion[lead:]
+    release = next((i for i, z in enumerate(curve) if z > 0.), None)
+    restore = next((i for i, z in enumerate(curve) if z == 0.), None)
+    io.require(all(math.isfinite(z) for z in motion) and not any(motion[:lead])
+               and release is not None and restore is not None and 0 < release < restore < len(curve) - 1
+               and all(z < 0. for z in curve[:release]) and all(z > 0. for z in curve[release:restore])
+               and all(a < b for a, b in zip(curve[:release], curve[1:release]))
+               and all(a > b for a, b in zip(curve[release:restore], curve[release+1:restore+1]))
+               and not any(curve[restore:]),
+               'Interrupted release requires a negative crouch fade, positive release fade and zero restore')
+    io.require(all(row['duck'] == float(0 <= row['offset'] < release) for row in rows)
+               and all(not row['flags'] & 1 for row in rows[lead:lead+release+1]),
+               'The signed offset change must align with airborne stance edges')
+
+    def write(subject, path, age, value):
+        return dict(tick=tick+age, entity_index=subject['entity'], class_id=subject['class_id'],
+                    serial=subject['serial'], field_path=path,
+                    value=dict(type='quantizedf32', value=dict(value=value, max_abs_error=.025 if value else 0.)))
+
+    writes = [write(pawn, pawn_path, age, value) for age, value in enumerate(curve[:restore+1])]
+    release_delta = curve[release] - curve[release-1]
+    writes += [write(held, weapon_path, age, value)
+               for age, value in ((0, curve[0]), (1, 0.), (release, release_delta), (release+1, 0.))]
+    return add_zero_publications(writes, [dict(crouch=tick, pawn=pawn, held=held)], prior_writes)

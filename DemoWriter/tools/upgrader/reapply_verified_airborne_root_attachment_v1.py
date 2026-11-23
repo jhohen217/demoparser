@@ -10,7 +10,7 @@ from .current_capture_2000939.readonly_pose_2000948_v1 import CLIENT_SHA
 from .demo_file_io_v1 import pin_demo
 from .dockcase_output_path_v1 import fresh_directory
 from .external_cs2_upgrader_v1 import event_rows
-from .initialize_airborne_root_history_v1 import add_zero_publications, field_cell
+from .initialize_airborne_root_history_v1 import add_zero_publications, field_cell, interrupted_release_writes
 from .numeric_report_io_v1 import document
 from .reapply_r22_awp_crouch_fade_v1 import apply_stage, same_bytes
 from .reapply_verified_body_phase_v1 import verify_frames
@@ -24,9 +24,12 @@ REVIEWED_CASES = {
         '0CD4CA7A2E61FA1F62B237C7142626A842F500E8007CE04D3E8A2DB55D7FAC2F',
     '5CEAA8A7004C36243C367D72F371C4A445806EE763F79C3C7563E92CACBC7DC6':
         '709A54F63135CE31E780BE28A22CF064D8DA7F73C6A38DF548A865D6E84DBB6E',
+    '0964118077C88BD182430B2F86D051565FBE11A16AC6E71711968D31C94E5FB4':
+        '712E08C189D492C240B32EB16D5FD2182F81B275120420A399A9CE8C88FACFA1',
 }
 COHORT_SCHEMA = 'reviewed-independent-airborne-crouch-build.v1'
 INITIALIZED_COHORT_SCHEMA = 'reviewed-independent-initialized-crouch-build.v1'
+INTERRUPTED_RELEASE_SCHEMA = 'reviewed-independent-interrupted-release-build.v1'
 GATES = {'peak_world_root', 'attachment', 'attachment_angle', 'joint_steps', 'restored_world_root'}
 AK_MODEL = 'weapons/models/ak47/weapon_rif_ak47.vmdl'
 
@@ -174,6 +177,76 @@ def checked_initialized_cohort(build_ref, build, evidence_ref, evidence):
                 initialized_crouches=len(expected), source_anchored_crouch=old['source_anchored_crouch'])
 
 
+def checked_interrupted_release(build_ref, build, evidence_ref, evidence):
+    """Rebuild the signed release curve and bind it to the isolated native run."""
+    io.require(REVIEWED_CASES.get(build_ref['sha256']) == evidence_ref['sha256']
+               and evidence['schema'] == 'reviewed-independent-interrupted-release-evidence.v1'
+               and evidence['build'] == build_ref and evidence['frames_saved'] == 0
+               and evidence['promoted'] is False, 'Reviewed interrupted release evidence required')
+    prior_ref, prior_native = build['previous'], evidence['previous_native']
+    prior = retained_document(prior_ref)
+    previous = retained_document(prior_native)
+    ancestry = checked_initialized_cohort(prior_ref, prior, prior_native, previous)
+    trial = retained_document(build['extension'])
+    composition = retained_document(build['composition'])
+    io.require(prior['output'] == trial['input'] and trial['output'] == build['output']
+               and prior['input'] == build['input'] and prior['original'] == trial['original'] == build['original']
+               and prior['writer'] == build['writer'] == composition['writer']
+               and composition['previous'] == prior_ref and composition['previous_native'] == prior_native
+               and composition['extension'] == build['extension'] and composition['retained'] == build['output']
+               and composition['frame_count'] == build['frame_count'] == prior['frame_count']
+               and composition['events_preserved'] == build['events_preserved'] == prior['events_preserved']
+               and composition['identical'] and composition['schedule'] == build['schedule'],
+               'The signed release must compose with the preceding measured output')
+
+    rule = retained_document(build['source_rule'])
+    plan = retained_document(trial['plan'])
+    clock = retained_document(rule['clock'])
+    io.require(rule['plan'] == trial['plan'] and rule['clock'] == plan['clock']
+               and rule['protected'] == prior['schedule'] and rule['expected'] == plan['schedule']
+               and clock['build'] == prior['extension'] and plan['input'] == trial['input'],
+               'The release clock must bind the same source and previously checked packet fields')
+    case, = plan['cases']
+    crouch = case['crouch']
+    row, = (row for row in clock['cases'] if row['crouch'] == crouch)
+    protected = retained_document(prior['schedule'])['writes']
+    writes = interrupted_release_writes(row, rule['pawn_field'], rule['held_field'], protected)
+    merged = sorted((*protected, *writes), key=field_cell)
+    edited = sorted({write['tick'] for write in merged})
+    io.require(writes == retained_document(plan['schedule'])['writes']
+               and len(writes) == rule['writes'] == trial['total_writes']
+               and retained_document(build['schedule'])['writes'] == merged
+               and build['edited_labels'] == composition['edited_labels'] == edited,
+               'The signed source curve must reproduce all verified packet writes')
+
+    comparison = retained_document(evidence['comparison'])
+    scope = retained_document(comparison['scope'])
+    observed, = comparison['cases']
+    run_case, = scope['cases']
+    io.require(comparison['trial'] == build['extension'] == scope['trial']
+               and composition['comparison'] == evidence['comparison']
+               and comparison['passed'] == comparison['total'] == 1 and observed['passed']
+               and comparison['frames_saved'] == 0 and comparison['promoted'] is False
+               and observed['crouch'] == run_case['crouch'] == crouch
+               and observed['checks'].get('release_subframe') is True and all(observed['checks'].values())
+               and crouch not in ancestry['crouches'], 'Isolated airborne release gate required')
+    for role, demo in (('before', trial['input']), ('after', trial['output'])):
+        capture = comparison['runs'][role]
+        capture_ref, report = paired_run(Path(capture['path']), demo, 1)
+        io.require(capture_ref == capture and report['requested_probe_ticks'] == [run_case['start']],
+                   'The interrupted release capture differs from the measured source window')
+
+    playback = evidence['playback']
+    earlier_labels = previous['playback']['seek_labels']
+    labels = playback['seek_labels']
+    io.require(playback['demo_sha256'] == build['output']['sha256'] and playback['opening_tick'] == 0
+               and labels[:len(earlier_labels)] == earlier_labels
+               and set(trial['ordinary_packets']) <= set(labels[len(earlier_labels):]),
+               'All preceding seek labels and release edits must be checked on the exact successor bytes')
+    crouches = sorted((*ancestry['crouches'], crouch))
+    return dict(ancestry, crouches=crouches, measured_crouches=len(crouches), interrupted_release=crouch)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     for name in ('build', 'native', 'source', 'receiver', 'out'):
@@ -190,7 +263,10 @@ def main(argv=None):
     parent, measured = build['input'], build['output']
     io.require(same_bytes(receiver, parent) and all(pin_demo(ref['path']) == ref for ref in (parent, measured)),
                'Receiver must match the complete native-tested input bytes')
-    if build['schema'] == INITIALIZED_COHORT_SCHEMA:
+    if build['schema'] == INTERRUPTED_RELEASE_SCHEMA:
+        observation = checked_interrupted_release(build_ref, build, native_ref, evidence)
+        labels = build['edited_labels']
+    elif build['schema'] == INITIALIZED_COHORT_SCHEMA:
         observation = checked_initialized_cohort(build_ref, build, native_ref, evidence)
         labels = build['edited_labels']
         io.require(sorted(set(labels)) == labels, 'Reviewed initialized ordinary packet labels required')
