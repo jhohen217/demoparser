@@ -1925,6 +1925,8 @@ pub enum ScheduledScalar {
     /// Exact wire ticks, with no seconds conversion; simulation-time decoder only.
     TimeTicks(u32),
     String(String),
+    /// Explicit bytes for the schema's length-prefixed binary block decoder.
+    BinaryBlock(Vec<u8>),
     /// Created only by a baseline-aware donor sampler after schema compatibility checks.
     BorrowedBody(BorrowedBodyValue),
 }
@@ -2444,6 +2446,13 @@ impl<'a> EntityEditor<'a> {
                 Ok(encode_varint(ticks as u32))
             }
             (ScheduledScalar::String(value), Decoder::StringDecoder) => encode_scheduled_string(&value),
+            (ScheduledScalar::BinaryBlock(value), Decoder::BinaryBlockDecoder) => {
+                ensure!(value.len() <= 512, "scheduled binary block exceeds 512 bytes");
+                Ok(encode_binary_block(&value))
+            }
+            (ScheduledScalar::BinaryBlock(_), decoder) => {
+                anyhow::bail!("scheduled binary block does not match schema decoder {decoder:?}")
+            }
             (ScheduledScalar::String(_), decoder) => anyhow::bail!(
                 "scheduled String does not match schema decoder {decoder:?}"
             ),

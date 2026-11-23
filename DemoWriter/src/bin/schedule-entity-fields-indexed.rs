@@ -28,6 +28,7 @@ enum Scalar {
     // Raw unsigned simulation-time ticks; the library checks the field decoder.
     TimeTicks(u32),
     String(String),
+    BinaryBlock(Vec<u8>),
 }
 
 fn main() -> Result<()> {
@@ -65,6 +66,7 @@ fn main() -> Result<()> {
                 Scalar::F32(value) => demo_writer::ScheduledScalar::F32(value),
                 Scalar::TimeTicks(value) => demo_writer::ScheduledScalar::TimeTicks(value),
                 Scalar::String(value) => demo_writer::ScheduledScalar::String(value),
+                Scalar::BinaryBlock(value) => demo_writer::ScheduledScalar::BinaryBlock(value),
             },
         })
         .collect();
@@ -94,6 +96,13 @@ fn main() -> Result<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn binaryblock_json_preserves_octets() {
+        let scalar: Scalar = serde_json::from_str(r#"{"type":"binaryblock","value":[0,128,255]}"#).unwrap();
+        assert!(matches!(scalar, Scalar::BinaryBlock(bytes) if bytes == [0, 128, 255]));
+        assert!(serde_json::from_str::<Scalar>(r#"{"type":"binaryblock","value":[256]}"#).is_err());
+    }
 
     #[test]
     fn time_ticks_json_preserves_u32_wire_values() {
