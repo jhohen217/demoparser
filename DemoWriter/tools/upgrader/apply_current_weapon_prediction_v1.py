@@ -114,13 +114,32 @@ def checked_inputs(source, receiver, reference):
                 deadline=deadline, tick=tick, c4=c4, clock=event_clock, lead=lead, playback=playback, capture=capture)
 
 
+def apply_deadline(original, expected, deadline, source, out):
+    schedule = out/'deadline-schedule.json'
+    schedule.write_text(json.dumps(dict(writes=expected), indent=2)+'\n', encoding='utf8')
+    final = out/'candidate.dem'
+    subprocess.run([deadline['writer']['path'], str(original), str(schedule), str(final)],
+                   check=True, timeout=180)
+    result = pin_demo(final)
+    io.require(same_content(result, deadline['candidate']), 'Rebuilt prediction candidate differs from native evidence')
+    events = event_rows(Path(source['path']))
+    io.require(len(events) == deadline['original_events'] and events == event_rows(final),
+               'Weapon prediction repair changed recorded events')
+    tools = Toolset()
+    for args in (['verify'], ['roundtrip', '--limit', '100000000', '--include-full-packets']):
+        with (out/(args[0]+'.log')).open('xb') as log:
+            subprocess.run([str(tools.tool('demo-writer')), *args, str(final)], check=True,
+                           stdout=log, stderr=subprocess.STDOUT, timeout=180)
+    tools.check_unchanged()
+    return result
+
+
 def apply(receiver, evidence, out):
     out.mkdir()
     source = evidence['transition']['source']
     intents = evidence['intents']
     original = Path(receiver['path'])
     intermediate = out/'selection.dem'
-    final = out/'candidate.dem'
     selection = evidence['selection']
     deadline = evidence['deadline']
     try:
@@ -142,21 +161,7 @@ def apply(receiver, evidence, out):
                     for label in range(tick-10,tick)]
         io.require(intents['interval'] == 1/64 and deadline['writes'] == expected,
                    'Verified deadline writes must agree with the source event and command clocks')
-        schedule = out/'deadline-schedule.json'
-        schedule.write_text(json.dumps(dict(writes=expected),indent=2)+'\n',encoding='utf8')
-        subprocess.run([deadline['writer']['path'],str(intermediate),str(schedule),str(final)],
-                       check=True,timeout=180)
-        result = pin_demo(final)
-        io.require(same_content(result, deadline['candidate']), 'Rebuilt prediction candidate differs from native evidence')
-        events = event_rows(Path(source['path']))
-        io.require(len(events) == deadline['original_events'] and events == event_rows(final),
-                   'Weapon prediction repair changed recorded events')
-        tools = Toolset()
-        for args in (['verify'],['roundtrip','--limit','100000000','--include-full-packets']):
-            with (out/(args[0]+'.log')).open('xb') as log:
-                subprocess.run([str(tools.tool('demo-writer')),*args,str(final)],check=True,
-                               stdout=log,stderr=subprocess.STDOUT,timeout=180)
-        tools.check_unchanged()
+        result = apply_deadline(intermediate, expected, deadline, source, out)
         return result, dict(plan=evidence['reference'], pose=evidence['plan']['pose'],
                             selection_edits=len(edits), deadline_writes=len(expected), plant=evidence['capture'])
     finally:
