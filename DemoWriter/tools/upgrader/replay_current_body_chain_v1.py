@@ -106,6 +106,9 @@ def regenerate_trace(source, archived, out, *, base_ref, auditor):
     prior = read_retained(archived['trace'])
     io.require(prior['schema'] == 'legacy-built-timing-trace.v1' and prior['source'] == source,
                'Current-body replay needs its checked source timing configuration')
+    prior_signals = read_retained(prior['signals'])
+    io.require(prior_signals['source'] == source and prior_signals['sparse_roundtrip_exact'],
+               'Checked timing extraction must bind the same original demo')
     bank = prior['resource_bank']
     environment = bank['environment']
     exporter = environment['exporter']
@@ -124,7 +127,13 @@ def regenerate_trace(source, archived, out, *, base_ref, auditor):
     finally:
         for query in intents_dir.glob('*-query.jsonl'):
             retire(query, intents_dir)
-    signals_builder.main(['--intents', str(intents_dir/'intents.json'), '--out', str(signals_dir), *aud_args])
+    signals_builder.main(['--intents', str(intents_dir/'intents.json'), '--out', str(signals_dir), *aud_args],
+                         expected_field_paths=prior_signals['source_field_paths'])
+    _, fresh = document(signals_dir/'signals.json')
+    archived_digests = {row['actor']['pawn_wire']: row['source_digest'] for row in prior_signals['actors']}
+    fresh_digests = {row['actor']['pawn_wire']: row['source_digest'] for row in fresh['actors']}
+    io.require(fresh_digests == archived_digests,
+               'Regenerated original timing samples differ from the checked field selection')
     args = ['--signals', str(signals_dir/'signals.json'), '--out', str(trace_dir),
             '--resource-bank', str(Path(bank['manifest']['path']).parents[1]),
             '--exporter', exporter['path'], '--vrf-library', str(library)]

@@ -43,7 +43,7 @@ def role(handle,pawn,weapon,pawn_wire):
     return ('live_owned' if alive else 'dead_owned') if owned else 'active_detached'
 
 
-def main(argv=None):
+def main(argv=None, *, expected_field_paths=None):
     p=argparse.ArgumentParser(description=__doc__,allow_abbrev=False)
     p.add_argument('--intents',type=Path,required=True);p.add_argument('--out',type=Path,required=True)
     p.add_argument('--resident-auditor',type=Path,help='Use the single-pass resident-field reader')
@@ -114,9 +114,13 @@ def main(argv=None):
     opening_pawn=audit([request(ticks[0],one['pawn'],one['pawn_wire']>>14,pawn_class,[])])
     pm=path_map(opening_pawn,PAWN)
     optional=('m_fSwitchedHandednessTime',)
-    pm.update(serializer_paths(schema_reader['path'],source['source']['path'],'CCSPlayerPawn',optional)
-              if schema_reader else path_map(opening_pawn,optional))
+    if expected_field_paths is None or optional[0] in expected_field_paths['pawn']:
+        pm.update(serializer_paths(schema_reader['path'],source['source']['path'],'CCSPlayerPawn',optional)
+                  if schema_reader else path_map(opening_pawn,optional))
     io.require(set(PAWN)<=set(pm),'Original pawn timing flags are absent')
+    source_field_paths=dict(pawn=pm,weapons={str(k):v for k,v in maps.items()})
+    io.require(expected_field_paths is None or source_field_paths==expected_field_paths,
+               'Rebuilt timing field paths differ from the verified extraction')
     decoders={cls:{tuple(path):name for name,path in mapping.items()} for cls,mapping in maps.items()}
     decoders[pawn_class]={tuple(path):name for name,path in pm.items()}
     encoders={wire:SignalDeltas() for wire in actors}
@@ -235,7 +239,7 @@ def main(argv=None):
             env={**os.environ,'TIMING_SIGNAL_QUERY':str(query_path)},check=True,capture_output=True)
     result=dict(schema='legacy-timing-signals.v1',producer=io.pin(__file__),intents=ref,source=source['source'],
         origin=origin,interval=source['interval'],observed_ticks=ticks,checkpoints=checkpoints,actors=outputs,
-        source_field_paths=dict(pawn=pm,weapons={str(k):v for k,v in maps.items()}),
+        source_field_paths=source_field_paths,
         weapon_generations={str(k):v for k,v in generations.items()},snapshot_count=snapshots,
         roles=dict(roles),controller_links=dict(controller_links),controller_conflict_count=controller_conflict_count,
         controller_conflicts_sample=controller_conflicts,departures=dict(departures),
