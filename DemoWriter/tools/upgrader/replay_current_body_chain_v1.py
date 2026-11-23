@@ -162,6 +162,10 @@ def replay(source, plan_ref, plan, out, *, rebuild_timing=False):
     playback = checked_playback(publication['candidate'], Path(plan['playback']['path']), Path(plan['seeks']['path']))
     io.require(playback['report'] == plan['playback'] and playback['plan'] == plan['seeks'] and
                playback['netcon'] == plan['netcon'], 'Native playback evidence changed')
+    prediction = None
+    if 'prediction_repair' in plan:
+        from . import apply_current_weapon_prediction_v1 as prediction_stage
+        prediction = prediction_stage.checked_inputs(source, publication['candidate'], plan['prediction_repair'])
 
     fresh_directory(out)
     out.mkdir()
@@ -172,6 +176,7 @@ def replay(source, plan_ref, plan, out, *, rebuild_timing=False):
     if rebuild_timing:
         intermediate += [out/'schema-base/candidate.dem', out/'weapon-timing/pilot.dem']
     final = body_dir/'candidate.dem'
+    prediction_demo = out/'weapon-prediction/candidate.dem'
     success = False
     try:
         timing_ref, receiver = plan['timing'], timing['output']
@@ -200,6 +205,12 @@ def replay(source, plan_ref, plan, out, *, rebuild_timing=False):
         io.require(same_demo(output, publication['candidate']) and output == body['candidate'] and
                    body['join'] == publication['join'] and body['physical_checkpoint'] == publication['physical_checkpoint'],
                    'Rebuilt candidate differs from the native-tested body publication')
+        prediction_report = None
+        if prediction is not None:
+            output, prediction_report = prediction_stage.apply(output, prediction, prediction_demo.parent)
+            intermediate.append(final)
+            final = prediction_demo
+            playback = prediction['playback']
         original_events = event_rows(Path(source['path']))
         io.require(len(original_events) == event_count and original_events == event_rows(final),
                    'Original events changed during the current-body build')
@@ -208,6 +219,9 @@ def replay(source, plan_ref, plan, out, *, rebuild_timing=False):
         inputs = [plan_ref, *[ref for name, ref in plan.items() if name != 'schema'],
                   publication['join'], publication['physical_checkpoint'], playback['executable'],
                   playback['steam_inf'], model['scheduler'], publication['writer']]
+        if prediction is not None:
+            inputs += [prediction['plan'][key] for key in ('deadline', 'pose', 'playback', 'seeks')]
+            inputs += [prediction['deadline']['writer'], playback['netcon']]
         io.require(all(io.pin(ref['path']) == ref for ref in inputs) and
                    pin_demo(source['path']) == source and pin_demo(receiver['path']) == receiver,
                    'A current-body build input changed')
@@ -221,6 +235,8 @@ def replay(source, plan_ref, plan, out, *, rebuild_timing=False):
                        preserved_events=event_count, recipe_publications=body['recipe_publications'],
                        native_playback=playback, native_playback_qualified=True, native_pose_qualified=False,
                        frames_saved=0, conversion_qualified=False, promoted=False)
+        if prediction_report is not None:
+            receipt['weapon_prediction'] = prediction_report
         for path in intermediate:
             retire(path, out)
         receipt['intermediate_demos_retired'] = True
@@ -230,7 +246,7 @@ def replay(source, plan_ref, plan, out, *, rebuild_timing=False):
         return path, output
     finally:
         if not success:
-            for path in (*intermediate, final):
+            for path in dict.fromkeys((*intermediate, final, prediction_demo)):
                 if path.is_file():
                     retire(path, out)
 
@@ -238,7 +254,8 @@ def replay(source, plan_ref, plan, out, *, rebuild_timing=False):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument('demo', type=Path, help='Original 14055/10231 de_nuke demo')
-    parser.add_argument('--current-body-chain', required=True, type=Path, metavar='PLAN')
+    parser.add_argument('--current-body-chain', required=True, type=Path, metavar='PLAN',
+                        help='Verified body plan with optional native-tested weapon prediction repair')
     parser.add_argument('--regenerate-timing', action='store_true',
                         help='Rebuild the target schema, extract source timing and apply the generated trace')
     parser.add_argument('--out', required=True, type=Path)
