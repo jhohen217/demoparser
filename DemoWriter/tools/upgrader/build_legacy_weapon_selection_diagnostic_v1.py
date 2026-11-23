@@ -2,6 +2,7 @@
 
 import argparse
 from collections import defaultdict
+import hashlib
 import json
 import mmap
 from pathlib import Path
@@ -51,7 +52,7 @@ def plant_attack(base):
     return buttons, attack
 
 
-def edit_commands(message, label, origin, wanted, edited, plant_pawns=()):
+def edit_commands(message, label, origin, wanted, edited, plant_pawns=(), *, omit_plants=False):
     output = bytearray()
     for tag, kind, command, raw in wire.fields(message):
         if (tag, kind) != (1, 2):
@@ -66,6 +67,11 @@ def edit_commands(message, label, origin, wanted, edited, plant_pawns=()):
             buttons, attack = plant_attack(base)
             io.require(lead and attack and attack & ATTACK,
                        'Exact plant completion command with a simple attack hold required')
+            if omit_plants:
+                edited.append(dict(label=label, pawn_wire=pawn, incoming=incoming,
+                                   client_tick=client, server_tick=server, attack_before=attack,
+                                   omitted_command_sha256=hashlib.sha256(raw).hexdigest().upper()))
+                continue
             new_buttons = wire.edit_field(buttons, 1, 0, lambda _: attack & ~ATTACK)
             new_base = wire.edit_field(base, 3, 2, lambda _: new_buttons)
             detail = dict(attack_before=attack, attack_after=attack & ~ATTACK)
@@ -85,7 +91,7 @@ def edit_commands(message, label, origin, wanted, edited, plant_pawns=()):
     return bytes(output)
 
 
-def edit_packet(packet, label, origin, wanted, edited, plant_pawns):
+def edit_packet(packet, label, origin, wanted, edited, plant_pawns, *, omit_plants=False):
     def update(stream):
         output = bitarray(endian='little')
         source = bitarray(endian='little')
@@ -94,8 +100,10 @@ def edit_packet(packet, label, origin, wanted, edited, plant_pawns):
         for message_type, body, bits, _ in wire.messages(stream):
             consumed += len(bits)
             if message_type == USER_COMMANDS:
-                new = edit_commands(body, label, origin, wanted, edited, plant_pawns)
+                new = edit_commands(body, label, origin, wanted, edited, plant_pawns, omit_plants=omit_plants)
                 if new != body:
+                    if not new:
+                        continue
                     bits = _encode_network_message(message_type, new)
             output.extend(bits)
         output.extend(source[consumed:])
@@ -104,7 +112,7 @@ def edit_packet(packet, label, origin, wanted, edited, plant_pawns):
     return wire.edit_field(packet, 3, 2, update)
 
 
-def build(data, origin, switches):
+def build(data, origin, switches, *, omit_plants=False):
     by_label = defaultdict(dict)
     plant_pawns = defaultdict(set)
     for window in switches:
@@ -120,7 +128,8 @@ def build(data, origin, switches):
         offsets[offset] = len(output)
         if command & ~64 == 7 and label in by_label:
             packet = payload(frame)
-            new = edit_packet(packet, label, origin, by_label[label], edited, plant_pawns.get(label, ()))
+            new = edit_packet(packet, label, origin, by_label[label], edited, plant_pawns.get(label, ()),
+                              omit_plants=omit_plants)
             if new != packet:
                 encoded = bytes(cramjam.snappy.compress_raw(new)) if command & 64 else new
                 raw = wire.encvar(command) + wire.encvar(label) + wire.encvar(len(encoded)) + encoded
@@ -222,7 +231,11 @@ def main(argv=None):
     p.add_argument('--out', type=Path, required=True)
     p.add_argument('--all-source-edges', action='store_true',
                    help='Screen all recorded selections and plant completions in the original demo')
+    p.add_argument('--omit-plant-completion-command', action='store_true',
+                   help='Diagnostic only: omit matched completion commands to isolate C4 grip drift')
     a = p.parse_args(argv)
+    if a.omit_plant_completion_command and not a.all_source_edges:
+        p.error('--omit-plant-completion-command requires --all-source-edges')
     fresh_directory(a.out)
     plan_ref, plan = document(a.plan)
     intent_ref, intents = document(plan['source_intents']['path'])
@@ -253,7 +266,7 @@ def main(argv=None):
         _, source_edits, source_unmatched = build(source_data, intents['origin'], switches)
         del source_data
     data = read_demo(receiver['path'])
-    output, edits, unmatched = build(data, intents['origin'], switches)
+    output, edits, unmatched = build(data, intents['origin'], switches, omit_plants=a.omit_plant_completion_command)
     del data
     if a.all_source_edges:
         io.require(not unmatched and selected == {(row['label'], row['pawn_wire']) for row in edits},
@@ -280,6 +293,7 @@ def main(argv=None):
     receipt = dict(schema='legacy-predicted-weapon-select-diagnostic.v1', producer=io.pin(__file__), plan=plan_ref,
                    parent=receiver, candidate=final, edited_selections=edits, unmatched_edges=unmatched,
                    original_events=len(archive), all_source_edges=a.all_source_edges,
+                   omitted_plant_completion_commands=a.omit_plant_completion_command,
                    native_qualified=False, promoted=False)
     report = a.out/'result.json'
     report.write_text(json.dumps(receipt, indent=2)+'\n', encoding='utf8')

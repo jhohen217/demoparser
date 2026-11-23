@@ -1,6 +1,9 @@
+import hashlib
 import unittest
 
-from .build_legacy_weapon_selection_diagnostic_v1 import edit_commands, matched_edges, recorded_edges
+from replace_resource_manifest_paths import _encode_network_message
+
+from .build_legacy_weapon_selection_diagnostic_v1 import edit_commands, edit_packet, matched_edges, recorded_edges
 from .external_cs2_upgrader_v1 import wire
 
 
@@ -53,6 +56,25 @@ class LegacyWeaponSelectionDiagnosticTests(unittest.TestCase):
         self.assertEqual(edits, [dict(label=10, pawn_wire=0x40021, incoming=0x60015,
                                      attack_before=1033, attack_after=1032,
                                      client_tick=104, server_tick=110)])
+
+    def test_omit_plant_removes_one_command_and_keeps_the_other_actor(self):
+        command = self.message(selection=False, buttons=1033)
+        other_actor = blob(1, blob(1, blob(1, number(14, 0x80021)+number(9, 0x15))))
+        edits = []
+        actual = edit_commands(command+other_actor, 10, 100, {0x40021: 0x60015}, edits,
+                               {0x40021}, omit_plants=True)
+        self.assertEqual(actual, other_actor)
+        self.assertEqual(edits, [dict(label=10, pawn_wire=0x40021, incoming=0x60015,
+                                     attack_before=1033, client_tick=104, server_tick=110,
+                                     omitted_command_sha256=hashlib.sha256(command).hexdigest().upper())])
+
+    def test_omit_plant_removes_empty_user_commands_message(self):
+        command = self.message(selection=False, buttons=1033)
+        other = _encode_network_message(4, number(1, 110))
+        network = _encode_network_message(76, command) + other
+        packet = number(1, 27) + blob(3, network.tobytes())
+        actual = edit_packet(packet, 10, 100, {0x40021: 0x60015}, [], {0x40021}, omit_plants=True)
+        self.assertEqual(actual, number(1, 27) + blob(3, other.tobytes()))
 
     def test_screen_admits_one_full_plant_completion_command(self):
         edge = dict(label=10, pawn_wire=0x40021, incoming=0x60015, plant=True)
