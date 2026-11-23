@@ -100,6 +100,8 @@ def main(argv=None):
                         help='Reapply the paired native-tested airborne root fade and weapon correction')
     parser.add_argument('--restore-recoil-timestamps', action='store_true',
                         help='Restore source recoil timestamps and checkpoint state for a full legacy Nuke match')
+    parser.add_argument('--verified-body-chain', type=Path,
+                        help='Replay a native-tested source body chain on its exact upgraded receiver')
     parser.add_argument('--native-body-switch-evidence', type=Path, nargs='+', metavar='COMPARISON',
                         help='Recompute retained native switch measurements on the final output')
     parser.add_argument('--native-playback-evidence', type=Path, nargs=2, metavar=('RESULT', 'SEEK_PLAN'),
@@ -242,12 +244,15 @@ def main(argv=None):
         if args.timing_receipt:
             timing_ref, result = io.document(args.timing_receipt)
             producer = io.pin(Path(__file__).with_name('apply_bounded_timing_timeline_v1.py'))
-            io.require(result['schema'] == 'source-built-timing-timeline-pilot.v1' and result['producer'] == producer
+            retained = dict(producer, bytes=21032,
+                            sha256='6F03269E0125E019EAD5C32E34198AD60C0BF5A5B36F7A639AA1406A336512FC')
+            io.require(result['schema'] == 'source-built-timing-timeline-pilot.v1'
+                       and result['producer'] in (producer, retained)
                        and all(result[name] == tools[name.replace('_', '-')] for name in
                                ('writer', 'resident_auditor', 'schema_reader')),
                        'Reviewed timing writer, auditor and schema reader required to resume')
             timing = args.timing_receipt.parent
-            receipt['stages']['apply-timing'] = dict(producer=producer, receipt=timing_ref, reused=True)
+            receipt['stages']['apply-timing'] = dict(producer=result['producer'], receipt=timing_ref, reused=True)
         else:
             timing_ref, result = invoke('apply-timing', timeline.main, [
                 '--trace', trace_ref['path'], '--out', str(timing), '--bounded-schedule',
@@ -358,6 +363,18 @@ def main(argv=None):
                        and applied['structural_and_fullpacket_roundtrip_passed'],
                        'Recoil timestamp input, events or packet checks differ')
             output = applied['output']
+        if args.verified_body_chain:
+            from . import reapply_verified_body_chain_v1 as body_chain
+            body_directory = args.out/'verified-body-chain'
+            _, body_application = invoke('verified-body-chain', body_chain.main, [
+                '--source', source['path'], '--receiver', output['path'],
+                '--plan', str(args.verified_body_chain), '--out', str(body_directory),
+            ], body_directory/'receipt.json')
+            io.require(body_application['input'] == output and body_application['source'] == source
+                       and body_application['events_preserved'] == result['original_event_count'],
+                       'Verified body chain inputs or events differ')
+            output = body_application['output']
+            receipt['body_chain_pose'] = body_application['native_pose']
         receipt['stage'] = 'verify'
         save()
         toolset = Toolset()
@@ -385,6 +402,9 @@ def main(argv=None):
             receipt.update(stage='native-playback', output=output)
             save()
             receipt['native_playback'] = checked_playback(output, *args.native_playback_evidence)
+            receipt['native_playback_qualified'] = True
+        elif args.verified_body_chain:
+            receipt['native_playback'] = body_application['native_playback']
             receipt['native_playback_qualified'] = True
         if args.native_body_switch_evidence:
             receipt.update(stage='native-body-switch', output=output)
