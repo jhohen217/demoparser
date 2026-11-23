@@ -46,6 +46,17 @@ class ForcedGripAdmissionTests(unittest.TestCase):
         for tick in (41, 42): step(rifle, tick, 'ak')
         self.assertEqual(rifle.known_at['grip'], 42)
 
+    def test_bound_prior_rifle_context_synchronizes_the_outgoing_knife(self):
+        past = dict(category=3, type=15)
+        proof = HistoryAdmission(Contexts(), interval=1/64, settings=SETTINGS, initial_context=past)
+        past['type'] = 0
+        for tick in range(1, 27):
+            step(proof, tick, 'knife')
+        self.assertTrue(proof.ready)
+        self.assertEqual(proof.known_at['grip'], 20)
+        self.assertEqual(proof.receipt()['possible_contexts'], [{'category': 1, 'type': 15}])
+        self.assertEqual(proof.receipt()['initial_context'], {'category': 3, 'type': 15})
+
     def test_switch_restart_and_tick_gaps_count_only_actual_publications(self):
         proof = self.proof()
         step(proof, 1, 'knife'); step(proof, 1000, 'ak')

@@ -7,6 +7,7 @@ arbitrary bounded blend progress/direction and arbitrary previous grip context.
 Only actual published body updates may call advance; elapsed demo ticks alone
 cannot satisfy these bounds.
 """
+from .body_aim_context_sequence_v1 import valid_context
 from .source_aim_values_v1 import f32,finite
 
 
@@ -21,7 +22,11 @@ def settling_updates(duration,interval):
 
 
 class HistoryAdmission:
-    def __init__(self,contexts,*,interval,settings):
+    def __init__(self,contexts,*,interval,settings,initial_context=None):
+        """An exact prior context can narrow the starting set of contexts."""
+        if initial_context is not None and not valid_context(initial_context):
+            raise ValueError('Explicit bounded prior Aim context required')
+        self.initial_context = None if initial_context is None else dict(initial_context)
         self.mapping=contexts;self.interval=finite(interval,.001,.05)
         self.required={
             'hand':settling_updates(settings['hand_ik_seconds'],interval),
@@ -32,6 +37,8 @@ class HistoryAdmission:
             'recovery':settling_updates(settings['recovery_out_seconds'],interval),
         }
         self.contexts={(category,kind)for category in range(8)for kind in range(32)}
+        if self.initial_context is not None:
+            self.contexts = {(self.initial_context['category'], self.initial_context['type'])}
         self.previous_flags={};self.runs={'hand':0,'action':0,'grip':0}
         self.known_at={};self.recovery_run=None;self.recovery_reset_tick=None
         self.last_tick=None;self.updates=0;self.certain_context_changes=[]
@@ -77,10 +84,14 @@ class HistoryAdmission:
         return set(self.known_at)=={'context','hand','action','grip','recovery'}
 
     def receipt(self):
-        return dict(required_published_updates=dict(self.required),known_at=dict(self.known_at),
+        result = dict(required_published_updates=dict(self.required),known_at=dict(self.known_at),
             published_updates=self.updates,last_tick=self.last_tick,ready=self.ready,
             possible_contexts=[dict(category=c,type=t)for c,t in sorted(self.contexts)],
             certain_context_changes=list(self.certain_context_changes),
             recovery_reset_tick=self.recovery_reset_tick,
             initial_state_scope='All256packed current contexts,any valid previous grip context,all blend directions and every bounded progress value. Persistent hand/action targets saturate; known constant grip settles through both possible directions. Recovery requires a certain context change followed by a trigger-free out-duration.',
             native_graph_initialization_qualified=False,source_pose_accuracy_qualified=False)
+        if self.initial_context is not None:
+            result.update(initial_context=dict(self.initial_context),
+                          initial_state_scope='Exact supplied current context with unknown previous grip context and blend states')
+        return result

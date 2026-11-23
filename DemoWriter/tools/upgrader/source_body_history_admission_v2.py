@@ -14,8 +14,8 @@ from .source_body_history_admission_v1 import settling_updates
 
 
 class HistoryAdmission(ConservativeAdmission):
-    def __init__(self, contexts, *, interval, settings):
-        super().__init__(contexts, interval=interval, settings=settings)
+    def __init__(self, contexts, *, interval, settings, initial_context=None):
+        super().__init__(contexts, interval=interval, settings=settings, initial_context=initial_context)
         self.forced_grip_updates = settling_updates(settings['transition_seconds'], interval)
         self.grip_sync = None
 

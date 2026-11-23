@@ -27,9 +27,12 @@ class AimWeaponContexts:
         return dict(category=0,type=0)
 
     @classmethod
-    def current(cls):
-        ref,p=io.document(PROFILE)
-        io.require(ref['sha256']==PROFILE_SHA and p['schema']=='current-aim-weapon-context-profile.2000947.v1',
+    def current(cls, profile_path=PROFILE, *, profile_sha=PROFILE_SHA):
+        """Bind an exact reviewed profile to the installed client and assets."""
+        ref,p=io.document(profile_path)
+        io.require(ref['sha256']==profile_sha and p['schema'] in (
+                       'current-aim-weapon-context-profile.2000947.v1',
+                       'current-aim-weapon-context-profile.2000948.v1'),
                    'Exact current Aim weapon-context profile required')
         client=io.pin(io.GAME/'csgo/bin/win64/client.dll');vpk=io.pin(io.GAME/'csgo/pak01_dir.vpk')
         for actual,expected in((client,p['client']),(vpk,p['vpk'])):
@@ -56,7 +59,7 @@ class AimWeaponContexts:
         return dict(category=category,type=previous['type']if kind is None else kind)
 
     def check_unchanged(self):
-        io.require(io.pin(PROFILE)==self.profile and io.pin(self.client['path'])==self.client
+        io.require(io.pin(self.profile['path'])==self.profile and io.pin(self.client['path'])==self.client
                    and io.pin(self.vpk['path'])==self.vpk,'Aim weapon-context inputs changed')
 
     def receipt(self):
