@@ -1,6 +1,6 @@
-//! Apply a complete version-2 body recipe stream to an existing pawn.
+//! Apply a complete body recipe stream to a schema-bound existing pawn.
 use anyhow::{ensure, Context, Result};
-use demo_writer::RestorePoseSeed;
+use demo_writer::{audit_restore_entity_fields, EntityFieldAuditQuery, RestorePoseSeed};
 use serde::Deserialize;
 use sha2::{Digest, Sha256};
 use std::{collections::BTreeMap, fs, io::Write};
@@ -13,6 +13,65 @@ struct Schedule {
     serial: u32,
     server_tick_origin: i32,
     frames: Vec<Publication>,
+    layout: Option<Layout>,
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct Layout {
+    class_id: u32,
+    body: i32,
+    slots: i32,
+    dynamic: i32,
+    active: i32,
+    version: i32,
+    context: i32,
+}
+
+impl Layout {
+    fn verify(&self, input: &[u8], schedule: &Schedule) -> Result<()> {
+        let paths = [
+            (vec![self.body, self.slots, 0, 0], ".m_topology"),
+            (
+                vec![self.body, self.dynamic, 0],
+                ".m_SerializePoseRecipeAG2Dynamic",
+            ),
+            (
+                vec![self.body, self.active],
+                ".m_nSerializePoseRecipeAG2ActiveSlot",
+            ),
+            (
+                vec![self.body, self.version],
+                ".m_nSerializePoseRecipeVersionAG2",
+            ),
+            (
+                vec![self.body, self.context],
+                ".m_nServerSerializationContextIteration",
+            ),
+        ];
+        let first = schedule.frames.first().context("empty body stream")?;
+        let fields = audit_restore_entity_fields(
+            input,
+            vec![EntityFieldAuditQuery {
+                tick: first.label,
+                entity_id: schedule.pawn,
+                serial: schedule.serial,
+                class_id: self.class_id,
+                field_paths: paths.iter().map(|(path, _)| path.clone()).collect(),
+            }],
+        )?;
+        for (path, suffix) in paths {
+            ensure!(
+                fields.iter().any(|field| field.field_path == path
+                    && field
+                        .field_name
+                        .starts_with("CCSPlayerPawn.CBodyComponentBaseAnimGraph.")
+                    && field.field_name.ends_with(suffix)),
+                "body schedule field differs: {suffix}"
+            );
+        }
+        Ok(())
+    }
 }
 
 #[derive(Deserialize)]
@@ -95,16 +154,25 @@ fn prepare(schedule: Schedule) -> Result<RestorePoseSeed> {
     }
     let (&first, first_payload) = dynamics.first_key_value().context("empty body stream")?;
     let last = previous_label.context("missing last label")?;
+    let layout = schedule.layout.unwrap_or(Layout {
+        class_id: 38,
+        body: 9,
+        slots: 32,
+        dynamic: 33,
+        active: 34,
+        version: 35,
+        context: 37,
+    });
     Ok(RestorePoseSeed {
         entity_id: schedule.pawn,
         serial: Some(schedule.serial),
-        class_id: 38,
-        body_path: 9,
-        slots_field: 32,
-        dynamic_field: 33,
-        active_slot_field: 34,
-        version_field: 35,
-        context_field: 37,
+        class_id: layout.class_id,
+        body_path: layout.body,
+        slots_field: layout.slots,
+        dynamic_field: layout.dynamic,
+        active_slot_field: layout.active,
+        version_field: layout.version,
+        context_field: layout.context,
         topology: tables[&first][active[&first] as usize].clone(),
         dynamic: first_payload.clone(),
         emit_shape: true,
@@ -140,6 +208,9 @@ fn main() -> Result<()> {
         format!("{:X}", Sha256::digest(&input)) == schedule.base_demo_sha256,
         "receiver demo hash differs"
     );
+    if let Some(layout) = &schedule.layout {
+        layout.verify(&input, &schedule)?;
+    }
     let count = schedule.frames.len();
     let seed = prepare(schedule)?;
     let (output, written) = demo_writer::seed_restore_pose_fields(&input, seed)?;
@@ -180,6 +251,7 @@ mod tests {
             serial: 728,
             server_tick_origin: 5701,
             frames,
+            layout: None,
         }
     }
 

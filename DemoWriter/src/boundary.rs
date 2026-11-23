@@ -3746,7 +3746,16 @@ impl<'a> EntityEditor<'a> {
                         }
                         writes.push((vec![body, seed.dynamic_field], encode_varint(dynamic.len() as u32)));
                         for (index, byte) in dynamic.iter().enumerate() {
-                            writes.push((vec![body, seed.dynamic_field, index as i32], encode_varint(*byte as u32)));
+                            let write = ScheduledFieldWrite {
+                                tick,
+                                entity_id: id,
+                                class_id: seed.class_id,
+                                serial: self.state.entities[&id].serial,
+                                field_path: vec![body, seed.dynamic_field, index as i32],
+                                value: ScheduledScalar::U32(u32::from(*byte)),
+                            };
+                            let bits = self.scheduled_field_bits(&write)?;
+                            writes.push((write.field_path, bits));
                         }
                         wrote_scheduled_dynamic = scheduled_dynamic;
                         }
