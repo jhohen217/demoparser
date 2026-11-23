@@ -172,6 +172,7 @@ impl MessageSchema {
             Self::BaseUserCmd => &[
                 (1, 0),
                 (2, 0),
+                (17, 0),
                 (3, 2),
                 (4, 2),
                 (5, 5),
@@ -183,7 +184,6 @@ impl MessageSchema {
                 (11, 0),
                 (12, 0),
                 (14, 0),
-                (17, 0),
                 (18, 2),
                 (19, 2),
                 (20, 0),
@@ -427,7 +427,7 @@ fn encode_fields(old: &[u8], new: &[u8], schema: MessageSchema) -> Option<Vec<u8
     let old = full_fields(old, schema)?;
     let new = full_fields(new, schema)?;
     let mut out = Vec::new();
-    for &tag in new.keys().chain(old.keys().filter(|key| !new.contains_key(key))) {
+    for &(tag, kind) in schema.reset_fields() {
         let prior = old.get(&tag).map(Vec::as_slice).unwrap_or_default();
         let next = new.get(&tag).map(Vec::as_slice).unwrap_or_default();
         if prior == next {
@@ -439,7 +439,11 @@ fn encode_fields(old: &[u8], new: &[u8], schema: MessageSchema) -> Option<Vec<u8
             _ => None,
         };
         if let Some(child) = list {
-            write_message(tag, &encode_list(prior, next, child)?, &mut out);
+            if next.is_empty() {
+                write_varint((tag << 3) | 7, &mut out);
+            } else {
+                write_message(tag, &encode_list(prior, next, child)?, &mut out);
+            }
             continue;
         }
         // The reset opcode installs an explicit default. Preserving an absent
@@ -448,7 +452,24 @@ fn encode_fields(old: &[u8], new: &[u8], schema: MessageSchema) -> Option<Vec<u8
         if prior.len() > 1 {
             return None;
         }
-        if let Some(child) = schema.child(tag) {
+        // Stock writes literal defaults when introducing a field. Use the
+        // reset opcode only for transitions observed on existing fields.
+        let can_reset = !prior.is_empty()
+            && matches!(
+                (schema, tag),
+                (MessageSchema::CsgoUserCmd, 6 | 7)
+                    | (MessageSchema::BaseUserCmd, 4 | 9 | 20 | 22)
+                    | (MessageSchema::Buttons, 2)
+                    | (MessageSchema::InputHistory, 12..=15)
+            );
+        let mut reset = Vec::new();
+        if can_reset {
+            write_varint((tag << 3) | u64::from(kind), &mut reset);
+            schema.write_default(tag, kind, &mut reset)?;
+        }
+        if can_reset && next.encoded == reset {
+            write_varint((tag << 3) | 7, &mut out);
+        } else if let Some(child) = schema.child(tag) {
             let prior = prior.first().map_or(&[][..], |row| row.body);
             write_message(tag, &encode_fields(prior, next.body, child)?, &mut out);
         } else {
@@ -546,6 +567,31 @@ mod tests {
         base.subtick_moves.clear();
         let delta = encode_exact_delta(&before, &next).unwrap();
         assert_eq!(apply_delta(&before, &delta).unwrap().encode_to_vec(), next.encode_to_vec());
+    }
+
+    #[test]
+    fn encode_exact_delta_uses_stock_field_order_and_reset_opcodes() {
+        let before = CsgoUserCmdPb {
+            base: Some(CBaseUserCmdPb {
+                client_tick: Some(100),
+                weaponselect: Some(44),
+                subtick_moves: vec![CSubtickMoveStep { when: Some(0.25), ..Default::default() }],
+                ..Default::default()
+            }),
+            attack1_start_history_index: Some(1),
+            ..Default::default()
+        };
+        let mut next = before.clone();
+        let base = next.base.as_mut().unwrap();
+        base.client_tick = Some(101);
+        base.prediction_offset_ticks_x256 = Some(0);
+        base.weaponselect = Some(0);
+        base.subtick_moves.clear();
+        next.attack1_start_history_index = Some(-1);
+        assert_eq!(
+            encode_exact_delta(&before, &next),
+            Some(vec![0x0a, 0x08, 0x10, 0x65, 0x88, 0x01, 0x00, 0x4f, 0x97, 0x01, 0x37])
+        );
     }
 
     #[test]
