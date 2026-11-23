@@ -276,6 +276,16 @@ class NativePlaybackEvidence(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'natural EOF'):
             self.check()
 
+    def test_rejects_native_delta_errors_even_with_eof_and_exact_seeks(self):
+        original = self.log
+        error = 'Ignoring CSVCMsg_UserCommands_t: delta apply failed'
+        for marker in ('Demo playback finished', 'Marked tick 2000'):
+            with self.subTest(marker=marker):
+                # The native console can concatenate warnings without a newline.
+                self.log = original.replace(marker, error * 2 + '\n' + marker, 1)
+                with self.assertRaisesRegex(ValueError, 'CS2 rejected 2 user-command deltas'):
+                    self.check()
+
 
 class DeferredPlaybackEvidence(unittest.TestCase):
     def test_completed_and_deferred_receipts_bind_the_same_final_stage(self):

@@ -55,6 +55,8 @@ def check_observations(report, labels, opening, output, runtime, version, transc
     io.require(report.get('frames_saved') == 0 and report.get('dll_injection') is False
                and report.get('process_memory_writes') == 0 and report.get('engine_function_calls') == 0,
                'Frame-free console playback evidence required')
+    rejected_deltas = transcript.count('Ignoring CSVCMsg_UserCommands_t: delta apply failed')
+    io.require(rejected_deltas == 0, f'CS2 rejected {rejected_deltas} user-command deltas during playback')
     barrier = report['natural_opening_barrier']
     io.require(type(opening) is int and opening in (0, 1)
                and report['natural_opening_tick'] == barrier['destination'] == opening

@@ -472,6 +472,13 @@ fn encode_fields(old: &[u8], new: &[u8], schema: MessageSchema) -> Option<Vec<u8
         } else if let Some(child) = schema.child(tag) {
             let prior = prior.first().map_or(&[][..], |row| row.body);
             write_message(tag, &encode_fields(prior, next.body, child)?, &mut out);
+        } else if matches!((schema, tag), (MessageSchema::BaseUserCmd, 11 | 12)) {
+            // The native delta reader requires a 32-bit varint for mouse
+            // deltas, including negative values. Full protobufs may use ten bytes.
+            let mut value = next.body;
+            let bits = read_varint(&mut value)? as u32;
+            write_varint(tag << 3, &mut out);
+            write_varint(u64::from(bits), &mut out);
         } else {
             out.extend_from_slice(next.encoded);
         }
@@ -592,6 +599,18 @@ mod tests {
             encode_exact_delta(&before, &next),
             Some(vec![0x0a, 0x08, 0x10, 0x65, 0x88, 0x01, 0x00, 0x4f, 0x97, 0x01, 0x37])
         );
+    }
+
+    #[test]
+    fn encode_exact_delta_uses_32_bit_varints_for_negative_mouse_input() {
+        let before = CsgoUserCmdPb { base: Some(Default::default()), ..Default::default() };
+        let mut next = before.clone();
+        let base = next.base.as_mut().unwrap();
+        base.mousedx = Some(-5);
+        base.mousedy = Some(i32::MIN);
+        let delta = encode_exact_delta(&before, &next).unwrap();
+        assert_eq!(delta, [0x0a, 0x0c, 0x58, 0xfb, 0xff, 0xff, 0xff, 0x0f, 0x60, 0x80, 0x80, 0x80, 0x80, 0x08]);
+        assert_eq!(apply_delta(&before, &delta), Some(next));
     }
 
     #[test]
