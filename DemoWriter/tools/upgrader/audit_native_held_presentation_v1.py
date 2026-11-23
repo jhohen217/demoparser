@@ -134,10 +134,11 @@ def main(argv=None):
                                                'fps_limit_controls_restored', 'source_unchanged', 'runtime_unchanged')),
                'Complete owned current-client presentation run required')
     args.out.mkdir()
-    from .upgrade_weapon_timing_v1 import TIMING_TOOLS, TOOL_ROOT
-    tools = {name: io.pin(TOOL_ROOT / TIMING_TOOLS[name][0]) for name in ('schema-reader', 'resident-auditor')}
-    io.require(all(ref['sha256'] == TIMING_TOOLS[name][1] for name, ref in tools.items()),
-               'Exact reviewed resident identity tools required')
+    from .upgrade_weapon_timing_v1 import TIMING_TOOLS, TOOL_ROOT, reviewed_resident_auditor
+    name, digest = TIMING_TOOLS['schema-reader']
+    schema_reader = io.pin(TOOL_ROOT/name)
+    io.require(schema_reader['sha256'] == digest, 'Exact reviewed identity serializer reader required')
+    tools = {'schema-reader': schema_reader, 'resident-auditor': reviewed_resident_auditor()}
     before = resident_identity(source, points, tools, args.out, 'source')
     after = resident_identity(candidate, points, tools, args.out, 'candidate')
     io.require(before == after, 'The converted stream changed a sampled held item or owner')

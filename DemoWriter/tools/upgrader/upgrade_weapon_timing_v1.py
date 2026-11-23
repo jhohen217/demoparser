@@ -36,6 +36,8 @@ TIMING_TOOLS = {
     'resident-auditor': ('stream-resident-entity-fields.exe', '4A7153A7E555A4D90A04FB102260D1E9245CBB65ECDDA572FF0F28EB6C2663F6'),
     'schema-reader': ('demo-writer.exe', '491EA220D004EE3143D7B46677A659D3FD798C462E8BE87D60A70205076E2C30'),
 }
+PACKET_ROLE_READER = (io.SCRATCH/'compact-body-vector-writer-2000948-v1/target/release/stream-resident-entity-fields.exe',
+                      '3A1BC3C34FB9F779FCA5CDC0F21508B32B211A92B7111457D8347F25A203EBFD')
 RECOIL_PACKET_READER = io.SCRATCH / 'pose-baseline-source-build-20261117-v1/target/release/audit-source-packet-fields-v1.exe'
 RECOIL_PACKET_READER_SHA = '4068A71936CC71B841A52AA2F213AE6F09B3E39908C9F4E24BE709B0ACCC1B18'
 
@@ -48,6 +50,24 @@ def source_identity(path):
     io.require((fields.get(2), fields.get(5), fields.get(13)) == (14055, b'de_nuke', 10231),
                'Weapon timing requires a protocol 14055, demo header 10231 de_nuke source')
     return source
+
+
+def reviewed_resident_auditor():
+    name, digest = TIMING_TOOLS['resident-auditor']
+    legacy = TOOL_ROOT/name
+    if legacy.is_file():
+        ref = io.pin(legacy)
+        if ref['sha256'] == digest:
+            return ref
+    path, digest = PACKET_ROLE_READER
+    ref = io.pin(path)
+    io.require(ref['sha256'] == digest, 'Reviewed resident timing auditor required')
+    return ref
+
+
+def retained_resident_auditor(ref, active):
+    name, digest = TIMING_TOOLS['resident-auditor']
+    return ref == active or (Path(ref['path']), ref['sha256']) in ((TOOL_ROOT/name, digest), PACKET_ROLE_READER)
 
 
 def checked_trace(path, source, tools):
@@ -151,9 +171,11 @@ def main(argv=None):
         parser.error('--threads must be between 1 and 16')
     fresh_directory(args.out)
     source = source_identity(args.demo)
-    tools = {name: io.pin(TOOL_ROOT / file) for name, (file, _) in TIMING_TOOLS.items()}
-    io.require(all(tools[name]['sha256'] == digest for name, (_, digest) in TIMING_TOOLS.items()),
+    tools = {name: io.pin(TOOL_ROOT / file) for name, (file, _) in TIMING_TOOLS.items()
+             if name != 'resident-auditor'}
+    io.require(all(ref['sha256'] == TIMING_TOOLS[name][1] for name, ref in tools.items()),
                'Installed timing tool binaries differ from the reviewed build')
+    tools['resident-auditor'] = reviewed_resident_auditor()
     if args.restore_recoil_timestamps:
         header = external.read_header(args.demo)
         io.require(external.recorded_map(header) == 'de_nuke'
@@ -248,8 +270,8 @@ def main(argv=None):
                             sha256='6F03269E0125E019EAD5C32E34198AD60C0BF5A5B36F7A639AA1406A336512FC')
             io.require(result['schema'] == 'source-built-timing-timeline-pilot.v1'
                        and result['producer'] in (producer, retained)
-                       and all(result[name] == tools[name.replace('_', '-')] for name in
-                               ('writer', 'resident_auditor', 'schema_reader')),
+                       and result['writer'] == tools['writer'] and result['schema_reader'] == tools['schema-reader']
+                       and retained_resident_auditor(result['resident_auditor'], tools['resident-auditor']),
                        'Reviewed timing writer, auditor and schema reader required to resume')
             timing = args.timing_receipt.parent
             receipt['stages']['apply-timing'] = dict(producer=result['producer'], receipt=timing_ref, reused=True)
