@@ -1,11 +1,42 @@
 """Bind a retained full-playback observation to an audited conversion output."""
 
+import argparse
 import math
 from pathlib import Path
 import re
 
+from .apply_grounded_fade_cohort_v1 import dump
 from .current_capture_2000938 import destination_dockcase_v1 as io
 from .current_capture_2000939 import validate_native_playback_2000947_v1 as validator
+from .demo_file_io_v1 import pin_demo
+
+
+LEGACY_PRODUCER_SHA = '859226ECD68497DD8BFAFA8C58A148108E7920181E6EF88380D9E832BC469011'
+
+
+def checked_fences(row, observed, label, mark):
+    barrier = row['seek_barrier']
+    observations = barrier['observations']
+    io.require(barrier['destination'] == label and barrier['stable_paused_label'] is True
+               and barrier['consecutive_exact_readbacks'] == 2 and len(observations) >= 2,
+               f'Seek {label} lacks two stable paused readbacks')
+    cursor = 0
+    for fence in observations[-2:]:
+        begin, end = fence['begin'], fence['end']
+        io.require(begin.endswith('_BEGIN') and end == begin[:-6]+'_END'
+                   and re.fullmatch(r'EXACT_SEEK_[0-9a-f]{32}_BEGIN', begin),
+                   f'Seek {label} lacks a valid console fence')
+        prefix = f'SENT: echo {begin}\nSENT: demo_marktick\nSENT: echo {end}\n'
+        start = observed.find(prefix, cursor)
+        opening = observed.find('\n'+begin+'\n', start+len(prefix)-1)
+        closing = observed.find('\n'+end+'\n', opening+len(begin)+1)
+        fenced = observed[opening:closing+1]
+        io.require(start >= cursor and opening >= 0 and closing > opening
+                   and fence['actual_paused_label'] == label
+                   and fenced.count(mark) == 1
+                   and re.findall(r'^Marked tick (\d+) in ', fenced, re.MULTILINE) == [str(label)],
+                   f'Seek {label} lacks its exact fenced mark')
+        cursor = closing+len(end)+2
 
 
 def check_observations(report, labels, opening, output, runtime, version, transcript):
@@ -50,9 +81,13 @@ def check_observations(report, labels, opening, output, runtime, version, transc
     for row, observed in zip(report['seeks'], parts[2::2], strict=True):
         label = row['target']
         marked = f"Marked tick {label} in '{alias.name}'\n"
-        io.require(row['resumed_observation_seconds'] > 0 and marked in observed
-                   and f'Demo Skipping finished at tick {label}\n' in observed
-                   and 'SENT: demo_timescale 1\nSENT: demo_resume\n' in observed,
+        before_resume, resumed, _ = observed.partition('SENT: demo_timescale 1\nSENT: demo_resume\n')
+        io.require(row['resumed_observation_seconds'] > 0 and resumed,
+                   f'Seek {label} lacks a 1x resume')
+        if report.get('seek_mode') == validator.STABLE_SEEK_MODE:
+            checked_fences(row, before_resume, label, marked)
+        else:
+            io.require(marked in observed and f'Demo Skipping finished at tick {label}\n' in observed,
                    f'Seek {label} lacks its exact mark, acknowledgement or 1x resume')
     io.require('SENT: quit\n' in parts[-1], 'Owned shutdown missing from console transcript')
 
@@ -64,7 +99,10 @@ def checked_playback(output, report_path, plan_path):
     io.require(isinstance(labels, list) and labels
                and all(type(label) is int and label >= 0 for label in labels), 'Ordered seek labels required')
     opening = plan['opening_tick'] if isinstance(plan, dict) else labels[0]
-    io.require(report['producer'] == io.pin(validator.__file__), 'Reviewed native playback verifier required')
+    producer = io.pin(validator.__file__)
+    legacy = dict(producer, sha256=LEGACY_PRODUCER_SHA, bytes=15126)
+    io.require(report['producer'] == (producer if report.get('seek_mode') == validator.STABLE_SEEK_MODE else legacy),
+               'Reviewed native playback verifier required')
     runtime = io.pin(io.GAME/'bin/win64/cs2.exe')
     version_ref, content = io.opened(io.GAME/'csgo/steam.inf', keep=True)
     version = content.decode('utf-8').replace('\r\n', '\n')
@@ -76,3 +114,54 @@ def checked_playback(output, report_path, plan_path):
                 traversal_seconds=report['natural_traversal_seconds'],
                 requested_timescale=report['natural_timescale'],
                 effective_timescale=report['natural_effective_timescale'])
+
+
+def checked_resume(receipt_path, report_path, plan_path):
+    """Complete the playback check after an already verified offline build."""
+    from . import upgrade_weapon_timing_v1 as upgrader
+
+    ref, saved = io.document(receipt_path)
+    io.require(saved['schema'] == 'weapon-timing-upgrade.v1'
+               and saved['producer'] == io.pin(upgrader.__file__)
+               and saved['status'] == 'FAILED' and saved['stage'] == 'native-playback'
+               and saved.get('native_playback_qualified') is False,
+               'A reviewed upgrader receipt stopped at playback verification is required')
+    source, output = saved['source'], saved['output']
+    io.require(pin_demo(source['path']) == source and pin_demo(output['path']) == output,
+               'Offline-checked demo or its original source changed')
+    roles = {'structural', 'packet_roundtrip', 'light_probe_binding'}
+    checks = saved['verification']
+    io.require(checks.keys() == roles and all(
+        row['exit_code'] == 0 and output['path'] in row['command'] and io.pin(row['log']['path']) == row['log']
+        for row in checks.values()), 'Every offline check must bind the same exact output')
+    stages = []
+    for entry in saved['stages'].values():
+        stage_ref, stage = io.document(entry['receipt']['path'])
+        io.require(stage_ref == entry['receipt'], 'An offline stage receipt changed')
+        if stage.get('output') == output:
+            stages.append((stage_ref, stage))
+    io.require(len(stages) == 1 and stages[0][1]['source'] == source,
+               'One verified final conversion stage must bind the output to its source')
+    last_ref, last = stages[0]
+    proof = checked_playback(output, report_path, plan_path)
+    io.require(pin_demo(output['path']) == output and io.pin(ref['path']) == ref,
+               'Offline build inputs changed during playback verification')
+    return dict(schema='resumed-native-playback-upgrade.v1', status='PLAYBACK_CHECKED_CANDIDATE',
+                producer=io.pin(__file__), offline_receipt=ref, final_stage=last_ref, source=source,
+                output=output, preserved_events=last['events_preserved'], verification=checks,
+                native_playback=proof, native_playback_qualified=True, promoted=False)
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
+    for name in ('receipt', 'native', 'seek-plan', 'out'):
+        parser.add_argument('--'+name, type=Path, required=True)
+    args = parser.parse_args(argv)
+    io.ordinary_path(args.out.parent, (io.SCRATCH,))
+    io.require(not args.out.exists(), 'A fresh qualification receipt is required')
+    print(dump(args.out, checked_resume(args.receipt, args.native, args.seek_plan)))
+    return 0
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

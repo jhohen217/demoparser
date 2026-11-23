@@ -27,7 +27,8 @@ class PublicWeaponTiming(unittest.TestCase):
         for option in ('--base-receipt', '--timing-trace', '--timing-receipt', '--body-composition',
                        '--r22-awp-jumps', '--r22-awp-bank-clock', '--r22-awp-crouch-fade', '--r22-awp-direction-fade',
                        '--r22-awp-crouch-attachment',
-                       '--body-switch-repair', '--native-body-switch-evidence', '--native-playback-evidence',
+                       '--body-switch-repair', '--airborne-root-attachment-repair',
+                       '--native-body-switch-evidence', '--native-playback-evidence',
                        '--resource-bank', '--vrf-library', '--ssg08-calibration',
                        '--economy-opening-evidence', '--armored-knife-contact-evidence',
                        '--primary-knife-attack-evidence'):
@@ -216,6 +217,34 @@ class NativePlaybackEvidence(unittest.TestCase):
     def test_rejects_seek_with_a_different_native_mark(self):
         self.log = self.log.replace('Marked tick 2000', 'Marked tick 2001')
         with self.assertRaisesRegex(ValueError, 'Seek 2000 lacks its exact mark'):
+            self.check()
+
+    def use_stable_seeks(self):
+        self.report['seek_mode'] = 'exact-paused-resume.v1'
+        for i, row in enumerate(self.report['seeks']):
+            tick = row['target']
+            fences, replies = [], []
+            for n in range(2):
+                token = f'EXACT_SEEK_{i*2+n:032x}'
+                begin, end = token+'_BEGIN', token+'_END'
+                fences.append(dict(actual_paused_label=tick, begin=begin, end=end))
+                replies.append(f'SENT: echo {begin}\nSENT: demo_marktick\nSENT: echo {end}\n'
+                               f"{begin}\nMarked tick {tick} in 'owned.dem'\n{end}\n")
+            row.update(actual_paused_label=tick, stable_paused_label=True,
+                       seek_barrier=dict(destination=tick, observations=fences,
+                                         stable_paused_label=True, consecutive_exact_readbacks=2))
+            self.log = self.log.replace(
+                f"Demo Skipping finished at tick {tick}\nMarked tick {tick} in 'owned.dem'\n",
+                ''.join(replies), 1)
+
+    def test_accepts_two_exact_paused_fences_without_skip_ack(self):
+        self.use_stable_seeks()
+        self.check()
+
+    def test_rejects_false_skip_ack_at_the_following_tick(self):
+        self.use_stable_seeks()
+        self.log = self.log.replace('Marked tick 2000', 'Marked tick 2001', 1)
+        with self.assertRaisesRegex(ValueError, 'Seek 2000 lacks its exact fenced mark'):
             self.check()
 
     def test_rejects_transcript_without_natural_end(self):

@@ -8,13 +8,13 @@ from .current_capture_2000938 import destination_dockcase_v1 as io
 from .current_capture_2000939 import capture_source_weapon_probes_2000948_v1 as capture
 from .current_capture_2000939.readonly_hud_render_component_2000948_v1 import FLAGS
 from .current_capture_2000939.readonly_pose_2000948_v1 import CLIENT_SHA
-from .current_toolset_v1 import Toolset
 from .demo_file_io_v1 import pin_demo
 from .dockcase_output_path_v1 import fresh_directory
+from .extract_legacy_action_intents_v1 import serializer_paths
 from .numeric_report_io_v1 import document
 from .plan_source_weapon_probes_v1 import class_and_packet_index, scalar
 from .readonly_pose_metrics_v1 import compact_pose
-from .stream_entity_audit_v1 import run
+from .stream_entity_audit_v1 import read_json_lines, run, write_query_groups
 
 
 IDENTITY_FIELDS = {'m_iItemDefinitionIndex', 'm_nSubclassID', 'm_hOwnerEntity'}
@@ -22,20 +22,29 @@ IDENTITY_FIELDS = {'m_iItemDefinitionIndex', 'm_nSubclassID', 'm_hOwnerEntity'}
 
 def resident_identity(demo, points, tools, out, role):
     classes, _ = class_and_packet_index(demo['path'])
+    mappings = {classes[name]: serializer_paths(tools['schema-reader']['path'], demo['path'], name,
+                                                sorted(IDENTITY_FIELDS))
+                for name in sorted({p['weapon_class'] for p in points})}
+    io.require(all(paths.keys() == IDENTITY_FIELDS for paths in mappings.values()),
+               'All held identity fields must resolve in the demo serializer')
     queries = [dict(tick=p['tick'], entity_id=p['handle'] & 0x3fff, serial=p['handle'] >> 14,
-                    class_id=classes[p['weapon_class']], field_paths=[]) for p in points]
+                    class_id=classes[p['weapon_class']], field_paths=list(mappings[classes[p['weapon_class']]].values()))
+               for p in points]
+
     def key(row):
         return (row['tick'], row['entity_id'], row['serial'], row['class_id'])
 
     identities = {key(request): {} for request in queries}
-    query = dump(out/(role+'-identity-query.json'), dict(queries=queries))
-    for row in run([str(tools.tool('audit-entity-fields')), demo['path'], query['path']],
-                   out/(role+'-identity-audit.log')):
-        name = row['field_name'].rsplit('.', 1)[-1]
-        if name in IDENTITY_FIELDS:
-            identity = identities[key(row)]
-            io.require(name not in identity, f'Ambiguous weapon identity field {name}')
-            identity[name] = scalar(row['value'])
+    fields = {cls: {tuple(path): name for name, path in paths.items()} for cls, paths in mappings.items()}
+    query = out/(role+'-identity-query.jsonl')
+    with query.open('x', encoding='utf8') as stream:
+        write_query_groups(stream, sorted(queries, key=key))
+    for row in run([tools['resident-auditor']['path'], demo['path'], str(query)],
+                   out/(role+'-identity-audit.log'), decode=read_json_lines, timeout=180):
+        name = fields[row['class_id']][tuple(row['field_path'])]
+        identity = identities[key(row)]
+        io.require(name not in identity, f'Ambiguous weapon identity field {name}')
+        identity[name] = scalar(row['value'])
     io.require(all(values.keys() == IDENTITY_FIELDS for values in identities.values()),
                'Complete typed held weapon identity required')
     return {tick: values for (tick, _, _, _), values in identities.items()}
@@ -115,15 +124,17 @@ def main(argv=None):
                                                'fps_limit_controls_restored', 'source_unchanged', 'runtime_unchanged')),
                'Complete owned current-client presentation run required')
     args.out.mkdir()
-    tools = Toolset()
+    from .upgrade_weapon_timing_v1 import TIMING_TOOLS, TOOL_ROOT
+    tools = {name: io.pin(TOOL_ROOT / TIMING_TOOLS[name][0]) for name in ('schema-reader', 'resident-auditor')}
+    io.require(all(ref['sha256'] == TIMING_TOOLS[name][1] for name, ref in tools.items()),
+               'Exact reviewed resident identity tools required')
     before = resident_identity(source, points, tools, args.out, 'source')
     after = resident_identity(candidate, points, tools, args.out, 'candidate')
     io.require(before == after, 'The converted stream changed a sampled held item or owner')
     rows = [check_sample(point, sample, before[point['tick']])
             for point, sample in zip(points, native['samples'], strict=True)]
-    tools.check_unchanged()
     io.require(all(pin_demo(ref['path']) == ref for ref in (source, candidate)) and
-               all(io.pin(ref['path']) == ref for ref in (plan_ref, native_ref, client)),
+               all(io.pin(ref['path']) == ref for ref in (plan_ref, native_ref, client, *tools.values())),
                'Presentation input or evidence changed')
     checks = ('item_and_subclass_match', 'world_models_named', 'hud_weapon_model_matches',
               'hud_components_ready', 'viewmodel_layer_visible')
@@ -131,7 +142,7 @@ def main(argv=None):
     passed = not any(failures.values())
     report = dump(args.out/'result.json', dict(schema='source-held-native-presentation-audit.v1',
         producer=io.pin(__file__), plan=plan_ref, native=native_ref, source=source, candidate=candidate,
-        client=client, sampled_pawns=sorted(pawns), sampled_weapon_groups=len(groups), sampled_labels=ticks,
+        client=client, identity_tools=tools, sampled_pawns=sorted(pawns), sampled_weapon_groups=len(groups), sampled_labels=ticks,
         sample_failures=failures, samples=rows, sample_checks_passed=passed))
     print(report, failures)
     return 0 if passed else 1

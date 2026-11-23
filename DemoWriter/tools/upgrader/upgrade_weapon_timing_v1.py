@@ -20,6 +20,7 @@ from . import reapply_r22_awp_crouch_attachment_v1 as r22_crouch_attachment
 from . import reapply_r22_awp_crouch_fade_v1 as r22_crouch_fade
 from . import reapply_r22_awp_direction_fade_v1 as r22_direction_fade
 from . import reapply_r22_awp_jumps_v1 as r22_jumps
+from . import reapply_verified_airborne_root_attachment_v1 as airborne_root_attachment
 from . import reapply_verified_body_phase_v1 as body_phase
 from . import reapply_verified_weapon_switch_v1 as body_switch
 from .current_capture_2000938 import destination_dockcase_v1 as io
@@ -92,6 +93,8 @@ def main(argv=None):
                         help='Reapply the r22 crouch weapon offset verified at two frame cadences')
     parser.add_argument('--body-switch-repair', type=Path, nargs=2, metavar=('BUILD', 'NATIVE'),
                         help='Reapply a paired native-tested gait repair for the same source and body recipes')
+    parser.add_argument('--airborne-root-attachment-repair', type=Path, nargs=2, metavar=('BUILD', 'NATIVE'),
+                        help='Reapply the paired native-tested airborne root fade and weapon correction')
     parser.add_argument('--native-body-switch-evidence', type=Path, nargs='+', metavar='COMPARISON',
                         help='Recompute retained native switch measurements on the final output')
     parser.add_argument('--native-playback-evidence', type=Path, nargs=2, metavar=('RESULT', 'SEEK_PLAN'),
@@ -319,6 +322,17 @@ def main(argv=None):
                        and switch_application['events_preserved'] == result['original_event_count'],
                        'Weapon switch input or events differ')
             output = switch_application['output']
+        if args.airborne_root_attachment_repair:
+            build, native = args.airborne_root_attachment_repair
+            airborne = args.out/'airborne-root-attachment'
+            _, applied = invoke('airborne-root-attachment', airborne_root_attachment.main, [
+                '--build', str(build), '--native', str(native), '--source', source['path'],
+                '--receiver', output['path'], '--out', str(airborne),
+            ], airborne/'receipt.json')
+            io.require(applied['input'] == output and applied['source'] == source
+                       and applied['events_preserved'] == result['original_event_count'],
+                       'Airborne root and attachment input or events differ')
+            output = applied['output']
         receipt['stage'] = 'verify'
         save()
         toolset = Toolset()

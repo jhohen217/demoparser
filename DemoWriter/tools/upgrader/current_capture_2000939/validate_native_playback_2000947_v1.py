@@ -16,13 +16,19 @@ from ..exact_seek_console_barrier_v1 import wait_exact_seek
 from ..read_netcon_tcp_rows_winapi_v1 import read_netcon_tcp_rows
 
 
+STABLE_SEEK_MODE = 'exact-paused-resume.v1'
+
+
 def passed(report, seeks):
     return (report.get('state')=='completed_observations' and report.get('natural_end_observed') is True and
             not report.get('fatal_lines') and report.get('owned_process_closed') is True and
             report.get('process_exit_code')==0 and report.get('source_unchanged') is True and
             report.get('runtime_unchanged') is True and report.get('version_unchanged') is True and
             report.get('alias_removed') is True and
-            [(s['target'],s['acknowledged']) for s in report.get('seeks',[])]==[(t,True) for t in seeks])
+            [(s['target'],s['acknowledged']) for s in report.get('seeks',[])]==[(t,True) for t in seeks] and
+            (report.get('seek_mode') is None or report['seek_mode'] == STABLE_SEEK_MODE and
+             all(s.get('actual_paused_label') == s['target'] and s.get('stable_paused_label') is True
+                 for s in report.get('seeks',[]))))
 
 
 def exact_seeks_passed(report,seeks):
@@ -105,6 +111,8 @@ def main():
                   producer=io.pin(__file__),steam_inf=version,frames_saved=0,dll_injection=False,
                   process_memory_writes=0,engine_function_calls=0,seeks=[],state='starting',alias=str(staged))
     report.update(exact_seeks=a.exact_seeks_only,seeks_only=a.exact_seeks_only)
+    if not a.exact_seeks_only:
+        report['seek_mode'] = STABLE_SEEK_MODE
     launched = time.monotonic()
     log = (a.out / 'netcon.private.log').open('w', encoding='utf8')
 
@@ -234,24 +242,20 @@ def main():
                                            stable_paused_label=stable,attempt_labels=attempts));save()
                 io.require(actual==tick and stable,'Exact paused seek label differs from request')
                 continue
-            # Pause at the destination before the acknowledgement is collected.
-            # An unpaused late seek can reach EOF during the console read.
-            send('demo_goto ' + str(tick) + ' 0 1')
-            text = ''; deadline = time.monotonic() + 30
-            while time.monotonic() < deadline:
-                text += read(.5)
-                if f'finished at tick {tick}' in text:
-                    break
-            else:
-                raise RuntimeError('Missing seek acknowledgement ' + str(tick) + ': ' + text[-2000:])
+            # A skip acknowledgement describes the request. The paused clock is
+            # the witness for where playback actually landed.
+            send('demo_timescale .01', 'demo_goto ' + str(tick) + ' 0 1')
+            barrier = wait_exact_seek(send, read, tick)
             seconds=seek_observation_seconds(tick,a.last_tick)
-            send('demo_marktick', 'demo_timescale 1')
+            send('demo_timescale 1')
+            text = ''
             if seconds:
                 send('demo_resume')
                 text += read(seconds)
             send('demo_pause')
             text += read(.3)
             report['seeks'].append(dict(target=tick, acknowledged=True,
+                                       actual_paused_label=tick, stable_paused_label=True, seek_barrier=barrier,
                                        resumed_observation_seconds=seconds,diagnostics=text[-3000:]))
             save()
         report['state'] = 'completed_observations'
