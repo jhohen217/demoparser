@@ -21,6 +21,7 @@ struct WriteRow {
 #[derive(Deserialize)]
 #[serde(tag = "type", content = "value", rename_all = "lowercase")]
 enum Scalar {
+    Bool(bool),
     U32(u32),
     U64(u64),
     I32(i32),
@@ -60,6 +61,7 @@ fn main() -> Result<()> {
             serial: row.serial,
             field_path: row.field_path,
             value: match row.value {
+                Scalar::Bool(value) => demo_writer::ScheduledScalar::Bool(value),
                 Scalar::U32(value) => demo_writer::ScheduledScalar::U32(value),
                 Scalar::U64(value) => demo_writer::ScheduledScalar::U64(value),
                 Scalar::I32(value) => demo_writer::ScheduledScalar::I32(value),
@@ -96,6 +98,17 @@ fn main() -> Result<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn bool_json_requires_boolean_value() {
+        for value in [true, false] {
+            let scalar: Scalar = serde_json::from_str(&format!(
+                "{{\"type\":\"bool\",\"value\":{value}}}"))
+                .unwrap();
+            assert!(matches!(scalar, Scalar::Bool(actual) if actual == value));
+        }
+        assert!(serde_json::from_str::<Scalar>(r#"{"type":"bool","value":1}"#).is_err());
+    }
 
     #[test]
     fn binaryblock_json_preserves_octets() {
