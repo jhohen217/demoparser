@@ -30,6 +30,7 @@ enum Scalar {
     TimeTicks(u32),
     String(String),
     BinaryBlock(Vec<u8>),
+    ByteVector(Vec<u8>),
 }
 
 fn main() -> Result<()> {
@@ -69,6 +70,7 @@ fn main() -> Result<()> {
                 Scalar::TimeTicks(value) => demo_writer::ScheduledScalar::TimeTicks(value),
                 Scalar::String(value) => demo_writer::ScheduledScalar::String(value),
                 Scalar::BinaryBlock(value) => demo_writer::ScheduledScalar::BinaryBlock(value),
+                Scalar::ByteVector(value) => demo_writer::ScheduledScalar::ByteVector(value),
             },
         })
         .collect();
@@ -115,6 +117,13 @@ mod tests {
         let scalar: Scalar = serde_json::from_str(r#"{"type":"binaryblock","value":[0,128,255]}"#).unwrap();
         assert!(matches!(scalar, Scalar::BinaryBlock(bytes) if bytes == [0, 128, 255]));
         assert!(serde_json::from_str::<Scalar>(r#"{"type":"binaryblock","value":[256]}"#).is_err());
+    }
+
+    #[test]
+    fn bytevector_json_preserves_octets() {
+        let scalar: Scalar = serde_json::from_str(r#"{"type":"bytevector","value":[0,128,255]}"#).unwrap();
+        assert!(matches!(scalar, Scalar::ByteVector(bytes) if bytes == [0, 128, 255]));
+        assert!(serde_json::from_str::<Scalar>(r#"{"type":"bytevector","value":[256]}"#).is_err());
     }
 
     #[test]

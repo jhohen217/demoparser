@@ -238,6 +238,15 @@ fn apply_scheduled_entity_writes_mode(
             "duplicate scheduled field write at tick {} entity {} path {:?}",
             write.tick, write.entity_id, write.field_path);
     }
+    for write in writes.iter().filter(|write| matches!(&write.value, ScheduledScalar::ByteVector(_))) {
+        use std::ops::Bound::{Excluded, Unbounded};
+        let key = (write.tick, write.entity_id, write.field_path.clone());
+        ensure!(!keys.range((Excluded(key), Unbounded)).next().is_some_and(|(tick, entity, path)|
+            *tick == write.tick && *entity == write.entity_id && path.starts_with(&write.field_path)),
+            "scheduled byte vector overlaps another write at tick {} entity {} path {:?}",
+            write.tick, write.entity_id, write.field_path);
+    }
+    drop(keys);
     let expected = writes.len();
     let edit = boundary::EntityEdit {
         from_tick: i32::MIN,
@@ -254,6 +263,20 @@ fn apply_scheduled_entity_writes_mode(
     ensure!(stats.identity_failures == 0,
         "{} entity packet rewrites failed readback", stats.identity_failures);
     Ok((out, stats.scheduled_writes))
+}
+
+#[cfg(test)]
+#[test]
+fn scheduled_byte_vector_cannot_overlap_explicit_child_writes() {
+    let vector = ScheduledFieldWrite {
+        tick: 8, entity_id: 73, class_id: 41, serial: 5,
+        field_path: vec![12, 60], value: ScheduledScalar::ByteVector(vec![1, 2]),
+    };
+    let child = ScheduledFieldWrite {
+        field_path: vec![12, 60, 7], value: ScheduledScalar::U32(3), ..vector.clone()
+    };
+    let error = apply_scheduled_entity_writes(&[], vec![child, vector]).unwrap_err();
+    assert!(error.to_string().contains("scheduled byte vector overlaps another write"));
 }
 
 /// One guarded CAK47 packet write for the 14184 HUD render-gate experiment.

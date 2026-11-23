@@ -1918,6 +1918,8 @@ pub struct HudWeaponStateSeed {
 /// One explicitly scheduled scalar write, guarded by the entity's class and serial lifetime.
 #[derive(Clone, Debug)]
 pub enum ScheduledScalar {
+    /// Exact one-bit schema BooleanDecoder value.
+    Bool(bool),
     U32(u32),
     U64(u64),
     I32(i32),
@@ -1927,8 +1929,21 @@ pub enum ScheduledScalar {
     String(String),
     /// Explicit bytes for the schema's length-prefixed binary block decoder.
     BinaryBlock(Vec<u8>),
+    /// Replace a byte vector length and all elements in one schedule entry.
+    ByteVector(Vec<u8>),
     /// Created only by a baseline-aware donor sampler after schema compatibility checks.
     BorrowedBody(BorrowedBodyValue),
+}
+
+fn encode_scheduled_bool(value: bool, decoder: &Decoder) -> Result<Bits> {
+    ensure!(
+        matches!(decoder, Decoder::BooleanDecoder),
+        "scheduled Bool does not match schema decoder {decoder:?}"
+    );
+    Ok(Bits {
+        bytes: vec![u8::from(value)],
+        len: 1,
+    })
 }
 
 fn encode_scheduled_time_ticks(value: u32, decoder: &Decoder) -> Result<Bits> {
@@ -1963,6 +1978,8 @@ pub struct ScheduledFieldWrite {
     pub field_path: Vec<i32>,
     pub value: ScheduledScalar,
 }
+
+type ScheduledPacketField = (usize, Vec<i32>, Bits, Option<usize>);
 
 #[derive(Clone, Debug, serde::Deserialize, serde::Serialize)]
 pub struct EntityFieldAuditQuery {
@@ -2387,7 +2404,7 @@ impl<'a> EntityEditor<'a> {
         }
     }
 
-    fn scheduled_field_bits(&self, write: &ScheduledFieldWrite) -> Result<Bits> {
+    fn scheduled_field(&self, write: &ScheduledFieldWrite) -> Result<&Field> {
         ensure!(!write.field_path.is_empty() && write.field_path.len() <= 6,
             "scheduled field path must contain 1 to 6 indices");
         ensure!(write.field_path.iter().all(|index| *index >= 0),
@@ -2399,7 +2416,11 @@ impl<'a> EntityEditor<'a> {
             fp.path[slot] = *index;
         }
         fp.last = write.field_path.len() - 1;
-        let field = find_field(&fp, &class.serializer)?;
+        Ok(find_field(&fp, &class.serializer)?)
+    }
+
+    fn scheduled_field_bits(&self, write: &ScheduledFieldWrite) -> Result<Bits> {
+        let field = self.scheduled_field(write)?;
         // A vector's own path carries its length as a plain varint (as the pose-slot writer
         // encodes it); its elements are ordinary value fields one level deeper.
         if matches!(field, Field::Vector(_)) {
@@ -2412,6 +2433,7 @@ impl<'a> EntityEditor<'a> {
             "scheduled writes require a scalar value field");
         let decoder = get_decoder_from_field(field)?;
         match (write.value.clone(), decoder) {
+            (ScheduledScalar::Bool(value), decoder) => encode_scheduled_bool(value, &decoder),
             (ScheduledScalar::BorrowedBody(value), decoder) =>
                 value.for_target(field, &decoder, self.state.qf),
             (ScheduledScalar::TimeTicks(value), decoder) =>
@@ -2453,6 +2475,8 @@ impl<'a> EntityEditor<'a> {
             (ScheduledScalar::BinaryBlock(_), decoder) => {
                 anyhow::bail!("scheduled binary block does not match schema decoder {decoder:?}")
             }
+            (ScheduledScalar::ByteVector(_), decoder) =>
+                anyhow::bail!("scheduled byte vector does not match scalar decoder {decoder:?}"),
             (ScheduledScalar::String(_), decoder) => anyhow::bail!(
                 "scheduled String does not match schema decoder {decoder:?}"
             ),
@@ -2469,20 +2493,59 @@ impl<'a> EntityEditor<'a> {
     }
 
     fn scheduled_vector_length(&self, write: &ScheduledFieldWrite) -> Result<Option<usize>> {
-        let class = self.state.classes.get(write.class_id as usize)
-            .context("scheduled write class id is outside the schema")?;
-        let mut fp = generate_fp();
-        for (slot, index) in write.field_path.iter().enumerate() {
-            fp.path[slot] = *index;
-        }
-        fp.last = write.field_path.len() - 1;
-        if matches!(find_field(&fp, &class.serializer)?, Field::Vector(_)) {
+        if matches!(self.scheduled_field(write)?, Field::Vector(_)) {
             return match write.value.clone() {
                 ScheduledScalar::U32(length) if length <= 1024 => Ok(Some(length as usize)),
                 _ => anyhow::bail!("scheduled vector length must be a U32 of at most 1024"),
             };
         }
         Ok(None)
+    }
+
+    fn scheduled_packet_fields(
+        &self,
+        index: usize,
+        write: &ScheduledFieldWrite,
+        fields: &mut Vec<ScheduledPacketField>,
+    ) -> Result<()> {
+        let ScheduledScalar::ByteVector(bytes) = &write.value else {
+            fields.push((
+                index,
+                write.field_path.clone(),
+                self.scheduled_field_bits(write)?,
+                self.scheduled_vector_length(write)?,
+            ));
+            return Ok(());
+        };
+        let Field::Vector(vector) = self.scheduled_field(write)? else {
+            anyhow::bail!("scheduled byte vector requires a vector field");
+        };
+        ensure!(
+            write.field_path.len() < 6 && bytes.len() <= 512,
+            "scheduled byte vector exceeds path or length limit"
+        );
+        let decoder = get_decoder_from_field(&vector.field_enum)?;
+        ensure!(
+            matches!(vector.field_enum.as_ref(), Field::Value(_))
+                && matches!(decoder, Decoder::FixedUnsignedDecoder(8) | Decoder::UnsignedDecoder),
+            "scheduled byte vector requires an unsigned byte element decoder"
+        );
+        fields.push((
+            index,
+            write.field_path.clone(),
+            encode_varint(bytes.len() as u32),
+            Some(bytes.len()),
+        ));
+        for (at, &byte) in bytes.iter().enumerate() {
+            let mut path = write.field_path.clone();
+            path.push(at as i32);
+            let bits = match decoder {
+                Decoder::FixedUnsignedDecoder(8) => Bits { bytes: vec![byte], len: 8 },
+                _ => encode_varint(u32::from(byte)),
+            };
+            fields.push((index, path, bits, None));
+        }
+        Ok(())
     }
 
     /// Walk one entity packet, dropping the edited fields and re-encoding what remains.
@@ -3177,12 +3240,7 @@ impl<'a> EntityEditor<'a> {
                 }
                 ensure!(current.class == scheduled.class_id && current.serial == scheduled.serial,
                     "scheduled target entity {id} lifetime differs at tick {tick}");
-                scheduled_for_entity.push((
-                    schedule_index,
-                    scheduled.field_path.clone(),
-                    self.scheduled_field_bits(scheduled)?,
-                    self.scheduled_vector_length(scheduled)?,
-                ));
+                self.scheduled_packet_fields(schedule_index, scheduled, &mut scheduled_for_entity)?;
             }
 
             let entity = self
@@ -3967,34 +4025,55 @@ impl<'a> EntityEditor<'a> {
         let remaining = remaining_indices.into_iter()
             .map(|index| (index, self.edit.scheduled_writes[index].clone())).collect::<Vec<_>>();
         let mut synthetic: BTreeMap<i32, RewrittenEntity> = BTreeMap::new();
-        for (schedule_index, scheduled) in remaining.into_iter().filter(|_| {
-            last_entity_message && !self.edit.create_only_scheduled_writes
-        }) {
-            ensure!(!entries.iter().any(|entry| entry.id == scheduled.entity_id),
+        let mut synthetic_fields = Vec::new();
+        for (schedule_index, scheduled) in remaining
+            .into_iter()
+            .filter(|_| last_entity_message && !self.edit.create_only_scheduled_writes)
+        {
+            ensure!(
+                !entries.iter().any(|entry| entry.id == scheduled.entity_id),
                 "scheduled write at tick {tick} targets a create/delete entry for entity {}",
-                scheduled.entity_id);
-            let current = self.state.entities.get(&scheduled.entity_id).with_context(|| {
-                format!("scheduled target entity {} is not alive at tick {tick}", scheduled.entity_id)
-            })?;
-            ensure!(current.class == scheduled.class_id && current.serial == scheduled.serial,
-                "scheduled target entity {} lifetime differs at tick {tick}", scheduled.entity_id);
-            let bits = self.scheduled_field_bits(&scheduled)?;
-            let entry = synthetic.entry(scheduled.entity_id).or_insert_with(|| RewrittenEntity {
-                id: scheduled.entity_id,
-                step: 0,
-                command: 0,
-                create: None,
-                pvs: (msg.has_pvs_vis_bits_deprecated() != 0).then_some(0),
-                fields: Vec::new(),
-            });
-            ensure!(!entry.fields.iter().any(|(old, _)| *old == scheduled.field_path),
-                "duplicate scheduled field {:?} for entity {} at tick {tick}",
-                scheduled.field_path, scheduled.entity_id);
-            let at = entry.fields.iter().position(|(old, _)| *old > scheduled.field_path)
-                .unwrap_or(entry.fields.len());
-            entry.fields.insert(at, (scheduled.field_path.clone(), bits.clone()));
-            self.state.entities.get_mut(&scheduled.entity_id).unwrap()
-                .values.insert(scheduled.field_path, bits);
+                scheduled.entity_id
+            );
+            let current = self
+                .state
+                .entities
+                .get(&scheduled.entity_id)
+                .with_context(|| {
+                    format!(
+                        "scheduled target entity {} is not alive at tick {tick}",
+                        scheduled.entity_id
+                    )
+                })?;
+            ensure!(
+                current.class == scheduled.class_id && current.serial == scheduled.serial,
+                "scheduled target entity {} lifetime differs at tick {tick}",
+                scheduled.entity_id
+            );
+            self.scheduled_packet_fields(schedule_index, &scheduled, &mut synthetic_fields)?;
+            let entry = synthetic
+                .entry(scheduled.entity_id)
+                .or_insert_with(|| RewrittenEntity {
+                    id: scheduled.entity_id,
+                    step: 0,
+                    command: 0,
+                    create: None,
+                    pvs: (msg.has_pvs_vis_bits_deprecated() != 0).then_some(0),
+                    fields: Vec::new(),
+                });
+            let values = &mut self.state.entities.get_mut(&scheduled.entity_id).unwrap().values;
+            let packed = matches!(&scheduled.value, ScheduledScalar::ByteVector(_));
+            for (_, path, bits, vector_len) in synthetic_fields.drain(..) {
+                match entry.fields.binary_search_by(|(old, _)| old.cmp(&path)) {
+                    Ok(_) => anyhow::bail!("duplicate scheduled field {path:?} for entity {} at tick {tick}", scheduled.entity_id),
+                    Err(at) => entry.fields.insert(at, (path.clone(), bits.clone())),
+                }
+                if let Some(length) = vector_len.filter(|_| packed) {
+                    prune_vector_delta(&mut entry.fields, &path, length);
+                    values.retain(|child, _| vector_child_in_bounds(child, &path, length));
+                }
+                values.insert(path, bits);
+            }
             self.scheduled_applied.insert(schedule_index);
             self.stats.scheduled_writes += 1;
             self.substituted = true;

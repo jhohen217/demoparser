@@ -90,16 +90,25 @@ def read_recipes(plan, phases, join):
     return actor_frames
 
 
-def actor_writes(frames, pawn, serial, class_id, paths, graph_id, create, create_sites, checkpoint_labels):
+def actor_writes(frames, pawn, serial, class_id, paths, graph_id, create, create_sites, checkpoint_labels,
+                 *, compact_vectors=False):
     previous = {}
     topology_pool = {}
     previous_epoch = None
+    previous_create = None
     for row in sorted(frames, key=lambda r: (r['label'], r['packet_role'] == 'checkpoint')):
         label, role = row['label'], row['packet_role']
         is_create = (pawn, serial, label, role) in create_sites
         io.require(is_create or role == 'ordinary', 'Checkpoint recipe has no matching physical pawn create')
         if is_create != create:
             continue
+        if is_create:
+            recipe = tuple(row[key] for key in ('server_tick', 'active_slot', 'topology', 'payload',
+                                                'recipe_version', 'graph_iteration', 'context_iteration', 'active_weapon'))
+            if previous_create is not None and previous_create[0] == label:
+                io.require(previous_create[1] == recipe, 'Same-label body creates need identical recipe bytes and metadata')
+                continue
+            previous_create = label, recipe
         epoch = bisect_left(checkpoint_labels, label)
         if is_create or previous_epoch != epoch:
             previous.clear()
@@ -134,30 +143,36 @@ def actor_writes(frames, pawn, serial, class_id, paths, graph_id, create, create
         if topology_pool.get(slot) != topology:
             yield write([*paths['slots'], slot, 0], 'binaryblock', list(topology))
             topology_pool[slot] = topology
-        yield write(paths['payload'], 'u32', len(payload))
-        for index, value in enumerate(payload):
-            yield write([*paths['payload'], index], 'u32', value)
+        if compact_vectors:
+            yield write(paths['payload'], 'bytevector', list(payload))
+        else:
+            yield write(paths['payload'], 'u32', len(payload))
+            for index, value in enumerate(payload):
+                yield write([*paths['payload'], index], 'u32', value)
 
 
 def apply_pass(writer, source, output, plan_path, actors, class_id, paths, graph_id, create,
-               create_sites, checkpoint_labels):
-    count = 0
+               create_sites, checkpoint_labels, *, compact_vectors=False):
+    count = wire_fields = 0
     with plan_path.open('x', encoding='utf8') as stream:
         stream.write('{"writes":[')
         for pawn, (serial, frames) in sorted(actors.items()):
             for row in actor_writes(frames, pawn, serial, class_id, paths, graph_id, create,
-                                    create_sites, checkpoint_labels):
+                                    create_sites, checkpoint_labels, compact_vectors=compact_vectors):
                 if count:
                     stream.write(',')
                 stream.write(json.dumps(row, separators=(',', ':')))
                 count += 1
+                wire_fields += 1
+                if row['value']['type'] == 'bytevector':
+                    wire_fields += len(row['value']['value'])
         stream.write(']}\n')
     flag = '--create-only' if create else '--replace-existing-delta-writes'
     result = subprocess.run([writer['path'], flag, str(source), str(plan_path), str(output)],
                             capture_output=True, text=True, timeout=900)
     io.require(result.returncode == 0 and result.stdout.startswith(f'applied {count} scheduled entity-field writes;'),
                'Scheduled body write failed: ' + result.stderr[-1000:])
-    return count
+    return wire_fields
 
 
 def main(argv=None):
@@ -166,6 +181,8 @@ def main(argv=None):
         p.add_argument('--'+name, required=True, type=Path)
     p.add_argument('--receiver', type=Path, help='Rebuilt receiver with the audited byte identity')
     p.add_argument('--writer-sha256', required=True)
+    p.add_argument('--compact-vectors', action='store_true',
+                   help='Schedule each AG2 payload as one byte vector with the indexed writer')
     a = p.parse_args(argv)
     fresh_directory(a.out)
     timeline_ref, plan = document(a.timeline)
@@ -208,9 +225,9 @@ def main(argv=None):
         staged = scratch / 'checkpoint-seeded.dem'
         try:
             creates = apply_pass(writer, original, staged, scratch/'creates.json', actors, class_id, paths, graph_id,
-                                 True, create_sites, checkpoint_labels)
+                                 True, create_sites, checkpoint_labels, compact_vectors=a.compact_vectors)
             updates = apply_pass(writer, staged, candidate, scratch/'updates.json', actors, class_id, paths, graph_id,
-                                 False, create_sites, checkpoint_labels)
+                                 False, create_sites, checkpoint_labels, compact_vectors=a.compact_vectors)
         finally:
             for path in scratch.iterdir():
                 retire(path, scratch)
