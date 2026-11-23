@@ -25,9 +25,9 @@ def native_run(path, plan_ref, plan, prediction=1):
     return ref, run
 
 
-def summarize(window, capture, models):
+def summarize(window, capture, models, *, timescale=.25):
     start, end = window['start'], window['end']
-    io.require(capture['paused_start_label'] == start and capture['timescale'] == .25 and
+    io.require(capture['paused_start_label'] == start and capture['timescale'] == timescale and
                capture['paused_end_clock_matches_console'] and capture['paused_end_console_labels'][0] >= end,
                'Running observation must cross the complete source window')
     expected = {label: hold for hold in window['holds']
@@ -59,9 +59,14 @@ def summarize(window, capture, models):
     edges = [dict(edge, previous_observed=edge['label']-1 in by_label, edge_observed=edge['label'] in by_label,
                   next_observed=edge['label']+1 in by_label, consecutive_pose_step=steps.get(edge['label']))
              for edge in window['edges']]
+    contiguous_frames = {
+        label: len(frames) for label, frames in by_label.items()
+        if all(after['client_frame'] == before['client_frame']+1 for before, after in zip(frames, frames[1:]))
+    }
     return dict(accepted_frames=sum(map(len, by_label.values())), observed_labels=len(by_label),
                 missing_labels=missing, identity_or_model_mismatches=mismatches, attachment=attachments,
-                pose_steps=steps, edges=edges, capture_refusals=capture['refusals'])
+                pose_steps=steps, edges=edges, capture_refusals=capture['refusals'],
+                contiguous_frames=contiguous_frames)
 
 
 def main(argv=None):
@@ -69,12 +74,14 @@ def main(argv=None):
     for name in ('candidate-plan', 'candidate-run', 'comparison-plan', 'comparison-run', 'settled-audit', 'out'):
         parser.add_argument('--'+name, type=Path, required=True)
     parser.add_argument('--candidate-prediction', type=int, choices=(0, 1), default=1)
+    parser.add_argument('--comparison-prediction', type=int, choices=(0, 1), default=1)
+    parser.add_argument('--fixed-running-frame-time', action='store_true')
     a = parser.parse_args(argv)
     io.ordinary_path(a.out.parent, (io.SCRATCH,))
     cr, candidate = document(a.candidate_plan)
     er, earlier = document(a.comparison_plan)
     nr, new = native_run(a.candidate_run, cr, candidate, a.candidate_prediction)
-    pr, prior = native_run(a.comparison_run, er, earlier)
+    pr, prior = native_run(a.comparison_run, er, earlier, a.comparison_prediction)
     hr, holds = document(a.settled_audit)
     model_witness_demo = candidate['candidate']
     if 'selection_diagnostic' in candidate:
@@ -94,16 +101,23 @@ def main(argv=None):
     models = {(row['weapon_class'], row['native_identity']['m_nSubclassID']): row['weapon_model']
               for row in holds['samples']}
     io.require(len(models) == len(holds['samples']), 'Unique settled weapon identities required')
+    timescale = .25
+    if a.fixed_running_frame_time:
+        timescale = .125
+        for run in (new, prior):
+            io.require(run['fixed_frame_time'] == .00390625 and all(
+                w['frame_time_control']['actual'] == .00390625 and w['frame_time_control']['restored']
+                for w in run['running_windows']), 'Matched restored fixed frame-time runs required')
     rows = []
     for window, observed, reference in zip(candidate['transition_windows'], new['running_windows'],
                                            prior['running_windows'], strict=True):
-        current = summarize(window, observed, models)
-        comparison = summarize(window, reference, models)
+        current = summarize(window, observed, models, timescale=timescale)
+        comparison = summarize(window, reference, models, timescale=timescale)
         common = sorted(current['pose_steps'].keys() & comparison['pose_steps'].keys())
         rows.append(dict(window=window, candidate=current, earlier=comparison, matched_pose_boundaries=common))
     result = dict(schema='r22-native-weapon-transition-comparison.v1', producer=io.pin(__file__), candidate_plan=cr,
                   earlier_plan=er, candidate_run=nr, earlier_run=pr, settled_audit=hr, windows=rows,
-                  candidate_prediction=a.candidate_prediction,
+                  candidate_prediction=a.candidate_prediction, comparison_prediction=a.comparison_prediction,
                   candidate_all_labels_observed=all(not row['candidate']['missing_labels'] for row in rows),
                   candidate_all_observed_identities_match=all(not row['candidate']['identity_or_model_mismatches']
                                                               for row in rows),
