@@ -21,6 +21,7 @@ SCHEMA = 'verified-current-body-chain.v1'
 AGENT_WRITER = 'BB46F6D1DFC77CB66646DF12888F2AEA405343885E68A6E8792888566644F659'
 BODY_WRITER = '4C63D21B6C7C785BDA28736C864CE1029130C1C5F0898A3493959244A939B71C'
 TIMING_AUDITOR = '4A7153A7E555A4D90A04FB102260D1E9245CBB65ECDDA572FF0F28EB6C2663F6'
+TIMING_SCHEMA_READER = '491EA220D004EE3143D7B46677A659D3FD798C462E8BE87D60A70205076E2C30'
 
 
 def read_retained(reference):
@@ -70,6 +71,51 @@ def checked_inputs(source, plan):
     return timing, model, closure, publication, timeline, events
 
 
+def regenerate_trace(source, archived, out):
+    from . import build_legacy_timing_trace_v1 as trace_builder
+    from . import extract_legacy_action_intents_v1 as intents_builder
+    from . import extract_legacy_timing_signals_v1 as signals_builder
+
+    prior = read_retained(archived['trace'])
+    io.require(prior['schema'] == 'legacy-built-timing-trace.v1' and prior['source'] == source and
+               not prior.get('legacy_ssg08_bindings'), 'Current-body replay needs its checked source timing configuration')
+    bank = prior['resource_bank']
+    environment = bank['environment']
+    exporter = environment['exporter']
+    library = Path(environment['libraries'][0]['path']).parent
+    io.require(io.pin(exporter['path']) == exporter and io.pin(environment['vpk']['path']) == environment['vpk'] and
+               all(io.opened(ref['path'], roots=(library,))[0] == ref for ref in environment['libraries']),
+               'Checked timing animation assets changed')
+    auditor = archived['resident_auditor']
+    aud_args = ['--resident-auditor', auditor['path'], '--resident-auditor-sha256', TIMING_AUDITOR]
+    reader = archived['schema_reader']
+    io.require(reader['sha256'] == TIMING_SCHEMA_READER and io.pin(reader['path']) == reader,
+               'Reviewed timing serializer reader required')
+    intents_dir, signals_dir, trace_dir = (out/name for name in ('source-intents', 'source-signals', 'source-timing'))
+    try:
+        intents_builder.main(['--source', source['path'], '--out', str(intents_dir), *aud_args,
+                              '--schema-reader', reader['path'], '--schema-reader-sha256', TIMING_SCHEMA_READER])
+    finally:
+        for query in intents_dir.glob('*-query.jsonl'):
+            retire(query, intents_dir)
+    signals_builder.main(['--intents', str(intents_dir/'intents.json'), '--out', str(signals_dir), *aud_args])
+    args = ['--signals', str(signals_dir/'signals.json'), '--out', str(trace_dir),
+            '--resource-bank', str(Path(bank['manifest']['path']).parents[1]),
+            '--exporter', exporter['path'], '--vrf-library', str(library)]
+    for name in ('economy_opening_evidence', 'armored_knife_contact_evidence', 'primary_knife_attack_evidence'):
+        refs = prior.get(name)
+        if refs:
+            refs = [refs] if isinstance(refs, dict) else refs
+            io.require(all(io.pin(ref['path']) == ref for ref in refs), 'Timing calibration evidence changed')
+            args.extend(['--'+name.replace('_', '-'), *(ref['path'] for ref in refs)])
+    trace_builder.main(args)
+    trace_ref, trace = document(trace_dir/'trace.json')
+    io.require(trace['resource_bank']['environment'] == environment and trace['source'] == source and
+               trace['counts'] == prior['counts'] and trace['gap_reasons'] == prior['gap_reasons'],
+               'Fresh timing trace changed source, assets or coverage')
+    return trace_ref
+
+
 def regenerate_timing(source, archived, out):
     from . import build_legacy_timing_timeline_pilot_v1 as build_timing
     from . import source_timing_base_v1 as build_base
@@ -90,21 +136,22 @@ def regenerate_timing(source, archived, out):
     io.require(same_demo(rebuilt_base['output'], archived['base']) and
                rebuilt_base['source'] == source and rebuilt_base['target_reference'] == target,
                'Rebuilt schema base differs from the checked timing receiver')
-    build_timing.main(['--trace', archived['trace']['path'], '--writer', writer,
+    trace_ref = regenerate_trace(source, archived, out)
+    build_timing.main(['--trace', trace_ref['path'], '--writer', writer,
                        '--writer-sha256', AGENT_WRITER, '--resident-auditor', auditor['path'],
                        '--resident-auditor-sha256', TIMING_AUDITOR, '--bounded-schedule',
                        '--external-base-receipt', base_ref['path'], '--out', str(timing_dir)])
     timing_ref, timing = document(timing_dir/'pilot.json')
     io.require(same_demo(timing['output'], archived['output']) and
                timing['base'] == rebuilt_base['output'] and timing['external_base_receipt'] == base_ref and
-               timing['trace'] == archived['trace'] and timing['source'] == source and
+               timing['trace'] == trace_ref and timing['source'] == source and
                timing['original_events_unchanged'] is True and
                timing['original_event_count'] == archived['original_event_count'] and
                timing['resident_written_fields_verified'] == archived['resident_written_fields_verified'] and
                timing['temporary_raw_exports_retired'] and timing['schedule_retired'] and
                pin_demo(target['path']) == target,
                'Rebuilt weapon timing differs from the audited timeline')
-    return base_ref, timing_ref, timing['output']
+    return base_ref, timing_ref, trace_ref, timing['output']
 
 
 def replay(source, plan_ref, plan, out, *, rebuild_timing=False):
@@ -128,9 +175,10 @@ def replay(source, plan_ref, plan, out, *, rebuild_timing=False):
     success = False
     try:
         timing_ref, receiver = plan['timing'], timing['output']
+        trace_ref = timing['trace']
         base_ref = None
         if rebuild_timing:
-            base_ref, timing_ref, receiver = regenerate_timing(source, timing, out)
+            base_ref, timing_ref, trace_ref, receiver = regenerate_timing(source, timing, out)
         io.require(pin_demo(receiver['path']) == receiver, 'Weapon timing receiver changed')
         agents.main([receiver['path'], '--scheduler', agent_writer, '--out', str(agent_dir)])
         agent_ref, rebuilt = document(agent_dir/'result.json')
@@ -165,7 +213,8 @@ def replay(source, plan_ref, plan, out, *, rebuild_timing=False):
                    'A current-body build input changed')
         receipt = dict(schema='current-body-upgrade.v1', producer=io.pin(__file__), plan=plan_ref,
                        source=source, timing=timing_ref, timing_reference=plan['timing'], schema_base=base_ref,
-                       timing_regenerated=rebuild_timing, timing_output=receiver, agent_repair=agent_ref,
+                       timing_regenerated=rebuild_timing, timing_trace=trace_ref, timing_output=receiver,
+                       agent_repair=agent_ref,
                        asset_closure=dict(output=asset_ref, changes=changed, added_entries=added),
                        body_publication=body_ref, body_readback=plan['readback'], output=output,
                        light_probe_binding=io.pin(light_report),
@@ -191,7 +240,7 @@ def main(argv=None):
     parser.add_argument('demo', type=Path, help='Original 14055/10231 de_nuke demo')
     parser.add_argument('--current-body-chain', required=True, type=Path, metavar='PLAN')
     parser.add_argument('--regenerate-timing', action='store_true',
-                        help='Rebuild the target schema and apply the checked timing trace to the original demo')
+                        help='Rebuild the target schema, extract source timing and apply the generated trace')
     parser.add_argument('--out', required=True, type=Path)
     args = parser.parse_args(argv)
     source = pin_demo(args.demo)

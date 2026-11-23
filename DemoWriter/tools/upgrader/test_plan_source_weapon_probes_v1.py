@@ -1,9 +1,22 @@
+from pathlib import Path
+import tempfile
 import unittest
-from .plan_source_weapon_probes_v1 import choose_points,field_paths
+from .plan_source_weapon_probes_v1 import choose_points, class_and_packet_index, field_paths
 from .current_capture_2000939.weapon_probe_schedule_2000943_v1 import filter_ticks
 
 
 class SourceWeaponProbePlanTests(unittest.TestCase):
+    def test_tick_one_is_an_observation_only_with_an_ordinary_packet(self):
+        prefix = b'PBDEMS2\0' + bytes(8)
+        classes = b'\x0a\x05\x08\x01\x12\x01X'
+        prefix += bytes([5, 0, len(classes)]) + classes
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / 'opening.dem'
+            for command, expected in ((7, [1, 2]), (13, [2])):
+                with self.subTest(command=command):
+                    path.write_bytes(prefix + bytes([command, 1, 0, 7, 2, 0]))
+                    self.assertEqual(class_and_packet_index(path), ({'X': 1}, expected))
+
     def test_one_weapon_group_still_preserves_all_players_and_match_thirds(self):
         roster=[dict(pawn=i) for i in (20,30,40)]
         rows=[dict(pawn=pawn,tick=tick,start=tick-10,end=tick+10,

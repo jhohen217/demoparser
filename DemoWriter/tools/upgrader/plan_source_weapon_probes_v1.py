@@ -23,7 +23,10 @@ def class_and_packet_index(path):
     with Path(path).open('rb') as stream, mmap.mmap(stream.fileno(),0,access=mmap.ACCESS_READ) as data:
         for frame in wire.frames(data):
             kind=frame[1]&~64
-            if kind in (7,13) and 2<=frame[2]<1_000_000:packets.add(frame[2])
+            # A saved round can start with a restore snapshot at 1. A full
+            # recording can instead publish an ordinary update at that label.
+            if (kind == 7 and frame[2] == 1) or (kind in (7, 13) and 2 <= frame[2] < 1_000_000):
+                packets.add(frame[2])
             if kind==5:
                 for _,wt,item,_ in wire.fields(payload(frame)):
                     if wt!=2:continue

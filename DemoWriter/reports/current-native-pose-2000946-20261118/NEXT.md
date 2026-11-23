@@ -358,6 +358,12 @@ With `--regenerate-timing`, the current body route builds the target schema and 
 
 The first-party schema stage also rebuilt the independent 424,563,984-byte 14055 Nuke full match. The new 14200 base passes structural verification, all 188,282 packet round-trips and the exact comparison of its 19,885 original events. See `independent-source-timing-base-2000948-v1/receipt.json`. This run covers the schema stage. The independent current-format weapon/body stages and native presentation checks remain open. Sixty-four focused tests passed across timing, recipe retargeting, body replay and the light-probe binding. No CS2 process was launched and no frames were saved.
 
+### Extract r22 weapon timing inside the public rebuild
+
+`--regenerate-timing` now extracts legacy actions and ownership, builds compact per-tick signals and constructs the weapon-timing trace before applying the timing writes. The fresh r22 trace binds all 195 weapon events and 258 holds across ten players. It audits 65,660 actor snapshots and retains zero timing gaps. All ten per-player recipe records match the previously audited trace, with fresh provenance links. The command reproduces the native-tested `D815FA71…FFAB2FA` demo and retires the transient action queries and intermediate demos. The existing plan supplies the target schema and installed animation and calibration references. The body still uses the compiled recipes and both physical checkpoint streams. See `r22-public-current-body-replay-v6/upgrade-receipt.json` and `timing-trace-equivalence.json` beside it under Dockcase scratch.
+
+Fresh action extraction on the independent Nuke match binds all 5,911 weapon events and 6,145 holds to the ten-player roster with zero unresolved generations. Retain `independent-fresh-source-intents-2000948-v1/intents.json` and its compact weapon timeline for the next independent current-format timing build. Seventy-five focused tests passed. No client was launched and no frames were saved.
+
 The outgoing crouch cohort also finds all five MP9 onsets already contain the standing and crouched knife idle clips. Four are on the independent match and one is r22 pawn 326 at 3806. The M4A1-S onset at 128175 is the only one of the six with just the crouched outgoing idle, so an automatic rule needs to inspect the existing branch. See `independent-full-recoil-repair-2000948-v1/outgoing-idle-cohort-raw-inputs.json`.
 
 #### Independent weapon presentation checks

@@ -111,7 +111,11 @@ def main(argv=None):
     if 'CC4'in classes and classes['CC4']in maps:
         io.require('m_bBombPlacedAnimation'in maps[classes['CC4']],'Source C4 placement field is absent')
     pawn_class=classes['CCSPlayerPawn'];one=next(iter(actors.values()))
-    pm=path_map(audit([request(ticks[0],one['pawn'],one['pawn_wire']>>14,pawn_class,[])]),PAWN)
+    opening_pawn=audit([request(ticks[0],one['pawn'],one['pawn_wire']>>14,pawn_class,[])])
+    pm=path_map(opening_pawn,PAWN)
+    optional=('m_fSwitchedHandednessTime',)
+    pm.update(serializer_paths(schema_reader['path'],source['source']['path'],'CCSPlayerPawn',optional)
+              if schema_reader else path_map(opening_pawn,optional))
     io.require(set(PAWN)<=set(pm),'Original pawn timing flags are absent')
     decoders={cls:{tuple(path):name for name,path in mapping.items()} for cls,mapping in maps.items()}
     decoders[pawn_class]={tuple(path):name for name,path in pm.items()}

@@ -20,7 +20,7 @@ from .current_capture_2000938 import destination_dockcase_v1 as io
 from .current_toolset_v1 import Toolset
 from .demo_file_io_v1 import pin_demo
 from .dockcase_output_path_v1 import fresh_directory
-from .external_cs2_upgrader_v1 import wire,payload,one_field,source_weapon_events
+from .external_cs2_upgrader_v1 import wire,payload,one_field,source_weapon_events,legacy_build
 from .plan_source_weapon_probes_v1 import class_and_packet_index
 from .prove_source_draw_timing_v1 import interval_from_source
 from .installed_item_models_v1 import item_models
@@ -123,8 +123,8 @@ def actual_clocks(path):
             kind=frame[1]&~64
             if kind==1:
                 header={n:v for n,_,v,_ in wire.fields(payload(frame))}
-                io.require((header.get(2),header.get(5),header.get(13))==(14055,b'de_nuke',10231),
-                           'This legacy action route requires the tested 14055/10231 Nuke family')
+                io.require(legacy_build(header),
+                           'This legacy action route requires the tested 14055/10231 build')
                 origin=header[15]
             if kind not in (7,13):continue
             packet=one_field(payload(frame),2) if kind==13 else payload(frame)
