@@ -1,4 +1,4 @@
-"""Register shipped AG2 counterparts and update typed legacy pawn model creates."""
+"""Register shipped AG2 counterparts and update typed legacy pawn model fields."""
 
 import argparse
 from collections import defaultdict
@@ -47,9 +47,9 @@ def capture_matches(tools, demo, names, scratch):
                 retire(path, scratch)
 
 
-def schedule_creates(rows, mapping):
+def schedule_model_writes(rows, mapping):
     creates = {}
-    physical_writes = set()
+    physical_writes = {}
     for row in rows:
         names = row['warning_paths']
         io.require(row['class_name'] == 'CCSPlayerPawn' and row['field_name'].endswith('.m_hModel') and
@@ -63,9 +63,11 @@ def schedule_creates(rows, mapping):
             io.require(creates.setdefault(address, mapping[name]) == mapping[name], 'Ambiguous agent create')
         else:
             io.require(role == 'packet_write', 'Unknown typed model observation')
-            physical_writes.add((address, mapping[name]))
-    io.require(physical_writes <= set(creates.items()), 'Legacy model writes outside a pawn create require a delta rule')
-    return creates
+            io.require(physical_writes.setdefault(address, mapping[name]) == mapping[name],
+                       'Ambiguous agent model packet write')
+    io.require(all(address not in creates or creates[address] == target for address, target in physical_writes.items()),
+               'Same-label agent model create and packet write disagree')
+    return creates, {address: target for address, target in physical_writes.items() if address not in creates}
 
 
 def main(argv=None):
@@ -92,8 +94,8 @@ def main(argv=None):
     with TemporaryDirectory(dir=a.out, prefix='temporary-') as directory:
         scratch = Path(directory)
         rows = capture_matches(tools, a.demo, mapping, scratch)
-        creates = schedule_creates(rows, mapping)
-        io.require(creates, 'No legacy agent creates found')
+        creates, deltas = schedule_model_writes(rows, mapping)
+        io.require(creates or deltas, 'No legacy agent model writes found')
         names_by_id = {resource_id(name): name for name in mapping}
         used = {names_by_id[int(row['resource_id'], 16)] for row in rows}
         files = {mapping[old]: read_vpk_entry(vpk, start, entries[mapping[old] + '_c'])[1] for old in sorted(used)}
@@ -108,23 +110,33 @@ def main(argv=None):
         io.require(set(manifest_paths_before_playback(data)) == set(registered) | files.keys(),
                    'Agent registrations changed other resources')
         stage = scratch / 'registration.dem'
-        plan = scratch / 'create-schedule.json'
+        seeded = scratch / 'with-model-creates.dem'
+        plan = scratch / 'model-schedule.json'
         try:
             stage.write_bytes(data)
-            writes = [dict(tick=t, entity_index=pawn, class_id=cls, serial=serial, field_path=path,
-                           value=dict(type='u64', value=resource_id(name)))
-                      for (t, pawn, cls, serial, path), name in sorted(creates.items())]
-            plan.write_text(json.dumps(dict(writes=writes)), encoding='utf8')
-            run = subprocess.run([str(a.scheduler), '--create-only', str(stage), str(plan), str(candidate)],
-                                 check=True, capture_output=True, text=True, timeout=300)
-            (a.out / 'scheduler.log').write_text(run.stdout + run.stderr, encoding='utf8')
+            del data
+            passes = [('--create-only', creates, stage, seeded if deltas else candidate),
+                      ('--replace-existing-delta-writes', deltas, seeded if creates else stage, candidate)]
+            with (a.out / 'scheduler.log').open('x', encoding='utf8') as log:
+                for mode, fields, origin, output in passes:
+                    if not fields:
+                        continue
+                    writes = [dict(tick=t, entity_index=pawn, class_id=cls, serial=serial, field_path=path,
+                                   value=dict(type='u64', value=resource_id(name)))
+                              for (t, pawn, cls, serial, path), name in sorted(fields.items())]
+                    plan.write_text(json.dumps(dict(writes=writes)), encoding='utf8')
+                    subprocess.run([str(a.scheduler), mode, str(origin), str(plan), str(output)],
+                                   check=True, stdout=log, stderr=subprocess.STDOUT, timeout=300)
             io.require(not capture_matches(tools, candidate, mapping, scratch), 'Legacy agent handles remain')
             after = capture_matches(tools, candidate, files, scratch)
             exact = {location(row): row['warning_paths'][0] for row in after
                      if row['record_kind'] == 'effective_create_snapshot' and location(row) in creates}
             io.require(exact == creates, 'Repaired model creates differ from the plan')
+            exact_deltas = {location(row): row['warning_paths'][0] for row in after
+                            if row['record_kind'] == 'packet_write' and location(row) in deltas}
+            io.require(exact_deltas == deltas, 'Repaired model deltas differ from the plan')
         finally:
-            for path in (stage, plan):
+            for path in (stage, seeded, plan):
                 if path.exists():
                     retire(path, scratch)
     events = event_rows(a.demo)
@@ -138,7 +150,8 @@ def main(argv=None):
                'Agent repair inputs changed')
     result = dict(schema='legacy-agent-create-repair.v1', source=source, output=pin_demo(candidate),
                   scheduler=scheduler, installed_vpk=vpk_ref, current_model_payloads=files,
-                  registrations=registrations, model_creates=len(exact), pawns=len({k[1] for k in creates}),
+                  registrations=registrations, model_creates=len(exact), model_deltas=len(exact_deltas),
+                  pawns=len({k[1] for k in creates.keys() | deltas.keys()}),
                   source_events=len(events), native_animation_qualified=False, frames_saved=0, promoted=False)
     (a.out / 'result.json').write_text(json.dumps(result, indent=2) + '\n', encoding='utf8')
     return 0
