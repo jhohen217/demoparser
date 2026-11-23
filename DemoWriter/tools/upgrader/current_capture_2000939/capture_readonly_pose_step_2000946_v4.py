@@ -200,7 +200,8 @@ def main(argv=None, *, reader_class=OwnedReader, observer_validator=validate_obs
             actors={control['local_player']['pawn_index']:control['local_player']['pawn_wire_handle']}
         else:
             recording_provenance=recording_validator(control,boundary_ref)
-            io.require(recording_provenance['kind']in('genuine','derived_model_only','derived_recipe_only'),
+            io.require(recording_provenance['kind'] in (
+                       'genuine', 'derived_model_only', 'derived_recipe_only', 'derived_command_encoding'),
                        'Explicit recording provenance required')
             demo=Path(recording_provenance['demo']['path']);expected_sha=recording_provenance['demo']['sha256']
             actors=recording_provenance['actors']

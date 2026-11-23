@@ -12,6 +12,7 @@ use csgoproto::CInButtonStatePb;
 use csgoproto::CMsgQAngle;
 use csgoproto::CsgoUserCmdPb;
 use prost::Message;
+use std::collections::BTreeMap;
 
 #[derive(Clone, PartialEq, Message)]
 struct DeltaBaseUserCmdPb {
@@ -360,6 +361,115 @@ fn merge_qangle(target: &mut Option<CMsgQAngle>, delta: CMsgQAngle) {
     replace_if_some(&mut target.z, delta.z);
 }
 
+#[derive(PartialEq, Eq)]
+struct FullField<'a> {
+    encoded: &'a [u8],
+    body: &'a [u8],
+}
+
+fn full_fields(mut bytes: &[u8], schema: MessageSchema) -> Option<BTreeMap<u64, Vec<FullField<'_>>>> {
+    let mut fields = BTreeMap::<_, Vec<_>>::new();
+    while !bytes.is_empty() {
+        let start = bytes;
+        let key = read_varint(&mut bytes)?;
+        let tag = key >> 3;
+        let kind = (key & 7) as u8;
+        if schema.field_wire_type(tag)? != kind {
+            return None;
+        }
+        let body = match kind {
+            0 => {
+                let start = bytes;
+                read_varint(&mut bytes)?;
+                &start[..start.len() - bytes.len()]
+            }
+            2 | 5 => {
+                let len = if kind == 2 { usize::try_from(read_varint(&mut bytes)?).ok()? } else { 4 };
+                let (body, rest) = bytes.split_at_checked(len)?;
+                bytes = rest;
+                body
+            }
+            _ => return None,
+        };
+        fields.entry(tag).or_default().push(FullField {
+            encoded: &start[..start.len() - bytes.len()],
+            body,
+        });
+    }
+    Some(fields)
+}
+
+fn write_message(tag: u64, body: &[u8], out: &mut Vec<u8>) {
+    write_varint((tag << 3) | 2, out);
+    write_varint(body.len() as u64, out);
+    out.extend_from_slice(body);
+}
+
+fn encode_list(old: &[FullField<'_>], new: &[FullField<'_>], schema: MessageSchema) -> Option<Vec<u8>> {
+    if new.len() > 4096 {
+        return None;
+    }
+    let mut delta = Vec::new();
+    if old.len() != new.len() {
+        write_varint(((new.len() as u64) << 3) | 7, &mut delta);
+    }
+    for (index, next) in new.iter().enumerate() {
+        let previous = old.get(index).map_or(&[][..], |row| row.body);
+        let child = encode_fields(previous, next.body, schema)?;
+        if !child.is_empty() {
+            write_message(index as u64, &child, &mut delta);
+        }
+    }
+    Some(delta)
+}
+
+fn encode_fields(old: &[u8], new: &[u8], schema: MessageSchema) -> Option<Vec<u8>> {
+    let old = full_fields(old, schema)?;
+    let new = full_fields(new, schema)?;
+    let mut out = Vec::new();
+    for &tag in new.keys().chain(old.keys().filter(|key| !new.contains_key(key))) {
+        let prior = old.get(&tag).map(Vec::as_slice).unwrap_or_default();
+        let next = new.get(&tag).map(Vec::as_slice).unwrap_or_default();
+        if prior == next {
+            continue;
+        }
+        let list = match (schema, tag) {
+            (MessageSchema::CsgoUserCmd, 2) => Some(MessageSchema::InputHistory),
+            (MessageSchema::BaseUserCmd, 18) => Some(MessageSchema::SubtickMove),
+            _ => None,
+        };
+        if let Some(child) = list {
+            write_message(tag, &encode_list(prior, next, child)?, &mut out);
+            continue;
+        }
+        // The reset opcode installs an explicit default. Preserving an absent
+        // scalar field in the target requires a full command.
+        let [next] = next else { return None };
+        if prior.len() > 1 {
+            return None;
+        }
+        if let Some(child) = schema.child(tag) {
+            let prior = prior.first().map_or(&[][..], |row| row.body);
+            write_message(tag, &encode_fields(prior, next.body, child)?, &mut out);
+        } else {
+            out.extend_from_slice(next.encoded);
+        }
+    }
+    Some(out)
+}
+
+/// Encode a delta only when the decoder reconstructs the exact full command.
+/// A caller can keep the next full command as the baseline on refusal.
+pub fn encode_exact_delta(baseline: &CsgoUserCmdPb, next: &CsgoUserCmdPb) -> Option<Vec<u8>> {
+    let wanted = next.encode_to_vec();
+    let mut delta = encode_fields(&baseline.encode_to_vec(), &wanted, MessageSchema::CsgoUserCmd)?;
+    if delta.is_empty() {
+        next.base.as_ref()?;
+        write_message(1, &[], &mut delta);
+    }
+    (apply_delta(baseline, &delta)?.encode_to_vec() == wanted).then_some(delta)
+}
+
 /// Apply a complete command delta, preserving omitted list and nested fields.
 pub fn apply_delta(baseline: &CsgoUserCmdPb, delta_data: &[u8]) -> Option<CsgoUserCmdPb> {
     let sanitized = sanitize_message(delta_data, MessageSchema::CsgoUserCmd)?;
@@ -413,6 +523,37 @@ pub fn apply_delta(baseline: &CsgoUserCmdPb, delta_data: &[u8]) -> Option<CsgoUs
 #[cfg(test)]
 mod tests {
     use super::*;
+    use csgoproto::{CBaseUserCmdPb, CsgoInputHistoryEntryPb, CSubtickMoveStep};
+
+    #[test]
+    fn encode_exact_delta_roundtrips_mixed_input() {
+        let mut next = CsgoUserCmdPb {
+            base: Some(CBaseUserCmdPb {
+                client_tick: Some(101),
+                buttons_pb: Some(CInButtonStatePb { buttonstate1: Some(1), ..Default::default() }),
+                viewangles: Some(CMsgQAngle { x: Some(-0.0), ..Default::default() }),
+                subtick_moves: vec![CSubtickMoveStep { when: Some(0.25), ..Default::default() }],
+                ..Default::default()
+            }),
+            input_history: vec![CsgoInputHistoryEntryPb { player_tick_count: Some(101), ..Default::default() }],
+            ..Default::default()
+        };
+        let before = next.clone();
+        next.input_history.push(CsgoInputHistoryEntryPb { player_tick_count: Some(102), ..Default::default() });
+        let base = next.base.as_mut().unwrap();
+        base.viewangles.as_mut().unwrap().x = Some(0.0);
+        base.buttons_pb.as_mut().unwrap().buttonstate1 = Some(0);
+        base.subtick_moves.clear();
+        let delta = encode_exact_delta(&before, &next).unwrap();
+        assert_eq!(apply_delta(&before, &delta).unwrap().encode_to_vec(), next.encode_to_vec());
+    }
+
+    #[test]
+    fn encode_exact_delta_refuses_materializing_an_absent_field() {
+        let before = CsgoUserCmdPb { attack1_start_history_index: Some(-1), ..Default::default() };
+        assert!(encode_exact_delta(&before, &CsgoUserCmdPb::default()).is_none());
+    }
+
     #[test]
     fn input_presence_merge_distinguishes_missing_inherited_and_explicit_zero() {
         let mut unknown = None;
