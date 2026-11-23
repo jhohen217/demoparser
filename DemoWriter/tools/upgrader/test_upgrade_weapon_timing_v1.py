@@ -9,6 +9,7 @@ from unittest.mock import patch
 
 from . import reapply_verified_airborne_root_attachment_v1 as airborne_repair
 from . import check_native_body_switch_receipt_v1 as body_evidence
+from . import check_native_playback_receipt_v1 as playback_evidence
 from .check_native_playback_receipt_v1 import check_observations
 from . import reapply_r22_awp_jumps_v1 as r22_jumps
 
@@ -274,6 +275,34 @@ class NativePlaybackEvidence(unittest.TestCase):
         self.log = self.log.replace('Demo playback finished (2s)\n', '')
         with self.assertRaisesRegex(ValueError, 'natural EOF'):
             self.check()
+
+
+class DeferredPlaybackEvidence(unittest.TestCase):
+    def test_completed_and_deferred_receipts_bind_the_same_final_stage(self):
+        source, output, stage_ref = ({'path': name} for name in ('source', 'output', 'stage'))
+        producer = {'path': 'producer', 'sha256': 'checked'}
+        saved = dict(schema='weapon-timing-upgrade.v1', producer=producer, source=source, output=output,
+                     native_playback_qualified=False, preserved_events=23,
+                     stages={'timing': {'receipt': stage_ref}},
+                     verification={name: {'exit_code': 0, 'command': ['output'], 'log': producer}
+                                   for name in ('structural', 'packet_roundtrip', 'light_probe_binding')})
+        stage = dict(source=source, output=output, original_event_count=23)
+        with (patch.object(playback_evidence.io, 'pin', return_value=producer),
+              patch.object(playback_evidence.io, 'document', side_effect=lambda path: {
+                  'offline': (producer, saved), 'stage': (stage_ref, stage),
+              }[path]),
+              patch.object(playback_evidence, 'pin_demo', side_effect=lambda path: {'path': path}),
+              patch.object(playback_evidence, 'checked_playback', return_value={'matched': True})):
+            for status, phase in (('OFFLINE_CHECKED_CANDIDATE', 'complete'), ('FAILED', 'native-playback')):
+                with self.subTest(status=status):
+                    saved.update(status=status, stage=phase)
+                    result = playback_evidence.checked_resume('offline', 'native', 'seeks')
+                    self.assertEqual(result['output'], output)
+                    self.assertEqual(result['preserved_events'], 23)
+                    self.assertTrue(result['native_playback_qualified'])
+            saved['preserved_events'] = 22
+            with self.assertRaisesRegex(ValueError, 'event counts differ'):
+                playback_evidence.checked_resume('offline', 'native', 'seeks')
 
 
 if __name__ == '__main__':

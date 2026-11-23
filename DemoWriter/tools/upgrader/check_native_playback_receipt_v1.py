@@ -12,6 +12,10 @@ from .demo_file_io_v1 import pin_demo
 
 
 LEGACY_PRODUCER_SHA = '859226ECD68497DD8BFAFA8C58A148108E7920181E6EF88380D9E832BC469011'
+RETAINED_UPGRADER_PRODUCERS = (
+    (25144, 'A3DB9D4FDC0F5A04FB8A891DAE543EBDA277B7B8FCE57FE677F750F04ABFD07C'),
+    (26648, 'AD60E94FEA0DC1F1E699E197D068BD7F782960DAC013694516C8CC09BCA40F7C'),
+)
 
 
 def checked_fences(row, observed, label, mark):
@@ -121,11 +125,14 @@ def checked_resume(receipt_path, report_path, plan_path):
     from . import upgrade_weapon_timing_v1 as upgrader
 
     ref, saved = io.document(receipt_path)
+    producer = io.pin(upgrader.__file__)
+    retained = tuple(dict(producer, bytes=size, sha256=digest) for size, digest in RETAINED_UPGRADER_PRODUCERS)
+    phase = saved.get('status'), saved.get('stage')
     io.require(saved['schema'] == 'weapon-timing-upgrade.v1'
-               and saved['producer'] == io.pin(upgrader.__file__)
-               and saved['status'] == 'FAILED' and saved['stage'] == 'native-playback'
+               and saved['producer'] in (producer, *retained)
+               and phase in (('OFFLINE_CHECKED_CANDIDATE', 'complete'), ('FAILED', 'native-playback'))
                and saved.get('native_playback_qualified') is False,
-               'A reviewed upgrader receipt stopped at playback verification is required')
+               'An offline-checked upgrader receipt awaiting native playback is required')
     source, output = saved['source'], saved['output']
     io.require(pin_demo(source['path']) == source and pin_demo(output['path']) == output,
                'Offline-checked demo or its original source changed')
@@ -143,12 +150,16 @@ def checked_resume(receipt_path, report_path, plan_path):
     io.require(len(stages) == 1 and stages[0][1]['source'] == source,
                'One verified final conversion stage must bind the output to its source')
     last_ref, last = stages[0]
+    preserved_events = last.get('events_preserved', last.get('original_event_count'))
+    io.require(type(preserved_events) is int and preserved_events >= 0
+               and saved.get('preserved_events', preserved_events) == preserved_events,
+               'Final stage and offline receipt event counts differ')
     proof = checked_playback(output, report_path, plan_path)
     io.require(pin_demo(output['path']) == output and io.pin(ref['path']) == ref,
                'Offline build inputs changed during playback verification')
     return dict(schema='resumed-native-playback-upgrade.v1', status='PLAYBACK_CHECKED_CANDIDATE',
                 producer=io.pin(__file__), offline_receipt=ref, final_stage=last_ref, source=source,
-                output=output, preserved_events=last['events_preserved'], verification=checks,
+                output=output, preserved_events=preserved_events, verification=checks,
                 native_playback=proof, native_playback_qualified=True, promoted=False)
 
 
