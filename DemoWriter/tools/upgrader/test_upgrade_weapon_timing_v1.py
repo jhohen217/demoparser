@@ -7,6 +7,7 @@ import sys
 import unittest
 from unittest.mock import patch
 
+from . import reapply_verified_airborne_root_attachment_v1 as airborne_repair
 from . import check_native_body_switch_receipt_v1 as body_evidence
 from .check_native_playback_receipt_v1 import check_observations
 from . import reapply_r22_awp_jumps_v1 as r22_jumps
@@ -112,6 +113,28 @@ class NativeBodySwitchEvidence(unittest.TestCase):
              patch.object(body_evidence, 'document', return_value=({}, report)):
             with self.assertRaisesRegex(ValueError, 'target the final demo bytes'):
                 body_evidence.checked_body_switch(output, {'output': output}, [Path('comparison.json')])
+
+
+class NativeCrouchCohortEvidence(unittest.TestCase):
+    def test_rejects_an_unmeasured_crouch_in_a_full_cohort_summary(self):
+        build_ref = {'sha256': 'build'}
+        report_ref = {'sha256': 'review'}
+        variant = {'sha256': 'variant'}
+        documents = {
+            'scope': {'cases': [{'edge': {'tick': tick}} for tick in range(14)]},
+            'original_wire': {},
+            'shifted_wire': {},
+            'ordinary': dict(build=variant, total=13, passed=13, frames_saved=0,
+                             cases=[dict(crouch=tick, passed=True, checks={'root': True}) for tick in range(12)]),
+            'phase': dict(results={'early': {'first_rise_label': 13}}),
+        }
+        paths = {role: {'path': role} for role in documents}
+        evidence = dict(paths, schema='reviewed-independent-airborne-crouch-evidence.v1', build=build_ref,
+                        passed=14, frames_saved=0, promoted=False, covered_crouches=list(range(14)))
+        with patch.dict(airborne_repair.REVIEWED_CASES, {'build': 'review'}), \
+             patch.object(airborne_repair, 'document', side_effect=lambda role: (paths[role], documents[role])):
+            with self.assertRaisesRegex(ValueError, 'Every independent crouch'):
+                airborne_repair.checked_cohort(build_ref, {'variant': variant}, report_ref, evidence)
 
 
 class R22JumpComposition(unittest.TestCase):
