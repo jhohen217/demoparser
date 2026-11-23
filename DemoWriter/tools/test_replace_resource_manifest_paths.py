@@ -107,6 +107,16 @@ class ManifestRepairTests(unittest.TestCase):
         self.assertEqual(struct.unpack_from('<II', result, 8), (after[3][0], after[2][0]))
         self.assertTrue(all(r['removed_paths'] == [OLD] for r in report['manifest_receipts']))
 
+    def test_can_register_counterpart_and_preserve_original_order(self):
+        original, manifest = demo()
+        target = 'agents/models/tm_phoenix/tm_phoenix.vmdl'
+        result, report = repair(original, {OLD: target}, digest(original), digest(manifest),
+                                retain_originals=True)
+        rows = manifest_inventory(result)
+        self.assertEqual([row['paths'] for row in rows], [[OLD, target]] * 3)
+        self.assertEqual([row['appended_paths'] for row in report['manifest_receipts']], [[target]] * 3)
+        self.assertTrue(all(row['replaced_records'] == 0 for row in report['manifest_receipts']))
+
     def test_no_matching_mapping_cannot_claim_success(self):
         original, manifest = demo()
         with self.assertRaisesRegex(ValueError, "no pinned target"):
