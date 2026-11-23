@@ -534,6 +534,10 @@ Appending the stock `m_flDuckRootOffset` movement descriptor and publishing the 
 
 In the paired movement windows, the selected pawn is predictable with its processed-command flag set. The live jump clock remains at −1024. Four genuine source-domain jumps with explicit zero subtick phase update that clock to the command client tick, which is also server execution minus one in the local control. Two original takeoffs at 42083 and 172858 have both a verified ground departure and an exact zero-fraction recorded jump. Their legacy command leads differ from one tick. A bounded next trial can check the current execution-clock interpretation without choosing between those clocks for production.
 
+The jump-clock trial publishes execution minus one at both takeoffs. CS2 reads the actual values 47783 and 178558 throughout the two measured windows. Both still have exactly the prior world root at all 80 matched frames. The owned client closes cleanly and the negative diagnostic is retired. See `independent-current-format-crouch-jump-clock-trial-2000948-v1/comparison.json`.
+
+The four windows that respond to the duck-root field have recorded command leads of three or five ticks. All four six-to-nine-tick windows have no measured change. Of the 28 changed live field observations, 20 read the source curve at the current label plus the recorded lead. The other eight are one curve step later. The next bounded trial tests subtracting the measured lead times the stock 1.40625-unit per-tick decay from the nonzero negative network pulse. Its current and unpredicted results require separate scoring. See `independent-current-format-crouch-movement-root-trial-2000948-v1/lead-phase-audit.json`.
+
 The outgoing crouch cohort also finds all five MP9 onsets already contain the standing and crouched knife idle clips. Four are on the independent match and one is r22 pawn 326 at 3806. The M4A1-S onset at 128175 is the only one of the six with just the crouched outgoing idle, so an automatic rule needs to inspect the existing branch. See `independent-full-recoil-repair-2000948-v1/outgoing-idle-cohort-raw-inputs.json`.
 
 #### Independent weapon presentation checks
