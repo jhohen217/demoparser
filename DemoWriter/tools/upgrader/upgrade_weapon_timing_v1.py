@@ -16,6 +16,7 @@ from . import extract_legacy_action_intents_v1 as intents_builder
 from . import extract_legacy_timing_signals_v1 as signals_builder
 from . import external_cs2_upgrader_v1 as external
 from . import reapply_r22_awp_bank_clock_v1 as r22_bank_clock
+from . import reapply_r22_awp_crouch_attachment_v1 as r22_crouch_attachment
 from . import reapply_r22_awp_crouch_fade_v1 as r22_crouch_fade
 from . import reapply_r22_awp_direction_fade_v1 as r22_direction_fade
 from . import reapply_r22_awp_jumps_v1 as r22_jumps
@@ -87,6 +88,8 @@ def main(argv=None):
                         help='Reapply the measured r22 crouch root offset and standing-to-crouch gait fade')
     parser.add_argument('--r22-awp-direction-fade', type=Path, nargs=2, metavar=('BUILD', 'NATIVE'),
                         help='Reapply the verified r22 directional crouch and release fade')
+    parser.add_argument('--r22-awp-crouch-attachment', type=Path, nargs=3, metavar=('BUILD', 'NATIVE', 'FINE'),
+                        help='Reapply the r22 crouch weapon offset verified at two frame cadences')
     parser.add_argument('--body-switch-repair', type=Path, nargs=2, metavar=('BUILD', 'NATIVE'),
                         help='Reapply a paired native-tested gait repair for the same source and body recipes')
     parser.add_argument('--native-body-switch-evidence', type=Path, nargs='+', metavar='COMPARISON',
@@ -110,6 +113,8 @@ def main(argv=None):
         parser.error('--r22-awp-crouch-fade requires --r22-awp-bank-clock')
     if args.r22_awp_direction_fade and not args.r22_awp_crouch_fade:
         parser.error('--r22-awp-direction-fade requires --r22-awp-crouch-fade')
+    if args.r22_awp_crouch_attachment and not args.r22_awp_direction_fade:
+        parser.error('--r22-awp-crouch-attachment requires --r22-awp-direction-fade')
     if args.native_body_switch_evidence and not args.body_switch_repair:
         parser.error('--native-body-switch-evidence requires --body-switch-repair')
     if args.timing_receipt and (not args.timing_trace or not args.base_receipt):
@@ -291,6 +296,17 @@ def main(argv=None):
             io.require(applied['input'] == output and applied['source'] == source and
                        applied['events_preserved'] == result['original_event_count'],
                        'r22 directional fade input or events differ')
+            output = applied['output']
+        if args.r22_awp_crouch_attachment:
+            build, native, fine = args.r22_awp_crouch_attachment
+            attachment = args.out/'r22-awp-crouch-attachment'
+            _, applied = invoke('r22-awp-crouch-attachment', r22_crouch_attachment.main, [
+                '--build', str(build), '--native', str(native), '--fine', str(fine),
+                '--source', source['path'], '--receiver', output['path'], '--out', str(attachment),
+            ], attachment/'receipt.json')
+            io.require(applied['input'] == output and applied['source'] == source and
+                       applied['events_preserved'] == result['original_event_count'],
+                       'r22 attachment input or events differ')
             output = applied['output']
         if args.body_switch_repair:
             build, native = args.body_switch_repair
