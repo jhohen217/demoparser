@@ -12,6 +12,8 @@ pub use boundary::{SystemicBodyGroup, SystemicBodyMapping, SystemicNativeZeroRes
     validate_systemic_body_mapping, qualify_systemic_native_body_zero_restore, borrow_systemic_generated_body_state};
 pub use boundary::PawnMeshGroupRemap;
 pub use boundary::{AuditedEntityField, EntityFieldAuditQuery};
+mod resident_field_stream;
+pub use resident_field_stream::{write_resident_field_stream, write_resident_field_stream_with_packet_roles};
 
 #[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
 pub struct TypedResourceFieldWrite {
@@ -464,16 +466,30 @@ pub fn replace_restore_baseline_model_id(
 }
 
 fn remap_restore_packet(
-    data: &[u8], tick: i32, editor: &mut boundary::EntityEditor,
+    data: &[u8],
+    tick: i32,
+    editor: &mut boundary::EntityEditor,
+    mut tables: Option<&mut boundary::Tables>,
 ) -> anyhow::Result<Option<Vec<u8>>> {
     let mut messages = bitwriter::read_messages(data)?;
     let mut changed = false;
-    let last_entity_message = messages.iter().rposition(|message|
-        message.msg_type == suppress::SVC_PACKET_ENTITIES);
+    let last_entity_message = messages
+        .iter()
+        .rposition(|message| message.msg_type == suppress::SVC_PACKET_ENTITIES);
     for (index, message) in messages.iter_mut().enumerate() {
+        if matches!(message.msg_type, 44 | 45 | 51) {
+            if let Some(table_state) = tables.as_deref_mut() {
+                anyhow::ensure!(message.msg_type != 51 || table_state.snapshot.tables.is_empty(),
+                    "network-table auditor cannot yet reset populated baseline state");
+                table_state.message(message)?;
+                editor.string_tables(&table_state.snapshot);
+            }
+        }
         if message.msg_type == suppress::SVC_PACKET_ENTITIES {
             if let Some(replacement) = editor.packet_entities_with_packet_end(
-                message, tick, Some(index) == last_entity_message,
+                message,
+                tick,
+                Some(index) == last_entity_message,
             )? {
                 message.payload = replacement;
                 changed = true;
@@ -547,66 +563,110 @@ pub fn seed_restore_pose_fields(
 }
 
 fn rewrite_restore_entity_fields(
-    demo: &[u8], edit: boundary::EntityEdit,
+    demo: &[u8],
+    edit: boundary::EntityEdit,
+) -> anyhow::Result<(Vec<u8>, boundary::EntityEditStats)> {
+    rewrite_restore_entity_fields_impl(demo, edit, false)
+}
+
+fn replay_restore_entity_frame(
+    demo: &[u8],
+    frame: &frame::FrameRef,
+    editor: &mut boundary::EntityEditor<'_>,
+    mut table_state: Option<&mut boundary::Tables>,
+) -> anyhow::Result<Option<Vec<u8>>> {
+    use prost::Message as _;
+    let tick = frame.tick();
+    let mut restore_tables = |editor: &mut boundary::EntityEditor<'_>, tables| {
+        if let Some(state) = table_state.as_deref_mut() {
+            state.overlay(tables);
+            editor.string_tables(&state.snapshot);
+        } else {
+            editor.string_tables(&tables);
+        }
+    };
+    let replacement = match frame.cmd {
+        frame::CMD_STRING_TABLES => {
+            let tables = csgoproto::CDemoStringTables::decode(
+                suppress::frame_payload(demo, frame)?.as_slice(),
+            )?;
+            restore_tables(editor, tables);
+            None
+        }
+        frame::CMD_FULL_PACKET => {
+            editor.note_checkpoint(tick);
+            let mut full = csgoproto::CDemoFullPacket::decode(
+                suppress::frame_payload(demo, frame)?.as_slice(),
+            )?;
+            if let Some(snapshot) = &full.string_table {
+                restore_tables(editor, snapshot.clone());
+            }
+            if let Some(packet) = &mut full.packet {
+                if let Some(data) = remap_restore_packet(packet.data(), tick, editor, table_state)? {
+                    packet.data = Some(data.into());
+                    Some(full.encode_to_vec())
+                } else {
+                    None
+                }
+            } else {
+                None
+            }
+        }
+        frame::CMD_PACKET | frame::CMD_SIGNON_PACKET => {
+            let mut packet = csgoproto::CDemoPacket::decode(
+                suppress::frame_payload(demo, frame)?.as_slice(),
+            )?;
+            if let Some(data) = remap_restore_packet(packet.data(), tick, editor, table_state)? {
+                packet.data = Some(data.into());
+                Some(packet.encode_to_vec())
+            } else {
+                None
+            }
+        }
+        _ => None,
+    };
+    Ok(replacement)
+}
+
+fn rewrite_restore_entity_fields_impl(
+    demo: &[u8],
+    edit: boundary::EntityEdit,
+    network_tables: bool,
 ) -> anyhow::Result<(Vec<u8>, boundary::EntityEditStats)> {
     use anyhow::{bail, ensure};
-    use prost::Message as _;
     let idx = index::DemoIndex::build(demo)?;
     let builder = boundary::BoundaryBuilder::new(demo, &idx)?;
     let mut editor = boundary::EntityEditor::new(&builder, edit);
+    let mut table_state = boundary::Tables::default();
     let mut out = demo[..16].to_vec();
     let mut offsets = std::collections::BTreeMap::new();
     for frame in &idx.frames {
         offsets.insert(frame.frame_offset as u32, out.len() as u32);
-        let tick = frame.tick();
-        let replacement = match frame.cmd {
-            frame::CMD_STRING_TABLES => {
-                let tables = csgoproto::CDemoStringTables::decode(
-                    suppress::frame_payload(demo, frame)?.as_slice())?;
-                editor.string_tables(&tables);
-                None
-            }
-            frame::CMD_FULL_PACKET => {
-                editor.note_checkpoint(tick);
-                let mut full = csgoproto::CDemoFullPacket::decode(
-                    suppress::frame_payload(demo, frame)?.as_slice())?;
-                if let Some(snapshot) = &full.string_table {
-                    editor.string_tables(snapshot);
-                }
-                if let Some(packet) = &mut full.packet {
-                    if let Some(data) = remap_restore_packet(packet.data(), tick, &mut editor)? {
-                        packet.data = Some(data.into());
-                        Some(full.encode_to_vec())
-                    } else {
-                        None
-                    }
-                } else {
-                    None
-                }
-            }
-            frame::CMD_PACKET | frame::CMD_SIGNON_PACKET => {
-                let mut packet = csgoproto::CDemoPacket::decode(
-                    suppress::frame_payload(demo, frame)?.as_slice())?;
-                if let Some(data) = remap_restore_packet(packet.data(), tick, &mut editor)? {
-                    packet.data = Some(data.into());
-                    Some(packet.encode_to_vec())
-                } else {
-                    None
-                }
-            }
-            _ => None,
-        };
+        let replacement = replay_restore_entity_frame(
+            demo, frame, &mut editor, network_tables.then_some(&mut table_state),
+        )?;
         if let Some(payload) = replacement {
-            out.extend(frame::frame_header(frame.cmd, false, frame.tick_raw, payload.len() as u32));
+            out.extend(frame::frame_header(
+                frame.cmd,
+                false,
+                frame.tick_raw,
+                payload.len() as u32,
+            ));
             out.extend(payload);
         } else {
             out.extend(frame.bytes(demo));
         }
     }
     if editor.stats.identity_failures != 0 {
-        bail!("{} entity packet rewrites failed readback", editor.stats.identity_failures);
+        bail!(
+            "{} entity packet rewrites failed readback",
+            editor.stats.identity_failures
+        );
     }
-    ensure!(out.len() <= u32::MAX as usize, "rewritten demo exceeds short-header offset range");
+    ensure!(
+        out.len() <= u32::MAX as usize,
+        "rewritten demo exceeds short-header offset range"
+    );
     for at in [8usize, 12] {
         let old = u32::from_le_bytes(demo[at..at + 4].try_into()?);
         if old != 0 {

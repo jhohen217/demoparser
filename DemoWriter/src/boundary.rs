@@ -1027,12 +1027,12 @@ fn payload(demo: &[u8], frame: &FrameRef) -> Result<Vec<u8>> {
     })
 }
 #[derive(Clone, Default)]
-struct Tables {
+pub(crate) struct Tables {
     formats: Vec<csgoproto::CsvcMsgCreateStringTable>,
-    snapshot: CDemoStringTables,
+    pub(crate) snapshot: CDemoStringTables,
 }
 impl Tables {
-    fn overlay(&mut self, tables: CDemoStringTables) {
+    pub(crate) fn overlay(&mut self, tables: CDemoStringTables) {
         for table in tables.tables {
             if let Some(old) = self
                 .snapshot
@@ -1046,7 +1046,7 @@ impl Tables {
             }
         }
     }
-    fn message(&mut self, message: &NetMessage) -> Result<()> {
+    pub(crate) fn message(&mut self, message: &NetMessage) -> Result<()> {
         if message.msg_type == 51 {
             self.formats.clear();
             self.snapshot.tables.clear();
@@ -2390,6 +2390,10 @@ impl<'a> EntityEditor<'a> {
 
     pub fn string_tables(&mut self, tables: &CDemoStringTables) {
         self.state.tables(tables);
+    }
+
+    pub(crate) fn set_resident_audit_queries(&mut self, queries: Vec<EntityFieldAuditQuery>) {
+        self.edit.audit_entity_fields = queries;
     }
 
     /// A checkpoint inside the edited range restores absolute state, so the caller is told when
