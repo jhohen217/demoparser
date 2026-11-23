@@ -25,6 +25,8 @@ def main(argv=None):
     parser.add_argument('--follow-player')
     parser.add_argument('--opening-tick', type=int, choices=(0, 1), default=1,
                         help='First full checkpoint in the recording')
+    parser.add_argument('--demo-prediction', type=int, choices=(0, 1), default=1,
+                        help='Use 0 for a prediction-off diagnostic')
     parser.add_argument('--hud-pose-links', action='store_true')
     parser.add_argument('--weapon-state', action='store_true', help='Record loaded weapon timing fields at the selected labels')
     parser.add_argument('--hud-render-components', action='store_true')
@@ -98,7 +100,7 @@ def main(argv=None):
     readers['hud'] = hud_reader
     return capture(forwarded, reader_class=OwnedReader, observer_validator=validate_observer_modes,
                    capture_family='2000948', adapter_source=Path(__file__), adapter_dependencies=sources,
-                   task_readers=readers, console_control=Control(1),
+                   task_readers=readers, console_control=Control(args.demo_prediction),
                    exact_seek_waiter=wait_exact_seek, paused_render_probe=paused_render_probe,
                    recording_validator=recording_validator)
 

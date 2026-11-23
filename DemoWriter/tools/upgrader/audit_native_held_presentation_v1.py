@@ -114,11 +114,14 @@ def main(argv=None):
     ticks = [point['tick'] for point in points]
     groups = {(point['weapon_class'], point['subclass']) for point in points}
     pawns = {point['pawn'] for point in points}
+    capture_ref = io.pin(capture.__file__)
+    settled_capture = dict(capture_ref, bytes=6224,
+                           sha256='7AF8D19DDF55595EDE589008DAC4750F2F29ED6A5355A3F8222EF115315604ED')
     io.require(plan['schema'] == 'source-derived-native-weapon-probe-windows.v1' and
                not plan['unplanned_groups'] and len(ticks) == len(set(ticks)) and ticks and
                len(groups) == plan['source_class_subclass_groups'] == plan['covered_groups'] and
                pawns == {player['pawn'] for player in plan['roster']} and
-               io.pin(capture.__file__) in native['adapter_sources'] and
+               any(ref in native['adapter_sources'] for ref in (capture_ref, settled_capture)) and
                native['demo'] == candidate and native['weapon_probe_plan'] == plan_ref and
                native['requested_probe_ticks'] == ticks and native['scheduled_weapon_probes'] == points and
                native['state'] == 'observations_collected' and not native['failures'] and

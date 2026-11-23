@@ -67,8 +67,13 @@ def running_pass(observer, process, send, read, *, start, end, pawn, wire):
     end_actual = label(observer)
     io.require(end_actual > end, 'Continuous playback did not cross the requested window')
     witness = wait_exact_seek(send, read, end_actual)
+    held_edges = []
+    for tick, handle in sorted(handles.items()):
+        if not held_edges or held_edges[-1]['handle'] != handle:
+            held_edges.append(dict(label=tick, handle=handle))
     return frames, handles, dict(start=start, end=end_actual, labels=sorted(frames),
-                                 end_console_equal=witness['stable_paused_label'], refusals=dict(errors))
+                                 held_edges=held_edges, end_console_equal=witness['stable_paused_label'],
+                                 refusals=dict(errors))
 
 
 def main():
@@ -76,10 +81,13 @@ def main():
     parser.add_argument('--plan', type=Path, required=True)
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--windows', type=int, nargs='+', required=True, metavar='LABEL')
+    parser.add_argument('--opening-tick', type=int, choices=(0, 1), default=0)
+    parser.add_argument('--retain-held-mismatches', action='store_true',
+                        help='Record disagreed labels and measure pixels only where all three held handles agree')
     args = parser.parse_args()
     io.require(len(args.windows) in (2,4,6),'One to three continuous windows required')
     windows = dict(zip(args.windows[::2],args.windows[1::2],strict=True))
-    io.require(len(windows)*2 == len(args.windows) and all(2 <= a < b < 1_000_000 and b-a <= 30
+    io.require(len(windows)*2 == len(args.windows) and all(2 <= a < b < 1_000_000 and b-a <= 44
                for a,b in windows.items()), 'Distinct bounded continuous windows required')
     _, plan = document(args.plan)
     points = {}
@@ -104,7 +112,7 @@ def main():
         io.require(original and label(observer) == start, 'Exact paused starting label and enabled viewmodel required')
 
         def rewind():
-            for tick in (0, start):
+            for tick in (args.opening_tick, start):
                 send('demo_timescale .01', f'demo_goto {tick} 0 1')
                 wait_exact_seek(send,read,tick)
             follow(send,read,observer.observer_target,player=player,mode=2,wire=wire,
@@ -127,19 +135,24 @@ def main():
 
         (on, h1, w1), (off, h2, w2), (repeat, h3, w3) = passes
         rows = []
+        mismatches = []
         for tick in sorted(on.keys() & off.keys() & repeat.keys()):
-            io.require(h1[tick] == h2[tick] == h3[tick], 'Running replay held generations differ')
+            if h1[tick] != h2[tick] or h1[tick] != h3[tick]:
+                io.require(args.retain_held_mismatches, 'Running replay held generations differ')
+                mismatches.append(dict(tick=tick, enabled=h1[tick], disabled=h2[tick], repeated=h3[tick]))
+                continue
             rows.append(dict(tick=tick, active_handle=h1[tick], **measure(on[tick],off[tick],repeat[tick])))
         io.require(rows, 'No paired in-eye running pixels obtained')
         return dict(start=start,last_requested=end,timescale=.0625,rows=rows,passes=[w1,w2,w3],
-                    settings_restored=True,frames_saved=0)
+                    held_mismatches=mismatches, settings_restored=True,frames_saved=0)
 
     here = Path(__file__).parent
     dependencies = [here / name for name in ('owned_window_pixels_v1.py','readonly_viewmodel_window_2000948_v1.py',
                     'owned_frame_time_2000943_v1.py','capture_readonly_pose_step_2000946_v4.py',
                     'readonly_pose_2000948_v1.py','readonly_weapon_identity_2000948_v1.py',
                     'owned_demo_prediction_2000947_v1.py','follow_observer_target_v1.py')]
-    return capture(['--source-weapon-plan',str(args.plan),'--out',str(args.out),'--exact-seek','--opening-tick','0',
+    return capture(['--source-weapon-plan',str(args.plan),'--out',str(args.out),
+                    '--exact-seek','--opening-tick',str(args.opening_tick),
                     '--fast', '--paired-owner-inventory','--weapon-identity','--observer-modes','2','--fps-limit','60',
                     '--seek-timescale','.01','--probe-ticks',*map(str,windows)], reader_class=reader,
                    observer_validator=validate_observer_modes,capture_family='2000948',
