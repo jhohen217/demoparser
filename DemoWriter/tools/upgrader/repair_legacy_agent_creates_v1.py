@@ -127,8 +127,9 @@ def main(argv=None):
                     plan.write_text(json.dumps(dict(writes=writes)), encoding='utf8')
                     subprocess.run([str(a.scheduler), mode, str(origin), str(plan), str(output)],
                                    check=True, stdout=log, stderr=subprocess.STDOUT, timeout=300)
-            io.require(not capture_matches(tools, candidate, mapping, scratch), 'Legacy agent handles remain')
-            after = capture_matches(tools, candidate, files, scratch)
+            after = capture_matches(tools, candidate, sorted(mapping.keys() | files.keys()), scratch)
+            io.require(all(name not in mapping for row in after for name in row['warning_paths']),
+                       'Legacy agent handles remain')
             exact = {location(row): row['warning_paths'][0] for row in after
                      if row['record_kind'] == 'effective_create_snapshot' and location(row) in creates}
             io.require(exact == creates, 'Repaired model creates differ from the plan')
