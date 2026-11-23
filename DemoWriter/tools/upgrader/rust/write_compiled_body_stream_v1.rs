@@ -14,6 +14,14 @@ struct Schedule {
     server_tick_origin: i32,
     frames: Vec<Publication>,
     layout: Option<Layout>,
+    create: Option<CreateState>,
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct CreateState {
+    recipe_version: u32,
+    context_iteration: u32,
 }
 
 #[derive(Deserialize)]
@@ -81,6 +89,7 @@ struct Publication {
     active_slot: u32,
     topology_pool: Vec<String>,
     payload: String,
+    server_tick: Option<i32>,
 }
 
 fn hex_bytes(text: &str) -> Result<Vec<u8>> {
@@ -107,6 +116,14 @@ fn prepare(schedule: Schedule) -> Result<RestorePoseSeed> {
         (1..0x3fff).contains(&schedule.pawn) && schedule.serial < (1 << 17),
         "invalid pawn generation"
     );
+    if let Some(create) = &schedule.create {
+        ensure!(
+            schedule.layout.is_some()
+                && matches!(create.recipe_version, 2 | 65539)
+                && (1..=i32::MAX as u32).contains(&create.context_iteration),
+            "create recipes require an explicit schema, version and context iteration"
+        );
+    }
     let mut tables = BTreeMap::new();
     let mut active = BTreeMap::new();
     let mut dynamics = BTreeMap::new();
@@ -114,13 +131,27 @@ fn prepare(schedule: Schedule) -> Result<RestorePoseSeed> {
     let mut previous_label: Option<i32> = None;
     for frame in schedule.frames {
         let label = frame.label;
+        if schedule.create.is_some() {
+            ensure!(
+                label >= 0 && previous_label.is_none_or(|last| last < label),
+                "create publications require strictly increasing nonnegative labels"
+            );
+        } else {
+            ensure!(
+                label > 0
+                    && frame.server_tick.is_none()
+                    && previous_label.is_none_or(|last| last.checked_add(1) == Some(label)),
+                "ordinary publications require consecutive positive labels and the common clock"
+            );
+        }
+        let slot_count = frame.topology_pool.len();
         ensure!(
-            label > 0 && previous_label.is_none_or(|last| last.checked_add(1) == Some(label)),
-            "publications must use consecutive positive labels"
-        );
-        ensure!(
-            frame.topology_pool.len() == 16 && frame.active_slot < 16,
-            "invalid version-2 topology pool"
+            (if schedule.create.is_some() {
+                (1..=16).contains(&slot_count)
+            } else {
+                slot_count == 16
+            }) && (frame.active_slot as usize) < slot_count,
+            "invalid topology pool"
         );
         let pool = frame
             .topology_pool
@@ -136,10 +167,17 @@ fn prepare(schedule: Schedule) -> Result<RestorePoseSeed> {
             (4..=512).contains(&payload.len()),
             "unsupported payload width at {label}"
         );
-        let expected_tick = schedule
-            .server_tick_origin
-            .checked_add(label)
-            .context("server tick overflow")?;
+        let expected_tick = if schedule.create.is_some() {
+            frame
+                .server_tick
+                .filter(|tick| *tick > 0)
+                .context("missing recorded create server tick")?
+        } else {
+            schedule
+                .server_tick_origin
+                .checked_add(label)
+                .context("server tick overflow")?
+        };
         ensure!(
             payload[..4] == expected_tick.to_le_bytes(),
             "payload clock differs at {label}"
@@ -163,6 +201,7 @@ fn prepare(schedule: Schedule) -> Result<RestorePoseSeed> {
         version: 35,
         context: 37,
     });
+    let create = schedule.create;
     Ok(RestorePoseSeed {
         entity_id: schedule.pawn,
         serial: Some(schedule.serial),
@@ -177,13 +216,13 @@ fn prepare(schedule: Schedule) -> Result<RestorePoseSeed> {
         dynamic: first_payload.clone(),
         emit_shape: true,
         emit_topology: false,
-        emit_version: false,
-        emit_context: false,
-        seed_on_create: false,
-        recipe_version: 2,
-        context_iteration: 2,
+        emit_version: create.is_some(),
+        emit_context: create.is_some(),
+        seed_on_create: create.is_some(),
+        recipe_version: create.as_ref().map_or(2, |state| state.recipe_version),
+        context_iteration: create.as_ref().map_or(2, |state| state.context_iteration),
         dynamic_tick_offset: None,
-        refresh_dynamic_on_update: true,
+        refresh_dynamic_on_update: create.is_none(),
         refresh_window: Some((first, last)),
         donor_ticks_only: true,
         sampler_advance: None,
@@ -216,7 +255,7 @@ fn main() -> Result<()> {
     let (output, written) = demo_writer::seed_restore_pose_fields(&input, seed)?;
     ensure!(
         written == count,
-        "expected {count} ordinary publications, wrote {written}"
+        "expected {count} publications, wrote {written}"
     );
     fs::OpenOptions::new()
         .write(true)
@@ -241,6 +280,7 @@ mod tests {
             active_slot: 2,
             topology_pool: pool,
             payload: payload.iter().map(|byte| format!("{byte:02X}")).collect(),
+            server_tick: None,
         }
     }
 
@@ -252,6 +292,7 @@ mod tests {
             server_tick_origin: 5701,
             frames,
             layout: None,
+            create: None,
         }
     }
 
@@ -271,5 +312,36 @@ mod tests {
         let mut frame = publication(15, 27);
         frame.label += 1;
         assert!(prepare(schedule(vec![frame])).is_err());
+    }
+
+    #[test]
+    fn opening_create_and_checkpoint_use_the_same_recorded_clock() {
+        let mut first = publication(1, 27);
+        first.label = 0;
+        first.server_tick = Some(5702);
+        let mut checkpoint = publication(1, 27);
+        checkpoint.server_tick = Some(5702);
+        let mut opening = schedule(vec![first, checkpoint]);
+        opening.layout = Some(Layout {
+            class_id: 41,
+            body: 12,
+            slots: 58,
+            dynamic: 59,
+            active: 60,
+            version: 61,
+            context: 63,
+        });
+        opening.create = Some(CreateState {
+            recipe_version: 2,
+            context_iteration: 21,
+        });
+        let seed = prepare(opening).unwrap();
+        assert!(seed.seed_on_create && seed.emit_version && seed.emit_context);
+        assert!(!seed.refresh_dynamic_on_update);
+        assert_eq!(seed.context_iteration, 21);
+        assert_eq!(
+            seed.donor_dynamic_by_tick[&0],
+            seed.donor_dynamic_by_tick[&1]
+        );
     }
 }

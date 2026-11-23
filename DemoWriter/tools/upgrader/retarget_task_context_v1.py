@@ -1,4 +1,4 @@
-"""Re-encode supported high1 tasks using explicit resource and mask mappings.
+"""Re-encode supported low2 tasks using explicit resource and mask mappings.
 
 No clip times, task topology, aim values or graph state are generated here.
 Unknown task classes and nonzero/large trailing regions remain unsupported.
@@ -7,9 +7,13 @@ from .animtask_context_codec_2000943_v1 import decode,encode_fields
 
 
 def retarget(topology,payload,source_context,mapping,mask_map):
-    if source_context['recipe_version']!=65538:
-        raise ValueError('Only observed low2/high1 input is admitted')
-    source=mapping.context(2);target=dict(mapping.context(65539),recipe_version=65539)
+    version = source_context['recipe_version']
+    if version not in (2, 65538):
+        raise ValueError('Only observed low2 input is admitted')
+    source=mapping.context(2)
+    # The asset table selects resource-index width independently of the task
+    # version. Keep the low2/high0 layout, including its shorter AimCS.
+    target=dict(mapping.context(65539),recipe_version=2 if version == 2 else 65539)
     if any(source_context.get(k)!=v for k,v in source.items()):
         raise ValueError('Exact source index dimensions required')
     if set(mask_map)!=set(range(source['mask_count'])) or set(mask_map.values())!=set(range(target['mask_count'])):

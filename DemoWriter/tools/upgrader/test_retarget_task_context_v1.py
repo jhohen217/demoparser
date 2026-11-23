@@ -29,9 +29,9 @@ class RetargetContextTests(unittest.TestCase):
                 self.assertEqual(b['raw'],11-a['raw'])
             else:self.assertEqual((a['width'],a['raw']),(b['width'],b['raw']))
 
-    def test_unknown_suffix_and_missing_mask_or_high1_context_refuse(self):
+    def test_unknown_suffix_and_missing_mask_or_low2_context_refuse(self):
         masks={i:i for i in range(12)}
         for data,context,m in [(self.data[:-1]+bytes([self.data[-1]|128]),self.context,masks),
-                               (self.data,dict(self.context,recipe_version=2),masks),
+                               (self.data,dict(self.context,recipe_version=65539),masks),
                                (self.data,self.context,{0:0})]:
             with self.assertRaises(ValueError):retarget(self.top,data,context,Map(),m)
