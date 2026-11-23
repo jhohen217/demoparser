@@ -13,11 +13,36 @@
     },
     "weapon_knife_m9_bayonet": {
       "item": 508,
-      "intents": ["primary_miss", "secondary_miss"],
+      "intents": ["primary_hit", "primary_miss", "secondary_hit", "secondary_miss"],
+      "additional_control": {"intents": ["primary_hit", "secondary_hit", "secondary_miss"], "source_sha256": "2FC43820AA558AE0AC2A1D4BEEBB312CE6BC59C9D5A5BEF742BE556E5D4AB848", "proof_sha256": "B877C1E03056226076BFE6B8196AE3C31AA90A416EB9172D4D7172ECF69A4B99", "exact_ticks": 1284},
       "attack_seconds": 1.166700005531311,
       "source_sha256": "768934A9BA358F94C20F545DC454353D2C8A35BB04FF19389CFF1FB65FE1DC48",
       "proof_sha256": "422485D9220FCDB3911F0D5B697FA494B06DD649EB5CB4E9F94B81DCBFA6F82C",
       "exact_ticks": 1062
+    },
+    "weapon_knife_karambit": {
+      "item": 507,
+      "intents": ["primary_hit", "primary_miss", "secondary_hit", "secondary_miss"],
+      "attack_seconds": 1.166700005531311,
+      "source_sha256": "2FC43820AA558AE0AC2A1D4BEEBB312CE6BC59C9D5A5BEF742BE556E5D4AB848",
+      "proof_sha256": "0B724E55B5AA25AA2A2FFB081523D5E618333F42EAC78989A19A297ED7C5F220",
+      "exact_ticks": 1285
+    },
+    "weapon_knife_butterfly": {
+      "item": 515,
+      "intents": ["primary_hit", "primary_miss", "secondary_hit", "secondary_miss"],
+      "attack_seconds": 1.166700005531311,
+      "source_sha256": "2FC43820AA558AE0AC2A1D4BEEBB312CE6BC59C9D5A5BEF742BE556E5D4AB848",
+      "proof_sha256": "69BE9F5BAAFC607D5D0149251A9836121E1E69AB650F9BD62EF401B763632C03",
+      "exact_ticks": 1284
+    },
+    "weapon_knife_stiletto": {
+      "item": 522,
+      "intents": ["primary_hit", "primary_miss", "secondary_hit", "secondary_miss"],
+      "attack_seconds": 1.166700005531311,
+      "source_sha256": "2FC43820AA558AE0AC2A1D4BEEBB312CE6BC59C9D5A5BEF742BE556E5D4AB848",
+      "proof_sha256": "649D6DCA9166E10002C1E6A0B7CD39721DCCD059F5A558AF8D2334EBFCED118C",
+      "exact_ticks": 1285
     },
     "weapon_knife_survival_bowie": {
       "item": 514,

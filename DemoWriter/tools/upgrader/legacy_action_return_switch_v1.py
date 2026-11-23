@@ -29,12 +29,13 @@ KNIFE_TARGETS = {
 }
 GUN_TARGETS = {
     ('weapon_ak47', 'reload'): frozenset({'weapon_c4', 'weapon_smokegrenade', 'weapon_knife_t', 'weapon_bayonet'}),
-    ('weapon_ak47', 'fire'): frozenset({'weapon_hegrenade'}),
+    ('weapon_ak47', 'fire'): frozenset({'weapon_hegrenade', 'weapon_knife_karambit', 'weapon_knife_stiletto'}),
     ('weapon_awp', 'fire'): frozenset({'weapon_knife_t'}),
     ('weapon_deagle', 'fire'): frozenset({'weapon_knife_m9_bayonet'}),
     ('weapon_glock', 'fire'): frozenset({'weapon_knife_t'}),
     ('weapon_m4a1', 'fire'): frozenset({'weapon_hegrenade'}),
     ('weapon_m4a1_silencer', 'fire'): frozenset({'weapon_knife_canis'}),
+    ('weapon_mp9', 'reload'): frozenset({'weapon_knife_stiletto'}),
     ('weapon_ssg08', 'fire'): frozenset({'weapon_bayonet'}),
     ('weapon_usp_silencer', 'fire'): frozenset({'weapon_bayonet'}),
 }

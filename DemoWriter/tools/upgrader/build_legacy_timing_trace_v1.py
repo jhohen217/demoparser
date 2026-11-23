@@ -50,7 +50,7 @@ from .source_action_timing_v1 import select_action_clip
 from .source_weapon_timing_sequence_v1 import SourceWeaponTimingSequence
 from .source_knife_intents_v1 import knife_cooldown_without_fire
 from .source_knife_intents_v1 import knife_intent
-from .source_knife_opening_v1 import legacy_spawn_seed, opening_profile, source_spawns
+from .source_knife_opening_v1 import deploy_deadline, hand_switch_redraw, legacy_spawn_seed, observed_opening_equips, opening_profile, source_spawns
 from .knife_attack_timing_v1 import ECONOMY_PROOF,INTENT_STATES
 from .external_cs2_upgrader_v1 import source_weapon_events
 from .extract_legacy_action_intents_v1 import event_projection
@@ -140,7 +140,15 @@ def trace_producer_matches(ref):
         sha256='C3A0FEF2A939274E8B9CF2CF0124755CABFFEFF4E55B767FA24D931EFEB264DB')
     before_freeze_m9=dict(current,bytes=73189,
         sha256='C305570058949E47C82AA921C9BAF58E0C4643980B1D6E4AC3051FEF70703704')
-    return ref in (current,before_ssg08,before_economy_opening,before_armored_contacts,
+    before_map_routing=dict(current,bytes=73955,
+        sha256='3B0FDEBF26FB6E1A700AB9D8FEEC76EC26A8C8D838E9E566E03D5F22AB11CF63')
+    before_opening_equips=dict(current,bytes=74109,
+        sha256='D6EA68E09CD3B55DB6CA2292E0E968DED8CB6F2DEB91908FEA7E547F84F437DF')
+    before_hand_switches=dict(current,bytes=75007,
+        sha256='BE996C6CCB612AAFB8E425A7A7BAB381794A9868142A0EA9AB1922696C365504')
+    before_knife_drops=dict(current,bytes=76038,
+        sha256='B973630F4E3DFA93735402405FC3B8A5244682FCBE104305A4634A7BFBCC47CE')
+    return ref in (current,before_knife_drops,before_hand_switches,before_opening_equips,before_map_routing,before_ssg08,before_economy_opening,before_armored_contacts,
                    before_proof_driven_contacts,before_primary_attacks,before_legacy_knife_clocks,
                    before_glock_timing,before_draw_reload,before_shared_draw_reload,before_aug_scope,
                    before_burst_redraw,before_ak_drop_he_reload,before_knife_contacts,before_knife_idle_switches,
@@ -243,7 +251,7 @@ def main(argv=None):
         from .armored_knife_contact_policy_v2 import armored_sequence_type, measured_contacts
         from .upgrade_weapon_timing_v1 import source_identity
         io.require(source_identity(Path(signals['source']['path'])) == signals['source'] and signals['interval'] == 1/64,
-                   'Original 64 Hz Nuke demo required for measured armored contacts')
+                   'Original 64 Hz legacy demo required for measured armored contacts')
         armored_refs, armored_profiles = measured_contacts(args.armored_knife_contact_evidence,bank)
         sequence_type = armored_sequence_type(sequence_type)
     primary_refs, primary_profiles, primary_attacks = [], {}, []
@@ -252,7 +260,7 @@ def main(argv=None):
         from .primary_knife_attack_policy_v1 import measured_primary_attacks, primary_sequence_type
         from .upgrade_weapon_timing_v1 import source_identity
         io.require(source_identity(Path(signals['source']['path'])) == signals['source'] and signals['interval'] == 1/64,
-                   'Original 64 Hz Nuke demo required for measured primary attacks')
+                   'Original 64 Hz legacy demo required for measured primary attacks')
         primary_paths, contact_paths = [], []
         for path in args.primary_knife_attack_evidence:
             _, evidence = io.document(path)
@@ -260,7 +268,7 @@ def main(argv=None):
         if primary_paths:
             primary_refs, primary_profiles = measured_primary_attacks(primary_paths,bank)
         if contact_paths:
-            io.require(reconcile_primary, 'Native contact profiles require legacy 14055/10231 Nuke')
+            io.require(reconcile_primary, 'Native contact profiles require legacy 14055/10231')
             contact_refs, contact_profiles = knife_contacts.measured_contacts(contact_paths,bank)
             io.require(not primary_profiles.keys() & contact_profiles.keys(), 'Duplicate knife attack evidence')
             primary_profiles.update(contact_profiles)
@@ -342,11 +350,14 @@ def main(argv=None):
         from .economy_knife_opening_policy_v1 import measured_items
         from .upgrade_weapon_timing_v1 import source_identity
         io.require(spawn_profile and source_identity(Path(signals['source']['path'])) == signals['source'],
-                   'Original compatible Nuke demo and installed spawn profile required')
+                   'Original compatible legacy demo and installed spawn profile required')
         economy_ref, economy_items = measured_items(args.economy_opening_evidence,bank,spawn_profile_ref,spawn_profile)
         spawn_items.update(economy_items)
     spawn_anchors = source_spawns(events,signals,intents,spawn_items)
     spawn_seeds = []
+    equip_anchors = observed_opening_equips(events,signals,intents) if legacy_viewmodel_supported else {}
+    equip_seeds = []
+    hand_redraws = []
     reload_ref, reload_profile = io.document(Path(__file__).with_name('profiles')/'legacy_reload_locks_14055.json')
     io.require((reload_profile['schema'],reload_profile['protocol'],reload_profile['header'],reload_profile['interval'])
         == ('source-reload-locks.14055.10231.v1',14055,10231,signals['interval']),
@@ -425,6 +436,7 @@ def main(argv=None):
             round_spawn=None
             round_unqualified=False
             opening_timestamp=None
+            hand_redraw=False
             clipped_scope=None
             burst_timestamp = None
             burst_redraw = False
@@ -483,6 +495,12 @@ def main(argv=None):
                 if not reason and kind=='knife' and tick==first and wire in spawn_anchors:
                     spawn_seed=legacy_spawn_seed(spawn_anchors[wire],state,pawn=wire,origin=signals['origin'],
                         interval=signals['interval'],draw_delay=spawn_profile['first_evaluated_tick_after_spawn'])
+                opening_draw = spawn_seed
+                if (not reason and kind=='knife' and tick==first and wire in equip_anchors and not matches
+                        and state['handle']==equip_anchors[wire]['handle']
+                        and fields.get('m_iItemDefinitionIndex')==equip_anchors[wire]['item']
+                        and deploy_deadline(fields,signals['interval'])==signals['origin']+64):
+                    opening_draw = equip_anchors[wire]
                 changed=previous is not None and previous['handle']!=state['handle']
                 if not reason and previous and previous['handle']==state['handle']:
                     old_fields=previous['weapon'] or {}
@@ -497,7 +515,17 @@ def main(argv=None):
                                 raise ValueError('Legacy SSG 08 scope requires its exact accepted source event')
                         except(ValueError,KeyError)as error:
                             reason='scope_source_intent';examples.setdefault(reason,str(error))
-                    if kind=='knife' and tick in observed:
+                    if (legacy_viewmodel_supported and kind=='knife' and tick in observed and tick-1 in observed
+                            and action in (None,'fire') and not damage.get((wire,tick))):
+                        hand_redraw=hand_switch_redraw(previous,state,pawn=wire,server_tick=signals['origin']+tick,
+                            interval=signals['interval'],primary_fire=action=='fire')
+                    if hand_redraw:
+                        hand_redraws.append(dict(tick=tick,pawn=wire,handle=state['handle'],primary_fire=action=='fire'))
+                        sequence=new_sequence()
+                        opening_knife=None
+                        action=None
+                        seed='draw'
+                    elif kind=='knife' and tick in observed:
                         try:
                             if action not in (None,'fire'):raise ValueError('Knife action is not an accepted attack')
                             contact=damage.get((wire,tick))
@@ -561,7 +589,7 @@ def main(argv=None):
                     opening_knife=None
                 if reason:sequence=None;opening_deploy=None;opening_knife=None;status='gap'
                 elif sequence is None and kind in ('knife','grenade','c4') and not (
-                    opening_knife is not None or knife_start is not None or spawn_seed
+                    opening_knife is not None or knife_start is not None or opening_draw
                     or tick==hold['start'] and hold['draw_intent_observed'] or action in INTENT_STATES
                     and previous is not None and previous['handle']==state['handle'] or action=='grenade_charge'
                     and previous is not None and previous['handle']==state['handle']):
@@ -615,9 +643,9 @@ def main(argv=None):
                             sequence=new_sequence()
                             seed='draw'
                         elif sequence is None:
-                            if spawn_seed:
+                            if opening_draw:
                                 sequence=new_sequence()
-                                draw_tick=spawn_seed['draw_tick']
+                                draw_tick=opening_draw['draw_tick']
                                 for warm in range(draw_tick,tick):
                                     sequence.advance(tick=warm,identity=identity,weapon_handle=state['handle'],weapon=weapon,
                                         ammo=fields.get('m_iClip1'),seed='draw' if warm==draw_tick else None,
@@ -646,7 +674,7 @@ def main(argv=None):
                             sequence.primary_attack=primary_attack
                         prior_phase = sequence.last['phase'] if sequence is not None and sequence.last is not None else None
                         if (legacy_viewmodel_supported and prior_phase is not None and previous is not None
-                                and changed and kind == 'gun' and disposition == 'dropped_outgoing'
+                                and changed and kind in ('gun', 'knife') and disposition == 'dropped_outgoing'
                                 and sequence.weapon in detached_equipment.WEAPONS
                                 and tick in observed and tick - 1 in observed and not matches and action is None):
                             sequence.admit_detached_equipment(previous, departure, incoming=weapon,
@@ -711,7 +739,7 @@ def main(argv=None):
                                 round_unqualified=first_round_draw.mode is None
                         if row['gameplay_state'] is None:raise ValueError('Gameplay stage is not source-qualified')
                         status='built_pending_native'
-                        if round_unqualified or (seed=='draw' and previous and previous['handle']!=0xffffff and row['outgoing_mode'] is None):
+                        if round_unqualified or (seed=='draw' and not hand_redraw and previous and previous['handle']!=0xffffff and row['outgoing_mode'] is None):
                             status='gap';reason='unknown_outgoing_context'
                     except (ValueError,KeyError) as error:
                         sequence=None;opening_deploy=None;opening_knife=None;status='gap';reason=error_code(error)
@@ -756,9 +784,9 @@ def main(argv=None):
                         timestamps[state['handle']]=clipped_scope['timestamp']
                         clipped_awp_scopes.append(dict(pawn=actor['pawn'],handle=state['handle'],first_observed=tick,
                                                        timestamp=clipped_scope['timestamp']))
-                    elif spawn_seed:
-                        timestamps[state['handle']]=spawn_seed['timestamp']
-                        spawn_seeds.append(dict(spawn_seed,pawn=actor['pawn'],first_observed=tick))
+                    elif opening_draw:
+                        timestamps[state['handle']]=opening_draw['timestamp']
+                        (spawn_seeds if spawn_seed else equip_seeds).append(dict(opening_draw,pawn=actor['pawn'],first_observed=tick))
                     elif burst_timestamp is not None:
                         timestamps[state['handle']] = burst_timestamp
                         glock_subshots.append(dict(pawn=actor['pawn'],tick=tick,handle=state['handle'],
@@ -920,6 +948,8 @@ def main(argv=None):
             'weapon_deletion_generation_v1.py','source_knife_opening_v1.py')]+[io.pin(ECONOMY_PROOF),reload_ref]
             +([spawn_profile_ref] if spawn_profile else []),
         opening_knife_spawn_seeds=spawn_seeds,opening_knife_spawn_profile=spawn_profile_ref if spawn_profile else None,
+        opening_knife_equip_seeds=equip_seeds,
+        knife_hand_redraws=hand_redraws,
         legacy_reload_starts=legacy_reload_starts,legacy_reload_profile=reload_ref,
         weapon_action_data=action_data.receipt(names.values()),
         scope_input_profile=scope_profile_ref,

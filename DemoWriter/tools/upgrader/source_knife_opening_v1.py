@@ -76,3 +76,64 @@ def opening_profile(bank):
             or profile['client_sha256'] != driver_profile()['client']['sha256']):
         return ref, None
     return ref, profile
+
+
+def deploy_deadline(fields, interval):
+    """AG1 records the two attack locks and a separate absolute deploy deadline."""
+    end = fields.get('m_nNextPrimaryAttackTick')
+    stamp = fields.get('m_flTimeSilencerSwitchComplete')
+    if (interval == 1/64 and type(end) is int and end > 0 and isinstance(stamp, (int, float))
+            and f32(stamp) == f32(end * interval) and fields.get('m_nNextSecondaryAttackTick') == end
+            and fields.get('m_flNextPrimaryAttackTickRatio') == fields.get('m_flNextSecondaryAttackTickRatio') == 0):
+        return end
+
+
+def hand_switch_redraw(previous, current, *, pawn, server_tick, interval, primary_fire):
+    """An owned, unchanged knife redeploys when the recorded hand switch resets its lock."""
+    handle = current['handle']
+    before, after = previous['weapon'] or {}, current['weapon'] or {}
+    if interval != 1/64 or previous['handle'] != handle or type(primary_fire) is not bool:
+        return False
+    if not all(f.get('m_hOuter') == handle and f.get('m_hOwnerEntity') == f.get('m_hParent') == pawn
+               for f in (before, after)) or before.get('m_iItemDefinitionIndex') != after.get('m_iItemDefinitionIndex'):
+        return False
+    old = previous['pawn'].get('m_fSwitchedHandednessTime')
+    stamp = current['pawn'].get('m_fSwitchedHandednessTime')
+    if (not isinstance(stamp, (int, float)) or not isinstance(old, (int, float))
+            or not 0 <= f32(old) < f32(stamp) or f32(stamp) != f32(server_tick*interval)
+            or before.get('m_flTimeSilencerSwitchComplete') == after.get('m_flTimeSilencerSwitchComplete')
+            or deploy_deadline(after, interval) != server_tick + 64):
+        return False
+    shot, old_shot = after.get('m_fLastShotTime'), before.get('m_fLastShotTime')
+    if not isinstance(shot, (int, float)) or not isinstance(old_shot, (int, float)):
+        return False
+    if not primary_fire:
+        return shot == old_shot
+    return f32(old_shot) < f32(shot) and f32((server_tick-1)*interval) <= f32(shot) < f32(stamp)
+
+
+def observed_opening_equips(events, signals, intents):
+    if (signals['interval'] != 1/64 or signals['observed_ticks'][0] != 1
+            or 0 not in signals['checkpoints']):
+        return {}
+    relevant = defaultdict(list)
+    for event in events:
+        if event['tick'] == 0 and event['name'] in (*SPAWN_EVENTS, 'weapon_fire', 'player_death'):
+            relevant[event['keys'].get('userid')].append(event)
+    result = {}
+    for opening in intents['opening']:
+        actor, witness = opening['actor'], opening['weapon']
+        rows = relevant[actor['controller']-1]
+        if (not witness or len(rows) != 1 or rows[0]['name'] != 'item_equip'
+                or rows[0]['keys'].get('item') != 'knife'):
+            continue
+        generation, handle, fields = witness['generation'], witness['handle'], witness['fields']
+        if (generation['class_name'] == 'CKnife' and generation['checkpoint'] and generation['tick'] == 0
+                and handle == generation['entity'] | generation['serial'] << 14
+                and witness['ownership_verified'] and witness['full_generation_verified']
+                and opening['pawn_state'].get('m_hActiveWeapon') == handle
+                and fields.get('m_hOwnerEntity') == fields.get('m_hParent') == actor['pawn_wire']
+                and deploy_deadline(fields, signals['interval']) == signals['origin'] + 64):
+            result[actor['pawn_wire']] = dict(handle=handle,item=fields['m_iItemDefinitionIndex'],
+                draw_tick=0,timestamp=f32(signals['origin']*signals['interval']))
+    return result

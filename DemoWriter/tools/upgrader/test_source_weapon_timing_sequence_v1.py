@@ -7,6 +7,8 @@ from .legacy_ak_draw_drop_v1 import ak_draw_drop_sequence_type
 from .legacy_knife_idle_switch_v1 import MODE, knife_idle_switch_sequence_type
 from .source_weapon_timing_sequence_v1 import SourceWeaponTimingSequence
 from .test_source_action_timing_v1 import gun_fixture
+from .test_viewmodel_timing_sequence_v1 import knife_inputs
+from .viewmodel_timing_sequence_v1 import DrawIdleClock
 
 
 def fixture():
@@ -30,6 +32,30 @@ def advance(sequence,tick=1,**values):
 
 
 class SourceWeaponTimingSequenceTests(unittest.TestCase):
+    def test_standalone_knife_uses_its_own_graph_slot_and_default_variation(self):
+        args = knife_inputs()
+        root, graph = args[:2]
+        weapon = 'weapon_knife_butterfly'
+        root['m_nodes'][1]['m_comparisionIDs'] = [weapon]
+        root['m_nodePaths'][86] = 'WPN/Knives/SM/Butterfly/KnifeGraph'
+        root['m_resources'][0] = 'animation/graphs/viewmodel/viewmodel_knife_butterfly.vnmgraph'
+        graph['m_variationID'] = 'Default'
+        bank = Mock()
+        bank.get.return_value = root
+        self.assertEqual(SourceWeaponTimingSequence.weapon_kind(bank, weapon), 'knife')
+        args[-1] = weapon
+        options = dict(first_held_tick=1, interval=1/64, action_scale=1)
+        self.assertTrue(DrawIdleClock(*args, **options).advance(1))
+        graph['m_variationID'] = 'm9'
+        with self.assertRaisesRegex(ValueError, 'variation'):
+            DrawIdleClock(*args, **options)
+        graph['m_variationID'] = 'Default'
+        root['m_nodePaths'][86] = 'WPN/Other/SM/OtherGraph'
+        with self.assertRaisesRegex(ValueError, 'clock family'):
+            SourceWeaponTimingSequence.weapon_kind(bank, weapon)
+        with self.assertRaisesRegex(ValueError, 'variation'):
+            DrawIdleClock(*args, **options)
+
     def test_idle_variation_departure_advances_owned_knife_once(self):
         sequence, _ = fixture()
         legacy = knife_idle_switch_sequence_type(SourceWeaponTimingSequence)(sequence.bank,

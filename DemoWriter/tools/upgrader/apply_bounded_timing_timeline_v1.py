@@ -167,7 +167,7 @@ def grouped_audit(rows, counters):
         yield tick, values
 
 
-def validate_base(tick, guards, ownership, resets, writes, values, pawn_wires, counters):
+def validate_base(tick, guards, ownership, resets, writes, values, pawn_wires, counters, *, empty_scalar_pair=False):
     io.require(set(values) == set(base_keys(guards, ownership, resets)), f'Incomplete base audit at {tick}')
     for key, expected in guards.items():
         _, raw = values[key]
@@ -187,6 +187,13 @@ def validate_base(tick, guards, ownership, resets, writes, values, pawn_wires, c
         disposition = reset_disposition(requesters, live, source_override=all(pending))
         counters[disposition] += 1
         if disposition == 'restore_base':
+            if empty_scalar_pair and all(values[key][1] == ABSENT for key in keys):
+                # The first-party receiver adds both fields to the old schema without values.
+                # Clear an earlier authored pair when its timing interval ends.
+                writes[keys[0]] = 'u32', 0
+                writes[keys[1]] = 'f32', 0.0
+                counters['cleared_unset_scalar_pair'] += 1
+                continue
             for key, kind in zip(keys, ('u32', 'f32'), strict=True):
                 _, raw = values[key]
                 io.require(raw != ABSENT, f'Absent base scalar at reset {tick}: {key}')
@@ -253,7 +260,7 @@ def retire(path, root):
 
 
 def apply_timeline(out, *, trace_pin, trace, signals, base, writer, resident_auditor, schema_reader,
-                   external_receipt, tools, classes, pawn_class, timing_path, lifetimes):
+                   external_receipt, tools, classes, pawn_class, timing_path, lifetimes, empty_scalar_pair=False):
     ticks, checkpoints = signals['observed_ticks'], set(signals['checkpoints'])
     full_opening = 0 in checkpoints
     io.require(ticks and ticks[0] > 0 and (full_opening or ticks[0] == 1), 'Unexpected timing origin')
@@ -288,7 +295,8 @@ def apply_timeline(out, *, trace_pin, trace, signals, base, writer, resident_aud
         for proposal, (observed_tick, values) in zip(plan(), chain(empty, grouped_audit(rows, counters)), strict=True):
             tick, guards, owners, resets, writes, vectors, built = proposal
             io.require(tick == observed_tick, f'Base audit skipped tick {tick}')
-            validate_base(tick, guards, owners, resets, writes, values, pawn_wires, counters)
+            validate_base(tick, guards, owners, resets, writes, values, pawn_wires, counters,
+                          empty_scalar_pair=empty_scalar_pair)
             for key, typed in writes.items():
                 if counters['writes']:
                     write_file.write(',\n')
@@ -358,7 +366,7 @@ def apply_timeline(out, *, trace_pin, trace, signals, base, writer, resident_aud
         scheduled_fields_verified=counters['writes'], resident_written_fields_verified=counters['writes'],
         complete_audit_fields_verified=counters['verified'], identical_sequential_checkpoint_rows_verified=counters['duplicate_rows'],
         scalar_reset_ownership_outcomes={k:counters[k] for k in
-            ('restore_base','skip_transferred_owner','keep_source_constructed_fields')},
+            ('restore_base','skip_transferred_owner','keep_source_constructed_fields','cleared_unset_scalar_pair')},
         changed_packet_count=changed, frame_count=frame_count, original_events_unchanged=True,
         original_event_count=len(events), tick_zero_policy='preserve' if full_opening else 'clip_seed',
         audit_batches=2, temporary_raw_exports_retired=True, frames_saved=0, body_recipes_changed=False,

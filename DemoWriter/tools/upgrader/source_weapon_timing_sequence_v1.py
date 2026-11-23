@@ -24,7 +24,8 @@ def compiled_kind(bank,weapon):
     if branch is None:raise ValueError('Unresolved source item graph')
     resource=branch['graph_resource']
     if '/viewmodel_gun.vnmgraph+' in resource:return 'gun'
-    if '/viewmodel_knife.vnmgraph+' in resource:return 'knife'
+    if '/viewmodel_knife.vnmgraph+' in resource or branch['node_path'].startswith('WPN/Knives/SM/'):
+        return 'knife'
     if '/viewmodel_grenade.vnmgraph+' in resource:return 'grenade'
     raise ValueError('Source weapon needs a different qualified clock family')
 

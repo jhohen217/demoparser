@@ -7,12 +7,14 @@ from .grenade_timing_clock_v1 import GrenadeTimingClock
 C4 = 'weapon_c4'
 SMOKE = 'weapon_smokegrenade'
 MOLOTOV = 'weapon_molotov'
-WEAPONS = frozenset({C4, SMOKE, MOLOTOV})
+HE = 'weapon_hegrenade'
+WEAPONS = frozenset({C4, SMOKE, MOLOTOV, HE})
 C4_MODE = 'drop_embedded_c4'
 SMOKE_RESTART = 'restart_dropped_smoke_draw'
 SMOKE_CONTINUE = 'continue_dropped_smoke'
 MOLOTOV_RESTART = 'restart_dropped_molotov_draw'
-GRENADE_RESTARTS = frozenset({SMOKE_RESTART, MOLOTOV_RESTART})
+HE_RESTART = 'restart_dropped_he_draw'
+GRENADE_RESTARTS = frozenset({SMOKE_RESTART, MOLOTOV_RESTART, HE_RESTART})
 MODES = GRENADE_RESTARTS | {C4_MODE, SMOKE_CONTINUE}
 
 # Each row names incoming graphs measured in the corresponding departure phase.
@@ -30,7 +32,8 @@ SMOKE_TARGETS = {
 }
 GRENADE_DROPS = {
     SMOKE: ('CSmokeGrenade', 45, SMOKE_TARGETS),
-    MOLOTOV: ('CMolotovGrenade', 46, {'draw': frozenset({'weapon_ak47'})}),
+    MOLOTOV: ('CMolotovGrenade', 46, {'draw': frozenset({'weapon_ak47', 'weapon_knife_karambit'})}),
+    HE: ('CHEGrenade', 44, {'draw': frozenset({'weapon_knife_karambit'})}),
 }
 
 
@@ -82,6 +85,8 @@ def departure_mode(previous, departure, *, weapon, incoming, phase, wire, tick, 
                         and f.get('m_fThrowTime') == f.get('m_flThrowStrength') == 0 for f in (before, after))):
             if weapon == MOLOTOV:
                 return MOLOTOV_RESTART
+            if weapon == HE:
+                return HE_RESTART
             return SMOKE_RESTART if phase == 'draw' else SMOKE_CONTINUE
     return None
 
@@ -97,7 +102,7 @@ def detached_equipment_sequence_type(base):
                 self.detached_equipment = (tick, mode)
 
         def _outgoing(self, tick, incoming_kind, disposition, server_tick, incoming_strength, incoming_weapon):
-            if (disposition == 'dropped_outgoing' and incoming_kind == 'gun'
+            if (disposition == 'dropped_outgoing' and incoming_kind in ('gun', 'knife')
                     and self.detached_equipment is not None and self.detached_equipment[0] == tick):
                 mode = self.detached_equipment[1]
                 if mode == C4_MODE:

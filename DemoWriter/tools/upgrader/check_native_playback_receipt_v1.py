@@ -5,7 +5,6 @@ import math
 from pathlib import Path
 import re
 
-from .apply_grounded_fade_cohort_v1 import dump
 from .current_capture_2000938 import destination_dockcase_v1 as io
 from .current_capture_2000939 import validate_native_playback_2000947_v1 as validator
 from .demo_file_io_v1 import pin_demo
@@ -174,6 +173,7 @@ def main(argv=None):
     args = parser.parse_args(argv)
     io.ordinary_path(args.out.parent, (io.SCRATCH,))
     io.require(not args.out.exists(), 'A fresh qualification receipt is required')
+    from .apply_grounded_fade_cohort_v1 import dump
     print(dump(args.out, checked_resume(args.receipt, args.native, args.seek_plan)))
     return 0
 

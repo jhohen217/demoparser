@@ -9,9 +9,8 @@ from replace_instancebaseline import Entry, TableFormat, decode_entries, encode_
 from replace_resource_manifest_paths import _encode_network_message
 from transplant_anim_tables import selected_tables, table_name
 
-from .audit_asset_resource_context_v1 import census
 from .current_capture_2000938 import destination_dockcase_v1 as io
-from .external_cs2_upgrader_v1 import payload, wire
+from .external_cs2_upgrader_v1 import one_field, payload, wire
 from .weapon_model_resources_v1 import read_vpk_entry, vpk_entries
 
 
@@ -96,6 +95,7 @@ def extend_snapshot(document, initial, suffix):
     count = 0
     for number, kind, table, raw in wire.fields(document):
         if (number, kind) == (1, 2) and table_name(table) == ASSET_TABLE:
+            io.require(table == initial[ASSET_TABLE], 'Snapshot asset rows differ from the opening table')
             raw = length_field(1, table+suffix)
             count += 1
         result.extend(raw)
@@ -106,9 +106,43 @@ def extend_snapshot(document, initial, suffix):
     return bytes(result)
 
 
+def verify_static_asset_table(data):
+    tables = []
+    created = 0
+    for frame in wire.frames(data):
+        kind = frame[1] & ~64
+        if kind not in (7, 8, 13):
+            continue
+        packet = payload(frame)
+        if kind == 13:
+            packet = one_field(packet, 2)
+        stream = next((value for tag, kind, value, _ in wire.fields(packet) if (tag, kind) == (3, 2)), b'')
+        for message_type, message, _, _ in wire.messages(stream):
+            if message_type == 51:
+                io.require(ASSET_TABLE not in tables, 'Animation asset table is cleared during playback')
+                tables.clear()
+            elif message_type == 44:
+                name = table_name(message)
+                tables.append(name)
+                if name == ASSET_TABLE:
+                    io.require(kind == 8, 'Animation asset table must be created in sign-on')
+                    created += 1
+            elif message_type == 45:
+                table_id = next((value for tag, kind, value, _ in wire.fields(message)
+                                 if (tag, kind) == (1, 0)), 0)
+                io.require(table_id < len(tables) and tables[table_id] != ASSET_TABLE,
+                           'Asset closure requires a stable animation table across playback')
+    io.require(created == 1, 'Exactly one animation asset create required')
+
+
 def close_assets(data, skeletons, checkpoints):
+    verify_static_asset_table(data)
     initial = selected_tables(data)
-    before = census(data, {0})['as_of']['0']['AnimAssetData']['rows']
+    before = []
+    for tag, kind, item, _ in wire.fields(initial[ASSET_TABLE]):
+        if (tag, kind) == (2, 2):
+            before.append(dict(index=len(before), key=one_field(item, 1).decode('ascii'),
+                               userdata_hex=one_field(item, 2).hex()))
     known = {row['key']: row['userdata_hex'] for row in before}
     io.require(len(known) == len(before) and all(
         key in skeletons and skeletons[key].hex() == value
@@ -147,12 +181,4 @@ def close_assets(data, skeletons, checkpoints):
             struct.pack_into('<I', output, offset, positions[old_offset])
     io.require([label for kind, label in changes if kind == 13] == checkpoints,
                'Asset closure must reach every checked checkpoint')
-    expected = before + [dict(index=len(before)+i, key=key, userdata_hex=value.hex())
-                         for i, (key, value) in enumerate(additions.items())]
-    result = bytes(output)
-    revised = census(result, {0, *checkpoints})
-    io.require(all(sample['AnimAssetData']['rows'] == expected for sample in revised['as_of'].values()) and
-               all(table['rows'] == expected for frame in revised['snapshots']
-                   for table in frame['named_tables'] if table['name'] == 'AnimAssetData'),
-               'Asset rows changed across playback checkpoints')
-    return result, changes, list(additions)
+    return bytes(output), changes, list(additions)

@@ -63,6 +63,21 @@ def pack_tree(root):
                        padding_value=0, byte_count=count))
 
 
+def matches_graph_variation(branch, graph):
+    resource = branch['graph_resource']
+    _, separator, variation = resource.rpartition('+')
+    if separator:
+        expected = variation.removesuffix('.vnmgraph')
+    elif (branch['node_path'].startswith('WPN/Knives/SM/')
+          and resource.startswith('animation/graphs/viewmodel/viewmodel_knife_')
+          and resource.endswith('.vnmgraph')):
+        # Standalone knife graphs have their own root slot and use the default variation.
+        expected = 'Default'
+    else:
+        return False
+    return expected.casefold() == graph['m_variationID'].casefold()
+
+
 def build_standalone_draw(root_graph, weapon_graph, clip, weapon, *,
                           tick, first_held_tick, interval, action_scale,
                           source_gameplay_state):
@@ -74,7 +89,7 @@ def build_standalone_draw(root_graph, weapon_graph, clip, weapon, *,
     branch = weapon_branches(root_graph)['weapons'].get(weapon)
     if branch is None:
         raise ValueError('Weapon requires an unresolved installed graph selection')
-    if branch['graph_resource'].rsplit('+', 1)[-1].removesuffix('.vnmgraph').casefold() != weapon_graph['m_variationID'].casefold():
+    if not matches_graph_variation(branch, weapon_graph):
         raise ValueError('Weapon graph variation differs from the selected installed resource')
     if root_graph['m_skeleton'] != weapon_graph['m_skeleton'] or weapon_graph['m_skeleton'] != clip['m_skeleton']:
         raise ValueError('Draw clip and graphs do not share the compiled skeleton')

@@ -352,6 +352,12 @@ The apparent 392-unit `eye_target` movement in the root-relative comparison larg
 
 The final public output path shares the tested candidate's Dockcase file. The intermediate demos, superseded public duplicate and the unused timing preflight build cache were retired after verification. No new CS2 session was needed and no frames were saved. First-person and renderer parity, seam qualification and independent old-demo validation are still open.
 
+### Rebuild the r22 schema and weapon timing in the same command
+
+With `--regenerate-timing`, the current body route builds the target schema and startup tables from the original r22 demo and the checked current-build schema recording. It applies the retained source timing trace through the reviewed indexed writer and re-audits 218,045 resident writes. The fresh schema base and timing output match the earlier bytes exactly. The rest of the command then reproduces the same native-tested `D815FA71…FFAB2FA` candidate, its 41,656 recipes, all 768 original events, both light-probe bindings and 6,578 full packet round-trips. See `r22-public-current-body-replay-v4/upgrade-receipt.json` under Dockcase scratch. The command consumes the checked timing trace and compiled body recipe plan. Generating those inputs for a fresh source is still open.
+
+The first-party schema stage also rebuilt the independent 424,563,984-byte 14055 Nuke full match. The new 14200 base passes structural verification, all 188,282 packet round-trips and the exact comparison of its 19,885 original events. See `independent-source-timing-base-2000948-v1/receipt.json`. This run covers the schema stage. The independent current-format weapon/body stages and native presentation checks remain open. Sixty-four focused tests passed across timing, recipe retargeting, body replay and the light-probe binding. No CS2 process was launched and no frames were saved.
+
 The outgoing crouch cohort also finds all five MP9 onsets already contain the standing and crouched knife idle clips. Four are on the independent match and one is r22 pawn 326 at 3806. The M4A1-S onset at 128175 is the only one of the six with just the crouched outgoing idle, so an automatic rule needs to inspect the existing branch. See `independent-full-recoil-repair-2000948-v1/outgoing-idle-cohort-raw-inputs.json`.
 
 #### Independent weapon presentation checks

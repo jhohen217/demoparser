@@ -1,4 +1,4 @@
-"""Rebuild a native-tested current body candidate from checked weapon timing."""
+"""Rebuild a native-tested current body candidate with audited weapon timing."""
 
 import argparse
 import json
@@ -14,13 +14,23 @@ from .current_capture_2000938 import destination_dockcase_v1 as io
 from .demo_file_io_v1 import pin_demo, read_demo
 from .dockcase_output_path_v1 import fresh_directory
 from .external_cs2_upgrader_v1 import event_rows, legacy_build, read_header, recorded_map
-from .reapply_verified_body_chain_v1 import identity, read_retained
 from .numeric_report_io_v1 import document
 
 
 SCHEMA = 'verified-current-body-chain.v1'
 AGENT_WRITER = 'BB46F6D1DFC77CB66646DF12888F2AEA405343885E68A6E8792888566644F659'
 BODY_WRITER = '4C63D21B6C7C785BDA28736C864CE1029130C1C5F0898A3493959244A939B71C'
+TIMING_AUDITOR = '4A7153A7E555A4D90A04FB102260D1E9245CBB65ECDDA572FF0F28EB6C2663F6'
+
+
+def read_retained(reference):
+    ref, data = document(reference['path'])
+    io.require(ref == reference, 'Current body chain evidence changed')
+    return data
+
+
+def same_demo(actual, expected):
+    return dict(actual, path=expected['path']) == expected
 
 
 def checked_writer(ref, digest):
@@ -33,7 +43,7 @@ def checked_writer(ref, digest):
 def checked_inputs(source, plan):
     io.require(plan['schema'] == SCHEMA, 'Verified current body chain required')
     timing = read_retained(plan['timing'])
-    receiver = pin_demo(timing['output']['path'])
+    receiver = timing['output']
     timeline = read_retained(plan['timeline'])
     model = read_retained(plan['agent_repair'])
     closure = read_retained(plan['asset_closure'])
@@ -41,7 +51,7 @@ def checked_inputs(source, plan):
     readback = read_retained(plan['readback'])
     events = timeline['source_events_exact']
     io.require(timing['schema'] == 'source-built-timing-timeline-pilot.v1' and
-               timing['source'] == timeline['source'] == source and timing['output'] == receiver and
+               timing['source'] == timeline['source'] == source and
                timing['original_events_unchanged'] is True and timing['original_event_count'] == events and
                timing['resident_written_fields_verified'] > 0, 'Checked same-source weapon timing required')
     io.require(model['schema'] == 'legacy-agent-create-repair.v1' and
@@ -57,11 +67,48 @@ def checked_inputs(source, plan):
                readback['candidate'] == publication['candidate'] and readback['frames_saved'] == 0 and
                readback['full_recipes_verified'] == publication['recipe_publications'],
                'Complete body recipe readback required')
-    return receiver, model, closure, publication, timeline, events
+    return timing, model, closure, publication, timeline, events
 
 
-def replay(source, plan_ref, plan, out):
-    receiver, model, closure, publication, timeline, event_count = checked_inputs(source, plan)
+def regenerate_timing(source, archived, out):
+    from . import build_legacy_timing_timeline_pilot_v1 as build_timing
+    from . import source_timing_base_v1 as build_base
+
+    base_dir, timing_dir = out/'schema-base', out/'weapon-timing'
+    base = read_retained(archived['external_base_receipt'])
+    target = base['target_reference']
+    io.require(base['schema'] == build_base.SCHEMA and base['source'] == source and
+               base['output'] == archived['base'] and pin_demo(target['path']) == target,
+               'Checked source timing base and exact target schema reference required')
+    writer = checked_writer(archived['writer'], AGENT_WRITER)
+    auditor = archived['resident_auditor']
+    io.require(auditor['sha256'] == TIMING_AUDITOR and io.pin(auditor['path']) == auditor and
+               io.pin(archived['trace']['path']) == archived['trace'],
+               'Reviewed resident auditor and timing trace required')
+    build_base.main([source['path'], '--target-reference', target['path'], '--out', str(base_dir)])
+    base_ref, rebuilt_base = document(base_dir/'receipt.json')
+    io.require(same_demo(rebuilt_base['output'], archived['base']) and
+               rebuilt_base['source'] == source and rebuilt_base['target_reference'] == target,
+               'Rebuilt schema base differs from the checked timing receiver')
+    build_timing.main(['--trace', archived['trace']['path'], '--writer', writer,
+                       '--writer-sha256', AGENT_WRITER, '--resident-auditor', auditor['path'],
+                       '--resident-auditor-sha256', TIMING_AUDITOR, '--bounded-schedule',
+                       '--external-base-receipt', base_ref['path'], '--out', str(timing_dir)])
+    timing_ref, timing = document(timing_dir/'pilot.json')
+    io.require(same_demo(timing['output'], archived['output']) and
+               timing['base'] == rebuilt_base['output'] and timing['external_base_receipt'] == base_ref and
+               timing['trace'] == archived['trace'] and timing['source'] == source and
+               timing['original_events_unchanged'] is True and
+               timing['original_event_count'] == archived['original_event_count'] and
+               timing['resident_written_fields_verified'] == archived['resident_written_fields_verified'] and
+               timing['temporary_raw_exports_retired'] and timing['schedule_retired'] and
+               pin_demo(target['path']) == target,
+               'Rebuilt weapon timing differs from the audited timeline')
+    return base_ref, timing_ref, timing['output']
+
+
+def replay(source, plan_ref, plan, out, *, rebuild_timing=False):
+    timing, model, closure, publication, timeline, event_count = checked_inputs(source, plan)
     agent_writer = checked_writer(model['scheduler'], AGENT_WRITER)
     body_writer = checked_writer(publication['writer'], BODY_WRITER)
     skeletons = installed_rows(read_retained(plan['skeletons']))
@@ -74,20 +121,27 @@ def replay(source, plan_ref, plan, out):
     agent_dir = out/'agent-models'
     asset_demo = out/'asset-closed.dem'
     body_dir = out/'body'
-    intermediate = (agent_dir/'candidate.dem', asset_demo)
+    intermediate = [agent_dir/'candidate.dem', asset_demo]
+    if rebuild_timing:
+        intermediate += [out/'schema-base/candidate.dem', out/'weapon-timing/pilot.dem']
     final = body_dir/'candidate.dem'
     success = False
     try:
+        timing_ref, receiver = plan['timing'], timing['output']
+        base_ref = None
+        if rebuild_timing:
+            base_ref, timing_ref, receiver = regenerate_timing(source, timing, out)
+        io.require(pin_demo(receiver['path']) == receiver, 'Weapon timing receiver changed')
         agents.main([receiver['path'], '--scheduler', agent_writer, '--out', str(agent_dir)])
         agent_ref, rebuilt = document(agent_dir/'result.json')
-        io.require(identity(rebuilt['output']) == identity(model['output']) and
+        io.require(same_demo(rebuilt['output'], model['output']) and
                    rebuilt['model_creates'] == model['model_creates'] and rebuilt['pawns'] == model['pawns'],
                    'Rebuilt agent models differ from the checked receiver')
         data, changed, added = close_assets(read_demo(intermediate[0]), skeletons, timeline['checkpoints'])
         asset_demo.write_bytes(data)
         del data
         asset_ref = pin_demo(asset_demo)
-        io.require(identity(asset_ref) == identity(closure['output']) and
+        io.require(same_demo(asset_ref, closure['output']) and
                    changed == closure['changed_frames'] and added == closure['added_entries'],
                    'Rebuilt asset table differs from the checked receiver')
         publish.main(['--timeline', plan['timeline']['path'], '--join', publication['join']['path'],
@@ -95,7 +149,7 @@ def replay(source, plan_ref, plan, out):
                       '--writer-sha256', BODY_WRITER, '--receiver', str(asset_demo), '--out', str(body_dir)])
         body_ref, body = document(body_dir/'result.json')
         output = pin_demo(final)
-        io.require(identity(output) == identity(publication['candidate']) and output == body['candidate'] and
+        io.require(same_demo(output, publication['candidate']) and output == body['candidate'] and
                    body['join'] == publication['join'] and body['physical_checkpoint'] == publication['physical_checkpoint'],
                    'Rebuilt candidate differs from the native-tested body publication')
         original_events = event_rows(Path(source['path']))
@@ -110,7 +164,8 @@ def replay(source, plan_ref, plan, out):
                    pin_demo(source['path']) == source and pin_demo(receiver['path']) == receiver,
                    'A current-body build input changed')
         receipt = dict(schema='current-body-upgrade.v1', producer=io.pin(__file__), plan=plan_ref,
-                       source=source, timing=plan['timing'], timing_output=receiver, agent_repair=agent_ref,
+                       source=source, timing=timing_ref, timing_reference=plan['timing'], schema_base=base_ref,
+                       timing_regenerated=rebuild_timing, timing_output=receiver, agent_repair=agent_ref,
                        asset_closure=dict(output=asset_ref, changes=changed, added_entries=added),
                        body_publication=body_ref, body_readback=plan['readback'], output=output,
                        light_probe_binding=io.pin(light_report),
@@ -135,6 +190,8 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument('demo', type=Path, help='Original 14055/10231 de_nuke demo')
     parser.add_argument('--current-body-chain', required=True, type=Path, metavar='PLAN')
+    parser.add_argument('--regenerate-timing', action='store_true',
+                        help='Rebuild the target schema and apply the checked timing trace to the original demo')
     parser.add_argument('--out', required=True, type=Path)
     args = parser.parse_args(argv)
     source = pin_demo(args.demo)
@@ -143,7 +200,7 @@ def main(argv=None):
                'Current body replay requires a 14055/10231 de_nuke demo')
     plan_ref, plan = document(args.current_body_chain)
     try:
-        receipt, output = replay(source, plan_ref, plan, args.out)
+        receipt, output = replay(source, plan_ref, plan, args.out, rebuild_timing=args.regenerate_timing)
     except ValueError as error:
         parser.exit(1, f'Current body build failed: {error}\n')
     print(json.dumps(dict(receipt=io.pin(receipt), output=output)))

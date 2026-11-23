@@ -33,20 +33,45 @@ def clock_source_matches(ref):
     # Bind compatibility to the exact reviewed successors and predecessor
     # artifacts. These policy extensions preserve earlier trace payloads.
     successors = {
+        'legacy_action_return_switch_v1.py': (
+            (5996,'A263E99D61DA26944369CDCB39487B78A1C4933FC6618D017D959F1C9C1FF4A2'),
+            ((5878,'4F9928ED7F36507F3ABC27F941DDB51DE8389F966B0B68FD393C63838D3AC348'),)),
+        'legacy_pin_cancel_switch_v1.py': (
+            (4683,'951006034001DBB2A54DE784FC616CD04271CF8480A1DC87D2B89C9B63E60716'),
+            ((4298,'88C6F8738517B6894B2EE0BA41197C4C857D8A735C1EADDDBF61DB630E915006'),)),
+        'elite_draw_timing_v1.py': (
+            (7495,'F2E984556F6AB418DEE47E5CF06567AF85AD0778D5592629A687194FB483180F'),
+            ((7009,'731F7A79956802222A0774B2F3F24BF9315D4F6E5471E50889CB5A619EA459B9'),)),
         'source_weapon_timing_sequence_v1.py': (
-            (17155,'5FF86D03AB69C62A80612478ECC4DBA0F8ED071EBA736DFFF403EDC904247C03'),
-            ((17165,'BEB1180E214B1720F218BEEFEFA1005A4C0F1D18ED6F6A739A318E4F38040859'),
+            (17216,'546FBDF2C95BF294F2353D82875F44F8138A9CB1F24A1AB69E98C3C54B803BEF'),
+            ((17155,'5FF86D03AB69C62A80612478ECC4DBA0F8ED071EBA736DFFF403EDC904247C03'),
+             (17165,'BEB1180E214B1720F218BEEFEFA1005A4C0F1D18ED6F6A739A318E4F38040859'),
              (17014,'E3FE5D7FD9A93904A122B74E6E2222ABF7E242AF647DD7ABE8A31E14154CED64'),
              (16910,'4EB7C2B4C58DF693831EB39260AE919C0E845B1D267FDDC1B772413712D27DB4'))),
+        'source_action_timing_v1.py': (
+            (18748,'D87D44E72AF3D9BDE5E5671071805A817D5736E239CC6E1D33A1FE9CEB9164A1'),
+            ((18825,'1CB259728A83C5896875A1BFFBFC585BEF79385690B948767A5D2F31A0BF05C9'),)),
+        'source_knife_opening_v1.py': (
+            (7531,'125D509368FA296F0FE4ABB4BF4973533E3C035B6E3A5CBEC7134CE86ACB346E'),
+            ((6061,'7A168BB51D678474C855368EC701C3E954DA40246BCA4154C184E184CFCA9709'),
+             (3920,'BA5F90426A11D12E73F4046ECD032756DBB97C5C513A320BC800C87DD65D562E'),)),
+        'economy_knife_attacks_2000948.json': (
+            (3728,'9191A5570B15DF2FC39F1E24AC6A5D3F71968FDA8D5449F134E5D0FA85A941E9'),
+            ((2236,'A6D192FCE3E2C630888D3A422A170B47609763670FBE28F76BBA83160C12A660'),)),
+        'build_viewmodel_draw_timing_v1.py': (
+            (12311,'7FC3B3A8DA9AC876CEF0ADEBEDA9FD6779F8BB7EFF7A0000E28DB9124E2B68BF'),
+            ((11767,'4F577D4011A5B33A8A60FA15801FC4F917FB5DA5D74AB7016C049BB918A1AD57'),)),
         'viewmodel_timing_sequence_v1.py': (
             (10469,'97436BAE1477F48056F1AF118A0F5537302E25E7CEDC3814C510801C85649591'),
             ((9658,'310976D61128554AFC0CF1B309BB5DF60492264B117B670E365B7B5E552F4B1C'),)),
         'legacy_cross_slot_gun_drop_v1.py': (
-            (1989,'6E669C8412BF66CFBD9F5A40E1179CC967A996BF937D9B7B3A9339740770D542'),
-            ((1795,'132BF1B328FFF40A4E3CCD605192C4958F5603A2E2BB54A9086160FD7D402720'),)),
+            (2257,'9F4E6993B1809D66718E78A1F2D8A045DBCE9946A427268D3264C4A77575F5E0'),
+            ((1989,'6E669C8412BF66CFBD9F5A40E1179CC967A996BF937D9B7B3A9339740770D542'),
+             (1795,'132BF1B328FFF40A4E3CCD605192C4958F5603A2E2BB54A9086160FD7D402720'),)),
         'legacy_detached_equipment_v1.py': (
-            (5258,'5D326EFA6CCCA68AB94DC3E863761CED3A46873F0C8F76775E46DD2C484B8059'),
-            ((4676,'0041F8553E66949B733AA7D6DE2E2D9B2E38773995426A544D1BE88DAD64828C'),)),
+            (5517,'EBDBB95578800749C2A0F0E5013BE1F90E40F64A51F11ABE7CF2E16DA53FB938'),
+            ((5258,'5D326EFA6CCCA68AB94DC3E863761CED3A46873F0C8F76775E46DD2C484B8059'),
+             (4676,'0041F8553E66949B733AA7D6DE2E2D9B2E38773995426A544D1BE88DAD64828C'),)),
         'legacy_deleted_idle_switch_v1.py': (
             (3749,'206E0C50250434E5E1333A34C3A7BB1EABE8E725E9C4ED8F69638D9AFB2F6776'),
             ((3392,'FF19B86FE677261F5C76B10E8F00367859AB71DB5B0CF683E613D6C75343EEDF'),
@@ -57,11 +82,12 @@ def clock_source_matches(ref):
              (7933,'77E7562078900921268BE10F7D975DD21D968B688F4CA1F2173FD490CEDBD563'),
              (7813,'C055A2D6383FAD4C243D2AB9E384C84AD5307B09D122427C78365B9A9A70D8A5'))),
         'legacy_primary_knife_clock_v1.py': (
-            (3799,'E2173034F7C98A94231CA976C4CC96C69535ACAC8F97370C9784898E9D0458F9'),
-            ((2407,'69B56037E687BDAFEAC2C85889E9387A2D8280B6DE98D9682F7F5BD519CB228B'),)),
+            (3443,'69B45E2B484FCB53D90A3CFFA88F077DA1794805ED571CADB32E61CEB019C84D'),
+            ((3799,'E2173034F7C98A94231CA976C4CC96C69535ACAC8F97370C9784898E9D0458F9'), (2407,'69B56037E687BDAFEAC2C85889E9387A2D8280B6DE98D9682F7F5BD519CB228B'),)),
         'legacy_reload_drop_switch_v1.py': (
-            (2872,'6F12798D5B9E4C11CFD43CB12D134EB8D2E5896A1C392A3BDB97954E6A5636DD'),
-            ((1601,'57EFED2A341276FB3A471A903B8EB9F0D93483D7A688A874CF338AA0471AE677'),)),
+            (3035,'23F67F1FA7DF62DB4B15AB42CAC74FF94350C27A98B22E083A01E6903E4E8F9A'),
+            ((2872,'6F12798D5B9E4C11CFD43CB12D134EB8D2E5896A1C392A3BDB97954E6A5636DD'),
+             (1601,'57EFED2A341276FB3A471A903B8EB9F0D93483D7A688A874CF338AA0471AE677'),)),
         'legacy_knife_c4_switch_v1.py': (
             (4841,'502A76D669F65336B8E1C9C181B46F17F72F52CCAEBA9064210029A8C125CAB8'),
             ((4835,'18E8CC4DC021F7267DBAF4BB9DBCD1EC94B5F617F33AD5A12175055960D27EB3'),
@@ -70,7 +96,10 @@ def clock_source_matches(ref):
     }
     path = Path(current['path'])
     reviewed = successors.get(path.name)
-    return (reviewed is not None and path == Path(__file__).with_name(path.name).resolve()
+    directory = Path(__file__).resolve().parent
+    if path.name == 'economy_knife_attacks_2000948.json':
+        directory = directory/'profiles'
+    return (reviewed is not None and path == directory/path.name
             and (current['bytes'],current['sha256']) == reviewed[0]
             and any(ref == dict(current, bytes=size, sha256=sha) for size,sha in reviewed[1]))
 
@@ -162,7 +191,8 @@ def external_timing_base(receipt, signals):
         io.require(receipt['events']['identical_order_and_values']
                    and receipt['structural']['exit_code'] == receipt['packet_roundtrip']['exit_code'] == 0,
                    'Public upgrade verification did not pass')
-    elif receipt['schema'] in ('independent-nuke-baseline-complete-candidate.2000948.v1',
+    elif receipt['schema'] in ('source-timing-base.14055-14200.v1',
+                               'independent-nuke-baseline-complete-candidate.2000948.v1',
                                'continuous-body-checked-timing-base.v1'):
         for check in ('structural', 'packet_roundtrip'):
             proof = receipt['checks'][check]
@@ -257,7 +287,8 @@ def main(argv=None):
         return apply_timeline(a.out, trace_pin=tr, trace=trace, signals=signals, base=base,
                               writer=writer, resident_auditor=resident_auditor, schema_reader=schema_reader,
                               external_receipt=external_receipt, tools=tools, classes=classes,
-                              pawn_class=pc, timing_path=timing, lifetimes=life)
+                              pawn_class=pc, timing_path=timing, lifetimes=life,
+                              empty_scalar_pair=external['schema'] == 'source-timing-base.14055-14200.v1')
     ticks = signals['observed_ticks']; io.require(ticks[0] == 1 and len(ticks) <= 10000, 'Bounded original timeline required')
     a.out.mkdir(); qp = a.out/'audit-query.json'; stream_qp=a.out/'audit-query.jsonl'
     audit_count = 0; duplicate_rows = 0

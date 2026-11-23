@@ -120,13 +120,20 @@ def elite_draw_sequence_type(base):
 
         def _outgoing(self, tick, incoming_kind, disposition, server_tick, incoming_strength, incoming_weapon):
             if self.weapon == ELITE:
+                if disposition == 'owned' and incoming_kind == 'knife':
+                    phase = self.last['phase']
+                    if phase == 'draw':
+                        return self.clock.restart(tick), 'restart_drawing_gun_to_knife'
+                    if phase in ('draw_return', 'idle'):
+                        return self.clock.advance(tick)['payload'], 'continue_owned_elite_' + phase
                 if (disposition == 'owned' and incoming_weapon == 'weapon_ak47'
                         and self.last['phase'] in ('draw', 'idle')):
                     return self.clock.restart(tick), MODE
                 raise ValueError('Outgoing Elite phase or destination requires native qualification')
-            if incoming_weapon == ELITE and (self.weapon != BOWIE or disposition != 'owned'
-                    or self.last['phase'] not in ('idle', 'idle_breaker')):
-                raise ValueError('Incoming Elite switch requires a measured Bowie departure')
+            if incoming_weapon == ELITE:
+                if not (disposition == 'owned' and self.kind == 'knife' and
+                        (self.last['phase'] == 'idle' or self.weapon == BOWIE and self.last['phase'] == 'idle_breaker')):
+                    raise ValueError('Incoming Elite switch requires a qualified owned knife departure')
             return super()._outgoing(tick, incoming_kind, disposition, server_tick, incoming_strength, incoming_weapon)
 
     return EliteDrawSequence

@@ -16,6 +16,11 @@ IDENTITIES = {
 POLICIES = {
     ('weapon_hegrenade', 'weapon_knife', 'ready', 1): CONTINUE,
     ('weapon_smokegrenade', 'weapon_knife', 'ready', 1): CONTINUE,
+    ('weapon_smokegrenade', 'weapon_knife_karambit', 'ready', 1): CONTINUE,
+    ('weapon_smokegrenade', 'weapon_knife_stiletto', 'ready', 1): CONTINUE,
+    ('weapon_smokegrenade', 'weapon_knife_butterfly', 'charge_return', 1): CONTINUE,
+    ('weapon_flashbang', 'weapon_knife_butterfly', 'ready', 1): CONTINUE,
+    ('weapon_flashbang', 'weapon_knife_stiletto', 'ready', 1): CONTINUE,
     ('weapon_incgrenade', 'weapon_m4a1_silencer', 'ready', 1): CONTINUE,
     ('weapon_flashbang', 'weapon_awp', 'ready', 0): CONTINUE,
     ('weapon_flashbang', 'weapon_knife_canis', 'charge', 1): CONTINUE,

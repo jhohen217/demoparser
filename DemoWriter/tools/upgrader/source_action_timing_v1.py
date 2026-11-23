@@ -5,7 +5,7 @@ machine, fit a donor vector, or authorize assuming inactive overlay tracks.
 """
 import math
 
-from .build_viewmodel_draw_timing_v1 import f32, fraction_time, pack_tree, sync_time
+from .build_viewmodel_draw_timing_v1 import f32, fraction_time, matches_graph_variation, pack_tree, sync_time
 from .viewmodel_sync_catalog_v1 import weapon_branches
 
 
@@ -48,8 +48,7 @@ def make_recipe(root_graph, weapon_graph, weapon, *, previous, current,
     # VPK resource paths are lower-case; authored variation labels may retain
     # case (the shipped mp9 resource declares "Mp9"). The payload is selected
     # by its exact resource path before this metadata consistency check.
-    if branch is None or (branch['graph_resource'].rsplit('+',1)[-1].removesuffix('.vnmgraph').casefold()
-                          != weapon_graph['m_variationID'].casefold()):
+    if branch is None or not matches_graph_variation(branch, weapon_graph):
         raise ValueError('Explicit installed weapon graph variation required')
     if root_graph['m_skeleton'] != weapon_graph['m_skeleton']:
         raise ValueError('Root and selected weapon graph skeletons differ')

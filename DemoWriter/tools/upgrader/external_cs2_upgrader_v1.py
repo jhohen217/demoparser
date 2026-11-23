@@ -5,6 +5,8 @@ Writes a candidate and offline evidence. Native/visual qualification is separate
 import argparse
 import hashlib
 import json
+import mmap
+import re
 from pathlib import Path
 import struct
 import subprocess
@@ -32,6 +34,27 @@ def sha(data):
 
 def payload(frame):
     return bytes(cramjam.snappy.decompress_raw(frame[3])) if frame[1] & 64 else frame[3]
+
+
+def legacy_build(fields):
+    return (fields.get(2), fields.get(13)) == (14055, 10231)
+
+
+def demo_header(data):
+    header = next((payload(frame) for frame in wire.frames(data) if frame[1] & ~64 == 1), b'')
+    return {number: value for number, _, value, _ in wire.fields(header)}
+
+
+def read_header(path):
+    with Path(path).open('rb') as stream, mmap.mmap(stream.fileno(), 0, access=mmap.ACCESS_READ) as data:
+        return demo_header(data)
+
+
+def recorded_map(fields):
+    name = fields.get(5)
+    io.require(isinstance(name, bytes) and re.fullmatch(rb'[A-Za-z0-9_-]+(?:/[A-Za-z0-9_-]+)*', name),
+               'Expected a relative map name in the demo header')
+    return name.decode('ascii')
 
 
 def one_field(data, tag):

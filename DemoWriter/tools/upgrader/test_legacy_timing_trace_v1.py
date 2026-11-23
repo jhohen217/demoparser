@@ -1,13 +1,15 @@
 import unittest
+from collections import Counter
 from pathlib import Path
 from types import SimpleNamespace
-from unittest.mock import Mock, patch
+from unittest.mock import Mock, call, patch
 
 from .build_viewmodel_draw_timing_v1 import pack_tree
+from .apply_bounded_timing_timeline_v1 import ABSENT, validate_base
 from .build_legacy_timing_trace_v1 import append_span,feature_gap,error_code,knife_cooldown_without_fire,body_action_snapshot
 from .build_legacy_timing_trace_v1 import observed_burst_redraw, unchanged_inactive_he
 from .build_legacy_timing_timeline_pilot_v1 import clock_source_matches
-from .elite_draw_timing_v1 import EliteDrawClock
+from .elite_draw_timing_v1 import EliteDrawClock, elite_draw_sequence_type
 from .legacy_clipped_ak_deploy_v1 import OpeningDeploy, deploy_start
 from .legacy_clipped_awp_scope_v1 import settled_unscoped
 from .legacy_clipped_knife_attack_v1 import secondary_miss_start
@@ -29,11 +31,55 @@ from .legacy_pin_cancel_switch_v1 import CONTINUE as CANCEL_CONTINUE, cancellati
 from .legacy_round_replacement_v1 import RoundReplacement, qualified_spawn, round_pickups
 from .extract_legacy_timing_signals_v1 import role
 from .network_anim_timing_v1 import decode
-from .source_knife_opening_v1 import legacy_spawn_seed, source_spawns
+from .source_knife_opening_v1 import hand_switch_redraw, legacy_spawn_seed, observed_opening_equips, source_spawns
 from .source_action_timing_v1 import LinearClipTransitionClock
 
 
 class LegacyTimingTraceTests(unittest.TestCase):
+    def test_new_receiver_clears_only_a_completely_unset_state_and_timestamp(self):
+        owner, weapon = 49154, (3, 192, 5)
+        state, stamp, holder = (137,), (138,), (2,)
+        resets = {weapon: ({owner}, (state, stamp), (holder,))}
+        fields = {(weapon, holder): ('CHandle', f'U32({owner})'),
+                  (weapon, state): ('uint32', ABSENT), (weapon, stamp): ('float32', ABSENT)}
+        writes, counters = {}, Counter()
+        args = (693, {}, {}, resets, writes, fields, {owner}, counters)
+        with self.assertRaisesRegex(ValueError, 'Absent base scalar'):
+            validate_base(*args)
+        validate_base(*args, empty_scalar_pair=True)
+        self.assertEqual(writes, {(weapon, state): ('u32', 0), (weapon, stamp): ('f32', 0.0)})
+        self.assertEqual(counters['cleared_unset_scalar_pair'], 1)
+        writes.clear()
+        fields[weapon, holder] = ('CHandle', 'U32(49155)')
+        validate_base(694, {}, {}, resets, writes, fields, {owner, 49155}, counters, empty_scalar_pair=True)
+        self.assertFalse(writes)
+        fields[weapon, holder] = ('CHandle', f'U32({owner})')
+        fields[weapon, stamp] = ('float32', 'F32(1.0)')
+        with self.assertRaisesRegex(ValueError, 'Absent base scalar'):
+            validate_base(*args, empty_scalar_pair=True)
+
+    def test_hand_switch_requires_an_advancing_pawn_clock_and_fresh_same_weapon_deploy_lock(self):
+        tick, pawn, knife = 5000, 49154, 81923
+        fields = dict(m_hOuter=knife,m_hParent=pawn,m_hOwnerEntity=pawn,m_iItemDefinitionIndex=507,
+                      m_nNextPrimaryAttackTick=tick+64,m_nNextSecondaryAttackTick=tick+64,
+                      m_flNextPrimaryAttackTickRatio=0,m_flNextSecondaryAttackTickRatio=0,
+                      m_flTimeSilencerSwitchComplete=(tick+64)/64,m_fLastShotTime=0)
+        current = dict(handle=knife,pawn=dict(m_fSwitchedHandednessTime=tick/64),weapon=fields)
+        previous = dict(handle=knife,pawn=dict(m_fSwitchedHandednessTime=0),
+                        weapon=dict(fields,m_flTimeSilencerSwitchComplete=0))
+        args = dict(server_tick=tick,interval=1/64,pawn=pawn)
+        self.assertTrue(hand_switch_redraw(previous,current,primary_fire=False,**args))
+        self.assertFalse(hand_switch_redraw(dict(previous,pawn={}),current,primary_fire=False,**args))
+        self.assertFalse(hand_switch_redraw(dict(previous,pawn=current['pawn']),current,primary_fire=False,**args))
+        self.assertFalse(hand_switch_redraw(dict(previous,handle=knife+1),current,primary_fire=False,**args))
+        self.assertFalse(hand_switch_redraw(previous,dict(current,weapon=dict(fields,m_nNextSecondaryAttackTick=tick+63)),
+                                          primary_fire=False,**args))
+        fields['m_fLastShotTime']=(tick-.75)/64
+        self.assertTrue(hand_switch_redraw(previous,current,primary_fire=True,**args))
+        self.assertFalse(hand_switch_redraw(previous,current,primary_fire=False,**args))
+        fields['m_fLastShotTime']=tick/64
+        self.assertFalse(hand_switch_redraw(previous,current,primary_fire=True,**args))
+
     def test_clipped_secondary_miss_excludes_contacts_from_the_previous_primary_lock(self):
         weapon = dict(m_iItemDefinitionIndex=59,m_ePlayerFireEventAttackType=2,m_iClip1=0,
             m_bInReload=False,m_weaponMode=0,m_fLastShotTime=2134.8228,
@@ -223,6 +269,23 @@ class LegacyTimingTraceTests(unittest.TestCase):
             sha256='4EB7C2B4C58DF693831EB39260AE919C0E845B1D267FDDC1B772413712D27DB4')
         self.assertTrue(clock_source_matches(old))
         self.assertFalse(clock_source_matches(dict(old, sha256='0'*64)))
+
+    def test_owned_elite_to_knife_selects_the_outgoing_clock_by_phase(self):
+        sequence = elite_draw_sequence_type(object)()
+        sequence.weapon = 'weapon_elite'
+        args = (119, 'knife', 'owned', 10119, None, 'weapon_knife_karambit')
+        cases = [('draw', b'restarted', call.restart(119)), ('draw_return', b'continued', call.advance(119)),
+                 ('idle', b'continued', call.advance(119))]
+        for phase, expected, sampler in cases:
+            with self.subTest(phase=phase):
+                sequence.last = dict(phase=phase)
+                sequence.clock = Mock(spec=EliteDrawClock)
+                sequence.clock.restart.return_value = b'restarted'
+                sequence.clock.advance.return_value = dict(payload=b'continued')
+                self.assertEqual(sequence._outgoing(*args)[0], expected)
+                self.assertEqual(sequence.clock.method_calls, [sampler])
+        with self.assertRaisesRegex(ValueError, 'Outgoing Elite'):
+            sequence._outgoing(119, 'knife', 'detached', 10119, None, 'weapon_knife_karambit')
 
     def test_draw_drop_uses_measured_sampler_without_changing_unmeasured_departures(self):
         class Base:
@@ -573,6 +636,25 @@ class LegacyTimingTraceTests(unittest.TestCase):
             dict(anchor, draw_tick=1, timestamp=5701/64, original_creation_clock=5700))
         state['weapon']['m_nNextPrimaryAttackTick'] += 1
         self.assertIsNone(legacy_spawn_seed(anchor, state, **clock))
+
+    def test_checkpoint_equip_starts_draw_only_with_the_current_generations_and_deploy_lock(self):
+        pawn, knife, origin = 42 | (7 << 14), 75 | (9 << 14), 3000
+        signals = dict(checkpoints=[0],observed_ticks=[1],origin=origin,interval=1/64)
+        fields = dict(m_iItemDefinitionIndex=507,m_hOwnerEntity=pawn,m_hParent=pawn,
+                      m_nNextPrimaryAttackTick=3064,m_nNextSecondaryAttackTick=3064,
+                      m_flTimeSilencerSwitchComplete=3064/64,m_flNextPrimaryAttackTickRatio=0,
+                      m_flNextSecondaryAttackTickRatio=0)
+        witness = dict(handle=knife,fields=fields,ownership_verified=True,full_generation_verified=True,
+                       generation=dict(class_name='CKnife',checkpoint=True,tick=0,entity=75,serial=9))
+        intents = dict(opening=[dict(actor=dict(controller=2,pawn_wire=pawn),weapon=witness,
+                                    pawn_state=dict(m_hActiveWeapon=knife))])
+        equip = dict(tick=0,name='item_equip',keys=dict(userid=1,item='knife'))
+        self.assertEqual(observed_opening_equips([equip],signals,intents),
+                         {pawn:dict(item=507,handle=knife,draw_tick=0,timestamp=origin/64)})
+        for events in ([],[equip,equip],[equip,dict(tick=0,name='player_spawn',keys=dict(userid=1))]):
+            self.assertEqual(observed_opening_equips(events,signals,intents), {})
+        fields['m_flTimeSilencerSwitchComplete'] -= 1/64
+        self.assertEqual(observed_opening_equips([equip],signals,intents), {})
 
 
 if __name__=='__main__':unittest.main()

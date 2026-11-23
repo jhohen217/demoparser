@@ -9,6 +9,10 @@ SAME_FIRE = 'restart_same_graph_dropped_gun_fire'
 IDLE_KNIFE = 'continue_dropped_idle_gun_to_knife'
 SAME_IDLE = 'restart_same_graph_dropped_idle_gun'
 FIRE_IDLE_MODES = frozenset({FIRE, SAME_FIRE, IDLE_KNIFE, SAME_IDLE})
+IDLE_KNIFE_PAIRS = {
+    ('weapon_ak47', 'weapon_knife'), ('weapon_deagle', 'weapon_knife_karambit'),
+    ('weapon_tec9', 'weapon_knife_m9_bayonet'), ('weapon_usp_silencer', 'weapon_knife_butterfly'),
+}
 TARGETS = {
     'weapon_ak47': frozenset({'weapon_ak47', 'weapon_awp', 'weapon_glock'}),
     'weapon_awp': frozenset({'weapon_ak47'}),
@@ -38,8 +42,7 @@ def reload_drop_switch_sequence_type(base):
                     elif (phase == 'idle' and self.weapon == incoming_weapon == 'weapon_ak47'
                           and self.last['current_time'] == 0):
                         result = SAME_IDLE
-                elif (phase == 'idle' and self.weapon == 'weapon_ak47'
-                      and incoming_kind == 'knife' and incoming_weapon == 'weapon_knife'):
+                elif phase == 'idle' and incoming_kind == 'knife' and (self.weapon, incoming_weapon) in IDLE_KNIFE_PAIRS:
                     result, expected = IDLE_KNIFE, 'continue_owned_idle_gun'
                 if result:
                     # Compute the measured graph operand. The outer sequence

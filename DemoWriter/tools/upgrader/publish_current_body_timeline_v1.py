@@ -9,19 +9,16 @@ from pathlib import Path
 import subprocess
 from tempfile import TemporaryDirectory
 
-import cramjam
+from augment_ag2_schema import name_of, one, sendtable, unpack
 
 from .apply_bounded_timing_timeline_v1 import retire
 from .audit_external_player_state_v1 import class_id as demo_class_id
-from .current_capture_2000927.source_body_projection_v1 import schema_from_demo
 from .current_capture_2000938 import destination_dockcase_v1 as io
 from .current_toolset_v1 import Toolset
 from .demo_file_io_v1 import pin_demo
 from .dockcase_output_path_v1 import fresh_directory
 from .external_cs2_upgrader_v1 import event_rows, read_header, wire
-from .extract_original_body_inputs_v1 import chain
 from .numeric_report_io_v1 import document
-from .reapply_verified_body_chain_v1 import identity
 from .task_resource_index_map_v2 import DEFAULT_PROFILE
 
 
@@ -34,6 +31,38 @@ FIELDS = dict(algorithm='m_nAnimationAlgorithm', linked='m_vecSecondarySkeletons
               version='m_nSerializePoseRecipeVersionAG2', graph_iteration='m_nServerGraphInstanceIteration',
               context_iteration='m_nServerSerializationContextIteration', primary='m_primaryGraphId',
               link_names='m_vecSecondarySkeletonSlotIDs')
+
+
+def body_paths(data):
+    symbols, _, descriptors, serializers = unpack(sendtable(data)[0])
+
+    def resolve(serializer, names):
+        indices = []
+        for tag, kind, value, _ in wire.fields(serializers[serializer][1]):
+            if tag != 3:
+                continue
+            if kind == 0:
+                indices.append(value)
+            else:
+                io.require(kind == 2, 'Unsupported serializer field index encoding')
+                cursor = 0
+                while cursor < len(value):
+                    index, cursor = wire.varint(value, cursor)
+                    indices.append(index)
+        matches = {}
+        for ordinal, index in enumerate(indices):
+            field = descriptors[index]
+            name = name_of(field, symbols)
+            if name in names:
+                io.require(name not in matches, 'Duplicate body serializer field: '+name)
+                matches[name] = (ordinal, field)
+        io.require(matches.keys() == names, 'Complete body serializer fields required')
+        return matches
+
+    parent, descriptor = resolve(('CCSPlayerPawn', 0), {'CBodyComponent'})['CBodyComponent']
+    version = next((value for tag, kind, value, _ in wire.fields(descriptor) if (tag, kind) == (8, 0)), 0)
+    children = resolve((symbols[one(descriptor, 7)], version), set(FIELDS.values()))
+    return {key: [parent, children[name][0]] for key, name in FIELDS.items()}
 
 
 def read_recipes(plan, phases, join):
@@ -146,14 +175,14 @@ def main(argv=None):
     io.require(writer['sha256'] == a.writer_sha256.upper(), 'Exact reviewed indexed writer required')
     receiver = pin_demo(a.receiver or join['receiver']['path'])
     io.require(plan['schema'] == 'compiled-current-body-timeline.v1' and join['timeline_plan'] == timeline_ref
-               and join['receiver'] == phases['receiver'] and identity(receiver) == identity(join['receiver'])
+               and join['receiver'] == phases['receiver']
+               and dict(receiver, path=join['receiver']['path']) == join['receiver']
                and phases['source'] == plan['donor'],
                'Exact typed timeline, receiver join and physical checkpoints required')
     original, data = Path(receiver['path']), Path(receiver['path']).read_bytes()
     header = read_header(original)
     io.require((header[2], header[13]) == (14200, 10231), 'Source-built 14200 receiver required')
-    schema, _ = schema_from_demo(data, cramjam.snappy.decompress_raw)
-    paths = {key: chain(schema, 'CCSPlayerPawn', ('CBodyComponent', name))['path'] for key, name in FIELDS.items()}
+    paths = body_paths(data)
     class_id = demo_class_id(data, 'CCSPlayerPawn')
     frames = [(f[1] & ~64, f[2]) for f in wire.frames(data) if f[1] & ~64 in (7, 13)]
     seen = Counter(frames)

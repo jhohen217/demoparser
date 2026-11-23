@@ -1,19 +1,14 @@
-"""Reconcile the separate legacy Nuke shot and cooldown clocks for intent selection."""
+"""Reconcile the separate legacy shot and cooldown clocks for intent selection."""
 
 import math
-import mmap
-from pathlib import Path
 
 from .build_viewmodel_draw_timing_v1 import f32
-from .external_cs2_upgrader_v1 import payload, wire
+from .external_cs2_upgrader_v1 import legacy_build, read_header
 from .source_knife_intents_v1 import cooldowns
 
 
 def qualified_source(path):
-    with Path(path).open('rb') as stream, mmap.mmap(stream.fileno(), 0, access=mmap.ACCESS_READ) as data:
-        header = next((payload(frame) for frame in wire.frames(data) if frame[1] & ~64 == 1), b'')
-    fields = {number: value for number, _, value, _ in wire.fields(header)}
-    return (fields.get(2), fields.get(5), fields.get(13)) == (14055, b'de_nuke', 10231)
+    return legacy_build(read_header(path))
 
 
 def reconciled_primary_fields(fields, *, interval):
