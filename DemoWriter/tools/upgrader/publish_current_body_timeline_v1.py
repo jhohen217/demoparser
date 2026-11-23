@@ -21,6 +21,7 @@ from .dockcase_output_path_v1 import fresh_directory
 from .external_cs2_upgrader_v1 import event_rows, read_header, wire
 from .extract_original_body_inputs_v1 import chain
 from .numeric_report_io_v1 import document
+from .reapply_verified_body_chain_v1 import identity
 from .task_resource_index_map_v2 import DEFAULT_PROFILE
 
 
@@ -134,6 +135,7 @@ def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     for name in ('timeline', 'join', 'checkpoint', 'writer', 'out'):
         p.add_argument('--'+name, required=True, type=Path)
+    p.add_argument('--receiver', type=Path, help='Rebuilt receiver with the audited byte identity')
     p.add_argument('--writer-sha256', required=True)
     a = p.parse_args(argv)
     fresh_directory(a.out)
@@ -142,9 +144,10 @@ def main(argv=None):
     phase_ref, phases = document(a.checkpoint)
     writer = io.pin(a.writer)
     io.require(writer['sha256'] == a.writer_sha256.upper(), 'Exact reviewed indexed writer required')
-    receiver = pin_demo(join['receiver']['path'])
+    receiver = pin_demo(a.receiver or join['receiver']['path'])
     io.require(plan['schema'] == 'compiled-current-body-timeline.v1' and join['timeline_plan'] == timeline_ref
-               and receiver == join['receiver'] == phases['receiver'] and phases['source'] == plan['donor'],
+               and join['receiver'] == phases['receiver'] and identity(receiver) == identity(join['receiver'])
+               and phases['source'] == plan['donor'],
                'Exact typed timeline, receiver join and physical checkpoints required')
     original, data = Path(receiver['path']), Path(receiver['path']).read_bytes()
     header = read_header(original)

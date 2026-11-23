@@ -10,6 +10,7 @@ Airtight contract (UPGRADER_DESIGN.md, goal U):
   run with status 'stopped' and the exact stage name - never a partial file presented as a result;
 * the legacy default route uses Dockcase scratch and retains its original target contract;
 * --weapon-timing composes the checked Nuke conversion base and source weapon timing on Dockcase.
+* --current-body-chain PLAN rebuilds the native-tested body publication from checked timing.
 * --dockcase-source-preflight writes source-preparation scratch on D: and does not promote a demo.
 * --dockcase-source-movement-edges reports recorded movement-edge evidence without synthesizing input.
 * --dockcase-known-usercmd-window extracts known source command fields for investigation, not native execution.
@@ -26,7 +27,7 @@ from __future__ import annotations
 # Dispatch before importing legacy survey/executor modules, including for --help.
 if __name__ == '__main__':
     import sys as _current_sys
-    _public_routes = ('--external-upgrader', '--weapon-timing')
+    _public_routes = ('--external-upgrader', '--weapon-timing', '--current-body-chain')
     _chosen = [arg for arg in _current_sys.argv[1:] if arg in _public_routes]
     if _chosen:
         from pathlib import Path as _external_path
@@ -37,15 +38,19 @@ if __name__ == '__main__':
         _current_sys.path.insert(0, str(_external_root))
         _current_sys.path.insert(0, str(_external_root / 'tools'))
         if _current_sys.version_info[:2] == (3, 12):
-            _external_deps = _external_root.parent / '.scratch' / 'demo-upgrader' / 'python-deps-py312-v1'
-            if _external_deps.is_dir():
-                _current_sys.path.insert(0, str(_external_deps))
+            for _deps_root in (_external_root.parent, _external_root):
+                _external_deps = _deps_root / '.scratch' / 'demo-upgrader' / 'python-deps-py312-v1'
+                if _external_deps.is_dir():
+                    _current_sys.path.insert(0, str(_external_deps))
         if _chosen[0] == '--weapon-timing':
             from tools.upgrader.upgrade_weapon_timing_v1 import main as _public_main
+        elif _chosen[0] == '--current-body-chain':
+            from tools.upgrader.replay_current_body_chain_v1 import main as _public_main
         else:
             from tools.upgrader.external_cs2_upgrader_v1 import main as _public_main
         _external_args = _current_sys.argv[1:]
-        _external_args.remove(_chosen[0])
+        if _chosen[0] != '--current-body-chain':
+            _external_args.remove(_chosen[0])
         raise SystemExit(_public_main(_external_args))
     _motion_routes = ('--dockcase-source-motion-composite', '--dockcase-source-motion-overlap')
     if sum(_current_sys.argv[1:].count(route) for route in _motion_routes) > 1:

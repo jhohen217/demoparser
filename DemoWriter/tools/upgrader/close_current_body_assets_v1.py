@@ -1,0 +1,158 @@
+"""Close a receiver's animation asset table using installed secondary skeletons."""
+
+import struct
+
+from bitarray import bitarray
+import cramjam
+
+from replace_instancebaseline import Entry, TableFormat, decode_entries, encode_entries
+from replace_resource_manifest_paths import _encode_network_message
+from transplant_anim_tables import selected_tables, table_name
+
+from .audit_asset_resource_context_v1 import census
+from .current_capture_2000938 import destination_dockcase_v1 as io
+from .external_cs2_upgrader_v1 import payload, wire
+from .weapon_model_resources_v1 import read_vpk_entry, vpk_entries
+
+
+ASSET_TABLE = b'AnimAssetData'
+WEAPON_SKELETON = 'animation/skeletons/weapons/'
+
+
+def installed_rows(proof):
+    vpk = io.GAME / 'csgo/pak01_dir.vpk'
+    io.require(proof['schema'] == 'r22-installed-secondary-skeleton-rows.v1' and
+               io.pin(vpk) == proof['installed_vpk'], 'Reviewed installed skeleton table required')
+    entries, start = vpk_entries(vpk.read_bytes())
+    rows = {}
+    for row in proof['rows']:
+        key = row['key']
+        io.require(key.startswith(WEAPON_SKELETON) and key.endswith('.vnmskel') and key not in rows,
+                   'Unique installed weapon skeleton path required')
+        _, resource = read_vpk_entry(vpk, start, entries[key+'_c'])
+        io.require(resource == row['resource'] and row['matches_legacy'] is True,
+                   'Installed skeleton resource differs from its verified table entry')
+        value = bytes.fromhex(row['userdata_hex'])
+        io.require(len(value) >= 12 and value[:4] == b'\1\0\0\0', 'Skeleton bone table required')
+        count = int.from_bytes(value[4:8], 'little')
+        names = value[8:].split(b'\0')
+        io.require(count > 0 and all(names[:count]) and names[count:] == [b''] * 5,
+                   'Malformed skeleton bone table')
+        rows[key] = value
+    io.require(len(rows) == proof['total'] == proof['identical'] and rows and
+               io.pin(vpk) == proof['installed_vpk'], 'Incomplete or changed skeleton table')
+    return rows
+
+
+def length_field(tag, value):
+    return wire.encvar((tag << 3) | 2) + wire.encvar(len(value)) + value
+
+
+def extend_asset_create(message, before, additions):
+    scalars = {number: value for number, kind, value, _ in wire.fields(message) if kind == 0}
+    fmt = TableFormat(bool(scalars.get(3)), scalars.get(5, 0), scalars.get(6, 0), bool(scalars.get(10)))
+    count, compressed, extent = scalars[2], bool(scalars.get(9)), scalars.get(8)
+    raw, = [value for number, kind, value, _ in wire.fields(message) if (number, kind) == (7, 2)]
+    if compressed:
+        raw = bytes(cramjam.snappy.decompress_raw(raw))
+    io.require(extent is None or extent == len(raw), 'Animation asset table size differs')
+    entries = decode_entries(fmt, raw, count)
+    io.require([(row.index, row.key.decode('ascii'), row.value.hex()) for row in entries] ==
+               [(row['index'], row['key'], row['userdata_hex']) for row in before],
+               'The animation asset sign-on entries differ from the opening table')
+    entries.extend(Entry(count+i, key.encode('ascii'), value, len(value)*8, False)
+                   for i, (key, value) in enumerate(additions.items()))
+    rebuilt = encode_entries(fmt, entries)
+    io.require(decode_entries(fmt, rebuilt, len(entries)) == entries, 'Asset table did not round-trip')
+    encoded = bytes(cramjam.snappy.compress_raw(rebuilt)) if compressed else rebuilt
+    message = wire.edit_field(message, 2, 0, lambda _: len(entries))
+    message = wire.edit_field(message, 7, 2, lambda _: encoded)
+    return message if extent is None else wire.edit_field(message, 8, 0, lambda _: len(rebuilt))
+
+
+def extend_signon(document, before, additions):
+    def update_stream(stream):
+        source = bitarray(endian='little')
+        source.frombytes(stream)
+        output = bitarray(endian='little')
+        bits_used = updated = 0
+        for kind, message, bits, _ in wire.messages(stream):
+            bits_used += len(bits)
+            if kind == 44 and table_name(message) == ASSET_TABLE:
+                bits = _encode_network_message(kind, extend_asset_create(message, before, additions))
+                updated += 1
+            output.extend(bits)
+        if not updated:
+            return stream
+        io.require(updated == 1 and 0 <= len(source)-bits_used <= 8, 'Unexpected asset sign-on stream layout')
+        output.extend(source[bits_used:])
+        return output.tobytes()
+
+    return wire.edit_field(document, 3, 2, update_stream)
+
+
+def extend_snapshot(document, initial, suffix):
+    result = bytearray()
+    count = 0
+    for number, kind, table, raw in wire.fields(document):
+        if (number, kind) == (1, 2) and table_name(table) == ASSET_TABLE:
+            raw = length_field(1, table+suffix)
+            count += 1
+        result.extend(raw)
+    io.require(count <= 1, 'Duplicate animation asset snapshot table')
+    if count == 0:
+        result.extend(length_field(1, initial[b'AnimTaskTypes']))
+        result.extend(length_field(1, initial[ASSET_TABLE]+suffix))
+    return bytes(result)
+
+
+def close_assets(data, skeletons, checkpoints):
+    initial = selected_tables(data)
+    before = census(data, {0})['as_of']['0']['AnimAssetData']['rows']
+    known = {row['key']: row['userdata_hex'] for row in before}
+    io.require(len(known) == len(before) and all(
+        key in skeletons and skeletons[key].hex() == value
+        for key, value in known.items() if key.startswith(WEAPON_SKELETON)),
+        'Opening skeleton entries differ from installed assets')
+    additions = {key: value for key, value in skeletons.items() if key not in known}
+    io.require(additions, 'Receiver already contains the installed skeleton entries')
+    suffix = b''.join(length_field(2, length_field(1, key.encode('ascii')) + length_field(2, value))
+                      for key, value in additions.items())
+
+    def snapshot(document):
+        return extend_snapshot(document, initial, suffix)
+
+    output = bytearray(data[:16])
+    positions, changes = {}, []
+    for frame in wire.frames(data):
+        offset, command, label, _, raw = frame
+        positions[offset] = len(output)
+        kind = command & ~64
+        if kind in (6, 8, 13):
+            old = payload(frame)
+            if kind == 6:
+                new = snapshot(old)
+            elif kind == 8:
+                new = extend_signon(old, before, additions)
+            else:
+                new = wire.edit_field(old, 1, 2, snapshot)
+            if new != old:
+                encoded = bytes(cramjam.snappy.compress_raw(new)) if command & 64 else new
+                raw = wire.encvar(command) + wire.encvar(label) + wire.encvar(len(encoded)) + encoded
+                changes.append([kind, label])
+        output.extend(raw)
+    for offset in (8, 12):
+        old_offset = struct.unpack_from('<I', data, offset)[0]
+        if old_offset:
+            struct.pack_into('<I', output, offset, positions[old_offset])
+    io.require([label for kind, label in changes if kind == 13] == checkpoints,
+               'Asset closure must reach every checked checkpoint')
+    expected = before + [dict(index=len(before)+i, key=key, userdata_hex=value.hex())
+                         for i, (key, value) in enumerate(additions.items())]
+    result = bytes(output)
+    revised = census(result, {0, *checkpoints})
+    io.require(all(sample['AnimAssetData']['rows'] == expected for sample in revised['as_of'].values()) and
+               all(table['rows'] == expected for frame in revised['snapshots']
+                   for table in frame['named_tables'] if table['name'] == 'AnimAssetData'),
+               'Asset rows changed across playback checkpoints')
+    return result, changes, list(additions)
