@@ -25,7 +25,7 @@ class PublicWeaponTiming(unittest.TestCase):
         result = invoke('--help')
         self.assertEqual(result.returncode, 0, result.stderr)
         for option in ('--base-receipt', '--timing-trace', '--timing-receipt', '--body-composition',
-                       '--r22-awp-jumps', '--r22-awp-bank-clock', '--r22-awp-crouch-fade',
+                       '--r22-awp-jumps', '--r22-awp-bank-clock', '--r22-awp-crouch-fade', '--r22-awp-direction-fade',
                        '--body-switch-repair', '--native-body-switch-evidence', '--native-playback-evidence',
                        '--resource-bank', '--vrf-library', '--ssg08-calibration',
                        '--economy-opening-evidence', '--armored-knife-contact-evidence',
@@ -113,6 +113,12 @@ class NativeBodySwitchEvidence(unittest.TestCase):
 
 
 class R22JumpComposition(unittest.TestCase):
+    def test_direction_fade_requires_crouch_fade(self):
+        result = invoke('old.dem', '--out', 'candidate', '--timing-trace', 'trace.json',
+                        '--r22-awp-direction-fade', 'build.json', 'native.json')
+        self.assertEqual(result.returncode, 2)
+        self.assertIn('--r22-awp-direction-fade requires --r22-awp-crouch-fade', result.stderr)
+
     def test_crouch_fade_requires_bank_clock(self):
         result = invoke('old.dem', '--out', 'candidate', '--timing-trace', 'trace.json',
                         '--r22-awp-crouch-fade', 'build.json', 'native.json')
