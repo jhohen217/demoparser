@@ -10,6 +10,7 @@ from .current_capture_2000939.readonly_pose_2000948_v1 import CLIENT_SHA
 from .demo_file_io_v1 import pin_demo
 from .dockcase_output_path_v1 import fresh_directory
 from .external_cs2_upgrader_v1 import event_rows
+from .initialize_airborne_root_history_v1 import add_zero_publications, field_cell
 from .numeric_report_io_v1 import document
 from .reapply_r22_awp_crouch_fade_v1 import apply_stage, same_bytes
 from .reapply_verified_body_phase_v1 import verify_frames
@@ -21,8 +22,11 @@ REVIEWED_CASES = {
         '8B4C68668DB1D10A8934EDC015FC820B9D341C275AF50462850295FD16841CA2',
     '03BFC699743926A7E5066D2150CD0D5DAF185FDE99D219AA8097B0CA09EF4F2D':
         '0CD4CA7A2E61FA1F62B237C7142626A842F500E8007CE04D3E8A2DB55D7FAC2F',
+    '5CEAA8A7004C36243C367D72F371C4A445806EE763F79C3C7563E92CACBC7DC6':
+        '709A54F63135CE31E780BE28A22CF064D8DA7F73C6A38DF548A865D6E84DBB6E',
 }
 COHORT_SCHEMA = 'reviewed-independent-airborne-crouch-build.v1'
+INITIALIZED_COHORT_SCHEMA = 'reviewed-independent-initialized-crouch-build.v1'
 GATES = {'peak_world_root', 'attachment', 'attachment_angle', 'joint_steps', 'restored_world_root'}
 AK_MODEL = 'weapons/models/ak47/weapon_rif_ak47.vmdl'
 
@@ -97,6 +101,79 @@ def checked_cohort(build_ref, build, evidence_ref, evidence):
     return dict(crouches=expected, measured_crouches=len(expected), source_anchored_crouch=onset)
 
 
+def retained_document(reference):
+    ref, value = document(reference['path'])
+    io.require(ref == reference, 'A reviewed airborne crouch report changed')
+    return value
+
+
+def checked_initialized_cohort(build_ref, build, evidence_ref, evidence):
+    """Bind the original repair and the measured zero-initialization extension."""
+    io.require(REVIEWED_CASES.get(build_ref['sha256']) == evidence_ref['sha256']
+               and evidence['schema'] == 'reviewed-independent-initialized-crouch-evidence.v1'
+               and evidence['build'] == build_ref and evidence['frames_saved'] == 0
+               and evidence['promoted'] is False, 'Reviewed initialized crouch evidence required')
+    earlier_ref = build['earlier']
+    earlier = retained_document(earlier_ref)
+    earlier_native_ref = evidence['earlier_native']
+    old = checked_cohort(earlier_ref, earlier, earlier_native_ref, retained_document(earlier_native_ref))
+    extension = retained_document(build['extension'])
+    combined = retained_document(build['composition'])
+    io.require(earlier['input'] == build['input'] and earlier['output'] == extension['input']
+               and extension['output'] == build['output'] and earlier['original'] == extension['original'] == build['original']
+               and combined['earlier'] == earlier_ref and combined['extension'] == build['extension']
+               and combined['schedule'] == build['schedule'] and combined['ordinary_labels'] == build['edited_labels']
+               and combined['writer'] == build['writer'] and combined['events_preserved'] == build['events_preserved']
+               and combined['retained'] == build['output'] and combined['writes'] == 610 and combined['identical'],
+               'Initialized crouch schedules must reproduce the exact measured output')
+    scope = retained_document(evidence['scope'])
+    residency = retained_document(evidence['resident_readback'])
+    envelope = retained_document(evidence['packet_envelope'])
+    reproduction = retained_document(evidence['schedule_reproduction'])
+    repeat_audit = retained_document(evidence['repeat_audit'])
+    io.require(residency['trial'] == build['extension'] and residency['scope'] == evidence['scope']
+               and residency['exact_changed_cells'] == 484 and residency['explicit_zero_initializations'] == 88
+               and envelope['trial'] == build['extension'] and envelope['frames'] == build['frame_count']
+               and envelope['changed_ordinary_packets'] == 352
+               and reproduction['trial'] == extension['plan'] and reproduction['total_writes'] == 484
+               and reproduction['identical'] and repeat_audit['primary'] == evidence['primary']
+               and repeat_audit['repeat'] == evidence['repeat'],
+               'Resident neutral publications and their restores must be verified')
+    draft = retained_document(reproduction['draft'])
+    prior_writes = retained_document(earlier['schedule'])['writes']
+    draft_writes = retained_document(draft['schedule'])['writes']
+    initialized = add_zero_publications(draft_writes, draft['cases'], prior_writes)
+    merged = sorted((*prior_writes, *initialized), key=field_cell)
+    io.require(draft['input'] == extension['input'] and draft['prior'] == earlier_ref
+               and retained_document(reproduction['reproduced_schedule'])['writes'] == initialized
+               and retained_document(build['schedule'])['writes'] == merged,
+               'Source-timed publications do not reproduce the reviewed schedule')
+    expected = {row['crouch'] for row in scope['cases']}
+    remaining = expected.copy()
+    for key in ('primary', 'repeat', 'isolated'):
+        metrics = retained_document(evidence[key])
+        io.require(metrics['trial'] == build['extension'] and metrics['scope'] == evidence['scope']
+                   and metrics['frames_saved'] == 0 and metrics['promoted'] is False,
+                   'Initialized crouch observation is bound to a different input')
+        cases = metrics['cases']
+        io.require({row['crouch'] for row in cases} == remaining and len(cases) == len(remaining),
+                   'Repeat evidence must cover exactly the previously unresolved crouches')
+        passed = {row['crouch'] for row in cases if row['passed'] and all(row['checks'].values())}
+        io.require(metrics['total'] == len(cases) and metrics['passed'] == len(passed),
+                   'Native crouch comparison counts differ')
+        remaining -= passed
+        for role, demo in (('before', extension['input']), ('after', extension['output'])):
+            capture = metrics['runs'][role]
+            observed, _ = paired_run(Path(capture['path']), demo, 1)
+            io.require(observed == capture, 'Initialized crouch capture bytes changed')
+    playback = evidence['playback']
+    io.require(len(expected) == 44 and not remaining and not expected.intersection(old['crouches'])
+               and playback['demo_sha256'] == build['output']['sha256'] and len(playback['seek_labels']) == 160,
+               'All initialized crouches and exact playback checks must be verified')
+    return dict(crouches=sorted(expected.union(old['crouches'])), measured_crouches=58,
+                initialized_crouches=len(expected), source_anchored_crouch=old['source_anchored_crouch'])
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     for name in ('build', 'native', 'source', 'receiver', 'out'):
@@ -113,7 +190,11 @@ def main(argv=None):
     parent, measured = build['input'], build['output']
     io.require(same_bytes(receiver, parent) and all(pin_demo(ref['path']) == ref for ref in (parent, measured)),
                'Receiver must match the complete native-tested input bytes')
-    if build['schema'] == COHORT_SCHEMA:
+    if build['schema'] == INITIALIZED_COHORT_SCHEMA:
+        observation = checked_initialized_cohort(build_ref, build, native_ref, evidence)
+        labels = build['edited_labels']
+        io.require(sorted(set(labels)) == labels, 'Reviewed initialized ordinary packet labels required')
+    elif build['schema'] == COHORT_SCHEMA:
         observation = checked_cohort(build_ref, build, native_ref, evidence)
         labels = build['edited_labels']
         io.require(len(labels) == 98 and sorted(set(labels)) == labels,
