@@ -39,7 +39,7 @@ def serializer_entries(flat):
     return symbols, descriptors, out
 
 
-def descriptor_map(serializer, descriptors, symbols):
+def descriptor_map(serializer, descriptors, symbols, targets=TARGETS):
     """Map leaf field names to (path, descriptor index, raw descriptor)."""
     result = {}
     path = 0
@@ -50,7 +50,7 @@ def descriptor_map(serializer, descriptors, symbols):
             raise ValueError(f"Serializer references missing descriptor {index}")
         raw = descriptors[index]
         leaf = name_of(raw, symbols)
-        if leaf in result and leaf in TARGETS:
+        if leaf in result and leaf in targets:
             raise ValueError(f"Serializer contains duplicate leaf field {leaf}")
         result.setdefault(leaf, (path, index, raw))
         path += 1
@@ -72,7 +72,8 @@ def _copy_descriptor(raw, current_symbols, symbol_index, symbols_added, old_symb
     return bytes(copied)
 
 
-def graft(old_flat, current_flat):
+def graft(old_flat, current_flat, *, targets=TARGETS, class_names=None):
+    """Append selected scalar fields while keeping the receiving field order."""
     old_symbols, _, old_descriptors, old_named = unpack(old_flat)
     current_symbols, _, current_descriptors, current_named = unpack(current_flat)
 
@@ -88,11 +89,11 @@ def graft(old_flat, current_flat):
     targets_by_class = {}
     current_descriptors_by_class = {}
     for class_name, variants in current_by_name.items():
-        if len(variants) != 1:
+        if len(variants) != 1 or (class_names is not None and class_name not in class_names):
             continue
         _, _, serializer = variants[0]
-        fields_by_name = descriptor_map(serializer, current_descriptors, current_symbols)
-        present = [field for field in TARGETS if field in fields_by_name]
+        fields_by_name = descriptor_map(serializer, current_descriptors, current_symbols, targets)
+        present = [field for field in targets if field in fields_by_name]
         if present:
             targets_by_class[class_name] = present
             current_descriptors_by_class[class_name] = fields_by_name
@@ -118,7 +119,7 @@ def graft(old_flat, current_flat):
             continue
 
         old_version, old_index, old_ser_raw = old_variants[0]
-        old_fields = descriptor_map(old_ser_raw, old_descriptors, old_symbols)
+        old_fields = descriptor_map(old_ser_raw, old_descriptors, old_symbols, targets)
         current_fields = current_descriptors_by_class[class_name]
         old_order = [
             name_of(old_descriptors[index], old_symbols)
@@ -127,7 +128,7 @@ def graft(old_flat, current_flat):
         new_ser = bytearray(old_ser_raw)
         field_records = []
 
-        for field_name in TARGETS:
+        for field_name in targets:
             current_entry = current_fields.get(field_name)
             if current_entry is None:
                 continue
@@ -210,7 +211,7 @@ def graft(old_flat, current_flat):
     # prefix and every appended path resolves to the intended name and type.
     for record in class_manifest:
         _, serializer = result_named[(record["class"], record["old_version"])]
-        result_fields = descriptor_map(serializer, result_descriptors, result_symbols)
+        result_fields = descriptor_map(serializer, result_descriptors, result_symbols, targets)
         names = [
             name_of(result_descriptors[index], result_symbols)
             for tag, _, index, _ in fields(serializer) if tag == 3
@@ -232,7 +233,7 @@ def graft(old_flat, current_flat):
                 raise AssertionError(f"Type readback mismatch: {record['class']}.{field['name']}")
 
     return result, {
-        "fields_order": list(TARGETS),
+        "fields_order": list(targets),
         "supported_classes": [record["class"] for record in class_manifest],
         "unsupported_classes": sorted(set(unsupported)),
         "ambiguous_classes": ambiguous,

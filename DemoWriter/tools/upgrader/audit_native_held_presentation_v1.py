@@ -3,6 +3,7 @@
 import argparse
 from pathlib import Path
 
+from .apply_bounded_timing_timeline_v1 import retire
 from .apply_grounded_fade_cohort_v1 import dump
 from .current_capture_2000938 import destination_dockcase_v1 as io
 from .current_capture_2000939 import capture_source_weapon_probes_2000948_v1 as capture
@@ -37,14 +38,18 @@ def resident_identity(demo, points, tools, out, role):
     identities = {key(request): {} for request in queries}
     fields = {cls: {tuple(path): name for name, path in paths.items()} for cls, paths in mappings.items()}
     query = out/(role+'-identity-query.jsonl')
-    with query.open('x', encoding='utf8') as stream:
-        write_query_groups(stream, sorted(queries, key=key))
-    for row in run([tools['resident-auditor']['path'], demo['path'], str(query)],
-                   out/(role+'-identity-audit.log'), decode=read_json_lines, timeout=180):
-        name = fields[row['class_id']][tuple(row['field_path'])]
-        identity = identities[key(row)]
-        io.require(name not in identity, f'Ambiguous weapon identity field {name}')
-        identity[name] = scalar(row['value'])
+    try:
+        with query.open('x', encoding='utf8') as stream:
+            write_query_groups(stream, sorted(queries, key=key))
+        for row in run([tools['resident-auditor']['path'], demo['path'], str(query)],
+                       out/(role+'-identity-audit.log'), decode=read_json_lines, timeout=180):
+            name = fields[row['class_id']][tuple(row['field_path'])]
+            identity = identities[key(row)]
+            io.require(name not in identity, f'Ambiguous weapon identity field {name}')
+            identity[name] = scalar(row['value'])
+    finally:
+        if query.exists():
+            retire(query, out)
     io.require(all(values.keys() == IDENTITY_FIELDS for values in identities.values()),
                'Complete typed held weapon identity required')
     return {tick: values for (tick, _, _, _), values in identities.items()}
@@ -78,6 +83,7 @@ def check_sample(point, sample, expected):
                 flags[role]['flags'] == dict.fromkeys(FLAGS, 1) for role in ('hud_arms', 'hud_weapon'))
     named = all(actor[role]['model_binding'] and actor[role]['model_name'].endswith('.vmdl') and
                 'error.vmdl' not in actor[role]['model_name'] for role in ('pawn', 'weapon'))
+    matching_scenes = hud['links']['hud_weapon']['matching_scene_count']
     return dict(tick=tick, pawn=point['pawn'], weapon_class=point['weapon_class'], expected=expected,
                 native_identity=identity, item_and_subclass_match=all(expected[k] == v for k, v in identity.items()),
                 pawn_model=pose['pawn_model'], weapon_model=pose['weapon_model'], world_models_named=bool(named),
@@ -87,7 +93,8 @@ def check_sample(point, sample, expected):
                 hud_weapon=weapon['pose']['model_name'] if weapon else None,
                 hud_weapon_parent=weapon['parent_role'] if weapon else None,
                 hud_weapon_model_matches=bool(weapon and weapon['pose']['model_name'] == pose['weapon_model']),
-                matching_hud_weapon_scenes=hud['links']['hud_weapon']['matching_scene_count'],
+                matching_hud_weapon_scenes=matching_scenes, unique_matching_hud_weapon_scene=matching_scenes == 1,
+                hud_weapon_bound_to_owner_tree=bool(weapon and weapon['parent_role'] in ('hud_arms', 'held_weapon')),
                 hud_components_ready=ready, hud_cache_distance=hud['hud_weapon_to_arm_wpn'],
                 render_components=flags, toggle_changed_pixels=render['toggle_changed_gt8'],
                 repeat_noise_pixels=render['repeat_changed_gt8'], viewmodel_layer_visible=render['toggle_changed_gt8'] > 0)
@@ -137,6 +144,7 @@ def main(argv=None):
                all(io.pin(ref['path']) == ref for ref in (plan_ref, native_ref, client, *tools.values())),
                'Presentation input or evidence changed')
     checks = ('item_and_subclass_match', 'world_models_named', 'hud_weapon_model_matches',
+              'unique_matching_hud_weapon_scene', 'hud_weapon_bound_to_owner_tree',
               'hud_components_ready', 'viewmodel_layer_visible')
     failures = {name: [row['tick'] for row in rows if not row[name]] for name in checks}
     passed = not any(failures.values())
