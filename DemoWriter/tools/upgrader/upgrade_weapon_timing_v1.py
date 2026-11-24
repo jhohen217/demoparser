@@ -28,6 +28,7 @@ from .current_capture_2000938 import destination_dockcase_v1 as io
 from .current_toolset_v1 import Toolset
 from .demo_file_io_v1 import pin_demo
 from .dockcase_output_path_v1 import fresh_directory
+from .timing_asset_binding_v1 import bind_timing_assets, check_binding_unchanged
 
 
 TOOL_ROOT = io.SCRATCH / 'cargo-network-reader-v1/release'
@@ -86,10 +87,7 @@ def checked_trace(path, source, tools):
     signal_handles = {row['actor']['pawn_wire'] for row in signals['actors']}
     io.require(len(actor_handles) == len(signal_handles) and set(actor_handles) == signal_handles,
                'The weapon timing trace must cover the full source roster')
-    vpk = trace['item_catalog']['vpk']
-    io.require(trace['resource_bank']['environment']['vpk'] == vpk and io.pin(vpk['path']) == vpk,
-               'Installed timing assets differ from the trace')
-    return trace_ref, signals
+    return trace_ref, signals, bind_timing_assets(trace)
 
 
 def main(argv=None):
@@ -188,7 +186,7 @@ def main(argv=None):
         io.require(reader['sha256'] == RECOIL_PACKET_READER_SHA, 'Reviewed recoil packet reader required')
         tools['packet-reader'] = reader
     if args.timing_trace:
-        trace_ref, signals = checked_trace(args.timing_trace, source, tools)
+        trace_ref, signals, timing_assets = checked_trace(args.timing_trace, source, tools)
     if args.base_receipt:
         base_ref, base_receipt = io.document(args.base_receipt)
         io.require(base_receipt.get('source') == source
@@ -262,16 +260,21 @@ def main(argv=None):
             if args.primary_knife_attack_evidence:
                 trace_args.extend(('--primary-knife-attack-evidence', *map(str,args.primary_knife_attack_evidence)))
             invoke('source-timing', trace_builder.main, trace_args, trace_dir/'trace.json')
-            trace_ref, _ = checked_trace(trace_dir/'trace.json', source, tools)
+            trace_ref, _, timing_assets = checked_trace(trace_dir/'trace.json', source, tools)
         receipt['timing_trace'] = trace_ref
+        receipt['timing_assets'] = timing_assets
         timing = args.out / 'timing'
         if args.timing_receipt:
             timing_ref, result = io.document(args.timing_receipt)
             producer = io.pin(Path(__file__).with_name('apply_bounded_timing_timeline_v1.py'))
             retained = dict(producer, bytes=21032,
                             sha256='6F03269E0125E019EAD5C32E34198AD60C0BF5A5B36F7A639AA1406A336512FC')
+            previous = dict(producer, bytes=21906,
+                            sha256='697C1183AB0D15F82EBA883F5645F85B3B4C7EF65C1B3B231A2E4A06121D2B63')
+            previous_full = dict(producer, bytes=21606,
+                                 sha256='AEF45BDDF3FCF46255E27CB99180AED869D38133425F41A814CEB25CC9846A07')
             io.require(result['schema'] == 'source-built-timing-timeline-pilot.v1'
-                       and result['producer'] in (producer, retained)
+                       and result['producer'] in (producer, retained, previous, previous_full)
                        and result['writer'] == tools['writer'] and result['schema_reader'] == tools['schema-reader']
                        and retained_resident_auditor(result['resident_auditor'], tools['resident-auditor']),
                        'Reviewed timing writer, auditor and schema reader required to resume')
@@ -431,6 +434,7 @@ def main(argv=None):
             save()
             io.require(run.returncode == 0, name+' failed; see '+log.name)
         toolset.check_unchanged()
+        check_binding_unchanged(timing_assets)
         io.require(pin_demo(args.demo) == source and io.pin(base_ref['path']) == base_ref
                    and io.pin(trace_ref['path']) == trace_ref and io.pin(timing_ref['path']) == timing_ref
                    and pin_demo(output['path']) == output, 'Weapon timing input or output changed')
