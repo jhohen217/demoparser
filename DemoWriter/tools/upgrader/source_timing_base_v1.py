@@ -5,6 +5,7 @@ import os
 from pathlib import Path
 import struct
 import subprocess
+from tempfile import NamedTemporaryFile
 
 import cramjam
 from .current_capture_2000938 import destination_dockcase_v1 as io
@@ -28,14 +29,38 @@ REFERENCE_SHA = '18C350F20FE3866D2252E934491B1DF8185CD4419C2B1D6520EF5A7014EC1CE
 
 def build_writer():
     """Build the indexed writer with the same fixed-width field encoders as this checkout."""
-    cache = Path(os.environ.get('CARGO_TARGET_DIR', io.SCRATCH / 'source-timing-writer-target')).resolve()
+    default = io.SCRATCH / 'source-timing-writer-build-cache'
+    cache = Path(os.environ.get('CARGO_TARGET_DIR', default)).resolve()
     io.require(cache.is_relative_to(io.SCRATCH.resolve()), 'Timing writer cache must be on Dockcase scratch')
+    if cache == io.SCRATCH / 'source-timing-writer-target':
+        cache = default
     cache.mkdir(parents=True, exist_ok=True)
     manifest = Path(__file__).resolve().parents[2] / 'Cargo.toml'
     subprocess.run(['cargo', 'build', '--locked', '--release', '--manifest-path', str(manifest),
                     '--target-dir', str(cache), '--bin', 'schedule-entity-fields-indexed'], check=True,
                    env={**os.environ, 'TEMP': str(cache), 'TMP': str(cache), 'CARGO_PROFILE_RELEASE_DEBUG': '0'})
-    return io.pin(cache / 'release/schedule-entity-fields-indexed.exe')
+    built, data = io.opened(cache / 'release/schedule-entity-fields-indexed.exe', keep=True)
+    directory = io.SCRATCH / 'source-timing-writers' / built['sha256']
+    directory.mkdir(parents=True, exist_ok=True)
+    io.ordinary_path(directory, (io.SCRATCH,))
+    output = directory / 'schedule-entity-fields-indexed.exe'
+    if not output.exists():
+        path = None
+        try:
+            with NamedTemporaryFile(dir=directory, suffix='.tmp', delete=False) as stream:
+                path = Path(stream.name)
+                stream.write(data)
+            try:
+                output.hardlink_to(path)
+            except FileExistsError:
+                pass
+        finally:
+            if path is not None:
+                path.unlink()
+    pinned = io.pin(output)
+    io.require(pinned['sha256'] == built['sha256'] and pinned['bytes'] == built['bytes'],
+               'Published timing writer differs from the compiled tool')
+    return pinned
 
 
 def replace_schema(data, flat, protocol):

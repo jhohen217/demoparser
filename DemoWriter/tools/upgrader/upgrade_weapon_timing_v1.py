@@ -15,6 +15,7 @@ from .check_native_playback_receipt_v1 import checked_playback
 from . import extract_legacy_action_intents_v1 as intents_builder
 from . import extract_legacy_timing_signals_v1 as signals_builder
 from . import external_cs2_upgrader_v1 as external
+from . import source_timing_base_v1 as source_base
 from . import reapply_r22_awp_bank_clock_v1 as r22_bank_clock
 from . import reapply_r22_awp_crouch_attachment_v1 as r22_crouch_attachment
 from . import reapply_r22_awp_crouch_fade_v1 as r22_crouch_fade
@@ -171,10 +172,26 @@ def main(argv=None):
         parser.error('--threads must be between 1 and 16')
     fresh_directory(args.out)
     source = source_identity(args.demo)
+    if args.base_receipt:
+        base_ref, base_receipt = io.document(args.base_receipt)
+    if args.timing_receipt:
+        timing_ref, result = io.document(args.timing_receipt)
+    source_built = args.base_receipt is not None and base_receipt['schema'] == source_base.SCHEMA
     tools = {name: io.pin(TOOL_ROOT / file) for name, (file, _) in TIMING_TOOLS.items()
-             if name != 'resident-auditor'}
+             if name != 'resident-auditor' and (name != 'writer' or not source_built)}
     io.require(all(ref['sha256'] == TIMING_TOOLS[name][1] for name, ref in tools.items()),
                'Installed timing tool binaries differ from the reviewed build')
+    if source_built:
+        if args.timing_receipt:
+            recorded_writer = Path(result['writer']['path'])
+            io.require(recorded_writer.name == 'schedule-entity-fields-indexed.exe' and
+                       io.ordinary_path(recorded_writer, (io.SCRATCH,)) == recorded_writer and
+                       io.pin(recorded_writer) == result['writer'], 'Historical timing writer changed')
+            tools['writer'] = result['writer']
+            if args.restore_recoil_timestamps:
+                tools['recoil-writer'] = source_base.build_writer()
+        else:
+            tools['writer'] = source_base.build_writer()
     tools['resident-auditor'] = reviewed_resident_auditor()
     if args.restore_recoil_timestamps:
         header = external.read_header(args.demo)
@@ -188,7 +205,6 @@ def main(argv=None):
     if args.timing_trace:
         trace_ref, signals, timing_assets = checked_trace(args.timing_trace, source, tools)
     if args.base_receipt:
-        base_ref, base_receipt = io.document(args.base_receipt)
         io.require(base_receipt.get('source') == source
                    and base_receipt.get('status') == 'OFFLINE_CHECKED_CANDIDATE',
                    'A checked base for this exact source is required')
@@ -265,7 +281,6 @@ def main(argv=None):
         receipt['timing_assets'] = timing_assets
         timing = args.out / 'timing'
         if args.timing_receipt:
-            timing_ref, result = io.document(args.timing_receipt)
             producer = io.pin(Path(__file__).with_name('apply_bounded_timing_timeline_v1.py'))
             retained = dict(producer, bytes=21032,
                             sha256='6F03269E0125E019EAD5C32E34198AD60C0BF5A5B36F7A639AA1406A336512FC')
@@ -381,9 +396,10 @@ def main(argv=None):
             output = applied['output']
         if args.restore_recoil_timestamps:
             recoil = args.out/'recoil-timestamps'
+            recoil_writer = tools.get('recoil-writer', tools['writer'])
             _, applied = invoke('recoil-timestamps', recoil_timestamps.main, [
                 '--original', source['path'], '--candidate', output['path'], '--out', str(recoil),
-                *tool_args('writer', 'packet-reader'),
+                '--writer', recoil_writer['path'], '--writer-sha256', recoil_writer['sha256'], *tool_args('packet-reader'),
             ], recoil/'result.json')
             io.require(applied['parent'] == output and applied['source'] == source
                        and applied['events_preserved'] == result['original_event_count']
@@ -437,6 +453,7 @@ def main(argv=None):
         check_binding_unchanged(timing_assets)
         io.require(pin_demo(args.demo) == source and io.pin(base_ref['path']) == base_ref
                    and io.pin(trace_ref['path']) == trace_ref and io.pin(timing_ref['path']) == timing_ref
+                   and io.pin(tools['writer']['path']) == tools['writer']
                    and pin_demo(output['path']) == output, 'Weapon timing input or output changed')
         if args.native_playback_evidence:
             receipt.update(stage='native-playback', output=output)
