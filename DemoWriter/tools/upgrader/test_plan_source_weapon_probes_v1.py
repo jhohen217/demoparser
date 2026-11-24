@@ -16,6 +16,8 @@ class SourceWeaponProbePlanTests(unittest.TestCase):
                 with self.subTest(command=command):
                     path.write_bytes(prefix + bytes([command, 1, 0, 7, 2, 0]))
                     self.assertEqual(class_and_packet_index(path), ({'X': 1}, expected))
+                    self.assertEqual(class_and_packet_index(path, include_opening_checkpoint=True),
+                                     ({'X': 1}, [1, 2]))
 
     def test_one_weapon_group_still_preserves_all_players_and_match_thirds(self):
         roster=[dict(pawn=i) for i in (20,30,40)]

@@ -1,4 +1,4 @@
-"""Select the verified legacy SSG 08 graph in the continuous weapon builder."""
+"""Select a source-bound SSG 08 graph in the continuous weapon builder."""
 
 from .bind_legacy_ssg08_graph_2000948_v1 import load
 from .compare_ssg08_graph_variants_2000948_v1 import legacy_root
@@ -22,10 +22,19 @@ class LegacySSG08Bank(ResourceBank):
         ref, binding = document(path)
         proof = load(binding['graph_evidence'])
         reviewed = proof['resource_bank']
-        io.require(binding['schema'] == 'legacy-ssg08-dense-graph-bindings.2000948.v1' and
+        schema = binding['schema']
+        self.ssg08_stock = schema == 'stock-ssg08-dense-graph-bindings.2000948.v1'
+        role = 'stock' if self.ssg08_stock else 'legacy'
+        io.require(schema in ('legacy-ssg08-dense-graph-bindings.2000948.v1',
+                              'stock-ssg08-dense-graph-bindings.2000948.v1') and
                    binding['signals'] == signals and binding['source'] == source and
-                   binding['branch'] == proof['legacy_branch'] and proof['exact_after_key_remap'],
+                   binding['branch'] == proof[role + '_branch'] and proof['exact_after_key_remap'],
                    'SSG 08 bindings must cover this source and installed graph')
+        if self.ssg08_stock:
+            io.require(binding['stock_scope_proof'] == proof['stock_proof']
+                       and binding['stock_operands']['m_MeshGroupMask'] == 1
+                       and not binding['rejected'] and load(proof['stock_proof'])['passed'],
+                       'Stock SSG 08 requires complete typed source and native scope evidence')
         if self.environment != reviewed['environment']:
             old = load(reviewed['manifest'])
             model = load(binding['model_evidence'])
@@ -39,11 +48,13 @@ class LegacySSG08Bank(ResourceBank):
                            for name, row in old['assets'].items()), 'A reviewed SSG 08 graph payload changed')
         self.ssg08_holds = {hold_key(row) for row in binding['bound'] if row['observations'] > 0}
         io.require(len(self.ssg08_holds) == len(binding['bound']) and self.ssg08_holds,
-                   'Exact distinct legacy SSG 08 holds required')
+                   'Exact distinct SSG 08 holds required')
         raw = super().get(ROOT_GRAPH)
-        _, stock = stock_root(raw)
-        self.ssg08_root, branch = legacy_root(raw, stock)
-        io.require(branch == binding['branch'], 'Bound installed legacy SSG 08 graph changed')
+        root, branch = stock_root(raw)
+        if not self.ssg08_stock:
+            root, branch = legacy_root(raw, branch)
+        self.ssg08_root = root
+        io.require(branch == binding['branch'], 'Bound installed SSG 08 graph changed')
         return ref
 
     def get(self, resource):
@@ -59,8 +70,9 @@ class LegacySSG08Sequence(SourceWeaponTimingSequence):
     def _new(self, weapon, kind, tick, seed, ammo, seed_start_tick, action, weapon_handle):
         if weapon != WEAPON:
             return super()._new(weapon, kind, tick, seed, ammo, seed_start_tick, action, weapon_handle)
-        if kind != 'gun' or seed != 'draw':
-            raise ValueError('Legacy SSG 08 requires an observed draw and bound graph')
+        seeds = ('draw', 'static_idle') if self.bank.ssg08_stock else ('draw',)
+        if kind != 'gun' or seed not in seeds:
+            raise ValueError('SSG 08 requires a qualified seed and bound graph')
         root, graph, clips = self.bank.weapon(weapon)
         return StockSSG08TimingClock(root, graph, clips, weapon, first_tick=tick, interval=self.interval,
             action_scale=self.scale, seed=seed, initial_ammo=ammo, empty_overlay_tracks=True)

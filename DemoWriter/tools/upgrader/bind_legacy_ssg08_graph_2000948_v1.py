@@ -1,4 +1,4 @@
-"""Bind the installed SSG 08 legacy graph to every observed source hold label."""
+"""Bind a reviewed SSG 08 graph to every observed source hold label."""
 
 import argparse
 from bisect import bisect_left, bisect_right
@@ -34,8 +34,8 @@ def observed_labels(ticks, start, end):
     return ticks[bisect_left(ticks, start):bisect_right(ticks, end)]
 
 
-def read_fields(out, role, demo, points, schema_reader, resident_auditor):
-    classes, labels = class_and_packet_index(demo['path'])
+def read_fields(out, role, demo, points, schema_reader, resident_auditor, *, opening_checkpoint=False):
+    classes, labels = class_and_packet_index(demo['path'], include_opening_checkpoint=opening_checkpoint)
     io.require({t for t, _ in points} <= set(labels), 'SSG 08 hold labels absent in ' + role)
     cls = classes[CLASS_NAME]
     paths = serializer_paths(schema_reader['path'], demo['path'], CLASS_NAME, FIELDS)
@@ -130,8 +130,21 @@ def main(argv=None):
     io.require(holds, 'No observed SSG 08 holds in these source signals')
     points = {(t, h['handle']) for h in holds for t in observed_labels(ticks, h['start'], h['end'])}
     args.out.mkdir()
-    source_values, source_read = read_fields(args.out, 'source', source, points, schema_reader, resident)
-    target_values, target_read = read_fields(args.out, 'target', target, points, schema_reader, resident)
+    opening_checkpoint = 1 in signals['checkpoints']
+    source_values, source_read = read_fields(args.out, 'source', source, points, schema_reader, resident,
+                                             opening_checkpoint=opening_checkpoint)
+    target_values, target_read = read_fields(args.out, 'target', target, points, schema_reader, resident,
+                                             opening_checkpoint=opening_checkpoint)
+    stock_operands = expected | {'m_MeshGroupMask': 1}
+    stock_meshes = bool(points) and all(source_values[key] == target_values[key] == stock_operands for key in points)
+    branch = graph['legacy_branch']
+    if stock_meshes:
+        stock = load(graph['stock_proof'])
+        io.require(stock['passed'] and stock['branch'] == graph['stock_branch']
+                   and len({row['source']['sha256'] for row in stock['results']}) >= 2,
+                   'Two distinct stock SSG 08 scope controls required')
+        expected = stock_operands
+        branch = graph['stock_branch']
     bound = []
     rejected = []
     for h in holds:
@@ -145,11 +158,16 @@ def main(argv=None):
             rejected.append(row)
     io.require(pin_demo(source['path']) == source and pin_demo(target['path']) == target and
                io.pin(vpk) == installed, 'Input changed during graph binding')
-    result = dict(schema='legacy-ssg08-dense-graph-bindings.2000948.v1',
+    result = dict(schema=('stock-ssg08-dense-graph-bindings.2000948.v1' if stock_meshes
+                          else 'legacy-ssg08-dense-graph-bindings.2000948.v1'),
         producer=io.pin(__file__), signals=signal_ref, source=source, target=target, base_build=base_ref,
-        motion_clock_evidence=clock_ref, model_evidence=model_ref, graph_evidence=proof_ref, branch=graph['legacy_branch'],
-        legacy_operands=expected, source_read=source_read, target_read=target_read,
+        motion_clock_evidence=clock_ref, model_evidence=model_ref, graph_evidence=proof_ref, branch=branch,
+        source_read=source_read, target_read=target_read,
         bound=bound, rejected=rejected, compact_numeric_only=True, conversion_qualified=False)
+    if stock_meshes:
+        result.update(stock_operands=expected, stock_scope_proof=graph['stock_proof'])
+    else:
+        result['legacy_operands'] = expected
     if installed != model['vpk']:
         result.update(installed_vpk=installed, installed_model=payload)
     if resident != prior_auditor:

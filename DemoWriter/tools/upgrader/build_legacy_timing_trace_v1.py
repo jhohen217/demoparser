@@ -52,7 +52,7 @@ from .source_knife_intents_v1 import knife_cooldown_without_fire
 from .source_knife_intents_v1 import knife_intent
 from .source_knife_opening_v1 import deploy_deadline, hand_switch_redraw, legacy_spawn_seed, observed_opening_equips, opening_profile, source_spawns
 from .knife_attack_timing_v1 import ECONOMY_PROOF,INTENT_STATES
-from .external_cs2_upgrader_v1 import source_weapon_events
+from .external_cs2_upgrader_v1 import read_header, recorded_map, source_weapon_events
 from .extract_legacy_action_intents_v1 import event_projection
 from .weapon_idle_driver_v2 import driver_profile
 from .source_grenade_intents_v1 import grenade_intent
@@ -152,7 +152,9 @@ def trace_producer_matches(ref):
         sha256='DE442752EE0B19B756BA3579B5A000E00ABCC2FB71D516A96600DEE75520E30D')
     before_calibration_rebind=dict(current,bytes=77296,
         sha256='4E0D77E7C95053C6AAECE67051BE6E5A9A3A974CEB294ED162B3F93C0E74564D')
-    return ref in (current,before_calibration_rebind,before_legacy_rebind,before_knife_drops,before_hand_switches,before_opening_equips,before_map_routing,before_ssg08,before_economy_opening,before_armored_contacts,
+    before_clock_reference=dict(current,bytes=77820,
+        sha256='B30C6B19BD4DF660EA756C607C287228DD090E1DE10DD526E632F0F05C74F5CB')
+    return ref in (current,before_clock_reference,before_calibration_rebind,before_legacy_rebind,before_knife_drops,before_hand_switches,before_opening_equips,before_map_routing,before_ssg08,before_economy_opening,before_armored_contacts,
                    before_proof_driven_contacts,before_primary_attacks,before_legacy_knife_clocks,
                    before_glock_timing,before_draw_reload,before_shared_draw_reload,before_aug_scope,
                    before_burst_redraw,before_ak_drop_he_reload,before_knife_contacts,before_knife_idle_switches,
@@ -227,6 +229,8 @@ def main(argv=None, *, checked_legacy_trace=None):
     p.add_argument('--only-pawn',type=int,help='Construct one explicitly selected source pawn')
     p.add_argument('--emit-body-action-intents',action='store_true',help='Separately export known current phases, retaining all outgoing graft gaps')
     p.add_argument('--ssg08-bindings',type=Path,help='Bind the verified legacy SSG 08 graph to exact holds')
+    p.add_argument('--legacy-clock-reference',type=Path,
+                   help='Reuse the verified clock calibration from a complete 14055/10231 Nuke trace')
     p.add_argument('--economy-opening-evidence',type=Path,help='Use measured economy knife opening clocks for a candidate')
     p.add_argument('--armored-knife-contact-evidence',type=Path,nargs='+',metavar='PROOF',
                    help='Use armored secondary clocks with reproducible native measurements')
@@ -239,6 +243,22 @@ def main(argv=None, *, checked_legacy_trace=None):
         and signals['controller_conflict_count']==0 and pin_demo(signals['source']['path'])==signals['source']
         and io.pin(signals['intents']['path'])==signals['intents'],'Unchanged complete original signal binding required')
     reconcile_primary = legacy_knife_clock.qualified_source(signals['source']['path'])
+    clock_ref = None
+    calibration_source = signals['source']
+    if args.legacy_clock_reference:
+        from .build_legacy_timing_timeline_pilot_v1 import clock_source_matches
+
+        io.require(checked_legacy_trace is None and reconcile_primary
+                   and recorded_map(read_header(Path(calibration_source['path']))) == 'de_nuke',
+                   'A new 14055/10231 Nuke source is required for independent calibration reuse')
+        clock_ref, checked_legacy_trace = io.document(args.legacy_clock_reference)
+        calibration_source = checked_legacy_trace['source']
+        io.require(trace_producer_matches(checked_legacy_trace['producer'])
+                   and pin_demo(calibration_source['path']) == calibration_source
+                   and legacy_knife_clock.qualified_source(calibration_source['path'])
+                   and recorded_map(read_header(Path(calibration_source['path']))) == 'de_nuke'
+                   and all(clock_source_matches(ref) for ref in checked_legacy_trace['clock_sources']),
+                   'Independent calibration requires an unchanged, reviewed 14055/10231 Nuke trace')
     legacy_primary_adjustments = []
     bank_type=ResourceBank
     sequence_type=SourceWeaponTimingSequence
@@ -253,7 +273,7 @@ def main(argv=None, *, checked_legacy_trace=None):
     legacy_viewmodel_supported = reconcile_primary and legacy_glock.supports(bank,signals['interval'])
     if reconcile_primary and not legacy_viewmodel_supported and checked_legacy_trace:
         from .timing_asset_binding_v1 import rebind_legacy_viewmodel
-        legacy_rebind = rebind_legacy_viewmodel(checked_legacy_trace, signals['source'], bank, signals['interval'])
+        legacy_rebind = rebind_legacy_viewmodel(checked_legacy_trace, calibration_source, bank, signals['interval'])
         bank.legacy_timing_binding = legacy_rebind
         legacy_viewmodel_supported = True
     armored_refs, armored_profiles, armored_contacts = [], {}, []
@@ -982,6 +1002,11 @@ def main(argv=None, *, checked_legacy_trace=None):
                    'Legacy timing replay selected resources absent from the verified bank')
         result['legacy_viewmodel_asset_binding'] = legacy_rebind
         result['clock_sources'].append(io.pin(Path(__file__).with_name('timing_asset_binding_v1.py')))
+    if clock_ref:
+        io.require(io.pin(clock_ref['path']) == clock_ref and pin_demo(calibration_source['path']) == calibration_source,
+                   'Independent legacy calibration input changed')
+        result['legacy_clock_reference'] = clock_ref
+        result['clock_sources'].append(clock_ref)
     if economy_ref:
         io.require(io.pin(economy_ref['path']) == economy_ref, 'Economy opening evidence changed during construction')
         result.update(economy_opening_evidence=economy_ref,economy_opening_candidate_items=sorted(economy_items))

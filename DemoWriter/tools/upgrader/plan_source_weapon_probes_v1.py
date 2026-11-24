@@ -18,14 +18,14 @@ from .demo_file_io_v1 import pin_demo
 from .external_cs2_upgrader_v1 import wire,payload
 
 
-def class_and_packet_index(path):
+def class_and_packet_index(path, *, include_opening_checkpoint=False):
     classes={};packets=set()
+    # Typed readers can opt into a saved round's restore-only label.
+    starts = (7, 13) if include_opening_checkpoint else (7,)
     with Path(path).open('rb') as stream, mmap.mmap(stream.fileno(),0,access=mmap.ACCESS_READ) as data:
         for frame in wire.frames(data):
             kind=frame[1]&~64
-            # A saved round can start with a restore snapshot at 1. A full
-            # recording can instead publish an ordinary update at that label.
-            if (kind == 7 and frame[2] == 1) or (kind in (7, 13) and 2 <= frame[2] < 1_000_000):
+            if (kind in starts and frame[2] == 1) or (kind in (7, 13) and 2 <= frame[2] < 1_000_000):
                 packets.add(frame[2])
             if kind==5:
                 for _,wt,item,_ in wire.fields(payload(frame)):
