@@ -129,7 +129,7 @@ def make_recipe(mapping, context, clock, bank, weight_by_clip, phase, layers, ai
         return add(kind,(left,right),fields)
 
     ordered = sorted(weight_by_clip.items(), key=lambda item: (item[1],item[0]))
-    require(1 <= len(ordered) <= 3 and all(name.startswith(("walk_", "run_")) for name,_ in ordered),
+    require(1 <= len(ordered) <= 3 and all(name == "idle" or name.startswith(("walk_", "run_")) for name,_ in ordered),
             "Only standing gait directions participate in this recipe")
     first, total = ordered[0]
     # Serial blend weights reconstruct the projected triangle's barycentric weights.
