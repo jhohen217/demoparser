@@ -111,7 +111,7 @@ def gait_path(name, category):
     return f"animation/anims/world/{category}/_default_{category}/{name}_{category}.vnmclip_c"
 
 
-def make_recipe(mapping, context, clock, bank, weight_by_clip, phase, layers, aim):
+def make_recipe(mapping, context, clock, bank, weight_by_clip, phase, layers, aim, *, lateral_turn=None):
     """Build sample, blend, AimCS and weapon snap tasks in dependency order."""
     tasks = []
 
@@ -128,19 +128,35 @@ def make_recipe(mapping, context, clock, bank, weight_by_clip, phase, layers, ai
             fields += ((1,5), (0,3), (0,context["mask_index_bits"]))
         return add(kind,(left,right),fields)
 
-    ordered = sorted(weight_by_clip.items(), key=lambda item: (item[1],item[0]))
-    require(1 <= len(ordered) <= 3 and all(name == "idle" or name.startswith(("walk_", "run_")) for name,_ in ordered),
-            "Only standing gait directions participate in this recipe")
-    first, total = ordered[0]
-    # Serial blend weights reconstruct the projected triangle's barycentric weights.
-    if layers["plant"] is not None:
+    def standing_gait():
+        ordered = sorted(weight_by_clip.items(), key=lambda item: (item[1],item[0]))
+        require(1 <= len(ordered) <= 3 and all(name == "idle" or name.startswith(("walk_", "run_"))
+                                               for name,_ in ordered),
+                "Only standing gait directions participate in this recipe")
+        first, total = ordered[0]
+        root = sample(gait_path(first, bank), phase)
+        # Serial blend weights reconstruct the projected triangle's barycentric weights.
+        for name, weight in ordered[1:]:
+            root = blend(7, root, sample(gait_path(name, bank), phase), raw_unit(weight/(total+weight),255))
+            total += weight
+        return root
+
+    if lateral_turn is not None:
+        require(layers["plant"] is None and bank == "rifle", "A lateral plant needs an exclusive standing rifle branch")
+        entry, exit_weight = lateral_turn["entry_weight"], lateral_turn["exit_weight"]
+        if entry is not None:
+            moving = standing_gait()
+        body = sample(lateral_turn["resource"],lateral_turn["plant_clock"])
+        if entry is not None:
+            body = blend(7,moving,body,entry)
+        if exit_weight is not None:
+            cached = add(0,(body,),((lateral_turn["cache_id"],6),))
+            body = blend(7,cached,standing_gait(),exit_weight)
+    elif layers["plant"] is not None:
         planted = sample(RESOURCES[layers["plant"]], layers["plant_clock"])
-    body = sample(gait_path(first, bank), phase)
-    for name, weight in ordered[1:]:
-        body = blend(7, body, sample(gait_path(name, bank), phase), raw_unit(weight/(total+weight),255))
-        total += weight
-    if layers["plant"] is not None:
-        body = blend(7, planted, body, layers["gait_weight"])
+        body = blend(7, planted, standing_gait(), layers["gait_weight"])
+    else:
+        body = standing_gait()
 
     upper = blend(8, body, sample(IDLE,0), 255, upper_mask=True)
     knife = layers["knife_additive_clock"]
