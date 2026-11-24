@@ -10,6 +10,8 @@ from .build_legacy_timing_trace_v1 import append_span,feature_gap,error_code,kni
 from .build_legacy_timing_trace_v1 import observed_burst_redraw, unchanged_inactive_he
 from .build_legacy_timing_timeline_pilot_v1 import clock_source_matches
 from .elite_draw_timing_v1 import EliteDrawClock, elite_draw_sequence_type
+from .grenade_timing_clock_v1 import GrenadeTimingClock
+from .legacy_idle_he_c4_v1 import MODE as IDLE_HE_MODE, owned_idle_edge, sequence_type as idle_he_sequence_type
 from .legacy_clipped_ak_deploy_v1 import OpeningDeploy, deploy_start
 from .legacy_clipped_awp_scope_v1 import settled_unscoped
 from .legacy_clipped_knife_attack_v1 import secondary_miss_start
@@ -152,6 +154,37 @@ class LegacyTimingTraceTests(unittest.TestCase):
                     dict(after, m_fArmedTime=1026)):
             self.assertIsNone(owned_c4_exit(previous, dict(departure, fields=bad), wire=wire, tick=507,
                                            phase='plant', incoming='weapon_glock'))
+
+    def test_c4_equip_continues_a_source_proven_owned_idle_he(self):
+        class Base:
+            _outgoing = Mock(return_value=(b'base', 'fallback'))
+
+        handle, bomb, wire = 852506, 2064512, 14975189
+        before = dict(m_hOuter=handle, m_hOwnerEntity=wire, m_hParent=wire, m_iItemDefinitionIndex=44,
+                      m_nSubclassID=275615371, m_bPinPulled=False, m_fThrowTime=0, m_flThrowStrength=0,
+                      m_fLastShotTime=0, m_hSequence=0)
+        after = dict(before, m_hSequence=11, m_flSeqStartTime=1825.1563)
+        previous = dict(handle=handle, weapon=before)
+        departure = dict(handle=handle, role='owned', present=True, field_tick=3183,
+                         generation={'class_name': 'CHEGrenade'}, fields=after)
+        current = dict(handle=bomb, weapon=dict(m_hOuter=bomb, m_hOwnerEntity=wire, m_hParent=wire,
+                      m_iItemDefinitionIndex=49, m_bStartedArming=False, m_bBombPlacedAnimation=False))
+        stamp = dict(wire=wire, tick=3183, server_tick=116810)
+        self.assertTrue(owned_idle_edge(previous, departure, current, **stamp))
+        for bad in (dict(after, m_fThrowTime=1825), dict(after, m_hParent=0xffffff),
+                    dict(after, m_flSeqStartTime=1825)):
+            self.assertFalse(owned_idle_edge(previous, dict(departure, fields=bad), current, **stamp))
+
+        sequence = idle_he_sequence_type(Base)()
+        sequence.handle, sequence.weapon, sequence.interval = handle, 'weapon_hegrenade', 1/64
+        sequence.clock = Mock(spec=GrenadeTimingClock)
+        sequence.clock.advance.return_value = {'payload': b'continued'}
+        sequence.last = dict(tick=3182, phase='idle', gameplay_state=50)
+        args = (3183, 'c4', 'owned', 116810, None, 'weapon_c4')
+        self.assertEqual(sequence._outgoing(*args), (b'base', 'fallback'))
+        sequence.admit_idle_he(previous, departure, current, **stamp)
+        self.assertEqual(sequence._outgoing(*args), (b'continued', IDLE_HE_MODE))
+        sequence.clock.advance.assert_called_once_with(3183, strength=0)
 
     def test_reload_drop_uses_the_measured_gun_departure_sampler_only_during_reload(self):
         class Base:
