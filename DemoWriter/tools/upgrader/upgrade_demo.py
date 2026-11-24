@@ -11,10 +11,12 @@ Airtight contract (UPGRADER_DESIGN.md, goal U):
 * the legacy default route uses Dockcase scratch and retains its original target contract;
 * --weapon-timing composes the checked conversion base and source weapon timing on Dockcase.
 * --current-body-chain PLAN rebuilds the native-tested body publication from checked timing.
+* --r22-weapon-presentation PLAN rebuilds r22 through first-person weapon presentation and verifies native evidence.
 * --restore-movement-render-gate applies the recorded movement render gate to a converted receiver.
 * --restore-settled-draw-carry rebuilds a supported stock knife to AK third-person handoff.
 * --restore-weapon-bodygroups publishes calibrated choices for existing weapon creates, including legacy guns and economy knives.
 * --audit-weapon-hud checks native first-person weapon meshes against a fixed sample plan.
+* --audit-plant-attachments checks repeated native C4 holds for attachment regressions.
 * --weapon-presentation PLAN rebuilds the checked draw and complete weapon mesh inventory and verifies native evidence.
 * --dockcase-source-preflight writes source-preparation scratch on D: and does not promote a demo.
 * --dockcase-source-movement-edges reports recorded movement-edge evidence without synthesizing input.
@@ -34,7 +36,8 @@ if __name__ == '__main__':
     import sys as _current_sys
     _public_routes = ('--external-upgrader', '--weapon-timing', '--current-body-chain',
                       '--restore-movement-render-gate', '--restore-settled-draw-carry',
-                      '--restore-weapon-bodygroups', '--audit-weapon-hud', '--weapon-presentation')
+                      '--restore-weapon-bodygroups', '--audit-weapon-hud', '--audit-plant-attachments',
+                      '--weapon-presentation', '--r22-weapon-presentation')
     _chosen = [arg for arg in _current_sys.argv[1:] if arg in _public_routes]
     if _chosen:
         from pathlib import Path as _external_path
@@ -53,6 +56,8 @@ if __name__ == '__main__':
             from tools.upgrader.upgrade_weapon_timing_v1 import main as _public_main
         elif _chosen[0] == '--current-body-chain':
             from tools.upgrader.replay_current_body_chain_v1 import main as _public_main
+        elif _chosen[0] == '--r22-weapon-presentation':
+            from tools.upgrader.replay_r22_weapon_presentation_v1 import main as _public_main
         elif _chosen[0] == '--restore-movement-render-gate':
             from tools.upgrader.restore_movement_render_gate_v1 import main as _public_main
         elif _chosen[0] == '--restore-settled-draw-carry':
@@ -61,12 +66,14 @@ if __name__ == '__main__':
             from tools.upgrader.restore_weapon_bodygroups_v1 import main as _public_main
         elif _chosen[0] == '--audit-weapon-hud':
             from tools.upgrader.audit_weapon_hud_regression_v1 import main as _public_main
+        elif _chosen[0] == '--audit-plant-attachments':
+            from tools.upgrader.audit_plant_attachments_v1 import main as _public_main
         elif _chosen[0] == '--weapon-presentation':
             from tools.upgrader.replay_weapon_presentation_v1 import main as _public_main
         else:
             from tools.upgrader.external_cs2_upgrader_v1 import main as _public_main
         _external_args = _current_sys.argv[1:]
-        if _chosen[0] not in ('--current-body-chain', '--weapon-presentation'):
+        if _chosen[0] not in ('--current-body-chain', '--weapon-presentation', '--r22-weapon-presentation'):
             _external_args.remove(_chosen[0])
         raise SystemExit(_public_main(_external_args))
     _motion_routes = ('--dockcase-source-motion-composite', '--dockcase-source-motion-overlap')

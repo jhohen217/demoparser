@@ -1,0 +1,192 @@
+{
+  "schema": "native-weapon-hud-regression-plan.v1",
+  "cases": [
+    {
+      "label": 1526,
+      "pawn_wire": 344366,
+      "weapon_wire": 13631990,
+      "item": 49,
+      "model": "weapons/models/c4/weapon_c4.vmdl",
+      "subclass": 3748345010,
+      "weapon_class": "CC4",
+      "mesh_mask": 18446744073709551615,
+      "min_toggle_pixels": 1000
+    },
+    {
+      "label": 1560,
+      "pawn_wire": 14975189,
+      "weapon_wire": 5161294,
+      "item": 4,
+      "model": "weapons/models/glock18/weapon_pist_glock18.vmdl",
+      "subclass": 3742522097,
+      "weapon_class": "CWeaponGlock",
+      "mesh_mask": 1,
+      "min_toggle_pixels": 1000
+    },
+    {
+      "label": 1666,
+      "pawn_wire": 13598931,
+      "weapon_wire": 13205624,
+      "item": 61,
+      "model": "weapons/models/usp_silencer/weapon_pist_usp_silencer.vmdl",
+      "subclass": 2343690088,
+      "weapon_class": "CWeaponHKP2000",
+      "mesh_mask": 2,
+      "min_toggle_pixels": 1000
+    },
+    {
+      "label": 1735,
+      "pawn_wire": 9486717,
+      "weapon_wire": 16613569,
+      "item": 519,
+      "model": "weapons/models/knife/knife_ursus/weapon_knife_ursus.vmdl",
+      "subclass": 1338637359,
+      "weapon_class": "CKnife",
+      "mesh_mask": 18446744073709551615,
+      "min_toggle_pixels": 1000
+    },
+    {
+      "label": 1999,
+      "pawn_wire": 13877391,
+      "weapon_wire": 16269497,
+      "item": 59,
+      "model": "weapons/models/knife/knife_default_t/weapon_knife_default_t.vmdl",
+      "subclass": 1058568214,
+      "weapon_class": "CKnife",
+      "mesh_mask": 18446744073709551615,
+      "min_toggle_pixels": 1000
+    },
+    {
+      "label": 2462,
+      "pawn_wire": 15941930,
+      "weapon_wire": 12174322,
+      "item": 47,
+      "model": "weapons/models/grenade/decoy/weapon_decoy.vmdl",
+      "subclass": 3613625288,
+      "weapon_class": "CDecoyGrenade",
+      "mesh_mask": 18446744073709551615,
+      "min_toggle_pixels": 1000
+    },
+    {
+      "label": 2762,
+      "pawn_wire": 2228401,
+      "weapon_wire": 3539150,
+      "item": 42,
+      "model": "weapons/models/knife/knife_default_ct/weapon_knife_default_ct.vmdl",
+      "subclass": 294910436,
+      "weapon_class": "CKnife",
+      "mesh_mask": 18446744073709551615,
+      "min_toggle_pixels": 1000
+    },
+    {
+      "label": 2790,
+      "pawn_wire": 1654936,
+      "weapon_wire": 14795202,
+      "item": 44,
+      "model": "weapons/models/grenade/hegrenade/weapon_hegrenade.vmdl",
+      "subclass": 275615371,
+      "weapon_class": "CHEGrenade",
+      "mesh_mask": 18446744073709551615,
+      "min_toggle_pixels": 1000
+    },
+    {
+      "label": 2833,
+      "pawn_wire": 15941930,
+      "weapon_wire": 15827031,
+      "item": 516,
+      "model": "weapons/models/knife/knife_push/weapon_knife_push.vmdl",
+      "subclass": 4269888884,
+      "weapon_class": "CKnife",
+      "mesh_mask": 18446744073709551615,
+      "min_toggle_pixels": 1000
+    },
+    {
+      "label": 2850,
+      "pawn_wire": 13877391,
+      "weapon_wire": 2687139,
+      "item": 45,
+      "model": "weapons/models/grenade/smokegrenade/weapon_smokegrenade.vmdl",
+      "subclass": 3901722307,
+      "weapon_class": "CSmokeGrenade",
+      "mesh_mask": 18446744073709551615,
+      "min_toggle_pixels": 1000
+    },
+    {
+      "label": 2921,
+      "pawn_wire": 14975189,
+      "weapon_wire": 6078971,
+      "item": 43,
+      "model": "weapons/models/grenade/flashbang/weapon_flashbang.vmdl",
+      "subclass": 1977124450,
+      "weapon_class": "CFlashbang",
+      "mesh_mask": 18446744073709551615,
+      "min_toggle_pixels": 1000
+    },
+    {
+      "label": 3158,
+      "pawn_wire": 5357663,
+      "weapon_wire": 5128550,
+      "item": 48,
+      "model": "weapons/models/grenade/incendiary/weapon_incendiarygrenade.vmdl",
+      "subclass": 219738985,
+      "weapon_class": "CIncendiaryGrenade",
+      "mesh_mask": 18446744073709551615,
+      "min_toggle_pixels": 1000
+    },
+    {
+      "label": 4868,
+      "pawn_wire": 11288902,
+      "weapon_wire": 15335547,
+      "item": 34,
+      "model": "weapons/models/mp9/weapon_smg_mp9.vmdl",
+      "subclass": 1229651836,
+      "weapon_class": "CWeaponMP9",
+      "mesh_mask": 1,
+      "min_toggle_pixels": 1000
+    },
+    {
+      "label": 5079,
+      "pawn_wire": 13877391,
+      "weapon_wire": 1541042,
+      "item": 30,
+      "model": "weapons/models/tec9/weapon_pist_tec9.vmdl",
+      "subclass": 884934217,
+      "weapon_class": "CWeaponTec9",
+      "mesh_mask": 1,
+      "min_toggle_pixels": 1000
+    },
+    {
+      "label": 5268,
+      "pawn_wire": 344366,
+      "weapon_wire": 934129,
+      "item": 7,
+      "model": "weapons/models/ak47/weapon_rif_ak47.vmdl",
+      "subclass": 2242710103,
+      "weapon_class": "CAK47",
+      "mesh_mask": 1,
+      "min_toggle_pixels": 1000
+    },
+    {
+      "label": 5527,
+      "pawn_wire": 13877391,
+      "weapon_wire": 1015929,
+      "item": 46,
+      "model": "weapons/models/grenade/molotov/weapon_molotov.vmdl",
+      "subclass": 339822911,
+      "weapon_class": "CMolotovGrenade",
+      "mesh_mask": 18446744073709551615,
+      "min_toggle_pixels": 1000
+    },
+    {
+      "label": 6226,
+      "pawn_wire": 13877391,
+      "weapon_wire": 14107372,
+      "item": 9,
+      "model": "weapons/models/awp/weapon_snip_awp.vmdl",
+      "subclass": 2473296462,
+      "weapon_class": "CWeaponAWP",
+      "mesh_mask": 2,
+      "min_toggle_pixels": 1000
+    }
+  ]
+}
