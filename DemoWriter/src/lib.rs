@@ -569,6 +569,55 @@ fn rewrite_restore_entity_fields(
     rewrite_restore_entity_fields_impl(demo, edit, false)
 }
 
+fn find_unique_packet_bytes_field(
+    message: &[u8], field: u32,
+) -> anyhow::Result<Option<(usize, std::ops::Range<usize>)>> {
+    use prost::encoding::{decode_key, decode_varint, skip_field, DecodeContext, WireType};
+
+    let mut remaining = message;
+    let mut found = None;
+    while !remaining.is_empty() {
+        let (tag, wire_type) = decode_key(&mut remaining)?;
+        if tag != field {
+            skip_field(wire_type, tag, &mut remaining, DecodeContext::default())?;
+            continue;
+        }
+        if found.is_some() || wire_type != WireType::LengthDelimited {
+            return Ok(None);
+        }
+        let length_offset = message.len() - remaining.len();
+        let length = usize::try_from(decode_varint(&mut remaining)?)?;
+        let start = message.len() - remaining.len();
+        anyhow::ensure!(length <= remaining.len(), "truncated packet bytes field {field}");
+        remaining = &remaining[length..];
+        found = Some((length_offset, start..start + length));
+    }
+    Ok(found)
+}
+
+fn splice_packet_bytes_field(message: &[u8], length_offset: usize, end: usize, data: &[u8]) -> Vec<u8> {
+    let mut output = Vec::with_capacity(length_offset + data.len() + message.len() - end + 10);
+    output.extend_from_slice(&message[..length_offset]);
+    prost::encoding::encode_varint(data.len() as u64, &mut output);
+    output.extend_from_slice(data);
+    output.extend_from_slice(&message[end..]);
+    output
+}
+
+/// Preserve the original wire order and opaque data around the packet stream.
+/// Multiple occurrences retain the caller's existing protobuf merge behavior.
+fn replace_packet_data_wire(raw: &[u8], data: &[u8], full: bool) -> anyhow::Result<Option<Vec<u8>>> {
+    if full {
+        let Some((length_offset, packet)) = find_unique_packet_bytes_field(raw, 2)? else {
+            return Ok(None);
+        };
+        return Ok(replace_packet_data_wire(&raw[packet.clone()], data, false)?
+            .map(|new_packet| splice_packet_bytes_field(raw, length_offset, packet.end, &new_packet)));
+    }
+    Ok(find_unique_packet_bytes_field(raw, 3)?
+        .map(|(length_offset, field)| splice_packet_bytes_field(raw, length_offset, field.end, data)))
+}
+
 fn replay_restore_entity_frame(
     demo: &[u8],
     frame: &frame::FrameRef,
@@ -595,16 +644,19 @@ fn replay_restore_entity_frame(
         }
         frame::CMD_FULL_PACKET => {
             editor.note_checkpoint(tick);
-            let mut full = csgoproto::CDemoFullPacket::decode(
-                suppress::frame_payload(demo, frame)?.as_slice(),
-            )?;
+            let raw = suppress::frame_payload(demo, frame)?;
+            let mut full = csgoproto::CDemoFullPacket::decode(raw.as_slice())?;
             if let Some(snapshot) = &full.string_table {
                 restore_tables(editor, snapshot.clone());
             }
             if let Some(packet) = &mut full.packet {
                 if let Some(data) = remap_restore_packet(packet.data(), tick, editor, table_state)? {
-                    packet.data = Some(data.into());
-                    Some(full.encode_to_vec())
+                    if let Some(replacement) = replace_packet_data_wire(&raw, &data, true)? {
+                        Some(replacement)
+                    } else {
+                        packet.data = Some(data.into());
+                        Some(full.encode_to_vec())
+                    }
                 } else {
                     None
                 }
@@ -613,12 +665,13 @@ fn replay_restore_entity_frame(
             }
         }
         frame::CMD_PACKET | frame::CMD_SIGNON_PACKET => {
-            let mut packet = csgoproto::CDemoPacket::decode(
-                suppress::frame_payload(demo, frame)?.as_slice(),
-            )?;
+            let raw = suppress::frame_payload(demo, frame)?;
+            let mut packet = csgoproto::CDemoPacket::decode(raw.as_slice())?;
             if let Some(data) = remap_restore_packet(packet.data(), tick, editor, table_state)? {
-                packet.data = Some(data.into());
-                Some(packet.encode_to_vec())
+                Some(replace_packet_data_wire(&raw, &data, false)?.unwrap_or_else(|| {
+                    packet.data = Some(data.into());
+                    packet.encode_to_vec()
+                }))
             } else {
                 None
             }
@@ -626,6 +679,24 @@ fn replay_restore_entity_frame(
         _ => None,
     };
     Ok(replacement)
+}
+
+#[cfg(test)]
+mod replay_packet_wire_tests {
+    use super::replace_packet_data_wire;
+
+    #[test]
+    fn preserves_checkpoint_string_table_wire_order_and_other_fields() {
+        let raw = [0x28, 2, 0x12, 5, 0x1a, 1, 0xaa, 0x58, 7, 0x0a, 2, 0x20, 1];
+        let expected = [0x28, 2, 0x12, 6, 0x1a, 2, 0xbb, 0xcc, 0x58, 7, 0x0a, 2, 0x20, 1];
+        assert_eq!(replace_packet_data_wire(&raw, &[0xbb, 0xcc], true).unwrap().unwrap(), expected);
+    }
+
+    #[test]
+    fn leaves_duplicate_data_fields_to_protobuf_merge() {
+        let raw = [0x1a, 1, 0xaa, 0x1a, 1, 0xbb];
+        assert!(replace_packet_data_wire(&raw, &[0xcc], false).unwrap().is_none());
+    }
 }
 
 fn rewrite_restore_entity_fields_impl(
