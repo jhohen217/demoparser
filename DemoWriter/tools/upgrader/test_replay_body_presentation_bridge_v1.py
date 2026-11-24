@@ -56,7 +56,7 @@ class BodyPresentationBridgeTests(unittest.TestCase):
                    'stock.json': prior, 'stock-plan.json': {'census': {'path': 'census.json'}}}
         out = Path('rebuilt')
         checkpoint = dict(retained, path=str(out/'body/body/candidate.dem'))
-        published = dict(schema='current-body-checkpoint.v1', source=source, output=checkpoint,
+        published = dict(schema='current-body-checkpoint.v1', source=source, output=checkpoint, timing_regenerated=True,
                          body_publication={'path': 'fresh-publication.json'}, preserved_events=12)
         output = dict(prior['output'], path=str(out/'stock-inspect/candidate.dem'))
         stock_ref = dict(path='current-stock.json')
@@ -67,10 +67,11 @@ class BodyPresentationBridgeTests(unittest.TestCase):
               patch.object(bridge, 'document', side_effect=[(body_ref, published), (stock_ref, stock)]),
               patch.object(bridge, 'pin_demo', return_value=output),
               patch.object(bridge, 'retire') as remove):
-            produced, receipts = bridge.rebuild_stock(source, plan, out)
+            produced, receipts = bridge.rebuild_stock(source, plan, out, rebuild_timing=True)
         self.assertEqual(produced, output)
         self.assertEqual(receipts, dict(body=body_ref, stock_inspect=stock_ref))
-        replay.assert_called_once_with(source, plan['body_plan'], body_plan, out/'body', checkpoint_only=True)
+        replay.assert_called_once_with(source, plan['body_plan'], body_plan, out/'body',
+                                       checkpoint_only=True, rebuild_timing=True)
         args, = inspect.call_args.args
         self.assertEqual(args[args.index('--publication')+1], published['body_publication']['path'])
         remove.assert_called_once_with(Path(checkpoint['path']), out)

@@ -70,7 +70,7 @@ def checked_inputs(source, plan_ref, render_ref):
     return plan, stages, marker
 
 
-def rebuild_stock(source, plan, out):
+def rebuild_stock(source, plan, out, *, rebuild_timing=False):
     lineage = read_retained(plan['lineage'])
     body_plan = read_retained(plan['body_plan'])
     prior = read_retained(lineage['steps'][0]['receipt'])
@@ -78,9 +78,11 @@ def rebuild_stock(source, plan, out):
     controls = prior['native_proofs']
     for ref in (*controls, stock_plan['census'], lineage['rebuilt_body']):
         read_retained(ref)
-    receipt, checkpoint = body.replay(source, plan['body_plan'], body_plan, out/'body', checkpoint_only=True)
+    receipt, checkpoint = body.replay(source, plan['body_plan'], body_plan, out/'body',
+                                      checkpoint_only=True, rebuild_timing=rebuild_timing)
     body_ref, published = document(receipt)
     io.require(published['schema'] == 'current-body-checkpoint.v1' and published['source'] == source
+               and published['timing_regenerated'] is rebuild_timing
                and published['output'] == checkpoint and same_demo(checkpoint, prior['receiver']),
                'Fresh body checkpoint differs from the reviewed stock-inspect receiver')
     stock_inspect.main(['--census', stock_plan['census']['path'], '--regenerated-chain', lineage['rebuilt_body']['path'],
@@ -143,7 +145,7 @@ def apply_rifle(receiver, expected, schedule_ref, original_schedule, out):
     return output, dict(schedule=schedule_ref, changed_packets=changed)
 
 
-def rebuild(source, plan_ref, render_ref, out):
+def rebuild(source, plan_ref, render_ref, out, *, rebuild_timing=False):
     fresh_directory(out)
     plan, stages, marker = checked_inputs(source, plan_ref, render_ref)
     first, reverse, bank, mask = stages
@@ -155,16 +157,17 @@ def rebuild(source, plan_ref, render_ref, out):
         ('rifle-bank', apply_rifle, (bank, plan['rifle_bank_schedule'], bank['schedule'])),
         ('rifle-mask', apply_rifle, (mask, plan['rifle_mask_schedule'], mask['emitted_schedule'])),
     )
+    fresh_body = plan['schema'] == BODY_SCHEMA
+    io.require(fresh_body or not rebuild_timing, 'Source timing regeneration requires a body rebuild plan')
     out.mkdir()
     inputs = [out/role/'candidate.dem' for role, _, _ in steps]
-    fresh_body = plan['schema'] == BODY_SCHEMA
     if fresh_body:
         inputs.extend((out/'body/body/candidate.dem', out/'stock-inspect/candidate.dem'))
     render_output = out/'render-gate/candidate.dem'
     completed = False
     try:
         if fresh_body:
-            receiver, upstream = rebuild_stock(source, plan, out)
+            receiver, upstream = rebuild_stock(source, plan, out, rebuild_timing=rebuild_timing)
             refs = (plan['body_plan'], *upstream.values())
         else:
             receiver = plan['stock_input']

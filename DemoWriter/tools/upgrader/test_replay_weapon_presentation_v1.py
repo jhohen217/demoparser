@@ -75,6 +75,15 @@ class WeaponPresentationChainTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'omits or changes required samples'):
                 chain.checked_hud_scope(source, self.plan['hud_plan'], full=True)
 
+    def test_timing_regeneration_requires_a_body_rebuild_plan(self):
+        with (patch.object(chain, 'fresh_directory'),
+              patch.object(chain.io, 'pin'),
+              patch.object(chain, 'checked_inputs', return_value=(None, None)),
+              patch.object(chain, 'native_evidence') as native,
+              self.assertRaisesRegex(ValueError, 'Source timing regeneration requires a body rebuild plan')):
+            chain.replay(self.source, {}, self.plan, Path('unused'), rebuild_timing=True)
+        native.assert_not_called()
+
 
 if __name__ == '__main__':
     unittest.main()

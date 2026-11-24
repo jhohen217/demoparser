@@ -77,13 +77,17 @@ def native_evidence(output, plan):
     return playback, result
 
 
-def replay(source, plan_ref, plan, out):
+def replay(source, plan_ref, plan, out, *, rebuild_timing=False):
     fresh_directory(out)
     producer = io.pin(__file__)
     draw, mesh = checked_inputs(source, plan)
     bridge_plan = plan.get('body_bridge')
+    io.require(bridge_plan is not None or not rebuild_timing,
+               'Source timing regeneration requires a body rebuild plan')
     if bridge_plan is not None:
-        bridge.checked_inputs(source, bridge_plan, plan['render_gate'])
+        checked, _, _ = bridge.checked_inputs(source, bridge_plan, plan['render_gate'])
+        io.require(checked['schema'] == bridge.BODY_SCHEMA or not rebuild_timing,
+                   'Source timing regeneration requires a body rebuild plan')
     current = plan.get('current_client')
     published = plan if current is None else current
     hud_profile = checked_hud_scope(source, published['hud_plan'], full=current is not None)
@@ -121,7 +125,8 @@ def replay(source, plan_ref, plan, out):
         gate_ref = plan['render_gate']
         bridge_receipt = None
         if bridge_plan is not None:
-            bridge_receipt, gate_ref, output = bridge.rebuild(source, bridge_plan, gate_ref, out/'body-bridge')
+            bridge_receipt, gate_ref, output = bridge.rebuild(source, bridge_plan, gate_ref, out/'body-bridge',
+                                                             rebuild_timing=rebuild_timing)
             io.require(output['path'] == str(render_demo) and same_demo(output, draw['input']),
                        'Rebuilt body bridge differs from the reviewed draw receiver')
             refs += [bridge_plan, bridge_receipt, gate_ref]
@@ -184,11 +189,13 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument('demo', type=Path, help='Original 14055/10231 Nuke demo')
     parser.add_argument('--weapon-presentation', required=True, type=Path, metavar='PLAN')
+    parser.add_argument('--regenerate-timing', action='store_true',
+                        help='Regenerate original weapon timing before rebuilding the full-match body and presentation')
     parser.add_argument('--out', required=True, type=Path)
     args = parser.parse_args(argv)
     try:
         plan_ref, plan = document(args.weapon_presentation)
-        receipt, output = replay(pin_demo(args.demo), plan_ref, plan, args.out)
+        receipt, output = replay(pin_demo(args.demo), plan_ref, plan, args.out, rebuild_timing=args.regenerate_timing)
     except (KeyError, OSError, ValueError, subprocess.SubprocessError) as error:
         parser.exit(1, f'Weapon presentation build failed: {error}\n')
     print(json.dumps(dict(receipt=receipt, output=output)))
