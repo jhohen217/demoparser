@@ -14,6 +14,7 @@ import struct
 import subprocess
 
 from .build_legacy_opening_idle_pilot_v1 import transient_bounds,return_bound
+from .build_viewmodel_draw_timing_v1 import f32
 from .current_capture_2000938 import destination_dockcase_v1 as io
 from .current_graph_resource_bank_v1 import ResourceBank
 from .demo_file_io_v1 import pin_demo
@@ -25,6 +26,7 @@ from . import legacy_ak_draw_drop_v1 as ak_draw_drop
 from . import legacy_awp_scope_return_v1 as awp_scope_return
 from . import legacy_clipped_ak_deploy_v1 as clipped_ak_deploy
 from . import legacy_clipped_knife_attack_v1 as clipped_knife_attack
+from . import legacy_clipped_knife_deploy_v1 as clipped_knife_deploy
 from . import legacy_clipped_awp_scope_v1 as clipped_awp_scope
 from . import legacy_action_return_switch_v1 as action_return_switch
 from . import legacy_deleted_grenade_switch_v1 as deleted_grenade_switch
@@ -154,7 +156,9 @@ def trace_producer_matches(ref):
         sha256='4E0D77E7C95053C6AAECE67051BE6E5A9A3A974CEB294ED162B3F93C0E74564D')
     before_clock_reference=dict(current,bytes=77820,
         sha256='B30C6B19BD4DF660EA756C607C287228DD090E1DE10DD526E632F0F05C74F5CB')
-    return ref in (current,before_clock_reference,before_calibration_rebind,before_legacy_rebind,before_knife_drops,before_hand_switches,before_opening_equips,before_map_routing,before_ssg08,before_economy_opening,before_armored_contacts,
+    before_clipped_knife_deploy=dict(current,bytes=79637,
+        sha256='935F372945523BBA16B733DEC99C86975C456277D0D86288E4EA9ABF501FBA69')
+    return ref in (current,before_clipped_knife_deploy,before_clock_reference,before_calibration_rebind,before_legacy_rebind,before_knife_drops,before_hand_switches,before_opening_equips,before_map_routing,before_ssg08,before_economy_opening,before_armored_contacts,
                    before_proof_driven_contacts,before_primary_attacks,before_legacy_knife_clocks,
                    before_glock_timing,before_draw_reload,before_shared_draw_reload,before_aug_scope,
                    before_burst_redraw,before_ak_drop_he_reload,before_knife_contacts,before_knife_idle_switches,
@@ -374,6 +378,7 @@ def main(argv=None, *, checked_legacy_trace=None):
     round_replacements=[]
     clipped_ak_deploys=[]
     clipped_knife_attacks=[]
+    clipped_knife_deploys=[]
     clipped_awp_scopes=[]
     spawn_profile_ref, spawn_profile = opening_profile(bank) if 0 in signals['checkpoints'] or args.economy_opening_evidence else (None,None)
     economy_ref = None
@@ -445,6 +450,8 @@ def main(argv=None, *, checked_legacy_trace=None):
             ownership_verified=True,full_generation_verified=True))
         return ready_gun_seed(opening,server_tick=signals['origin']+tick,interval=signals['interval'],
             allow_scope=scope_allowed(weapon),**ready_cache[weapon])
+    if clip_opening:
+        sequence_type = clipped_knife_deploy.with_clipped_knife_draw(sequence_type)
     for entry,actor_data in loaded:
         actor=entry['actor'];wire=actor['pawn_wire'];identity=(actor['pawn'],pawn_class,wire>>14)
         if args.only_pawn is not None and actor['pawn']!=args.only_pawn:continue
@@ -618,11 +625,19 @@ def main(argv=None, *, checked_legacy_trace=None):
                         and not (action or scope_input or placement)
                         and fields.get('m_hOwnerEntity')==fields.get('m_hParent')==wire):
                     knife_start=clipped_knife_attack.secondary_miss_start(fields,server_tick=signals['origin']+tick)
+                knife_deploy_start = None
+                if (not reason and clip_opening and tick == first and weapon == clipped_knife_deploy.WEAPON
+                        and not matches and not (action or scope_input or placement) and hold['start'] == tick
+                        and hold['begin_kind'] == 'opening_state' and not hold['draw_intent_observed']
+                        and hold['handle'] == state['handle'] and hold['weapon_generation']
+                        and hold['weapon_generation']['checkpoint'] and hold['weapon_generation']['tick'] == tick):
+                    knife_deploy_start = clipped_knife_deploy.deploy_start(state, pawn_wire=wire,
+                        server_tick=signals['origin']+tick, interval=signals['interval'])
                 if opening_knife is not None and (changed or action is not None):
                     opening_knife=None
                 if reason:sequence=None;opening_deploy=None;opening_knife=None;status='gap'
                 elif sequence is None and kind in ('knife','grenade','c4') and not (
-                    opening_knife is not None or knife_start is not None or opening_draw
+                    opening_knife is not None or knife_start is not None or knife_deploy_start is not None or opening_draw
                     or tick==hold['start'] and hold['draw_intent_observed'] or action in INTENT_STATES
                     and previous is not None and previous['handle']==state['handle'] or action=='grenade_charge'
                     and previous is not None and previous['handle']==state['handle']):
@@ -684,6 +699,11 @@ def main(argv=None, *, checked_legacy_trace=None):
                                         ammo=fields.get('m_iClip1'),seed='draw' if warm==draw_tick else None,
                                         server_tick=signals['origin']+warm)
                                 seed='draw' if draw_tick==tick else None
+                            elif knife_deploy_start is not None:
+                                sequence = new_sequence()
+                                sequence.clipped_knife_draw = knife_deploy_start, server_tick
+                                seed = 'draw'
+                                opening_timestamp = f32(knife_deploy_start * signals['interval'])
                             elif kind=='knife' and action in INTENT_STATES and previous is not None and previous['handle']==state['handle']:
                                 seed='knife_attack'
                             elif kind=='grenade' and action=='grenade_charge' and previous is not None and previous['handle']==state['handle']:
@@ -772,6 +792,10 @@ def main(argv=None, *, checked_legacy_trace=None):
                                 round_unqualified=first_round_draw.mode is None
                         if row['gameplay_state'] is None:raise ValueError('Gameplay stage is not source-qualified')
                         status='built_pending_native'
+                        if knife_deploy_start is not None:
+                            clipped_knife_deploys.append(dict(pawn=actor['pawn'], handle=state['handle'],
+                                observed_label=tick, start_server_tick=knife_deploy_start,
+                                observation_server_tick=server_tick, timestamp=opening_timestamp))
                         if round_unqualified or (seed=='draw' and not hand_redraw and previous and previous['handle']!=0xffffff and row['outgoing_mode'] is None):
                             status='gap';reason='unknown_outgoing_context'
                     except (ValueError,KeyError) as error:
@@ -1042,6 +1066,9 @@ def main(argv=None, *, checked_legacy_trace=None):
         result['round_replacements'] = round_replacements
         result['clipped_ak_deploys'] = clipped_ak_deploys
         result['clipped_knife_attacks'] = clipped_knife_attacks
+        if clipped_knife_deploys:
+            result['clipped_knife_deploys'] = clipped_knife_deploys
+            result['clock_sources'].append(io.pin(clipped_knife_deploy.__file__))
         result['clipped_awp_scopes'] = clipped_awp_scopes
         result['knife_idle_switches'] = knife_idle_switches
         result['flash_cancel_switches'] = flash_cancel_switches

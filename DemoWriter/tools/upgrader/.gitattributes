@@ -619,6 +619,7 @@ legacy_action_return_switch_v1.py text eol=lf
 legacy_deleted_grenade_switch_v1.py text eol=lf
 legacy_deleted_idle_switch_v1.py text eol=lf
 legacy_clipped_knife_attack_v1.py text eol=lf
+legacy_clipped_knife_deploy_v1.py text eol=lf
 legacy_reload_drop_switch_v1.py text eol=lf
 legacy_knife_c4_switch_v1.py text eol=lf
 legacy_pin_cancel_switch_v1.py text eol=lf
