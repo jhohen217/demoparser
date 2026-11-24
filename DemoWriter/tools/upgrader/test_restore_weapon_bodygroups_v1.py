@@ -1,6 +1,7 @@
 import unittest
+from unittest.mock import patch
 
-from .restore_weapon_bodygroups_v1 import ABSENT, choices_at, plan_repairs
+from .restore_weapon_bodygroups_v1 import ABSENT, choices_at, creates, discover_repairs, plan_repairs
 
 
 class WeaponBodygroupPublicationTests(unittest.TestCase):
@@ -30,6 +31,39 @@ class WeaponBodygroupPublicationTests(unittest.TestCase):
         self.assertIsNone(choices_at({path: ABSENT, (*path, 0): ABSENT}, path))
         self.assertEqual(choices_at({path: 'U32(0)', (*path, 0): ABSENT}, path), ())
         self.assertEqual(choices_at({path: 'U32(1)', (*path, 0): 'I32(0)', (*path, 1): ABSENT}, path), (0,))
+
+    def test_discovery_skips_a_lifetime_with_an_unmatched_checkpoint(self):
+        selected = (370, 0, 13)
+        incomplete = (407, 1, 438)
+        calibrated = ('CAK47', 7, 1234, 0, 1)
+        other_paint = ('CAK47', 7, 1234, 8, 1)
+        rows = {(10, 7, 1, selected): (calibrated, None),
+                (11, 13, 2, selected): (calibrated, (0,)),
+                (12, 7, 3, incomplete): (calibrated, None),
+                (13, 13, 4, incomplete): (other_paint, None)}
+        chosen, gaps = discover_repairs(rows, {calibrated: (0,)})
+        self.assertEqual(set(chosen), {(10, 7, 1, selected), (11, 13, 2, selected)})
+        self.assertEqual(gaps, [dict(actor=incomplete, missing_copies=2, unmatched=[((13, 13, 4), other_paint)])])
+
+    def test_discovery_filters_later_class_reuse_from_lifecycle_report(self):
+        good = dict(kind='create_or_reenter', raw_decoder_class_name='CAK47', entity=370, serial=13,
+                    class_id=0, identity_conflict=False, tick=900, frame_command=7, frame_ordinal=100)
+        reused = dict(good, raw_decoder_class_name='CBaseModelEntity', serial=14, class_id=3,
+                      tick=901, frame_ordinal=101)
+        report = dict(schema='ordered-entity-lifecycle-class-DATA.v1', class_name='CAK47', entries=[good, reused])
+        excluded = []
+        with patch('tools.upgrader.restore_weapon_bodygroups_v1.inspect', return_value=report):
+            actual = creates({}, {}, [], discover={'CAK47'}, exclusions=excluded)
+        self.assertEqual(actual, {(100, 7, 900, (370, 0, 13)): 'CAK47'})
+        self.assertEqual(excluded, [])
+
+    def test_discovery_refuses_conflicting_values_on_same_tick_create_copies(self):
+        actor = (370, 0, 13)
+        asset = ('CAK47', 7, 1234, 0, 1)
+        rows = {(100, 7, 900, actor): (asset, (1,)), (101, 13, 900, actor): (asset, None)}
+        chosen, gaps = discover_repairs(rows, {asset: (0,)})
+        self.assertEqual(chosen, {})
+        self.assertEqual(gaps, [dict(actor=actor, missing_copies=1, conflicting_create_ticks=[900])])
 
 
 if __name__ == '__main__':
