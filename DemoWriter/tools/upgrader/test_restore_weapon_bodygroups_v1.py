@@ -109,6 +109,24 @@ class WeaponBodygroupPublicationTests(unittest.TestCase):
         ])
         self.assertEqual(build.call_args.kwargs, {'discover': True, 'legacy_models': [], 'economy_knives': []})
 
+    def test_cli_reuses_a_complete_calibration_and_pins_its_controls(self):
+        args = ['original.dem', '--receiver', 'receiver.dem', '--out', 'fresh', '--discover',
+                '--calibration-receipt', 'calibration.json',
+                '--sample-from', 'knife.dem', 'CKnife:476:23:519']
+        ref = dict(path='calibration.json', sha256='calibration', bytes=100)
+        control = dict(path='first.dem', sha256='control', bytes=200)
+        receipt = dict(schema='weapon-bodygroups-upgrade.v1', discovery=True, unmatched=[], excluded_creates=[],
+                       physical_creates_checked=1, authored_legacy_models={}, economy_knife_catalog=None,
+                       calibration_inputs=[dict(demo=control, samples=[['CAK47', 370, 13, 900]])])
+        with (patch('tools.upgrader.restore_weapon_bodygroups_v1.document', return_value=(ref, receipt)),
+              patch('tools.upgrader.restore_weapon_bodygroups_v1.pin_demo', return_value=control),
+              patch('tools.upgrader.restore_weapon_bodygroups_v1.build', return_value=({}, {})) as build,
+              redirect_stdout(StringIO())):
+            self.assertEqual(main(args), 0)
+        self.assertEqual(build.call_args.args[2], [(Path('first.dem'), [('CAK47', 370, 13, 900)]),
+                                                   (Path('knife.dem').resolve(), [('CKnife', 476, 23, 519)])])
+        self.assertEqual(build.call_args.kwargs['calibration_receipt'], ref)
+
 
 if __name__ == '__main__':
     unittest.main()

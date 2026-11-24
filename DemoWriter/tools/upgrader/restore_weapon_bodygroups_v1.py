@@ -22,6 +22,7 @@ from .dockcase_output_path_v1 import fresh_directory
 from .external_cs2_upgrader_v1 import event_rows, legacy_build, read_header, recorded_map
 from .extract_legacy_action_intents_v1 import serializer_paths
 from .installed_item_models_v1 import item_models
+from .numeric_report_io_v1 import document
 from .restore_movement_render_gate_v1 import inspect, reviewed_tools
 from .stream_entity_audit_v1 import read_json_lines, run, write_query_groups
 
@@ -262,7 +263,7 @@ def discover_repairs(states, calibration):
 
 
 def build(source_path, receiver_path, control_sources, targets, directory, *, discover=False, legacy_models=(),
-          economy_knives=()):
+          economy_knives=(), calibration_receipt=None):
     directory = fresh_directory(directory)
     producer = io.pin(__file__)
     samples = [sample for _, selections in control_sources for sample in selections]
@@ -343,6 +344,9 @@ def build(source_path, receiver_path, control_sources, targets, directory, *, di
         knife_choices = economy_knife_choices(before, calibration, knife_items)
         calibration.update(authored | knife_choices)
         chosen, gaps = discover_repairs(before, calibration) if discover else (before, [])
+        if calibration_receipt is not None:
+            io.require(not gaps and not exclusions and len(chosen) == len(target_cells) > 0,
+                       f'Incomplete weapon presentation inventory: {gaps}, excluded creates: {exclusions}')
         chosen_classes = {target_cells[cell] for cell in chosen}
         missing = chosen_classes - vectors.keys()
         edit_input, schema_info = receiver_path, None
@@ -380,6 +384,10 @@ def build(source_path, receiver_path, control_sources, targets, directory, *, di
             output = receiver
         io.require(all(pin_demo(ref['path']) == ref for ref in (source, receiver, output, *(ref for ref, _ in controls)))
                    and all(io.pin(ref['path']) == ref for ref in (producer, *tools.values())), 'Input, tool or output changed')
+        calibration_lineage = {}
+        if calibration_receipt is not None:
+            io.require(io.pin(calibration_receipt['path']) == calibration_receipt, 'Calibration receipt changed')
+            calibration_lineage['calibration_receipt'] = calibration_receipt
         receipt = dump(directory / 'upgrade-receipt.json', dict(schema='weapon-bodygroups-upgrade.v1',
                        producer=producer, source=source, input=receiver, output=output,
                        control=controls[0][0] if len(controls) == 1 else None,
@@ -395,7 +403,8 @@ def build(source_path, receiver_path, control_sources, targets, directory, *, di
                        changed_frames=frames, physical_creates_checked=len(target_cells), events_preserved=len(events),
                        choices=[dict(packet=cell[:3], actor=cell[3], asset=key, previous=before[cell][1], value=value)
                                 for cell, (key, value) in expected.items()],
-                       native_pose_qualified=False, conversion_qualified=False, promoted=False))
+                       native_pose_qualified=False, conversion_qualified=False, promoted=False,
+                       **calibration_lineage))
         ready = True
         return receipt, output
     finally:
@@ -417,6 +426,8 @@ def main(argv=None):
     parser.add_argument('--sample', action='append', default=[], type=lambda raw: selection(raw, sample=True))
     parser.add_argument('--sample-from', action='append', nargs=2, default=[], metavar=('DEMO', 'CREATE'),
                         help='Add CLASS:ENTITY:SERIAL:CREATE_TICK from an additional recorded demo')
+    parser.add_argument('--calibration-receipt', type=Path,
+                        help='Reuse checked calibration and refuse gaps in the discovered weapon classes')
     parser.add_argument('--authored-legacy-model', action='append', default=[], metavar='MODEL',
                         help='Check installed model groups for a legacy mesh with a matching HD control')
     parser.add_argument('--economy-knife-item', action='append', default=[], type=int, metavar='ITEM',
@@ -425,13 +436,32 @@ def main(argv=None):
     try:
         io.require(bool(args.control) == bool(args.sample), '--control and --sample must be used together')
         controls = defaultdict(list)
+        calibration = {}
+        if args.calibration_receipt is not None:
+            io.require(args.discover, '--calibration-receipt requires --discover')
+            ref, prior = document(args.calibration_receipt)
+            io.require(prior['schema'] == 'weapon-bodygroups-upgrade.v1' and prior['discovery'] is True
+                       and not prior['unmatched'] and not prior['excluded_creates']
+                       and prior['physical_creates_checked'] > 0 and prior['calibration_inputs'],
+                       'Complete weapon bodygroup calibration receipt required')
+            for entry in prior['calibration_inputs']:
+                recorded = entry['demo']
+                path = Path(recorded['path'])
+                io.require(pin_demo(path) == recorded, 'A recorded calibration demo changed')
+                controls[path].extend(tuple(sample) for sample in entry['samples'])
+            args.authored_legacy_model = sorted(set(args.authored_legacy_model) |
+                                                {row['path'] for row in prior['authored_legacy_models'].values()})
+            args.economy_knife_item = sorted(set(args.economy_knife_item) |
+                                           {row['item_def_index'] for row in
+                                            (prior['economy_knife_catalog'] or {}).get('items', [])})
+            calibration['calibration_receipt'] = ref
         if args.control:
             controls[args.control.resolve()].extend(args.sample)
         for path, sample in args.sample_from:
             controls[Path(path).resolve()].append(selection(sample, sample=True))
         receipt, output = build(args.demo, args.receiver, list(controls.items()), args.target, args.out,
                                 discover=args.discover, legacy_models=args.authored_legacy_model,
-                                economy_knives=args.economy_knife_item)
+                                economy_knives=args.economy_knife_item, **calibration)
     except (ValueError, KeyError, OSError, argparse.ArgumentTypeError, subprocess.SubprocessError) as error:
         parser.exit(1, f'Weapon bodygroup stage failed: {error}\n')
     print(json.dumps(dict(receipt=receipt, output=output)))
