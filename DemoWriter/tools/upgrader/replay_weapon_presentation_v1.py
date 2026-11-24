@@ -68,12 +68,15 @@ def checked_inputs(source, plan):
     return draw, mesh
 
 
-def native_evidence(output, plan):
+def native_evidence(output, plan, *, mesh=None):
     playback = checked_playback(output, Path(plan['playback']['path']), Path(plan['seek_plan']['path']))
     result = hud.audit(Path(output['path']), Path(plan['native_hud']['path']), Path(plan['hud_plan']['path']))
     io.require(playback['report'] == plan['playback'] and playback['plan'] == plan['seek_plan']
                and result['native'] == plan['native_hud'] and result['plan'] == plan['hud_plan']
                and result['passed'], 'Native playback and first-person HUD evidence must pass on the same bytes')
+    if mesh is not None:
+        cases = read_retained(result['plan'])['cases']
+        result['inventory'] = hud.inventory_coverage(cases, mesh)
     return playback, result
 
 
@@ -100,7 +103,7 @@ def replay(source, plan_ref, plan, out, *, rebuild_timing=False):
     else:
         target = mesh['output']
         refs.extend(plan[name] for name in sorted(PLAN_FIELDS - BUILD_FIELDS))
-    playback, hud_report = native_evidence(target, published)
+    playback, hud_report = native_evidence(target, published, mesh=mesh if current is not None else None)
     if current is not None:
         io.require(trial['header_protocol'] == complete.target_protocol(playback['steam_inf']),
                    'Final demo protocol differs from the installed client')

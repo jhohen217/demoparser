@@ -2,6 +2,7 @@ from pathlib import Path
 import unittest
 from unittest.mock import patch
 
+from ..source2_resource_id import resource_id
 from . import replay_weapon_presentation_v1 as chain
 
 
@@ -50,6 +51,23 @@ class WeaponPresentationChainTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, 'first-person HUD evidence must pass'):
                     chain.native_evidence(self.records['bodygroups.json']['output'], self.plan)
         audit.assert_called_once_with(Path('output.dem'), Path('native_hud.json'), Path('hud_plan.json'))
+
+    def test_current_native_gate_checks_published_weapon_inventory(self):
+        playback = dict(report=self.plan['playback'], plan=self.plan['seek_plan'])
+        result = dict(native=self.plan['native_hud'], plan=self.plan['hud_plan'], passed=True)
+        mesh = self.records['bodygroups.json']
+        cases = [{'item': 60, 'model': 'weapon_m4a1_silencer.vmdl'}]
+        mesh['choices'] = [dict(asset=['CWeaponM4A1', 60, resource_id(cases[0]['model']), 0, 1], value=[0])]
+        mesh['physical_creates_checked'] = 1
+        with (patch.object(chain, 'checked_playback', return_value=playback),
+              patch.object(chain.hud, 'audit', return_value=result),
+              patch.object(chain, 'read_retained', return_value={'cases': cases})):
+            _, proof = chain.native_evidence(mesh['output'], self.plan, mesh=mesh)
+            self.assertEqual(proof['inventory'], dict(weapon_classes=1, item_models=1, physical_creates=1))
+            mesh['choices'].append(dict(asset=['CAK47', 7, resource_id('weapon_ak47.vmdl'), 0, 1], value=[0]))
+            mesh['physical_creates_checked'] = 2
+            with self.assertRaisesRegex(ValueError, 'First-person plan omits inventory.+CAK47'):
+                chain.native_evidence(mesh['output'], self.plan, mesh=mesh)
 
     def test_native_plan_must_preserve_every_reviewed_regression_sample(self):
         source_sha, profile_path = next(iter(chain.HUD_REGRESSION_PROFILES.items()))
