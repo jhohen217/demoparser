@@ -41,14 +41,21 @@ class AimEventInputs:
             io.require(type(seconds)in(int,float)and math.isfinite(seconds)and 0<seconds<=60,
                        'Finite timed hand-disable deployment rule required')
 
-    def derive(self,action_id,samples):
+    def derive(self,action_id,samples,*,active_deploy_clip=None):
         io.require(type(action_id)is str and len(action_id)<=128 and '\0'not in action_id,
                    'Explicit bounded source action ID required')
         io.require(type(samples)is list and 0<len(samples)<=64,'Bound exact evaluated sampler list required')
+        if active_deploy_clip is not None:
+            io.require(action_id == 'action_deploy' and type(active_deploy_clip) is str
+                       and active_deploy_clip in self.deploy,
+                       'Explicit active deployment clip must be bound to the graph')
+        active_phases = set()
         active_events=[];disabling=False;ending=False
         for name,raw_time in samples:
             io.require(name in self.clips and type(raw_time)is int and 0<=raw_time<=65535,
                        'Bound known clip and normalized sampler time required')
+            if name == active_deploy_clip:
+                active_phases.add(raw_time)
             if raw_time==65535:continue
             phase=f32(raw_time/65535)
             if name in self.deploy:
@@ -58,6 +65,10 @@ class AimEventInputs:
                 if not start<=phase<end:continue
                 active_events.append(dict(clip=name,event=event,phase=phase))
                 disabling|=event=='WPN_DISABLE_HAND_IK'
-                ending|=event=='WPN_IK_ACTION_ENDING'
-        return dict(hand_enabled=not disabling,action_active=action_id in ACTION_BLEND_IDS and not ending,
+                if active_deploy_clip is None or name == active_deploy_clip:
+                    ending |= event == 'WPN_IK_ACTION_ENDING'
+        if active_deploy_clip is not None:
+            io.require(len(active_phases) == 1, 'One evaluated phase for the active deployment clip required')
+        completed = active_phases == {65535}
+        return dict(hand_enabled=not disabling,action_active=action_id in ACTION_BLEND_IDS and not ending and not completed,
                     action_ending=ending,active_events=active_events)

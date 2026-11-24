@@ -35,5 +35,36 @@ class AimEventsTests(unittest.TestCase):
         for value in (-1,65536,1000.,True):
             with self.assertRaises(ValueError):model.derive('action_reload',[(name,value)])
 
+    def test_outgoing_draw_does_not_end_the_new_weapon_deploy(self):
+        outgoing = 'animation/anims/world/outgoing.vnmclip_c'
+        held = 'animation/anims/world/held.vnmclip_c'
+        metadata = {name:clip(.5) for name in (held, outgoing)}
+        for value in metadata.values():
+            value['m_events'][0]['m_ID'] = 'WPN_IK_ACTION_ENDING'
+        rules = dict(schema='body-deploy-event-rules.v1',
+                     clips={name:dict(disable_until_seconds=.3) for name in metadata})
+        model = AimEventInputs(metadata, rules)
+
+        samples = [(outgoing, 40000), (held, 1000), (held, 1000)]
+        resolved = model.derive('action_deploy', samples, active_deploy_clip=held)
+        self.assertTrue(resolved['action_active'])
+        self.assertFalse(resolved['action_ending'])
+        self.assertFalse(resolved['hand_enabled'])
+        self.assertEqual([event['clip'] for event in resolved['active_events']], [outgoing])
+        self.assertFalse(model.derive('action_deploy', samples)['action_active'])
+
+        ending = model.derive('action_deploy', [(held, 40000)], active_deploy_clip=held)
+        self.assertTrue(ending['action_ending'])
+        self.assertFalse(ending['action_active'])
+        completed = model.derive('action_deploy', [(held, 65535)], active_deploy_clip=held)
+        self.assertFalse(completed['action_active'])
+        for action, samples in (
+            ('action_reload', [(held, 1000)]),
+            ('action_deploy', [(outgoing, 1000)]),
+            ('action_deploy', [(held, 1000), (held, 2000)]),
+        ):
+            with self.subTest(action=action, samples=samples), self.assertRaises(ValueError):
+                model.derive(action, samples, active_deploy_clip=held)
+
 
 if __name__=='__main__':unittest.main()
