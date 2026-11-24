@@ -7,6 +7,7 @@ import subprocess
 
 from . import audit_weapon_hud_regression_v1 as hud
 from . import complete_weapon_presentation_v1 as complete
+from . import replay_body_presentation_bridge_v1 as bridge
 from . import restore_settled_draw_carry_v1 as draw_carry
 from . import restore_weapon_bodygroups_v1 as bodygroups
 from . import validate_light_probe_binding_v1 as light_probes
@@ -22,6 +23,7 @@ from .replay_current_body_chain_v1 import read_retained, same_demo
 
 SCHEMA = 'verified-weapon-presentation-chain.v1'
 CURRENT_SCHEMA = 'verified-weapon-presentation-chain.v2'
+BRIDGE_SCHEMA = 'verified-weapon-presentation-chain.v3'
 BUILD_FIELDS = {'render_gate', 'draw_carry', 'bodygroups'}
 PLAN_FIELDS = BUILD_FIELDS | {'playback', 'seek_plan', 'native_hud', 'hud_plan'}
 HUD_REGRESSION_PROFILES = {
@@ -46,8 +48,9 @@ def checked_hud_scope(source, plan_ref, *, full=False):
 
 def checked_inputs(source, plan):
     schema = plan.get('schema')
-    fields = BUILD_FIELDS | {'current_client'} if schema == CURRENT_SCHEMA else PLAN_FIELDS
-    io.require(schema in (SCHEMA, CURRENT_SCHEMA) and plan.keys() == fields | {'schema'},
+    fields = {SCHEMA: PLAN_FIELDS, CURRENT_SCHEMA: BUILD_FIELDS | {'current_client'},
+              BRIDGE_SCHEMA: BUILD_FIELDS | {'current_client', 'body_bridge'}}
+    io.require(schema in fields and plan.keys() == fields[schema] | {'schema'},
                'Verified weapon presentation chain required')
     gate, draw, mesh = (read_retained(plan[name]) for name in ('render_gate', 'draw_carry', 'bodygroups'))
     io.require(gate['schema'] == 'movement-render-gate-upgrade.v1'
@@ -78,6 +81,9 @@ def replay(source, plan_ref, plan, out):
     fresh_directory(out)
     producer = io.pin(__file__)
     draw, mesh = checked_inputs(source, plan)
+    bridge_plan = plan.get('body_bridge')
+    if bridge_plan is not None:
+        bridge.checked_inputs(source, bridge_plan, plan['render_gate'])
     current = plan.get('current_client')
     published = plan if current is None else current
     hud_profile = checked_hud_scope(source, published['hud_plan'], full=current is not None)
@@ -108,13 +114,23 @@ def replay(source, plan_ref, plan, out):
     draw_dir, mesh_dir = out/'settled-draw', out/'weapon-mesh'
     draw_demo, mesh_demo = draw_dir/'candidate.dem', mesh_dir/'candidate.dem'
     final_dir = out/'current-client'
+    render_demo = out/'body-bridge/render-gate/candidate.dem'
     source_path = Path(source['path'])
     success = False
     try:
+        gate_ref = plan['render_gate']
+        bridge_receipt = None
+        if bridge_plan is not None:
+            bridge_receipt, gate_ref, output = bridge.rebuild(source, bridge_plan, gate_ref, out/'body-bridge')
+            io.require(output['path'] == str(render_demo) and same_demo(output, draw['input']),
+                       'Rebuilt body bridge differs from the reviewed draw receiver')
+            refs += [bridge_plan, bridge_receipt, gate_ref]
         pawn, _, serial = draw['actor']
-        draw_ref, drawn = draw_carry.build(source_path, Path(plan['render_gate']['path']), pawn, serial,
+        draw_ref, drawn = draw_carry.build(source_path, Path(gate_ref['path']), pawn, serial,
                                           draw['witness']['draw_start'] - 1, draw['edit_from'], draw_dir)
         io.require(same_demo(drawn, mesh['input']), 'Rebuilt draw differs from the verified mesh receiver')
+        if bridge_plan is not None:
+            retire(render_demo, out)
         legacy = [row['path'] for row in mesh['authored_legacy_models'].values()]
         knife_items = [row['item_def_index'] for row in (mesh['economy_knife_catalog'] or {}).get('items', [])]
         mesh_ref, output = bodygroups.build(source_path, Path(drawn['path']), controls, (), mesh_dir,
@@ -148,7 +164,8 @@ def replay(source, plan_ref, plan, out):
             retire(mesh_demo, out)
         receipt = dump(out/'upgrade-receipt.json', dict(
             schema='weapon-presentation-upgrade.v1', producer=producer, plan=plan_ref, source=source,
-            input=draw['input'], output=output, settled_draw=draw_ref, weapon_bodygroups=mesh_ref,
+            input=draw['input'], output=output, body_bridge=bridge_receipt,
+            settled_draw=draw_ref, weapon_bodygroups=mesh_ref,
             native_playback=playback, native_weapon_hud=hud_ref, hud_regression_profile=hud_profile,
             light_probe_binding=light_ref, current_client=current_stage,
             events_preserved=mesh['events_preserved'], physical_creates_checked=mesh['physical_creates_checked'],
@@ -158,7 +175,7 @@ def replay(source, plan_ref, plan, out):
         return receipt, output
     finally:
         if not success:
-            for path in (draw_demo, mesh_demo, final_dir/'candidate.dem'):
+            for path in (draw_demo, mesh_demo, final_dir/'candidate.dem', render_demo):
                 if path.is_file():
                     retire(path, out)
 

@@ -1,0 +1,82 @@
+{
+  "schema": "sniper-scope-input-profile.v1",
+  "producer": {
+    "path": "D:\\demoparser\\DemoWriter\\tools\\upgrader\\calibrate_scope_input_v1.py",
+    "bytes": 3888,
+    "sha256": "4F14EE4F655F77F1336A5B842A78CB9336DA29081494979778DF4AA88EF21430"
+  },
+  "client_sha256": "AFE9CF1FFD9770831BEDB0E6FC51E3F217B77358B8B537539BA1A1CD38502493",
+  "calibration_source": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\awp-scope-calibration-2000950-v1\\source-control.dem",
+    "bytes": 681562,
+    "sha256": "B79963A5AA041EBBF6EBFDEB2B67ECDCF22883445CA0D21CF6273E41715F8E38"
+  },
+  "references": [
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\awp-scope-calibration-2000950-v1\\reference-v2-1\\reference.json",
+      "bytes": 147680,
+      "sha256": "3DA636B4F9B89F4B5E04F2879DD0C374F9C9F4218DD34F03B886EBF132C6AEF8"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\awp-scope-calibration-2000950-v1\\reference-v2-2\\reference.json",
+      "bytes": 133824,
+      "sha256": "3BF2DAE93FD5CC71861C08A175A80F72BDBB339657E00CD73FEEACB665FA6664"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\awp-scope-calibration-2000950-v1\\reference-v2-3\\reference.json",
+      "bytes": 128656,
+      "sha256": "FECE1B1F987DBBEB5085B43FFAC0CB24920022BD92E2F7BC3616385B58D0B257"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\awp-scope-calibration-2000950-v1\\reference-v2-4\\reference.json",
+      "bytes": 143719,
+      "sha256": "EF407FE384E9DA325BEA401812C20B1B35CBAFA2D6369B5679A2523A2A26C901"
+    },
+    {
+      "path": "D:\\demoparser\\.scratch\\demo-upgrader\\awp-scope-calibration-2000950-v1\\reference-v2-5\\reference.json",
+      "bytes": 149433,
+      "sha256": "8AFDEAEFFBD210447E5EB3C4D8500591D2A323F0E044A4694B206CB8098A45E8"
+    }
+  ],
+  "calibration_count": 5,
+  "scope_cooldown_seconds": 0.30000001192092896,
+  "observations": [
+    {
+      "tick": 1400,
+      "cooldown_end": 25.22187501192093,
+      "native_state_time": 24.921875,
+      "difference": 0.30000001192092896
+    },
+    {
+      "tick": 1710,
+      "cooldown_end": 30.06562501192093,
+      "native_state_time": 29.765625,
+      "difference": 0.30000001192092896
+    },
+    {
+      "tick": 2020,
+      "cooldown_end": 34.90937501192093,
+      "native_state_time": 34.609375,
+      "difference": 0.30000001192092896
+    },
+    {
+      "tick": 2334,
+      "cooldown_end": 39.81562501192093,
+      "native_state_time": 39.515625,
+      "difference": 0.30000001192092896
+    },
+    {
+      "tick": 2648,
+      "cooldown_end": 44.72187501192093,
+      "native_state_time": 44.421875,
+      "difference": 0.30000001192092896
+    }
+  ],
+  "held_out_validation_required": true,
+  "frames_saved": 0,
+  "held_out_validation": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\awp-scope-calibration-2000950-v1\\held-out-validation.json",
+    "bytes": 1278,
+    "sha256": "D8902C6E4E73844190CDBC2B706174112FDD3805F53462DC88DC6740BA574F8C"
+  }
+}

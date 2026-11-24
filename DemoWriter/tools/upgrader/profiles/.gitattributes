@@ -1,3 +1,7 @@
 # Current-build profiles have literal byte hashes in their readers.
 *_2000945*.json text eol=lf
 *_2000946*.json text eol=lf
+knife_spawn_opening_2000950.json text eol=crlf
+sniper_scope_input_2000950_v1.json text eol=crlf
+weapon_idle_driver_2000948.json text eol=lf
+weapon_idle_driver_2000950.json text eol=crlf

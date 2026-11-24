@@ -6,6 +6,32 @@ from .current_capture_2000938 import destination_dockcase_v1 as io
 from .weapon_model_resources_v1 import read_vpk_entry, vpk_entries
 
 
+def rebind_legacy_viewmodel(trace, source, bank, interval):
+    """Admit a timing rebuild against an exact, previously covered source."""
+    from . import legacy_glock_timing_v1 as legacy
+    from .weapon_idle_driver_v2 import driver_profile
+
+    prior = trace['weapon_idle_driver']
+    current = driver_profile()
+    prior_static, current_static = prior['static_proof'], current['static_proof']
+    _, proof = io.document(current_static['path'])
+    def parameters(driver):
+        return {key: value for key, value in driver.items() if key not in ('client', 'static_proof')}
+
+    io.require(trace['schema'] == 'legacy-built-timing-trace.v1' and trace['source'] == source
+               and trace['full_coverage'] is True and 'glock_burst_subshots' in trace
+               and interval == 1/64 and prior['client']['sha256'] == legacy.CLIENT
+               and trace['item_catalog']['vpk']['sha256'] == legacy.VPK
+               and proof['reference'] == prior_static and proof['reference_client']['sha256'] == legacy.CLIENT
+               and io.pin(current_static['path']) == current_static and io.pin(prior_static['path']) == prior_static
+               and parameters(prior) == parameters(current),
+               'A checked legacy timing trace and matching installed idle driver are required')
+    binding = bind_timing_assets(trace)
+    io.require(binding['method'] == 'payload-sha256' and bank.vpk_ref == binding['installed'],
+               'Legacy viewmodel policies require verified identical installed timing payloads')
+    return binding
+
+
 def bind_timing_assets(trace):
     catalog = trace['item_catalog']
     cached = trace['resource_bank']

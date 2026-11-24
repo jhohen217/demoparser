@@ -1,5 +1,6 @@
 """Close a receiver's animation asset table using installed secondary skeletons."""
 
+from pathlib import Path
 import struct
 
 from bitarray import bitarray
@@ -20,16 +21,20 @@ WEAPON_SKELETON = 'animation/skeletons/weapons/'
 
 def installed_rows(proof):
     vpk = io.GAME / 'csgo/pak01_dir.vpk'
+    installed, data = io.opened(vpk, keep=True)
+    reference = proof['installed_vpk']
     io.require(proof['schema'] == 'r22-installed-secondary-skeleton-rows.v1' and
-               io.pin(vpk) == proof['installed_vpk'], 'Reviewed installed skeleton table required')
-    entries, start = vpk_entries(vpk.read_bytes())
+               Path(reference['path']) == vpk, 'Reviewed installed skeleton table required')
+    entries, start = vpk_entries(data)
     rows = {}
     for row in proof['rows']:
         key = row['key']
         io.require(key.startswith(WEAPON_SKELETON) and key.endswith('.vnmskel') and key not in rows,
                    'Unique installed weapon skeleton path required')
         _, resource = read_vpk_entry(vpk, start, entries[key+'_c'])
-        io.require(resource == row['resource'] and row['matches_legacy'] is True,
+        expected = row['resource']
+        matches = resource == expected if installed == reference else resource['sha256'] == expected['sha256']
+        io.require(matches and row['matches_legacy'] is True,
                    'Installed skeleton resource differs from its verified table entry')
         value = bytes.fromhex(row['userdata_hex'])
         io.require(len(value) >= 12 and value[:4] == b'\1\0\0\0', 'Skeleton bone table required')
@@ -39,7 +44,7 @@ def installed_rows(proof):
                    'Malformed skeleton bone table')
         rows[key] = value
     io.require(len(rows) == proof['total'] == proof['identical'] and rows and
-               io.pin(vpk) == proof['installed_vpk'], 'Incomplete or changed skeleton table')
+               io.pin(vpk) == installed, 'Incomplete or changed skeleton table')
     return rows
 
 

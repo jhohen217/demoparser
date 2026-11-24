@@ -148,7 +148,9 @@ def trace_producer_matches(ref):
         sha256='BE996C6CCB612AAFB8E425A7A7BAB381794A9868142A0EA9AB1922696C365504')
     before_knife_drops=dict(current,bytes=76038,
         sha256='B973630F4E3DFA93735402405FC3B8A5244682FCBE104305A4634A7BFBCC47CE')
-    return ref in (current,before_knife_drops,before_hand_switches,before_opening_equips,before_map_routing,before_ssg08,before_economy_opening,before_armored_contacts,
+    before_legacy_rebind=dict(current,bytes=76202,
+        sha256='DE442752EE0B19B756BA3579B5A000E00ABCC2FB71D516A96600DEE75520E30D')
+    return ref in (current,before_legacy_rebind,before_knife_drops,before_hand_switches,before_opening_equips,before_map_routing,before_ssg08,before_economy_opening,before_armored_contacts,
                    before_proof_driven_contacts,before_primary_attacks,before_legacy_knife_clocks,
                    before_glock_timing,before_draw_reload,before_shared_draw_reload,before_aug_scope,
                    before_burst_redraw,before_ak_drop_he_reload,before_knife_contacts,before_knife_idle_switches,
@@ -217,7 +219,7 @@ def body_action_snapshot(row,status,reason,*,seed,weapon,kind,handle):
                 outgoing_unqualified=partial,source_status=status,source_gap_reason=reason)
 
 
-def main(argv=None):
+def main(argv=None, *, checked_legacy_trace=None):
     p=argparse.ArgumentParser(description=__doc__,allow_abbrev=False)
     for key in ('signals','resource-bank','exporter','vrf-library','out'):p.add_argument('--'+key,type=Path,required=True)
     p.add_argument('--only-pawn',type=int,help='Construct one explicitly selected source pawn')
@@ -273,7 +275,12 @@ def main(argv=None):
             io.require(not primary_profiles.keys() & contact_profiles.keys(), 'Duplicate knife attack evidence')
             primary_profiles.update(contact_profiles)
         sequence_type = primary_sequence_type(sequence_type)
+    legacy_rebind = None
     legacy_viewmodel_supported = reconcile_primary and legacy_glock.supports(bank,signals['interval'])
+    if reconcile_primary and not legacy_viewmodel_supported and checked_legacy_trace:
+        from .timing_asset_binding_v1 import rebind_legacy_viewmodel
+        legacy_rebind = rebind_legacy_viewmodel(checked_legacy_trace, signals['source'], bank, signals['interval'])
+        legacy_viewmodel_supported = True
     glock_subshots = []
     glock_burst_redraws = []
     draw_reloads = []
@@ -961,6 +968,14 @@ def main(argv=None):
         result['clock_sources'].extend(io.pin(Path(__file__).with_name(name)) for name in (
             'legacy_ssg08_timing_policy_v1.py','ssg08_timing_clock_v1.py',
             'compare_ssg08_graph_variants_2000948_v1.py','prove_ssg08_scope_return_2000948_v1.py'))
+    if legacy_rebind:
+        from .timing_asset_binding_v1 import check_binding_unchanged
+        check_binding_unchanged(legacy_rebind)
+        io.require(result['resource_bank']['selected_resource_count']
+                   == checked_legacy_trace['resource_bank']['selected_resource_count'],
+                   'Legacy timing replay selected resources absent from the verified bank')
+        result['legacy_viewmodel_asset_binding'] = legacy_rebind
+        result['clock_sources'].append(io.pin(Path(__file__).with_name('timing_asset_binding_v1.py')))
     if economy_ref:
         io.require(io.pin(economy_ref['path']) == economy_ref, 'Economy opening evidence changed during construction')
         result.update(economy_opening_evidence=economy_ref,economy_opening_candidate_items=sorted(economy_items))

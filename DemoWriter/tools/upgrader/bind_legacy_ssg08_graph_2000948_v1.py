@@ -91,20 +91,28 @@ def main(argv=None):
         io.require(all(operand == intents['extra_tools'][name] for name, operand in (
             ('schema_reader', schema_reader), ('resident_auditor', resident))),
             'Public base binding needs matching source extraction tools')
+    prior_auditor = resident
+    if not Path(resident['path']).is_file() or io.pin(resident['path']) != resident:
+        from .upgrade_weapon_timing_v1 import retained_resident_auditor, reviewed_resident_auditor
+
+        resident = reviewed_resident_auditor()
+        io.require(retained_resident_auditor(prior_auditor, resident), 'Reviewed equivalent resident reader required')
     io.require(build['source'] == intents['source'] == source and
                pin_demo(source['path']) == source and pin_demo(target['path']) == target and
                signals['schema'] == 'legacy-timing-signals.v1' and signals['sparse_roundtrip_exact'] and
                not intents['unresolved_hold_generations'] and signals['controller_conflict_count'] == 0 and
                all(io.pin(p['path']) == p for p in (schema_reader, resident)), 'Checked source and target required')
-    io.require(model['resource'] == MODEL and io.pin(model['vpk']['path']) == model['vpk'] ==
+    vpk = io.GAME/'csgo/pak01_dir.vpk'
+    installed, directory = io.opened(vpk, keep=True)
+    io.require(model['resource'] == MODEL and Path(model['vpk']['path']) == vpk and model['vpk'] ==
                graph['resource_bank']['environment']['vpk'] and
                comparison['results']['legacy-child']['position_response_labels'] and
                not comparison['results']['stock-child']['position_response_labels'],
                'Installed SSG 08 model and verified legacy branch control required')
-    vpk = Path(model['vpk']['path'])
-    entries, data_start = vpk_entries(vpk.read_bytes())
+    entries, data_start = vpk_entries(directory)
     _, payload = read_vpk_entry(vpk, data_start, entries[MODEL])
-    io.require(payload == model['payload'], 'Installed SSG 08 model payload changed')
+    matches = payload == model['payload'] if installed == model['vpk'] else payload['sha256'] == model['payload']['sha256']
+    io.require(matches, 'Installed SSG 08 model payload changed')
     actor, = trace['actors']
     previous_recipes = load(actor['trace'])['recipes']
     original_handle, = {row['handle'] for row in previous_recipes}
@@ -136,12 +144,17 @@ def main(argv=None):
         else:
             rejected.append(row)
     io.require(pin_demo(source['path']) == source and pin_demo(target['path']) == target and
-               io.pin(vpk) == model['vpk'], 'Input changed during graph binding')
-    print(dump(args.out/'bindings.json', dict(schema='legacy-ssg08-dense-graph-bindings.2000948.v1',
+               io.pin(vpk) == installed, 'Input changed during graph binding')
+    result = dict(schema='legacy-ssg08-dense-graph-bindings.2000948.v1',
         producer=io.pin(__file__), signals=signal_ref, source=source, target=target, base_build=base_ref,
         motion_clock_evidence=clock_ref, model_evidence=model_ref, graph_evidence=proof_ref, branch=graph['legacy_branch'],
         legacy_operands=expected, source_read=source_read, target_read=target_read,
-        bound=bound, rejected=rejected, compact_numeric_only=True, conversion_qualified=False)))
+        bound=bound, rejected=rejected, compact_numeric_only=True, conversion_qualified=False)
+    if installed != model['vpk']:
+        result.update(installed_vpk=installed, installed_model=payload)
+    if resident != prior_auditor:
+        result['resident_auditor'] = resident
+    print(dump(args.out/'bindings.json', result))
     print(dict(bound=len(bound), rejected=len(rejected), labels=sum(h['observations'] for h in bound)), flush=True)
     return 0
 

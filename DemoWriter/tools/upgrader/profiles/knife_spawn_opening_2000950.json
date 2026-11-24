@@ -1,0 +1,38 @@
+{
+  "schema": "knife-spawn-opening.2000950.v1",
+  "client_sha256": "AFE9CF1FFD9770831BEDB0E6FC51E3F217B77358B8B537539BA1A1CD38502493",
+  "vpk_sha256": "A5C2E08FF7A93D8EA9C252BFE86E818A35394CB202AC7000B357F99C13C2C33F",
+  "first_evaluated_tick_after_spawn": 1,
+  "items": {
+    "42": {
+      "source_sha256": "3AEEED6ACA3551A00455E61D03E48AA425B6B5DA880C573957715D189A534519",
+      "proof_sha256": "58BA0632F75355DEE74FEA78F763715473D3D37580BF596A21629ED7C77E78AF",
+      "exact_ticks": 1000,
+      "proof": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\knife-spawn-ct-2000950-v1-audit\\proof.json",
+        "bytes": 10822,
+        "sha256": "58BA0632F75355DEE74FEA78F763715473D3D37580BF596A21629ED7C77E78AF"
+      },
+      "capture": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\knife-spawn-ct-2000950-v1\\result.json",
+        "bytes": 183991,
+        "sha256": "0D98CD36AF7C8A57BC17142B06FAA7D785F991DF3876E333C39C1D8FDA6CB2CB"
+      }
+    },
+    "59": {
+      "source_sha256": "D90F83E8B7AE02E472D499C70874688F1A9B41FB4BA598F16B4C970409D2064C",
+      "proof_sha256": "DE5A74D97237FAA5144C8A7CE0D5C01C931867B7CE2802DC7BF9E8AEDF55E29D",
+      "exact_ticks": 1000,
+      "proof": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\knife-spawn-t-2000950-v1-audit\\proof.json",
+        "bytes": 10819,
+        "sha256": "DE5A74D97237FAA5144C8A7CE0D5C01C931867B7CE2802DC7BF9E8AEDF55E29D"
+      },
+      "capture": {
+        "path": "D:\\demoparser\\.scratch\\demo-upgrader\\knife-spawn-t-2000950-v1\\result.json",
+        "bytes": 171798,
+        "sha256": "AA18C255A806999615531239B2EB97798A766CEAB6707365F7637B88157E84F9"
+      }
+    }
+  }
+}

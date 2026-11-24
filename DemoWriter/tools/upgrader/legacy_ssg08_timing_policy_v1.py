@@ -21,11 +21,22 @@ class LegacySSG08Bank(ResourceBank):
     def bind_ssg08(self, path, signals, source):
         ref, binding = document(path)
         proof = load(binding['graph_evidence'])
+        reviewed = proof['resource_bank']
         io.require(binding['schema'] == 'legacy-ssg08-dense-graph-bindings.2000948.v1' and
                    binding['signals'] == signals and binding['source'] == source and
-                   binding['branch'] == proof['legacy_branch'] and proof['exact_after_key_remap'] and
-                   self.environment == proof['resource_bank']['environment'],
+                   binding['branch'] == proof['legacy_branch'] and proof['exact_after_key_remap'],
                    'SSG 08 bindings must cover this source and installed graph')
+        if self.environment != reviewed['environment']:
+            old = load(reviewed['manifest'])
+            model = load(binding['model_evidence'])
+            io.require(binding['installed_vpk'] == self.vpk_ref and
+                       binding['installed_model']['sha256'] == model['payload']['sha256'] and
+                       self.environment == reviewed['environment'] | {'vpk': self.vpk_ref} and
+                       old['environment'] == reviewed['environment'] and old['assets'],
+                       'Rebound SSG 08 graph requires the same model and exporter')
+            installed = self.manifest['assets']
+            io.require(all(name in installed and row['source']['sha256'] == installed[name]['source']['sha256']
+                           for name, row in old['assets'].items()), 'A reviewed SSG 08 graph payload changed')
         self.ssg08_holds = {hold_key(row) for row in binding['bound'] if row['observations'] > 0}
         io.require(len(self.ssg08_holds) == len(binding['bound']) and self.ssg08_holds,
                    'Exact distinct legacy SSG 08 holds required')

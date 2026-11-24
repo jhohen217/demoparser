@@ -102,6 +102,8 @@ def regenerate_trace(source, archived, out, *, base_ref, auditor):
     from . import build_legacy_timing_trace_v1 as trace_builder
     from . import extract_legacy_action_intents_v1 as intents_builder
     from . import extract_legacy_timing_signals_v1 as signals_builder
+    from .rebind_animation_resource_bank_v1 import rebind
+    from .timing_asset_binding_v1 import bind_timing_assets, check_binding_unchanged
 
     prior = read_retained(archived['trace'])
     io.require(prior['schema'] == 'legacy-built-timing-trace.v1' and prior['source'] == source,
@@ -113,9 +115,16 @@ def regenerate_trace(source, archived, out, *, base_ref, auditor):
     environment = bank['environment']
     exporter = environment['exporter']
     library = Path(environment['libraries'][0]['path']).parent
-    io.require(io.pin(exporter['path']) == exporter and io.pin(environment['vpk']['path']) == environment['vpk'] and
+    io.require(io.pin(exporter['path']) == exporter and
                all(io.opened(ref['path'], roots=(library,))[0] == ref for ref in environment['libraries']),
                'Checked timing animation assets changed')
+    asset_binding = bind_timing_assets(prior)
+    bank_dir = Path(bank['manifest']['path']).parents[1]
+    if asset_binding['installed'] != environment['vpk']:
+        bank_dir = out/'source-timing-resource-bank'
+        rebound = rebind(bank, bank_dir)
+        io.require(rebound['installed'] == asset_binding['installed'], 'Timing resource bank and items use different assets')
+    installed_environment = environment | {'vpk': asset_binding['installed']}
     aud_args = ['--resident-auditor', auditor['path'], '--resident-auditor-sha256', auditor['sha256']]
     reader = archived['schema_reader']
     io.require(reader['sha256'] == TIMING_SCHEMA_READER and io.pin(reader['path']) == reader,
@@ -135,7 +144,7 @@ def regenerate_trace(source, archived, out, *, base_ref, auditor):
     io.require(fresh_digests == archived_digests,
                'Regenerated original timing samples differ from the checked field selection')
     args = ['--signals', str(signals_dir/'signals.json'), '--out', str(trace_dir),
-            '--resource-bank', str(Path(bank['manifest']['path']).parents[1]),
+            '--resource-bank', str(bank_dir),
             '--exporter', exporter['path'], '--vrf-library', str(library)]
     if prior.get('legacy_ssg08_bindings'):
         from . import bind_legacy_ssg08_graph_2000948_v1 as ssg08
@@ -156,9 +165,12 @@ def regenerate_trace(source, archived, out, *, base_ref, auditor):
             refs = [refs] if isinstance(refs, dict) else refs
             io.require(all(io.pin(ref['path']) == ref for ref in refs), 'Timing calibration evidence changed')
             args.extend(['--'+name.replace('_', '-'), *(ref['path'] for ref in refs)])
-    trace_builder.main(args)
+    checked_legacy_trace = (prior if 'glock_burst_subshots' in prior and
+                            asset_binding['method'] == 'payload-sha256' else None)
+    trace_builder.main(args, checked_legacy_trace=checked_legacy_trace)
     trace_ref, trace = document(trace_dir/'trace.json')
-    io.require(trace['resource_bank']['environment'] == environment and trace['source'] == source and
+    check_binding_unchanged(asset_binding)
+    io.require(trace['resource_bank']['environment'] == installed_environment and trace['source'] == source and
                trace['counts'] == prior['counts'] and trace['gap_reasons'] == prior['gap_reasons'],
                'Fresh timing trace changed source, assets or coverage')
     return trace_ref
@@ -204,7 +216,7 @@ def regenerate_timing(source, archived, out, *, full_match=False):
     return base_ref, timing_ref, trace_ref, timing['output']
 
 
-def replay(source, plan_ref, plan, out, *, rebuild_timing=False):
+def replay(source, plan_ref, plan, out, *, rebuild_timing=False, checkpoint_only=False):
     producer = io.pin(__file__)
     timing, model, closure, publication, timeline, event_count = checked_inputs(source, plan)
     full_match = plan['schema'] == FULL_MATCH_SCHEMA
@@ -212,11 +224,16 @@ def replay(source, plan_ref, plan, out, *, rebuild_timing=False):
     agent_writer = checked_writer(model['scheduler'], COMPACT_WRITER if full_match else AGENT_WRITER)
     body_writer = checked_writer(publication['writer'], writer_sha)
     skeletons = installed_rows(read_retained(plan['skeletons']))
-    playback = checked_playback(publication['candidate'], Path(plan['playback']['path']), Path(plan['seeks']['path']))
-    io.require(playback['report'] == plan['playback'] and playback['plan'] == plan['seeks'] and
-               playback['netcon'] == plan['netcon'], 'Native playback evidence changed')
+    playback = None
+    if checkpoint_only:
+        io.require(full_match and pin_demo(publication['candidate']['path']) == publication['candidate'],
+                   'Exact full-match body publication required for the intermediate checkpoint')
+    else:
+        playback = checked_playback(publication['candidate'], Path(plan['playback']['path']), Path(plan['seeks']['path']))
+        io.require(playback['report'] == plan['playback'] and playback['plan'] == plan['seeks'] and
+                   playback['netcon'] == plan['netcon'], 'Native playback evidence changed')
     prediction = None
-    if 'prediction_repair' in plan:
+    if 'prediction_repair' in plan and not checkpoint_only:
         if full_match:
             from . import apply_current_plant_deadlines_v1 as prediction_stage
         else:
@@ -279,8 +296,9 @@ def replay(source, plan_ref, plan, out, *, rebuild_timing=False):
         light_report = out/'light-probe-binding.json'
         light_probes.main([str(final), '--sha256', output['sha256'], '--out', str(light_report)])
         inputs = [producer, plan_ref, *[ref for name, ref in plan.items() if name != 'schema'],
-                  publication['join'], publication['physical_checkpoint'], playback['executable'],
-                  playback['steam_inf'], model['scheduler'], publication['writer']]
+                  publication['join'], publication['physical_checkpoint'], model['scheduler'], publication['writer']]
+        if playback is not None:
+            inputs += [playback['executable'], playback['steam_inf']]
         if prediction is not None:
             if full_match:
                 inputs += [prediction['validation'][key] for key in ('edits', 'corrected_plant_sample')]
@@ -291,7 +309,8 @@ def replay(source, plan_ref, plan, out, *, rebuild_timing=False):
         io.require(all(io.pin(ref['path']) == ref for ref in inputs) and
                    pin_demo(source['path']) == source and pin_demo(receiver['path']) == receiver,
                    'A current-body build input changed')
-        receipt = dict(schema='current-body-upgrade.v1', producer=producer, plan=plan_ref,
+        schema = 'current-body-checkpoint.v1' if checkpoint_only else 'current-body-upgrade.v1'
+        receipt = dict(schema=schema, producer=producer, plan=plan_ref,
                        source=source, timing=timing_ref, timing_reference=plan['timing'], schema_base=base_ref,
                        timing_regenerated=rebuild_timing, timing_trace=trace_ref, timing_output=receiver,
                        agent_repair=agent_ref,
@@ -299,7 +318,7 @@ def replay(source, plan_ref, plan, out, *, rebuild_timing=False):
                        body_publication=body_ref, body_readback=plan['readback'], output=output,
                        light_probe_binding=io.pin(light_report),
                        preserved_events=event_count, recipe_publications=body['recipe_publications'],
-                       native_playback=playback, native_playback_qualified=True, native_pose_qualified=False,
+                       native_playback=playback, native_playback_qualified=playback is not None, native_pose_qualified=False,
                        frames_saved=0, conversion_qualified=False, promoted=False)
         if prediction_report is not None:
             receipt['weapon_prediction'] = prediction_report

@@ -5,7 +5,7 @@ from pathlib import Path
 from .build_viewmodel_draw_timing_v1 import f32
 from .current_capture_2000938 import destination_dockcase_v1 as io
 from .extract_legacy_action_intents_v1 import event_projection
-from .weapon_idle_driver_v2 import driver_profile
+from .weapon_idle_driver_v2 import REVIEWED_BUILDS, driver_profile
 
 
 SPAWN_PROFILE = Path(__file__).with_name('profiles')/'knife_spawn_opening_2000948.json'
@@ -70,10 +70,12 @@ def legacy_spawn_seed(anchor, state, *, pawn, origin, interval, draw_delay):
 
 
 def opening_profile(bank):
-    ref, profile = io.document(SPAWN_PROFILE)
-    if (profile['schema'] != 'knife-spawn-opening.2000948.v1'
+    client = driver_profile()['client']['sha256']
+    build = REVIEWED_BUILDS.get(client, 2000948)
+    ref, profile = io.document(SPAWN_PROFILE.with_name(f'knife_spawn_opening_{build}.json'))
+    if (profile['schema'] != f'knife-spawn-opening.{build}.v1'
             or profile['vpk_sha256'] != bank.vpk_ref['sha256']
-            or profile['client_sha256'] != driver_profile()['client']['sha256']):
+            or profile['client_sha256'] != client):
         return ref, None
     return ref, profile
 

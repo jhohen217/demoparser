@@ -622,3 +622,14 @@ legacy_clipped_knife_attack_v1.py text eol=lf
 legacy_reload_drop_switch_v1.py text eol=lf
 legacy_knife_c4_switch_v1.py text eol=lf
 legacy_pin_cancel_switch_v1.py text eol=lf
+
+# Current-build timing and body presentation evidence
+audit_viewmodel_switches_v1.py text eol=lf
+bind_legacy_ssg08_graph_2000948_v1.py text eol=lf
+build_legacy_timing_timeline_pilot_v1.py text eol=lf
+close_current_body_assets_v1.py text eol=lf
+legacy_ssg08_timing_policy_v1.py text eol=lf
+replay_body_presentation_bridge_v1.py text eol=lf
+replay_current_body_chain_v1.py text eol=lf
+replay_weapon_presentation_v1.py text eol=lf
+timing_asset_binding_v1.py text eol=lf
