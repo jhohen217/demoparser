@@ -51,6 +51,22 @@ class WeaponPresentationChainTests(unittest.TestCase):
                     chain.native_evidence(self.records['bodygroups.json']['output'], self.plan)
         audit.assert_called_once_with(Path('output.dem'), Path('native_hud.json'), Path('hud_plan.json'))
 
+    def test_native_plan_must_preserve_every_reviewed_regression_sample(self):
+        source_sha, profile_path = next(iter(chain.HUD_REGRESSION_PROFILES.items()))
+        profile_ref, profile = chain.document(profile_path)
+        source = dict(self.source, sha256=source_sha)
+        cases = profile['cases']
+        _, supplied = chain.document(profile_path.with_name('first_person_full_inventory_regression_14055_nuke.json'))
+        self.assertGreater(len(supplied['cases']), len(cases))
+        with patch.object(chain, 'read_retained', return_value=supplied):
+            self.assertEqual(chain.checked_hud_scope(source, self.plan['hud_plan']), profile_ref)
+            supplied['cases'] = cases[:-1]
+            with self.assertRaisesRegex(ValueError, str(cases[-1]['label'])):
+                chain.checked_hud_scope(source, self.plan['hud_plan'])
+            supplied['cases'] = [*cases[:-1], dict(cases[-1], min_toggle_pixels=1)]
+            with self.assertRaisesRegex(ValueError, str(cases[-1]['label'])):
+                chain.checked_hud_scope(source, self.plan['hud_plan'])
+
 
 if __name__ == '__main__':
     unittest.main()

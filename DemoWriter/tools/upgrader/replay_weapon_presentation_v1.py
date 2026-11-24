@@ -21,6 +21,22 @@ from .replay_current_body_chain_v1 import read_retained, same_demo
 
 SCHEMA = 'verified-weapon-presentation-chain.v1'
 PLAN_FIELDS = {'render_gate', 'draw_carry', 'bodygroups', 'playback', 'seek_plan', 'native_hud', 'hud_plan'}
+HUD_REGRESSION_PROFILES = {
+    '102D5A6432ECA49C89185B94768B1A139573D17307D3C433FB5BDFE8AB5C0264':
+        Path(__file__).with_name('profiles') / 'first_person_inventory_regression_14055_nuke.json',
+}
+
+
+def checked_hud_scope(source, plan_ref):
+    profile_path = HUD_REGRESSION_PROFILES.get(source['sha256'])
+    if profile_path is None:
+        return None
+    profile_ref, profile = document(profile_path)
+    plan = read_retained(plan_ref)
+    by_label = {case['label']: case for case in plan['cases']}
+    missing = [case['label'] for case in profile['cases'] if by_label.get(case['label']) != case]
+    io.require(not missing, f'First-person regression plan omits or changes required samples at {missing}')
+    return profile_ref
 
 
 def checked_inputs(source, plan):
@@ -55,6 +71,7 @@ def replay(source, plan_ref, plan, out):
     fresh_directory(out)
     producer = io.pin(__file__)
     draw, mesh = checked_inputs(source, plan)
+    hud_profile = checked_hud_scope(source, plan['hud_plan'])
     playback, hud_report = native_evidence(mesh['output'], plan)
     controls = [(Path(row['demo']['path']), [tuple(sample) for sample in row['samples']])
                 for row in mesh['calibration_inputs']]
@@ -86,6 +103,8 @@ def replay(source, plan_ref, plan, out):
         light_probes.main([output['path'], '--sha256', output['sha256'], '--out', str(light_path)])
         refs = [producer, plan_ref, *(plan[name] for name in sorted(PLAN_FIELDS)), playback['netcon'],
                 playback['executable'], playback['steam_inf'], hud_report['client']]
+        if hud_profile is not None:
+            refs.append(hud_profile)
         io.require(all(io.pin(ref['path']) == ref for ref in refs) and pin_demo(source_path) == source
                    and pin_demo(output['path']) == output, 'A presentation input or output changed during replay')
         hud_ref = dump(out/'native-weapon-hud-gate.json', hud_report | {'measured_demo': hud_report['demo'],
@@ -94,7 +113,8 @@ def replay(source, plan_ref, plan, out):
         receipt = dump(out/'upgrade-receipt.json', dict(
             schema='weapon-presentation-upgrade.v1', producer=producer, plan=plan_ref, source=source,
             input=draw['input'], output=output, settled_draw=draw_ref, weapon_bodygroups=mesh_ref,
-            native_playback=playback, native_weapon_hud=hud_ref, light_probe_binding=io.pin(light_path),
+            native_playback=playback, native_weapon_hud=hud_ref, hud_regression_profile=hud_profile,
+            light_probe_binding=io.pin(light_path),
             events_preserved=mesh['events_preserved'], physical_creates_checked=mesh['physical_creates_checked'],
             intermediate_demos_retired=True, native_playback_qualified=True, native_weapon_hud_qualified=True,
             native_pose_qualified=False, conversion_qualified=False, frames_saved=0, promoted=False))

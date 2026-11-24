@@ -46,6 +46,14 @@ class WeaponHudRegressionTests(unittest.TestCase):
         self.assertFalse(checks['mesh_mask'])
         self.assertFalse(checks['held_generation'])
 
+    def test_second_ready_weapon_scene_fails_even_with_correct_selected_mesh(self):
+        case, row = self.fixture()
+        row['hud']['weapons'].append(dict(row['hud']['selected_weapon'], model='unexpected.vmdl'))
+        result = score(case, row)
+        self.assertTrue(result['checks']['mesh_mask'])
+        self.assertFalse(result['checks']['correct_weapon'])
+        self.assertFalse(result['passed'])
+
     def test_expected_subclass_must_match_even_when_model_and_item_match(self):
         case, row = self.fixture()
         case['subclass'] = 4269888884
