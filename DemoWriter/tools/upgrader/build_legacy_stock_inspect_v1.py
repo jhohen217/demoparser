@@ -26,6 +26,7 @@ from .numeric_report_io_v1 import document
 from .plan_legacy_stock_inspect_v1 import BRANCH, compile_plan
 from .plan_source_weapon_probes_v1 import class_and_packet_index
 from .prove_source_draw_timing_v1 import timing_field
+from .rebind_animation_resource_bank_v1 import rebind
 from .stream_entity_audit_v1 import read_json_lines, run, write_query_groups
 from .timing_signal_deltas_v1 import expand_signals
 from .upgrade_weapon_timing_v1 import reviewed_resident_auditor
@@ -136,6 +137,8 @@ def main(argv=None):
     parser.add_argument('--native-ak-proof', type=Path, required=True)
     parser.add_argument('--native-stock-t-exits', type=Path, required=True)
     parser.add_argument('--native-stock-ct', type=Path, nargs=3, metavar=('STANDARD','REPEAT','EARLY'))
+    parser.add_argument('--rebind-resources', action='store_true',
+                        help='Use a new bank manifest after verifying identical animation payloads on the installed build')
     parser.add_argument('--out', type=Path, required=True)
     args = parser.parse_args(argv)
     out = fresh_directory(args.out)
@@ -181,7 +184,12 @@ def main(argv=None):
     active = tuple(serializer_paths(schema['path'],receiver['path'],'CCSPlayerPawn',['m_hActiveWeapon'])['m_hActiveWeapon'])
     resource = native['asset']
     env = resource['environment']
-    bank = ResourceBank(Path(resource['manifest']['path']).parents[1], exporter=env['exporter']['path'],
+    bank_dir = Path(resource['manifest']['path']).parents[1]
+    resource_rebind = None
+    if args.rebind_resources:
+        bank_dir = out/'current-resource-bank'
+        resource_rebind = rebind(resource, bank_dir)
+    bank = ResourceBank(bank_dir, exporter=env['exporter']['path'],
                         vrf_library=Path(env['libraries'][0]['path']).parent)
     tools = Toolset()
     labels = {t for e in selected for t in range(e['press']-1,e['stop']+2)}
@@ -260,6 +268,10 @@ def main(argv=None):
         log = subprocess.check_output([str(tools.tool('demo-writer')),*command,str(output)],encoding='utf-8',timeout=600)
         (out/(command[0]+'.log')).write_text(log,encoding='utf-8')
     tools.check_unchanged()
+    if resource_rebind is not None:
+        bank.check_unchanged()
+        require(pin(bank.manifest_path) == resource_rebind['manifest'],
+                'Stock inspect must use only the verified rebound animation payloads')
     result = dict(schema='legacy-stock-inspect-build.v1',producer=pin(__file__),plan=plan_ref,source=source,
         receiver=receiver,output=pin_demo(output),publication=publication_ref,chain=chain_ref,
         native_proofs=[native_ref,exit_ref,*ct_proofs],timing_trace=trace_ref,writer=writer,reader=auditor,
@@ -268,6 +280,8 @@ def main(argv=None):
         pending=len(plan)-len(selected),finishes=finishes,schedule=schedule,schedule_retired=True,
         frames_saved=0,native_qualified=False,conversion_qualified=False,promoted=False)
     retire(Path(schedule['path']),out)
+    if resource_rebind is not None:
+        result['resource_rebind'] = resource_rebind
     print(dump(out/'build.json',result))
 
 

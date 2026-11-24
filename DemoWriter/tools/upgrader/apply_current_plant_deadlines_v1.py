@@ -2,6 +2,7 @@
 
 from collections import defaultdict
 from pathlib import Path
+import struct
 
 from . import build_legacy_weapon_selection_diagnostic_v1 as selections
 from .apply_current_weapon_prediction_v1 import DEADLINE_WRITER, apply_deadline, pinned_document, same_content
@@ -14,10 +15,55 @@ from .extract_legacy_action_intents_v1 import serializer_paths
 from .plan_source_weapon_probes_v1 import class_and_packet_index
 
 
+COMPLETION_CLOCK = 'source-completion-clock.v1'
+USE = 1 << 5
+DIRECTION_BUTTONS = (1 << 3, 1 << 4, 1 << 9, 1 << 10)
+
+
+def checked_completion_input(base):
+    """Qualify a held plant input with at most one direction-only subtick action."""
+    value = selections.value
+    io.require(not value(base, selections.SELECT, 0), 'Plant completion selects a weapon')
+    packed = value(base, 3, 2)
+    buttons = value(packed, 1, 0) if packed else None
+    io.require(buttons and (buttons == USE or buttons & selections.ATTACK and not buttons & USE),
+               'Held attack or Use is required at plant completion')
+    steps = [(kind, step) for tag, kind, step, _ in selections.wire.fields(base)
+             if tag == selections.SUBTICK_MOVE]
+    if not steps:
+        return
+    io.require(len(steps) == 1 and steps[0][0] == 2, 'One direction-only subtick action is supported')
+    fields = [(tag, kind, field) for tag, kind, field, _ in selections.wire.fields(steps[0][1])]
+    io.require([(tag, kind) for tag, kind, _ in fields] == [(1, 0), (2, 0), (3, 5)],
+               'A digital direction subtick with explicit timing is required')
+    button, pressed, when = (item[2] for item in fields)
+    changed = value(packed, 2, 0) or 0
+    io.require(button in DIRECTION_BUTTONS and pressed in (0, 1) and bool(buttons & button) == bool(pressed)
+               and changed & button and 0 <= struct.unpack('<f', when)[0] < 1,
+               'Subtick input changes an action or differs from the recorded direction')
+
+
+def completion_lead(clocks, base, rule):
+    leads = [server-client for client, server in clocks]
+    io.require(all(0 < lead <= 16 for lead in leads), 'Unqualified plant command lead')
+    if rule == COMPLETION_CLOCK:
+        checked_completion_input(base)
+        horizons = [server+lead for (_, server), lead in zip(clocks, leads, strict=True)]
+        io.require(all(tick < horizons[-1] for tick in horizons[:-1]),
+                   'An earlier command already reaches the completion prediction horizon')
+    else:
+        _, attack = selections.plant_attack(base)
+        io.require(len(set(leads)) == 1 and attack and attack & selections.ATTACK,
+                   'Consistent source command lead and held completion attack required')
+    return leads[-1]
+
+
 def source_plants(source, transition, intents):
     io.require(intents['interval'] == 1/64 and transition['source'] == intents['source'] == source,
                'Exact 64 Hz source and plant intent are required')
     windows = sorted(transition['transition_windows'], key=lambda row: row['selected_switch'])
+    rule = transition.get('plant_deadline_rule')
+    io.require(rule in (None, COMPLETION_CLOCK), 'Unsupported source plant deadline rule')
     io.require(windows and len({row['selected_switch'] for row in windows}) == len(windows),
                'Unique source plant windows are required')
     events = selections.recorded_edges(intents, event_rows(Path(source['path'])))
@@ -36,19 +82,14 @@ def source_plants(source, transition, intents):
         io.require(hold['weapon_class'] == 'CC4' and hold['start'] <= label-12
                    and events[label][pawn]['plant'] and events[label][pawn]['incoming'] == incoming,
                    'Recorded plant must return from the exact C4 lifetime')
-        leads = set()
+        clocks = []
         for tick in range(label-10, label+1):
             [command] = commands[tick, pawn]
             _, base = selections.full_command(command)
             client, server, compatible = selections.command_clock(command, base, tick, intents['origin'])
             io.require(compatible, 'Plant command clock differs from the original stream')
-            leads.add(server-client)
-        _, completion = selections.full_command(commands[label, pawn][0])
-        _, attack = selections.plant_attack(completion)
-        io.require(len(leads) == 1 and attack and attack & selections.ATTACK,
-                   'Consistent source command lead and held completion attack required')
-        lead = leads.pop()
-        io.require(0 < lead <= 16, 'Unqualified plant command lead')
+            clocks.append((client, server))
+        lead = completion_lead(clocks, base, rule)
         event_tick = intents['origin'] + label
         yield (window, incoming, dict(label=label, pawn_wire=pawn, c4=outgoing, server_tick=event_tick,
                                       lead=lead, deadline=(event_tick+lead)/64))
