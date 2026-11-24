@@ -45,7 +45,7 @@ def main(argv=None, *, reader_class=OwnedReader, observer_validator=validate_obs
          capture_family='2000943', adapter_source=None, adapter_dependencies=(),
          task_readers=None, task_inventory=None, lifecycle_module=None,recording_validator=None,preroll_runner=None,console_control=None,
          exact_seek_waiter=None, paused_render_probe=None, run_seconds_by_tick=None, prepare_running_actor=None,
-         continuous_opening_probe=None):
+         continuous_opening_probe=None, continuous_actor_trace=None):
     import importlib
     task_defaults={
         'context':('readonly_animtask_context_2000943_v1','task_context'),
@@ -116,6 +116,9 @@ def main(argv=None, *, reader_class=OwnedReader, observer_validator=validate_obs
         io.require(args.only_pawn is not None and not any((args.exact_seek, args.follow_player,
                    args.run_seconds, args.control_recording, args.source_weapon_plan, args.map_model_receipt,
                    args.observer_probes, args.weapon_probe_plan)), 'Continuous opening probe requires one source pawn')
+    if continuous_actor_trace is not None:
+        io.require(continuous_opening_probe is not None and args.demo is not None and args.sha256 is not None,
+                   'An explicit demo and continuous probe are required for a separate source roster')
     io.require(not args.task_factory or args.body_lifecycle and not args.run_seconds,
                'Task factory inspection requires paused lifecycle metadata only')
     io.require(not (args.gait_joints or args.named_joints) or
@@ -205,6 +208,14 @@ def main(argv=None, *, reader_class=OwnedReader, observer_validator=validate_obs
                        'Explicit recording provenance required')
             demo=Path(recording_provenance['demo']['path']);expected_sha=recording_provenance['demo']['sha256']
             actors=recording_provenance['actors']
+    elif continuous_actor_trace is not None:
+        boundary_ref, trace = io.document(continuous_actor_trace)
+        io.require(trace['schema'] == 'legacy-built-timing-trace.v1' and len(trace['actors']) == 10,
+                   'Complete independent source timing roster required')
+        actors = {row['actor']['pawn']: row['actor']['pawn_wire'] for row in trace['actors']}
+        io.require(len(actors) == 10 and all((handle&16383) == index for index,handle in actors.items()),
+                   'Exact unique source pawn generations required')
+        demo, expected_sha = args.demo, args.sha256.upper()
     else:
         io.require((args.demo is None) == (args.sha256 is None), '--demo and --sha256 must be supplied together')
         expected_sha = DEMO_SHA if args.sha256 is None else args.sha256.upper()

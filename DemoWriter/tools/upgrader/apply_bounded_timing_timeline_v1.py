@@ -220,9 +220,10 @@ def schedule_row(tick, key, typed):
                 field_path=path, value=dict(type=kind, value=value))
 
 
-def check_envelope(base, output, first_allowed):
+def check_envelope(base, output, first_allowed, *, ordinary_ticks=None):
     """Require identical metadata, frame order, and all non-entity messages."""
     changed, count = 0, 0
+    seen = set()
     with (Path(base).open('rb') as a, Path(output).open('rb') as b,
           mmap.mmap(a.fileno(), 0, access=mmap.ACCESS_READ) as before,
           mmap.mmap(b.fileno(), 0, access=mmap.ACCESS_READ) as after):
@@ -232,6 +233,10 @@ def check_envelope(base, output, first_allowed):
             count += 1
             if left[4] == right[4]:
                 continue
+            if ordinary_ticks is not None:
+                io.require(kind == 7 and tick in ordinary_ticks and tick not in seen,
+                           f'Changed packet outside the unique ordinary write schedule at {tick}')
+                seen.add(tick)
             io.require(kind in (7, 13) and tick >= first_allowed, f'Unexpected changed frame at {tick}')
             a_packet, b_packet = payload(left), payload(right)
             if kind == 13:
