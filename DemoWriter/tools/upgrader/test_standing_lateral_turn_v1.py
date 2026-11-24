@@ -1,6 +1,6 @@
 import unittest
 
-from .standing_lateral_turn_v1 import PlantTurnBlend, west_to_east_clip
+from .standing_lateral_turn_v1 import PlantTurnBlend, lateral_turn_clip, west_to_east_clip
 
 
 class StandingLateralTurnTests(unittest.TestCase):
@@ -33,6 +33,22 @@ class StandingLateralTurnTests(unittest.TestCase):
             PlantTurnBlend(.1,.2,4)
         with self.assertRaises(ValueError):
             PlantTurnBlend(.1,.2,13).at(-1,.53)
+
+    def test_22_tick_overlap_writes_once_then_reads_for_two_labels(self):
+        model = PlantTurnBlend(.10000000149011612,.20000000298023224,13)
+        seconds = .53329998254776
+        self.assertEqual([model.interrupted_exit(22,i,seconds) for i in range(4)], [
+            {"weight":240,"plant_clock":44162},
+            {"weight":249,"plant_clock":None},
+            {"weight":254,"plant_clock":None},
+            None,
+        ])
+        self.assertIsNone(model.interrupted_exit(25,0,seconds))
+
+    def test_east_clip_bank_uses_the_east_foot_phase(self):
+        events = {"walk_e_rifle":((0,.5),),"run_e_rifle":((0,.45455),)}
+        self.assertEqual(lateral_turn_clip("e2w",170.25,.73,{"run_e_rifle":1},events),"planted_e2w_rifle")
+        self.assertEqual(lateral_turn_clip("e2w",169.5,.4,{"run_e_rifle":1},events),"planted_slow_e2w_crossleg_rifle")
 
 
 if __name__=="__main__":

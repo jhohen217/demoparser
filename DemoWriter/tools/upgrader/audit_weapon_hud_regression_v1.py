@@ -21,7 +21,7 @@ def check_r19_seek_coverage(playback):
             'r19 regression requires the original opening, weapon and checkpoint seeks, including backward seeks')
 
 
-def score(case, row):
+def score(case, row, *, require_hud_skeleton=False):
     hud = row.get('hud') or {}
     weapon = hud.get('selected_weapon') or {}
     ready = [value for value in hud.get('weapons', ()) if value['ready']]
@@ -43,6 +43,9 @@ def score(case, row):
         and pixels['toggle_changed_gt8'] > pixels['repeat_changed_gt8'] >= 0
         and pixels['toggle_changed_gt8'] >= minimum_pixels,
     )
+    if require_hud_skeleton:
+        masters = (weapon.get('animation_binding') or {}).get('master_count')
+        checks['hud_skeleton_binding'] = type(masters) is int and masters == 1
     return dict(label=case['label'], item=case['item'], expected_mask=case['mesh_mask'],
                 observed_mask=weapon.get('mesh_mask'), pixels=pixels['toggle_changed_gt8'],
                 repeat_pixels=pixels['repeat_changed_gt8'], min_toggle_pixels=minimum_pixels,
@@ -78,7 +81,7 @@ def presentation_inventory(receipt_path, demo, cases):
     return dict(**inventory_coverage(cases, mesh), presentation=receipt_ref, weapon_bodygroups=mesh_ref)
 
 
-def audit(demo_path, native_path, plan_path, *, presentation_receipt=None):
+def audit(demo_path, native_path, plan_path, *, presentation_receipt=None, require_hud_skeleton=False):
     demo = pin_demo(demo_path)
     native, report = document(native_path)
     plan_ref, plan = document(plan_path)
@@ -105,7 +108,7 @@ def audit(demo_path, native_path, plan_path, *, presentation_receipt=None):
     required = {case['label'] for case in cases}
     require(len(samples) == len(opening['rows']) and len(required) == len(cases) and samples.keys() == required,
             'Native evidence must cover every planned label exactly once')
-    rows = [score(case, samples[case['label']]) for case in cases]
+    rows = [score(case, samples[case['label']], require_hud_skeleton=require_hud_skeleton) for case in cases]
     require(pin_demo(demo_path) == demo and pin(native['path']) == native and pin(plan_ref['path']) == plan_ref
             and pin(client['path']) == client, 'Regression input changed during validation')
     result = dict(schema='native-weapon-hud-regression.v1', producer=pin(__file__), demo=demo, native=native,
@@ -125,7 +128,7 @@ def main(argv=None):
     profile = parser.add_mutually_exclusive_group(required=True)
     profile.add_argument('--plan', type=Path, help='Read a custom diagnostic sample plan')
     profile.add_argument('--r19-profile', action='store_true',
-                         help='Require all reviewed r19 holds, EOF and the reviewed forward and backward seeks')
+                         help='Require all reviewed r19 holds and HUD skeleton bindings, EOF and ordered seeks')
     parser.add_argument('--presentation-receipt', type=Path,
                         help='Require a rendered hold for every item/model in the final presentation inventory')
     parser.add_argument('--playback-report', type=Path, help='Require EOF and exact native seeks for the same demo')
@@ -138,7 +141,8 @@ def main(argv=None):
     try:
         ordinary_path(args.out.parent, (SCRATCH,))
         plan_path = R19_PROFILE if args.r19_profile else args.plan
-        result = audit(args.demo, args.native, plan_path, presentation_receipt=args.presentation_receipt)
+        result = audit(args.demo, args.native, plan_path, presentation_receipt=args.presentation_receipt,
+                       require_hud_skeleton=args.r19_profile)
         if args.playback_report is not None:
             from .check_native_playback_receipt_v1 import checked_playback
 

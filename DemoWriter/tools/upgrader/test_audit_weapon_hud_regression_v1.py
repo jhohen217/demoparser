@@ -42,6 +42,16 @@ class WeaponHudRegressionTests(unittest.TestCase):
         self.assertFalse(result['checks']['mesh_mask'])
         self.assertFalse(result['passed'])
 
+    def test_r19_requires_readback_of_one_hud_weapon_skeleton_binding(self):
+        case, row = self.fixture()
+        weapon = row['hud']['selected_weapon']
+        for count in (None, 0, 2, True, 1):
+            with self.subTest(count=count):
+                weapon['animation_binding'] = {'master_count': count} if count is not None else None
+                result = score(case, row, require_hud_skeleton=True)
+                self.assertTrue(result['checks']['visible_response'])
+                self.assertEqual(result['passed'], type(count) is int and count == 1)
+
     def test_fixed_viewport_threshold_catches_an_arms_only_response(self):
         case, row = self.fixture()
         case['min_toggle_pixels'] = 45000

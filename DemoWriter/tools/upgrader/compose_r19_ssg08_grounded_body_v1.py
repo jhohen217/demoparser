@@ -145,7 +145,16 @@ def make_recipe(mapping, context, clock, bank, weight_by_clip, phase, layers, ai
         require(layers["plant"] is None and bank == "rifle", "A lateral plant needs an exclusive standing rifle branch")
         entry, exit_weight = lateral_turn["entry_weight"], lateral_turn["exit_weight"]
         if entry is not None:
-            moving = standing_gait()
+            prior = lateral_turn.get("previous_exit")
+            if prior is None:
+                moving = standing_gait()
+            else:
+                cache_bits = ((prior["cache_id"],6),)
+                if prior["plant_clock"] is None:
+                    cached = add(6,(),cache_bits)
+                else:
+                    cached = add(0,(sample(prior["resource"],prior["plant_clock"]),),cache_bits)
+                moving = blend(7,cached,standing_gait(),prior["weight"])
         body = sample(lateral_turn["resource"],lateral_turn["plant_clock"])
         if entry is not None:
             body = blend(7,moving,body,entry)

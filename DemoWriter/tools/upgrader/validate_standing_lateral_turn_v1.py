@@ -17,7 +17,7 @@ from .validate_standing_idle_gait_v1 import IDLE, compatible, idle_grid, tree
 from .weapon_model_resources_v1 import read_vpk_entry, vpk_entries
 
 
-def clip_metadata(assets):
+def clip_metadata(assets, event_clips=("walk_w_rifle","run_w_rifle")):
     vpk=GAME/"csgo/pak01_dir.vpk"
     entries,start=vpk_entries(vpk.read_bytes())
     durations,events={},{}
@@ -32,7 +32,7 @@ def clip_metadata(assets):
                  for event in row["metadata"]["m_events"] if event.get("m_ID") == "USE_CROSSLEG"]
         if windows:
             events[leaf]=windows
-    require(set(events) == {"walk_w_rifle","run_w_rifle"},"Expected the installed west gait foot indicators")
+    require(set(events) == set(event_clips),"Expected the installed lateral gait foot indicators")
     return durations,events
 
 
