@@ -21,6 +21,7 @@ from .demo_file_io_v1 import pin_demo
 from .dockcase_output_path_v1 import fresh_directory
 from .external_cs2_upgrader_v1 import event_rows, legacy_build, read_header, recorded_map
 from .extract_legacy_action_intents_v1 import serializer_paths
+from .installed_item_models_v1 import item_models
 from .restore_movement_render_gate_v1 import inspect, reviewed_tools
 from .stream_entity_audit_v1 import read_json_lines, run, write_query_groups
 
@@ -34,9 +35,10 @@ BULK_INSPECTOR_SHA256 = '720161B500CEF883A7FD051C8C8004592FBEF48AC2A9DA1CF5DFFB3
 VRF_CLI = 'DemoWriter/.scratch/upgrader-target/current-vrf238/bin/CLI/debug/Source2Viewer-CLI.exe'
 VRF_CLI_SHA256 = '623897A0C2D7A53C370CF83C8AAD57FB541B98D481F2CDA6F597D12192124DB6'
 LEGACY_MESH_MASK = 2
+ALL_MESHES = (1 << 64) - 1
 
 
-def installed_legacy_models(paths, tools):
+def installed_model_groups(paths, tools):
     tools['model_inspector'] = io.pin(io.ROOT / VRF_CLI)
     tools['model_archive'] = io.pin(io.GAME / 'csgo/pak01_dir.vpk')
     io.require(tools['model_inspector']['sha256'] == VRF_CLI_SHA256, 'Reviewed model inspector required')
@@ -53,17 +55,25 @@ def installed_legacy_models(paths, tools):
                   if (match := re.search(r'\b' + name + r'\s*=\s*(\[.*?\]|\d+)', data, re.S))}
         groups = re.findall(r'"([^"]+)"', fields.get('m_meshGroups', ''))
         masks = re.findall(r'\d+', fields.get('m_refMeshGroupMasks', ''))
-        io.require(groups == ['body_@0_#&body_hd', 'body_@1_#&body_legacy', 'body_@2_#&body_hidden']
-                   and sorted(masks) == ['1', '2'] and fields.get('m_nDefaultMeshGroupMask') == '1',
-                   f'Unsupported installed mesh groups for {path}')
-        models[key] = dict(path=path, choice=(1,), data_sha256=hashlib.sha256(result.stdout).hexdigest().upper())
+        io.require(fields.keys() == {'m_meshGroups', 'm_refMeshGroupMasks', 'm_nDefaultMeshGroupMask'},
+                   f'Missing installed mesh group fields for {path}')
+        models[key] = dict(path=path, groups=groups, masks=sorted(map(int, masks)),
+                           default=int(fields['m_nDefaultMeshGroupMask']),
+                           data_sha256=hashlib.sha256(result.stdout).hexdigest().upper())
     return models
 
 
 def authored_legacy_choices(states, calibration, models):
-    return {key: models[key[2]]['choice'] for key, vector in states.values()
+    return {key: (1,) for key, vector in states.values()
             if not vector and key and key not in calibration and key[-1] == LEGACY_MESH_MASK and key[2] in models
             and calibration.get((*key[:-1], 1)) == (0,)}
+
+
+def economy_knife_choices(states, calibration, items):
+    return {key: (0,) for key, vector in states.values()
+            if not vector and key and key not in calibration and key[0] == 'CKnife'
+            and key[1] in items and key[2:] == (items[key[1]], 0, ALL_MESHES)
+            and any(calibration.get(('CKnife', carrier, *key[2:])) == (0,) for carrier in (42, 59))}
 
 
 def selection(raw, *, sample):
@@ -251,7 +261,8 @@ def discover_repairs(states, calibration):
     return selected, gaps
 
 
-def build(source_path, receiver_path, control_sources, targets, directory, *, discover=False, legacy_models=()):
+def build(source_path, receiver_path, control_sources, targets, directory, *, discover=False, legacy_models=(),
+          economy_knives=()):
     directory = fresh_directory(directory)
     producer = io.pin(__file__)
     samples = [sample for _, selections in control_sources for sample in selections]
@@ -265,8 +276,10 @@ def build(source_path, receiver_path, control_sources, targets, directory, *, di
     io.require(legacy_build(src_header) and not legacy_build(rec_header)
                and recorded_map(src_header) == recorded_map(rec_header) == 'de_nuke',
                '14055/10231 Nuke source and converted Nuke receiver required')
-    io.require(not legacy_models or (discover and rec_header[2] == 14200 and len(legacy_models) <= 32),
-               'Authored legacy meshes require discovery on protocol 14200')
+    io.require(not (legacy_models or economy_knives) or (discover and rec_header[2] == 14200
+               and len(legacy_models) <= 32 and len(economy_knives) <= 32
+               and all(500 <= item < 600 for item in economy_knives)),
+               'Authored weapon meshes require bounded discovery on protocol 14200')
     events = event_rows(source_path)
     io.require(events and events == event_rows(receiver_path), 'Receiver must preserve the original event sequence')
     tools = reviewed_tools()
@@ -308,9 +321,27 @@ def build(source_path, receiver_path, control_sources, targets, directory, *, di
                                                directory, f'control-{index:02d}').values():
                     io.require(vector and calibration.get(key, vector) == vector, f'Empty or conflicting control for {key}')
                     calibration[key] = vector
-        model_evidence = installed_legacy_models(legacy_models, tools) if legacy_models else {}
-        authored = authored_legacy_choices(before, calibration, model_evidence)
-        calibration.update(authored)
+        knife_catalog = item_models(list(economy_knives)) if economy_knives else None
+        knife_items = {row['item_def_index']: resource_id(row['model']) for row in knife_catalog['items']
+                       if row['model'].startswith('weapons/models/knife/')} if knife_catalog else {}
+        io.require(knife_items.keys() == set(economy_knives), 'Installed economy knife items required')
+        model_paths = set(legacy_models)
+        if knife_catalog:
+            model_paths.update(row['model'] for row in knife_catalog['items'])
+        model_evidence = installed_model_groups(model_paths, tools) if model_paths else {}
+        legacy_ids = {resource_id(path) for path in legacy_models}
+        legacy = {key: model_evidence[key] for key in legacy_ids}
+        io.require(all(model['groups'] == ['body_@0_#&body_hd', 'body_@1_#&body_legacy', 'body_@2_#&body_hidden']
+                       and model['masks'] == [1, 2] and model['default'] == 1 for model in legacy.values()),
+                   'Unsupported installed legacy mesh group layout')
+        if knife_catalog:
+            io.require(knife_catalog['vpk'] == tools['model_archive']
+                       and all(not model_evidence[key]['groups'] and model_evidence[key]['masks'] == [ALL_MESHES]
+                               and model_evidence[key]['default'] == ALL_MESHES for key in knife_items.values()),
+                       'Economy knife calibration requires a single ungrouped mesh')
+        authored = authored_legacy_choices(before, calibration, legacy)
+        knife_choices = economy_knife_choices(before, calibration, knife_items)
+        calibration.update(authored | knife_choices)
         chosen, gaps = discover_repairs(before, calibration) if discover else (before, [])
         chosen_classes = {target_cells[cell] for cell in chosen}
         missing = chosen_classes - vectors.keys()
@@ -353,8 +384,11 @@ def build(source_path, receiver_path, control_sources, targets, directory, *, di
                        producer=producer, source=source, input=receiver, output=output,
                        control=controls[0][0] if len(controls) == 1 else None,
                        calibration_inputs=[dict(demo=ref, samples=selections) for ref, selections in controls],
-                       authored_legacy_models=model_evidence, authored_legacy_choices=[
+                       authored_legacy_models=legacy, authored_legacy_choices=[
                            dict(asset=key, value=authored[key]) for key in sorted(authored)],
+                       economy_knife_catalog=knife_catalog, economy_knife_choices=[
+                           dict(asset=key, value=knife_choices[key], model=model_evidence[key[2]])
+                           for key in sorted(knife_choices)],
                        tools=tools, targets=targets, samples=samples, discovery=discover, unmatched=gaps,
                        excluded_creates=exclusions,
                        schema_extension=schema_info, schedule=schedule,
@@ -385,6 +419,8 @@ def main(argv=None):
                         help='Add CLASS:ENTITY:SERIAL:CREATE_TICK from an additional recorded demo')
     parser.add_argument('--authored-legacy-model', action='append', default=[], metavar='MODEL',
                         help='Check installed model groups for a legacy mesh with a matching HD control')
+    parser.add_argument('--economy-knife-item', action='append', default=[], type=int, metavar='ITEM',
+                        help='Calibrate an installed economy knife mesh from its recorded default carrier')
     args = parser.parse_args(argv)
     try:
         io.require(bool(args.control) == bool(args.sample), '--control and --sample must be used together')
@@ -394,7 +430,8 @@ def main(argv=None):
         for path, sample in args.sample_from:
             controls[Path(path).resolve()].append(selection(sample, sample=True))
         receipt, output = build(args.demo, args.receiver, list(controls.items()), args.target, args.out,
-                                discover=args.discover, legacy_models=args.authored_legacy_model)
+                                discover=args.discover, legacy_models=args.authored_legacy_model,
+                                economy_knives=args.economy_knife_item)
     except (ValueError, KeyError, OSError, argparse.ArgumentTypeError, subprocess.SubprocessError) as error:
         parser.exit(1, f'Weapon bodygroup stage failed: {error}\n')
     print(json.dumps(dict(receipt=receipt, output=output)))

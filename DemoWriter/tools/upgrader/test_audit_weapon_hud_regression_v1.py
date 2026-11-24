@@ -46,6 +46,13 @@ class WeaponHudRegressionTests(unittest.TestCase):
         self.assertFalse(checks['mesh_mask'])
         self.assertFalse(checks['held_generation'])
 
+    def test_expected_subclass_must_match_even_when_model_and_item_match(self):
+        case, row = self.fixture()
+        case['subclass'] = 4269888884
+        self.assertFalse(score(case, row)['checks']['subclass'])
+        row['weapon_fields'] = {'m_nSubclassID': 4269888884}
+        self.assertTrue(score(case, row)['passed'])
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -5,11 +5,24 @@ from pathlib import Path
 from unittest.mock import patch
 
 from .restore_weapon_bodygroups_v1 import (
-    ABSENT, authored_legacy_choices, choices_at, creates, discover_repairs, main, plan_repairs,
+    ABSENT, ALL_MESHES, authored_legacy_choices, choices_at, creates, discover_repairs, economy_knife_choices, main,
+    plan_repairs,
 )
 
 
 class WeaponBodygroupPublicationTests(unittest.TestCase):
+    def test_economy_knife_uses_only_an_exact_installed_model_carrier(self):
+        bayonet = ('CKnife', 500, 101, 0, ALL_MESHES)
+        carrier = ('CKnife', 42, 101, 0, ALL_MESHES)
+        states = {key: (key, None) for key in (bayonet, carrier, ('CKnife', 508, 101, 0, ALL_MESHES),
+                  ('CKnife', 500, 101, 14, ALL_MESHES), ('CKnife', 500, 101, 0, 1))}
+        items = {500: 101, 508: 102}
+        self.assertEqual(economy_knife_choices(states, {carrier: (0,)}, items), {bayonet: (0,)})
+        self.assertEqual(economy_knife_choices(states, {carrier: (0, 0)}, items), {})
+        self.assertEqual(economy_knife_choices(states, {carrier: (0,), bayonet: (1,)}, items), {})
+        states[bayonet] = bayonet, (1,)
+        self.assertEqual(economy_knife_choices(states, {carrier: (0,)}, items), {})
+
     def test_legacy_choice_requires_authored_model_and_exact_hd_control(self):
         ak = ('CAK47', 7, 1234, 0, 2)
         awp = ('CWeaponAWP', 9, 5678, 0, 2)
@@ -94,7 +107,7 @@ class WeaponBodygroupPublicationTests(unittest.TestCase):
             (Path('first.dem').resolve(), [('CAK47', 370, 13, 900)]),
             (Path('second.dem').resolve(), [('CAK47', 370, 13, 900), ('CKnife', 476, 23, 519)]),
         ])
-        self.assertEqual(build.call_args.kwargs, {'discover': True, 'legacy_models': []})
+        self.assertEqual(build.call_args.kwargs, {'discover': True, 'legacy_models': [], 'economy_knives': []})
 
 
 if __name__ == '__main__':

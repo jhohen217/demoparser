@@ -1,0 +1,18 @@
+{
+  "schema": "native-weapon-hud-regression-plan.v1",
+  "cases": [
+    {"label": 4061, "pawn_wire": 8602551, "weapon_wire": 14467296, "item": 4, "mesh_mask": 1, "model": "weapons/models/glock18/weapon_pist_glock18.vmdl"},
+    {"label": 11351, "pawn_wire": 8602551, "weapon_wire": 11960619, "item": 44, "mesh_mask": 18446744073709551615, "model": "weapons/models/grenade/hegrenade/weapon_hegrenade.vmdl"},
+    {"label": 13648, "pawn_wire": 2409063, "weapon_wire": 9225177, "item": 518, "subclass": 275962944, "mesh_mask": 18446744073709551615, "model": "weapons/models/knife/knife_canis/weapon_knife_canis.vmdl"},
+    {"label": 14934, "pawn_wire": 8602551, "weapon_wire": 16007263, "item": 60, "mesh_mask": 1, "model": "weapons/models/m4a1_silencer/weapon_rif_m4a1_silencer.vmdl"},
+    {"label": 17907, "pawn_wire": 14730157, "weapon_wire": 1688475, "item": 508, "subclass": 1638561588, "mesh_mask": 18446744073709551615, "model": "weapons/models/knife/knife_m9/weapon_knife_m9.vmdl"},
+    {"label": 18738, "pawn_wire": 8602551, "weapon_wire": 3949536, "item": 43, "mesh_mask": 18446744073709551615, "model": "weapons/models/grenade/flashbang/weapon_flashbang.vmdl"},
+    {"label": 33336, "pawn_wire": 8602551, "weapon_wire": 16630474, "item": 10, "mesh_mask": 1, "model": "weapons/models/famas/weapon_rif_famas.vmdl"},
+    {"label": 40928, "pawn_wire": 11928321, "weapon_wire": 6193512, "item": 516, "subclass": 4269888884, "mesh_mask": 18446744073709551615, "model": "weapons/models/knife/knife_push/weapon_knife_push.vmdl"},
+    {"label": 43403, "pawn_wire": 2409063, "weapon_wire": 5767558, "item": 16, "subclass": 2746029779, "mesh_mask": 2, "model": "weapons/models/m4a4/weapon_rif_m4a4.vmdl"},
+    {"label": 50776, "pawn_wire": 4293483, "weapon_wire": 8586053, "item": 514, "subclass": 2511498851, "mesh_mask": 18446744073709551615, "model": "weapons/models/knife/knife_bowie/weapon_knife_bowie.vmdl"},
+    {"label": 54567, "pawn_wire": 14730157, "weapon_wire": 4719333, "item": 9, "mesh_mask": 2, "min_toggle_pixels": 55000, "model": "weapons/models/awp/weapon_snip_awp.vmdl"},
+    {"label": 112489, "pawn_wire": 2310958, "weapon_wire": 2573027, "item": 500, "subclass": 3933374535, "mesh_mask": 18446744073709551615, "model": "weapons/models/knife/knife_bayonet/weapon_knife_bayonet.vmdl"},
+    {"label": 151457, "pawn_wire": 4293483, "weapon_wire": 164029, "item": 7, "mesh_mask": 2, "min_toggle_pixels": 45000, "model": "weapons/models/ak47/weapon_rif_ak47.vmdl"}
+  ]
+}

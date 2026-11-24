@@ -21,6 +21,7 @@ def score(case, row):
         followed_pawn=observer.get('mode') == 2 and observer.get('target_wire_handle') == case['pawn_wire']
         and hud.get('pawn_wire') == case['pawn_wire'],
         held_generation=hud.get('active_weapon') == case['weapon_wire'] and row['item'] == case['item'],
+        subclass='subclass' not in case or row.get('weapon_fields', {}).get('m_nSubclassID') == case['subclass'],
         correct_weapon=bool((hud.get('arms') or {}).get('ready')) and ready == [weapon]
         and weapon.get('model') == hud.get('world_weapon') == case['model']
         and weapon.get('parent_role') in ('hud_arms', 'held_weapon'),
@@ -54,7 +55,8 @@ def audit(demo_path, native_path, plan_path):
     require(0 < len(cases) <= 128 and all(
         type(case['mesh_mask']) is int and 0 < case['mesh_mask'] < 1 << 64
         and type(case.get('min_toggle_pixels', 1)) is int and case.get('min_toggle_pixels', 1) > 0
-        for case in cases), 'Explicit nonzero expected mesh masks and positive visibility thresholds required')
+        and ('subclass' not in case or (type(case['subclass']) is int and 0 < case['subclass'] < 1 << 32))
+        for case in cases), 'Invalid mesh mask, subclass or visibility threshold in sample plan')
     opening = report['continuous_opening']
     require(opening['drawhud_restored'], 'HUD overlay settings did not restore')
     samples = {row['label']: row for row in opening['rows']}
