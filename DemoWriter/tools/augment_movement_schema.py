@@ -114,31 +114,36 @@ def write_graft(source: Path, modern: Path, output: Path):
           mmap.mmap(old.fileno(), 0, access=mmap.ACCESS_READ) as original,
           mmap.mmap(donor.fileno(), 0, access=mmap.ACCESS_READ) as current):
         flat, report = graft(sendtable(original)[0], sendtable(current)[0])
-        header = bytearray(original[:16])
-        offsets = {index: struct.unpack_from('<I', header, index)[0] for index in (8, 12)}
-        pending = {index: offset for index, offset in offsets.items() if offset}
-        changed = []
-        count = 0
-        with output.open('xb') as result:
-            result.write(header)
-            for offset, command, tick, payload, raw in frames(original):
-                for index, target in offsets.items():
-                    if offset == target and index in pending:
-                        struct.pack_into('<I', header, index, result.tell())
-                        del pending[index]
-                if command & ~64 == 4:
-                    inner = bytes(cramjam.snappy.decompress_raw(payload)) if command & 64 else payload
-                    inner = edit_field(inner, 1, 2, lambda _: encvar(len(flat)) + flat)
-                    encoded = bytes(cramjam.snappy.compress_raw(inner)) if command & 64 else inner
-                    raw = encvar(command) + encvar(tick) + encvar(len(encoded)) + encoded
-                    changed.append(count)
-                count += 1
-                result.write(raw)
-            if pending or len(changed) != 1:
-                raise ValueError('One source sendtable and resolvable footer offsets required')
-            result.seek(0)
-            result.write(header)
-    return report | {'changed_frames': changed, 'frame_count': count}
+        return report | write_sendtable(original, flat, output)
+
+
+def write_sendtable(original, flat, output):
+    """Stream one replacement flattened sendtable and relocate the footer pointers."""
+    header = bytearray(original[:16])
+    offsets = {index: struct.unpack_from('<I', header, index)[0] for index in (8, 12)}
+    pending = {index: offset for index, offset in offsets.items() if offset}
+    changed = []
+    count = 0
+    with output.open('xb') as result:
+        result.write(header)
+        for offset, command, tick, payload, raw in frames(original):
+            for index, target in offsets.items():
+                if offset == target and index in pending:
+                    struct.pack_into('<I', header, index, result.tell())
+                    del pending[index]
+            if command & ~64 == 4:
+                inner = bytes(cramjam.snappy.decompress_raw(payload)) if command & 64 else payload
+                inner = edit_field(inner, 1, 2, lambda _: encvar(len(flat)) + flat)
+                encoded = bytes(cramjam.snappy.compress_raw(inner)) if command & 64 else inner
+                raw = encvar(command) + encvar(tick) + encvar(len(encoded)) + encoded
+                changed.append(count)
+            count += 1
+            result.write(raw)
+        if pending or len(changed) != 1:
+            raise ValueError('One source sendtable and resolvable footer offsets required')
+        result.seek(0)
+        result.write(header)
+    return {'changed_frames': changed, 'frame_count': count}
 
 
 if __name__ == '__main__':
