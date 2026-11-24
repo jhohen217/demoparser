@@ -10,6 +10,17 @@ from .demo_file_io_v1 import pin_demo
 from .numeric_report_io_v1 import document
 
 
+R19_PROFILE = (Path(__file__).resolve().parents[2] / 'reports' /
+               'current-native-pose-2000946-20261118' / 'r19-first-person-regression-plan.json')
+R19_REQUIRED_SEEKS = (1, 1453, 1703, 2014, 2126, 2432, 2623, 3215, 3379, 3839, 3841, 5125, 7800, 1453, 1)
+
+
+def check_r19_seek_coverage(playback):
+    observed = iter(playback['seek_labels'])
+    require(playback['opening_tick'] == 1 and all(label in observed for label in R19_REQUIRED_SEEKS),
+            'r19 regression requires the original opening, weapon and checkpoint seeks, including backward seeks')
+
+
 def score(case, row):
     hud = row.get('hud') or {}
     weapon = hud.get('selected_weapon') or {}
@@ -109,8 +120,12 @@ def audit(demo_path, native_path, plan_path, *, presentation_receipt=None):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument('demo', type=Path)
-    for name in ('native', 'plan', 'out'):
+    for name in ('native', 'out'):
         parser.add_argument(f'--{name}', required=True, type=Path)
+    profile = parser.add_mutually_exclusive_group(required=True)
+    profile.add_argument('--plan', type=Path, help='Read a custom diagnostic sample plan')
+    profile.add_argument('--r19-profile', action='store_true',
+                         help='Require all reviewed r19 holds, EOF and the reviewed forward and backward seeks')
     parser.add_argument('--presentation-receipt', type=Path,
                         help='Require a rendered hold for every item/model in the final presentation inventory')
     parser.add_argument('--playback-report', type=Path, help='Require EOF and exact native seeks for the same demo')
@@ -118,13 +133,18 @@ def main(argv=None):
     args = parser.parse_args(argv)
     if (args.playback_report is None) != (args.seek_plan is None):
         parser.error('--playback-report and --seek-plan must be used together')
+    if args.r19_profile and args.playback_report is None:
+        parser.error('--r19-profile requires --playback-report and --seek-plan')
     try:
         ordinary_path(args.out.parent, (SCRATCH,))
-        result = audit(args.demo, args.native, args.plan, presentation_receipt=args.presentation_receipt)
+        plan_path = R19_PROFILE if args.r19_profile else args.plan
+        result = audit(args.demo, args.native, plan_path, presentation_receipt=args.presentation_receipt)
         if args.playback_report is not None:
             from .check_native_playback_receipt_v1 import checked_playback
 
             result['native_playback'] = checked_playback(result['demo'], args.playback_report, args.seek_plan)
+        if args.r19_profile:
+            check_r19_seek_coverage(result['native_playback'])
         print(dump(args.out, result))
     except (ValueError, KeyError, OSError) as error:
         parser.exit(1, f'First-person mesh regression gate failed: {error}\n')

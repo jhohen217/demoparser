@@ -2,7 +2,9 @@ import unittest
 from unittest.mock import patch
 
 from ..source2_resource_id import resource_id
-from .audit_weapon_hud_regression_v1 import inventory_coverage, presentation_inventory, score
+from .audit_weapon_hud_regression_v1 import (
+    R19_REQUIRED_SEEKS, check_r19_seek_coverage, inventory_coverage, presentation_inventory, score,
+)
 
 
 class WeaponHudRegressionTests(unittest.TestCase):
@@ -94,6 +96,12 @@ class WeaponHudRegressionTests(unittest.TestCase):
         with patch('tools.upgrader.audit_weapon_hud_regression_v1.document', return_value=({}, receipt)):
             with self.assertRaisesRegex(ValueError, 'exact final demo'):
                 presentation_inventory('receipt.json', dict(sha256='intermediate', bytes=100), [])
+
+    def test_r19_requires_backward_seeks_and_accepts_extra_diagnostic_labels(self):
+        with_extra = (*R19_REQUIRED_SEEKS[:7], 3130, *R19_REQUIRED_SEEKS[7:])
+        check_r19_seek_coverage(dict(opening_tick=1, seek_labels=with_extra))
+        with self.assertRaisesRegex(ValueError, 'backward seeks'):
+            check_r19_seek_coverage(dict(opening_tick=1, seek_labels=R19_REQUIRED_SEEKS[:-2]))
 
 
 if __name__ == '__main__':
