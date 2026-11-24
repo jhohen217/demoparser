@@ -1,4 +1,4 @@
-"""Compile stock T knife inspect timing from the witnessed preceding phase."""
+"""Compile stock knife inspect timing from the witnessed preceding phase."""
 
 from .build_viewmodel_draw_timing_v1 import f32, fraction_time, pack_tree
 from .knife_attack_timing_v1 import attack_profile
@@ -9,6 +9,7 @@ from .viewmodel_sync_catalog_v1 import weapon_branches
 
 
 STOCK_T_KNIFE = 'weapon_knife_t'
+STOCK_CT_KNIFE = 'weapon_knife'
 INSPECT_EVENTS = ('WPN_INSPECT_INTRO', 'WPN_INSPECT_LOOP', 'WPN_INSPECT_OUTRO')
 
 
@@ -23,8 +24,10 @@ def inspect_time(events, normalized_time):
     raise ValueError('Inspect sync track has no opening marker')
 
 
-def inspect_profile(bank, prior_phase):
-    root, graph, clips = bank.weapon(STOCK_T_KNIFE)
+def inspect_profile(bank, prior_phase, *, weapon=STOCK_T_KNIFE):
+    if weapon != STOCK_T_KNIFE and (weapon != STOCK_CT_KNIFE or prior_phase != 'draw'):
+        raise ValueError('No measured inspect entry phase for the selected knife')
+    root, graph, clips = bank.weapon(weapon)
     nodes = dict(zip(graph['m_nodePaths'], graph['m_nodes'], strict=True))
     inspect = nodes['actions/Inspect/Inspects']
     slot = graph['m_referencedGraphSlots'][inspect['m_nReferencedGraphIdx']]
@@ -66,7 +69,7 @@ def inspect_profile(bank, prior_phase):
         if prior is None:
             raise ValueError('Inspect entry needs a witnessed preceding knife phase')
         source = attack_profile(graph, clips)[prior]
-    return dict(weapon_key=weapon_branches(root)['weapons'][STOCK_T_KNIFE]['node_key'],
+    return dict(weapon_key=weapon_branches(root)['weapons'][weapon]['node_key'],
                 inspect_key=inspect['m_nNodeIdx'], source_seconds=source['m_flDuration'],
                 inspect_seconds=clip['m_flDuration'], blend_seconds=duration['m_flValue'],
                 segments=segments, graph=graph_name, clip=clip_name)
@@ -79,11 +82,11 @@ def timing_node(before, after, children=()):
 class KnifeInspectClock:
     """Evaluate the measured entry and unlooped inspect phase until interruption."""
 
-    def __init__(self, bank, *, first_tick, prior_phase, interval):
+    def __init__(self, bank, *, first_tick, prior_phase, interval, weapon=STOCK_T_KNIFE):
         if type(first_tick) is not int or first_tick < 0 or interval != 1 / 64:
             raise ValueError('Exact stock inspect entry label and 64 Hz clock required')
         self.next_tick = first_tick
-        self.profile = inspect_profile(bank, prior_phase)
+        self.profile = inspect_profile(bank, prior_phase, weapon=weapon)
         self.transition = PureClipTransition(self.profile['source_seconds'], self.profile['inspect_seconds'],
                                              self.profile['blend_seconds'], interval)
         self.cancelled = False

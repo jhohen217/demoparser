@@ -1,4 +1,4 @@
-"""Compile the stock T knife's released inspect, outro, and natural idle return."""
+"""Compile the stock knives' released inspect, outro, and natural idle return."""
 
 import math
 
@@ -99,23 +99,21 @@ class InspectIdleReturn:
 class ReleasedKnifeInspectClock:
     """Evaluate a released inspect and the subsequent idle from recorded server ticks."""
 
-    def __init__(self, bank, *, first_tick, release_tick, interval, weapon_index):
-        self.inspect = KnifeInspectClock(bank, first_tick=first_tick, prior_phase='draw', interval=interval)
+    def __init__(self, bank, *, first_tick, release_tick, interval, weapon_index, weapon=STOCK_T_KNIFE):
+        self.inspect = KnifeInspectClock(bank, first_tick=first_tick, prior_phase='draw', interval=interval,
+                                         weapon=weapon)
         if type(release_tick) is not int or not 1 <= release_tick - first_tick <= 16:
             raise ValueError('An early original button release is required')
         self.next_tick = first_tick
-        self.first_tick = first_tick
         self.interval = interval
         self.last_server_tick = None
         self.state = self.timestamp = None
         profile = self.inspect.profile
         duration = profile['inspect_seconds']
-        outro = f32(duration * profile['segments'][2][0])
-        self.outro_tick = first_tick + math.ceil(f32(outro / interval))
+        self.outro_fraction = profile['segments'][2][0]
+        self.outro_tick = None
         self.idle_tick = first_tick + math.ceil(f32(f32(duration - RELEASED_INSPECT_IDLE_LEAD) / interval)) - 1
-        if not self.outro_tick < self.idle_tick:
-            raise ValueError('Inspect outro and idle boundaries differ from the stock order')
-        _, graph, clips = bank.weapon(STOCK_T_KNIFE)
+        _, graph, clips = bank.weapon(weapon)
         base = InspectIdleReturn(self.inspect, graph, clips, self.idle_tick)
         self.idle = KnifeIdleClock(base, graph, clips, weapon_index=weapon_index, interval=interval,
                                    action_scale=1, active_state=OUTRO, attack=False)
@@ -125,14 +123,20 @@ class ReleasedKnifeInspectClock:
                 or self.last_server_tick is not None and server_tick != self.last_server_tick + 1):
             raise ValueError('Exact consecutive original inspect and server-clock updates required')
         if tick >= self.idle_tick:
+            if self.outro_tick is None:
+                raise ValueError('Expected the stock outro before the natural return')
             result = self.idle.advance(tick, server_tick=server_tick)
             state = IDLE
             phase = result['phase']
             payload = result['payload']
         else:
-            state = INSPECT if tick < self.outro_tick else OUTRO
-            phase = 'inspect' if state == INSPECT else 'inspect_outro'
             payload = self.inspect.advance(tick)
+            # The evaluated f32 clock crosses the resource marker. Converting
+            # a nominal duration directly to ticks can miss the CT crossing.
+            if self.outro_tick is None and self.inspect.transition.target_time >= self.outro_fraction:
+                self.outro_tick = tick
+            state = INSPECT if self.outro_tick is None else OUTRO
+            phase = 'inspect' if state == INSPECT else 'inspect_outro'
         if self.state != state:
             self.state = state
             self.timestamp = f32(server_tick * self.interval)
