@@ -1,7 +1,7 @@
 import unittest
 from unittest.mock import patch
 
-from .build_r22_draw_inspect_v1 import choose_episodes
+from .build_r22_draw_inspect_v1 import choose_episodes, release_sequence
 from .build_viewmodel_draw_timing_v1 import fraction_time, pack_tree
 from .knife_inspect_clock_v1 import KnifeInspectClock, inspect_time, timing_node
 from .network_anim_timing_v1 import decode
@@ -49,3 +49,13 @@ class KnifeInspectClockTests(unittest.TestCase):
         accepted, pending = choose_episodes([first, second, long], 800)
         self.assertEqual([(row['press'], row['repeat_presses']) for row in accepted], [(212, [243])])
         self.assertEqual([row['press'] for row in pending], [312])
+
+    def test_second_inspect_requires_four_edges_from_the_same_held_knife(self):
+        edges = [dict(label=tick, held=held, changed=True, handle=250, candidate_command_byte_exact=True)
+                 for tick, held in ((1567, True), (1576, False), (2396, True), (2404, False))]
+        episode = dict(press=1567, release=1576, held=250, edges=edges, next_observed_boundary=2434,
+                       boundary_kind='weapon_switch')
+        self.assertEqual(release_sequence(episode), (1576, 2396))
+        edges[2]['handle'] = 251
+        with self.assertRaises(ValueError):
+            release_sequence(episode)

@@ -51,7 +51,8 @@ def inspect_profile(bank, prior_phase):
     transition = nodes['actions/Global Transitions/Inspect']
     override = graph['m_nodes'][transition['m_nDurationOverrideNodeIdx']]
     condition = graph['m_nodes'][override['m_nSwitchValueNodeIdx']]
-    duration = graph['m_nodes'][override['m_nFalseValueNodeIdx']]
+    duration_key = 'm_nTrueValueNodeIdx' if prior_phase == 'settled_idle' else 'm_nFalseValueNodeIdx'
+    duration = graph['m_nodes'][override[duration_key]]
     if (transition['m_blendWeightEasing'] != 'Linear' or transition['m_transitionOptions']['m_flags'] != 0
             or override['_class'] != 'CNmFloatSwitchNode::CDefinition'
             or condition['m_conditions'] != [{'m_eventID': 'WPN_STATE_IDLE', 'm_eventTypeCondition': 'FullyInState'}]
@@ -60,7 +61,8 @@ def inspect_profile(bank, prior_phase):
     if prior_phase == 'draw':
         source = deploy_profile(graph, clips)['clip']
     else:
-        prior = {'secondary_miss': 'attack', 'recent_idle_after_secondary': 'idle'}.get(prior_phase)
+        prior = {'secondary_miss': 'attack', 'recent_idle_after_secondary': 'idle',
+                 'settled_idle': 'idle'}.get(prior_phase)
         if prior is None:
             raise ValueError('Inspect entry needs a witnessed preceding knife phase')
         source = attack_profile(graph, clips)[prior]
