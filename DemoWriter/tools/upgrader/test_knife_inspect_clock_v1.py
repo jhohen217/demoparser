@@ -1,6 +1,7 @@
 import unittest
 from unittest.mock import patch
 
+from .build_r22_draw_inspect_v1 import choose_episodes
 from .build_viewmodel_draw_timing_v1 import fraction_time, pack_tree
 from .knife_inspect_clock_v1 import KnifeInspectClock, inspect_time, timing_node
 from .network_anim_timing_v1 import decode
@@ -14,7 +15,7 @@ class KnifeInspectClockTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             inspect_time(events, 1.0)
 
-    def test_primary_keeps_one_last_inspect_child(self):
+    def test_attack_keeps_one_last_inspect_child(self):
         profile = dict(weapon_key=89, inspect_key=112, source_seconds=1.166700005531311,
                        inspect_seconds=6.199999809265137, blend_seconds=0.6499999761581421,
                        segments=((0.0, 0.22043010592460632), (0.22043010592460632, 0.5860215425491333),
@@ -29,7 +30,7 @@ class KnifeInspectClockTests(unittest.TestCase):
         primary = pack_tree(timing_node(incoming, incoming, [
             dict(key=89, node=timing_node(reset, incoming))
         ]))
-        cancel = decode(clock.cancel_into_primary(38, primary))['root']
+        cancel = decode(clock.cancel_into_attack(38, primary))['root']
         weapon = cancel['children'][0]['node']
         self.assertEqual((weapon['a'], weapon['b']), (reset, incoming))
         outgoing, = weapon['children']
@@ -38,3 +39,13 @@ class KnifeInspectClockTests(unittest.TestCase):
         self.assertEqual(outgoing['node']['b']['fraction_u16'], 1499)
         with self.assertRaises(ValueError):
             clock.advance(39)
+
+    def test_repeated_press_during_one_draw_keeps_the_first_clock(self):
+        first = dict(item=59, pawn=17, held=250, equip=200, press=212, release=219,
+                     age=12, next_observed_boundary=281, boundary_kind='primary_miss',
+                     dense_original_net_ticks=True)
+        second = dict(first, press=243, release=250, age=43)
+        long = dict(first, equip=300, press=312, release=319, next_observed_boundary=700)
+        accepted, pending = choose_episodes([first, second, long], 800)
+        self.assertEqual([(row['press'], row['repeat_presses']) for row in accepted], [(212, [243])])
+        self.assertEqual([row['press'] for row in pending], [312])

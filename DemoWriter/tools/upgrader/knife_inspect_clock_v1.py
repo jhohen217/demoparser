@@ -1,7 +1,8 @@
-"""Compile a stock T knife inspect entered during a secondary miss or its return."""
+"""Compile stock T knife inspect timing from the witnessed preceding phase."""
 
 from .build_viewmodel_draw_timing_v1 import f32, fraction_time, pack_tree
 from .knife_attack_timing_v1 import attack_profile
+from .knife_deploy_timing_v1 import deploy_profile
 from .knife_idle_timing_v1 import PureClipTransition
 from .network_anim_timing_v1 import decode
 from .viewmodel_sync_catalog_v1 import weapon_branches
@@ -56,10 +57,13 @@ def inspect_profile(bank, prior_phase):
             or condition['m_conditions'] != [{'m_eventID': 'WPN_STATE_IDLE', 'm_eventTypeCondition': 'FullyInState'}]
             or duration['_class'] != 'CNmConstFloatNode::CDefinition' or duration['m_flValue'] <= 0):
         raise ValueError('Unqualified transition into stock knife inspect')
-    prior = {'secondary_miss': 'attack', 'recent_idle_after_secondary': 'idle'}.get(prior_phase)
-    if prior is None:
-        raise ValueError('Inspect entry needs a witnessed preceding knife phase')
-    source = attack_profile(graph, clips)[prior]
+    if prior_phase == 'draw':
+        source = deploy_profile(graph, clips)['clip']
+    else:
+        prior = {'secondary_miss': 'attack', 'recent_idle_after_secondary': 'idle'}.get(prior_phase)
+        if prior is None:
+            raise ValueError('Inspect entry needs a witnessed preceding knife phase')
+        source = attack_profile(graph, clips)[prior]
     return dict(weapon_key=weapon_branches(root)['weapons'][STOCK_T_KNIFE]['node_key'],
                 inspect_key=inspect['m_nNodeIdx'], source_seconds=source['m_flDuration'],
                 inspect_seconds=clip['m_flDuration'], blend_seconds=duration['m_flValue'],
@@ -102,10 +106,11 @@ class KnifeInspectClock:
         weapon = dict(key=self.profile['weapon_key'], node=timing_node(previous, current, [child]))
         return pack_tree(timing_node(current, current, [weapon]))
 
-    def cancel_into_primary(self, tick, primary_payload):
-        root = decode(primary_payload)['root']
+    def cancel_into_attack(self, tick, attack_payload):
+        """Retain the outgoing inspect child on the first primary or secondary miss."""
+        root = decode(attack_payload)['root']
         if root['records'] or len(root['children']) != 1:
-            raise ValueError('Expected one active knife primary timing node')
+            raise ValueError('Expected one active knife attack timing node')
         weapon = root['children'][0]
         if weapon['key'] != self.profile['weapon_key'] or weapon['node']['children'] or weapon['node']['records']:
             raise ValueError('Expected standalone incoming stock knife timing')
@@ -113,3 +118,6 @@ class KnifeInspectClock:
         weapon['node']['children'].append(outgoing)
         self.cancelled = True
         return pack_tree(root)
+
+    def cancel_into_primary(self, tick, primary_payload):
+        return self.cancel_into_attack(tick, primary_payload)
