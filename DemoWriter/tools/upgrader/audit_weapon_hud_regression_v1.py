@@ -3,6 +3,7 @@
 import argparse
 from pathlib import Path
 
+from ..source2_resource_id import resource_id
 from .apply_grounded_fade_cohort_v1 import dump
 from .current_capture_2000938.destination_dockcase_v1 import GAME, SCRATCH, ordinary_path, pin, require
 from .demo_file_io_v1 import pin_demo
@@ -37,7 +38,36 @@ def score(case, row):
                 checks=checks, passed=all(checks.values()))
 
 
-def audit(demo_path, native_path, plan_path):
+def inventory_coverage(cases, mesh):
+    choices = mesh['choices']
+    require(mesh['schema'] == 'weapon-bodygroups-upgrade.v1' and mesh['discovery'] is True
+            and not mesh['unmatched'] and not mesh['excluded_creates']
+            and len(choices) == mesh['physical_creates_checked'] > 0
+            and all(row['value'] for row in choices), 'Complete weapon creation inventory required')
+    assets = {tuple(row['asset'][:3]) for row in choices}
+    observed = {(case['item'], resource_id(case['model'])) for case in cases}
+    missing = sorted(asset for asset in assets if asset[1:] not in observed)
+    require(not missing, f'First-person plan omits inventory class, item and model combinations: {missing}')
+    return dict(weapon_classes=len({asset[0] for asset in assets}), item_models=len(assets),
+                physical_creates=len(choices))
+
+
+def presentation_inventory(receipt_path, demo, cases):
+    receipt_ref, receipt = document(receipt_path)
+    require(receipt['schema'] == 'weapon-presentation-upgrade.v1'
+            and receipt['output']['sha256'] == demo['sha256']
+            and receipt['output']['bytes'] == demo['bytes']
+            and receipt['native_weapon_hud_qualified'] is True,
+            'Presentation receipt must describe the exact final demo')
+    mesh_ref, mesh = document(receipt['weapon_bodygroups']['path'])
+    require(mesh_ref == receipt['weapon_bodygroups'] and mesh['source'] == receipt['source']
+            and mesh['physical_creates_checked'] == receipt['physical_creates_checked']
+            and mesh['events_preserved'] == receipt['events_preserved'] > 0,
+            'Presentation receipt has a mismatched weapon creation inventory')
+    return dict(**inventory_coverage(cases, mesh), presentation=receipt_ref, weapon_bodygroups=mesh_ref)
+
+
+def audit(demo_path, native_path, plan_path, *, presentation_receipt=None):
     demo = pin_demo(demo_path)
     native, report = document(native_path)
     plan_ref, plan = document(plan_path)
@@ -57,6 +87,7 @@ def audit(demo_path, native_path, plan_path):
         and type(case.get('min_toggle_pixels', 1)) is int and case.get('min_toggle_pixels', 1) > 0
         and ('subclass' not in case or (type(case['subclass']) is int and 0 < case['subclass'] < 1 << 32))
         for case in cases), 'Invalid mesh mask, subclass or visibility threshold in sample plan')
+    inventory = None if presentation_receipt is None else presentation_inventory(presentation_receipt, demo, cases)
     opening = report['continuous_opening']
     require(opening['drawhud_restored'], 'HUD overlay settings did not restore')
     samples = {row['label']: row for row in opening['rows']}
@@ -66,8 +97,13 @@ def audit(demo_path, native_path, plan_path):
     rows = [score(case, samples[case['label']]) for case in cases]
     require(pin_demo(demo_path) == demo and pin(native['path']) == native and pin(plan_ref['path']) == plan_ref
             and pin(client['path']) == client, 'Regression input changed during validation')
-    return dict(schema='native-weapon-hud-regression.v1', producer=pin(__file__), demo=demo, native=native,
-                plan=plan_ref, client=client, passed=all(row['passed'] for row in rows), rows=rows)
+    result = dict(schema='native-weapon-hud-regression.v1', producer=pin(__file__), demo=demo, native=native,
+                  plan=plan_ref, client=client, passed=all(row['passed'] for row in rows), rows=rows)
+    if inventory is not None:
+        require(all(pin(ref['path']) == ref for ref in (inventory['presentation'], inventory['weapon_bodygroups'])),
+                'Presentation inventory changed during validation')
+        result['inventory'] = inventory
+    return result
 
 
 def main(argv=None):
@@ -75,10 +111,12 @@ def main(argv=None):
     parser.add_argument('demo', type=Path)
     for name in ('native', 'plan', 'out'):
         parser.add_argument(f'--{name}', required=True, type=Path)
+    parser.add_argument('--presentation-receipt', type=Path,
+                        help='Require a rendered hold for every item/model in the final presentation inventory')
     args = parser.parse_args(argv)
     try:
         ordinary_path(args.out.parent, (SCRATCH,))
-        result = audit(args.demo, args.native, args.plan)
+        result = audit(args.demo, args.native, args.plan, presentation_receipt=args.presentation_receipt)
         print(dump(args.out, result))
     except (ValueError, KeyError, OSError) as error:
         parser.exit(1, f'First-person mesh regression gate failed: {error}\n')

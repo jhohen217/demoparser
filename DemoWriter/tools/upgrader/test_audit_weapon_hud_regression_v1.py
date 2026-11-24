@@ -1,6 +1,8 @@
 import unittest
+from unittest.mock import patch
 
-from .audit_weapon_hud_regression_v1 import score
+from ..source2_resource_id import resource_id
+from .audit_weapon_hud_regression_v1 import inventory_coverage, presentation_inventory, score
 
 
 class WeaponHudRegressionTests(unittest.TestCase):
@@ -60,6 +62,29 @@ class WeaponHudRegressionTests(unittest.TestCase):
         self.assertFalse(score(case, row)['checks']['subclass'])
         row['weapon_fields'] = {'m_nSubclassID': 4269888884}
         self.assertTrue(score(case, row)['passed'])
+
+    def test_inventory_requires_every_published_item_and_model(self):
+        first, _ = self.fixture()
+        second = dict(first, item=first['item'] + 1)
+        assets = [('CWeaponFamas', case['item'], resource_id(case['model']), 0, 1)
+                  for case in (first, second)]
+        choices = [dict(asset=asset, value=[0]) for asset in assets]
+        mesh = dict(schema='weapon-bodygroups-upgrade.v1', discovery=True, unmatched=[], excluded_creates=[],
+                    physical_creates_checked=2, choices=choices)
+        self.assertEqual(inventory_coverage([first, second], mesh),
+                         dict(weapon_classes=1, item_models=2, physical_creates=2))
+        with self.assertRaisesRegex(ValueError, 'omits inventory'):
+            inventory_coverage([first, dict(second, model='wrong.vmdl')], mesh)
+        choices[0]['value'] = []
+        with self.assertRaisesRegex(ValueError, 'Complete weapon creation inventory'):
+            inventory_coverage([first, second], mesh)
+
+    def test_intermediate_demo_cannot_use_final_inventory_receipt(self):
+        receipt = dict(schema='weapon-presentation-upgrade.v1', native_weapon_hud_qualified=True,
+                       output=dict(sha256='final', bytes=100))
+        with patch('tools.upgrader.audit_weapon_hud_regression_v1.document', return_value=({}, receipt)):
+            with self.assertRaisesRegex(ValueError, 'exact final demo'):
+                presentation_inventory('receipt.json', dict(sha256='intermediate', bytes=100), [])
 
 
 if __name__ == '__main__':
