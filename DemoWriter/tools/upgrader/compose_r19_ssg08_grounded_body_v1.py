@@ -21,6 +21,7 @@ from .standing_gait_velocity_grid_v1 import StandingVelocityGrid
 from .task_resource_index_map_v2 import DEFAULT_PROFILE, ResourceIndexMap
 from .validate_grounded_gait_phase_v1 import gait, installed_inputs
 from .validate_grounded_landing_followthrough_v1 import RESOURCES
+from .weapon_switch_pose_layers_v1 import Blend, Clip, blend_payload
 
 
 FIRST_GAIT = LANDING + 7
@@ -113,7 +114,7 @@ def gait_path(name, category):
 
 
 def make_recipe(mapping, context, clock, bank, weight_by_clip, phase, layers, aim, *,
-                lateral_turn=None, shoot_clock=None):
+                lateral_turn=None, shoot_clock=None, switch_layers=None):
     """Build sample, blend, AimCS and weapon snap tasks in dependency order."""
     tasks = []
 
@@ -124,11 +125,21 @@ def make_recipe(mapping, context, clock, bank, weight_by_clip, phase, layers, ai
     def sample(clip, at):
         return add(1, (), ((mapping.clip_index(clip, VERSION), context["resource_index_bits"]), (at,16)))
 
-    def blend(kind, left, right, weight, *, upper_mask=False):
-        fields = ((weight,8), (int(upper_mask),1))
+    def blend(kind, left, right, weight, *, upper_mask=False, mask_fades=None):
         if upper_mask:
-            fields += ((1,5), (0,3), (0,context["mask_index_bits"]))
+            mask_fades = ()
+        fields = tuple((value, width) for _, value, width in
+                       blend_payload(weight, mask_fades, context["mask_index_bits"]))
         return add(kind,(left,right),fields)
+
+    def emit(node, body):
+        if node is None:
+            return body
+        if isinstance(node, Clip):
+            return sample(node.resource, node.phase)
+        require(isinstance(node, Blend), "Explicit weapon blend or sampler required")
+        return blend(node.kind, emit(node.left,body), emit(node.right,body), node.weight,
+                     mask_fades=node.mask_fades)
 
     def standing_gait():
         ordered = sorted(weight_by_clip.items(), key=lambda item: (item[1],item[0]))
@@ -169,29 +180,35 @@ def make_recipe(mapping, context, clock, bank, weight_by_clip, phase, layers, ai
     else:
         body = standing_gait()
 
-    upper = blend(8, body, sample(IDLE,0), 255, upper_mask=True)
-    knife = layers["knife_additive_clock"]
-    rifle = layers["rifle_additive_clock"]
-    fade = layers["rifle_additive_weight"]
-    if layers["draw_clock"] is not None:
-        upper = blend(10, upper, sample(DRAW,layers["draw_clock"]), 255-(fade or 0), upper_mask=True)
-    if knife is not None and rifle is not None:
-        additive = blend(7, sample(RESOURCES["jump_additive_land"],knife),
-                         sample(RESOURCES["jump_additive_land_rifle"],rifle),fade)
-    elif knife is not None:
-        additive = sample(RESOURCES["jump_additive_land"],knife)
-    elif rifle is not None:
-        additive = sample(RESOURCES["jump_additive_land_rifle"],rifle)
+    if switch_layers is not None:
+        require(shoot_clock is None and all(layers[key] is None for key in
+                ("draw_clock","knife_additive_clock","rifle_additive_clock")),
+                "Explicit switch layers already include carried actions")
+        upper = emit(switch_layers,body)
     else:
-        additive = None
-    if additive is not None:
-        upper = blend(8,upper,additive,255)
-    if shoot_clock is not None:
-        require(lateral_turn is not None and additive is None and layers["draw_clock"] is None,
-                "The validated SSG 08 shot needs a lateral plant without another action layer")
-        upper = blend(8,upper,sample(SHOOT,shoot_clock),255,upper_mask=True)
+        upper = blend(8, body, sample(IDLE,0), 255, upper_mask=True)
+        knife = layers["knife_additive_clock"]
+        rifle = layers["rifle_additive_clock"]
+        fade = layers["rifle_additive_weight"]
+        if layers["draw_clock"] is not None:
+            upper = blend(10, upper, sample(DRAW,layers["draw_clock"]), 255-(fade or 0), upper_mask=True)
+        if knife is not None and rifle is not None:
+            additive = blend(7, sample(RESOURCES["jump_additive_land"],knife),
+                             sample(RESOURCES["jump_additive_land_rifle"],rifle),fade)
+        elif knife is not None:
+            additive = sample(RESOURCES["jump_additive_land"],knife)
+        elif rifle is not None:
+            additive = sample(RESOURCES["jump_additive_land_rifle"],rifle)
+        else:
+            additive = None
+        if additive is not None:
+            upper = blend(8,upper,additive,255)
+        if shoot_clock is not None:
+            require(lateral_turn is not None and additive is None and layers["draw_clock"] is None,
+                    "The validated SSG 08 shot needs a lateral plant without another action layer")
+            upper = blend(8,upper,sample(SHOOT,shoot_clock),255,upper_mask=True)
     attached = add(14,(upper,),aim)
-    add(5,(attached,),((1,2),))
+    add(5,(attached,),((int(switch_layers is None),2),))
     count_bits = len(tasks).bit_length()
     topology = [(count_bits,4),(len(tasks),count_bits)]
     payload = [(clock,32)]
