@@ -28,6 +28,7 @@ from . import legacy_clipped_ak_deploy_v1 as clipped_ak_deploy
 from . import legacy_clipped_knife_attack_v1 as clipped_knife_attack
 from . import legacy_clipped_knife_deploy_v1 as clipped_knife_deploy
 from . import legacy_stock_ssg08_reload_v1 as stock_ssg08_reload
+from . import legacy_stock_ssg08_round_carry_v1 as stock_ssg08_round
 from . import legacy_clipped_awp_scope_v1 as clipped_awp_scope
 from . import legacy_action_return_switch_v1 as action_return_switch
 from . import legacy_deleted_grenade_switch_v1 as deleted_grenade_switch
@@ -161,7 +162,9 @@ def trace_producer_matches(ref):
         sha256='935F372945523BBA16B733DEC99C86975C456277D0D86288E4EA9ABF501FBA69')
     before_stock_ssg08_reload=dict(current,bytes=81778,
         sha256='A6162013F73E87554612EC518A3B80BCBE2E133BD0EBCE2D324118FCB7B06608')
-    return ref in (current,before_stock_ssg08_reload,before_clipped_knife_deploy,before_clock_reference,before_calibration_rebind,before_legacy_rebind,before_knife_drops,before_hand_switches,before_opening_equips,before_map_routing,before_ssg08,before_economy_opening,before_armored_contacts,
+    before_stock_ssg08_round=dict(current,bytes=83989,
+        sha256='27256AF1E3CCCD75BD136B8D5F1098BDF19C0CEAD26A935D9073F0F42DCE160C')
+    return ref in (current,before_stock_ssg08_round,before_stock_ssg08_reload,before_clipped_knife_deploy,before_clock_reference,before_calibration_rebind,before_legacy_rebind,before_knife_drops,before_hand_switches,before_opening_equips,before_map_routing,before_ssg08,before_economy_opening,before_armored_contacts,
                    before_proof_driven_contacts,before_primary_attacks,before_legacy_knife_clocks,
                    before_glock_timing,before_draw_reload,before_shared_draw_reload,before_aug_scope,
                    before_burst_redraw,before_ak_drop_he_reload,before_knife_contacts,before_knife_idle_switches,
@@ -385,6 +388,7 @@ def main(argv=None, *, checked_legacy_trace=None):
     clipped_knife_attacks=[]
     clipped_knife_deploys=[]
     stock_ssg08_reload_edges=[]
+    stock_ssg08_round_carries=[]
     clipped_awp_scopes=[]
     spawn_profile_ref, spawn_profile = opening_profile(bank) if 0 in signals['checkpoints'] or args.economy_opening_evidence else (None,None)
     economy_ref = None
@@ -480,6 +484,7 @@ def main(argv=None, *, checked_legacy_trace=None):
         for tick in range(first,last+1):
             first_round_draw,pending_round=pending_round,None
             round_spawn=None
+            retained_spawn=None
             round_unqualified=False
             opening_timestamp=None
             hand_redraw=False
@@ -555,7 +560,12 @@ def main(argv=None, *, checked_legacy_trace=None):
                     if old_fields.get('m_bInReload') is False and fields.get('m_bInReload') is True:
                         if action not in (None,'reload'):reason='same_tick_actions'
                         else:action='reload'
-                    if kind=='gun'and tick in observed and scope_allowed(weapon):
+                    if (use_stock_ssg08_reload and not reason and not matches and action is None
+                            and tick in observed and tick - 1 in observed):
+                        retained_spawn = stock_ssg08_round.qualified_carry(
+                            sequence, previous, state, tick=tick, server_tick=signals['origin']+tick,
+                            wire=wire, interval=signals['interval'], pickups=round_pickups.get((wire,tick)))
+                    if kind=='gun'and tick in observed and scope_allowed(weapon) and retained_spawn is None:
                         try:
                             scope_input=scope_change(old_fields,fields,previous['pawn'],pawn,action=action)
                             if use_legacy_ssg08 and scope_input!=any(r['kind']=='weapon_zoom' for r in matches):
@@ -694,6 +704,8 @@ def main(argv=None, *, checked_legacy_trace=None):
                         elif first_round_draw is not None:
                             io.require(sequence is not None and not (changed or action or scope_input or placement),
                                 'First round evaluation requires the same fresh weapon without action input')
+                        elif retained_spawn is not None:
+                            sequence = new_sequence()
                         elif round_spawn is not None:
                             sequence=new_sequence()
                             seed='draw'
@@ -789,6 +801,12 @@ def main(argv=None, *, checked_legacy_trace=None):
                         elif opening_knife is not None:
                             row=opening_knife.advance(state,tick=tick,server_tick=server_tick)
                             opening_timestamp=opening_knife.timestamp
+                        elif retained_spawn is not None:
+                            row = retained_spawn.spawn_row()
+                            opening_timestamp = retained_spawn.timestamp
+                            pending_round = retained_spawn
+                            stock_ssg08_round_carries.append(dict(pawn=actor['pawn'],tick=tick,
+                                handle=retained_spawn.handle,first_draw_tick=tick+1,timestamp=opening_timestamp))
                         elif round_spawn is not None:
                             row=round_spawn.spawn_row()
                             pending_round=round_spawn
@@ -1093,6 +1111,10 @@ def main(argv=None, *, checked_legacy_trace=None):
             result['clock_sources'].append(io.pin(clipped_knife_deploy.__file__))
         if stock_ssg08_reload_edges:
             result['stock_ssg08_reload_edges'] = stock_ssg08_reload_edges
+        if stock_ssg08_round_carries:
+            result['stock_ssg08_round_carries'] = stock_ssg08_round_carries
+            result['clock_sources'].append(io.pin(stock_ssg08_round.__file__))
+        if stock_ssg08_round_carries or stock_ssg08_reload_edges:
             result['clock_sources'].append(io.pin(stock_ssg08_reload.__file__))
         result['clipped_awp_scopes'] = clipped_awp_scopes
         result['knife_idle_switches'] = knife_idle_switches
