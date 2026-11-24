@@ -29,6 +29,7 @@ LAST = 3217
 VERSION = 65539
 IDLE = "animation/anims/world/rifle/rifle_ssg08/idle_ssg08.vnmclip_c"
 DRAW = "animation/anims/world/rifle/rifle_ssg08/draw_ssg08.vnmclip_c"
+SHOOT = "animation/anims/world/rifle/rifle_ssg08/shoot_ssg08.vnmclip_c"
 FIT_AGES = (7, 8, 9)
 AIM_PREFIX = "aim."
 
@@ -111,7 +112,8 @@ def gait_path(name, category):
     return f"animation/anims/world/{category}/_default_{category}/{name}_{category}.vnmclip_c"
 
 
-def make_recipe(mapping, context, clock, bank, weight_by_clip, phase, layers, aim, *, lateral_turn=None):
+def make_recipe(mapping, context, clock, bank, weight_by_clip, phase, layers, aim, *,
+                lateral_turn=None, shoot_clock=None):
     """Build sample, blend, AimCS and weapon snap tasks in dependency order."""
     tasks = []
 
@@ -184,6 +186,10 @@ def make_recipe(mapping, context, clock, bank, weight_by_clip, phase, layers, ai
         additive = None
     if additive is not None:
         upper = blend(8,upper,additive,255)
+    if shoot_clock is not None:
+        require(lateral_turn is not None and additive is None and layers["draw_clock"] is None,
+                "The validated SSG 08 shot needs a lateral plant without another action layer")
+        upper = blend(8,upper,sample(SHOOT,shoot_clock),255,upper_mask=True)
     attached = add(14,(upper,),aim)
     add(5,(attached,),((1,2),))
     count_bits = len(tasks).bit_length()
