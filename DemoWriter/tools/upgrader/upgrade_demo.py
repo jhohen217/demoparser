@@ -15,6 +15,7 @@ Airtight contract (UPGRADER_DESIGN.md, goal U):
 * --restore-movement-render-gate applies the recorded movement render gate to a converted receiver.
 * --restore-settled-draw-carry rebuilds a supported stock knife to AK third-person handoff.
 * --restore-weapon-bodygroups publishes calibrated choices for existing weapon creates, including legacy guns and economy knives.
+* --restore-legacy-agent-models binds converted pawns to their shipped agent models.
 * --audit-weapon-hud checks native first-person weapon meshes against a fixed sample plan.
 * --audit-plant-attachments checks repeated native C4 holds for attachment regressions.
 * --weapon-presentation PLAN rebuilds the checked draw and complete weapon mesh inventory and verifies native evidence.
@@ -36,7 +37,8 @@ if __name__ == '__main__':
     import sys as _current_sys
     _public_routes = ('--external-upgrader', '--weapon-timing', '--current-body-chain',
                       '--restore-movement-render-gate', '--restore-settled-draw-carry',
-                      '--restore-weapon-bodygroups', '--audit-weapon-hud', '--audit-plant-attachments',
+                      '--restore-weapon-bodygroups', '--restore-legacy-agent-models', '--audit-weapon-hud',
+                      '--audit-plant-attachments',
                       '--weapon-presentation', '--r22-weapon-presentation')
     _chosen = [arg for arg in _current_sys.argv[1:] if arg in _public_routes]
     if _chosen:
@@ -64,6 +66,8 @@ if __name__ == '__main__':
             from tools.upgrader.restore_settled_draw_carry_v1 import main as _public_main
         elif _chosen[0] == '--restore-weapon-bodygroups':
             from tools.upgrader.restore_weapon_bodygroups_v1 import main as _public_main
+        elif _chosen[0] == '--restore-legacy-agent-models':
+            from tools.upgrader.repair_legacy_agent_creates_v1 import main as _public_main
         elif _chosen[0] == '--audit-weapon-hud':
             from tools.upgrader.audit_weapon_hud_regression_v1 import main as _public_main
         elif _chosen[0] == '--audit-plant-attachments':

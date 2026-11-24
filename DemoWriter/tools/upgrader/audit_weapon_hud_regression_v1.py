@@ -113,10 +113,18 @@ def main(argv=None):
         parser.add_argument(f'--{name}', required=True, type=Path)
     parser.add_argument('--presentation-receipt', type=Path,
                         help='Require a rendered hold for every item/model in the final presentation inventory')
+    parser.add_argument('--playback-report', type=Path, help='Require EOF and exact native seeks for the same demo')
+    parser.add_argument('--seek-plan', type=Path, help='Expected opening and seek labels for the playback report')
     args = parser.parse_args(argv)
+    if (args.playback_report is None) != (args.seek_plan is None):
+        parser.error('--playback-report and --seek-plan must be used together')
     try:
         ordinary_path(args.out.parent, (SCRATCH,))
         result = audit(args.demo, args.native, args.plan, presentation_receipt=args.presentation_receipt)
+        if args.playback_report is not None:
+            from .check_native_playback_receipt_v1 import checked_playback
+
+            result['native_playback'] = checked_playback(result['demo'], args.playback_report, args.seek_plan)
         print(dump(args.out, result))
     except (ValueError, KeyError, OSError) as error:
         parser.exit(1, f'First-person mesh regression gate failed: {error}\n')

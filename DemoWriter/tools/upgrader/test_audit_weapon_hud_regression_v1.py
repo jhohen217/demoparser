@@ -23,6 +23,15 @@ class WeaponHudRegressionTests(unittest.TestCase):
     def test_nonzero_exact_mesh_and_generation_pass(self):
         self.assertTrue(score(*self.fixture())['passed'])
 
+    def test_correct_hud_metadata_does_not_pass_an_invisible_viewmodel(self):
+        case, row = self.fixture()
+        row['render_probe'].update(toggle_changed_gt8=0, repeat_changed_gt8=0)
+        result = score(case, row)
+        self.assertTrue(result['checks']['correct_weapon'])
+        self.assertTrue(result['checks']['mesh_mask'])
+        self.assertFalse(result['checks']['visible_response'])
+        self.assertFalse(result['passed'])
+
     def test_visible_arms_cannot_hide_missing_weapon_mesh(self):
         case, row = self.fixture()
         row['hud']['selected_weapon']['mesh_mask'] = 0
