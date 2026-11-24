@@ -6,7 +6,9 @@ import subprocess
 
 from . import build_legacy_stock_selector_returns_v1 as paired
 from . import build_legacy_stock_switch_selectors_v1 as grouped
+from . import build_legacy_stock_inspect_v1 as stock_inspect
 from . import build_legacy_weapon_selection_diagnostic_v1 as selectors
+from . import replay_current_body_chain_v1 as body
 from . import restore_movement_render_gate_v1 as render
 from .apply_bounded_timing_timeline_v1 import check_envelope, retire
 from .apply_grounded_fade_cohort_v1 import dump
@@ -18,13 +20,15 @@ from .replay_current_body_chain_v1 import COMPACT_WRITER, checked_writer, read_r
 
 
 SCHEMA = 'verified-body-presentation-bridge.v1'
+BODY_SCHEMA = 'verified-body-presentation-bridge.v2'
 FIELDS = {'schema', 'lineage', 'stock_inspect', 'stock_input', 'rifle_bank_schedule', 'rifle_mask_schedule'}
 ROLES = ('inspect', 'selector_families', 'paired_returns', 'rifle_bank', 'rifle_mask')
 
 
 def checked_inputs(source, plan_ref, render_ref):
     plan = read_retained(plan_ref)
-    io.require(plan.get('schema') == SCHEMA and plan.keys() == FIELDS,
+    schemas = {SCHEMA: FIELDS, BODY_SCHEMA: FIELDS - {'stock_inspect', 'stock_input'} | {'body_plan'}}
+    io.require(plan.get('schema') in schemas and plan.keys() == schemas[plan['schema']],
                'Verified body-to-presentation bridge plan required')
     lineage = read_retained(plan['lineage'])
     sections = lineage['steps']
@@ -32,17 +36,25 @@ def checked_inputs(source, plan_ref, render_ref):
                and lineage['source'] == source and lineage['render_gate'] == render_ref
                and tuple(step['role'] for step in sections) == ROLES,
                'Bridge must follow the original body and movement-render lineage')
-    inspect = read_retained(plan['stock_inspect'])
-    stock = plan['stock_input']
-    io.require(inspect['schema'] == 'exact-stock-inspect-rebind.v1'
-               and inspect['lineage'] == plan['lineage'] and inspect['source'] == source
-               and inspect['matches'] is True and inspect['original_inspect'] == sections[0]['receipt']
-               and inspect['output'] == sections[0]['output'] and same_demo(stock, inspect['output'])
-               and pin_demo(stock['path']) == stock,
-               'Exact rebuilt stock-inspect checkpoint required')
-    result = read_retained(inspect['result'])
+    if plan['schema'] == BODY_SCHEMA:
+        body_plan = read_retained(plan['body_plan'])
+        io.require(body_plan['schema'] == body.FULL_MATCH_SCHEMA
+                   and body_plan['publication'] == lineage['body_reference']
+                   and sections[0]['input'] == lineage['inspection_input'],
+                   'The body plan must publish the reviewed inspection receiver')
+        result = read_retained(sections[0]['receipt'])
+    else:
+        inspect = read_retained(plan['stock_inspect'])
+        stock = plan['stock_input']
+        io.require(inspect['schema'] == 'exact-stock-inspect-rebind.v1'
+                   and inspect['lineage'] == plan['lineage'] and inspect['source'] == source
+                   and inspect['matches'] is True and inspect['original_inspect'] == sections[0]['receipt']
+                   and inspect['output'] == sections[0]['output'] and same_demo(stock, inspect['output'])
+                   and pin_demo(stock['path']) == stock,
+                   'Exact rebuilt stock-inspect checkpoint required')
+        result = read_retained(inspect['result'])
     io.require(result['source'] == source and same_demo(result['receiver'], sections[0]['input'])
-               and same_demo(result['output'], stock) and result['events'] > 0,
+               and same_demo(result['output'], sections[0]['output']) and result['events'] > 0,
                'Rebuilt stock-inspect receipt does not bind the bridge input')
     stages = [read_retained(section['receipt']) for section in sections[1:]]
     prior = sections[0]['output']
@@ -56,6 +68,35 @@ def checked_inputs(source, plan_ref, render_ref):
                and marker['events_preserved'] == result['events'] and marker['native_playback_qualified'] is True,
                'Rifle repair must reach the verified render-gate input')
     return plan, stages, marker
+
+
+def rebuild_stock(source, plan, out):
+    lineage = read_retained(plan['lineage'])
+    body_plan = read_retained(plan['body_plan'])
+    prior = read_retained(lineage['steps'][0]['receipt'])
+    stock_plan = read_retained(prior['plan'])
+    controls = prior['native_proofs']
+    for ref in (*controls, stock_plan['census'], lineage['rebuilt_body']):
+        read_retained(ref)
+    receipt, checkpoint = body.replay(source, plan['body_plan'], body_plan, out/'body', checkpoint_only=True)
+    body_ref, published = document(receipt)
+    io.require(published['schema'] == 'current-body-checkpoint.v1' and published['source'] == source
+               and published['output'] == checkpoint and same_demo(checkpoint, prior['receiver']),
+               'Fresh body checkpoint differs from the reviewed stock-inspect receiver')
+    stock_inspect.main(['--census', stock_plan['census']['path'], '--regenerated-chain', lineage['rebuilt_body']['path'],
+                        '--publication', published['body_publication']['path'],
+                        '--native-ak-proof', controls[0]['path'], '--native-stock-t-exits', controls[1]['path'],
+                        '--native-stock-ct', *(ref['path'] for ref in controls[2:]), '--rebind-resources',
+                        '--out', str(out/'stock-inspect')])
+    stock_ref, stock = document(out/'stock-inspect/build.json')
+    output = stock['output']
+    io.require(stock['source'] == source and stock['receiver'] == checkpoint
+               and pin_demo(output['path']) == output and same_demo(output, prior['output'])
+               and stock['events'] == published['preserved_events'] == prior['events']
+               and stock['output_fields'] == prior['output_fields'],
+               'Rebuilt stock inspect differs from the reviewed presentation input')
+    retire(Path(checkpoint['path']), out)
+    return output, dict(body=body_ref, stock_inspect=stock_ref)
 
 
 def apply_selectors(receiver, expected, prepare, keys, out):
@@ -115,16 +156,26 @@ def rebuild(source, plan_ref, render_ref, out):
         ('rifle-mask', apply_rifle, (mask, plan['rifle_mask_schedule'], mask['emitted_schedule'])),
     )
     out.mkdir()
-    receiver = plan['stock_input']
     inputs = [out/role/'candidate.dem' for role, _, _ in steps]
+    fresh_body = plan['schema'] == BODY_SCHEMA
+    if fresh_body:
+        inputs.extend((out/'body/body/candidate.dem', out/'stock-inspect/candidate.dem'))
     render_output = out/'render-gate/candidate.dem'
     completed = False
     try:
+        if fresh_body:
+            receiver, upstream = rebuild_stock(source, plan, out)
+            refs = (plan['body_plan'], *upstream.values())
+        else:
+            receiver = plan['stock_input']
+            upstream = None
+            refs = (plan['stock_inspect'],)
+        start = receiver
         proofs = {}
         for role, apply, arguments in steps:
             output, proof = apply(receiver, *arguments, out/role)
             proofs[role] = dict(input=receiver, output=output, **proof)
-            if receiver != plan['stock_input']:
+            if fresh_body or receiver != start:
                 retire(Path(receiver['path']), out)
             receiver = output
         native = marker['native_playback']
@@ -136,12 +187,12 @@ def rebuild(source, plan_ref, render_ref, out):
         io.require(same_demo(output, marker['output']) and gate['native_playback'] == native
                    and gate['events_preserved'] == marker['events_preserved'],
                    'Rebuilt movement-render checkpoint differs from the verified bytes')
-        io.require(pin_demo(source['path']) == source and pin_demo(plan['stock_input']['path']) == plan['stock_input']
-                   and all(io.pin(ref['path']) == ref for ref in (plan_ref, render_ref, plan['lineage'], plan['stock_inspect'])),
+        io.require(pin_demo(source['path']) == source and (fresh_body or pin_demo(start['path']) == start)
+                   and all(io.pin(ref['path']) == ref for ref in (plan_ref, render_ref, plan['lineage'], *refs)),
                    'A bridge input changed during reconstruction')
         retire(Path(receiver['path']), out)
         receipt = dump(out/'bridge-receipt.json', dict(schema='body-presentation-bridge.v1',
-            producer=io.pin(__file__), plan=plan_ref, source=source, stock_input=plan['stock_input'],
+            producer=io.pin(__file__), plan=plan_ref, source=source, stock_input=start, upstream=upstream,
             stages=proofs, render_gate=gate_ref, output=output, events_preserved=marker['events_preserved'],
             intermediate_demos_retired=True, frames_saved=0, conversion_qualified=False, promoted=False))
         completed = True

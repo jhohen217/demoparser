@@ -41,6 +41,40 @@ class BodyPresentationBridgeTests(unittest.TestCase):
                 bridge.apply_rifle(receiver, {'parent': receiver}, relocated, saved, out)
             self.assertFalse(out.exists())
 
+    def test_rebuilt_body_path_is_consumed_and_retired_after_stock_check(self):
+        source = dict(path='original.dem', bytes=15, sha256='source')
+        retained = dict(path='prior-body.dem', bytes=20, sha256='body')
+        body_ref = dict(path='current-body.json')
+        plan = dict(body_plan={'path': 'body-plan.json'}, lineage={'path': 'lineage.json'})
+        prior = dict(plan={'path': 'stock-plan.json'}, receiver=retained,
+                     output=dict(path='prior-stock.dem', bytes=22, sha256='stock'),
+                     native_proofs=[dict(path=f'native-{index}.json') for index in range(5)],
+                     events=12, output_fields=24)
+        body_plan = dict(schema=bridge.body.FULL_MATCH_SCHEMA)
+        records = {'body-plan.json': body_plan, 'lineage.json': dict(steps=[dict(receipt={'path': 'stock.json'})],
+                   rebuilt_body={'path': 'checked-timing.json'}),
+                   'stock.json': prior, 'stock-plan.json': {'census': {'path': 'census.json'}}}
+        out = Path('rebuilt')
+        checkpoint = dict(retained, path=str(out/'body/body/candidate.dem'))
+        published = dict(schema='current-body-checkpoint.v1', source=source, output=checkpoint,
+                         body_publication={'path': 'fresh-publication.json'}, preserved_events=12)
+        output = dict(prior['output'], path=str(out/'stock-inspect/candidate.dem'))
+        stock_ref = dict(path='current-stock.json')
+        stock = dict(source=source, receiver=checkpoint, output=output, events=12, output_fields=24)
+        with (patch.object(bridge, 'read_retained', side_effect=lambda ref: records.get(ref['path'])),
+              patch.object(bridge.body, 'replay', return_value=(Path(body_ref['path']), checkpoint)) as replay,
+              patch.object(bridge.stock_inspect, 'main') as inspect,
+              patch.object(bridge, 'document', side_effect=[(body_ref, published), (stock_ref, stock)]),
+              patch.object(bridge, 'pin_demo', return_value=output),
+              patch.object(bridge, 'retire') as remove):
+            produced, receipts = bridge.rebuild_stock(source, plan, out)
+        self.assertEqual(produced, output)
+        self.assertEqual(receipts, dict(body=body_ref, stock_inspect=stock_ref))
+        replay.assert_called_once_with(source, plan['body_plan'], body_plan, out/'body', checkpoint_only=True)
+        args, = inspect.call_args.args
+        self.assertEqual(args[args.index('--publication')+1], published['body_publication']['path'])
+        remove.assert_called_once_with(Path(checkpoint['path']), out)
+
 
 if __name__ == '__main__':
     unittest.main()
