@@ -220,19 +220,24 @@ def schedule_row(tick, key, typed):
                 field_path=path, value=dict(type=kind, value=value))
 
 
-def check_envelope(base, output, first_allowed, *, ordinary_ticks=None):
+def check_envelope(base, output, first_allowed, *, ordinary_ticks=None, scheduled_frames=None):
     """Require identical metadata, frame order, and all non-entity messages."""
     changed, count = 0, 0
     seen = set()
+    remaining = None if scheduled_frames is None else dict(scheduled_frames)
     with (Path(base).open('rb') as a, Path(output).open('rb') as b,
           mmap.mmap(a.fileno(), 0, access=mmap.ACCESS_READ) as before,
           mmap.mmap(b.fileno(), 0, access=mmap.ACCESS_READ) as after):
         for left, right in zip(wire.frames(before), wire.frames(after), strict=True):
             kind, tick = left[1] & ~64, left[2]
             io.require((kind, tick) == (right[1] & ~64, right[2]), 'Frame layout changed')
+            ordinal = count
             count += 1
             if left[4] == right[4]:
                 continue
+            if remaining is not None:
+                io.require(remaining.pop(ordinal, None) == (kind, tick),
+                           f'Changed frame outside the physical write schedule at {ordinal}')
             if ordinary_ticks is not None:
                 io.require(kind == 7 and tick in ordinary_ticks and tick not in seen,
                            f'Changed packet outside the unique ordinary write schedule at {tick}')
@@ -254,6 +259,7 @@ def check_envelope(base, output, first_allowed, *, ordinary_ticks=None):
                                [raw for tag, _, _, raw in wire.fields(y[1]) if tag not in (2, 7, 13)],
                                f'Unrelated entity envelope field changed at {tick}')
             changed += 1
+    io.require(not remaining, 'Physical write schedule has unchanged frames')
     return changed, count
 
 

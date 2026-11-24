@@ -122,6 +122,8 @@ def main(argv=None):
                         help='Restore source recoil timestamps and checkpoint state for a full legacy Nuke match')
     parser.add_argument('--verified-body-chain', type=Path,
                         help='Replay a native-tested source body chain on its exact upgraded receiver')
+    parser.add_argument('--render-gate-reference', type=Path, metavar='DEMO',
+                        help='Restore the source-backed movement render gate after body and weapon composition')
     parser.add_argument('--native-body-switch-evidence', type=Path, nargs='+', metavar='COMPARISON',
                         help='Recompute retained native switch measurements on the final output')
     parser.add_argument('--native-playback-evidence', type=Path, nargs=2, metavar=('RESULT', 'SEEK_PLAN'),
@@ -397,6 +399,18 @@ def main(argv=None):
                        'Verified body chain inputs or events differ')
             output = body_application['output']
             receipt['body_chain_pose'] = body_application['native_pose']
+        if args.render_gate_reference:
+            from . import restore_movement_render_gate_v1 as render_gate
+            directory = args.out/'movement-render-gate'
+            options = [source['path'], '--receiver', output['path'], '--target-reference',
+                       str(args.render_gate_reference), '--out', str(directory)]
+            receipt['stage'] = 'movement-render-gate'
+            stage = dict(producer=io.pin(render_gate.__file__), arguments=options)
+            receipt['stages']['movement-render-gate'] = stage
+            save()
+            stage['receipt'], output = render_gate.build(Path(source['path']), Path(output['path']),
+                                                         args.render_gate_reference, directory)
+            save()
         receipt['stage'] = 'verify'
         save()
         toolset = Toolset()
@@ -425,7 +439,7 @@ def main(argv=None):
             save()
             receipt['native_playback'] = checked_playback(output, *args.native_playback_evidence)
             receipt['native_playback_qualified'] = True
-        elif args.verified_body_chain:
+        elif args.verified_body_chain and not args.render_gate_reference:
             receipt['native_playback'] = body_application['native_playback']
             receipt['native_playback_qualified'] = True
         if args.native_body_switch_evidence:
