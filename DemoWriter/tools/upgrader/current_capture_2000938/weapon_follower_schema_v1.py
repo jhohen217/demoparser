@@ -8,6 +8,33 @@ from tools.restore_probe import encvar
 from . import destination_dockcase_v1 as io
 
 NAMES = ('m_nAnimationAlgorithm','m_nSecondarySkeletonMasterCount')
+BODYGROUPS = 'm_nBodyGroupChoices'
+BODYGROUP_TYPE = 'CNetworkUtlVectorBase< int32 >'
+
+
+def bodygroup_paths(flat, weapon_classes):
+    """Find typed choices in each weapon's actual body serializer version."""
+    symbols, _, descriptors, serializers = ag2.unpack(flat)
+    result = {}
+    for class_name in sorted(weapon_classes):
+        _, weapon = serializers[class_name, 0]
+        body_refs = [(index, descriptors[member])
+                     for index, member in enumerate(v for t, _, v, _ in ag2.fields(weapon) if t == 3)
+                     if ag2.name_of(descriptors[member], symbols) == 'CBodyComponent']
+        io.require(len(body_refs) == 1, f'Expected one body reference for {class_name}')
+        root, reference = body_refs[0]
+        body_name = symbols[ag2.one(reference, 7)]
+        io.require(body_name == ag2.TARGET, f'Unsupported weapon body serializer for {class_name}')
+        version = next((v for t, _, v, _ in ag2.fields(reference) if t == 8), 0)
+        _, body = serializers[body_name, version]
+        choices = [(index, descriptors[member])
+                   for index, member in enumerate(v for t, _, v, _ in ag2.fields(body) if t == 3)
+                   if ag2.name_of(descriptors[member], symbols) == BODYGROUPS]
+        if choices:
+            io.require(len(choices) == 1 and symbols[ag2.one(choices[0][1], 1)] == BODYGROUP_TYPE,
+                       f'Expected one signed-integer bodygroup vector for {class_name}')
+            result[class_name] = [root, choices[0][0]]
+    return result
 
 
 def scalar(raw, tag, value):
@@ -24,7 +51,7 @@ def extend(flat, weapon_classes, *, names=NAMES):
                all(isinstance(n,str) and n.startswith('C') for n in weapon_classes),
                'Explicit recorded weapon class set required')
     io.require(type(names) is tuple and names and len(set(names)) == len(names)
-               and set(names) <= {*NAMES, 'm_nBodyGroupChoices'}, 'Explicit supported weapon body fields required')
+               and set(names) <= {*NAMES, BODYGROUPS}, 'Explicit supported weapon body fields required')
     symbols, serializers, descriptors, named = ag2.unpack(flat)
     old_index, old = named[ag2.TARGET,0]
     _, prototype = named[ag2.TARGET,4]

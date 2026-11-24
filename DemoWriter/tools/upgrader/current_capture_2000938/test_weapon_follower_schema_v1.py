@@ -2,18 +2,18 @@
 import unittest
 from tools import augment_ag2_schema as a
 from tools.restore_probe import encvar
-from .weapon_follower_schema_v1 import extend
+from .weapon_follower_schema_v1 import BODYGROUP_TYPE, bodygroup_paths, extend
 
 
 def fixture(*,prop_first=False,extra_version=False):
     names=[a.TARGET,'m_hModel','uint64','m_nAnimationAlgorithm','AnimationAlgorithm_t',
            'm_nSecondarySkeletonMasterCount','int32','m_animationController',
-           'CBodyComponent','CAK47','CPhysicsProp','CKnife','m_nBodyGroupChoices','CUtlVector< int32 >']
+           'CBodyComponent','CAK47','CPhysicsProp','CKnife','m_nBodyGroupChoices',BODYGROUP_TYPE]
     def field(typ,name,**extra):
         return encvar(8)+encvar(names.index(typ))+encvar(16)+encvar(names.index(name))+b''.join(encvar(int(k)*8)+encvar(v) for k,v in extra.items())
     descriptors=[field('uint64','m_hModel'),field('AnimationAlgorithm_t','m_nAnimationAlgorithm'),
                  field('int32','m_nSecondarySkeletonMasterCount'),field(a.TARGET,'CBodyComponent',**{'7':0,'8':0}),
-                 field('CUtlVector< int32 >','m_nBodyGroupChoices')]
+                 field(BODYGROUP_TYPE,'m_nBodyGroupChoices')]
     def ser(name,version,fields):
         return encvar(8)+encvar(names.index(name))+encvar(16)+encvar(version)+b''.join(encvar(24)+encvar(i) for i in fields)
     classes=[ser('CAK47',0,[3]),ser('CPhysicsProp',0,[3])]
@@ -54,10 +54,13 @@ class FollowerSchemaControls(unittest.TestCase):
         self.assertIn((a.TARGET,6),a.unpack(changed)[3])
 
     def test_bodygroup_only_binds_selected_weapon_without_follower_fields(self):
-        changed, proof = extend(fixture(), {'CAK47'}, names=('m_nBodyGroupChoices',))
+        original = fixture()
+        self.assertEqual(bodygroup_paths(original, {'CAK47', 'CKnife'}), {})
+        changed, proof = extend(original, {'CAK47'}, names=('m_nBodyGroupChoices',))
         self.assertEqual(legacy_bound_widths(changed), {'CAK47': 2, 'CPhysicsProp': 1, 'CKnife': 1})
         self.assertEqual(proof['added_fields'], ['m_nBodyGroupChoices'])
         self.assertEqual(proof['classes']['CAK47']['paths'], {'m_nBodyGroupChoices': [0, 1]})
+        self.assertEqual(bodygroup_paths(changed, {'CAK47', 'CKnife'}), {'CAK47': [0, 1]})
 
 
 if __name__=='__main__':unittest.main()
