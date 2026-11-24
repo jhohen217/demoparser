@@ -23,6 +23,24 @@ def in_camera(point, camera):
             horizontal * sin(pitch) + z * cos(pitch))
 
 
+def natural_route(opening):
+    if 'route' not in opening:
+        return None
+    entry = opening['last_seek']
+    create = opening['at_creation']['label']
+    after_seek, *through_draw = [*opening['route'], *(r['barrier'] for r in opening['rows'])]
+    require(entry['stable_paused_label'] and entry['destination'] == create - 1
+            and after_seek['start'] == entry['destination']
+            and after_seek['target'] == after_seek['reached'] == after_seek['paused'] == create,
+            'Natural replay must cross the weapon create from the preceding label')
+    previous = after_seek
+    for step in through_draw:
+        require(step['start'] == previous['paused'] and step['start'] < step['target']
+                <= step['reached'] <= step['paused'], 'Natural sample route must advance from its previous pause')
+        previous = step
+    return dict(last_seek=entry['destination'], creation=create, final_sample=previous['paused'])
+
+
 def read_run(path):
     ref, report = document(path)
     require(report['state'] == 'observations_collected' and report['owned_process_closed']
@@ -34,6 +52,7 @@ def read_run(path):
             'Exact read-only native replay and closure required')
     opening = report['continuous_opening']
     require(opening['drawhud_restored'], 'Restored console HUD control required')
+    natural_route(opening)
     rows = {row['offset']: row for row in opening['rows']}
     require(len(rows) == len(opening['rows']) and 0 in rows and 1 in rows
             and all(row['barrier']['stable_paused_label'] and row['barrier']['destination'] == row['label']
@@ -104,6 +123,8 @@ def main():
             and a.keys() == b.keys(), 'Same installed renderer and requested offsets required')
     result = dict(schema='native-in-eye-camera-comparison.v1', producer=pin(__file__), candidate=left_ref,
                   control=right_ref, client=left['modules']['client.dll'], frames_saved=0,
+                  candidate_natural_route=natural_route(left['continuous_opening']),
+                  control_natural_route=natural_route(right['continuous_opening']),
                   rows=[compare(a[i], b[i]) for i in sorted(a)])
     print(dump(args.out, result))
 

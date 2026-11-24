@@ -1,6 +1,6 @@
 import unittest
 
-from .audit_native_in_eye_camera_v1 import in_camera
+from .audit_native_in_eye_camera_v1 import in_camera, natural_route
 
 
 class SpectatorCameraTests(unittest.TestCase):
@@ -16,6 +16,15 @@ class SpectatorCameraTests(unittest.TestCase):
     def test_refuses_missing_camera_angles(self):
         with self.assertRaisesRegex(ValueError, 'spectator'):
             in_camera((14, 17, 32), (10, 20, 30))
+
+    def test_natural_route_requires_contiguous_live_advances(self):
+        opening = dict(last_seek=dict(destination=10, stable_paused_label=True),
+                       at_creation=dict(label=11), route=[dict(start=10, target=11, reached=11, paused=11)],
+                       rows=[dict(barrier=dict(start=11, target=20, reached=20, paused=20))])
+        self.assertEqual(natural_route(opening), dict(last_seek=10, creation=11, final_sample=20))
+        opening['rows'][0]['barrier']['start'] = 18
+        with self.assertRaisesRegex(ValueError, 'previous pause'):
+            natural_route(opening)
 
 
 if __name__ == '__main__':
