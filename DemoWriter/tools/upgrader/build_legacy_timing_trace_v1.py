@@ -27,6 +27,7 @@ from . import legacy_awp_scope_return_v1 as awp_scope_return
 from . import legacy_clipped_ak_deploy_v1 as clipped_ak_deploy
 from . import legacy_clipped_knife_attack_v1 as clipped_knife_attack
 from . import legacy_clipped_knife_deploy_v1 as clipped_knife_deploy
+from . import legacy_stock_ssg08_reload_v1 as stock_ssg08_reload
 from . import legacy_clipped_awp_scope_v1 as clipped_awp_scope
 from . import legacy_action_return_switch_v1 as action_return_switch
 from . import legacy_deleted_grenade_switch_v1 as deleted_grenade_switch
@@ -158,7 +159,9 @@ def trace_producer_matches(ref):
         sha256='B30C6B19BD4DF660EA756C607C287228DD090E1DE10DD526E632F0F05C74F5CB')
     before_clipped_knife_deploy=dict(current,bytes=79637,
         sha256='935F372945523BBA16B733DEC99C86975C456277D0D86288E4EA9ABF501FBA69')
-    return ref in (current,before_clipped_knife_deploy,before_clock_reference,before_calibration_rebind,before_legacy_rebind,before_knife_drops,before_hand_switches,before_opening_equips,before_map_routing,before_ssg08,before_economy_opening,before_armored_contacts,
+    before_stock_ssg08_reload=dict(current,bytes=81778,
+        sha256='A6162013F73E87554612EC518A3B80BCBE2E133BD0EBCE2D324118FCB7B06608')
+    return ref in (current,before_stock_ssg08_reload,before_clipped_knife_deploy,before_clock_reference,before_calibration_rebind,before_legacy_rebind,before_knife_drops,before_hand_switches,before_opening_equips,before_map_routing,before_ssg08,before_economy_opening,before_armored_contacts,
                    before_proof_driven_contacts,before_primary_attacks,before_legacy_knife_clocks,
                    before_glock_timing,before_draw_reload,before_shared_draw_reload,before_aug_scope,
                    before_burst_redraw,before_ak_drop_he_reload,before_knife_contacts,before_knife_idle_switches,
@@ -280,6 +283,8 @@ def main(argv=None, *, checked_legacy_trace=None):
         legacy_rebind = rebind_legacy_viewmodel(checked_legacy_trace, calibration_source, bank, signals['interval'])
         bank.legacy_timing_binding = legacy_rebind
         legacy_viewmodel_supported = True
+    ssg08_reload_supported = (legacy_viewmodel_supported and ssg08_ref is not None
+                              and stock_ssg08_reload.supported(bank, driver_profile()['client']))
     armored_refs, armored_profiles, armored_contacts = [], {}, []
     if args.armored_knife_contact_evidence:
         from .armored_knife_contact_policy_v1 import contact_intent
@@ -379,6 +384,7 @@ def main(argv=None, *, checked_legacy_trace=None):
     clipped_ak_deploys=[]
     clipped_knife_attacks=[]
     clipped_knife_deploys=[]
+    stock_ssg08_reload_edges=[]
     clipped_awp_scopes=[]
     spawn_profile_ref, spawn_profile = opening_profile(bank) if 0 in signals['checkpoints'] or args.economy_opening_evidence else (None,None)
     economy_ref = None
@@ -493,6 +499,7 @@ def main(argv=None, *, checked_legacy_trace=None):
             else:
                 weapon=names.get(fields.get('m_iItemDefinitionIndex'))
                 use_legacy_ssg08=ssg08_ref is not None and weapon=='weapon_ssg08'
+                use_stock_ssg08_reload = ssg08_reload_supported and use_legacy_ssg08
                 use_aug=legacy_viewmodel_supported and weapon == aug_timing.WEAPON
                 actions=all_actions.get((wire,tick),[]);action=None;scope_input=False;placement=False;armored_item=None
                 primary_attack=None
@@ -760,6 +767,12 @@ def main(argv=None, *, checked_legacy_trace=None):
                             draw_reload_timestamp = draw_reload.admit_legacy_reload(sequence.clock,tick,fields,
                                 previous['weapon'] or {},server_tick=signals['origin']+tick,
                                 rule=reload_profile['weapons'].get(weapon),action_data=action_data.get(weapon))
+                        if (use_stock_ssg08_reload and action == 'reload' and not changed and not scope_input
+                                and previous is not None and tick in observed and tick - 1 in observed
+                                and sequence.last is not None and sequence.clock.phase == 'draw_return'):
+                            draw_reload_timestamp = stock_ssg08_reload.source_reload_stamp(
+                                fields, previous['weapon'], server_tick=server_tick, interval=signals['interval'])
+                            stock_ssg08_reload.cancel_draw_return(sequence.clock, tick, draw_reload_timestamp)
                         if opening_deploy is not None:
                             row=opening_deploy.advance(state,tick=tick,server_tick=server_tick)
                             opening_timestamp=opening_deploy.timestamp
@@ -854,6 +867,9 @@ def main(argv=None, *, checked_legacy_trace=None):
                         timestamps[state['handle']] = draw_reload_timestamp
                         draw_reloads.append(dict(pawn=actor['pawn'],tick=tick,handle=state['handle'],weapon=weapon,
                             draw_tick=sequence.clock.first,timestamp=draw_reload_timestamp))
+                        if use_stock_ssg08_reload:
+                            stock_ssg08_reload_edges.append(dict(pawn=actor['pawn'],tick=tick,handle=state['handle'],
+                                phase='draw_return', age=tick-sequence.clock.first,timestamp=draw_reload_timestamp))
                     elif rapid_smoke_timestamp is not None:
                         timestamps[state['handle']] = rapid_smoke_timestamp
                         rapid_smoke_releases.append(dict(pawn=actor['pawn'],tick=tick,handle=state['handle'],
@@ -874,6 +890,12 @@ def main(argv=None, *, checked_legacy_trace=None):
                                     fields, previous['weapon'] or {}, server_tick=signals['origin']+tick,
                                     interval=signals['interval'], prior_phase=prior_phase,
                                     reload_event=any(event['kind']=='weapon_reload' for event in matches))
+                            if use_stock_ssg08_reload:
+                                source_reload = stock_ssg08_reload.source_reload_stamp(fields, previous['weapon'],
+                                    server_tick=signals['origin']+tick, interval=signals['interval'])
+                                if source_reload is not None:
+                                    stock_ssg08_reload_edges.append(dict(pawn=actor['pawn'],tick=tick,
+                                        handle=state['handle'],phase=prior_phase,timestamp=source_reload))
                         if source_reload is not None:
                             timestamps[state['handle']]=source_reload
                             legacy_reload_starts.append(dict(pawn=actor['pawn'],weapon=weapon,tick=tick,timestamp=source_reload))
@@ -1069,6 +1091,9 @@ def main(argv=None, *, checked_legacy_trace=None):
         if clipped_knife_deploys:
             result['clipped_knife_deploys'] = clipped_knife_deploys
             result['clock_sources'].append(io.pin(clipped_knife_deploy.__file__))
+        if stock_ssg08_reload_edges:
+            result['stock_ssg08_reload_edges'] = stock_ssg08_reload_edges
+            result['clock_sources'].append(io.pin(stock_ssg08_reload.__file__))
         result['clipped_awp_scopes'] = clipped_awp_scopes
         result['knife_idle_switches'] = knife_idle_switches
         result['flash_cancel_switches'] = flash_cancel_switches
