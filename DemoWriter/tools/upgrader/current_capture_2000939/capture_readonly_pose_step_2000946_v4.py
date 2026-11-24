@@ -114,7 +114,7 @@ def main(argv=None, *, reader_class=OwnedReader, observer_validator=validate_obs
     args = parser.parse_args(argv)
     if continuous_opening_probe is not None:
         io.require(args.only_pawn is not None and not any((args.exact_seek, args.follow_player,
-                   args.run_seconds, args.control_recording, args.source_weapon_plan, args.map_model_receipt,
+                   args.run_seconds, args.source_weapon_plan, args.map_model_receipt,
                    args.observer_probes, args.weapon_probe_plan)), 'Continuous opening probe requires one source pawn')
     if continuous_actor_trace is not None:
         io.require(continuous_opening_probe is not None and args.demo is not None and args.sha256 is not None,
