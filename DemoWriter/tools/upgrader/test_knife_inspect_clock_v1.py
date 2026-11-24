@@ -1,7 +1,7 @@
 import unittest
 from unittest.mock import patch
 
-from .build_r22_draw_inspect_v1 import choose_episodes, release_sequence
+from .build_r22_draw_inspect_v1 import choose_ct_episodes, choose_episodes, release_sequence
 from .build_viewmodel_draw_timing_v1 import fraction_time, pack_tree
 from .knife_inspect_clock_v1 import KnifeInspectClock, inspect_time, timing_node
 from .network_anim_timing_v1 import decode
@@ -59,3 +59,16 @@ class KnifeInspectClockTests(unittest.TestCase):
         edges[2]['handle'] = 251
         with self.assertRaises(ValueError):
             release_sequence(episode)
+
+    def test_ct_plan_preserves_an_early_repeat_but_refuses_an_unmeasured_late_press(self):
+        edges = [dict(label=tick, held=held, changed=True, handle=250, candidate_command_byte_exact=True)
+                 for tick, held in ((2350, True), (2361, False), (2368, True), (2376, False))]
+        row = dict(item=42, press=2350, release=2361, age=42, held=250, edges=edges,
+                   next_observed_boundary=3036, boundary_kind='weapon_switch',
+                   incoming_item=44, dense_original_net_ticks=True)
+        episode, = choose_ct_episodes([row])
+        self.assertEqual(episode['repeat_presses'], [2368])
+        edges[2]['label'] = 2700
+        edges[3]['label'] = 2708
+        with self.assertRaises(ValueError):
+            choose_ct_episodes([row])

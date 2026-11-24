@@ -1,4 +1,4 @@
-"""Apply source-bound stock T draw/inspect intervals to the r22 recorded timeline."""
+"""Apply source-bound stock knife draw/inspect intervals to the r22 recorded timeline."""
 import argparse
 from collections import defaultdict
 import json
@@ -16,7 +16,7 @@ from .derive_agent_control_v2 import envelope
 from .dockcase_output_path_v1 import fresh_directory
 from .external_cs2_upgrader_v1 import event_rows
 from .extract_legacy_action_intents_v1 import scalar, serializer_paths
-from .knife_inspect_clock_v1 import KnifeInspectClock
+from .knife_inspect_clock_v1 import KnifeInspectClock, STOCK_CT_KNIFE
 from .knife_inspect_natural_v1 import ReleasedKnifeInspectClock
 from .network_anim_timing_v1 import decode
 from .numeric_report_io_v1 import document
@@ -29,6 +29,8 @@ from .viewmodel_timing_sequence_v1 import compose_switch
 OPENING = SCRATCH / 'r22-opening-inspect-builder-2000948-v1'
 SOURCE = SCRATCH / 'r22-predicted-draw-clock-prehistory-2000948-v1'
 OUT = SCRATCH / 'r22-draw-inspect-builder-2000948-v1'
+NATURAL_OUT = SCRATCH / 'r22-draw-inspect-natural-builder-2000948-v1'
+CT_OUT = SCRATCH / 'r22-draw-inspect-ct-builder-2000948-v1'
 STATE = 'm_iWeaponGameplayAnimState'
 STAMP = 'm_flWeaponGameplayAnimStateTimestamp'
 ATTACKS = {'primary_miss': 501, 'secondary_miss': 503}
@@ -78,11 +80,44 @@ def incoming_branch(payload, outgoing_key):
     return pack_tree(root)
 
 
+def intact_edges(episode):
+    knife = episode['held']
+    edges = episode['edges']
+    require(all(e['changed'] and e['handle'] == knife and e['candidate_command_byte_exact'] for e in edges),
+            'Intact original inspect edges for the exact held knife required')
+    return edges
+
+
+def choose_ct_episodes(plan):
+    episodes = []
+    for row in plan:
+        if row['item'] != 42:
+            continue
+        start, release, stop = (row[k] for k in ('press', 'release', 'next_observed_boundary'))
+        require(10 <= row['age'] <= 42 and 1 <= release-start <= 16 and release < stop
+                and row['boundary_kind'] == 'weapon_switch' and row['dense_original_net_ticks']
+                and row['incoming_item'] in (7, 34, 44, 61),
+                'Stock CT episode requires measured draw, early release and switch')
+        edges = intact_edges(row)
+        require([(e['label'], e['held']) for e in edges[:2]] == [(start, True), (release, False)],
+                'The stock CT inspect must start at the original press and release')
+        repeated = []
+        if len(edges) == 4:
+            again, end = edges[2:]
+            require(again['held'] and not end['held'] and release < again['label'] <= start+26
+                    and again['label'] < end['label'] < stop and end['label'] <= start+40,
+                    'Only the measured early repeated inspect may retain the original clock')
+            repeated.append(again['label'])
+        else:
+            require(len(edges) == 2, 'Unmeasured stock CT inspect input sequence')
+        episodes.append(dict(row, repeat_presses=repeated))
+    return episodes
+
+
 def release_sequence(episode):
     start, stop, knife = (episode[k] for k in ('press', 'next_observed_boundary', 'held'))
-    edges = episode['edges']
-    require(len(edges) == 4 and all(e['changed'] and e['handle'] == knife and e['candidate_command_byte_exact']
-                                    for e in edges), 'Four intact original inspect edges required')
+    edges = intact_edges(episode)
+    require(len(edges) == 4, 'Four original inspect edges required')
     first, release, second, second_release = (e['label'] for e in edges)
     require([e['held'] for e in edges] == [True, False, True, False]
             and first == start and release == episode['release'] and start < release < second
@@ -97,6 +132,7 @@ def generate(episode, rows, bank, *, source_signals=None):
     stop = episode['next_observed_boundary']
     mode = episode['boundary_kind']
     knife = episode['held']
+    item = episode.get('item', 59)
     require(rows[start-1]['state'] == 11 and rows[start-1]['handle'] == knife,
             'The unmodified predecessor must be the same stock draw')
     source_net = episode['press_server_tick']
@@ -105,14 +141,26 @@ def generate(episode, rows, bank, *, source_signals=None):
         if source_signals is not None:
             observed = source_signals[tick]
             require(observed['handle'] == knife and observed['pawn']['m_lifeState'] == 0
-                    and observed['weapon']['m_iItemDefinitionIndex'] == 59,
+                    and observed['weapon']['m_iItemDefinitionIndex'] == item,
                     f'Original held stock knife and live pawn required at {tick}')
         source = rows.get(tick)
         require(source is None and source_signals is not None or source is not None and
                 source['handle'] == knife and source['state'] in (11, 50) and not source['checkpoint'],
                 f'Exact same held stock knife required at {tick}')
 
-    if source_signals is not None:
+    def held_update(result):
+        return result['tick'], result['payload'], knife, result['gameplay_state'], result['timestamp'], knife
+
+    released = None
+    if item == 42:
+        require(source_signals is not None, 'Original stock CT lifetime and item signals required')
+        released = ReleasedKnifeInspectClock(bank, first_tick=start, release_tick=episode['release'],
+                                             interval=1/64, weapon_index=knife&16383, weapon=STOCK_CT_KNIFE)
+        for tick in range(start, stop):
+            check_held(tick)
+            yield held_update(released.advance(tick, server_tick=source_net+tick-start))
+        clock = released.inspect
+    elif source_signals is not None:
         release, second = release_sequence(episode)
         returned = ReleasedKnifeInspectClock(bank, first_tick=start, release_tick=release,
                                              interval=1/64, weapon_index=knife&16383)
@@ -121,16 +169,17 @@ def generate(episode, rows, bank, *, source_signals=None):
             check_held(tick)
             out = returned.advance(tick, server_tick=source_net+tick-start)
             last_phase = out['phase']
-            yield tick, out['payload'], knife, out['gameplay_state'], out['timestamp'], knife
+            yield held_update(out)
         require(last_phase == 'idle', 'The original second inspect must follow settled idle')
         next_press, prior = second, 'settled_idle'
     else:
         next_press, prior = start, 'draw'
-    clock = KnifeInspectClock(bank, first_tick=next_press, prior_phase=prior, interval=1/64)
-    stamp = f32((source_net+next_press-start) / 64)
-    for tick in range(next_press, stop):
-        check_held(tick)
-        yield tick, clock.advance(tick), knife, 1000, stamp, knife
+    if released is None:
+        clock = KnifeInspectClock(bank, first_tick=next_press, prior_phase=prior, interval=1/64)
+        stamp = f32((source_net+next_press-start) / 64)
+        for tick in range(next_press, stop):
+            check_held(tick)
+            yield tick, clock.advance(tick), knife, 1000, stamp, knife
     if mode == 'end_or_lifecycle':
         return
     boundary, rejoin = rows[stop], rows[stop+1]
@@ -141,7 +190,9 @@ def generate(episode, rows, bank, *, source_signals=None):
                 boundary['outgoing_handle'] == knife and boundary['outgoing_state'] == 10 and boundary['state'] == 11,
                 'Source switch must keep the exact retiring knife and set incoming draw')
         incoming = incoming_branch(data, clock.profile['weapon_key'])
-        payload = compose_switch(incoming, clock.advance(stop))
+        outgoing = (clock.advance(stop) if released is None else
+                    released.advance(stop, server_tick=source_net+stop-start)['payload'])
+        payload = compose_switch(incoming, outgoing)
         state = 10
         stamp = f32((episode['press_server_tick'] + stop - start) / 64)
     else:
@@ -156,10 +207,13 @@ def generate(episode, rows, bank, *, source_signals=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--natural-return', action='store_true', help='Complete the remaining released inspect and repeat')
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--natural-return', action='store_true', help='Complete the remaining released inspect and repeat')
+    mode.add_argument('--stock-ct', action='store_true', help='Add the source stock CT draw and inspect timelines')
     args = parser.parse_args()
     natural = args.natural_return
-    out = SCRATCH/'r22-draw-inspect-natural-builder-2000948-v1' if natural else OUT
+    ct = args.stock_ct
+    out = CT_OUT if ct else NATURAL_OUT if natural else OUT
     fresh_directory(out)
     opening_ref, opening = document(OPENING/'build.json')
     original_plan_ref, original_plan = document(SOURCE/'opening-knife-plan.json')
@@ -185,7 +239,7 @@ def main():
     paths = serializer_paths(reader['path'], parent['path'], 'CKnife', [STATE, STAMP, 'm_hOwnerEntity'])
     active = serializer_paths(reader['path'], parent['path'], 'CCSPlayerPawn', ['m_hActiveWeapon'])['m_hActiveWeapon']
     resource = proof['resources']
-    natural_proof = previous_build = None
+    natural_proof = previous_build = ct_proofs = None
     if natural:
         natural_proof, natural_data = document(
             SCRATCH/'stock-t-draw-inspect-natural-2000948-v1/compiled-natural-inspect-proof.json')
@@ -199,6 +253,23 @@ def main():
         parent = previous['output']
         episodes, pending = pending, []
         resource = natural_data['resource_bank']
+    if ct:
+        ct_main, native = document(SCRATCH/'stock-ct-draw-inspect-2000948-v1/stock-ct-inspect-clock-proof.json')
+        ct_repeat, repeat = document(SCRATCH/'stock-ct-draw-inspect-repeat-ak-2000948-v1/stock-ct-inspect-clock-proof.json')
+        require(len(native['outcomes']) == 7 and sum(r['exact'] for r in native['outcomes']) == 2122 and
+                len(repeat['outcomes']) == 4 and repeat['repeat_controls'] == 2 and
+                all(r['exact'] == r['compared'] and r['switch_exact']
+                    for r in native['outcomes']+repeat['outcomes']),
+                'All exact released, repeated and switch controls required')
+        ct_proofs = [ct_main, ct_repeat]
+        previous_build, previous = document(NATURAL_OUT/'build.json')
+        require(previous['source'] == source and previous['plan'] == plan_ref and not previous['pending']
+                and previous['natural_proof'] is not None and pin_demo(previous['output']['path']) == previous['output'],
+                'Exact stock T candidate with its completed natural return required')
+        parent = previous['output']
+        episodes, pending = choose_ct_episodes(plan['rows']), []
+        require(len(episodes) == 9, 'Nine original stock CT draw inspect lifetimes required')
+        resource = repeat['asset']
     env = resource['environment']
     bank = ResourceBank(Path(resource['manifest']['path']).parents[1], exporter=env['exporter']['path'],
                         vrf_library=Path(env['libraries'][0]['path']).parent)
@@ -209,7 +280,7 @@ def main():
         actors[actor['actor']['pawn_wire']] = actor
 
     writes, expect, needs, widths = [], {}, defaultdict(set), {}
-    selected = []
+    selected, source_cache = [], {}
 
     def field(t, h, cls, p, kind, v, *, write):
         identity = t, h&16383, cls, h>>14
@@ -227,12 +298,14 @@ def main():
         actor = actors[pawn]
         rows = {r['tick']: r for r in actor['recipes']}
         original = None
-        if natural:
-            ref, observed = document(actor['source_signals']['path'])
-            require(ref == actor['source_signals'] and observed['actor'] == actor['actor'],
-                    'Exact original held timeline required through the released inspect')
-            original = {r['tick']: r for r in expand_signals(
-                observed['changes'], range(1, original_plan['source_last_packet_label']+1))}
+        if natural or ct:
+            if pawn not in source_cache:
+                ref, observed = document(actor['source_signals']['path'])
+                require(ref == actor['source_signals'] and observed['actor'] == actor['actor'],
+                        'Exact original held timeline required through the released inspect')
+                source_cache[pawn] = {r['tick']: r for r in expand_signals(
+                    observed['changes'], range(1, original_plan['source_last_packet_label']+1))}
+            original = source_cache[pawn]
         generated = list(generate(episode, rows, bank, source_signals=original))
         begin, end = generated[0][0], generated[-1][0]
         require(set(range(begin-1, end+1)) <= set(labels), 'Inspect writes require ordinary source labels')
@@ -252,7 +325,7 @@ def main():
                 field(t, subject, wc, paths[STAMP], 'f32', f32(stamp), write=True)
                 field(t, subject, wc, paths['m_hOwnerEntity'], 'u32', pawn, write=False)
 
-    require(sum(r['inspect_count'] for r in selected) == (358 if natural else 940),
+    require(sum(r['inspect_count'] for r in selected) == (1408 if ct else 358 if natural else 940),
             'Expected exact source inspect coverage')
     max_width = max(widths.values())
     for (pawn, t), width in widths.items():
@@ -300,7 +373,7 @@ def main():
     print(dump(out/'build.json', dict(schema='r22-source-built-draw-inspect.v1', producer=pin(__file__),
         original_plan=original_plan_ref, source=source, parent=parent, opening_inspect=opening_ref,
         plan=plan_ref, stock_proof=proof_ref, timing_trace=trace_ref, schedule=schedule,
-        natural_proof=natural_proof, previous_build=previous_build,
+        natural_proof=natural_proof, previous_build=previous_build, stock_ct_proofs=ct_proofs,
         output=pin_demo(output), authored=selected, pending=pending, audited_fields=len(checked),
         changed_packets=changes, preserved_events=len(events), conversion_qualified=False, promoted=False)))
 
