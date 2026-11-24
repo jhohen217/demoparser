@@ -6,6 +6,7 @@ from pathlib import Path
 import subprocess
 
 from . import audit_weapon_hud_regression_v1 as hud
+from . import complete_weapon_presentation_v1 as complete
 from . import restore_settled_draw_carry_v1 as draw_carry
 from . import restore_weapon_bodygroups_v1 as bodygroups
 from . import validate_light_probe_binding_v1 as light_probes
@@ -20,17 +21,21 @@ from .replay_current_body_chain_v1 import read_retained, same_demo
 
 
 SCHEMA = 'verified-weapon-presentation-chain.v1'
-PLAN_FIELDS = {'render_gate', 'draw_carry', 'bodygroups', 'playback', 'seek_plan', 'native_hud', 'hud_plan'}
+CURRENT_SCHEMA = 'verified-weapon-presentation-chain.v2'
+BUILD_FIELDS = {'render_gate', 'draw_carry', 'bodygroups'}
+PLAN_FIELDS = BUILD_FIELDS | {'playback', 'seek_plan', 'native_hud', 'hud_plan'}
 HUD_REGRESSION_PROFILES = {
     '102D5A6432ECA49C89185B94768B1A139573D17307D3C433FB5BDFE8AB5C0264':
         Path(__file__).with_name('profiles') / 'first_person_inventory_regression_14055_nuke.json',
 }
 
 
-def checked_hud_scope(source, plan_ref):
+def checked_hud_scope(source, plan_ref, *, full=False):
     profile_path = HUD_REGRESSION_PROFILES.get(source['sha256'])
     if profile_path is None:
         return None
+    if full:
+        profile_path = profile_path.with_name('first_person_full_inventory_regression_14055_nuke.json')
     profile_ref, profile = document(profile_path)
     plan = read_retained(plan_ref)
     by_label = {case['label']: case for case in plan['cases']}
@@ -40,7 +45,9 @@ def checked_hud_scope(source, plan_ref):
 
 
 def checked_inputs(source, plan):
-    io.require(plan.get('schema') == SCHEMA and plan.keys() == PLAN_FIELDS | {'schema'},
+    schema = plan.get('schema')
+    fields = BUILD_FIELDS | {'current_client'} if schema == CURRENT_SCHEMA else PLAN_FIELDS
+    io.require(schema in (SCHEMA, CURRENT_SCHEMA) and plan.keys() == fields | {'schema'},
                'Verified weapon presentation chain required')
     gate, draw, mesh = (read_retained(plan[name]) for name in ('render_gate', 'draw_carry', 'bodygroups'))
     io.require(gate['schema'] == 'movement-render-gate-upgrade.v1'
@@ -71,8 +78,26 @@ def replay(source, plan_ref, plan, out):
     fresh_directory(out)
     producer = io.pin(__file__)
     draw, mesh = checked_inputs(source, plan)
-    hud_profile = checked_hud_scope(source, plan['hud_plan'])
-    playback, hud_report = native_evidence(mesh['output'], plan)
+    current = plan.get('current_client')
+    published = plan if current is None else current
+    hud_profile = checked_hud_scope(source, published['hud_plan'], full=current is not None)
+    refs = [producer, plan_ref, *(plan[name] for name in sorted(BUILD_FIELDS))]
+    if current is not None:
+        trial, plants, intents_ref = complete.checked_trials(source, current)
+        target = trial['candidate']
+        refs.extend([*current.values(), intents_ref, trial['producer'], trial['wire_producer'],
+                     io.pin(complete.__file__), io.pin(complete.source_plants.__code__.co_filename)])
+    else:
+        target = mesh['output']
+        refs.extend(plan[name] for name in sorted(PLAN_FIELDS - BUILD_FIELDS))
+    playback, hud_report = native_evidence(target, published)
+    if current is not None:
+        io.require(trial['header_protocol'] == complete.target_protocol(playback['steam_inf']),
+                   'Final demo protocol differs from the installed client')
+        plant_scores = complete.plant_evidence(plants, read_retained(current['native_plants']), target,
+                                                hud_report['client'])
+        io.require(set(row['label'] for row in plant_scores) <= set(playback['seek_labels']),
+                   'Native seek plan must cover every planted C4 return')
     controls = [(Path(row['demo']['path']), [tuple(sample) for sample in row['samples']])
                 for row in mesh['calibration_inputs']]
     io.require(all(pin_demo(path) == row['demo'] for (path, _), row in zip(controls, mesh['calibration_inputs'],
@@ -82,6 +107,7 @@ def replay(source, plan_ref, plan, out):
     out.mkdir()
     draw_dir, mesh_dir = out/'settled-draw', out/'weapon-mesh'
     draw_demo, mesh_demo = draw_dir/'candidate.dem', mesh_dir/'candidate.dem'
+    final_dir = out/'current-client'
     source_path = Path(source['path'])
     success = False
     try:
@@ -99,10 +125,18 @@ def replay(source, plan_ref, plan, out):
                    and rebuilt['events_preserved'] == mesh['events_preserved']
                    and rebuilt['physical_creates_checked'] == mesh['physical_creates_checked'],
                    'Rebuilt mesh differs from the complete native-tested inventory')
-        light_path = out/'light-probe-binding.json'
-        light_probes.main([output['path'], '--sha256', output['sha256'], '--out', str(light_path)])
-        refs = [producer, plan_ref, *(plan[name] for name in sorted(PLAN_FIELDS)), playback['netcon'],
-                playback['executable'], playback['steam_inf'], hud_report['client']]
+        current_stage = None
+        if current is None:
+            light_path = out/'light-probe-binding.json'
+            light_probes.main([output['path'], '--sha256', output['sha256'], '--out', str(light_path)])
+            light_ref = io.pin(light_path)
+        else:
+            output, current_stage = complete.rebuild(source, output, trial, plants, mesh['events_preserved'],
+                                                     final_dir)
+            current_stage.update(native_plants=current['native_plants'], plant_returns=plant_scores)
+            light_ref = current_stage['light_probe_binding']
+        refs.extend(playback[name] for name in ('netcon', 'executable', 'steam_inf'))
+        refs.append(hud_report['client'])
         if hud_profile is not None:
             refs.append(hud_profile)
         io.require(all(io.pin(ref['path']) == ref for ref in refs) and pin_demo(source_path) == source
@@ -110,11 +144,13 @@ def replay(source, plan_ref, plan, out):
         hud_ref = dump(out/'native-weapon-hud-gate.json', hud_report | {'measured_demo': hud_report['demo'],
                                                                      'demo': output})
         retire(draw_demo, out)
+        if current is not None:
+            retire(mesh_demo, out)
         receipt = dump(out/'upgrade-receipt.json', dict(
             schema='weapon-presentation-upgrade.v1', producer=producer, plan=plan_ref, source=source,
             input=draw['input'], output=output, settled_draw=draw_ref, weapon_bodygroups=mesh_ref,
             native_playback=playback, native_weapon_hud=hud_ref, hud_regression_profile=hud_profile,
-            light_probe_binding=io.pin(light_path),
+            light_probe_binding=light_ref, current_client=current_stage,
             events_preserved=mesh['events_preserved'], physical_creates_checked=mesh['physical_creates_checked'],
             intermediate_demos_retired=True, native_playback_qualified=True, native_weapon_hud_qualified=True,
             native_pose_qualified=False, conversion_qualified=False, frames_saved=0, promoted=False))
@@ -122,7 +158,7 @@ def replay(source, plan_ref, plan, out):
         return receipt, output
     finally:
         if not success:
-            for path in (draw_demo, mesh_demo):
+            for path in (draw_demo, mesh_demo, final_dir/'candidate.dem'):
                 if path.is_file():
                     retire(path, out)
 

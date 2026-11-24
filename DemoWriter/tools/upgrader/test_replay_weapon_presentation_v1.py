@@ -67,6 +67,14 @@ class WeaponPresentationChainTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, str(cases[-1]['label'])):
                 chain.checked_hud_scope(source, self.plan['hud_plan'])
 
+    def test_current_client_plan_requires_full_inventory(self):
+        source_sha, profile_path = next(iter(chain.HUD_REGRESSION_PROFILES.items()))
+        _, partial = chain.document(profile_path)
+        source = dict(self.source, sha256=source_sha)
+        with patch.object(chain, 'read_retained', return_value=partial):
+            with self.assertRaisesRegex(ValueError, 'omits or changes required samples'):
+                chain.checked_hud_scope(source, self.plan['hud_plan'], full=True)
+
 
 if __name__ == '__main__':
     unittest.main()

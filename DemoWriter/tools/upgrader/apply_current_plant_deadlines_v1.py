@@ -14,7 +14,7 @@ from .extract_legacy_action_intents_v1 import serializer_paths
 from .plan_source_weapon_probes_v1 import class_and_packet_index
 
 
-def plant_windows(source, transition, intents, pose):
+def source_plants(source, transition, intents):
     io.require(intents['interval'] == 1/64 and transition['source'] == intents['source'] == source,
                'Exact 64 Hz source and plant intent are required')
     windows = sorted(transition['transition_windows'], key=lambda row: row['selected_switch'])
@@ -28,13 +28,8 @@ def plant_windows(source, transition, intents, pose):
         for tick in range(label-10, label+1):
             wanted[tick][pawn] = None
     commands = selections.command_witnesses(source, wanted)
-    runs = {row['requested_tick']: row for row in pose['running_windows']}
-    io.require(len(runs) == len(windows) == len(pose['running_windows']),
-               'A native observation is required for each plant window')
-
-    schedules = []
     for window in windows:
-        start, label, pawn = window['start'], window['selected_switch'], window['pawn_wire']
+        label, pawn = window['selected_switch'], window['pawn_wire']
         [edge] = [edge for edge in window['edges'] if edge['label'] == label]
         outgoing, incoming = edge['outgoing'], edge['incoming']
         [hold] = [hold for hold in window['holds'] if hold['handle'] == outgoing and hold['end'] == label-1]
@@ -55,6 +50,19 @@ def plant_windows(source, transition, intents, pose):
         lead = leads.pop()
         io.require(0 < lead <= 16, 'Unqualified plant command lead')
         event_tick = intents['origin'] + label
+        yield (window, incoming, dict(label=label, pawn_wire=pawn, c4=outgoing, server_tick=event_tick,
+                                      lead=lead, deadline=(event_tick+lead)/64))
+
+
+def plant_windows(source, transition, intents, pose):
+    plants = list(source_plants(source, transition, intents))
+    runs = {row['requested_tick']: row for row in pose['running_windows']}
+    io.require(len(runs) == len(plants) == len(pose['running_windows']),
+               'A native observation is required for each plant window')
+    schedules = []
+    for window, incoming, schedule in plants:
+        start = window['start']
+        label, pawn, outgoing, event_tick = (schedule[name] for name in ('label', 'pawn_wire', 'c4', 'server_tick'))
         span = runs[start]
         rows = [row for row in span['rows'] if start <= row['demo_label'] <= label+4]
         returns = [row for row in rows if row['active_weapon_wire_handle'] == incoming]
@@ -69,8 +77,7 @@ def plant_windows(source, transition, intents, pose):
         io.require(any(row.get('prediction_fields', {}).get('pawn', {}).get('enabled') == 1
                        and row['prediction_fields']['weapon']['enabled'] == 1 for row in rows),
                    'Native plant capture must observe active TrueView prediction')
-        schedules.append(dict(label=label, pawn_wire=pawn, c4=outgoing, server_tick=event_tick,
-                              lead=lead, deadline=(event_tick+lead)/64))
+        schedules.append(schedule)
     return schedules
 
 
