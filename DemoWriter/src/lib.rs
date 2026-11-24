@@ -1,6 +1,10 @@
 // Keep the standalone tool and embedded feature on the same implementation. A function named
 // `main` is harmless in a library; the public `run_from` entry point is what Demoparser calls.
 include!("main.rs");
+mod recorded_usercmd;
+pub use recorded_usercmd::decode_recorded_usercmd;
+mod recorded_command_minima;
+pub use recorded_command_minima::inspect_recorded_command_minima;
 
 pub use boundary::RestorePoseSeed;
 pub use boundary::WeaponTimingSeed;
@@ -365,6 +369,17 @@ pub fn inspect_restore_entity_events(demo: &[u8]) -> anyhow::Result<String> {
         "checkpoint": event.checkpoint,
     })).collect::<Vec<_>>();
     Ok(serde_json::to_string(&rows)?)
+}
+
+/// Additive compact ordered lifecycle; the legacy JSON/function stays unchanged.
+pub fn inspect_ordered_entity_lifecycle(demo: &[u8]) -> anyhow::Result<String> {
+    let idx = index::DemoIndex::build(demo)?;
+    boundary::ordered_entity_lifecycle(demo, &idx)
+}
+
+pub fn inspect_ordered_entity_lifecycle_class(demo: &[u8], class_name: &str) -> anyhow::Result<String> {
+    let idx = index::DemoIndex::build(demo)?;
+    boundary::ordered_entity_lifecycle_class(demo, &idx, class_name)
 }
 
 /// Diagnostic for a cross-build playback gap: add the checkpoint's absolute

@@ -368,10 +368,34 @@ impl State<'_> {
             events, checkpoint, None)
     }
     fn observe_audited(
-        &mut self, msg: &CsvcMsgPacketEntities, tick: i32, entity_id: i32,
-        from_tick: i32, to_tick: i32, only_fields: Option<&[&str]>,
-        out: &mut Vec<FieldWrite>, events: &mut Vec<EntityEvent>, checkpoint: bool,
+        &mut self,
+        msg: &CsvcMsgPacketEntities,
+        tick: i32,
+        entity_id: i32,
+        from_tick: i32,
+        to_tick: i32,
+        only_fields: Option<&[&str]>,
+        out: &mut Vec<FieldWrite>,
+        events: &mut Vec<EntityEvent>,
+        checkpoint: bool,
         mut audit: Option<&mut ag2_audit::Audit>,
+    ) -> Result<()> {
+        self.observe_audited_ordered(msg, tick, entity_id, from_tick, to_tick,
+            only_fields, out, events, checkpoint, audit, None)
+    }
+    fn observe_audited_ordered(
+        &mut self,
+        msg: &CsvcMsgPacketEntities,
+        tick: i32,
+        entity_id: i32,
+        from_tick: i32,
+        to_tick: i32,
+        only_fields: Option<&[&str]>,
+        out: &mut Vec<FieldWrite>,
+        events: &mut Vec<EntityEvent>,
+        checkpoint: bool,
+        mut audit: Option<&mut ag2_audit::Audit>,
+        mut ordered: Option<&mut Vec<ordered_lifecycle::RawEntry>>,
     ) -> Result<()> {
         let watching = tick >= from_tick && tick <= to_tick;
         let data = msg.entity_data();
@@ -382,6 +406,13 @@ impl State<'_> {
             id += 1 + reader.read_u_bit_var()? as i32;
             let command = reader.read_nbits(2)?;
             if command & 1 != 0 {
+                if let Some(rows) = ordered.as_deref_mut() {
+                    let prior = self.entities.get(&id);
+                    rows.push(ordered_lifecycle::RawEntry {
+                        entity: id, command, entry_ordinal: command_ordinal,
+                        class_id: prior.map(|e| e.class), serial: prior.map(|e| e.serial),
+                    });
+                }
                 if let Some(audit) = audit.as_deref_mut() { audit.deleted(id, command_ordinal); }
                 if let Some(entity) = self.entities.get(&id) {
                     events.push(EntityEvent {
@@ -410,6 +441,12 @@ impl State<'_> {
                     class_name: self.classes[class as usize].name.clone(),
                     serial, kind: "create", checkpoint,
                 });
+                if let Some(rows) = ordered.as_deref_mut() {
+                    rows.push(ordered_lifecycle::RawEntry {
+                        entity: id, command, entry_ordinal: command_ordinal,
+                        class_id: Some(class), serial: Some(serial),
+                    });
+                }
                 if let Some(baseline) = self.baseline(id, class)? {
                     update(
                         &mut Bitreader::new(baseline),
@@ -5557,3 +5594,8 @@ mod tests {
         );
     }
 }
+
+#[path = "boundary_ordered_lifecycle.rs"]
+mod ordered_lifecycle;
+pub use ordered_lifecycle::{ordered_entity_lifecycle, ordered_entity_lifecycle_class};
+pub(crate) use ordered_lifecycle::ordered_entity_lifecycle_data;
