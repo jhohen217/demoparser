@@ -1,10 +1,25 @@
 from math import sqrt
 import unittest
 
-from .audit_native_attachment_phases_v1 import attachment_error, phase_samples
+from .audit_native_attachment_phases_v1 import attachment_error, phase_samples, settled_subunit, single_switch
 
 
 class NativeAttachmentPhaseTests(unittest.TestCase):
+    def test_plant_window_tracks_the_observed_equip_label(self):
+        samples = [dict(label=1119 + offset, held=10 if offset < 5 else 20,
+                        item=49 if offset < 5 else 9)
+                   for offset in range(18) for _ in range(4)]
+        edge, aligned = single_switch(samples, 10, 20, {10: 49, 20: 9})
+        self.assertEqual(edge, 1124)
+        self.assertEqual(aligned, samples[4:])
+        with self.assertRaisesRegex(ValueError, 'Need four complete lead-in'):
+            single_switch(samples[:-4], 10, 20, {10: 49, 20: 9})
+
+    def test_settling_excludes_an_early_detach_return(self):
+        samples = [dict(attachment_distance=gap) for gap in (2, .5, 6, .11, .09)]
+        self.assertEqual(settled_subunit(samples), 3)
+        self.assertIsNone(settled_subunit(samples[:3]))
+
     def test_preview_and_confirmed_draw_have_distinct_ages(self):
         samples = [
             dict(frame=20, label=98, held=10, item=59),

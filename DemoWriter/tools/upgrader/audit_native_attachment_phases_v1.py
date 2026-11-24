@@ -1,4 +1,4 @@
-"""Compare continuous native chase poses at equal recorded draw ages."""
+"""Compare continuous native chase poses at matched stages of a weapon switch."""
 
 import argparse
 from math import ceil, dist, isfinite, sqrt
@@ -46,7 +46,7 @@ def phase_samples(samples, edge, knife, rifle):
     return phases, switches
 
 
-def opened(path, role, prediction):
+def checked_window(path, role, prediction):
     ref, capture = document(path)
     require(capture['schema'].endswith('.2000950.v1') and capture['state'] == 'observations_collected'
             and capture['owned_process_closed'] and capture['alias_removed'] and capture['source_unchanged']
@@ -73,8 +73,37 @@ def opened(path, role, prediction):
             'Enabled world components required')
     require(all(x['pawn_predictable'] == 0 for x in samples),
             'This chase comparison requires non-predicted pawns')
+    return ref, opening, samples
+
+
+def opened(path, role, prediction):
+    ref, opening, samples = checked_window(path, role, prediction)
+    edge = opening['edge']
     phases, switches = phase_samples(samples, edge, opening['expected_knife'], opening['expected_rifle'])
     return ref, opening['initial_models'], samples, phases, switches
+
+
+def single_switch(samples, outgoing, incoming, items):
+    require(outgoing != incoming and len(samples) >= 2 and samples[0]['held'] == outgoing,
+            'Window must begin with the outgoing weapon')
+    edge = None
+    for index, sample in enumerate(samples):
+        held = sample['held']
+        require(held in (outgoing, incoming) and sample['item'] == items[held],
+                'Unexpected weapon or item during the switch')
+        if held == incoming and edge is None:
+            edge = index
+        require(edge is None or held == incoming, 'Outgoing weapon reappeared after the switch')
+    require(edge is not None and edge >= 16 and len(samples) - edge >= 52 and
+            samples[edge - 1]['label'] + 1 == samples[edge]['label'],
+            'Need four complete lead-in labels and thirteen labels from the observed switch')
+    return samples[edge]['label'], samples[edge - 16:edge + 52]
+
+
+def settled_subunit(samples):
+    # A single low frame can be followed by another visible detach during the draw.
+    last = max((index for index, row in enumerate(samples) if row['attachment_distance'] >= 1), default=-1)
+    return last + 1 if last + 1 < len(samples) else None
 
 
 def joint_error(a, b):
@@ -145,15 +174,57 @@ def compare(candidate_path, stock_path, prediction):
                 native_pose_parity_qualified=False, renderer_submission_qualified=False, frames_saved=0, promoted=False)
 
 
+def compare_plant_return(candidate_path, stock_path, prediction):
+    left_ref, left_opening, left = checked_window(candidate_path, 'candidate', prediction)
+    right_ref, right_opening, right = checked_window(stock_path, 'stock', prediction)
+    models = left_opening['initial_models']
+    require(models == right_opening['initial_models']
+            and models[1:] == ['weapons/models/c4/weapon_c4.vmdl', 'weapons/models/awp/weapon_snip_awp.vmdl'],
+            'Matched player, outgoing C4 and incoming AWP resources required')
+
+    def align(opening, samples):
+        c4, awp = opening['expected_knife'], opening['expected_rifle']
+        return single_switch(samples, c4, awp, {c4: 49, awp: 9})
+
+    left_edge, left = align(left_opening, left)
+    right_edge, right = align(right_opening, right)
+    rows = []
+    for phase, (a, b) in enumerate(zip(left, right, strict=True), -16):
+        require(a['label'] - left_edge == b['label'] - right_edge == phase // 4
+                and a['item'] == b['item'] and a['pawn_model'] == b['pawn_model'] == models[0]
+                and a['weapon_model'] == b['weapon_model'] == models[1 if phase < 0 else 2],
+                'Mismatched resource, item or observed switch age')
+        if phase >= 0:
+            require(all(row['state'] == 11 and abs((row['clock_time'] - row['stamp']) * 256 - phase) < .0001
+                        for row in (a, b)), 'AWP draw clocks must agree at every paired phase')
+        rows.append(dict(quarter_ticks_from_equip=phase, candidate_label=a['label'], stock_label=b['label'],
+                         item=a['item'], candidate_gap=a['attachment_distance'], stock_gap=b['attachment_distance'],
+                         candidate_angle=a['attachment_angle'], stock_angle=b['attachment_angle'],
+                         **joint_error(a, b), **attachment_error(a, b)))
+    return dict(schema='native-chase-plant-return-phases.2000950.v1', producer=pin(__file__),
+                candidate=left_ref, stock=right_ref, cl_demo_predict=prediction, models=models,
+                observed_switch=dict(candidate=left_edge, stock=right_edge),
+                pre_switch_gap=dict(candidate=stats(x['attachment_distance'] for x in left[:16]),
+                                    stock=stats(x['attachment_distance'] for x in right[:16])),
+                awp_draw_gap=dict(candidate=stats(x['attachment_distance'] for x in left[16:]),
+                                  stock=stats(x['attachment_distance'] for x in right[16:])),
+                sustained_subunit_gap_quarter_ticks=dict(candidate=settled_subunit(left[16:]),
+                                                        stock=settled_subunit(right[16:])),
+                candidate_continuity=sequence(left), stock_continuity=sequence(right), rows=rows,
+                native_pose_parity_qualified=False, renderer_submission_qualified=False, frames_saved=0, promoted=False)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument('--candidate', type=Path, required=True)
     parser.add_argument('--stock', type=Path, required=True)
     parser.add_argument('--prediction', type=int, choices=(0, 1), required=True)
+    parser.add_argument('--plant-return', action='store_true', help='Align a single C4-to-AWP switch at native equip')
     parser.add_argument('--out', type=Path, required=True)
     args = parser.parse_args(argv)
     ordinary_path(args.out.parent, (SCRATCH,))
-    result = compare(args.candidate, args.stock, args.prediction)
+    audit = compare_plant_return if args.plant_return else compare
+    result = audit(args.candidate, args.stock, args.prediction)
     print(dump(args.out, result))
 
 
