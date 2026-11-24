@@ -4,9 +4,10 @@ from .current_capture_2000938 import destination_dockcase_v1 as io
 from .knife_attack_timing_v1 import attack_profile
 from .numeric_report_io_v1 import document
 from .prove_primary_knife_attack_2000948_v1 import ATTACKS, attack_clock, prove
+from .timing_asset_binding_v1 import matches_calibration_assets
 
 
-def measured_primary_attacks(paths, bank):
+def measured_primary_attacks(paths, bank, *, asset_binding=None):
     io.require(0 < len(paths) <= 64, 'A bounded set of native primary attack proofs is required')
     refs, profiles = [], {}
     for path in paths:
@@ -14,12 +15,13 @@ def measured_primary_attacks(paths, bank):
         item, intent = evidence['variant']['item'], evidence['intent']
         io.require(evidence['schema'] == 'economy-knife-primary-clock.2000948.v1'
                    and type(item) is int and intent in ATTACKS and evidence['frames_saved'] == 0
-                   and evidence['resource_bank']['environment'] == bank.environment,
+                   and matches_calibration_assets(evidence['resource_bank']['environment'], bank, asset_binding),
                    'Primary attack proof requires the current installed assets')
         reference_ref, reference = document(evidence['reference']['path'])
         io.require(reference_ref == evidence['reference'] and reference['source'] == evidence['source'],
                    'Exact native source reference required')
-        actual = prove(reference, bank, item, intent)
+        client = None if asset_binding is None else asset_binding['original_client']
+        actual = prove(reference, bank, item, intent, recorded_client=client)
         io.require(all(evidence[key] == value for key, value in actual.items()),
                    'Installed clock must reproduce each native primary attack')
         weapon = actual['weapon']

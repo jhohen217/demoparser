@@ -91,6 +91,13 @@ class KnifeAttackTimingTests(unittest.TestCase):
             bank.vpk_ref['sha256']='other'
             with self.assertRaisesRegex(ValueError,'reviewed client and assets'):
                 certified_economy_attack(bank,weapon,'primary_miss')
+            bank.legacy_timing_binding = {
+                'original': {'sha256': 'installed'}, 'installed': {'sha256': 'other'},
+                'original_client': {'sha256': 'reviewed'}}
+            self.assertEqual(certified_economy_attack(bank,weapon,'primary_miss'),proof['weapons'][weapon])
+            bank.legacy_timing_binding['installed']['sha256'] = 'unverified'
+            with self.assertRaisesRegex(ValueError,'reviewed client and assets'):
+                certified_economy_attack(bank,weapon,'primary_miss')
 
 
 if __name__=='__main__':unittest.main()

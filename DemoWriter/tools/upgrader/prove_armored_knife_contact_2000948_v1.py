@@ -22,7 +22,7 @@ from .viewmodel_timing_sequence_v1 import DrawIdleClock
 SCORED = 96
 
 
-def prove(data, bank, item):
+def prove(data, bank, item, *, recorded_client=None):
     samples = data['samples']
     if item in (42,59):
         weapon, _ = control_weapon(data,samples,None)
@@ -37,7 +37,7 @@ def prove(data, bank, item):
                    'Closed native control must see the installed stock model')
         variant = dict(item=item,model=expected['model'],handle=handle,carrier=item,subclass=subclass,resident_model=model)
     else:
-        weapon, variant = control_weapon(data, samples, item)
+        weapon, variant = control_weapon(data, samples, item, recorded_client=recorded_client)
     identity = data['pawn_identity']
     bound = identity['index'], identity['serial'] & 1023
     handle = str(variant['handle'])

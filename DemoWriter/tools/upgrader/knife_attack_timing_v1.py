@@ -34,8 +34,13 @@ def certified_economy_attack(bank, weapon, intent):
     entry = proof['weapons'].get(weapon)
     io.require(entry is not None and intent in entry['intents'],
                'Economy knife attack intent needs a native control')
-    io.require(bank.vpk_ref['sha256'] == proof['vpk_sha256']
-               and driver_profile()['client']['sha256'] == proof['client_sha256'],
+    binding = getattr(bank, 'legacy_timing_binding', None)
+    current = (bank.vpk_ref['sha256'] == proof['vpk_sha256']
+               and driver_profile()['client']['sha256'] == proof['client_sha256'])
+    rebound = (binding is not None and binding['installed'] == bank.vpk_ref
+               and binding['original']['sha256'] == proof['vpk_sha256']
+               and binding['original_client']['sha256'] == proof['client_sha256'])
+    io.require(current or rebound,
                'Economy knife attack proof requires the reviewed client and assets')
     return entry
 

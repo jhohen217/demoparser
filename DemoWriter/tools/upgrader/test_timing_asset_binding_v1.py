@@ -72,6 +72,15 @@ class TimingAssetBindingTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'identical installed timing payloads'):
             self.rebind_legacy(bank_matches=False)
 
+    def test_archived_calibration_keeps_exporter_and_original_vpk_identity(self):
+        binding = dict(original=self.old, installed=self.new)
+        recorded = dict(vpk=self.old, exporter='reviewed', libraries=['reviewed'])
+        bank = SimpleNamespace(vpk_ref=self.new, environment=dict(recorded, vpk=self.new))
+        self.assertFalse(assets.matches_calibration_assets(recorded, bank, None))
+        self.assertTrue(assets.matches_calibration_assets(recorded, bank, binding))
+        self.assertFalse(assets.matches_calibration_assets(dict(recorded, exporter='different'), bank, binding))
+        self.assertFalse(assets.matches_calibration_assets(dict(recorded, vpk={'sha256': 'unknown'}), bank, binding))
+
 
 if __name__ == '__main__':
     unittest.main()

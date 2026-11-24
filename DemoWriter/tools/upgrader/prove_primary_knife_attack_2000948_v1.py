@@ -49,11 +49,11 @@ def attack_clock(root, graph, clips, profile, weapon, *, start, handle, interval
                           action_scale=scale, active_state=INTENT_STATES[intent], attack=True)
 
 
-def prove(reference, bank, item, intent):
+def prove(reference, bank, item, intent, *, recorded_client=None):
     io.require(reference['schema'] == 'native-viewmodel-switch-reference.v1' and reference['interval'] == 1/64
                and pin_demo(reference['source']['path']) == reference['source'], 'Exact native 64 Hz source required')
     samples = reference['samples']
-    weapon, variant = control_weapon(reference, samples, item)
+    weapon, variant = control_weapon(reference, samples, item, recorded_client=recorded_client)
     handle = variant['handle']
     identity = reference['pawn_identity']
     primary, damage = event_ticks(reference['source'], (identity['index'], identity['serial'] & 1023))

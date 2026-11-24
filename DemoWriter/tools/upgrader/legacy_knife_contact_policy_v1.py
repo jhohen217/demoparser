@@ -11,6 +11,7 @@ from .prove_knife_attack_timing_v1 import control_weapon
 from .prove_primary_knife_attack_2000948_v1 import attack_clock, event_ticks
 from .source_gameplay_timestamp_v1 import state_timestamp
 from .source_knife_intents_v1 import knife_intent
+from .timing_asset_binding_v1 import matches_calibration_assets
 from .weapon_idle_driver_v2 import driver_profile
 
 
@@ -28,7 +29,7 @@ def measured_armored_primary(profiles, previous, current, contact, *, primary_fi
     return action
 
 
-def score_reference(reference, capture_ref, capture, item, events, bank):
+def score_reference(reference, capture_ref, capture, item, events, bank, *, recorded_client=None):
     samples = reference['samples']
     require(reference['schema'] == 'native-viewmodel-switch-reference.v1' and reference['interval'] == 1/64
             and reference['capture'] == capture_ref and reference['source'] == capture['recorded_demo']
@@ -37,7 +38,8 @@ def score_reference(reference, capture_ref, capture, item, events, bank):
     identity = reference['pawn_identity']
     require(identity['index'] == wire & 16383 and identity['serial'] == wire >> 14,
             'Knife control pawn generation differs')
-    weapon, _ = control_weapon(reference, samples, None if item in (42, 59) else item)
+    weapon, _ = control_weapon(reference, samples, None if item in (42, 59) else item,
+                               recorded_client=recorded_client)
     [expected] = item_models([item])['items']
     handle = samples[0]['active_handle']
     require(weapon == expected['name'] and any(r['item'] == item and r['handle'] == handle
@@ -97,12 +99,13 @@ def score_reference(reference, capture_ref, capture, item, events, bank):
     return dict(item=item, weapon=weapon, rows=rows), profiles
 
 
-def replay_contact_set(capture_ref, references, bank):
+def replay_contact_set(capture_ref, references, bank, *, client=None):
     actual, capture = document(capture_ref['path'])
+    expected_client = driver_profile()['client'] if client is None else client
     require(actual == capture_ref and capture['owned_process_closed'] and capture['runtime_unchanged']
             and capture['process_exit_code'] == capture['frames_saved'] == 0
             and capture['recorded_demo'] == pin_demo(capture['recorded_demo']['path'])
-            and capture['modules']['client.dll']['sha256'] == driver_profile()['client']['sha256'],
+            and capture['modules']['client.dll']['sha256'] == expected_client['sha256'],
             'Closed native knife contact control required')
     wire = capture['local_player']['pawn_wire_handle']
     events = event_ticks(capture['recorded_demo'], (wire & 16383, wire >> 14 & 1023))
@@ -111,20 +114,22 @@ def replay_contact_set(capture_ref, references, bank):
     for entry in references:
         ref, reference = document(entry['reference']['path'])
         require(ref == entry['reference'], 'Native contact reference changed')
-        result, additions = score_reference(reference, capture_ref, capture, entry['item'], events, bank)
+        result, additions = score_reference(reference, capture_ref, capture, entry['item'], events, bank,
+                                            recorded_client=expected_client)
         require(not additions.keys() & profiles.keys(), 'Duplicate measured knife contact case')
         profiles.update(additions)
         rows.append(result)
     return rows, profiles
 
 
-def measured_contacts(paths, bank):
+def measured_contacts(paths, bank, *, asset_binding=None):
     refs, profiles = [], {}
     for path in paths:
         ref, evidence = document(path)
-        require(evidence['schema'] == SCHEMA and evidence['assets'] == bank.environment,
+        require(evidence['schema'] == SCHEMA and matches_calibration_assets(evidence['assets'], bank, asset_binding),
                 'Knife contact proof needs the measured installed assets')
-        rows, additions = replay_contact_set(evidence['capture'], evidence['references'], bank)
+        client = None if asset_binding is None else asset_binding['original_client']
+        rows, additions = replay_contact_set(evidence['capture'], evidence['references'], bank, client=client)
         require(rows == evidence['rows'] and not additions.keys() & profiles.keys(),
                 'Native knife contact proof changed or duplicates a context')
         profiles.update(additions)

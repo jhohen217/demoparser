@@ -7,10 +7,11 @@ from .knife_attack_timing_v1 import INTENT_STATES, attack_profile, idle_limit
 from .knife_idle_timing_v1 import KnifeIdleClock
 from .numeric_report_io_v1 import document
 from .prove_armored_knife_contact_2000948_v1 import prove
+from .timing_asset_binding_v1 import matches_calibration_assets
 from .viewmodel_timing_sequence_v1 import DrawIdleClock
 
 
-def measured_contacts(paths, bank):
+def measured_contacts(paths, bank, *, asset_binding=None):
     io.require(0 < len(paths) <= 64, 'A bounded set of knife contact proofs is required')
     refs, profiles = [], {}
     for path in paths:
@@ -18,7 +19,7 @@ def measured_contacts(paths, bank):
         item = proof['variant']['item']
         io.require(proof['schema'] == 'economy-knife-armored-contact-clock.2000948.v1' and
                    type(item) is int and item not in profiles and proof['frames_saved'] == 0 and
-                   proof['resource_bank']['environment'] == bank.environment and
+                   matches_calibration_assets(proof['resource_bank']['environment'], bank, asset_binding) and
                    pin_demo(proof['source']['path']) == proof['source'],
                    'Distinct native contact evidence for the current assets is required')
         reference_ref, reference = document(proof['reference']['path'])
@@ -30,7 +31,8 @@ def measured_contacts(paths, bank):
                    capture['owned_process_closed'] and capture['runtime_unchanged'] and
                    capture['frames_saved'] == capture['process_exit_code'] == 0,
                    'Closed zero-frame source recording required')
-        actual = prove(reference,bank,item)
+        client = None if asset_binding is None else asset_binding['original_client']
+        actual = prove(reference,bank,item,recorded_client=client)
         io.require(all(proof[key] == value for key,value in actual.items()) and
                    all(row['scored'] == row['vector_matches'] == row['state_matches'] ==
                        row['timestamp_matches'] == 96 and not row['first_differences'] for row in actual['rows']),

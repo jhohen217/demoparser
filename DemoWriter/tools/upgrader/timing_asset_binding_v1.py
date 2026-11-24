@@ -29,7 +29,16 @@ def rebind_legacy_viewmodel(trace, source, bank, interval):
     binding = bind_timing_assets(trace)
     io.require(binding['method'] == 'payload-sha256' and bank.vpk_ref == binding['installed'],
                'Legacy viewmodel policies require verified identical installed timing payloads')
-    return binding
+    return binding | {'original_client': prior['client'], 'installed_driver': current_static,
+                      'original_driver': prior_static}
+
+
+def matches_calibration_assets(environment, bank, binding):
+    if environment == bank.environment:
+        return True
+    return (binding is not None and environment['vpk'] == binding['original']
+            and bank.vpk_ref == binding['installed']
+            and environment | {'vpk': binding['installed']} == bank.environment)
 
 
 def bind_timing_assets(trace):
@@ -70,4 +79,6 @@ def check_binding_unchanged(binding):
     refs = [binding['installed']]
     if 'resource_manifest' in binding:
         refs.append(binding['resource_manifest'])
+    if 'installed_driver' in binding:
+        refs.extend((binding['installed_driver'], binding['original_driver']))
     io.require(all(io.pin(ref['path']) == ref for ref in refs), 'A verified timing asset input changed')

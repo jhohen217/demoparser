@@ -15,7 +15,7 @@ from .source_weapon_timing_sequence_v1 import SourceWeaponTimingSequence
 from .weapon_idle_driver_v2 import driver_profile
 
 
-def control_weapon(data, samples, economy_item):
+def control_weapon(data, samples, economy_item, *, recorded_client=None):
     states = [sample['weapon_states'][str(sample['active_handle'])] for sample in samples]
     items = {s['m_iItemDefinitionIndex'] for s in states}
     if economy_item is None:
@@ -23,10 +23,11 @@ def control_weapon(data, samples, economy_item):
         return {42:'weapon_knife',59:'weapon_knife_t'}[next(iter(items))], None
     expected = item_models([economy_item])['items'][0]
     pin, capture = io.document(data['capture']['path'])
+    client = driver_profile()['client'] if recorded_client is None else recorded_client
     io.require(pin == data['capture'] and capture['owned_process_closed'] and capture['process_exit_code'] == 0
                and capture['frames_saved'] == 0 and capture['recorded_demo'] == data['source']
                and capture['runtime_unchanged']
-               and capture['modules']['client.dll']['sha256'] == driver_profile()['client']['sha256'],
+               and capture['modules']['client.dll']['sha256'] == client['sha256'],
                'Closed exact economy knife recording required')
     handles = {sample['active_handle'] for sample in samples}
     io.require(len(handles) == 1 and len(items) == 1, 'Economy knife generation changed')

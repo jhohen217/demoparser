@@ -150,7 +150,9 @@ def trace_producer_matches(ref):
         sha256='B973630F4E3DFA93735402405FC3B8A5244682FCBE104305A4634A7BFBCC47CE')
     before_legacy_rebind=dict(current,bytes=76202,
         sha256='DE442752EE0B19B756BA3579B5A000E00ABCC2FB71D516A96600DEE75520E30D')
-    return ref in (current,before_legacy_rebind,before_knife_drops,before_hand_switches,before_opening_equips,before_map_routing,before_ssg08,before_economy_opening,before_armored_contacts,
+    before_calibration_rebind=dict(current,bytes=77296,
+        sha256='4E0D77E7C95053C6AAECE67051BE6E5A9A3A974CEB294ED162B3F93C0E74564D')
+    return ref in (current,before_calibration_rebind,before_legacy_rebind,before_knife_drops,before_hand_switches,before_opening_equips,before_map_routing,before_ssg08,before_economy_opening,before_armored_contacts,
                    before_proof_driven_contacts,before_primary_attacks,before_legacy_knife_clocks,
                    before_glock_timing,before_draw_reload,before_shared_draw_reload,before_aug_scope,
                    before_burst_redraw,before_ak_drop_he_reload,before_knife_contacts,before_knife_idle_switches,
@@ -247,6 +249,13 @@ def main(argv=None, *, checked_legacy_trace=None):
     bank=bank_type(args.resource_bank,exporter=args.exporter,vrf_library=args.vrf_library)
     if args.ssg08_bindings:
         ssg08_ref=bank.bind_ssg08(args.ssg08_bindings,signals_ref,signals['source'])
+    legacy_rebind = None
+    legacy_viewmodel_supported = reconcile_primary and legacy_glock.supports(bank,signals['interval'])
+    if reconcile_primary and not legacy_viewmodel_supported and checked_legacy_trace:
+        from .timing_asset_binding_v1 import rebind_legacy_viewmodel
+        legacy_rebind = rebind_legacy_viewmodel(checked_legacy_trace, signals['source'], bank, signals['interval'])
+        bank.legacy_timing_binding = legacy_rebind
+        legacy_viewmodel_supported = True
     armored_refs, armored_profiles, armored_contacts = [], {}, []
     if args.armored_knife_contact_evidence:
         from .armored_knife_contact_policy_v1 import contact_intent
@@ -254,7 +263,8 @@ def main(argv=None, *, checked_legacy_trace=None):
         from .upgrade_weapon_timing_v1 import source_identity
         io.require(source_identity(Path(signals['source']['path'])) == signals['source'] and signals['interval'] == 1/64,
                    'Original 64 Hz legacy demo required for measured armored contacts')
-        armored_refs, armored_profiles = measured_contacts(args.armored_knife_contact_evidence,bank)
+        armored_refs, armored_profiles = measured_contacts(args.armored_knife_contact_evidence,bank,
+                                                           asset_binding=legacy_rebind)
         sequence_type = armored_sequence_type(sequence_type)
     primary_refs, primary_profiles, primary_attacks = [], {}, []
     contact_refs = []
@@ -268,19 +278,14 @@ def main(argv=None, *, checked_legacy_trace=None):
             _, evidence = io.document(path)
             (contact_paths if evidence.get('schema') == knife_contacts.SCHEMA else primary_paths).append(path)
         if primary_paths:
-            primary_refs, primary_profiles = measured_primary_attacks(primary_paths,bank)
+            primary_refs, primary_profiles = measured_primary_attacks(primary_paths,bank,asset_binding=legacy_rebind)
         if contact_paths:
             io.require(reconcile_primary, 'Native contact profiles require legacy 14055/10231')
-            contact_refs, contact_profiles = knife_contacts.measured_contacts(contact_paths,bank)
+            contact_refs, contact_profiles = knife_contacts.measured_contacts(contact_paths,bank,
+                                                                            asset_binding=legacy_rebind)
             io.require(not primary_profiles.keys() & contact_profiles.keys(), 'Duplicate knife attack evidence')
             primary_profiles.update(contact_profiles)
         sequence_type = primary_sequence_type(sequence_type)
-    legacy_rebind = None
-    legacy_viewmodel_supported = reconcile_primary and legacy_glock.supports(bank,signals['interval'])
-    if reconcile_primary and not legacy_viewmodel_supported and checked_legacy_trace:
-        from .timing_asset_binding_v1 import rebind_legacy_viewmodel
-        legacy_rebind = rebind_legacy_viewmodel(checked_legacy_trace, signals['source'], bank, signals['interval'])
-        legacy_viewmodel_supported = True
     glock_subshots = []
     glock_burst_redraws = []
     draw_reloads = []
@@ -358,7 +363,8 @@ def main(argv=None, *, checked_legacy_trace=None):
         from .upgrade_weapon_timing_v1 import source_identity
         io.require(spawn_profile and source_identity(Path(signals['source']['path'])) == signals['source'],
                    'Original compatible legacy demo and installed spawn profile required')
-        economy_ref, economy_items = measured_items(args.economy_opening_evidence,bank,spawn_profile_ref,spawn_profile)
+        economy_ref, economy_items = measured_items(args.economy_opening_evidence,bank,spawn_profile_ref,spawn_profile,
+                                                    asset_binding=legacy_rebind)
         spawn_items.update(economy_items)
     spawn_anchors = source_spawns(events,signals,intents,spawn_items)
     spawn_seeds = []
