@@ -960,6 +960,17 @@ In the retained held-out packet comparison, the compiler accepts the four missin
 
 The exact trial reaches EOF from label zero in 58.281 seconds on CS2 2000950 at requested 128×, about 50.49× effective. All 17 exact paused seeks and 1× resumes pass, including every edited label, the slot restoration and the backward seek from 188220 to 85902. The native process exits with code zero and the run saves zero frames. See `native-full/result.json` (SHA256 `5CCB8A49FAFB94AB1951A29B7ADA51DE462CA6947737FBD8AD665F795FAC4BCA`). Seventeen focused tests pass.
 
+`upgrade_demo.py --restore-settled-draw-carry` now reproduces this repair from the original demo and its movement-render-gate receipt. It reads the completed outgoing draw from the receiver's continuous equip history, compiles the six AK recipes, and restores the prior topology as the active slot changes. The reproduced SHA256 is `008A1B6E506531B7E64AEC8409049749EA5F9CFA2727DD402DE71F77B7A00372`, which matches the existing native-tested trial. The public stage targets the supported standing stock T knife to AK handoff. Other weapon histories and the first-person AK mesh still require separate qualification.
+
+The public reproduction checks frame order and all unrelated network messages, 523 resident fields, 2,653 complementary physical writes, 19,885 source events, and 188,282 exact packet round trips. Thirty-seven focused tests pass. The receipt is in `independent-public-settled-draw-carry-2000950-verified-v1/upgrade-receipt.json` on Dockcase, with SHA256 `871B5316B01684987097F9FC32DD18E0ADA3301E310C60E4C102462553BAA132`. The canonical native-tested demo remains in `independent-ak-draw-carry-2000950-v1`; the byte-identical reproductions are disposable.
+
+To reproduce from `D:\demoparser` in PowerShell, choose a fresh Dockcase output:
+
+```powershell
+$scratch = 'D:/demoparser/.scratch/demo-upgrader'
+python DemoWriter/tools/upgrader/upgrade_demo.py --restore-settled-draw-carry D:/demoparser/src/demoparser_rust/testdemo/1-1b284e17-e8de-4644-bf3d-19c705f5a08b.dem --receiver-receipt "$scratch/independent-public-movement-render-gate-2000950-v1/upgrade-receipt.json" --pawn 951 --serial 525 --start 85808 --edge 85901 --out "$scratch/settled-draw-carry-reproduction"
+```
+
 #### First-person HUD on 2000950
 
 The in-eye runs measure the explicit HUD arms, exact held item and subclass, the matching child weapon scene, its render flags, and the owned window's response to toggling the viewmodel. The audit requires a single ready HUD weapon under the arms or held scene. It reports the toggle and repeated-enabled pixel counts for each exact paused label. The installed schema and runtime object identities bind the readback. Frames are measured in memory.

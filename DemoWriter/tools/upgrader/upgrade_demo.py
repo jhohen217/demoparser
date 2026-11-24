@@ -9,9 +9,10 @@ Airtight contract (UPGRADER_DESIGN.md, goal U):
 * a stage that is not built yet, or that needs a native CS2 run this invocation is not authorized to make, stops the
   run with status 'stopped' and the exact stage name - never a partial file presented as a result;
 * the legacy default route uses Dockcase scratch and retains its original target contract;
-* --weapon-timing composes the checked Nuke conversion base and source weapon timing on Dockcase.
+* --weapon-timing composes the checked conversion base and source weapon timing on Dockcase.
 * --current-body-chain PLAN rebuilds the native-tested body publication from checked timing.
 * --restore-movement-render-gate applies the recorded movement render gate to a converted receiver.
+* --restore-settled-draw-carry rebuilds a supported stock knife to AK third-person handoff.
 * --dockcase-source-preflight writes source-preparation scratch on D: and does not promote a demo.
 * --dockcase-source-movement-edges reports recorded movement-edge evidence without synthesizing input.
 * --dockcase-known-usercmd-window extracts known source command fields for investigation, not native execution.
@@ -28,7 +29,8 @@ from __future__ import annotations
 # Dispatch before importing legacy survey/executor modules, including for --help.
 if __name__ == '__main__':
     import sys as _current_sys
-    _public_routes = ('--external-upgrader', '--weapon-timing', '--current-body-chain', '--restore-movement-render-gate')
+    _public_routes = ('--external-upgrader', '--weapon-timing', '--current-body-chain',
+                      '--restore-movement-render-gate', '--restore-settled-draw-carry')
     _chosen = [arg for arg in _current_sys.argv[1:] if arg in _public_routes]
     if _chosen:
         from pathlib import Path as _external_path
@@ -49,6 +51,8 @@ if __name__ == '__main__':
             from tools.upgrader.replay_current_body_chain_v1 import main as _public_main
         elif _chosen[0] == '--restore-movement-render-gate':
             from tools.upgrader.restore_movement_render_gate_v1 import main as _public_main
+        elif _chosen[0] == '--restore-settled-draw-carry':
+            from tools.upgrader.restore_settled_draw_carry_v1 import main as _public_main
         else:
             from tools.upgrader.external_cs2_upgrader_v1 import main as _public_main
         _external_args = _current_sys.argv[1:]
