@@ -66,6 +66,9 @@ def compare(a, b):
                control_repeat=b['render_probe']['repeat_changed_gt8'],
                candidate_bounds=a['render_probe']['bounds'], control_bounds=b['render_probe']['bounds'],
                world_mesh_masks=[a.get('held_mesh_mask'), b.get('held_mesh_mask')], geometry={})
+    for name in ('world_animation_binding', 'ak_animation_binding'):
+        if name in a and name in b:
+            row[name] = {'candidate': a[name], 'control': b[name]}
     if a['hud'] is None or b['hud'] is None:
         return row
     for role in ('arms', 'selected_weapon'):
@@ -82,6 +85,10 @@ def compare(a, b):
             point_distances={name: dist(point, right[0]['points'][name]) for name, point in left[0]['points'].items()},
             candidate_root_repeat=dist(left[0]['root'], left[1]['root']),
             control_root_repeat=dist(right[0]['root'], right[1]['root']))
+        if 'animation_binding' in a['hud'][role] and 'animation_binding' in b['hud'][role]:
+            row['geometry'][role]['animation_binding'] = {
+                'candidate': a['hud'][role]['animation_binding'],
+                'control': b['hud'][role]['animation_binding']}
     return row
 
 
