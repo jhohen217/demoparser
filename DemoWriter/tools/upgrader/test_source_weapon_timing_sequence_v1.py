@@ -95,6 +95,25 @@ class SourceWeaponTimingSequenceTests(unittest.TestCase):
                 base.assert_called_with(401, family, role, 1401, None, 'incoming')
         legacy.clock.advance.assert_not_called()
 
+    def test_t_knife_can_leave_idle_return_for_smoke_on_calibrated_build(self):
+        base = Mock()
+
+        class Base:
+            _outgoing = base
+
+        base.return_value = b'base', 'unchanged'
+        args = (401, 'grenade', 'owned', 1401, 0, 'weapon_smokegrenade')
+        for enabled in (True, False):
+            with self.subTest(calibrated=enabled):
+                sequence = knife_idle_switch_sequence_type(Base, t_smoke_return=enabled)()
+                sequence.kind, sequence.weapon = 'knife', 'weapon_knife_t'
+                sequence.last = {'phase': 'idle_breaker_return', 'gameplay_state': 50}
+                sequence.clock = Mock(spec=KnifeAttackClock, idle=Mock(spec=KnifeIdleClock))
+                sequence.clock.advance.return_value = {'payload': b'continued'}
+                self.assertEqual(sequence._outgoing(*args), (b'continued', MODE) if enabled else base.return_value)
+                self.assertEqual(sequence._outgoing(*args[:-1], 'weapon_hegrenade'), base.return_value)
+                self.assertEqual(sequence.clock.advance.call_count, int(enabled))
+
     def test_legacy_dropped_ak_reuses_draw_restart_only_on_the_measured_edge(self):
         sequence, _ = fixture()
         legacy = ak_draw_drop_sequence_type(SourceWeaponTimingSequence)(sequence.bank,

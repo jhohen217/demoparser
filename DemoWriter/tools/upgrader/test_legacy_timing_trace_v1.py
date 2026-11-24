@@ -28,7 +28,7 @@ from .legacy_knife_c4_switch_v1 import C4_EXIT_MODE, owned_c4_exit
 from .knife_attack_timing_v1 import INTENT_STATES, KnifeAttackClock
 from .knife_idle_timing_v1 import KnifeIdleClock
 from .legacy_knife_contact_policy_v1 import measured_armored_primary
-from .legacy_owned_switch_v1 import flash_pin_cancel
+from .legacy_owned_switch_v1 import flash_pin_cancel, flash_throw_to_he
 from .legacy_pin_cancel_switch_v1 import CONTINUE as CANCEL_CONTINUE, cancellation_mode
 from .legacy_round_replacement_v1 import RoundReplacement, qualified_spawn, round_pickups
 from .extract_legacy_timing_signals_v1 import role
@@ -185,6 +185,26 @@ class LegacyTimingTraceTests(unittest.TestCase):
         sequence.admit_idle_he(previous, departure, current, **stamp)
         self.assertEqual(sequence._outgoing(*args), (b'continued', IDLE_HE_MODE))
         sequence.clock.advance.assert_called_once_with(3183, strength=0)
+
+    def test_flash_throw_to_he_requires_source_launch_deadline_and_holster(self):
+        flash, he, wire = 11288698, 852506, 14975189
+        former = dict(m_hOuter=flash, m_hParent=wire, m_hOwnerEntity=wire, m_iItemDefinitionIndex=43,
+                      m_bPinPulled=False, m_flThrowStrength=1, m_fThrowTime=1855.4938,
+                      m_fLastShotTime=1855.3906, m_hSequence=0)
+        holstered = dict(former, m_fThrowTime=0, m_hSequence=11, m_flSeqStartTime=1855.5)
+        previous = dict(handle=flash, weapon=former)
+        departure = dict(handle=flash, role='owned', present=True, field_tick=5125,
+                         generation={'class_name': 'CFlashbang'}, fields=holstered)
+        incoming = dict(m_hOuter=he, m_hParent=wire, m_hOwnerEntity=wire, m_iItemDefinitionIndex=44,
+                        m_bPinPulled=False, m_flThrowStrength=0, m_fThrowTime=0)
+        stamp = dict(wire=wire, tick=5125, server_tick=118752)
+        self.assertTrue(flash_throw_to_he(previous, departure, dict(handle=he, weapon=incoming), **stamp))
+        for invalid in (dict(former, m_fThrowTime=0), dict(former, m_fThrowTime=1855.75),
+                        dict(former, m_bPinPulled=True)):
+            self.assertFalse(flash_throw_to_he(dict(previous, weapon=invalid), departure,
+                                               dict(handle=he, weapon=incoming), **stamp))
+        self.assertFalse(flash_throw_to_he(previous, departure,
+                                           dict(handle=he, weapon=dict(incoming, m_hOwnerEntity=0xffffff)), **stamp))
 
     def test_reload_drop_uses_the_measured_gun_departure_sampler_only_during_reload(self):
         class Base:

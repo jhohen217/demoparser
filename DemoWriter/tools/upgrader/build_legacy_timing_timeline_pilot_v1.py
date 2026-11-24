@@ -33,6 +33,12 @@ def clock_source_matches(ref):
     # Bind compatibility to the exact reviewed successors and predecessor
     # artifacts. These policy extensions preserve earlier trace payloads.
     successors = {
+        'legacy_knife_idle_switch_v1.py': (
+            (1957,'B789D9A4A05E0318F7264FC4D62724F246E033B274BECB5F7BDB2D1836ACEC22'),
+            ((1598,'9D6402D21FD60969C567A3285AD8798EAEB61B4962C2E761DE5E37842133AF88'),)),
+        'legacy_owned_switch_v1.py': (
+            (6335,'DB07E1D48D5DD387D3536B104FD1BDB8A48B4C10234AB21A54FD08A7BB34A760'),
+            ((3561,'136EA18D5C0C29F6060DE346E4480F305D09966203CBBD1980FBEE697BA8CC58'),)),
         'knife_attack_timing_v1.py': (
             (10078,'75E9B8BD77AC8B913EF146CAC2CE5E24FB06B4BC9C435E2D33B90B49A1782275'),
             ((9753,'8846758BFC643EBCC56934338CB72789F3F8095F06D89C441C8010E2E10B0F6C'),)),

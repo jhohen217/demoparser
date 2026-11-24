@@ -167,7 +167,11 @@ def trace_producer_matches(ref):
         sha256='27256AF1E3CCCD75BD136B8D5F1098BDF19C0CEAD26A935D9073F0F42DCE160C')
     before_idle_he_c4=dict(current,bytes=85625,
         sha256='7BA8BDE9045319BD69AF64D24CC1E5CBB9C3D8DB49DDFB4B0552659014339B09')
-    return ref in (current,before_idle_he_c4,before_stock_ssg08_round,before_stock_ssg08_reload,before_clipped_knife_deploy,before_clock_reference,before_calibration_rebind,before_legacy_rebind,before_knife_drops,before_hand_switches,before_opening_equips,before_map_routing,before_ssg08,before_economy_opening,before_armored_contacts,
+    before_t_smoke_return=dict(current,bytes=86721,
+        sha256='0A2C47F55B11DC6E3C136D2A6624BEE4EB1387A41911C1EB548B9F7D6E32B2FB')
+    before_flash_throw_he=dict(current,bytes=86989,
+        sha256='B0C1B852DD3DE780451AA5533022E871192B2B60B937CCD6E7FC212FC934791F')
+    return ref in (current,before_flash_throw_he,before_t_smoke_return,before_idle_he_c4,before_stock_ssg08_round,before_stock_ssg08_reload,before_clipped_knife_deploy,before_clock_reference,before_calibration_rebind,before_legacy_rebind,before_knife_drops,before_hand_switches,before_opening_equips,before_map_routing,before_ssg08,before_economy_opening,before_armored_contacts,
                    before_proof_driven_contacts,before_primary_attacks,before_legacy_knife_clocks,
                    before_glock_timing,before_draw_reload,before_shared_draw_reload,before_aug_scope,
                    before_burst_redraw,before_ak_drop_he_reload,before_knife_contacts,before_knife_idle_switches,
@@ -331,6 +335,7 @@ def main(argv=None, *, checked_legacy_trace=None):
     rapid_smoke_releases = []
     knife_idle_switches = []
     flash_cancel_switches = []
+    flash_throw_he_switches = []
     detached_equipment_switches = []
     cross_slot_gun_drops = []
     elite_draw_switches = []
@@ -344,12 +349,15 @@ def main(argv=None, *, checked_legacy_trace=None):
     owned_c4_equip_switches = []
     owned_c4_exit_switches = []
     idle_he_supported = legacy_viewmodel_supported and driver_profile()['client']['sha256'] == idle_he_c4.CLIENT
+    flash_throw_he_supported = (legacy_viewmodel_supported and
+                                 driver_profile()['client']['sha256'] == owned_switch.FLASH_THROW_HE_CLIENT)
     if legacy_viewmodel_supported:
         sequence_type = legacy_glock.glock_sequence_type(sequence_type)
         sequence_type = aug_timing.aug_sequence_type(sequence_type)
         sequence_type = cross_slot_gun_drop.cross_slot_gun_drop_sequence_type(sequence_type)
         sequence_type = ak_draw_drop.ak_draw_drop_sequence_type(sequence_type)
-        sequence_type = knife_idle_switch.knife_idle_switch_sequence_type(sequence_type)
+        sequence_type = knife_idle_switch.knife_idle_switch_sequence_type(sequence_type,
+            t_smoke_return=driver_profile()['client']['sha256'] == knife_idle_switch.T_SMOKE_RETURN_CLIENT)
         sequence_type = owned_switch.owned_switch_sequence_type(sequence_type)
         sequence_type = detached_equipment.detached_equipment_sequence_type(sequence_type)
         sequence_type = elite_draw.elite_draw_sequence_type(sequence_type)
@@ -762,6 +770,11 @@ def main(argv=None, *, checked_legacy_trace=None):
                                 and tick in observed and tick - 1 in observed and not matches
                                 and action is None):
                             sequence.admit_flash_cancel(previous, departure, wire=wire, tick=tick, server_tick=server_tick)
+                        if (flash_throw_he_supported and prior_phase == 'throw' and previous is not None
+                                and changed and weapon == owned_switch.HE_GRENADE and departure and disposition == 'owned'
+                                and tick in observed and tick - 1 in observed and not matches and action is None):
+                            sequence.admit_flash_throw_he(previous, departure, state, wire=wire, tick=tick,
+                                                          server_tick=server_tick)
                         if (legacy_viewmodel_supported and prior_phase in ('charge', 'charge_return', 'ready')
                                 and previous is not None and changed and departure and disposition == 'owned'
                                 and tick in observed and tick - 1 in observed and not matches and action is None):
@@ -951,6 +964,9 @@ def main(argv=None, *, checked_legacy_trace=None):
                 if row['outgoing_mode'] == owned_switch.FLASH_MODE:
                     flash_cancel_switches.append(dict(pawn=actor['pawn'],tick=tick,handle=state['handle'],
                         outgoing_handle=previous['handle']))
+                if row['outgoing_mode'] == owned_switch.FLASH_THROW_HE:
+                    flash_throw_he_switches.append(dict(pawn=actor['pawn'],tick=tick,handle=state['handle'],
+                        outgoing_handle=previous['handle']))
                 if row['outgoing_mode'] in detached_equipment.MODES:
                     detached_equipment_switches.append(dict(pawn=actor['pawn'],tick=tick,handle=state['handle'],
                         outgoing_handle=previous['handle'],mode=row['outgoing_mode']))
@@ -1130,6 +1146,8 @@ def main(argv=None, *, checked_legacy_trace=None):
         result['clipped_awp_scopes'] = clipped_awp_scopes
         result['knife_idle_switches'] = knife_idle_switches
         result['flash_cancel_switches'] = flash_cancel_switches
+        if flash_throw_he_switches:
+            result['flash_throw_he_switches'] = flash_throw_he_switches
         result['detached_equipment_switches'] = detached_equipment_switches
         result['cross_slot_gun_drops'] = cross_slot_gun_drops
         result['elite_draw_switches'] = elite_draw_switches
