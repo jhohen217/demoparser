@@ -14,6 +14,7 @@ Airtight contract (UPGRADER_DESIGN.md, goal U):
 * --restore-movement-render-gate applies the recorded movement render gate to a converted receiver.
 * --restore-settled-draw-carry rebuilds a supported stock knife to AK third-person handoff.
 * --restore-weapon-bodygroups publishes calibrated bodygroup choices on existing weapon creates.
+* --audit-weapon-hud checks native first-person weapon meshes against a fixed sample plan.
 * --dockcase-source-preflight writes source-preparation scratch on D: and does not promote a demo.
 * --dockcase-source-movement-edges reports recorded movement-edge evidence without synthesizing input.
 * --dockcase-known-usercmd-window extracts known source command fields for investigation, not native execution.
@@ -32,7 +33,7 @@ if __name__ == '__main__':
     import sys as _current_sys
     _public_routes = ('--external-upgrader', '--weapon-timing', '--current-body-chain',
                       '--restore-movement-render-gate', '--restore-settled-draw-carry',
-                      '--restore-weapon-bodygroups')
+                      '--restore-weapon-bodygroups', '--audit-weapon-hud')
     _chosen = [arg for arg in _current_sys.argv[1:] if arg in _public_routes]
     if _chosen:
         from pathlib import Path as _external_path
@@ -57,6 +58,8 @@ if __name__ == '__main__':
             from tools.upgrader.restore_settled_draw_carry_v1 import main as _public_main
         elif _chosen[0] == '--restore-weapon-bodygroups':
             from tools.upgrader.restore_weapon_bodygroups_v1 import main as _public_main
+        elif _chosen[0] == '--audit-weapon-hud':
+            from tools.upgrader.audit_weapon_hud_regression_v1 import main as _public_main
         else:
             from tools.upgrader.external_cs2_upgrader_v1 import main as _public_main
         _external_args = _current_sys.argv[1:]

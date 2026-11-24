@@ -382,6 +382,13 @@ pub fn inspect_ordered_entity_lifecycle_class(demo: &[u8], class_name: &str) -> 
     boundary::ordered_entity_lifecycle_class(demo, &idx, class_name)
 }
 
+pub fn inspect_ordered_entity_creates_for_classes(
+    demo: &[u8], classes: &std::collections::BTreeSet<&str>,
+) -> anyhow::Result<String> {
+    let idx = index::DemoIndex::build(demo)?;
+    boundary::ordered_entity_creates_for_classes(demo, &idx, classes)
+}
+
 /// Diagnostic for a cross-build playback gap: add the checkpoint's absolute
 /// packet to the sequential DEM_Packet stream at the same tick. Keep the
 /// DEM_FullPacket unchanged so ordinary seeking can still use it.

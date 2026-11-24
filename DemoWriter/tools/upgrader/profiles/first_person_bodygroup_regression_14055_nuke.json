@@ -1,0 +1,10 @@
+{
+  "schema": "native-weapon-hud-regression-plan.v1",
+  "cases": [
+    {"label": 4061, "pawn_wire": 8602551, "weapon_wire": 14467296, "item": 4, "mesh_mask": 1, "model": "weapons/models/glock18/weapon_pist_glock18.vmdl"},
+    {"label": 11351, "pawn_wire": 8602551, "weapon_wire": 11960619, "item": 44, "mesh_mask": 18446744073709551615, "model": "weapons/models/grenade/hegrenade/weapon_hegrenade.vmdl"},
+    {"label": 14934, "pawn_wire": 8602551, "weapon_wire": 16007263, "item": 60, "mesh_mask": 1, "model": "weapons/models/m4a1_silencer/weapon_rif_m4a1_silencer.vmdl"},
+    {"label": 18738, "pawn_wire": 8602551, "weapon_wire": 3949536, "item": 43, "mesh_mask": 18446744073709551615, "model": "weapons/models/grenade/flashbang/weapon_flashbang.vmdl"},
+    {"label": 33336, "pawn_wire": 8602551, "weapon_wire": 16630474, "item": 10, "mesh_mask": 1, "model": "weapons/models/famas/weapon_rif_famas.vmdl"}
+  ]
+}

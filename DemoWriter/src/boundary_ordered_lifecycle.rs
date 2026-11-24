@@ -175,6 +175,20 @@ pub fn ordered_entity_lifecycle_class(
     Ok(text)
 }
 
+/// Report every physical create whose decoded class belongs to the requested set.
+pub fn ordered_entity_creates_for_classes(
+    demo: &[u8], idx: &index::DemoIndex, classes: &BTreeSet<&str>,
+) -> Result<String> {
+    let mut entries = scan_ordered_entity_lifecycle(demo, idx)?;
+    entries.retain(|row| row.raw_command == 2 && row.raw_decoder_class_name.as_deref()
+        .is_some_and(|class| classes.contains(class)));
+    let text = serde_json::to_string(&serde_json::json!({
+        "schema": "ordered-entity-creates-classes-DATA.v1", "class_names": classes, "entries": entries,
+    }))?;
+    ensure!(text.len() <= 8*1024*1024, "bounded class create JSON");
+    Ok(text)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

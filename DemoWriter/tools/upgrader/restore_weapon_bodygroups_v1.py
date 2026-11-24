@@ -27,6 +27,8 @@ ASSET_FIELDS = ('m_iItemDefinitionIndex', 'm_hModel', 'm_nFallbackPaintKit', 'm_
 ROLES = {'ordinary': 7, 'signon': 8, 'checkpoint': 13}
 ABSENT = '<absent/default>'
 MAX_CHOICES = 16
+BULK_INSPECTOR = 'cargo-network-reader-v1/release/inspect-ordered-entity-creates.exe'
+BULK_INSPECTOR_SHA256 = '720161B500CEF883A7FD051C8C8004592FBEF48AC2A9DA1CF5DFFB3EE2EC2E54'
 
 
 def selection(raw, *, sample):
@@ -37,7 +39,7 @@ def selection(raw, *, sample):
     return cls, int(entity), int(serial), *map(int, tick)
 
 
-def creates(tool, demo, selections, *, discover=(), exclusions=None):
+def creates(tool, demo, selections, *, discover=(), exclusions=None, bulk_tool=None):
     wanted = defaultdict(set)
     for cls in discover:
         wanted[cls]
@@ -46,29 +48,39 @@ def creates(tool, demo, selections, *, discover=(), exclusions=None):
     cells = {}
     found = set()
     conflicted = set()
-    for cls, identities in wanted.items():
-        report = inspect(tool, demo, '--class', cls)
-        io.require(report['schema'] == 'ordered-entity-lifecycle-class-DATA.v1' and report['class_name'] == cls,
-                   'Physical weapon lifecycle required')
-        for row in report['entries']:
-            entity, serial = row['entity'], row['serial']
-            if (row['kind'] != 'create_or_reenter' or row['raw_decoder_class_name'] != cls
-                    or (identities and (entity, serial) not in identities)):
-                continue
-            identity = cls, entity, serial
-            if row['identity_conflict'] or row['tick'] < 0 or row['frame_command'] not in ROLES.values():
-                io.require(bool(discover), f'Unsupported or conflicting physical create for {identity}')
-                conflicted.add(identity)
-                exclusions.append(dict(identity=identity, frame=row['frame_ordinal'], tick=row['tick'],
-                                       reason='unsupported or conflicting physical create'))
-                continue
-            cell = row['frame_ordinal'], row['frame_command'], row['tick'], (entity, row['class_id'], serial)
-            if cell in cells:
-                io.require(bool(discover), f'Repeated physical create for {identity}')
-                conflicted.add(identity)
-                exclusions.append(dict(identity=identity, frame=cell[0], tick=cell[2], reason='repeated physical create'))
-            cells[cell] = cls
-            found.add(identity)
+    if bulk_tool:
+        report = inspect(bulk_tool, demo, *sorted(wanted))
+        io.require(report['schema'] == 'ordered-entity-creates-classes-DATA.v1'
+                   and set(report['class_names']) == wanted.keys(), 'Physical weapon create census required')
+        records = ((row['raw_decoder_class_name'], row) for row in report['entries'])
+    else:
+        def class_records():
+            for cls in wanted:
+                report = inspect(tool, demo, '--class', cls)
+                io.require(report['schema'] == 'ordered-entity-lifecycle-class-DATA.v1' and report['class_name'] == cls,
+                           'Physical weapon lifecycle required')
+                yield from ((cls, row) for row in report['entries'])
+        records = class_records()
+    for cls, row in records:
+        identities = wanted[cls]
+        entity, serial = row['entity'], row['serial']
+        if (row['kind'] != 'create_or_reenter' or row['raw_decoder_class_name'] != cls
+                or (identities and (entity, serial) not in identities)):
+            continue
+        identity = cls, entity, serial
+        if row['identity_conflict'] or row['tick'] < 0 or row['frame_command'] not in ROLES.values():
+            io.require(bool(discover), f'Unsupported or conflicting physical create for {identity}')
+            conflicted.add(identity)
+            exclusions.append(dict(identity=identity, frame=row['frame_ordinal'], tick=row['tick'],
+                                   reason='unsupported or conflicting physical create'))
+            continue
+        cell = row['frame_ordinal'], row['frame_command'], row['tick'], (entity, row['class_id'], serial)
+        if cell in cells:
+            io.require(bool(discover), f'Repeated physical create for {identity}')
+            conflicted.add(identity)
+            exclusions.append(dict(identity=identity, frame=cell[0], tick=cell[2], reason='repeated physical create'))
+        cells[cell] = cls
+        found.add(identity)
     io.require(not selections or found == set(selections), 'Every selected weapon must have a physical create')
     if discover:
         query_groups = defaultdict(set)
@@ -204,14 +216,16 @@ def discover_repairs(states, calibration):
     return selected, gaps
 
 
-def build(source_path, receiver_path, control_path, targets, samples, directory, *, discover=False):
+def build(source_path, receiver_path, control_sources, targets, directory, *, discover=False):
     directory = fresh_directory(directory)
     producer = io.pin(__file__)
+    samples = [sample for _, selections in control_sources for sample in selections]
     io.require(bool(targets) != discover and len(set(targets)) == len(targets) <= 128
-               and len(set(samples)) == len(samples) <= 128 and bool(samples) == bool(control_path)
+               and len(samples) <= 128 and len(control_sources) <= 32
+               and all(selections and len(set(selections)) == len(selections) for _, selections in control_sources)
                and (not discover or samples), 'Select exact targets or discover using paired control samples')
     source, receiver = (pin_demo(path) for path in (source_path, receiver_path))
-    control = pin_demo(control_path) if control_path else None
+    controls = [(pin_demo(path), selections) for path, selections in control_sources]
     src_header, rec_header = (read_header(ref['path']) for ref in (source, receiver))
     io.require(legacy_build(src_header) and not legacy_build(rec_header)
                and recorded_map(src_header) == recorded_map(rec_header) == 'de_nuke',
@@ -219,10 +233,15 @@ def build(source_path, receiver_path, control_path, targets, samples, directory,
     events = event_rows(source_path)
     io.require(events and events == event_rows(receiver_path), 'Receiver must preserve the original event sequence')
     tools = reviewed_tools()
+    bulk_path = io.SCRATCH / BULK_INSPECTOR
+    if discover and bulk_path.is_file():
+        tools['bulk_create_inspector'] = io.pin(bulk_path)
+        io.require(tools['bulk_create_inspector']['sha256'] == BULK_INSPECTOR_SHA256,
+                   'Reviewed bulk creation inspector required')
     classes = {target[0] for target in (samples if discover else targets)}
     exclusions = []
     target_cells = creates(tools['inspector'], receiver, targets, discover=classes if discover else (),
-                           exclusions=exclusions)
+                           exclusions=exclusions, bulk_tool=tools.get('bulk_create_inspector'))
     flat, vectors, assets = fields_for(receiver, tools, classes)
     schema_path = directory / 'schema.dem'
     candidate = directory / 'candidate.dem'
@@ -233,19 +252,25 @@ def build(source_path, receiver_path, control_path, targets, samples, directory,
                              allow_unknown_assets=discover)
         calibration = {}
         if any(not vector for _, vector in before.values()):
-            io.require(control and rec_header[2] == read_header(control['path'])[2],
-                       'Missing bodygroups require a control with the same receiver protocol')
-            donor_cells = creates(tools['inspector'], control, {row[:3] for row in samples})
-            donor_cells = {cell: cls for cell, cls in donor_cells.items()
-                           if (cls, cell[3][0], cell[3][2], cell[2]) in samples and cell[1] == 7}
-            io.require(len(donor_cells) == len(samples), 'One ordinary control create required per calibration sample')
-            donor_classes = set(donor_cells.values())
-            _, donor_vectors, donor_assets = fields_for(control, tools, donor_classes)
-            io.require(set(donor_vectors) == donor_classes, 'Each control must have a signed bodygroup vector')
-            for key, vector in read_states(control, tools['resident'], donor_cells, donor_assets, donor_vectors,
-                                           directory, 'control').values():
-                io.require(vector and calibration.get(key, vector) == vector, f'Empty or conflicting control for {key}')
-                calibration[key] = vector
+            compatible = {rec_header[2]}
+            if rec_header[2] == 14200:
+                # The next installed protocol exposes the same typed bodygroup and asset fields.
+                # Reconstruct values through the receiver serializer rather than copying wire bits.
+                compatible.add(14201)
+            io.require(controls and all(read_header(ref['path'])[2] in compatible for ref, _ in controls),
+                       'Missing bodygroups require controls from a compatible protocol')
+            for index, (control, selections) in enumerate(controls, 1):
+                donor_cells = creates(tools['inspector'], control, {row[:3] for row in selections})
+                donor_cells = {cell: cls for cell, cls in donor_cells.items()
+                               if (cls, cell[3][0], cell[3][2], cell[2]) in selections and cell[1] == 7}
+                io.require(len(donor_cells) == len(selections), 'One ordinary control create required per sample')
+                donor_classes = set(donor_cells.values())
+                _, donor_vectors, donor_assets = fields_for(control, tools, donor_classes)
+                io.require(set(donor_vectors) == donor_classes, 'Each control must have a signed bodygroup vector')
+                for key, vector in read_states(control, tools['resident'], donor_cells, donor_assets, donor_vectors,
+                                               directory, f'control-{index:02d}').values():
+                    io.require(vector and calibration.get(key, vector) == vector, f'Empty or conflicting control for {key}')
+                    calibration[key] = vector
         chosen, gaps = discover_repairs(before, calibration) if discover else (before, [])
         chosen_classes = {target_cells[cell] for cell in chosen}
         missing = chosen_classes - vectors.keys()
@@ -282,10 +307,12 @@ def build(source_path, receiver_path, control_path, targets, samples, directory,
                 result.check_returncode()
         else:
             output = receiver
-        io.require(all(pin_demo(ref['path']) == ref for ref in (source, receiver, control, output) if ref)
+        io.require(all(pin_demo(ref['path']) == ref for ref in (source, receiver, output, *(ref for ref, _ in controls)))
                    and all(io.pin(ref['path']) == ref for ref in (producer, *tools.values())), 'Input, tool or output changed')
         receipt = dump(directory / 'upgrade-receipt.json', dict(schema='weapon-bodygroups-upgrade.v1',
-                       producer=producer, source=source, input=receiver, control=control, output=output,
+                       producer=producer, source=source, input=receiver, output=output,
+                       control=controls[0][0] if len(controls) == 1 else None,
+                       calibration_inputs=[dict(demo=ref, samples=selections) for ref, selections in controls],
                        tools=tools, targets=targets, samples=samples, discovery=discover, unmatched=gaps,
                        excluded_creates=exclusions,
                        schema_extension=schema_info, schedule=schedule,
@@ -307,16 +334,24 @@ def main(argv=None):
     parser.add_argument('demo', type=Path, help='Original Nuke demo')
     for name in ('receiver', 'out'):
         parser.add_argument(f'--{name}', required=True, type=Path)
-    parser.add_argument('--control', type=Path, help='Matching current-format demo when a target vector is missing')
+    parser.add_argument('--control', type=Path, help='Compatible recorded demo when a target vector is missing')
     target_mode = parser.add_mutually_exclusive_group(required=True)
     target_mode.add_argument('--target', action='append', default=[], type=lambda raw: selection(raw, sample=False))
     target_mode.add_argument('--discover', action='store_true', help='Scan all receiver creates in calibrated classes')
     parser.add_argument('--sample', action='append', default=[], type=lambda raw: selection(raw, sample=True))
+    parser.add_argument('--sample-from', action='append', nargs=2, default=[], metavar=('DEMO', 'CREATE'),
+                        help='Add CLASS:ENTITY:SERIAL:CREATE_TICK from an additional recorded demo')
     args = parser.parse_args(argv)
     try:
-        receipt, output = build(args.demo, args.receiver, args.control, args.target, args.sample, args.out,
+        io.require(bool(args.control) == bool(args.sample), '--control and --sample must be used together')
+        controls = defaultdict(list)
+        if args.control:
+            controls[args.control.resolve()].extend(args.sample)
+        for path, sample in args.sample_from:
+            controls[Path(path).resolve()].append(selection(sample, sample=True))
+        receipt, output = build(args.demo, args.receiver, list(controls.items()), args.target, args.out,
                                 discover=args.discover)
-    except (ValueError, KeyError, OSError, subprocess.SubprocessError) as error:
+    except (ValueError, KeyError, OSError, argparse.ArgumentTypeError, subprocess.SubprocessError) as error:
         parser.exit(1, f'Weapon bodygroup stage failed: {error}\n')
     print(json.dumps(dict(receipt=receipt, output=output)))
     return 0

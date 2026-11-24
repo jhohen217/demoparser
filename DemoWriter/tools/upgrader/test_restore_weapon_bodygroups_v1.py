@@ -1,7 +1,10 @@
 import unittest
+from contextlib import redirect_stdout
+from io import StringIO
+from pathlib import Path
 from unittest.mock import patch
 
-from .restore_weapon_bodygroups_v1 import ABSENT, choices_at, creates, discover_repairs, plan_repairs
+from .restore_weapon_bodygroups_v1 import ABSENT, choices_at, creates, discover_repairs, main, plan_repairs
 
 
 class WeaponBodygroupPublicationTests(unittest.TestCase):
@@ -64,6 +67,20 @@ class WeaponBodygroupPublicationTests(unittest.TestCase):
         chosen, gaps = discover_repairs(rows, {asset: (0,)})
         self.assertEqual(chosen, {})
         self.assertEqual(gaps, [dict(actor=actor, missing_copies=1, conflicting_create_ticks=[900])])
+
+    def test_cli_groups_samples_by_control_demo(self):
+        args = ['original.dem', '--receiver', 'receiver.dem', '--out', 'fresh', '--discover',
+                '--control', 'first.dem', '--sample', 'CAK47:370:13:900',
+                '--sample-from', 'second.dem', 'CAK47:370:13:900',
+                '--sample-from', 'second.dem', 'CKnife:476:23:519']
+        with patch('tools.upgrader.restore_weapon_bodygroups_v1.build', return_value=({}, {})) as build:
+            with redirect_stdout(StringIO()):
+                self.assertEqual(main(args), 0)
+        self.assertEqual(build.call_args.args[2], [
+            (Path('first.dem').resolve(), [('CAK47', 370, 13, 900)]),
+            (Path('second.dem').resolve(), [('CAK47', 370, 13, 900), ('CKnife', 476, 23, 519)]),
+        ])
+        self.assertEqual(build.call_args.kwargs, {'discover': True})
 
 
 if __name__ == '__main__':

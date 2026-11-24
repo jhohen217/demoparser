@@ -5597,5 +5597,5 @@ mod tests {
 
 #[path = "boundary_ordered_lifecycle.rs"]
 mod ordered_lifecycle;
-pub use ordered_lifecycle::{ordered_entity_lifecycle, ordered_entity_lifecycle_class};
+pub use ordered_lifecycle::{ordered_entity_creates_for_classes, ordered_entity_lifecycle, ordered_entity_lifecycle_class};
 pub(crate) use ordered_lifecycle::ordered_entity_lifecycle_data;
