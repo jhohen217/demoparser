@@ -29,6 +29,15 @@ class WeaponHudRegressionTests(unittest.TestCase):
         self.assertFalse(result['checks']['mesh_mask'])
         self.assertFalse(result['passed'])
 
+    def test_fixed_viewport_threshold_catches_an_arms_only_response(self):
+        case, row = self.fixture()
+        case['min_toggle_pixels'] = 45000
+        result = score(case, row)
+        self.assertTrue(result['checks']['mesh_mask'])
+        self.assertFalse(result['checks']['visible_response'])
+        row['render_probe']['toggle_changed_gt8'] = 45000
+        self.assertTrue(score(case, row)['passed'])
+
     def test_wrong_nonzero_variant_or_held_generation_fails(self):
         case, row = self.fixture()
         row['hud']['selected_weapon']['mesh_mask'] = 2

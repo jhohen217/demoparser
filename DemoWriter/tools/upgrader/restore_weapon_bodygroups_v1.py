@@ -1,8 +1,9 @@
-"""Restore first-person bodygroup choices from matched current-format weapon samples."""
+"""Restore first-person bodygroup choices from current-format samples and installed models."""
 
 import argparse
 from contextlib import closing
 from collections import defaultdict
+import hashlib
 import json
 import mmap
 from pathlib import Path
@@ -11,6 +12,7 @@ import subprocess
 
 from .. import augment_ag2_schema as ag2
 from ..augment_movement_schema import write_sendtable
+from ..source2_resource_id import resource_id
 from .apply_bounded_timing_timeline_v1 import check_envelope, retire, schedule_row
 from .apply_grounded_fade_cohort_v1 import dump
 from .current_capture_2000938 import destination_dockcase_v1 as io
@@ -29,6 +31,39 @@ ABSENT = '<absent/default>'
 MAX_CHOICES = 16
 BULK_INSPECTOR = 'cargo-network-reader-v1/release/inspect-ordered-entity-creates.exe'
 BULK_INSPECTOR_SHA256 = '720161B500CEF883A7FD051C8C8004592FBEF48AC2A9DA1CF5DFFB3EE2EC2E54'
+VRF_CLI = 'DemoWriter/.scratch/upgrader-target/current-vrf238/bin/CLI/debug/Source2Viewer-CLI.exe'
+VRF_CLI_SHA256 = '623897A0C2D7A53C370CF83C8AAD57FB541B98D481F2CDA6F597D12192124DB6'
+LEGACY_MESH_MASK = 2
+
+
+def installed_legacy_models(paths, tools):
+    tools['model_inspector'] = io.pin(io.ROOT / VRF_CLI)
+    tools['model_archive'] = io.pin(io.GAME / 'csgo/pak01_dir.vpk')
+    io.require(tools['model_inspector']['sha256'] == VRF_CLI_SHA256, 'Reviewed model inspector required')
+    models = {}
+    for path in sorted(set(paths)):
+        io.require(re.fullmatch(r'weapons/models/(?:[a-z0-9_]+/)+[a-z0-9_]+\.vmdl', path),
+                   'Expected an exact installed weapon model path')
+        key = resource_id(path)
+        io.require(key not in models, 'Weapon model resource ID collision')
+        result = subprocess.run([tools['model_inspector']['path'], '-i', tools['model_archive']['path'],
+                                 '-f', path + '_c', '-b', 'DATA'], capture_output=True, timeout=60, check=True)
+        data = result.stdout.decode('utf8')
+        fields = {name: match[1] for name in ('m_meshGroups', 'm_refMeshGroupMasks', 'm_nDefaultMeshGroupMask')
+                  if (match := re.search(r'\b' + name + r'\s*=\s*(\[.*?\]|\d+)', data, re.S))}
+        groups = re.findall(r'"([^"]+)"', fields.get('m_meshGroups', ''))
+        masks = re.findall(r'\d+', fields.get('m_refMeshGroupMasks', ''))
+        io.require(groups == ['body_@0_#&body_hd', 'body_@1_#&body_legacy', 'body_@2_#&body_hidden']
+                   and sorted(masks) == ['1', '2'] and fields.get('m_nDefaultMeshGroupMask') == '1',
+                   f'Unsupported installed mesh groups for {path}')
+        models[key] = dict(path=path, choice=(1,), data_sha256=hashlib.sha256(result.stdout).hexdigest().upper())
+    return models
+
+
+def authored_legacy_choices(states, calibration, models):
+    return {key: models[key[2]]['choice'] for key, vector in states.values()
+            if not vector and key and key not in calibration and key[-1] == LEGACY_MESH_MASK and key[2] in models
+            and calibration.get((*key[:-1], 1)) == (0,)}
 
 
 def selection(raw, *, sample):
@@ -216,7 +251,7 @@ def discover_repairs(states, calibration):
     return selected, gaps
 
 
-def build(source_path, receiver_path, control_sources, targets, directory, *, discover=False):
+def build(source_path, receiver_path, control_sources, targets, directory, *, discover=False, legacy_models=()):
     directory = fresh_directory(directory)
     producer = io.pin(__file__)
     samples = [sample for _, selections in control_sources for sample in selections]
@@ -230,6 +265,8 @@ def build(source_path, receiver_path, control_sources, targets, directory, *, di
     io.require(legacy_build(src_header) and not legacy_build(rec_header)
                and recorded_map(src_header) == recorded_map(rec_header) == 'de_nuke',
                '14055/10231 Nuke source and converted Nuke receiver required')
+    io.require(not legacy_models or (discover and rec_header[2] == 14200 and len(legacy_models) <= 32),
+               'Authored legacy meshes require discovery on protocol 14200')
     events = event_rows(source_path)
     io.require(events and events == event_rows(receiver_path), 'Receiver must preserve the original event sequence')
     tools = reviewed_tools()
@@ -271,6 +308,9 @@ def build(source_path, receiver_path, control_sources, targets, directory, *, di
                                                directory, f'control-{index:02d}').values():
                     io.require(vector and calibration.get(key, vector) == vector, f'Empty or conflicting control for {key}')
                     calibration[key] = vector
+        model_evidence = installed_legacy_models(legacy_models, tools) if legacy_models else {}
+        authored = authored_legacy_choices(before, calibration, model_evidence)
+        calibration.update(authored)
         chosen, gaps = discover_repairs(before, calibration) if discover else (before, [])
         chosen_classes = {target_cells[cell] for cell in chosen}
         missing = chosen_classes - vectors.keys()
@@ -313,6 +353,8 @@ def build(source_path, receiver_path, control_sources, targets, directory, *, di
                        producer=producer, source=source, input=receiver, output=output,
                        control=controls[0][0] if len(controls) == 1 else None,
                        calibration_inputs=[dict(demo=ref, samples=selections) for ref, selections in controls],
+                       authored_legacy_models=model_evidence, authored_legacy_choices=[
+                           dict(asset=key, value=authored[key]) for key in sorted(authored)],
                        tools=tools, targets=targets, samples=samples, discovery=discover, unmatched=gaps,
                        excluded_creates=exclusions,
                        schema_extension=schema_info, schedule=schedule,
@@ -341,6 +383,8 @@ def main(argv=None):
     parser.add_argument('--sample', action='append', default=[], type=lambda raw: selection(raw, sample=True))
     parser.add_argument('--sample-from', action='append', nargs=2, default=[], metavar=('DEMO', 'CREATE'),
                         help='Add CLASS:ENTITY:SERIAL:CREATE_TICK from an additional recorded demo')
+    parser.add_argument('--authored-legacy-model', action='append', default=[], metavar='MODEL',
+                        help='Check installed model groups for a legacy mesh with a matching HD control')
     args = parser.parse_args(argv)
     try:
         io.require(bool(args.control) == bool(args.sample), '--control and --sample must be used together')
@@ -350,7 +394,7 @@ def main(argv=None):
         for path, sample in args.sample_from:
             controls[Path(path).resolve()].append(selection(sample, sample=True))
         receipt, output = build(args.demo, args.receiver, list(controls.items()), args.target, args.out,
-                                discover=args.discover)
+                                discover=args.discover, legacy_models=args.authored_legacy_model)
     except (ValueError, KeyError, OSError, argparse.ArgumentTypeError, subprocess.SubprocessError) as error:
         parser.exit(1, f'Weapon bodygroup stage failed: {error}\n')
     print(json.dumps(dict(receipt=receipt, output=output)))

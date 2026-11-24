@@ -4,10 +4,24 @@ from io import StringIO
 from pathlib import Path
 from unittest.mock import patch
 
-from .restore_weapon_bodygroups_v1 import ABSENT, choices_at, creates, discover_repairs, main, plan_repairs
+from .restore_weapon_bodygroups_v1 import (
+    ABSENT, authored_legacy_choices, choices_at, creates, discover_repairs, main, plan_repairs,
+)
 
 
 class WeaponBodygroupPublicationTests(unittest.TestCase):
+    def test_legacy_choice_requires_authored_model_and_exact_hd_control(self):
+        ak = ('CAK47', 7, 1234, 0, 2)
+        awp = ('CWeaponAWP', 9, 5678, 0, 2)
+        models = {1234: {'choice': (1,)}, 5678: {'choice': (1,)}}
+        hd = (*ak[:-1], 1)
+        states = dict(ak=(ak, None), awp=(awp, None), painted=((*ak[:3], 25, 2), None),
+                      unknown=(('CAK47', 7, 9999, 0, 2), None), hd=(hd, None))
+        self.assertEqual(authored_legacy_choices(states, {hd: (0,)}, models), {ak: (1,)})
+        self.assertEqual(authored_legacy_choices(states, {hd: (0,), ak: (2,)}, models), {})
+        self.assertEqual(authored_legacy_choices(states, {hd: (0, 0)}, models), {})
+        self.assertEqual(authored_legacy_choices(dict(ak=(ak, (2,))), {hd: (0,)}, models), {})
+
     def test_repeat_create_uses_one_schedule_for_two_physical_frames(self):
         actor = (370, 0, 13)
         ordinary = (100, 7, 900, actor)
@@ -80,7 +94,7 @@ class WeaponBodygroupPublicationTests(unittest.TestCase):
             (Path('first.dem').resolve(), [('CAK47', 370, 13, 900)]),
             (Path('second.dem').resolve(), [('CAK47', 370, 13, 900), ('CKnife', 476, 23, 519)]),
         ])
-        self.assertEqual(build.call_args.kwargs, {'discover': True})
+        self.assertEqual(build.call_args.kwargs, {'discover': True, 'legacy_models': []})
 
 
 if __name__ == '__main__':

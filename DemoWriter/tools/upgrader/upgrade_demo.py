@@ -13,7 +13,7 @@ Airtight contract (UPGRADER_DESIGN.md, goal U):
 * --current-body-chain PLAN rebuilds the native-tested body publication from checked timing.
 * --restore-movement-render-gate applies the recorded movement render gate to a converted receiver.
 * --restore-settled-draw-carry rebuilds a supported stock knife to AK third-person handoff.
-* --restore-weapon-bodygroups publishes calibrated bodygroup choices on existing weapon creates.
+* --restore-weapon-bodygroups publishes calibrated and authored legacy choices on existing weapon creates.
 * --audit-weapon-hud checks native first-person weapon meshes against a fixed sample plan.
 * --dockcase-source-preflight writes source-preparation scratch on D: and does not promote a demo.
 * --dockcase-source-movement-edges reports recorded movement-edge evidence without synthesizing input.

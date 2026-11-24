@@ -15,6 +15,7 @@ def score(case, row):
     ready = [value for value in hud.get('weapons', ()) if value['ready']]
     pixels = row['render_probe']
     observer = row.get('followed', {}).get('witness', {})
+    minimum_pixels = case.get('min_toggle_pixels', 1)
     checks = dict(
         exact_label=row['barrier']['stable_paused_label'] and row['barrier']['destination'] == case['label'],
         followed_pawn=observer.get('mode') == 2 and observer.get('target_wire_handle') == case['pawn_wire']
@@ -26,11 +27,13 @@ def score(case, row):
         mesh_mask=type(weapon.get('mesh_mask')) is int and weapon['mesh_mask'] == case['mesh_mask'],
         visible_response=pixels['tick'] == case['label'] and pixels['frames_saved'] == 0
         and pixels['measured_in_memory'] == 3 and pixels['viewmodel_control_restored']
-        and pixels['toggle_changed_gt8'] > pixels['repeat_changed_gt8'] >= 0,
+        and pixels['toggle_changed_gt8'] > pixels['repeat_changed_gt8'] >= 0
+        and pixels['toggle_changed_gt8'] >= minimum_pixels,
     )
     return dict(label=case['label'], item=case['item'], expected_mask=case['mesh_mask'],
                 observed_mask=weapon.get('mesh_mask'), pixels=pixels['toggle_changed_gt8'],
-                repeat_pixels=pixels['repeat_changed_gt8'], checks=checks, passed=all(checks.values()))
+                repeat_pixels=pixels['repeat_changed_gt8'], min_toggle_pixels=minimum_pixels,
+                checks=checks, passed=all(checks.values()))
 
 
 def audit(demo_path, native_path, plan_path):
@@ -48,8 +51,10 @@ def audit(demo_path, native_path, plan_path):
             'Frame-free native evidence must bind this demo and the installed client')
     require(plan['schema'] == 'native-weapon-hud-regression-plan.v1', 'Weapon mesh sample plan required')
     cases = plan['cases']
-    require(0 < len(cases) <= 128 and all(type(case['mesh_mask']) is int and 0 < case['mesh_mask'] < 1 << 64
-                                        for case in cases), 'Explicit nonzero expected mesh masks required')
+    require(0 < len(cases) <= 128 and all(
+        type(case['mesh_mask']) is int and 0 < case['mesh_mask'] < 1 << 64
+        and type(case.get('min_toggle_pixels', 1)) is int and case.get('min_toggle_pixels', 1) > 0
+        for case in cases), 'Explicit nonzero expected mesh masks and positive visibility thresholds required')
     opening = report['continuous_opening']
     require(opening['drawhud_restored'], 'HUD overlay settings did not restore')
     samples = {row['label']: row for row in opening['rows']}

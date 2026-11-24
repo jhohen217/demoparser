@@ -113,9 +113,11 @@ def main(argv=None, *, reader_class=OwnedReader, observer_validator=validate_obs
     parser.add_argument('--probe-ticks', type=int, nargs='+', help='Exact subset of unique labels in a source-wide plan')
     args = parser.parse_args(argv)
     if continuous_opening_probe is not None:
-        io.require(args.only_pawn is not None and not any((args.exact_seek, args.follow_player,
+        io.require((args.only_pawn is not None or continuous_actor_trace is not None)
+                   and not any((args.exact_seek, args.follow_player,
                    args.run_seconds, args.source_weapon_plan, args.map_model_receipt,
-                   args.observer_probes, args.weapon_probe_plan)), 'Continuous opening probe requires one source pawn')
+                   args.observer_probes, args.weapon_probe_plan)),
+                   'Continuous opening probe requires a selected pawn or an explicit source roster')
     if continuous_actor_trace is not None:
         io.require(continuous_opening_probe is not None and args.demo is not None and args.sha256 is not None,
                    'An explicit demo and continuous probe are required for a separate source roster')
