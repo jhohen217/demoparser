@@ -3,8 +3,8 @@
 use anyhow::{Context, Result};
 use dashmap::DashMap;
 use demo_writer::{
-    trim_rounds_verified, VerifiedRoundTrimOutcome, VerifiedRoundTrimRequest, VerifiedTrimOptions,
-    VERIFIED_TRIM_FORMAT_VERSION,
+    trim_rounds_verified_with_source_data, VerifiedRoundTrimOutcome, VerifiedRoundTrimRequest,
+    VerifiedTrimOptions, VERIFIED_TRIM_FORMAT_VERSION,
 };
 use interface::models::collection::KillCollection;
 use interface::models::demo_source::DemoSource;
@@ -19,6 +19,21 @@ use std::time::UNIX_EPOCH;
 /// Trimming is I/O- and CPU-heavy, so keep it off the parsing pool and avoid saturating the
 /// source/output drives. The pool is constructed once for the parser run and reused by batches.
 pub const DEFAULT_TRIM_CONCURRENCY: usize = 3;
+
+pub fn default_trim_concurrency() -> usize {
+    (std::thread::available_parallelism()
+        .map(|n| n.get())
+        .unwrap_or(4)
+        / 2)
+        .clamp(3, 6)
+}
+
+/// Cleanup is allowed only for a complete, unselected trim import. A verified DEM clip and its
+/// durable DuckDB row form the commit barrier; S2R generation is optional for trim-only archive
+/// reduction, so it must not be a prerequisite for reclaiming an explicitly requested raw DEM.
+pub fn source_cleanup_enabled(requested: bool, _process_replays: bool, selected: bool) -> bool {
+    requested && !selected
+}
 
 #[derive(Debug, Clone)]
 pub struct TrimTarget {
@@ -161,17 +176,7 @@ pub fn grouped_demo_sources(
 }
 
 fn source_stem(path: &Path) -> Result<String> {
-    let mut name = path
-        .file_name()
-        .and_then(|value| value.to_str())
-        .context("source demo has no valid file name")?
-        .to_string();
-    for suffix in [".gz", ".zst", ".dem"] {
-        if name.to_ascii_lowercase().ends_with(suffix) {
-            name.truncate(name.len() - suffix.len());
-        }
-    }
-    Ok(name)
+    demo_writer::source_demo_stem(path)
 }
 
 fn output_for(plan: &SourceTrimPlan, round: i32) -> Result<PathBuf> {
@@ -185,12 +190,19 @@ fn output_for(plan: &SourceTrimPlan, round: i32) -> Result<PathBuf> {
     )))
 }
 
+#[cfg(test)]
 fn fan_out_outcome(
     plan: &SourceTrimPlan,
     outcome: &VerifiedRoundTrimOutcome,
     grouped_assets: &mut GroupedAssets,
 ) -> Result<()> {
-    let source_bytes = i64::try_from(
+    let source_bytes = source_size_bytes(plan)?;
+    let source_path = plan.original_path.to_string_lossy().to_string();
+    fan_out_outcome_with_source(plan, &source_path, source_bytes, outcome, grouped_assets)
+}
+
+fn source_size_bytes(plan: &SourceTrimPlan) -> Result<i64> {
+    i64::try_from(
         std::fs::metadata(&plan.original_path)
             .with_context(|| {
                 format!(
@@ -200,8 +212,16 @@ fn fan_out_outcome(
             })?
             .len(),
     )
-    .context("source is too large to describe in a DEM asset row")?;
-    let source_path = plan.original_path.to_string_lossy().to_string();
+    .context("source is too large to describe in a DEM asset row")
+}
+
+fn fan_out_outcome_with_source(
+    plan: &SourceTrimPlan,
+    source_path: &str,
+    source_bytes: i64,
+    outcome: &VerifiedRoundTrimOutcome,
+    grouped_assets: &mut GroupedAssets,
+) -> Result<()> {
     let targets = plan
         .rounds
         .get(&outcome.round)
@@ -230,22 +250,32 @@ fn fan_out_outcome(
                 checkpoint_tick: Some(outcome.checkpoint_tick),
                 logical_start_tick: Some(outcome.logical_start_tick),
                 logical_end_tick: Some(outcome.logical_end_tick),
-                source_path: Some(source_path.clone()),
+                source_path: Some(source_path.to_string()),
                 source_bytes: Some(source_bytes),
             });
     }
     Ok(())
 }
 
-fn has_archive_sibling(path: &Path) -> bool {
-    let lower = path.to_string_lossy().to_ascii_lowercase();
+/// A cleanup target is an original source that has just passed trim verification and database
+/// registration. Both raw DEMs and compressed DEM archives are eligible. `_rN.dem` files are
+/// already-published round clips and must never be reclaimed as if they were raw sources.
+/// Be deliberately conservative about a full source whose name happens to resemble a round
+/// clip: retaining one rare source is safer than deleting a clip.
+fn is_cleanup_eligible_source(path: &Path) -> bool {
+    let Some(name) = path.file_name().and_then(|value| value.to_str()) else {
+        return false;
+    };
+    let lower = name.to_ascii_lowercase();
+    if lower.ends_with(".dem.gz") || lower.ends_with(".dem.zst") {
+        return true;
+    }
     if !lower.ends_with(".dem") {
         return false;
     }
-    [".gz", ".zst"].iter().any(|extension| {
-        let mut archive = path.as_os_str().to_os_string();
-        archive.push(extension);
-        PathBuf::from(archive).is_file()
+    let stem = &lower[..lower.len() - ".dem".len()];
+    !stem.rsplit_once("_r").is_some_and(|(_, round)| {
+        !round.is_empty() && round.bytes().all(|byte| byte.is_ascii_digit())
     })
 }
 
@@ -268,22 +298,26 @@ where
         register(&collection_type, &folder, &assets)?;
     }
 
+    cleanup_sources(plans, delete_sources)
+}
+
+fn cleanup_sources(plans: &[SourceTrimPlan], delete_sources: bool) -> Result<()> {
     if delete_sources {
         let mut deleted = HashSet::new();
         for plan in plans {
             if !deleted.insert(path_key(&plan.original_path)) || !plan.original_path.exists() {
                 continue;
             }
-            if has_archive_sibling(&plan.original_path) {
+            if is_cleanup_eligible_source(&plan.original_path) {
                 std::fs::remove_file(&plan.original_path).with_context(|| {
                     format!(
-                        "could not delete redundant raw source {}",
+                        "could not delete verified source {}",
                         plan.original_path.display()
                     )
                 })?;
             } else {
                 println!(
-                    "Keeping source {}: no .dem.gz or .dem.zst archive sibling exists",
+                    "Keeping source {}: it is a published round clip or unsupported source type",
                     plan.original_path.display()
                 );
             }
@@ -292,7 +326,49 @@ where
     Ok(())
 }
 
-fn trim_source_plan(plan: &SourceTrimPlan) -> Result<Vec<VerifiedRoundTrimOutcome>> {
+/// Verified clip publication is a prerequisite of replay parsing and catalog writes. The
+/// callback must finish every requested replay and database commit before source cleanup.
+/// A failed trim never enters the callback; a failed callback never deletes a source.
+pub fn with_verified_trims<T>(
+    plans: &[SourceTrimPlan],
+    trim_pool: &rayon::ThreadPool,
+    delete_sources: bool,
+    skip_buy_time: bool,
+    upgrader_ctx: Option<&Arc<demo_writer::upgrader::UpgraderContext>>,
+    process_and_commit: impl FnOnce(GroupedAssets) -> Result<T>,
+) -> Result<T> {
+    with_trim_operation(
+        plans,
+        trim_pool,
+        delete_sources,
+        |plan| trim_source_plan(plan, skip_buy_time, delete_sources, upgrader_ctx.map(Arc::as_ref)),
+        process_and_commit,
+    )
+}
+
+fn with_trim_operation<T>(
+    plans: &[SourceTrimPlan],
+    trim_pool: &rayon::ThreadPool,
+    delete_sources: bool,
+    trim: impl Fn(&SourceTrimPlan) -> Result<Vec<VerifiedRoundTrimOutcome>> + Send + Sync,
+    process_and_commit: impl FnOnce(GroupedAssets) -> Result<T>,
+) -> Result<T> {
+    let outcomes = preflight_and_trim_all(plans, trim_pool, trim)?;
+    let assets = merge_trim_outcomes(plans, outcomes)?;
+    if !plans.is_empty() && assets.is_empty() {
+        anyhow::bail!("no verified DEM assets were produced");
+    }
+    let result = process_and_commit(assets)?;
+    cleanup_sources(plans, delete_sources)?;
+    Ok(result)
+}
+
+fn trim_source_plan(
+    plan: &SourceTrimPlan,
+    skip_buy_time: bool,
+    sync_output: bool,
+    upgrader_ctx: Option<&demo_writer::upgrader::UpgraderContext>,
+) -> Result<Vec<VerifiedRoundTrimOutcome>> {
     let requests = plan
         .rounds
         .keys()
@@ -303,26 +379,66 @@ fn trim_source_plan(plan: &SourceTrimPlan) -> Result<Vec<VerifiedRoundTrimOutcom
             })
         })
         .collect::<Result<Vec<_>>>()?;
-    trim_rounds_verified(
+    let cached = interface::demo_cache::get_cached_demo(&plan.materialized_path.to_string_lossy());
+    let rounds =
+        interface::demo_cache::get_cached_round_events(&plan.materialized_path.to_string_lossy());
+    let mut outcomes = trim_rounds_verified_with_source_data(
         &plan.materialized_path,
         &requests,
         VerifiedTrimOptions {
             force: true,
+            skip_buy_time,
             // Keep this explicit: verified output is the trim pipeline's contract, rather than
             // an accidental consequence of the current DemoWriter default.
             parse_check: true,
+            sync_output,
             ..Default::default()
         },
+        cached.as_deref().map(Vec::as_slice),
+        rounds.as_deref().map(Vec::as_slice),
     )
-    .with_context(|| format!("could not trim {}", plan.original_path.display()))
+    .with_context(|| format!("could not trim {}", plan.original_path.display()))?;
+    if let Some(ctx) = upgrader_ctx {
+        outcomes.par_iter_mut().try_for_each(|outcome| -> Result<()> {
+            match demo_writer::upgrader::upgrade_clip_in_place(&outcome.destination, ctx)
+                .with_context(|| {
+                    format!(
+                        "could not upgrade trimmed clip {}",
+                        outcome.destination.display()
+                    )
+                })? {
+                demo_writer::upgrader::InPlaceUpgradeOutcome::AlreadyCurrent { .. } => {}
+                demo_writer::upgrader::InPlaceUpgradeOutcome::Upgraded { .. } => {
+                    let inspected =
+                        demo_writer::inspect_verified_clip(&outcome.destination, false)
+                            .with_context(|| {
+                                format!(
+                                    "upgraded trimmed clip failed verification {}",
+                                    outcome.destination.display()
+                                )
+                            })?;
+                    outcome.output_bytes = inspected.output_bytes;
+                    outcome.checksum = inspected.checksum;
+                }
+            }
+            Ok(())
+        })?;
+    }
+    Ok(outcomes)
 }
 
 fn preflight_trim_destinations(plans: &[SourceTrimPlan]) -> Result<()> {
+    let inputs: HashSet<_> = plans.iter().flat_map(|plan| [
+        path_key(&plan.original_path), path_key(&plan.materialized_path),
+    ]).collect();
     let mut destinations = HashMap::<String, (PathBuf, i32, PathBuf)>::new();
     for plan in plans {
         for round in plan.rounds.keys() {
             let destination = output_for(plan, *round)?;
             let key = path_key(&destination);
+            if inputs.contains(&key) {
+                anyhow::bail!("trim output would overwrite an input demo: {}", destination.display());
+            }
             if let Some((previous_source, previous_round, previous_destination)) = destinations
                 .insert(
                     key,
@@ -382,8 +498,20 @@ fn merge_trim_outcomes(
 
     let mut grouped_assets = GroupedAssets::new();
     for (plan, outcomes) in plans.iter().zip(outcomes_by_plan) {
+        let returned: HashSet<_> = outcomes.iter().map(|outcome| outcome.round).collect();
+        if outcomes.len() != plan.rounds.len()
+            || returned.len() != outcomes.len()
+            || !plan.rounds.keys().all(|round| returned.contains(round))
+        {
+            anyhow::bail!("verified trim outcomes do not cover every planned round for {}", plan.original_path.display());
+        }
+        let source_bytes = source_size_bytes(plan)?;
+        let source_path = plan.original_path.to_string_lossy().to_string();
         for outcome in outcomes {
-            fan_out_outcome(plan, &outcome, &mut grouped_assets)?;
+            if path_key(&outcome.destination) != path_key(&output_for(plan, outcome.round)?) {
+                anyhow::bail!("verified trim destination does not match its plan: {}", outcome.destination.display());
+            }
+            fan_out_outcome_with_source(plan, &source_path, source_bytes, &outcome, &mut grouped_assets)?;
         }
     }
     Ok(grouped_assets)
@@ -399,6 +527,9 @@ pub fn execute_trim_plans(
     trim_pool: &rayon::ThreadPool,
     delete_sources: bool,
 ) -> Result<()> {
+    if delete_sources {
+        anyhow::bail!("source cleanup requires the integrated replay-and-catalog import, not trim-only execution");
+    }
     if plans.is_empty() {
         return Ok(());
     }
@@ -406,7 +537,9 @@ pub fn execute_trim_plans(
     // Do not merge, register, or delete until every source plan has succeeded. Individual
     // workers may have published clips before a peer fails; those remain retryable artifacts,
     // but the catalog and source-cleanup commit barrier is preserved.
-    let outcomes_by_plan = preflight_and_trim_all(plans, trim_pool, trim_source_plan)?;
+    let outcomes_by_plan = preflight_and_trim_all(plans, trim_pool, |plan| {
+        trim_source_plan(plan, true, true, None)
+    })?;
     let grouped_assets = merge_trim_outcomes(plans, outcomes_by_plan)?;
 
     register_assets_then_cleanup(
@@ -414,8 +547,7 @@ pub fn execute_trim_plans(
         grouped_assets,
         delete_sources,
         |collection_type, folder, assets| {
-            let output_dir = parser_output.join("KillCollectionMaster");
-            let master_path = output_dir.join(format!("{}_{}_Master.csv", collection_type, folder));
+            let master_path = config::storage::database_path(parser_output, &collection_type, &folder);
             let writer =
                 MasterWriter::new(&master_path.to_string_lossy(), &collection_type, &folder)?;
             let entry = master_file_lock
@@ -433,6 +565,117 @@ mod tests {
     use super::*;
     use std::sync::atomic::{AtomicUsize, Ordering};
     use std::time::Duration;
+
+    #[test]
+    fn discovery_round_reuse_matches_standalone_verified_trimming() {
+        let source = Path::new(env!("CARGO_MANIFEST_DIR")).join("../parser/test_demo.dem");
+        let directory = tempfile::tempdir().unwrap();
+        let _processor =
+            interface::core::demo_processor::DemoProcessor::new(source.to_str().unwrap()).unwrap();
+        let events =
+            interface::demo_cache::get_cached_round_events(&source.to_string_lossy()).unwrap();
+        let requests = |prefix: &str| [2, 3].map(|round| VerifiedRoundTrimRequest {
+            round, destination: directory.path().join(format!("{prefix}-{round}.dem")),
+        });
+        let originals = requests("original");
+        let reused = requests("reused");
+        demo_writer::trim_rounds_verified(&source, &originals, VerifiedTrimOptions::default()).unwrap();
+        let pool = rayon::ThreadPoolBuilder::new().num_threads(2).build().unwrap();
+        let outcomes = pool.install(|| demo_writer::trim_rounds_verified_with_source_data(
+            &source, &reused, VerifiedTrimOptions::default(), None, Some(&events),
+        )).unwrap();
+        assert_eq!(outcomes.iter().map(|outcome| outcome.round).collect::<Vec<_>>(), [2, 3]);
+        for (original, reused) in originals.iter().zip(&reused) {
+            assert_eq!(std::fs::read(&original.destination).unwrap(), std::fs::read(&reused.destination).unwrap());
+        }
+    }
+
+    #[test]
+    fn trim_is_a_prerequisite_and_cleanup_is_a_commit_consequence() {
+        let dir = tempfile::tempdir().unwrap();
+        let source = dir.path().join("match.dem");
+        std::fs::write(&source, b"source").unwrap();
+        let plans = vec![plan(source.clone())];
+        let pool = rayon::ThreadPoolBuilder::new()
+            .num_threads(1)
+            .build()
+            .unwrap();
+        let trimmed = AtomicUsize::new(0);
+        let trim = |_: &SourceTrimPlan| {
+            trimmed.fetch_add(1, Ordering::SeqCst);
+            Ok(vec![outcome(&dir.path().join("match_r4.dem"))])
+        };
+        let result: Result<()> = with_trim_operation(&plans, &pool, true, trim, |assets| {
+            assert_eq!(trimmed.load(Ordering::SeqCst), 1);
+            assert!(!assets.is_empty());
+            assert!(source.exists());
+            anyhow::bail!("replay or database failed");
+        });
+        assert!(result.is_err());
+        assert!(source.exists());
+        with_trim_operation(&plans, &pool, true, trim, |_| {
+            assert!(source.exists());
+            Ok(())
+        })
+        .unwrap();
+        assert!(!source.exists());
+    }
+
+    #[test]
+    fn failed_trim_never_starts_replay_or_database_work() {
+        let plans = vec![plan(PathBuf::from("match.dem"))];
+        let pool = rayon::ThreadPoolBuilder::new()
+            .num_threads(1)
+            .build()
+            .unwrap();
+        let result: Result<()> = with_trim_operation(
+            &plans,
+            &pool,
+            false,
+            |_| anyhow::bail!("trim failed"),
+            |_| panic!("replay/database must not start"),
+        );
+        assert!(result.is_err());
+    }
+
+    #[test]
+    fn incomplete_duplicate_or_misdirected_trims_never_commit_or_delete() {
+        let dir = tempfile::tempdir().unwrap();
+        let source = dir.path().join("match.dem");
+        std::fs::write(&source, b"source").unwrap();
+        let mut source_plan = plan(source.clone());
+        source_plan.rounds.insert(5, vec![target("QUAD", 2)]);
+        let pool = rayon::ThreadPoolBuilder::new().num_threads(1).build().unwrap();
+        for mode in 0..4 {
+            let result: Result<()> = with_trim_operation(&[source_plan.clone()], &pool, true, |_| {
+                let first = outcome(&dir.path().join("match_r4.dem"));
+                let mut second = outcome(&dir.path().join("match_r5.dem"));
+                second.round = 5;
+                Ok(match mode {
+                    0 => vec![],
+                    1 => vec![first],
+                    2 => vec![outcome(&dir.path().join("match_r4.dem")), first],
+                    _ => { second.destination = source.clone(); vec![first, second] }
+                })
+            }, |_| panic!("invalid trims must not enter replay or catalog commit"));
+            assert!(result.is_err());
+            assert!(source.exists());
+        }
+    }
+
+    #[test]
+    fn trim_destination_cannot_overwrite_another_input() {
+        let plans = [plan(PathBuf::from("match.dem")), plan(PathBuf::from("match_r4.dem"))];
+        assert!(preflight_trim_destinations(&plans).unwrap_err().to_string().contains("overwrite an input"));
+    }
+
+    #[test]
+    fn cleanup_requires_explicit_unselected_import() {
+        assert!(source_cleanup_enabled(true, true, false));
+        assert!(source_cleanup_enabled(true, false, false));
+        assert!(!source_cleanup_enabled(false, true, false));
+        assert!(!source_cleanup_enabled(true, true, true));
+    }
 
     fn target(collection_type: &str, collection_num: i32) -> TrimTarget {
         TrimTarget {
@@ -593,11 +836,10 @@ mod tests {
     }
 
     #[test]
-    fn registration_failure_keeps_even_a_redundant_raw_source() {
+    fn registration_failure_keeps_an_unarchived_raw_source() {
         let directory = tempfile::tempdir().unwrap();
         let source = directory.path().join("match.dem");
         std::fs::write(&source, b"raw").unwrap();
-        std::fs::write(directory.path().join("match.dem.zst"), b"archive").unwrap();
         let plan = plan(source.clone());
         let mut assets = GroupedAssets::new();
         fan_out_outcome(
@@ -616,12 +858,10 @@ mod tests {
     }
 
     #[test]
-    fn archive_guard_deletes_only_redundant_raw_demo() {
+    fn verified_registration_deletes_an_unarchived_raw_demo() {
         let directory = tempfile::tempdir().unwrap();
         let source = directory.path().join("match.dem");
-        let archive = directory.path().join("match.dem.gz");
         std::fs::write(&source, b"raw").unwrap();
-        std::fs::write(&archive, b"archive").unwrap();
         let plan = plan(source.clone());
         let mut assets = GroupedAssets::new();
         fan_out_outcome(
@@ -634,16 +874,25 @@ mod tests {
         register_assets_then_cleanup(&[plan], assets, true, |_, _, _| Ok(())).unwrap();
 
         assert!(!source.exists());
-        assert!(archive.exists());
     }
 
     #[test]
-    fn disabled_cleanup_keeps_redundant_raw_demo() {
+    fn archive_siblings_are_retained_but_not_required_for_raw_cleanup() {
         let directory = tempfile::tempdir().unwrap();
         let source = directory.path().join("match.dem");
         let archive = directory.path().join("match.dem.gz");
         std::fs::write(&source, b"raw").unwrap();
-        std::fs::write(&archive, b"archive").unwrap();
+        std::fs::write(&archive, b"corrupt").unwrap();
+        cleanup_sources(&[plan(source.clone())], true).unwrap();
+        assert!(!source.exists());
+        assert!(archive.exists());
+    }
+
+    #[test]
+    fn disabled_cleanup_keeps_raw_demo() {
+        let directory = tempfile::tempdir().unwrap();
+        let source = directory.path().join("match.dem");
+        std::fs::write(&source, b"raw").unwrap();
         let plan = plan(source.clone());
         let mut assets = GroupedAssets::new();
         fan_out_outcome(
@@ -656,11 +905,10 @@ mod tests {
         register_assets_then_cleanup(&[plan], assets, false, |_, _, _| Ok(())).unwrap();
 
         assert!(source.exists());
-        assert!(archive.exists());
     }
 
     #[test]
-    fn archive_source_is_never_deleted() {
+    fn verified_archive_source_is_deleted() {
         let directory = tempfile::tempdir().unwrap();
         let archive = directory.path().join("match.dem.zst");
         std::fs::write(&archive, b"archive").unwrap();
@@ -675,7 +923,25 @@ mod tests {
 
         register_assets_then_cleanup(&[plan], assets, true, |_, _, _| Ok(())).unwrap();
 
-        assert!(archive.exists());
+        assert!(!archive.exists());
+    }
+
+    #[test]
+    fn published_round_clip_is_never_deleted() {
+        let directory = tempfile::tempdir().unwrap();
+        let clip = directory.path().join("match_r12.dem");
+        std::fs::write(&clip, b"clip").unwrap();
+        cleanup_sources(&[plan(clip.clone())], true).unwrap();
+        assert!(clip.exists());
+    }
+
+    #[test]
+    fn double_named_published_round_clip_is_never_deleted() {
+        let directory = tempfile::tempdir().unwrap();
+        let clip = directory.path().join("match_r25_r25.dem");
+        std::fs::write(&clip, b"clip").unwrap();
+        cleanup_sources(&[plan(clip.clone())], true).unwrap();
+        assert!(clip.exists());
     }
 
     #[test]

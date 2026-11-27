@@ -102,9 +102,8 @@ pub fn process_single_demo_file_no_masters(
     let col_total = collections.len() as i32;
 
     // Determine forced folder name if original path is provided
-    let forced_folder_name = original_file_path
-        .as_ref()
-        .map(|p| extract_folder_name_from_path(&p.to_string_lossy()));
+    let forced_folder_name = Some(config::storage::source_folder(
+        &config.paths.parser_output, original_file_path.as_ref().unwrap_or(demo_path)));
 
     // Update collections with col_total and override folder name if forced
     for col in &mut collections {
@@ -113,6 +112,19 @@ pub fn process_single_demo_file_no_masters(
             col.folder = folder_name.clone();
         }
     }
+
+    // Filter legacy checkpoint prelude collections before consulting stable IDs.
+    // Their previous-round kills are not part of the saved round the user chose.
+    let mut scope = convert_to_tick_by_tick_format(&collections, &processor, original_file_path.as_ref())?;
+    if crate::round_replay::standalone_clip(demo_path, &mut scope)?.is_some() {
+        let round = scope.rounds[0].round as i32;
+        collections.retain(|c| c.round == round);
+        for col in &mut collections {
+            col.round_start_tick = scope.rounds[0].start_tick as i32;
+            col.round_freeze_end = col.round_freeze_end.max(2);
+        }
+    }
+    crate::round_replay::restore_clip_identity(&config.paths.parser_output, demo_path, &mut collections)?;
 
     // 3. Convert to In-Memory format for TBT
     let tbt_data =
@@ -139,9 +151,7 @@ pub fn process_single_demo_file(
 
     let collections = collections_opt.unwrap();
     let tbt_data = tbt_data_opt.unwrap();
-    let folder_name = extract_folder_name_from_path(&demo_path.to_string_lossy());
-    let parser_output = &config.paths.parser_output;
-    let master_output_dir = parser_output.join("KillCollectionMaster");
+    let folder_name = config::storage::source_folder(&config.paths.parser_output, demo_path);
 
     // 2. Write to Master Files (DuckDB only preferred)
     let mut collections_by_type: std::collections::HashMap<String, Vec<KillCollection>> =
@@ -154,8 +164,7 @@ pub fn process_single_demo_file(
     }
 
     for (col_type, cols) in collections_by_type {
-        let master_name = format!("{}_{}_Master.csv", col_type, folder_name);
-        let master_path = master_output_dir.join(master_name);
+        let master_path = config::storage::database_path(&config.paths.parser_output, &col_type, &folder_name);
 
         let file_lock = master_file_lock
             .entry(master_path.clone())
@@ -214,6 +223,17 @@ pub fn process_tick_by_tick_with_buffer(
     collection_nums: Option<&[u32]>,
     buffer: Option<&CollectionBuffer>,
 ) -> Result<Vec<crate::tick_by_tick::collection_processor::ProcessResult>> {
+    process_tick_by_tick_with_progress(collection_data, config, master_file_lock, collection_nums, buffer, None)
+}
+
+pub fn process_tick_by_tick_with_progress(
+    collection_data: &KillCollectionData,
+    config: &AppConfig,
+    master_file_lock: &Arc<DashMap<PathBuf, Arc<Mutex<()>>>>,
+    collection_nums: Option<&[u32]>,
+    buffer: Option<&CollectionBuffer>,
+    progress: Option<Arc<dyn Fn(crate::ProgressEvent) + Send + Sync>>,
+) -> Result<Vec<crate::tick_by_tick::collection_processor::ProcessResult>> {
     use crate::tick_by_tick::cli::CliArgs;
     use crate::tick_by_tick::collection_processor::CollectionProcessor;
     use crate::tick_by_tick::config_manager as tbt_config_manager;
@@ -236,11 +256,13 @@ pub fn process_tick_by_tick_with_buffer(
 
     let mut tbt_config = tbt_config_manager::load_config(None)?;
     tbt_config.overwrite = config.parser.overwrite;
+    tbt_config.skip_buy_time = config.parser.skip_buy_time;
 
     let final_config = tbt_config_manager::merge_cli_overrides(tbt_config, &cli_args);
 
     let processor =
-        CollectionProcessor::new(final_config, cli_args.clone(), master_file_lock.clone());
+        CollectionProcessor::new(final_config, cli_args.clone(), master_file_lock.clone())
+            .with_progress(progress);
 
     let results = processor.process_collections_with_buffer(collection_data, buffer)?;
 

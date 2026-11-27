@@ -26,6 +26,7 @@ pub fn create_wanted_properties() -> Vec<String> {
         // Opt in to the parser's authoritative all-weapon entity lane. This is
         // a capture marker rather than a dataframe column.
         "weapon_entity_snapshots".to_string(),
+        "game_time".to_string(),
         // Weapon information
         "weapon_name".to_string(),
         "weapon_itemid".to_string(),          // WeaponID
@@ -37,6 +38,7 @@ pub fn create_wanted_properties() -> Vec<String> {
         "weapon_paint_seed".to_string(),
         "weapon_float".to_string(),
         "weapon_stickers".to_string(),
+        "weapon_keychain".to_string(),
         "item_id_high".to_string(),
         "item_id_low".to_string(),
         "weapon_quality".to_string(),
@@ -64,6 +66,13 @@ pub fn create_wanted_properties() -> Vec<String> {
         "velocity_Z".to_string(),
         "mouse_dx".to_string(),
         // Player states
+        "CCSPlayerPawn.m_flFlashDuration".to_string(),
+        "CCSPlayerPawn.m_flFlashMaxAlpha".to_string(),
+        "CCSPlayerPawn.CCSPlayer_MovementServices.m_flDuckAmount".to_string(),
+        // CNetworkViewOffsetVector is flattened onto the pawn in the sendtable.
+        "CCSPlayerPawn.m_vecX".to_string(),
+        "CCSPlayerPawn.m_vecY".to_string(),
+        "CCSPlayerPawn.m_vecZ".to_string(),
         "CCSPlayerPawn.m_bIsWalking".to_string(),
         "CCSPlayerPawn.m_bIsDefusing".to_string(),
         "is_alive".to_string(),
@@ -76,6 +85,9 @@ pub fn create_wanted_properties() -> Vec<String> {
         "CCSPlayerPawn.m_nRagdollDamageBone".to_string(),
         "CCSPlayerPawn.m_vRagdollDamagePosition".to_string(),
         "CCSPlayerPawn.m_vRagdollDamageForce".to_string(),
+        // Diagnostic provenance only. This is retained separately from the kill-event tick and
+        // does not feed replay physics.
+        "CCSPlayerPawn.m_vRagdollServerOrigin".to_string(),
         // Crouch state (full path required)
         "CCSPlayerPawn.CCSPlayer_MovementServices.m_bDucked".to_string(),
     ];
@@ -138,6 +150,8 @@ pub fn create_multi_player_parser_settings<'a>(
                 "weapon_fire".to_string(),
                 "player_hurt".to_string(),
                 "player_death".to_string(),
+                "player_blind".to_string(),
+                "player_spawn".to_string(),
                 "bullet_impact".to_string(),
                 "fire_bullets".to_string(),
                 "hegrenade_detonate".to_string(),
@@ -174,8 +188,12 @@ pub fn create_event_authority_parser_settings<'a>(
     huffman_table: &'a Vec<(u8, u8)>,
 ) -> ParserInputs<'a> {
     let event_props = vec![
+        "is_airborne".to_string(),
         "velocity".to_string(),
         "weapon_entity_snapshots".to_string(),
+        // Opt in to the door/breakable/mover lane. Also a capture marker, not a column.
+        "world_entities".to_string(),
+        "game_time".to_string(),
         "m_VoxelFrameData".to_string(),
         "m_nVoxelFrameDataSize".to_string(),
         "m_nVoxelUpdate".to_string(),
@@ -194,6 +212,8 @@ pub fn create_event_authority_parser_settings<'a>(
             "weapon_fire".to_string(),
             "player_hurt".to_string(),
             "player_death".to_string(),
+            "player_blind".to_string(),
+            "player_spawn".to_string(),
             "bullet_impact".to_string(),
             "fire_bullets".to_string(),
             "hegrenade_detonate".to_string(),
@@ -226,4 +246,21 @@ pub fn create_event_authority_parser_settings<'a>(
 pub fn initialize_huffman_table() -> &'static Vec<(u8, u8)> {
     static TABLE: std::sync::OnceLock<Vec<(u8, u8)>> = std::sync::OnceLock::new();
     TABLE.get_or_init(create_huffman_lookup_table)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn server_ragdoll_origin_is_requested_for_dead_row_diagnostics() {
+        let wanted = create_wanted_properties();
+        assert!(wanted.iter().any(|name| name == "CCSPlayerPawn.m_vRagdollServerOrigin"));
+
+        let settings = create_multi_player_parser_settings(0, 1, initialize_huffman_table(), false);
+        assert!(settings
+            .wanted_player_props
+            .iter()
+            .any(|name| name == "CCSPlayerPawn.m_vRagdollServerOrigin"));
+    }
 }

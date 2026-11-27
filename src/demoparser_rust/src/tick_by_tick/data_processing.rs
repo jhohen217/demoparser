@@ -13,10 +13,24 @@ use super::button_press::ButtonParser;
 use super::cache::DataCache;
 use super::data_extraction::*;
 use super::data_types::{
-    GloveCosmeticObservation, StickerObservation, TickRecord, WeaponCosmeticObservation,
+    GloveCosmeticObservation, KeychainObservation, StickerObservation, TickRecord, PlayerStateObservation,
+    WeaponCosmeticObservation,
 };
 use super::team_parser;
 use super::velocity_processing::VelocityExtractor;
+
+/// The parser emits its synthetic `entity_id` column as I32 on this source path,
+/// while older paths may expose U32. Accept only nonnegative I32 indices here;
+/// other cached properties retain their existing conversion rules.
+fn get_entity_id_value(
+    df: &AHashMap<u32, PropColumn>,
+    prop_id: &u32,
+    index: usize,
+) -> Option<u32> {
+    get_u32_value(df, prop_id, index).or_else(|| {
+        get_i32_value(df, prop_id, index).and_then(|value| u32::try_from(value).ok())
+    })
+}
 
 /// Data processing configuration
 #[derive(Debug, Clone)]
@@ -53,6 +67,39 @@ pub struct TickDataProcessor {
     // The last direct team sample seen for each player.  This is intentionally
     // not a match-wide roster: a SteamID changes side at halftime.
     team_lookup: std::collections::HashMap<u64, String>,
+}
+
+fn keychain_observation(
+    df: &AHashMap<u32, PropColumn>,
+    index: usize,
+) -> Option<KeychainObservation> {
+    let packed = df
+        .get(&WEAPON_KEYCHAIN_ID)
+        .and_then(|column| column.data.as_ref())
+        .and_then(|data| match data {
+            VarVec::U32Vec(values) => values.get(index),
+            _ => None,
+        })?;
+    if packed.len() != 9 || packed[0] == 0 {
+        return None;
+    }
+    let mask = packed[1];
+    let raw = |bit: u32, index: usize| ((mask & (1 << bit)) != 0).then_some(packed[index]);
+    let float = |bit, index| {
+        raw(bit, index)
+            .map(f32::from_bits)
+            .filter(|value| value.is_finite())
+    };
+    Some(KeychainObservation {
+        keychain_id: packed[0],
+        offset_x: float(0, 2),
+        offset_y: float(1, 3),
+        offset_z: float(2, 4),
+        seed: raw(3, 5),
+        highlight: raw(4, 6),
+        sticker_id: raw(5, 7),
+        display_case_keychain_id: raw(6, 8),
+    })
 }
 
 impl TickDataProcessor {
@@ -223,7 +270,11 @@ impl TickDataProcessor {
         property_name: &str,
     ) -> Option<u32> {
         if let Some(prop_id) = self.cache.name_to_id.get(property_name) {
-            get_u32_value(df, prop_id, index)
+            if property_name == "entity_id" {
+                get_entity_id_value(df, prop_id, index)
+            } else {
+                get_u32_value(df, prop_id, index)
+            }
         } else {
             None
         }
@@ -279,6 +330,8 @@ impl TickDataProcessor {
         let tick = get_i32_value(df, &self.cache.common_prop_ids.tick_id, index).unwrap_or(0);
 
         Ok(TickRecord {
+            button_observation: None,
+            state: PlayerStateObservation::default(),
             tick,
             pawn_entity_id: self.extract_cached_property(df, index, "entity_id"),
             agent_definition_index: self.extract_cached_property(
@@ -334,6 +387,11 @@ impl TickDataProcessor {
                 index,
                 "CCSPlayerPawn.m_vRagdollDamageForce",
             ),
+            ragdoll_server_origin: self.extract_cached_xyz_property(
+                df,
+                index,
+                "CCSPlayerPawn.m_vRagdollServerOrigin",
+            ),
         })
     }
 
@@ -367,8 +425,9 @@ impl TickDataProcessor {
         let yaw = get_f32_value(df, &self.cache.common_prop_ids.yaw_id, index).unwrap_or(0.0);
 
         // Button data using specialized parser
-        let button_mask =
+        let button_observation =
             ButtonParser::find_button_mask(df, &self.cache.name_to_id, index, debug_first_tick);
+        let button_mask = button_observation.map_or(0, |observation| observation.mask);
         let button_states = ButtonParser::extract_button_states(button_mask);
 
         if debug_first_tick {
@@ -432,6 +491,8 @@ impl TickDataProcessor {
         let glove_cosmetic = self.glove_cosmetic(df, index);
 
         Ok(TickRecord {
+            button_observation,
+            state: self.player_state(df, index),
             tick,
             pawn_entity_id: self.extract_cached_property(df, index, "entity_id"),
             agent_definition_index: self.extract_cached_property(
@@ -475,7 +536,34 @@ impl TickDataProcessor {
             ragdoll_damage_bone: None,
             ragdoll_damage_position: None,
             ragdoll_damage_force: None,
+            ragdoll_server_origin: None,
         })
+    }
+
+    fn player_state(&self, df: &AHashMap<u32, PropColumn>, index: usize) -> PlayerStateObservation {
+        let boolean = |id: Option<u32>| {
+            let column = df.get(&id?)?;
+            match column.data.as_ref()? {
+                VarVec::Bool(values) => values.get(index).copied().flatten(),
+                _ => None,
+            }
+        };
+        let float = |name: &str| self.cache.name_to_id.get(name)
+            .and_then(|id| get_f32_value(df, id, index)).filter(|v| v.is_finite());
+        let view_offset = (|| Some([
+                float("CCSPlayerPawn.m_vecX")?,
+                float("CCSPlayerPawn.m_vecY")?,
+                float("CCSPlayerPawn.m_vecZ")?,
+            ]))();
+        PlayerStateObservation {
+            game_time: float("game_time"),
+            airborne: boolean(Some(IS_AIRBORNE_ID)),
+            scoped: boolean(self.cache.name_to_id.get("CCSPlayerPawn.m_bIsScoped").copied()),
+            flash_duration: float("CCSPlayerPawn.m_flFlashDuration"),
+            flash_max_alpha: float("CCSPlayerPawn.m_flFlashMaxAlpha"),
+            duck_amount: float("CCSPlayerPawn.CCSPlayer_MovementServices.m_flDuckAmount"),
+            view_offset,
+        }
     }
 
     fn observe_team_at_row(
@@ -560,11 +648,16 @@ impl TickDataProcessor {
             .into_iter()
             .map(|sticker| StickerObservation {
                 sticker_id: sticker.id,
-                wear: Some(sticker.wear),
-                x: Some(sticker.x),
-                y: Some(sticker.y),
+                wear: sticker.wear,
+                slot: Some(sticker.slot),
+                scale: sticker.scale,
+                rotation: sticker.rotation,
+                offset_x: sticker.offset_x,
+                offset_y: sticker.offset_y,
+                schema: sticker.schema,
             })
             .collect();
+        let keychain = keychain_observation(df, index);
         Some(WeaponCosmeticObservation {
             item_definition_index: self
                 .cosmetic_u32(df, index, "m_iItemDefinitionIndex")
@@ -582,6 +675,7 @@ impl TickDataProcessor {
             stattrak: None,
             custom_name: self.cosmetic_string(df, index, "m_szCustomName"),
             stickers,
+            keychain,
         })
     }
     fn glove_cosmetic(
@@ -606,6 +700,59 @@ impl TickDataProcessor {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn entity_id_accepts_nonnegative_i32_and_legacy_u32_but_rejects_negative() {
+        let prop_id = ENTITY_ID_ID;
+        let i32_df = AHashMap::from([(
+            prop_id,
+            PropColumn {
+                data: Some(VarVec::I32(vec![Some(206), Some(-1)])),
+                num_nones: 0,
+            },
+        )]);
+        assert_eq!(get_entity_id_value(&i32_df, &prop_id, 0), Some(206));
+        assert_eq!(get_entity_id_value(&i32_df, &prop_id, 1), None);
+
+        let u32_df = AHashMap::from([(
+            prop_id,
+            PropColumn {
+                data: Some(VarVec::U32(vec![Some(441)])),
+                num_nones: 0,
+            },
+        )]);
+        assert_eq!(get_entity_id_value(&u32_df, &prop_id, 0), Some(441));
+    }
+
+    #[test]
+    fn packed_keychain_column_decodes_optional_fields_without_numeric_float_conversion() {
+        let mut df = AHashMap::new();
+        df.insert(
+            WEAPON_KEYCHAIN_ID,
+            PropColumn {
+                data: Some(VarVec::U32Vec(vec![vec![
+                    8,
+                    0b000_1111,
+                    19.084707f32.to_bits(),
+                    0.53239834f32.to_bits(),
+                    3.5288072f32.to_bits(),
+                    63_941,
+                    0,
+                    0,
+                    0,
+                ]])),
+                num_nones: 0,
+            },
+        );
+
+        let keychain = keychain_observation(&df, 0).expect("keychain");
+        assert_eq!(keychain.keychain_id, 8);
+        assert_eq!(keychain.offset_x, Some(19.084707));
+        assert_eq!(keychain.offset_y, Some(0.53239834));
+        assert_eq!(keychain.offset_z, Some(3.5288072));
+        assert_eq!(keychain.seed, Some(63_941));
+        assert_eq!(keychain.highlight, None);
+    }
 
     // ProcessingConfig no longer carries a target_steamid: the processor handles every
     // tracked player in one pass (process_demo_output_multi_player), so a single target

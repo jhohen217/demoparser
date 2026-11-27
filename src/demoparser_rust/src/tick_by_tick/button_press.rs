@@ -8,6 +8,19 @@ use ahash::AHashMap;
 use parser::second_pass::variants::{PropColumn, VarVec};
 use std::collections::HashMap;
 
+/// The decoded state sampled for a row, without command-time or freshness authority.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum ButtonSource {
+    MovementPrevious,
+    UserCommandState1,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct ButtonObservation {
+    pub mask: u64,
+    pub source: ButtonSource,
+}
+
 /// CS2 Button bit positions in the button mask
 /// These correspond to the bit positions used in CS2's button encoding
 /// Note: CS2 uses 64-bit button masks for some buttons like INSPECT
@@ -70,7 +83,7 @@ impl ButtonParser {
         name_to_id: &HashMap<String, u32>,
         index: usize,
         debug: bool,
-    ) -> u64 {
+    ) -> Option<ButtonObservation> {
         if debug && index == 0 {
             println!("DEBUG: Looking for button mask properties...");
         }
@@ -83,7 +96,7 @@ impl ButtonParser {
             }
 
             if let Some(mask) = Self::extract_u64_from_column(df, button_id, index, debug) {
-                return mask;
+                return Some(ButtonObservation { mask, source: ButtonSource::MovementPrevious });
             }
         } else if debug && index == 0 {
             println!("DEBUG: CCSPlayer_MovementServices.m_nButtonDownMaskPrev property not found");
@@ -102,16 +115,23 @@ impl ButtonParser {
                     println!("DEBUG: Trying fallback property: {}", prop_name);
                 }
                 if let Some(mask) = Self::extract_u64_from_column(df, button_id, index, debug) {
-                    return mask;
+                    return Some(ButtonObservation {
+                        mask,
+                        source: if *prop_name == "usercmd_buttonstate_1" {
+                            ButtonSource::UserCommandState1
+                        } else {
+                            ButtonSource::MovementPrevious
+                        },
+                    });
                 }
             }
         }
 
         if debug && index == 0 {
-            println!("DEBUG: No button mask found, returning 0");
+            println!("DEBUG: No usable button observation found");
         }
 
-        0
+        None
     }
 
     /// Extract individual button states from a button mask
@@ -252,20 +272,7 @@ impl ButtonParser {
                             if debug && index == 0 {
                                 println!("DEBUG: Found I32 value: {}", value);
                             }
-                            return Some(*value as u64);
-                        } else if debug && index == 0 {
-                            println!("DEBUG: No value at index {} or value is None", index);
-                        }
-                    }
-                    VarVec::F32(values) => {
-                        if debug && index == 0 {
-                            println!("DEBUG: Data is F32 vector with {} elements", values.len());
-                        }
-                        if let Some(Some(value)) = values.get(index) {
-                            if debug && index == 0 {
-                                println!("DEBUG: Found F32 value: {}", value);
-                            }
-                            return Some(*value as u64);
+                            return u64::try_from(*value).ok();
                         } else if debug && index == 0 {
                             println!("DEBUG: No value at index {} or value is None", index);
                         }
@@ -293,6 +300,35 @@ impl ButtonParser {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    fn find(primary: Option<VarVec>, fallback: Option<VarVec>, index: usize) -> Option<ButtonObservation> {
+        let df = AHashMap::from([
+            (1, PropColumn { data: primary, num_nones: 0 }),
+            (2, PropColumn { data: fallback, num_nones: 0 }),
+        ]);
+        let names = HashMap::from([("m_nButtonDownMaskPrev".into(), 1), ("usercmd_buttonstate_1".into(), 2)]);
+        ButtonParser::find_button_mask(&df, &names, index, false)
+    }
+
+    #[test]
+    fn input_observation_zero_wins_over_positive_fallback() {
+        assert_eq!(find(Some(VarVec::U64(vec![Some(0)])), Some(VarVec::U64(vec![Some(1)])), 0),
+            Some(ButtonObservation { mask: 0, source: ButtonSource::MovementPrevious }));
+        assert_eq!(find(Some(VarVec::U64(vec![None])), Some(VarVec::U64(vec![Some(0)])), 0),
+            Some(ButtonObservation { mask: 0, source: ButtonSource::UserCommandState1 }));
+    }
+
+    #[test]
+    fn input_observation_missing_invalid_and_out_of_range_are_unknown() {
+        assert_eq!(find(None, None, 0), None);
+        assert_eq!(find(Some(VarVec::U64(vec![Some(1)])), None, 1), None);
+        assert_eq!(find(Some(VarVec::I32(vec![Some(-1)])), None, 0), None);
+        for value in [0.0, 1.0, -1.0, f32::NAN, f32::INFINITY] {
+            assert_eq!(find(Some(VarVec::F32(vec![Some(value)])), None, 0), None);
+        }
+        assert_eq!(ButtonParser::find_button_mask(&AHashMap::new(), &HashMap::new(), 0, false), None);
+        assert_eq!(find(Some(VarVec::U64(vec![Some(1 << 35)])), None, 0).unwrap().mask, 1 << 35);
+    }
 
     #[test]
     fn test_button_extraction() {

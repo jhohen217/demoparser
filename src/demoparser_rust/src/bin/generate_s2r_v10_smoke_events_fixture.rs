@@ -40,6 +40,8 @@ fn main() -> Result<()> {
         &[],
         &[],
         &fixture_events(),
+        true,
+        None,
     )?;
 
     let bytes = std::fs::read(&output)?;

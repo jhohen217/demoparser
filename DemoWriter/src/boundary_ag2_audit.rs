@@ -23,6 +23,7 @@ pub(super) struct Audit {
     origins: BTreeMap<(i32, i32), Origin>,
     last_explicit_tick: BTreeMap<(i32, i32), i32>,
     counters: BTreeMap<i32, BTreeMap<String, usize>>,
+    vector_counters: BTreeMap<i32, BTreeMap<i32, BTreeMap<String, usize>>>,
     lifetimes: Vec<Value>,
     inherited: Vec<Value>,
     issues: Vec<Value>,
@@ -34,7 +35,7 @@ fn cached_length(
     qf: &QfMapper,
     vector: i32,
 ) -> Result<Option<u32>> {
-    let key = vec![12, vector];
+    let key = SmallPath::from_slice(&[12, vector]);
     let Some(bits) = entity.values.get(&key) else {
         return Ok(None);
     };
@@ -59,6 +60,16 @@ impl Audit {
         *self
             .counters
             .entry(id)
+            .or_default()
+            .entry(key.into())
+            .or_default() += 1;
+    }
+    fn count_vector(&mut self, id: i32, vector: i32, key: &str) {
+        *self
+            .vector_counters
+            .entry(id)
+            .or_default()
+            .entry(vector)
             .or_default()
             .entry(key.into())
             .or_default() += 1;
@@ -157,6 +168,7 @@ impl Audit {
                 );
                 self.last_explicit_tick.insert((id, vector), self.tick);
                 self.count(id, "explicit_lengths");
+                self.count_vector(id, vector, "explicit_lengths");
             }
             return Ok(());
         }
@@ -177,8 +189,10 @@ impl Audit {
         };
         let inherited = self.last_explicit_tick.get(&(id, vector)) != Some(&self.tick);
         self.count(id, &format!("{outcome}_children"));
+        self.count_vector(id, vector, &format!("{outcome}_children"));
         if inherited {
             self.count(id, &format!("{outcome}_inherited_children"));
+            self.count_vector(id, vector, &format!("{outcome}_inherited_children"));
         }
         if inherited || outcome != "checked" {
             let row = json!({"entity":id,"serial":entity.serial,"class_id":entity.class,"tick":self.tick,
@@ -209,6 +223,7 @@ pub fn audit_cached_ag2_bounds(demo: &[u8], pawns: &[i32]) -> Result<Value> {
         alternate_baselines: BTreeMap::new(),
         non_transmitted: BTreeSet::new(),
         template: None,
+        decoded_class_baselines: ahash::AHashMap::new(),
     };
     let mut audit = Audit {
         pawns: pawns.iter().copied().collect(),
@@ -302,7 +317,7 @@ pub fn audit_cached_ag2_bounds(demo: &[u8], pawns: &[i32]) -> Result<Value> {
     );
     Ok(
         json!({"schema":"ag2-cached-vector-bounds-audit.v1","scope":"Sequential packet child writes for selected pawns, using baseline-applied cached state at exact field order. Full-checkpoint creates replace state; baseline child writes themselves and independent native seek semantics are outside scope.",
-        "all_packet_children_proven":audit.issues.is_empty(),"alternate_baseline_assignments":alternate_assignments,"pawns":pawns,"counts":audit.counters,
+        "all_packet_children_proven":audit.issues.is_empty(),"alternate_baseline_assignments":alternate_assignments,"pawns":pawns,"counts":audit.counters,"vector_counts":audit.vector_counters,
         "lifecycle":audit.lifetimes,"inherited_children":audit.inherited,"issues":audit.issues}),
     )
 }
@@ -315,8 +330,8 @@ mod tests {
         let mut inner = vec![Field::None; 60];
         inner[58] = Field::Vector(VectorField {
             field_enum: Box::new(Field::Value(ValueField {
-                schema_type: None,
                 decoder: Decoder::UnsignedDecoder,
+                schema_type: None,
                 name: "byte".into(),
                 full_name: "byte".into(),
                 should_parse: true,
@@ -354,7 +369,7 @@ mod tests {
     #[test]
     fn baseline_length_is_read_from_actual_cache_without_mutation() {
         let (mut e, s, q, mut a) = fixture();
-        e.values.insert(vec![12, 58], encode_varint(32));
+        e.values.insert(SmallPath::from_slice(&[12, 58]), encode_varint(32));
         let before = e.values.clone();
         a.created(95, 0, &e, &s, &q).unwrap();
         a.field(
@@ -380,7 +395,7 @@ mod tests {
     #[test]
     fn checkpoint_create_discards_previous_length_and_new_serial_does_not_inherit() {
         let (mut e, s, q, mut a) = fixture();
-        e.values.insert(vec![12, 59], encode_varint(96));
+        e.values.insert(SmallPath::from_slice(&[12, 59]), encode_varint(96));
         a.created(95, 0, &e, &s, &q).unwrap();
         e.values.clear();
         e.serial = 10;
@@ -425,7 +440,7 @@ mod tests {
                 &Variant::U32(size),
             )
             .unwrap();
-            e.values.insert(vec![12, 59], encode_varint(size));
+            e.values.insert(SmallPath::from_slice(&[12, 59]), encode_varint(size));
             let old = a
                 .counters
                 .get(&95)
@@ -474,6 +489,7 @@ mod tests {
             alternate_baselines: BTreeMap::new(),
             non_transmitted: BTreeSet::new(),
             template: None,
+            decoded_class_baselines: ahash::AHashMap::new(),
         };
         let mut plain = make_state();
         let mut watched = make_state();
@@ -506,7 +522,7 @@ mod tests {
                 vec![(
                     vec![12],
                     Bits {
-                        bytes: vec![0],
+                        bytes: smallvec::smallvec![0],
                         len: 1,
                     },
                 )],

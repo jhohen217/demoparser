@@ -10,14 +10,20 @@ fn main() -> Result<()> {
     }
     let demo = std::fs::read(&args[0]).context("read demo")?;
     let tick = args[2].parse::<i32>().context("checkpoint tick")?;
-    let ids = args[3].split(',').map(|v| v.trim().parse::<i32>()).collect::<Result<Vec<_>, _>>()
+    let ids = args[3]
+        .split(',')
+        .map(|v| v.trim().parse::<i32>())
+        .collect::<Result<Vec<_>, _>>()
         .context("entity list")?;
     let (out, inserted) = if args.len() == 5 {
         demo_writer::materialise_packet_entities(&demo, tick, &ids)?
     } else {
         demo_writer::insert_checkpoint_entities(&demo, tick, &ids)?
     };
-    let mut file = std::fs::OpenOptions::new().write(true).create_new(true).open(&args[1])
+    let mut file = std::fs::OpenOptions::new()
+        .write(true)
+        .create_new(true)
+        .open(&args[1])
         .with_context(|| format!("create {}", args[1]))?;
     file.write_all(&out)?;
     for (id, class, serial) in inserted {

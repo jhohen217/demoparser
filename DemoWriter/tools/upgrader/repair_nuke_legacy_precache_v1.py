@@ -1,4 +1,4 @@
-"""Normalize the known legacy registrations in a 14055/10231 Nuke conversion."""
+"""Normalize the known legacy registrations in a 14055/10231 conversion."""
 
 from collections import Counter, defaultdict
 import json
@@ -45,7 +45,7 @@ def missing(path, archives):
     return not any(compiled(path) in entries for _, _, entries in archives.values())
 
 
-def plan(records, archives):
+def plan(records, archives, *, nuke=True):
     locations = defaultdict(list)
     for row in records:
         for path in row['paths']:
@@ -59,7 +59,7 @@ def plan(records, archives):
     selected = []
     for context, mapping, removal in (
         ((8, 40), signon_mapping, OBSOLETE_MODELS | {CASING}),
-        ((15, 8), WINDOWS, {SCRIPT}),
+        ((15, 8), WINDOWS if nuke else {}, {SCRIPT} if nuke else set()),
     ):
         absent = {path for path in (mapping.keys() | removal) & locations.keys()
                   if missing(path, archives)}
@@ -204,28 +204,33 @@ def typed_uses(parent, paths, toolset, output):
     return typed_ref
 
 
-def repair_precache(source, candidate, output, toolset):
+def repair_precache(source, candidate, output, toolset, *, map_name='de_nuke'):
     parent = pin_demo(source)
     data = read_demo(source)
     io.require(digest(data) == parent['sha256'], 'Precache parent changed')
     records = manifest_inventory(data)
     refs, archives = {}, {}
-    for namespace, name in ARCHIVES.items():
+    archive_paths = dict(ARCHIVES, map=f'csgo/maps/{map_name}.vpk')
+    for namespace, name in archive_paths.items():
         refs[namespace], archives[namespace] = directory(io.GAME/name)
-    steps = plan(records, archives)
+    steps = plan(records, archives, nuke=map_name == 'de_nuke')
     replacements = {old: new for _, mapping, _ in steps for old, new in mapping.items()}
     removals = {path for _, _, removed in steps for path in removed}
+    registered_models = {replacements.get(path, path) for row in records for path in row['paths']
+                         if path.startswith('maps/') and path.endswith(('.vmdl', '.vmdl_c')) and path not in removals}
+    map_models = dict(map=map_name, archive=refs['map'], registered=len(registered_models),
+                      unresolved=sorted(path for path in registered_models if missing(path, archives)))
     registration_targets = replacements.keys() | removals
     # Brush repair can replace a registration while leaving the class default
     # on its historical model. Scan known geometry aliases independently.
     windows = {old: new for old, new in WINDOWS.items()
-               if missing(old, archives) and compiled(new) in archives['map'][2]}
+               if map_name == 'de_nuke' and missing(old, archives) and compiled(new) in archives['map'][2]}
     models = windows.keys() | {p for p in registration_targets if p.endswith('.vmdl')}
     hits, baseline_values, updates = baseline_uses(data, models) if models else ({}, 0, {})
     if not steps and not hits:
         candidate.hardlink_to(source)
         return dict(status='NO_KNOWN_LEGACY_PRECACHE_OR_BASELINE_REFERENCES', rewrites=[],
-                    distinct_baseline_values_checked=baseline_values, output=pin_demo(candidate))
+                    registered_map_models=map_models, distinct_baseline_values_checked=baseline_values, output=pin_demo(candidate))
     output.mkdir()
 
     stored_aliases = {path: windows[path] for _, _, path in hits if path in windows}
@@ -240,7 +245,7 @@ def repair_precache(source, candidate, output, toolset):
         for path in sorted(paths):
             _, current_paths[path] = read_vpk_entry(archive, start, entries[compiled(path)])
     if SCRIPT in removals or any(path in WINDOWS for path in baseline_mapping):
-        map_ref = large.pin(io.GAME/ARCHIVES['map'])
+        map_ref = large.pin(io.GAME/archive_paths['map'])
         io.require(map_ref['sha256'] == MAP_SHA, 'Window and Wingman proof requires the compared Nuke archive')
     else:
         map_ref = None
@@ -290,7 +295,7 @@ def repair_precache(source, candidate, output, toolset):
     if signon_counterparts:
         registered_before_playback(data, signon_counterparts)
     io.require(pin_demo(source) == parent
-               and all(directory(io.GAME/name)[0] == refs[key] for key, name in ARCHIVES.items())
+               and all(directory(io.GAME/name)[0] == refs[key] for key, name in archive_paths.items())
                and (map_ref is None or large.pin(map_ref['path']) == map_ref),
                'Precache stage inputs changed')
     toolset.check_unchanged()
@@ -302,7 +307,7 @@ def repair_precache(source, candidate, output, toolset):
     return dict(status='LEGACY_PRECACHE_CHECKED', producer=io.pin(__file__),
                 parent=parent, output=result, rewrites=rewrites,
                 replaced_paths=replacements, removed_paths=sorted(removals), installed_indices=refs,
-                map=map_ref, installed_replacement_payloads=current_paths,
+                map=map_ref, registered_map_models=map_models, installed_replacement_payloads=current_paths,
                 checked_dependency_payloads=dependencies['crc_and_rerl_checked'],
                 unresolved_dependency_payloads=dependencies['unresolved_payloads'],
                 typed_model_audit=typed, distinct_baseline_values_checked=baseline_values,

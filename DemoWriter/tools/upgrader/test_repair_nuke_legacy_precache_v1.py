@@ -11,6 +11,17 @@ from .repair_nuke_legacy_precache_v1 import CASING, SCRIPT, WINDOWS, baseline_us
 
 
 class LegacyPrecache(unittest.TestCase):
+    def test_other_maps_keep_nuke_aliases_and_share_weapon_model_repairs(self):
+        old_window, new_window = next(iter(WINDOWS.items()))
+        old = 'phase2/weapons/test_ag2.vmdl'
+        new = 'weapons/test.vmdl'
+        game = (None, 0, {new + '_c': {}})
+        archive = (None, 0, {new_window + '_c': {}})
+        records = [dict(command=8, network_type=40, tick=0xffffffff, paths=[old]),
+                   dict(command=15, network_type=8, tick=0, paths=[old_window])]
+        self.assertEqual(stage.plan(records, {'game': game, 'map': archive}, nuke=False),
+                         [(records[0], {old: new}, set())])
+
     def test_plan_edits_only_proven_absent_paths(self):
         old = 'phase2/weapons/models/ak47/weapon_rif_ak47_ag2.vmdl'
         new = 'weapons/models/ak47/weapon_rif_ak47.vmdl'

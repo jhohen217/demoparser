@@ -2,9 +2,8 @@ pub mod fallbackbytes;
 pub mod frameparser;
 pub mod parser;
 pub mod parser_settings;
+pub mod anim_context;
 pub mod prop_controller;
 pub mod read_bits;
 pub mod sendtables;
 pub mod stringtables;
-
-pub mod anim_context;

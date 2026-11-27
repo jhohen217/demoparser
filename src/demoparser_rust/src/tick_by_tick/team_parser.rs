@@ -60,6 +60,7 @@ fn get_data_length(data: &Option<VarVec>) -> usize {
         Some(VarVec::F32(vec)) => vec.len(),
         Some(VarVec::Bool(vec)) => vec.len(),
         Some(VarVec::StringVec(vec)) => vec.len(),
+        Some(VarVec::Binary(vec)) => vec.len(),
         Some(VarVec::U64Vec(vec)) => vec.len(),
         Some(VarVec::U32Vec(vec)) => vec.len(),
         Some(VarVec::XYVec(vec)) => vec.len(),

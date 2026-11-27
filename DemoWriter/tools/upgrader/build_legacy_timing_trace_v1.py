@@ -6,6 +6,7 @@ grafting. Observed draws can recover an incoming context after an unknown
 outgoing tick; that first incomplete tick is always marked as a gap.
 """
 import argparse
+import bisect
 import collections
 import hashlib
 import json
@@ -58,7 +59,7 @@ from .source_knife_intents_v1 import knife_intent
 from .source_knife_opening_v1 import deploy_deadline, hand_switch_redraw, legacy_spawn_seed, observed_opening_equips, opening_profile, source_spawns
 from .knife_attack_timing_v1 import ECONOMY_PROOF,INTENT_STATES
 from .external_cs2_upgrader_v1 import read_header, recorded_map, source_weapon_events
-from .extract_legacy_action_intents_v1 import event_projection
+from .extract_legacy_action_intents_v1 import event_projection, pre_ag2_protocol
 from .weapon_idle_driver_v2 import driver_profile
 from .source_grenade_intents_v1 import grenade_intent
 from .source_c4_intents_v1 import c4_intent,c4_placement_edge
@@ -259,7 +260,8 @@ def main(argv=None, *, checked_legacy_trace=None):
     io.require(signals['schema']=='legacy-timing-signals.v1' and signals['sparse_roundtrip_exact']
         and signals['controller_conflict_count']==0 and pin_demo(signals['source']['path'])==signals['source']
         and io.pin(signals['intents']['path'])==signals['intents'],'Unchanged complete original signal binding required')
-    reconcile_primary = legacy_knife_clock.qualified_source(signals['source']['path'])
+    reconcile_primary = (pre_ag2_protocol(read_header(Path(signals['source']['path'])))
+                         and signals['interval'] == 1/64)
     clock_ref = None
     calibration_source = signals['source']
     if args.legacy_clock_reference:
@@ -267,7 +269,7 @@ def main(argv=None, *, checked_legacy_trace=None):
 
         io.require(checked_legacy_trace is None and reconcile_primary
                    and recorded_map(read_header(Path(calibration_source['path']))) == 'de_nuke',
-                   'A new 14055/10231 Nuke source is required for independent calibration reuse')
+                   'A 64 Hz pre-AG2 Nuke source is required for independent calibration reuse')
         clock_ref, checked_legacy_trace = io.document(args.legacy_clock_reference)
         calibration_source = checked_legacy_trace['source']
         io.require(trace_producer_matches(checked_legacy_trace['producer'])
@@ -319,7 +321,7 @@ def main(argv=None, *, checked_legacy_trace=None):
         if primary_paths:
             primary_refs, primary_profiles = measured_primary_attacks(primary_paths,bank,asset_binding=legacy_rebind)
         if contact_paths:
-            io.require(reconcile_primary, 'Native contact profiles require legacy 14055/10231')
+            io.require(reconcile_primary, 'Native contact profiles require a 64 Hz pre-AG2 source')
             contact_refs, contact_profiles = knife_contacts.measured_contacts(contact_paths,bank,
                                                                             asset_binding=legacy_rebind)
             io.require(not primary_profiles.keys() & contact_profiles.keys(), 'Duplicate knife attack evidence')
@@ -425,9 +427,13 @@ def main(argv=None, *, checked_legacy_trace=None):
         == ('source-reload-locks.14055.10231.v1',14055,10231,signals['interval']),
         'An exact legacy reload lock profile is required')
     legacy_reload_starts = []
+    observed=set(signals['observed_ticks']);first,last=min(observed),max(observed)
     for event in events:
         if event['name']!='player_hurt' or 'knife' not in event['keys'].get('weapon',''):continue
-        pawn=event_projection(event['keys']['attacker_pawn'])
+        if event['tick']<first:continue
+        raw_attacker=event['keys'].get('attacker_pawn')
+        if type(raw_attacker) is not int or (raw_attacker&0xffffffff)==0xffffffff:continue
+        pawn=event_projection(raw_attacker)
         candidates=[a for a in intents['roster'] if a['pawn']==pawn['index15']
             and a['pawn_wire']>>14&1023==pawn['serial_low10']]
         io.require(len(candidates)==1,'Knife damage attacker is not source-bound')
@@ -438,25 +444,27 @@ def main(argv=None, *, checked_legacy_trace=None):
     for hold in intents['hold_intervals']:holds[hold['pawn_wire']].append(hold)
     args.out.mkdir();totals=collections.Counter();reasons=collections.Counter();examples={};outputs=[]
     ready_cache={};kind_cache={};scope_cache={};scope_profile_ref=None
-    observed=set(signals['observed_ticks']);first,last=min(observed),max(observed)
     clip_opening=(legacy_viewmodel_supported and first==1 and first in signals['checkpoints']
                   and 0 not in signals['checkpoints'])
     def scope_allowed(weapon):
         nonlocal scope_profile_ref
         if weapon is None:return False
         if weapon not in scope_cache:
-            if kind_of(weapon)[0]!='gun':
+            try:
+                if kind_of(weapon)[0]!='gun':
+                    scope_cache[weapon]=False
+                    return False
+                data=action_data.get(weapon)
+                if data.get('m_nZoomLevels',0)<=0:scope_cache[weapon]=False
+                elif legacy_viewmodel_supported and weapon == aug_timing.WEAPON:
+                    scope_cache[weapon]=True
+                    scope_profile_ref,_=calibrated_scope_profile()
+                else:
+                    _,graph,clips=bank.weapon(weapon)
+                    scope_cache[weapon]=compatible_scope_clock(graph,weapon,data,clips)
+                    if scope_cache[weapon]:scope_profile_ref,_=calibrated_scope_profile()
+            except (ValueError,KeyError):
                 scope_cache[weapon]=False
-                return False
-            data=action_data.get(weapon)
-            if data.get('m_nZoomLevels',0)<=0:scope_cache[weapon]=False
-            elif legacy_viewmodel_supported and weapon == aug_timing.WEAPON:
-                scope_cache[weapon]=True
-                scope_profile_ref,_=calibrated_scope_profile()
-            else:
-                _,graph,clips=bank.weapon(weapon)
-                scope_cache[weapon]=compatible_scope_clock(graph,weapon,data,clips)
-                if scope_cache[weapon]:scope_profile_ref,_=calibrated_scope_profile()
         return scope_cache[weapon]
     def kind_of(weapon):
         if weapon not in kind_cache:
@@ -480,7 +488,12 @@ def main(argv=None, *, checked_legacy_trace=None):
         actor=entry['actor'];wire=actor['pawn_wire'];identity=(actor['pawn'],pawn_class,wire>>14)
         if args.only_pawn is not None and actor['pawn']!=args.only_pawn:continue
         changes={r['tick']:r for r in actor_data['changes']};knife_actions=[]
-        stream=iter(expand_signals(actor_data['changes'],signals['observed_ticks']))
+        actor_first=entry.get('first_tick',actor.get('first_tick',holds[wire][0]['start']))
+        actor_last=entry.get('last_tick',actor.get('last_tick',holds[wire][-1]['end']))
+        s_idx=bisect.bisect_left(signals['observed_ticks'],actor_first)
+        e_idx=bisect.bisect_right(signals['observed_ticks'],actor_last)
+        actor_observed=signals['observed_ticks'][s_idx:e_idx]
+        stream=iter(expand_signals(actor_data['changes'],actor_observed))
         next_observed=next(stream);state=None;previous=None;sequence=None;hold_at=0
         spans=[];records=[];last_record=None;timestamps={};digest=hashlib.sha256();counts=collections.Counter()
         lost_handle=loss_reason=None
@@ -495,7 +508,7 @@ def main(argv=None, *, checked_legacy_trace=None):
                 options['primary_profiles'] = primary_profiles
             return sequence_type(bank,pawn_index=actor['pawn'],class_id=pawn_class,serial=wire>>14,
                 interval=signals['interval'],action_scale=1,empty_overlay_tracks=True,**options)
-        for tick in range(first,last+1):
+        for tick in range(actor_first,actor_last+1):
             first_round_draw,pending_round=pending_round,None
             round_spawn=None
             retained_spawn=None
@@ -507,9 +520,11 @@ def main(argv=None, *, checked_legacy_trace=None):
             burst_redraw = False
             draw_reload_timestamp = None
             rapid_smoke_timestamp = None
+            while next_observed and next_observed['tick']<tick:
+                state=next_observed;next_observed=next(stream,None)
             if next_observed and next_observed['tick']==tick:
                 state=next_observed;next_observed=next(stream,None)
-            while holds[wire][hold_at]['end']<tick:hold_at+=1
+            while hold_at+1<len(holds[wire]) and holds[wire][hold_at]['end']<tick:hold_at+=1
             hold=holds[wire][hold_at];pawn,fields=state['pawn'],state['weapon']
             status=role(state['handle'],pawn,fields,wire);reason=None;row=None;seed=None;spawn_seed=None
             if status=='dead_no_weapon':
@@ -815,7 +830,7 @@ def main(argv=None, *, checked_legacy_trace=None):
                             if opening_deploy.ready_for_idle:
                                 sequence=new_sequence()
                                 settled=sequence.advance(tick=tick,identity=identity,weapon_handle=state['handle'],
-                                    weapon=weapon,ammo=fields['m_iClip1'],seed='static_idle',server_tick=server_tick)
+                                    weapon=weapon,ammo=fields.get('m_iClip1'),seed='static_idle',server_tick=server_tick)
                                 io.require((row['payload'],row['gameplay_state'])==(settled['payload'],settled['gameplay_state']),
                                     'Opening AK deploy needs an exact static-idle rejoin')
                                 clipped_ak_deploys.append(dict(pawn=actor['pawn'],handle=state['handle'],
@@ -902,7 +917,7 @@ def main(argv=None, *, checked_legacy_trace=None):
                     elif burst_timestamp is not None:
                         timestamps[state['handle']] = burst_timestamp
                         glock_subshots.append(dict(pawn=actor['pawn'],tick=tick,handle=state['handle'],
-                            timestamp=burst_timestamp,ammo=fields['m_iClip1']))
+                            timestamp=burst_timestamp,ammo=fields.get('m_iClip1')))
                         if burst.pending is None:
                             sequence.note_completed_glock_burst()
                     elif draw_reload_timestamp is not None:
@@ -1039,14 +1054,14 @@ def main(argv=None, *, checked_legacy_trace=None):
                 reasons[reason]+=1;lost_handle=state['handle'];loss_reason=reason
             elif status=='built_pending_native':lost_handle=loss_reason=None
             previous=state
-        output=dict(schema='legacy-actor-built-timing-trace.v1',actor=actor,source_signals=entry['signals'],
-            spans=spans,recipes=records,knife_actions=knife_actions,counts=dict(counts),recipe_digest=digest.hexdigest().upper(),
-            qualified_for_demo_grafting=False)
+        output=dict(schema='legacy-actor-built-timing-trace.v1',actor=actor,first_tick=actor_first,last_tick=actor_last,
+            source_signals=entry['signals'],spans=spans,recipes=records,knife_actions=knife_actions,
+            counts=dict(counts),recipe_digest=digest.hexdigest().upper(),qualified_for_demo_grafting=False)
         raw=(json.dumps(output,indent=2)+'\n').encode()
         io.require(len(raw)<=SOURCE_TIMING_JSON_LIMIT,'Bounded actor recipe trace required')
         path=args.out/(str(actor['pawn'])+'-'+str(wire>>14)+'.json');path.write_bytes(raw)
-        outputs.append(dict(actor=actor,trace=io.pin(path),counts=dict(counts),recipe_records=len(records),
-            inferred_knife_actions=len(knife_actions)))
+        outputs.append(dict(actor=actor,first_tick=actor_first,last_tick=actor_last,trace=io.pin(path),
+            counts=dict(counts),recipe_records=len(records),inferred_knife_actions=len(knife_actions)))
         if args.emit_body_action_intents:
             action_path=args.out/(str(actor['pawn'])+'-'+str(wire>>14)+'-body-actions.json')
             action_path.write_text(json.dumps(dict(schema='source-current-body-action-intents.v1',actor=actor,

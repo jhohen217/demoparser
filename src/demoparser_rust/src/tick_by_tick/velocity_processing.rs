@@ -4,7 +4,7 @@
 //! from CS2 demos, including proper offset detection and fallback mechanisms.
 
 use ahash::AHashMap;
-use parser::second_pass::variants::PropColumn;
+use parser::second_pass::variants::{PropColumn, VarVec};
 
 use super::cache::CommonPropertyIds;
 use super::data_extraction::get_f32_value;
@@ -16,6 +16,26 @@ pub fn round_to_2_decimals(value: f32) -> f32 {
 
 /// Velocity data extractor with smart fallback mechanisms
 pub struct VelocityExtractor;
+
+fn steamid_at(
+    df: &AHashMap<u32, PropColumn>,
+    prop_ids: &CommonPropertyIds,
+    index: usize,
+) -> Option<u64> {
+    match df.get(&prop_ids.steamid_id)?.data.as_ref()? {
+        VarVec::U64(values) => values.get(index).copied().flatten(),
+        _ => None,
+    }
+}
+
+fn belongs_to_player(
+    df: &AHashMap<u32, PropColumn>,
+    prop_ids: &CommonPropertyIds,
+    index: usize,
+    target_steamid: Option<u64>,
+) -> bool {
+    target_steamid.is_some() && steamid_at(df, prop_ids, index) == target_steamid
+}
 
 impl VelocityExtractor {
     /// Extract velocity data with intelligent fallback logic
@@ -41,9 +61,17 @@ impl VelocityExtractor {
     ) -> (f32, f32, f32, f32) {
         let velocity_data_len = df.get(&prop_ids.velocity_id).map(|v| v.len()).unwrap_or(0);
 
-        // First try the detected offset
-        let mut adjusted_index = if index + velocity_offset < velocity_data_len {
+        // First try the detected offset, but only when the dataframe row still
+        // belongs to the player being processed. A cached offset is shared across
+        // an interleaved multi-player dataframe, so it can land on another player.
+        let target_steamid = steamid_at(df, prop_ids, index);
+        let offset_index = if index + velocity_offset < velocity_data_len {
             index + velocity_offset
+        } else {
+            index
+        };
+        let mut adjusted_index = if belongs_to_player(df, prop_ids, offset_index, target_steamid) {
+            offset_index
         } else {
             index
         };
@@ -59,9 +87,14 @@ impl VelocityExtractor {
 
         // If velocity is still 0, try to find the appropriate velocity data using smart search
         if velocity == 0.0 && velocity_x == 0.0 && velocity_y == 0.0 {
-            if let Some(vel_idx) =
-                Self::find_best_velocity_index(df, prop_ids, index, velocity_data_len, debug)
-            {
+            if let Some(vel_idx) = Self::find_best_velocity_index(
+                df,
+                prop_ids,
+                index,
+                velocity_data_len,
+                target_steamid,
+                debug,
+            ) {
                 adjusted_index = vel_idx;
                 velocity = get_f32_value(df, &prop_ids.velocity_id, vel_idx).unwrap_or(0.0);
                 velocity_x = get_f32_value(df, &prop_ids.velocity_x_id, vel_idx).unwrap_or(0.0);
@@ -105,6 +138,7 @@ impl VelocityExtractor {
         prop_ids: &CommonPropertyIds,
         index: usize,
         velocity_data_len: usize,
+        target_steamid: Option<u64>,
         debug: bool,
     ) -> Option<usize> {
         let search_range = 3;
@@ -117,7 +151,9 @@ impl VelocityExtractor {
             if forward_idx < velocity_data_len {
                 let test_velocity =
                     get_f32_value(df, &prop_ids.velocity_id, forward_idx).unwrap_or(0.0);
-                if test_velocity > 0.1 {
+                if test_velocity > 0.1
+                    && belongs_to_player(df, prop_ids, forward_idx, target_steamid)
+                {
                     // For the first few entries, try to find velocity data that corresponds better
                     // to the expected values by checking if this looks like the right data
                     if index == 0 && test_velocity > 90.0 && test_velocity < 100.0 {
@@ -148,7 +184,10 @@ impl VelocityExtractor {
                 let backward_idx = index - offset;
                 let test_velocity =
                     get_f32_value(df, &prop_ids.velocity_id, backward_idx).unwrap_or(0.0);
-                if test_velocity > 0.1 && best_velocity_idx.is_none() {
+                if test_velocity > 0.1
+                    && belongs_to_player(df, prop_ids, backward_idx, target_steamid)
+                    && best_velocity_idx.is_none()
+                {
                     best_velocity_idx = Some(backward_idx);
                 }
             }
@@ -169,10 +208,58 @@ impl VelocityExtractor {
 mod tests {
     use super::*;
 
+    fn float_column(values: Vec<Option<f32>>) -> PropColumn {
+        PropColumn {
+            num_nones: values.iter().filter(|value| value.is_none()).count(),
+            data: Some(VarVec::F32(values)),
+        }
+    }
+
+    fn steamid_column(values: Vec<Option<u64>>) -> PropColumn {
+        PropColumn {
+            num_nones: values.iter().filter(|value| value.is_none()).count(),
+            data: Some(VarVec::U64(values)),
+        }
+    }
+
     #[test]
     fn test_round_to_2_decimals() {
         assert_eq!(round_to_2_decimals(1.23456), 1.23);
         assert_eq!(round_to_2_decimals(1.235), 1.24);
         assert_eq!(round_to_2_decimals(0.0), 0.0);
+    }
+
+    #[test]
+    fn velocity_offset_and_neighbor_fallback_stay_with_requested_steamid() {
+        let prop_ids = CommonPropertyIds::new();
+        let df = AHashMap::from([
+            (
+                prop_ids.steamid_id,
+                steamid_column(vec![Some(10), Some(20), Some(10)]),
+            ),
+            (
+                prop_ids.velocity_id,
+                float_column(vec![Some(0.0), Some(100.0), Some(50.0)]),
+            ),
+            (
+                prop_ids.velocity_x_id,
+                float_column(vec![Some(0.0), Some(60.0), Some(30.0)]),
+            ),
+            (
+                prop_ids.velocity_y_id,
+                float_column(vec![Some(0.0), Some(80.0), Some(40.0)]),
+            ),
+            (
+                prop_ids.velocity_z_id,
+                float_column(vec![Some(0.0), Some(0.0), Some(5.0)]),
+            ),
+        ]);
+
+        // Offset 1 points at SteamID 20. Its nonzero speed must not be returned
+        // for the SteamID 10 frame; the same-player row at index 2 is eligible.
+        assert_eq!(
+            VelocityExtractor::extract_velocity_data(&df, &prop_ids, 0, 1, false),
+            (50.0, 30.0, 40.0, 5.0)
+        );
     }
 }

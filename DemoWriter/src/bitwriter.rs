@@ -27,17 +27,33 @@ impl BitWriter {
         }
     }
 
-    pub fn write_nbits(&mut self, value: u32, n: u32) {
-        for i in 0..n {
-            let bit = (value >> i) & 1;
-            self.current |= bit << self.bit_count;
-            self.bit_count += 1;
-            if self.bit_count == 8 {
-                self.bytes.push(self.current as u8);
-                self.current = 0;
-                self.bit_count = 0;
-            }
+    pub fn with_capacity(cap: usize) -> Self {
+        BitWriter {
+            bytes: Vec::with_capacity(cap),
+            bit_count: 0,
+            current: 0,
         }
+    }
+
+    pub fn write_nbits(&mut self, value: u32, n: u32) {
+        if n == 0 {
+            return;
+        }
+        debug_assert!(n <= 32);
+        let mask = if n == 32 {
+            u32::MAX as u64
+        } else {
+            (1u64 << n) - 1
+        };
+        let mut acc = (self.current as u64) | ((u64::from(value) & mask) << self.bit_count);
+        let mut bits = self.bit_count + n;
+        while bits >= 8 {
+            self.bytes.push(acc as u8);
+            acc >>= 8;
+            bits -= 8;
+        }
+        self.current = acc as u32;
+        self.bit_count = bits;
     }
 
     /// Inverse of `read_u_bit_var`: 6 bits, where bits 4-5 select how many more follow.
@@ -71,8 +87,50 @@ impl BitWriter {
     }
 
     pub fn write_bytes(&mut self, bytes: &[u8]) {
-        for byte in bytes {
-            self.write_nbits(*byte as u32, 8);
+        if bytes.is_empty() {
+            return;
+        }
+        if self.bit_count == 0 {
+            self.bytes.extend_from_slice(bytes);
+            return;
+        }
+        let shift = self.bit_count;
+        let keep_shift = 8 - shift;
+        let mut cur = self.current as u8;
+        for &b in bytes {
+            self.bytes.push(cur | (b << shift));
+            cur = b >> keep_shift;
+        }
+        self.current = cur as u32;
+    }
+
+    /// Write bits `first..last` (MSB-within-byte-stream LSB-first bit order matching `Bitreader` / `slice_bits`)
+    /// directly without heap-allocating an intermediate `Bits`.
+    pub fn write_bit_slice(&mut self, data: &[u8], first: usize, last: usize) {
+        let len = last.saturating_sub(first);
+        if len == 0 {
+            return;
+        }
+        let mut pos = first;
+        let head = (8 - (pos & 7)) & 7;
+        if head > 0 {
+            let take = head.min(len);
+            let val = u32::from(data[pos / 8] >> (pos & 7));
+            self.write_nbits(val, take as u32);
+            pos += take;
+        }
+        if pos < last {
+            let rem_bits = last - pos;
+            let full_bytes = rem_bits / 8;
+            if full_bytes > 0 {
+                let start_byte = pos / 8;
+                self.write_bytes(&data[start_byte..start_byte + full_bytes]);
+                pos += full_bytes * 8;
+            }
+            let tail = last - pos;
+            if tail > 0 {
+                self.write_nbits(u32::from(data[pos / 8]), tail as u32);
+            }
         }
     }
 
@@ -108,6 +166,125 @@ pub fn read_messages(data: &[u8]) -> anyhow::Result<Vec<NetMessage>> {
         out.push(NetMessage { msg_type, payload });
     }
     Ok(out)
+}
+
+/// Stream a `CDemoPacket.data` blob, only allocating payloads for messages where `want(msg_type)` is true.
+pub fn for_each_message_filtered<W, F>(data: &[u8], want: W, mut f: F) -> anyhow::Result<()>
+where
+    W: FnMut(u32) -> bool,
+    F: FnMut(u32, Vec<u8>) -> anyhow::Result<()>,
+{
+    for_each_message_filtered_indexed(data, want, |_, msg_type, payload| f(msg_type, payload))
+}
+
+/// Stream a `CDemoPacket.data` blob with original message ordinals, skipping unwanted payloads without allocating.
+pub fn for_each_message_filtered_indexed<W, F>(
+    data: &[u8],
+    mut want: W,
+    mut f: F,
+) -> anyhow::Result<()>
+where
+    W: FnMut(u32) -> bool,
+    F: FnMut(usize, u32, Vec<u8>) -> anyhow::Result<()>,
+{
+    use parser::first_pass::read_bits::Bitreader;
+    let mut bitreader = Bitreader::new(data);
+    let mut discard = [0u8; 8192];
+    let mut ordinal = 0usize;
+    while bitreader.bits_remaining().unwrap_or(0) > 8 {
+        let msg_type = bitreader.read_u_bit_var()?;
+        let size = bitreader.read_varint()? as usize;
+        if want(msg_type) {
+            let payload = bitreader.read_n_bytes(size)?;
+            f(ordinal, msg_type, payload)?;
+        } else {
+            let mut left = size;
+            while left > 0 {
+                let chunk = left.min(discard.len());
+                bitreader.read_n_bytes_mut(chunk, &mut discard)?;
+                left -= chunk;
+            }
+        }
+        ordinal += 1;
+    }
+    Ok(())
+}
+
+/// Splice replacements for `SVC_PACKET_ENTITIES` (`msg_type == 55`) directly inside a bit-packed
+/// `CDemoPacket.data` stream, copying all other messages untouched without allocating payloads.
+pub fn splice_packet_entities<F>(
+    data: &[u8],
+    mut on_entity_msg: F,
+) -> anyhow::Result<Option<Vec<u8>>>
+where
+    F: FnMut(&[u8], bool) -> anyhow::Result<Option<Vec<u8>>>,
+{
+    use parser::first_pass::read_bits::Bitreader;
+    const SVC_PACKET_ENTITIES: u32 = 55;
+    let total_bits = data.len() * 8;
+    let mut bitreader = Bitreader::new(data);
+    let mut discard = [0u8; 8192];
+    let mut entity_msgs: Vec<(usize, usize, Vec<u8>)> = Vec::new();
+    let mut last_end_bit = 0usize;
+
+    while bitreader.bits_remaining().unwrap_or(0) > 8 {
+        let start_bit = total_bits - bitreader.bits_remaining().unwrap_or(0);
+        let msg_type = bitreader.read_u_bit_var()?;
+        let size = bitreader.read_varint()? as usize;
+        if msg_type == SVC_PACKET_ENTITIES {
+            let payload = bitreader.read_n_bytes(size)?;
+            let end_bit = total_bits - bitreader.bits_remaining().unwrap_or(0);
+            last_end_bit = end_bit;
+            entity_msgs.push((start_bit, end_bit, payload));
+        } else {
+            let mut left = size;
+            while left > 0 {
+                let chunk = left.min(discard.len());
+                bitreader.read_n_bytes_mut(chunk, &mut discard)?;
+                left -= chunk;
+            }
+            last_end_bit = total_bits - bitreader.bits_remaining().unwrap_or(0);
+        }
+    }
+
+    if entity_msgs.is_empty() {
+        return Ok(None);
+    }
+
+    let count = entity_msgs.len();
+    let mut any_changed = false;
+    let mut replacements: Vec<Option<Vec<u8>>> = Vec::with_capacity(count);
+    for (idx, (_, _, payload)) in entity_msgs.iter().enumerate() {
+        let rep = on_entity_msg(payload, idx + 1 == count)?;
+        if rep.is_some() {
+            any_changed = true;
+        }
+        replacements.push(rep);
+    }
+
+    if !any_changed {
+        return Ok(None);
+    }
+
+    let mut writer = BitWriter::with_capacity(data.len() + 256);
+    let mut cursor = 0usize;
+    for ((start_bit, end_bit, _), rep) in entity_msgs.into_iter().zip(replacements) {
+        if start_bit > cursor {
+            writer.write_bit_slice(data, cursor, start_bit);
+        }
+        if let Some(new_payload) = rep {
+            writer.write_u_bit_var(SVC_PACKET_ENTITIES);
+            writer.write_varint(new_payload.len() as u32);
+            writer.write_bytes(&new_payload);
+        } else {
+            writer.write_bit_slice(data, start_bit, end_bit);
+        }
+        cursor = end_bit;
+    }
+    if last_end_bit > cursor {
+        writer.write_bit_slice(data, cursor, last_end_bit);
+    }
+    Ok(Some(writer.finish()))
 }
 
 /// Rebuild a `CDemoPacket.data` blob from messages. Returns the bytes and how many bits
@@ -228,6 +405,170 @@ mod tests {
         let decoded = read_messages(&encoded).unwrap();
         assert_eq!(decoded.len(), messages.len());
         for (a, b) in decoded.iter().zip(&messages) {
+            assert_eq!(a.msg_type, b.msg_type);
+            assert_eq!(a.payload, b.payload);
+        }
+    }
+
+    #[test]
+    fn write_nbits_and_write_bytes_match_bit_by_bit_reference() {
+        fn ref_write_nbits(bytes: &mut Vec<u8>, current: &mut u32, bit_count: &mut u32, value: u32, n: u32) {
+            for i in 0..n {
+                let bit = (value >> i) & 1;
+                *current |= bit << *bit_count;
+                *bit_count += 1;
+                if *bit_count == 8 {
+                    bytes.push(*current as u8);
+                    *current = 0;
+                    *bit_count = 0;
+                }
+            }
+        }
+
+        for offset in 0..8u32 {
+            let mut fast = BitWriter::new();
+            let (mut rbytes, mut rcur, mut rcnt) = (Vec::new(), 0u32, 0u32);
+            if offset > 0 {
+                fast.write_nbits(0xA5, offset);
+                ref_write_nbits(&mut rbytes, &mut rcur, &mut rcnt, 0xA5, offset);
+            }
+            for &(val, n) in &[
+                (0u32, 0u32),
+                (1, 1),
+                (0xff, 3),
+                (0x12345, 17),
+                (0xDEAD_BEEF, 32),
+                (0x7, 4),
+            ] {
+                fast.write_nbits(val, n);
+                ref_write_nbits(&mut rbytes, &mut rcur, &mut rcnt, val, n);
+            }
+            let payload = [0x11u8, 0x22, 0x33, 0x44, 0x55];
+            fast.write_bytes(&payload);
+            for &b in &payload {
+                ref_write_nbits(&mut rbytes, &mut rcur, &mut rcnt, b as u32, 8);
+            }
+            fast.write_nbits(0x13, 5);
+            ref_write_nbits(&mut rbytes, &mut rcur, &mut rcnt, 0x13, 5);
+            if rcnt > 0 {
+                rbytes.push(rcur as u8);
+            }
+            assert_eq!(fast.finish(), rbytes, "mismatch at initial offset {offset}");
+        }
+    }
+
+    #[test]
+    fn write_bit_slice_matches_bit_by_bit_reference() {
+        let src = [0xD3u8, 0xA9, 0x5E, 0x17, 0xF0, 0x42, 0x99, 0x0C, 0xAB, 0xCD, 0xEF];
+        let total = src.len() * 8;
+        for prefix in [0u32, 1, 3, 7, 8] {
+            for first in [0usize, 1, 5, 8, 13, 24, 31] {
+                for len in [0usize, 1, 3, 7, 8, 9, 16, 23, 24, 33, 47] {
+                    if first + len > total {
+                        continue;
+                    }
+                    let mut fast = BitWriter::new();
+                    let mut slow = BitWriter::new();
+                    if prefix > 0 {
+                        fast.write_nbits(0xA5, prefix);
+                        slow.write_nbits(0xA5, prefix);
+                    }
+                    fast.write_bit_slice(&src, first, first + len);
+                    for pos in first..first + len {
+                        slow.write_nbits(((src[pos / 8] >> (pos % 8)) & 1) as u32, 1);
+                    }
+                    assert_eq!(
+                        fast.finish(),
+                        slow.finish(),
+                        "write_bit_slice mismatch prefix={prefix} first={first} len={len}"
+                    );
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn for_each_message_filtered_matches_read_messages() {
+        let messages = vec![
+            NetMessage {
+                msg_type: 55,
+                payload: vec![0xAA; 9000],
+            },
+            NetMessage {
+                msg_type: 207,
+                payload: vec![1, 2, 3, 4, 5],
+            },
+            NetMessage {
+                msg_type: 4,
+                payload: vec![0x11, 0x22],
+            },
+            NetMessage {
+                msg_type: 207,
+                payload: vec![9, 8, 7],
+            },
+        ];
+        let encoded = write_messages(&messages);
+        let all = read_messages(&encoded).unwrap();
+        let expected: Vec<(u32, Vec<u8>)> = all
+            .into_iter()
+            .filter(|m| m.msg_type == 207)
+            .map(|m| (m.msg_type, m.payload))
+            .collect();
+        let mut got = Vec::new();
+        for_each_message_filtered(&encoded, |t| t == 207, |t, p| {
+            got.push((t, p));
+            Ok(())
+        })
+        .unwrap();
+        assert_eq!(got, expected);
+    }
+
+    #[test]
+    fn splice_packet_entities_matches_read_write_messages() {
+        let messages = vec![
+            NetMessage {
+                msg_type: 4,
+                payload: vec![1, 2, 3],
+            },
+            NetMessage {
+                msg_type: 55,
+                payload: vec![0xAA; 17],
+            },
+            NetMessage {
+                msg_type: 207,
+                payload: vec![7, 8, 9, 10],
+            },
+            NetMessage {
+                msg_type: 55,
+                payload: vec![0xBB; 31],
+            },
+            NetMessage {
+                msg_type: 9,
+                payload: vec![0x55],
+            },
+        ];
+        let encoded = write_messages(&messages);
+        let unchanged = splice_packet_entities(&encoded, |_, _| Ok(None)).unwrap();
+        assert!(unchanged.is_none());
+
+        let spliced = splice_packet_entities(&encoded, |payload, is_last| {
+            if is_last {
+                Ok(Some(vec![0xCC, 0xDD, 0xEE]))
+            } else {
+                assert_eq!(payload, vec![0xAA; 17].as_slice());
+                Ok(None)
+            }
+        })
+        .unwrap()
+        .unwrap();
+
+        let mut expected_msgs = messages.clone();
+        expected_msgs[3].payload = vec![0xCC, 0xDD, 0xEE];
+        let (expected_bytes, bits) = write_messages_with_bits(&expected_msgs);
+        assert!(streams_match(&spliced, &expected_bytes, bits));
+        let decoded = read_messages(&spliced).unwrap();
+        assert_eq!(decoded.len(), expected_msgs.len());
+        for (a, b) in decoded.iter().zip(&expected_msgs) {
             assert_eq!(a.msg_type, b.msg_type);
             assert_eq!(a.payload, b.payload);
         }

@@ -74,9 +74,7 @@ fn process_grouped_collections(
 
     // Process each group with a single bulk write
     for ((collection_type, folder), collections) in grouped_collections {
-        let output_dir = config.paths.parser_output.join("KillCollectionMaster");
-        let master_name = format!("{}_{}_Master.csv", collection_type, folder);
-        let master_path = output_dir.join(master_name);
+        let master_path = config::storage::database_path(&config.paths.parser_output, &collection_type, &folder);
 
         let master_writer =
             MasterWriter::new(&master_path.to_string_lossy(), &collection_type, &folder)?;
@@ -98,11 +96,7 @@ fn process_grouped_collections(
         master_writer.write_master_csv(&collections, Some(&lock))?;
 
         // Track the updated DuckDB file
-        let duckdb_path = output_dir.join(format!(
-            "{}_{}.duckdb",
-            collection_type.to_uppercase(),
-            folder
-        ));
+        let duckdb_path = config::storage::database_path(&config.paths.parser_output, &collection_type, &folder);
         if duckdb_path.exists() {
             updated_duckdb_files.insert(duckdb_path);
         }
@@ -162,7 +156,7 @@ pub fn recalculate_duckdb_metadata(
         let lock = Arc::clone(entry.value());
         let _guard = lock.lock().unwrap();
 
-        let writer = DuckDBWriter::new(duckdb_path.to_str().unwrap(), collection_type, folder);
+        let writer = DuckDBWriter::new(duckdb_path.to_str().unwrap(), &collection_type, &folder);
 
         match writer.recalculate_metadata() {
             Ok(_) => {
@@ -195,11 +189,10 @@ pub fn recalculate_duckdb_metadata(
 ///
 /// Collection types are fixed tokens without underscores, while source-folder names may contain
 /// any number of them. Splitting at the first underscore preserves the complete folder identity.
-fn duckdb_identity(path: &Path) -> Option<(&str, &str)> {
-    let filename = path.file_name()?.to_str()?;
-    let stem = filename.strip_suffix(".duckdb")?;
-    let (collection_type, folder) = stem.split_once('_')?;
-    (!collection_type.is_empty() && !folder.is_empty()).then_some((collection_type, folder))
+fn duckdb_identity(path: &Path) -> Option<(String, String)> {
+    if path.extension()?.to_str()? != "duckdb" { return None; }
+    let (kind, folder) = config::storage::database_identity(path)?;
+    (!kind.is_empty() && !folder.is_empty()).then_some((kind, folder))
 }
 
 /// Add batch collections to the RAM buffer instead of writing to DuckDB immediately
@@ -273,9 +266,7 @@ pub fn write_buffered_collections_to_duckdb(
 
     // Write each group to DuckDB
     for ((collection_type, folder), collections) in grouped_collections {
-        let output_dir = config.paths.parser_output.join("KillCollectionMaster");
-        let master_name = format!("{}_{}_Master.csv", collection_type, folder);
-        let master_path = output_dir.join(master_name);
+        let master_path = config::storage::database_path(&config.paths.parser_output, &collection_type, &folder);
 
         let master_writer =
             MasterWriter::new(&master_path.to_string_lossy(), &collection_type, &folder)?;
@@ -298,27 +289,19 @@ pub fn write_buffered_collections_to_duckdb(
             .get(&(collection_type.clone(), folder.clone()))
             .map(Vec::as_slice)
             .unwrap_or(&[]);
-        master_writer.write_master_csv_with_sources(&collections, sources, Some(&lock))?;
+        let assets = grouped_assets
+            .remove(&(collection_type.clone(), folder.clone()))
+            .unwrap_or_default();
+        master_writer.write_collections_with_assets(&collections, sources, &assets, Some(&lock))?;
 
         // The collection transaction above is already durable. Register its database before any
         // later fallible work so finalization still recalculates it if asset registration or a
         // subsequent database group fails.
-        let duckdb_path = output_dir.join(format!(
-            "{}_{}.duckdb",
-            collection_type.to_uppercase(),
-            folder
-        ));
+        let duckdb_path = config::storage::database_path(&config.paths.parser_output, &collection_type, &folder);
         touched_duckdb_files
             .lock()
             .expect("touched DuckDB set poisoned")
             .insert(duckdb_path);
-
-        // Record which tick-data files were written for this group, into the same database
-        // and under the same lock.
-        if let Some(assets) = grouped_assets.remove(&(collection_type.clone(), folder.clone())) {
-            println!("  Recording {} tick assets...", assets.len());
-            master_writer.write_tick_assets(&assets, Some(&lock))?;
-        }
 
         groups_processed += 1;
         if let Some(callback) = progress_callback {
@@ -338,6 +321,7 @@ pub fn write_buffered_assets_to_duckdb(
     master_file_lock: &Arc<DashMap<PathBuf, Arc<Mutex<()>>>>,
     progress_callback: Option<&dyn Fn(usize, usize)>,
 ) -> Result<()> {
+    let grouped_collections = buffer.get_grouped_collections();
     let mut grouped_assets = buffer.get_grouped_assets();
     let mut groups: HashSet<(String, String)> = grouped_assets.keys().cloned().collect();
     groups.extend(grouped_demo_sources.keys().cloned());
@@ -350,8 +334,7 @@ pub fn write_buffered_assets_to_duckdb(
 
     let total_groups = groups.len();
     for (index, (collection_type, folder)) in groups.into_iter().enumerate() {
-        let output_dir = config.paths.parser_output.join("KillCollectionMaster");
-        let master_path = output_dir.join(format!("{}_{}_Master.csv", collection_type, folder));
+        let master_path = config::storage::database_path(&config.paths.parser_output, &collection_type, &folder);
         let master_writer =
             MasterWriter::new(&master_path.to_string_lossy(), &collection_type, &folder)?;
         let entry = master_file_lock
@@ -372,7 +355,9 @@ pub fn write_buffered_assets_to_duckdb(
             sources.len(),
             assets.len()
         );
-        master_writer.repair_catalog_assets(sources, &assets, Some(&lock))?;
+        let timelines: Vec<_> = grouped_collections.get(&(collection_type.clone(), folder.clone())).into_iter().flatten()
+            .filter(|c| assets.iter().any(|a| a.format == interface::models::tick_asset::AssetFormat::Dem && a.format_version == crate::round_replay::LOCAL_DEM_VERSION && a.collection_num == c.collection_num && crate::normalized_demo_identity(&a.demo_name) == crate::normalized_demo_identity(&c.demo_name))).cloned().collect();
+        master_writer.repair_catalog_assets_with_timeline(sources, &assets, &timelines, Some(&lock))?;
         if let Some(callback) = progress_callback {
             callback(index + 1, total_groups);
         }
@@ -387,7 +372,7 @@ mod tests {
     #[test]
     fn duckdb_identity_preserves_underscores_in_folder() {
         let path = Path::new(r"C:\output\KillCollectionMaster\ACE_2024_01.duckdb");
-        assert_eq!(duckdb_identity(path), Some(("ACE", "2024_01")));
+        assert_eq!(duckdb_identity(path), Some(("ACE".into(), "2024_01".into())));
     }
 
     #[test]

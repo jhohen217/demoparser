@@ -8,8 +8,9 @@ mod frame;
 mod index;
 
 use anyhow::{Context, Result};
-use csgoproto::{CDemoFullPacket, CDemoPacket, CMsgTeFireBullets, CsgoUserCmdPb,
-                CsvcMsgUserCommands};
+use csgoproto::{
+    CDemoFullPacket, CDemoPacket, CMsgTeFireBullets, CsgoUserCmdPb, CsvcMsgUserCommands,
+};
 use frame::{CMD_FULL_PACKET, CMD_PACKET, CMD_SIGNON_PACKET};
 use index::DemoIndex;
 use prost::Message;
@@ -22,8 +23,14 @@ const GE_FIRE_BULLETS: u32 = 452;
 const IN_ATTACK: u64 = 1;
 const IN_JUMP: u64 = 2;
 
-fn decode(path: &Path, pawn: i32, first: i32, last: i32,
-          button: &str, mask: u64) -> Result<serde_json::Value> {
+fn decode(
+    path: &Path,
+    pawn: i32,
+    first: i32,
+    last: i32,
+    button: &str,
+    mask: u64,
+) -> Result<serde_json::Value> {
     let demo = std::fs::read(path)?;
     let index = DemoIndex::build(&demo)?;
     let mut baselines: BTreeMap<i32, CsgoUserCmdPb> = BTreeMap::new();
@@ -32,7 +39,8 @@ fn decode(path: &Path, pawn: i32, first: i32, last: i32,
     let mut failed_delta = 0;
     let mut unbased = 0;
     for frame in &index.frames {
-        if frame.cmd != CMD_PACKET && frame.cmd != CMD_SIGNON_PACKET && frame.cmd != CMD_FULL_PACKET {
+        if frame.cmd != CMD_PACKET && frame.cmd != CMD_SIGNON_PACKET && frame.cmd != CMD_FULL_PACKET
+        {
             continue;
         }
         if frame.tick() > last {
@@ -86,8 +94,9 @@ fn decode(path: &Path, pawn: i32, first: i32, last: i32,
                     continue;
                 };
                 if let Some(data) = delta {
-                    next = next.as_ref().and_then(|base|
-                        parser::second_pass::usercmd_delta::apply_delta(base, data.as_ref()));
+                    next = next.as_ref().and_then(|base| {
+                        parser::second_pass::usercmd_delta::apply_delta(base, data.as_ref())
+                    });
                 }
                 let Some(decoded) = next else {
                     failed_delta += 1;
@@ -102,14 +111,22 @@ fn decode(path: &Path, pawn: i32, first: i32, last: i32,
                 if (pawn >= 0 && actual_pawn != pawn) || frame.tick() < first {
                     continue;
                 }
-                let held = base.buttons_pb.as_ref().is_some_and(|b| b.buttonstate1() & mask != 0);
-                let steps = base.subtick_moves.iter().filter(|s| s.button() & mask != 0)
-                    .map(|s| json!({"pressed": s.pressed, "when": s.when,
+                let held = base
+                    .buttons_pb
+                    .as_ref()
+                    .is_some_and(|b| b.buttonstate1() & mask != 0);
+                let steps = base
+                    .subtick_moves
+                    .iter()
+                    .filter(|s| s.button() & mask != 0)
+                    .map(|s| {
+                        json!({"pressed": s.pressed, "when": s.when,
                                     "button": s.button(),
                                     "analog_forward_delta": s.analog_forward_delta,
                                     "analog_left_delta": s.analog_left_delta,
                                     "pitch_delta": s.pitch_delta,
-                                    "yaw_delta": s.yaw_delta}))
+                                    "yaw_delta": s.yaw_delta})
+                    })
                     .collect::<Vec<_>>();
                 let mut row = json!({"demo_tick": frame.tick(), "slot": slot,
                                      "pawn": actual_pawn, "client_tick": base.client_tick,
@@ -123,11 +140,13 @@ fn decode(path: &Path, pawn: i32, first: i32, last: i32,
             }
         }
     }
-    Ok(json!({"source": path, "pawn": pawn, "first": first, "last": last,
+    Ok(
+        json!({"source": path, "pawn": pawn, "first": first, "last": last,
               "button": button, "button_mask": mask,
               "failed_delta_commands_before_or_within_window": failed_delta,
               "unbased_commands_before_or_within_window": unbased,
-              "commands": rows, "discharges": discharges}))
+              "commands": rows, "discharges": discharges}),
+    )
 }
 
 fn main() -> Result<()> {

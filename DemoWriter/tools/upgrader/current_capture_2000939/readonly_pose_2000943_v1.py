@@ -542,7 +542,7 @@ class OwnedReader:
 
     def animation_state(self, actor):
         formats=dict(m_nAnimationAlgorithm='I',m_nSecondarySkeletonMasterCount='i',m_hSequence='I',
-                     m_flSeqStartTime='f',m_flSeqFixedCycle='f',m_flPlaybackRate='f',
+                     m_flSeqStartTime='f',m_flSeqFixedCycle='f',m_flPlaybackRate='f',m_nAnimLoopMode='i',
                      m_nSerializePoseRecipeVersionAG2='i',m_nServerGraphInstanceIteration='i',
                      m_nServerSerializationContextIteration='i')
         if not hasattr(self,'_animation_offsets'):

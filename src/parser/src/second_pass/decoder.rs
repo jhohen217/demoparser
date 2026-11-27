@@ -246,7 +246,33 @@ pub struct QuantalizedFloat {
     no_scale: bool,
 }
 
+/// Read-only effective encoding parameters after the decoder's flag/bound setup.
+/// These are not the unadjusted sendtable bounds, and cannot mutate a quantizer.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct QuantizedFloatEncodingLayout {
+    pub low: f32,
+    pub high: f32,
+    pub high_low_mul: f32,
+    pub bit_count: u32,
+    pub round_down: bool,
+    pub round_up: bool,
+    pub encode_zero: bool,
+    pub no_scale: bool,
+}
+
 impl QuantalizedFloat {
+    pub fn encoding_layout(&self) -> QuantizedFloatEncodingLayout {
+        QuantizedFloatEncodingLayout {
+            low: self.low,
+            high: self.high,
+            high_low_mul: self.high_low_mul,
+            bit_count: self.bit_count,
+            round_down: self.flags & QFF_ROUNDDOWN != 0,
+            round_up: self.flags & QFF_ROUNDUP != 0,
+            encode_zero: self.flags & QFF_ENCODE_ZERO != 0,
+            no_scale: self.no_scale,
+        }
+    }
     // More or less directly translated from here:
     // https://github.com/dotabuff/manta/blob/09a1d60ef77f68eef84b79e9ca519caf76a1f291/quantizedfloat.go
     fn validate_flags(&mut self) {

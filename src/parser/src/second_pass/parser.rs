@@ -58,6 +58,8 @@ pub struct SecondPassOutput {
     pub model_transforms: Vec<crate::second_pass::model_transforms::ModelTransformSnapshot>,
     pub audio_events: Vec<AudioEvent>,
     pub smoke_voxels: Vec<SmokeVoxelTrack>,
+    pub infernos: Vec<crate::second_pass::infernos::InfernoPatchRecord>,
+    pub utility: crate::second_pass::utility::UtilityData,
     pub df: AHashMap<u32, PropColumn>,
     pub game_events: Vec<GameEvent>,
     pub skins: Vec<EconItem>,
@@ -80,6 +82,10 @@ pub struct SecondPassOutput {
     pub df_per_player: AHashMap<u64, AHashMap<u32, PropColumn>>,
     pub entities: Vec<Option<Entity>>,
     pub last_tick: i32,
+    /// Discovery-only world-entity audit. Empty unless the capture was requested.
+    pub world_entity_audit: crate::second_pass::world_entity_audit::WorldEntityAuditReport,
+    /// Door, breakable and mover lifecycle. Empty unless the lane was requested.
+    pub world_entities: Vec<crate::second_pass::world_entities::WorldEntityDelta>,
 }
 impl<'a> SecondPassParser<'a> {
     pub fn start(&mut self, demo_bytes: &'a [u8]) -> Result<(), DemoParserError> {
@@ -123,7 +129,9 @@ impl<'a> SecondPassParser<'a> {
                 DemSignonPacket => self.parse_packet(&bytes, &mut buf2),
                 DemStringTables => {
                     let tables = CDemoStringTables::decode(bytes).map_err(|_| DemoParserError::MalformedMessage)?;
-                    self.parse_full_packet_stringtables(&CDemoFullPacket { string_table: Some(tables), ..Default::default() });
+                    self.parse_full_packet_stringtables(&CDemoFullPacket {
+                        string_table: Some(tables), ..Default::default()
+                    });
                     Ok(())
                 }
                 DemPacket => {
@@ -204,6 +212,8 @@ impl<'a> SecondPassParser<'a> {
             self.ag2_recipes.flush_tick(self.tick);
             self.model_transforms.flush_tick(self.tick);
             self.smoke_voxels.flush_tick(self.tick);
+            self.infernos.flush_tick(self.tick);
+            self.world_entities.flush_tick(self.tick);
         }
         self.tick = tick;
 
@@ -372,8 +382,7 @@ impl<'a> SecondPassParser<'a> {
         let Some(base) = user_cmd.base.as_ref() else {
             return;
         };
-        let entity_id = base.pawn_entity_handle() & 0x7ff;
-        let Some(Some(ent)) = self.entities.get_mut(entity_id as usize) else {
+        let Some(ent) = user_cmd_pawn(&mut self.entities, base.pawn_entity_handle) else {
             return;
         };
 
@@ -421,11 +430,7 @@ impl<'a> SecondPassParser<'a> {
             ent.props.insert(USERCMD_VIEWANGLE_Y, Variant::F32(viewangles.y()));
             ent.props.insert(USERCMD_VIEWANGLE_Z, Variant::F32(viewangles.z()));
         }
-        if let Some(buttons_pb) = base.buttons_pb.as_ref() {
-            ent.props.insert(USERCMD_BUTTONSTATE_1, Variant::U64(buttons_pb.buttonstate1()));
-            ent.props.insert(USERCMD_BUTTONSTATE_2, Variant::U64(buttons_pb.buttonstate2()));
-            ent.props.insert(USERCMD_BUTTONSTATE_3, Variant::U64(buttons_pb.buttonstate3()));
-        }
+        apply_button_state_observation(&mut ent.props, base.buttons_pb.as_ref());
         ent.props
             .insert(USERCMD_CONSUMED_SERVER_ANGLE_CHANGES, Variant::U32(base.consumed_server_angle_changes()));
     }
@@ -508,5 +513,63 @@ impl<'a> SecondPassParser<'a> {
     pub fn parse_user_command_cmd(&mut self, _data: &[u8]) -> Result<(), DemoParserError> {
         // Only in pov demos. Maybe implement sometime. Includes buttons etc.
         Ok(())
+    }
+}
+
+/// Retains the existing index-based lookup; this does not establish serial/life freshness.
+fn user_cmd_pawn(entities: &mut [Option<Entity>], handle: Option<u32>) -> Option<&mut Entity> {
+    entities.get_mut((handle? & 0x7ff) as usize)?.as_mut()
+}
+
+/// Applies already merged optional state. Inherited Some is known decoded state;
+/// absent fields must not leave a stale property or turn into observed zero.
+fn apply_button_state_observation(props: &mut AHashMap<u32, Variant>, buttons: Option<&csgoproto::CInButtonStatePb>) {
+    for (id, mask) in [
+        (USERCMD_BUTTONSTATE_1, buttons.and_then(|b| b.buttonstate1)),
+        (USERCMD_BUTTONSTATE_2, buttons.and_then(|b| b.buttonstate2)),
+        (USERCMD_BUTTONSTATE_3, buttons.and_then(|b| b.buttonstate3)),
+    ] {
+        if let Some(mask) = mask { props.insert(id, Variant::U64(mask)); }
+        else { props.remove(&id); }
+    }
+}
+
+#[cfg(test)]
+mod input_presence_tests {
+    use super::*;
+    #[test]
+    fn input_presence_preserves_zero_and_clears_absent_fields_and_payload() {
+        let mut props = AHashMap::from([(USERCMD_BUTTONSTATE_1, Variant::U64(1)), (USERCMD_BUTTONSTATE_2, Variant::U64(2))]);
+        apply_button_state_observation(&mut props, Some(&csgoproto::CInButtonStatePb { buttonstate1: Some(0), ..Default::default() }));
+        assert_eq!(props.get(&USERCMD_BUTTONSTATE_1), Some(&Variant::U64(0)));
+        assert!(!props.contains_key(&USERCMD_BUTTONSTATE_2));
+        apply_button_state_observation(&mut props, Some(&Default::default()));
+        assert!(!props.contains_key(&USERCMD_BUTTONSTATE_1));
+        props.insert(USERCMD_BUTTONSTATE_1, Variant::U64(1));
+        apply_button_state_observation(&mut props, None);
+        assert!(!props.contains_key(&USERCMD_BUTTONSTATE_1));
+    }
+    #[test]
+    fn input_presence_routes_only_present_handles_to_the_selected_entity() {
+        fn entity(index: i32) -> Entity {
+            Entity { cls_id: 0, entity_id: index, serial: 0, props: AHashMap::new(),
+                entity_type: crate::second_pass::entities::EntityType::Normal, pvs_state: None }
+        }
+        let mut entities = vec![Some(entity(0)), Some(entity(1)), None];
+        entities[0].as_mut().unwrap().props.insert(USERCMD_BUTTONSTATE_1, Variant::U64(9));
+        let observed = csgoproto::CInButtonStatePb { buttonstate1: Some(0), ..Default::default() };
+        assert!(user_cmd_pawn(&mut entities, None).is_none());
+        assert!(user_cmd_pawn(&mut entities, Some(2)).is_none());
+        assert!(user_cmd_pawn(&mut entities, Some(3)).is_none());
+        apply_button_state_observation(&mut user_cmd_pawn(&mut entities, Some(1)).unwrap().props, Some(&observed));
+        assert_eq!(entities[0].as_ref().unwrap().props.get(&USERCMD_BUTTONSTATE_1), Some(&Variant::U64(9)));
+        assert_eq!(entities[1].as_ref().unwrap().props.get(&USERCMD_BUTTONSTATE_1), Some(&Variant::U64(0)));
+        // A replacement slot starts without synthetic state; routing uses the current slot.
+        // Serial validation and stale merged handles are outside this presence contract.
+        entities[1] = Some(entity(1));
+        assert!(!user_cmd_pawn(&mut entities, Some(1)).unwrap().props.contains_key(&USERCMD_BUTTONSTATE_1));
+        apply_button_state_observation(&mut user_cmd_pawn(&mut entities, Some(1)).unwrap().props, Some(&observed));
+        apply_button_state_observation(&mut user_cmd_pawn(&mut entities, Some(1)).unwrap().props, None);
+        assert!(!entities[1].as_ref().unwrap().props.contains_key(&USERCMD_BUTTONSTATE_1));
     }
 }

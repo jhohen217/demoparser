@@ -12,8 +12,11 @@ fn number(raw: &str) -> Result<u64> {
 }
 
 fn new_output(path: &Path, bytes: &[u8]) -> Result<()> {
-    let mut file = std::fs::OpenOptions::new().write(true).create_new(true)
-        .open(path).with_context(|| format!("create {}", path.display()))?;
+    let mut file = std::fs::OpenOptions::new()
+        .write(true)
+        .create_new(true)
+        .open(path)
+        .with_context(|| format!("create {}", path.display()))?;
     file.write_all(bytes)?;
     Ok(())
 }

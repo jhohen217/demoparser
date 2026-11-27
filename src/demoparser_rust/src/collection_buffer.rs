@@ -72,6 +72,39 @@ impl CollectionBuffer {
         self.assets.insert(key, assets);
     }
 
+    /// Merge verified DEM assets after replay processing, preserving the S2R row for the
+    /// same collection. Each (collection, format) still has exactly one current asset.
+    pub fn merge_assets(&self, assets: impl IntoIterator<Item = TickAsset>) {
+        for asset in assets {
+            let key = (
+                asset.collection_type.clone(),
+                asset.folder.clone(),
+                normalize_demo_name(&asset.demo_name),
+                asset.collection_num as u32,
+            );
+            let mut entry = self.assets.entry(key).or_default();
+            entry.retain(|existing| existing.format != asset.format);
+            entry.push(asset);
+        }
+    }
+
+    /// Verify all requested replay references before catalog commit and source cleanup.
+    pub fn validate_required_replays(&self, required: impl Fn(&str) -> bool) -> anyhow::Result<()> {
+        use interface::models::tick_asset::{AssetFormat, AssetStatus};
+        for entry in self.collections.iter() {
+            if !required(&entry.collection.collection_type) { continue; }
+            let complete = self.assets.get(entry.key()).is_some_and(|assets| {
+                assets.iter().any(|asset| asset.format == AssetFormat::S2r
+                    && asset.status == AssetStatus::Complete
+                    && asset.size_bytes > 0 && !asset.checksum.is_empty())
+            });
+            if !complete {
+                anyhow::bail!("required replay is missing or unverified for {:?}; source cleanup is prohibited", entry.key());
+            }
+        }
+        Ok(())
+    }
+
     /// All recorded assets grouped by (collection_type, folder), matching the grouping used
     /// to write collections so both can be flushed to the same database file.
     pub fn get_grouped_assets(&self) -> HashMap<(String, String), Vec<TickAsset>> {
@@ -354,6 +387,27 @@ mod tests {
             source_path: None,
             source_bytes: None,
         }
+    }
+
+    #[test]
+    fn required_replays_reject_missing_failed_empty_and_wrong_collection_assets() {
+        use interface::models::tick_asset::AssetStatus;
+        let buffer = CollectionBuffer::new();
+        buffer.add_collection(create_test_collection("demo1.dem", 5, 1));
+        assert!(buffer.validate_required_replays(|_| true).is_err());
+        assert!(buffer.validate_required_replays(|_| false).is_ok());
+        buffer.record_assets(vec![test_asset(2, AssetFormat::S2r)]);
+        assert!(buffer.validate_required_replays(|_| true).is_err());
+        let mut asset = test_asset(1, AssetFormat::S2r);
+        asset.status = AssetStatus::Failed;
+        buffer.record_assets(vec![asset.clone()]);
+        assert!(buffer.validate_required_replays(|_| true).is_err());
+        asset.status = AssetStatus::Complete;
+        asset.size_bytes = 0;
+        buffer.record_assets(vec![asset]);
+        assert!(buffer.validate_required_replays(|_| true).is_err());
+        buffer.record_assets(vec![test_asset(1, AssetFormat::S2r)]);
+        assert!(buffer.validate_required_replays(|_| true).is_ok());
     }
 
     #[test]

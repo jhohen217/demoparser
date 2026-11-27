@@ -53,6 +53,18 @@ pub struct Kill {
     pub thru_smoke: bool,
     /// Whether the kill was a no-scope
     pub no_scope: bool,
+    /// Optional airborne state at the death event (not necessarily at shot launch).
+    #[serde(default)]
+    pub attacker_airborne: Option<bool>,
+    #[serde(default)]
+    pub victim_airborne: Option<bool>,
+    /// Raw number of penetrated surfaces; absent on legacy boolean events.
+    #[serde(default)]
+    pub penetration_count: Option<u32>,
+    /// Same bit positions as parser::second_pass::kill_modifiers; absent bits
+    /// distinguish unavailable flags from the legacy boolean defaults above.
+    #[serde(default)]
+    pub modifier_known_flags: u8,
     /// Round number
     pub round: i32,
     /// Round start tick
@@ -134,6 +146,10 @@ impl Kill {
             attacker_blind,
             thru_smoke,
             no_scope,
+            attacker_airborne: None,
+            victim_airborne: None,
+            penetration_count: None,
+            modifier_known_flags: 0x1f,
             round,
             round_start_tick,
             round_end_tick,

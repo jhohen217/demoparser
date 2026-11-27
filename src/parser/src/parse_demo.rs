@@ -8,6 +8,8 @@ use crate::first_pass::prop_controller::{
 use crate::first_pass::read_bits::DemoParserError;
 use crate::second_pass::audio::AudioEvent;
 use crate::second_pass::smoke_voxels::SmokeVoxelTrack;
+use crate::second_pass::world_entities::WorldEntityDelta;
+use crate::second_pass::world_entity_audit::WorldEntityAuditReport;
 use crate::second_pass::collect_data::ProjectileRecord;
 use crate::second_pass::game_events::{EventField, GameEvent};
 use crate::second_pass::parser::SecondPassOutput;
@@ -120,14 +122,23 @@ fn rebuild_velocity_columns(df: &mut AHashMap<u32, PropColumn>) {
 
 #[derive(Debug)]
 pub struct DemoOutput {
+    /// Full AG2 asset/task lookup table snapshots captured in source-message order.
     pub anim_context_snapshots: Vec<crate::first_pass::anim_context::AnimContextSnapshot>,
+    /// Networked AG2 task-recipe snapshots, independent of opaque DEM_AnimationData records.
     pub ag2_recipes: Vec<crate::second_pass::ag2_recipes::Ag2RecipeSnapshot>,
+    /// Networked model-root placement inputs, paired with pawn entity serials.
     pub model_transforms: Vec<crate::second_pass::model_transforms::ModelTransformSnapshot>,
     /// Raw Source 2 audio transport records. Only populated by the
     /// projectile/event parser lane, then globally sorted by source position.
     pub audio_events: Vec<AudioEvent>,
     /// Tick-ordered network payloads for every smoke entity lifetime.
     pub smoke_voxels: Vec<SmokeVoxelTrack>,
+    pub infernos: Vec<crate::second_pass::infernos::InfernoPatchRecord>,
+    pub utility: crate::second_pass::utility::UtilityData,
+    /// Discovery-only world-entity audit. Empty unless the capture was requested.
+    pub world_entity_audit: WorldEntityAuditReport,
+    /// Door, breakable and mover lifecycle. Empty unless the lane was requested.
+    pub world_entities: Vec<WorldEntityDelta>,
     pub df: AHashMap<u32, PropColumn>,
     pub game_events: Vec<GameEvent>,
     pub skins: Vec<EconItem>,
@@ -170,7 +181,8 @@ impl<'a> Parser<'a> {
             capture_animation_recipes: true,
         }
     }
-    /// Event-only consumers can disable the lossless animation capture lane.
+    /// Event-only consumers can omit the animation lane while retaining entity decoding.
+    /// Replay consumers keep the existing lossless capture by default.
     pub fn with_animation_recipes(mut self, enabled: bool) -> Self {
         self.capture_animation_recipes = enabled;
         self
@@ -491,6 +503,10 @@ impl<'a> Parser<'a> {
                 model_transforms: output.model_transforms,
                 audio_events: output.audio_events,
                 smoke_voxels: output.smoke_voxels,
+                infernos: output.infernos,
+                utility: output.utility,
+                world_entity_audit: output.world_entity_audit,
+                world_entities: output.world_entities,
                 prop_controller,
                 chat_messages: output.chat_messages,
                 item_drops: output.item_drops,
@@ -526,6 +542,10 @@ impl<'a> Parser<'a> {
         let mut voice_data = Vec::new();
         let mut audio_events = Vec::new();
         let mut smoke_voxels = Vec::new();
+        let mut infernos = Vec::new();
+        let mut utility = crate::second_pass::utility::UtilityData::default();
+        let mut world_entity_audit = WorldEntityAuditReport::default();
+        let mut world_entities: Vec<WorldEntityDelta> = Vec::new();
         let mut ag2_recipes = Vec::new();
         let mut model_transforms = Vec::new();
         let anim_context_snapshots = first_pass_output.anim_context_snapshots;
@@ -557,14 +577,41 @@ impl<'a> Parser<'a> {
             voice_data.extend(output.voice_data);
             audio_events.extend(output.audio_events);
             smoke_voxels.extend(output.smoke_voxels);
+            infernos.extend(output.infernos);
+            utility.captured |= output.utility.captured;
+            utility.records.extend(output.utility.records);
+            crate::second_pass::world_entity_audit::merge(&mut world_entity_audit, output.world_entity_audit);
+            crate::second_pass::world_entities::merge(&mut world_entities, output.world_entities);
             ag2_recipes.extend(output.ag2_recipes);
             model_transforms.extend(output.model_transforms);
         }
 
         audio_events.sort_by_key(AudioEvent::sort_key);
+        utility.records.sort_by_key(|r| (r.frame_offset, r.message_index, r.sequence));
+        utility.records.dedup();
+        // Slices are merged in pointer order, but a world-entity timeline is only readable
+        // in tick order, and a full-packet worker can re-observe a tick another already saw.
+        world_entity_audit.changes.sort_by(|left, right| {
+            (left.tick, left.entity_id, &left.field).cmp(&(right.tick, right.entity_id, &right.field))
+        });
+        world_entity_audit.changes.dedup();
+        world_entity_audit.lifecycle.sort_by(|left, right| {
+            (left.tick, left.entity_id, left.transition).cmp(&(right.tick, right.entity_id, right.transition))
+        });
+        world_entity_audit.lifecycle.dedup();
         audio_events.dedup_by_key(|event| event.sort_key());
         smoke_voxels.sort_by_key(|track| (track.start_tick, track.entity_id, track.life_index));
         smoke_voxels.dedup();
+        // A full-packet worker sees a still-live entity as a new baseline. Collapse that
+        // segment-local start to the earliest observed start of the same network lifetime.
+        let mut inferno_starts = std::collections::BTreeMap::new();
+        for row in &infernos {
+            let start = inferno_starts.entry((row.entity_id, row.serial)).or_insert(row.start_tick);
+            *start = (*start).min(row.start_tick);
+        }
+        for row in &mut infernos { row.start_tick = inferno_starts[&(row.entity_id, row.serial)]; }
+        infernos.sort_by_key(|r| (r.tick, r.entity_id, r.serial, r.index));
+        infernos.dedup();
 
         let all_dfs_combined = self.combine_dfs(dfs, false);
         // Chunk starts can overlap at full packets. A stable sort and exact
@@ -602,6 +649,10 @@ impl<'a> Parser<'a> {
             model_transforms,
             audio_events,
             smoke_voxels,
+            infernos,
+            utility,
+            world_entity_audit,
+            world_entities,
             prop_controller: prop_controller,
             chat_messages,
             item_drops,

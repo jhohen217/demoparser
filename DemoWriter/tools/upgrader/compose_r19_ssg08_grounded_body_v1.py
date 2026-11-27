@@ -114,7 +114,7 @@ def gait_path(name, category):
 
 
 def make_recipe(mapping, context, clock, bank, weight_by_clip, phase, layers, aim, *,
-                lateral_turn=None, shoot_clock=None, switch_layers=None):
+                lateral_turn=None, shoot_clock=None, switch_layers=None, switch_snap=0):
     """Build sample, blend, AimCS and weapon snap tasks in dependency order."""
     tasks = []
 
@@ -155,7 +155,9 @@ def make_recipe(mapping, context, clock, bank, weight_by_clip, phase, layers, ai
         return root
 
     if lateral_turn is not None:
-        require(layers["plant"] is None and bank == "rifle", "A lateral plant needs an exclusive standing rifle branch")
+        require(layers["plant"] is None and
+                (bank == "rifle" or (bank == "knife" and switch_layers is not None)),
+                "A standing plant needs an exclusive locomotion branch")
         entry, exit_weight = lateral_turn["entry_weight"], lateral_turn["exit_weight"]
         if entry is not None:
             prior = lateral_turn.get("previous_exit")
@@ -208,7 +210,7 @@ def make_recipe(mapping, context, clock, bank, weight_by_clip, phase, layers, ai
                     "The validated SSG 08 shot needs a lateral plant without another action layer")
             upper = blend(8,upper,sample(SHOOT,shoot_clock),255,upper_mask=True)
     attached = add(14,(upper,),aim)
-    add(5,(attached,),((int(switch_layers is None),2),))
+    add(5,(attached,),((1 if switch_layers is None else switch_snap,2),))
     count_bits = len(tasks).bit_length()
     topology = [(count_bits,4),(len(tasks),count_bits)]
     payload = [(clock,32)]

@@ -1,10 +1,340 @@
 //! Compact observed-positive minima; snapshots never reset original chronology.
+use crate::boundary::{
+    filter_ordered_entries_for_class, scan_ordered_entity_lifecycle_and_packets, OrderedEntry,
+};
 use crate::{bitwriter, frame::*, index::DemoIndex, recorded_usercmd::decode_recorded_usercmd};
-use anyhow::{ensure, Context, Result};
-use csgoproto::{CDemoFullPacket, CDemoPacket, CsgoUserCmdPb, CsvcMsgUserCommands};
+use ahash::{AHashMap, AHashSet};
+use anyhow::{bail, ensure, Context, Result};
+use csgoproto::{CDemoFullPacket, CDemoPacket, CnetMsgTick, CsgoUserCmdPb, CsvcMsgUserCommands};
 use prost::Message;
 use serde_json::{json, Value};
 use std::collections::BTreeMap;
+
+#[derive(Clone, Debug)]
+pub(crate) struct FastCommandMinimaWitness {
+    pub(crate) packet: i32,
+    pub(crate) entity: i32,
+    pub(crate) class_id: u32,
+    pub(crate) serial: u32,
+    pub(crate) full_wire14: u32,
+    pub(crate) positive_semantics_qualified: bool,
+    pub(crate) checkpoint_baseline_dependent: bool,
+}
+
+#[derive(Clone, Debug)]
+pub(crate) struct FastStage5SourceScan {
+    pub(crate) generation_count: usize,
+    pub(crate) decode_failures: u64,
+    pub(crate) qualified_witnesses: Vec<FastCommandMinimaWitness>,
+    pub(crate) src_net_ticks: AHashMap<i32, i32>,
+    pub(crate) src_ambiguous_positions: AHashSet<(u32, i32)>,
+    pub(crate) src_pawn_rows: Vec<OrderedEntry>,
+}
+
+fn next_command_fast(
+    baselines: &mut AHashMap<i32, CsgoUserCmdPb>,
+    checkpoint_basis: &mut AHashMap<i32, bool>,
+    checkpoint: bool,
+    slot: i32,
+    full: Option<&[u8]>,
+    delta: Option<&[u8]>,
+) -> Option<(CsgoUserCmdPb, bool)> {
+    let command = decode_recorded_usercmd(baselines.get(&slot), full, delta)?;
+    let dependent = if full.is_some() {
+        checkpoint
+    } else {
+        checkpoint || checkpoint_basis.get(&slot).copied().unwrap_or(false)
+    };
+    baselines.insert(slot, command.clone());
+    checkpoint_basis.insert(slot, dependent);
+    Some((command, dependent))
+}
+
+fn apply_ordered_lifecycle_entry(e: &OrderedEntry, active: &mut AHashMap<u32, (u32, u32)>) {
+    if e.checkpoint {
+        return;
+    }
+    let entity = e.entity as u32;
+    if e.identity_conflict {
+        active.remove(&entity);
+        return;
+    }
+    let joined = e.chronological_full_wire14;
+    match e.raw_command {
+        2 => {
+            if let (Some(handle), Some(class)) = (joined, e.chronological_class_id) {
+                active.insert(entity, (handle, class));
+            }
+        }
+        3 => {
+            if joined.is_some() && active.get(&entity).map(|(h, _)| *h) == joined {
+                active.remove(&entity);
+            }
+        }
+        _ => {}
+    }
+}
+
+/// Fast mathematical pre-check for Stage 5: every qualified ordinary witness `p` requires
+/// `CMD_PACKET` at tick `p` carrying non-empty `CsvcMsgUserCommands` (`msg_type == 76`)
+/// AND matching `src_net_tick(p) == rec_net_tick(p)` plus `src_net_tick(p + 1) == rec_net_tick(p + 1)`
+/// whenever present in `src`. Runs without `BoundaryBuilder` or entity decoding (<5 ms).
+#[cfg(test)]
+pub(crate) fn has_possible_stage5_witness(
+    demo: &[u8],
+    idx: &DemoIndex,
+    rec_net_ticks: &AHashMap<i32, i32>,
+) -> Result<bool> {
+    let mut src_net_ticks = AHashMap::<i32, i32>::new();
+    let mut usercmd_ticks = Vec::<i32>::new();
+    let mut decoder = snap::raw::Decoder::new();
+    for frame in &idx.frames {
+        if frame.cmd != CMD_PACKET {
+            continue;
+        }
+        let raw = frame.payload(demo);
+        let decoded_buf;
+        let payload = if frame.compressed {
+            decoded_buf = decoder.decompress_vec(raw)?;
+            decoded_buf.as_slice()
+        } else {
+            raw
+        };
+        let packet = CDemoPacket::decode(payload)?;
+        let data = packet.data();
+        if data.is_empty() {
+            continue;
+        }
+        let messages = bitwriter::read_messages(data)?;
+        let ft = frame.tick();
+        let mut has_usercmd = false;
+        for message in &messages {
+            if message.msg_type == 4 {
+                if let Ok(t) = CnetMsgTick::decode(message.payload.as_slice()) {
+                    if let Some(val) = t.tick {
+                        src_net_ticks.insert(ft, val as i32);
+                    }
+                }
+            } else if message.msg_type == 76 && !has_usercmd {
+                let msg = CsvcMsgUserCommands::decode(message.payload.as_slice())?;
+                if msg.commands.iter().any(|w| {
+                    w.player_slot() >= 0
+                        && (w.data.as_ref().is_some_and(|d| !d.is_empty())
+                            || w.delta_data.as_ref().is_some_and(|d| !d.is_empty()))
+                }) {
+                    has_usercmd = true;
+                }
+            }
+        }
+        if has_usercmd {
+            usercmd_ticks.push(ft);
+        }
+    }
+    for p in usercmd_ticks {
+        let p_ok = match (src_net_ticks.get(&p), rec_net_ticks.get(&p)) {
+            (Some(s), Some(r)) => s == r,
+            _ => false,
+        };
+        if !p_ok {
+            continue;
+        }
+        let next_ok = match (src_net_ticks.get(&(p + 1)), rec_net_ticks.get(&(p + 1))) {
+            (Some(s), Some(r)) => s == r,
+            _ => false,
+        };
+        if next_ok {
+            return Ok(true);
+        }
+    }
+    Ok(false)
+}
+
+/// Single-pass native source scan for Stage 5: fuses entity lifecycle, usercmd minima,
+/// packet clock verification (with immediate bail on parity mismatch), and pawn slot filter.
+pub(crate) fn inspect_recorded_command_minima_fast(
+    demo: &[u8],
+    rec_net_ticks: Option<&AHashMap<i32, i32>>,
+    expected_actors: Option<&AHashSet<(i32, u32, u32)>>,
+) -> Result<FastStage5SourceScan> {
+    if expected_actors.is_some_and(|a| a.is_empty()) {
+        bail!("no qualified command minima witnesses");
+    }
+    let idx = DemoIndex::build(demo)?;
+    let mut active = AHashMap::<u32, (u32, u32)>::new();
+    let mut baselines = AHashMap::<i32, CsgoUserCmdPb>::new();
+    let mut checkpoint_basis = AHashMap::<i32, bool>::new();
+    let mut generation_witness = AHashMap::<u32, Option<FastCommandMinimaWitness>>::new();
+    let mut src_net_ticks = AHashMap::<i32, i32>::new();
+    let mut seen_frame_positions = AHashSet::<(u32, i32)>::new();
+    let mut src_ambiguous_positions = AHashSet::<(u32, i32)>::new();
+    for f in &idx.frames {
+        if f.cmd == CMD_PACKET || f.cmd == CMD_FULL_PACKET {
+            let key = (f.cmd, f.tick());
+            if !seen_frame_positions.insert(key) {
+                src_ambiguous_positions.insert(key);
+            }
+        }
+    }
+    let mut needed_clock_ticks = AHashSet::<i32>::new();
+    let mut pending_clock_ticks = Vec::<i32>::new();
+    let mut last_packet_tick: Option<i32> = None;
+    let mut decode_failures = 0u64;
+
+    let check_clock_at = |t: i32, nt: i32, expected: &AHashMap<i32, i32>| -> Result<()> {
+        if expected.get(&t).copied() != Some(nt) {
+            bail!("original and converted packet clocks differ at publication");
+        }
+        Ok(())
+    };
+
+    let entries = scan_ordered_entity_lifecycle_and_packets(
+        demo,
+        &idx,
+        |_frame_ordinal, frame, _message_ordinal, message, new_entries| {
+            for e in new_entries {
+                apply_ordered_lifecycle_entry(e, &mut active);
+            }
+            if frame.cmd == CMD_PACKET {
+                let ft = frame.tick();
+                if last_packet_tick.is_some_and(|prev| ft > prev) && !pending_clock_ticks.is_empty() {
+                    if let Some(expected) = rec_net_ticks {
+                        let mut i = 0usize;
+                        while i < pending_clock_ticks.len() {
+                            let ct = pending_clock_ticks[i];
+                            if ct < ft {
+                                match (src_net_ticks.get(&ct).copied(), expected.get(&ct).copied()) {
+                                    (Some(s), Some(r)) if s == r => {
+                                        pending_clock_ticks.swap_remove(i);
+                                        continue;
+                                    }
+                                    _ => bail!("original and converted packet clocks differ at publication"),
+                                }
+                            }
+                            i += 1;
+                        }
+                    }
+                }
+                last_packet_tick = Some(ft);
+            }
+            if frame.cmd == CMD_PACKET && message.msg_type == 4 {
+                if let Ok(t) = CnetMsgTick::decode(message.payload.as_slice()) {
+                    if let Some(val) = t.tick {
+                        let nt = val as i32;
+                        let ft = frame.tick();
+                        src_net_ticks.insert(ft, nt);
+                        if let Some(expected) = rec_net_ticks {
+                            if needed_clock_ticks.contains(&ft) {
+                                check_clock_at(ft, nt, expected)?;
+                            }
+                        }
+                    }
+                }
+                return Ok(());
+            }
+            if message.msg_type != 76 {
+                return Ok(());
+            }
+            let msg = CsvcMsgUserCommands::decode(message.payload.as_slice())?;
+            let is_checkpoint = frame.cmd == CMD_FULL_PACKET;
+            for wrapper in &msg.commands {
+                let slot = wrapper.player_slot();
+                if slot < 0 {
+                    continue;
+                }
+                let full = wrapper.data.as_ref().filter(|x| !x.is_empty()).map(|x| x.as_ref());
+                let delta = wrapper.delta_data.as_ref().filter(|x| !x.is_empty()).map(|x| x.as_ref());
+                if full.is_none() && delta.is_none() {
+                    continue;
+                }
+                let Some((command, checkpoint_dependent)) = next_command_fast(
+                    &mut baselines,
+                    &mut checkpoint_basis,
+                    is_checkpoint,
+                    slot,
+                    full,
+                    delta,
+                ) else {
+                    decode_failures += 1;
+                    if expected_actors.is_some() {
+                        bail!("no qualified command minima witnesses");
+                    }
+                    continue;
+                };
+                let Some(base) = command.base.as_ref() else {
+                    continue;
+                };
+                let handle = base.pawn_entity_handle();
+                let entity = handle & 0x3fff;
+                if entity == 0 || handle == 0x00ff_ffff || handle >> 14 >= (1 << 17) {
+                    continue;
+                }
+                if is_checkpoint {
+                    continue;
+                }
+                let joined = active
+                    .get(&entity)
+                    .filter(|(h, _)| *h == handle)
+                    .map(|(_, class)| *class);
+                let qualified = joined.is_some() && !checkpoint_dependent;
+                let had_gen = generation_witness.contains_key(&handle);
+                if !had_gen {
+                    ensure!(
+                        generation_witness.len() < 32768,
+                        "bounded command generation count"
+                    );
+                }
+                let slot_opt = generation_witness.entry(handle).or_insert(None);
+                if qualified && slot_opt.is_none() {
+                    let class_id = joined.unwrap();
+                    let serial = handle >> 14;
+                    let packet = frame.tick();
+                    *slot_opt = Some(FastCommandMinimaWitness {
+                        packet,
+                        entity: entity as i32,
+                        class_id,
+                        serial,
+                        full_wire14: handle,
+                        positive_semantics_qualified: true,
+                        checkpoint_baseline_dependent: false,
+                    });
+                    if let Some(expected) = rec_net_ticks {
+                        let track = expected_actors
+                            .is_none_or(|actors| actors.contains(&(entity as i32, class_id, serial)));
+                        if track {
+                            for ct in [packet, packet + 1] {
+                                let Some(&exp_nt) = expected.get(&ct) else {
+                                    bail!("original and converted packet clocks differ at publication");
+                                };
+                                if needed_clock_ticks.insert(ct) {
+                                    if let Some(&nt) = src_net_ticks.get(&ct) {
+                                        if nt != exp_nt {
+                                            bail!("original and converted packet clocks differ at publication");
+                                        }
+                                    } else {
+                                        pending_clock_ticks.push(ct);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            Ok(())
+        },
+    )?;
+
+    let generation_count = generation_witness.len();
+    let qualified_witnesses = generation_witness.into_values().flatten().collect();
+    let src_pawn_rows = filter_ordered_entries_for_class(entries, "CCSPlayerPawn");
+    Ok(FastStage5SourceScan {
+        generation_count,
+        decode_failures,
+        qualified_witnesses,
+        src_net_ticks,
+        src_ambiguous_positions,
+        src_pawn_rows,
+    })
+}
 
 fn next_command(baselines:&mut BTreeMap<i32,CsgoUserCmdPb>,checkpoint_basis:&mut BTreeMap<i32,bool>,
     checkpoint:bool,slot:i32,full:Option<&[u8]>,delta:Option<&[u8]>)->Option<(CsgoUserCmdPb,bool)> {
@@ -166,5 +496,34 @@ pub fn inspect_recorded_command_minima(demo:&[u8])->Result<String> {
         assert_eq!(generation_join(&ledger,handle(a)),None);
         apply_original_lifecycle(&event(2,b,false),&mut ledger).unwrap();
         assert_eq!(generation_join(&ledger,handle(a)),None);assert_eq!(generation_join(&ledger,handle(b)),Some(41));
+    }
+
+    #[test]
+    fn stage5_fast_precheck_rejects_missing_or_mismatched_clocks() {
+        let base = std::path::Path::new(env!("CARGO_MANIFEST_DIR"));
+        let demo_path = [
+            base.join("../src/demoparser_rust/src/parser/test_demo.dem"),
+            base.join("../src/parser/test_demo.dem"),
+        ]
+        .into_iter()
+        .find(|p| p.is_file())
+        .expect("test_demo.dem present in workspace");
+        let demo = std::fs::read(&demo_path).unwrap();
+        let idx = DemoIndex::build(&demo).unwrap();
+        let empty = AHashMap::new();
+        assert!(!has_possible_stage5_witness(&demo, &idx, &empty).unwrap());
+        let err_empty_actors =
+            inspect_recorded_command_minima_fast(&demo, Some(&empty), Some(&AHashSet::new()))
+                .unwrap_err();
+        assert!(err_empty_actors
+            .to_string()
+            .contains("no qualified command minima witnesses"));
+        let res_no_match = inspect_recorded_command_minima_fast(&demo, Some(&empty), None);
+        if let Ok(scan) = res_no_match {
+            assert!(scan.qualified_witnesses.is_empty());
+        } else {
+            let msg = res_no_match.unwrap_err().to_string();
+            assert!(msg.contains("original and converted packet clocks differ at publication"));
+        }
     }
 }

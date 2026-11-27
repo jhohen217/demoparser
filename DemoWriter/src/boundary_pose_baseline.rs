@@ -23,13 +23,14 @@ pub(super) fn prepend_create_baselines(
     let mut inherited = vec![FieldWrite {
         tick, entity: entity_id, class_id: event.class_id, serial: event.serial,
         name: CREATE_MARKER.to_owned(), schema_type: None, value: String::new(),
-        path: Vec::new(), bits: Bits { bytes: Vec::new(), len: 0 },
+        path: Vec::new(), bits: Bits { bytes: smallvec::SmallVec::new(), len: 0 },
     }];
     for (path, bits) in values.values {
         let mut fp = generate_fp();
-        ensure!(!path.is_empty() && path.len() <= fp.path.len(), "invalid baseline field path");
-        fp.path[..path.len()].copy_from_slice(&path);
-        fp.last = path.len() - 1;
+        let slice = path.as_slice();
+        ensure!(!slice.is_empty() && slice.len() <= fp.path.len(), "invalid baseline field path");
+        fp.path[..slice.len()].copy_from_slice(slice);
+        fp.last = slice.len() - 1;
         let field = find_field(&fp, serializer)?;
         let name = field_name(field);
         let bare = name.rsplit('.').next().unwrap_or(&name);
@@ -46,7 +47,7 @@ pub(super) fn prepend_create_baselines(
         inherited.push(FieldWrite {
             tick, entity: entity_id, class_id: event.class_id, serial: event.serial,
             name, schema_type: field_schema_type(field), value: formatted,
-            path, bits,
+            path: path.to_vec(), bits,
         });
     }
     // The entity walk is strictly ordered by index: at most one create for the

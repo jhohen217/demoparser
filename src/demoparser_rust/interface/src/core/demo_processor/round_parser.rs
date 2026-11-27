@@ -139,6 +139,7 @@ fn build_rounds(events: &[GameEvent]) -> Result<Vec<RoundInfo>, String> {
             .filter(|round| *round > 0)
             .unwrap_or(ordinal);
         rounds.push(RoundInfo {
+            next_start_tick: start_ticks.iter().copied().find(|tick| *tick > round_end.tick),
             round: round_number,
             start_tick,
             end_tick: round_end.tick,

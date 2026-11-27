@@ -197,18 +197,20 @@ pub fn plan_trim(
 
     // Prefer a strictly earlier snapshot so the ordinary packet immediately before a
     // same-tick full packet (which can carry round-start/audio events) remains in the body.
-    let checkpoint_frame = index.checkpoint_at_or_before(start_tick.saturating_sub(1))
-        .or_else(|| index.checkpoint_at_or_before(start_tick)).ok_or_else(|| {
-        anyhow::anyhow!(
-            "no DEM_FullPacket checkpoint at or before tick {start_tick}; the earliest \
+    let checkpoint_frame = index
+        .checkpoint_at_or_before(start_tick.saturating_sub(1))
+        .or_else(|| index.checkpoint_at_or_before(start_tick))
+        .ok_or_else(|| {
+            anyhow::anyhow!(
+                "no DEM_FullPacket checkpoint at or before tick {start_tick}; the earliest \
              checkpoint is at tick {}",
-            index
-                .full_packets
-                .first()
-                .map(|i| index.frames[*i].tick())
-                .unwrap_or(-1)
-        )
-    })?;
+                index
+                    .full_packets
+                    .first()
+                    .map(|i| index.frames[*i].tick())
+                    .unwrap_or(-1)
+            )
+        })?;
     let checkpoint_tick = index.frames[checkpoint_frame].tick();
 
     let mut warnings = Vec::new();

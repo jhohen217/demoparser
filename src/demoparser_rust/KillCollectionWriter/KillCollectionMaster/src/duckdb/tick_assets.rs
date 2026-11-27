@@ -12,7 +12,7 @@ type AssetKey = (String, i64, String);
 /// Every payload column is compared, not just the path/size/checksum trio that identifies the
 /// file. Skipping on a subset would leave a row whose file is unchanged but whose recorded
 /// authority or lifetime counts are stale, which is a worse failure than an extra write.
-#[derive(PartialEq)]
+#[derive(Debug, PartialEq)]
 struct AssetPayload {
     collection_type: String,
     folder: String,
@@ -130,66 +130,59 @@ pub fn repair_tick_assets_in_transaction(
     conn: &Connection,
     assets: &[TickAsset],
 ) -> DuckResult<()> {
-    if assets.is_empty() {
-        return Ok(());
-    }
+    upsert_all(conn, &assets.iter().collect::<Vec<_>>())
+}
+
+/// Append a batch once, then resolve its primary-key conflicts in a single SQL operation.
+fn bulk_upsert(conn: &Connection, assets: &[&TickAsset]) -> DuckResult<()> {
     conn.execute(
-        "CREATE TEMP TABLE repair_tick_assets AS SELECT * FROM tick_assets WHERE 1 = 0",
+        "CREATE TEMP TABLE repair_tick_assets AS SELECT
+            demo_name, collection_num, collection_type, folder, format, format_version,
+            path, size_bytes, checksum, status, grenade_traj, authority_bytes,
+            agent_life_count, weapon_lifetime_count, inventory_delta_count,
+            world_weapon_delta_count, checkpoint_tick, logical_start_tick,
+            logical_end_tick, source_path, source_bytes
+         FROM tick_assets WHERE 1=0",
         [],
     )?;
-    const CHUNK_SIZE: usize = 200;
-    for chunk in assets.chunks(CHUNK_SIZE) {
-        let values = chunk
-            .iter()
-            .map(|_| format!("({})", (0..21).map(|_| "?").collect::<Vec<_>>().join(", ")))
-            .collect::<Vec<_>>()
-            .join(", ");
-        let mut params: Vec<Box<dyn duckdb::ToSql>> = Vec::with_capacity(chunk.len() * 21);
-        for asset in chunk {
-            params.push(Box::new(interface::utils::parser_utils::canonical_demo_name(
-                &asset.demo_name,
-            )));
-            params.push(Box::new(asset.collection_num as i64));
-            params.push(Box::new(asset.collection_type.clone()));
-            params.push(Box::new(asset.folder.clone()));
-            params.push(Box::new(asset.format.as_str().to_string()));
-            params.push(Box::new(asset.format_version as i64));
-            params.push(Box::new(asset.path.clone()));
-            params.push(Box::new(asset.size_bytes));
-            params.push(Box::new(asset.checksum.clone()));
-            params.push(Box::new(asset.status.as_str().to_string()));
-            params.push(Box::new(asset.grenade_traj as i64));
-            params.push(Box::new(asset.authority_bytes));
-            params.push(Box::new(asset.agent_life_count as i64));
-            params.push(Box::new(asset.weapon_lifetime_count as i64));
-            params.push(Box::new(asset.inventory_delta_count as i64));
-            params.push(Box::new(asset.world_weapon_delta_count as i64));
-            params.push(Box::new(asset.checkpoint_tick.map(i64::from)));
-            params.push(Box::new(asset.logical_start_tick.map(i64::from)));
-            params.push(Box::new(asset.logical_end_tick.map(i64::from)));
-            params.push(Box::new(asset.source_path.clone()));
-            params.push(Box::new(asset.source_bytes));
+    {
+        let mut appender = conn.appender("repair_tick_assets")?;
+        for asset in assets {
+            let demo_name = interface::utils::parser_utils::canonical_demo_name(&asset.demo_name);
+            appender.append_row(params![
+                &demo_name,
+                asset.collection_num as i64,
+                &asset.collection_type,
+                &asset.folder,
+                asset.format.as_str(),
+                asset.format_version as i64,
+                &asset.path,
+                asset.size_bytes,
+                &asset.checksum,
+                asset.status.as_str(),
+                asset.grenade_traj as i64,
+                asset.authority_bytes,
+                asset.agent_life_count as i64,
+                asset.weapon_lifetime_count as i64,
+                asset.inventory_delta_count as i64,
+                asset.world_weapon_delta_count as i64,
+                asset.checkpoint_tick.map(i64::from),
+                asset.logical_start_tick.map(i64::from),
+                asset.logical_end_tick.map(i64::from),
+                &asset.source_path,
+                asset.source_bytes,
+            ])?;
         }
-        let refs = params
-            .iter()
-            .map(|value| value.as_ref() as &dyn duckdb::ToSql)
-            .collect::<Vec<_>>();
-        conn.execute(
-            &format!(
-                "INSERT INTO repair_tick_assets (
-                    demo_name, collection_num, collection_type, folder, format, format_version,
-                    path, size_bytes, checksum, status, grenade_traj, authority_bytes,
-                    agent_life_count, weapon_lifetime_count, inventory_delta_count,
-                    world_weapon_delta_count, checkpoint_tick, logical_start_tick,
-                    logical_end_tick, source_path, source_bytes
-                 ) VALUES {values}"
-            ),
-            refs.as_slice(),
-        )?;
+        appender.flush()?;
     }
-    conn.execute("UPDATE repair_tick_assets SET written_at = CURRENT_TIMESTAMP", [])?;
     conn.execute(
-        "INSERT INTO tick_assets SELECT * FROM repair_tick_assets
+        "INSERT INTO tick_assets (
+            demo_name, collection_num, collection_type, folder, format, format_version,
+            path, size_bytes, checksum, status, grenade_traj, authority_bytes,
+            agent_life_count, weapon_lifetime_count, inventory_delta_count,
+            world_weapon_delta_count, checkpoint_tick, logical_start_tick,
+            logical_end_tick, source_path, source_bytes, written_at)
+         SELECT *, CURRENT_TIMESTAMP FROM repair_tick_assets
          ON CONFLICT (demo_name, collection_num, format) DO UPDATE SET
             collection_type = excluded.collection_type,
             folder = excluded.folder,
@@ -217,6 +210,21 @@ pub fn repair_tick_assets_in_transaction(
 }
 
 fn upsert_all(conn: &Connection, assets: &[&TickAsset]) -> DuckResult<()> {
+    if assets.is_empty() {
+        return Ok(());
+    }
+    // Duplicate keys must retain sequential last-write semantics, including normalized names.
+    // Small batches avoid staging overhead. Benchmarked against the retained prepared path.
+    if assets.len() >= 8 {
+        let mut keys = std::collections::HashSet::with_capacity(assets.len());
+        if assets.iter().all(|asset| keys.insert(key_of(asset))) {
+            return bulk_upsert(conn, assets);
+        }
+    }
+    row_upsert(conn, assets)
+}
+
+fn row_upsert(conn: &Connection, assets: &[&TickAsset]) -> DuckResult<()> {
     let mut stmt = conn.prepare(
         "INSERT INTO tick_assets (
             demo_name, collection_num, collection_type, folder,
@@ -280,9 +288,86 @@ fn upsert_all(conn: &Connection, assets: &[&TickAsset]) -> DuckResult<()> {
 
 /// The rows already stored for the demos this batch touches.
 ///
+/// A composite primary key does not guarantee prefix index scans. Bound each lookup
+/// to this batch's demos without rescanning the table separately for every demo.
+fn load_payloads(
+    conn: &Connection,
+    assets: &[TickAsset],
+) -> DuckResult<HashMap<AssetKey, AssetPayload>> {
+    let mut demos: Vec<String> = assets
+        .iter()
+        .map(|asset| interface::utils::parser_utils::canonical_demo_name(&asset.demo_name))
+        .collect();
+    demos.sort_unstable();
+    demos.dedup();
+
+    let mut stored = HashMap::new();
+    for chunk in demos.chunks(256) {
+        let placeholders = vec!["?"; chunk.len()].join(",");
+        let mut stmt = conn.prepare(&format!(
+            "SELECT collection_num, format, collection_type, folder, format_version, path,
+                size_bytes, checksum, status, grenade_traj, authority_bytes,
+                agent_life_count, weapon_lifetime_count, inventory_delta_count,
+                world_weapon_delta_count, checkpoint_tick, logical_start_tick,
+                logical_end_tick, source_path, source_bytes, demo_name
+         FROM tick_assets WHERE demo_name IN ({placeholders})",
+        ))?;
+        let rows = stmt.query_map(duckdb::params_from_iter(chunk.iter()), |row| {
+            Ok((
+                text(row, 20)?,
+                int(row, 0)?,
+                text(row, 1)?,
+                AssetPayload {
+                    collection_type: text(row, 2)?,
+                    folder: text(row, 3)?,
+                    format_version: int(row, 4)?,
+                    path: text(row, 5)?,
+                    size_bytes: int(row, 6)?,
+                    checksum: text(row, 7)?,
+                    status: text(row, 8)?,
+                    grenade_traj: int(row, 9)?,
+                    authority_bytes: int(row, 10)?,
+                    agent_life_count: int(row, 11)?,
+                    weapon_lifetime_count: int(row, 12)?,
+                    inventory_delta_count: int(row, 13)?,
+                    world_weapon_delta_count: int(row, 14)?,
+                    checkpoint_tick: optional_int(row, 15)?,
+                    logical_start_tick: optional_int(row, 16)?,
+                    logical_end_tick: optional_int(row, 17)?,
+                    source_path: optional_text(row, 18)?,
+                    source_bytes: optional_int(row, 19)?,
+                },
+            ))
+        })?;
+
+        for row in rows {
+            let (demo, collection_num, format, payload) = row?;
+            stored.insert((demo, collection_num, format), payload);
+        }
+    }
+
+    Ok(stored)
+}
+
+#[cfg(test)]
+pub(super) fn legacy_record_in_transaction(
+    conn: &Connection,
+    assets: &[TickAsset],
+) -> DuckResult<()> {
+    let stored = legacy_load_payloads(conn, assets)?;
+    let changed = assets
+        .iter()
+        .filter(|asset| stored.get(&key_of(asset)) != Some(&AssetPayload::of(asset)))
+        .collect::<Vec<_>>();
+    row_upsert(conn, &changed)
+}
+
+#[cfg(test)]
+/// The rows already stored for the demos this batch touches.
+///
 /// One prepared lookup per distinct demo rather than a scan of the whole table: the primary key
 /// leads with `demo_name`, and a batch touches few demos relative to everything accumulated.
-fn load_payloads(
+fn legacy_load_payloads(
     conn: &Connection,
     assets: &[TickAsset],
 ) -> DuckResult<HashMap<AssetKey, AssetPayload>> {
@@ -463,6 +548,239 @@ mod tests {
         );
     }
 
+    fn batch(count: i32) -> Vec<TickAsset> {
+        (0..count)
+            .map(|i| {
+                let mut a = asset(AssetFormat::S2r, i, &format!("replay-{i}.s2r"), 123456);
+                a.demo_name = format!("match-{i}.dem.zst");
+                a.format_version = 16;
+                a.authority_bytes = 300;
+                a.agent_life_count = 10;
+                a.weapon_lifetime_count = 50;
+                a.inventory_delta_count = 23;
+                a.world_weapon_delta_count = 32;
+                a.checkpoint_tick = Some(10);
+                a.logical_start_tick = Some(20);
+                a.logical_end_tick = Some(1000);
+                a.source_path = Some("D:/demos/match.dem.gz".into());
+                a.source_bytes = Some(999999);
+                a
+            })
+            .collect()
+    }
+
+    #[test]
+    fn bulk_assets_match_row_path_and_leave_unchanged_timestamps() {
+        let conn = db();
+        let assets = batch(300);
+        let refs = assets.iter().collect::<Vec<_>>();
+        conn.execute("BEGIN", []).unwrap();
+        row_upsert(&conn, &refs).unwrap();
+        conn.execute(
+            "CREATE TEMP TABLE expected_assets AS SELECT * FROM tick_assets",
+            [],
+        )
+        .unwrap();
+        conn.execute("DELETE FROM tick_assets", []).unwrap();
+        bulk_upsert(&conn, &refs).unwrap();
+        let diff: i64 = conn.query_row("SELECT count(*) FROM ((SELECT * FROM expected_assets EXCEPT ALL SELECT * FROM tick_assets) UNION ALL (SELECT * FROM tick_assets EXCEPT ALL SELECT * FROM expected_assets))", [], |r| r.get(0)).unwrap();
+        assert_eq!(diff, 0); // Includes timestamp (one transaction) and all nullable payloads.
+        conn.execute("COMMIT", []).unwrap();
+        conn.execute(
+            "UPDATE tick_assets SET written_at=TIMESTAMP '2000-01-01'",
+            [],
+        )
+        .unwrap();
+        record_tick_assets(&conn, &assets).unwrap();
+        let unchanged: i64 = conn
+            .query_row(
+                "SELECT count(*) FROM tick_assets WHERE written_at=TIMESTAMP '2000-01-01'",
+                [],
+                |r| r.get(0),
+            )
+            .unwrap();
+        assert_eq!(unchanged, 300);
+        assert_eq!(
+            load_payloads(&conn, &assets).unwrap(),
+            legacy_load_payloads(&conn, &assets).unwrap()
+        );
+        let mut changed = assets.clone();
+        for a in &mut changed {
+            a.authority_bytes += 1;
+            a.source_path = None;
+        }
+        record_tick_assets(&conn, &changed).unwrap();
+        let updated: i64 = conn.query_row("SELECT count(*) FROM tick_assets WHERE authority_bytes=301 AND source_path IS NULL AND written_at<>TIMESTAMP '2000-01-01'", [], |r| r.get(0)).unwrap();
+        assert_eq!(updated, 300);
+    }
+
+    #[test]
+    fn duplicate_normalized_asset_keys_keep_sequential_semantics() {
+        let conn = db();
+        let mut assets = batch(8);
+        let mut last = assets[0].clone();
+        last.demo_name = "match-0.dem.gz".into();
+        last.path = "last.s2r".into();
+        assets.push(last);
+        record_tick_assets(&conn, &assets).unwrap();
+        let path: String = conn
+            .query_row(
+                "SELECT path FROM tick_assets WHERE collection_num=0",
+                [],
+                |r| r.get(0),
+            )
+            .unwrap();
+        assert_eq!(path, "last.s2r");
+        assert_eq!(
+            conn.query_row("SELECT count(*) FROM tick_assets", [], |r| r
+                .get::<_, i64>(0))
+                .unwrap(),
+            8
+        );
+    }
+
+    #[test]
+    fn bulk_assets_roll_back_when_a_row_violates_constraints() {
+        let conn = db();
+        // Trigger a late merge failure after native staging has accepted every row.
+        conn.execute(
+            "ALTER TABLE tick_assets ALTER COLUMN source_path SET NOT NULL",
+            [],
+        )
+        .unwrap();
+        let mut assets = batch(8);
+        assets[7].source_path = None;
+        assert!(record_tick_assets(&conn, &assets).is_err());
+        assert_eq!(
+            conn.query_row("SELECT count(*) FROM tick_assets", [], |r| r
+                .get::<_, i64>(0))
+                .unwrap(),
+            0
+        );
+        assert_eq!(
+            conn.query_row(
+                "SELECT count(*) FROM duckdb_tables() WHERE table_name='repair_tick_assets'",
+                [],
+                |r| r.get::<_, i64>(0)
+            )
+            .unwrap(),
+            0
+        );
+        assets[7].source_path = Some("D:/recovered.dem".into());
+        record_tick_assets(&conn, &assets).unwrap();
+        assert_eq!(
+            conn.query_row("SELECT count(*) FROM tick_assets", [], |r| r
+                .get::<_, i64>(0))
+                .unwrap(),
+            8
+        );
+    }
+
+    #[test]
+    #[ignore = "bounded native asset benchmark; run alone with --nocapture"]
+    fn native_asset_ingestion_benchmark() {
+        let conn = db();
+        let all = batch(1000);
+        let mut results = Vec::new();
+        for count in [1, 8, 32, 200, 1000] {
+            let assets = &all[..count];
+            let refs = assets.iter().collect::<Vec<_>>();
+            for bulk in [false, true] {
+                let mut times = Vec::new();
+                for _ in 0..5 {
+                    conn.execute("DELETE FROM tick_assets", []).unwrap();
+                    let start = std::time::Instant::now();
+                    conn.execute("BEGIN", []).unwrap();
+                    if bulk {
+                        bulk_upsert(&conn, &refs).unwrap();
+                    } else {
+                        row_upsert(&conn, &refs).unwrap();
+                    }
+                    conn.execute("COMMIT", []).unwrap();
+                    times.push(start.elapsed().as_secs_f64() * 1000.0);
+                }
+                times.sort_by(f64::total_cmp);
+                let result = serde_json::json!({"rows":count,"bulk":bulk,"median_ms":times[2],"trials_ms":times});
+                println!("DUCKDB_ASSET_BENCH {result}");
+                results.push(result);
+            }
+        }
+        for count in [1, 8, 32, 200, 1000] {
+            for bulk in [false, true] {
+                let mut times = Vec::new();
+                for _ in 0..5 {
+                    let start = std::time::Instant::now();
+                    let stored = if bulk {
+                        load_payloads(&conn, &all[..count])
+                    } else {
+                        legacy_load_payloads(&conn, &all[..count])
+                    }
+                    .unwrap();
+                    assert_eq!(stored.len(), count);
+                    times.push(start.elapsed().as_secs_f64() * 1000.0);
+                }
+                times.sort_by(f64::total_cmp);
+                let result = serde_json::json!({"lookup_rows":count,"bulk":bulk,"median_ms":times[2],"trials_ms":times});
+                println!("DUCKDB_LOOKUP_BENCH {result}");
+                results.push(result);
+            }
+        }
+        if let Some(root) = std::env::var_os("S2DVR_DUCKDB_BENCH_DIR") {
+            std::fs::write(
+                std::path::PathBuf::from(root).join("asset-results.json"),
+                serde_json::to_vec_pretty(&results).unwrap(),
+            )
+            .unwrap();
+        }
+    }
+
+    #[test]
+    fn collection_provenance_and_assets_rollback_together() {
+        let directory = tempfile::tempdir().unwrap();
+        let path = directory.path().join("ACE_test.duckdb");
+        let conn = Connection::open(&path).unwrap();
+        crate::duckdb::schema::initialize_tables(&conn).unwrap();
+        // Force a failure in the asset step, after collection/provenance inserts.
+        conn.execute("ALTER TABLE tick_assets DROP COLUMN checksum", [])
+            .unwrap();
+        drop(conn);
+        let writer = crate::duckdb::DuckDBWriter::new(path.to_str().unwrap(), "ACE", "test");
+        let collection = interface::models::collection::KillCollection {
+            demo_name: "demo1".into(),
+            collection_num: 1,
+            col_total: 1,
+            collection_type: "ACE".into(),
+            folder: "test".into(),
+            ..Default::default()
+        };
+        let source = interface::models::demo_source::DemoSource {
+            demo_name: "demo1".into(),
+            source_path: "demo1.dem".into(),
+            size_bytes: 100,
+            modified_ns: 1,
+        };
+        assert!(writer
+            .append_collections_with_assets(
+                &[collection],
+                &[source],
+                &[asset(AssetFormat::S2r, 1, "a.s2r", 50)],
+                true
+            )
+            .is_err());
+        let conn = Connection::open(path).unwrap();
+        for table in ["kill_collections", "demo_sources"] {
+            let count: i64 = conn
+                .query_row(&format!("SELECT COUNT(*) FROM {table}"), [], |row| {
+                    row.get(0)
+                })
+                .unwrap();
+            assert_eq!(
+                count, 0,
+                "{table} must roll back when asset registration fails"
+            );
+        }
+    }
+
     #[test]
     fn rewriting_a_collection_replaces_rather_than_duplicates() {
         let conn = db();
@@ -593,7 +911,9 @@ mod tests {
 
         assert!(!written_at(&conn).starts_with("2001-01-01"));
         let stored: i64 = conn
-            .query_row("SELECT logical_end_tick FROM tick_assets", [], |row| row.get(0))
+            .query_row("SELECT logical_end_tick FROM tick_assets", [], |row| {
+                row.get(0)
+            })
             .unwrap();
         assert_eq!(stored, 181);
     }

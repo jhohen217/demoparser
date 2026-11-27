@@ -16,6 +16,7 @@ impl BrowserApp {
     /// Main message dispatcher that routes messages to appropriate handlers
     pub fn handle_message(&mut self, message: Message) -> Command<Message> {
         match message {
+            Message::Fetch(message) => crate::fetch::handle(self, message),
             // Parser output management
             Message::BrowseParserOutput => directory::handle_browse_parser_output(self),
             Message::ParserOutputSelected(path_opt) => {

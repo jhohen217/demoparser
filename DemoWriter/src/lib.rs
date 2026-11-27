@@ -1,23 +1,107 @@
-// Keep the standalone tool and embedded feature on the same implementation. A function named
-// `main` is harmless in a library; the public `run_from` entry point is what Demoparser calls.
-include!("main.rs");
+use anyhow::Context;
+
+mod bitwriter;
+mod boundary;
+mod cli;
+mod frame;
+mod index;
+mod plan;
+pub mod poserecipe;
+mod props;
+mod retarget;
+mod rounds;
+mod serverinfo;
+mod suppress;
+pub mod trim;
+mod write;
+
+pub use cli::run_from;
+pub use trim::{
+    inspect_existing_round_clips, inspect_round_trim_metadata, inspect_verified_clip, map_demo,
+    round_tick_window, source_demo_stem, trim_rounds_verified, trim_rounds_verified_with_bytes,
+    trim_rounds_verified_with_source_data, DemoData, ParserWindowBuilder, RoundTrimMetadata,
+    VerifiedClipInspection, VerifiedRoundTrimOutcome, VerifiedRoundTrimRequest,
+    VerifiedTrimOptions, DEFAULT_TAIL_TICKS, VERIFIED_TRIM_FORMAT_VERSION,
+};
 mod recorded_usercmd;
 pub use recorded_usercmd::decode_recorded_usercmd;
 mod recorded_command_minima;
 pub use recorded_command_minima::inspect_recorded_command_minima;
+pub mod ag2_synth;
+pub mod upgrader;
 
+std::thread_local! {
+    static IN_BATCH_WORKER: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
+}
+
+pub(crate) struct BatchWorkerGuard(bool);
+
+impl BatchWorkerGuard {
+    pub(crate) fn enter(active: bool) -> Self {
+        let prev = IN_BATCH_WORKER.with(|flag| {
+            let prev = flag.get();
+            flag.set(active);
+            prev
+        });
+        Self(prev)
+    }
+}
+
+impl Drop for BatchWorkerGuard {
+    fn drop(&mut self) {
+        IN_BATCH_WORKER.with(|flag| flag.set(self.0));
+    }
+}
+
+pub(crate) fn in_batch_worker() -> bool {
+    IN_BATCH_WORKER.with(std::cell::Cell::get)
+}
+
+pub(crate) fn maybe_join<A, B, RA, RB>(a: A, b: B) -> (RA, RB)
+where
+    A: FnOnce() -> RA + Send,
+    B: FnOnce() -> RB + Send,
+    RA: Send,
+    RB: Send,
+{
+    if IN_BATCH_WORKER.with(std::cell::Cell::get) {
+        (a(), b())
+    } else {
+        rayon::join(a, b)
+    }
+}
+
+pub use boundary::HudWeaponStateSeed;
+pub use boundary::PawnMeshGroupRemap;
 pub use boundary::RestorePoseSeed;
 pub use boundary::WeaponTimingSeed;
-pub use boundary::HudWeaponStateSeed;
-pub use boundary::{ScheduledFieldWrite, ScheduledScalar};
+pub use boundary::{
+    borrow_generated_body_native_zero_exit, qualify_native_body_zero_restore, NativeBodyZeroRestore,
+};
 pub use boundary::{borrow_generated_body_state, BorrowedBodyMapping, BorrowedBodyTick};
-pub use boundary::{qualify_native_body_zero_restore, borrow_generated_body_native_zero_exit, NativeBodyZeroRestore};
-pub use boundary::{SystemicBodyGroup, SystemicBodyMapping, SystemicNativeZeroRestore,
-    validate_systemic_body_mapping, qualify_systemic_native_body_zero_restore, borrow_systemic_generated_body_state};
-pub use boundary::PawnMeshGroupRemap;
+pub use boundary::{
+    borrow_systemic_generated_body_state, qualify_systemic_native_body_zero_restore,
+    validate_systemic_body_mapping, SystemicBodyGroup, SystemicBodyMapping,
+    SystemicNativeZeroRestore,
+};
+pub use boundary::{
+    borrow_systemic_generated_body_state_v4, qualify_systemic_body_v4_native_boundaries,
+    validate_systemic_body_v4_contract, validate_systemic_body_v4_sources, SystemicBodyV4Actor,
+    SystemicBodyV4Contract, SystemicBodyV4Group, SystemicBodyV4Island, SystemicBodyV4NativeProof,
+    SystemicBodyV4OwnerInterval, SystemicBodyV4Seam,
+};
+pub use boundary::{
+    borrow_systemic_generated_body_state_v5, qualify_systemic_body_v5_native_boundaries,
+    validate_systemic_body_v5_contract, validate_systemic_body_v5_sources, SystemicBodyV5Actor,
+    SystemicBodyV5Contract, SystemicBodyV5Group, SystemicBodyV5Island, SystemicBodyV5NativeProof,
+    SystemicBodyV5OwnerInterval, SystemicBodyV5PacketBoundary, SystemicBodyV5Seam,
+};
 pub use boundary::{AuditedEntityField, EntityFieldAuditQuery};
 mod resident_field_stream;
-pub use resident_field_stream::{write_resident_field_stream, write_resident_field_stream_with_packet_roles};
+pub use resident_field_stream::{
+    audit_resident_field_groups_with_packet_roles, write_resident_field_stream,
+    write_resident_field_stream_with_packet_roles,
+};
 
 #[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
 pub struct TypedResourceFieldWrite {
@@ -41,7 +125,7 @@ pub fn inspect_restore_typed_resource_field_writes(
     demo: &[u8],
 ) -> anyhow::Result<Vec<TypedResourceFieldWrite>> {
     let idx = index::DemoIndex::build(demo)?;
-    let writes = boundary::field_writes(demo, &idx, -1, i32::MIN, i32::MAX)?;
+    let writes = boundary::field_writes_resource_handles(demo, &idx)?;
     Ok(writes.into_iter().filter_map(|write| {
         let schema_type = write.schema_type?;
         is_resource_handle_schema_type(&schema_type).then_some(TypedResourceFieldWrite {
@@ -57,20 +141,56 @@ pub fn inspect_restore_typed_resource_field_writes(
     }).collect())
 }
 
+pub use boundary::{ScheduledFieldWrite, ScheduledScalar};
+pub use boundary::{inspect_scheduled_quantized_encodings, QuantizedScalarEncodingAudit, ScheduledQuantizedEncodingAudit};
+pub use boundary::{inspect_scheduled_scalar_encodings, ScheduledScalarEncodingAudit};
+pub use boundary::write_packet_inventory_economy_jsonl;
 
 /// Decode selected resident entity fields at exact tick/class/serial boundaries without editing
-/// the demo. This is used to inspect values inherited from class baselines as well as packet writes.
+/// the demo. Replays network string-table messages in packet order so entity creates see
+/// class and alternate baselines as well as subsequent packet writes.
 pub fn audit_restore_entity_fields(
-    demo: &[u8], queries: Vec<EntityFieldAuditQuery>,
+    demo: &[u8],
+    queries: Vec<EntityFieldAuditQuery>,
+) -> anyhow::Result<Vec<AuditedEntityField>> {
+    audit_restore_entity_fields_impl(demo, queries, true)
+}
+
+/// Compatibility alias for the network-table-aware resident field audit.
+pub fn audit_restore_entity_fields_network_tables(
+    demo: &[u8],
+    queries: Vec<EntityFieldAuditQuery>,
+) -> anyhow::Result<Vec<AuditedEntityField>> {
+    audit_restore_entity_fields_impl(demo, queries, true)
+}
+
+fn audit_restore_entity_fields_impl(
+    demo: &[u8],
+    queries: Vec<EntityFieldAuditQuery>,
+    network_tables: bool,
 ) -> anyhow::Result<Vec<AuditedEntityField>> {
     use anyhow::ensure;
-    ensure!(!queries.is_empty(), "entity field audit query list is empty");
+    ensure!(
+        !queries.is_empty(),
+        "entity field audit query list is empty"
+    );
     for query in &queries {
-        ensure!((0..32768).contains(&query.entity_id), "audited entity index is invalid");
-        ensure!(query.serial < (1 << 17), "audited entity serial exceeds 17 bits");
+        ensure!(
+            (0..32768).contains(&query.entity_id),
+            "audited entity index is invalid"
+        );
+        ensure!(
+            query.serial < (1 << 17),
+            "audited entity serial exceeds 17 bits"
+        );
         // An empty list requests all resident fields, including fields inherited from baseline.
-        ensure!(query.field_paths.iter().all(|path| !path.is_empty() && path.len() <= 7),
-            "audited field path is empty or too long");
+        ensure!(
+            query
+                .field_paths
+                .iter()
+                .all(|path| !path.is_empty() && path.len() <= 7),
+            "audited field path is empty or too long"
+        );
     }
     let edit = boundary::EntityEdit {
         audit_entity_fields: queries.clone(),
@@ -78,24 +198,38 @@ pub fn audit_restore_entity_fields(
         to_tick: i32::MAX,
         ..Default::default()
     };
-    let (unchanged, stats) = rewrite_restore_entity_fields(demo, edit)?;
-    ensure!(unchanged == demo, "read-only entity field audit modified the demo");
-    let found = stats.audited_entity_fields.iter()
+    let stats = walk_read_only_entity_audit(demo, edit, network_tables)?;
+    let found = stats
+        .audited_entity_fields
+        .iter()
         .map(|row| (row.tick, row.entity_id, row.serial, row.field_path.clone()))
         .collect::<std::collections::BTreeSet<_>>();
     for query in &queries {
         if query.field_paths.is_empty() {
             let first_path = (query.tick, query.entity_id, query.serial, Vec::new());
-            ensure!(found.range(first_path..).next().is_some_and(|(tick, entity, serial, _)|
-                *tick == query.tick && *entity == query.entity_id && *serial == query.serial),
+            ensure!(
+                found
+                    .range(first_path..)
+                    .next()
+                    .is_some_and(|(tick, entity, serial, _)| *tick == query.tick
+                        && *entity == query.entity_id
+                        && *serial == query.serial),
                 "audited entity {} serial {} had no snapshot at tick {}",
-                query.entity_id, query.serial, query.tick);
+                query.entity_id,
+                query.serial,
+                query.tick
+            );
             continue;
         }
         for path in &query.field_paths {
-            ensure!(found.contains(&(query.tick, query.entity_id, query.serial, path.clone())),
+            ensure!(
+                found.contains(&(query.tick, query.entity_id, query.serial, path.clone())),
                 "audited field {:?} was absent on entity {} serial {} at tick {}",
-                path, query.entity_id, query.serial, query.tick);
+                path,
+                query.entity_id,
+                query.serial,
+                query.tick
+            );
         }
     }
     Ok(stats.audited_entity_fields)
@@ -111,11 +245,15 @@ pub struct PawnMeshGroupRemapStats {
 /// entity/class/model/current-value guard. Packet creates, ordinary updates,
 /// and full-packet checkpoint copies all pass through the same entity walker.
 pub fn remap_restore_pawn_mesh_groups(
-    demo: &[u8], remaps: Vec<PawnMeshGroupRemap>,
+    demo: &[u8],
+    remaps: Vec<PawnMeshGroupRemap>,
 ) -> anyhow::Result<(Vec<u8>, PawnMeshGroupRemapStats)> {
     use anyhow::ensure;
     validate_pawn_mesh_group_remaps(&remaps)?;
-    let expected_ids = remaps.iter().map(|r| r.entity_id).collect::<std::collections::BTreeSet<_>>();
+    let expected_ids = remaps
+        .iter()
+        .map(|r| r.entity_id)
+        .collect::<std::collections::BTreeSet<_>>();
     let edit = boundary::EntityEdit {
         pawn_mesh_group_remaps: remaps,
         from_tick: i32::MIN,
@@ -124,14 +262,28 @@ pub fn remap_restore_pawn_mesh_groups(
     };
     let (out, stats) = rewrite_restore_entity_fields(demo, edit)?;
     for id in expected_ids {
-        ensure!(stats.pawn_mesh_group_masks_matched.get(&id).copied().unwrap_or(0) > 0,
-            "mesh-group manifest target pawn {id} had no matching explicit mask field");
+        ensure!(
+            stats
+                .pawn_mesh_group_masks_matched
+                .get(&id)
+                .copied()
+                .unwrap_or(0)
+                > 0,
+            "mesh-group manifest target pawn {id} had no matching explicit mask field"
+        );
     }
-    ensure!(stats.identity_failures == 0, "{} entity packet rewrites failed readback", stats.identity_failures);
-    Ok((out, PawnMeshGroupRemapStats {
-        matched: stats.pawn_mesh_group_masks_matched,
-        rewritten: stats.pawn_mesh_group_masks_rewritten,
-    }))
+    ensure!(
+        stats.identity_failures == 0,
+        "{} entity packet rewrites failed readback",
+        stats.identity_failures
+    );
+    Ok((
+        out,
+        PawnMeshGroupRemapStats {
+            matched: stats.pawn_mesh_group_masks_matched,
+            rewritten: stats.pawn_mesh_group_masks_rewritten,
+        },
+    ))
 }
 
 fn validate_pawn_mesh_group_remaps(remaps: &[PawnMeshGroupRemap]) -> anyhow::Result<()> {
@@ -139,16 +291,34 @@ fn validate_pawn_mesh_group_remaps(remaps: &[PawnMeshGroupRemap]) -> anyhow::Res
     ensure!(!remaps.is_empty(), "mesh-group remap manifest is empty");
     let mut keys = std::collections::BTreeSet::new();
     for remap in remaps {
-        ensure!((0..32768).contains(&remap.entity_id), "mesh-group pawn entity index is invalid");
-        ensure!(remap.class_name == "CCSPlayerPawn", "mesh-group manifest schema class must be CCSPlayerPawn (runtime RTTI C_CSPlayerPawn)");
-        ensure!(!remap.model_field_path.is_empty(), "mesh-group model guard path is empty");
-        ensure!(remap.mask_path == [12, 17], "mesh-group mask path must be [12,17]");
-        ensure!(remap.model_handle != 0, "mesh-group model guard handle is zero");
+        ensure!(
+            (0..32768).contains(&remap.entity_id),
+            "mesh-group pawn entity index is invalid"
+        );
+        ensure!(
+            remap.class_name == "CCSPlayerPawn",
+            "mesh-group manifest schema class must be CCSPlayerPawn (runtime RTTI C_CSPlayerPawn)"
+        );
+        ensure!(
+            !remap.model_field_path.is_empty(),
+            "mesh-group model guard path is empty"
+        );
+        ensure!(
+            remap.mask_path == [12, 17],
+            "mesh-group mask path must be [12,17]"
+        );
+        ensure!(
+            remap.model_handle != 0,
+            "mesh-group model guard handle is zero"
+        );
         if let Some(serial) = remap.serial {
             ensure!(serial < (1 << 17), "mesh-group pawn serial exceeds 17 bits");
         }
-        ensure!(keys.insert(remap.entity_id),
-            "duplicate mesh-group manifest target for entity {}", remap.entity_id);
+        ensure!(
+            keys.insert(remap.entity_id),
+            "duplicate mesh-group manifest target for entity {}",
+            remap.entity_id
+        );
     }
     Ok(())
 }
@@ -188,14 +358,18 @@ mod pawn_mesh_group_manifest_tests {
 }
 
 /// Read-only cached vector bounds with exact packet/create/field ordering.
-pub fn audit_restore_cached_ag2_bounds(demo: &[u8], pawns: &[i32]) -> anyhow::Result<serde_json::Value> {
+pub fn audit_restore_cached_ag2_bounds(
+    demo: &[u8],
+    pawns: &[i32],
+) -> anyhow::Result<serde_json::Value> {
     boundary::audit_cached_ag2_bounds(demo, pawns)
 }
 
 /// Apply exact scheduled scalar writes while walking the original entity stream.
 /// Field paths are explicit and checked against the target class serializer.
 pub fn apply_scheduled_entity_writes(
-    demo: &[u8], writes: Vec<ScheduledFieldWrite>,
+    demo: &[u8],
+    writes: Vec<ScheduledFieldWrite>,
 ) -> anyhow::Result<(Vec<u8>, usize)> {
     apply_scheduled_entity_writes_with_create(demo, writes, false)
 }
@@ -207,67 +381,250 @@ pub fn apply_scheduled_entity_writes(
 /// Writes to absent entities are never converted into synthetic creates. The
 /// existing API remains delta-only by calling this with `false`.
 pub fn apply_scheduled_entity_writes_with_create(
-    demo: &[u8], writes: Vec<ScheduledFieldWrite>, allow_create_writes: bool,
+    demo: &[u8],
+    writes: Vec<ScheduledFieldWrite>,
+    allow_create_writes: bool,
 ) -> anyhow::Result<(Vec<u8>, usize)> {
     apply_scheduled_entity_writes_mode(demo, writes, allow_create_writes, false, false)
+}
+
+/// Opt in to replacing existing delta leaves at exactly scheduled lifetimes.
+/// Missing entities, duplicate planned cells and decoder/type mismatches remain
+/// errors. Vector writes retain the normal descendant-pruning behavior.
+pub fn replace_scheduled_entity_writes_with_create(
+    demo: &[u8],
+    writes: Vec<ScheduledFieldWrite>,
+    allow_create_writes: bool,
+) -> anyhow::Result<(Vec<u8>, usize)> {
+    apply_scheduled_entity_writes_mode(demo, writes, allow_create_writes, false, true)
 }
 
 /// Apply scheduled scalar writes exclusively inside matching existing create
 /// entries. Same-tick deltas are ignored, and unmatched rows fail the final
 /// applied-count check instead of becoming synthetic updates.
 pub fn apply_scheduled_entity_writes_create_only(
-    demo: &[u8], writes: Vec<ScheduledFieldWrite>,
+    demo: &[u8],
+    writes: Vec<ScheduledFieldWrite>,
 ) -> anyhow::Result<(Vec<u8>, usize)> {
     apply_scheduled_entity_writes_mode(demo, writes, true, true, false)
 }
 
-/// Explicit replacement of existing scalar delta leaves at checked lifetimes.
-/// Default scheduling APIs retain overlap refusal. No missing entity is created.
-pub fn replace_scheduled_entity_writes_with_create(
-    demo: &[u8], writes: Vec<ScheduledFieldWrite>, allow_create_writes: bool,
-) -> anyhow::Result<(Vec<u8>, usize)> {
-    apply_scheduled_entity_writes_mode(demo, writes, allow_create_writes, false, true)
+#[derive(Clone, Copy, Debug, Default)]
+pub struct ScheduledWriteOptions {
+    pub skip_verify_rebuilt: bool,
+    pub compress_rewritten: bool,
+    pub compress_all_uncompressed: bool,
+    pub parallel_single_clip: bool,
+}
+
+/// Apply scheduled create writes and ordinary delta/synthetic writes in a single demo pass.
+pub fn apply_scheduled_entity_writes_combined(
+    demo: &[u8],
+    create_writes: Vec<ScheduledFieldWrite>,
+    ordinary_writes: Vec<ScheduledFieldWrite>,
+) -> anyhow::Result<(Vec<u8>, usize, usize)> {
+    apply_scheduled_entity_writes_combined_with_opts(
+        demo,
+        create_writes,
+        ordinary_writes,
+        ScheduledWriteOptions::default(),
+        None,
+    )
+}
+
+pub fn apply_scheduled_entity_writes_combined_with_opts(
+    demo: &[u8],
+    create_writes: Vec<ScheduledFieldWrite>,
+    ordinary_writes: Vec<ScheduledFieldWrite>,
+    opts: ScheduledWriteOptions,
+    precomputed_events: Option<&[boundary::EntityEvent]>,
+) -> anyhow::Result<(Vec<u8>, usize, usize)> {
+    let create_count = create_writes.len();
+    let ordinary_count = ordinary_writes.len();
+    if create_count == 0 && ordinary_count == 0 {
+        return Ok((demo.to_vec(), 0, 0));
+    }
+    if create_count > 0 && ordinary_count == 0 && !opts.compress_rewritten && !opts.compress_all_uncompressed && !opts.skip_verify_rebuilt && !opts.parallel_single_clip {
+        let (out, applied) = apply_scheduled_entity_writes_create_only(demo, create_writes)?;
+        return Ok((out, applied, 0));
+    }
+    if create_count == 0 && ordinary_count > 0 && !opts.compress_rewritten && !opts.compress_all_uncompressed && !opts.skip_verify_rebuilt && !opts.parallel_single_clip {
+        let (out, applied) = replace_scheduled_entity_writes_with_create(demo, ordinary_writes, false)?;
+        return Ok((out, 0, applied));
+    }
+    let idx = index::DemoIndex::build(demo)?;
+    let builder = boundary::BoundaryBuilder::new_schema_only(demo)?;
+    apply_scheduled_entity_writes_combined_with_builder(
+        demo,
+        &idx,
+        &builder,
+        create_writes,
+        ordinary_writes,
+        opts,
+        precomputed_events,
+    )
+}
+
+/// Apply scheduled create and ordinary writes reusing a pre-built `DemoIndex` and `BoundaryBuilder`.
+pub fn apply_scheduled_entity_writes_combined_with_builder(
+    demo: &[u8],
+    idx: &index::DemoIndex,
+    builder: &boundary::BoundaryBuilder,
+    create_writes: Vec<ScheduledFieldWrite>,
+    ordinary_writes: Vec<ScheduledFieldWrite>,
+    opts: ScheduledWriteOptions,
+    precomputed_events: Option<&[boundary::EntityEvent]>,
+) -> anyhow::Result<(Vec<u8>, usize, usize)> {
+    use anyhow::ensure;
+    let create_count = create_writes.len();
+    let ordinary_count = ordinary_writes.len();
+    if create_count == 0 && ordinary_count == 0 {
+        return Ok((demo.to_vec(), 0, 0));
+    }
+    if create_count > 0 {
+        validate_scheduled_writes_group(&create_writes)?;
+    }
+    if ordinary_count > 0 {
+        validate_scheduled_writes_group(&ordinary_writes)?;
+    }
+
+    let mut writes = Vec::with_capacity(create_count + ordinary_count);
+    let mut is_create = Vec::with_capacity(create_count + ordinary_count);
+    writes.extend(create_writes);
+    is_create.resize(create_count, true);
+    writes.extend(ordinary_writes);
+    is_create.resize(create_count + ordinary_count, false);
+
+    let expected = writes.len();
+    let edit = boundary::EntityEdit {
+        from_tick: i32::MIN,
+        to_tick: i32::MAX,
+        scheduled_writes: writes,
+        scheduled_write_is_create: is_create,
+        allow_scheduled_create_writes: create_count > 0,
+        replace_scheduled_delta_writes: ordinary_count > 0,
+        create_only_scheduled_writes: ordinary_count == 0 && create_count > 0,
+        skip_verify_rebuilt: opts.skip_verify_rebuilt,
+        ..Default::default()
+    };
+    let parallel_ev = precomputed_events;
+    let (out, stats) = rewrite_restore_entity_fields_with_builder(
+        demo,
+        idx,
+        builder,
+        edit,
+        false,
+        opts.compress_rewritten,
+        opts.compress_all_uncompressed,
+        opts.parallel_single_clip,
+        parallel_ev,
+    )?;
+    ensure!(
+        stats.scheduled_writes == expected,
+        "applied {} of {expected} combined scheduled writes",
+        stats.scheduled_writes
+    );
+    ensure!(
+        stats.identity_failures == 0,
+        "{} entity packet rewrites failed readback",
+        stats.identity_failures
+    );
+    Ok((out, create_count, ordinary_count))
+}
+
+fn validate_scheduled_writes_group(writes: &[ScheduledFieldWrite]) -> anyhow::Result<()> {
+    use anyhow::ensure;
+    let mut keys = Vec::with_capacity(writes.len());
+    let mut has_byte_vectors = false;
+    for write in writes {
+        ensure!(
+            (0..32768).contains(&write.entity_id),
+            "scheduled entity index is invalid"
+        );
+        ensure!(write.serial < (1 << 17), "scheduled serial exceeds 17 bits");
+        ensure!(
+            !write.field_path.is_empty() && write.field_path.len() <= 7,
+            "scheduled field path is empty"
+        );
+        if matches!(&write.value, ScheduledScalar::ByteVector(_)) {
+            has_byte_vectors = true;
+        }
+        keys.push((
+            write.tick,
+            write.entity_id,
+            boundary::SmallPath::from_slice(&write.field_path),
+        ));
+    }
+    keys.sort_unstable();
+    for pair in keys.windows(2) {
+        ensure!(
+            pair[0] != pair[1],
+            "duplicate scheduled field write at tick {} entity {} path {:?}",
+            pair[0].0,
+            pair[0].1,
+            pair[0].2.as_slice()
+        );
+    }
+    if has_byte_vectors {
+        for write in writes
+            .iter()
+            .filter(|write| matches!(&write.value, ScheduledScalar::ByteVector(_)))
+        {
+            let key = (
+                write.tick,
+                write.entity_id,
+                boundary::SmallPath::from_slice(&write.field_path),
+            );
+            let next_pos = keys.partition_point(|k| k <= &key);
+            ensure!(
+                !keys
+                    .get(next_pos)
+                    .is_some_and(|(tick, entity, path)| {
+                        *tick == write.tick
+                            && *entity == write.entity_id
+                            && path.as_slice().starts_with(&write.field_path)
+                    }),
+                "scheduled byte vector overlaps another write at tick {} entity {} path {:?}",
+                write.tick,
+                write.entity_id,
+                write.field_path
+            );
+        }
+    }
+    Ok(())
 }
 
 fn apply_scheduled_entity_writes_mode(
-    demo: &[u8], writes: Vec<ScheduledFieldWrite>, allow_create_writes: bool,
-    create_only: bool, replace_delta_writes: bool,
+    demo: &[u8],
+    writes: Vec<ScheduledFieldWrite>,
+    allow_create_writes: bool,
+    create_only: bool,
+    replace_delta_writes: bool,
 ) -> anyhow::Result<(Vec<u8>, usize)> {
     use anyhow::ensure;
     ensure!(!writes.is_empty(), "scheduled write list is empty");
-    let mut keys = std::collections::BTreeSet::new();
-    for write in &writes {
-        ensure!((0..32768).contains(&write.entity_id), "scheduled entity index is invalid");
-        ensure!(write.serial < (1 << 17), "scheduled serial exceeds 17 bits");
-        ensure!(!write.field_path.is_empty(), "scheduled field path is empty");
-        ensure!(keys.insert((write.tick, write.entity_id, write.field_path.clone())),
-            "duplicate scheduled field write at tick {} entity {} path {:?}",
-            write.tick, write.entity_id, write.field_path);
-    }
-    for write in writes.iter().filter(|write| matches!(&write.value, ScheduledScalar::ByteVector(_))) {
-        use std::ops::Bound::{Excluded, Unbounded};
-        let key = (write.tick, write.entity_id, write.field_path.clone());
-        ensure!(!keys.range((Excluded(key), Unbounded)).next().is_some_and(|(tick, entity, path)|
-            *tick == write.tick && *entity == write.entity_id && path.starts_with(&write.field_path)),
-            "scheduled byte vector overlaps another write at tick {} entity {} path {:?}",
-            write.tick, write.entity_id, write.field_path);
-    }
-    drop(keys);
+    validate_scheduled_writes_group(&writes)?;
     let expected = writes.len();
     let edit = boundary::EntityEdit {
         from_tick: i32::MIN,
         to_tick: i32::MAX,
         scheduled_writes: writes,
         allow_scheduled_create_writes: allow_create_writes,
-        create_only_scheduled_writes: create_only,
         replace_scheduled_delta_writes: replace_delta_writes,
+        create_only_scheduled_writes: create_only,
         ..Default::default()
     };
     let (out, stats) = rewrite_restore_entity_fields(demo, edit)?;
-    ensure!(stats.scheduled_writes == expected,
-        "applied {} of {expected} scheduled writes", stats.scheduled_writes);
-    ensure!(stats.identity_failures == 0,
-        "{} entity packet rewrites failed readback", stats.identity_failures);
+    ensure!(
+        stats.scheduled_writes == expected,
+        "applied {} of {expected} scheduled writes",
+        stats.scheduled_writes
+    );
+    ensure!(
+        stats.identity_failures == 0,
+        "{} entity packet rewrites failed readback",
+        stats.identity_failures
+    );
     Ok((out, stats.scheduled_writes))
 }
 
@@ -288,21 +645,35 @@ fn scheduled_byte_vector_cannot_overlap_explicit_child_writes() {
 /// One guarded CAK47 packet write for the 14184 HUD render-gate experiment.
 /// The appended descriptor is provided by augment_hud_weapon_state_schema.py.
 pub fn seed_restore_hud_weapon_state(
-    demo: &[u8], seed: HudWeaponStateSeed,
+    demo: &[u8],
+    seed: HudWeaponStateSeed,
 ) -> anyhow::Result<Vec<u8>> {
     use anyhow::ensure;
-    ensure!(seed.entity_id == 808 && seed.class_id == 0 && seed.serial == 140
-        && seed.tick == 425 && seed.field_path == 137 && seed.value == 50,
-        "HUD weapon-state pilot is pinned to old AK 808 at tick 425");
+    ensure!(
+        seed.entity_id == 808
+            && seed.class_id == 0
+            && seed.serial == 140
+            && seed.tick == 425
+            && seed.field_path == 137
+            && seed.value == 50,
+        "HUD weapon-state pilot is pinned to old AK 808 at tick 425"
+    );
     let edit = boundary::EntityEdit {
-        from_tick: seed.tick, to_tick: seed.tick,
-        hud_weapon_state_seed: Some(seed), ..Default::default()
+        from_tick: seed.tick,
+        to_tick: seed.tick,
+        hud_weapon_state_seed: Some(seed),
+        ..Default::default()
     };
     let (out, stats) = rewrite_restore_entity_fields(demo, edit)?;
-    ensure!(stats.hud_weapon_state_writes == 1,
+    ensure!(
+        stats.hud_weapon_state_writes == 1,
         "expected exactly one HUD weapon-state write, got {}",
-        stats.hud_weapon_state_writes);
-    ensure!(stats.identity_failures == 0, "entity packet readback failed");
+        stats.hud_weapon_state_writes
+    );
+    ensure!(
+        stats.identity_failures == 0,
+        "entity packet readback failed"
+    );
     Ok(out)
 }
 
@@ -310,23 +681,36 @@ pub fn seed_restore_hud_weapon_state(
 /// appended scalar descriptor; the source handle is copied from the same
 /// pawn's create packet, preserving every other packet value.
 pub fn seed_restore_default_controller(
-    demo: &[u8], entity_id: i32, class_id: u32,
-    source_path: i32, target_path: i32, expected_handle: u32,
+    demo: &[u8],
+    entity_id: i32,
+    class_id: u32,
+    source_path: i32,
+    target_path: i32,
+    expected_handle: u32,
 ) -> anyhow::Result<(Vec<u8>, usize)> {
     use anyhow::ensure;
     let edit = boundary::EntityEdit {
         default_controller_seed: Some(boundary::DefaultControllerSeed {
-            entity_id, class_id, source_path, target_path, expected_handle,
+            entity_id,
+            class_id,
+            source_path,
+            target_path,
+            expected_handle,
         }),
         from_tick: 0,
         to_tick: 1,
         ..Default::default()
     };
     let (out, stats) = rewrite_restore_entity_fields(demo, edit)?;
-    ensure!(stats.default_controller_seeds > 0,
-        "selected pawn had no eligible controller create writes");
-    ensure!(stats.identity_failures == 0,
-        "{} packet identity verification failures", stats.identity_failures);
+    ensure!(
+        stats.default_controller_seeds > 0,
+        "selected pawn had no eligible controller create writes"
+    );
+    ensure!(
+        stats.identity_failures == 0,
+        "{} packet identity verification failures",
+        stats.identity_failures
+    );
     Ok((out, stats.default_controller_seeds))
 }
 
@@ -334,13 +718,18 @@ pub fn seed_restore_default_controller(
 /// must already have the appended uint8-vector descriptor in its old service
 /// serializer. This does not run in the broad restoration pipeline.
 pub fn seed_restore_weapon_timing(
-    demo: &[u8], seed: boundary::WeaponTimingSeed,
+    demo: &[u8],
+    seed: boundary::WeaponTimingSeed,
 ) -> anyhow::Result<(Vec<u8>, usize, usize)> {
     use anyhow::ensure;
-    ensure!(seed.end_tick - seed.switch_tick == 31,
-        "the 14184 AK clock is calibrated for exactly 32 ticks");
-    ensure!(seed.service_path == 88 && seed.active_field == 1 && seed.timing_field == 7,
-        "the pilot only supports verified old pawn paths [88,1] and [88,7]");
+    ensure!(
+        seed.end_tick - seed.switch_tick == 31,
+        "the 14184 AK clock is calibrated for exactly 32 ticks"
+    );
+    ensure!(
+        seed.service_path == 88 && seed.active_field == 1 && seed.timing_field == 7,
+        "the pilot only supports verified old pawn paths [88,1] and [88,7]"
+    );
     let edit = boundary::EntityEdit {
         from_tick: seed.switch_tick,
         to_tick: seed.end_tick,
@@ -348,10 +737,16 @@ pub fn seed_restore_weapon_timing(
         ..Default::default()
     };
     let (out, stats) = rewrite_restore_entity_fields(demo, edit)?;
-    ensure!(stats.weapon_timing_ticks == 32,
-        "expected 32 source pawn updates, got {}", stats.weapon_timing_ticks);
-    ensure!(stats.identity_failures == 0,
-        "{} packet identity verification failures", stats.identity_failures);
+    ensure!(
+        stats.weapon_timing_ticks == 32,
+        "expected 32 source pawn updates, got {}",
+        stats.weapon_timing_ticks
+    );
+    ensure!(
+        stats.identity_failures == 0,
+        "{} packet identity verification failures",
+        stats.identity_failures
+    );
     Ok((out, stats.weapon_timing_ticks, stats.weapon_timing_fields))
 }
 
@@ -359,15 +754,20 @@ pub fn seed_restore_weapon_timing(
 pub fn inspect_restore_entity_events(demo: &[u8]) -> anyhow::Result<String> {
     let idx = index::DemoIndex::build(demo)?;
     let events = boundary::entity_events(demo, &idx)?;
-    let rows = events.into_iter().map(|event| serde_json::json!({
-        "tick": event.tick,
-        "entity": event.entity,
-        "class_id": event.class_id,
-        "class_name": event.class_name,
-        "serial": event.serial,
-        "kind": event.kind,
-        "checkpoint": event.checkpoint,
-    })).collect::<Vec<_>>();
+    let rows = events
+        .into_iter()
+        .map(|event| {
+            serde_json::json!({
+                "tick": event.tick,
+                "entity": event.entity,
+                "class_id": event.class_id,
+                "class_name": event.class_name,
+                "serial": event.serial,
+                "kind": event.kind,
+                "checkpoint": event.checkpoint,
+            })
+        })
+        .collect::<Vec<_>>();
     Ok(serde_json::to_string(&rows)?)
 }
 
@@ -410,9 +810,8 @@ pub fn duplicate_restore_checkpoint_packet(
             .any(|frame| frame.cmd == frame::CMD_PACKET && frame.tick() == checkpoint_tick),
         "sequential packet already exists at checkpoint tick"
     );
-    let full = csgoproto::CDemoFullPacket::decode(
-        suppress::frame_payload(demo, checkpoint)?.as_slice(),
-    )?;
+    let full =
+        csgoproto::CDemoFullPacket::decode(suppress::frame_payload(demo, checkpoint)?.as_slice())?;
     let packet = full
         .packet
         .context("checkpoint has no packet")?
@@ -463,26 +862,41 @@ pub fn append_restore_baseline_scalar(
 }
 
 pub fn append_restore_baseline_raw(
-    demo: &[u8], baseline: &[u8], class_id: usize, path: &[i32], bytes: &[u8],
+    demo: &[u8],
+    baseline: &[u8],
+    class_id: usize,
+    path: &[i32],
+    bytes: &[u8],
 ) -> anyhow::Result<Vec<u8>> {
     boundary::append_baseline_raw(demo, baseline, class_id, path, bytes)
 }
 
 pub fn append_restore_baseline_bits(
-    demo: &[u8], baseline: &[u8], class_id: usize, path: &[i32],
-    bytes: &[u8], bit_length: usize,
+    demo: &[u8],
+    baseline: &[u8],
+    class_id: usize,
+    path: &[i32],
+    bytes: &[u8],
+    bit_length: usize,
 ) -> anyhow::Result<Vec<u8>> {
     boundary::append_baseline_bits(demo, baseline, class_id, path, bytes, bit_length)
 }
 
 pub fn inspect_restore_baseline(
-    demo: &[u8], baseline: &[u8], class_id: usize,
+    demo: &[u8],
+    baseline: &[u8],
+    class_id: usize,
 ) -> anyhow::Result<String> {
     boundary::inspect_restore_baseline(demo, baseline, class_id)
 }
 
 pub fn replace_restore_baseline_model_id(
-    demo: &[u8], baseline: &[u8], class_id: usize, path: &[i32], old: u64, new: u64,
+    demo: &[u8],
+    baseline: &[u8],
+    class_id: usize,
+    path: &[i32],
+    old: u64,
+    new: u64,
 ) -> anyhow::Result<Vec<u8>> {
     boundary::replace_baseline_model_id(demo, baseline, class_id, path, old, new)
 }
@@ -493,6 +907,11 @@ fn remap_restore_packet(
     editor: &mut boundary::EntityEditor,
     mut tables: Option<&mut boundary::Tables>,
 ) -> anyhow::Result<Option<Vec<u8>>> {
+    if tables.is_none() {
+        return bitwriter::splice_packet_entities(data, |payload, is_last| {
+            editor.packet_entities_slice_with_packet_end(payload, tick, is_last)
+        });
+    }
     let mut messages = bitwriter::read_messages(data)?;
     let mut changed = false;
     let last_entity_message = messages
@@ -525,41 +944,91 @@ fn remap_restore_packet(
 /// every other message and frame. The class baseline must already be patched
 /// separately, because it lives in DEM_StringTables rather than entity packets.
 pub fn remap_restore_model_fields(
-    demo: &[u8], mappings: &[(u64, u64)],
+    demo: &[u8],
+    mappings: &[(u64, u64)],
 ) -> anyhow::Result<(Vec<u8>, usize)> {
     use anyhow::ensure;
-    let map = mappings.iter().copied().collect::<std::collections::BTreeMap<_, _>>();
-    ensure!(!map.is_empty() && map.len() == mappings.len(), "empty or duplicate model map");
-    ensure!(map.iter().all(|(old, new)| old != new), "model map contains an identity entry");
-    let (out, stats) = rewrite_restore_entity_fields(demo, boundary::EntityEdit::for_model_remap(map))?;
-    ensure!(stats.models_rewritten > 0, "no model fields matched the mapping");
+    let map = mappings
+        .iter()
+        .copied()
+        .collect::<std::collections::BTreeMap<_, _>>();
+    ensure!(
+        !map.is_empty() && map.len() == mappings.len(),
+        "empty or duplicate model map"
+    );
+    ensure!(
+        map.iter().all(|(old, new)| old != new),
+        "model map contains an identity entry"
+    );
+    let (out, stats) =
+        rewrite_restore_entity_fields(demo, boundary::EntityEdit::for_model_remap(map))?;
+    ensure!(
+        stats.models_rewritten > 0,
+        "no model fields matched the mapping"
+    );
     Ok((out, stats.models_rewritten))
 }
 
 /// Census every nonzero model handle explicitly written by entity packets.
 /// The shared packet walker leaves the demo byte-for-byte unchanged.
-pub fn inventory_restore_packet_models(demo: &[u8]) -> anyhow::Result<std::collections::BTreeMap<u64, usize>> {
+pub fn inventory_restore_packet_models(
+    demo: &[u8],
+) -> anyhow::Result<std::collections::BTreeMap<u64, usize>> {
     let (unchanged, stats) = rewrite_restore_entity_fields(demo, boundary::EntityEdit::default())?;
-    anyhow::ensure!(unchanged == demo, "read-only packet model census modified the demo");
+    anyhow::ensure!(
+        unchanged == demo,
+        "read-only packet model census modified the demo"
+    );
     Ok(stats.packet_model_ids)
+}
+
+/// Read-only census of packet model writes by exact entity generation.
+pub fn inventory_restore_packet_model_generations(
+    demo: &[u8],
+) -> anyhow::Result<std::collections::BTreeMap<(u64, u32, i32, u32), usize>> {
+    let edit = boundary::EntityEdit {
+        audit_model_generations: true,
+        ..Default::default()
+    };
+    let (unchanged, stats) = rewrite_restore_entity_fields(demo, edit)?;
+    anyhow::ensure!(unchanged == demo, "model-generation census modified the demo");
+    Ok(stats.packet_model_generations)
 }
 
 /// Seed an AG2 pose on the selected pawn's create update. Experimental and
 /// intended only for a demo whose schema and baseline were already grafted.
 pub fn seed_restore_pose_fields(
-    demo: &[u8], seed: RestorePoseSeed,
+    demo: &[u8],
+    seed: RestorePoseSeed,
 ) -> anyhow::Result<(Vec<u8>, usize)> {
     use anyhow::ensure;
-    ensure!(!seed.topology.is_empty() && !seed.dynamic.is_empty(), "empty AG2 recipe");
-    let expected_donor_ticks = seed.donor_dynamic_by_tick.keys().copied()
+    ensure!(
+        !seed.topology.is_empty() && !seed.dynamic.is_empty(),
+        "empty AG2 recipe"
+    );
+    let expected_donor_ticks = seed
+        .donor_dynamic_by_tick
+        .keys()
+        .copied()
         .collect::<std::collections::BTreeSet<_>>();
-    let require_all_donor_ticks = !seed.preserved_slot_topologies.is_empty()
-        || !seed.donor_slot_tables.is_empty();
+    let require_all_donor_ticks =
+        !seed.preserved_slot_topologies.is_empty() || !seed.donor_slot_tables.is_empty();
     let mut targets = std::collections::BTreeMap::new();
     if seed.suppress_legacy_predicted {
         let mut fields = Vec::new();
         for prefix in ["m_Pred", "m_OwnerOnlyPredNet"] {
-            for suffix in ["Bool", "Byte", "UInt16", "Int", "UInt32", "UInt64", "Float", "Vector", "Quaternion", "GlobalSymbol"] {
+            for suffix in [
+                "Bool",
+                "Byte",
+                "UInt16",
+                "Int",
+                "UInt32",
+                "UInt64",
+                "Float",
+                "Vector",
+                "Quaternion",
+                "GlobalSymbol",
+            ] {
                 fields.push(format!("{prefix}{suffix}Variables"));
             }
         }
@@ -575,8 +1044,15 @@ pub fn seed_restore_pose_fields(
     let (out, stats) = rewrite_restore_entity_fields(demo, edit)?;
     ensure!(stats.pose_seeds > 0, "selected pawn was never created");
     if require_all_donor_ticks {
-        let missing = expected_donor_ticks.difference(&stats.donor_pose_ticks).copied().collect::<Vec<_>>();
-        let extra = stats.donor_pose_ticks.difference(&expected_donor_ticks).copied().collect::<Vec<_>>();
+        let missing = expected_donor_ticks
+            .difference(&stats.donor_pose_ticks)
+            .copied()
+            .collect::<Vec<_>>();
+        let extra = stats
+            .donor_pose_ticks
+            .difference(&expected_donor_ticks)
+            .copied()
+            .collect::<Vec<_>>();
         ensure!(missing.is_empty() && extra.is_empty(),
             "pinned AG2 graft did not apply every scheduled tick: {} missing (first {:?}), {} unexpected (first {:?})",
             missing.len(), &missing[..missing.len().min(24)], extra.len(), &extra[..extra.len().min(24)]);
@@ -640,14 +1116,36 @@ fn replace_packet_data_wire(raw: &[u8], data: &[u8], full: bool) -> anyhow::Resu
         .map(|(length_offset, field)| splice_packet_bytes_field(raw, length_offset, field.end, data)))
 }
 
+fn decompress_frame_payload<'a>(
+    demo: &'a [u8],
+    frame: &frame::FrameRef,
+    decoder: &mut snap::raw::Decoder,
+    dec_buf: &'a mut Vec<u8>,
+) -> anyhow::Result<&'a [u8]> {
+    let raw = frame.payload(demo);
+    if frame.compressed {
+        let len = snap::raw::decompress_len(raw)?;
+        if dec_buf.len() < len {
+            dec_buf.resize(len, 0);
+        }
+        let n = decoder.decompress(raw, dec_buf)?;
+        Ok(&dec_buf[..n])
+    } else {
+        Ok(raw)
+    }
+}
+
 fn replay_restore_entity_frame(
     demo: &[u8],
     frame: &frame::FrameRef,
     editor: &mut boundary::EntityEditor<'_>,
     mut table_state: Option<&mut boundary::Tables>,
+    decoder: &mut snap::raw::Decoder,
+    dec_buf: &mut Vec<u8>,
 ) -> anyhow::Result<Option<Vec<u8>>> {
     use prost::Message as _;
     let tick = frame.tick();
+    let has_table_state = table_state.is_some();
     let mut restore_tables = |editor: &mut boundary::EntityEditor<'_>, tables| {
         if let Some(state) = table_state.as_deref_mut() {
             state.overlay(tables);
@@ -658,22 +1156,27 @@ fn replay_restore_entity_frame(
     };
     let replacement = match frame.cmd {
         frame::CMD_STRING_TABLES => {
-            let tables = csgoproto::CDemoStringTables::decode(
-                suppress::frame_payload(demo, frame)?.as_slice(),
-            )?;
-            restore_tables(editor, tables);
-            None
+            if !has_table_state && editor.is_pure_scheduled_writes() {
+                None
+            } else {
+                let raw = decompress_frame_payload(demo, frame, decoder, dec_buf)?;
+                let tables = csgoproto::CDemoStringTables::decode(raw)?;
+                restore_tables(editor, tables);
+                None
+            }
         }
         frame::CMD_FULL_PACKET => {
             editor.note_checkpoint(tick);
-            let raw = suppress::frame_payload(demo, frame)?;
-            let mut full = csgoproto::CDemoFullPacket::decode(raw.as_slice())?;
-            if let Some(snapshot) = &full.string_table {
-                restore_tables(editor, snapshot.clone());
+            let raw = decompress_frame_payload(demo, frame, decoder, dec_buf)?;
+            let mut full = csgoproto::CDemoFullPacket::decode(raw)?;
+            if has_table_state || !editor.is_pure_scheduled_writes() {
+                if let Some(snapshot) = &full.string_table {
+                    restore_tables(editor, snapshot.clone());
+                }
             }
             if let Some(packet) = &mut full.packet {
                 if let Some(data) = remap_restore_packet(packet.data(), tick, editor, table_state)? {
-                    if let Some(replacement) = replace_packet_data_wire(&raw, &data, true)? {
+                    if let Some(replacement) = replace_packet_data_wire(raw, &data, true)? {
                         Some(replacement)
                     } else {
                         packet.data = Some(data.into());
@@ -687,10 +1190,10 @@ fn replay_restore_entity_frame(
             }
         }
         frame::CMD_PACKET | frame::CMD_SIGNON_PACKET => {
-            let raw = suppress::frame_payload(demo, frame)?;
-            let mut packet = csgoproto::CDemoPacket::decode(raw.as_slice())?;
+            let raw = decompress_frame_payload(demo, frame, decoder, dec_buf)?;
+            let mut packet = csgoproto::CDemoPacket::decode(raw)?;
             if let Some(data) = remap_restore_packet(packet.data(), tick, editor, table_state)? {
-                Some(replace_packet_data_wire(&raw, &data, false)?.unwrap_or_else(|| {
+                Some(replace_packet_data_wire(raw, &data, false)?.unwrap_or_else(|| {
                     packet.data = Some(data.into());
                     packet.encode_to_vec()
                 }))
@@ -721,34 +1224,564 @@ mod replay_packet_wire_tests {
     }
 }
 
+fn walk_read_only_entity_audit(
+    demo: &[u8],
+    edit: boundary::EntityEdit,
+    network_tables: bool,
+) -> anyhow::Result<boundary::EntityEditStats> {
+    let idx = index::DemoIndex::build(demo)?;
+    let builder = boundary::BoundaryBuilder::new_schema_only(demo)?;
+    let mut editor = boundary::EntityEditor::new(&builder, edit);
+    let mut table_state = boundary::Tables::default();
+    let mut decoder = snap::raw::Decoder::new();
+    let mut dec_buf = Vec::new();
+    let stop_after = editor.max_audit_tick();
+    for frame in &idx.frames {
+        if stop_after.is_some_and(|max_t| frame.tick() > max_t)
+            && matches!(
+                frame.cmd,
+                frame::CMD_PACKET | frame::CMD_FULL_PACKET | frame::CMD_STRING_TABLES
+            )
+        {
+            continue;
+        }
+        let replacement = replay_restore_entity_frame(
+            demo,
+            frame,
+            &mut editor,
+            network_tables.then_some(&mut table_state),
+            &mut decoder,
+            &mut dec_buf,
+        )?;
+        anyhow::ensure!(
+            replacement.is_none(),
+            "read-only entity field audit modified frame {}",
+            frame.index
+        );
+    }
+    Ok(editor.stats)
+}
+
+fn emit_rewritten_frame(
+    out: &mut Vec<u8>,
+    frame: &frame::FrameRef,
+    replacement: Option<Vec<u8>>,
+    compress_rewritten: bool,
+    compress_all_uncompressed: bool,
+    demo: &[u8],
+    encoder: &mut snap::raw::Encoder,
+    snap_buf: &mut Vec<u8>,
+) {
+    let mut try_write_compressed = |out: &mut Vec<u8>, src: &[u8]| -> bool {
+        let max_len = snap::raw::max_compress_len(src.len());
+        if snap_buf.len() < max_len {
+            snap_buf.resize(max_len, 0);
+        }
+        if let Ok(n) = encoder.compress(src, snap_buf) {
+            if n < src.len() {
+                out.extend(frame::frame_header(frame.cmd, true, frame.tick_raw, n as u32));
+                out.extend(&snap_buf[..n]);
+                return true;
+            }
+        }
+        false
+    };
+    if let Some(payload) = replacement {
+        if compress_rewritten && payload.len() >= 128 && try_write_compressed(out, &payload) {
+            return;
+        }
+        out.extend(frame::frame_header(
+            frame.cmd,
+            false,
+            frame.tick_raw,
+            payload.len() as u32,
+        ));
+        out.extend(payload);
+    } else {
+        if compress_all_uncompressed
+            && !frame.compressed
+            && matches!(frame.cmd, frame::CMD_PACKET | frame::CMD_FULL_PACKET)
+        {
+            let raw = frame.payload(demo);
+            if raw.len() >= 256 && try_write_compressed(out, raw) {
+                return;
+            }
+        }
+        out.extend(frame.bytes(demo));
+    }
+}
+
+fn clone_pure_scheduled_edit_flags(edit: &boundary::EntityEdit) -> boundary::EntityEdit {
+    boundary::EntityEdit {
+        allow_scheduled_create_writes: edit.allow_scheduled_create_writes,
+        replace_scheduled_delta_writes: edit.replace_scheduled_delta_writes,
+        create_only_scheduled_writes: edit.create_only_scheduled_writes,
+        from_tick: edit.from_tick,
+        to_tick: edit.to_tick,
+        skip_verify_rebuilt: edit.skip_verify_rebuilt,
+        ..Default::default()
+    }
+}
+
 fn rewrite_restore_entity_fields_impl(
     demo: &[u8],
     edit: boundary::EntityEdit,
     network_tables: bool,
 ) -> anyhow::Result<(Vec<u8>, boundary::EntityEditStats)> {
-    use anyhow::{bail, ensure};
+    rewrite_restore_entity_fields_with_opts(demo, edit, network_tables, false, false, false, None)
+}
+
+fn rewrite_restore_entity_fields_with_opts(
+    demo: &[u8],
+    edit: boundary::EntityEdit,
+    network_tables: bool,
+    compress_rewritten: bool,
+    compress_all_uncompressed: bool,
+    allow_parallel: bool,
+    precomputed_events: Option<&[boundary::EntityEvent]>,
+) -> anyhow::Result<(Vec<u8>, boundary::EntityEditStats)> {
     let idx = index::DemoIndex::build(demo)?;
-    let builder = boundary::BoundaryBuilder::new(demo, &idx)?;
+    let builder = boundary::BoundaryBuilder::new_schema_only(demo)?;
+    rewrite_restore_entity_fields_with_builder(
+        demo,
+        &idx,
+        &builder,
+        edit,
+        network_tables,
+        compress_rewritten,
+        compress_all_uncompressed,
+        allow_parallel,
+        precomputed_events,
+    )
+}
+
+fn rewrite_restore_entity_fields_with_builder(
+    demo: &[u8],
+    idx: &index::DemoIndex,
+    builder: &boundary::BoundaryBuilder,
+    edit: boundary::EntityEdit,
+    network_tables: bool,
+    compress_rewritten: bool,
+    compress_all_uncompressed: bool,
+    allow_parallel: bool,
+    precomputed_events: Option<&[boundary::EntityEvent]>,
+) -> anyhow::Result<(Vec<u8>, boundary::EntityEditStats)> {
+    use anyhow::{bail, ensure};
+    use rayon::prelude::*;
+
+    if edit.is_pure_scheduled_writes()
+        && !network_tables
+        && allow_parallel
+        && !in_batch_worker()
+        && idx.frames.len() >= 1200
+    {
+        if let Some(events) = precomputed_events {
+            let n = idx.frames.len();
+            let entity_start = idx
+                .frames
+                .iter()
+                .position(|f| matches!(f.cmd, frame::CMD_PACKET | frame::CMD_FULL_PACKET))
+                .unwrap_or(n);
+            let entity_end = idx
+                .frames
+                .iter()
+                .rposition(|f| matches!(f.cmd, frame::CMD_PACKET | frame::CMD_FULL_PACKET))
+                .map_or(entity_start, |p| p + 1);
+            let mut safe_splits = Vec::new();
+            if entity_end > entity_start + 32 {
+                let len = entity_end - entity_start;
+                let mut min_suffix = vec![i32::MAX; len];
+                let last_f = &idx.frames[entity_end - 1];
+                min_suffix[len - 1] = if matches!(last_f.cmd, frame::CMD_PACKET | frame::CMD_FULL_PACKET) {
+                    last_f.tick()
+                } else {
+                    i32::MAX
+                };
+                for rel in (0..len - 1).rev() {
+                    let f = &idx.frames[entity_start + rel];
+                    let t = if matches!(f.cmd, frame::CMD_PACKET | frame::CMD_FULL_PACKET) {
+                        f.tick()
+                    } else {
+                        i32::MAX
+                    };
+                    min_suffix[rel] = min_suffix[rel + 1].min(t);
+                }
+                let mut prefix_max = idx.frames[entity_start].tick();
+                for rel in 1..len {
+                    let i = entity_start + rel;
+                    let f = &idx.frames[i];
+                    if matches!(f.cmd, frame::CMD_PACKET | frame::CMD_FULL_PACKET) {
+                        let t = f.tick();
+                        if prefix_max < min_suffix[rel] && f.cmd == frame::CMD_PACKET {
+                            safe_splits.push(i);
+                        }
+                        prefix_max = prefix_max.max(t);
+                    }
+                }
+            }
+            let max_chunks = rayon::current_num_threads().clamp(2, 8);
+            let target_chunks = if idx.frames.len() < 3000 {
+                2
+            } else {
+                (idx.frames.len() / 600).clamp(2, max_chunks)
+            };
+            if safe_splits.len() >= target_chunks {
+                let mut bounds = Vec::with_capacity(target_chunks + 1);
+                bounds.push(0usize);
+                for c in 1..target_chunks {
+                    let s_idx = (c * safe_splits.len()) / target_chunks;
+                    let candidate = safe_splits[s_idx];
+                    if candidate > *bounds.last().unwrap() {
+                        bounds.push(candidate);
+                    }
+                }
+                bounds.push(n);
+                if bounds.len() >= 3 {
+                    let num_chunks = bounds.len() - 1;
+                    // Build chunk packet tick bounds and partition scheduled writes cleanly.
+                    let chunk_ranges: Vec<(usize, usize, i32, i32)> = (0..num_chunks)
+                        .map(|k| {
+                            let s = bounds[k];
+                            let e = bounds[k + 1];
+                            let mut min_t = i32::MAX;
+                            let mut max_t = i32::MIN;
+                            for f in &idx.frames[s..e] {
+                                if matches!(f.cmd, frame::CMD_PACKET | frame::CMD_FULL_PACKET | frame::CMD_SIGNON_PACKET) {
+                                    let t = f.tick();
+                                    min_t = min_t.min(t);
+                                    max_t = max_t.max(t);
+                                }
+                            }
+                            (s, e, min_t, max_t)
+                        })
+                        .collect();
+
+                    let mut chunk_counts = vec![0usize; num_chunks];
+                    let mut assigns: Vec<usize> = Vec::with_capacity(edit.scheduled_writes.len());
+                    let mut all_assigned = true;
+                    for w in &edit.scheduled_writes {
+                        if let Some(k) = chunk_ranges.iter().position(|&(_, _, min_t, max_t)| w.tick >= min_t && w.tick <= max_t) {
+                            assigns.push(k);
+                            chunk_counts[k] += 1;
+                        } else {
+                            all_assigned = false;
+                            break;
+                        }
+                    }
+
+                    if all_assigned {
+                        let base_flags = clone_pure_scheduled_edit_flags(&edit);
+                        let orig_writes = edit.scheduled_writes;
+                        let orig_is_create = edit.scheduled_write_is_create;
+                        let mut chunk_writes: Vec<Vec<ScheduledFieldWrite>> = chunk_counts
+                            .iter()
+                            .map(|&cap| Vec::with_capacity(cap))
+                            .collect();
+                        let mut chunk_is_create: Vec<Vec<bool>> = chunk_counts
+                            .iter()
+                            .map(|&cap| Vec::with_capacity(cap))
+                            .collect();
+                        for (pos, (w, k)) in orig_writes.into_iter().zip(assigns).enumerate() {
+                            chunk_writes[k].push(w);
+                            chunk_is_create[k].push(
+                                orig_is_create
+                                    .get(pos)
+                                    .copied()
+                                    .unwrap_or(base_flags.create_only_scheduled_writes),
+                            );
+                        }
+
+                        // Compute exact live entities and event cursor before each chunk start frame_ordinal.
+                        let mut live = ahash::AHashMap::<i32, (u32, u32)>::new();
+                        let mut ev_idx = 0usize;
+                        let mut seeds: Vec<Vec<(i32, u32, u32)>> = Vec::with_capacity(num_chunks);
+                        let mut chunk_ev_starts: Vec<usize> = Vec::with_capacity(num_chunks);
+                        for &(s, _, _, _) in &chunk_ranges {
+                            while ev_idx < events.len() && events[ev_idx].frame_ordinal < s {
+                                let ev = &events[ev_idx];
+                                if ev.kind == "create" {
+                                    live.insert(ev.entity, (ev.class_id, ev.serial));
+                                } else {
+                                    live.remove(&ev.entity);
+                                }
+                                ev_idx += 1;
+                            }
+                            chunk_ev_starts.push(ev_idx);
+                            seeds.push(live.iter().map(|(&id, &(c, ser))| (id, c, ser)).collect());
+                        }
+
+                        let work_items: Vec<_> = chunk_ranges
+                            .into_iter()
+                            .zip(chunk_writes)
+                            .zip(chunk_is_create)
+                            .zip(seeds)
+                            .zip(chunk_ev_starts)
+                            .map(|((((r, cw), cic), seed), ev_start)| (r, cw, cic, seed, ev_start))
+                            .collect();
+
+                        let per_chunk: anyhow::Result<
+                            Vec<(Vec<u8>, Vec<(u32, usize)>, boundary::EntityEditStats)>,
+                        > = work_items
+                            .into_par_iter()
+                            .map(|((s, e, _, _), cw, cic, seed, mut ev_cur)| {
+                                let chunk_edit = boundary::EntityEdit {
+                                    scheduled_writes: cw,
+                                    scheduled_write_is_create: cic,
+                                    ..clone_pure_scheduled_edit_flags(&base_flags)
+                                };
+                                let mut editor = boundary::EntityEditor::new(builder, chunk_edit);
+                                editor.seed_entities(&seed);
+                                let stop_after = editor.max_scheduled_tick();
+                                let approx_bytes: usize =
+                                    idx.frames[s..e].iter().map(|f| f.bytes(demo).len()).sum();
+                                let init_cap = if compress_all_uncompressed {
+                                    approx_bytes / 2 + 4096
+                                } else {
+                                    approx_bytes + 4096
+                                };
+                                let mut chunk_out = Vec::with_capacity(init_cap);
+                                let mut chunk_offsets = Vec::with_capacity(e - s);
+                                let mut encoder = snap::raw::Encoder::new();
+                                let mut snap_buf = Vec::new();
+                                let mut decoder = snap::raw::Decoder::new();
+                                let mut dec_buf = Vec::new();
+                                for frame in &idx.frames[s..e] {
+                                    chunk_offsets.push((frame.frame_offset as u32, chunk_out.len()));
+                                    if stop_after.is_none_or(|max_t| frame.tick() > max_t)
+                                        && matches!(
+                                            frame.cmd,
+                                            frame::CMD_PACKET
+                                                | frame::CMD_FULL_PACKET
+                                                | frame::CMD_STRING_TABLES
+                                        )
+                                    {
+                                        if frame.cmd == frame::CMD_FULL_PACKET {
+                                            editor.note_checkpoint(frame.tick());
+                                        }
+                                        emit_rewritten_frame(
+                                            &mut chunk_out,
+                                            frame,
+                                            None,
+                                            compress_rewritten,
+                                            compress_all_uncompressed,
+                                            demo,
+                                            &mut encoder,
+                                            &mut snap_buf,
+                                        );
+                                        continue;
+                                    }
+                                    if frame.cmd == frame::CMD_STRING_TABLES
+                                        || (matches!(
+                                            frame.cmd,
+                                            frame::CMD_PACKET
+                                                | frame::CMD_FULL_PACKET
+                                                | frame::CMD_SIGNON_PACKET
+                                        ) && !editor.has_scheduled_writes_at_tick(frame.tick()))
+                                    {
+                                        if frame.cmd == frame::CMD_FULL_PACKET {
+                                            editor.note_checkpoint(frame.tick());
+                                        }
+                                        emit_rewritten_frame(
+                                            &mut chunk_out,
+                                            frame,
+                                            None,
+                                            compress_rewritten,
+                                            compress_all_uncompressed,
+                                            demo,
+                                            &mut encoder,
+                                            &mut snap_buf,
+                                        );
+                                        continue;
+                                    }
+                                    while ev_cur < events.len() && events[ev_cur].frame_ordinal < frame.index {
+                                        editor.apply_lifecycle_event(&events[ev_cur]);
+                                        ev_cur += 1;
+                                    }
+                                    let replacement = replay_restore_entity_frame(
+                                        demo,
+                                        frame,
+                                        &mut editor,
+                                        None,
+                                        &mut decoder,
+                                        &mut dec_buf,
+                                    )?;
+                                    while ev_cur < events.len() && events[ev_cur].frame_ordinal <= frame.index {
+                                        ev_cur += 1;
+                                    }
+                                    emit_rewritten_frame(
+                                        &mut chunk_out,
+                                        frame,
+                                        replacement,
+                                        compress_rewritten,
+                                        compress_all_uncompressed,
+                                        demo,
+                                        &mut encoder,
+                                        &mut snap_buf,
+                                    );
+                                }
+                                Ok((chunk_out, chunk_offsets, editor.stats))
+                            })
+                            .collect();
+
+                        let chunk_results = per_chunk?;
+                        let total_len: usize =
+                            16 + chunk_results.iter().map(|c| c.0.len()).sum::<usize>();
+                        let mut out = Vec::with_capacity(total_len);
+                        out.extend_from_slice(&demo[..16]);
+                        let mut offsets = std::collections::BTreeMap::new();
+                        let mut agg_stats = boundary::EntityEditStats::default();
+                        for (c_bytes, c_offs, c_stats) in chunk_results {
+                            let base = out.len();
+                            for (old_off, rel_off) in c_offs {
+                                offsets.insert(old_off, base + rel_off);
+                            }
+                            out.extend_from_slice(&c_bytes);
+                            drop(c_bytes);
+                            agg_stats.scheduled_writes += c_stats.scheduled_writes;
+                            agg_stats.identity_checks += c_stats.identity_checks;
+                            agg_stats.identity_failures += c_stats.identity_failures;
+                            agg_stats.checkpoints_crossed += c_stats.checkpoints_crossed;
+                            agg_stats.packets_rewritten += c_stats.packets_rewritten;
+                        }
+                        if agg_stats.identity_failures != 0 {
+                            bail!(
+                                "{} entity packet rewrites failed readback",
+                                agg_stats.identity_failures
+                            );
+                        }
+                        ensure!(
+                            out.len() <= u32::MAX as usize,
+                            "rewritten demo exceeds short-header offset range"
+                        );
+                        for at in [8usize, 12] {
+                            let old = u32::from_le_bytes(demo[at..at + 4].try_into()?);
+                            if old != 0 {
+                                let new =
+                                    *offsets.get(&old).context("header target was not a frame")?;
+                                out[at..at + 4].copy_from_slice(&(new as u32).to_le_bytes());
+                            }
+                        }
+                        return Ok((out, agg_stats));
+                    }
+                }
+            }
+        }
+    }
+
+    let pure_scheduled = edit.is_pure_scheduled_writes() && !network_tables;
+    let skip_events = if pure_scheduled { precomputed_events } else { None };
+    let mut ev_cur = 0usize;
     let mut editor = boundary::EntityEditor::new(&builder, edit);
     let mut table_state = boundary::Tables::default();
-    let mut out = demo[..16].to_vec();
+    let stop_after = if editor.is_pure_scheduled_writes() {
+        editor.max_scheduled_tick()
+    } else if editor.is_read_only_audit() {
+        editor.max_audit_tick()
+    } else {
+        None
+    };
+    let init_cap = if compress_all_uncompressed {
+        demo.len() / 2 + 4096
+    } else {
+        demo.len() + 4096
+    };
+    let mut out = Vec::with_capacity(init_cap);
+    out.extend_from_slice(&demo[..16]);
     let mut offsets = std::collections::BTreeMap::new();
+    let mut encoder = snap::raw::Encoder::new();
+    let mut snap_buf = Vec::new();
+    let mut decoder = snap::raw::Decoder::new();
+    let mut dec_buf = Vec::new();
     for frame in &idx.frames {
         offsets.insert(frame.frame_offset as u32, out.len() as u32);
-        let replacement = replay_restore_entity_frame(
-            demo, frame, &mut editor, network_tables.then_some(&mut table_state),
-        )?;
-        if let Some(payload) = replacement {
-            out.extend(frame::frame_header(
+        if stop_after.is_some_and(|max_t| frame.tick() > max_t)
+            && matches!(
                 frame.cmd,
-                false,
-                frame.tick_raw,
-                payload.len() as u32,
-            ));
-            out.extend(payload);
-        } else {
-            out.extend(frame.bytes(demo));
+                frame::CMD_PACKET | frame::CMD_FULL_PACKET | frame::CMD_STRING_TABLES
+            )
+        {
+            if frame.cmd == frame::CMD_FULL_PACKET {
+                editor.note_checkpoint(frame.tick());
+            }
+            emit_rewritten_frame(
+                &mut out,
+                frame,
+                None,
+                compress_rewritten,
+                compress_all_uncompressed,
+                demo,
+                &mut encoder,
+                &mut snap_buf,
+            );
+            continue;
         }
+        if let Some(events) = skip_events {
+            if frame.cmd == frame::CMD_STRING_TABLES
+                || (matches!(
+                    frame.cmd,
+                    frame::CMD_PACKET | frame::CMD_FULL_PACKET | frame::CMD_SIGNON_PACKET
+                ) && !editor.has_scheduled_writes_at_tick(frame.tick()))
+            {
+                if frame.cmd == frame::CMD_FULL_PACKET {
+                    editor.note_checkpoint(frame.tick());
+                }
+                emit_rewritten_frame(
+                    &mut out,
+                    frame,
+                    None,
+                    compress_rewritten,
+                    compress_all_uncompressed,
+                    demo,
+                    &mut encoder,
+                    &mut snap_buf,
+                );
+                continue;
+            }
+            while ev_cur < events.len() && events[ev_cur].frame_ordinal < frame.index {
+                editor.apply_lifecycle_event(&events[ev_cur]);
+                ev_cur += 1;
+            }
+            let replacement = replay_restore_entity_frame(
+                demo,
+                frame,
+                &mut editor,
+                None,
+                &mut decoder,
+                &mut dec_buf,
+            )?;
+            while ev_cur < events.len() && events[ev_cur].frame_ordinal <= frame.index {
+                ev_cur += 1;
+            }
+            emit_rewritten_frame(
+                &mut out,
+                frame,
+                replacement,
+                compress_rewritten,
+                compress_all_uncompressed,
+                demo,
+                &mut encoder,
+                &mut snap_buf,
+            );
+            continue;
+        }
+        let replacement = replay_restore_entity_frame(
+            demo,
+            frame,
+            &mut editor,
+            network_tables.then_some(&mut table_state),
+            &mut decoder,
+            &mut dec_buf,
+        )?;
+        emit_rewritten_frame(
+            &mut out,
+            frame,
+            replacement,
+            compress_rewritten,
+            compress_all_uncompressed,
+            demo,
+            &mut encoder,
+            &mut snap_buf,
+        );
     }
     if editor.stats.identity_failures != 0 {
         bail!(
@@ -770,239 +1803,26 @@ fn rewrite_restore_entity_fields_impl(
     Ok((out, editor.stats))
 }
 
-#[derive(Debug, Clone)]
-pub struct VerifiedClipInspection {
-    pub path: std::path::PathBuf,
-    pub output_bytes: u64,
-    pub checksum: String,
-    pub first_full_packet_tick: i32,
-    pub last_packet_tick: i32,
-}
-
-/// Validate and hash an already-published clip without rewriting it. This is the migration seam
-/// for legacy clips: only files that still satisfy the writer's structural and parser checks may
-/// be registered as complete DEM assets.
-pub fn inspect_verified_clip(
-    path: &std::path::Path,
-    parse_check: bool,
-) -> anyhow::Result<VerifiedClipInspection> {
-    let mapped = map_demo(path)?;
-    let index = DemoIndex::build(&mapped)
-        .with_context(|| format!("{} is not frame-aligned", path.display()))?;
-    let failed_checks = index
-        .structural_report()
-        .into_iter()
-        .filter(|check| !check.passed)
-        .map(|check| format!("{}: {}", check.name, check.detail))
-        .collect::<Vec<_>>();
-    if !failed_checks.is_empty() {
-        anyhow::bail!(
-            "structural verification failed for {} ({})",
-            path.display(),
-            failed_checks.join("; ")
-        );
-    }
-    let first_full_packet_tick = index
-        .frames
-        .iter()
-        .find(|frame| frame.cmd == CMD_FULL_PACKET)
-        .map(|frame| frame.tick())
-        .ok_or_else(|| anyhow::anyhow!("{} has no DEM_FullPacket", path.display()))?;
-    if parse_check {
-        rounds::parse_rounds(&mapped)
-            .with_context(|| format!("{} does not reparse", path.display()))?;
-    }
-    Ok(VerifiedClipInspection {
-        path: path.to_path_buf(),
-        output_bytes: mapped.len() as u64,
-        checksum: fnv1a64(&mapped),
-        first_full_packet_tick,
-        last_packet_tick: index.frames.iter().filter(|f| f.cmd == CMD_PACKET || f.cmd == CMD_FULL_PACKET).map(|f| f.tick()).max().unwrap_or(first_full_packet_tick),
-    })
-}
-
-/// Source-timeline identity of a requested round window.
-///
-/// This is the repair seam for clips produced before their checkpoint and logical window were
-/// persisted in DuckDB. It runs the exact same round resolver and trim planner as
-/// `trim_rounds_verified`, but stops before estimating, writing, hashing, or publishing output.
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct RoundTrimMetadata {
-    pub round: i32,
-    pub checkpoint_tick: i32,
-    pub logical_start_tick: i32,
-    pub logical_end_tick: i32,
-}
-
-/// Repair legacy metadata from the bytes actually retained, never from today's trim
-/// policy. A previous writer may have used a shorter tail or a different checkpoint.
-pub fn inspect_existing_round_clips(
-    source: &std::path::Path,
-    clips: &[(i32, std::path::PathBuf)],
-) -> anyhow::Result<Vec<RoundTrimMetadata>> {
-    let source_data = map_demo(source)?;
-    let source_index = DemoIndex::build(&source_data)?;
-    let rounds = rounds::parse_rounds(&source_data)?;
-    clips.iter().map(|(number, path)| {
-        let clip = map_demo(path)?;
-        let clip_index = DemoIndex::build(&clip)?;
-        let checkpoint = &clip_index.frames[*clip_index.full_packets.first()
-            .context("legacy clip has no checkpoint")?];
-        let matches = source_index.full_packets.iter().map(|i| &source_index.frames[*i])
-            .filter(|frame| frame.compressed == checkpoint.compressed
-                && frame.payload(&source_data) == checkpoint.payload(&clip)).collect::<Vec<_>>();
-        if matches.len() != 1 { anyhow::bail!("{} has no unique source checkpoint", path.display()); }
-        let source_checkpoint = matches[0];
-        let shift = source_checkpoint.tick().checked_sub(checkpoint.tick()).context("tick shift overflow")?;
-        let last = &clip_index.frames[clip_index.last_packet.context("legacy clip has no final packet")?];
-        let source_end = last.tick().checked_add(shift).context("end tick overflow")?;
-        if !source_index.frames[source_checkpoint.index..].iter().any(|frame|
-            frame.cmd == CMD_PACKET && frame.tick() == source_end
-                && frame.compressed == last.compressed
-                && frame.payload(&source_data) == last.payload(&clip)) {
-            anyhow::bail!("{} final packet does not match its source timeline", path.display());
-        }
-        let round = rounds.iter().find(|r| r.round == *number).context("legacy round not found")?;
-        Ok(RoundTrimMetadata {
-            round: *number,
-            checkpoint_tick: source_checkpoint.tick(),
-            logical_start_tick: round.start_tick.max(source_checkpoint.tick()),
-            logical_end_tick: source_end,
-        })
-    }).collect()
-}
-
-pub fn inspect_round_trim_metadata(
-    source: &std::path::Path,
-    requested_rounds: &[i32],
-    tail_ticks: i32,
-) -> anyhow::Result<Vec<RoundTrimMetadata>> {
-    if requested_rounds.is_empty() {
-        return Ok(Vec::new());
-    }
-    let mut unique = std::collections::HashSet::with_capacity(requested_rounds.len());
-    for round in requested_rounds {
-        if *round <= 0 {
-            anyhow::bail!("round numbers must be positive");
-        }
-        if !unique.insert(*round) {
-            anyhow::bail!("round {} was requested more than once", round);
-        }
-    }
-
-    let policies = Policies {
-        animation: AnimationPolicy::Keep,
-        bootstrap: BootstrapPolicy::Full,
-        metadata: MetadataPolicy::Absolute,
-        spawn_groups: SpawnGroupsPolicy::Preserve,
-        tickrate: 64.0,
-        include_startup: true,
-        sync_string_tables: true,
-        align_startup: true,
-        rebase_ticks: true,
-    };
-    let demo = map_demo(source)?;
-    let index = DemoIndex::build(&demo)?;
-    let all_rounds = rounds::parse_rounds(&demo)?;
-    requested_rounds
-        .iter()
-        .map(|round| {
-            let (start_tick, end_tick) = round_tick_window(&all_rounds, *round, tail_ticks, false)?;
-            let plan = plan_trim(&index, start_tick, end_tick, policies)?;
-            Ok(RoundTrimMetadata {
-                round: *round,
-                checkpoint_tick: plan.checkpoint_tick,
-                logical_start_tick: plan.requested_start_tick,
-                logical_end_tick: plan.requested_end_tick,
-            })
-        })
-        .collect()
-}
-
-/// Builds parser-only checkpoint-backed demo windows. These windows preserve source tick
-/// numbers and the network bootstrap required by the parser, but intentionally omit animation
-/// and playback-only trailer data. They are an internal acceleration structure, not a user-facing
-/// trimmed demo.
-pub struct ParserWindowBuilder<'a> {
-    demo: &'a [u8],
-    index: DemoIndex,
-    policies: Policies,
-}
-
-impl<'a> ParserWindowBuilder<'a> {
-    pub fn new(demo: &'a [u8]) -> Result<Self> {
-        Ok(Self {
-            demo,
-            index: DemoIndex::build(demo)?,
-            policies: Policies {
-                animation: AnimationPolicy::Keep,
-                bootstrap: BootstrapPolicy::Full,
-                metadata: MetadataPolicy::Absolute,
-                spawn_groups: SpawnGroupsPolicy::Preserve,
-                tickrate: 64.0,
-                include_startup: true,
-                sync_string_tables: true,
-                align_startup: false,
-                rebase_ticks: false,
-            },
-        })
-    }
-
-    pub fn source_bytes(&self) -> u64 {
-        self.index.file_len
-    }
-
-    pub fn estimate_window_bytes(&self, start_tick: i32, end_tick: i32) -> Result<u64> {
-        let plan = plan_trim(&self.index, start_tick, end_tick, self.policies)?;
-        write::estimate_size(self.demo, &self.index, &plan, self.policies)
-    }
-
-    /// Materialize a short-lived parser window entirely in memory. User-requested trim output
-    /// still uses the durable atomic file writer; this path exists only for parser scheduling.
-    pub fn build_window(&self, start_tick: i32, end_tick: i32) -> Result<Vec<u8>> {
-        let plan = plan_trim(&self.index, start_tick, end_tick, self.policies)?;
-        write::write_trimmed_bytes(self.demo, &self.index, &plan, self.policies)
-    }
-}
-
-#[cfg(test)]
-mod metadata_repair_tests {
-    use super::*;
-
-    #[test]
-    fn empty_metadata_request_does_not_open_the_source() {
-        let missing = std::path::Path::new("this-source-does-not-exist.dem");
-        assert!(inspect_round_trim_metadata(missing, &[], 256)
-            .unwrap()
-            .is_empty());
-    }
-
-    #[test]
-    fn metadata_request_rejects_invalid_rounds_before_source_io() {
-        let missing = std::path::Path::new("this-source-does-not-exist.dem");
-        assert!(inspect_round_trim_metadata(missing, &[0], 256).is_err());
-        assert!(inspect_round_trim_metadata(missing, &[2, 2], 256).is_err());
-    }
-}
-
-
 /// Insert entities that are live in the sequential stream but missing from a DEM_FullPacket
 /// checkpoint (see `BoundaryBuilder::insert_checkpoint_entities`).
 pub fn insert_checkpoint_entities(
-    demo: &[u8], checkpoint_tick: i32, ids: &[i32],
+    demo: &[u8],
+    checkpoint_tick: i32,
+    ids: &[i32],
 ) -> anyhow::Result<(Vec<u8>, Vec<(i32, u32, u32)>)> {
     let idx = index::DemoIndex::build(demo)?;
-    let builder = boundary::BoundaryBuilder::new(demo, &idx)?;
+    let builder = boundary::BoundaryBuilder::new_schema_only(demo)?;
     builder.insert_checkpoint_entities(demo, &idx, checkpoint_tick, ids)
 }
-
 
 /// Materialise the first ordinary DEM_Packet at `tick` (a full, non-delta entity update) over
 /// the sequential state, keeping entities it omits alive (see `insert_checkpoint_entities`).
 pub fn materialise_packet_entities(
-    demo: &[u8], tick: i32, ids: &[i32],
+    demo: &[u8],
+    tick: i32,
+    ids: &[i32],
 ) -> anyhow::Result<(Vec<u8>, Vec<(i32, u32, u32)>)> {
     let idx = index::DemoIndex::build(demo)?;
-    let builder = boundary::BoundaryBuilder::new(demo, &idx)?;
+    let builder = boundary::BoundaryBuilder::new_schema_only(demo)?;
     builder.materialise_packet_entities(demo, &idx, tick, ids)
 }

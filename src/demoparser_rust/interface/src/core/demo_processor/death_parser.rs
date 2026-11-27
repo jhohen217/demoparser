@@ -5,10 +5,74 @@
 use crate::core::demo_processor::team_timeline::{team_name, TeamTimeline};
 use crate::core::demo_processor::types::{PlayerInfo, RoundInfo};
 use crate::models::kill::Kill;
+use ahash::AHashMap;
+use parser::first_pass::prop_controller::{PLAYER_X_ID, PLAYER_Y_ID, PLAYER_Z_ID, STEAMID_ID, TICK_ID};
 use parser::parse_demo::DemoOutput;
 use parser::second_pass::game_events::GameEvent as ParserGameEvent;
-use parser::second_pass::variants::Variant;
+use parser::second_pass::variants::{PropColumn, VarVec, Variant};
 use std::collections::HashMap;
+
+/// Resolve a player's observed position at the death tick. Prefer the exact event
+/// tick, then allow only the immediately preceding sample because Source may omit
+/// the victim pawn's row on the tick that reports its death. Multiple identical
+/// samples are harmless; conflicting or incomplete samples are ambiguous and are
+/// rejected instead of choosing an arbitrary row or synthesizing coordinates.
+fn dataframe_position_at_event_tick(
+    df: &AHashMap<u32, PropColumn>,
+    steamid: &str,
+    event_tick: i32,
+) -> Option<[f32; 3]> {
+    let steamid = steamid.parse::<u64>().ok()?;
+    let ticks = match df.get(&TICK_ID)?.data.as_ref()? {
+        VarVec::I32(values) => values,
+        _ => return None,
+    };
+    let steamids = match df.get(&STEAMID_ID)?.data.as_ref()? {
+        VarVec::U64(values) => values,
+        _ => return None,
+    };
+    let x = f32_column(df.get(&PLAYER_X_ID)?)?;
+    let y = f32_column(df.get(&PLAYER_Y_ID)?)?;
+    let z = f32_column(df.get(&PLAYER_Z_ID)?)?;
+    let row_count = ticks.len().min(steamids.len()).min(x.len()).min(y.len()).min(z.len());
+
+    for target_tick in [Some(event_tick), event_tick.checked_sub(1)].into_iter().flatten() {
+        let mut position = None;
+        for row in 0..row_count {
+            if ticks[row] != Some(target_tick) || steamids[row] != Some(steamid) {
+                continue;
+            }
+            let Some((x, y, z)) = x[row].zip(y[row]).zip(z[row]).map(|((x, y), z)| (x, y, z)) else {
+                continue;
+            };
+            let candidate = [x, y, z];
+            if !candidate.iter().all(|value| value.is_finite()) {
+                continue;
+            }
+            match position {
+                Some(previous) if position_bits(previous) != position_bits(candidate) => {
+                    return None;
+                }
+                _ => position = Some(candidate),
+            }
+        }
+        if position.is_some() {
+            return position;
+        }
+    }
+    None
+}
+
+fn f32_column(column: &PropColumn) -> Option<&[Option<f32>]> {
+    match column.data.as_ref()? {
+        VarVec::F32(values) => Some(values),
+        _ => None,
+    }
+}
+
+fn position_bits(position: [f32; 3]) -> [u32; 3] {
+    position.map(f32::to_bits)
+}
 
 /// Kill sources that are not a weapon the attacker was holding. For these the attacker's
 /// active-weapon def index describes something unrelated, so it must not be used as a
@@ -46,6 +110,7 @@ pub fn parse_death_events_from_output(
         rounds,
         player_info,
         Some(&team_timeline),
+        Some(&output.df),
     )
 }
 
@@ -55,7 +120,7 @@ pub fn parse_death_events(
     rounds: &[RoundInfo],
     player_info: &[PlayerInfo],
 ) -> Result<Vec<Kill>, String> {
-    parse_death_events_with_timeline(game_events, rounds, player_info, None)
+    parse_death_events_with_timeline(game_events, rounds, player_info, None, None)
 }
 
 fn parse_death_events_with_timeline(
@@ -63,6 +128,7 @@ fn parse_death_events_with_timeline(
     rounds: &[RoundInfo],
     player_info: &[PlayerInfo],
     team_timeline: Option<&TeamTimeline>,
+    dataframe: Option<&AHashMap<u32, PropColumn>>,
 ) -> Result<Vec<Kill>, String> {
     let mut death_events = Vec::new();
     let mut _total_player_death_events = 0;
@@ -200,9 +266,9 @@ fn parse_death_events_with_timeline(
                         }
                     }
                     "penetrated" => {
-                        if let Some(Variant::Bool(p)) = &field.data {
-                            penetrated = *p;
-                        }
+                        penetrated = parser::second_pass::kill_modifiers::observed_bool(
+                            field.data.as_ref(),
+                        ).unwrap_or(false);
                     }
                     // The demo's own key names are unseparated; do not "tidy" these.
                     "attackerblind" => {
@@ -277,6 +343,33 @@ fn parse_death_events_with_timeline(
                     .map(|idx| idx.to_string())
                     .unwrap_or_else(|| "0".to_string()),
             };
+
+            // Some demos carry no positions in player_death at all. Only in that
+            // all-absent case, fall back to the same players' own dataframe rows:
+            // exact event tick first, then the immediately preceding tick. If the
+            // evidence is missing or ambiguous the death remains unsupported.
+            if [
+                attacker_x,
+                attacker_y,
+                attacker_z,
+                user_x,
+                user_y,
+                user_z,
+            ]
+            .iter()
+            .all(Option::is_none)
+            {
+                if let Some(position) = dataframe
+                    .and_then(|df| dataframe_position_at_event_tick(df, &attacker_steamid, tick))
+                {
+                    [attacker_x, attacker_y, attacker_z] = position.map(Some);
+                }
+                if let Some(position) = dataframe
+                    .and_then(|df| dataframe_position_at_event_tick(df, &user_steamid, tick))
+                {
+                    [user_x, user_y, user_z] = position.map(Some);
+                }
+            }
 
             // Skip if position data is missing
             let Some(attacker_x) = attacker_x else {
@@ -355,6 +448,8 @@ fn parse_death_events_with_timeline(
             );
 
             // Create a kill event - no weapon ID mapping fallbacks
+            use parser::second_pass::kill_modifiers::{KillModifiers, ATTACKER_AIRBORNE, VICTIM_AIRBORNE};
+            let modifiers = KillModifiers::from_event(event);
             let kill = Kill {
                 tick,
                 killer_name: attacker_name.clone(),
@@ -379,6 +474,12 @@ fn parse_death_events_with_timeline(
                 attacker_blind,
                 thru_smoke,
                 no_scope,
+                attacker_airborne: (modifiers.known & ATTACKER_AIRBORNE != 0)
+                    .then_some(modifiers.flags & ATTACKER_AIRBORNE != 0),
+                victim_airborne: (modifiers.known & VICTIM_AIRBORNE != 0)
+                    .then_some(modifiers.flags & VICTIM_AIRBORNE != 0),
+                penetration_count: modifiers.penetrated,
+                modifier_known_flags: modifiers.known,
                 round: round_num,
                 round_start_tick,
                 round_end_tick,
@@ -436,6 +537,56 @@ mod tests {
     use super::*;
     use parser::second_pass::game_events::EventField;
 
+    fn position_test_df(
+        ticks: Vec<Option<i32>>,
+        steamids: Vec<Option<u64>>,
+        positions: Vec<Option<[f32; 3]>>,
+    ) -> AHashMap<u32, PropColumn> {
+        let column = |data| PropColumn {
+            data: Some(data),
+            num_nones: 0,
+        };
+        AHashMap::from([
+            (TICK_ID, column(VarVec::I32(ticks))),
+            (STEAMID_ID, column(VarVec::U64(steamids))),
+            (
+                PLAYER_X_ID,
+                column(VarVec::F32(positions.iter().map(|p| p.map(|v| v[0])).collect())),
+            ),
+            (
+                PLAYER_Y_ID,
+                column(VarVec::F32(positions.iter().map(|p| p.map(|v| v[1])).collect())),
+            ),
+            (
+                PLAYER_Z_ID,
+                column(VarVec::F32(positions.into_iter().map(|p| p.map(|v| v[2])).collect())),
+            ),
+        ])
+    }
+
+    #[test]
+    fn death_position_fallback_is_exact_or_one_tick_prior_and_steamid_scoped() {
+        let df = position_test_df(
+            vec![Some(99), Some(100), Some(100)],
+            vec![Some(1), Some(1), Some(2)],
+            vec![Some([1.0, 2.0, 3.0]), Some([4.0, 5.0, 6.0]), Some([7.0, 8.0, 9.0])],
+        );
+        assert_eq!(dataframe_position_at_event_tick(&df, "1", 100), Some([4.0, 5.0, 6.0]));
+        assert_eq!(dataframe_position_at_event_tick(&df, "2", 100), Some([7.0, 8.0, 9.0]));
+        assert_eq!(dataframe_position_at_event_tick(&df, "1", 101), Some([4.0, 5.0, 6.0]));
+        assert_eq!(dataframe_position_at_event_tick(&df, "3", 100), None);
+    }
+
+    #[test]
+    fn death_position_fallback_rejects_conflicting_rows_at_the_same_tick() {
+        let df = position_test_df(
+            vec![Some(100), Some(100), Some(99)],
+            vec![Some(1), Some(1), Some(1)],
+            vec![Some([1.0, 2.0, 3.0]), Some([4.0, 5.0, 6.0]), Some([7.0, 8.0, 9.0])],
+        );
+        assert_eq!(dataframe_position_at_event_tick(&df, "1", 100), None);
+    }
+
     /// Field names exactly as CS2 emits them, verified against real demos on patches
     /// 13984 and 14055. The unseparated spellings are deliberate: `attacker_blind`,
     /// `thru_smoke` and `no_scope` silently never matched and pinned those flags to false.
@@ -483,16 +634,22 @@ mod tests {
         let kill = parse_one(vec![
             ("weapon", Variant::String("ak47".into())),
             ("headshot", Variant::Bool(true)),
-            ("penetrated", Variant::Bool(true)),
+            ("penetrated", Variant::I32(2)),
             ("attackerblind", Variant::Bool(true)),
             ("thrusmoke", Variant::Bool(true)),
             ("noscope", Variant::Bool(true)),
+            ("attacker_is_airborne", Variant::Bool(true)),
+            ("user_is_airborne", Variant::Bool(false)),
         ]);
         assert!(kill.headshot);
         assert!(kill.penetrated);
         assert!(kill.attacker_blind);
         assert!(kill.thru_smoke);
         assert!(kill.no_scope);
+        assert_eq!(kill.attacker_airborne, Some(true));
+        assert_eq!(kill.victim_airborne, Some(false));
+        assert_eq!(kill.penetration_count, Some(2));
+        assert_eq!(kill.modifier_known_flags, 127);
     }
 
     #[test]
@@ -630,6 +787,7 @@ mod tests {
             &[],
             &terminal_roster,
             Some(&timeline),
+            None,
         )
         .unwrap();
 

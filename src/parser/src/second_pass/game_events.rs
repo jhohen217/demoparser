@@ -80,7 +80,7 @@ const STEAMID64INDIVIDUALIDENTIFIER: u64 = 0x0110000100000000;
 
 impl<'a> SecondPassParser<'a> {
     pub fn parse_event(&mut self, bytes: &[u8]) -> Result<Option<GameEvent>, DemoParserError> {
-        if self.wanted_events.len() == 0 && self.wanted_events.first() != Some(&"all".to_string()) {
+        if self.wanted_events.is_empty() && !self.utility.enabled {
             return Ok(None);
         }
 
@@ -99,13 +99,21 @@ impl<'a> SecondPassParser<'a> {
             self.game_events_counter.insert(event_name.to_owned());
         }
         // Return early if this is not a wanted event.
-        if !self.wanted_events.contains(&event_desc.name().to_string()) && self.wanted_events.first() != Some(&"all".to_string()) {
+        let wanted = self.wanted_events.contains(&event_desc.name().to_string()) || self.wanted_events.first() == Some(&"all".to_string());
+        let capture_utility = self.utility.enabled && super::utility::utility_event(event_desc.name());
+        if !wanted && !capture_utility {
             return Ok(None);
         }
         if REMOVEDEVENTS.contains(&event_desc.name()) {
             return Ok(None);
         }
         let mut event_fields: Vec<EventField> = vec![];
+
+        // A mismatched descriptor must fail the parse, not panic or silently
+        // discard utility keys and subsequently declare the source complete.
+        if event.keys.len() > event_desc.keys.len() {
+            return Err(DemoParserError::MalformedMessage);
+        }
 
         // Parsing game events is this easy, the complexity comes from adding "extra" fields into events.
         for i in 0..event.keys.len() {
@@ -117,6 +125,14 @@ impl<'a> SecondPassParser<'a> {
                 data: val,
             });
         }
+        if capture_utility {
+            self.utility.event(self.tick, self.current_demo_frame_offset,
+                self.current_network_message_index, event_desc.name(),
+                event_fields.iter().map(|f| super::utility::UtilityField {
+                    name: f.name.clone(), path: vec![], value: f.data.as_ref().map(Into::into),
+                }).collect());
+        }
+        if !wanted { return Ok(None); }
         if ENTITIES_FIRST_EVENTS.contains(&event_desc.name()) {
             let event = GameEvent {
                 fields: event_fields,
@@ -239,6 +255,16 @@ impl<'a> SecondPassParser<'a> {
                 _ => continue,
             };
             if let Some(Variant::I32(u)) = field.data {
+                // Preserve the event's userid and the live controller-to-pawn handle bridge
+                // before stripping internal event fields. The ordinary player metadata path
+                // reduces m_hPlayerPawn to an entity index; these additive diagnostic fields
+                // retain the full serial-bearing handle for offline identity audits.
+                if field.name == "userid" {
+                    extra_fields.push(EventField {
+                        name: format!("{prefix}_event_userid"),
+                        data: Some(Variant::I32(u)),
+                    });
+                }
                 let entity_id = match field.name.as_str() {
                     "entityid" => self.grenade_owner_entid_from_grenade(&field.data),
                     "userid_pawn" => self.entity_id_from_user_pawn(u),
@@ -249,18 +275,70 @@ impl<'a> SecondPassParser<'a> {
                     None => {
                         // player could not be found --> add None to output
                         extra_fields.extend(self.generate_empty_fields(prefix));
+                        extra_fields.extend(self.network_player_identity_fields(None, prefix));
                         continue;
                     }
                 };
                 extra_fields.push(self.create_player_name_field(entity_id, prefix));
                 extra_fields.push(self.create_player_steamid_field(entity_id, prefix));
                 extra_fields.extend(self.find_extra_props_events(entity_id, prefix));
+                extra_fields.extend(self.network_player_identity_fields(Some(entity_id), prefix));
             }
         }
         // Values from Teams and Rules entity. Not bound to any player so can be added to any event.
         extra_fields.extend(self.find_non_player_props());
         Ok(extra_fields)
     }
+
+    fn network_player_identity_fields(
+        &self,
+        player_entity_id: Option<i32>,
+        prefix: &str,
+    ) -> Vec<EventField> {
+        let metadata = player_entity_id.and_then(|entity_id| self.players.get(&entity_id));
+        let controller_entity_id = metadata.and_then(|player| player.controller_entid);
+        let pawn_handle = controller_entity_id.and_then(|controller_id| {
+            let prop_id = self.prop_controller.special_ids.player_pawn?;
+            match self.get_prop_from_ent(&prop_id, &controller_id) {
+                Ok(Variant::U32(handle)) => Some(handle),
+                _ => None,
+            }
+        });
+        let pawn_serial = player_entity_id
+            .and_then(|entity_id| usize::try_from(entity_id).ok())
+            .and_then(|index| self.entities.get(index))
+            .and_then(|entity| entity.as_ref())
+            .map(|entity| entity.serial);
+        let controller_serial = controller_entity_id
+            .and_then(|entity_id| usize::try_from(entity_id).ok())
+            .and_then(|index| self.entities.get(index))
+            .and_then(|entity| entity.as_ref())
+            .map(|entity| entity.serial);
+
+        vec![
+            EventField {
+                name: format!("{prefix}_network_pawn_handle"),
+                data: pawn_handle.map(Variant::U32),
+            },
+            EventField {
+                name: format!("{prefix}_network_pawn_entity_index"),
+                data: player_entity_id.map(Variant::I32),
+            },
+            EventField {
+                name: format!("{prefix}_network_pawn_entity_serial"),
+                data: pawn_serial.map(Variant::U32),
+            },
+            EventField {
+                name: format!("{prefix}_network_controller_entity_index"),
+                data: controller_entity_id.map(Variant::I32),
+            },
+            EventField {
+                name: format!("{prefix}_network_controller_entity_serial"),
+                data: controller_serial.map(Variant::U32),
+            },
+        ]
+    }
+
     pub fn entity_id_from_user_pawn(&self, pawn_handle: i32) -> Option<i32> {
         Some(pawn_handle & 0x7FF)
     }

@@ -17,6 +17,17 @@ class ExternalRoute(unittest.TestCase):
         self.assertNotEqual(bad.returncode, 0)
         self.assertIn('Choose exactly one', bad.stderr)
 
+    def test_map_identity_is_separate_from_build_and_archive_path(self):
+        from .external_cs2_upgrader_v1 import legacy_build, recorded_map
+        for name in (b'de_mirage', b'de_nuke', b'workshop/123/test_map'):
+            header = {2: 14055, 5: name, 13: 10231}
+            self.assertTrue(legacy_build(header))
+            self.assertEqual(recorded_map(header), name.decode())
+            self.assertFalse(legacy_build(header | {13: 10232}))
+        for name in (None, b'', b'../de_nuke', b'D:/maps/test', b'a\\b', b'/de_nuke'):
+            with self.subTest(name=name), self.assertRaises(ValueError):
+                recorded_map({5: name})
+
     def test_unknown_source_cannot_use_r22_adapter(self):
         with self.assertRaisesRegex(ValueError, 'exact r22 source'):
             normalize_r22(b'not the source')
@@ -53,7 +64,7 @@ class ExternalRoute(unittest.TestCase):
         original = SOURCE.read_bytes()
         header = next(r for r in wire.frames(original) if r[1] & ~64 == 1)
         values = {n: v for n, w, v, raw in wire.fields(payload(header))}
-        for tag, message in ((13, 'tested 14055/10231 Nuke family'),
+        for tag, message in ((13, 'tested 14055/10231 build'),
                              (15, 'exact opening clock continuity')):
             with self.subTest(tag=tag):
                 changed = wire.edit_field(payload(header), tag, 0, lambda _: values[tag]+1)

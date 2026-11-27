@@ -31,6 +31,7 @@ enum Scalar {
     String(String),
     BinaryBlock(Vec<u8>),
     ByteVector(Vec<u8>),
+    QAnglePres { angles: [f32; 3], max_abs_error: f32 },
 }
 
 fn main() -> Result<()> {
@@ -71,6 +72,9 @@ fn main() -> Result<()> {
                 Scalar::String(value) => demo_writer::ScheduledScalar::String(value),
                 Scalar::BinaryBlock(value) => demo_writer::ScheduledScalar::BinaryBlock(value),
                 Scalar::ByteVector(value) => demo_writer::ScheduledScalar::ByteVector(value),
+                Scalar::QAnglePres { angles, max_abs_error } => {
+                    demo_writer::ScheduledScalar::QAnglePres { angles, max_abs_error }
+                }
             },
         })
         .collect();

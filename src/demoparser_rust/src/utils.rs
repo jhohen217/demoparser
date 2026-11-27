@@ -7,6 +7,9 @@ use std::collections::{HashMap, HashSet};
 use std::fs;
 use std::io::{self, Write};
 use std::path::{Path, PathBuf};
+use std::sync::{Mutex, OnceLock};
+
+static PUBLISHED_CLIP_STEMS: OnceLock<Mutex<HashMap<PathBuf, HashSet<String>>>> = OnceLock::new();
 
 /// Prompt user to resume previous job (CLI mode)
 #[allow(dead_code)]
@@ -30,7 +33,10 @@ pub fn parse_arguments(args: &[String]) -> (HashMap<String, String>, Vec<PathBuf
     while i < args.len() {
         if args[i].starts_with("--") {
             let key = args[i].trim_start_matches("--").to_string();
-            if i + 1 < args.len() && !args[i + 1].starts_with("--") {
+            // Only value-taking options may consume a following positional path.
+            // In particular --ndjson D:\\April25 must not silently drop April25.
+            if matches!(key.as_str(), "padding" | "select" | "source-kind")
+                && i + 1 < args.len() && !args[i + 1].starts_with("--") {
                 arg_map.insert(key, args[i + 1].clone());
                 i += 2;
             } else {
@@ -58,6 +64,11 @@ pub fn find_demo_files_with_catalog(
     input_paths: &[PathBuf],
     parser_output: &Path,
 ) -> anyhow::Result<Vec<PathBuf>> {
+    // Explicit files are an opt-in escape hatch even for derived clips. They never consult
+    // `derived` below, so avoid scanning an entire historical catalog for a selected reparse.
+    if !input_paths.iter().any(|path| path.is_dir()) {
+        return find_demo_files(input_paths);
+    }
     let derived = catalogued_dem_assets(parser_output);
     find_demo_files_excluding(input_paths, &derived)
 }
@@ -112,15 +123,8 @@ fn find_demo_files_excluding(
 }
 
 fn catalogued_dem_assets(parser_output: &Path) -> HashSet<String> {
-    let directory = parser_output.join("KillCollectionMaster");
-    let Ok(entries) = fs::read_dir(directory) else {
-        return HashSet::new();
-    };
     let mut paths = HashSet::new();
-    for database in entries
-        .filter_map(Result::ok)
-        .map(|entry| entry.path())
-        .filter(|path| path.extension().and_then(|value| value.to_str()) == Some("duckdb"))
+    for database in config::storage::databases(parser_output)
     {
         let Ok(config) = duckdb::Config::default().access_mode(duckdb::AccessMode::ReadOnly) else {
             continue;
@@ -130,7 +134,7 @@ fn catalogued_dem_assets(parser_output: &Path) -> HashSet<String> {
         };
         let Ok(mut stmt) = conn.prepare(
             "SELECT DISTINCT path FROM tick_assets
-             WHERE format = 'DEM' AND status = 'complete' AND path IS NOT NULL",
+             WHERE format = 'DEM' AND status = 'complete' AND coalesce(format_version, 0) < 5 AND path IS NOT NULL",
         ) else {
             continue;
         };
@@ -138,12 +142,7 @@ fn catalogued_dem_assets(parser_output: &Path) -> HashSet<String> {
             continue;
         };
         for stored in rows.flatten() {
-            let stored = PathBuf::from(stored);
-            let resolved = if stored.is_absolute() {
-                stored
-            } else {
-                parser_output.join(stored)
-            };
+            let resolved = config::storage::resolve_asset(parser_output, &database, &stored);
             paths.insert(path_identity(&resolved));
         }
     }
@@ -193,7 +192,7 @@ fn is_generated_round_clip(path: &Path) -> bool {
     paths_equal(path, &reported)
 }
 
-fn has_round_clip_name(path: &Path) -> bool {
+pub fn has_round_clip_name(path: &Path) -> bool {
     let Some(name) = path.file_name().and_then(|name| name.to_str()) else {
         return false;
     };
@@ -226,6 +225,43 @@ fn has_source_sibling(path: &Path) -> bool {
         .any(|suffix| parent.join(format!("{source_stem}{suffix}")).is_file())
 }
 
+/// A clip beside a full source is already a published result. Integrated clips intentionally
+/// have no JSON sidecar, so a source-mode job leaves that source for recovery/audit rather than
+/// risking an overwrite of a previously published clip.
+pub fn has_published_round_clip_sibling(path: &Path) -> bool {
+    let Some(file_name) = path.file_name().and_then(|value| value.to_str()) else {
+        return false;
+    };
+    let mut source_stem = file_name.to_ascii_lowercase();
+    for suffix in [".gz", ".zst", ".dem"] {
+        if source_stem.ends_with(suffix) {
+            source_stem.truncate(source_stem.len() - suffix.len());
+        }
+    }
+    let parent = path.parent().unwrap_or_else(|| Path::new("."));
+    let cache = PUBLISHED_CLIP_STEMS.get_or_init(|| Mutex::new(HashMap::new()));
+    let mut cache = cache.lock().unwrap_or_else(|poisoned| poisoned.into_inner());
+    let stems = cache.entry(parent.to_path_buf()).or_insert_with(|| {
+        fs::read_dir(parent)
+            .ok()
+            .into_iter()
+            .flatten()
+            .filter_map(|entry| entry.ok())
+            .filter_map(|entry| {
+                let name = entry.file_name().to_string_lossy().to_ascii_lowercase();
+                let stem = name.strip_suffix(".dem")?;
+                let (source_stem, round) = stem.rsplit_once("_r")?;
+                ( !source_stem.is_empty()
+                    && !round.is_empty()
+                    && round.bytes().all(|byte| byte.is_ascii_digit())
+                )
+                    .then(|| source_stem.to_string())
+            })
+            .collect()
+    });
+    stems.contains(&source_stem)
+}
+
 fn paths_equal(left: &Path, right: &Path) -> bool {
     match (left.canonicalize(), right.canonicalize()) {
         (Ok(left), Ok(right)) => left == right,
@@ -252,7 +288,7 @@ pub fn print_usage(program_name: &str) {
     );
     eprintln!("  --delete-source-after-trim");
     eprintln!(
-        "                       Delete redundant raw .dem files after registration; archives are kept."
+        "                       Delete verified raw source .dem files after registration; archives and published round clips are kept."
     );
     eprintln!("  trim <demo> --round <n> --output <clip.dem>");
     eprintln!(
@@ -260,11 +296,28 @@ pub fn print_usage(program_name: &str) {
     );
     eprintln!();
     eprintln!("Master files will be created in the configured ParserOutput directory.");
+    eprintln!();
+    eprintln!("FACEIT downloads (built into this executable):");
+    eprintln!("  fetch <match_ids_or_room_urls...> --mode download|trim|parse");
+    eprintln!("  fetch --matches-file <queue.txt> --output <demo_folder> --mode parse");
+    eprintln!("  fetch --help   See all download options; credentials come from a FACEIT INI beside the executable.");
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn boolean_flags_never_consume_input_folders() {
+        let args = ["Demoparser", "--trim-collections", "--delete-source-after-trim", "--ndjson",
+            "D:\\April25", "D:\\December24", "--padding", "all", "--select", "chosen.json"]
+            .map(str::to_string);
+        let (options, inputs) = parse_arguments(&args);
+        assert_eq!(inputs, vec![PathBuf::from("D:\\April25"), PathBuf::from("D:\\December24")]);
+        assert_eq!(options["padding"], "all");
+        assert_eq!(options["select"], "chosen.json");
+        assert_eq!(options["ndjson"], "true");
+    }
 
     #[test]
     fn directory_discovery_skips_only_report_verified_round_clips() {

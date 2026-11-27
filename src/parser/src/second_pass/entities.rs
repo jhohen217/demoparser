@@ -1,6 +1,6 @@
-use crate::first_pass::prop_controller::{ECON_ATTRIBUTE_COUNT_ID, ECON_ATTRIBUTE_DEF_INDEX_BASE, ECON_ATTRIBUTE_RAW_VALUE_BASE, ECON_ATTRIBUTE_LEGACY_DEF_ID, ECON_ATTRIBUTE_LEGACY_DEF_SLOT_ID, FLATTENED_VEC_MAX_LEN};
 use crate::first_pass::prop_controller::is_grenade_or_weapon;
 use crate::first_pass::prop_controller::ITEM_PURCHASE_DEF_IDX;
+use crate::first_pass::prop_controller::{ECON_ATTRIBUTE_COUNT_ID, ECON_ATTRIBUTE_DEF_INDEX_BASE, ECON_ATTRIBUTE_RAW_VALUE_BASE, ECON_ATTRIBUTE_LEGACY_DEF_ID, ECON_ATTRIBUTE_LEGACY_DEF_SLOT_ID, FLATTENED_VEC_MAX_LEN};
 use crate::first_pass::read_bits::Bitreader;
 use crate::first_pass::read_bits::DemoParserError;
 use crate::first_pass::sendtables::find_field;
@@ -83,14 +83,22 @@ impl<'a> SecondPassParser<'a> {
 
             match cmd {
                 EntityCmd::Delete => {
+                    let transition = if raw_cmd == 0b11 { "delete" } else { "leave" };
+                    let recipe_identity = self.entities.get(entity_id as usize)
+                        .and_then(|entry| entry.as_ref())
+                        .map(|entity| (entity.serial, entity.cls_id));
                     if raw_cmd == 0b11 {
-                        if let Some(Some(entity)) = self.entities.get(entity_id as usize) {
-                            self.ag2_recipes.end(entity_id, entity.serial, self.tick);
-                            self.model_transforms.end(entity_id, entity.serial, self.tick);
+                        if let Some((serial, _cls_id)) = recipe_identity {
+                            self.ag2_recipes.end(entity_id, serial, self.tick);
+                            self.model_transforms.end(entity_id, serial, self.tick);
                         }
                     }
+                    self.capture_utility_entity(entity_id, Some(transition));
+                    self.audit_lifecycle(entity_id, transition);
+                    self.world_entity_lifecycle(entity_id, raw_cmd != 0b11);
                     self.projectiles.remove(&entity_id);
                     self.smoke_voxels.finish_entity(entity_id, self.tick);
+                    self.infernos.remove(entity_id, self.tick);
                     if self.prop_controller.capture_weapon_entities {
                         let deleted = self
                             .entities
@@ -108,7 +116,7 @@ impl<'a> SecondPassParser<'a> {
                     }
                 }
                 EntityCmd::CreateAndUpdate => {
-                    self.create_new_entity(&mut bitreader, &entity_id, &mut events_to_emit)?;
+                    self.create_new_entity(&mut bitreader, &entity_id, &mut events_to_emit, is_fullpacket)?;
                     self.update_entity(&mut bitreader, entity_id, false, &mut events_to_emit, is_fullpacket)?;
                     // Do not wait for the periodic collection callback: short-lived
                     // dropped weapons can otherwise be deleted before their create is seen.
@@ -136,6 +144,9 @@ impl<'a> SecondPassParser<'a> {
                             entity.pvs_state = Some(pvs_state);
                         }
                         if pvs_state & 0x01 == 1 {
+                            self.capture_utility_entity(entity_id, Some("dormant"));
+                            self.audit_lifecycle(entity_id, "dormant");
+                            self.world_entity_lifecycle(entity_id, true);
                             // Odd PVS codes leave visibility/dormancy. Emit immediately: waiting
                             // for the periodic weapon snapshot can miss a short leave/enter cycle.
                             if self.prop_controller.capture_weapon_entities {
@@ -184,6 +195,9 @@ impl<'a> SecondPassParser<'a> {
                         }
                     }
                 }
+            }
+            if !matches!(cmd, EntityCmd::Delete) {
+                self.capture_utility_entity(entity_id, None);
             }
         }
         if !events_to_emit.is_empty() {
@@ -341,6 +355,15 @@ impl<'a> SecondPassParser<'a> {
             self.smoke_voxels.observe(entity_id, &class.name, field, path, &result);
             self.ag2_recipes.observe(entity_id, serial, &class.name, self.tick, field, path, &result);
             self.model_transforms.observe(entity_id, serial, &class.name, self.tick, field, path, &result);
+            self.infernos.observe(entity_id, field, path, &result);
+            self.utility.observe(entity_id, field, path, &result);
+            // A baseline is class default data and a full packet is a re-sent snapshot.
+            // Neither is evidence that anything moved; only a delta update is.
+            let is_delta_update = !is_baseline && !is_fullpacket;
+            self.world_entity_audit.observe(
+                entity_id, serial, &class.name, self.tick, field, &result, is_delta_update);
+            self.world_entities.observe(
+                entity_id, serial, &class.name, self.tick, field, &result, is_delta_update);
 
             let entity = match self.entities.get_mut(entity_id as usize) {
                 Some(Some(entity)) => entity,
@@ -454,7 +477,7 @@ impl<'a> SecondPassParser<'a> {
         }
         Ok(())
     }
-    fn create_new_entity(&mut self, bitreader: &mut Bitreader, entity_id: &i32, _events_to_emit: &mut Vec<GameEventInfo>) -> Result<(), DemoParserError> {
+    fn create_new_entity(&mut self, bitreader: &mut Bitreader, entity_id: &i32, _events_to_emit: &mut Vec<GameEventInfo>, is_fullpacket: bool) -> Result<(), DemoParserError> {
         // Class id width is dynamic: ceil(log2(num_classes + 1)). Hardcoded 8 bits
         // capped at 256 classes and broke on patches with more (14154+), causing
         // bitstream desync and cascading EntityNotFound errors. cls_by_id.len()
@@ -466,8 +489,16 @@ impl<'a> SecondPassParser<'a> {
         let _unknown = bitreader.read_varint();
         let entity_type = self.check_entity_type(&cls_id)?;
         if let Some(class) = self.cls_by_id.get(cls_id as usize) {
+            if self.utility.is_replaced(*entity_id, serial, &class.name) {
+                self.capture_utility_entity(*entity_id, Some("replaced"));
+            }
+        }
+        if let Some(class) = self.cls_by_id.get(cls_id as usize) {
+            self.utility.begin(*entity_id, serial, &class.name, is_fullpacket);
             self.ag2_recipes.begin(*entity_id, serial, &class.name);
             self.model_transforms.begin(*entity_id, serial, &class.name);
+            self.world_entity_audit.begin(*entity_id, serial, &class.name, self.tick);
+        self.world_entities.begin(*entity_id, serial, &class.name, self.tick);
         }
         let is_smoke = self
             .cls_by_id
@@ -476,7 +507,15 @@ impl<'a> SecondPassParser<'a> {
             .unwrap_or(false);
         if is_smoke {
             self.smoke_voxels.begin(*entity_id, self.tick);
+        } else {
+            self.smoke_voxels.finish_entity(*entity_id, self.tick);
         }
+        if self.cls_by_id.get(cls_id as usize).map(|c| c.name == "CInferno").unwrap_or(false) {
+            self.infernos.begin(*entity_id, serial, self.tick);
+        } else {
+            self.infernos.remove(*entity_id, self.tick);
+        }
+        if entity_type != EntityType::Projectile { self.projectiles.remove(entity_id); }
         match entity_type {
             EntityType::Projectile => {
                 self.projectiles.insert(*entity_id);
@@ -513,6 +552,44 @@ impl<'a> SecondPassParser<'a> {
             self.update_entity(&mut br, *entity_id, true, &mut vec![], false)?;
         }
         Ok(())
+    }
+
+    /// Ends a world entity's life in the capture lane. A `leave` code is dormancy, not a
+    /// removal; only the latter can mean a breakable was destroyed.
+    fn world_entity_lifecycle(&mut self, entity_id: i32, dormant: bool) {
+        if !self.world_entities.enabled() {
+            return;
+        }
+        let Some((cls_id, serial)) = self
+            .entities
+            .get(entity_id as usize)
+            .and_then(|entry| entry.as_ref())
+            .map(|entity| (entity.cls_id, entity.serial))
+        else {
+            return;
+        };
+        if let Some(class) = self.cls_by_id.get(cls_id as usize) {
+            self.world_entities.end(entity_id, serial, &class.name, self.tick, dormant);
+        }
+    }
+
+    /// Records a lifecycle transition for the discovery audit. A no-op unless the audit is
+    /// on, and deliberately reads the entity before the caller clears it.
+    fn audit_lifecycle(&mut self, entity_id: i32, transition: &'static str) {
+        if !self.world_entity_audit.enabled() {
+            return;
+        }
+        let Some((cls_id, serial)) = self
+            .entities
+            .get(entity_id as usize)
+            .and_then(|entry| entry.as_ref())
+            .map(|entity| (entity.cls_id, entity.serial))
+        else {
+            return;
+        };
+        if let Some(class) = self.cls_by_id.get(cls_id as usize) {
+            self.world_entity_audit.end(entity_id, serial, &class.name, self.tick, transition);
+        }
     }
 
     pub fn check_entity_type(&self, cls_id: &u32) -> Result<EntityType, DemoParserError> {

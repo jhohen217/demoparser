@@ -147,18 +147,60 @@ pub fn varint_len(value: u32) -> usize {
     }
 }
 
-/// Encode a frame header (no payload).
-pub fn frame_header(cmd: u32, compressed: bool, tick_raw: u32, payload_len: u32) -> Vec<u8> {
-    let mut out = Vec::with_capacity(12);
+/// Stack-allocated encoded outer frame header (three varints, max 15 bytes).
+pub struct FrameHeaderBuf {
+    bytes: [u8; 15],
+    len: usize,
+}
+
+impl FrameHeaderBuf {
+    #[inline]
+    pub fn as_slice(&self) -> &[u8] {
+        &self.bytes[..self.len]
+    }
+}
+
+#[inline]
+fn write_varint_slice(buf: &mut [u8], pos: &mut usize, mut value: u32) {
+    loop {
+        let mut byte = (value & 0x7f) as u8;
+        value >>= 7;
+        if value != 0 {
+            byte |= 0x80;
+        }
+        buf[*pos] = byte;
+        *pos += 1;
+        if value == 0 {
+            return;
+        }
+    }
+}
+
+#[inline]
+pub fn frame_header_buf(
+    cmd: u32,
+    compressed: bool,
+    tick_raw: u32,
+    payload_len: u32,
+) -> FrameHeaderBuf {
+    let mut bytes = [0u8; 15];
+    let mut len = 0;
     let raw_cmd = if compressed {
         cmd | COMPRESSED_BIT
     } else {
         cmd
     };
-    write_varint(&mut out, raw_cmd);
-    write_varint(&mut out, tick_raw);
-    write_varint(&mut out, payload_len);
-    out
+    write_varint_slice(&mut bytes, &mut len, raw_cmd);
+    write_varint_slice(&mut bytes, &mut len, tick_raw);
+    write_varint_slice(&mut bytes, &mut len, payload_len);
+    FrameHeaderBuf { bytes, len }
+}
+
+/// Encode a frame header (no payload).
+pub fn frame_header(cmd: u32, compressed: bool, tick_raw: u32, payload_len: u32) -> Vec<u8> {
+    frame_header_buf(cmd, compressed, tick_raw, payload_len)
+        .as_slice()
+        .to_vec()
 }
 
 pub fn frame_header_len(cmd: u32, compressed: bool, tick_raw: u32, payload_len: u32) -> usize {

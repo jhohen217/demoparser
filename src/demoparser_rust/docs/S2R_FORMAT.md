@@ -6,14 +6,88 @@
 
 ## Overview
 
-The `.s2r` (**S2 Replay**) format is the compact, seekable flat-binary replay payload produced for each CS2 kill collection. DuckDB is the collection catalog; the production parser does not emit legacy CSV or NPZ payloads.
+### v17 diagnostic death-input provenance
+
+The current writer emits container v17 with the v16 binary utility authority
+(S2EX tag 12/schema 2) and a diagnostic-only death-input provenance lane
+(tag 14/schema 1). Tag 14 keeps the selected dead-row source tick separate
+from the kill-event tick and retains nullable `m_vRagdollServerOrigin`.
+Readers may inspect it for parity diagnostics; replay physics does not consume it.
+
+### v18 networked AG2 recipes
+
+The current writer emits container v18 and S2EX tag 15/schema 1. Tag 15 retains complete
+networked player-pawn recipe snapshots: every slot topology, the entire dynamic byte vector,
+active slot, recipe version, graph definition and graph iteration where observed. The parser
+preserves these as opaque serialized task-system input; it does not decode recipes or include
+opaque `DEM_AnimationData` / `DEM_AnimationHeader` records.
+
+### v16 utility performance extension
+
+The current writer emits container v16 and S2EX tag 12/schema 2: lossless
+dictionary-coded typed utility records, default LZ4 block compression, explicit
+uncompressed length and IEEE CRC32. The other section layouts are unchanged.
+v15/tag 12/schema 1 JSON remains readable by S2DVR but is not a current writer
+cache hit. The exact wire schema, benchmarks, limits and DuckDB audit contract
+are documented in `B:/S2DVR_av/docs/DemosDirectParsing/S2R-v16-performance.md`.
+Capability: `s2r-utility-binary-v2` in addition to `s2r-utility-authority-v1`.
+
+### Standalone diagnostic intervals
+
+`examples/export_interval_s2r.rs` exports explicit inclusive ticks from one `.dem`
+without a kill collection, a round assignment, DuckDB, config changes or a DEM rewrite.
+Build the example with Cargo and run:
+
+```text
+export_interval_s2r.exe input.dem 1900 2340 new-output.s2r
+```
+
+The output must not exist. Publication uses a temporary file followed by an atomic
+no-clobber publish. Inputs must be nonnegative, ascending, within the final recorded
+packet, and cover at most 65535 ticks. Buy time is not automatically discarded inside
+an explicitly selected diagnostic interval. Ticks remain in the input demo's domain.
+Roundless SourceTV controls are accepted for this diagnostic exporter: it uses
+the structurally verified final packet tick and writes an empty round list.
+Production `DemoProcessor::new` still requires a completed round.
+
+The v14 payload layout is unchanged. Metadata uses `replay_scope="diagnostic_interval"`,
+`interval_start_tick`, `interval_end_tick`, `tick_domain="input_demo"` and the actual
+source path, name, map, game version, source cache key and player data. Round, killer,
+and collection fields are absent. Kill events, if any, come from decoded events.
+No input observations are manufactured for absent rows.
+
+This output is for raw S2R reader diagnostics with an explicitly chosen POV. Do not
+register it as a collection or pass it through a loader that interprets an unknown
+scope as a kill collection. It does not establish native ignition timing or visual parity.
+
+The `.s2r` (**S2 Replay**) format is the compact, seekable flat-binary replay payload shared by collections in a CS2 round. DuckDB is the collection catalog; the production parser does not emit legacy CSV or NPZ payloads.
 
 The format is designed for:
 - **Fast seekable loading** in the S2DVRMod s&box editor and the CollectionBrowser radar view
 - **Minimal overhead** — only alive frames are stored, with no wasted bytes for dead ticks
 - **Self-describing** — all offsets are embedded in the 64-byte header, so any block can be accessed without scanning
 
-**Current version: v11.** v11 keeps the v10 byte layout and makes collection
+**Current version: v18.** v18 adds networked AG2 recipe snapshots in S2EX tag 15/schema 1.
+v17 adds diagnostic death-input provenance in S2EX tag 14,
+schema 1. v16 dictionary-codes utility authority in tag 12/schema 2; v15 adds
+utility authority in tag 12/schema 1 and retains pre-window raw audio history.
+v14 adds input-mask observation and source flags without changing the frame layout.
+v13 exports all kill modifiers with explicit known/unknown
+bits and adds sparse player states in S2EX tag 9. The 12-byte kill stride and
+47-byte player frame stride remain unchanged. v12 added `replay_scope` metadata.
+Full-round output (`padding=-1`) uses `replay_scope="round"` and
+`tickcache/<demo>/_r<round>/round.s2r`. Every selected collection gets its own
+DuckDB asset reference to that same file. Kills and weapon-fire events cover all
+players, with each event's actual attacker; utility and trajectories cover all players.
+Shared metadata contains round/source identity and payload dictionaries, without
+collection numbers, killer identity, highlights or per-killer statistics. Those remain
+in DuckDB and are applied by the viewer after loading the shared round.
+Explicitly padded windows retain collection-scoped files and metadata.
+`source_cache_key` records the standalone input's byte length and modification time
+for invalidation; it contains no original-tick mapping. Existing v5-v11 files remain
+readable by the app; reparsing regenerates stale caches from saved trims.
+
+v11 keeps the v10 byte layout and makes collection
 `killer_index` and `victims_index` address the deterministic SteamID-sorted player table.
 This removes parser entity-index drift between a source demo and its canonical round clip.
 v5–v8 readers remain valid for their
@@ -48,7 +122,7 @@ All values are **little-endian**. Offsets for every section are stored in the he
 | Offset | Size | Type     | Field            | Notes |
 |--------|------|----------|------------------|-------|
 | 0      | 4    | `[u8;4]` | `magic`          | Always `"S2RF"` |
-| 4      | 2    | `u16`    | `version`        | Currently `10` |
+| 4      | 2    | `u16`    | `version`        | Currently `15` |
 | 6      | 1    | `u8`     | `player_count`   | Max 255 |
 | 7      | 1    | `u8`     | `_pad`           | Reserved |
 | 8      | 4    | `u32`    | `tick_count`     | Total ticks in range (for reference) |
@@ -247,8 +321,18 @@ Each kill entry (12 bytes):
 | 4      | 1    | `u8`   | `killer_idx`  | Player array index of killer |
 | 5      | 1    | `u8`   | `victim_idx`  | Player array index of victim |
 | 6      | 2    | `u16`  | `weapon_id`   | Weapon used |
-| 8      | 1    | `u8`   | `kill_flags`  | `bit0`=headshot, `bit1`=thru_smoke, `bit2`=no_scope, `bit3`=attacker_blind, `bit4`=penetrated |
-| 9      | 3    | `[u8;3]` | `_pad`     | Reserved |
+| 8      | 1    | `u8`   | `kill_flags`  | `bit0`=headshot, `bit1`=through smoke, `bit2`=noscope, `bit3`=attacker blind, `bit4`=wallbang, `bit5`=attacker airborne, `bit6`=victim airborne |
+| 9      | 1    | `u8`   | `known_flags` | v13: same bits; unset means unknown, not false |
+| 10     | 2    | `u16`  | `penetration_count` | v13: surfaces penetrated; `65535` unknown/unrepresentable |
+
+All flags can coexist. Wallbang is the death event's integer `penetrated > 0`;
+legacy boolean events supply the flag but no surface count. Airborne describes
+state at the death event, not necessarily at projectile launch. The preferred
+source is the event's attached `attacker_is_airborne`/`user_is_airborne`; fallback
+uses an alive observation at that tick or the immediately preceding tick.
+Collection rows are matched to deaths by tick, killer, and victim identity.
+Missing events do not become confirmed negatives. Before v13, bytes 9–11 were
+padding and cannot be interpreted as a known mask or penetration count.
 
 ---
 
@@ -448,6 +532,141 @@ Schema-1 tags are:
 | 6 | Bullet impacts | `count:u32`, then 20-byte rows: source tick `i32`, shooter player `u8` (`255` unknown), flags `u8` (zero in schema 1), reserved `u16`, exact world position `[f32;3]` |
 | 7 | Grenade detonations | `count:u32`, then 24-byte rows: source tick `i32`, grenade type `u8`, flags `u8` (bit 0 = entity known), reserved `u16`, entity id `u32`, exact world position `[f32;3]` |
 | 8 | Fire-bullets inputs | `count:u32`, then 152-byte rows preserving raw `CMsgTEFireBullets` ray inputs and source order; this section never contains a fabricated endpoint |
+| 9 | Player states | v13: `count:u32`, then 32-byte state-change rows described below |
+| 13 | World entities | `count:u32`, then 56-byte door/breakable/mover rows described below |
+| 14 | Death-input provenance | `count:u32`, then 24-byte rows: kill-event tick `i32`, selected dead-row source tick `i32`, victim player `u8`, origin-present flags `u8` (bit 0), reserved `u16`, nullable server origin `[f32;3]` (zero-filled when absent) |
+
+Tag 14 rows use the same earliest dead-row selection as tag 5: victim identity
+must resolve, the row must be dead, and its source tick must fall from the kill
+event tick through two ticks later with at least one ragdoll damage field
+present. The server origin may still be null on that selected row. These are
+parser observations without per-property update witnesses; a present value can
+be inherited network state. Tag 14 is diagnostic provenance and is not a
+physics seed.
+
+### World entities (S2EX tag 13, schema 1)
+
+Doors, breakables, movers and props the map spawns, and what happened to them during the round.
+Written only by a parser advertising `s2r-world-entities-v1`; older files simply have no tag 13,
+and a reader treats its absence as an empty lane rather than as missing data.
+
+```text
++0   tick:i32
++4   entity_id:u32
++8   serial:u32
++12  class_id:u8        1 door_rotating, 2 breakable, 3 dynamic_prop, 4 physics_prop,
+                        5 func_brush, 6 func_water, 7 button
++13  operation:u8       0 spawn, 1 update, 2 delete
++14  flags:u16          bit0 origin, bit1 angles, bit2 door_state, bit3 simulation_time,
+                        bit4 model, bit5 dormant
++16  origin:[f32;3]     world position
++28  angles:[f32;3]
++40  simulation_time:f32
++44  door_state:u8      0 closed, 1 opening, 2 open, 3 closing
++45  reserved:[u8;3]    zero
++48  model:u64          m_hModel handle
+```
+
+Rows are ordered by tick. Reading rules:
+
+- **`origin` is the map-binding key.** It is the entity's spawn position decoded from the
+  networked cell coordinates, and it equals the authored origin in the map's entity lump. Match
+  within about 0.1 units — network quantisation shifts it by up to 0.018 — to find the scene node
+  a row drives. Every row carries it, so no row has to be resolved through its spawn.
+- A `flags` bit that is clear means *unchanged*, not zero. A `spawn` row carries everything known
+  at creation; an `update` row carries only what moved that tick.
+- Map entities are re-created every round, so `entity_id`/`serial` identify an entity only within
+  one round's window. Do not carry them across clips.
+- A `delete` without the `dormant` bit is a removal: this is how a broken vent appears, since CS2
+  networks no health, no broken flag and no break event. With the `dormant` bit it is only a PVS
+  departure and the entity still exists.
+- The writer keeps one spawn per (class, origin): a replayed full packet re-creates the same door
+  under a second entity slot, and that is one door, not two. A spawn from before the window is
+  kept with its tick clamped to the window start, so an entity that exists for the whole round
+  can still be placed; changes from before the window are dropped.
+
+### Networked AG2 pose recipes (S2EX tag 15, schema 1)
+
+This sparse lane records one full recipe snapshot at each sampled tick for a player pawn
+whose networked recipe fields were observed. Entity serial and per-index capture-lifetime ordinal
+keep respawns and reused indices distinct. The capture ordinal is parser-local and separate from
+the player `AgentLives` ordinal; actor association uses the life interval's pawn entity index and
+serial. If dense player rows omit the pawn handle, the writer fills it only when exactly one player
+is alive at the sample tick and the parsed segment contains exactly one AG2 `(entity index, serial)`
+identity. Ambiguous associations remain unknown. It stores the networked CNmTaskSystem recipe
+streams verbatim; viewer support must still evaluate the topology and payload with matching assets,
+context, timing and interpolation. Unknown scalar context uses the sentinels below.
+
+```text
++0   row_count:u32
+repeat row_count:
+     tick:i32
+     entity_id:u32
+     entity_serial:u32
+     life_index:u32
+     active_slot:u32             u32::MAX means unknown
+     recipe_version:i32          i32::MIN means unknown
+     graph_definition:u64        u64::MAX means unknown
+     graph_iteration:u32         u32::MAX means unknown
+     slot_count:u16
+     repeat slot_count:
+         topology_len:u32
+         topology:[u8; topology_len]
+     dynamic_len:u32
+     dynamic:[u8; dynamic_len]
+```
+
+An empty topology is retained only for a slot with no topology bytes observed. The dynamic
+vector is the full networked vector, including the four-byte header that CS2 skips when it
+deserializes task parameters. `DEM_AnimationData` and `DEM_AnimationHeader` are separate opaque
+demo commands and do not populate this lane. Record ordering is tick, entity index, serial,
+then lifetime ordinal. Consumers can sample the latest snapshot at or before a tick within
+the same pawn lifetime. When a new capture lifetime begins at the replay-window boundary, an
+older lifetime is not seeded over it; duplicate rows for one entity index, serial and tick keep
+the newer capture-lifetime ordinal.
+
+The current demo parser does not expose an exact CS2 client patch/build number from the verified
+demo header. `meta.game_version` is retained as source metadata, but consumers must treat exact
+client-build compatibility as unknown unless another verified source supplies it.
+
+Tag 9 schema 1 stores rows grouped by player-table index, then ascending tick.
+Within a continuous recorded player life, unchanged samples are omitted. Read
+the latest row at or before the requested tick; decrement `flash_remaining` by
+elapsed ticks / 64, clamped to zero. Death rows clear blindness, and respawn or
+pawn changes reset timing. Never carry a state across a missing player-frame
+interval or beyond the replay range. Changes after a gap always emit a new row.
+
+```text
++0   tick:i32
++4   player:u8
++5   flags:u8        bit0 alive, bit1 airborne, bit2 scoped, bit3 blind,
+                    bit4 smoke_view_obstructed
++6   known:u8        same bits; absent means unknown
++7   eye_source:u8   0 unknown, 1 recorded view offset, 2 reconstructed
++8   flash_remaining:f32   seconds, derived from player_blind timing
++12  flash_duration:f32    raw m_flFlashDuration, not a countdown
++16  flash_max_alpha:f32   raw m_flFlashMaxAlpha, not current screen opacity
++20  eye_position:[f32;3]  world-space eye position (see eye_source)
+```
+
+Missing floats use canonical NaN (`0x7fc00000`). Flash events preceding the replay
+window are retained for timing; durations without a known start remain unknown.
+This models an active flash effect, not a threshold for complete visual blindness.
+
+`smoke_view_obstructed` means visible smoke at the eye/camera position. It is
+distinct from a foot inside a smoke region and from the kill's `thrusmoke` flag.
+**The parser currently leaves this bit unknown:** smoke journal masks represent
+collision, not rendered density. `player_states::SmokeViewObstruction` is the
+integration contract for a renderer with reconstructed density and a camera
+position. It is not a built-in density implementation. View offsets are optional.
+When missing, eyes are reconstructed as player origin plus `64 - 18 * duck_amount`
+on Z, matching S2DVR's 64-unit standing / 46-unit crouched POV convention. The raw
+duck fraction handles transitions; the crouch flag supplies a fallback if the
+fraction is absent. `eye_source=2` distinguishes reconstruction from recorded
+offsets. Source 2 may flatten recorded view offsets to pawn `m_vecX/Y/Z`; those
+are captured too. Airborne eyes follow the player origin, not the map floor. A renderer
+may substitute its actual playback camera position when available.
+Target-specific visibility additionally requires a camera-to-target density ray.
 
 Unknown sentinels are `u32::MAX`, `i16::MIN`, `i8::MIN`, player index 255,
 PVS 255, item id 0, and cosmetic index 0 as appropriate. Weapon identity is
@@ -466,6 +685,22 @@ authoritative `inferno_startburn` and `decoy_started` source events. Same-tick
 events are retained in source order and are never coalesced.
 
 Tag 8 is a raw-input/provenance lane, distinct from exact impact tag 6. Its
+schema is unchanged by the additive ground-fire extension described below.
+
+Tag 10, schema 1, contains recorded inferno patch changes: `count:u32`, followed
+by `count` fixed 44-byte rows. Offsets: tick:i32 at 0, entity:u32 at 4,
+serial:u32 at 8, first-observed entity tick:i32 at 12, patch:u8 at 16,
+flags:u8 at 17, inferno-type:u16 at 18, world XYZ:f32[3] at 20, and recorded
+burn normal:f32[3] at 32. Flags are position-known=1, burning-known=2,
+burning=4, normal-known=8, entity-removed=16. Patch indexes are 0–63; removal
+uses index 255. Inferno type 65535 is unknown. A missing state is not clear.
+Only changed patches are emitted. EOF is not removal. Pre-window states are
+retained for mid-fire clips. Older readers skip the tag; older replay files
+remain readable but require reparsing to obtain this data. Current-cache
+validation requires tag 10 even when its count is zero. Capture currently
+supports world-vector `m_firePositions`, not legacy integer delta arrays.
+
+Tag 8's
 schema-1 152-byte row is:
 
 ```text
@@ -534,6 +769,13 @@ the authority data additive without increasing the 47-byte frame stride.
 | v9      | Uses bytes 54–61 for a bounded `S2EX` tail containing sparse agent-life, weapon-lifetime, all-player inventory, authoritative world-weapon, fatal ragdoll-impact, ordinary bullet-impact, grenade-detonation, and raw fire-bullets-input sections. Hot frames remain 47 bytes. |
 | v10     | Keeps the v9 byte layout and marks replay assets regenerated with corrected smoke-voxel capture semantics. |
 | v11     | Keeps the v10 byte layout and stores collection killer/victim metadata as deterministic S2R player-table indexes rather than parser entity indexes. |
+| v12     | Adds shared round replay scope and round/source metadata. |
+| v13     | Completes kill flags, adds known masks and penetration counts in former padding, and adds sparse timed player states in S2EX tag 9. |
+| v14     | Adds input-mask observation/source flags without changing the frame layout. |
+| v15     | Adds utility authority in S2EX tag 12/schema 1 and retains pre-window raw audio history. |
+| v16     | Dictionary-codes utility authority in S2EX tag 12/schema 2. |
+| v17     | Adds diagnostic death-input provenance in S2EX tag 14/schema 1. |
+| v18     | Adds opaque networked AG2 recipe snapshots in S2EX tag 15/schema 1. |
 
 ---
 
@@ -608,3 +850,51 @@ Older parser revisions could emit `.npz` files carrying a subset of the replay d
 | Primary use       | Python analytics / tooling    | CollectionBrowser / s&box editor |
 
 
+
+
+## v14 input observation/source contract
+
+The 47-byte hot frame layout stays unchanged. Existing flags10/12 retain primary/secondary
+values. Flag13 means the selected input mask was observed; flag14 selects decoded
+UserCommandState1 rather than MovementPrevious. Flag15 is reserved. For versions below14,
+input provenance is always Unknown regardless of high flag bits. In v14 flag13 clear means
+Unknown regardless of flag14; 13set/14clear means MovementPrevious; bothset means UserCommandState1.
+No S2EX tag is added or reused: tag9 PLAYER_STATES is unchanged. The raw64bit optional mask
+is internal only. Capability s2r-input-mask-source-v1 advertises producer support, not the
+provenance of an old file. Current-format cache validation regenerates pre-v14 assets only
+on a later requested parse; older files stay readable with unknown input provenance.
+
+The first usable source, including Some(0), wins. Missing/null/out-of-range/invalid masks
+are unknown; floating and negative coercions are rejected. Post-merge optional usercmd
+button fields preserve Some(0) and clear stale properties for None; known inherited state
+remains decoded-state provenance. Neither source certifies native/current-command/subtick
+timing. MovementPrevious onset may only be labeled reconstructed presentation; no fixed
+tick correction is invented. Consumers mark only exact active sparse frame observations;
+filled/synthetic ticks are unknown and source/life/weapon changes or gaps break epochs.
+
+## v18 source animation context and model transforms
+
+The existing v18 container and 47-byte frames are unchanged. S2EX tag16/schema1
+stores a u32 count followed by 40-byte rows: i32 demo tick, u32 entity index,
+u32 entity serial, u32 reset serial, three f32 root offsets, and three f32 body
+angles. Rows require complete finite source values and an exact tag1 actor-life
+join; missing fields are not replaced with zero. Rows are strictly ordered by
+(tick, entity index, entity serial).
+
+Tag17/schema1 stores source string-table history for AnimTaskTypes (kind1) and
+AnimAssetData (kind2), including snapshots before the replay window. A u32 count
+precedes each snapshot's i32 tick, u64 source order, u32 epoch, u32 table ID,
+u8 kind, u8 flags, u32 table flags, and u32 entry count. Each entry is u32 index,
+u32 UTF-8 key byte count, u32 opaque value byte count, key, then value. There is
+no padding. Source order strictly increases, epochs never decrease, and entry
+indices strictly increase. Snapshot flags are complete=1, available=2,
+ambiguous=4. Kind0 invalidates both tables, with flags/table flags/count zero
+and table ID UINT_MAX. Unknown startup IDs remain UINT_MAX. Keyless updates
+retain the observed key; clear/reset, malformed data, duplicate named creates,
+and ambiguous chronology invalidate context instead of inventing a binding.
+Keys containing NUL are rejected. Transport does not certify native evaluation.
+
+Current parser cache acceptance requires schema1 tags1 through17 (tag12 uses
+schema2). Earlier v18 assets lacking16/17 are regenerated on a requested parse;
+existing files remain readable by the viewer. Empty sections represent absent
+source coverage. Diagnostic exports use these same production writer lanes.

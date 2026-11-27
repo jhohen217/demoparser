@@ -15,6 +15,13 @@ use crate::collection_buffer::CollectionBuffer;
 use anyhow::{anyhow, Result};
 use interface::models::tick_asset::{AssetFormat, AssetStatus, TickAsset};
 
+fn round_replay_window(start: u32, freeze_end: u32, score_tick: u32, next_start: Option<u32>, skip_buy_time: bool) -> (u32, u32) {
+    let first = if skip_buy_time { freeze_end.max(start) } else { start };
+    let last = next_start.map(|tick| tick.saturating_sub(1))
+        .unwrap_or_else(|| score_tick.saturating_add(demo_writer::DEFAULT_TAIL_TICKS as u32));
+    (first, last)
+}
+
 #[derive(Default)]
 struct S2rAuthoritySummary {
     bytes: i64,
@@ -109,18 +116,17 @@ struct PendingCollection<'a> {
 }
 
 /// The grenade/event lane is parsed once for a collection request; each S2R
-/// output receives only its inclusive replay window from that authoritative,
-/// globally source-ordered event stream.
+/// output retains history through its inclusive end. Starts/parameters before
+/// the visible window can be necessary to reconstruct an active decoy or loop.
 fn audio_events_for_replay_range(
     events: &[AudioEvent],
-    tick_start: u32,
+    _tick_start: u32,
     tick_end: u32,
 ) -> Vec<AudioEvent> {
-    let tick_start = tick_start as i32;
     let tick_end = tick_end as i32;
     events
         .iter()
-        .filter(|event| event.tick >= tick_start && event.tick <= tick_end)
+        .filter(|event| event.tick <= tick_end)
         .cloned()
         .collect()
 }
@@ -178,11 +184,20 @@ pub struct CollectionProcessor {
     config: AppConfig,
     cli_args: CliArgs,
     master_file_lock: Arc<DashMap<PathBuf, Arc<Mutex<()>>>>,
+    progress: Option<Arc<dyn Fn(crate::ProgressEvent) + Send + Sync>>,
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn round_replay_keeps_the_entire_post_win_interval_and_excludes_next_buy_tick() {
+        assert_eq!(round_replay_window(100, 200, 400, Some(1200), true), (200, 1199));
+        assert_eq!(round_replay_window(100, 200, 400, Some(1200), false), (100, 1199));
+        assert_eq!(round_replay_window(100, 0, 400, Some(500), true), (100, 499));
+        assert_eq!(round_replay_window(100, 200, 400, None, true), (200, 847));
+    }
     use parser::second_pass::audio::{AudioEventOrder, AudioEventPayload};
     use parser::second_pass::parser_settings::WeaponEntitySnapshot;
 
@@ -198,7 +213,7 @@ mod tests {
     }
 
     #[test]
-    fn audio_filter_is_inclusive_of_the_collection_replay_range() {
+    fn audio_filter_keeps_prewindow_history_and_inclusive_end() {
         let selected = audio_events_for_replay_range(
             &[event(99), event(100), event(101), event(102)],
             100,
@@ -206,7 +221,7 @@ mod tests {
         );
         assert_eq!(
             selected.iter().map(|event| event.tick).collect::<Vec<_>>(),
-            [100, 101]
+            [99, 100, 101]
         );
     }
 
@@ -240,6 +255,7 @@ mod tests {
             original_owner_xuid_low: None,
             original_owner_xuid_high: None,
             dropped_at_time: None,
+            last_shake_time: None,
             present: true,
         }
     }
@@ -295,6 +311,22 @@ impl CollectionProcessor {
             config,
             cli_args,
             master_file_lock,
+            progress: None,
+        }
+    }
+
+    pub fn with_progress(mut self, progress: Option<Arc<dyn Fn(crate::ProgressEvent) + Send + Sync>>) -> Self {
+        self.progress = progress;
+        self
+    }
+
+    fn report_replay(&self, data: &KillCollectionData, phase: &'static str, completed: usize, total: usize) {
+        if let Some(callback) = &self.progress {
+            callback(crate::ProgressEvent::ReplayProgress {
+                filename: std::path::Path::new(&data.demo_info.demo_path)
+                    .file_name().unwrap_or_default().to_string_lossy().into_owned(),
+                phase, completed, total,
+            });
         }
     }
 
@@ -317,9 +349,9 @@ impl CollectionProcessor {
         let mut results = Vec::new();
         let mut duckdb_updates: HashMap<PathBuf, Vec<DuckDBUpdate>> = HashMap::new();
 
-        // Resolve the work list before touching the demo. A normal incremental scan can
-        // therefore catalog a source and skip authority parsing entirely when every requested
-        // S2R is already current.
+        // Resolve selected catalog rows. The outer catalog scan skips current demos;
+        // rows entering this stage still need their individual statistics and asset references,
+        // including when another collection already generated the shared round file.
         let mut pending = Vec::new();
         for collection in &collection_data.collections {
             if !self.should_process_collection(collection) {
@@ -335,16 +367,7 @@ impl CollectionProcessor {
             }
 
             let s2r_path = self.generate_s2r_output_path(collection, collection_data)?;
-            if !self.config.overwrite && super::s2r_output::is_current_s2r(&s2r_path) {
-                results.push(ProcessResult {
-                    collection_num: collection.collection_num,
-                    collection_type: collection.collection_type.clone(),
-                    output_path: s2r_path,
-                    records_count: 0,
-                });
-                continue;
-            }
-            let range = self.calculate_tick_range(collection)?;
+            let range = self.calculate_tick_range(collection, collection_data)?;
             pending.push(PendingCollection {
                 collection,
                 s2r_path,
@@ -353,9 +376,6 @@ impl CollectionProcessor {
         }
 
         if pending.is_empty() {
-            if !results.is_empty() {
-                println!("  ✓ All {} requested tick files are current", results.len());
-            }
             return Ok(results);
         }
 
@@ -383,6 +403,8 @@ impl CollectionProcessor {
             groups.entry(work.range).or_default().push(work);
         }
         let write_count = groups.values().map(Vec::len).sum::<usize>();
+        let mut completed_replays = 0;
+        self.report_replay(collection_data, "reading", 0, write_count);
         let window_builder = demo_writer::ParserWindowBuilder::new(demo.data())?;
         let estimated_window_bytes = groups.keys().try_fold(0u64, |total, &(start, end)| {
             window_builder
@@ -407,9 +429,11 @@ impl CollectionProcessor {
             event_settings,
             parser::parse_demo::ParsingMode::ForceSingleThreaded,
         );
-        let event_output = event_parser
+        let mut event_output = event_parser
             .parse_demo(demo.data())
             .map_err(|e| anyhow!("Failed to parse shared event authority: {}", e))?;
+
+        crate::round_replay::normalize_embedded_ticks(&mut event_output);
 
         if use_windows {
             println!(
@@ -427,6 +451,8 @@ impl CollectionProcessor {
                     &event_output,
                     &mut duckdb_updates,
                     buffer,
+                    &mut completed_replays,
+                    write_count,
                 )?;
                 results.extend(window_results);
             }
@@ -444,6 +470,8 @@ impl CollectionProcessor {
                 &event_output,
                 &mut duckdb_updates,
                 buffer,
+                &mut completed_replays,
+                write_count,
             )?;
             results.extend(window_results);
         }
@@ -455,7 +483,7 @@ impl CollectionProcessor {
                 .and_then(|n| n.to_str())
                 .unwrap_or("unknown");
             println!(
-                "  ✓ Wrote {} tick files for {} ({:.2}s)",
+                "  ✓ Prepared replay references for {} collections in {} ({:.2}s)",
                 write_count,
                 demo_name.trim_end_matches(".dem"),
                 started.elapsed().as_secs_f64()
@@ -479,6 +507,8 @@ impl CollectionProcessor {
         event_output: &DemoOutput,
         duckdb_updates: &mut HashMap<PathBuf, Vec<DuckDBUpdate>>,
         buffer: Option<&CollectionBuffer>,
+        completed_replays: &mut usize,
+        total_replays: usize,
     ) -> Result<Vec<ProcessResult>> {
         let huf = initialize_huffman_table();
         let tracked_steamids = self.get_tracked_steamids(work[0].collection, collection_data, true);
@@ -490,7 +520,8 @@ impl CollectionProcessor {
             false,
         );
         let mut player_parser =
-            Parser::new(player_settings, parser::parse_demo::ParsingMode::Normal);
+            Parser::new(player_settings, parser::parse_demo::ParsingMode::Normal)
+                .with_animation_recipes(false);
         let player_output = player_parser
             .parse_demo(demo_bytes)
             .map_err(|e| anyhow!("Failed to parse shared player authority: {}", e))?;
@@ -522,6 +553,7 @@ impl CollectionProcessor {
         let records_by_range: BTreeMap<(u32, u32), HashMap<u64, Vec<TickRecord>>> = work
             .iter()
             .map(|item| item.range)
+            .filter(|range| *range != parse_range)
             .collect::<std::collections::BTreeSet<_>>()
             .into_iter()
             .map(|range| {
@@ -538,28 +570,39 @@ impl CollectionProcessor {
             .collect();
 
         let mut results = Vec::with_capacity(work.len());
+        let mut written = std::collections::HashSet::new();
         for item in work {
-            let grouped_records = records_by_range
-                .get(&item.range)
-                .expect("every pending replay range was sliced");
-            match self.process_single_collection(
-                item.collection,
-                collection_data,
-                grouped_records,
-                &player_output,
-                event_output,
-                &weapon_snapshots,
-                item.s2r_path.clone(),
-                item.range,
-                duckdb_updates,
-                buffer,
-            ) {
-                Ok(result) => results.push(result),
-                Err(error) => eprintln!(
-                    "Failed to process collection {}: {}",
-                    item.collection.collection_num, error
-                ),
-            }
+            let grouped_records = if item.range == parse_range {
+                &shared_records
+            } else {
+                records_by_range
+                    .get(&item.range)
+                    .expect("every pending replay range was sliced")
+            };
+            results.push(
+                self.process_single_collection(
+                    item.collection,
+                    collection_data,
+                    grouped_records,
+                    &player_output,
+                    event_output,
+                    &weapon_snapshots,
+                    item.s2r_path.clone(),
+                    item.range,
+                    written.insert(item.s2r_path.clone()),
+                    duckdb_updates,
+                    buffer,
+                )
+                .map_err(|error| {
+                    anyhow!(
+                        "Failed to process collection {}: {:#}",
+                        item.collection.collection_num,
+                        error
+                    )
+                })?,
+            );
+            *completed_replays += 1;
+            self.report_replay(collection_data, "writing", *completed_replays, total_replays);
         }
         Ok(results)
     }
@@ -570,19 +613,30 @@ impl CollectionProcessor {
         collection: &Collection,
         collection_data: &KillCollectionData,
         grouped_records: &HashMap<u64, Vec<TickRecord>>,
-        _player_output: &DemoOutput,
+        player_output: &DemoOutput,
         event_output: &DemoOutput,
         weapon_snapshots: &[parser::second_pass::parser_settings::WeaponEntitySnapshot],
         s2r_path: PathBuf,
         range: (u32, u32),
+        first_write: bool,
         duckdb_updates: &mut HashMap<PathBuf, Vec<DuckDBUpdate>>,
         buffer: Option<&CollectionBuffer>,
     ) -> Result<ProcessResult> {
         let (tick_start, tick_end) = range;
+        // Player records deliberately omit repeated dead ticks. Keep the replay clock
+        // running through the actual parsed interval so lingering effects/audio survive.
+        let last_parsed_tick = player_output.df.get(&parser::first_pass::prop_controller::TICK_ID)
+            .and_then(|column| match &column.data {
+                Some(parser::second_pass::variants::VarVec::I32(ticks)) => ticks.iter().flatten().copied().max(),
+                _ => None,
+            }).unwrap_or(tick_end as i32);
+        let playback_range = (tick_start as i32, (tick_end as i32).min(last_parsed_tick));
         let mut tracked_steamids: Vec<u64> = grouped_records.keys().copied().collect();
         tracked_steamids.sort_unstable();
 
         let grenade_source = event_output;
+        anyhow::ensure!(grenade_source.utility.captured,
+            "Refusing replay generation without utility authority capture");
 
         // The event/projectile pass is the single authoritative raw-audio
         // source. Its parser records are globally source-ordered; keep only
@@ -612,7 +666,7 @@ impl CollectionProcessor {
             Vec::new()
         });
 
-        let grenade_trajectories = if self.config.grenade_trajectory_mode > 0 {
+        let grenade_trajectories = if self.config.pad_ticks != 0 && self.config.grenade_trajectory_mode > 0 {
             let filter_steamids = if self.config.grenade_trajectory_mode == 1 {
                 vec![collection.steam_id]
             } else {
@@ -662,17 +716,35 @@ impl CollectionProcessor {
         // disk, per format, rather than a single opaque TickData flag.
         let mut assets: Vec<TickAsset> = Vec::new();
 
-        // S2R is the sole replay payload format. DuckDB remains the collection catalog.
-        {
+        let shared_round = self.config.pad_ticks == 0;
+        let needs_write = first_write && (self.config.overwrite
+            || !super::s2r_output::is_current_s2r_for(&s2r_path, self.config.skip_buy_time, self.config.pad_ticks)
+            || !super::s2r_output::matches_source(&s2r_path, std::path::Path::new(&collection_data.demo_info.demo_path))
+            || !super::s2r_output::has_tick_range(&s2r_path, (playback_range.0 as u32, playback_range.1 as u32)));
+        if needs_write {
+            let mut round_fire = Vec::new();
+            let mut round_util = Vec::new();
+            if shared_round {
+                for sid in &tracked_steamids {
+                    round_fire.extend(super::grenade_processor::process_weapon_fire_events(grenade_source, *sid, tick_start, tick_end)?);
+                    round_util.extend(super::grenade_processor::process_utility_thrown(grenade_source, *sid, tick_start, tick_end)?);
+                }
+                round_fire.sort_by_key(|event| (event.tick, event.attacker_steamid));
+                round_util.sort_by_key(|event| (event.tick_throw, event.entity_id));
+            }
+            let round_trajectories = if shared_round {
+                super::grenade_processor::process_grenade_trajectories(grenade_source, &tracked_steamids, tick_start, tick_end)?
+            } else { Vec::new() };
+
             if let Err(e) = super::atomic_write::write_atomically(&s2r_path, |temp| {
-                super::s2r_output::write_collection_s2r(
+                super::s2r_output::write_replay_s2r(
                     temp,
                     grouped_records,
                     collection,
                     collection_data,
-                    &utility_thrown,
-                    &grenade_trajectories,
-                    &weapon_fire_events,
+                    if shared_round { &round_util } else { &utility_thrown },
+                    if shared_round { &round_trajectories } else { &grenade_trajectories },
+                    if shared_round { &round_fire } else { &weapon_fire_events },
                     &grenade_stats,
                     &weapon_switch_ticks,
                     self.config.pad_ticks,
@@ -680,6 +752,15 @@ impl CollectionProcessor {
                     &grenade_source.smoke_voxels,
                     weapon_snapshots,
                     &grenade_source.game_events,
+                    self.config.skip_buy_time,
+                    Some(playback_range),
+                    shared_round,
+                    &grenade_source.infernos,
+                    Some(&grenade_source.utility),
+                    &grenade_source.world_entities,
+                    &grenade_source.ag2_recipes,
+                    &grenade_source.model_transforms,
+                    &grenade_source.anim_context_snapshots,
                 )
             }) {
                 eprintln!(
@@ -695,11 +776,11 @@ impl CollectionProcessor {
                     folder: collection.folder.clone(),
                     format: AssetFormat::S2r,
                     format_version: super::s2r_output::S2R_VERSION as i32,
-                    path: s2r_path.to_string_lossy().to_string(),
+                    path: self.stored_s2r_path(&s2r_path, &collection.folder),
                     size_bytes: 0,
                     checksum: String::new(),
                     status: AssetStatus::Failed,
-                    grenade_traj: self.config.grenade_trajectory_mode as i32,
+                    grenade_traj: if self.config.pad_ticks == 0 { 2 } else { self.config.grenade_trajectory_mode as i32 },
                     authority_bytes: 0,
                     agent_life_count: 0,
                     weapon_lifetime_count: 0,
@@ -711,15 +792,18 @@ impl CollectionProcessor {
                     source_path: None,
                     source_bytes: None,
                 });
-            } else {
-                assets.push(self.describe_asset(
-                    collection,
-                    &s2r_path,
-                    AssetFormat::S2r,
-                    super::s2r_output::S2R_VERSION as i32,
+                if let Some(buffer) = buffer {
+                    buffer.record_assets(assets);
+                }
+                return Err(anyhow!(
+                    "Failed to write S2R collection {}: {}",
+                    collection.collection_num,
+                    e
                 ));
             }
         }
+        assets.push(self.describe_asset(collection, &s2r_path, AssetFormat::S2r,
+            super::s2r_output::S2R_VERSION as i32));
 
         // Update buffer or queue DuckDB update based on whether buffer is provided
         if let Some(buffer) = buffer {
@@ -745,7 +829,7 @@ impl CollectionProcessor {
                 &collection.demo_name.trim_end_matches(".dem"),
                 collection.collection_num,
                 &util_thrown,
-                self.config.grenade_trajectory_mode,
+                if shared_round { 2 } else { self.config.grenade_trajectory_mode },
                 grenade_stats.hits as u32,
                 grenade_stats.misses as u32,
                 grenade_stats.hit_rate,
@@ -811,11 +895,11 @@ impl CollectionProcessor {
             folder: collection.folder.clone(),
             format,
             format_version,
-            path: path.to_string_lossy().to_string(),
+            path: self.stored_s2r_path(path, &collection.folder),
             size_bytes,
             checksum,
             status,
-            grenade_traj: self.config.grenade_trajectory_mode as i32,
+            grenade_traj: if self.config.pad_ticks == 0 { 2 } else { self.config.grenade_trajectory_mode as i32 },
             authority_bytes: authority.bytes,
             agent_life_count: authority.agent_lives,
             weapon_lifetime_count: authority.weapon_lifetimes,
@@ -837,25 +921,18 @@ impl CollectionProcessor {
 
     /// Calculate the tick range for processing based on padding configuration.
     ///
-    /// A full-round export begins at the authoritative `round_freeze_end`
-    /// event. Stationary play after that tick is live gameplay and must not be
-    /// discarded based on when an individual player first moves.
-    ///
-    /// The round bounds are read off the collection itself rather than looked up in
-    /// `rounds`: both are populated from the same `RoundInfo` in `collection_converter`,
-    /// so a lookup can only ever return the value already in hand - while adding a
-    /// "round not found" path that would drop the whole collection.
-    fn calculate_tick_range(&self, collection: &Collection) -> Result<(u32, u32)> {
+    /// Preserve post-win gameplay up to, but excluding, the next respawn/buy period.
+    /// Only the explicit freeze interval is idle time; stationary live play is retained.
+    fn calculate_tick_range(&self, collection: &Collection, data: &KillCollectionData) -> Result<(u32, u32)> {
+        let next_start = data.rounds.iter().find(|round| round.round == collection.round)
+            .and_then(|round| round.next_start_tick)
+            .or_else(|| data.rounds.iter().map(|round| round.start_tick)
+                .filter(|tick| *tick > collection.round_start_tick).min());
+        let (round_start, round_last) = round_replay_window(collection.round_start_tick,
+            collection.round_freeze_end, collection.round_end_tick, next_start, self.config.skip_buy_time);
+        let round_last = round_last.min(data.demo_info.total_ticks);
         if self.config.pad_ticks == 0 {
-            let tick_start = collection.round_freeze_end;
-
-            // Modified: RoundEndTick + 450 - 3 (was -2, now -3 for 1 less tick)
-            let tick_end = collection
-                .round_end_tick
-                .saturating_add(450)
-                .saturating_sub(3);
-
-            Ok((tick_start, tick_end))
+            Ok((round_start, round_last))
         } else {
             // Integer padding mode - parse 1 less tick than before
             let padding = self.config.pad_ticks as u32;
@@ -866,7 +943,7 @@ impl CollectionProcessor {
                 .saturating_add(padding)
                 .saturating_sub(3);
 
-            Ok((tick_start, tick_end))
+            Ok((tick_start.max(round_start), tick_end.min(round_last)))
         }
     }
 
@@ -913,21 +990,10 @@ impl CollectionProcessor {
         collection: &Collection,
         _collection_data: &KillCollectionData,
     ) -> Result<PathBuf> {
-        // Strip ALL extensions from demo_name (e.g., "file.dem.gz" -> "file")
-        use std::path::Path;
         let mut demo_name = collection.demo_name.as_str();
-        while let Some(stem) = Path::new(demo_name).file_stem().and_then(|s| s.to_str()) {
-            if stem == demo_name {
-                break; // No more extensions
-            }
-            demo_name = stem;
+        for extension in [".zst", ".gz", ".dem"] {
+            if let Some(stem) = demo_name.strip_suffix(extension) { demo_name = stem; }
         }
-
-        // Format: {TYPE}_{DEMONAME}_{COLLECTIONNUM}.s2r
-        let filename = format!(
-            "{}_{}_{}.s2r",
-            collection.collection_type, demo_name, collection.collection_num
-        );
 
         // Use output directory from CLI or config, otherwise use current directory
         let base_output_dir = if let Some(dir) = &self.cli_args.output_dir {
@@ -938,14 +1004,17 @@ impl CollectionProcessor {
             PathBuf::from(".")
         };
 
-        // Construct the full path: {ParserOutput}/TickByTick/{Folder}/{Type}/
-        let final_path = base_output_dir
-            .join("TickByTick")
-            .join(&collection.folder)
-            .join(&collection.collection_type)
-            .join(filename);
+        if self.config.pad_ticks == 0 {
+            return Ok(config::storage::round_replay_path(&base_output_dir, &collection.collection_type, &collection.folder, demo_name, collection.round));
+        }
+        Ok(config::storage::replay_path(&base_output_dir, &collection.collection_type,
+            &collection.folder, demo_name, collection.round, collection.collection_num))
+    }
 
-        Ok(final_path)
+    fn stored_s2r_path(&self, path: &std::path::Path, folder: &str) -> String {
+        let root = self.cli_args.output_dir.as_deref().or(self.config.parser_output.as_deref())
+            .unwrap_or_else(|| std::path::Path::new("."));
+        config::storage::stored_replay_path(root, path, folder)
     }
 
     /// Queue a DuckDB update for batched processing
@@ -965,10 +1034,8 @@ impl CollectionProcessor {
             PathBuf::from(".")
         };
 
-        let duckdb_file_path = base_output_dir.join("KillCollectionMaster").join(format!(
-            "{}_{}.duckdb",
-            collection.collection_type, collection.folder
-        ));
+        let duckdb_file_path = config::storage::database_path(&base_output_dir,
+            &collection.collection_type, &collection.folder);
 
         // Only queue if the DuckDB file exists
         if !duckdb_file_path.exists() {
@@ -997,7 +1064,7 @@ impl CollectionProcessor {
             demo_name: collection.demo_name.trim_end_matches(".dem").to_string(),
             collection_num: collection.collection_num,
             util_thrown: util_thrown.to_string(),
-            traj_mode: self.config.grenade_trajectory_mode,
+            traj_mode: if self.config.pad_ticks == 0 { 2 } else { self.config.grenade_trajectory_mode },
             hits: grenade_stats.hits as u32,
             misses: grenade_stats.misses as u32,
             hit_rate: grenade_stats.hit_rate,

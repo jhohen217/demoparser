@@ -1,4 +1,4 @@
-"""Use the pinned external converter with a clock-checked old Nuke opening adapter.
+"""Use the pinned external converter with a clock-checked legacy opening adapter.
 
 Writes a candidate and offline evidence. Native/visual qualification is separate.
 """
@@ -68,8 +68,8 @@ def normalize_opening(data):
     headers = [r for r in rows if r[1] & ~64 == 1]
     io.require(len(headers) == 1, 'Unique demo header required')
     header = {n: v for n, w, v, raw in wire.fields(payload(headers[0]))}
-    io.require((header.get(2), header.get(5), header.get(13)) == (14055, b'de_nuke', 10231),
-               'Opening adapter requires the tested 14055/10231 Nuke family')
+    io.require(legacy_build(header),
+               'Opening adapter requires the tested 14055/10231 build')
     start_tick = header.get(15)
     io.require(type(start_tick) is int and start_tick > 0, 'Recorded source clock origin required')
     checkpoints = [r for r in rows if r[1] & ~64 == 13 and r[2] == 1]
@@ -132,7 +132,7 @@ def needs_opening_adapter(data):
     if len(headers) != 1:
         return False
     header = {n: v for n, w, v, raw in wire.fields(payload(headers[0]))}
-    if (header.get(2), header.get(5), header.get(13)) != (14055, b'de_nuke', 10231):
+    if not legacy_build(header):
         return False
     zero = [r for r in rows if r[1] & ~64 == 7 and r[2] == 0]
     if len(zero) != 1 or not isinstance(header.get(15), int):
@@ -181,10 +181,9 @@ def main(argv=None):
     toolset = Toolset()
     data = read_demo(args.demo)
     io.require(sha(data) == source['sha256'], 'Source changed')
-    file_header = next((payload(f) for f in wire.frames(data) if f[1] & ~64 == 1), b'')
-    source_header = {n: v for n, _, v, _ in wire.fields(file_header)}
-    repair_baselines = (source_header.get(2), source_header.get(5), source_header.get(13)) == \
-                       (14055, b'de_nuke', 10231)
+    source_header = demo_header(data)
+    map_name = recorded_map(source_header)
+    repair_baselines = legacy_build(source_header)
     adapted, normalization = normalize_opening(data) if needs_opening_adapter(data) else (data, None)
     args.out.mkdir()
     prepared = args.out/'prepared.dem'
@@ -195,7 +194,7 @@ def main(argv=None):
     prepared.write_bytes(adapted)
     del data,adapted
     receipt = dict(schema='external-cs2-upgrade.v1', producer=io.pin(__file__), source=source, converter=tool,
-                   normalization=normalization, prepared=pin_demo(prepared), status='PREPARED',
+                   map_name=map_name, normalization=normalization, prepared=pin_demo(prepared), status='PREPARED',
                    toolset=toolset.receipt(),
                    conversion_qualified=False, native_playback_qualified=False, promotion=False)
     def save():
@@ -220,10 +219,15 @@ def main(argv=None):
         receipt['status'] = 'MODEL_REPAIR_FAILED'; save()
         raise
     try:
-        from .repair_nuke_brush_models_v1 import repair as repair_brushes
-        map_ref,map_report=repair_brushes(weapons,args.out/'map-models',map_candidate,
-                                         Path(__file__).parent/'profiles/nuke_windows_2000943.json',toolset=toolset)
-        receipt['map_models']=dict(receipt=map_ref,writes=map_report['writes'],status=map_report['status'])
+        io.require(recorded_map(read_header(weapons)) == map_name, 'Converter changed the recorded map')
+        if map_name == 'de_nuke':
+            from .repair_nuke_brush_models_v1 import repair as repair_brushes
+            map_ref, map_report = repair_brushes(weapons, args.out/'map-models', map_candidate,
+                Path(__file__).parent/'profiles/nuke_windows_2000943.json', toolset=toolset)
+            receipt['map_models'] = dict(receipt=map_ref, writes=map_report['writes'], status=map_report['status'])
+        else:
+            map_candidate.hardlink_to(weapons)
+            receipt['map_models'] = dict(map_name=map_name, writes=0, status='NO_MAP_SPECIFIC_BRUSH_RULE')
         receipt['status']='MAP_MODELS_CHECKED';save()
     except Exception:
         receipt['status']='MAP_MODEL_REPAIR_FAILED';save()
@@ -241,7 +245,7 @@ def main(argv=None):
             from .repair_nuke_legacy_precache_v1 import repair_precache
 
             receipt['legacy_precache'] = repair_precache(
-                baseline_candidate, candidate, args.out/'legacy-precache', toolset)
+                baseline_candidate, candidate, args.out/'legacy-precache', toolset, map_name=map_name)
             receipt['status'] = 'LEGACY_PRECACHE_CHECKED';save()
         except Exception:
             receipt['status'] = 'LEGACY_PRECACHE_REPAIR_FAILED';save()

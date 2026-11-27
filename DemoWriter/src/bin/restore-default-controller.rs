@@ -14,10 +14,23 @@ fn main() -> Result<()> {
     let target_path = args[5].parse::<i32>().context("target path")?;
     let expected = args[6].parse::<u32>().context("expected handle")?;
     let (out, seeded) = demo_writer::seed_restore_default_controller(
-        &demo, entity_id, class_id, source_path, target_path, expected)?;
-    let mut file = std::fs::OpenOptions::new().write(true).create_new(true)
-        .open(&args[1]).context("create diagnostic demo")?;
+        &demo,
+        entity_id,
+        class_id,
+        source_path,
+        target_path,
+        expected,
+    )?;
+    let mut file = std::fs::OpenOptions::new()
+        .write(true)
+        .create_new(true)
+        .open(&args[1])
+        .context("create diagnostic demo")?;
     file.write_all(&out)?;
-    println!("seeded {seeded} create updates; {} -> {} bytes", demo.len(), out.len());
+    println!(
+        "seeded {seeded} create updates; {} -> {} bytes",
+        demo.len(),
+        out.len()
+    );
     Ok(())
 }

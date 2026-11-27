@@ -92,3 +92,5 @@ Seven V19 runs (dirs `noimage-v19-6b61-claude-v1…v9`; v3 = run 3, v7 = run 5, 
 * H4: commit e1d579100 (demo-writer crate source) and a second commit with the 14188 conversion tooling, docs and small report JSON (no `.scratch`, no large evidence dirs, none of the other uncommitted work in the repo).
 * H5 promotion NOT done: copying 6B61 into `D:/December24/restored-14188/` was denied by the permission classifier, so I did not retry. If you want it, copy `.scratch/systemic-body-state-198f-v1/generated-body-state.dem` (SHA 6B61DAD8…C03B) yourself or tell me explicitly to do it, then re-verify the hash.
 * `tools/weapon_zoo/close_owned_cs2_after_run_14188_v1.py` closes a run's owned CS2 (finish x2, PID-absence proof, census poll, closure addendum; tolerates a session the run already cleared).
+
+* H5 promotion DONE 2026-10-02 14:00 EDT on the user's instruction: 6B61 copied to `D:/December24/restored-14188/` (hash re-verified, original unchanged, record PROMOTION-6B61.json). Replaces the earlier 'promotion NOT done' bullet.

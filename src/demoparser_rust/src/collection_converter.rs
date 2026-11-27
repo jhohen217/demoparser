@@ -55,6 +55,7 @@ pub fn convert_to_tick_by_tick_format(
         .get_rounds()
         .iter()
         .map(|r| TbtRoundInfo {
+            next_start_tick: r.next_start_tick.and_then(|tick| u32::try_from(tick).ok()),
             round: r.round as u32,
             start_tick: r.start_tick as u32,
             end_tick: r.end_tick as u32,

@@ -1,4 +1,3 @@
-use crate::first_pass::prop_controller::ECON_ATTRIBUTE_COUNT_ID;
 use super::read_bits::Bitreader;
 use super::read_bits::DemoParserError;
 use crate::first_pass::parser_settings::needs_velocity;
@@ -6,6 +5,7 @@ use crate::first_pass::parser_settings::FirstPassParser;
 use crate::first_pass::prop_controller::PropController;
 use crate::first_pass::prop_controller::ECON_ATTRIBUTE_DEF_INDEX_BASE;
 use crate::first_pass::prop_controller::ECON_ATTRIBUTE_RAW_VALUE_BASE;
+use crate::first_pass::prop_controller::ECON_ATTRIBUTE_COUNT_ID;
 use crate::first_pass::prop_controller::FLASHBANG_AMMO_ID;
 use crate::first_pass::prop_controller::FLATTENED_VEC_MAX_LEN;
 use crate::first_pass::prop_controller::GLOVE_PAINT_ID;
@@ -833,6 +833,30 @@ pub struct FieldType {
 }
 
 #[cfg(test)]
+mod econ_vector_length_tests {
+    use super::*;
+
+    #[test]
+    fn econ_serializer_vector_exposes_length_without_flattening_it_as_slot_zero() {
+        let serializer = Serializer { name: "CEconItemAttribute".to_owned(), fields: vec![] };
+        let field = Field::Vector(VectorField::new(Field::Serializer(SerializerField::new(&serializer)), None));
+        let path = FieldPath { path: [90, 0, 0, 0, 0, 0, 0], last: 0 };
+        let info = get_propinfo(&field, &path).expect("econ vector length is retained");
+        assert_eq!(info.prop_id, ECON_ATTRIBUTE_COUNT_ID);
+        assert!(info.should_parse);
+        assert!(matches!(info.decoder, UnsignedDecoder));
+    }
+
+    #[test]
+    fn unrelated_serializer_vector_does_not_overwrite_econ_length() {
+        let serializer = Serializer { name: "UnrelatedAttribute".to_owned(), fields: vec![] };
+        let field = Field::Vector(VectorField::new(Field::Serializer(SerializerField::new(&serializer)), None));
+        let path = FieldPath { path: [90, 0, 0, 0, 0, 0, 0], last: 0 };
+        assert!(get_propinfo(&field, &path).is_none());
+    }
+}
+
+#[cfg(test)]
 mod fixed_width_tests {
     use super::*;
     use crate::second_pass::variants::Variant;
@@ -884,29 +908,5 @@ mod fixed_width_tests {
             assert_eq!(before - reader.bits_remaining().unwrap(), bytes.len() * 8);
             assert_eq!(reader.decode(&UnsignedDecoder, &map).unwrap(), Variant::U32(42));
         }
-    }
-}
-
-#[cfg(test)]
-mod econ_vector_length_tests {
-    use super::*;
-
-    #[test]
-    fn econ_serializer_vector_exposes_length_without_flattening_it_as_slot_zero() {
-        let serializer = Serializer { name: "CEconItemAttribute".to_owned(), fields: vec![] };
-        let field = Field::Vector(VectorField::new(Field::Serializer(SerializerField::new(&serializer)), None));
-        let path = FieldPath { path: [90, 0, 0, 0, 0, 0, 0], last: 0 };
-        let info = get_propinfo(&field, &path).expect("econ vector length is retained");
-        assert_eq!(info.prop_id, ECON_ATTRIBUTE_COUNT_ID);
-        assert!(info.should_parse);
-        assert!(matches!(info.decoder, UnsignedDecoder));
-    }
-
-    #[test]
-    fn unrelated_serializer_vector_does_not_overwrite_econ_length() {
-        let serializer = Serializer { name: "UnrelatedAttribute".to_owned(), fields: vec![] };
-        let field = Field::Vector(VectorField::new(Field::Serializer(SerializerField::new(&serializer)), None));
-        let path = FieldPath { path: [90, 0, 0, 0, 0, 0, 0], last: 0 };
-        assert!(get_propinfo(&field, &path).is_none());
     }
 }

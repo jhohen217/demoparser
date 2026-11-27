@@ -1,8 +1,7 @@
-"""Build and audit source-derived weapon timing for a legacy Nuke conversion."""
+"""Build and audit source-derived weapon timing for a legacy conversion."""
 
 import argparse
 import json
-import mmap
 from pathlib import Path
 import subprocess
 import sys
@@ -46,11 +45,10 @@ RECOIL_PACKET_READER_SHA = '4068A71936CC71B841A52AA2F213AE6F09B3E39908C9F4E24BE7
 
 def source_identity(path):
     source = pin_demo(path)
-    with path.open('rb') as stream, mmap.mmap(stream.fileno(), 0, access=mmap.ACCESS_READ) as data:
-        header = next((external.payload(frame) for frame in external.wire.frames(data) if frame[1] & ~64 == 1), b'')
-    fields = {number: value for number, _, value, _ in external.wire.fields(header)}
-    io.require((fields.get(2), fields.get(5), fields.get(13)) == (14055, b'de_nuke', 10231),
-               'Weapon timing requires a protocol 14055, demo header 10231 de_nuke source')
+    fields = external.read_header(path)
+    external.recorded_map(fields)
+    io.require(intents_builder.pre_ag2_protocol(fields) and intents_builder.interval_from_source(path) == 1/64,
+               'Weapon timing requires a 64 Hz pre-AG2 CS2 demo (13984 <= proto < 14155)')
     return source
 
 
@@ -93,11 +91,12 @@ def checked_trace(path, source, tools):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
-    parser.add_argument('demo', type=Path, help='Original 14055/10231 de_nuke demo')
+    parser.add_argument('demo', type=Path, help='Original 64 Hz pre-AG2 CS2 demo')
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--base-receipt', type=Path, help='Reuse a checked base for this source')
-    parser.add_argument('--exe', type=Path, help='External converter for a fresh base')
-    parser.add_argument('--threads', type=int, help='External converter threads for a fresh base')
+    parser.add_argument('--target-reference', type=Path, help='Genuine target recording for a fresh source-built base')
+    parser.add_argument('--exe', type=Path, help=argparse.SUPPRESS)
+    parser.add_argument('--threads', type=int, help=argparse.SUPPRESS)
     parser.add_argument('--timing-trace', type=Path, help='Reuse a checked source timing trace')
     parser.add_argument('--timing-receipt', type=Path,
                         help='Resume from verified timing output with its original base and trace')
@@ -152,6 +151,10 @@ def main(argv=None):
         parser.error('--timing-receipt requires its --timing-trace and --base-receipt')
     if args.base_receipt and (args.exe is not None or args.threads is not None):
         parser.error('--exe and --threads apply only when building a fresh base')
+    if args.exe is not None or args.threads is not None:
+        parser.error('External converter options belong to the explicit --external-upgrader comparison route')
+    if args.base_receipt and args.target_reference:
+        parser.error('--target-reference applies only to a fresh source-built base')
     trace_assets = (args.resource_bank, args.exporter, args.vrf_library)
     if args.timing_trace and any(trace_assets):
         parser.error('Choose a retained --timing-trace or the three fresh extraction arguments')
@@ -168,15 +171,13 @@ def main(argv=None):
     if args.vrf_library is not None and not all(
             (args.vrf_library / name).is_file() for name in ('ValveResourceFormat.dll', 'ValveKeyValue.dll')):
         parser.error('--vrf-library must be the directory containing ValveResourceFormat.dll and ValveKeyValue.dll')
-    if args.threads is not None and not 1 <= args.threads <= 16:
-        parser.error('--threads must be between 1 and 16')
     fresh_directory(args.out)
     source = source_identity(args.demo)
     if args.base_receipt:
         base_ref, base_receipt = io.document(args.base_receipt)
     if args.timing_receipt:
         timing_ref, result = io.document(args.timing_receipt)
-    source_built = args.base_receipt is not None and base_receipt['schema'] == source_base.SCHEMA
+    source_built = not args.base_receipt or base_receipt['schema'] == source_base.SCHEMA
     tools = {name: io.pin(TOOL_ROOT / file) for name, (file, _) in TIMING_TOOLS.items()
              if name != 'resident-auditor' and (name != 'writer' or not source_built)}
     io.require(all(ref['sha256'] == TIMING_TOOLS[name][1] for name, ref in tools.items()),
@@ -239,11 +240,9 @@ def main(argv=None):
         if not args.base_receipt:
             base_dir = args.out / 'base'
             options = [source['path'], '--out', str(base_dir)]
-            if args.exe is not None:
-                options.extend(['--exe', str(args.exe)])
-            if args.threads is not None:
-                options.extend(['--threads', str(args.threads)])
-            base_ref, base_receipt = invoke('base', external.main, options, base_dir/'receipt.json')
+            if args.target_reference is not None:
+                options.extend(['--target-reference', str(args.target_reference)])
+            base_ref, base_receipt = invoke('base', source_base.main, options, base_dir/'receipt.json')
         receipt['base_receipt'] = base_ref
         if not args.timing_trace:
             intents_dir = args.out / 'source-intents'

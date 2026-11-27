@@ -5,6 +5,7 @@
 
 use std::collections::HashMap;
 use std::env;
+use std::io::IsTerminal;
 use std::process;
 use std::sync::{Arc, Mutex};
 
@@ -12,19 +13,32 @@ use anyhow::Result;
 use indicatif::{ProgressBar, ProgressStyle};
 
 use config::AppConfig;
-use demoparser::{run_parsing, utils, ProgressEvent};
+use demoparser::{run_parsing, utils, InputKind, ProgressEvent};
 
 mod catalog_repair;
 mod progress_json;
+mod upgrade_cli;
+
+// Replay workers share large entity snapshots; avoid contention on the Windows process heap.
+#[cfg(windows)]
+#[global_allocator]
+static ALLOCATOR: mimalloc::MiMalloc = mimalloc::MiMalloc;
 
 #[tokio::main]
 async fn main() -> Result<()> {
     let args: Vec<String> = env::args().collect();
 
+    if args.get(1).is_some_and(|command| command == "fetch") {
+        return run_fetch_cli(&args).await;
+    }
+
     // Demo rewriting is exposed by this executable but implemented in the focused DemoWriter
     // crate. Dispatch before the legacy permissive argument reader, which would otherwise treat
     // `trim` and its output path as ordinary parser inputs.
-    if args.get(1).is_some_and(|command| command == "trim") {
+    if args
+        .get(1)
+        .is_some_and(|command| command == "trim" || command == "suppress")
+    {
         return demo_writer::run_from(std::env::args_os().collect());
     }
     if args
@@ -32,6 +46,18 @@ async fn main() -> Result<()> {
         .is_some_and(|command| command == "repair-catalog")
     {
         return catalog_repair::run_from(&args[2..]);
+    }
+    if args
+        .get(1)
+        .is_some_and(|command| command == "upgrade")
+    {
+        return upgrade_cli::run_upgrade_from(&args[2..]);
+    }
+    if args
+        .get(1)
+        .is_some_and(|command| command == "upgrade-catalog")
+    {
+        return upgrade_cli::run_upgrade_catalog_from(&args[2..]);
     }
 
     // Parse command line arguments
@@ -75,25 +101,41 @@ async fn main() -> Result<()> {
         config.parser.trim_collection_rounds = true;
         println!("Verified round trimming enabled from command line.");
     }
+    if arg_map.contains_key("upgrade-trimmed") {
+        if !config.parser.trim_collection_rounds {
+            anyhow::bail!("--upgrade-trimmed requires --trim-collections");
+        }
+        config.parser.upgrade_trimmed_demos = true;
+        println!("Pre-AnimGraph2 demo upgrading enabled for trimmed round clips.");
+    }
     if arg_map.contains_key("delete-source-after-trim") {
         if !config.parser.trim_collection_rounds {
             anyhow::bail!("--delete-source-after-trim requires --trim-collections");
         }
         config.parser.delete_source_after_trim = true;
         println!(
-            "Redundant raw .dem files will be deleted after clips and DuckDB rows commit; archives are kept."
+            "Original DEMs and compressed archives will be deleted after verified clips and requested S2R/DuckDB commits; published round clips are kept."
         );
     }
     let asset_refresh_only = arg_map.contains_key("asset-refresh-only");
     if asset_refresh_only {
         config.parser.trim_collection_rounds = false;
         config.parser.delete_source_after_trim = false;
-        println!("Selected replay-asset refresh enabled; collection rows and clips are read-only.");
+        println!("Selected replay-asset refresh enabled; clip-local timing is synchronized and annotations are preserved.");
     }
     // Machine-readable progress, for a host application driving this as a child process. Off by
     // default: the prose below is what a person at a console wants, and nothing that runs this
     // today should change behaviour.
     let ndjson = arg_map.contains_key("ndjson");
+
+    let input_kind = match arg_map.get("source-kind").map(String::as_str) {
+        None | Some("all") => InputKind::All,
+        Some("raw") => InputKind::Raw,
+        Some("archives") => InputKind::Archives,
+        Some(value) => anyhow::bail!(
+            "--source-kind must be one of: all, raw, archives (received {value})"
+        ),
+    };
 
     // Re-parsing a chosen set of collections rather than everything in the demos. Passed as a file
     // rather than on the command line because a selection is routinely hundreds of entries, which
@@ -153,6 +195,18 @@ async fn main() -> Result<()> {
             }
 
             match event {
+                ProgressEvent::PipelineMetrics { completed_demos, skipped_demos, elapsed, final_sample, .. } => {
+                    let label = if final_sample { "Full pipeline" } else { "Pipeline so far" };
+                    if let Some(rate) = demoparser::pipeline_metrics::seconds_per_demo(elapsed, completed_demos) {
+                        println!("{}: {:.3} seconds/demo ({} completed, {} skipped)", label, rate, completed_demos, skipped_demos);
+                    } else {
+                        println!("{}: n/a seconds/demo (no demos completed, {} skipped)", label, skipped_demos);
+                    }
+                },
+                ProgressEvent::PhaseCompleted { .. } => {},
+                ProgressEvent::ReplayProgress { filename, phase, completed, total } => {
+                    println!("Replay {phase}: {filename} ({completed}/{total} collections)");
+                },
                 ProgressEvent::Started { total_files, total_batches: _ } => {
                     println!("Found {} demo files to process", total_files);
                     // Handle unarchived demos logic printing is inside run_parsing/helper mostly
@@ -218,6 +272,7 @@ async fn main() -> Result<()> {
         },
         collection_filter,
         asset_refresh_only,
+        input_kind,
         None  // No cancellation token for CLI
     ).await?;
 
@@ -260,8 +315,9 @@ async fn main() -> Result<()> {
         }
     }
 
-    // Auto-close check
-    if config.batch.autoclose {
+    // A GUI child process has no console and never writes stdin. Waiting for Enter there
+    // looks like a parse that started and then did nothing.
+    if config.batch.autoclose || !std::io::stdin().is_terminal() {
         println!("\nAuto-closing application...");
     } else {
         println!("\nPress Enter to exit...");
@@ -269,6 +325,55 @@ async fn main() -> Result<()> {
         let _ = std::io::stdin().read_line(&mut input);
     }
 
+    Ok(())
+}
+
+async fn run_fetch_cli(argv: &[String]) -> Result<()> {
+    use clap::Parser;
+    use demofetch::cli::{Args, Mode};
+    use std::sync::atomic::{AtomicBool, Ordering};
+    let args = Args::parse_from(std::iter::once("Demoparser fetch").chain(argv[2..].iter().map(String::as_str)));
+    let cancel = Arc::new(AtomicBool::new(false));
+    let signal_cancel = cancel.clone();
+    tokio::spawn(async move {
+        if tokio::signal::ctrl_c().await.is_ok() { signal_cancel.store(true, Ordering::Relaxed); }
+    });
+    let ndjson = args.ndjson;
+    let callback: demofetch::Callback = Arc::new(move |event| {
+        if ndjson { println!("{}", serde_json::to_string(&event).unwrap()); }
+        else if !matches!(event, demofetch::Event::DownloadProgress { .. }) { println!("{event:?}"); }
+    });
+    // Validate parser config before acquiring anything.
+    let config = if args.mode == Mode::Download || args.discover_only { None } else {
+        Some(match &args.config { Some(path) => AppConfig::load_from_file(path)?, None => AppConfig::load()? })
+    };
+    let settings = demofetch::settings::Settings::load(args.credentials.as_deref())?;
+    let client = demofetch::FaceitClient::new(settings.credentials)?;
+    let matches = args.resolve_matches(&client, &cancel, &callback).await?;
+    if args.discover_only {
+        if ndjson { println!("{}", serde_json::json!({"type":"fetch_finished", "discover_only":true, "queue":matches})); }
+        else { println!("Availability discovery finished; {} matches queued. See faceit-availability.json in the report directory.", matches.len()); }
+        return Ok(());
+    }
+    if args.oldest_available && matches.is_empty() {
+        if ndjson { println!("{}", serde_json::json!({"type":"fetch_finished", "queued":0, "reason":"No unsaved downloadable demo confirmed within search budget"})); }
+        else { println!("No unsaved downloadable demos confirmed. See faceit-availability.json in the report directory; missing URLs and unchecked rows are not proof of expiry."); }
+        return Ok(());
+    }
+    let request = demoparser::fetch_pipeline::FetchRequest {
+        matches, output: args.output.or(settings.output_directory).unwrap_or_else(|| "D:/".into()),
+        report_directory: args.report_directory,
+        concurrency: args.concurrency.map(usize::from).or(settings.concurrency).unwrap_or(3),
+        parse_batch_size: args.parse_batch_size as usize, mode: args.mode,
+    };
+    let report = demoparser::fetch_pipeline::run_fetch(request, client, config, cancel, callback, move |event| {
+        if ndjson { progress_json::emit(&event); }
+        else { eprintln!("{event:?}"); }
+    }).await?;
+    if ndjson { println!("{}", serde_json::json!({"type": "fetch_finished", "report": report})); }
+    else { println!("Completed {} matches; {} parser jobs. Report: {}", report.downloads.len(), report.processing.len(), report.report_path.display()); }
+    if report.canceled { anyhow::bail!("Canceled; completed demos were preserved"); }
+    if report.has_errors() { anyhow::bail!("Some downloads or parser jobs failed; see the per-run report and rerun to retry"); }
     Ok(())
 }
 

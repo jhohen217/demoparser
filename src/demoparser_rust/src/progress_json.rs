@@ -19,6 +19,25 @@ use serde_json::json;
 /// which is what lets events be added here without breaking existing readers.
 pub fn emit(event: &ProgressEvent) {
     let value = match event {
+        ProgressEvent::ReplayProgress { filename, phase, completed, total } => json!({
+            "type": "replay_progress", "filename": filename, "phase": phase,
+            "completed": completed, "total": total,
+        }),
+        ProgressEvent::PipelineMetrics {
+            completed_demos,
+            skipped_demos,
+            failed_demos,
+            elapsed,
+            final_sample,
+        } => json!({
+            "type": "pipeline_metrics", "completed_demos": completed_demos,
+            "skipped_demos": skipped_demos, "failed_demos": failed_demos,
+            "elapsed": elapsed, "final": final_sample, "unit": "seconds/demo",
+            "seconds_per_demo": demoparser::pipeline_metrics::seconds_per_demo(*elapsed, *completed_demos),
+        }),
+        ProgressEvent::PhaseCompleted { phase, elapsed } => json!({
+            "type": "phase_completed", "phase": phase, "elapsed": elapsed,
+        }),
         ProgressEvent::Started {
             total_files,
             total_batches,
@@ -106,7 +125,24 @@ pub fn emit(event: &ProgressEvent) {
 pub fn capabilities() -> String {
     json!({
         "protocol": 1,
-        "features": ["ndjson", "select", "asset-refresh-only", "canonical-demo-identity", "repair-catalog", "catalog-repair-bulk", "dem-metadata-backfill", "trim", "trim-many", "trim-integrated", "trim-type-filter", "dem-identity-card-v1", "dem-v2-full-round-tail", "s2r-v11-stable-player-indexes"],
+        "faceit": {
+            "command": "fetch", "modes": ["download", "trim", "parse"],
+            "batch_inputs": ["match_ids", "room_urls", "matches_file", "matches_directory", "dated_csv", "legacy_date_count_ids", "nickname"],
+            "credentials": "[FACEIT] in config.ini or faceit.ini beside executable",
+            "default_download_directory": "D:/",
+            "report_directory_flag": "--report-directory",
+            "queue_sources": "ACE text files only: ace.txt, ace_*.txt, ace-*.txt (case insensitive)",
+            "download_layout": "MonthYY/match-id.dem.gz (or .dem.zst/.dem); additional maps use -mapN",
+            "availability_search": {"flag":"--oldest-available", "default_search_days":365, "default_probe_budget":64, "oldest_first":true, "cleanup_flag":"--purge-expired"},
+        },
+        "features": ["verified-source-cleanup-v1", "s2r-world-entities-v1", "s2r-utility-binary-v2", "s2r-utility-authority-v1", "boolean-flags-preserve-inputs-v1", "legacy-round-checkpoint-prefix-v1", "s2r-weapon-material-inputs-v1", "s2r-input-mask-source-v1", "folder-storage-v2",
+                "round-local-replay", "pipeline-seconds-per-demo", "phase-timing", "trim-before-replay", "ndjson", "select", "asset-refresh-only", "canonical-demo-identity", "repair-catalog", "catalog-repair-bulk", "dem-metadata-backfill", "trim", "trim-many", "trim-integrated", "trim-type-filter", "dem-identity-card-v1", "dem-v2-full-round-tail", "s2r-v11-stable-player-indexes", "suppress-shots-v1", "demo-upgrade-v1", "upgrade-trimmed-v1", "upgrade-catalog-v1", "upgrade-ndjson-v1", "faceit-fetch", "faceit-fetch-batch", "faceit-fetch-pipeline", "faceit-portable-ini", "faceit-oldest-available", "faceit-expired-queue-cleanup"],
+        "upgrader": {
+            "commands": ["upgrade", "upgrade-catalog"],
+            "trim_flag": "--upgrade-trimmed",
+            "protocol_cutoff": 14155,
+            "target_protocol": 14200,
+        },
     })
     .to_string()
 }

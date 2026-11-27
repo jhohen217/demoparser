@@ -17,12 +17,16 @@ use crate::bitwriter::{self, NetMessage};
 use crate::frame::*;
 use crate::index::DemoIndex;
 use anyhow::{Context, Result};
+use csgoproto::{
+    CDemoPacket, CMsgPlaceDecalEvent, CMsgSosStartSoundEvent, CMsgSosStopSoundEvent,
+    CMsgTeFireBullets, CUserMsgParticleManager, CcsUsrMsgWeaponSound, CsgoUserCmdPb,
+    CsvcMsgUserCommands,
+};
 pub use parser::second_pass::usercmd_delta::apply_delta;
-use std::collections::BTreeMap;
-use std::cell::RefCell;
-use std::collections::{BTreeSet, HashMap};
-use csgoproto::{CDemoPacket, CcsUsrMsgWeaponSound, CMsgTeFireBullets, CUserMsgParticleManager, CMsgPlaceDecalEvent, CMsgSosStartSoundEvent, CMsgSosStopSoundEvent, CsvcMsgUserCommands, CsgoUserCmdPb};
 use prost::Message;
+use std::cell::RefCell;
+use std::collections::BTreeMap;
+use std::collections::{BTreeSet, HashMap};
 
 /// Net message ids this command understands. They are the ids carried inside a `DEM_Packet`'s
 /// bit stream, not the outer frame commands.
@@ -238,7 +242,9 @@ pub fn attack_ticks(demo: &[u8], index: &DemoIndex) -> Result<BTreeMap<i32, BTre
                     continue;
                 };
                 if let Some(data) = delta {
-                    next = next.as_ref().and_then(|base| apply_delta(base, data.as_ref()));
+                    next = next
+                        .as_ref()
+                        .and_then(|base| apply_delta(base, data.as_ref()));
                 }
                 let Some(decoded) = next else { continue };
                 baselines.insert(slot, decoded.clone());
@@ -269,6 +275,184 @@ pub fn attack_ticks(demo: &[u8], index: &DemoIndex) -> Result<BTreeMap<i32, BTre
 /// Read from the temp entity rather than from the `weapon_fire` game event: this is the message
 /// the client actually draws the shot from, it names the shooter by entity handle, and it is the
 /// message the suppression removes.
+pub(crate) struct PacketScanSummary {
+    pub ordinary_packet_ticks: BTreeSet<i32>,
+    pub checkpoint_ticks: Vec<i32>,
+    pub checkpoint_before_ordinary_ticks: std::collections::HashSet<i32>,
+    pub net_ticks: HashMap<i32, u32>,
+    pub game_events: Vec<GameEvent>,
+    pub shots: Vec<Shot>,
+}
+
+pub(crate) fn decode_shot_message(frame_index: usize, tick: i32, payload: &[u8]) -> Option<Shot> {
+    let shot = CMsgTeFireBullets::decode(payload).ok()?;
+    let handle = shot.player();
+    Some(Shot {
+        frame: frame_index,
+        tick,
+        player_handle: handle,
+        entity_index: entity_index(handle),
+        weapon_id: shot.weapon_id(),
+        item_def_index: shot.item_def_index(),
+        origin: shot.origin.as_ref().map(|v| [v.x(), v.y(), v.z()]),
+        angles: shot.angles.as_ref().map(|a| [a.x(), a.y(), a.z()]),
+        inaccuracy: shot.inaccuracy(),
+        spread: shot.spread(),
+        ent_origin: shot.ent_origin.as_ref().map(|v| [v.x(), v.y(), v.z()]),
+    })
+}
+
+pub(crate) fn record_event_dictionary(
+    payload: &[u8],
+    dictionary: &mut HashMap<i32, (String, Vec<String>)>,
+) -> Result<()> {
+    let list = csgoproto::CMsgSource1LegacyGameEventList::decode(payload)?;
+    for descriptor in list.descriptors {
+        dictionary.insert(
+            descriptor.eventid(),
+            (
+                descriptor.name().to_string(),
+                descriptor
+                    .keys
+                    .iter()
+                    .map(|key| key.name().to_string())
+                    .collect(),
+            ),
+        );
+    }
+    Ok(())
+}
+
+pub(crate) fn decode_wanted_game_event(
+    tick: i32,
+    payload: &[u8],
+    dictionary: &HashMap<i32, (String, Vec<String>)>,
+    wanted: &[&str],
+) -> Option<GameEvent> {
+    let event = csgoproto::CMsgSource1LegacyGameEvent::decode(payload).ok()?;
+    let (name, key_names) = dictionary.get(&event.eventid())?;
+    if !wanted.iter().any(|w| w == name) {
+        return None;
+    }
+    let keys = event
+        .keys
+        .iter()
+        .enumerate()
+        .map(|(i, key)| {
+            let label = key_names
+                .get(i)
+                .cloned()
+                .unwrap_or_else(|| format!("key{i}"));
+            (label, key_value(key))
+        })
+        .collect();
+    Some(GameEvent {
+        tick,
+        name: name.clone(),
+        keys,
+    })
+}
+
+pub(crate) fn scan_packets_clocks_events_shots(
+    demo: &[u8],
+    index: &DemoIndex,
+    wanted: &[&str],
+) -> Result<PacketScanSummary> {
+    use std::collections::HashSet;
+    let mut ordinary_packet_ticks = BTreeSet::new();
+    let mut checkpoint_set = BTreeSet::new();
+    let mut first_kind_at_tick: HashMap<i32, u32> = HashMap::new();
+    let mut checkpoint_before_ordinary_ticks = HashSet::new();
+    let mut net_ticks = HashMap::new();
+    let mut dictionary: HashMap<i32, (String, Vec<String>)> = HashMap::new();
+    let mut game_events_out = Vec::new();
+    let mut shots_out = Vec::new();
+
+    for frame in &index.frames {
+        match frame.cmd {
+            CMD_PACKET | CMD_SIGNON_PACKET => {
+                let tick = frame.tick();
+                if frame.cmd == CMD_PACKET {
+                    ordinary_packet_ticks.insert(tick);
+                    first_kind_at_tick.entry(tick).or_insert(CMD_PACKET);
+                    if first_kind_at_tick.get(&tick) == Some(&CMD_FULL_PACKET) {
+                        checkpoint_before_ordinary_ticks.insert(tick);
+                    }
+                }
+                let Some(messages) = packet_messages(demo, frame)? else {
+                    continue;
+                };
+                for message in &messages {
+                    match message.msg_type {
+                        4 if frame.cmd == CMD_PACKET => {
+                            if let Ok(t) = csgoproto::CnetMsgTick::decode(message.payload.as_slice())
+                            {
+                                if let Some(val) = t.tick {
+                                    net_ticks.insert(tick, val);
+                                }
+                            }
+                        }
+                        GE_SOURCE1_LEGACY_GAME_EVENT_LIST => {
+                            record_event_dictionary(&message.payload, &mut dictionary)?;
+                        }
+                        GE_SOURCE1_LEGACY_GAME_EVENT => {
+                            if let Some(ev) = decode_wanted_game_event(
+                                tick,
+                                &message.payload,
+                                &dictionary,
+                                wanted,
+                            ) {
+                                game_events_out.push(ev);
+                            }
+                        }
+                        GE_FIRE_BULLETS => {
+                            if let Some(shot) =
+                                decode_shot_message(frame.index, tick, &message.payload)
+                            {
+                                shots_out.push(shot);
+                            }
+                        }
+                        _ => {}
+                    }
+                }
+            }
+            CMD_FULL_PACKET => {
+                let tick = frame.tick();
+                checkpoint_set.insert(tick);
+                first_kind_at_tick.entry(tick).or_insert(CMD_FULL_PACKET);
+                let raw = frame_payload(demo, frame)?;
+                if let Ok(fp) = csgoproto::CDemoFullPacket::decode(raw.as_slice()) {
+                    if let Some(pkt) = fp.packet {
+                        if let Ok(msgs) = bitwriter::read_messages(pkt.data()) {
+                            for msg in msgs {
+                                if msg.msg_type == 4 {
+                                    if let Ok(t) =
+                                        csgoproto::CnetMsgTick::decode(msg.payload.as_slice())
+                                    {
+                                        if let Some(val) = t.tick {
+                                            net_ticks.entry(tick).or_insert(val);
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            _ => {}
+        }
+    }
+
+    Ok(PacketScanSummary {
+        ordinary_packet_ticks,
+        checkpoint_ticks: checkpoint_set.into_iter().collect(),
+        checkpoint_before_ordinary_ticks,
+        net_ticks,
+        game_events: game_events_out,
+        shots: shots_out,
+    })
+}
+
 pub fn shots(demo: &[u8], index: &DemoIndex) -> Result<Vec<Shot>> {
     let mut found = Vec::new();
     for frame in &index.frames {
@@ -428,10 +612,9 @@ impl Suppression {
             GE_PLACE_DECAL_EVENT => self.drops_decal(message, tick),
             GE_SOS_START_SOUND => self.drops_sound(message, tick),
             GE_SOURCE1_LEGACY_GAME_EVENT if self.drop_impact_effects => {
-                csgoproto::CMsgSource1LegacyGameEvent::decode(message.payload.as_slice())
-                    .is_ok_and(|event| {
-                        self.hurt_event_ids.contains(&event.eventid()) && self.fired_near(tick)
-                    })
+                csgoproto::CMsgSource1LegacyGameEvent::decode(message.payload.as_slice()).is_ok_and(
+                    |event| self.hurt_event_ids.contains(&event.eventid()) && self.fired_near(tick),
+                )
             }
             GE_SOS_STOP_SOUND => CMsgSosStopSoundEvent::decode(message.payload.as_slice())
                 .is_ok_and(|s| self.dropped_sounds.borrow().contains(&s.soundevent_guid())),
@@ -441,8 +624,7 @@ impl Suppression {
 
     /// Whether this entity is one a suppressed discharge registered on, at about this tick.
     fn struck(&self, entity: i32, tick: i32) -> bool {
-        (0..=self.impact_window)
-            .any(|back| self.impact_entities.contains(&(entity, tick - back)))
+        (0..=self.impact_window).any(|back| self.impact_entities.contains(&(entity, tick - back)))
     }
 
     /// A decal attached to a struck entity is that impact's mark.
@@ -892,7 +1074,6 @@ pub fn orphaned_damage(
     Ok(orphans)
 }
 
-
 /// One decal the server told clients to paint.
 ///
 /// It carries where the bullet landed but not who fired it, which is the whole difficulty: a decal
@@ -958,7 +1139,8 @@ pub fn ray_offset(origin: [f32; 3], direction: [f32; 3], point: [f32; 3]) -> Opt
         point[1] - origin[1],
         point[2] - origin[2],
     ];
-    let along = to_point[0] * direction[0] + to_point[1] * direction[1] + to_point[2] * direction[2];
+    let along =
+        to_point[0] * direction[0] + to_point[1] * direction[1] + to_point[2] * direction[2];
     if along <= 0.0 {
         return None;
     }

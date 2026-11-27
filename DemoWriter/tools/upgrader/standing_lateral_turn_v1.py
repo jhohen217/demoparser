@@ -35,16 +35,22 @@ class PlantTurnBlend:
                 type(self.return_age) is not int or self.return_age < self.entry_seconds*64):
             raise ValueError("Expected the verified standing plant-to-gait timings")
 
-    def at(self, age, clip_seconds):
+    def at(self, age, clip_seconds, *, exit_easing="OutSine"):
         """Return the plant sample and either the entry or exit blend at one label."""
         if type(age) is not int or age < 0 or not isfinite(clip_seconds) or clip_seconds <= 0:
             raise ValueError("Positive clip duration and nonnegative plant age required")
         entry = (age+1)/(64*self.entry_seconds)
         outgoing = (age-self.return_age+1)/(64*self.exit_seconds)
         clip = raw_unit((age+1)/(64*clip_seconds),65535) if outgoing < 1 else None
+        if exit_easing == "OutSine":
+            fade = sin(outgoing*pi/2)
+        elif exit_easing == "OutQuint":
+            fade = 1-(1-outgoing)**5
+        else:
+            raise ValueError("Expected a verified plant exit easing")
         return dict(plant_clock=clip,
                     entry_weight=raw_unit(entry,255) if entry < 1 else None,
-                    exit_weight=raw_unit(sin(outgoing*pi/2),255) if 0 < outgoing < 1 else None)
+                    exit_weight=raw_unit(fade,255) if 0 < outgoing < 1 else None)
 
     def interrupted_exit(self, delay, counter_age, duration):
         """Continue an interrupted exit with one cache write and the remaining reads."""

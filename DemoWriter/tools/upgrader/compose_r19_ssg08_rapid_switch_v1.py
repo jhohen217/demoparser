@@ -70,11 +70,11 @@ def task_tree(row):
     return tasks
 
 
-def check_layer_tree(row, expected, mapping, mask_bits):
+def check_layer_tree(row, expected, mapping, mask_bits, *, expected_snap=0):
     """Verify the full upper-body tree, independently of the lower gait."""
     tasks, fields = task_tree(row), row["fields"]
     root = len(tasks)-1
-    require(tasks[root] == (5,[root-1]) and fields[f"task{root}.snap.raw2"] == 0
+    require(tasks[root] == (5,[root-1]) and fields[f"task{root}.snap.raw2"] == expected_snap
             and tasks[root-1][0] == 14, "Expected the switch's AimCS and disabled SnapWeapon")
     visited = set()
 

@@ -13,6 +13,37 @@ use std::sync::Arc;
 /// Uses DashMap for thread-safe concurrent access without locks.
 /// The cache maps demo file paths to their decompressed data.
 static DEMO_CACHE: Lazy<DemoCache> = Lazy::new(DemoCache::new);
+static ROUND_EVENTS: Lazy<DashMap<String, Arc<Vec<parser::second_pass::game_events::GameEvent>>>> =
+    Lazy::new(DashMap::new);
+
+/// Share source-timeline round discovery with the verified trimmer. Only round events are
+/// retained, not the large player dataframe. The batch boundary clears this for raw and
+/// compressed inputs alike.
+pub fn cache_round_events(path: String, events: &[parser::second_pass::game_events::GameEvent]) {
+    ROUND_EVENTS.insert(
+        path,
+        Arc::new(
+            events
+                .iter()
+                .filter(|event| {
+                    matches!(
+                        event.name.as_str(),
+                        "round_start" | "round_freeze_end" | "round_end" | "round_officially_ended"
+                    )
+                })
+                .cloned()
+                .collect(),
+        ),
+    );
+}
+
+pub fn get_cached_round_events(
+    path: &str,
+) -> Option<Arc<Vec<parser::second_pass::game_events::GameEvent>>> {
+    ROUND_EVENTS
+        .get(path)
+        .map(|entry| Arc::clone(entry.value()))
+}
 
 /// Cache entry containing decompressed demo data
 #[derive(Clone)]
@@ -133,6 +164,7 @@ pub fn get_cached_demo(path: &str) -> Option<Arc<Vec<u8>>> {
 /// Clear the global demo cache
 pub fn clear_cache() {
     get_cache().clear();
+    ROUND_EVENTS.clear();
 }
 
 /// Get cache statistics

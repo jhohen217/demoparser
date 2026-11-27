@@ -9,6 +9,7 @@ Airtight contract (UPGRADER_DESIGN.md, goal U):
 * a stage that is not built yet, or that needs a native CS2 run this invocation is not authorized to make, stops the
   run with status 'stopped' and the exact stage name - never a partial file presented as a result;
 * the legacy default route uses Dockcase scratch and retains its original target contract;
+* --v1 runs the standalone one-command v1 upgrader (14055/10231 -> native 2000950+) with zero per-demo plans.
 * --weapon-timing composes the checked conversion base and source weapon timing on Dockcase.
 * --current-body-chain PLAN rebuilds the native-tested body publication from checked timing.
 * --r22-weapon-presentation PLAN rebuilds r22 through first-person weapon presentation and verifies native evidence.
@@ -35,7 +36,7 @@ from __future__ import annotations
 # Dispatch before importing legacy survey/executor modules, including for --help.
 if __name__ == '__main__':
     import sys as _current_sys
-    _public_routes = ('--external-upgrader', '--weapon-timing', '--current-body-chain',
+    _public_routes = ('--v1', '--external-upgrader', '--weapon-timing', '--current-body-chain',
                       '--restore-movement-render-gate', '--restore-settled-draw-carry',
                       '--restore-weapon-bodygroups', '--restore-legacy-agent-models', '--audit-weapon-hud',
                       '--audit-plant-attachments',
@@ -54,7 +55,9 @@ if __name__ == '__main__':
                 _external_deps = _deps_root / '.scratch' / 'demo-upgrader' / 'python-deps-py312-v1'
                 if _external_deps.is_dir():
                     _current_sys.path.insert(0, str(_external_deps))
-        if _chosen[0] == '--weapon-timing':
+        if _chosen[0] == '--v1':
+            from tools.upgrader.upgrade_v1 import main as _public_main
+        elif _chosen[0] == '--weapon-timing':
             from tools.upgrader.upgrade_weapon_timing_v1 import main as _public_main
         elif _chosen[0] == '--current-body-chain':
             from tools.upgrader.replay_current_body_chain_v1 import main as _public_main

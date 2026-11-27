@@ -10,6 +10,7 @@ pub struct DemoIndex {
     pub header_spawn_groups_offset: u32,
     pub frames: Vec<FrameRef>,
     pub full_packets: Vec<usize>,
+    pub animation_frames: Vec<usize>,
     /// First `DEM_Packet`/`DEM_FullPacket` with a non-negative tick. Everything before it
     /// is the initialization region — note that tick alone does not identify it, since
     /// animation and recovery frames also carry tick -1.
@@ -49,11 +50,15 @@ impl DemoIndex {
         let header_spawn_groups_offset =
             u32::from_le_bytes(demo[12..16].try_into().context("short header truncated")?);
 
-        let full_packets = frames
-            .iter()
-            .filter(|f| f.cmd == CMD_FULL_PACKET)
-            .map(|f| f.index)
-            .collect::<Vec<_>>();
+        let mut full_packets = Vec::new();
+        let mut animation_frames = Vec::new();
+        for f in &frames {
+            if f.cmd == CMD_FULL_PACKET {
+                full_packets.push(f.index);
+            } else if is_animation(f.cmd) {
+                animation_frames.push(f.index);
+            }
+        }
 
         let first_gameplay = frames
             .iter()
@@ -83,6 +88,7 @@ impl DemoIndex {
             header_spawn_groups_offset,
             frames,
             full_packets,
+            animation_frames,
             first_gameplay,
             last_packet,
             stop,

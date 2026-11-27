@@ -1,4 +1,4 @@
-"""Derive missing weapon baseline model repairs from the original Nuke recording."""
+"""Derive missing weapon baseline model repairs from the original recording."""
 
 import argparse
 from collections import defaultdict
@@ -12,9 +12,9 @@ from tools.source2_resource_id import resource_id
 from .build_awp_subclass_trial_2000947_v1 import store
 from .build_static_weapon_baseline_model_trial_v1 import inspect_baseline
 from .current_capture_2000938 import destination_dockcase_v1 as io
-from .demo_file_io_v1 import pin_demo, read_demo
+from .demo_file_io_v1 import pin_demo, pin_large_file, read_demo
 from .dockcase_output_path_v1 import fresh_directory
-from .nuke_brush_reference_v1 import map_payloads
+from .external_cs2_upgrader_v1 import demo_header, legacy_build, recorded_map
 from .repair_nuke_class_model_baselines_v1 import startup
 from .weapon_model_resources_v1 import vpk_entries
 
@@ -80,12 +80,13 @@ def model_rows(data, out, tool, label):
 def derive(original, converted, out, fixture):
     original, converted = pin_demo(original), pin_demo(converted)
     source, parent = read_demo(original['path']), read_demo(converted['path'])
-    header = file_header(source)
-    io.require((wire._one(header, 2, 0), wire._one(header, 5, 2), wire._one(header, 13, 0))
-               == (14055, b'de_nuke', 10231) and wire._one(file_header(parent), 5, 2) == b'de_nuke',
-               'Original Nuke 14055/10231 source and converted Nuke demo required')
+    header = demo_header(source)
+    map_name = recorded_map(header)
+    io.require(legacy_build(header) and recorded_map(demo_header(parent)) == map_name,
+               'Original 14055/10231 source and converted demo on the same map required')
     directories = sorted(io.GAME.glob('*/pak01_dir.vpk'))
-    map_ref, _ = map_payloads([])
+    map_path = io.GAME / 'csgo/maps' / (map_name + '.vpk')
+    map_ref = pin_large_file(map_path, 2*1024**3, kind='map archive')
     archives = [*directories, Path(map_ref['path'])]
     archive_refs = [*[io.pin(path) for path in directories], map_ref]
     installed = defaultdict(set)
@@ -98,7 +99,7 @@ def derive(original, converted, out, fixture):
     converted_rows = model_rows(parent, out, tool['path'], 'converted')
     mappings = route_models(original_rows, converted_rows, installed)
     io.require(pin_demo(original['path']) == original and pin_demo(converted['path']) == converted
-               and io.pin(tool['path']) == tool and map_payloads([])[0] == map_ref
+               and io.pin(tool['path']) == tool and pin_large_file(map_path, 2*1024**3, kind='map archive') == map_ref
                and [io.pin(path) for path in directories] == archive_refs[:-1], 'Route input changed')
     return dict(schema='nuke-original-class-baseline-model-routes.2000947.v1', producer=io.pin(__file__),
                 archives=archive_refs, inspector=tool, routes=[

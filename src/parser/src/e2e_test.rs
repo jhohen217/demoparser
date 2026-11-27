@@ -725,6 +725,7 @@ pub fn _create_tests() {
     custom.insert(STEAMID_ID, "steamid");
     custom.insert(NAME_ID, "name");
     custom.insert(WEAPON_STICKERS_ID, "weapon_stickers");
+    custom.insert(WEAPON_KEYCHAIN_ID, "weapon_keychain");
     custom.insert(IS_AIRBORNE_ID, "is_airborne");
 
     for (k, v) in d.df {
@@ -2248,8 +2249,9 @@ mod tests {
         // Deagle entity 289 tick 27452: 113/117/121 -> 5263/5436/5449.
         // No wear/scale/rotation attributes are present for these stickers.
         // 6.711e-42 is from_bits(4789), not a recorded scale or rotation.
-        fn sticker(id: u32, _slot: u32, name: &str) -> Sticker {
-            Sticker { name: name.to_owned(), id, wear: 0.0, x: 0.0, y: 0.0 }
+        fn sticker(id: u32, slot: u32, name: &str) -> Sticker {
+            Sticker { name: name.to_owned(), id, slot, wear: None,
+                scale: None, rotation: None, offset_x: None, offset_y: None, schema: None }
         }
         let mut expected = vec![vec![]; 40];
         expected[15] = vec![sticker(4541, 2, "halo_noble")];
@@ -15980,7 +15982,45 @@ mod tests {
                 },
             ],
         );
-        assert_eq!(out.2["player_death"], prop.1);
+        // Keep the original source-event golden exact while also checking the
+        // additive network identity provenance supplied by the current parser.
+        let provenance_fields = [
+            "user_event_userid",
+            "user_network_pawn_handle", "user_network_pawn_entity_index",
+            "user_network_pawn_entity_serial", "user_network_controller_entity_index",
+            "user_network_controller_entity_serial",
+            "attacker_network_pawn_handle", "attacker_network_pawn_entity_index",
+            "attacker_network_pawn_entity_serial", "attacker_network_controller_entity_index",
+            "attacker_network_controller_entity_serial",
+            "assister_network_pawn_handle", "assister_network_pawn_entity_index",
+            "assister_network_pawn_entity_serial", "assister_network_controller_entity_index",
+            "assister_network_controller_entity_serial",
+        ];
+        let observed = &out.2["player_death"];
+        let mut original_fields = observed.clone();
+        for event in &mut original_fields {
+            event.fields.retain(|field| !provenance_fields.contains(&field.name.as_str()));
+        }
+        assert_eq!(original_fields, prop.1);
+        let provenance: Vec<_> = observed.iter().map(|event| {
+            event.fields.iter()
+                .filter(|field| provenance_fields.contains(&field.name.as_str()))
+                .map(|field| (field.name.as_str(), field.data.clone()))
+                .collect::<Vec<_>>()
+        }).collect();
+        // Source identities at the two recorded death ticks (3086 and 4285).
+        let values = [
+            vec![Some(I32(8)), Some(U32(16089222)), Some(I32(134)), Some(U32(982)),
+                Some(I32(9)), Some(U32(286)), Some(U32(14352543)), Some(I32(159)),
+                Some(U32(876)), Some(I32(1)), Some(U32(81)), None, None, None, None, None],
+            vec![Some(I32(0)), Some(U32(14352543)), Some(I32(159)), Some(U32(876)),
+                Some(I32(1)), Some(U32(81)), Some(U32(15466622)), Some(I32(126)),
+                Some(U32(944)), Some(I32(8)), Some(U32(521)), None, None, None, None, None],
+        ];
+        let expected_provenance: Vec<_> = values.into_iter()
+            .map(|values| provenance_fields.iter().copied().zip(values).collect::<Vec<_>>())
+            .collect();
+        assert_eq!(provenance, expected_provenance);
     }
     #[test]
     fn game_event_smokegrenade_expired() {

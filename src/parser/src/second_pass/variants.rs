@@ -30,10 +30,14 @@ pub enum Variant {
 #[derive(Debug, Clone, PartialEq, Serialize)]
 pub struct Sticker {
     pub name: String,
-    pub wear: f32,
+    pub wear: Option<f32>,
     pub id: u32,
-    pub x: f32,
-    pub y: f32,
+    pub slot: u32,
+    pub scale: Option<f32>,
+    pub rotation: Option<f32>,
+    pub offset_x: Option<f32>,
+    pub offset_y: Option<f32>,
+    pub schema: Option<u32>,
 }
 #[derive(Debug, Clone, PartialEq, Serialize)]
 pub struct InputHistory {

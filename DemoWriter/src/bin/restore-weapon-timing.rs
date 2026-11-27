@@ -20,9 +20,16 @@ fn main() -> Result<()> {
         expected_handle: args[5].parse().context("exact AK handle")?,
     };
     let (output, ticks, fields) = demo_writer::seed_restore_weapon_timing(&input, seed)?;
-    let mut file = std::fs::OpenOptions::new().write(true).create_new(true)
-        .open(&args[1]).context("create diagnostic demo")?;
+    let mut file = std::fs::OpenOptions::new()
+        .write(true)
+        .create_new(true)
+        .open(&args[1])
+        .context("create diagnostic demo")?;
     file.write_all(&output)?;
-    println!("seeded {ticks} ticks, {fields} fields; {} -> {} bytes", input.len(), output.len());
+    println!(
+        "seeded {ticks} ticks, {fields} fields; {} -> {} bytes",
+        input.len(),
+        output.len()
+    );
     Ok(())
 }

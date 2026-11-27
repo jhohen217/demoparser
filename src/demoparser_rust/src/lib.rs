@@ -1,3 +1,4 @@
+pub mod round_replay;
 use std::collections::{HashMap, HashSet, VecDeque};
 use std::fs;
 use std::path::PathBuf;
@@ -11,20 +12,54 @@ use rayon::prelude::*;
 
 use config::AppConfig;
 use interface::models::collection::KillCollection;
-use kill_collection_master::duckdb::DuckDBWriter;
 
 pub mod batch_processor;
 pub mod batch_sizing;
+mod catalog_scan;
 pub mod collection_buffer;
 pub mod collection_converter;
 pub mod crash_logger;
 pub mod decompression;
 pub mod demo_processor;
+pub mod fetch_pipeline;
+pub use demofetch;
+pub mod pipeline_metrics;
 pub mod selection;
 pub mod tick_by_tick;
 pub mod topology;
 pub mod trim_pipeline;
 pub mod utils;
+
+/// Restrict discovery to one source representation. This avoids a raw `.dem` and its compressed
+/// sibling racing to publish the same deterministic `_rN.dem` clip.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum InputKind {
+    All,
+    Raw,
+    Archives,
+}
+
+impl InputKind {
+    pub(crate) fn accepts(self, path: &std::path::Path) -> bool {
+        // Directory discovery already omits generated `_rN.dem` clips that sit beside a raw
+        // source or a DemoWriter report. Clip-only folders and explicit clip paths must still
+        // parse. `--source-kind raw|archives` keeps excluding them so a mixed source job cannot
+        // race a published clip.
+        let round_clip = utils::has_round_clip_name(path);
+        let extension = path
+            .extension()
+            .and_then(|value| value.to_str())
+            .unwrap_or_default()
+            .to_ascii_lowercase();
+        match self {
+            Self::All => true,
+            Self::Raw => !round_clip && extension == "dem",
+            Self::Archives => !round_clip
+                && matches!(extension.as_str(), "gz" | "zst")
+                && !utils::has_published_round_clip_sibling(path),
+        }
+    }
+}
 
 use batch_processor::{
     add_batch_collections_to_buffer, recalculate_duckdb_metadata, write_buffered_assets_to_duckdb,
@@ -33,8 +68,8 @@ use batch_processor::{
 use collection_buffer::CollectionBuffer;
 use decompression::decompress_batch_async;
 use demo_processor::{
-    extract_folder_name_from_path, process_single_demo_file_no_masters,
-    process_tick_by_tick_with_buffer, should_skip_demo_processing,
+    process_single_demo_file_no_masters,
+    should_skip_demo_processing,
 };
 use tick_by_tick::kill_collection_parser::KillCollectionData;
 use tokio::task;
@@ -43,6 +78,25 @@ use topology::{bind_thread_to_core, get_processor_topology};
 /// Event sent during parsing to report progress
 #[derive(Debug, Clone)]
 pub enum ProgressEvent {
+    ReplayProgress {
+        filename: String,
+        phase: &'static str,
+        completed: usize,
+        total: usize,
+    },
+    /// Cumulative wall time / newly completed source demos. Skips and failures are excluded
+    /// from the denominator; their overhead remains in elapsed time. Final includes metadata.
+    PipelineMetrics {
+        completed_demos: usize,
+        skipped_demos: usize,
+        failed_demos: usize,
+        elapsed: f64,
+        final_sample: bool,
+    },
+    PhaseCompleted {
+        phase: &'static str,
+        elapsed: f64,
+    },
     Started {
         total_files: usize,
         total_batches: usize,
@@ -97,13 +151,21 @@ pub struct BatchResults {
     pub errors: Vec<(PathBuf, String)>,
 }
 
+struct RunCacheCleanup;
+impl Drop for RunCacheCleanup {
+    fn drop(&mut self) {
+        interface::demo_cache::clear_cache();
+    }
+}
+
 /// Run the parser on a set of input paths
 pub async fn run_parsing<F>(
     input_paths: Vec<PathBuf>,
     config: AppConfig,
     progress_callback: F,
-    collection_filter: Option<HashMap<PathBuf, Vec<u32>>>,
+    mut collection_filter: Option<HashMap<PathBuf, Vec<u32>>>,
     asset_refresh_only: bool,
+    input_kind: InputKind,
     cancel_flag: Option<Arc<AtomicBool>>,
 ) -> Result<(
     BatchResults,
@@ -112,6 +174,8 @@ pub async fn run_parsing<F>(
 where
     F: Fn(ProgressEvent) + Send + Sync + 'static,
 {
+    let run_started = Instant::now();
+    let _cache_cleanup = RunCacheCleanup;
     let progress_callback = Arc::new(progress_callback);
 
     let thread_count = config.get_optimal_threads();
@@ -194,18 +258,46 @@ where
     // and then reused by every batch, so it cannot nest into or oversubscribe the parsing pool.
     let trim_pool = Arc::new(
         rayon::ThreadPoolBuilder::new()
-            .num_threads(trim_pipeline::DEFAULT_TRIM_CONCURRENCY)
+            .num_threads(trim_pipeline::default_trim_concurrency())
             .thread_name(|index| format!("demoparser-trim-{index}"))
             .build()?,
     );
+    let upgrader_ctx = if config.parser.trim_collection_rounds && config.parser.upgrade_trimmed_demos
+    {
+        Some(Arc::new(
+            demo_writer::upgrader::UpgraderContext::load_with_overrides(
+                config.upgrader.target_reference.as_deref(),
+                config.upgrader.profiles_dir.as_deref(),
+                config.upgrader.game_dir.as_deref(),
+            )
+            .map_err(|err| err.context("could not load demo upgrader context for --upgrade-trimmed"))?,
+        ))
+    } else {
+        None
+    };
 
     // Find all demo files
-    let entries = utils::find_demo_files_with_catalog(&input_paths, &config.paths.parser_output)?;
+    let entries = utils::find_demo_files_with_catalog(&input_paths, &config.paths.parser_output)?
+        .into_iter()
+        .filter(|path| input_kind.accepts(path))
+        .collect::<Vec<_>>();
 
     if entries.is_empty() {
+        progress_callback(ProgressEvent::PipelineMetrics {
+            completed_demos: 0,
+            skipped_demos: 0,
+            failed_demos: 0,
+            elapsed: run_started.elapsed().as_secs_f64(),
+            final_sample: true,
+        });
+        progress_callback(ProgressEvent::Finished {
+            total_successful: 0,
+            total_failed: 0,
+            elapsed: run_started.elapsed().as_secs_f64(),
+        });
         return Ok((
             BatchResults {
-                start_time: Instant::now(),
+                start_time: run_started,
                 total_aces: 0,
                 total_quads: 0,
                 total_triples: 0,
@@ -220,37 +312,38 @@ where
     // Track processing statistics
     let mut total_successful = 0;
     let mut total_failed = 0;
+    let mut total_skipped = 0;
 
-    // Handle unarchived demos
-    let (unarchived_processed, unarchived_unprocessed, other_entries) =
-        categorize_unarchived_demos(entries, &config)?;
-
-    // These raw demos already have current catalog output and an archive sibling. Keep them out of
-    // the work queue, but do not delete them here: source deletion is owned exclusively by the
-    // verified trim transaction, where the user's delete setting and asset-registration ordering
-    // can both be enforced.
-    total_successful += unarchived_processed.len();
-
-    // Rebuild entries list
-    let mut entries = unarchived_unprocessed;
-    entries.extend(other_entries);
+    let mut entries = entries;
 
     // Filter entries based on DuckDB check
     // Only filter if no explicit collection filter is provided.
     // If explicit filter is provided, we assume the caller knows what they want (e.g. reprocessing for tick data).
     if collection_filter.is_none() {
-        entries = filter_processed_demos(entries, &config, &mut total_successful)?;
+        entries = filter_processed_demos(entries, &config, &mut total_skipped)?;
     }
+    entries = crate::round_replay::prefer_saved_rounds(entries, &config, &mut collection_filter);
+    progress_callback(ProgressEvent::PhaseCompleted {
+        phase: "setup_and_scan",
+        elapsed: run_started.elapsed().as_secs_f64(),
+    });
 
     if entries.is_empty() {
+        progress_callback(ProgressEvent::PipelineMetrics {
+            completed_demos: 0,
+            skipped_demos: total_skipped,
+            failed_demos: 0,
+            elapsed: run_started.elapsed().as_secs_f64(),
+            final_sample: true,
+        });
         progress_callback(ProgressEvent::Finished {
             total_successful,
             total_failed,
-            elapsed: 0.0,
+            elapsed: run_started.elapsed().as_secs_f64(),
         });
         return Ok((
             BatchResults {
-                start_time: Instant::now(),
+                start_time: run_started,
                 total_aces: 0,
                 total_quads: 0,
                 total_triples: 0,
@@ -268,10 +361,13 @@ where
         &config,
         &mut total_successful,
         &mut total_failed,
+        &mut total_skipped,
+        run_started,
         progress_callback.clone(),
         parsing_pool.clone(),
         decompression_pool.clone(),
         trim_pool,
+        upgrader_ctx,
         collection_filter,
         asset_refresh_only,
         cancel_flag,
@@ -280,6 +376,14 @@ where
 
     // The finished event should be calculated based on start time
     let elapsed = batch_results.start_time.elapsed().as_secs_f64();
+
+    progress_callback(ProgressEvent::PipelineMetrics {
+        completed_demos: total_successful,
+        skipped_demos: total_skipped,
+        failed_demos: total_failed,
+        elapsed,
+        final_sample: true,
+    });
 
     progress_callback(ProgressEvent::Finished {
         total_successful,
@@ -344,7 +448,7 @@ fn validate_asset_refresh_targets(
         let produced = flattened
             .iter()
             .copied()
-            .filter(|collection| normalized_demo_identity(&collection.demo_name) == identity)
+            .filter(|collection| normalized_demo_identity(&collection.demo_name) == identity || std::path::Path::new(&collection.demo_path) == materialized)
             .collect::<Vec<_>>();
         let produced_nums = produced
             .iter()
@@ -371,11 +475,7 @@ fn validate_asset_refresh_targets(
         }
 
         for collection in produced {
-            let database = output_root.join("KillCollectionMaster").join(format!(
-                "{}_{}.duckdb",
-                collection.collection_type.to_uppercase(),
-                collection.folder
-            ));
+            let database = config::storage::database_path(output_root, &collection.collection_type, &collection.folder);
             let connection = duckdb::Connection::open(&database).map_err(|error| {
                 anyhow::anyhow!(
                     "could not open asset refresh target {}: {}",
@@ -397,7 +497,7 @@ fn validate_asset_refresh_targets(
             let mut matched = false;
             for row in rows {
                 let (demo_name, collection_type, round) = row?;
-                if normalized_demo_identity(&demo_name) == identity
+                if normalized_demo_identity(&demo_name) == normalized_demo_identity(&collection.demo_name)
                     && collection_type.as_deref() == Some(&collection.collection_type)
                     && round == i64::from(collection.round)
                 {
@@ -419,239 +519,21 @@ fn validate_asset_refresh_targets(
     Ok(())
 }
 
-fn check_demo_in_db(demo_path: &PathBuf, config: &AppConfig) -> bool {
-    let demo_names = demo_database_names(demo_path);
-
-    let folder_name = extract_folder_name_from_path(&demo_path.to_string_lossy());
-    let master_output_dir = config.paths.parser_output.join("KillCollectionMaster");
-
-    let types = ["ACE", "QUAD", "TRIPLE", "MULTI", "DOUBLE", "SINGLE"];
-
-    // First pass: Find any entry to get col_total
-    let mut col_total = 0;
-    let mut found_any = false;
-    let mut matched_demo_name = None;
-
-    for col_type in types {
-        let db_name = format!("{}_{}.duckdb", col_type, folder_name);
-        let db_path = master_output_dir.join(db_name);
-
-        if db_path.exists() {
-            let writer = DuckDBWriter::new(db_path.to_str().unwrap(), col_type, &folder_name);
-            for demo_name in &demo_names {
-                if let Ok((exists, total, _)) = writer.check_demo_status(demo_name) {
-                    if exists {
-                        found_any = true;
-                        matched_demo_name = Some(demo_name.clone());
-                        if total > 0 {
-                            col_total = total;
-                        }
-                        break;
-                    }
-                }
-            }
-            if col_total > 0 {
-                break;
-            }
-        }
-    }
-
-    if !found_any {
-        return false;
-    }
-
-    // If we found an entry but col_total is 0, assume legacy/processed
-    if col_total == 0 {
-        return true;
-    }
-    let Some(demo_name) = matched_demo_name else {
-        return false;
-    };
-
-    // Second pass: Check if the last collection exists
-    for col_type in types {
-        let db_name = format!("{}_{}.duckdb", col_type, folder_name);
-        let db_path = master_output_dir.join(db_name);
-
-        if db_path.exists() {
-            let writer = DuckDBWriter::new(db_path.to_str().unwrap(), col_type, &folder_name);
-            if let Ok(has_last) = writer.has_collection(&demo_name, col_total) {
-                if has_last {
-                    return true;
-                }
-            }
-        }
-    }
-
-    false
-}
-
-/// A catalog row alone is not enough to skip a source when replay generation is enabled: an
-/// S2R may have been deleted, truncated, or written by an older format revision.  Reconcile the
-/// selected Replay* collection rows to their tick_assets before declaring the demo current.
-fn check_demo_replay_assets_current(demo_path: &PathBuf, config: &AppConfig) -> bool {
-    if !config.parser.process_tick_data {
-        return true;
-    }
-
-    let demo_names = demo_database_names(demo_path);
-    let folder_name = extract_folder_name_from_path(&demo_path.to_string_lossy());
-    let master_output_dir = config.paths.parser_output.join("KillCollectionMaster");
-    let replay_types = [
-        ("ACE", config.parser.aces),
-        ("QUAD", config.parser.quads),
-        ("TRIPLE", config.parser.triples),
-        ("MULTI", config.parser.multi),
-        ("DOUBLE", config.parser.doubles),
-        ("SINGLE", config.parser.singles),
-    ];
-
-    for (collection_type, enabled) in replay_types {
-        if !enabled {
-            continue;
-        }
-        let database =
-            master_output_dir.join(format!("{}_{}.duckdb", collection_type, folder_name));
-        if !database.exists() {
-            // No database is normal when this demo contains no collection of the selected type.
-            continue;
-        }
-        let Ok(connection) = duckdb::Connection::open(&database) else {
-            return false;
-        };
-        let mut collection_count = 0i64;
-        let mut matched_demo_name = None;
-        for demo_name in &demo_names {
-            collection_count = match connection.query_row(
-                "SELECT COUNT(*) FROM kill_collections WHERE demo_name = ? AND type = ?",
-                duckdb::params![demo_name, collection_type],
-                |row| row.get(0),
-            ) {
-                Ok(count) => count,
-                Err(_) => return false,
-            };
-            if collection_count > 0 {
-                matched_demo_name = Some(demo_name);
-                break;
-            }
-        }
-        if collection_count == 0 {
-            continue;
-        }
-        let Some(demo_name) = matched_demo_name else {
-            return false;
-        };
-
-        let mut statement = match connection.prepare(
-            "SELECT a.path, a.size_bytes, a.status, a.format_version
-             FROM kill_collections c
-             LEFT JOIN tick_assets a
-               ON a.demo_name = c.demo_name
-              AND a.collection_num = c.collection_num
-              AND a.format = 'S2R'
-             WHERE c.demo_name = ? AND c.type = ?",
-        ) {
-            Ok(statement) => statement,
-            Err(_) => return false,
-        };
-        let rows = match statement.query_map(duckdb::params![demo_name, collection_type], |row| {
-            Ok((
-                row.get::<_, Option<String>>(0)?,
-                row.get::<_, Option<i64>>(1)?,
-                row.get::<_, Option<String>>(2)?,
-                row.get::<_, Option<i64>>(3)?,
-            ))
-        }) {
-            Ok(rows) => rows,
-            Err(_) => return false,
-        };
-
-        let mut asset_count = 0i64;
-        for row in rows {
-            let Ok((Some(path), Some(recorded_size), Some(status), Some(version))) = row else {
-                return false;
-            };
-            asset_count += 1;
-            let path = std::path::Path::new(&path);
-            if status != "complete"
-                || version != i64::from(tick_by_tick::s2r_output::S2R_VERSION)
-                || fs::metadata(path)
-                    .ok()
-                    .map(|metadata| metadata.len() as i64)
-                    != Some(recorded_size)
-                || !tick_by_tick::s2r_output::is_current_s2r(path)
-            {
-                return false;
-            }
-        }
-        if asset_count != collection_count {
-            return false;
-        }
-    }
-    true
-}
-
-fn check_demo_outputs_current(demo_path: &PathBuf, config: &AppConfig) -> bool {
-    check_demo_in_db(demo_path, config) && check_demo_replay_assets_current(demo_path, config)
-}
-
-/// Categorize demos into processed unarchived, unprocessed unarchived, and other
-fn categorize_unarchived_demos(
-    entries: Vec<PathBuf>,
-    config: &AppConfig,
-) -> Result<(Vec<PathBuf>, Vec<PathBuf>, Vec<PathBuf>)> {
-    let mut unarchived_processed = Vec::new();
-    let mut unarchived_unprocessed = Vec::new();
-    let mut other_entries = Vec::new();
-
-    for path in entries {
-        let is_dem = path.extension().and_then(|e| e.to_str()) == Some("dem");
-        let gz_archive = path.with_extension("dem.gz");
-        let zst_archive = path.with_extension("dem.zst");
-        let has_archive = gz_archive.exists() || zst_archive.exists();
-
-        if is_dem && has_archive {
-            // Check DuckDB for completeness
-            if check_demo_outputs_current(&path, config) {
-                unarchived_processed.push(path);
-            } else {
-                unarchived_unprocessed.push(path);
-            }
-        } else {
-            other_entries.push(path);
-        }
-    }
-
-    Ok((unarchived_processed, unarchived_unprocessed, other_entries))
-}
-
-/// Filter entries based on DuckDB status
+/// Reconcile a whole scan with one catalog connection per folder and collection type.
 fn filter_processed_demos(
     entries: Vec<PathBuf>,
     config: &AppConfig,
-    total_successful: &mut usize,
+    total_skipped: &mut usize,
 ) -> Result<Vec<PathBuf>> {
-    // If overwrite is enabled, process all files regardless of DB status
     if config.parser.overwrite {
         return Ok(entries);
     }
-
-    let mut pending_demos = Vec::new();
-    let mut completed_demos = Vec::new();
-
-    for path in entries {
-        if check_demo_outputs_current(&path, config) {
-            completed_demos.push(path);
-        } else {
-            pending_demos.push(path);
-        }
-    }
-
-    if !completed_demos.is_empty() {
-        *total_successful += completed_demos.len();
-    }
-
-    Ok(pending_demos)
+    let completed = catalog_scan::completed_sources(&entries, config);
+    *total_skipped += completed.len();
+    Ok(entries
+        .into_iter()
+        .filter(|path| !completed.contains(path))
+        .collect())
 }
 
 /// Process all demo batches
@@ -660,10 +542,13 @@ async fn process_demo_batches<F>(
     config: &AppConfig,
     total_successful: &mut usize,
     total_failed: &mut usize,
+    total_skipped: &mut usize,
+    run_started: Instant,
     progress_callback: Arc<F>,
     parsing_pool: Arc<rayon::ThreadPool>,
     decompression_pool: Arc<rayon::ThreadPool>,
     trim_pool: Arc<rayon::ThreadPool>,
+    upgrader_ctx: Option<Arc<demo_writer::upgrader::UpgraderContext>>,
     collection_filter: Option<HashMap<PathBuf, Vec<u32>>>,
     asset_refresh_only: bool,
     cancel_flag: Option<Arc<AtomicBool>>,
@@ -680,11 +565,12 @@ where
     // auto-detects; a positive value preserves the fixed-count manual override.
     let cpu_threads = parsing_pool.current_num_threads().max(1);
     let total_files = entries.len();
-    let batch_plan = batch_sizing::build_batch_plan(
+    let batch_plan = batch_sizing::build_batch_plan_for_workload(
         entries,
         cpu_threads,
         Some(config.batch.max_concurrent_files),
         topology::available_memory_bytes(),
+        config.parser.process_tick_data,
     );
 
     // Initialize before recording the durable batching decision below.
@@ -709,7 +595,7 @@ where
         total_batches,
     });
 
-    let start_time = Instant::now();
+    let start_time = run_started;
     let mut batch_results = BatchResults {
         start_time,
         total_aces: 0,
@@ -753,8 +639,6 @@ where
             pending_decompressions.push_back(_handle);
         }
     }
-
-    let mut batch_times = Vec::new();
 
     // Databases this import wrote to, recalculated once after the loop rather than once per
     // batch. Recalculation reads whole tables, so paying it per batch made every batch more
@@ -816,6 +700,7 @@ where
         };
 
         // Wait for decompression
+        let decompression_started = Instant::now();
         let batch_decompressed = if prefetch_depth > 0 && !pending_decompressions.is_empty() {
             let handle = pending_decompressions.pop_front().unwrap();
             match handle.await {
@@ -866,6 +751,11 @@ where
             .await?
         };
 
+        progress_callback(ProgressEvent::PhaseCompleted {
+            phase: "decompression_wait",
+            elapsed: decompression_started.elapsed().as_secs_f64(),
+        });
+
         // Prefetch next batch
         if prefetch_depth > 0 {
             let next_batch_idx = batch_idx + prefetch_depth;
@@ -891,7 +781,7 @@ where
         let skipped_count = batch.len()
             - batch_decompressed.demo_files.len()
             - batch_decompressed.failed_files.len();
-        *total_successful += skipped_count;
+        *total_skipped += skipped_count;
 
         // Add decompression failures to batch results
         for (failed_path, error_msg) in &batch_decompressed.failed_files {
@@ -922,6 +812,7 @@ where
         let progress_callback_clone = progress_callback.clone();
         let parsing_pool_clone = parsing_pool.clone();
         let trim_pool_clone = trim_pool.clone();
+        let upgrader_ctx_clone = upgrader_ctx.clone();
         let collection_filter_clone = collection_filter.clone();
         let touched_duckdb_clone = touched_duckdb_files.clone();
 
@@ -949,6 +840,7 @@ where
                         ));
 
                         // Process demos in parallel
+                        let discovery_started = Instant::now();
                         crash_logger::log_info("Starting parallel iteration...");
                         let batch_process_results: Vec<_> = batch_demo_files
                             .par_iter()
@@ -977,6 +869,10 @@ where
                             })
                             .collect();
 
+                        progress_callback_clone(ProgressEvent::PhaseCompleted {
+                            phase: "discovery", elapsed: discovery_started.elapsed().as_secs_f64(),
+                        });
+
                         // Collect results and In-Memory data
                         let mut batch_collections = Vec::new();
                         let mut batch_tbt_data_list = Vec::new();
@@ -992,8 +888,11 @@ where
                             errors: Vec::new(),
                         };
 
+                        let source_paths = batch_process_results.iter()
+                            .map(|(materialized, original, _)| (materialized.clone(), original.clone()))
+                            .collect::<Vec<_>>();
                         let (batch_successful, batch_failed) = process_batch_results(
-                            &batch_process_results,
+                            batch_process_results,
                             &mut batch_collections,
                             &mut batch_tbt_data_list,
                             &mut local_batch_results,
@@ -1032,12 +931,6 @@ where
                         // Preserve source provenance at parse time, but materialize the plan only
                         // after selection and catalog filters. This prevents rejected collections
                         // from producing clips or source rows.
-                        let source_paths = batch_process_results
-                            .iter()
-                            .map(|(materialized, original, _)| {
-                                (materialized.clone(), original.clone())
-                            })
-                            .collect::<Vec<_>>();
                         if asset_refresh_only {
                             let filter = collection_filter_clone
                                 .as_ref()
@@ -1056,157 +949,179 @@ where
                         )?;
                         // Provenance follows the complete catalog, not the narrower trim scope.
                         // Build it before removing rounds that should not emit physical clips.
-                        let grouped_demo_sources =
-                            crate::trim_pipeline::grouped_demo_sources(&trim_plans)?;
+                        let source_only_plans: Vec<_> = trim_plans.iter().filter(|p| !crate::round_replay::is_registered_clip(&config_clone.paths.parser_output, &p.original_path)).cloned().collect();
+                        let grouped_demo_sources = crate::trim_pipeline::grouped_demo_sources(&source_only_plans)?;
+                        let existing_clip_assets = crate::round_replay::existing_assets(&config_clone.paths.parser_output, &mut batch_collections, &mut batch_tbt_data_list, config_clone.parser.skip_buy_time)?;
+                        trim_plans.retain(|plan| !existing_clip_assets.values().flatten().any(|a| std::path::Path::new(&a.path).canonicalize().ok() == plan.original_path.canonicalize().ok()));
                         crate::trim_pipeline::retain_trim_enabled_rounds(
                             &mut trim_plans,
                             |collection_type| {
-                                config_clone
-                                    .is_trim_collection_type_enabled(collection_type)
+                                config_clone.is_trim_collection_type_enabled(collection_type)
+                                    || (config_clone.parser.process_tick_data && config_clone.is_collection_type_enabled(collection_type))
                             },
                         );
 
-                        // 1. Create collection buffer and add all collections to RAM
-                        let collection_buffer = CollectionBuffer::new();
-                        if !batch_collections.is_empty() {
-                            // Prepare callback for collection writing (tracks buffer adds)
-                            let cb_clone = progress_callback_clone.clone();
-                            let col_cb = move |c: usize, t: usize| {
-                                cb_clone(ProgressEvent::CollectionWritingProgress {
-                                    completed: c,
-                                    total: t,
-                                });
-                            };
-
-                            add_batch_collections_to_buffer(
-                                batch_collections,
-                                &collection_buffer,
-                                Some(&col_cb),
-                            )?;
+                        if !config_clone.parser.trim_collection_rounds {
+                            trim_plans.clear();
                         }
-
-                        // 2. Process Tick-By-Tick In-Memory (updates buffer)
-                        let mut local_tbt_results = Vec::new();
-                        if config_clone.parser.process_tick_data && !batch_tbt_data_list.is_empty()
-                        {
-                            let total_ticks = batch_tbt_data_list.len();
-                            let ticks_completed = AtomicUsize::new(0);
-
-                            let tbt_batch_results: Vec<_> = batch_tbt_data_list
-                                .par_iter()
-                                .map(|tbt_data| {
-                                    // Get collection filter for this demo
-                                    let demo_path = &tbt_data.demo_info.demo_path;
-                                    // A selection that cannot be resolved to this demo must skip
-                                    // it, never fall through. Downstream, `None` means "no filter"
-                                    // — so passing the unresolved case on would write every tick
-                                    // asset in a demo the caller either did not select or could
-                                    // not be identified unambiguously, which is the opposite of
-                                    // what was asked.
-                                    let collection_nums = match collection_filter_clone.as_ref() {
-                                        None => None,
-                                        Some(filter) => {
-                                            match crate::selection::collections_for(filter, demo_path) {
-                                                Some(nums) => Some(nums),
-                                                None => {
-                                                    // Skipping silently would exit zero having
-                                                    // written nothing, which reads as "your
-                                                    // selection produced no collections" rather
-                                                    // than "this demo could not be identified".
-                                                    progress_callback_clone(ProgressEvent::Error {
-                                                        path: std::path::PathBuf::from(demo_path),
-                                                        error: "selected demo could not be matched                                                                 unambiguously; nothing was written                                                                 for it"
-                                                            .to_string(),
-                                                    });
-
-                                                    return None;
-                                                }
-                                            }
-                                        }
-                                    };
-
-                                    // Pass buffer to tickbytick processor for RAM updates
-                                    let result = match process_tick_by_tick_with_buffer(
-                                        tbt_data,
-                                        &config_clone,
-                                        &master_file_lock_clone,
-                                        collection_nums.as_deref(),
-                                        Some(&collection_buffer),
-                                    ) {
-                                        Ok(results) => Some(results),
-                                        Err(e) => {
-                                            eprintln!("Error processing tick-by-tick: {}", e);
-                                            None
-                                        }
-                                    };
-
-                                    // Report progress
-                                    let completed =
-                                        ticks_completed.fetch_add(1, Ordering::Relaxed) + 1;
-                                    progress_callback_clone(ProgressEvent::TickWritingProgress {
-                                        completed,
-                                        total: total_ticks,
-                                    });
-
-                                    result
-                                })
-                                .collect();
-
-                            for res_opt in tbt_batch_results {
-                                if let Some(results) = res_opt {
-                                    local_tbt_results.extend(results);
-                                }
-                            }
-                        }
-
-                        // 3. Write buffered collections to DuckDB (after tickbytick updates)
-                        if !collection_buffer.is_empty() {
-                            crash_logger::log_info("Starting DuckDB write phase...");
-
-                            let cb_clone = progress_callback_clone.clone();
-                            let write_cb = move |c: usize, t: usize| {
-                                cb_clone(ProgressEvent::CollectionWritingProgress {
-                                    completed: c,
-                                    total: t,
-                                });
-                            };
-
-                            if asset_refresh_only {
-                                write_buffered_assets_to_duckdb(
-                                    &collection_buffer,
-                                    &grouped_demo_sources,
-                                    &config_clone,
-                                    &master_file_lock_clone,
-                                    Some(&write_cb),
-                                )?;
-                            } else {
-                                write_buffered_collections_to_duckdb(
-                                    &collection_buffer,
-                                    &grouped_demo_sources,
-                                    &config_clone,
-                                    &master_file_lock_clone,
-                                    touched_duckdb_clone.as_ref(),
-                                    Some(&write_cb),
-                                )?;
-                            }
-
-                            crash_logger::log_info("DuckDB write phase completed");
-                        }
-
-                        if !asset_refresh_only
-                            && config_clone.parser.trim_collection_rounds
-                            && !trim_plans.is_empty()
-                        {
-                            crash_logger::log_info("Starting verified DEM trim phase...");
-                            crate::trim_pipeline::execute_trim_plans(
-                                &trim_plans,
-                                &config_clone.paths.parser_output,
-                                &master_file_lock_clone,
-                                trim_pool_clone.as_ref(),
+                        let trim_started = Instant::now();
+                        let local_tbt_results = crate::trim_pipeline::with_verified_trims(
+                            &trim_plans,
+                            trim_pool_clone.as_ref(),
+                            crate::trim_pipeline::source_cleanup_enabled(
                                 config_clone.parser.delete_source_after_trim,
-                            )?;
-                            crash_logger::log_info("Verified DEM trim phase completed");
-                        }
+                                config_clone.parser.process_tick_data,
+                                collection_filter_clone.is_some(),
+                            ),
+                            config_clone.parser.skip_buy_time,
+                            upgrader_ctx_clone.as_ref(),
+                            |mut trim_assets| {
+                                let batch_tbt_data_list = crate::round_replay::prepare(
+                                    &mut batch_collections, batch_tbt_data_list, &mut trim_assets,
+                                    config_clone.parser.skip_buy_time)?;
+                                for (key, assets) in existing_clip_assets { trim_assets.entry(key).or_default().extend(assets); }
+                                progress_callback_clone(ProgressEvent::PhaseCompleted {
+                                    phase: "trim", elapsed: trim_started.elapsed().as_secs_f64(),
+                                });
+                                let replay_started = Instant::now();
+
+                                // 1. Create collection buffer and add all collections to RAM
+                                let collection_buffer = CollectionBuffer::new();
+                                if !batch_collections.is_empty() {
+                                    // Prepare callback for collection writing (tracks buffer adds)
+                                    let cb_clone = progress_callback_clone.clone();
+                                    let col_cb = move |c: usize, t: usize| {
+                                        cb_clone(ProgressEvent::CollectionWritingProgress {
+                                            completed: c,
+                                            total: t,
+                                        });
+                                    };
+
+                                    add_batch_collections_to_buffer(
+                                        batch_collections,
+                                        &collection_buffer,
+                                        Some(&col_cb),
+                                    )?;
+                                }
+
+                                // 2. Process Tick-By-Tick In-Memory (updates buffer)
+                                let mut local_tbt_results = Vec::new();
+                                if config_clone.parser.process_tick_data && !batch_tbt_data_list.is_empty()
+                                {
+                                    let total_ticks = batch_tbt_data_list.len();
+                                    let ticks_completed = AtomicUsize::new(0);
+
+                                    let tbt_batch_results: Result<Vec<_>> = batch_tbt_data_list
+                                        .par_iter()
+                                        .map(|tbt_data| {
+                                            // Get collection filter for this demo
+                                            let demo_path = &tbt_data.demo_info.demo_path;
+                                            let clip_local = trim_assets.values().flatten().any(|a| a.path == *demo_path);
+                                            // A selection that cannot be resolved to this demo must skip
+                                            // it, never fall through. Downstream, `None` means "no filter"
+                                            // — so passing the unresolved case on would write every tick
+                                            // asset in a demo the caller either did not select or could
+                                            // not be identified unambiguously, which is the opposite of
+                                            // what was asked.
+                                            let collection_nums = match collection_filter_clone.as_ref() {
+                                                None => None,
+                                                Some(_) if clip_local => Some(tbt_data.collections.iter().map(|c| c.collection_num).collect()),
+                                                Some(filter) => {
+                                                    match crate::selection::collections_for(filter, demo_path) {
+                                                        Some(nums) => Some(nums),
+                                                        None => {
+                                                            // Skipping silently would exit zero having
+                                                            // written nothing, which reads as "your
+                                                            // selection produced no collections" rather
+                                                            // than "this demo could not be identified".
+                                                            progress_callback_clone(ProgressEvent::Error {
+                                                                path: std::path::PathBuf::from(demo_path),
+                                                                error: "selected demo could not be matched                                                                 unambiguously; nothing was written                                                                 for it"
+                                                                    .to_string(),
+                                                            });
+
+                                                            return Err(anyhow::anyhow!("selected demo could not be matched: {}", demo_path));
+                                                        }
+                                                    }
+                                                }
+                                            };
+
+                                            // Pass buffer to tickbytick processor for RAM updates
+                                            let result = crate::demo_processor::process_tick_by_tick_with_progress(
+                                                tbt_data,
+                                                &config_clone,
+                                                &master_file_lock_clone,
+                                                collection_nums.as_deref(),
+                                                Some(&collection_buffer),
+                                                Some(progress_callback_clone.clone()),
+                                            ).map_err(|error| anyhow::anyhow!("Replay processing failed for {}: {:#}", demo_path, error));
+
+                                            // Report progress
+                                            let completed =
+                                                ticks_completed.fetch_add(1, Ordering::Relaxed) + 1;
+                                            progress_callback_clone(ProgressEvent::TickWritingProgress {
+                                                completed,
+                                                total: total_ticks,
+                                            });
+
+                                            result
+                                        })
+                                        .collect();
+
+                                    for results in tbt_batch_results? {
+                                        local_tbt_results.extend(results);
+                                    }
+                                }
+
+                                progress_callback_clone(ProgressEvent::PhaseCompleted {
+                                    phase: "replay", elapsed: replay_started.elapsed().as_secs_f64(),
+                                });
+                                let database_started = Instant::now();
+                                collection_buffer.merge_assets(trim_assets.into_values().flatten());
+                                if config_clone.parser.process_tick_data {
+                                    collection_buffer.validate_required_replays(|kind|
+                                        config_clone.is_collection_type_enabled(kind))?;
+                                }
+
+                                // 3. Write buffered collections to DuckDB (after tickbytick updates)
+                                if !collection_buffer.is_empty() {
+                                    crash_logger::log_info("Starting DuckDB write phase...");
+
+                                    let cb_clone = progress_callback_clone.clone();
+                                    let write_cb = move |c: usize, t: usize| {
+                                        cb_clone(ProgressEvent::CollectionWritingProgress {
+                                            completed: c,
+                                            total: t,
+                                        });
+                                    };
+
+                                    if asset_refresh_only {
+                                        write_buffered_assets_to_duckdb(
+                                            &collection_buffer,
+                                            &grouped_demo_sources,
+                                            &config_clone,
+                                            &master_file_lock_clone,
+                                            Some(&write_cb),
+                                        )?;
+                                    } else {
+                                        write_buffered_collections_to_duckdb(
+                                            &collection_buffer,
+                                            &grouped_demo_sources,
+                                            &config_clone,
+                                            &master_file_lock_clone,
+                                            touched_duckdb_clone.as_ref(),
+                                            Some(&write_cb),
+                                        )?;
+                                    }
+
+                                    crash_logger::log_info("DuckDB write phase completed");
+                                }
+
+                                progress_callback_clone(ProgressEvent::PhaseCompleted {
+                                    phase: "database", elapsed: database_started.elapsed().as_secs_f64(),
+                                });
+                                Ok(local_tbt_results)
+                        })?;
 
                         // Cleanup decompressed files
                         cleanup_decompressed_files(&batch_decompressed_files)?;
@@ -1296,9 +1211,6 @@ where
 
         // Record timing
         let batch_elapsed = batch_start.elapsed().as_secs_f64();
-        if batch_elapsed >= 2.0 {
-            batch_times.push(batch_elapsed);
-        }
 
         progress_callback(ProgressEvent::BatchCompleted {
             batch_num: batch_idx + 1,
@@ -1311,6 +1223,13 @@ where
                 + local_batch_results.total_doubles,
             elapsed: batch_elapsed,
         });
+        progress_callback(ProgressEvent::PipelineMetrics {
+            completed_demos: *total_successful,
+            skipped_demos: *total_skipped,
+            failed_demos: *total_failed,
+            elapsed: run_started.elapsed().as_secs_f64(),
+            final_sample: false,
+        });
 
         // Clear cache after each batch to free memory
         if config.paths.ram_unzip {
@@ -1321,14 +1240,15 @@ where
                     count,
                     size as f64 / (1024.0 * 1024.0)
                 );
-                interface::demo_cache::clear_cache();
             }
         }
+        interface::demo_cache::clear_cache();
     }
 
     // Finalization. Reached on every exit from the loop above — completion, cancellation, or a
     // failed batch — because a database left with correct rows and stale totals reports the
     // wrong collection counts to every reader.
+    let metadata_started = Instant::now();
     let touched = std::mem::take(
         &mut *touched_duckdb_files
             .lock()
@@ -1350,6 +1270,10 @@ where
         }
     }
 
+    progress_callback(ProgressEvent::PhaseCompleted {
+        phase: "metadata",
+        elapsed: metadata_started.elapsed().as_secs_f64(),
+    });
     match (fatal_batch_error, metadata_finalization_error) {
         (Some(batch_error), Some(metadata_error)) => {
             return Err(anyhow::anyhow!(
@@ -1367,7 +1291,7 @@ where
 }
 
 fn process_batch_results(
-    batch_process_results: &[(
+    batch_process_results: Vec<(
         PathBuf,
         PathBuf,
         Result<(
@@ -1375,7 +1299,7 @@ fn process_batch_results(
             Option<Vec<KillCollection>>,
             Option<KillCollectionData>,
         )>,
-    )],
+    )>,
     batch_collections: &mut Vec<Vec<KillCollection>>,
     batch_tbt_data_list: &mut Vec<KillCollectionData>,
     batch_results: &mut BatchResults,
@@ -1387,11 +1311,11 @@ fn process_batch_results(
     for (demo_path, _original_path, result) in batch_process_results {
         match result {
             Ok((demo_success, collections_opt, tbt_data_opt)) => {
-                if *demo_success {
+                if demo_success {
                     batch_successful += 1;
 
                     if let Some(collections) = collections_opt {
-                        for col in collections {
+                        for col in &collections {
                             match col.collection_type.as_str() {
                                 "ACE" => batch_results.total_aces += 1,
                                 "QUAD" => batch_results.total_quads += 1,
@@ -1401,11 +1325,11 @@ fn process_batch_results(
                                 _ => {}
                             }
                         }
-                        batch_collections.push(collections.clone());
+                        batch_collections.push(collections);
                     }
 
                     if let Some(tbt_data) = tbt_data_opt {
-                        batch_tbt_data_list.push(tbt_data.clone());
+                        batch_tbt_data_list.push(tbt_data);
                     }
                 } else {
                     batch_failed += 1;
@@ -1416,7 +1340,7 @@ fn process_batch_results(
             }
             Err(e) => {
                 batch_failed += 1;
-                let error_msg = format_error_message(e);
+                let error_msg = format_error_message(&e);
                 batch_results.errors.push((demo_path.clone(), error_msg));
             }
         }
@@ -1437,6 +1361,27 @@ fn format_error_message(e: &anyhow::Error) -> String {
         "Demo file appears to be corrupted or invalid format".to_string()
     } else {
         format!("Demo processing error: {}", e)
+    }
+}
+
+#[cfg(test)]
+mod input_kind_tests {
+    use super::InputKind;
+    use std::path::Path;
+
+    #[test]
+    fn all_accepts_round_clips_and_raw_sources() {
+        assert!(InputKind::All.accepts(Path::new("match.dem")));
+        assert!(InputKind::All.accepts(Path::new("match_r10.dem")));
+        assert!(InputKind::All.accepts(Path::new("match.dem.zst")));
+    }
+
+    #[test]
+    fn raw_and_archives_still_exclude_round_clips() {
+        assert!(!InputKind::Raw.accepts(Path::new("match_r10.dem")));
+        assert!(InputKind::Raw.accepts(Path::new("match.dem")));
+        assert!(!InputKind::Archives.accepts(Path::new("match_r10.dem")));
+        assert!(InputKind::Archives.accepts(Path::new("match.dem.zst")));
     }
 }
 

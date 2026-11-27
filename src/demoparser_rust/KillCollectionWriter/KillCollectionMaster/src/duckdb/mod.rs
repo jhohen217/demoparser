@@ -9,6 +9,9 @@ pub mod metadata;
 pub mod schema;
 pub mod tick_assets;
 
+#[cfg(test)]
+mod performance_tests;
+
 use duckdb::{params, Connection, Result as DuckResult};
 use interface::models::collection::KillCollection;
 use interface::models::demo_source::DemoSource;
@@ -22,6 +25,58 @@ pub struct DuckDBWriter {
     collection_type: String,
     /// Folder name
     folder: String,
+}
+
+#[cfg(test)]
+mod replay_update_tests {
+    use super::*;
+
+    #[test]
+    fn reparsing_preserves_tags_in_both_insert_paths() {
+        for staging in [true, false] {
+            let conn = Connection::open_in_memory().unwrap();
+            schema::initialize_tables(&conn).unwrap();
+            let writer = DuckDBWriter::new("unused", "TRIPLE", "month");
+            let insert = |col: &KillCollection| {
+                if staging {
+                    writer
+                        .staging_table_insert_collections(
+                            &conn,
+                            std::slice::from_ref(col),
+                            "",
+                            "now",
+                        )
+                        .unwrap();
+                } else {
+                    writer
+                        .bulk_insert_collections(&conn, std::slice::from_ref(col), "", "now")
+                        .unwrap();
+                }
+            };
+            let mut col = KillCollection {
+                killer_steamid: "player".into(),
+                demo_name: "match".into(),
+                round: 14,
+                collection_type: "TRIPLE".into(),
+                collection_num: 7,
+                tag: "bookmark".into(),
+                start_kill_tick: 50,
+                ..Default::default()
+            };
+            insert(&col);
+            col.tag.clear();
+            col.start_kill_tick = 100;
+            insert(&col);
+            let actual: (String, i32) = conn
+                .query_row(
+                    "SELECT tag,start_kill_tick FROM kill_collections",
+                    [],
+                    |r| Ok((r.get(0)?, r.get(1)?)),
+                )
+                .unwrap();
+            assert_eq!(actual, ("bookmark".into(), 100));
+        }
+    }
 }
 
 impl DuckDBWriter {
@@ -54,6 +109,46 @@ impl DuckDBWriter {
         new_collections: &[KillCollection],
         demo_sources: &[DemoSource],
         skip_metadata_update: bool,
+    ) -> Result<(), Box<dyn std::error::Error>> {
+        self.append_collections_with_assets(
+            new_collections,
+            demo_sources,
+            &[],
+            skip_metadata_update,
+        )
+    }
+
+    /// Commit collection rows, original provenance and every replay format on one connection.
+    pub fn append_collections_with_assets(
+        &self,
+        new_collections: &[KillCollection],
+        demo_sources: &[DemoSource],
+        assets: &[interface::models::tick_asset::TickAsset],
+        skip_metadata_update: bool,
+    ) -> Result<(), Box<dyn std::error::Error>> {
+        self.append_with_ingestion(
+            new_collections,
+            demo_sources,
+            assets,
+            skip_metadata_update,
+            Self::append_collection_rows,
+            tick_assets::record_tick_assets_in_transaction,
+        )
+    }
+
+    // Injectable ingestion only for native same-build benchmarks; public writes always use
+    // the optimized implementations above, with identical transaction ownership.
+    fn append_with_ingestion(
+        &self,
+        new_collections: &[KillCollection],
+        demo_sources: &[DemoSource],
+        assets: &[interface::models::tick_asset::TickAsset],
+        skip_metadata_update: bool,
+        fill: fn(&Connection, &[KillCollection], &str, &str) -> DuckResult<()>,
+        record_assets: fn(
+            &Connection,
+            &[interface::models::tick_asset::TickAsset],
+        ) -> DuckResult<()>,
     ) -> Result<(), Box<dyn std::error::Error>> {
         if new_collections.is_empty() {
             return Ok(());
@@ -125,9 +220,16 @@ impl DuckDBWriter {
 
         let transaction_result: Result<(), Box<dyn std::error::Error>> = (|| {
             // Use staging table for maximum performance (Phase 3 optimization)
-            self.staging_table_insert_collections(&conn, new_collections, &base_path_str, &now)?;
+            self.staging_insert_with(&conn, new_collections, &base_path_str, &now, fill)?;
             println!("DEBUG: Staging table insert completed");
             demo_sources::upsert_demo_sources(&conn, demo_sources)?;
+            conn.execute("CREATE TABLE IF NOT EXISTS collection_discovery (demo_name VARCHAR PRIMARY KEY, version BIGINT NOT NULL)", [])?;
+            let names: std::collections::HashSet<_> = new_collections.iter().map(|c| &c.demo_name).collect();
+            for name in names {
+                conn.execute("INSERT OR REPLACE INTO collection_discovery VALUES (?, ?)",
+                    params![name, interface::core::tick_processor::COLLECTION_DISCOVERY_VERSION])?;
+            }
+            record_assets(&conn, assets)?;
 
             // Only recalculate metadata if requested (expensive operation)
             if !skip_metadata_update {
@@ -174,13 +276,31 @@ impl DuckDBWriter {
         Ok(())
     }
 
-    /// Phase 3: Staging table insert - Maximum performance using temp table + MERGE
+    #[cfg(test)]
+    /// Test entry point for native staging plus the production conflict merge.
     fn staging_table_insert_collections(
         &self,
         conn: &Connection,
         collections: &[KillCollection],
         base_path_str: &str,
         now: &str,
+    ) -> DuckResult<()> {
+        self.staging_insert_with(
+            conn,
+            collections,
+            base_path_str,
+            now,
+            Self::append_collection_rows,
+        )
+    }
+
+    fn staging_insert_with(
+        &self,
+        conn: &Connection,
+        collections: &[KillCollection],
+        base_path_str: &str,
+        now: &str,
+        fill: fn(&Connection, &[KillCollection], &str, &str) -> DuckResult<()>,
     ) -> DuckResult<()> {
         println!("DEBUG: Creating staging table...");
 
@@ -198,6 +318,143 @@ impl DuckDBWriter {
 
         println!("DEBUG: Staging table created successfully");
 
+        fill(conn, collections, base_path_str, now)?;
+
+        // Now merge staging into main table with single operation
+        conn.execute(
+            "INSERT INTO kill_collections
+             SELECT * FROM staging_collections
+             ON CONFLICT (steam_id, demo_name, round) DO UPDATE SET
+                type = excluded.type,
+                collection_num = excluded.collection_num,
+                col_total = excluded.col_total,
+                tick_duration = excluded.tick_duration,
+                map_name = excluded.map_name,
+                game_version = excluded.game_version,
+                tag = CASE WHEN excluded.tag IS NULL OR excluded.tag = '' THEN kill_collections.tag ELSE excluded.tag END,
+                created_at = excluded.created_at,
+                demo_relative_path = excluded.demo_relative_path,
+                demo_source_drive = excluded.demo_source_drive,
+                killer_index = excluded.killer_index,
+                killer_team = excluded.killer_team,
+                start_kill_tick = excluded.start_kill_tick,
+                end_kill_tick = excluded.end_kill_tick,
+                killer_name = excluded.killer_name,
+                killer_radius = excluded.killer_radius,
+                victims_radius = excluded.victims_radius,
+                killer_move_distance = excluded.killer_move_distance,
+                victim_team = excluded.victim_team,
+                round_start_tick = excluded.round_start_tick,
+                round_end_tick = excluded.round_end_tick,
+                round_freeze_end = excluded.round_freeze_end,
+                weapons = excluded.weapons,
+                weapons_id = excluded.weapons_id,
+                kill_ticks = excluded.kill_ticks,
+                victims_index = excluded.victims_index,
+                TickData = CASE WHEN (kill_collections.TickData = 1 AND excluded.TickData = 0) THEN kill_collections.TickData ELSE excluded.TickData END,
+                GrenadeTraj = CASE WHEN (kill_collections.TickData = 1 AND excluded.TickData = 0) THEN kill_collections.GrenadeTraj ELSE excluded.GrenadeTraj END,
+                util_thrown = CASE WHEN (kill_collections.TickData = 1 AND excluded.TickData = 0) THEN kill_collections.util_thrown ELSE excluded.util_thrown END,
+                hits = CASE WHEN (kill_collections.TickData = 1 AND excluded.TickData = 0) THEN kill_collections.hits ELSE excluded.hits END,
+                misses = CASE WHEN (kill_collections.TickData = 1 AND excluded.TickData = 0) THEN kill_collections.misses ELSE excluded.misses END,
+                hit_rate = CASE WHEN (kill_collections.TickData = 1 AND excluded.TickData = 0) THEN kill_collections.hit_rate ELSE excluded.hit_rate END,
+                weapons_formatted = CASE WHEN (kill_collections.TickData = 1 AND excluded.TickData = 0) THEN kill_collections.weapons_formatted ELSE excluded.weapons_formatted END,
+                killer_pos_x = CASE WHEN (kill_collections.TickData = 1 AND excluded.TickData = 0) THEN kill_collections.killer_pos_x ELSE excluded.killer_pos_x END,
+                killer_pos_y = CASE WHEN (kill_collections.TickData = 1 AND excluded.TickData = 0) THEN kill_collections.killer_pos_y ELSE excluded.killer_pos_y END,
+                killer_pos_z = CASE WHEN (kill_collections.TickData = 1 AND excluded.TickData = 0) THEN kill_collections.killer_pos_z ELSE excluded.killer_pos_z END,
+                killer_view_pitch = CASE WHEN (kill_collections.TickData = 1 AND excluded.TickData = 0) THEN kill_collections.killer_view_pitch ELSE excluded.killer_view_pitch END,
+                killer_view_yaw = CASE WHEN (kill_collections.TickData = 1 AND excluded.TickData = 0) THEN kill_collections.killer_view_yaw ELSE excluded.killer_view_yaw END,
+                victim_pos_x = CASE WHEN (kill_collections.TickData = 1 AND excluded.TickData = 0) THEN kill_collections.victim_pos_x ELSE excluded.victim_pos_x END,
+                victim_pos_y = CASE WHEN (kill_collections.TickData = 1 AND excluded.TickData = 0) THEN kill_collections.victim_pos_y ELSE excluded.victim_pos_y END,
+                victim_pos_z = CASE WHEN (kill_collections.TickData = 1 AND excluded.TickData = 0) THEN kill_collections.victim_pos_z ELSE excluded.victim_pos_z END,
+                victim_distance = CASE WHEN (kill_collections.TickData = 1 AND excluded.TickData = 0) THEN kill_collections.victim_distance ELSE excluded.victim_distance END,
+                ticks_between_kills = CASE WHEN (kill_collections.TickData = 1 AND excluded.TickData = 0) THEN kill_collections.ticks_between_kills ELSE excluded.ticks_between_kills END,
+                movement_between_kills = CASE WHEN (kill_collections.TickData = 1 AND excluded.TickData = 0) THEN kill_collections.movement_between_kills ELSE excluded.movement_between_kills END,
+                kill_weapon_ids = CASE WHEN (kill_collections.TickData = 1 AND excluded.TickData = 0) THEN kill_collections.kill_weapon_ids ELSE excluded.kill_weapon_ids END",
+            [],
+        )?;
+
+        // Drop staging table (temp tables auto-drop at end of transaction, but explicit is better)
+        conn.execute("DROP TABLE staging_collections", [])?;
+
+        Ok(())
+    }
+
+    /// Feed typed values directly to DuckDB; flush errors must reach the transaction owner.
+    fn append_collection_rows(
+        conn: &Connection,
+        collections: &[KillCollection],
+        base_path_str: &str,
+        now: &str,
+    ) -> DuckResult<()> {
+        let mut appender = conn.appender("staging_collections")?;
+        for collection in collections {
+            let (drive_letter, relative_path, arrays) =
+                formatting::prepare_collection_data(collection, base_path_str);
+            appender.append_row(params![
+                collection.killer_steamid,
+                collection.demo_name,
+                collection.round as i64,
+                collection.collection_type,
+                collection.collection_num as i64,
+                collection.col_total as i64,
+                collection.tick_duration as i64,
+                collection.map_name,
+                collection.game_version as i64,
+                collection.parsed as i64,
+                collection.grenade_traj as i64,
+                collection.tag,
+                now,
+                relative_path,
+                drive_letter,
+                collection.killer_index as i64,
+                collection.killer_team,
+                collection.killer_name,
+                collection.killer_radius,
+                collection.killer_move_distance,
+                collection.start_kill_tick as i64,
+                collection.end_kill_tick as i64,
+                collection.victim_team,
+                collection.victims_radius,
+                collection.round_start_tick as i64,
+                collection.round_end_tick as i64,
+                collection.round_freeze_end as i64,
+                arrays.weapons_str,
+                arrays.weapons_id_str,
+                arrays.kill_ticks_str,
+                arrays.victims_index_str,
+                arrays.victim_names,
+                collection.util_thrown,
+                collection.hits as i64,
+                collection.misses as i64,
+                collection.hit_rate,
+                arrays.weapons_formatted,
+                arrays.killer_pos_x,
+                arrays.killer_pos_y,
+                arrays.killer_pos_z,
+                arrays.killer_pitch,
+                arrays.killer_yaw,
+                arrays.victim_pos_x,
+                arrays.victim_pos_y,
+                arrays.victim_pos_z,
+                arrays.victim_dist,
+                arrays.ticks_between,
+                arrays.move_between,
+                arrays.kill_weapon_ids,
+            ])?;
+        }
+        appender.flush()?;
+        drop(appender);
+        Ok(())
+    }
+
+    // Original ingestion kept only for equivalence and native writer performance tests.
+    #[cfg(test)]
+    fn values_collection_rows(
+        conn: &Connection,
+        collections: &[KillCollection],
+        base_path_str: &str,
+        now: &str,
+    ) -> DuckResult<()> {
         // Bulk insert all data into staging table (no conflict checking)
         const CHUNK_SIZE: usize = 500; // Larger chunks for staging table
 
@@ -279,62 +536,6 @@ impl DuckDBWriter {
             conn.execute(&sql, params_refs.as_slice())?;
         }
 
-        // Now merge staging into main table with single operation
-        conn.execute(
-            "INSERT INTO kill_collections 
-             SELECT * FROM staging_collections
-             ON CONFLICT (steam_id, demo_name, round) DO UPDATE SET
-                type = excluded.type,
-                collection_num = excluded.collection_num,
-                col_total = excluded.col_total,
-                tick_duration = excluded.tick_duration,
-                map_name = excluded.map_name,
-                game_version = excluded.game_version,
-                tag = excluded.tag,
-                created_at = excluded.created_at,
-                demo_relative_path = excluded.demo_relative_path,
-                demo_source_drive = excluded.demo_source_drive,
-                killer_index = excluded.killer_index,
-                killer_team = excluded.killer_team,
-                start_kill_tick = excluded.start_kill_tick,
-                end_kill_tick = excluded.end_kill_tick,
-                killer_name = excluded.killer_name,
-                killer_radius = excluded.killer_radius,
-                victims_radius = excluded.victims_radius,
-                killer_move_distance = excluded.killer_move_distance,
-                victim_team = excluded.victim_team,
-                round_start_tick = excluded.round_start_tick,
-                round_end_tick = excluded.round_end_tick,
-                round_freeze_end = excluded.round_freeze_end,
-                weapons = excluded.weapons,
-                weapons_id = excluded.weapons_id,
-                kill_ticks = excluded.kill_ticks,
-                victims_index = excluded.victims_index,
-                TickData = CASE WHEN (kill_collections.TickData = 1 AND excluded.TickData = 0) THEN kill_collections.TickData ELSE excluded.TickData END,
-                GrenadeTraj = CASE WHEN (kill_collections.TickData = 1 AND excluded.TickData = 0) THEN kill_collections.GrenadeTraj ELSE excluded.GrenadeTraj END,
-                util_thrown = CASE WHEN (kill_collections.TickData = 1 AND excluded.TickData = 0) THEN kill_collections.util_thrown ELSE excluded.util_thrown END,
-                hits = CASE WHEN (kill_collections.TickData = 1 AND excluded.TickData = 0) THEN kill_collections.hits ELSE excluded.hits END,
-                misses = CASE WHEN (kill_collections.TickData = 1 AND excluded.TickData = 0) THEN kill_collections.misses ELSE excluded.misses END,
-                hit_rate = CASE WHEN (kill_collections.TickData = 1 AND excluded.TickData = 0) THEN kill_collections.hit_rate ELSE excluded.hit_rate END,
-                weapons_formatted = CASE WHEN (kill_collections.TickData = 1 AND excluded.TickData = 0) THEN kill_collections.weapons_formatted ELSE excluded.weapons_formatted END,
-                killer_pos_x = CASE WHEN (kill_collections.TickData = 1 AND excluded.TickData = 0) THEN kill_collections.killer_pos_x ELSE excluded.killer_pos_x END,
-                killer_pos_y = CASE WHEN (kill_collections.TickData = 1 AND excluded.TickData = 0) THEN kill_collections.killer_pos_y ELSE excluded.killer_pos_y END,
-                killer_pos_z = CASE WHEN (kill_collections.TickData = 1 AND excluded.TickData = 0) THEN kill_collections.killer_pos_z ELSE excluded.killer_pos_z END,
-                killer_view_pitch = CASE WHEN (kill_collections.TickData = 1 AND excluded.TickData = 0) THEN kill_collections.killer_view_pitch ELSE excluded.killer_view_pitch END,
-                killer_view_yaw = CASE WHEN (kill_collections.TickData = 1 AND excluded.TickData = 0) THEN kill_collections.killer_view_yaw ELSE excluded.killer_view_yaw END,
-                victim_pos_x = CASE WHEN (kill_collections.TickData = 1 AND excluded.TickData = 0) THEN kill_collections.victim_pos_x ELSE excluded.victim_pos_x END,
-                victim_pos_y = CASE WHEN (kill_collections.TickData = 1 AND excluded.TickData = 0) THEN kill_collections.victim_pos_y ELSE excluded.victim_pos_y END,
-                victim_pos_z = CASE WHEN (kill_collections.TickData = 1 AND excluded.TickData = 0) THEN kill_collections.victim_pos_z ELSE excluded.victim_pos_z END,
-                victim_distance = CASE WHEN (kill_collections.TickData = 1 AND excluded.TickData = 0) THEN kill_collections.victim_distance ELSE excluded.victim_distance END,
-                ticks_between_kills = CASE WHEN (kill_collections.TickData = 1 AND excluded.TickData = 0) THEN kill_collections.ticks_between_kills ELSE excluded.ticks_between_kills END,
-                movement_between_kills = CASE WHEN (kill_collections.TickData = 1 AND excluded.TickData = 0) THEN kill_collections.movement_between_kills ELSE excluded.movement_between_kills END,
-                kill_weapon_ids = CASE WHEN (kill_collections.TickData = 1 AND excluded.TickData = 0) THEN kill_collections.kill_weapon_ids ELSE excluded.kill_weapon_ids END",
-            [],
-        )?;
-
-        // Drop staging table (temp tables auto-drop at end of transaction, but explicit is better)
-        conn.execute("DROP TABLE staging_collections", [])?;
-
         Ok(())
     }
 
@@ -363,7 +564,7 @@ impl DuckDBWriter {
                 // Build single value clause with placeholders
                 values_clauses.push(format!(
                     "({placeholders})",
-                    placeholders = (0..47).map(|_| "?").collect::<Vec<_>>().join(", ")
+                    placeholders = (0..49).map(|_| "?").collect::<Vec<_>>().join(", ")
                 ));
 
                 // Add all parameters in order
@@ -445,7 +646,7 @@ impl DuckDBWriter {
                     tick_duration = excluded.tick_duration,
                     map_name = excluded.map_name,
                     game_version = excluded.game_version,
-                    tag = excluded.tag,
+                    tag = CASE WHEN excluded.tag IS NULL OR excluded.tag = '' THEN kill_collections.tag ELSE excluded.tag END,
                     created_at = excluded.created_at,
                     demo_relative_path = excluded.demo_relative_path,
                     demo_source_drive = excluded.demo_source_drive,

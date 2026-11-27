@@ -8266,6 +8266,8 @@ pub struct CsvcMsgPacketEntities {
     pub server_tick: ::core::option::Option<u32>,
     #[prost(bytes="bytes", optional, tag="13")]
     pub serialized_entities: ::core::option::Option<::prost::bytes::Bytes>,
+    #[prost(bytes = "bytes", optional, tag = "14")]
+    pub legacy_non_transmitted_entities: ::core::option::Option<::prost::bytes::Bytes>,
     #[prost(message, repeated, tag="15")]
     pub alternate_baselines: ::prost::alloc::vec::Vec<csvc_msg_packet_entities::AlternateBaselineT>,
     #[prost(uint32, optional, tag="16")]

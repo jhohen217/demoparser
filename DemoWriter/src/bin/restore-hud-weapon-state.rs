@@ -11,13 +11,24 @@ fn main() -> Result<()> {
     let patched = demo_writer::seed_restore_hud_weapon_state(
         &source,
         demo_writer::HudWeaponStateSeed {
-            entity_id: 808, class_id: 0, serial: 140,
-            tick: 425, field_path: 137, value: 50,
+            entity_id: 808,
+            class_id: 0,
+            serial: 140,
+            tick: 425,
+            field_path: 137,
+            value: 50,
         },
     )?;
-    let mut file = std::fs::OpenOptions::new().write(true).create_new(true)
-        .open(&args[1]).context("create diagnostic output")?;
+    let mut file = std::fs::OpenOptions::new()
+        .write(true)
+        .create_new(true)
+        .open(&args[1])
+        .context("create diagnostic output")?;
     file.write_all(&patched)?;
-    println!("seeded one exact AK update; {} -> {} bytes", source.len(), patched.len());
+    println!(
+        "seeded one exact AK update; {} -> {} bytes",
+        source.len(),
+        patched.len()
+    );
     Ok(())
 }

@@ -16,7 +16,7 @@ use crate::style;
 use crate::table;
 use crate::theme::Theme;
 use crate::top_panel;
-use demoparser_config::{AppConfig, BatchConfig, DownloaderConfig, ParserConfig, PathsConfig};
+use demoparser_config::{AppConfig, BatchConfig, DownloaderConfig, ParserConfig, PathsConfig, UpgraderConfig};
 use iced::widget::{column, container, mouse_area, row, scrollable, text};
 use iced::{Application, Command, Element, Length, Subscription};
 use std::collections::HashMap;
@@ -25,6 +25,7 @@ use std::sync::{Arc, Mutex};
 
 /// Main application state
 pub struct BrowserApp {
+    pub(crate) fetch: crate::fetch::State,
     pub(crate) config: BrowserConfig,
     pub(crate) db_manager: DatabaseManager,
     pub(crate) theme: Theme,
@@ -204,6 +205,7 @@ impl Application for BrowserApp {
         let loop_kill_region = config.loop_kill_region;
 
         let app = Self {
+            fetch: crate::fetch::State::default(),
             parser_output_path,
             unzip_dir_path,
             ram_unzip,
@@ -323,6 +325,10 @@ impl Application for BrowserApp {
             Subscription::none()
         };
 
+        if self.fetch.job.is_some() {
+            return Subscription::batch(vec![events, playback, crate::fetch::subscription(self)]);
+        }
+
         if self.is_parsing {
             // Check if we have parsing inputs explicitly set (for selected collection parsing)
             // OR if we have a directory set (for whole directory parsing)
@@ -339,6 +345,8 @@ impl Application for BrowserApp {
                 // to ensure the desired collections are generated and not filtered out by global config settings.
                 let force_all_types = self.parsing_filter.is_some();
 
+                let saved_config = AppConfig::load().ok();
+                let saved_parser = saved_config.as_ref().map(|config| &config.parser);
                 let config_clone = AppConfig {
                     paths: PathsConfig {
                         parser_output: self.config.parser_output.clone(),
@@ -348,6 +356,7 @@ impl Application for BrowserApp {
                     parser: ParserConfig {
                         process_tick_data: true,
                         pad_ticks: 0,
+                        skip_buy_time: true,
                         track_all_players: true,
                         aces: if force_all_types {
                             true
@@ -380,8 +389,51 @@ impl Application for BrowserApp {
                             self.config.doubles
                         },
                         overwrite: self.config.overwrite,
-                        output_npz: self.config.output_npz,
-                        output_s2r: self.config.output_s2r,
+                        catalog_aces: saved_parser
+                            .as_ref()
+                            .map_or(true, |parser| parser.catalog_aces),
+                        catalog_quads: saved_parser
+                            .as_ref()
+                            .map_or(true, |parser| parser.catalog_quads),
+                        catalog_triples: saved_parser
+                            .as_ref()
+                            .map_or(true, |parser| parser.catalog_triples),
+                        catalog_multi: saved_parser
+                            .as_ref()
+                            .map_or(true, |parser| parser.catalog_multi),
+                        catalog_singles: saved_parser
+                            .as_ref()
+                            .map_or(true, |parser| parser.catalog_singles),
+                        catalog_doubles: saved_parser
+                            .as_ref()
+                            .map_or(true, |parser| parser.catalog_doubles),
+                        trim_aces: saved_parser
+                            .as_ref()
+                            .map_or(true, |parser| parser.trim_aces),
+                        trim_quads: saved_parser
+                            .as_ref()
+                            .map_or(true, |parser| parser.trim_quads),
+                        trim_triples: saved_parser
+                            .as_ref()
+                            .map_or(true, |parser| parser.trim_triples),
+                        trim_multi: saved_parser
+                            .as_ref()
+                            .map_or(true, |parser| parser.trim_multi),
+                        trim_singles: saved_parser
+                            .as_ref()
+                            .map_or(true, |parser| parser.trim_singles),
+                        trim_doubles: saved_parser
+                            .as_ref()
+                            .map_or(true, |parser| parser.trim_doubles),
+                        trim_collection_rounds: saved_parser
+                            .as_ref()
+                            .map_or(false, |parser| parser.trim_collection_rounds),
+                        delete_source_after_trim: saved_parser
+                            .as_ref()
+                            .map_or(false, |parser| parser.delete_source_after_trim),
+                        upgrade_trimmed_demos: saved_parser
+                            .as_ref()
+                            .map_or(false, |parser| parser.upgrade_trimmed_demos),
                     },
                     downloader: DownloaderConfig { batch_size: 32 },
                     batch: BatchConfig {
@@ -397,6 +449,9 @@ impl Application for BrowserApp {
                         show_progress: true,
                         autoclose: true,
                     },
+                    upgrader: saved_config
+                        .as_ref()
+                        .map_or_else(UpgraderConfig::default, |config| config.upgrader.clone()),
                 };
 
                 let filter_clone = self.parsing_filter.clone();
@@ -427,6 +482,7 @@ impl Application for BrowserApp {
                                 },
                                 filter_clone,
                                 false,
+                                demoparser::InputKind::All,
                                 cancel_token_clone,
                             )
                             .await;
@@ -638,6 +694,7 @@ impl Application for BrowserApp {
 
         // Left side: top panel + table + separator + bottom area (terminal + details)
         let left_side = column![
+            crate::fetch::view(self),
             container(top_panel)
                 .style(style::Container::Panel)
                 .width(Length::Fill),

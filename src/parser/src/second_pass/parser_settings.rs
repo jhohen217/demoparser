@@ -8,6 +8,8 @@ use crate::first_pass::stringtables::UserInfo;
 use crate::maps::BUTTONMAP;
 use crate::second_pass::audio::AudioEvent;
 use crate::second_pass::smoke_voxels::{SmokeVoxelCapture, SMOKE_VOXEL_PROPERTY};
+use crate::second_pass::world_entities::{WorldEntityCapture, WORLD_ENTITY_PROPERTY};
+use crate::second_pass::world_entity_audit::{WorldEntityAuditCapture, WORLD_ENTITY_AUDIT_PROPERTY};
 use crate::second_pass::collect_data::ProjectileRecord;
 use crate::second_pass::decoder::QfMapper;
 use crate::second_pass::entities::Entity;
@@ -76,6 +78,10 @@ pub struct SecondPassParser<'a> {
     pub ag2_recipes: crate::second_pass::ag2_recipes::Ag2RecipeCapture,
     pub model_transforms: crate::second_pass::model_transforms::ModelTransformCapture,
     pub smoke_voxels: SmokeVoxelCapture,
+    pub infernos: crate::second_pass::infernos::InfernoCapture,
+    pub utility: crate::second_pass::utility::UtilityCapture,
+    pub world_entity_audit: WorldEntityAuditCapture,
+    pub world_entities: WorldEntityCapture,
     pub output: AHashMap<u32, PropColumn, RandomState>,
     pub header: HashMap<String, String>,
     pub skins: Vec<EconItem>,
@@ -181,6 +187,8 @@ pub struct WeaponEntitySnapshot {
     pub original_owner_xuid_low: Option<u32>,
     pub original_owner_xuid_high: Option<u32>,
     pub dropped_at_time: Option<f32>,
+    /// Native material input; not an inspection-button timestamp.
+    pub last_shake_time: Option<f32>,
     pub present: bool,
 }
 #[derive(Debug, Clone, PartialEq)]
@@ -198,6 +206,9 @@ pub struct PlayerEndMetaData {
 impl<'a> SecondPassParser<'a> {
     pub fn create_output(mut self) -> SecondPassOutput {
         let smoke_voxels = std::mem::take(&mut self.smoke_voxels).finish(self.tick);
+        let infernos = std::mem::take(&mut self.infernos).finish(self.tick);
+        let world_entity_audit = std::mem::take(&mut self.world_entity_audit).finish();
+        let world_entities = std::mem::take(&mut self.world_entities).finish(self.tick);
         let ag2_recipes = std::mem::take(&mut self.ag2_recipes).finish(self.tick);
         let model_transforms = std::mem::take(&mut self.model_transforms).finish(self.tick);
         SecondPassOutput {
@@ -205,6 +216,10 @@ impl<'a> SecondPassParser<'a> {
             model_transforms,
             audio_events: self.audio_events,
             smoke_voxels,
+            infernos,
+            utility: self.utility.finish(),
+            world_entity_audit,
+            world_entities,
             voice_data: self.voice_data,
             chat_messages: self.chat_messages,
             convars: self.convars,
@@ -252,6 +267,15 @@ impl<'a> SecondPassParser<'a> {
             ag2_recipes: crate::second_pass::ag2_recipes::Ag2RecipeCapture::new(first_pass_output.capture_animation_recipes),
             model_transforms: crate::second_pass::model_transforms::ModelTransformCapture::new(first_pass_output.capture_animation_recipes),
             audio_events: vec![],
+            infernos: crate::second_pass::infernos::InfernoCapture::new(first_pass_output.settings.parse_grenades),
+            utility: crate::second_pass::utility::UtilityCapture::new(
+                first_pass_output.settings.parse_grenades && first_pass_output.settings.parse_ents),
+            world_entities: WorldEntityCapture::new(
+                first_pass_output.settings.wanted_player_props.iter()
+                    .any(|property| property == WORLD_ENTITY_PROPERTY)),
+            world_entity_audit: WorldEntityAuditCapture::new(
+                first_pass_output.settings.wanted_player_props.iter()
+                    .any(|property| property == WORLD_ENTITY_AUDIT_PROPERTY)),
             smoke_voxels: SmokeVoxelCapture::new(
                 first_pass_output.settings.wanted_player_props.iter()
                     .any(|property| property.rsplit('.').next() == Some(SMOKE_VOXEL_PROPERTY))),

@@ -202,15 +202,7 @@ pub fn handle_parsing_event(app: &mut BrowserApp, event: ProgressEvent) -> Comma
             elapsed,
             ..
         } => {
-            let per_demo = if demos_count > 0 {
-                elapsed / demos_count as f64
-            } else {
-                0.0
-            };
-            let mut msg = format!(
-                "Processed {} demos in {:.2} seconds [{:.3} seconds per demo]",
-                demos_count, elapsed, per_demo
-            );
+            let mut msg = format!("Processed {} demos in {:.2} seconds", demos_count, elapsed);
 
             // Add unzip summary if any demos were unzipped
             if app.batch_unzipped_count > 0 {
@@ -245,6 +237,27 @@ pub fn handle_parsing_event(app: &mut BrowserApp, event: ProgressEvent) -> Comma
             app.processed_demos += 1;
             Command::none()
         }
+        ProgressEvent::PipelineMetrics {
+            completed_demos,
+            skipped_demos,
+            elapsed,
+            final_sample,
+            ..
+        } => {
+            let label = if final_sample {
+                "Full pipeline"
+            } else {
+                "Pipeline so far"
+            };
+            let rate = demoparser::pipeline_metrics::seconds_per_demo(elapsed, completed_demos)
+                .map(|value| format!("{:.3}", value))
+                .unwrap_or_else(|| "n/a".into());
+            app.log(format!(
+                "{}: {} seconds/demo ({} completed, {} skipped)",
+                label, rate, completed_demos, skipped_demos
+            ))
+        }
+        ProgressEvent::PhaseCompleted { .. } => Command::none(),
         ProgressEvent::Error { path, error } => {
             let msg = format!("Error processing {}: {}", path.display(), error);
             app.log(msg)

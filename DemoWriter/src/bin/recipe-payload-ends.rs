@@ -33,8 +33,8 @@ fn main() -> Result<()> {
     let mut stdout = io::BufWriter::new(io::stdout().lock());
     for (index, line) in stdin.lock().lines().enumerate() {
         let line = line.context("read input")?;
-        let input: Input = serde_json::from_str(&line)
-            .with_context(|| format!("parse JSON row {}", index + 1))?;
+        let input: Input =
+            serde_json::from_str(&line).with_context(|| format!("parse JSON row {}", index + 1))?;
         let topology = bytes(&input.topology_hex)
             .with_context(|| format!("decode topology at row {}", index + 1))?;
         let payload = bytes(&input.dynamic_hex)

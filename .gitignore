@@ -39,3 +39,26 @@ examples/demoparse_full/dist/
 __pycache__/
 *.pyc
 *.log
+
+# Local FACEIT credentials travel with the executable, never with source control.
+faceit.ini
+
+# Temporary native frame sequences; retain measurements and selected PNGs instead.
+/hlae-add-vs-tick-20260926/**/*.tga
+/lightmap-capture-20260925/**/*.tga
+*.tga
+
+# Regenerable task output must not accumulate in Git checkpoints/history.
+/.codex_tmp/
+/.scratch/
+/DemoWriter/.scratch/
+/DemoWriter/tools/ag2_reenact_pilot/stage1_hook_probe_14184/meta1469-stage-state/
+/*-target/
+*.o
+*.obj
+*.pdb
+*.ilk
+*.rlib
+*.rmeta
+*.stdout.raw
+*.stdout.raw.gz

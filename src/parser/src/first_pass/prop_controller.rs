@@ -38,6 +38,7 @@ pub const PLAYER_X_ID: u32 = 100000016;
 pub const PLAYER_Y_ID: u32 = 100000017;
 pub const PLAYER_Z_ID: u32 = 100000018;
 pub const WEAPON_STICKERS_ID: u32 = 100000019;
+pub const WEAPON_KEYCHAIN_ID: u32 = 100000020;
 
 pub const WEAPON_SKIN_ID: u32 = 10000000;
 pub const WEAPON_PAINT_SEED: u32 = 10000001;
@@ -58,7 +59,6 @@ pub const GLOVE_SKIN: u32 = 20000003;
 // m_iAttributeDefinitionIndex before interpreting it.
 pub const ECON_ATTRIBUTE_DEF_INDEX_BASE: u32 = 21000000;
 pub const ECON_ATTRIBUTE_RAW_VALUE_BASE: u32 = 22000000;
-
 /// Current CEconItemAttribute vector length, including baseline/creation resizes.
 pub const ECON_ATTRIBUTE_COUNT_ID: u32 = 23000000;
 /// Legacy scalar diagnostic: last decoded definition index of a still-live element.
@@ -309,7 +309,7 @@ impl PropController {
         if self.parse_projectiles {
             self.prop_infos.push(PropInfo {
                 id: GRENADE_TYPE_ID,
-                prop_type: PropType::Tick,
+                prop_type: PropType::Custom,
                 prop_name: "grenade_type".to_string(),
                 prop_friendly_name: "grenade_type".to_string(),
                 is_player_prop: true,

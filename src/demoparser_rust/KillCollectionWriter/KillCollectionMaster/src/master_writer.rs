@@ -63,6 +63,16 @@ impl MasterWriter {
         demo_sources: &[DemoSource],
         lock: Option<&Arc<Mutex<()>>>,
     ) -> io::Result<()> {
+        self.write_collections_with_assets(collections, demo_sources, &[], lock)
+    }
+
+    pub fn write_collections_with_assets(
+        &self,
+        collections: &[KillCollection],
+        demo_sources: &[DemoSource],
+        assets: &[interface::models::tick_asset::TickAsset],
+        lock: Option<&Arc<Mutex<()>>>,
+    ) -> io::Result<()> {
         // We default to DuckDB only now.
 
         // Create validator
@@ -105,6 +115,17 @@ impl MasterWriter {
             }
         }
 
+        if validated_collections.len() != collections.len() {
+            return Err(io::Error::new(
+                io::ErrorKind::InvalidData,
+                format!(
+                    "Refusing incomplete catalog commit: {} of {} collections passed validation",
+                    validated_collections.len(),
+                    collections.len()
+                ),
+            ));
+        }
+
         // Write DuckDB file
         // Acquire lock before writing DuckDB to prevent race conditions
         let _lock_guard = lock.map(|l| l.lock().unwrap());
@@ -112,7 +133,7 @@ impl MasterWriter {
         // Propagate rather than warn. DuckDB is the system of record; swallowing a write
         // failure here reported success to the caller, which then marked collections
         // complete for data that was never persisted.
-        self.write_duckdb_file(&validated_collections, demo_sources)?;
+        self.write_duckdb_file(&validated_collections, demo_sources, assets)?;
 
         Ok(())
     }
@@ -122,6 +143,9 @@ impl MasterWriter {
     /// Uppercase collection type to match the expected format
     /// (ACE_test3.duckdb, not ace_test3.duckdb).
     fn duckdb_path(&self) -> PathBuf {
+        if self.master_path.extension().is_some_and(|extension| extension == "duckdb") {
+            return self.master_path.clone();
+        }
         self.master_path.with_file_name(format!(
             "{}_{}.duckdb",
             self.collection_type.to_uppercase(),
@@ -167,6 +191,18 @@ impl MasterWriter {
         assets: &[interface::models::tick_asset::TickAsset],
         lock: Option<&Arc<Mutex<()>>>,
     ) -> io::Result<()> {
+        self.repair_catalog_assets_with_timeline(demo_sources, assets, &[], lock)
+    }
+
+    /// Commit a replay refresh and its clip-local tick columns together. User
+    /// annotations and all unrelated collection metadata remain untouched.
+    pub fn repair_catalog_assets_with_timeline(
+        &self,
+        demo_sources: &[DemoSource],
+        assets: &[interface::models::tick_asset::TickAsset],
+        timelines: &[KillCollection],
+        lock: Option<&Arc<Mutex<()>>>,
+    ) -> io::Result<()> {
         let _lock_guard = lock.map(|l| l.lock().unwrap());
         let conn = duckdb::Connection::open(self.duckdb_path()).map_err(|e| {
             io::Error::new(io::ErrorKind::Other, format!("DuckDB open error: {}", e))
@@ -179,6 +215,12 @@ impl MasterWriter {
         })?;
 
         let result = (|| -> duckdb::Result<()> {
+            for collection in timelines {
+                let ticks = collection.kill_ticks.iter().map(i32::to_string).collect::<Vec<_>>().join(";");
+                let name = collection.demo_name.trim_end_matches(".gz").trim_end_matches(".zst").trim_end_matches(".dem");
+                let changed = conn.execute("UPDATE kill_collections SET start_kill_tick=?, end_kill_tick=?, round_start_tick=?, round_end_tick=?, round_freeze_end=?, kill_ticks=?, demo_relative_path=? WHERE demo_name=? AND collection_num=?", duckdb::params![collection.start_kill_tick, collection.end_kill_tick, collection.round_start_tick, collection.round_end_tick, collection.round_freeze_end, ticks, collection.demo_path, name, collection.collection_num])?;
+                if changed != 1 { return Err(duckdb::Error::QueryReturnedNoRows); }
+            }
             crate::duckdb::demo_sources::upsert_demo_sources(&conn, demo_sources)?;
             crate::duckdb::tick_assets::repair_tick_assets_in_transaction(&conn, assets)?;
             Ok(())
@@ -207,6 +249,7 @@ impl MasterWriter {
         &self,
         new_collections: &[KillCollection],
         demo_sources: &[DemoSource],
+        assets: &[interface::models::tick_asset::TickAsset],
     ) -> io::Result<()> {
         let duckdb_path = self.duckdb_path();
 
@@ -220,7 +263,7 @@ impl MasterWriter {
         // Append new collections only - skip metadata for fast writes
         // Metadata will be recalculated at the end of batch processing
         duckdb_writer
-            .append_collections_with_sources(new_collections, demo_sources, true)
+            .append_collections_with_assets(new_collections, demo_sources, assets, true)
             .map_err(|e| {
                 io::Error::new(io::ErrorKind::Other, format!("DuckDB write error: {}", e))
             })?;

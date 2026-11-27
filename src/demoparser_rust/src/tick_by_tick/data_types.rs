@@ -12,8 +12,25 @@ use serde::Serialize;
 pub struct StickerObservation {
     pub sticker_id: u32,
     pub wear: Option<f32>,
-    pub x: Option<f32>,
-    pub y: Option<f32>,
+    pub slot: Option<u32>,
+    pub scale: Option<f32>,
+    pub rotation: Option<f32>,
+    pub offset_x: Option<f32>,
+    pub offset_y: Option<f32>,
+    pub schema: Option<u32>,
+}
+
+/// The single keychain slot observed on a weapon econ item.
+#[derive(Debug, Serialize, Clone, Default, PartialEq)]
+pub struct KeychainObservation {
+    pub keychain_id: u32,
+    pub offset_x: Option<f32>,
+    pub offset_y: Option<f32>,
+    pub offset_z: Option<f32>,
+    pub seed: Option<u32>,
+    pub highlight: Option<u32>,
+    pub sticker_id: Option<u32>,
+    pub display_case_keychain_id: Option<u32>,
 }
 
 /// Cosmetic identity of the active weapon at one player tick.
@@ -32,6 +49,7 @@ pub struct WeaponCosmeticObservation {
     pub stattrak: Option<i32>,
     pub custom_name: Option<String>,
     pub stickers: Vec<StickerObservation>,
+    pub keychain: Option<KeychainObservation>,
 }
 
 /// Cosmetic identity of the gloves worn by a player at one tick.
@@ -65,6 +83,12 @@ pub struct WeaponFireSequence {
 #[derive(Debug, Serialize, Clone)]
 #[allow(dead_code)]
 pub struct TickRecord {
+    /// Optional selected input state; Some(0) is observed, None is unknown.
+    #[serde(skip)]
+    pub button_observation: Option<super::button_press::ButtonObservation>,
+    /// Optional observations used by the S2EX player-state lane. No guessed defaults.
+    #[serde(skip)]
+    pub state: PlayerStateObservation,
     #[serde(rename = "Tick")]
     pub tick: i32,
 
@@ -198,11 +222,17 @@ pub struct TickRecord {
     pub ragdoll_damage_position: Option<[f32; 3]>,
     #[serde(skip)]
     pub ragdoll_damage_force: Option<[f32; 3]>,
+    /// Server ragdoll origin sampled on the first dead row for this pawn life.
+    /// Retained as nullable diagnostic provenance; it is not a replay physics input.
+    #[serde(skip)]
+    pub ragdoll_server_origin: Option<[f32; 3]>,
 }
 
 impl Default for TickRecord {
     fn default() -> Self {
         Self {
+            button_observation: None,
+            state: PlayerStateObservation::default(),
             tick: 0,
             pawn_entity_id: None,
             agent_definition_index: None,
@@ -242,6 +272,19 @@ impl Default for TickRecord {
             ragdoll_damage_bone: None,
             ragdoll_damage_position: None,
             ragdoll_damage_force: None,
+            ragdoll_server_origin: None,
         }
     }
+}
+
+#[derive(Debug, Clone, Default)]
+pub struct PlayerStateObservation {
+    /// Network game time; separate from the demo/clip tick origin.
+    pub game_time: Option<f32>,
+    pub airborne: Option<bool>,
+    pub scoped: Option<bool>,
+    pub flash_duration: Option<f32>,
+    pub flash_max_alpha: Option<f32>,
+    pub duck_amount: Option<f32>,
+    pub view_offset: Option<[f32; 3]>,
 }

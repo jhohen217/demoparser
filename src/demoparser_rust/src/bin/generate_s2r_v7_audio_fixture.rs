@@ -47,6 +47,8 @@ fn main() -> Result<()> {
         &[],
         &[],
         &[],
+        true,
+        None,
     )?;
     let bytes = std::fs::read(&output)?;
     let audio_offset = u32::from_le_bytes(bytes[46..50].try_into().unwrap()) as usize;

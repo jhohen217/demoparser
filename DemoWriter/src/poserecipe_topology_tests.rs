@@ -47,7 +47,10 @@ fn unhex(text: &str) -> Vec<u8> {
 #[test]
 fn every_recorded_blob_parses() {
     for text in BLOBS {
-        assert!(parse_topology(&unhex(text)).is_some(), "failed to parse {text}");
+        assert!(
+            parse_topology(&unhex(text)).is_some(),
+            "failed to parse {text}"
+        );
     }
 }
 
@@ -83,7 +86,10 @@ fn appending_preserves_every_existing_task() {
         // It must survive a write and read back as what we built.
         let encoded = encode_topology(&after).expect("encodes");
         let reparsed = parse_topology(&encoded).expect("re-parses");
-        assert_eq!(reparsed, after, "appended topology did not survive a round trip");
+        assert_eq!(
+            reparsed, after,
+            "appended topology did not survive a round trip"
+        );
     }
 }
 
@@ -128,8 +134,8 @@ fn an_appended_task_pair_reads_back_from_the_payload() {
         const MASK: u32 = 12;
         let after_sample =
             append_sample_payload(&mut payload, end_before, CLIP, TIME).expect("sample payload");
-        let after_blend =
-            append_blend_payload(&mut payload, after_sample, 255, Some(MASK)).expect("blend payload");
+        let after_blend = append_blend_payload(&mut payload, after_sample, 255, Some(MASK))
+            .expect("blend payload");
 
         // The walk must now land exactly where the writes stopped.
         let sequence_after: Vec<u32> = after.tasks.iter().map(|t| t.type_id).collect();
@@ -143,9 +149,15 @@ fn an_appended_task_pair_reads_back_from_the_payload() {
         let found = samplers(&sequence_after, &payload).expect("walks");
         assert_eq!(found.len(), samplers_before + 1);
         let ours = found.last().expect("at least one");
-        assert_eq!((ours.clip, ours.time), (CLIP, TIME), "appended sampler changed");
+        assert_eq!(
+            (ours.clip, ours.time),
+            (CLIP, TIME),
+            "appended sampler changed"
+        );
         assert!(
-            found[..samplers_before].iter().all(|s| s.clip == 0 && s.time == 0),
+            found[..samplers_before]
+                .iter()
+                .all(|s| s.clip == 0 && s.time == 0),
             "appending disturbed an existing sampler in {text}"
         );
     }

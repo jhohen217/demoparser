@@ -2,9 +2,9 @@
 //!
 //! Run from `src/demoparser_rust` with:
 //! The v6 fixture is intentionally retained unchanged for compatibility tests.
-//! Generate v7 audio coverage with `generate_s2r_v7_audio_fixture` instead.
+//! Generate current cosmetic coverage with `generate_s2r_cosmetic_v2_fixture` instead.
 //!
-//! Do not run this binary: `write_collection_s2r` now emits v7, so regenerating
+//! Do not run this binary: `write_collection_s2r` now emits container v11, so regenerating
 //! this historical fixture would destroy the v6 compatibility oracle.
 
 use anyhow::Result;
@@ -22,7 +22,7 @@ use std::path::PathBuf;
 const STEAM_ID: u64 = 76561198000000001;
 
 fn main() -> Result<()> {
-    anyhow::bail!("v6 fixture is frozen; run generate_s2r_v7_audio_fixture instead");
+    anyhow::bail!("v6 fixture is frozen; run generate_s2r_cosmetic_v2_fixture instead");
     #[allow(unreachable_code)]
     {
         let output = fixture_path();
@@ -50,6 +50,8 @@ fn main() -> Result<()> {
             &[],
             &[],
             &[],
+            true,
+            None,
         )?;
         println!("Wrote {}", output.display());
         Ok(())
@@ -113,9 +115,14 @@ fn weapon(
         stickers: vec![StickerObservation {
             sticker_id: 123,
             wear: Some(0.5),
-            x: Some(0.1),
-            y: Some(0.2),
+            slot: Some(0),
+            scale: Some(0.1),
+            rotation: Some(0.2),
+            offset_x: None,
+            offset_y: None,
+            schema: None,
         }],
+        keychain: None,
     }
 }
 

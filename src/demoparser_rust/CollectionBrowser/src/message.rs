@@ -7,6 +7,7 @@ use iced::Event;
 /// Application messages
 #[derive(Debug, Clone)]
 pub enum Message {
+    Fetch(crate::fetch::FetchMessage),
     // Parser output management
     BrowseParserOutput,
     ParserOutputSelected(Option<std::path::PathBuf>),

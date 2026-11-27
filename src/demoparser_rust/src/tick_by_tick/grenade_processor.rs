@@ -457,6 +457,9 @@ pub fn process_grenade_trajectories(
     tick_start: u32,
     tick_end: u32,
 ) -> Result<Vec<GrenadeTrajectory>> {
+    if output.utility.captured {
+        return Ok(super::utility::trajectories(&output.utility, filter_steamids, tick_start, tick_end));
+    }
     let mut trajectories = Vec::new();
 
     // Extract projectile data from the demo output

@@ -151,7 +151,9 @@ pub fn parse_topology(blob: &[u8]) -> Option<Topology> {
 
 /// The narrowest width that can hold a task count, which is what the game's encoder appears to use.
 fn minimal_count_bits(count: usize) -> u32 {
-    (1..=6).find(|bits| count <= (1usize << bits) - 1).unwrap_or(6)
+    (1..=6)
+        .find(|bits| count <= (1usize << bits) - 1)
+        .unwrap_or(6)
 }
 
 /// Serialise a topology back to its blob form.
@@ -218,18 +220,19 @@ pub fn encode_topology(topology: &Topology) -> Result<Vec<u8>> {
 ///
 /// The dependency count is supplied rather than looked up, because that is the other half of the
 /// guess.
-pub fn append_unknown_task(
-    topology: &mut Topology,
-    type_id: u32,
-    deps: Vec<u32>,
-) -> Result<u32> {
-    anyhow::ensure!(type_id < (1 << TYPE_ID_BITS), "type id {type_id} needs more than five bits");
+pub fn append_unknown_task(topology: &mut Topology, type_id: u32, deps: Vec<u32>) -> Result<u32> {
+    anyhow::ensure!(
+        type_id < (1 << TYPE_ID_BITS),
+        "type id {type_id} needs more than five bits"
+    );
     let index = topology.tasks.len() as u32;
     for &dep in &deps {
         anyhow::ensure!(dep < index, "dependency {dep} is not an earlier task");
     }
     topology.tasks.push(Task { type_id, deps });
-    topology.count_bits = topology.count_bits.max(minimal_count_bits(topology.tasks.len()));
+    topology.count_bits = topology
+        .count_bits
+        .max(minimal_count_bits(topology.tasks.len()));
     Ok(index)
 }
 
@@ -254,7 +257,9 @@ pub fn append_task(topology: &mut Topology, type_id: u32, deps: Vec<u32>) -> Res
         anyhow::ensure!(dep < index, "dependency {dep} is not an earlier task");
     }
     topology.tasks.push(Task { type_id, deps });
-    topology.count_bits = topology.count_bits.max(minimal_count_bits(topology.tasks.len()));
+    topology.count_bits = topology
+        .count_bits
+        .max(minimal_count_bits(topology.tasks.len()));
     Ok(index)
 }
 
@@ -407,14 +412,15 @@ pub fn payload_end(sequence: &[u32], payload: &[u8]) -> Option<u32> {
 /// Append a `CNmSampleTask`'s payload: a clip index and a sixteen bit normalised time.
 ///
 /// Returns the bit position after the write, which is where the next appended task begins.
-pub fn append_sample_payload(
-    payload: &mut [u8],
-    at: u32,
-    clip: u32,
-    time: u32,
-) -> Result<u32> {
-    anyhow::ensure!(clip < (1 << CLIP_ID_BITS), "clip {clip} needs more than {CLIP_ID_BITS} bits");
-    anyhow::ensure!(time <= u16::MAX as u32, "time {time} does not fit in sixteen bits");
+pub fn append_sample_payload(payload: &mut [u8], at: u32, clip: u32, time: u32) -> Result<u32> {
+    anyhow::ensure!(
+        clip < (1 << CLIP_ID_BITS),
+        "clip {clip} needs more than {CLIP_ID_BITS} bits"
+    );
+    anyhow::ensure!(
+        time <= u16::MAX as u32,
+        "time {time} does not fit in sixteen bits"
+    );
     write_bits(payload, at, CLIP_ID_BITS, clip)?;
     write_bits(payload, at + CLIP_ID_BITS, 16, time)?;
     Ok(at + CLIP_ID_BITS + 16)
@@ -432,7 +438,10 @@ pub fn append_blend_payload(
     weight: u32,
     mask: Option<u32>,
 ) -> Result<u32> {
-    anyhow::ensure!(weight <= u8::MAX as u32, "weight {weight} does not fit in eight bits");
+    anyhow::ensure!(
+        weight <= u8::MAX as u32,
+        "weight {weight} does not fit in eight bits"
+    );
     write_bits(payload, at, 8, weight)?;
     let mut end = at + 8;
     match mask {
@@ -517,7 +526,10 @@ pub fn write_bits(payload: &mut [u8], at: u32, width: u32, value: u32) -> Result
 
 /// Write an eight bit value at a bit offset.
 pub fn write_u8(payload: &mut [u8], at: u32, value: u32) -> Result<()> {
-    anyhow::ensure!(at as usize + 8 <= payload.len() * 8, "byte runs past the payload");
+    anyhow::ensure!(
+        at as usize + 8 <= payload.len() * 8,
+        "byte runs past the payload"
+    );
     for step in 0..8u32 {
         let bit = ((value >> step) & 1) as u8;
         let pos = at + step;
@@ -543,7 +555,10 @@ pub fn read_u16(payload: &[u8], at: u32) -> Option<u32> {
 
 /// Write a sixteen bit value at a bit offset, leaving every length alone.
 pub fn write_u16(payload: &mut [u8], at: u32, value: u32) -> Result<()> {
-    anyhow::ensure!(at as usize + 16 <= payload.len() * 8, "field runs past the payload");
+    anyhow::ensure!(
+        at as usize + 16 <= payload.len() * 8,
+        "field runs past the payload"
+    );
     for step in 0..16u32 {
         let bit = ((value >> step) & 1) as u8;
         let pos = at + step;
@@ -650,14 +665,13 @@ impl PoseTracker {
                 }),
                 Some(_) => {}
                 // New to the recipe and barely started: an overlay being introduced to play.
-                None if !self.previous.is_empty() && sampler.time <= FRESH_TIME_MAX => {
-                    restarts.push(Restart {
+                None if !self.previous.is_empty() && sampler.time <= FRESH_TIME_MAX => restarts
+                    .push(Restart {
                         clip: sampler.clip,
                         was: None,
                         now: sampler.time,
                         time_at: sampler.time_at,
-                    })
-                }
+                    }),
                 None => {}
             }
         }

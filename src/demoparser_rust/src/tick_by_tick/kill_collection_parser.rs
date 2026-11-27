@@ -34,6 +34,7 @@ pub struct DemoInfo {
 #[derive(Debug, Clone)]
 #[allow(dead_code)]
 pub struct RoundInfo {
+    pub next_start_tick: Option<u32>,
     pub round: u32,
     pub start_tick: u32,
     pub end_tick: u32,
@@ -250,6 +251,7 @@ fn parse_round_line(line: &str) -> Result<RoundInfo> {
     let parts: Vec<&str> = line.split(',').collect();
     if parts.len() >= 4 {
         Ok(RoundInfo {
+            next_start_tick: None,
             round: parts[0].parse()?,
             start_tick: parts[1].parse()?,
             end_tick: parts[2].parse()?,
@@ -339,9 +341,10 @@ fn normalize_team_value(team: &str) -> String {
 fn parse_collection_detail_line(line: &str) -> Result<CollectionDetail> {
     let parts: Vec<&str> = line.split(',').collect();
     if parts.len() >= 23 {
+        let kill_tick: u32 = parts[1].parse()?;
         Ok(CollectionDetail {
             collection_type: parts[0].to_string(),
-            kill_tick: parts[1].parse()?,
+            kill_tick,
             killer_name: parts[2].to_string(),
             killer_steamid: parts[3].parse()?,
             player_team: parts[4].to_string(),

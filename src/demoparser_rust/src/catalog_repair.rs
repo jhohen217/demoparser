@@ -178,10 +178,7 @@ fn build_folder_index(folder: &Path) -> Result<FolderIndex> {
 }
 
 fn database_identity(path: &Path) -> Option<(String, String)> {
-    let stem = path.file_stem()?.to_str()?;
-    let (collection_type, folder) = stem.split_once('_')?;
-    (!collection_type.is_empty() && !folder.is_empty())
-        .then(|| (collection_type.to_string(), folder.to_string()))
+    config::storage::database_identity(path)
 }
 
 fn table_exists(connection: &duckdb::Connection, table: &str) -> Result<bool> {
@@ -222,27 +219,12 @@ pub fn repair_folder(
     parse_check: bool,
     max_clips: Option<usize>,
 ) -> Result<RepairSummary> {
-    let folder_name = source_folder
-        .file_name()
-        .and_then(|name| name.to_str())
-        .ok_or_else(|| {
-            anyhow!(
-                "source folder has no usable name: {}",
-                source_folder.display()
-            )
-        })?;
+    let folder_name = config::storage::source_directory(output_root, source_folder);
     let index = build_folder_index(source_folder)?;
-    let catalog_root = output_root.join("KillCollectionMaster");
-    if !catalog_root.exists() {
-        return Ok(RepairSummary::default());
-    }
-    let mut databases = fs::read_dir(&catalog_root)
-        .with_context(|| format!("could not enumerate {}", catalog_root.display()))?
-        .filter_map(|entry| entry.ok().map(|entry| entry.path()))
-        .filter(|path| path.extension().and_then(|ext| ext.to_str()) == Some("duckdb"))
+    let mut databases = config::storage::databases(output_root).into_iter()
         .filter(|path| {
             database_identity(path)
-                .is_some_and(|(_, folder)| folder.eq_ignore_ascii_case(folder_name))
+                .is_some_and(|(_, folder)| folder.eq_ignore_ascii_case(&folder_name))
         })
         .collect::<Vec<_>>();
     databases.sort();
@@ -334,9 +316,9 @@ pub fn repair_folder(
                 current_dem.get(&(row.demo_name.to_ascii_lowercase(), row.collection_num))
             {
                 inspected_format_version = (*version).max(1);
-                let path = Path::new(path);
+                let path = config::storage::resolve_asset(output_root, &database, path);
                 if status == "complete"
-                    && fs::metadata(path)
+                    && fs::metadata(&path)
                         .ok()
                         .map(|metadata| metadata.len() as i64)
                         == Some(*size)
@@ -413,10 +395,7 @@ pub fn repair_folder(
         }
 
         if !dry_run {
-            let master_path = catalog_root.join(format!(
-                "{}_{}_Master.csv",
-                collection_type, database_folder
-            ));
+            let master_path = database.clone();
             let writer = MasterWriter::new(
                 &master_path.to_string_lossy(),
                 &collection_type,
@@ -440,25 +419,11 @@ fn backfill_dem_metadata(
     source_folder: &Path,
     dry_run: bool,
 ) -> Result<RepairSummary> {
-    let folder_name = source_folder
-        .file_name()
-        .and_then(|name| name.to_str())
-        .ok_or_else(|| {
-            anyhow!(
-                "source folder has no usable name: {}",
-                source_folder.display()
-            )
-        })?;
-    let catalog_root = output_root.join("KillCollectionMaster");
-    if !catalog_root.is_dir() {
-        return Ok(RepairSummary::default());
-    }
-    let mut databases = fs::read_dir(&catalog_root)?
-        .filter_map(|entry| entry.ok().map(|entry| entry.path()))
-        .filter(|path| path.extension().and_then(|ext| ext.to_str()) == Some("duckdb"))
+    let folder_name = config::storage::source_directory(output_root, source_folder);
+    let mut databases = config::storage::databases(output_root).into_iter()
         .filter(|path| {
             database_identity(path)
-                .is_some_and(|(_, folder)| folder.eq_ignore_ascii_case(folder_name))
+                .is_some_and(|(_, folder)| folder.eq_ignore_ascii_case(&folder_name))
         })
         .collect::<Vec<_>>();
     databases.sort();
@@ -479,7 +444,7 @@ fn backfill_dem_metadata(
              INNER JOIN kill_collections k
                ON k.demo_name = a.demo_name AND k.collection_num = a.collection_num
              INNER JOIN demo_sources s ON s.demo_name = a.demo_name
-             WHERE a.format = 'DEM' AND a.status = 'complete'
+             WHERE a.format = 'DEM' AND a.status = 'complete' AND a.format_version < 5
                AND (a.checkpoint_tick IS NULL OR a.logical_start_tick IS NULL
                     OR a.logical_end_tick IS NULL OR a.source_path IS NULL
                     OR a.source_bytes IS NULL)
@@ -531,7 +496,7 @@ fn backfill_dem_metadata(
                     collection_num
                 );
             }
-            let clip_path = PathBuf::from(clip_path);
+            let clip_path = config::storage::resolve_asset(output_root, database, &clip_path);
             let actual_clip_bytes = fs::metadata(&clip_path)
                 .with_context(|| format!("could not stat clip {}", clip_path.display()))?
                 .len();
@@ -543,7 +508,7 @@ fn backfill_dem_metadata(
                     actual_clip_bytes
                 );
             }
-            let source_path = fs::canonicalize(&source_path)
+            let source_path = fs::canonicalize(config::storage::resolve_asset(output_root, database, &source_path))
                 .with_context(|| format!("could not resolve source {}", source_path))?;
             let actual_source_bytes = fs::metadata(&source_path)?.len();
             if i64::try_from(actual_source_bytes).ok() != Some(source_bytes) {
@@ -599,7 +564,12 @@ fn backfill_dem_metadata(
         } else {
             bail!("unsupported source transport {}", source_path.display());
         };
-        let metadata = demo_writer::inspect_round_trim_metadata(&materialized, &rounds, 256)
+        let mut clips = rows.iter()
+            .filter(|row| row.source_path.to_string_lossy().to_ascii_lowercase() == *source_key)
+            .map(|row| (row.round, row.clip_path.clone())).collect::<Vec<_>>();
+        clips.sort();
+        clips.dedup();
+        let metadata = demo_writer::inspect_existing_round_clips(&materialized, &clips)
             .with_context(|| {
                 format!(
                     "could not resolve round metadata from {}",
@@ -727,25 +697,11 @@ fn backfill_dem_metadata(
 }
 
 fn migrate_folder_catalog(output_root: &Path, source_folder: &Path) -> Result<RepairSummary> {
-    let folder_name = source_folder
-        .file_name()
-        .and_then(|name| name.to_str())
-        .ok_or_else(|| {
-            anyhow!(
-                "source folder has no usable name: {}",
-                source_folder.display()
-            )
-        })?;
-    let catalog_root = output_root.join("KillCollectionMaster");
-    if !catalog_root.is_dir() {
-        return Ok(RepairSummary::default());
-    }
-    let mut databases = fs::read_dir(&catalog_root)?
-        .filter_map(|entry| entry.ok().map(|entry| entry.path()))
-        .filter(|path| path.extension().and_then(|ext| ext.to_str()) == Some("duckdb"))
+    let folder_name = config::storage::source_directory(output_root, source_folder);
+    let mut databases = config::storage::databases(output_root).into_iter()
         .filter(|path| {
             database_identity(path)
-                .is_some_and(|(_, folder)| folder.eq_ignore_ascii_case(folder_name))
+                .is_some_and(|(_, folder)| folder.eq_ignore_ascii_case(&folder_name))
         })
         .collect::<Vec<_>>();
     databases.sort();

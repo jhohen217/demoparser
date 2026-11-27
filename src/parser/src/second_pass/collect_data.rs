@@ -66,6 +66,10 @@ struct ActiveWeaponCosmetics {
     seed: Option<u32>,
     wear: Option<f32>,
     stickers: Vec<Sticker>,
+    /// Packed as [id, presence mask, x bits, y bits, z bits, seed,
+    /// highlight, sticker id, display-case id]. Optional values are selected
+    /// by mask bits 0..=6; the representation stays inside the parser column.
+    keychain: Vec<u32>,
 }
 
 fn variant_u32(value: &Variant) -> Option<u32> {
@@ -166,7 +170,14 @@ impl<'a> SecondPassParser<'a> {
             if self.order_by_steamid {
                 for prop_info in &self.prop_controller.prop_infos {
                     // find_prop borrows &self; resolve the value before the &mut df_per_player borrow.
-                    let val = self.find_prop_with_collect_cache(prop_info, entity_id, player, &mut velocity_indicies, &mut button_mask, &mut active_weapon_cosmetics);
+                    let val = self.find_prop_with_collect_cache(
+                        prop_info,
+                        entity_id,
+                        player,
+                        &mut velocity_indicies,
+                        &mut button_mask,
+                        &mut active_weapon_cosmetics,
+                    );
                     self.df_per_player
                         .entry(player_steamid)
                         .or_default()
@@ -176,7 +187,14 @@ impl<'a> SecondPassParser<'a> {
                 }
             } else {
                 for prop_info in &self.prop_controller.prop_infos {
-                    let val = self.find_prop_with_collect_cache(prop_info, entity_id, player, &mut velocity_indicies, &mut button_mask, &mut active_weapon_cosmetics);
+                    let val = self.find_prop_with_collect_cache(
+                        prop_info,
+                        entity_id,
+                        player,
+                        &mut velocity_indicies,
+                        &mut button_mask,
+                        &mut active_weapon_cosmetics,
+                    );
                     self.output.entry(prop_info.id).or_insert_with(PropColumn::new).push(val);
                 }
             }
@@ -198,30 +216,19 @@ impl<'a> SecondPassParser<'a> {
             VELOCITY_X_ID => self.collect_velocity_axis_cached(player, CoordinateAxis::X, velocity_indicies).ok(),
             VELOCITY_Y_ID => self.collect_velocity_axis_cached(player, CoordinateAxis::Y, velocity_indicies).ok(),
             VELOCITY_Z_ID => self.collect_velocity_axis_cached(player, CoordinateAxis::Z, velocity_indicies).ok(),
-            WEAPON_SKIN_NAME | WEAPON_SKIN_ID | WEAPON_PAINT_SEED | WEAPON_FLOAT
-            | WEAPON_STICKERS_ID => {
-                let cosmetics = active_weapon_cosmetics
-                    .get_or_insert_with(|| self.active_weapon_cosmetics(*entity_id));
+            WEAPON_SKIN_NAME | WEAPON_SKIN_ID | WEAPON_PAINT_SEED | WEAPON_FLOAT | WEAPON_STICKERS_ID | WEAPON_KEYCHAIN_ID => {
+                let cosmetics = active_weapon_cosmetics.get_or_insert_with(|| self.active_weapon_cosmetics(*entity_id));
                 match prop_info.id {
                     WEAPON_SKIN_NAME => cosmetics.as_ref().and_then(|bundle| {
-                        bundle.paint.and_then(|paint| {
-                            PAINTKITS
-                                .get(&paint)
-                                .map(|name| Variant::String(name.to_string()))
-                        })
+                        bundle
+                            .paint
+                            .and_then(|paint| PAINTKITS.get(&paint).map(|name| Variant::String(name.to_string())))
                     }),
-                    WEAPON_SKIN_ID => cosmetics
-                        .as_ref()
-                        .and_then(|bundle| bundle.paint.map(Variant::U32)),
-                    WEAPON_PAINT_SEED => Some(Variant::U32(
-                        cosmetics.as_ref().and_then(|bundle| bundle.seed).unwrap_or(0),
-                    )),
-                    WEAPON_FLOAT => cosmetics
-                        .as_ref()
-                        .and_then(|bundle| bundle.wear.map(Variant::F32)),
-                    WEAPON_STICKERS_ID => cosmetics
-                        .as_ref()
-                        .map(|bundle| Variant::Stickers(bundle.stickers.clone())),
+                    WEAPON_SKIN_ID => cosmetics.as_ref().and_then(|bundle| bundle.paint.map(Variant::U32)),
+                    WEAPON_PAINT_SEED => Some(Variant::U32(cosmetics.as_ref().and_then(|bundle| bundle.seed).unwrap_or(0))),
+                    WEAPON_FLOAT => cosmetics.as_ref().and_then(|bundle| bundle.wear.map(Variant::F32)),
+                    WEAPON_STICKERS_ID => cosmetics.as_ref().map(|bundle| Variant::Stickers(bundle.stickers.clone())),
+                    WEAPON_KEYCHAIN_ID => cosmetics.as_ref().map(|bundle| Variant::U32Vec(bundle.keychain.clone())),
                     _ => unreachable!(),
                 }
             }
@@ -289,17 +296,34 @@ impl<'a> SecondPassParser<'a> {
     fn active_weapon_cosmetics(&self, player_entity_id: i32) -> Option<ActiveWeaponCosmetics> {
         let weapon = self.active_weapon_entity(player_entity_id)?;
         let attributes = self.econ_attributes(weapon);
-        let attribute = |definition| {
-            attributes
-                .iter()
-                .find_map(|(def, raw)| (*def == definition).then_some(raw))
-        };
+        let attribute = |definition| attributes.iter().find_map(|(def, raw)| (*def == definition).then_some(raw));
         Some(ActiveWeaponCosmetics {
             paint: attribute(6).and_then(variant_numeric_u32),
             seed: attribute(7).and_then(variant_numeric_u32),
             wear: attribute(8).and_then(variant_f32),
             stickers: Self::stickers_from_econ_attributes(&attributes),
+            keychain: Self::keychain_from_econ_attributes(&attributes),
         })
+    }
+
+    fn keychain_from_econ_attributes(attributes: &[(u32, Variant)]) -> Vec<u32> {
+        let attribute = |definition| attributes.iter().find_map(|(def, raw)| (*def == definition).then_some(raw));
+        let Some(id) = attribute(299).and_then(variant_raw_u32).filter(|id| *id != 0) else {
+            return Vec::new();
+        };
+        let optional = [300, 301, 302, 306, 314, 321, 322].map(|definition| attribute(definition).and_then(variant_raw_u32));
+        let mut mask = 0u32;
+        let mut packed = vec![id, 0];
+        for (bit, value) in optional.into_iter().enumerate() {
+            if let Some(value) = value {
+                mask |= 1 << bit;
+                packed.push(value);
+            } else {
+                packed.push(0);
+            }
+        }
+        packed[1] = mask;
+        packed
     }
 
     fn econ_attribute(&self, entity_id: i32, definition: u32) -> Option<Variant> {
@@ -309,78 +333,76 @@ impl<'a> SecondPassParser<'a> {
     }
 
     fn collect_weapon_entity_snapshots(&mut self) {
-        let snapshots: Vec<_> = self.entities.iter().filter_map(|entry| {
-            let entity = entry.as_ref()?;
-            self.snapshot_weapon_entity(entity)
-        }).collect();
+        let snapshots: Vec<_> = self
+            .entities
+            .iter()
+            .filter_map(|entry| {
+                let entity = entry.as_ref()?;
+                self.snapshot_weapon_entity(entity)
+            })
+            .collect();
         self.weapon_entity_snapshots.extend(snapshots);
     }
 
     pub(crate) fn snapshot_weapon_entity(&self, entity: &Entity) -> Option<WeaponEntitySnapshot> {
-            let class = self.cls_by_id.get(entity.cls_id as usize)?;
-            let item_def = self.named_u32(entity.entity_id, "m_iItemDefinitionIndex");
-            // m_iItemDefinitionIndex is an unambiguous weapon/inventory marker;
-            // it deliberately excludes player pawns and arbitrary props.
-            item_def?;
-            let econ_attributes = self.econ_attributes(entity.entity_id);
-            let attribute = |definition| econ_attributes.iter().find_map(|(def, value)| (*def == definition).then_some(value));
-            let paint = attribute(6).and_then(|v| variant_u32(v));
-            let seed = attribute(7).and_then(|v| variant_numeric_u32(v));
-            let wear = attribute(8).and_then(|v| variant_f32(v));
-            let stickers = Self::stickers_from_econ_attributes(&econ_attributes);
-            let owner_handle = self.named_u32(entity.entity_id, "m_hOwnerEntity");
-            let owner_entity = owner_handle.map(handle_entity_index);
-            let owner = owner_entity.and_then(|owner_entity| {
-                self.players.values().find(|player| player.player_entity_id == Some(owner_entity))
-            });
-            let owner_steamid = owner.and_then(|player| player.steamid);
-            let active = owner.and_then(|player| {
-                let pawn = player.player_entity_id?;
-                Some(self.active_weapon_entity(pawn) == Some(entity.entity_id))
-            });
-            Some(WeaponEntitySnapshot {
-                tick: self.tick,
-                source_order: (self.current_demo_frame_offset << 16)
-                    | u64::from(self.current_network_message_index),
-                entity_id: entity.entity_id,
-                entity_serial: entity.serial,
-                class_name: class.name.clone(),
-                item_id_high: self.named_u32(entity.entity_id, "m_iItemIDHigh"),
-                item_id_low: self.named_u32(entity.entity_id, "m_iItemIDLow"),
-                item_definition_index: item_def,
-                paint_kit_id: paint,
-                paint_seed: seed,
-                wear,
-                econ_attributes: econ_attributes
-                    .into_iter()
-                    .map(|(definition_index, raw_value)| EconAttribute { definition_index, raw_value })
-                    .collect(),
-                stickers,
-                current_owner_handle: owner_handle,
-                owner_steamid,
-                inventory_slot: owner_entity
-                    .and_then(|pawn| self.weapon_inventory_slot(pawn, entity.entity_id)),
-                econ_inventory_position: self.named_i32(entity.entity_id, "m_iInventoryPosition"),
-                active,
-                clip_ammo: self.named_i32(entity.entity_id, "m_iClip1"),
-                reserve_ammo: self.named_i32(entity.entity_id, "m_pReserveAmmo"),
-                position: self.weapon_world_position(entity.entity_id),
-                rotation: self.named_xyz(entity.entity_id, "CBodyComponentBaseAnimGraph.m_angRotation"),
-                pvs_state: entity.pvs_state,
-                current_owner_id: self.named_u32(entity.entity_id, "m_nOwnerId"),
-                previous_owner_handle: self.named_u32(entity.entity_id, "m_hPrevOwner"),
-                original_owner_xuid_low: self.named_u32(entity.entity_id, "m_OriginalOwnerXuidLow"),
-                original_owner_xuid_high: self.named_u32(entity.entity_id, "m_OriginalOwnerXuidHigh"),
-                dropped_at_time: self.named_f32(entity.entity_id, "m_flDroppedAtTime"),
-                present: true,
-            })
+        let class = self.cls_by_id.get(entity.cls_id as usize)?;
+        let item_def = self.named_u32(entity.entity_id, "m_iItemDefinitionIndex");
+        // m_iItemDefinitionIndex is an unambiguous weapon/inventory marker;
+        // it deliberately excludes player pawns and arbitrary props.
+        item_def?;
+        let econ_attributes = self.econ_attributes(entity.entity_id);
+        let attribute = |definition| econ_attributes.iter().find_map(|(def, value)| (*def == definition).then_some(value));
+        let paint = attribute(6).and_then(|v| variant_u32(v));
+        let seed = attribute(7).and_then(|v| variant_numeric_u32(v));
+        let wear = attribute(8).and_then(|v| variant_f32(v));
+        let stickers = Self::stickers_from_econ_attributes(&econ_attributes);
+        let owner_handle = self.named_u32(entity.entity_id, "m_hOwnerEntity");
+        let owner_entity = owner_handle.map(handle_entity_index);
+        let owner = owner_entity.and_then(|owner_entity| self.players.values().find(|player| player.player_entity_id == Some(owner_entity)));
+        let owner_steamid = owner.and_then(|player| player.steamid);
+        let active = owner.and_then(|player| {
+            let pawn = player.player_entity_id?;
+            Some(self.active_weapon_entity(pawn) == Some(entity.entity_id))
+        });
+        Some(WeaponEntitySnapshot {
+            tick: self.tick,
+            source_order: (self.current_demo_frame_offset << 16) | u64::from(self.current_network_message_index),
+            entity_id: entity.entity_id,
+            entity_serial: entity.serial,
+            class_name: class.name.clone(),
+            item_id_high: self.named_u32(entity.entity_id, "m_iItemIDHigh"),
+            item_id_low: self.named_u32(entity.entity_id, "m_iItemIDLow"),
+            item_definition_index: item_def,
+            paint_kit_id: paint,
+            paint_seed: seed,
+            wear,
+            econ_attributes: econ_attributes
+                .into_iter()
+                .map(|(definition_index, raw_value)| EconAttribute { definition_index, raw_value })
+                .collect(),
+            stickers,
+            current_owner_handle: owner_handle,
+            owner_steamid,
+            inventory_slot: owner_entity.and_then(|pawn| self.weapon_inventory_slot(pawn, entity.entity_id)),
+            econ_inventory_position: self.named_i32(entity.entity_id, "m_iInventoryPosition"),
+            active,
+            clip_ammo: self.named_i32(entity.entity_id, "m_iClip1"),
+            reserve_ammo: self.named_i32(entity.entity_id, "m_pReserveAmmo"),
+            position: self.weapon_world_position(entity.entity_id),
+            rotation: self.named_xyz(entity.entity_id, "CBodyComponentBaseAnimGraph.m_angRotation"),
+            pvs_state: entity.pvs_state,
+            current_owner_id: self.named_u32(entity.entity_id, "m_nOwnerId"),
+            previous_owner_handle: self.named_u32(entity.entity_id, "m_hPrevOwner"),
+            original_owner_xuid_low: self.named_u32(entity.entity_id, "m_OriginalOwnerXuidLow"),
+            original_owner_xuid_high: self.named_u32(entity.entity_id, "m_OriginalOwnerXuidHigh"),
+            dropped_at_time: self.named_f32(entity.entity_id, "m_flDroppedAtTime"),
+            last_shake_time: self.named_f32(entity.entity_id, "m_flLastShakeTime"),
+            present: true,
+        })
     }
 
     fn weapon_inventory_slot(&self, pawn_entity_id: i32, weapon_entity_id: i32) -> Option<i32> {
-        let count = match self
-            .get_prop_from_ent(&(MY_WEAPONS_OFFSET as u32), &pawn_entity_id)
-            .ok()?
-        {
+        let count = match self.get_prop_from_ent(&(MY_WEAPONS_OFFSET as u32), &pawn_entity_id).ok()? {
             Variant::U32(value) => value,
             _ => return None,
         };
@@ -419,7 +441,8 @@ impl<'a> SecondPassParser<'a> {
             coord_from_cell(
                 self.named_prop(entity_id, cell_name).ok_or(PropCollectionError::GetPropFromEntPropNotFound),
                 self.named_prop(entity_id, offset_name).ok_or(PropCollectionError::GetPropFromEntPropNotFound),
-            ).ok()
+            )
+            .ok()
         };
         Some([
             coordinate("CBodyComponentBaseAnimGraph.m_cellX", "CBodyComponentBaseAnimGraph.m_vecX")?,
@@ -461,12 +484,10 @@ impl<'a> SecondPassParser<'a> {
             }
         }
 
-        self.get_prop_from_ent(&USERCMD_BUTTONSTATE_1, entity_id)
-            .ok()
-            .and_then(|value| match value {
-                Variant::U64(button_mask) => Some(button_mask),
-                _ => None,
-            })
+        self.get_prop_from_ent(&USERCMD_BUTTONSTATE_1, entity_id).ok().and_then(|value| match value {
+            Variant::U64(button_mask) => Some(button_mask),
+            _ => None,
+        })
     }
     fn get_button_prop_cached(
         &self,
@@ -748,11 +769,16 @@ impl<'a> SecondPassParser<'a> {
             WEAPON_PAINT_SEED => self.find_skin_paint_seed(player),
             WEAPON_FLOAT => self.find_skin_float(player),
             WEAPON_STICKERS_ID => self.find_stickers_from_active_weapon(player),
+            WEAPON_KEYCHAIN_ID => self.find_keychain_from_active_weapon(player),
             WEAPON_ORIGINGAL_OWNER_ID => self.find_weapon_original_owner(entity_id),
             INVENTORY_ID => self.find_my_inventory(entity_id),
             INVENTORY_AS_IDS_ID => self.find_my_inventory_as_ids(entity_id),
             INVENTORY_AS_IDS_BITMASK => self.find_my_inventory_as_bitmask(entity_id),
             ENTITY_ID_ID => Ok(Variant::I32(*entity_id)),
+            GRENADE_TYPE_ID => self.find_grenade_type(entity_id)
+                .filter(|_| self.projectiles.contains(entity_id))
+                .map(Variant::String)
+                .ok_or(PropCollectionError::UnknownCustomPropName),
             IS_ALIVE_ID => self.find_is_alive(entity_id),
             USERID_ID => self.get_userid(player),
             IS_AIRBORNE_ID => self.find_is_airborne(player),
@@ -831,19 +857,24 @@ impl<'a> SecondPassParser<'a> {
     pub fn find_stickers(&self, weapon_entity_id: &i32) -> Result<Variant, PropCollectionError> {
         Ok(Variant::Stickers(self.find_stickers_typed(*weapon_entity_id)))
     }
+    pub fn find_keychain_from_active_weapon(&self, player: &PlayerMetaData) -> Result<Variant, PropCollectionError> {
+        let weapon = player
+            .player_entity_id
+            .and_then(|pawn| self.active_weapon_entity(pawn))
+            .ok_or(PropCollectionError::PlayerNotFound)?;
+        Ok(Variant::U32Vec(Self::keychain_from_econ_attributes(&self.econ_attributes(weapon))))
+    }
     fn find_stickers_typed(&self, entity_id: i32) -> Vec<Sticker> {
         let attributes = self.econ_attributes(entity_id);
         Self::stickers_from_econ_attributes(&attributes)
     }
 
     fn stickers_from_econ_attributes(attributes: &[(u32, Variant)]) -> Vec<Sticker> {
-        let attribute = |definition| {
-            attributes
-                .iter()
-                .find_map(|(def, raw)| (*def == definition).then_some(raw))
-        };
+        let attribute = |definition| attributes.iter().find_map(|(def, raw)| (*def == definition).then_some(raw));
         let mut stickers = Vec::new();
-        // items_game defines six 4-attribute sticker slots beginning at 113.
+        // items_game defines six 4-attribute sticker slots beginning at 113:
+        // id, wear, scale and rotation. Placement offsets and schema are stored
+        // in the independent 278..=295 ranges.
         for slot in 0..6u32 {
             let base = 113 + slot * 4;
             let Some(id) = attribute(base).and_then(variant_raw_u32) else {
@@ -852,15 +883,19 @@ impl<'a> SecondPassParser<'a> {
             if id == 0 {
                 continue;
             }
-            let wear = attribute(base + 1).and_then(variant_f32).unwrap_or(0.0);
-            let x = attribute(base + 2).and_then(variant_f32).unwrap_or(0.0);
-            let y = attribute(base + 3).and_then(variant_f32).unwrap_or(0.0);
+            let wear = attribute(base + 1).and_then(variant_f32);
+            let scale = attribute(base + 2).and_then(variant_f32);
+            let rotation = attribute(base + 3).and_then(variant_f32);
             stickers.push(Sticker {
                 id,
                 name: STICKER_ID_TO_NAME.get(&id).unwrap_or(&"unknown").to_string(),
                 wear,
-                x,
-                y,
+                slot,
+                scale,
+                rotation,
+                offset_x: attribute(278 + slot * 2).and_then(variant_f32),
+                offset_y: attribute(279 + slot * 2).and_then(variant_f32),
+                schema: attribute(290 + slot).and_then(variant_raw_u32),
             });
         }
         stickers
@@ -1477,7 +1512,7 @@ impl<'a> SecondPassParser<'a> {
     }
 }
 
-fn coord_from_cell(cell: Result<Variant, PropCollectionError>, offset: Result<Variant, PropCollectionError>) -> Result<f32, PropCollectionError> {
+pub(super) fn coord_from_cell(cell: Result<Variant, PropCollectionError>, offset: Result<Variant, PropCollectionError>) -> Result<f32, PropCollectionError> {
     // Both cell and offset are needed for calculation
     match (offset, cell) {
         (Ok(Variant::F32(offset)), Ok(Variant::U32(cell))) => {
@@ -1564,7 +1599,7 @@ impl fmt::Display for PropCollectionError {
 }
 
 #[cfg(test)]
-mod econ_retention_tests {
+mod cosmetic_attribute_tests {
     use super::*;
 
     #[test]
@@ -1621,6 +1656,7 @@ mod econ_retention_tests {
         let stickers = SecondPassParser::stickers_from_econ_attributes(&attributes);
         assert_eq!(stickers.len(), 1);
         assert_eq!(stickers[0].id, 9517);
+        assert_eq!(stickers[0].offset_x, Some(-0.39064178));
         assert!(!entity.props.contains_key(&(ECON_ATTRIBUTE_DEF_INDEX_BASE + 7)));
         assert!(!entity.props.contains_key(&(ECON_ATTRIBUTE_RAW_VALUE_BASE + 26)));
         SecondPassParser::insert_field(&mut entity, Variant::U32(27), count_info);
@@ -1640,5 +1676,50 @@ mod econ_retention_tests {
         assert!(SecondPassParser::econ_attributes_from_props(&props).is_empty());
         props.insert(ECON_ATTRIBUTE_COUNT_ID, Variant::U32(1));
         assert_eq!(SecondPassParser::econ_attributes_from_props(&props).len(), 1);
+    }
+
+    #[test]
+    fn sticker_fields_follow_items_game_definitions() {
+        let attributes = vec![
+            (113, Variant::F32(f32::from_bits(477))),
+            (114, Variant::F32(0.25)),
+            (115, Variant::F32(0.75)),
+            (116, Variant::F32(12.5)),
+            (278, Variant::F32(-0.2)),
+            (279, Variant::F32(0.3)),
+            (290, Variant::F32(f32::from_bits(2))),
+        ];
+
+        let sticker = SecondPassParser::stickers_from_econ_attributes(&attributes)
+            .into_iter()
+            .next()
+            .expect("slot zero sticker");
+        assert_eq!(sticker.id, 477);
+        assert_eq!(sticker.slot, 0);
+        assert_eq!(sticker.wear, Some(0.25));
+        assert_eq!(sticker.scale, Some(0.75));
+        assert_eq!(sticker.rotation, Some(12.5));
+        assert_eq!(sticker.offset_x, Some(-0.2));
+        assert_eq!(sticker.offset_y, Some(0.3));
+        assert_eq!(sticker.schema, Some(2));
+    }
+
+    #[test]
+    fn keychain_fields_preserve_raw_integer_bits_and_float_offsets() {
+        let attributes = vec![
+            (299, Variant::F32(f32::from_bits(8))),
+            (300, Variant::F32(19.0)),
+            (301, Variant::F32(0.5)),
+            (302, Variant::F32(3.5)),
+            (306, Variant::F32(f32::from_bits(63_941))),
+        ];
+
+        let packed = SecondPassParser::keychain_from_econ_attributes(&attributes);
+        assert_eq!(packed[0], 8);
+        assert_eq!(packed[1], 0b000_1111);
+        assert_eq!(f32::from_bits(packed[2]), 19.0);
+        assert_eq!(f32::from_bits(packed[3]), 0.5);
+        assert_eq!(f32::from_bits(packed[4]), 3.5);
+        assert_eq!(packed[5], 63_941);
     }
 }

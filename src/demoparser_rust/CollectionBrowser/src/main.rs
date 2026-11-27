@@ -3,6 +3,7 @@ mod bottom_panel;
 mod config;
 mod control_panel;
 mod database;
+mod fetch;
 mod handlers;
 mod message;
 mod models;

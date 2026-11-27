@@ -85,10 +85,10 @@ pub struct TickAsset {
     pub inventory_delta_count: i32,
     #[serde(default)]
     pub world_weapon_delta_count: i32,
-    /// Original source-timeline checkpoint copied into a rebased DEM clip. DEM-only.
+    /// Legacy DEM source checkpoint. Null for clip-local DEM registrations (v5+).
     #[serde(default)]
     pub checkpoint_tick: Option<i32>,
-    /// Requested logical window on the original source timeline. DEM-only.
+    /// Playable bounds: clip-local for DEM registrations v5+, original timeline for legacy rows.
     #[serde(default)]
     pub logical_start_tick: Option<i32>,
     #[serde(default)]

@@ -106,9 +106,10 @@ def checked_playback(output, report_path, plan_path):
     opening = plan['opening_tick'] if isinstance(plan, dict) else labels[0]
     producer = io.pin(validator.__file__)
     legacy = dict(producer, sha256=LEGACY_PRODUCER_SHA, bytes=15126)
+    previous_stable = dict(producer, bytes=15345, sha256='D92D8EAB943A75F11B2FDA9EA4CA31C3ACE65C97527CB330FEF229AA31D915DA')
     map_aware = dict(producer, bytes=15531,
                      sha256='02183907C9870CCE7FD0CA4AFBB30877B8A284BBBBFB0DDF84532F2C14C6A4E1')
-    supported = ((producer, map_aware)
+    supported = ((producer, previous_stable, map_aware)
                  if report.get('seek_mode') == validator.STABLE_SEEK_MODE else (legacy,))
     io.require(report['producer'] in supported,
                'Reviewed native playback verifier required')

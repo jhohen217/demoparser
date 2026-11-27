@@ -9,6 +9,7 @@ pub struct AppConfig {
     pub unzip_dir: Option<PathBuf>,
     pub ram_unzip: bool,
     pub pad_ticks: i32,
+    pub skip_buy_time: bool,
     pub track_all_players: bool,
     pub collection_types: ConfigCollectionTypes,
     pub batch_threads: u32,
@@ -44,6 +45,7 @@ impl Default for AppConfig {
             unzip_dir: None,
             ram_unzip: false,
             pad_ticks: 0,
+            skip_buy_time: true,
             track_all_players: true,
             collection_types: ConfigCollectionTypes {
                 aces: true,
@@ -123,6 +125,9 @@ pub fn load_config(config_path: Option<&Path>) -> Result<AppConfig> {
     }
 
     // Parse [Parser] section
+    if let Some(skip) = ini.get("Parser", "SkipBuyTime") {
+        config.skip_buy_time = skip.trim().eq_ignore_ascii_case("true");
+    }
     if let Some(pad_ticks) = ini.get("Parser", "PadTicks") {
         config.pad_ticks = pad_ticks.parse().unwrap_or(0);
     }

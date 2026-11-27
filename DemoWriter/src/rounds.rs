@@ -160,7 +160,10 @@ pub fn build_rounds(events: &[GameEvent]) -> Result<Vec<Round>> {
             start_tick,
             freeze_end,
             end_tick: round_end.tick,
-            next_start_tick: start_ticks.iter().copied().find(|tick| *tick > round_end.tick),
+            next_start_tick: start_ticks
+                .iter()
+                .copied()
+                .find(|tick| *tick > round_end.tick),
             officially_ended: None,
             winner: round_end.winner.unwrap_or_else(|| "UNKNOWN".to_string()),
             win_reason: round_end.reason.unwrap_or_else(|| "unknown".to_string()),
@@ -181,13 +184,21 @@ pub fn build_rounds(events: &[GameEvent]) -> Result<Vec<Round>> {
     Ok(rounds)
 }
 
+pub(crate) fn shared_huffman_table() -> &'static Vec<(u8, u8)> {
+    static TABLE: std::sync::OnceLock<Vec<(u8, u8)>> = std::sync::OnceLock::new();
+    TABLE.get_or_init(create_huffman_lookup_table)
+}
+
 /// Resolving rounds costs a full parse of the source demo — by far the most expensive step
 /// in a trim. Only the four round events and the props they need are requested.
 pub fn parse_rounds(demo: &[u8]) -> Result<Vec<Round>> {
     parse_rounds_with_animation_recipes(demo, false)
 }
 
-fn parse_rounds_with_animation_recipes(demo: &[u8], capture_animation_recipes: bool) -> Result<Vec<Round>> {
+fn parse_rounds_with_animation_recipes(
+    demo: &[u8],
+    capture_animation_recipes: bool,
+) -> Result<Vec<Round>> {
     let wanted_other_props = vec![
         "total_rounds_played".to_string(),
         "is_warmup_period".to_string(),
@@ -199,7 +210,7 @@ fn parse_rounds_with_animation_recipes(demo: &[u8], capture_animation_recipes: b
         real_name_to_og_name.insert(real_name.clone(), friendly.clone());
     }
 
-    let huffman_lookup_table = create_huffman_lookup_table().to_vec();
+    let huffman_lookup_table = shared_huffman_table();
     let settings = ParserInputs {
         real_name_to_og_name,
         wanted_players: vec![],
@@ -218,7 +229,7 @@ fn parse_rounds_with_animation_recipes(demo: &[u8], capture_animation_recipes: b
         parse_grenades: false,
         only_header: false,
         only_convars: false,
-        huffman_lookup_table: &huffman_lookup_table,
+        huffman_lookup_table,
         order_by_steamid: false,
         list_props: false,
         fallback_bytes: None,
@@ -249,7 +260,11 @@ mod tests {
         let baseline_time = started.elapsed();
         let started = std::time::Instant::now();
         let lean = parse_rounds(&demo).unwrap();
-        eprintln!("round verification: animation={baseline_time:?}, event-only={:?}, rounds={}", started.elapsed(), lean.len());
+        eprintln!(
+            "round verification: animation={baseline_time:?}, event-only={:?}, rounds={}",
+            started.elapsed(),
+            lean.len()
+        );
         assert!(!baseline.is_empty());
         assert_eq!(baseline, lean);
     }

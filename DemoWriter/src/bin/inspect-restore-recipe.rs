@@ -5,7 +5,8 @@ fn bytes(hex: &str) -> Result<Vec<u8>> {
     if hex.len() % 2 != 0 {
         bail!("hex must have an even number of digits");
     }
-    (0..hex.len()).step_by(2)
+    (0..hex.len())
+        .step_by(2)
         .map(|at| Ok(u8::from_str_radix(&hex[at..at + 2], 16)?))
         .collect()
 }
@@ -19,7 +20,11 @@ fn main() -> Result<()> {
     let dynamic = bytes(&args[1])?;
     let parsed = demo_writer::poserecipe::parse_topology(&topology)
         .ok_or_else(|| anyhow::anyhow!("invalid topology"))?;
-    let sequence = parsed.tasks.iter().map(|task| task.type_id).collect::<Vec<_>>();
+    let sequence = parsed
+        .tasks
+        .iter()
+        .map(|task| task.type_id)
+        .collect::<Vec<_>>();
     let samplers = demo_writer::poserecipe::samplers(&sequence, &dynamic)
         .ok_or_else(|| anyhow::anyhow!("invalid dynamic task values"))?;
     let aim = demo_writer::poserecipe::aim_fields(&sequence, &dynamic)

@@ -8,12 +8,23 @@ use std::env;
 use std::fs;
 use std::path::{Path, PathBuf};
 
+pub mod storage;
+
 #[derive(Debug, Clone)]
 pub struct AppConfig {
     pub paths: PathsConfig,
     pub parser: ParserConfig,
     pub downloader: DownloaderConfig,
     pub batch: BatchConfig,
+    pub upgrader: UpgraderConfig,
+}
+
+#[derive(Debug, Clone, Default)]
+pub struct UpgraderConfig {
+    pub profiles_dir: Option<PathBuf>,
+    pub target_reference: Option<PathBuf>,
+    pub game_dir: Option<PathBuf>,
+    pub workers: usize,
 }
 
 #[derive(Debug, Clone)]
@@ -27,6 +38,7 @@ pub struct PathsConfig {
 pub struct ParserConfig {
     pub process_tick_data: bool,
     pub pad_ticks: i32,
+    pub skip_buy_time: bool,
     pub track_all_players: bool,
     pub aces: bool,
     pub quads: bool,
@@ -52,6 +64,8 @@ pub struct ParserConfig {
     /// Remove a redundant raw .dem only after every requested clip and DuckDB asset row commits;
     /// a .dem.gz or .dem.zst archive sibling is mandatory and is never deleted.
     pub delete_source_after_trim: bool,
+    /// Upgrade pre-AnimGraph2 trimmed DEM clips (< 14155) to protocol 14200 before committing.
+    pub upgrade_trimmed_demos: bool,
 }
 
 #[derive(Debug, Clone)]
@@ -215,6 +229,7 @@ impl AppConfig {
         let legacy_singles = Self::parse_bool(parser_section, "Singles", true)?;
         let legacy_doubles = Self::parse_bool(parser_section, "Doubles", true)?;
         let parser = ParserConfig {
+            skip_buy_time: Self::parse_bool(parser_section, "SkipBuyTime", true)?,
             process_tick_data: Self::parse_bool(parser_section, "process_tick_data", true)?,
             pad_ticks: Self::parse_i32(parser_section, "PadTicks", 0)?,
             track_all_players: Self::parse_bool(parser_section, "TrackAllPlayers", true)?,
@@ -247,6 +262,11 @@ impl AppConfig {
             delete_source_after_trim: Self::parse_bool(
                 parser_section,
                 "DeleteSourceAfterTrim",
+                false,
+            )?,
+            upgrade_trimmed_demos: Self::parse_bool(
+                parser_section,
+                "UpgradeTrimmedDemos",
                 false,
             )?,
         };
@@ -286,11 +306,29 @@ impl AppConfig {
             }
         };
 
+        let upgrader = if let Some(sec) = sections.get("Upgrader") {
+            let opt_path = |key: &str| {
+                sec.get(key)
+                    .map(|v| v.trim())
+                    .filter(|v| !v.is_empty())
+                    .map(PathBuf::from)
+            };
+            UpgraderConfig {
+                profiles_dir: opt_path("ProfilesDir"),
+                target_reference: opt_path("TargetReference"),
+                game_dir: opt_path("GameDir"),
+                workers: Self::parse_usize(sec, "Workers", 0)?,
+            }
+        } else {
+            UpgraderConfig::default()
+        };
+
         Ok(AppConfig {
             paths,
             parser,
             downloader,
             batch,
+            upgrader,
         })
     }
 
@@ -521,5 +559,41 @@ batch_size = 32
         assert!(config.is_trim_collection_type_enabled("ACE"));
         assert!(!config.is_trim_collection_type_enabled("TRIPLE"));
         assert!(config.is_trim_collection_type_enabled("DOUBLE"));
+        assert!(!config.parser.upgrade_trimmed_demos);
+        assert_eq!(config.upgrader.workers, 0);
+    }
+
+    #[test]
+    fn parses_upgrader_section_and_trim_upgrade_flag() {
+        let content = r#"
+[Paths]
+ParserOutput = /tmp
+
+[Parser]
+UpgradeTrimmedDemos = true
+
+[Downloader]
+batch_size = 32
+
+[Upgrader]
+ProfilesDir = D:\demoparser\DemoWriter\tools\upgrader\profiles
+TargetReference = D:\demoparser\DemoWriter\tools\upgrader\profiles\target-reference-14200.dem
+GameDir = D:\CS2\game
+Workers = 8
+"#;
+        let config = AppConfig::parse_ini_content(content).unwrap();
+        assert!(config.parser.upgrade_trimmed_demos);
+        assert_eq!(
+            config.upgrader.profiles_dir.as_deref(),
+            Some(Path::new(r"D:\demoparser\DemoWriter\tools\upgrader\profiles"))
+        );
+        assert_eq!(
+            config.upgrader.target_reference.as_deref(),
+            Some(Path::new(
+                r"D:\demoparser\DemoWriter\tools\upgrader\profiles\target-reference-14200.dem"
+            ))
+        );
+        assert_eq!(config.upgrader.game_dir.as_deref(), Some(Path::new(r"D:\CS2\game")));
+        assert_eq!(config.upgrader.workers, 8);
     }
 }

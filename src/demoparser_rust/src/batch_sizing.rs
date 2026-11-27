@@ -17,7 +17,9 @@ const COMPRESSED_EXPANSION: f64 = 4.0;
 
 /// Parsing allocates on top of the demo bytes (entity state, dataframes, output buffers).
 /// Expressed as a multiple of the decompressed demo size.
-const PARSE_OVERHEAD: f64 = 0.5;
+const TRIM_MEMORY_MULTIPLIER: f64 = 4.0;
+const REPLAY_MEMORY_MULTIPLIER: f64 = 16.0;
+const REPLAY_MINIMUM_BYTES: u64 = 4 * 1024 * 1024 * 1024;
 
 /// A contiguous batch plan plus the decision used to construct it.
 #[derive(Debug, Clone, PartialEq)]
@@ -120,6 +122,10 @@ fn is_compressed(path: &Path) -> bool {
 
 /// Estimated peak memory for one in-flight demo, from its on-disk size.
 pub fn estimate_demo_bytes(path: impl AsRef<Path>) -> Option<u64> {
+    estimate_demo_bytes_for_workload(path.as_ref(), false)
+}
+
+fn estimate_demo_bytes_for_workload(path: &Path, process_replays: bool) -> Option<u64> {
     let path = path.as_ref();
     let meta = std::fs::metadata(path).ok()?;
     let on_disk = meta.len() as f64;
@@ -128,7 +134,12 @@ pub fn estimate_demo_bytes(path: impl AsRef<Path>) -> Option<u64> {
     } else {
         on_disk
     };
-    Some((decompressed * (1.0 + PARSE_OVERHEAD)) as u64)
+    // Discovery retains entity/dataframe state; replay mode also retains all-player tick
+    // data until batch commit. The old 1.5x estimate admitted 16 tournament demos while
+    // their actual resident working set exhausted a 64 GiB machine and caused paging.
+    let multiplier = if process_replays { REPLAY_MEMORY_MULTIPLIER } else { TRIM_MEMORY_MULTIPLIER };
+    let minimum = if process_replays { REPLAY_MINIMUM_BYTES } else { 256 * 1024 * 1024 };
+    Some(((decompressed * multiplier) as u64).max(minimum))
 }
 
 /// Build contiguous batches without changing discovery order.
@@ -142,6 +153,16 @@ pub fn build_batch_plan(
     cpu_threads: usize,
     manual: Option<usize>,
     available_memory: Option<u64>,
+) -> BatchPlan {
+    build_batch_plan_for_workload(entries, cpu_threads, manual, available_memory, false)
+}
+
+pub fn build_batch_plan_for_workload(
+    entries: Vec<PathBuf>,
+    cpu_threads: usize,
+    manual: Option<usize>,
+    available_memory: Option<u64>,
+    process_replays: bool,
 ) -> BatchPlan {
     let cpu_threads = cpu_threads.max(1);
 
@@ -161,16 +182,17 @@ pub fn build_batch_plan(
     }
 
     let Some(available_bytes) = available_memory else {
+        let fallback_threads = if process_replays { 1 } else { cpu_threads.min(2) };
         return BatchPlan {
             batches: entries
-                .chunks(cpu_threads)
+                .chunks(fallback_threads)
                 .map(|chunk| chunk.to_vec())
                 .collect(),
-            reason: BatchPlanReason::MemoryUnknown { cpu_threads },
+            reason: BatchPlanReason::MemoryUnknown { cpu_threads: fallback_threads },
         };
     };
 
-    let estimates: Vec<_> = entries.iter().map(estimate_demo_bytes).collect();
+    let estimates: Vec<_> = entries.iter().map(|path| estimate_demo_bytes_for_workload(path, process_replays)).collect();
     build_auto_batch_plan(entries, cpu_threads, available_bytes, estimates)
 }
 
@@ -418,9 +440,9 @@ mod tests {
     fn compressed_demos_are_estimated_larger_than_their_file_size() {
         let dir = tempfile::tempdir().unwrap();
         let plain = dir.path().join("a.dem");
-        std::fs::write(&plain, vec![0u8; 1024]).unwrap();
+        std::fs::File::create(&plain).unwrap().set_len(128 * MB).unwrap();
         let packed = dir.path().join("b.dem.gz");
-        std::fs::write(&packed, vec![0u8; 1024]).unwrap();
+        std::fs::File::create(&packed).unwrap().set_len(128 * MB).unwrap();
 
         let plain_est = estimate_demo_bytes(&plain).unwrap();
         let packed_est = estimate_demo_bytes(&packed).unwrap();
@@ -429,6 +451,33 @@ mod tests {
             packed_est > plain_est,
             "a compressed demo costs more memory than its on-disk size suggests"
         );
+    }
+
+    #[test]
+    fn replay_workload_does_not_admit_sixteen_small_tournament_demos() {
+        let dir = tempfile::tempdir().unwrap();
+        let entries: Vec<_> = (0..31).map(|i| {
+            let path = dir.path().join(format!("match{i}.dem"));
+            std::fs::File::create(&path).unwrap().set_len(300 * MB).unwrap();
+            path
+        }).collect();
+        let plan = build_batch_plan_for_workload(entries, 16, Some(0), Some(36 * GB), true);
+        assert!(plan.batches.iter().all(|batch| batch.len() <= 4));
+        assert_eq!(plan.batches.iter().map(Vec::len).sum::<usize>(), 31);
+        for batch in &plan.batches {
+            let estimated: u64 = batch.iter().map(|p| estimate_demo_bytes_for_workload(p, true).unwrap()).sum();
+            assert!(estimated <= (36.0 * GB as f64 * MEMORY_HEADROOM) as u64);
+        }
+    }
+
+    #[test]
+    fn replay_minimum_and_unknown_memory_keep_dense_demos_bounded() {
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("short.dem");
+        std::fs::write(&path, [0; 1024]).unwrap();
+        assert_eq!(estimate_demo_bytes_for_workload(&path, true), Some(REPLAY_MINIMUM_BYTES));
+        let plan = build_batch_plan_for_workload(paths(&["a", "b", "c"]), 16, None, None, true);
+        assert!(plan.batches.iter().all(|batch| batch.len() == 1));
     }
 
     #[test]

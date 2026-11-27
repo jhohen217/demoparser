@@ -1,6 +1,6 @@
-//! Read-only, command-order export of one pawn's recorded usercmd window.
-//!
-//! Usage: export_usercmd_window DEMO PAWN FIRST_TICK LAST_TICK [--pawn-handle HANDLE]
+// Read-only, command-order export of one pawn's recorded usercmd window.
+//
+// Usage: export_usercmd_window DEMO PAWN FIRST_TICK LAST_TICK [--pawn-handle HANDLE]
 
 #[path = "../bitwriter.rs"]
 mod bitwriter;
@@ -329,6 +329,7 @@ fn decode(
     last: i32,
     expected_handle: Option<u32>,
     lenient: bool,
+    known_protobuf: bool,
 ) -> Result<Value> {
     if !(0..=ENTITY_INDEX_MASK as i32).contains(&pawn) || first < 0 || first > last {
         bail!("expected pawn in 0..={ENTITY_INDEX_MASK} and 0 <= FIRST_TICK <= LAST_TICK");
@@ -365,7 +366,7 @@ fn decode(
         } else {
             bitwriter::read_messages(CDemoPacket::decode(payload.as_slice())?.data())?
         };
-        for message in messages {
+        for (message_ordinal, message) in messages.into_iter().enumerate() {
             if message.msg_type != SVC_USER_CMDS {
                 continue;
             }
@@ -382,18 +383,9 @@ fn decode(
                     .as_ref()
                     .filter(|bytes| !bytes.is_empty());
                 let baseline_available = baselines.contains_key(&slot);
-                let mut next = if let Some(bytes) = full {
-                    CsgoUserCmdPb::decode(bytes.as_ref()).ok()
-                } else if delta.is_some() {
-                    baselines.get(&slot).cloned()
-                } else {
-                    continue;
-                };
-                if let Some(bytes) = delta {
-                    next = next.as_ref().and_then(|base| {
-                        parser::second_pass::usercmd_delta::apply_delta(base, bytes.as_ref())
-                    });
-                }
+                if full.is_none() && delta.is_none() { continue; }
+                let next = demo_writer::decode_recorded_usercmd(
+                    baselines.get(&slot), full.map(|b| b.as_ref()), delta.map(|b| b.as_ref()));
                 let Some(decoded) = next else {
                     decode_failures += 1;
                     continue;
@@ -414,9 +406,10 @@ fn decode(
                     handle,
                 });
                 seen_ticks.insert(frame.tick());
-                rows.push(json!({
+                let mut row = json!({
                     "demo_tick": frame.tick(),
                     "frame_index": frame.index,
+                    "message_ordinal": message_ordinal,
                     "message_command_index": message_command_index,
                     "player_slot": slot,
                     "pawn": actual_pawn,
@@ -431,11 +424,27 @@ fn decode(
                         "baseline_available": baseline_available,
                     },
                     "usercmd": command_value(&decoded),
-                }));
+                });
+                if known_protobuf {
+                    let encoded = decoded.encode_to_vec();
+                    let roundtrip = CsgoUserCmdPb::decode(encoded.as_slice())
+                        .context("decode re-encoded known usercmd fields")?;
+                    if roundtrip != decoded {
+                        bail!("known usercmd protobuf round trip differs");
+                    }
+                    use std::fmt::Write as _;
+                    let mut encoded_hex = String::with_capacity(encoded.len() * 2);
+                    for byte in encoded {
+                        write!(&mut encoded_hex, "{byte:02x}").expect("write to string");
+                    }
+                    row["reencoded_known_protobuf_hex"] = Value::String(encoded_hex);
+                }
+                rows.push(row);
             }
         }
     }
-    let selection = validate_selection_mode(&selected, pawn, first, last, expected_handle, lenient)?;
+    let selection =
+        validate_selection_mode(&selected, pawn, first, last, expected_handle, lenient)?;
     let event_json = demo_writer::inspect_restore_entity_events(&demo)?;
     let events: Vec<EntityEvent> = serde_json::from_str(&event_json)?;
     let lifecycle = validate_lifecycle(&events, pawn, first, last, selection.handle)?;
@@ -470,12 +479,13 @@ fn decode(
     }))
 }
 
-fn main() -> Result<()> {
+pub(crate) fn main() -> Result<()> {
     let mut args = std::env::args().collect::<Vec<_>>();
     let lenient = args.iter().any(|arg| arg == "--lenient");
-    args.retain(|arg| arg != "--lenient");
+    let known_protobuf = args.iter().any(|arg| arg == "--known-protobuf");
+    args.retain(|arg| arg != "--lenient" && arg != "--known-protobuf");
     if args.len() != 5 && args.len() != 7 {
-        bail!("usage: export_usercmd_window DEMO PAWN FIRST_TICK LAST_TICK [--pawn-handle HANDLE] [--lenient]");
+        bail!("usage: export_usercmd_window DEMO PAWN FIRST_TICK LAST_TICK [--pawn-handle HANDLE] [--lenient] [--known-protobuf]");
     }
     let expected_handle = if args.len() == 7 {
         if args[5] != "--pawn-handle" {
@@ -494,7 +504,15 @@ fn main() -> Result<()> {
     let pawn = args[2].parse().context("pawn index")?;
     let first = args[3].parse().context("first tick")?;
     let last = args[4].parse().context("last tick")?;
-    let result = decode(Path::new(&args[1]), pawn, first, last, expected_handle, lenient)?;
+    let result = decode(
+        Path::new(&args[1]),
+        pawn,
+        first,
+        last,
+        expected_handle,
+        lenient,
+        known_protobuf,
+    )?;
     println!("{}", serde_json::to_string_pretty(&result)?);
     Ok(())
 }
@@ -538,7 +556,11 @@ mod tests {
     #[test]
     fn lenient_mode_reports_gap_and_duplicate() {
         let handle = (51 << 14) | 152;
-        let rows = [command(10, 7, handle), command(10, 7, handle), command(12, 7, handle)];
+        let rows = [
+            command(10, 7, handle),
+            command(10, 7, handle),
+            command(12, 7, handle),
+        ];
         assert!(validate_selection(&rows, 152, 10, 12, None).is_err());
         let summary = validate_selection_mode(&rows, 152, 10, 12, None, true).unwrap();
         assert_eq!(summary.duplicate_ticks, vec![10]);

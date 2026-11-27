@@ -92,6 +92,8 @@ def main():
     a.out.mkdir(exist_ok=False)
     exe = a.build / 'game/bin/win64/cs2.exe'
     config = a.build / 'game/csgo/steam.inf'
+    from ..external_cs2_upgrader_v1 import read_header, recorded_map
+    map_name = recorded_map(read_header(a.demo))
     source_hash = sha(a.demo)
     runtime_hash = sha(exe)
     version = config.read_text()
@@ -107,7 +109,7 @@ def main():
     cursor = console_cursor(console)
     process = None
     sock = None
-    report = dict(source=str(a.demo), source_sha256=source_hash, runtime=str(exe), runtime_sha256=runtime_hash,
+    report = dict(map_name=map_name, source=str(a.demo), source_sha256=source_hash, runtime=str(exe), runtime_sha256=runtime_hash,
                   producer=io.pin(__file__),steam_inf=version,frames_saved=0,dll_injection=False,
                   process_memory_writes=0,engine_function_calls=0,seeks=[],state='starting',alias=str(staged))
     report.update(exact_seeks=a.exact_seeks_only,seeks_only=a.exact_seeks_only)
@@ -158,7 +160,7 @@ def main():
             if not paused and 'SetIgnorePacketsForResourceLoading(true)' in text:
                 send('demo_pause')
                 paused = True
-            if 'Created physics for de_nuke' in text:
+            if re.search(r'Created physics for ' + re.escape(map_name) + r'(?![A-Za-z0-9_/-])', text):
                 send('demo_pause', 'demo_info', 'version')
                 text += read(5)
                 send('demo_pause', 'demo_marktick')

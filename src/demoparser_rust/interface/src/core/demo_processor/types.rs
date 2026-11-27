@@ -49,6 +49,7 @@ pub struct PlayerInfo {
 /// Round info struct
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct RoundInfo {
+    pub next_start_tick: Option<i32>,
     /// Round number
     pub round: i32,
     /// Round start tick

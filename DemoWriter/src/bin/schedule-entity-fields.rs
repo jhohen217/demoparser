@@ -21,6 +21,7 @@ struct WriteRow {
 #[derive(Deserialize)]
 #[serde(tag = "type", content = "value", rename_all = "lowercase")]
 enum Scalar {
+    Bool(bool),
     U32(u32),
     U64(u64),
     I32(i32),
@@ -56,6 +57,7 @@ fn main() -> Result<()> {
             serial: row.serial,
             field_path: row.field_path,
             value: match row.value {
+                Scalar::Bool(value) => demo_writer::ScheduledScalar::Bool(value),
                 Scalar::U32(value) => demo_writer::ScheduledScalar::U32(value),
                 Scalar::U64(value) => demo_writer::ScheduledScalar::U64(value),
                 Scalar::I32(value) => demo_writer::ScheduledScalar::I32(value),
@@ -69,7 +71,9 @@ fn main() -> Result<()> {
         demo_writer::apply_scheduled_entity_writes_create_only(&source, writes)?
     } else {
         demo_writer::apply_scheduled_entity_writes_with_create(
-            &source, writes, allow_create_writes,
+            &source,
+            writes,
+            allow_create_writes,
         )?
     };
     let mut file = std::fs::OpenOptions::new()
@@ -91,11 +95,30 @@ mod tests {
     use super::*;
 
     #[test]
+    fn bool_json_preserves_only_actual_booleans() {
+        for value in [false, true] {
+            let scalar: Scalar = serde_json::from_str(&format!(
+                "{{\"type\":\"bool\",\"value\":{value}}}"
+            )).unwrap();
+            assert!(matches!(scalar, Scalar::Bool(actual) if actual == value));
+        }
+    }
+
+    #[test]
+    fn bool_json_rejects_numeric_string_and_null_values() {
+        for value in ["0", "1", "-1", "0.0", "1.0", "\"true\"", "\"false\"", "null", "{}", "[]"] {
+            assert!(serde_json::from_str::<Scalar>(&format!(
+                "{{\"type\":\"bool\",\"value\":{value}}}"
+            )).is_err());
+        }
+    }
+
+    #[test]
     fn time_ticks_json_preserves_u32_wire_values() {
         for value in [0, 23356, 114171, u32::MAX] {
-            let scalar: Scalar = serde_json::from_str(&format!(
-                "{{\"type\":\"timeticks\",\"value\":{value}}}"))
-                .unwrap();
+            let scalar: Scalar =
+                serde_json::from_str(&format!("{{\"type\":\"timeticks\",\"value\":{value}}}"))
+                    .unwrap();
             assert!(matches!(scalar, Scalar::TimeTicks(actual) if actual == value));
         }
     }
@@ -104,8 +127,9 @@ mod tests {
     fn time_ticks_json_rejects_non_u32_values() {
         for value in ["-1", "4294967296", "true", "23356.0", "\"23356\"", "null"] {
             assert!(serde_json::from_str::<Scalar>(&format!(
-                "{{\"type\":\"timeticks\",\"value\":{value}}}"))
-                .is_err());
+                "{{\"type\":\"timeticks\",\"value\":{value}}}"
+            ))
+            .is_err());
         }
     }
 }

@@ -9,6 +9,9 @@ use crate::models::kill::Kill;
 use crate::utils::calculations::{calculate_radius, calculate_total_distance};
 use std::collections::HashMap;
 
+/// Increment when discovery adds collections that older catalogs may omit.
+pub const COLLECTION_DISCOVERY_VERSION: i64 = 2;
+
 /// Tick processor for processing ticks and creating collections
 pub struct TickProcessor {
     /// Demo info
@@ -46,11 +49,8 @@ mod tests {
         }
     }
 
-    #[test]
-    fn collection_keeps_the_kills_event_time_side_not_the_terminal_roster() {
-        // This is the hand-off contract from death_parser: an early-half kill
-        // says T/CT even though the final roster is CT/T after halftime.
-        let kill = Kill {
+    fn kill() -> Kill {
+        Kill {
             tick: 100,
             killer_name: "killer".into(),
             killer_steamid: "1".into(),
@@ -74,6 +74,10 @@ mod tests {
             attacker_blind: false,
             thru_smoke: false,
             no_scope: false,
+            attacker_airborne: None,
+            victim_airborne: None,
+            penetration_count: None,
+            modifier_known_flags: 0,
             round: 1,
             round_start_tick: 0,
             round_end_tick: 200,
@@ -83,7 +87,14 @@ mod tests {
             killer_index: 4,
             victim_index: 5,
             killer_is_controlling_bot: false,
-        };
+        }
+    }
+
+    #[test]
+    fn collection_keeps_the_kills_event_time_side_not_the_terminal_roster() {
+        // This is the hand-off contract from death_parser: an early-half kill
+        // says T/CT even though the final roster is CT/T after halftime.
+        let kill = kill();
         let terminal_roster = vec![
             PlayerInfo {
                 index: 4,
@@ -99,6 +110,7 @@ mod tests {
             },
         ];
         let rounds = vec![RoundInfo {
+            next_start_tick: None,
             round: 1,
             start_tick: 0,
             end_tick: 200,
@@ -126,6 +138,34 @@ mod tests {
         let collection = &processor.get_collections()[0];
         assert_eq!(collection.killer_team, "T");
         assert_eq!(collection.victim_team, "CT");
+    }
+
+    #[test]
+    fn discovers_singles_and_separate_tick_doubles_without_renumbering_existing_collections() {
+        let mut events = Vec::new();
+        for (round, ticks) in [(1, vec![100]), (2, vec![110, 150]), (3, vec![120, 140, 160])] {
+            for (index, tick) in ticks.into_iter().enumerate() {
+                let mut row = kill();
+                row.round = round;
+                row.tick = tick;
+                row.victim_name = format!("victim_{index}");
+                row.victim_steamid = format!("{}", index + 2);
+                events.push(GameEvent::Kill(row));
+            }
+        }
+        let rounds = (1..=3).map(|round| RoundInfo {
+            next_start_tick: None, round, start_tick: 0, end_tick: 200,
+            freeze_end: 10, winner: "T".into(), win_reason: String::new(),
+        }).collect();
+        let mut processor = TickProcessor::new(demo_info(), vec![], rounds, events);
+        processor.process_events();
+        processor.create_collections();
+        let rows = processor.get_collections();
+        assert_eq!(rows.len(), 3);
+        assert_eq!((rows[0].collection_type.as_str(), rows[0].collection_num), ("TRIPLE", 1));
+        assert_eq!((rows[1].collection_type.as_str(), rows[1].collection_num), ("SINGLE", 2));
+        assert_eq!((rows[2].collection_type.as_str(), rows[2].collection_num), ("DOUBLE", 3));
+        assert_eq!(rows[2].kill_ticks, vec![110, 150]);
     }
 }
 
@@ -296,6 +336,13 @@ impl TickProcessor {
             a.0.cmp(&b.0)
         });
 
+        // Keep the IDs of previously discoverable collections stable when adding the
+        // formerly omitted singles and separate-tick doubles to an existing catalog.
+        sorted_keys.sort_by_key(|key| {
+            let kills = &killer_round_kills[key];
+            !(kills.len() >= 3 || (kills.len() == 2 && kills[0].tick == kills[1].tick))
+        });
+
         // Process kills in sorted order
         for key in sorted_keys {
             let kills = killer_round_kills.get(&key).unwrap().clone();
@@ -318,29 +365,11 @@ impl TickProcessor {
             let mut sorted_kills = kills.clone();
             sorted_kills.sort_by_key(|kill| kill.tick);
 
-            // Check for multi-kills (3+ kills on same tick) or double-kills (2 kills on same tick)
-            let tick_counts =
-                sorted_kills
-                    .iter()
-                    .fold(std::collections::HashMap::new(), |mut acc, kill| {
-                        *acc.entry(kill.tick).or_insert(0) += 1;
-                        acc
-                    });
-            let has_multi = tick_counts.values().any(|&count| count >= 3);
-            let has_double = tick_counts.values().any(|&count| count == 2);
-
-            // Process only if:
-            // 1. It's a multi-kill (3+ kills on same tick)
-            // 2. It's a double-kill (2 kills on same tick)
-            // 3. It has 3+ kills (TRIPLE, QUAD, ACE)
-            // 4. It's a single kill that might pass the filter
-            if has_multi || has_double || sorted_kills.len() >= 3 || sorted_kills.len() == 1 {
-                if let Some(collection) =
-                    self.create_collection(&sorted_kills, &round_info, collection_num)
-                {
-                    new_collections.push(collection);
-                    collection_num += 1;
-                }
+            if let Some(collection) =
+                self.create_collection(&sorted_kills, &round_info, collection_num)
+            {
+                new_collections.push(collection);
+                collection_num += 1;
             }
         }
 
@@ -555,14 +584,7 @@ impl TickProcessor {
 
     /// Check if a sequence of kills is a single-kill
     fn is_single_kill_sequence(&self, kills: &[&Kill]) -> bool {
-        // Need exactly 1 kill
-        if kills.len() != 1 {
-            return false;
-        }
-
-        // In Python, they use a custom filter defined in single_filter.py
-        // which always returns false, so we'll do the same
-        false
+        kills.len() == 1
     }
 
     /// Check if a sequence of kills is a triple-kill (exactly 3 kills in a round)

@@ -1,9 +1,10 @@
 //! S2R binary output writer for CS2 demo tick-by-tick data
 //!
-//! Writes per-collection replay data in the `.s2r` (S2 Replay) flat binary
+//! Writes shared round or explicitly padded collection replay data in the `.s2r` flat binary
 //! format, designed for fast seekable loading in the S2DVRMod s&box editor.
 //!
-//! ## File Layout (little-endian, v11)
+//! ## File Layout (little-endian, v18)
+//! v18 adds opaque networked AG2 recipe snapshots in S2EX tag 15/schema 1.
 //!
 //! ```text
 //! [Header          – 64 bytes]
@@ -23,7 +24,7 @@
 //!
 //! ```text
 //! magic:           [u8; 4]  (offset  0)  "S2RF"
-//! version:         u16      (offset  4)  = 11 (see S2R_VERSION)
+//! version:         u16      (offset  4)  = 17 (see S2R_VERSION)
 //! player_count:    u8       (offset  6)
 //! _pad:            u8       (offset  7)
 //! tick_count:      u32      (offset  8)  total ticks in range (for reference)
@@ -95,18 +96,20 @@
 //! ```
 
 use super::data_types::{
-    GloveCosmeticObservation, StickerObservation, TickRecord, WeaponCosmeticObservation,
+    GloveCosmeticObservation, KeychainObservation, StickerObservation, TickRecord,
+    WeaponCosmeticObservation,
 };
 use super::grenade_processor::{GrenadeStats, GrenadeTrajectory, UtilityThrown, WeaponFireEvent};
 use super::kill_collection_parser::{Collection, KillCollectionData};
 use anyhow::{anyhow, Result};
 use parser::second_pass::audio::{AudioEvent, AudioEventOrder, AudioEventPayload, SvcSoundEntry};
 use parser::second_pass::game_events::GameEvent;
+use parser::second_pass::kill_modifiers::{KillModifiers, ATTACKER_AIRBORNE, VICTIM_AIRBORNE};
 use parser::second_pass::parser_settings::WeaponEntitySnapshot;
 use parser::second_pass::smoke_voxels::SmokeVoxelTrack;
 use parser::second_pass::variants::Variant;
 use serde::Serialize;
-use std::collections::{BTreeMap, HashMap};
+use std::collections::{BTreeMap, BTreeSet, HashMap};
 use std::fs::File;
 use std::io::{BufWriter, Write};
 use std::path::Path;
@@ -119,7 +122,13 @@ const S2R_MAGIC: &[u8; 4] = b"S2RF";
 // v11 deliberately keeps the v10 byte layout. It is a metadata semantics revision: collection
 // killer/victim indexes now address the deterministic SteamID-sorted player table instead of
 // parser entity indexes, which are unstable when the same round is parsed from a trimmed clip.
-pub const S2R_VERSION: u16 = 11;
+// v13 fills kill modifiers and repurposes their three padding bytes for a known
+// mask and penetration count. Tag 9 adds eye-position and timed player states.
+// v18 adds opaque networked AG2 recipe snapshots in S2EX tag 15.
+pub const S2R_VERSION: u16 = 18;
+// Deployment invariant: the tolerant C# reader accepting schema 1 | 2 must land before any
+// production binary that emits this schema. An older all-or-nothing reader drops every finish.
+pub const COSMETIC_SCHEMA_VERSION: u32 = 2;
 const S2R_V6_VERSION: u16 = 6;
 const S2R_V8_VERSION: u16 = 8;
 
@@ -145,6 +154,18 @@ const EXT_RAGDOLL_IMPACTS: u16 = 5;
 const EXT_BULLET_IMPACTS: u16 = 6;
 const EXT_GRENADE_DETONATIONS: u16 = 7;
 const EXT_FIRE_BULLETS_INPUTS: u16 = 8;
+const EXT_PLAYER_STATES: u16 = 9;
+const EXT_WORLD_ENTITIES: u16 = 13;
+const EXT_DEATH_INPUT_PROVENANCE: u16 = 14;
+const EXT_AG2_RECIPES: u16 = 15;
+const EXT_MODEL_TRANSFORMS: u16 = 16;
+const EXT_ANIM_CONTEXT: u16 = 17;
+/// Bytes per world-entity row. See `encode_world_entities`.
+const WORLD_ENTITY_ROW_SIZE: usize = 56;
+/// How far a spawn origin may differ before it is treated as a different entity. Network
+/// quantisation of an authored origin was at most 0.018 units across the audited de_nuke match,
+/// and the closest pair of authored world entities on that map is 82 units apart.
+const WORLD_ENTITY_ORIGIN_EPSILON: f32 = 0.1;
 const AUDIO_EVENT_HEADER_SIZE: usize = 8;
 const AUDIO_COMMON_SIZE: usize = 16;
 #[allow(dead_code)]
@@ -172,12 +193,15 @@ fn encode_scaled_i16(val: f32, scale: f32) -> i16 {
 
 // ─── Internal structures ──────────────────────────────────────────────────────
 
+#[derive(Default)]
 struct KillEvent {
     tick: i32,
     killer_idx: u8,
     victim_idx: u8,
     weapon_id: u16,
     kill_flags: u8, // bit 0=headshot, 1=thru_smoke, 2=no_scope, 3=attacker_blind, 4=penetrated
+    known_flags: u8, // same bits; bit5=attacker airborne, bit6=victim airborne
+    penetrated: Option<u32>,
 }
 
 // ─── v6 cosmetic catalog ────────────────────────────────────────────────────
@@ -215,6 +239,8 @@ struct WeaponCosmeticSignature {
     custom_name: Option<String>,
     #[serde(skip_serializing_if = "Vec::is_empty")]
     stickers: Vec<StickerSignature>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    keychain: Option<KeychainSignature>,
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -234,13 +260,39 @@ struct GloveCosmeticSignature {
 
 #[derive(Debug, Clone, Serialize)]
 struct StickerSignature {
+    slot: u32,
     sticker_id: u32,
     #[serde(skip_serializing_if = "Option::is_none")]
     wear: Option<f32>,
     #[serde(skip_serializing_if = "Option::is_none")]
-    x: Option<f32>,
+    scale: Option<f32>,
     #[serde(skip_serializing_if = "Option::is_none")]
-    y: Option<f32>,
+    rotation: Option<f32>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    offset_x: Option<f32>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    offset_y: Option<f32>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    schema: Option<u32>,
+}
+
+#[derive(Debug, Clone, Serialize)]
+struct KeychainSignature {
+    keychain_id: u32,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    offset_x: Option<f32>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    offset_y: Option<f32>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    offset_z: Option<f32>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    seed: Option<u32>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    highlight: Option<u32>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    sticker_id: Option<u32>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    display_case_keychain_id: Option<u32>,
 }
 
 /// Hashable, finite-only canonical form.  Float bits preserve an observed
@@ -258,6 +310,7 @@ struct WeaponCosmeticKey {
     stattrak: Option<i32>,
     custom_name: Option<String>,
     stickers: Vec<StickerKey>,
+    keychain: Option<KeychainKey>,
 }
 
 #[derive(Debug, Clone, Hash, PartialEq, Eq)]
@@ -272,10 +325,26 @@ struct GloveCosmeticKey {
 
 #[derive(Debug, Clone, Hash, PartialEq, Eq)]
 struct StickerKey {
+    slot: u32,
     sticker_id: u32,
     wear_bits: Option<u32>,
-    x_bits: Option<u32>,
-    y_bits: Option<u32>,
+    scale_bits: Option<u32>,
+    rotation_bits: Option<u32>,
+    offset_x_bits: Option<u32>,
+    offset_y_bits: Option<u32>,
+    schema: Option<u32>,
+}
+
+#[derive(Debug, Clone, Hash, PartialEq, Eq)]
+struct KeychainKey {
+    keychain_id: u32,
+    offset_x_bits: Option<u32>,
+    offset_y_bits: Option<u32>,
+    offset_z_bits: Option<u32>,
+    seed: Option<u32>,
+    highlight: Option<u32>,
+    sticker_id: Option<u32>,
+    display_case_keychain_id: Option<u32>,
 }
 
 struct CosmeticCatalog {
@@ -329,7 +398,7 @@ impl CosmeticCatalog {
 
     fn metadata(&self) -> CosmeticMetadata {
         CosmeticMetadata {
-            schema_version: 1,
+            schema_version: COSMETIC_SCHEMA_VERSION,
             unknown_index: 0,
             weapon_signatures: self.weapon_signatures.clone(),
             glove_signatures: self.glove_signatures.clone(),
@@ -376,6 +445,35 @@ impl CosmeticCatalog {
 }
 
 fn weapon_snapshot_cosmetic(snapshot: &WeaponEntitySnapshot) -> Option<WeaponCosmeticObservation> {
+    let attribute = |definition| {
+        snapshot.econ_attributes.iter().find_map(|attribute| {
+            (attribute.definition_index == definition).then_some(&attribute.raw_value)
+        })
+    };
+    let raw_u32 = |value: &Variant| match value {
+        Variant::U32(value) => Some(*value),
+        Variant::I32(value) if *value >= 0 => Some(*value as u32),
+        Variant::F32(value) => Some(value.to_bits()),
+        _ => None,
+    };
+    let attribute_f32 = |definition| match attribute(definition) {
+        Some(Variant::F32(value)) if value.is_finite() => Some(*value),
+        Some(Variant::U32(value)) => Some(f32::from_bits(*value)).filter(|value| value.is_finite()),
+        _ => None,
+    };
+    let attribute_raw_u32 = |definition| attribute(definition).and_then(raw_u32);
+    let keychain = attribute_raw_u32(299)
+        .filter(|id| *id != 0)
+        .map(|keychain_id| KeychainObservation {
+            keychain_id,
+            offset_x: attribute_f32(300),
+            offset_y: attribute_f32(301),
+            offset_z: attribute_f32(302),
+            seed: attribute_raw_u32(306),
+            highlight: attribute_raw_u32(314),
+            sticker_id: attribute_raw_u32(321),
+            display_case_keychain_id: attribute_raw_u32(322),
+        });
     Some(WeaponCosmeticObservation {
         item_definition_index: u16::try_from(snapshot.item_definition_index?).ok(),
         item_id: match (snapshot.item_id_high, snapshot.item_id_low) {
@@ -393,11 +491,16 @@ fn weapon_snapshot_cosmetic(snapshot: &WeaponEntitySnapshot) -> Option<WeaponCos
             .iter()
             .map(|sticker| StickerObservation {
                 sticker_id: sticker.id,
-                wear: sticker.wear.is_finite().then_some(sticker.wear),
-                x: sticker.x.is_finite().then_some(sticker.x),
-                y: sticker.y.is_finite().then_some(sticker.y),
+                wear: finite(sticker.wear),
+                slot: Some(sticker.slot),
+                scale: finite(sticker.scale),
+                rotation: finite(sticker.rotation),
+                offset_x: finite(sticker.offset_x),
+                offset_y: finite(sticker.offset_y),
+                schema: sticker.schema,
             })
             .collect(),
+        keychain,
     })
 }
 
@@ -415,16 +518,45 @@ fn normalized_name(value: &Option<String>) -> Option<String> {
 fn sticker_key(sticker: &StickerObservation) -> Option<StickerKey> {
     // CS2 item schema uses a positive sticker kit ID.  Ignore default/missing
     // rows instead of inventing a sticker with ID 0.
+    let slot = sticker.slot?;
     (sticker.sticker_id != 0).then(|| StickerKey {
+        slot,
         sticker_id: sticker.sticker_id,
         wear_bits: finite(sticker.wear).map(f32::to_bits),
-        x_bits: finite(sticker.x).map(f32::to_bits),
-        y_bits: finite(sticker.y).map(f32::to_bits),
+        scale_bits: finite(sticker.scale).map(f32::to_bits),
+        rotation_bits: finite(sticker.rotation).map(f32::to_bits),
+        offset_x_bits: finite(sticker.offset_x).map(f32::to_bits),
+        offset_y_bits: finite(sticker.offset_y).map(f32::to_bits),
+        schema: sticker.schema,
+    })
+}
+
+fn keychain_key(keychain: &KeychainObservation) -> Option<KeychainKey> {
+    (keychain.keychain_id != 0).then(|| KeychainKey {
+        keychain_id: keychain.keychain_id,
+        offset_x_bits: finite(keychain.offset_x).map(f32::to_bits),
+        offset_y_bits: finite(keychain.offset_y).map(f32::to_bits),
+        offset_z_bits: finite(keychain.offset_z).map(f32::to_bits),
+        seed: keychain.seed,
+        highlight: keychain.highlight,
+        sticker_id: keychain.sticker_id,
+        display_case_keychain_id: keychain.display_case_keychain_id,
     })
 }
 
 fn weapon_key(observation: Option<&WeaponCosmeticObservation>) -> Option<WeaponCosmeticKey> {
     let observation = observation?;
+    let mut stickers = observation
+        .stickers
+        .iter()
+        .filter_map(sticker_key)
+        .collect::<Vec<_>>();
+    stickers.sort_by_key(|sticker| sticker.slot);
+    if stickers.iter().any(|sticker| sticker.slot >= 6)
+        || stickers.windows(2).any(|pair| pair[0].slot == pair[1].slot)
+    {
+        return None;
+    }
     // Both fields must be explicitly observed.  Paint kit zero is accepted if
     // it was observed; `None` is the only missing/unknown representation.
     Some(WeaponCosmeticKey {
@@ -436,11 +568,8 @@ fn weapon_key(observation: Option<&WeaponCosmeticObservation>) -> Option<WeaponC
         quality: observation.quality,
         stattrak: observation.stattrak,
         custom_name: normalized_name(&observation.custom_name),
-        stickers: observation
-            .stickers
-            .iter()
-            .filter_map(sticker_key)
-            .collect(),
+        stickers,
+        keychain: observation.keychain.as_ref().and_then(keychain_key),
     })
 }
 
@@ -473,10 +602,24 @@ fn weapon_signature(index: u32, key: &WeaponCosmeticKey) -> WeaponCosmeticSignat
             .map(|sticker| StickerSignature {
                 sticker_id: sticker.sticker_id,
                 wear: sticker.wear_bits.map(f32::from_bits),
-                x: sticker.x_bits.map(f32::from_bits),
-                y: sticker.y_bits.map(f32::from_bits),
+                slot: sticker.slot,
+                scale: sticker.scale_bits.map(f32::from_bits),
+                rotation: sticker.rotation_bits.map(f32::from_bits),
+                offset_x: sticker.offset_x_bits.map(f32::from_bits),
+                offset_y: sticker.offset_y_bits.map(f32::from_bits),
+                schema: sticker.schema,
             })
             .collect(),
+        keychain: key.keychain.as_ref().map(|keychain| KeychainSignature {
+            keychain_id: keychain.keychain_id,
+            offset_x: keychain.offset_x_bits.map(f32::from_bits),
+            offset_y: keychain.offset_y_bits.map(f32::from_bits),
+            offset_z: keychain.offset_z_bits.map(f32::from_bits),
+            seed: keychain.seed,
+            highlight: keychain.highlight,
+            sticker_id: keychain.sticker_id,
+            display_case_keychain_id: keychain.display_case_keychain_id,
+        }),
     }
 }
 
@@ -636,6 +779,58 @@ fn stable_collection_player_indices(
 
 // ─── Kill events builder ──────────────────────────────────────────────────────
 
+/// Preserve all deaths, including other killers and world/unresolved attackers.
+fn build_round_kill_events(events: &[GameEvent], players: &HashMap<u64, usize>, first: i32, last: i32) -> Vec<KillEvent> {
+    events.iter().filter(|e| e.name == "player_death" && e.tick >= first && e.tick <= last).map(|e| {
+        let index = |field| {
+            let sid = match game_event_field(e, field) {
+                Some(Variant::String(s)) => s.parse::<u64>().ok(),
+                Some(Variant::U64(s)) => Some(*s), _ => None,
+            };
+            sid.and_then(|s| players.get(&s).copied()).unwrap_or(255) as u8
+        };
+        let weapon_id = match game_event_field(e, "weapon") {
+            Some(Variant::String(s)) => map_weapon_name_to_id(s), _ => 0,
+        };
+        let modifiers = KillModifiers::from_event(e);
+        KillEvent { tick: e.tick, killer_idx: index("attacker_steamid"), victim_idx: index("user_steamid"),
+            weapon_id, kill_flags: modifiers.flags, known_flags: modifiers.known,
+            penetrated: modifiers.penetrated }
+    }).collect()
+}
+
+/// Join collection rows to authoritative deaths by tick AND both identities.
+/// Airborne means at the kill tick; it is not an inferred jump-shot classification.
+fn enrich_kill_events(
+    kills: &mut [KillEvent], events: &[GameEvent], players: &HashMap<u64, usize>,
+    records: &HashMap<u64, Vec<TickRecord>>,
+) {
+    let deaths = build_round_kill_events(events, players, i32::MIN, i32::MAX);
+    let deaths: HashMap<_, _> = deaths.iter()
+        .map(|e| ((e.tick, e.killer_idx, e.victim_idx), e)).collect();
+    let by_index: HashMap<_, _> = players.iter().map(|(sid, idx)| (*idx as u8, *sid)).collect();
+    for kill in kills {
+        if let Some(death) = deaths.get(&(kill.tick, kill.killer_idx, kill.victim_idx)) {
+            kill.kill_flags = death.kill_flags;
+            kill.known_flags = death.known_flags;
+            kill.penetrated = death.penetrated;
+        }
+        let mut modifiers = KillModifiers {
+            flags: kill.kill_flags, known: kill.known_flags, penetrated: kill.penetrated,
+        };
+        for (index, bit) in [(kill.killer_idx, ATTACKER_AIRBORNE), (kill.victim_idx, VICTIM_AIRBORNE)] {
+            if modifiers.known & bit != 0 || index == 255 { continue; }
+            let observation = by_index.get(&index).and_then(|sid| records.get(sid))
+                .and_then(|rows| rows.iter().filter(|r| r.alive > 0 && r.tick <= kill.tick
+                    && i64::from(kill.tick) - i64::from(r.tick) <= 1).max_by_key(|r| r.tick))
+                .and_then(|row| row.state.airborne);
+            modifiers.set(bit, observation);
+        }
+        kill.kill_flags = modifiers.flags;
+        kill.known_flags = modifiers.known;
+    }
+}
+
 fn build_kill_events(
     collection: &Collection,
     collection_data: &KillCollectionData,
@@ -663,6 +858,7 @@ fn build_kill_events(
                     victim_idx,
                     weapon_id: d.player_weapon_id as u16,
                     kill_flags: 0,
+                    ..Default::default()
                 }
             })
             .collect();
@@ -695,6 +891,7 @@ fn build_kill_events(
                 .unwrap_or(255) as u8,
             weapon_id: weapons.get(i).copied().unwrap_or(0),
             kill_flags: 0,
+            ..Default::default()
         })
         .collect()
 }
@@ -801,7 +998,6 @@ fn build_meta_json(
         "weapon_switch_ticks":      weapon_switch_ticks,
         "padding":                  padding_value,
         "ticks_tracked":            collection.tick_duration,
-        "game_start_offset":        collection_data.demo_info.game_start_offset,
         "parsed":                   1u32,
         "hits":                     grenade_stats.hits,
         "misses":                   grenade_stats.misses,
@@ -818,7 +1014,6 @@ fn build_meta_json(
     // also makes it clear that cosmetics is an object/arrays, not an encoded
     // JSON string in metadata.
     meta["cosmetics"] = serde_json::to_value(cosmetic_catalog.metadata())?;
-
     Ok(serde_json::to_string(&meta)?)
 }
 
@@ -1383,6 +1578,7 @@ fn authority_weapon_lifetimes<'a>(
 fn encode_agent_lives(
     sorted_steamids: &[u64],
     grouped_records: &HashMap<u64, Vec<TickRecord>>,
+    ag2_recipes: &[parser::second_pass::ag2_recipes::Ag2RecipeSnapshot],
     max_tick: i32,
 ) -> Result<(Vec<u8>, u32)> {
     #[derive(Clone, Copy)]
@@ -1392,7 +1588,22 @@ fn encode_agent_lives(
         start: i32,
         end: i32,
         pawn: Option<u32>,
+        serial: Option<u32>,
         agent: Option<u32>,
+    }
+    // Trimmed donor clips sometimes retain one live player but omit the controller's pawn
+    // handle from the dense player rows. Fill that gap only when the entire observed interval
+    // identifies exactly one player pawn (entity index AND lifecycle serial). In a normal
+    // multi-player demo, or where multiple AG2 pawn identities are present, leave it unknown.
+    let ag2_identities: BTreeSet<(u32, u32)> = ag2_recipes.iter()
+        .map(|row| (row.entity_id, row.entity_serial)).collect();
+    let unique_ag2_identity = (ag2_identities.len() == 1)
+        .then(|| *ag2_identities.iter().next().unwrap());
+    let mut live_players_at_tick: HashMap<i32, usize> = HashMap::new();
+    for rows in grouped_records.values() {
+        for row in rows.iter().filter(|row| row.alive > 0) {
+            *live_players_at_tick.entry(row.tick).or_default() += 1;
+        }
     }
     let mut lives = Vec::new();
     for (player, steamid) in sorted_steamids.iter().enumerate() {
@@ -1408,9 +1619,20 @@ fn encode_agent_lives(
                 }
                 continue;
             }
+            let inferred_identity = (live_players_at_tick.get(&row.tick) == Some(&1))
+                .then_some(unique_ag2_identity).flatten();
+            let pawn = row.pawn_entity_id.or(inferred_identity.map(|identity| identity.0));
+            let serial = pawn.and_then(|entity_id| {
+                let mut serials = ag2_identities.iter()
+                    .filter(|(candidate, _)| *candidate == entity_id)
+                    .map(|(_, serial)| *serial);
+                let serial = serials.next()?;
+                serials.next().is_none().then_some(serial)
+            });
             let changed = current
                 .map(|life| {
-                    life.pawn != row.pawn_entity_id || life.agent != row.agent_definition_index
+                    life.pawn != pawn || life.agent != row.agent_definition_index
+                        || matches!((life.serial, serial), (Some(old), Some(new)) if old != new)
                 })
                 .unwrap_or(true);
             if changed {
@@ -1423,7 +1645,8 @@ fn encode_agent_lives(
                     ordinal,
                     start: row.tick,
                     end: max_tick.saturating_add(1),
-                    pawn: row.pawn_entity_id,
+                    pawn,
+                    serial,
                     agent: row.agent_definition_index,
                 });
                 ordinal = ordinal.saturating_add(1);
@@ -1444,7 +1667,7 @@ fn encode_agent_lives(
         bytes.extend_from_slice(&life.end.to_le_bytes());
         bytes.extend_from_slice(&life.pawn.unwrap_or(u32::MAX).to_le_bytes());
         bytes.extend_from_slice(&life.agent.unwrap_or(u32::MAX).to_le_bytes());
-        bytes.extend_from_slice(&u32::MAX.to_le_bytes()); // pawn serial not exposed by the player row
+        bytes.extend_from_slice(&life.serial.unwrap_or(u32::MAX).to_le_bytes());
     }
     Ok((bytes, count))
 }
@@ -1667,6 +1890,24 @@ fn encode_world_weapon_deltas(lifetimes: &[WeaponLifetime<'_>]) -> Result<(Vec<u
 /// Encode the authoritative fatal-hit data carried by the victim pawn. The
 /// death marker may trail the game event by a tick, but consumers join this
 /// section to kill events, so the serialized key remains the kill-event tick.
+fn selected_dead_ragdoll_record(
+    player_records: &[TickRecord],
+    kill_tick: i32,
+) -> Option<&TickRecord> {
+    let sample_end_tick = kill_tick.saturating_add(2);
+    player_records
+        .iter()
+        .filter(|record| {
+            record.alive == 0
+                && record.tick >= kill_tick
+                && record.tick <= sample_end_tick
+                && (record.ragdoll_damage_bone.is_some()
+                    || record.ragdoll_damage_position.is_some()
+                    || record.ragdoll_damage_force.is_some())
+        })
+        .min_by_key(|record| record.tick)
+}
+
 fn encode_ragdoll_impacts(
     sorted_steamids: &[u64],
     grouped_records: &HashMap<u64, Vec<TickRecord>>,
@@ -1682,19 +1923,7 @@ fn encode_ragdoll_impacts(
         let Some(player_records) = grouped_records.get(&steamid) else {
             continue;
         };
-        let sample_end_tick = kill.tick.saturating_add(2);
-        let Some(sample) = player_records
-            .iter()
-            .filter(|record| {
-                record.alive == 0
-                    && record.tick >= kill.tick
-                    && record.tick <= sample_end_tick
-                    && (record.ragdoll_damage_bone.is_some()
-                        || record.ragdoll_damage_position.is_some()
-                        || record.ragdoll_damage_force.is_some())
-            })
-            .min_by_key(|record| record.tick)
-        else {
+        let Some(sample) = selected_dead_ragdoll_record(player_records, kill.tick) else {
             continue;
         };
 
@@ -1738,6 +1967,49 @@ fn encode_ragdoll_impacts(
     let mut bytes = Vec::with_capacity(4 + records.len());
     bytes.extend_from_slice(&count.to_le_bytes());
     bytes.extend_from_slice(&records);
+    Ok((bytes, count))
+}
+
+/// Preserve the selected dead-row tick and nullable server origin as diagnostic provenance.
+/// The selection policy intentionally matches `encode_ragdoll_impacts`; this lane is not wired
+/// into replay ragdoll construction or physics.
+fn encode_death_input_provenance(
+    sorted_steamids: &[u64],
+    grouped_records: &HashMap<u64, Vec<TickRecord>>,
+    kill_events: &[KillEvent],
+) -> Result<(Vec<u8>, u32)> {
+    const ROW_SIZE: usize = 24;
+    let mut rows = Vec::new();
+
+    for kill in kill_events {
+        let Some(&steamid) = sorted_steamids.get(kill.victim_idx as usize) else {
+            continue;
+        };
+        let Some(player_records) = grouped_records.get(&steamid) else {
+            continue;
+        };
+        let Some(sample) = selected_dead_ragdoll_record(player_records, kill.tick) else {
+            continue;
+        };
+        let origin = sample
+            .ragdoll_server_origin
+            .filter(|value| value.iter().all(|component| component.is_finite()));
+
+        rows.extend_from_slice(&kill.tick.to_le_bytes());
+        rows.extend_from_slice(&sample.tick.to_le_bytes());
+        rows.push(kill.victim_idx);
+        rows.push(u8::from(origin.is_some()));
+        rows.extend_from_slice(&0u16.to_le_bytes());
+        for value in origin.unwrap_or([0.0; 3]) {
+            rows.extend_from_slice(&value.to_le_bytes());
+        }
+        debug_assert_eq!(rows.len() % ROW_SIZE, 0);
+    }
+
+    let count = u32::try_from(rows.len() / ROW_SIZE)?;
+    let mut bytes = Vec::with_capacity(4 + rows.len());
+    bytes.extend_from_slice(&count.to_le_bytes());
+    bytes.extend_from_slice(&rows);
     Ok((bytes, count))
 }
 
@@ -2061,10 +2333,8 @@ fn encode_extension_block(sections: &[(u16, u16, Vec<u8>, u32)]) -> Result<Vec<u
     Ok(bytes)
 }
 
-/// Write a `.s2r` file from parsed tick data alongside the NPZ file.
-///
-/// The output path should use the same naming convention as the NPZ file,
-/// just with `.s2r` extension instead of `.npz`.
+/// Compatibility entry point for collection-scoped fixtures and consumers.
+/// Production full-round output uses `write_replay_s2r` with shared_round=true.
 pub fn write_collection_s2r(
     output_path: &Path,
     grouped_records: &HashMap<u64, Vec<TickRecord>>,
@@ -2080,6 +2350,429 @@ pub fn write_collection_s2r(
     smoke_voxels: &[SmokeVoxelTrack],
     weapon_entities: &[WeaponEntitySnapshot],
     game_events: &[GameEvent],
+    skip_buy_time: bool,
+    playback_range: Option<(i32, i32)>,
+) -> Result<()> {
+    write_replay_s2r(output_path, grouped_records, collection, collection_data, utility_thrown, grenade_trajectories, weapon_fire_events, grenade_stats, weapon_switch_ticks, pad_ticks, audio_events, smoke_voxels, weapon_entities, game_events, skip_buy_time, playback_range, false, &[], None, &[], &[], &[], &[])
+}
+
+// Retain full history only for lives intersecting the window. Patch ignition age
+// can precede min_tick; EOF is not removal and must not impose an invented cap.
+fn inferno_rows_for_window(
+    rows: &[parser::second_pass::infernos::InfernoPatchRecord], min_tick: i32, max_tick: i32,
+) -> Vec<&parser::second_pass::infernos::InfernoPatchRecord> {
+    if max_tick < min_tick { return Vec::new(); }
+    let mut removed = BTreeMap::new();
+    for row in rows.iter().filter(|r| r.flags & 16 != 0) {
+        let end = removed.entry((row.entity_id, row.serial, row.start_tick)).or_insert(row.tick);
+        *end = (*end).min(row.tick);
+    }
+    rows.iter().filter(|row| row.tick <= max_tick
+        && !removed.get(&(row.entity_id, row.serial, row.start_tick))
+            .is_some_and(|end| *end <= min_tick)).collect()
+}
+
+/// Encodes the world-entity lane as S2EX tag 13, schema 1.
+///
+/// Row layout, 56 bytes, little-endian:
+///
+/// ```text
+/// +0   tick:i32
+/// +4   entity_id:u32
+/// +8   serial:u32
+/// +12  class_id:u8        1 door_rotating, 2 breakable, 3 dynamic_prop, 4 physics_prop,
+///                         5 func_brush, 6 func_water, 7 button
+/// +13  operation:u8       0 spawn, 1 update, 2 delete
+/// +14  flags:u16          bit0 origin, bit1 angles, bit2 door_state, bit3 simulation_time,
+///                         bit4 model, bit5 dormant (a PVS leave, not a removal)
+/// +16  origin:[f32;3]     world position, always present on spawn — the map-binding key
+/// +28  angles:[f32;3]
+/// +40  simulation_time:f32
+/// +44  door_state:u8
+/// +45  reserved:[u8;3]
+/// +48  model:u64
+/// ```
+///
+/// Every row carries the origin, so a reader binds each row to a map entity on its own without
+/// having to walk back to a spawn. Rows are ordered by tick.
+fn encode_world_entities(
+    deltas: &[parser::second_pass::world_entities::WorldEntityDelta],
+    min_tick: i32,
+    max_tick: i32,
+) -> Result<(Vec<u8>, u32)> {
+    use parser::second_pass::world_entities::operation as op;
+
+    let mut rows: Vec<&parser::second_pass::world_entities::WorldEntityDelta> = Vec::new();
+    // A map entity is created once per round and the parser replays full packets, so the same
+    // door arrives as several identical spawns. Keep one per (class, origin) while it stands: a
+    // second spawn of a door already there is not a second door. A spawn *after* that entity was
+    // removed is kept, though — a round restart destroys and re-creates the map's entities, and
+    // dropping the re-creation would leave the door gone for the rest of the clip.
+    let mut standing: Vec<(u8, [f32; 3])> = Vec::new();
+    for delta in deltas.iter().filter(|row| row.tick <= max_tick) {
+        let same = |entry: &(u8, [f32; 3])| entry.0 == delta.class_id && close(entry.1, delta.origin);
+        if delta.operation == op::SPAWN {
+            if standing.iter().any(same) {
+                continue;
+            }
+            standing.push((delta.class_id, delta.origin));
+            rows.push(delta);
+            continue;
+        }
+        if delta.operation == op::DELETE
+            && delta.flags & parser::second_pass::world_entities::field_flag::DORMANT == 0
+        {
+            standing.retain(|entry| !same(entry));
+        }
+        // Spawns before the window are kept and clamped: an entity that exists for the whole
+        // round still has to be placed. Changes before the window are not — they describe a
+        // pose the window never shows.
+        if delta.tick >= min_tick {
+            rows.push(delta);
+        }
+    }
+
+    let count = u32::try_from(rows.len())?;
+    let mut bytes = Vec::with_capacity(4 + rows.len() * WORLD_ENTITY_ROW_SIZE);
+    bytes.extend_from_slice(&count.to_le_bytes());
+    for row in rows {
+        let start = bytes.len();
+        bytes.extend_from_slice(&row.tick.max(min_tick).to_le_bytes());
+        bytes.extend_from_slice(&(row.entity_id as u32).to_le_bytes());
+        bytes.extend_from_slice(&row.serial.to_le_bytes());
+        bytes.push(row.class_id);
+        bytes.push(row.operation);
+        bytes.extend_from_slice(&row.flags.to_le_bytes());
+        for value in row.origin {
+            bytes.extend_from_slice(&value.to_le_bytes());
+        }
+        for value in row.angles {
+            bytes.extend_from_slice(&value.to_le_bytes());
+        }
+        bytes.extend_from_slice(&row.simulation_time.to_le_bytes());
+        bytes.push(row.door_state);
+        bytes.extend_from_slice(&[0u8; 3]);
+        bytes.extend_from_slice(&row.model.to_le_bytes());
+        debug_assert_eq!(bytes.len() - start, WORLD_ENTITY_ROW_SIZE);
+    }
+    Ok((bytes, count))
+}
+
+/// S2EX tag 15/schema 1. Full opaque AG2 task-recipe snapshots keyed by network entity lifetime.
+/// Record: tick i32, entity index u32, entity serial u32, life ordinal u32, active slot u32
+/// (MAX means unknown), recipe version i32 (MIN means unknown), graph definition u64 and iteration
+/// u32 (MAX means unknown), slot count u16, each topology as u32 length + bytes, then dynamic vector
+/// as u32 length + bytes. The parser does not decode or truncate the recipe contents.
+fn encode_ag2_recipes(
+    snapshots: &[parser::second_pass::ag2_recipes::Ag2RecipeSnapshot],
+    min_tick: i32,
+    max_tick: i32,
+) -> Result<(Vec<u8>, u32)> {
+    use parser::second_pass::ag2_recipes::Ag2RecipeSnapshot;
+    let mut latest_before: HashMap<(u32, u32), Ag2RecipeSnapshot> = HashMap::new();
+    let mut in_window = Vec::new();
+    for row in snapshots {
+        let identity = (row.entity_id, row.entity_serial);
+        if row.tick < min_tick {
+            if latest_before.get(&identity).is_none_or(|previous|
+                (previous.tick, previous.life_index) < (row.tick, row.life_index)) {
+                latest_before.insert(identity, row.clone());
+            }
+        } else if row.tick <= max_tick {
+            in_window.push(row.clone());
+        }
+    }
+    let first_rows: HashMap<(u32, u32), (i32, u32)> = in_window.iter().fold(HashMap::new(), |mut out, row| {
+        out.entry((row.entity_id, row.entity_serial))
+            .and_modify(|first| {
+                if row.tick < first.0 || (row.tick == first.0 && row.life_index > first.1) {
+                    *first = (row.tick, row.life_index);
+                }
+            })
+            .or_insert((row.tick, row.life_index));
+        out
+    });
+    for (identity, mut seed) in latest_before {
+        let first = first_rows.get(&identity).copied();
+        // A later entity-index incarnation supersedes older snapshots, even if the numeric
+        // entity serial was reused. Never seed an expired capture life into the new life.
+        if first.is_none_or(|(tick, life_index)|
+            tick > min_tick && life_index == seed.life_index) {
+            seed.tick = min_tick;
+            in_window.push(seed);
+        }
+    }
+    in_window.sort_by_key(|row| (row.tick, row.entity_id, row.entity_serial, row.life_index));
+    let mut deduped: Vec<Ag2RecipeSnapshot> = Vec::with_capacity(in_window.len());
+    for row in in_window {
+        if deduped.last().is_some_and(|last|
+            (last.tick, last.entity_id, last.entity_serial)
+                == (row.tick, row.entity_id, row.entity_serial)) {
+            *deduped.last_mut().unwrap() = row;
+        } else {
+            deduped.push(row);
+        }
+    }
+    let mut bytes = Vec::new();
+    bytes.extend_from_slice(&u32::try_from(deduped.len())?.to_le_bytes());
+    for row in &deduped {
+        anyhow::ensure!(row.topologies.len() <= u16::MAX as usize, "AG2 topology slot count exceeds u16");
+        bytes.extend_from_slice(&row.tick.to_le_bytes());
+        bytes.extend_from_slice(&row.entity_id.to_le_bytes());
+        bytes.extend_from_slice(&row.entity_serial.to_le_bytes());
+        bytes.extend_from_slice(&row.life_index.to_le_bytes());
+        bytes.extend_from_slice(&row.active_slot.unwrap_or(u32::MAX).to_le_bytes());
+        bytes.extend_from_slice(&row.recipe_version.unwrap_or(i32::MIN).to_le_bytes());
+        bytes.extend_from_slice(&row.graph_definition.unwrap_or(u64::MAX).to_le_bytes());
+        bytes.extend_from_slice(&row.graph_iteration.unwrap_or(u32::MAX).to_le_bytes());
+        bytes.extend_from_slice(&u16::try_from(row.topologies.len())?.to_le_bytes());
+        for topology in &row.topologies {
+            bytes.extend_from_slice(&u32::try_from(topology.len())?.to_le_bytes());
+            bytes.extend_from_slice(topology);
+        }
+        bytes.extend_from_slice(&u32::try_from(row.dynamic.len())?.to_le_bytes());
+        bytes.extend_from_slice(&row.dynamic);
+    }
+    Ok((bytes, u32::try_from(deduped.len())?))
+}
+
+/// S2EX tag 16/schema 1. Networked model-root offset and body rotation for pawn placement.
+/// Fixed 40-byte rows: tick i32, entity u32, serial u32, reset serial u32, root xyz f32,
+/// body pitch/yaw/roll f32. Restrict rows to exactly one matching tag1 AgentLives interval.
+fn encode_model_transforms(
+    snapshots: &[parser::second_pass::model_transforms::ModelTransformSnapshot],
+    agent_lives_payload: &[u8],
+    min_tick: i32,
+    max_tick: i32,
+) -> Result<(Vec<u8>, u32)> {
+    anyhow::ensure!(min_tick >= 0 && max_tick >= min_tick, "invalid model transform tick range");
+    anyhow::ensure!(agent_lives_payload.len() >= 4, "truncated tag1 AgentLives payload");
+    let life_count = u32::from_le_bytes(agent_lives_payload[0..4].try_into()?) as usize;
+    anyhow::ensure!(agent_lives_payload.len() == 4 + life_count * 24,
+        "tag1 AgentLives payload length does not match count");
+    let lives: Vec<(u32, u32, i32, i32)> = (0..life_count).filter_map(|index| {
+        let at = 4 + index * 24;
+        let start = i32::from_le_bytes(agent_lives_payload[at + 4..at + 8].try_into().ok()?);
+        let end = i32::from_le_bytes(agent_lives_payload[at + 8..at + 12].try_into().ok()?);
+        let entity = u32::from_le_bytes(agent_lives_payload[at + 12..at + 16].try_into().ok()?);
+        let serial = u32::from_le_bytes(agent_lives_payload[at + 20..at + 24].try_into().ok()?);
+        (entity != u32::MAX && serial != u32::MAX).then_some((entity, serial, start, end))
+    }).collect();
+    let mut rows = Vec::new();
+    for row in snapshots.iter().filter(|row| row.tick >= min_tick && row.tick <= max_tick) {
+        let matching_lives = lives.iter().filter(|life| life.0 == row.entity_id
+            && life.1 == row.entity_serial && row.tick >= life.2 && row.tick < life.3).count();
+        anyhow::ensure!(matching_lives <= 1,
+            "model transform sample matches multiple tag1 AgentLives intervals");
+        if matching_lives == 1 { rows.push(row.clone()); }
+    }
+    rows.sort_by_key(|row| (row.tick, row.entity_id, row.entity_serial));
+    let mut deduped: Vec<parser::second_pass::model_transforms::ModelTransformSnapshot> =
+        Vec::with_capacity(rows.len());
+    for row in rows {
+        anyhow::ensure!(row.root_offset.into_iter().chain(row.body_angles).all(f32::is_finite),
+            "non-finite model transform sample");
+        if deduped.last().is_some_and(|last|
+            (last.tick, last.entity_id, last.entity_serial) == (row.tick, row.entity_id, row.entity_serial)) {
+            let previous = deduped.last().unwrap();
+            let identical = previous.reset_serial == row.reset_serial
+                && previous.root_offset.iter().zip(row.root_offset).all(|(a, b)| a.to_bits() == b.to_bits())
+                && previous.body_angles.iter().zip(row.body_angles).all(|(a, b)| a.to_bits() == b.to_bits());
+            anyhow::ensure!(identical,
+                "conflicting model transform snapshots for the same tick/entity/serial");
+        } else {
+            deduped.push(row);
+        }
+    }
+    let count = u32::try_from(deduped.len())?;
+    let mut bytes = Vec::with_capacity(4 + deduped.len() * 40);
+    bytes.extend_from_slice(&count.to_le_bytes());
+    for row in &deduped {
+        bytes.extend_from_slice(&row.tick.to_le_bytes());
+        bytes.extend_from_slice(&row.entity_id.to_le_bytes());
+        bytes.extend_from_slice(&row.entity_serial.to_le_bytes());
+        bytes.extend_from_slice(&row.reset_serial.to_le_bytes());
+        for value in row.root_offset.into_iter().chain(row.body_angles) {
+            bytes.extend_from_slice(&value.to_le_bytes());
+        }
+    }
+    Ok((bytes, count))
+}
+
+/// S2EX tag 17/schema 1. Full, ordered AnimTaskTypes/AnimAssetData snapshots.
+/// The lane is not clipped to the collection window: earlier epochs and updates
+/// are needed to determine the context at a later AG2 sample.
+fn encode_anim_context(
+    snapshots: &[parser::first_pass::anim_context::AnimContextSnapshot],
+) -> Result<(Vec<u8>, u32)> {
+    anyhow::ensure!(snapshots.len() <= 100_000, "too many AG2 context snapshots");
+    anyhow::ensure!(snapshots.windows(2).all(|pair| pair[0].source_order < pair[1].source_order),
+        "AG2 context source order is not strictly increasing");
+    anyhow::ensure!(snapshots.windows(2).all(|pair| pair[0].epoch <= pair[1].epoch),
+        "AG2 context epochs decrease");
+    let mut payload_size = 4usize;
+    for row in snapshots {
+        validate_anim_context_snapshot(row)?;
+        payload_size = payload_size.checked_add(30).ok_or_else(|| anyhow::anyhow!("AG2 context payload size overflow"))?;
+        for entry in &row.entries {
+            let key = entry.key.as_bytes();
+            anyhow::ensure!(key.len() <= 4096 && !key.contains(&0) && entry.value.len() <= 4 * 1024 * 1024,
+                "AG2 context entry exceeds limits");
+            payload_size = payload_size.checked_add(12).and_then(|size| size.checked_add(key.len()))
+                .and_then(|size| size.checked_add(entry.value.len()))
+                .ok_or_else(|| anyhow::anyhow!("AG2 context payload size overflow"))?;
+            anyhow::ensure!(payload_size <= 32 * 1024 * 1024, "AG2 context payload exceeds 32 MiB");
+        }
+    }
+    let mut bytes = Vec::with_capacity(payload_size);
+    bytes.extend_from_slice(&u32::try_from(snapshots.len())?.to_le_bytes());
+    for row in snapshots {
+        bytes.extend_from_slice(&row.tick.to_le_bytes());
+        bytes.extend_from_slice(&row.source_order.to_le_bytes());
+        bytes.extend_from_slice(&row.epoch.to_le_bytes());
+        bytes.extend_from_slice(&row.table_id.to_le_bytes());
+        bytes.push(row.kind);
+        bytes.push(row.flags);
+        bytes.extend_from_slice(&row.table_flags.to_le_bytes());
+        bytes.extend_from_slice(&u32::try_from(row.entries.len())?.to_le_bytes());
+        for entry in &row.entries {
+            let key = entry.key.as_bytes();
+            bytes.extend_from_slice(&entry.index.to_le_bytes());
+            bytes.extend_from_slice(&u32::try_from(key.len())?.to_le_bytes());
+            bytes.extend_from_slice(&u32::try_from(entry.value.len())?.to_le_bytes());
+            bytes.extend_from_slice(key);
+            bytes.extend_from_slice(&entry.value);
+        }
+    }
+    let count = u32::try_from(snapshots.len())?;
+    Ok((bytes, count))
+}
+
+fn validate_anim_context_snapshot(
+    row: &parser::first_pass::anim_context::AnimContextSnapshot,
+) -> Result<()> {
+    use parser::first_pass::anim_context::{ANIM_ASSET_DATA, ANIM_TASK_TYPES, NO_TABLE_ID};
+    anyhow::ensure!(row.flags & !0b111 == 0, "unknown AG2 context flags");
+    if row.kind == 0 {
+        anyhow::ensure!(row.table_id == NO_TABLE_ID && row.flags == 0
+            && row.entries.is_empty() && row.table_flags == 0, "invalid AG2 context invalidation record");
+        return Ok(());
+    }
+    anyhow::ensure!(row.kind == ANIM_TASK_TYPES || row.kind == ANIM_ASSET_DATA,
+        "unknown AG2 context table kind");
+    // u32::MAX preserves a named startup snapshot when its creation-order ID
+    // was not observed; downstream may use its data but cannot join updates.
+    anyhow::ensure!(row.entries.len() <= 4096, "too many AG2 context rows");
+    if row.flags & 0b10 != 0 {
+        anyhow::ensure!(row.flags & 0b01 != 0, "available AG2 context must be complete");
+        anyhow::ensure!(row.entries.windows(2).all(|pair| pair[0].index < pair[1].index),
+            "AG2 context row indices are not strictly increasing");
+    } else {
+        anyhow::ensure!(row.flags & 0b01 == 0 && row.entries.is_empty(),
+            "unavailable AG2 context must not carry rows");
+    }
+    Ok(())
+}
+
+fn close(left: [f32; 3], right: [f32; 3]) -> bool {
+    (0..3).all(|axis| (left[axis] - right[axis]).abs() <= WORLD_ENTITY_ORIGIN_EPSILON)
+}
+
+pub fn write_replay_s2r(
+    output_path: &Path,
+    grouped_records: &HashMap<u64, Vec<TickRecord>>,
+    collection: &Collection,
+    collection_data: &KillCollectionData,
+    utility_thrown: &[UtilityThrown],
+    grenade_trajectories: &[GrenadeTrajectory],
+    weapon_fire_events: &[WeaponFireEvent],
+    grenade_stats: &GrenadeStats,
+    weapon_switch_ticks: &[i32],
+    pad_ticks: i32,
+    audio_events: &[AudioEvent],
+    smoke_voxels: &[SmokeVoxelTrack],
+    weapon_entities: &[WeaponEntitySnapshot],
+    game_events: &[GameEvent],
+    skip_buy_time: bool,
+    playback_range: Option<(i32, i32)>,
+    shared_round: bool,
+    infernos: &[parser::second_pass::infernos::InfernoPatchRecord],
+    utility: Option<&parser::second_pass::utility::UtilityData>,
+    world_entities: &[parser::second_pass::world_entities::WorldEntityDelta],
+    ag2_recipes: &[parser::second_pass::ag2_recipes::Ag2RecipeSnapshot],
+    model_transforms: &[parser::second_pass::model_transforms::ModelTransformSnapshot],
+    anim_context_snapshots: &[parser::first_pass::anim_context::AnimContextSnapshot],
+) -> Result<()> {
+    write_replay_s2r_inner(output_path, grouped_records, Some(collection), collection_data,
+        utility_thrown, grenade_trajectories, weapon_fire_events, grenade_stats,
+        weapon_switch_ticks, pad_ticks, audio_events, smoke_voxels, weapon_entities,
+        game_events, skip_buy_time, playback_range, shared_round, infernos, utility,
+        world_entities, ag2_recipes, model_transforms, anim_context_snapshots)
+}
+
+/// Explicit source-local diagnostic interval, without a collection or claimed round.
+/// Uses the same payload encoders as production; callers own no-clobber publication.
+pub fn write_diagnostic_interval_s2r(
+    output_path: &Path,
+    grouped_records: &HashMap<u64, Vec<TickRecord>>,
+    source: &KillCollectionData,
+    utility_thrown: &[UtilityThrown],
+    grenade_trajectories: &[GrenadeTrajectory],
+    weapon_fire_events: &[WeaponFireEvent],
+    audio_events: &[AudioEvent],
+    smoke_voxels: &[SmokeVoxelTrack],
+    weapon_entities: &[WeaponEntitySnapshot],
+    game_events: &[GameEvent],
+    interval: (i32, i32),
+    infernos: &[parser::second_pass::infernos::InfernoPatchRecord],
+    utility: Option<&parser::second_pass::utility::UtilityData>,
+    world_entities: &[parser::second_pass::world_entities::WorldEntityDelta],
+    ag2_recipes: &[parser::second_pass::ag2_recipes::Ag2RecipeSnapshot],
+    model_transforms: &[parser::second_pass::model_transforms::ModelTransformSnapshot],
+    anim_context_snapshots: &[parser::first_pass::anim_context::AnimContextSnapshot],
+) -> Result<()> {
+    if interval.0 < 0 || interval.1 < interval.0
+        || i64::from(interval.1) - i64::from(interval.0) >= 65_535 {
+        return Err(anyhow!("Diagnostic interval must contain 1..65535 nonnegative ticks"));
+    }
+    for records in grouped_records.values() {
+        if records.windows(2).any(|pair| pair[0].tick >= pair[1].tick) {
+            return Err(anyhow!("Diagnostic player rows must have unique ascending ticks"));
+        }
+    }
+    if !grouped_records.values().flatten().any(|row| row.alive > 0) {
+        return Err(anyhow!("Diagnostic interval has no alive player samples"));
+    }
+    write_replay_s2r_inner(output_path, grouped_records, None, source,
+        utility_thrown, grenade_trajectories, weapon_fire_events, &GrenadeStats::default(),
+        &[], 0, audio_events, smoke_voxels, weapon_entities, game_events, false,
+        Some(interval), true, infernos, utility, world_entities, ag2_recipes, model_transforms, anim_context_snapshots)
+}
+
+fn write_replay_s2r_inner(
+    output_path: &Path,
+    grouped_records: &HashMap<u64, Vec<TickRecord>>,
+    collection: Option<&Collection>,
+    collection_data: &KillCollectionData,
+    utility_thrown: &[UtilityThrown],
+    grenade_trajectories: &[GrenadeTrajectory],
+    weapon_fire_events: &[WeaponFireEvent],
+    grenade_stats: &GrenadeStats,
+    weapon_switch_ticks: &[i32],
+    pad_ticks: i32,
+    audio_events: &[AudioEvent],
+    smoke_voxels: &[SmokeVoxelTrack],
+    weapon_entities: &[WeaponEntitySnapshot],
+    game_events: &[GameEvent],
+    skip_buy_time: bool,
+    playback_range: Option<(i32, i32)>,
+    shared_round: bool,
+    infernos: &[parser::second_pass::infernos::InfernoPatchRecord],
+    utility: Option<&parser::second_pass::utility::UtilityData>,
+    world_entities: &[parser::second_pass::world_entities::WorldEntityDelta],
+    ag2_recipes: &[parser::second_pass::ag2_recipes::Ag2RecipeSnapshot],
+    model_transforms: &[parser::second_pass::model_transforms::ModelTransformSnapshot],
+    anim_context_snapshots: &[parser::first_pass::anim_context::AnimContextSnapshot],
 ) -> Result<()> {
     // ── Steamid → index mapping (sorted for determinism) ──────────────────────
     let mut sorted_steamids: Vec<u64> = grouped_records.keys().copied().collect();
@@ -2110,8 +2803,15 @@ pub fn write_collection_s2r(
     if min_tick == i32::MAX || max_tick == i32::MIN {
         return Err(anyhow!(
             "No tick data found for collection {}",
-            collection.collection_num
+            collection.map_or(0, |value| value.collection_num)
         ));
+    }
+    if let Some((first, last)) = playback_range {
+        if first > min_tick || last < max_tick {
+            return Err(anyhow!("Replay window does not contain its player records"));
+        }
+        min_tick = first;
+        max_tick = last;
     }
     let tick_count = (max_tick - min_tick + 1) as u32;
 
@@ -2121,20 +2821,65 @@ pub fn write_collection_s2r(
         CosmeticCatalog::from_records(&sorted_steamids, grouped_records, weapon_entities);
 
     // ── Build variable-length sections ahead of time to compute offsets ───────
-    let meta_json = build_meta_json(
-        collection,
-        collection_data,
-        &steamid_to_idx,
-        grouped_records,
-        grenade_stats,
-        weapon_switch_ticks,
-        pad_ticks,
-        &cosmetic_catalog,
-    )?;
+    let mut metadata: serde_json::Value = if let Some(collection) = collection {
+        let meta_json = build_meta_json(
+            collection,
+            collection_data,
+            &steamid_to_idx,
+            grouped_records,
+            grenade_stats,
+            weapon_switch_ticks,
+            pad_ticks,
+            &cosmetic_catalog,
+        )?;
+        serde_json::from_str(&meta_json)?
+    } else {
+        let info = &collection_data.demo_info;
+        let players: Vec<_> = sorted_steamids.iter().enumerate().map(|(index, sid)| {
+            let player = collection_data.players.iter().find(|player| player.steam_id == *sid);
+            serde_json::json!({ "index": index, "steamid": sid.to_string(),
+                "name": player.map(|p| p.player_name.as_str()).unwrap_or("Unknown"),
+                "team": player.map(|p| p.team.as_str()).unwrap_or("?") })
+        }).collect();
+        serde_json::json!({ "version": 1, "map_name": info.map_name,
+            "game_version": info.game_version, "demo_name": info.demo_name,
+            "source_demo_path": info.demo_path, "total_ticks": info.total_ticks,
+            "interval_start_tick": min_tick, "interval_end_tick": max_tick,
+            "tick_domain": "input_demo", "players": players,
+            "cosmetics": cosmetic_catalog.metadata() })
+    };
+    metadata["replay_window_version"] = serde_json::json!(2);
+    metadata["skip_buy_time"] = serde_json::json!(skip_buy_time);
+    metadata["replay_scope"] = serde_json::json!(if collection.is_none() { "diagnostic_interval" }
+        else if shared_round { "round" } else { "collection" });
+    if collection.is_none() {
+        let death_ticks: Vec<i32> = game_events.iter()
+            .filter(|event| event.name == "player_death" && event.tick >= min_tick && event.tick <= max_tick)
+            .map(|event| event.tick)
+            .collect();
+        metadata["tick_domain_description"] = serde_json::json!(
+            "demo playback ticks shared by player frames and source game events"
+        );
+        metadata["diagnostic_player_death_ticks"] = serde_json::json!(death_ticks);
+    }
+    metadata["source_cache_key"] = serde_json::json!(source_cache_key(Path::new(&collection_data.demo_info.demo_path)));
+    if shared_round && collection.is_some() {
+        // Collection identity, highlights and statistics belong to DuckDB. Retain only
+        // round/source identity and payload dictionaries in the shared metadata.
+        let keep = ["version", "map_name", "game_version", "demo_name", "folder", "round",
+            "round_start_tick", "round_end_tick", "round_freeze_end", "padding", "total_ticks",
+            "players", "cosmetics", "replay_window_version",
+            "skip_buy_time", "replay_scope", "source_cache_key"];
+        metadata.as_object_mut().unwrap().retain(|key, _| keep.contains(&key.as_str()));
+    }
+    let meta_json = serde_json::to_string(&metadata)?;
     let meta_bytes = meta_json.as_bytes();
     let meta_len = meta_bytes.len() as u32;
 
-    let kill_events = build_kill_events(collection, collection_data, &steamid_to_idx);
+    let mut kill_events = if shared_round {
+        build_round_kill_events(game_events, &steamid_to_idx, min_tick, max_tick)
+    } else { build_kill_events(collection.expect("collection scope has identity"), collection_data, &steamid_to_idx) };
+    enrich_kill_events(&mut kill_events, game_events, &steamid_to_idx, grouped_records);
     let kill_count = kill_events.len() as u32;
     let util_count = utility_thrown.len() as u32;
 
@@ -2187,7 +2932,7 @@ pub fn write_collection_s2r(
     let smoke_block = encode_smoke_block(smoke_voxels, min_tick, max_tick)?;
     let weapon_lifetimes = authority_weapon_lifetimes(weapon_entities, min_tick, max_tick);
     let (agent_lives, agent_count) =
-        encode_agent_lives(&sorted_steamids, grouped_records, max_tick)?;
+        encode_agent_lives(&sorted_steamids, grouped_records, ag2_recipes, max_tick)?;
     let (lifetime_table, lifetime_count) =
         encode_weapon_lifetime_table(&weapon_lifetimes, &cosmetic_catalog, max_tick)?;
     let (inventory_deltas, inventory_count) =
@@ -2195,13 +2940,37 @@ pub fn write_collection_s2r(
     let (world_deltas, world_count) = encode_world_weapon_deltas(&weapon_lifetimes)?;
     let (ragdoll_impacts, ragdoll_impact_count) =
         encode_ragdoll_impacts(&sorted_steamids, grouped_records, &kill_events)?;
+    let (death_input_provenance, death_input_provenance_count) =
+        encode_death_input_provenance(&sorted_steamids, grouped_records, &kill_events)?;
     let (bullet_impacts, bullet_impact_count) =
         encode_bullet_impacts(game_events, &steamid_to_idx, min_tick, max_tick)?;
     let (grenade_detonations, grenade_detonation_count) =
         encode_grenade_detonations(game_events, min_tick, max_tick)?;
     let (fire_bullets_inputs, fire_bullets_input_count) =
         encode_fire_bullets_inputs(game_events, &steamid_to_idx, min_tick, max_tick)?;
+    let (player_states, player_state_count) = super::player_states::encode_player_states(
+        &sorted_steamids, grouped_records, game_events, min_tick, max_tick,
+    )?;
+    let inferno_rows = inferno_rows_for_window(infernos, min_tick, max_tick);
+    let mut inferno_payload = Vec::with_capacity(4 + inferno_rows.len() * 44);
+    inferno_payload.extend_from_slice(&u32::try_from(inferno_rows.len())?.to_le_bytes());
+    for row in &inferno_rows { inferno_payload.extend_from_slice(&row.encode()); }
+    let (weapon_materials, weapon_material_count) = super::weapon_materials::encode(
+        grouped_records.values().flatten(),
+        weapon_lifetimes.iter().flat_map(|life| life.rows.iter().map(move |row| (life.id, *row))),
+        min_tick, max_tick,
+    )?;
+    let (utility_payload, utility_count) = super::utility::encode(utility, max_tick)?;
+    let (world_entity_payload, world_entity_count) =
+        encode_world_entities(world_entities, min_tick, max_tick)?;
+    let (ag2_recipe_payload, ag2_recipe_count) =
+        encode_ag2_recipes(ag2_recipes, min_tick, max_tick)?;
+    let (model_transform_payload, model_transform_count) =
+        encode_model_transforms(model_transforms, &agent_lives, min_tick, max_tick)?;
+    let (anim_context_payload, anim_context_count) = encode_anim_context(anim_context_snapshots)?;
     let extension_block = encode_extension_block(&[
+        (12, 2, utility_payload, utility_count),
+        (11, 1, weapon_materials, weapon_material_count),
         (EXT_AGENT_LIVES, 1, agent_lives, agent_count),
         (EXT_WEAPON_LIFETIMES, 1, lifetime_table, lifetime_count),
         (EXT_INVENTORY_DELTAS, 1, inventory_deltas, inventory_count),
@@ -2225,6 +2994,21 @@ pub fn write_collection_s2r(
             fire_bullets_inputs,
             fire_bullets_input_count,
         ),
+        (EXT_PLAYER_STATES, 1, player_states, player_state_count),
+        (10, 1, inferno_payload, u32::try_from(inferno_rows.len())?),
+        // Appended rather than prepended: readers index the directory by tag, but keeping
+        // the existing entries where they were means an older file and a new one differ only
+        // by this section.
+        (EXT_WORLD_ENTITIES, 1, world_entity_payload, world_entity_count),
+        (
+            EXT_DEATH_INPUT_PROVENANCE,
+            1,
+            death_input_provenance,
+            death_input_provenance_count,
+        ),
+        (EXT_AG2_RECIPES, 1, ag2_recipe_payload, ag2_recipe_count),
+        (EXT_MODEL_TRANSFORMS, 1, model_transform_payload, model_transform_count),
+        (EXT_ANIM_CONTEXT, 1, anim_context_payload, anim_context_count),
     ])?;
     let extension_offset = smoke_offset
         .checked_add(u32::try_from(smoke_block.len())?)
@@ -2382,6 +3166,13 @@ pub fn write_collection_s2r(
                 flags |= 1 << 12;
             }
 
+            if let Some(observation) = rec.button_observation {
+                flags |= 1 << 13;
+                if observation.source == super::button_press::ButtonSource::UserCommandState1 {
+                    flags |= 1 << 14;
+                }
+            }
+
             let weapon_id = resolve_frame_weapon_id(&rec.weapon_id, &rec.weapon);
             let ammo = rec.ammo.min(255) as u8;
 
@@ -2433,7 +3224,8 @@ pub fn write_collection_s2r(
     //   victim_idx: u8    (1)
     //   weapon_id:  u16   (2)
     //   kill_flags: u8    (1)   bit0=headshot, bit1=thru_smoke, bit2=no_scope
-    //   _pad:       [u8;3] (3)
+    //   known_flags:u8    (1)   same bit positions, absent means unknown
+    //   penetrated: u16   (2)   surface count, 65535 unknown
     // =========================================================================
     w.write_all(&(kill_events.len() as u16).to_le_bytes())?;
     for ev in &kill_events {
@@ -2442,7 +3234,9 @@ pub fn write_collection_s2r(
         w.write_all(&[ev.victim_idx])?;
         w.write_all(&ev.weapon_id.to_le_bytes())?;
         w.write_all(&[ev.kill_flags])?;
-        w.write_all(&[0u8; 3])?;
+        w.write_all(&[ev.known_flags])?;
+        w.write_all(&ev.penetrated.and_then(|v| u16::try_from(v).ok())
+            .filter(|v| *v != u16::MAX).unwrap_or(u16::MAX).to_le_bytes())?;
     }
 
     // =========================================================================
@@ -2492,7 +3286,8 @@ pub fn write_collection_s2r(
     for traj in grenade_trajectories {
         let thrower_idx = steamid_to_idx.get(&traj.steamid).copied().unwrap_or(255) as u8;
         let utype = util_type_byte(&traj.grenade_type);
-        let point_count = traj.trajectory_points.len() as u16;
+        let point_count = u16::try_from(traj.trajectory_points.len())
+            .map_err(|_| anyhow::anyhow!("Grenade trajectory exceeds S2R point limit"))?;
 
         w.write_all(&[thrower_idx])?;
         w.write_all(&[utype])?;
@@ -2526,14 +3321,15 @@ pub fn write_collection_s2r(
     // so every event's attacker is collection.steam_id.  Resolving via
     // wf.attacker_steamid is unreliable because the CS2 weapon_fire game-event
     // only carries a user-id (not a steamid), which may not resolve correctly.
-    let killer_attacker_idx: u8 = steamid_to_idx
-        .get(&collection.steam_id)
-        .copied()
+    let killer_attacker_idx: u8 = collection
+        .and_then(|value| steamid_to_idx.get(&value.steam_id).copied())
         .unwrap_or(255) as u8;
 
     w.write_all(&(weapon_fire_events.len() as u16).to_le_bytes())?;
     for wf in weapon_fire_events {
-        let attacker_idx = killer_attacker_idx;
+        let attacker_idx = if shared_round {
+            steamid_to_idx.get(&wf.attacker_steamid).copied().unwrap_or(255) as u8
+        } else { killer_attacker_idx };
         let weapon_id = map_weapon_name_to_id(&wf.weapon);
         let impact_tick = wf.impact_tick.unwrap_or(-1);
         let victim_count = wf.victim_steamids.len() as u8;
@@ -2613,6 +3409,7 @@ fn has_current_extensions(bytes: &[u8]) -> bool {
         return false;
     }
     let section_count = u16::from_le_bytes(extension[6..8].try_into().unwrap()) as usize;
+    if section_count > 64 { return false; }
     let Some(directory_end) = section_count
         .checked_mul(16)
         .and_then(|size| 8usize.checked_add(size))
@@ -2623,7 +3420,8 @@ fn has_current_extensions(bytes: &[u8]) -> bool {
         return false;
     }
 
-    let mut required = [false; 9];
+    let mut required = [false; 18];
+    let mut ranges = Vec::with_capacity(section_count);
     for index in 0..section_count {
         let entry = 8 + index * 16;
         let tag = u16::from_le_bytes(extension[entry..entry + 2].try_into().unwrap());
@@ -2638,11 +3436,20 @@ fn has_current_extensions(bytes: &[u8]) -> bool {
         if offset < directory_end || end > extension.len() {
             return false;
         }
-        if schema == 1 && (1..=8).contains(&tag) {
+        ranges.push((offset, end));
+        if tag == 12 && schema != 2 { return false; }
+        if (schema == 1 && (1..=17).contains(&tag) && tag != 12) || (schema == 2 && tag == 12) {
+            if required[tag as usize] { return false; }
+            if tag == 12 {
+                let count = u32::from_le_bytes(extension[entry + 12..entry + 16].try_into().unwrap());
+                if !super::utility::is_captured(&extension[offset..end], count) { return false; }
+            }
             required[tag as usize] = true;
         }
     }
-    required[1..=8].iter().all(|present| *present)
+    ranges.sort_by_key(|range| range.0);
+    !ranges.windows(2).any(|pair| pair[0].1 > pair[1].0)
+        && required[1..=17].iter().all(|present| *present)
 }
 
 /// Whether `path` is an S2R file this build considers current.
@@ -2655,9 +3462,264 @@ pub fn is_current_s2r(path: &Path) -> bool {
         .is_some_and(|bytes| has_current_extensions(&bytes))
 }
 
+/// Window policy changes must regenerate cached replays even when the binary layout
+/// stays compatible. Missing metadata identifies files written before this policy.
+pub fn has_tick_range(path: &Path, range: (u32, u32)) -> bool {
+    use std::io::Read;
+    let mut bytes = [0u8; 40];
+    if std::fs::File::open(path).and_then(|mut f| f.read_exact(&mut bytes)).is_err() { return false; }
+    u32::from_le_bytes(bytes[12..16].try_into().unwrap()) == range.0 && u32::from_le_bytes(bytes[8..12].try_into().unwrap()) == range.1.saturating_sub(range.0) + 1
+}
+
+pub fn is_current_s2r_for(path: &Path, skip_buy_time: bool, pad_ticks: i32) -> bool {
+    let Ok(bytes) = std::fs::read(path) else { return false; };
+    has_current_extensions(&bytes) && matches_window_policy(&bytes, skip_buy_time, pad_ticks)
+}
+
+fn source_cache_key(source: &Path) -> Option<String> {
+    let info = std::fs::metadata(source).ok()?;
+    let modified = info.modified().ok()?.duration_since(std::time::UNIX_EPOCH).ok()?;
+    Some(format!("{}:{}", info.len(), modified.as_nanos()))
+}
+
+/// A replaced/edited standalone DEM must not silently reuse its previous round data.
+pub fn matches_source(path: &Path, source: &Path) -> bool {
+    let Some(key) = source_cache_key(source) else { return false; };
+    let Ok(bytes) = std::fs::read(path) else { return false; };
+    let Some(offset) = bytes.get(20..24).map(|b| u32::from_le_bytes(b.try_into().unwrap()) as usize) else { return false; };
+    let Some(length) = bytes.get(offset..offset + 4).map(|b| u32::from_le_bytes(b.try_into().unwrap()) as usize) else { return false; };
+    let Some(json) = bytes.get(offset + 4..offset + 4 + length) else { return false; };
+    serde_json::from_slice::<serde_json::Value>(json).ok()
+        .is_some_and(|meta| meta["source_cache_key"].as_str() == Some(&key))
+}
+
+fn matches_window_policy(bytes: &[u8], skip_buy_time: bool, pad_ticks: i32) -> bool {
+    let read_u32 = |offset: usize| -> Option<usize> {
+        Some(u32::from_le_bytes(bytes.get(offset..offset.checked_add(4)?)?.try_into().ok()?) as usize)
+    };
+    let Some(offset) = read_u32(20) else { return false; };
+    let Some(len) = read_u32(offset) else { return false; };
+    let Some(start) = offset.checked_add(4) else { return false; };
+    let Some(end) = start.checked_add(len) else { return false; };
+    let Some(json) = bytes.get(start..end) else { return false; };
+    let Ok(meta) = serde_json::from_slice::<serde_json::Value>(json) else { return false; };
+    meta["replay_window_version"].as_u64() == Some(2)
+        && meta["skip_buy_time"].as_bool() == Some(skip_buy_time)
+        && meta["padding"].as_i64() == Some(if pad_ticks == 0 { -1 } else { pad_ticks as i64 })
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn anim_context_payload_encodes_ordered_full_snapshots_and_unknown_startup_id() {
+        use parser::first_pass::anim_context::{AnimContextEntry, AnimContextSnapshot, ANIM_ASSET_DATA, NO_TABLE_ID};
+        let snapshots = vec![
+            AnimContextSnapshot { tick: -1, source_order: 1, epoch: 0, table_id: NO_TABLE_ID,
+                kind: ANIM_ASSET_DATA, flags: 3, table_flags: 7,
+                entries: vec![AnimContextEntry { index: 3, key: "asset".into(), value: vec![1, 2, 3] }] },
+            AnimContextSnapshot { tick: 0, source_order: 2, epoch: 1, table_id: NO_TABLE_ID,
+                kind: 0, flags: 0, table_flags: 0, entries: vec![] },
+        ];
+        let (bytes, count) = encode_anim_context(&snapshots).unwrap();
+        assert_eq!(count, 2);
+        assert_eq!(u32::from_le_bytes(bytes[0..4].try_into().unwrap()), 2);
+        assert_eq!(i32::from_le_bytes(bytes[4..8].try_into().unwrap()), -1);
+        assert_eq!(u64::from_le_bytes(bytes[8..16].try_into().unwrap()), 1);
+        assert_eq!(u32::from_le_bytes(bytes[20..24].try_into().unwrap()), NO_TABLE_ID);
+        assert_eq!(bytes[24], ANIM_ASSET_DATA);
+        assert_eq!(bytes[25], 3);
+        assert_eq!(u32::from_le_bytes(bytes[30..34].try_into().unwrap()), 1);
+        let row = 34;
+        assert_eq!(u32::from_le_bytes(bytes[row..row + 4].try_into().unwrap()), 3);
+        assert_eq!(u32::from_le_bytes(bytes[row + 4..row + 8].try_into().unwrap()), 5);
+        assert_eq!(u32::from_le_bytes(bytes[row + 8..row + 12].try_into().unwrap()), 3);
+        assert_eq!(&bytes[row + 12..row + 20], b"asset\x01\x02\x03");
+        let reset = row + 20;
+        assert_eq!(i32::from_le_bytes(bytes[reset..reset + 4].try_into().unwrap()), 0);
+        assert_eq!(u64::from_le_bytes(bytes[reset + 4..reset + 12].try_into().unwrap()), 2);
+        assert_eq!(bytes[reset + 20], 0);
+        assert_eq!(bytes[reset + 21], 0);
+    }
+
+    #[test]
+    fn anim_context_payload_rejects_duplicate_source_order() {
+        use parser::first_pass::anim_context::AnimContextSnapshot;
+        let row = AnimContextSnapshot { tick: 1, source_order: 1, epoch: 0, table_id: 0,
+            kind: 1, flags: 3, table_flags: 0, entries: vec![] };
+        assert!(encode_anim_context(&[row.clone(), row]).is_err());
+    }
+
+    #[test]
+    fn anim_context_payload_rejects_keys_over_reader_limit() {
+        use parser::first_pass::anim_context::{AnimContextEntry, AnimContextSnapshot, ANIM_TASK_TYPES};
+        let row = AnimContextSnapshot { tick: 1, source_order: 1, epoch: 0, table_id: 3,
+            kind: ANIM_TASK_TYPES, flags: 3, table_flags: 0,
+            entries: vec![AnimContextEntry { index: 0, key: "k".repeat(4097), value: vec![] }] };
+        assert!(encode_anim_context(&[row]).is_err());
+    }
+
+    #[test]
+    fn anim_context_rejects_nul_keys_and_regressing_epochs() {
+        use parser::first_pass::anim_context::{AnimContextEntry, AnimContextSnapshot};
+        let row = AnimContextSnapshot { tick: 1, source_order: 1, epoch: 1, table_id: 0,
+            kind: 1, flags: 3, table_flags: 0,
+            entries: vec![AnimContextEntry { index: 0, key: "bad\0key".into(), value: vec![] }] };
+        assert!(encode_anim_context(&[row.clone()]).is_err());
+        let first = AnimContextSnapshot { entries: vec![], ..row };
+        let second = AnimContextSnapshot { source_order: 2, epoch: 0, ..first.clone() };
+        assert!(encode_anim_context(&[first, second]).is_err());
+    }
+
+    #[test]
+    fn model_transform_rows_require_exact_agent_life_and_encode_fixed_wire_contract() {
+        use parser::second_pass::model_transforms::ModelTransformSnapshot;
+        let mut lives = vec![1u32.to_le_bytes().to_vec()].concat();
+        // tag1 record: player, reserved, ordinal, start, exclusive end, pawn, agent, serial
+        lives.extend_from_slice(&[0, 0]);
+        lives.extend_from_slice(&0u16.to_le_bytes());
+        lives.extend_from_slice(&10i32.to_le_bytes());
+        lives.extend_from_slice(&20i32.to_le_bytes());
+        lives.extend_from_slice(&42u32.to_le_bytes());
+        lives.extend_from_slice(&5109u32.to_le_bytes());
+        lives.extend_from_slice(&9u32.to_le_bytes());
+        let sample = |tick| ModelTransformSnapshot {
+            tick, entity_id: 42, entity_serial: 9, reset_serial: 3,
+            root_offset: [1.25, -2.5, -4.0], body_angles: [0.0, 90.0, 0.0],
+        };
+        let (bytes, count) = encode_model_transforms(&[sample(9), sample(10), sample(20)], &lives, 0, 30).unwrap();
+        assert_eq!(count, 1);
+        assert_eq!(bytes.len(), 44);
+        assert_eq!(u32::from_le_bytes(bytes[0..4].try_into().unwrap()), 1);
+        assert_eq!(i32::from_le_bytes(bytes[4..8].try_into().unwrap()), 10);
+        assert_eq!(u32::from_le_bytes(bytes[8..12].try_into().unwrap()), 42);
+        assert_eq!(u32::from_le_bytes(bytes[12..16].try_into().unwrap()), 9);
+        assert_eq!(u32::from_le_bytes(bytes[16..20].try_into().unwrap()), 3);
+        assert_eq!(f32::from_le_bytes(bytes[20..24].try_into().unwrap()), 1.25);
+        assert_eq!(f32::from_le_bytes(bytes[36..40].try_into().unwrap()), 90.0);
+    }
+
+    #[test]
+    fn model_transform_life_ambiguity_and_conflicting_chunk_rows_fail_closed() {
+        use parser::second_pass::model_transforms::ModelTransformSnapshot;
+        let life = || {
+            let mut bytes = Vec::new();
+            bytes.extend_from_slice(&1u32.to_le_bytes());
+            bytes.extend_from_slice(&[0, 0]);
+            bytes.extend_from_slice(&0u16.to_le_bytes());
+            bytes.extend_from_slice(&10i32.to_le_bytes());
+            bytes.extend_from_slice(&20i32.to_le_bytes());
+            bytes.extend_from_slice(&42u32.to_le_bytes());
+            bytes.extend_from_slice(&5109u32.to_le_bytes());
+            bytes.extend_from_slice(&9u32.to_le_bytes());
+            bytes
+        };
+        let sample = ModelTransformSnapshot {
+            tick: 11, entity_id: 42, entity_serial: 9, reset_serial: 3,
+            root_offset: [1.0, 2.0, 3.0], body_angles: [0.0, 90.0, 0.0],
+        };
+        let (identical, count) = encode_model_transforms(&[sample, sample], &life(), 0, 20).unwrap();
+        assert_eq!(count, 1);
+        assert_eq!(identical.len(), 44);
+        let conflicting = ModelTransformSnapshot { root_offset: [1.0, 2.0, 4.0], ..sample };
+        assert!(encode_model_transforms(&[sample, conflicting], &life(), 0, 20).is_err());
+        let mut overlapping = life();
+        overlapping[0..4].copy_from_slice(&2u32.to_le_bytes());
+        overlapping.extend_from_slice(&life()[4..]);
+        assert!(encode_model_transforms(&[sample], &overlapping, 0, 20).is_err());
+        let (_, count) = encode_model_transforms(&[ModelTransformSnapshot { tick: 21, ..sample }], &life(), 0, 20).unwrap();
+        assert_eq!(count, 0);
+    }
+
+    #[test]
+    fn ag2_window_seed_does_not_carry_expired_capture_life_over_newer_life() {
+        use parser::second_pass::ag2_recipes::Ag2RecipeSnapshot;
+        let snapshot = |tick: i32, life_index: u32, header: u32| Ag2RecipeSnapshot {
+            tick, entity_id: 250, entity_serial: 123, life_index,
+            active_slot: Some(5), recipe_version: Some(3),
+            graph_definition: Some(9_785_864_542_908_430_973), graph_iteration: Some(1),
+            topologies: vec![vec![0xf3, 0x10, 0x10, 0x12, 0x90, 0xe6, 0x58, 0x0a]],
+            dynamic: header.to_le_bytes().to_vec(),
+        };
+        let (bytes, count) = encode_ag2_recipes(
+            &[snapshot(1, 0, 2399), snapshot(326, 1, 2724), snapshot(327, 1, 2725)], 327, 327).unwrap();
+        assert_eq!(count, 1);
+        assert_eq!(u32::from_le_bytes(bytes[4..8].try_into().unwrap()), 327);
+        assert_eq!(u32::from_le_bytes(bytes[12..16].try_into().unwrap()), 123);
+        assert_eq!(u32::from_le_bytes(bytes[58..62].try_into().unwrap()), 2725);
+    }
+
+    #[test]
+    fn agent_life_uses_unique_live_ag2_pawn_identity_and_serial_when_dense_pawn_is_missing() {
+        use parser::second_pass::ag2_recipes::Ag2RecipeSnapshot;
+        let rows = HashMap::from([(11, vec![TickRecord {
+            tick: 327, alive: 1, pawn_entity_id: None, agent_definition_index: Some(5109),
+            ..Default::default()
+        }])]);
+        let recipes = vec![Ag2RecipeSnapshot {
+            tick: 327, entity_id: 250, entity_serial: 123, life_index: 1,
+            active_slot: Some(5), recipe_version: Some(3),
+            graph_definition: Some(9_785_864_542_908_430_973), graph_iteration: Some(1),
+            topologies: vec![], dynamic: vec![1],
+        }];
+        let (bytes, count) = encode_agent_lives(&[11], &rows, &recipes, 327).unwrap();
+        assert_eq!(count, 1);
+        assert_eq!(u32::from_le_bytes(bytes[16..20].try_into().unwrap()), 250);
+        assert_eq!(u32::from_le_bytes(bytes[24..28].try_into().unwrap()), 123);
+    }
+
+    #[test]
+    fn inferno_window_prunes_ended_lives_but_preserves_live_history_and_unknown_eof() {
+        use parser::second_pass::infernos::InfernoPatchRecord;
+        let row = |tick, serial, start_tick, flags| InfernoPatchRecord {
+            tick, entity_id: 12, serial, start_tick, index: if flags == 16 { 255 } else { 0 },
+            flags, inferno_type: 0, position: [0.; 3], normal: [0.; 3],
+        };
+        let rows = vec![row(1, 1, 1, 0), row(5, 1, 1, 7), row(20, 1, 1, 16),
+            row(10, 2, 10, 0), row(11, 2, 10, 7), row(30, 2, 10, 3), row(40, 2, 10, 16),
+            row(2, 3, 2, 0), row(3, 3, 2, 6), row(100_000, 3, 2, 7)];
+        let selected = inferno_rows_for_window(&rows, 20, 30);
+        assert_eq!(selected.len(), 5);
+        assert!(selected.iter().all(|r| r.serial != 1 && r.tick <= 30));
+        assert!(selected.iter().any(|r| r.serial == 2 && r.tick == 11 && r.start_tick == 10));
+        assert!(selected.iter().any(|r| r.serial == 3 && r.flags == 6));
+        // Unknown EOF is not an expiry, even for a very long intersecting life.
+        let late = inferno_rows_for_window(&rows, 90_000, 100_000);
+        assert_eq!(late.len(), 3);
+        assert!(late.iter().all(|r| r.serial == 3 && r.start_tick == 2));
+        assert!(inferno_rows_for_window(&rows, 20, 19).is_empty());
+    }
+    #[test]
+    fn round_kills_preserve_other_killers_and_unresolved_world_deaths() {
+        let event = |tick, killer: u64, victim: u64| authority_event("player_death", tick, vec![
+            ("attacker_steamid", Variant::String(killer.to_string())),
+            ("user_steamid", Variant::String(victim.to_string())),
+            ("weapon", Variant::String("ak47".into())), ("headshot", Variant::Bool(true))]);
+        let kills = build_round_kill_events(&[event(99, 11, 22), event(104, 11, 33), event(108, 22, 11), event(110, 0, 22)],
+            &HashMap::from([(11, 0), (22, 1), (33, 2)]), 100, 110);
+        assert_eq!(kills.len(), 3);
+        assert_eq!((kills[0].killer_idx, kills[0].victim_idx), (0, 2));
+        assert_eq!((kills[1].killer_idx, kills[1].victim_idx), (1, 0));
+        assert_eq!(kills[2].killer_idx, 255);
+        assert_eq!(kills[0].kill_flags, 1);
+        assert_eq!(kills[0].weapon_id, 7);
+    }
+
+    #[test]
+    fn replay_window_policy_invalidates_old_or_differently_configured_cache() {
+        let json = br#"{"replay_window_version":2,"skip_buy_time":true,"padding":-1}"#;
+        let mut bytes = vec![0; 24];
+        bytes[20..24].copy_from_slice(&24_u32.to_le_bytes());
+        bytes.extend_from_slice(&(json.len() as u32).to_le_bytes());
+        bytes.extend_from_slice(json);
+        assert!(matches_window_policy(&bytes, true, 0));
+        assert!(!matches_window_policy(&bytes, false, 0));
+        assert!(!matches_window_policy(&bytes, true, 256));
+        bytes.truncate(bytes.len() - 1);
+        assert!(!matches_window_policy(&bytes, true, 0));
+        assert!(!matches_window_policy(&[], true, 0));
+    }
 
     fn index_fixture_data(
         players: Vec<super::super::kill_collection_parser::PlayerInfo>,
@@ -2732,7 +3794,7 @@ mod tests {
     /// and prompts updating the docs above.
     #[test]
     fn documented_header_values_match_the_constants() {
-        assert_eq!(S2R_VERSION, 11, "docblock documents version 11");
+        assert_eq!(S2R_VERSION, 18, "docblock documents version 18");
         assert_eq!(
             FRAME_STRIDE, 47,
             "docblock documents a 47-byte frame stride"
@@ -2768,6 +3830,7 @@ mod tests {
             victim_idx: 1,
             weapon_id: 7,
             kill_flags: 0,
+            ..Default::default()
         }];
 
         let (payload, count) = encode_ragdoll_impacts(&[11, 22], &grouped_records, &kills).unwrap();
@@ -2797,6 +3860,47 @@ mod tests {
         );
     }
 
+    #[test]
+    fn death_input_provenance_preserves_source_tick_and_nullable_server_origin() {
+        let kills = [KillEvent {
+            tick: 100,
+            killer_idx: 0,
+            victim_idx: 1,
+            weapon_id: 7,
+            ..Default::default()
+        }];
+        for (origin, expected_flags) in [
+            (Some([12.25, -3.5, 0.0]), 1u8),
+            (None, 0u8),
+        ] {
+            let records = HashMap::from([(22, vec![TickRecord {
+                tick: 101,
+                alive: 0,
+                ragdoll_damage_bone: Some(5),
+                ragdoll_server_origin: origin,
+                ..Default::default()
+            }])]);
+            let (payload, count) =
+                encode_death_input_provenance(&[11, 22], &records, &kills).unwrap();
+
+            assert_eq!(count, 1);
+            assert_eq!(payload.len(), 28);
+            assert_eq!(i32::from_le_bytes(payload[4..8].try_into().unwrap()), 100);
+            assert_eq!(i32::from_le_bytes(payload[8..12].try_into().unwrap()), 101);
+            assert_eq!(payload[12], 1);
+            assert_eq!(payload[13], expected_flags);
+            assert_eq!(u16::from_le_bytes(payload[14..16].try_into().unwrap()), 0);
+            let expected_origin = origin.unwrap_or([0.0; 3]);
+            for (axis, expected) in expected_origin.into_iter().enumerate() {
+                let offset = 16 + axis * 4;
+                assert_eq!(
+                    f32::from_le_bytes(payload[offset..offset + 4].try_into().unwrap()),
+                    expected
+                );
+            }
+        }
+    }
+
     fn authority_event(name: &str, tick: i32, fields: Vec<(&str, Variant)>) -> GameEvent {
         GameEvent {
             name: name.to_string(),
@@ -2811,6 +3915,159 @@ mod tests {
                 .collect(),
             tick,
         }
+    }
+
+    fn world_row(
+        tick: i32,
+        entity_id: i32,
+        serial: u32,
+        operation: u8,
+        origin: [f32; 3],
+    ) -> parser::second_pass::world_entities::WorldEntityDelta {
+        use parser::second_pass::world_entities::{class, field_flag};
+        parser::second_pass::world_entities::WorldEntityDelta {
+            tick,
+            entity_id,
+            serial,
+            class_id: class::DOOR_ROTATING,
+            operation,
+            flags: field_flag::ORIGIN | field_flag::ANGLES,
+            origin,
+            angles: [0.0, -45.0, 0.0],
+            simulation_time: 630.5,
+            door_state: 1,
+            model: 0x1234_5678_9abc_def0,
+        }
+    }
+
+    fn world_rows(payload: &[u8]) -> Vec<(i32, u32, u8, [f32; 3])> {
+        let count = u32::from_le_bytes(payload[0..4].try_into().unwrap()) as usize;
+        assert_eq!(payload.len(), 4 + count * WORLD_ENTITY_ROW_SIZE);
+        (0..count)
+            .map(|index| {
+                let row = &payload[4 + index * WORLD_ENTITY_ROW_SIZE..][..WORLD_ENTITY_ROW_SIZE];
+                let float = |at: usize| f32::from_le_bytes(row[at..at + 4].try_into().unwrap());
+                (
+                    i32::from_le_bytes(row[0..4].try_into().unwrap()),
+                    u32::from_le_bytes(row[4..8].try_into().unwrap()),
+                    row[13],
+                    [float(16), float(20), float(24)],
+                )
+            })
+            .collect()
+    }
+
+    #[test]
+    fn world_entity_rows_round_trip_their_declared_layout() {
+        use parser::second_pass::world_entities::operation as op;
+        let door = world_row(120, 99, 7, op::UPDATE, [1047.0, -1040.0, -768.0]);
+        let (payload, count) = encode_world_entities(&[door.clone()], 100, 200).unwrap();
+        assert_eq!(count, 1);
+        assert_eq!(payload.len(), 4 + WORLD_ENTITY_ROW_SIZE);
+        let row = &payload[4..];
+        assert_eq!(i32::from_le_bytes(row[0..4].try_into().unwrap()), 120);
+        assert_eq!(u32::from_le_bytes(row[4..8].try_into().unwrap()), 99);
+        assert_eq!(u32::from_le_bytes(row[8..12].try_into().unwrap()), 7);
+        assert_eq!(row[12], door.class_id);
+        assert_eq!(row[13], op::UPDATE);
+        assert_eq!(u16::from_le_bytes(row[14..16].try_into().unwrap()), door.flags);
+        assert_eq!(f32::from_le_bytes(row[16..20].try_into().unwrap()), 1047.0);
+        assert_eq!(f32::from_le_bytes(row[28..32].try_into().unwrap()), 0.0);
+        assert_eq!(f32::from_le_bytes(row[32..36].try_into().unwrap()), -45.0);
+        assert_eq!(f32::from_le_bytes(row[40..44].try_into().unwrap()), 630.5);
+        assert_eq!(row[44], 1);
+        assert_eq!(&row[45..48], &[0, 0, 0], "reserved bytes stay zero");
+        assert_eq!(
+            u64::from_le_bytes(row[48..56].try_into().unwrap()),
+            0x1234_5678_9abc_def0
+        );
+    }
+
+    #[test]
+    fn a_door_respawned_by_a_replayed_full_packet_is_written_once() {
+        use parser::second_pass::world_entities::operation as op;
+        // The same door arrives from two spawn passes under different entity slots, and its
+        // origin is quantised slightly differently each time.
+        let deltas = vec![
+            world_row(0, 99, 7, op::SPAWN, [1047.0, -1040.0, -768.0]),
+            world_row(1, 564, 644, op::SPAWN, [1047.004, -1040.002, -768.0]),
+        ];
+        let (payload, count) = encode_world_entities(&deltas, 0, 500).unwrap();
+        assert_eq!(count, 1, "one authored door is one record");
+        assert_eq!(world_rows(&payload)[0].1, 99, "the earliest spawn wins");
+    }
+
+    #[test]
+    fn a_door_recreated_after_a_round_restart_is_written_again() {
+        use parser::second_pass::world_entities::{field_flag, operation as op};
+        let mut removed = world_row(100, 99, 7, op::DELETE, [1047.0, -1040.0, -768.0]);
+        removed.flags = field_flag::ORIGIN;
+        let deltas = vec![
+            world_row(0, 99, 7, op::SPAWN, [1047.0, -1040.0, -768.0]),
+            removed,
+            // The restart re-creates the same door under a new entity slot. Dropping this as a
+            // duplicate would leave the viewer hiding it for the rest of the clip.
+            world_row(101, 564, 644, op::SPAWN, [1047.0, -1040.0, -768.0]),
+        ];
+        let (payload, count) = encode_world_entities(&deltas, 0, 500).unwrap();
+        assert_eq!(count, 3);
+        assert_eq!(
+            world_rows(&payload).iter().map(|row| (row.0, row.2)).collect::<Vec<_>>(),
+            vec![(0, op::SPAWN), (100, op::DELETE), (101, op::SPAWN)]
+        );
+    }
+
+    #[test]
+    fn a_dormant_entity_does_not_reopen_the_spawn_slot() {
+        use parser::second_pass::world_entities::{field_flag, operation as op};
+        let mut dormant = world_row(100, 99, 7, op::DELETE, [1047.0, -1040.0, -768.0]);
+        dormant.flags = field_flag::ORIGIN | field_flag::DORMANT;
+        let deltas = vec![
+            world_row(0, 99, 7, op::SPAWN, [1047.0, -1040.0, -768.0]),
+            dormant,
+            // Re-entering the PVS is not a new door.
+            world_row(101, 99, 7, op::SPAWN, [1047.0, -1040.0, -768.0]),
+        ];
+        let (_, count) = encode_world_entities(&deltas, 0, 500).unwrap();
+        assert_eq!(count, 2);
+    }
+
+    #[test]
+    fn two_doors_at_different_origins_are_both_written() {
+        use parser::second_pass::world_entities::operation as op;
+        let deltas = vec![
+            world_row(0, 99, 7, op::SPAWN, [1047.0, -1040.0, -768.0]),
+            world_row(0, 100, 8, op::SPAWN, [1047.0, -920.0, -768.0]),
+        ];
+        let (_, count) = encode_world_entities(&deltas, 0, 500).unwrap();
+        assert_eq!(count, 2);
+    }
+
+    #[test]
+    fn a_spawn_before_the_window_is_kept_and_clamped_but_its_earlier_motion_is_not() {
+        use parser::second_pass::world_entities::operation as op;
+        let deltas = vec![
+            world_row(10, 99, 7, op::SPAWN, [1047.0, -1040.0, -768.0]),
+            world_row(40, 99, 7, op::UPDATE, [1047.0, -1040.0, -768.0]),
+            world_row(150, 99, 7, op::UPDATE, [1047.0, -1040.0, -768.0]),
+            world_row(400, 99, 7, op::DELETE, [1047.0, -1040.0, -768.0]),
+        ];
+        let (payload, count) = encode_world_entities(&deltas, 100, 300).unwrap();
+        assert_eq!(count, 2);
+        let rows = world_rows(&payload);
+        assert_eq!(
+            rows.iter().map(|row| (row.0, row.2)).collect::<Vec<_>>(),
+            vec![(100, op::SPAWN), (150, op::UPDATE)],
+            "the door is placed at the window start; the pre-window swing and the post-window \
+             delete are outside what this clip shows"
+        );
+    }
+
+    #[test]
+    fn an_empty_lane_still_encodes_a_valid_section() {
+        let (payload, count) = encode_world_entities(&[], 0, 500).unwrap();
+        assert_eq!(count, 0);
+        assert_eq!(payload, 0u32.to_le_bytes().to_vec());
     }
 
     #[test]
@@ -3187,7 +4444,7 @@ mod tests {
     }
 
     #[test]
-    fn v6_cosmetic_catalog_is_normalized_contiguous_and_json_safe() {
+    fn cosmetic_schema_two_catalog_is_normalized_contiguous_and_json_safe() {
         let observation = WeaponCosmeticObservation {
             item_definition_index: Some(7),
             item_id: Some(0x0102_0304_0506_0708),
@@ -3201,16 +4458,34 @@ mod tests {
                 StickerObservation {
                     sticker_id: 123,
                     wear: Some(0.5),
-                    x: Some(f32::NAN),
-                    y: Some(f32::INFINITY),
+                    slot: Some(4),
+                    scale: Some(f32::NAN),
+                    rotation: Some(f32::INFINITY),
+                    offset_x: Some(-0.2),
+                    offset_y: Some(0.3),
+                    schema: Some(2),
                 },
                 StickerObservation {
                     sticker_id: 0,
                     wear: Some(0.1),
-                    x: Some(0.2),
-                    y: Some(0.3),
+                    slot: Some(5),
+                    scale: Some(0.2),
+                    rotation: Some(0.3),
+                    offset_x: None,
+                    offset_y: None,
+                    schema: None,
                 },
             ],
+            keychain: Some(KeychainObservation {
+                keychain_id: 17,
+                offset_x: Some(0.1),
+                offset_y: Some(0.2),
+                offset_z: Some(0.3),
+                seed: Some(42),
+                highlight: Some(7),
+                sticker_id: Some(456),
+                display_case_keychain_id: Some(37),
+            }),
         };
         let glove = GloveCosmeticObservation {
             item_definition_index: Some(5030),
@@ -3263,12 +4538,32 @@ mod tests {
                 .len(),
             1
         );
+        assert_eq!(metadata["schema_version"], COSMETIC_SCHEMA_VERSION);
+        assert_eq!(metadata["weapon_signatures"][1]["stickers"][0]["slot"], 4);
         assert!(metadata["weapon_signatures"][1]["stickers"][0]
-            .get("x")
+            .get("scale")
             .is_none());
         assert!(metadata["weapon_signatures"][1]["stickers"][0]
-            .get("y")
+            .get("rotation")
             .is_none());
+        assert_eq!(
+            metadata["weapon_signatures"][1]["stickers"][0]["offset_x"].as_f64(),
+            Some(f64::from(-0.2f32))
+        );
+        assert_eq!(
+            metadata["weapon_signatures"][1]["keychain"]["keychain_id"],
+            17
+        );
+        assert_eq!(
+            metadata["weapon_signatures"][1]["keychain"]["sticker_id"],
+            456
+        );
+    }
+
+    #[test]
+    fn cosmetic_schema_version_is_pinned_independently_of_the_container() {
+        assert_eq!(S2R_VERSION, 18, "AG2 recipe lane uses container v18");
+        assert_eq!(COSMETIC_SCHEMA_VERSION, 2, "cosmetic metadata is schema 2");
     }
 
     #[test]
@@ -3321,7 +4616,10 @@ mod tests {
 
     fn current_file_bytes(section_count: u16) -> Vec<u8> {
         let sections: Vec<_> = (1..=section_count)
-            .map(|tag| (tag, 1, 0u32.to_le_bytes().to_vec(), 0))
+            .map(|tag| (tag, if tag == 12 { 2 } else { 1 }, if tag == 12 {
+                super::super::utility::encode(Some(&parser::second_pass::utility::UtilityData {
+                    captured: true, ..Default::default() }), 0).unwrap().0
+            } else { 0u32.to_le_bytes().to_vec() }, 0))
             .collect();
         let extension = encode_extension_block(&sections).unwrap();
         let mut bytes = header_with_version(S2R_VERSION);
@@ -3335,10 +4633,23 @@ mod tests {
     fn current_version_file_is_accepted() {
         let dir = tempfile::tempdir().unwrap();
         let path = dir.path().join("c.s2r");
-        std::fs::write(&path, current_file_bytes(8)).unwrap();
+        std::fs::write(&path, current_file_bytes(17)).unwrap();
 
         assert_eq!(read_s2r_version(&path), Some(S2R_VERSION));
         assert!(is_current_s2r(&path));
+    }
+
+    #[test]
+    fn current_cache_rejects_overlapping_sections_and_legacy_utility_schema() {
+        let mut bytes = current_file_bytes(17);
+        let first = HEADER_SIZE as usize + 8;
+        let offset = bytes[first+4..first+8].to_vec();
+        bytes[first+16+4..first+16+8].copy_from_slice(&offset);
+        assert!(!has_current_extensions(&bytes));
+        let mut bytes = current_file_bytes(17);
+        let utility = first + 11*16;
+        bytes[utility+2..utility+4].copy_from_slice(&1u16.to_le_bytes());
+        assert!(!has_current_extensions(&bytes));
     }
 
     #[test]
@@ -3359,6 +4670,214 @@ mod tests {
 
         assert_eq!(read_s2r_version(&path), Some(S2R_VERSION));
         assert!(!is_current_s2r(&path));
+    }
+
+    #[test]
+    fn current_version_missing_player_states_is_not_current() {
+        assert!(!has_current_extensions(&current_file_bytes(8)));
+        assert!(!has_current_extensions(&current_file_bytes(9)));
+    }
+
+    #[test]
+    fn pre_context_v18_cache_requires_refresh_without_changing_container_version() {
+        assert!(!has_current_extensions(&current_file_bytes(15)));
+        assert!(!has_current_extensions(&current_file_bytes(16)));
+        assert!(has_current_extensions(&current_file_bytes(17)));
+    }
+
+    #[test]
+    fn collection_modifiers_join_both_players_and_keep_simultaneous_flags() {
+        use parser::second_pass::kill_modifiers::*;
+        let event = authority_event("player_death", 100, vec![
+            ("attacker_steamid", Variant::U64(11)),
+            ("user_steamid", Variant::U64(22)),
+            ("weapon", Variant::String("awp".into())),
+            ("headshot", Variant::Bool(true)), ("thrusmoke", Variant::Bool(true)),
+            ("noscope", Variant::Bool(true)), ("attackerblind", Variant::Bool(true)),
+            ("penetrated", Variant::I32(2)),
+        ]);
+        let players = HashMap::from([(11, 0), (22, 1), (33, 2)]);
+        let mut kills = vec![
+            KillEvent { tick: 100, killer_idx: 0, victim_idx: 1, ..Default::default() },
+            KillEvent { tick: 100, killer_idx: 0, victim_idx: 2, ..Default::default() },
+        ];
+        let mut attacker = TickRecord { tick: 100, alive: 1, ..Default::default() };
+        attacker.state.airborne = Some(true);
+        let mut victim = TickRecord { tick: 99, alive: 1, ..Default::default() };
+        victim.state.airborne = Some(false);
+        let records = HashMap::from([(11, vec![attacker]), (22, vec![victim])]);
+        enrich_kill_events(&mut kills, &[event], &players, &records);
+        assert_eq!(kills[0].kill_flags, HEADSHOT | THROUGH_SMOKE | NOSCOPE | ATTACKER_BLIND | WALLBANG | ATTACKER_AIRBORNE);
+        assert_eq!(kills[0].known_flags, 127);
+        assert_eq!(kills[0].penetrated, Some(2));
+        assert_eq!(kills[1].kill_flags, ATTACKER_AIRBORNE);
+        assert_eq!(kills[1].known_flags, ATTACKER_AIRBORNE);
+        assert_eq!(kills[1].penetrated, None);
+    }
+
+    #[test]
+    fn production_writer_exports_modifiers_and_states_for_rounds_and_collections() {
+        use super::super::kill_collection_parser::PlayerInfo;
+        let collection = Collection {
+            collection_type: "SINGLE".into(), collection_num: 1, tick_duration: 2,
+            map_name: "de_test".into(), killer_index: 10, killer_team: "T".into(),
+            start_kill_tick: 100, end_kill_tick: 100, killer_name: "a".into(), steam_id: 11,
+            demo_name: "fixture".into(), folder: String::new(), killer_radius: 0.0,
+            victims_radius: 0.0, killer_move_distance: 0.0, victim_team: "CT".into(),
+            round_start_tick: 99, round_end_tick: 101, round_freeze_end: 99, round: 1,
+            weapons: "[awp]".into(), weapons_id: "[9]".into(), kill_ticks: "[100]".into(),
+            victims_index: "[20]".into(), tick_parsed: 0,
+        };
+        let mut data = index_fixture_data(vec![
+            PlayerInfo { player_name: "a".into(), steam_id: 11, killer_index: 10, team: "T".into() },
+            PlayerInfo { player_name: "b".into(), steam_id: 22, killer_index: 20, team: "CT".into() },
+        ]);
+        data.collection_details.insert(1, vec![
+            super::super::kill_collection_parser::CollectionDetail {
+                collection_type: "SINGLE".into(), kill_tick: 100,
+                killer_name: "a".into(), killer_steamid: 11,
+                player_team: "T".into(), player_weapon: "awp".into(), player_weapon_id: 9,
+                player_pos_x: 1.0, player_pos_y: 2.0, player_pos_z: 3.0,
+                player_view_pitch: 0.0, player_view_yaw: 0.0,
+                victim_name: "b".into(), victim_steamid: 22, victim_team: "CT".into(),
+                victim_pos_x: 4.0, victim_pos_y: 5.0, victim_pos_z: 6.0,
+                distance_to_enemy: 5.196, ticks_since_last_kill: 0,
+                distance_moved_since_last_kill: 0.0, killer_index: 10, victim_index: 20,
+            }
+        ]);
+        let rows = HashMap::from([(11, vec![TickRecord { tick: 100, alive: 1, ..Default::default() }]),
+            (22, vec![TickRecord { tick: 99, alive: 1, ..Default::default() }])]);
+        let events = vec![authority_event("player_death", 100, vec![
+            ("attacker_steamid", Variant::U64(11)), ("user_steamid", Variant::U64(22)),
+            ("weapon", Variant::String("awp".into())), ("headshot", Variant::Bool(true)),
+            ("noscope", Variant::Bool(true)), ("thrusmoke", Variant::Bool(true)),
+            ("attackerblind", Variant::Bool(false)), ("penetrated", Variant::I32(3)),
+            ("attacker_is_airborne", Variant::Bool(true)), ("user_is_airborne", Variant::Bool(false)),
+        ])];
+        let dir = tempfile::tempdir().unwrap();
+        for shared_round in [false, true] {
+            let path = dir.path().join(format!("{shared_round}.s2r"));
+            write_replay_s2r(&path, &rows, &collection, &data, &[], &[], &[],
+                &GrenadeStats::default(), &[], 0, &[], &[], &[], &events, true,
+                Some((99, 101)), shared_round, &[], Some(&parser::second_pass::utility::UtilityData { captured: true, ..Default::default() }), &[], &[], &[], &[]).unwrap();
+            let bytes = std::fs::read(&path).unwrap();
+            assert!(has_current_extensions(&bytes));
+            let offset = u32::from_le_bytes(bytes[28..32].try_into().unwrap()) as usize;
+            assert_eq!(&bytes[offset..offset + 2], &1u16.to_le_bytes());
+            let kill = &bytes[offset + 2..offset + 14];
+            assert_eq!(kill[8], 55); // headshot + smoke + noscope + wallbang + airborne
+            assert_eq!(kill[9], 127);
+            assert_eq!(&kill[10..12], &3u16.to_le_bytes());
+            let extension = u32::from_le_bytes(bytes[54..58].try_into().unwrap()) as usize;
+            // S2EX includes model transforms (16) and source animation context (17).
+            assert_eq!(u16::from_le_bytes(bytes[extension + 6..extension + 8].try_into().unwrap()), 17);
+        }
+    }
+
+    #[test]
+    fn airborne_fallback_does_not_use_future_dead_or_stale_rows() {
+        let players = HashMap::from([(11, 0)]);
+        let mut rows = vec![
+            TickRecord { tick: 98, alive: 1, ..Default::default() },
+            TickRecord { tick: 100, alive: 0, ..Default::default() },
+            TickRecord { tick: 101, alive: 1, ..Default::default() },
+        ];
+        for row in &mut rows { row.state.airborne = Some(true); }
+        let mut kills = vec![KillEvent { tick: 100, killer_idx: 0, victim_idx: 255, ..Default::default() }];
+        enrich_kill_events(&mut kills, &[], &players, &HashMap::from([(11, rows)]));
+        assert_eq!(kills[0].known_flags, 0);
+    }
+
+    #[test]
+    fn diagnostic_interval_has_source_identity_and_exact_observations_without_collection_or_round() {
+        use crate::tick_by_tick::kill_collection_parser::PlayerInfo;
+        use super::super::button_press::{ButtonObservation, ButtonSource};
+        let mut data = index_fixture_data(vec![PlayerInfo {
+            player_name: "Observed player".into(), steam_id: 11, killer_index: 7, team: "T".into(),
+        }]);
+        data.demo_info.demo_path = "synthetic-source.dem".into();
+        data.demo_info.demo_name = "synthetic-source".into();
+        data.demo_info.map_name = "de_test".into();
+        data.demo_info.game_version = "source-version".into();
+        let rows = HashMap::from([(11, vec![
+            TickRecord { tick: 100, steamid: 11, alive: 1,
+                button_observation: Some(ButtonObservation { mask: 0, source: ButtonSource::MovementPrevious }), ..Default::default() },
+            TickRecord { tick: 101, steamid: 11, alive: 1, fire: 1,
+                button_observation: Some(ButtonObservation { mask: 1, source: ButtonSource::UserCommandState1 }), ..Default::default() },
+            TickRecord { tick: 102, steamid: 11, alive: 1, fire: 1, ..Default::default() },
+        ])]);
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("diagnostic.s2r");
+        write_diagnostic_interval_s2r(&path, &rows, &data, &[], &[], &[], &[], &[], &[], &[], (99, 103), &[], None, &[], &[], &[], &[]).unwrap();
+        let bytes = std::fs::read(&path).unwrap();
+        assert_eq!(read_s2r_version(&path), Some(18));
+        assert_eq!(u16::from_le_bytes(bytes[36..38].try_into().unwrap()), 47);
+        assert_eq!(i32::from_le_bytes(bytes[12..16].try_into().unwrap()), 99);
+        let meta_at = u32::from_le_bytes(bytes[20..24].try_into().unwrap()) as usize;
+        let meta_len = u32::from_le_bytes(bytes[meta_at..meta_at+4].try_into().unwrap()) as usize;
+        let meta: serde_json::Value = serde_json::from_slice(&bytes[meta_at+4..meta_at+4+meta_len]).unwrap();
+        assert_eq!(meta["replay_scope"], "diagnostic_interval");
+        assert_eq!(meta["source_demo_path"], "synthetic-source.dem");
+        assert_eq!(meta["map_name"], "de_test");
+        assert_eq!(meta["interval_start_tick"], 99);
+        assert_eq!(meta["interval_end_tick"], 103);
+        assert!(meta.as_object().unwrap().keys().all(|key|
+            !key.starts_with("round") && !key.starts_with("killer") && !key.starts_with("collection")));
+        let frames = u32::from_le_bytes(bytes[24..28].try_into().unwrap()) as usize;
+        for (index, expected) in [0x2000u16, 0x6400, 0x0400].iter().enumerate() {
+            assert_eq!(u16::from_le_bytes(bytes[frames+index*47+26..frames+index*47+28].try_into().unwrap()) & 0x7400, *expected);
+        }
+        let kills = u32::from_le_bytes(bytes[28..32].try_into().unwrap()) as usize;
+        assert_eq!(u16::from_le_bytes(bytes[kills..kills+2].try_into().unwrap()), 0);
+    }
+
+    #[test]
+    fn diagnostic_interval_rejects_bad_windows_before_creating_output() {
+        let data = index_fixture_data(vec![]);
+        let rows = HashMap::from([(11, vec![TickRecord { tick: 100, alive: 1, ..Default::default() }])]);
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("invalid.s2r");
+        for interval in [(-1, 101), (102, 101), (0, 65535), (101, 102)] {
+            assert!(write_diagnostic_interval_s2r(&path, &rows, &data, &[], &[], &[], &[], &[], &[], &[], interval, &[], None, &[], &[], &[], &[]).is_err());
+            assert!(!path.exists());
+        }
+        let duplicate = HashMap::from([(11, vec![rows[&11][0].clone(), rows[&11][0].clone()])]);
+        assert!(write_diagnostic_interval_s2r(&path, &duplicate, &data, &[], &[], &[], &[], &[], &[], &[], (100, 100), &[], None, &[], &[], &[], &[]).is_err());
+        assert!(!path.exists());
+    }
+
+    #[test]
+    fn diagnostic_interval_routes_real_kill_and_fire_actors_without_a_collection_killer() {
+        use crate::tick_by_tick::kill_collection_parser::PlayerInfo;
+        let data = index_fixture_data(vec![
+            PlayerInfo { player_name: "victim".into(), steam_id: 11, killer_index: 7, team: "CT".into() },
+            PlayerInfo { player_name: "attacker".into(), steam_id: 22, killer_index: 3, team: "T".into() },
+        ]);
+        let rows = HashMap::from([
+            (11, vec![TickRecord { tick: 100, steamid: 11, alive: 1, ..Default::default() }]),
+            (22, vec![TickRecord { tick: 100, steamid: 22, alive: 1, ..Default::default() }]),
+        ]);
+        let death = |tick| authority_event("player_death", tick, vec![
+            ("attacker_steamid", Variant::U64(22)), ("user_steamid", Variant::U64(11)),
+            ("weapon", Variant::String("ak47".into())),
+        ]);
+        let fire = WeaponFireEvent { tick: 100, weapon: "ak47".into(), attacker_steamid: 22,
+            hit_players: vec!["victim".into()], victim_steamids: vec![11], damages: vec![100],
+            kill_flags: vec![true], impact_tick: Some(100) };
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("actors.s2r");
+        write_diagnostic_interval_s2r(&path, &rows, &data, &[], &[], &[fire], &[], &[], &[],
+            &[death(50), death(100)], (100, 101), &[], None, &[], &[], &[], &[]).unwrap();
+        let bytes = std::fs::read(path).unwrap();
+        let kills = u32::from_le_bytes(bytes[28..32].try_into().unwrap()) as usize;
+        assert_eq!(u16::from_le_bytes(bytes[kills..kills+2].try_into().unwrap()), 1);
+        assert_eq!(i32::from_le_bytes(bytes[kills+2..kills+6].try_into().unwrap()), 100);
+        assert_eq!(&bytes[kills+6..kills+8], &[1, 0]); // Sorted SteamID indices, not old entity indices.
+        let shots = u32::from_le_bytes(bytes[42..46].try_into().unwrap()) as usize;
+        assert_eq!(u16::from_le_bytes(bytes[shots..shots+2].try_into().unwrap()), 1);
+        assert_eq!(i32::from_le_bytes(bytes[shots+2..shots+6].try_into().unwrap()), 100);
+        assert_eq!(bytes[shots+10], 1); // Actual decoded attacker22.
+        assert_eq!(bytes[shots+14], 0); // Victim11.
     }
 
     /// An output written by an older revision must not suppress regeneration.

@@ -21,18 +21,11 @@ struct PacketField<'a> {
 
 type Identity = (i32, u32, u32);
 
-fn read_group(input: &mut impl BufRead, previous: Option<i32>) -> Result<Option<QueryGroup>> {
-    let mut line = Vec::new();
-    let byte_limit = 4 * 1024 * 1024;
-    if input.take(byte_limit + 1).read_until(b'\n', &mut line)? == 0 {
-        return Ok(None);
-    }
-    ensure!(line.len() as u64 <= byte_limit, "resident query group exceeds 4 MiB");
-    let group: QueryGroup = serde_json::from_slice(&line)?;
-    let tick = group.queries.first().context("empty resident query group")?.tick;
+fn validate_query_group(queries: &[EntityFieldAuditQuery], previous: Option<i32>) -> Result<i32> {
+    let tick = queries.first().context("empty resident query group")?.tick;
     ensure!(tick >= 0 && previous.is_none_or(|t| tick > t), "resident query ticks must increase");
     let mut identities = BTreeSet::new();
-    for query in &group.queries {
+    for query in queries {
         ensure!(query.tick == tick, "mixed ticks in resident query group");
         ensure!((0..32768).contains(&query.entity_id) && query.serial < (1 << 17),
             "invalid resident query generation");
@@ -42,6 +35,18 @@ fn read_group(input: &mut impl BufRead, previous: Option<i32>) -> Result<Option<
             !path.is_empty() && path.len() <= 7 && path.iter().all(|&index| index >= 0)),
             "invalid or repeated resident query path");
     }
+    Ok(tick)
+}
+
+fn read_group(input: &mut impl BufRead, previous: Option<i32>) -> Result<Option<QueryGroup>> {
+    let mut line = Vec::new();
+    let byte_limit = 4 * 1024 * 1024;
+    if input.take(byte_limit + 1).read_until(b'\n', &mut line)? == 0 {
+        return Ok(None);
+    }
+    ensure!(line.len() as u64 <= byte_limit, "resident query group exceeds 4 MiB");
+    let group: QueryGroup = serde_json::from_slice(&line)?;
+    validate_query_group(&group.queries, previous)?;
     Ok(Some(group))
 }
 
@@ -69,6 +74,8 @@ pub fn write_resident_field_stream_with_packet_roles(
     let builder = boundary::BoundaryBuilder::new(demo, &idx)?;
     let mut editor = boundary::EntityEditor::new(&builder, boundary::EntityEdit::default());
     let mut tables = boundary::Tables::default();
+    let mut decoder = snap::raw::Decoder::new();
+    let mut dec_buf = Vec::new();
     let mut pending = Some(read_group(input, None)?.context("no resident queries")?);
     let mut seen = BTreeSet::<Identity>::new();
     for frame in &idx.frames {
@@ -82,7 +89,7 @@ pub fn write_resident_field_stream_with_packet_roles(
         if matches_tick {
             editor.set_resident_audit_queries(group.queries.clone());
         }
-        ensure!(crate::replay_restore_entity_frame(demo, frame, &mut editor, Some(&mut tables))?.is_none(),
+        ensure!(crate::replay_restore_entity_frame(demo, frame, &mut editor, Some(&mut tables), &mut decoder, &mut dec_buf)?.is_none(),
             "read-only replay produced a replacement frame");
         for row in editor.stats.audited_entity_fields.drain(..) {
             seen.insert((row.entity_id, row.class_id, row.serial));
@@ -116,6 +123,113 @@ pub fn write_resident_field_stream_with_packet_roles(
     ensure!(pending.is_none(), "unconsumed resident query group");
     output.flush()?;
     Ok(())
+}
+
+/// Direct in-memory variant of [`write_resident_field_stream_with_packet_roles`]
+/// that skips JSONL roundtrips and restricts entity value tracking to the queried IDs.
+pub fn audit_resident_field_groups_with_packet_roles(
+    demo: &[u8],
+    groups: &[Vec<EntityFieldAuditQuery>],
+) -> Result<Vec<(usize, &'static str, AuditedEntityField)>> {
+    ensure!(!groups.is_empty(), "no resident queries");
+    let mut previous = None;
+    let mut watched_ids = BTreeSet::new();
+    let max_tick = {
+        let mut last_tick = 0i32;
+        for queries in groups {
+            let tick = validate_query_group(queries, previous)?;
+            previous = Some(tick);
+            last_tick = tick;
+            for q in queries {
+                watched_ids.insert(q.entity_id);
+            }
+        }
+        last_tick
+    };
+    let idx = index::DemoIndex::build(demo)?;
+    let last_frame: BTreeMap<_, _> = idx
+        .frames
+        .iter()
+        .filter(|f| {
+            matches!(
+                f.cmd,
+                frame::CMD_PACKET | frame::CMD_SIGNON_PACKET | frame::CMD_FULL_PACKET
+            )
+        })
+        .map(|f| (f.tick(), f.index))
+        .collect();
+    let builder = boundary::BoundaryBuilder::new(demo, &idx)?;
+    let mut editor = boundary::EntityEditor::new(&builder, boundary::EntityEdit::default());
+    editor.set_watched_audit_ids(watched_ids);
+    let mut tables = boundary::Tables::default();
+    let mut decoder = snap::raw::Decoder::new();
+    let mut dec_buf = Vec::new();
+    let mut out = Vec::new();
+    let mut seen = BTreeSet::<Identity>::new();
+    let mut group_idx = 0usize;
+    for frame in &idx.frames {
+        let Some(queries) = groups.get(group_idx) else {
+            break;
+        };
+        let tick = queries[0].tick;
+        let final_frame = *last_frame
+            .get(&tick)
+            .with_context(|| format!("no entity frame at requested tick {tick}"))?;
+        ensure!(
+            frame.index <= final_frame,
+            "resident query order differs from frame order"
+        );
+        if frame.tick() > max_tick {
+            break;
+        }
+        let matches_tick = frame.tick() == tick
+            && matches!(
+                frame.cmd,
+                frame::CMD_PACKET | frame::CMD_SIGNON_PACKET | frame::CMD_FULL_PACKET
+            );
+        if matches_tick {
+            editor.set_resident_audit_queries(queries.clone());
+        }
+        ensure!(
+            crate::replay_restore_entity_frame(
+                demo,
+                frame,
+                &mut editor,
+                Some(&mut tables),
+                &mut decoder,
+                &mut dec_buf
+            )?
+            .is_none(),
+            "read-only replay produced a replacement frame"
+        );
+        for row in editor.stats.audited_entity_fields.drain(..) {
+            seen.insert((row.entity_id, row.class_id, row.serial));
+            let packet_role = match frame.cmd {
+                frame::CMD_PACKET => "ordinary",
+                frame::CMD_FULL_PACKET => "checkpoint",
+                frame::CMD_SIGNON_PACKET => "signon",
+                _ => anyhow::bail!("resident field has no physical packet role"),
+            };
+            out.push((frame.index, packet_role, row));
+        }
+        if matches_tick {
+            editor.set_resident_audit_queries(Vec::new());
+        }
+        if frame.index == final_frame {
+            for q in queries {
+                ensure!(
+                    seen.contains(&(q.entity_id, q.class_id, q.serial)),
+                    "missing resident generation {}:{} at tick {tick}",
+                    q.entity_id,
+                    q.serial
+                );
+            }
+            seen.clear();
+            group_idx += 1;
+        }
+    }
+    ensure!(group_idx == groups.len(), "unconsumed resident query group");
+    Ok(out)
 }
 
 #[cfg(test)]

@@ -11,30 +11,30 @@ pub(super) struct RawEntry {
 }
 
 #[derive(Clone, Debug, Serialize)]
-struct OrderedEntry {
-    frame_ordinal: usize,
-    frame_offset: u64,
-    frame_command: u32,
-    message_ordinal: usize,
-    entry_ordinal: i32,
-    tick: i32,
-    entity: i32,
-    raw_command: u32,
-    kind: &'static str,
-    checkpoint: bool,
-    class_id: Option<u32>,
-    serial: Option<u32>,
-    full_wire14: Option<u32>,
-    identity_source: &'static str,
-    raw_decoder_class_id: Option<u32>,
-    raw_decoder_class_name: Option<String>,
-    raw_decoder_serial: Option<u32>,
-    legacy_event_emitted: bool,
-    chronological_class_id: Option<u32>,
-    chronological_serial: Option<u32>,
-    chronological_full_wire14: Option<u32>,
-    chronology_state: &'static str,
-    identity_conflict: bool,
+pub(crate) struct OrderedEntry {
+    pub(crate) frame_ordinal: usize,
+    pub(crate) frame_offset: u64,
+    pub(crate) frame_command: u32,
+    pub(crate) message_ordinal: usize,
+    pub(crate) entry_ordinal: i32,
+    pub(crate) tick: i32,
+    pub(crate) entity: i32,
+    pub(crate) raw_command: u32,
+    pub(crate) kind: &'static str,
+    pub(crate) checkpoint: bool,
+    pub(crate) class_id: Option<u32>,
+    pub(crate) serial: Option<u32>,
+    pub(crate) full_wire14: Option<u32>,
+    pub(crate) identity_source: &'static str,
+    pub(crate) raw_decoder_class_id: Option<u32>,
+    pub(crate) raw_decoder_class_name: Option<String>,
+    pub(crate) raw_decoder_serial: Option<u32>,
+    pub(crate) legacy_event_emitted: bool,
+    pub(crate) chronological_class_id: Option<u32>,
+    pub(crate) chronological_serial: Option<u32>,
+    pub(crate) chronological_full_wire14: Option<u32>,
+    pub(crate) chronology_state: &'static str,
+    pub(crate) identity_conflict: bool,
 }
 
 fn kind(command: u32) -> Result<&'static str> {
@@ -46,53 +46,110 @@ fn kind(command: u32) -> Result<&'static str> {
     }
 }
 
+pub(crate) fn resolve_single_entry(
+    e: &mut OrderedEntry,
+    identities: &mut ahash::AHashMap<i32, (u32, u32)>,
+    invalid: &mut ahash::AHashSet<i32>,
+) -> Result<()> {
+    // Raw fields remain EXACT decoder observations for legacy projection.
+    e.raw_decoder_class_id = e.class_id;
+    e.raw_decoder_serial = e.serial;
+    e.legacy_event_emitted = e.raw_command == 2 || e.class_id.is_some();
+    e.full_wire14 = e
+        .serial
+        .filter(|s| *s < (1 << 17))
+        .filter(|_| (0..16384).contains(&e.entity))
+        .map(|s| (s << 14) | e.entity as u32);
+    if e.checkpoint {
+        e.chronology_state = "SnapshotOnly";
+        return Ok(());
+    }
+    if e.raw_command == 2 {
+        let pair = (
+            e.class_id.context("create class absent")?,
+            e.serial.context("create serial absent")?,
+        );
+        ensure!(pair.1 < (1 << 17), "actual17bit create serial");
+        identities.insert(e.entity, pair);
+        invalid.remove(&e.entity);
+    } else if !invalid.contains(&e.entity) {
+        if let (Some(&expected), Some(class), Some(serial)) =
+            (identities.get(&e.entity), e.class_id, e.serial)
+        {
+            if expected != (class, serial) {
+                e.identity_conflict = true;
+                invalid.insert(e.entity);
+                identities.remove(&e.entity);
+            }
+        }
+    }
+    if invalid.contains(&e.entity) {
+        e.chronology_state = "UnknownAfterIdentityConflict";
+    } else if let Some(&(class, serial)) = identities.get(&e.entity) {
+        e.chronological_class_id = Some(class);
+        e.chronological_serial = Some(serial);
+        e.chronological_full_wire14 = Some((serial << 14) | e.entity as u32);
+        e.chronology_state = "ObservedOriginalCreate";
+    }
+    if e.raw_command == 3 && !invalid.contains(&e.entity) {
+        identities.remove(&e.entity);
+    }
+    Ok(())
+}
+
 fn resolve(entries: &mut [OrderedEntry]) -> Result<()> {
-    let mut identities = BTreeMap::<i32, (u32, u32)>::new();
-    let mut invalid = BTreeSet::new();
+    let mut identities = ahash::AHashMap::<i32, (u32, u32)>::new();
+    let mut invalid = ahash::AHashSet::new();
     let mut previous = None;
     for e in entries {
         let order = (e.frame_ordinal, e.message_ordinal, e.entry_ordinal);
         ensure!(previous.is_none_or(|p| p < order), "non-strict physical lifecycle order");
         previous = Some(order);
-        // Raw fields remain EXACT decoder observations for legacy projection.
-        e.raw_decoder_class_id=e.class_id; e.raw_decoder_serial=e.serial;
-        e.legacy_event_emitted=e.raw_command==2 || e.class_id.is_some();
-        e.full_wire14 = e.serial.filter(|s|*s<(1<<17)).filter(|_|(0..16384).contains(&e.entity))
-            .map(|s|(s<<14)|e.entity as u32);
-        if e.checkpoint { e.chronology_state="SnapshotOnly"; continue; }
-        if e.raw_command==2 {
-            let pair=(e.class_id.context("create class absent")?,e.serial.context("create serial absent")?);
-            ensure!(pair.1<(1<<17),"actual17bit create serial");
-            identities.insert(e.entity,pair);invalid.remove(&e.entity);
-        } else if !invalid.contains(&e.entity) {
-            if let (Some(&expected),Some(class),Some(serial))=(identities.get(&e.entity),e.class_id,e.serial) {
-                if expected!=(class,serial) {
-                    e.identity_conflict=true;invalid.insert(e.entity);identities.remove(&e.entity);
-                }
-            }
-        }
-        if invalid.contains(&e.entity) { e.chronology_state="UnknownAfterIdentityConflict"; }
-        else if let Some(&(class,serial))=identities.get(&e.entity) {
-            e.chronological_class_id=Some(class);e.chronological_serial=Some(serial);
-            e.chronological_full_wire14=Some((serial<<14)|e.entity as u32);
-            e.chronology_state="ObservedOriginalCreate";
-        }
-        if e.raw_command==3 && !invalid.contains(&e.entity) {identities.remove(&e.entity);}
+        resolve_single_entry(e, &mut identities, &mut invalid)?;
     }
     Ok(())
 }
 
-fn scan_ordered_entity_lifecycle(demo: &[u8], idx: &index::DemoIndex) -> Result<Vec<OrderedEntry>> {
-    let builder = BoundaryBuilder::new(demo, idx)?;
+pub(crate) fn filter_ordered_entries_for_class(
+    mut entries: Vec<OrderedEntry>,
+    class_name: &str,
+) -> Vec<OrderedEntry> {
+    let slots: ahash::AHashSet<i32> = entries
+        .iter()
+        .filter(|row| row.raw_decoder_class_name.as_deref() == Some(class_name))
+        .map(|row| row.entity)
+        .collect();
+    entries.retain(|row| slots.contains(&row.entity));
+    entries
+}
+
+pub(crate) fn scan_ordered_entity_lifecycle_and_packets<F>(
+    demo: &[u8],
+    idx: &index::DemoIndex,
+    mut on_message: F,
+) -> Result<Vec<OrderedEntry>>
+where
+    F: FnMut(usize, &FrameRef, usize, &NetMessage, &[OrderedEntry]) -> Result<()>,
+{
+    let builder = BoundaryBuilder::new_schema_only(demo)?;
     let mut state = State {
-        classes: &builder.classes, qf: &builder.qf, huf: &builder.huf,
-        entities: BTreeMap::new(), baselines: BTreeMap::new(),
-        baseline_entries: Vec::new(), alternate_baselines: BTreeMap::new(),
-        non_transmitted: BTreeSet::new(), template: None,
+        classes: &builder.classes,
+        qf: &builder.qf,
+        huf: &builder.huf,
+        entities: BTreeMap::new(),
+        baselines: BTreeMap::new(),
+        baseline_entries: Vec::new(),
+        alternate_baselines: BTreeMap::new(),
+        non_transmitted: BTreeSet::new(),
+        template: None,
+        decoded_class_baselines: ahash::AHashMap::new(),
     };
     let mut entries = Vec::new();
     let mut legacy = Vec::new();
     let mut no_fields = Vec::new();
+    let mut identities = ahash::AHashMap::<i32, (u32, u32)>::new();
+    let mut invalid = ahash::AHashSet::new();
+    let mut previous = None;
     for (frame_ordinal, frame) in idx.frames.iter().enumerate() {
         let raw = match frame.cmd {
             CMD_STRING_TABLES => {
@@ -104,37 +161,94 @@ fn scan_ordered_entity_lifecycle(demo: &[u8], idx: &index::DemoIndex) -> Result<
         };
         let packet = if frame.cmd == CMD_FULL_PACKET {
             let full = CDemoFullPacket::decode(raw.as_slice())?;
-            if let Some(snapshot) = full.string_table { state.tables(&snapshot); }
-            match full.packet { Some(packet) => packet, None => continue }
-        } else { CDemoPacket::decode(raw.as_slice())? };
+            if let Some(snapshot) = full.string_table {
+                state.tables(&snapshot);
+            }
+            match full.packet {
+                Some(packet) => packet,
+                None => continue,
+            }
+        } else {
+            CDemoPacket::decode(raw.as_slice())?
+        };
         for (message_ordinal, message) in read_messages(packet.data())?.into_iter().enumerate() {
-            if message.msg_type != 55 { continue; }
-            let msg = CsvcMsgPacketEntities::decode(message.payload.as_slice())?;
-            let mut observed = Vec::new();
-            state.observe_audited_ordered(&msg, frame.tick(), -1, i32::MAX, i32::MIN,
-                None, &mut no_fields, &mut legacy, frame.cmd == CMD_FULL_PACKET,
-                None, Some(&mut observed))?;
-            legacy.clear();
-            for row in observed {
-                ensure!(entries.len() < 262144, "bounded lifecycle event count");
-                entries.push(OrderedEntry {
-                    frame_ordinal, frame_offset: frame.frame_offset, frame_command: frame.cmd,
-                    message_ordinal, entry_ordinal: row.entry_ordinal, tick: frame.tick(),
-                    entity: row.entity, raw_command: row.command, kind: kind(row.command)?,
-                    checkpoint: frame.cmd == CMD_FULL_PACKET, class_id: row.class_id,
-                    serial: row.serial, full_wire14: None,
-                    identity_source: if row.class_id.is_some() { "actual_decoder" } else { "Unknown" },
-                    raw_decoder_class_id:row.class_id,
-                    raw_decoder_class_name:row.class_id.map(|id|state.classes[id as usize].name.clone()),
-                    raw_decoder_serial:row.serial,legacy_event_emitted:false,
-                    chronological_class_id:None,chronological_serial:None,chronological_full_wire14:None,
-                    chronology_state:"Unknown",identity_conflict:false,
-                });
+            if message.msg_type == 55 {
+                let start = entries.len();
+                let msg = CsvcMsgPacketEntities::decode(message.payload.as_slice())?;
+                let mut observed = Vec::new();
+                state.observe_audited_ordered(
+                    &msg,
+                    frame.tick(),
+                    -1,
+                    i32::MAX,
+                    i32::MIN,
+                    None,
+                    &mut no_fields,
+                    &mut legacy,
+                    frame.cmd == CMD_FULL_PACKET,
+                    None,
+                    Some(&mut observed),
+                )?;
+                legacy.clear();
+                for row in observed {
+                    ensure!(entries.len() < 262144, "bounded lifecycle event count");
+                    let order = (frame_ordinal, message_ordinal, row.entry_ordinal);
+                    ensure!(
+                        previous.is_none_or(|p| p < order),
+                        "non-strict physical lifecycle order"
+                    );
+                    previous = Some(order);
+                    let mut entry = OrderedEntry {
+                        frame_ordinal,
+                        frame_offset: frame.frame_offset,
+                        frame_command: frame.cmd,
+                        message_ordinal,
+                        entry_ordinal: row.entry_ordinal,
+                        tick: frame.tick(),
+                        entity: row.entity,
+                        raw_command: row.command,
+                        kind: kind(row.command)?,
+                        checkpoint: frame.cmd == CMD_FULL_PACKET,
+                        class_id: row.class_id,
+                        serial: row.serial,
+                        full_wire14: None,
+                        identity_source: if row.class_id.is_some() {
+                            "actual_decoder"
+                        } else {
+                            "Unknown"
+                        },
+                        raw_decoder_class_id: row.class_id,
+                        raw_decoder_class_name: row
+                            .class_id
+                            .map(|id| state.classes[id as usize].name.clone()),
+                        raw_decoder_serial: row.serial,
+                        legacy_event_emitted: false,
+                        chronological_class_id: None,
+                        chronological_serial: None,
+                        chronological_full_wire14: None,
+                        chronology_state: "Unknown",
+                        identity_conflict: false,
+                    };
+                    resolve_single_entry(&mut entry, &mut identities, &mut invalid)?;
+                    entries.push(entry);
+                }
+                on_message(
+                    frame_ordinal,
+                    frame,
+                    message_ordinal,
+                    &message,
+                    &entries[start..],
+                )?;
+            } else {
+                on_message(frame_ordinal, frame, message_ordinal, &message, &[])?;
             }
         }
     }
-    resolve(&mut entries)?;
     Ok(entries)
+}
+
+pub(crate) fn scan_ordered_entity_lifecycle(demo: &[u8], idx: &index::DemoIndex) -> Result<Vec<OrderedEntry>> {
+    scan_ordered_entity_lifecycle_and_packets(demo, idx, |_, _, _, _, _| Ok(()))
 }
 
 /// In-process lifecycle scan for consumers which emit their own compact report.
@@ -159,16 +273,17 @@ pub fn ordered_entity_lifecycle(demo: &[u8], idx: &index::DemoIndex) -> Result<S
 pub fn ordered_entity_lifecycle_class(
     demo: &[u8], idx: &index::DemoIndex, class_name: &str,
 ) -> Result<String> {
-    let mut entries = scan_ordered_entity_lifecycle(demo, idx)?;
-    let slots: BTreeSet<_> = entries.iter()
-        .filter(|row| row.raw_decoder_class_name.as_deref() == Some(class_name))
+    let entries = scan_ordered_entity_lifecycle(demo, idx)?;
+    let entries = filter_ordered_entries_for_class(entries, class_name);
+    let slots_count = entries
+        .iter()
         .map(|row| row.entity)
-        .collect();
-    entries.retain(|row| slots.contains(&row.entity));
+        .collect::<ahash::AHashSet<i32>>()
+        .len();
     let text = serde_json::to_string(&serde_json::json!({
         "schema": "ordered-entity-lifecycle-class-DATA.v1",
         "class_name": class_name,
-        "selected_slot_count": slots.len(),
+        "selected_slot_count": slots_count,
         "entries": entries,
     }))?;
     ensure!(text.len() <= 8 * 1024 * 1024, "bounded class lifecycle JSON");
@@ -225,7 +340,7 @@ mod tests {
             let qf=QfMapper{idx:0,map:Default::default()};let huf=create_huffman_lookup_table().to_vec();
             let mut state=State{classes:&classes,qf:&qf,huf:&huf,entities:BTreeMap::new(),
                 baselines:BTreeMap::new(),baseline_entries:vec![],alternate_baselines:BTreeMap::new(),
-                non_transmitted:BTreeSet::new(),template:None};
+                non_transmitted:BTreeSet::new(),template:None,decoded_class_baselines:ahash::AHashMap::new()};
             let mut cases=vec![(2,914,false),(2,915,true)];
             if with_leave{cases.push((1,0,false));}cases.push((3,0,false));cases.push((2,916,false));
             let(mut ordered,mut legacy,mut fields)=(Vec::new(),Vec::new(),Vec::new());

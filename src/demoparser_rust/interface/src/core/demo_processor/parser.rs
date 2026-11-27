@@ -54,12 +54,24 @@ fn wanted_player_properties() -> Vec<String> {
         "item_def_idx".to_string(),
         "team_name".to_string(),
         "is_controlling_bot".to_string(),
+        "is_airborne".to_string(),
     ]
 }
 
 impl DemoProcessor {
     /// Create a new demo processor
     pub fn new(demo_path: &str) -> io::Result<Self> {
+        Self::new_with_round_policy(demo_path, false)
+    }
+
+    /// Read metadata for an explicitly scoped diagnostic interval, including a
+    /// SourceTV control that ends before any round_end event. Production callers
+    /// continue to require completed rounds through `new`.
+    pub fn new_diagnostic_interval(demo_path: &str) -> io::Result<Self> {
+        Self::new_with_round_policy(demo_path, true)
+    }
+
+    fn new_with_round_policy(demo_path: &str, allow_no_round_end: bool) -> io::Result<Self> {
         // Check if the demo file exists
         if !Path::new(demo_path).exists() {
             return Err(io::Error::new(
@@ -99,7 +111,8 @@ impl DemoProcessor {
         };
 
         // Create a huffman lookup table for the parser
-        let huffman_lookup_table = create_huffman_lookup_table();
+        static HUFFMAN: std::sync::OnceLock<Vec<(u8, u8)>> = std::sync::OnceLock::new();
+        let huffman_lookup_table = HUFFMAN.get_or_init(create_huffman_lookup_table);
 
         // The core parser expects raw property names. Keep the friendly names in the
         // output so the event parsers below can continue using their existing schema.
@@ -142,6 +155,7 @@ impl DemoProcessor {
                 "round_start".to_string(),
                 "round_freeze_end".to_string(),
                 "round_end".to_string(),
+                "round_officially_ended".to_string(),
             ],
             parse_ents: true,
             wanted_ticks: vec![],
@@ -150,14 +164,17 @@ impl DemoProcessor {
             only_header: false,
             list_props: false,
             only_convars: false,
-            huffman_lookup_table: &huffman_lookup_table.to_vec(),
+            huffman_lookup_table,
             order_by_steamid: false,
             fallback_bytes: None,
         };
 
-        // Use single-threaded mode to avoid nested parallelism
-        // Batch-level parallelism (via Rayon in main.rs) is more efficient than parser-level parallelism
-        let mut parser = Parser::new(settings, ParsingMode::ForceSingleThreaded);
+        // Nested Rayon work shares the caller's bounded pool. Allow idle workers to help with
+        // a large demo or the tail of a batch, instead of pinning each source to one core.
+        // Normal still honors the core parser's property-specific threading restrictions.
+        // Collection discovery retains round events, not animation recipes. The replay
+        // authority pass captures the complete AG2 stream once from the original source.
+        let mut parser = Parser::new(settings, ParsingMode::Normal).with_animation_recipes(false);
 
         // Parse the demo
         let output = parser.parse_demo(demo_data).map_err(|e| {
@@ -195,9 +212,12 @@ impl DemoProcessor {
             }
         }
 
-        let last_tick = last_tick.ok_or_else(|| {
-            io::Error::new(io::ErrorKind::Other, "No round_end events found in demo")
-        })?;
+        let no_round_end = last_tick.is_none();
+        let last_tick = match last_tick {
+            Some(tick) => tick,
+            None if allow_no_round_end => 0, // Diagnostic exporter replaces this with the verified final packet tick.
+            None => return Err(io::Error::new(io::ErrorKind::Other, "No round_end events found in demo")),
+        };
 
         // New parser versions expose the CS2 patch as `patch_version`. Retain the
         // legacy fields in DemoInfo so existing serialized output remains compatible.
@@ -283,16 +303,19 @@ impl DemoProcessor {
         })?;
 
         // Parse round info
-        let rounds = parse_round_info_from_output(&output).map_err(|e| {
-            io::Error::new(
-                io::ErrorKind::Other,
-                format!("Failed to parse round info: {}", e),
-            )
-        })?;
+        let rounds = match parse_round_info_from_output(&output) {
+            Ok(rounds) => rounds,
+            Err(_) if allow_no_round_end && no_round_end => Vec::new(),
+            Err(e) => {
+                return Err(io::Error::new(
+                    io::ErrorKind::Other,
+                    format!("Failed to parse round info: {}", e),
+                ));
+            }
+        };
 
         // Parse game events
-        let game_events =
-            parse_game_events_from_output(&output, &rounds, &player_info).map_err(|e| {
+        let game_events = parse_game_events_from_output(&output, &rounds, &player_info).map_err(|e| {
                 io::Error::new(
                     io::ErrorKind::Other,
                     format!("Failed to parse game events: {}", e),
@@ -306,6 +329,8 @@ impl DemoProcessor {
                 format!("Failed to parse game start offset: {}", e),
             )
         })?;
+
+        crate::demo_cache::cache_round_events(demo_path.to_string(), &output.game_events);
 
         Ok(DemoProcessor {
             demo_info,

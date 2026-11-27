@@ -45,9 +45,9 @@ def load_actors(trace, pawn_class):
     return actors
 
 
-def actor_rows(actor, changes, ticks, full_opening):
-    rows = zip(timeline(actor, ticks), expand_signals(changes, ticks), strict=True)
-    if full_opening:
+def actor_rows(actor, changes, actor_ticks, full_opening):
+    rows = zip(timeline(actor, actor_ticks), expand_signals(changes, actor_ticks), strict=True)
+    if full_opening or actor_ticks[0] != 1:
         yield from rows
     else:
         first, observation = next(rows)
@@ -57,7 +57,25 @@ def actor_rows(actor, changes, ticks, full_opening):
 
 
 def ordered_rows(actors, ticks, full_opening):
-    return zip(*(actor_rows(actor, changes, ticks, full_opening) for _, _, actor, changes in actors), strict=True)
+    all_ticks = ([0] if not full_opening else []) + ticks
+    streams = []
+    for _, _, actor, changes in actors:
+        a_first = actor.get('first_tick', actor['spans'][0]['start'])
+        a_last = actor.get('last_tick', actor['spans'][-1]['end'])
+        a_ticks = [t for t in ticks if a_first <= t <= a_last]
+        it = iter(actor_rows(actor, changes, a_ticks, full_opening))
+        streams.append([it, next(it, None)])
+    for tick in all_ticks:
+        group = []
+        for slot in streams:
+            item = slot[1]
+            if item is not None and item[0]['tick'] == tick:
+                group.append(item)
+                slot[1] = next(slot[0], None)
+            else:
+                group.append(None)
+        yield tick, group
+    io.require(all(slot[1] is None for slot in streams), 'Unconsumed actor timeline rows')
 
 
 def weapon_paths(base, schema_reader, classes, generations):
@@ -82,8 +100,7 @@ def plans(actors, ticks, checkpoints, timing, active, weapons, lifetimes):
     full_opening = 0 in checkpoints
     previous = [None] * len(actors)
     touched = [set() for _ in actors]
-    for group in ordered_rows(actors, ticks, full_opening):
-        tick = group[0][0]['tick']
+    for tick, group in ordered_rows(actors, ticks, full_opening):
         guards, ownership, resets, writes, vectors = {}, {}, {}, {}, []
 
         def write(identity, path, kind, value):
@@ -92,7 +109,17 @@ def plans(actors, ticks, checkpoints, timing, active, weapons, lifetimes):
             writes[key] = kind, value
 
         built = 0
-        for index, ((identity, pawn, _, _), (row, observed)) in enumerate(zip(actors, group, strict=True)):
+        for index, ((identity, pawn, _, _), pair) in enumerate(zip(actors, group, strict=True)):
+            if pair is None:
+                if touched[index]:
+                    for handle in sorted(touched[index]):
+                        target, fields, owner_paths = weapons[handle]
+                        if lifetimes.present(tick, target):
+                            resets.setdefault(target, (set(), fields, owner_paths))[0].add(pawn)
+                    touched[index].clear()
+                previous[index] = None
+                continue
+            row, observed = pair
             io.require(row['tick'] == observed['tick'] == tick, 'Source rows not aligned')
             io.require(lifetimes.present(tick, identity), f'Target pawn {identity} absent at {tick}')
             if tick != 0:
@@ -111,8 +138,8 @@ def plans(actors, ticks, checkpoints, timing, active, weapons, lifetimes):
             previous[index] = data
 
             if accepted:
-                io.require(row['handle'] == observed['handle'] and observed['pawn']['m_iHealth'] > 0
-                           and observed['pawn']['m_lifeState'] == 0, 'Source active/alive binding changed')
+                io.require(row['handle'] == observed['handle'] and (observed['pawn'].get('m_iHealth') or 0) > 0
+                           and observed['pawn'].get('m_lifeState') == 0, 'Source active/alive binding changed')
                 built += tick != 0
                 target, _, owner_paths = weapons[row['handle']]
                 if tick != 0:
@@ -298,14 +325,18 @@ def apply_timeline(out, *, trace_pin, trace, signals, base, writer, resident_aud
                                    for row in query_rows(tick, base_keys(guards, owners, resets))))
     print('Base query prepared', base_query.stat().st_size, flush=True)
 
-    empty = [] if full_opening else [(0, {})]
     with (closing(audit(base['path'], base_query, 'base')) as rows,
           output_query.open('x', encoding='utf-8') as queries, expected_file.open('x', encoding='utf-8') as expected,
           schedule.open('x', encoding='utf-8', newline='\n') as write_file):
         write_file.write('{"writes":[\n')
-        for proposal, (observed_tick, values) in zip(plan(), chain(empty, grouped_audit(rows, counters)), strict=True):
+        audit_iter = iter(grouped_audit(rows, counters))
+        for proposal in plan():
             tick, guards, owners, resets, writes, vectors, built = proposal
-            io.require(tick == observed_tick, f'Base audit skipped tick {tick}')
+            if any(base_keys(guards, owners, resets)):
+                observed_tick, values = next(audit_iter)
+                io.require(tick == observed_tick, f'Base audit skipped tick {tick}')
+            else:
+                values = {}
             validate_base(tick, guards, owners, resets, writes, values, pawn_wires, counters,
                           empty_scalar_pair=empty_scalar_pair)
             for key, typed in writes.items():
@@ -316,10 +347,11 @@ def apply_timeline(out, *, trace_pin, trace, signals, base, writer, resident_aud
             # Vectors cover their own writes, so only non-vector changes go into the expectation spool.
             changes = [[identity, path, kind, value] for (identity, path), (kind, value) in writes.items()
                        if path[:len(timing)] != timing or identity[1] != pawn_class]
-            expected.write(compact(dict(tick=tick, changes=changes,
-                vectors=[[identity, data.hex(), length] for identity, data, length in vectors]))+'\n')
             desired = expectations(timing, writes, vectors)
-            write_query_groups(queries, query_rows(tick, desired))
+            if desired:
+                expected.write(compact(dict(tick=tick, changes=changes,
+                    vectors=[[identity, data.hex(), length] for identity, data, length in vectors]))+'\n')
+                write_query_groups(queries, query_rows(tick, desired))
             counters['root_guards'] += len(guards) // 2
             counters['owner_guards'] += len(owners)
             counters['built'] += built
@@ -328,9 +360,14 @@ def apply_timeline(out, *, trace_pin, trace, signals, base, writer, resident_aud
             if tick % 16384 == 0:
                 io.require(write_file.tell() <= MAX_SCHEDULE, 'Timing schedule exceeds configured extent')
                 print(f'Planned through {tick:,}', flush=True)
+        io.require(next(audit_iter, None) is None, 'Unconsumed base audit rows')
         write_file.write('\n]}\n')
 
-    io.require(counters['root_guards'] == len(ticks)*len(actors) and counters['writes'] > 0,
+    expected_root_guards = sum(
+        sum(1 for t in ticks if actor.get('first_tick', actor['spans'][0]['start']) <= t <= actor.get('last_tick', actor['spans'][-1]['end']))
+        for _, _, actor, _ in actors
+    )
+    io.require(counters['root_guards'] == expected_root_guards and counters['writes'] > 0,
                'Missing whole-timeline source guards or writes')
     schedule_pin = pin_large_file(schedule, MAX_SCHEDULE)
     retire(base_query, out)
@@ -373,7 +410,7 @@ def apply_timeline(out, *, trace_pin, trace, signals, base, writer, resident_aud
         schedule_retired=True, actors=len(actors), observed_built_actor_ticks=counters['built'],
         logical_counts=trace['counts'], gap_reasons=trace['gap_reasons'], base_absent_vector_checks=counters['root_guards'],
         source_active_checks=counters['root_guards'], base_active_ownership_checks=counters['owner_guards'],
-        complete_observed_vectors_verified=counters['vectors']-(len(actors) if not full_opening else 0),
+        complete_observed_vectors_verified=counters['vectors']-(sum(1 for _,_,actor,_ in actors if actor.get('first_tick',actor['spans'][0]['start'])==1) if not full_opening else 0),
         scheduled_fields_verified=counters['writes'], resident_written_fields_verified=counters['writes'],
         complete_audit_fields_verified=counters['verified'], identical_sequential_checkpoint_rows_verified=counters['duplicate_rows'],
         scalar_reset_ownership_outcomes={k:counters[k] for k in

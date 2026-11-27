@@ -28,22 +28,11 @@ pub fn update_manifest_info(
     collection_type: &str,
     folder: &str,
 ) -> DuckResult<()> {
-    let total_collections: i64 = conn.query_row(
-        "SELECT COUNT(*) FROM kill_collections WHERE type = ?",
+    let (total_collections, total_demos, unique_steam_ids): (i64, i64, i64) = conn.query_row(
+        "SELECT COUNT(*), COUNT(DISTINCT demo_name), COUNT(DISTINCT steam_id)
+         FROM kill_collections WHERE type = ?",
         params![collection_type],
-        |row| row.get(0),
-    )?;
-
-    let total_demos: i64 = conn.query_row(
-        "SELECT COUNT(DISTINCT demo_name) FROM kill_collections WHERE type = ?",
-        params![collection_type],
-        |row| row.get(0),
-    )?;
-
-    let unique_steam_ids: i64 = conn.query_row(
-        "SELECT COUNT(DISTINCT steam_id) FROM kill_collections WHERE type = ?",
-        params![collection_type],
-        |row| row.get(0),
+        |row| Ok((row.get(0)?, row.get(1)?, row.get(2)?)),
     )?;
 
     // Preserve existing demo_base_path
