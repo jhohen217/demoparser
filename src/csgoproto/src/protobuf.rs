@@ -2350,8 +2350,8 @@ pub struct CEconItemPreviewDataBlock {
     pub killeaterscoretype: ::core::option::Option<u32>,
     #[prost(uint32, optional, tag="10")]
     pub killeatervalue: ::core::option::Option<u32>,
-    #[prost(string, optional, tag="11")]
-    pub customname: ::core::option::Option<::prost::alloc::string::String>,
+    #[prost(string, repeated, tag="11")]
+    pub customnames: ::prost::alloc::vec::Vec<::prost::alloc::string::String>,
     #[prost(message, repeated, tag="12")]
     pub stickers: ::prost::alloc::vec::Vec<c_econ_item_preview_data_block::Sticker>,
     #[prost(uint32, optional, tag="13")]
@@ -5567,6 +5567,28 @@ pub mod ccs_usr_msg_send_player_loadout {
         pub slot: ::core::option::Option<i32>,
     }
 }
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct CcsUsrMsgCustomHudClicked {
+    #[prost(uint32, optional, tag="1", default="16777215")]
+    pub custom_hud_layout: ::core::option::Option<u32>,
+    #[prost(string, optional, tag="2")]
+    pub button_id: ::core::option::Option<::prost::alloc::string::String>,
+}
+#[derive(Clone, Copy, PartialEq, ::prost::Message)]
+pub struct CVacNetGetReviewerInfoRequest {
+    #[prost(uint32, optional, tag="1")]
+    pub appid: ::core::option::Option<u32>,
+}
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct CVacnetReviewerInfo {
+    #[prost(string, repeated, tag="1")]
+    pub permissions: ::prost::alloc::vec::Vec<::prost::alloc::string::String>,
+}
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct CVacNetGetReviewerInfoResponse {
+    #[prost(message, optional, tag="1")]
+    pub reviewer_info: ::core::option::Option<CVacnetReviewerInfo>,
+}
 #[derive(::strum::EnumIter)]
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
 #[repr(i32)]
@@ -5649,6 +5671,7 @@ pub enum ECstrike15UserMessages {
     CsUmRecurringMissionSchema = 387,
     CsUmSendPlayerLoadout = 388,
     CsUmWeaponMagDrop = 389,
+    CsUmCustomHudClicked = 390,
 }
 impl ECstrike15UserMessages {
     /// String value of the enum field names used in the ProtoBuf definition.
@@ -5735,6 +5758,7 @@ impl ECstrike15UserMessages {
             Self::CsUmRecurringMissionSchema => "CS_UM_RecurringMissionSchema",
             Self::CsUmSendPlayerLoadout => "CS_UM_SendPlayerLoadout",
             Self::CsUmWeaponMagDrop => "CS_UM_WeaponMagDrop",
+            Self::CsUmCustomHudClicked => "CS_UM_CustomHudClicked",
         }
     }
     /// Creates an enum from field names used in the ProtoBuf definition.
@@ -5818,6 +5842,7 @@ impl ECstrike15UserMessages {
             "CS_UM_RecurringMissionSchema" => Some(Self::CsUmRecurringMissionSchema),
             "CS_UM_SendPlayerLoadout" => Some(Self::CsUmSendPlayerLoadout),
             "CS_UM_WeaponMagDrop" => Some(Self::CsUmWeaponMagDrop),
+            "CS_UM_CustomHudClicked" => Some(Self::CsUmCustomHudClicked),
             _ => None,
         }
     }

@@ -161,6 +161,8 @@ impl DemoProcessor {
             wanted_ticks: vec![],
             parse_projectiles: false,
             parse_grenades: false,
+            parse_weapons: false,
+            vector_props_as_lists: false,
             only_header: false,
             list_props: false,
             only_convars: false,

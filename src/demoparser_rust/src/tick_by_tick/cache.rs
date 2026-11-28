@@ -251,6 +251,8 @@ mod tests {
             false,
             &[],
             false,
+            false,
+            false,
         );
         controller.set_custom_propinfos();
         DemoOutput {

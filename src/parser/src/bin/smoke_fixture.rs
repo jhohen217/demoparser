@@ -45,6 +45,8 @@ fn settings<'a>(huffman: &'a Vec<(u8, u8)>) -> ParserInputs<'a> {
         wanted_ticks: vec![],
         parse_projectiles: true,
         parse_grenades: true,
+        parse_weapons: false,
+        vector_props_as_lists: false,
         only_header: false,
         list_props: true,
         only_convars: false,

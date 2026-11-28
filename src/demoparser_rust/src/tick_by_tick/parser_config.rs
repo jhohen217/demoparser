@@ -168,6 +168,8 @@ pub fn create_multi_player_parser_settings<'a>(
         wanted_ticks: tick_range,
         parse_projectiles,
         parse_grenades: parse_projectiles, // Must match parse_projectiles for proper parsing
+        parse_weapons: false,
+        vector_props_as_lists: false,
         only_header: false,
         list_props: false,
         only_convars: false,
@@ -227,6 +229,8 @@ pub fn create_event_authority_parser_settings<'a>(
         wanted_ticks: (tick_start..=tick_end).collect(),
         parse_projectiles: true,
         parse_grenades: true,
+        parse_weapons: false,
+        vector_props_as_lists: false,
         only_header: false,
         list_props: false,
         only_convars: false,

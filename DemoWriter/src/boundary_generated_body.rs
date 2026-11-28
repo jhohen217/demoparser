@@ -472,7 +472,7 @@ fn borrow_body(
                     entity_id: map.target_entity,
                     class_id: map.target_class,
                     serial: map.target_serial,
-                    field_path: tp.clone(),
+                    field_path: SmallPath::from_slice(tp),
                     value: ScheduledScalar::BorrowedBody(value),
                 });
             }
@@ -611,6 +611,9 @@ mod tests {
             decoder: Decoder::QuantalizedFloatDecoder(0),
             should_parse: true,
             prop_id: 0,
+            vec_depth: None,
+            collect_vec: false,
+            vec_bytes: false,
         });
         let value = BorrowedBodyValue {
             bits: Bits {

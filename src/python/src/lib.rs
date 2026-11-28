@@ -138,6 +138,8 @@ impl DemoParser {
             wanted_ticks: vec![],
             parse_projectiles: false,
             parse_grenades: false,
+            parse_weapons: false,
+            vector_props_as_lists: false,
             only_header: true,
             list_props: false,
             only_convars: false,
@@ -166,6 +168,8 @@ impl DemoParser {
             wanted_ticks: vec![],
             parse_projectiles: false,
             parse_grenades: false,
+            parse_weapons: false,
+            vector_props_as_lists: false,
             only_header: false,
             list_props: true,
             only_convars: false,
@@ -192,6 +196,8 @@ impl DemoParser {
             wanted_ticks: vec![],
             parse_projectiles: false,
             parse_grenades: false,
+            parse_weapons: false,
+            vector_props_as_lists: false,
             only_header: false,
             list_props: false,
             only_convars: false,
@@ -214,12 +220,15 @@ impl DemoParser {
     /// 0 -388.875  1295.46875 -5120.0   982              NaN    HeGrenade
     /// 1 -388.875  1295.46875 -5120.0   983              NaN    HeGrenade
     /// 2 -388.875  1295.46875 -5120.0   983              NaN    HeGrenade
-    #[pyo3(signature = (*, extra=None, grenades=true))]
+    /// Array/vector fields (e.g. m_firePositions of the fire, m_VoxelFrameData of a smoke) come back whole, as lists.
+    /// ticks: restricts the output to these ticks (sample big fields like m_VoxelFrameData instead of every tick).
+    #[pyo3(signature = (*, extra=None, grenades=true, ticks=None))]
     pub fn parse_grenades(
         &self,
         py: Python<'_>,
         extra: Option<Vec<String>>,
         grenades: Option<bool>,
+        ticks: Option<Vec<i32>>,
     ) -> PyResult<Py<PyAny>> {
         // This function works similarly to parse_ticks but collects the props from grenades instead.
         let wanted_other_props = extra.unwrap_or_default();
@@ -240,9 +249,65 @@ impl DemoParser {
             wanted_events: vec![],
             wanted_prop_states: AHashMap::default(),
             parse_ents: true,
-            wanted_ticks: vec![],
+            wanted_ticks: ticks.unwrap_or_default(),
             parse_projectiles: true,
             parse_grenades: grenades,
+            parse_weapons: false,
+            vector_props_as_lists: true,
+            only_header: false,
+            list_props: false,
+            only_convars: false,
+            huffman_lookup_table: &self.huf,
+            order_by_steamid: false,
+            fallback_bytes: None,
+        };
+
+        let mut parser = Parser::new(settings, parser::parse_demo::ParsingMode::Normal);
+        let output = match parser.parse_demo(&self.mmap) {
+            Ok(output) => output,
+            Err(e) => return Err(Exception::new_err(format!("{e}"))),
+        };
+        let mut columns: Vec<(String, &VarVec)> = vec![];
+        for prop_info in &output.prop_controller.prop_infos {
+            if let Some(Some(data)) = output.df.get(&prop_info.id).map(|c| c.data.as_ref()) {
+                columns.push((prop_info.prop_friendly_name.clone(), data));
+            }
+        }
+        let df = build_pandas_df(py, &columns)?;
+        Ok(df)
+    }
+
+    /// Weapons lying on the ground (no owner): dropped on death, thrown with the drop key or
+    /// never picked up. One row per weapon per tick; steamid/name refer to the player who dropped it.
+    #[pyo3(signature = (*, extra=None, ticks=None))]
+    pub fn parse_weapons(
+        &self,
+        py: Python<'_>,
+        extra: Option<Vec<String>>,
+        ticks: Option<Vec<i32>>,
+    ) -> PyResult<Py<PyAny>> {
+        let wanted_other_props = extra.unwrap_or_default();
+        let real_other_props = match rm_user_friendly_names(&wanted_other_props) {
+            Ok(real_props) => real_props,
+            Err(e) => return Err(PyValueError::new_err(format!("{e}"))),
+        };
+        let mut real_name_to_og_name = AHashMap::default();
+        for (real_name, user_friendly_name) in real_other_props.iter().zip(&wanted_other_props) {
+            real_name_to_og_name.insert(real_name.clone(), user_friendly_name.clone());
+        }
+        let settings = ParserInputs {
+            real_name_to_og_name,
+            wanted_players: vec![],
+            wanted_player_props: vec![],
+            wanted_other_props: real_other_props,
+            wanted_events: vec![],
+            wanted_prop_states: AHashMap::default(),
+            parse_ents: true,
+            wanted_ticks: ticks.unwrap_or_default(),
+            parse_projectiles: false,
+            parse_grenades: false,
+            parse_weapons: true,
+            vector_props_as_lists: true,
             only_header: false,
             list_props: false,
             only_convars: false,
@@ -307,6 +372,14 @@ impl DemoParser {
                         df_column_names_py.push(prop_info.prop_friendly_name);
                         all_pyobjects.push(data.into_py_any(py)?);
                     }
+                    Some(VarVec::List(data)) => {
+                        df_column_names_py.push(prop_info.prop_friendly_name);
+                        all_pyobjects.push(list_col_to_py(&data, py)?);
+                    }
+                    Some(VarVec::Bytes(data)) => {
+                        df_column_names_py.push(prop_info.prop_friendly_name);
+                        all_pyobjects.push(data.into_py_any(py)?);
+                    }
                     _ => {}
                 }
             }
@@ -341,6 +414,8 @@ impl DemoParser {
             wanted_ticks: vec![],
             parse_projectiles: false,
             parse_grenades: false,
+            parse_weapons: false,
+            vector_props_as_lists: false,
             only_header: true,
             list_props: false,
             only_convars: false,
@@ -390,6 +465,8 @@ impl DemoParser {
             wanted_ticks: vec![],
             parse_projectiles: false,
             parse_grenades: false,
+            parse_weapons: false,
+            vector_props_as_lists: false,
             only_header: true,
             list_props: false,
             only_convars: false,
@@ -475,6 +552,8 @@ impl DemoParser {
             wanted_ticks: vec![],
             parse_projectiles: false,
             parse_grenades: false,
+            parse_weapons: false,
+            vector_props_as_lists: false,
             only_header: true,
             list_props: false,
             only_convars: false,
@@ -580,6 +659,8 @@ impl DemoParser {
             wanted_ticks: vec![],
             parse_projectiles: false,
             parse_grenades: false,
+            parse_weapons: false,
+            vector_props_as_lists: false,
             only_header: true,
             list_props: false,
             only_convars: false,
@@ -641,6 +722,8 @@ impl DemoParser {
             wanted_ticks: vec![],
             parse_projectiles: false,
             parse_grenades: false,
+            parse_weapons: false,
+            vector_props_as_lists: false,
             only_header: true,
             list_props: false,
             only_convars: false,
@@ -671,6 +754,8 @@ impl DemoParser {
             parse_ents: false,
             parse_projectiles: false,
             parse_grenades: false,
+            parse_weapons: false,
+            vector_props_as_lists: false,
             only_header: false,
             list_props: false,
             only_convars: false,
@@ -750,6 +835,8 @@ impl DemoParser {
             wanted_ticks,
             parse_projectiles: false,
             parse_grenades: false,
+            parse_weapons: false,
+            vector_props_as_lists: false,
             only_header: true,
             list_props: false,
             only_convars: false,
@@ -762,147 +849,13 @@ impl DemoParser {
             Ok(output) => output,
             Err(e) => return Err(Exception::new_err(format!("{e}"))),
         };
-        let mut all_series = vec![];
-        let mut all_pyobjects = vec![];
-        let prop_infos = output.prop_controller.prop_infos;
-        let mut df_column_names_arrow = vec![];
-        let mut df_column_names_py = vec![];
-
-        for prop_info in prop_infos {
-            if output.df.contains_key(&prop_info.id) {
-                match &output.df[&prop_info.id].data {
-                    Some(VarVec::F32(data)) => {
-                        df_column_names_arrow.push(prop_info.prop_friendly_name);
-                        all_series.push(arr_to_py(Box::new(Float32Array::from(data)))?);
-                    }
-                    Some(VarVec::I32(data)) => {
-                        df_column_names_arrow.push(prop_info.prop_friendly_name);
-                        all_series.push(arr_to_py(Box::new(Int32Array::from(data)))?);
-                    }
-                    Some(VarVec::U64(data)) => {
-                        df_column_names_arrow.push(prop_info.prop_friendly_name);
-                        all_series.push(arr_to_py(Box::new(UInt64Array::from(data)))?);
-                    }
-                    Some(VarVec::U32(data)) => {
-                        df_column_names_arrow.push(prop_info.prop_friendly_name);
-                        all_series.push(arr_to_py(Box::new(UInt32Array::from(data)))?);
-                    }
-                    Some(VarVec::Bool(data)) => {
-                        df_column_names_arrow.push(prop_info.prop_friendly_name);
-                        all_series.push(arr_to_py(Box::new(BooleanArray::from(data)))?);
-                    }
-                    Some(VarVec::String(data)) => {
-                        df_column_names_arrow.push(prop_info.prop_friendly_name.clone());
-                        let s = Series::new(&prop_info.prop_friendly_name.clone(), data);
-                        let py_series = rust_series_to_py_series(&s)?;
-                        all_series.push(py_series);
-                    }
-                    Some(VarVec::StringVec(data)) => {
-                        df_column_names_py.push(prop_info.prop_friendly_name);
-                        all_pyobjects.push(data.into_py_any(py)?);
-                    }
-                    Some(VarVec::U64Vec(data)) => {
-                        df_column_names_py.push(prop_info.prop_friendly_name);
-                        all_pyobjects.push(data.into_py_any(py)?);
-                    }
-                    Some(VarVec::XYZVec(data)) => {
-                        df_column_names_py.push(prop_info.prop_friendly_name);
-                        all_pyobjects.push(data.into_py_any(py)?);
-                    }
-                    Some(VarVec::U32Vec(data)) => {
-                        df_column_names_py.push(prop_info.prop_friendly_name);
-                        all_pyobjects.push(data.into_py_any(py)?);
-                    }
-
-                    Some(VarVec::Stickers(data)) => {
-                        let mut dicts = vec![];
-                        for weapon in data {
-                            let mut v = vec![];
-                            for sticker in weapon {
-                                let dict = PyDict::new(py);
-                                dict.set_item("id", sticker.id)?;
-                                dict.set_item("name", sticker.name.clone())?;
-                                dict.set_item("wear", sticker.wear)?;
-                                dict.set_item("slot", sticker.slot)?;
-                                dict.set_item("scale", sticker.scale)?;
-                                dict.set_item("rotation", sticker.rotation)?;
-                                dict.set_item("offset_x", sticker.offset_x)?;
-                                dict.set_item("offset_y", sticker.offset_y)?;
-                                dict.set_item("schema", sticker.schema)?;
-                                v.push(dict);
-                            }
-                            dicts.push(v);
-                        }
-                        df_column_names_py.push(prop_info.prop_friendly_name);
-                        all_pyobjects.push(dicts.into_py_any(py)?);
-                    }
-
-                    Some(VarVec::InputHistory(data)) => {
-                        let mut dicts = vec![];
-                        for input in data {
-                            let mut v = vec![];
-                            for sticker in input {
-                                let dict = PyDict::new(py);
-                                dict.set_item("x", sticker.x)?;
-                                dict.set_item("y", sticker.y)?;
-                                dict.set_item("z", sticker.z)?;
-                                dict.set_item("render_tick_count", sticker.render_tick_count)?;
-                                dict.set_item(
-                                    "render_tick_fraction",
-                                    sticker.render_tick_fraction,
-                                )?;
-                                dict.set_item("player_tick_count", sticker.player_tick_count)?;
-                                dict.set_item(
-                                    "player_tick_fraction",
-                                    sticker.player_tick_fraction,
-                                )?;
-                                v.push(dict);
-                            }
-                            dicts.push(v);
-                        }
-                        df_column_names_py.push(prop_info.prop_friendly_name);
-                        all_pyobjects.push(dicts.into_py_any(py)?);
-                    }
-                    Some(VarVec::UserCmdSubtickMoves(data)) => {
-                        let mut dicts = vec![];
-                        for moves in data {
-                            let mut values = vec![];
-                            for subtick in moves {
-                                let dict = PyDict::new(py);
-                                dict.set_item("when", subtick.when)?;
-                                dict.set_item("button", subtick.button)?;
-                                dict.set_item("pressed", subtick.pressed)?;
-                                dict.set_item("analog_forward", subtick.analog_forward)?;
-                                dict.set_item("analog_left", subtick.analog_left)?;
-                                dict.set_item("pitch_delta", subtick.pitch_delta)?;
-                                dict.set_item("yaw_delta", subtick.yaw_delta)?;
-                                values.push(dict);
-                            }
-                            dicts.push(values);
-                        }
-                        df_column_names_py.push(prop_info.prop_friendly_name);
-                        all_pyobjects.push(dicts.into_py_any(py)?);
-                    }
-                    _ => {}
-                }
+        let mut columns: Vec<(String, &VarVec)> = vec![];
+        for prop_info in &output.prop_controller.prop_infos {
+            if let Some(Some(data)) = output.df.get(&prop_info.id).map(|c| c.data.as_ref()) {
+                columns.push((prop_info.prop_friendly_name.clone(), data));
             }
         }
-        Python::attach(|py| {
-            let polars = py.import("polars")?;
-            let all_series_py = all_series.into_py_any(py)?;
-            let df = polars.call_method1("DataFrame", (all_series_py,))?;
-            df.setattr("columns", df_column_names_arrow.clone())?;
-            let pandas_df = df.call_method0("to_pandas")?;
-            for (pyobj, col_name) in all_pyobjects.iter().zip(&df_column_names_py) {
-                pandas_df.call_method1("insert", (0, col_name, pyobj))?;
-            }
-            df_column_names_arrow.extend(df_column_names_py);
-            df_column_names_arrow.sort();
-            let kwargs = vec![("axis", 1)].into_py_dict(py).unwrap();
-            let args = (df_column_names_arrow,);
-            pandas_df.call_method("reindex", args, Some(&kwargs))?;
-            pandas_df.into_py_any(py)
-        })
+        build_pandas_df(py, &columns)
     }
 }
 
@@ -962,6 +915,169 @@ pub fn arr_to_py(array: Box<dyn Array>) -> PyResult<Py<PyAny>> {
         out.into_py_any(py)
     })
 }
+fn stickers_col_to_py(data: &[Vec<parser::second_pass::variants::Sticker>], py: Python) -> PyResult<Py<PyAny>> {
+    let mut dicts = vec![];
+    for weapon in data {
+        let mut v = vec![];
+        for sticker in weapon {
+            let dict = PyDict::new(py);
+            dict.set_item("id", sticker.id)?;
+            dict.set_item("name", sticker.name.clone())?;
+            dict.set_item("wear", sticker.wear)?;
+            dict.set_item("slot", sticker.slot)?;
+            dict.set_item("scale", sticker.scale)?;
+            dict.set_item("rotation", sticker.rotation)?;
+            dict.set_item("offset_x", sticker.offset_x)?;
+            dict.set_item("offset_y", sticker.offset_y)?;
+            dict.set_item("schema", sticker.schema)?;
+            v.push(dict);
+        }
+        dicts.push(v);
+    }
+    dicts.into_py_any(py)
+}
+
+fn input_history_col_to_py(data: &[Vec<parser::second_pass::variants::InputHistory>], py: Python) -> PyResult<Py<PyAny>> {
+    let mut dicts = vec![];
+    for input in data {
+        let mut v = vec![];
+        for sticker in input {
+            let dict = PyDict::new(py);
+            dict.set_item("x", sticker.x)?;
+            dict.set_item("y", sticker.y)?;
+            dict.set_item("z", sticker.z)?;
+            dict.set_item("render_tick_count", sticker.render_tick_count)?;
+            dict.set_item(
+                "render_tick_fraction",
+                sticker.render_tick_fraction,
+            )?;
+            dict.set_item("player_tick_count", sticker.player_tick_count)?;
+            dict.set_item(
+                "player_tick_fraction",
+                sticker.player_tick_fraction,
+            )?;
+            v.push(dict);
+        }
+        dicts.push(v);
+    }
+    dicts.into_py_any(py)
+}
+
+fn subtick_moves_col_to_py(data: &[Vec<parser::second_pass::variants::UserCmdSubtickMove>], py: Python) -> PyResult<Py<PyAny>> {
+    let mut dicts = vec![];
+    for moves in data {
+        let mut values = vec![];
+        for subtick in moves {
+            let dict = PyDict::new(py);
+            dict.set_item("when", subtick.when)?;
+            dict.set_item("button", subtick.button)?;
+            dict.set_item("pressed", subtick.pressed)?;
+            dict.set_item("analog_forward", subtick.analog_forward)?;
+            dict.set_item("analog_left", subtick.analog_left)?;
+            dict.set_item("pitch_delta", subtick.pitch_delta)?;
+            dict.set_item("yaw_delta", subtick.yaw_delta)?;
+            values.push(dict);
+        }
+        dicts.push(values);
+    }
+    dicts.into_py_any(py)
+}
+
+/// Build a pandas DataFrame from output columns (in the given order) without going through polars.
+/// - Numeric/bool/string columns: one pyarrow Table, converted with Table.to_pandas().
+/// - Dictionary string columns: an object array where every row points at one shared str per
+///   distinct value (numpy take), so no Python string is created per row.
+/// - List columns: Python lists, inserted at the front (as before).
+/// Same frame (columns, order, dtypes) as the old polars path.
+fn build_pandas_df<'py>(py: Python<'py>, columns: &[(String, &VarVec)]) -> PyResult<Py<PyAny>> {
+    let pyarrow = py.import("pyarrow")?;
+    let numpy = py.import("numpy")?;
+    let mut arrow_arrays: Vec<Py<PyAny>> = vec![];
+    let mut arrow_names: Vec<String> = vec![];
+    // (position among the arrow + dict columns, name, column)
+    let mut dict_cols: Vec<(usize, String, Py<PyAny>)> = vec![];
+    let mut list_cols: Vec<(String, Py<PyAny>)> = vec![];
+    for (name, data) in columns {
+        let arr: Option<Box<dyn Array>> = match data {
+            VarVec::F32(v) => Some(Box::new(Float32Array::from(v))),
+            VarVec::I32(v) => Some(Box::new(Int32Array::from(v))),
+            VarVec::U64(v) => Some(Box::new(UInt64Array::from(v))),
+            VarVec::U32(v) => Some(Box::new(UInt32Array::from(v))),
+            VarVec::Bool(v) => Some(Box::new(BooleanArray::from(v))),
+            VarVec::String(v) => {
+                let s = Series::new(name, v).rechunk();
+                Some(s.to_arrow(0, false))
+            }
+            VarVec::StrDict(d) => {
+                let pos = arrow_names.len() + dict_cols.len();
+                // Null rows point at a trailing None.
+                let n = d.values.len() as u32;
+                let keys: Vec<u32> = d.codes.iter().map(|&c| if c >= n { n } else { c }).collect();
+                let keys_np = to_py_array(py, &pyarrow, Box::new(UInt32Array::from_vec(keys)))?
+                    .call_method0(py, "to_numpy")?;
+                let mut values: Vec<Option<&str>> = d.values.iter().map(|v| Some(v.as_str())).collect();
+                values.push(None);
+                let kwargs = [("dtype", "object")].into_py_dict(py)?;
+                let objs = numpy.call_method("array", (values,), Some(&kwargs))?;
+                let col = objs.get_item(keys_np)?;
+                dict_cols.push((pos, name.clone(), col.unbind()));
+                None
+            }
+            VarVec::StringVec(v) => {
+                list_cols.push((name.clone(), v.into_py_any(py)?));
+                None
+            }
+            VarVec::U64Vec(v) => {
+                list_cols.push((name.clone(), v.into_py_any(py)?));
+                None
+            }
+            VarVec::XYZVec(v) => {
+                list_cols.push((name.clone(), v.into_py_any(py)?));
+                None
+            }
+            VarVec::U32Vec(v) => {
+                list_cols.push((name.clone(), v.into_py_any(py)?));
+                None
+            }
+            VarVec::List(v) => {
+                list_cols.push((name.clone(), list_col_to_py(v, py)?));
+                None
+            }
+            VarVec::Bytes(v) => {
+                list_cols.push((name.clone(), v.into_py_any(py)?));
+                None
+            }
+            VarVec::Stickers(v) => {
+                list_cols.push((name.clone(), stickers_col_to_py(v, py)?));
+                None
+            }
+            VarVec::InputHistory(v) => {
+                list_cols.push((name.clone(), input_history_col_to_py(v, py)?));
+                None
+            }
+            VarVec::UserCmdSubtickMoves(v) => {
+                list_cols.push((name.clone(), subtick_moves_col_to_py(v, py)?));
+                None
+            }
+            _ => None,
+        };
+        if let Some(arr) = arr {
+            arrow_arrays.push(to_py_array(py, &pyarrow, arr)?);
+            arrow_names.push(name.clone());
+        }
+    }
+    let kwargs = [("names", arrow_names.into_py_any(py)?)].into_py_dict(py)?;
+    let table = pyarrow.getattr("Table")?.call_method("from_arrays", (arrow_arrays,), Some(&kwargs))?;
+    let df = table.call_method0("to_pandas")?;
+    for (pos, name, col) in dict_cols {
+        df.call_method1("insert", (pos, name, col))?;
+    }
+    for (name, col) in list_cols {
+        df.call_method1("insert", (0, name, col))?;
+    }
+    df.into_py_any(py)
+}
+
 #[pyclass]
 struct DemoParser {
     mmap: Mmap,
@@ -1093,6 +1209,34 @@ pub fn series_from_event(events: &[GameEvent], py: Python) -> Result<Py<PyAny>, 
     });
     Ok(dfp)
 }
+/// One value of a Variant::List (array/vector prop element) as a Python object
+fn variant_to_py(v: &Variant, py: Python) -> PyResult<Py<PyAny>> {
+    match v {
+        Variant::Bool(b) => b.into_py_any(py),
+        Variant::U32(x) => x.into_py_any(py),
+        Variant::I32(x) => x.into_py_any(py),
+        Variant::F32(x) => x.into_py_any(py),
+        Variant::U64(x) => x.into_py_any(py),
+        Variant::String(s) => s.clone().into_py_any(py),
+        Variant::VecXY(a) => a.to_vec().into_py_any(py),
+        Variant::VecXYZ(a) => a.to_vec().into_py_any(py),
+        Variant::List(l) => list_to_py(l, py),
+        Variant::Bytes(b) => b.clone().into_py_any(py),
+        _ => Ok(py.None()),
+    }
+}
+
+fn list_to_py(list: &[Variant], py: Python) -> PyResult<Py<PyAny>> {
+    let items = list.iter().map(|v| variant_to_py(v, py)).collect::<PyResult<Vec<_>>>()?;
+    items.into_py_any(py)
+}
+
+/// Column of Variant::List values (one list per row) as a Python list of lists
+fn list_col_to_py(data: &[Vec<Variant>], py: Python) -> PyResult<Py<PyAny>> {
+    let rows = data.iter().map(|row| list_to_py(row, py)).collect::<PyResult<Vec<_>>>()?;
+    rows.into_py_any(py)
+}
+
 fn to_f32_series(pairs: &Vec<&EventField>, name: &str) -> DataFrameColumn {
     let mut v = vec![];
     for pair in pairs {
@@ -1261,7 +1405,7 @@ pub fn column_from_pairs(
         Some(Variant::VecXYZ(_)) => to_py_xyz_col(pairs, name, py),
         Some(Variant::VecXY(_)) => to_py_xy_col(pairs, name, py),
         Some(Variant::Stickers(_)) => to_py_sticker_col(pairs, name, py),
-        _ => panic!("unkown ge key: {field_type:?}"),
+        _ => panic!("unknown ge key: {field_type:?}"),
     };
     Ok(s)
 }

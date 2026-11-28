@@ -35,7 +35,7 @@ let ticks_json = parseTicks("path_to_demo.dem", ["X", "Y"])
 ### Examples in Python and JavaScript
 - [Examples](./examples)
 
-### Scuffed Documentaion
+### Scuffed Documentation
 - [Documentaion](./documentation)
 
 
@@ -51,7 +51,7 @@ ThinkPad T14 gen 2|4|14.00s|328|
 Gaming pc specs: CPU: Ryzen 5900x, SSD: Samsung 980 pro NVME  
 Thinkpad specs: CPU: i5-1335g7, SSD: Toshiba XG6 NVME  
 Both devices run Ubuntu 20.04  
-Python/JS are rougly as fast.
+Python/JS are roughly as fast.
 
 ### List of fields the parser supports:
 
@@ -95,6 +95,11 @@ Python/JS are rougly as fast.
 | player_name | m_iszPlayerName |
 | player_steamid | m_steamID |
 | fov | m_iDesiredFOV |
+| viewmodel_fov | m_flViewmodelFOV |
+| viewmodel_offset_x | m_flViewmodelOffsetX |
+| viewmodel_offset_y | m_flViewmodelOffsetY |
+| viewmodel_offset_z | m_flViewmodelOffsetZ |
+| viewmodel_left_handed | m_bLeftHanded |
 | start_balance | m_iStartAccount |
 | total_cash_spent | m_iTotalCashSpent |
 | cash_spent_this_round | m_iCashSpentThisRound |
@@ -115,7 +120,7 @@ Python/JS are rougly as fast.
 | max_fall_velo  | m_flMaxFallVelocity |
 | duck_amount  | m_flDuckAmount |
 | duck_speed  | m_flDuckSpeed |
-| duck_overrdie  | m_bDuckOverride |
+| duck_override  | m_bDuckOverride |
 | old_jump_pressed  | m_bOldJumpPressed |
 | jump_until  | m_flJumpUntil |
 | jump_velo  | m_flJumpVel |
@@ -336,6 +341,7 @@ True/Flase if player is pressing button.
 | usercmd_left_hand_desired | - |
 | usercmd_weapon_select | - |
 | usercmd_input_history | - |
+| usercmd_subtick_moves | - |
 
 #### Aggregate stats (updates one time per round)
 |         Name          | Real name                                                                                                                               |

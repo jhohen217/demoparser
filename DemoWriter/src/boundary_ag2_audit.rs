@@ -336,8 +336,12 @@ mod tests {
                 full_name: "byte".into(),
                 should_parse: true,
                 prop_id: 0,
+                vec_depth: None,
+                collect_vec: false,
+                vec_bytes: false,
             })),
             decoder: Decoder::UnsignedDecoder,
+            element_base: String::new(),
         });
         inner[59] = inner[58].clone();
         let mut fields = vec![Field::None; 13];

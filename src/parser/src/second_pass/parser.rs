@@ -1,3 +1,4 @@
+use crate::entity_handle::entity_handle_index;
 use crate::first_pass::parser::Frame;
 use crate::first_pass::parser::HEADER_ENDS_AT_BYTE;
 use crate::first_pass::parser_settings::FirstPassParser;
@@ -6,7 +7,7 @@ use crate::first_pass::prop_controller::*;
 use crate::first_pass::read_bits::read_varint;
 use crate::first_pass::read_bits::Bitreader;
 use crate::first_pass::read_bits::DemoParserError;
-use crate::first_pass::stringtables::parse_userinfo;
+use crate::first_pass::stringtables::apply_full_packet_string_tables;
 use crate::maps::demo_cmd_type_from_int;
 use crate::second_pass::audio::AudioEvent;
 use crate::second_pass::smoke_voxels::SmokeVoxelTrack;
@@ -38,6 +39,10 @@ use super::variants::{InputHistory, UserCmdSubtickMove};
 
 const OUTER_BUF_DEFAULT_LEN: usize = 400_000;
 const INNER_BUF_DEFAULT_LEN: usize = 8192 * 15;
+
+fn button_state_masks(state1: u64, state2: u64, state3: u64) -> (u64, u64, u64) {
+    (state1, state3 | (state1 & state2), state3 | (!state1 & state2))
+}
 
 // --- env-gated phase profiling (CS2_PROF=1) ---------------------------------
 #[inline]
@@ -323,7 +328,7 @@ impl<'a> SecondPassParser<'a> {
                 svc_ClearAllStringTables => self.clear_stringtables(),
                 svc_VoiceData => self.parse_voice_data(msg_bytes),
                 GE_Source1LegacyGameEvent => self.parse_game_event(msg_bytes, &mut wrong_order_events),
-                svc_UserCmds => self.parse_user_cmd(msg_bytes),
+                svc_UserCmds => self.parse_user_cmd(msg_bytes, is_fullpacket),
                 GE_FireBulletsId => self.create_custom_event_fire_bullets(msg_bytes),
                 GE_PlayerBulletHitId => self.create_custom_event_player_bullet_hit(msg_bytes),
                 _ => Ok(()),
@@ -336,7 +341,7 @@ impl<'a> SecondPassParser<'a> {
         }
         Ok(())
     }
-    pub fn parse_user_cmd(&mut self, bytes: &[u8]) -> Result<(), DemoParserError> {
+    pub fn parse_user_cmd(&mut self, bytes: &[u8], is_fullpacket: bool) -> Result<(), DemoParserError> {
         // We simply inject the values into the entities as if they came from packet_ents like any other val.
 
         // This method is quite expensive so early exit it if not needed.
@@ -350,7 +355,8 @@ impl<'a> SecondPassParser<'a> {
         };
         for cmd in msg.commands {
             let player_slot = cmd.player_slot();
-            if player_slot < 0 {
+            // A fullpacket carries the live commands, tv_delay ahead of the replayed ones the next deltas build on.
+            if player_slot < 0 || (is_fullpacket && self.usercmd_baselines.contains_key(&player_slot)) {
                 continue;
             }
             let data = cmd.data.as_ref().filter(|data| !data.is_empty());
@@ -462,7 +468,6 @@ impl<'a> SecondPassParser<'a> {
     }
 
     pub fn parse_full_packet(&mut self, bytes: &[u8], should_parse_entities: bool, buf: &mut Vec<u8>) -> Result<(), DemoParserError> {
-        self.string_tables = vec![];
         let full_packet = match CDemoFullPacket::decode(bytes) {
             Err(_e) => return Err(DemoParserError::MalformedMessage),
             Ok(p) => p,
@@ -477,24 +482,8 @@ impl<'a> SecondPassParser<'a> {
     }
 
     pub fn parse_full_packet_stringtables(&mut self, full_packet: &CDemoFullPacket) {
-        if let Some(string_table) = &full_packet.string_table {
-            for item in &string_table.tables {
-                if item.table_name == Some("instancebaseline".to_string()) {
-                    for i in &item.items {
-                        let k = i.str().parse::<u32>().unwrap_or(u32::MAX);
-                        self.baselines.insert(k, i.data().to_vec());
-                    }
-                }
-                if item.table_name == Some("userinfo".to_string()) {
-                    for i in &item.items {
-                        if let Ok(player) = parse_userinfo(&i.data()) {
-                            if player.steamid != 0 {
-                                self.stringtable_players.insert(player.userid, player);
-                            }
-                        }
-                    }
-                }
-            }
+        if let Some(snapshot) = &full_packet.string_table {
+            apply_full_packet_string_tables(snapshot, &mut self.string_tables, &mut self.baselines, &mut self.stringtable_players);
         }
     }
     fn clear_stringtables(&mut self) -> Result<(), DemoParserError> {
@@ -518,7 +507,11 @@ impl<'a> SecondPassParser<'a> {
 
 /// Retains the existing index-based lookup; this does not establish serial/life freshness.
 fn user_cmd_pawn(entities: &mut [Option<Entity>], handle: Option<u32>) -> Option<&mut Entity> {
-    entities.get_mut((handle? & 0x7ff) as usize)?.as_mut()
+    let idx = entity_handle_index(handle?);
+    if idx < 0 {
+        return None;
+    }
+    entities.get_mut(idx as usize)?.as_mut()
 }
 
 /// Applies already merged optional state. Inherited Some is known decoded state;
@@ -531,6 +524,44 @@ fn apply_button_state_observation(props: &mut AHashMap<u32, Variant>, buttons: O
     ] {
         if let Some(mask) = mask { props.insert(id, Variant::U64(mask)); }
         else { props.remove(&id); }
+    }
+    if let Some(b) = buttons.filter(|b| b.buttonstate1.is_some() || b.buttonstate2.is_some() || b.buttonstate3.is_some()) {
+        let (held, pressed, released) = button_state_masks(b.buttonstate1(), b.buttonstate2(), b.buttonstate3());
+        props.insert(USERCMD_BUTTONS_HELD, Variant::U64(held));
+        props.insert(USERCMD_BUTTONS_PRESSED, Variant::U64(pressed));
+        props.insert(USERCMD_BUTTONS_RELEASED, Variant::U64(released));
+    } else {
+        props.remove(&USERCMD_BUTTONS_HELD);
+        props.remove(&USERCMD_BUTTONS_PRESSED);
+        props.remove(&USERCMD_BUTTONS_RELEASED);
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::button_state_masks;
+
+    #[test]
+    fn reconstructs_all_button_state_sequences() {
+        let expected = [
+            (false, false, false),
+            (true, false, false),
+            (false, false, true),
+            (true, true, false),
+            (false, true, true),
+            (true, true, true),
+            (false, true, true),
+            (true, true, true),
+        ];
+        let bit = 1 << 5;
+
+        for (code, expected) in expected.into_iter().enumerate() {
+            let state1 = u64::from(code & 1 != 0) * bit;
+            let state2 = u64::from(code & 2 != 0) * bit;
+            let state3 = u64::from(code & 4 != 0) * bit;
+            let (held, pressed, released) = button_state_masks(state1, state2, state3);
+            assert_eq!((held != 0, pressed != 0, released != 0), expected, "button state {code}");
+        }
     }
 }
 

@@ -38,6 +38,8 @@ pub fn sample(
         parse_ents: true,
         parse_projectiles: false,
         parse_grenades: false,
+        parse_weapons: false,
+        vector_props_as_lists: false,
         only_header: false,
         only_convars: false,
         huffman_lookup_table: &huffman_lookup_table,
@@ -114,6 +116,9 @@ fn column_to_strings(column: &PropColumn) -> Vec<String> {
         VarVec::Stickers(v) => v.iter().map(|x| format!("{x:?}")).collect(),
         VarVec::InputHistory(v) => v.iter().map(|x| format!("{x:?}")).collect(),
         VarVec::UserCmdSubtickMoves(v) => v.iter().map(|x| format!("{x:?}")).collect(),
+        VarVec::List(v) => v.iter().map(|x| format!("{x:?}")).collect(),
+        VarVec::Bytes(v) => v.iter().map(|x| format!("{x:?}")).collect(),
+        VarVec::StrDict(d) => d.iter().map(|x| x.unwrap_or("-").to_string()).collect(),
     }
 }
 

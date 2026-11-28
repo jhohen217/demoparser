@@ -17,6 +17,11 @@ def parse_grenades(
    extra: Optional[Sequence[str]] = None, 
    grenades: bool = True,
 ) -> pd.DataFrame: ...
+def parse_weapons(
+   self,
+   extra: Optional[Sequence[str]] = None,
+   ticks: Optional[Sequence[int]] = None,
+) -> pd.DataFrame: ...
 def parse_event(
    self,
    event_name: str,
@@ -103,7 +108,7 @@ def list_game_events(): -> List[str]
 output along these lines:
 ['announce_phase_end', 'cs_round_start_beep', 'hltv_message', 'weapon_fire', 'hltv_chase', 'round_end' ... ]
 
-Notice that this function is rougly as slow as a call to parse_event/parse_events.
+Notice that this function is roughly as slow as a call to parse_event/parse_events.
 
 <br/><br/>
 ```Python
@@ -140,3 +145,21 @@ Returns all coordinates of all grenades along with info about thrower. entity_id
     0 -388.875  1295.46875 -5120.0   982     76561111111111111    HeGrenade        522
     1 -388.875  1295.46875 -5120.0   983     76561111111111111    HeGrenade        522
     2 -388.875  1295.46875 -5120.0   983     76561111111111111    HeGrenade        522
+
+The fire of a molotov/incendiary is its own entity (CInferno) that lives on after the projectile; it is included with grenade_type "CInferno". Array and vector fields requested with "extra" come back whole, as lists (one list per row), for example "m_firePositions"/"m_bFireIsBurning"/"m_fireCount" of the fire (one slot per possible flame, 64, in world coordinates; only the first m_fireCount entries with m_bFireIsBurning are alight; the fire entity has no position of its own, x/y/z are NaN) or "m_VoxelFrameData" of a smoke (the raw bytes of the smoke volume). Big fields like that are repeated on every tick the entity exists, so pass "ticks" to sample them: parser.parse_grenades(extra=["m_VoxelFrameData"], grenades=False, ticks=[60000, 60064]).
+
+    Example: parser.parse_grenades(extra=["m_firePositions", "m_fireCount"], grenades=False)
+       entity_id grenade_type  m_fireCount                                    m_firePositions     name            steamid   tick        x       y       z
+    0        371     CInferno           23  [[-1232.5, 356.1, -165.2], [-1201.8, 350.4, ...  player1  76561111111111111  42010      NaN     NaN     NaN
+<br/><br/>
+```Python
+def parse_weapons(extra=None, ticks=None): -> DataFrame
+```
+Returns the weapons lying on the ground: dropped on death, thrown with the drop key or never picked up. One row per weapon per tick (pass "ticks" to sample). A weapon that somebody holds is not included, use "inventory" or "active_weapon_name" in parse_ticks for those. "name"/"steamid" refer to the player who held the weapon last (NaN if nobody did). "extra" adds fields of the weapon entity, for example "m_nDropTick" or "m_bWasActiveWeaponWhenDropped" (see list_updated_fields).
+
+    Example: parser.parse_weapons(extra=["m_nDropTick"], ticks=[60000])
+       entity_id  m_nDropTick     name            steamid   tick    weapon          x          y        z
+    0        101       112290  player1  76561111111111111  60000     AK-47  439.71875  345.71875  2.90625
+    1         66       105142  player2  76561111111111112  60000  Glock-18 -315.46875 -752.78125  70.1875
+
+Weapon names are the same as in "active_weapon_name". m_nDropTick is a server tick (demo tick + a constant offset), compare it with other m_n*Tick props, not with "tick".

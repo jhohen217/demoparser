@@ -244,6 +244,7 @@ mod tests {
             decoder: Decoder::UnsignedDecoder, name: "m_SerializePoseRecipeAG2Dynamic".into(),
             full_name: "CCSPlayerPawn.m_SerializePoseRecipeAG2Dynamic".into(),
             should_parse: true, prop_id: 0,
+            vec_depth: None, collect_vec: false, vec_bytes: false,
         });
         let mut capture = Ag2RecipeCapture::default();
         capture.begin(7, 12, "CCSPlayerPawn");

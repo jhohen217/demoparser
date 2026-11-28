@@ -10,6 +10,7 @@ use crate::second_pass::decoder::QfMapper;
 use crate::second_pass::other_netmessages::Class;
 use crate::second_pass::parser_settings::PlayerEndMetaData;
 use crate::second_pass::parser_settings::SpecialIDs;
+use crate::second_pass::parser_settings::contains_usercmd_prop;
 use crate::second_pass::variants::Variant;
 use ahash::AHashMap;
 use ahash::AHashSet;
@@ -34,6 +35,11 @@ pub struct ParserInputs<'a> {
     pub parse_ents: bool,
     pub parse_projectiles: bool,
     pub parse_grenades: bool,
+    pub parse_weapons: bool,
+    /// Array/vector props the user asked for come back whole (Variant::List / Bytes) instead
+    /// of the last written element. parse_grenades/parse_weapons only: parse_ticks keeps
+    /// scalars ("total_ammo_left" is m_pReserveAmmo[0]).
+    pub vector_props_as_lists: bool,
     pub only_header: bool,
     pub only_convars: bool,
     pub huffman_lookup_table: &'a Vec<(u8, u8)>,
@@ -74,6 +80,11 @@ pub struct FirstPassParser<'a> {
     pub parse_entities: bool,
     pub parse_projectiles: bool,
     pub parse_grenades: bool,
+    pub parse_weapons: bool,
+    /// Array/vector props the user asked for come back whole (Variant::List / Bytes) instead
+    /// of the last written element. parse_grenades/parse_weapons only: parse_ticks keeps
+    /// scalars ("total_ammo_left" is m_pReserveAmmo[0]).
+    pub vector_props_as_lists: bool,
     pub name_to_id: AHashMap<String, u32>,
     pub id: u32,
     pub wanted_prop_ids: Vec<u32>,
@@ -120,6 +131,8 @@ impl<'a> FirstPassParser<'a> {
                 false,
                 &vec!["None".to_string()],
                 inputs.parse_projectiles,
+                inputs.parse_weapons,
+                inputs.vector_props_as_lists,
             ),
             cls_by_id: None,
             player_md: vec![],
@@ -142,6 +155,8 @@ impl<'a> FirstPassParser<'a> {
             serializers: AHashMap::default(),
             parse_projectiles: inputs.parse_projectiles,
             parse_grenades: inputs.parse_grenades,
+            parse_weapons: inputs.parse_weapons,
+            vector_props_as_lists: inputs.vector_props_as_lists,
             wanted_player_props: inputs.wanted_player_props.clone(),
             wanted_events: inputs.wanted_events.clone(),
             wanted_players: AHashSet::from_iter(inputs.wanted_players.iter().cloned()),
@@ -159,6 +174,10 @@ impl<'a> FirstPassParser<'a> {
     }
 }
 pub fn check_multithreadability(player_props: &[String]) -> bool {
+    // Usercmds are deltas against the player's previous one; a chunk could only start from its fullpacket's, which are tv_delay ahead.
+    if contains_usercmd_prop(player_props) {
+        return false;
+    }
     for name in player_props {
         if NON_MULTITHREADABLE_PROPS.contains(name) {
             return false;
