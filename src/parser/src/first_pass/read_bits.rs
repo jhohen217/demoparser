@@ -83,7 +83,7 @@ impl<'a> Bitreader<'a> {
     /// Skip `n` bits in O(1).
     #[inline(always)]
     pub fn skip(&mut self, n: u32) {
-        if n <= self.bits_left {
+        if n < self.bits_left {
             self.consume(n);
         } else {
             self.pos += n as usize;

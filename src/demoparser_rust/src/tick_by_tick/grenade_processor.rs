@@ -95,32 +95,143 @@ pub fn process_weapon_fire_events(
 ) -> Result<Vec<WeaponFireEvent>> {
     let mut weapon_fire_events = Vec::new();
 
-    // Collect player_hurt events indexed by tick for efficient lookup
+    // Collect player_hurt, player_death, and target weapon_fire events in a single pass
     let mut player_hurt_by_tick: AHashMap<i32, Vec<(usize, String, u64, i32)>> =
         AHashMap::default();
+    let mut player_death_by_tick: AHashMap<i32, Vec<u64>> = AHashMap::default();
+    let mut weapon_fires: Vec<(i32, String)> = Vec::new();
+
     for event in &output.game_events {
-        if event.name == "player_hurt" {
-            let tick = event.tick;
+        match event.name.as_str() {
+            "player_hurt" => {
+                let tick = event.tick;
 
-            let attacker_steamid = event
-                .fields
-                .iter()
-                .find(|f| f.name == "attacker_steamid")
-                .and_then(|f| f.data.as_ref())
-                .and_then(|d| {
-                    if let parser::second_pass::variants::Variant::String(s) = d {
-                        s.parse::<u64>().ok()
-                    } else {
-                        None
-                    }
-                })
-                .unwrap_or(0);
-
-            if attacker_steamid == target_steamid {
-                let victim_name = event
+                let attacker_steamid = event
                     .fields
                     .iter()
-                    .find(|f| f.name == "user_name")
+                    .find(|f| f.name == "attacker_steamid")
+                    .and_then(|f| f.data.as_ref())
+                    .and_then(|d| {
+                        if let parser::second_pass::variants::Variant::String(s) = d {
+                            s.parse::<u64>().ok()
+                        } else {
+                            None
+                        }
+                    })
+                    .unwrap_or(0);
+
+                if attacker_steamid == target_steamid {
+                    let victim_name = event
+                        .fields
+                        .iter()
+                        .find(|f| f.name == "user_name")
+                        .and_then(|f| f.data.as_ref())
+                        .and_then(|d| {
+                            if let parser::second_pass::variants::Variant::String(s) = d {
+                                Some(s.clone())
+                            } else {
+                                None
+                            }
+                        })
+                        .unwrap_or_else(|| "Unknown".to_string());
+
+                    let victim_steamid = event
+                        .fields
+                        .iter()
+                        .find(|f| f.name == "user_steamid")
+                        .and_then(|f| f.data.as_ref())
+                        .and_then(|d| {
+                            if let parser::second_pass::variants::Variant::String(s) = d {
+                                s.parse::<u64>().ok()
+                            } else {
+                                None
+                            }
+                        })
+                        .unwrap_or(0);
+
+                    let damage = event
+                        .fields
+                        .iter()
+                        .find(|f| f.name == "dmg_health")
+                        .and_then(|f| f.data.as_ref())
+                        .and_then(|d| match d {
+                            parser::second_pass::variants::Variant::I32(i) => Some(*i),
+                            parser::second_pass::variants::Variant::U32(u) => Some(*u as i32),
+                            _ => None,
+                        })
+                        .unwrap_or(0);
+
+                    let entries = player_hurt_by_tick.entry(tick).or_insert_with(Vec::new);
+                    let index = entries.len();
+                    entries.push((index, victim_name, victim_steamid, damage));
+                }
+            }
+            "player_death" => {
+                let tick = event.tick;
+
+                let attacker_steamid = event
+                    .fields
+                    .iter()
+                    .find(|f| f.name == "attacker_steamid")
+                    .and_then(|f| f.data.as_ref())
+                    .and_then(|d| {
+                        if let parser::second_pass::variants::Variant::String(s) = d {
+                            s.parse::<u64>().ok()
+                        } else {
+                            None
+                        }
+                    })
+                    .unwrap_or(0);
+
+                if attacker_steamid == target_steamid {
+                    let victim_steamid = event
+                        .fields
+                        .iter()
+                        .find(|f| f.name == "user_steamid")
+                        .and_then(|f| f.data.as_ref())
+                        .and_then(|d| {
+                            if let parser::second_pass::variants::Variant::String(s) = d {
+                                s.parse::<u64>().ok()
+                            } else {
+                                None
+                            }
+                        })
+                        .unwrap_or(0);
+
+                    player_death_by_tick
+                        .entry(tick)
+                        .or_insert_with(Vec::new)
+                        .push(victim_steamid);
+                }
+            }
+            "weapon_fire" => {
+                let tick = event.tick;
+                if tick < tick_start as i32 || tick > tick_end as i32 {
+                    continue;
+                }
+
+                let user_steamid = event
+                    .fields
+                    .iter()
+                    .find(|f| f.name == "user_steamid")
+                    .and_then(|f| f.data.as_ref())
+                    .and_then(|d| {
+                        if let parser::second_pass::variants::Variant::String(s) = d {
+                            s.parse::<u64>().ok()
+                        } else {
+                            None
+                        }
+                    })
+                    .unwrap_or(0);
+
+                if user_steamid != target_steamid {
+                    continue;
+                }
+
+                let weapon = event
+                    .fields
+                    .iter()
+                    .find(|f| f.name == "weapon")
                     .and_then(|f| f.data.as_ref())
                     .and_then(|d| {
                         if let parser::second_pass::variants::Variant::String(s) = d {
@@ -129,81 +240,11 @@ pub fn process_weapon_fire_events(
                             None
                         }
                     })
-                    .unwrap_or_else(|| "Unknown".to_string());
+                    .unwrap_or_else(|| "unknown".to_string());
 
-                let victim_steamid = event
-                    .fields
-                    .iter()
-                    .find(|f| f.name == "user_steamid")
-                    .and_then(|f| f.data.as_ref())
-                    .and_then(|d| {
-                        if let parser::second_pass::variants::Variant::String(s) = d {
-                            s.parse::<u64>().ok()
-                        } else {
-                            None
-                        }
-                    })
-                    .unwrap_or(0);
-
-                let damage = event
-                    .fields
-                    .iter()
-                    .find(|f| f.name == "dmg_health")
-                    .and_then(|f| f.data.as_ref())
-                    .and_then(|d| match d {
-                        parser::second_pass::variants::Variant::I32(i) => Some(*i),
-                        parser::second_pass::variants::Variant::U32(u) => Some(*u as i32),
-                        _ => None,
-                    })
-                    .unwrap_or(0);
-
-                let entries = player_hurt_by_tick.entry(tick).or_insert_with(Vec::new);
-                let index = entries.len();
-                entries.push((index, victim_name, victim_steamid, damage));
+                weapon_fires.push((tick, weapon));
             }
-        }
-    }
-
-    // Collect player_death events indexed by tick for efficient lookup
-    let mut player_death_by_tick: AHashMap<i32, Vec<u64>> = AHashMap::default();
-    for event in &output.game_events {
-        if event.name == "player_death" {
-            let tick = event.tick;
-
-            let attacker_steamid = event
-                .fields
-                .iter()
-                .find(|f| f.name == "attacker_steamid")
-                .and_then(|f| f.data.as_ref())
-                .and_then(|d| {
-                    if let parser::second_pass::variants::Variant::String(s) = d {
-                        s.parse::<u64>().ok()
-                    } else {
-                        None
-                    }
-                })
-                .unwrap_or(0);
-
-            if attacker_steamid == target_steamid {
-                let victim_steamid = event
-                    .fields
-                    .iter()
-                    .find(|f| f.name == "user_steamid")
-                    .and_then(|f| f.data.as_ref())
-                    .and_then(|d| {
-                        if let parser::second_pass::variants::Variant::String(s) = d {
-                            s.parse::<u64>().ok()
-                        } else {
-                            None
-                        }
-                    })
-                    .unwrap_or(0);
-
-                player_death_by_tick
-                    .entry(tick)
-                    .or_insert_with(Vec::new)
-                    .push(victim_steamid);
-            }
+            _ => {}
         }
     }
 
@@ -212,52 +253,7 @@ pub fn process_weapon_fire_events(
     let mut used_hurt_events: HashSet<(i32, usize)> = HashSet::new();
 
     // Process weapon_fire events
-    for event in &output.game_events {
-        if event.name != "weapon_fire" {
-            continue;
-        }
-
-        let tick = event.tick;
-
-        // Filter by tick range
-        if tick < tick_start as i32 || tick > tick_end as i32 {
-            continue;
-        }
-
-        // Extract weapon name
-        let weapon = event
-            .fields
-            .iter()
-            .find(|f| f.name == "weapon")
-            .and_then(|f| f.data.as_ref())
-            .and_then(|d| {
-                if let parser::second_pass::variants::Variant::String(s) = d {
-                    Some(s.clone())
-                } else {
-                    None
-                }
-            })
-            .unwrap_or_else(|| "unknown".to_string());
-
-        // Extract steamid
-        let user_steamid = event
-            .fields
-            .iter()
-            .find(|f| f.name == "user_steamid")
-            .and_then(|f| f.data.as_ref())
-            .and_then(|d| {
-                if let parser::second_pass::variants::Variant::String(s) = d {
-                    s.parse::<u64>().ok()
-                } else {
-                    None
-                }
-            })
-            .unwrap_or(0);
-
-        // Only include events from the target player
-        if user_steamid != target_steamid {
-            continue;
-        }
+    for (tick, weapon) in weapon_fires {
 
         // Determine search window based on weapon type
         // Grenades have delay between throw and explosion (up to ~200 ticks)
@@ -331,7 +327,7 @@ pub fn process_weapon_fire_events(
             weapon_fire_events.push(WeaponFireEvent {
                 tick,
                 weapon,
-                attacker_steamid: user_steamid,
+                attacker_steamid: target_steamid,
                 hit_players: victims.iter().map(|v| v.hit_player.clone()).collect(),
                 victim_steamids: victims.iter().map(|v| v.victim_steamid).collect(),
                 damages: victims.iter().map(|v| v.damage).collect(),
@@ -343,7 +339,7 @@ pub fn process_weapon_fire_events(
             weapon_fire_events.push(WeaponFireEvent {
                 tick,
                 weapon,
-                attacker_steamid: user_steamid,
+                attacker_steamid: target_steamid,
                 hit_players: Vec::new(),
                 victim_steamids: Vec::new(),
                 damages: Vec::new(),

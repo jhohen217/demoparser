@@ -258,6 +258,7 @@ pub fn handle_parsing_event(app: &mut BrowserApp, event: ProgressEvent) -> Comma
             ))
         }
         ProgressEvent::PhaseCompleted { .. } => Command::none(),
+        ProgressEvent::ReplayProgress { .. } => Command::none(),
         ProgressEvent::Error { path, error } => {
             let msg = format!("Error processing {}: {}", path.display(), error);
             app.log(msg)

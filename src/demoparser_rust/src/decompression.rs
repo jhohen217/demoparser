@@ -139,10 +139,42 @@ pub async fn decompress_batch_async(
                             if dem_path_source.exists() {
                                 Some(Ok((dem_path_source, None)))
                             } else if config_clone.paths.ram_unzip {
-                                // RAM mode: Skip decompression in batch phase
-                                // The demo will be decompressed on-demand when loading
-                                // This is handled by using the compressed path directly
-                                Some(Ok((path.clone(), None)))
+                                // RAM mode: Decompress straight into the shared in-memory demo cache
+                                // on the decompression pool so discovery and trimming hit RAM.
+                                let path_str = path.to_string_lossy().to_string();
+                                if interface::demo_cache::get_cached_demo(&path_str).is_some() {
+                                    Some(Ok((path.clone(), None)))
+                                } else {
+                                    let decompressed =
+                                        match path.extension().and_then(|ext| ext.to_str()) {
+                                            Some("gz") => decompress_gz_to_memory(path),
+                                            Some("zst") => decompress_zst_to_memory(path),
+                                            _ => unreachable!(),
+                                        };
+                                    match decompressed {
+                                        Ok(buffer) => {
+                                            interface::demo_cache::cache_demo(path_str, buffer);
+                                            if let Some(callback) = &progress_callback {
+                                                let filename = path
+                                                    .file_name()
+                                                    .and_then(|s| s.to_str())
+                                                    .unwrap_or("unknown")
+                                                    .to_string();
+                                                callback(filename);
+                                            }
+                                            Some(Ok((path.clone(), None)))
+                                        }
+                                        Err(e) => {
+                                            let error_msg = format!("Decompression failed: {}", e);
+                                            eprintln!(
+                                                "Error decompressing {}: {}",
+                                                path.display(),
+                                                e
+                                            );
+                                            Some(Err((path.clone(), error_msg)))
+                                        }
+                                    }
+                                }
                             } else {
                                 // Disk mode: Decompress to unzip_dir or source folder
                                 let unzip_dir = config_clone.paths.unzip_dir.clone();

@@ -952,7 +952,17 @@ where
                         let source_only_plans: Vec<_> = trim_plans.iter().filter(|p| !crate::round_replay::is_registered_clip(&config_clone.paths.parser_output, &p.original_path)).cloned().collect();
                         let grouped_demo_sources = crate::trim_pipeline::grouped_demo_sources(&source_only_plans)?;
                         let existing_clip_assets = crate::round_replay::existing_assets(&config_clone.paths.parser_output, &mut batch_collections, &mut batch_tbt_data_list, config_clone.parser.skip_buy_time)?;
-                        trim_plans.retain(|plan| !existing_clip_assets.values().flatten().any(|a| std::path::Path::new(&a.path).canonicalize().ok() == plan.original_path.canonicalize().ok()));
+                        let existing_clip_paths: std::collections::HashSet<PathBuf> = existing_clip_assets
+                            .values()
+                            .flatten()
+                            .filter_map(|a| std::path::Path::new(&a.path).canonicalize().ok())
+                            .collect();
+                        trim_plans.retain(|plan| {
+                            plan.original_path
+                                .canonicalize()
+                                .ok()
+                                .is_none_or(|p| !existing_clip_paths.contains(&p))
+                        });
                         crate::trim_pipeline::retain_trim_enabled_rounds(
                             &mut trim_plans,
                             |collection_type| {
@@ -965,7 +975,7 @@ where
                             trim_plans.clear();
                         }
                         let trim_started = Instant::now();
-                        let local_tbt_results = crate::trim_pipeline::with_verified_trims(
+                        let local_tbt_results = crate::trim_pipeline::with_verified_trims_with_parse_check(
                             &trim_plans,
                             trim_pool_clone.as_ref(),
                             crate::trim_pipeline::source_cleanup_enabled(
@@ -975,6 +985,14 @@ where
                             ),
                             config_clone.parser.skip_buy_time,
                             upgrader_ctx_clone.as_ref(),
+                            |plan| {
+                                !config_clone.parser.process_tick_data
+                                    || !plan.rounds.values().all(|targets| {
+                                        targets.iter().any(|target| {
+                                            config_clone.is_collection_type_enabled(&target.collection_type)
+                                        })
+                                    })
+                            },
                             |mut trim_assets| {
                                 let batch_tbt_data_list = crate::round_replay::prepare(
                                     &mut batch_collections, batch_tbt_data_list, &mut trim_assets,
@@ -1010,13 +1028,18 @@ where
                                 {
                                     let total_ticks = batch_tbt_data_list.len();
                                     let ticks_completed = AtomicUsize::new(0);
+                                    let trim_asset_paths: std::collections::HashSet<&str> = trim_assets
+                                        .values()
+                                        .flatten()
+                                        .map(|a| a.path.as_str())
+                                        .collect();
 
                                     let tbt_batch_results: Result<Vec<_>> = batch_tbt_data_list
                                         .par_iter()
                                         .map(|tbt_data| {
                                             // Get collection filter for this demo
                                             let demo_path = &tbt_data.demo_info.demo_path;
-                                            let clip_local = trim_assets.values().flatten().any(|a| a.path == *demo_path);
+                                            let clip_local = trim_asset_paths.contains(demo_path.as_str());
                                             // A selection that cannot be resolved to this demo must skip
                                             // it, never fall through. Downstream, `None` means "no filter"
                                             // — so passing the unresolved case on would write every tick

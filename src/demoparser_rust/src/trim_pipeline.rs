@@ -3,8 +3,8 @@
 use anyhow::{Context, Result};
 use dashmap::DashMap;
 use demo_writer::{
-    trim_rounds_verified_with_source_data, VerifiedRoundTrimOutcome, VerifiedRoundTrimRequest,
-    VerifiedTrimOptions, VERIFIED_TRIM_FORMAT_VERSION,
+    trim_rounds_verified_with_source_data_and_upgrader, VerifiedRoundTrimOutcome,
+    VerifiedRoundTrimRequest, VerifiedTrimOptions, VERIFIED_TRIM_FORMAT_VERSION,
 };
 use interface::models::collection::KillCollection;
 use interface::models::demo_source::DemoSource;
@@ -337,11 +337,39 @@ pub fn with_verified_trims<T>(
     upgrader_ctx: Option<&Arc<demo_writer::upgrader::UpgraderContext>>,
     process_and_commit: impl FnOnce(GroupedAssets) -> Result<T>,
 ) -> Result<T> {
+    with_verified_trims_with_parse_check(
+        plans,
+        trim_pool,
+        delete_sources,
+        skip_buy_time,
+        upgrader_ctx,
+        |_| true,
+        process_and_commit,
+    )
+}
+
+pub fn with_verified_trims_with_parse_check<T>(
+    plans: &[SourceTrimPlan],
+    trim_pool: &rayon::ThreadPool,
+    delete_sources: bool,
+    skip_buy_time: bool,
+    upgrader_ctx: Option<&Arc<demo_writer::upgrader::UpgraderContext>>,
+    parse_check_for_plan: impl Fn(&SourceTrimPlan) -> bool + Send + Sync,
+    process_and_commit: impl FnOnce(GroupedAssets) -> Result<T>,
+) -> Result<T> {
     with_trim_operation(
         plans,
         trim_pool,
         delete_sources,
-        |plan| trim_source_plan(plan, skip_buy_time, delete_sources, upgrader_ctx.map(Arc::as_ref)),
+        |plan| {
+            trim_source_plan(
+                plan,
+                skip_buy_time,
+                delete_sources,
+                parse_check_for_plan(plan),
+                upgrader_ctx.map(Arc::as_ref),
+            )
+        },
         process_and_commit,
     )
 }
@@ -367,6 +395,7 @@ fn trim_source_plan(
     plan: &SourceTrimPlan,
     skip_buy_time: bool,
     sync_output: bool,
+    parse_check: bool,
     upgrader_ctx: Option<&demo_writer::upgrader::UpgraderContext>,
 ) -> Result<Vec<VerifiedRoundTrimOutcome>> {
     let requests = plan
@@ -382,49 +411,21 @@ fn trim_source_plan(
     let cached = interface::demo_cache::get_cached_demo(&plan.materialized_path.to_string_lossy());
     let rounds =
         interface::demo_cache::get_cached_round_events(&plan.materialized_path.to_string_lossy());
-    let mut outcomes = trim_rounds_verified_with_source_data(
+    trim_rounds_verified_with_source_data_and_upgrader(
         &plan.materialized_path,
         &requests,
         VerifiedTrimOptions {
             force: true,
             skip_buy_time,
-            // Keep this explicit: verified output is the trim pipeline's contract, rather than
-            // an accidental consequence of the current DemoWriter default.
-            parse_check: true,
+            parse_check,
             sync_output,
             ..Default::default()
         },
         cached.as_deref().map(Vec::as_slice),
         rounds.as_deref().map(Vec::as_slice),
+        upgrader_ctx,
     )
-    .with_context(|| format!("could not trim {}", plan.original_path.display()))?;
-    if let Some(ctx) = upgrader_ctx {
-        outcomes.par_iter_mut().try_for_each(|outcome| -> Result<()> {
-            match demo_writer::upgrader::upgrade_clip_in_place(&outcome.destination, ctx)
-                .with_context(|| {
-                    format!(
-                        "could not upgrade trimmed clip {}",
-                        outcome.destination.display()
-                    )
-                })? {
-                demo_writer::upgrader::InPlaceUpgradeOutcome::AlreadyCurrent { .. } => {}
-                demo_writer::upgrader::InPlaceUpgradeOutcome::Upgraded { .. } => {
-                    let inspected =
-                        demo_writer::inspect_verified_clip(&outcome.destination, false)
-                            .with_context(|| {
-                                format!(
-                                    "upgraded trimmed clip failed verification {}",
-                                    outcome.destination.display()
-                                )
-                            })?;
-                    outcome.output_bytes = inspected.output_bytes;
-                    outcome.checksum = inspected.checksum;
-                }
-            }
-            Ok(())
-        })?;
-    }
-    Ok(outcomes)
+    .with_context(|| format!("could not trim {}", plan.original_path.display()))
 }
 
 fn preflight_trim_destinations(plans: &[SourceTrimPlan]) -> Result<()> {
@@ -538,7 +539,7 @@ pub fn execute_trim_plans(
     // workers may have published clips before a peer fails; those remain retryable artifacts,
     // but the catalog and source-cleanup commit barrier is preserved.
     let outcomes_by_plan = preflight_and_trim_all(plans, trim_pool, |plan| {
-        trim_source_plan(plan, true, true, None)
+        trim_source_plan(plan, true, true, true, None)
     })?;
     let grouped_assets = merge_trim_outcomes(plans, outcomes_by_plan)?;
 

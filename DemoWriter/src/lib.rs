@@ -19,9 +19,10 @@ pub use cli::run_from;
 pub use trim::{
     inspect_existing_round_clips, inspect_round_trim_metadata, inspect_verified_clip, map_demo,
     round_tick_window, source_demo_stem, trim_rounds_verified, trim_rounds_verified_with_bytes,
-    trim_rounds_verified_with_source_data, DemoData, ParserWindowBuilder, RoundTrimMetadata,
-    VerifiedClipInspection, VerifiedRoundTrimOutcome, VerifiedRoundTrimRequest,
-    VerifiedTrimOptions, DEFAULT_TAIL_TICKS, VERIFIED_TRIM_FORMAT_VERSION,
+    trim_rounds_verified_with_source_data, trim_rounds_verified_with_source_data_and_upgrader,
+    DemoData, ParserWindowBuilder, RoundTrimMetadata, VerifiedClipInspection,
+    VerifiedRoundTrimOutcome, VerifiedRoundTrimRequest, VerifiedTrimOptions, DEFAULT_TAIL_TICKS,
+    VERIFIED_TRIM_FORMAT_VERSION,
 };
 mod recorded_usercmd;
 pub use recorded_usercmd::decode_recorded_usercmd;
@@ -141,7 +142,7 @@ pub fn inspect_restore_typed_resource_field_writes(
     }).collect())
 }
 
-pub use boundary::{ScheduledFieldWrite, ScheduledScalar};
+pub use boundary::{ScheduledFieldWrite, ScheduledScalar, SmallPath};
 pub use boundary::{inspect_scheduled_quantized_encodings, QuantizedScalarEncodingAudit, ScheduledQuantizedEncodingAudit};
 pub use boundary::{inspect_scheduled_scalar_encodings, ScheduledScalarEncodingAudit};
 pub use boundary::write_packet_inventory_economy_jsonl;
@@ -552,7 +553,7 @@ fn validate_scheduled_writes_group(writes: &[ScheduledFieldWrite]) -> anyhow::Re
         keys.push((
             write.tick,
             write.entity_id,
-            boundary::SmallPath::from_slice(&write.field_path),
+            write.field_path,
         ));
     }
     keys.sort_unstable();
@@ -633,10 +634,10 @@ fn apply_scheduled_entity_writes_mode(
 fn scheduled_byte_vector_cannot_overlap_explicit_child_writes() {
     let vector = ScheduledFieldWrite {
         tick: 8, entity_id: 73, class_id: 41, serial: 5,
-        field_path: vec![12, 60], value: ScheduledScalar::ByteVector(vec![1, 2]),
+        field_path: SmallPath::from_slice(&[12, 60]), value: ScheduledScalar::ByteVector(vec![1, 2]),
     };
     let child = ScheduledFieldWrite {
-        field_path: vec![12, 60, 7], value: ScheduledScalar::U32(3), ..vector.clone()
+        field_path: SmallPath::from_slice(&[12, 60, 7]), value: ScheduledScalar::U32(3), ..vector.clone()
     };
     let error = apply_scheduled_entity_writes(&[], vec![child, vector]).unwrap_err();
     assert!(error.to_string().contains("scheduled byte vector overlaps another write"));

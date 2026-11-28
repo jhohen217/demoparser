@@ -31,44 +31,45 @@ struct S2rAuthoritySummary {
     world_weapon_deltas: i32,
 }
 
-/// Read only the fixed header and S2EX directory. Detailed authority remains in the S2R file;
-/// DuckDB gets compact health/discovery counters rather than a second copy of replay state.
-fn read_s2r_authority_summary(path: &std::path::Path) -> std::io::Result<S2rAuthoritySummary> {
-    use std::io::{Read, Seek, SeekFrom};
+struct PreparedAuthorityWindow<'a> {
+    parse_range: (u32, u32),
+    work: Vec<PendingCollection<'a>>,
+    player_output: DemoOutput,
+    shared_records: HashMap<u64, Vec<TickRecord>>,
+    records_by_range: BTreeMap<(u32, u32), HashMap<u64, Vec<TickRecord>>>,
+}
 
-    let mut file = std::fs::File::open(path)?;
-    let file_length = file.metadata()?.len();
-    let mut header = [0u8; 64];
-    if file.read_exact(&mut header).is_err() {
-        return Ok(S2rAuthoritySummary::default());
+/// Parse only the fixed header and S2EX directory from an in-memory S2R buffer.
+/// Detailed authority remains in the S2R file; DuckDB gets compact health/discovery counters
+/// rather than a second copy of replay state.
+fn parse_s2r_authority_summary(bytes: &[u8]) -> S2rAuthoritySummary {
+    if bytes.len() < 64 {
+        return S2rAuthoritySummary::default();
     }
-    let extension_offset = u32::from_le_bytes(header[54..58].try_into().unwrap()) as u64;
-    let extension_length = u32::from_le_bytes(header[58..62].try_into().unwrap()) as u64;
+    let extension_offset = u32::from_le_bytes(bytes[54..58].try_into().unwrap()) as usize;
+    let extension_length = u32::from_le_bytes(bytes[58..62].try_into().unwrap()) as usize;
     if extension_offset == 0
         || extension_length < 8
         || extension_offset
             .checked_add(extension_length)
-            .is_none_or(|end| end > file_length)
+            .is_none_or(|end| end > bytes.len())
     {
-        return Ok(S2rAuthoritySummary::default());
+        return S2rAuthoritySummary::default();
     }
 
-    file.seek(SeekFrom::Start(extension_offset))?;
-    let mut extension_header = [0u8; 8];
-    file.read_exact(&mut extension_header)?;
-    if &extension_header[0..4] != b"S2EX" {
-        return Ok(S2rAuthoritySummary::default());
+    let extension = &bytes[extension_offset..extension_offset + extension_length];
+    if &extension[0..4] != b"S2EX" {
+        return S2rAuthoritySummary::default();
     }
-    let section_count = u16::from_le_bytes(extension_header[6..8].try_into().unwrap()) as usize;
+    let section_count = u16::from_le_bytes(extension[6..8].try_into().unwrap()) as usize;
     let directory_length = section_count.checked_mul(16).unwrap_or(usize::MAX);
     if 8usize
         .checked_add(directory_length)
-        .is_none_or(|length| length as u64 > extension_length)
+        .is_none_or(|length| length > extension_length)
     {
-        return Ok(S2rAuthoritySummary::default());
+        return S2rAuthoritySummary::default();
     }
-    let mut directory = vec![0u8; directory_length];
-    file.read_exact(&mut directory)?;
+    let directory = &extension[8..8 + directory_length];
 
     let mut summary = S2rAuthoritySummary {
         bytes: i64::try_from(extension_length).unwrap_or(i64::MAX),
@@ -89,7 +90,7 @@ fn read_s2r_authority_summary(path: &std::path::Path) -> std::io::Result<S2rAuth
             _ => {}
         }
     }
-    Ok(summary)
+    summary
 }
 use parser::parse_demo::{DemoOutput, Parser};
 use parser::second_pass::audio::AudioEvent;
@@ -421,19 +422,27 @@ impl CollectionProcessor {
 
         // Ordered event authority cannot be reconstructed faithfully from a checkpoint alone:
         // smoke voxel vectors and source-order keys depend on messages before the window. Parse
-        // that lane once from the original source, then share it with every player window.
-        let huf = initialize_huffman_table();
-        let event_settings =
-            create_event_authority_parser_settings(tick_start as i32, tick_end as i32, huf);
-        let mut event_parser = Parser::new(
-            event_settings,
-            parser::parse_demo::ParsingMode::ForceSingleThreaded,
-        );
-        let mut event_output = event_parser
-            .parse_demo(demo.data())
-            .map_err(|e| anyhow!("Failed to parse shared event authority: {}", e))?;
+        // that lane in parallel with the checkpoint/shared player-authority windows, then combine
+        // them sequentially for deterministic weapon snapshots and S2R output.
+        use rayon::prelude::*;
 
-        crate::round_replay::normalize_embedded_ticks(&mut event_output);
+        let parse_event_authority = || -> Result<DemoOutput> {
+            let huf = initialize_huffman_table();
+            let event_settings =
+                create_event_authority_parser_settings(tick_start as i32, tick_end as i32, huf);
+            let mut event_parser = Parser::new(
+                event_settings,
+                parser::parse_demo::ParsingMode::ForceSingleThreaded,
+            );
+            let mut event_output = event_parser
+                .parse_demo(demo.data())
+                .map_err(|e| anyhow!("Failed to parse shared event authority: {}", e))?;
+            crate::round_replay::normalize_embedded_ticks(&mut event_output);
+            Ok(event_output)
+        };
+
+        let prepared_windows: Vec<PreparedAuthorityWindow<'_>>;
+        let event_output: DemoOutput;
 
         if use_windows {
             println!(
@@ -441,31 +450,40 @@ impl CollectionProcessor {
                 groups.len(),
                 estimated_window_bytes as f64 / window_builder.source_bytes() as f64 * 100.0
             );
-            for (&range, work) in &groups {
-                let bytes = window_builder.build_window(range.0 as i32, range.1 as i32)?;
-                let window_results = self.process_authority_window(
-                    &bytes,
-                    range,
-                    work,
-                    collection_data,
-                    &event_output,
-                    &mut duckdb_updates,
-                    buffer,
-                    &mut completed_replays,
-                    write_count,
-                )?;
-                results.extend(window_results);
-            }
+            let group_list: Vec<((u32, u32), Vec<PendingCollection<'_>>)> =
+                groups.into_iter().collect();
+            let (event_res, windows_res) = rayon::join(parse_event_authority, || {
+                group_list
+                    .into_par_iter()
+                    .map(|(range, work)| {
+                        let bytes = window_builder.build_window(range.0 as i32, range.1 as i32)?;
+                        self.prepare_authority_window(&bytes, range, work, collection_data)
+                    })
+                    .collect::<Result<Vec<_>>>()
+            });
+            event_output = event_res?;
+            prepared_windows = windows_res?;
         } else {
             println!(
                 "  Authority plan: shared source pass (windows would retain {:.1}%)",
                 estimated_window_bytes as f64 / window_builder.source_bytes() as f64 * 100.0
             );
             let all_work: Vec<PendingCollection<'_>> = groups.into_values().flatten().collect();
-            let window_results = self.process_authority_window(
-                demo.data(),
-                (tick_start, tick_end),
-                &all_work,
+            let (event_res, window_res) = rayon::join(parse_event_authority, || {
+                self.prepare_authority_window(
+                    demo.data(),
+                    (tick_start, tick_end),
+                    all_work,
+                    collection_data,
+                )
+            });
+            event_output = event_res?;
+            prepared_windows = vec![window_res?];
+        }
+
+        for prepared in prepared_windows {
+            let window_results = self.finalize_authority_window(
+                prepared,
                 collection_data,
                 &event_output,
                 &mut duckdb_updates,
@@ -498,18 +516,13 @@ impl CollectionProcessor {
         Ok(results)
     }
 
-    fn process_authority_window(
+    fn prepare_authority_window<'a>(
         &self,
         demo_bytes: &[u8],
         parse_range: (u32, u32),
-        work: &[PendingCollection<'_>],
+        work: Vec<PendingCollection<'a>>,
         collection_data: &KillCollectionData,
-        event_output: &DemoOutput,
-        duckdb_updates: &mut HashMap<PathBuf, Vec<DuckDBUpdate>>,
-        buffer: Option<&CollectionBuffer>,
-        completed_replays: &mut usize,
-        total_replays: usize,
-    ) -> Result<Vec<ProcessResult>> {
+    ) -> Result<PreparedAuthorityWindow<'a>> {
         let huf = initialize_huffman_table();
         let tracked_steamids = self.get_tracked_steamids(work[0].collection, collection_data, true);
 
@@ -525,19 +538,6 @@ impl CollectionProcessor {
         let player_output = player_parser
             .parse_demo(demo_bytes)
             .map_err(|e| anyhow!("Failed to parse shared player authority: {}", e))?;
-
-        // The source-ordered event lane carries every authoritative create/update/delete,
-        // but its one full inventory seed belongs to the earliest requested match tick.  A
-        // later checkpoint window therefore needs one compact seed of its own so a weapon
-        // that stayed unchanged between rounds is still present at this replay's first tick.
-        // Keep only that first checkpoint observation, then use the original-source stream
-        // for all subsequent changes.  This is O(weapons per window), not O(weapons * ticks).
-        let weapon_snapshots = weapon_snapshots_for_window(
-            &event_output.weapon_entity_snapshots,
-            &player_output.weapon_entity_snapshots,
-            parse_range.0 as i32,
-            parse_range.1 as i32,
-        );
 
         let processing_config = ProcessingConfig::new(tracked_steamids[0])
             .with_debug(false)
@@ -568,6 +568,46 @@ impl CollectionProcessor {
                 (range, selected)
             })
             .collect();
+
+        Ok(PreparedAuthorityWindow {
+            parse_range,
+            work,
+            player_output,
+            shared_records,
+            records_by_range,
+        })
+    }
+
+    fn finalize_authority_window(
+        &self,
+        prepared: PreparedAuthorityWindow<'_>,
+        collection_data: &KillCollectionData,
+        event_output: &DemoOutput,
+        duckdb_updates: &mut HashMap<PathBuf, Vec<DuckDBUpdate>>,
+        buffer: Option<&CollectionBuffer>,
+        completed_replays: &mut usize,
+        total_replays: usize,
+    ) -> Result<Vec<ProcessResult>> {
+        let PreparedAuthorityWindow {
+            parse_range,
+            work,
+            player_output,
+            shared_records,
+            records_by_range,
+        } = prepared;
+
+        // The source-ordered event lane carries every authoritative create/update/delete,
+        // but its one full inventory seed belongs to the earliest requested match tick.  A
+        // later checkpoint window therefore needs one compact seed of its own so a weapon
+        // that stayed unchanged between rounds is still present at this replay's first tick.
+        // Keep only that first checkpoint observation, then use the original-source stream
+        // for all subsequent changes.  This is O(weapons per window), not O(weapons * ticks).
+        let weapon_snapshots = weapon_snapshots_for_window(
+            &event_output.weapon_entity_snapshots,
+            &player_output.weapon_entity_snapshots,
+            parse_range.0 as i32,
+            parse_range.1 as i32,
+        );
 
         let mut results = Vec::with_capacity(work.len());
         let mut written = std::collections::HashSet::new();
@@ -869,23 +909,30 @@ impl CollectionProcessor {
         format: AssetFormat,
         format_version: i32,
     ) -> TickAsset {
-        let (size_bytes, checksum, status) =
-            match interface::models::tick_asset::checksum_file(path) {
-                Ok((size, sum)) => (size, sum, AssetStatus::Complete),
-                Err(e) => {
-                    eprintln!(
-                        "Warning: wrote {} but could not read it back: {}",
-                        path.display(),
-                        e
-                    );
-                    (0, String::new(), AssetStatus::Failed)
-                }
-            };
-
-        let authority = if format == AssetFormat::S2r && status == AssetStatus::Complete {
-            read_s2r_authority_summary(path).unwrap_or_default()
-        } else {
-            S2rAuthoritySummary::default()
+        let (size_bytes, checksum, status, authority) = match std::fs::read(path) {
+            Ok(bytes) => {
+                let size = bytes.len() as i64;
+                let sum = format!("{:016x}", interface::models::tick_asset::fnv1a_64(&bytes));
+                let authority = if format == AssetFormat::S2r {
+                    parse_s2r_authority_summary(&bytes)
+                } else {
+                    S2rAuthoritySummary::default()
+                };
+                (size, sum, AssetStatus::Complete, authority)
+            }
+            Err(e) => {
+                eprintln!(
+                    "Warning: wrote {} but could not read it back: {}",
+                    path.display(),
+                    e
+                );
+                (
+                    0,
+                    String::new(),
+                    AssetStatus::Failed,
+                    S2rAuthoritySummary::default(),
+                )
+            }
         };
 
         TickAsset {

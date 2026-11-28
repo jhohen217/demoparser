@@ -68,6 +68,9 @@ fn get_data_length(data: &Option<VarVec>) -> usize {
         Some(VarVec::Stickers(vec)) => vec.len(),
         Some(VarVec::InputHistory(vec)) => vec.len(),
         Some(VarVec::UserCmdSubtickMoves(vec)) => vec.len(),
+        Some(VarVec::List(vec)) => vec.len(),
+        Some(VarVec::Bytes(vec)) => vec.len(),
+        Some(VarVec::StrDict(d)) => d.codes.len(),
         None => 0,
     }
 }
