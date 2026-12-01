@@ -219,7 +219,7 @@ pub(crate) fn next_command_fast(
 /// `CMD_PACKET` at tick `p` carrying non-empty `CsvcMsgUserCommands` (`msg_type == 76`)
 /// AND matching `src_net_tick(p) == rec_net_tick(p)` plus `src_net_tick(p + 1) == rec_net_tick(p + 1)`
 /// whenever present in `src`. Runs without `BoundaryBuilder` or entity decoding (<5 ms).
-#[cfg(test)]
+#[cfg(all(test, feature = "fixture-tests"))]
 pub(crate) fn has_possible_stage5_witness(
     demo: &[u8],
     idx: &DemoIndex,
@@ -583,6 +583,7 @@ pub fn inspect_recorded_command_minima(demo:&[u8])->Result<String> {
         assert_eq!(generation_join(&ledger,handle(a)),None);assert_eq!(generation_join(&ledger,handle(b)),Some(41));
     }
 
+    #[cfg(feature = "fixture-tests")]
     #[test]
     fn stage5_fast_precheck_rejects_missing_or_mismatched_clocks() {
         let base = std::path::Path::new(env!("CARGO_MANIFEST_DIR"));

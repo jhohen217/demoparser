@@ -28,7 +28,7 @@ use crate::upgrader::assets::{
 };
 use crate::upgrader::effects::{build_effect_messages, WEAPON_ATTACH_HASH};
 use crate::upgrader::embedded;
-#[cfg(test)]
+#[cfg(all(test, feature = "fixture-tests"))]
 use crate::upgrader::schema::resolve_class_field_paths;
 use crate::upgrader::schema::{
     bodygroup_vector_paths, discover_weapon_classes_from_flat, extend_weapon_body_schema,
@@ -3227,27 +3227,26 @@ where
         let out_sha = if audit_only {
             src_sha.clone()
         } else {
-            let owned = src_bytes.to_vec();
+            let parent = out_path
+                .parent()
+                .filter(|p| !p.as_os_str().is_empty())
+                .unwrap_or_else(|| Path::new("."));
+            fs::create_dir_all(parent)?;
+            let mut pending = tempfile::NamedTempFile::new_in(parent)
+                .with_context(|| format!("create temporary output in {}", parent.display()))?;
+            let _ = pending.as_file().set_len(src_bytes.len() as u64);
+            pending
+                .write_all(&src_bytes)
+                .with_context(|| format!("write temporary output for {}", out_path.display()))?;
+            pending
+                .flush()
+                .with_context(|| format!("flush temporary output for {}", out_path.display()))?;
+            // Release source mmap before committing so in-place replacement works on Windows.
             drop(src_bytes);
-            if compute_hashes {
-                let (w_res, sha) = crate::maybe_join(
-                    || -> Result<()> {
-                        if let Some(parent) = out_path.parent().filter(|p| !p.as_os_str().is_empty()) {
-                            fs::create_dir_all(parent)?;
-                        }
-                        write_output_atomic(out_path, &owned)
-                    },
-                    || sha256_upper(&owned),
-                );
-                w_res?;
-                sha
-            } else {
-                if let Some(parent) = out_path.parent().filter(|p| !p.as_os_str().is_empty()) {
-                    fs::create_dir_all(parent)?;
-                }
-                write_output_atomic(out_path, &owned)?;
-                String::new()
-            }
+            pending
+                .persist(out_path)
+                .with_context(|| format!("commit {}", out_path.display()))?;
+            src_sha.clone()
         };
         return Ok(UpgradedDemoMeta {
             source: FilePin {
@@ -4079,18 +4078,6 @@ pub fn upgrade_single(
         }
     };
     let src_len = src_meta.len() as usize;
-    let hdr_info = fs::File::open(source_path)
-        .ok()
-        .and_then(|mut f| {
-            use std::io::Read;
-            let mut prefix = vec![0u8; src_len.min(1024 * 1024)];
-            let n = f.read(&mut prefix).ok()?;
-            prefix.truncate(n);
-            read_demo_header(&prefix).ok()
-        });
-    let hdr_proto = hdr_info.as_ref().map_or(0, |h| h.network_protocol);
-    let hdr_build = hdr_info.as_ref().and_then(|h| h.build_number);
-    let hdr_map = hdr_info.as_ref().map_or_else(String::new, |h| h.map_name.clone());
     let receipt_path = out_dir.join("upgrade-receipt.json");
     let cand_path = out_dir.join("candidate.dem");
 
@@ -4119,27 +4106,39 @@ pub fn upgrade_single(
             status: "OFFLINE_VERIFIED_V1".to_owned(),
             error: None,
         },
-        Err(e) => UpgradeReceipt {
-            schema: RECEIPT_SCHEMA,
-            source: FilePin {
-                path: source_path.display().to_string(),
-                bytes: src_len,
-                sha256: String::new(),
-            },
-            source_protocol: hdr_proto,
-            source_build: hdr_build,
-            map_name: hdr_map,
-            preserved_events: 0,
-            mode: "rust_self_contained_v1".to_owned(),
-            stages: None,
-            verification_frames: None,
-            verification_packets_checked: None,
-            output: None,
-            audit_only: config.audit_only,
-            elapsed_total_sec: (t_total.elapsed().as_secs_f64() * 100.0).round() / 100.0,
-            status: "FAILED".to_owned(),
-            error: Some(format!("{e:#}")),
-        },
+        Err(e) => {
+            let hdr_info = fs::File::open(source_path).ok().and_then(|mut f| {
+                use std::io::Read;
+                let mut prefix = vec![0u8; src_len.min(1024 * 1024)];
+                let n = f.read(&mut prefix).ok()?;
+                prefix.truncate(n);
+                read_demo_header(&prefix).ok()
+            });
+            let hdr_proto = hdr_info.as_ref().map_or(0, |h| h.network_protocol);
+            let hdr_build = hdr_info.as_ref().and_then(|h| h.build_number);
+            let hdr_map = hdr_info.as_ref().map_or_else(String::new, |h| h.map_name.clone());
+            UpgradeReceipt {
+                schema: RECEIPT_SCHEMA,
+                source: FilePin {
+                    path: source_path.display().to_string(),
+                    bytes: src_len,
+                    sha256: String::new(),
+                },
+                source_protocol: hdr_proto,
+                source_build: hdr_build,
+                map_name: hdr_map,
+                preserved_events: 0,
+                mode: "rust_self_contained_v1".to_owned(),
+                stages: None,
+                verification_frames: None,
+                verification_packets_checked: None,
+                output: None,
+                audit_only: config.audit_only,
+                elapsed_total_sec: (t_total.elapsed().as_secs_f64() * 100.0).round() / 100.0,
+                status: "FAILED".to_owned(),
+                error: Some(format!("{e:#}")),
+            }
+        }
     };
     let _ = fs::create_dir_all(out_dir);
     let _ = save_receipt_atomic(&receipt_path, &receipt);
@@ -4202,6 +4201,78 @@ pub fn upgrade_batch(
     upgrade_batch_with_progress(input_dir, out_dir, ctx, config, workers, skip_existing, |_, _, _| {})
 }
 
+const LARGE_DEMO_THRESHOLD_BYTES: u64 = 20 * 1024 * 1024;
+const MAX_CONCURRENT_LARGE_DEMOS: usize = 4;
+
+fn resolve_batch_concurrency(file_sizes: &[u64], resolved_workers: usize) -> (usize, bool) {
+    if file_sizes.len() <= 1 || resolved_workers <= 1 {
+        return (1, false);
+    }
+    let large_count = file_sizes
+        .iter()
+        .filter(|&&sz| sz >= LARGE_DEMO_THRESHOLD_BYTES)
+        .count();
+    if large_count * 2 >= file_sizes.len() {
+        let outer = resolved_workers
+            .min(file_sizes.len())
+            .min(MAX_CONCURRENT_LARGE_DEMOS);
+        let suppress_inner = outer >= resolved_workers;
+        (outer, suppress_inner)
+    } else {
+        let outer = resolved_workers.min(file_sizes.len());
+        let suppress_inner = resolved_workers > 1 && file_sizes.len() * 2 >= resolved_workers;
+        (outer, suppress_inner)
+    }
+}
+
+fn sort_paths_by_size_desc(paths: Vec<PathBuf>) -> Vec<(PathBuf, u64)> {
+    let mut with_sizes: Vec<(PathBuf, u64)> = paths
+        .into_iter()
+        .map(|p| {
+            let len = fs::metadata(&p).map(|m| m.len()).unwrap_or(0);
+            (p, len)
+        })
+        .collect();
+    // Longest-processing-time first (size proxy) prevents tail stragglers in the worker pool.
+    with_sizes.sort_by_key(|(_, len)| std::cmp::Reverse(*len));
+    with_sizes
+}
+
+fn run_pooled_batch<T, F>(
+    items: &[(PathBuf, u64)],
+    resolved_workers: usize,
+    process: F,
+) -> Result<Vec<(usize, T)>>
+where
+    T: Send,
+    F: Fn(&Path) -> T + Send + Sync,
+{
+    let sizes: Vec<u64> = items.iter().map(|(_, len)| *len).collect();
+    let (outer_workers, suppress_inner_parallel) =
+        resolve_batch_concurrency(&sizes, resolved_workers);
+    let next_idx = std::sync::atomic::AtomicUsize::new(0);
+    let results_buf = std::sync::Mutex::new(Vec::with_capacity(items.len()));
+    let pool = rayon::ThreadPoolBuilder::new()
+        .num_threads(resolved_workers)
+        .build()?;
+    pool.install(|| {
+        (0..outer_workers).into_par_iter().for_each(|_| {
+            let _batch_guard = crate::BatchWorkerGuard::enter(suppress_inner_parallel);
+            loop {
+                let idx = next_idx.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+                let Some((path, _)) = items.get(idx) else {
+                    break;
+                };
+                let value = process(path);
+                results_buf.lock().unwrap().push((idx, value));
+            }
+        });
+    });
+    let mut indexed = results_buf.into_inner().unwrap();
+    indexed.sort_by_key(|(idx, _)| *idx);
+    Ok(indexed)
+}
+
 pub fn upgrade_batch_with_progress<F>(
     input_dir: &Path,
     out_dir: &Path,
@@ -4214,104 +4285,90 @@ pub fn upgrade_batch_with_progress<F>(
 where
     F: Fn(&BatchItemResult, usize, usize) + Send + Sync,
 {
-    let mut demos = discover_batch_demos(input_dir)?;
+    let demos = discover_batch_demos(input_dir)?;
     ensure!(!demos.is_empty(), "no .dem files found in {}", input_dir.display());
     fs::create_dir_all(out_dir)?;
 
     let resolved_workers = resolve_worker_count(workers).max(1);
     let total = demos.len();
-    let suppress_inner_parallel = resolved_workers > 1 && total * 2 >= resolved_workers;
     let completed = std::sync::atomic::AtomicUsize::new(0);
-
-    // Longest-processing-time first (size proxy) prevents tail stragglers in the worker pool.
-    demos.sort_by_key(|p| {
-        std::cmp::Reverse(fs::metadata(p).map(|m| m.len()).unwrap_or(0))
-    });
+    let ordered = sort_paths_by_size_desc(demos);
 
     let t_wall = Instant::now();
-    let pool = rayon::ThreadPoolBuilder::new()
-        .num_threads(resolved_workers)
-        .build()?;
-    let mut results: Vec<BatchItemResult> = pool.install(|| {
-        demos
-            .par_iter()
-            .map(|src| {
-                let _batch_guard = crate::BatchWorkerGuard::enter(suppress_inner_parallel);
-                let stem = src
-                    .file_stem()
-                    .and_then(|s| s.to_str())
-                    .unwrap_or("demo")
-                    .to_owned();
-                let item_out = out_dir.join(&stem);
-                let receipt_file = item_out.join("upgrade-receipt.json");
-                let item = if skip_existing && receipt_file.is_file() {
-                    if let Ok(raw) = fs::read(&receipt_file) {
-                        if let Ok(val) = serde_json::from_slice::<serde_json::Value>(&raw) {
-                            if val.get("status").and_then(|v| v.as_str()) == Some("OFFLINE_VERIFIED_V1")
-                                && (config.audit_only
-                                    || (val["audit_only"].as_bool() == Some(false)
-                                        && item_out.join("candidate.dem").is_file()))
-                            {
-                                Some(BatchItemResult {
-                                    stem: stem.clone(),
-                                    source: src.display().to_string(),
-                                    out_dir: item_out.display().to_string(),
-                                    map_name: val["map_name"].as_str().unwrap_or("").to_owned(),
-                                    source_protocol: val["source_protocol"].as_u64().unwrap_or(0) as u32,
-                                    render_gate_mode: val["stages"]["render_gate_mode"]
-                                        .as_str()
-                                        .map(str::to_owned),
-                                    elapsed_sec: val["elapsed_total_sec"].as_f64().unwrap_or(0.0),
-                                    status: "SKIPPED_EXISTING".to_owned(),
-                                    error: None,
-                                })
-                            } else {
-                                None
-                            }
-                        } else {
-                            None
-                        }
+    let indexed = run_pooled_batch(&ordered, resolved_workers, |src| {
+        let stem = src
+            .file_stem()
+            .and_then(|s| s.to_str())
+            .unwrap_or("demo")
+            .to_owned();
+        let item_out = out_dir.join(&stem);
+        let receipt_file = item_out.join("upgrade-receipt.json");
+        let item = if skip_existing && receipt_file.is_file() {
+            if let Ok(raw) = fs::read(&receipt_file) {
+                if let Ok(val) = serde_json::from_slice::<serde_json::Value>(&raw) {
+                    if val.get("status").and_then(|v| v.as_str()) == Some("OFFLINE_VERIFIED_V1")
+                        && (config.audit_only
+                            || (val["audit_only"].as_bool() == Some(false)
+                                && item_out.join("candidate.dem").is_file()))
+                    {
+                        Some(BatchItemResult {
+                            stem: stem.clone(),
+                            source: src.display().to_string(),
+                            out_dir: item_out.display().to_string(),
+                            map_name: val["map_name"].as_str().unwrap_or("").to_owned(),
+                            source_protocol: val["source_protocol"].as_u64().unwrap_or(0) as u32,
+                            render_gate_mode: val["stages"]["render_gate_mode"]
+                                .as_str()
+                                .map(str::to_owned),
+                            elapsed_sec: val["elapsed_total_sec"].as_f64().unwrap_or(0.0),
+                            status: "SKIPPED_EXISTING".to_owned(),
+                            error: None,
+                        })
                     } else {
                         None
                     }
                 } else {
                     None
-                };
-                let item = if let Some(cached) = item {
-                    cached
-                } else {
-                    let r = upgrade_single(src, &item_out, ctx, config);
-                    eprintln!(
-                        "[rust-upgrade] {} | proto={} | map={} | {} ({:.1}s){}",
-                        stem,
-                        r.source_protocol,
-                        r.map_name,
-                        r.status,
-                        r.elapsed_total_sec,
-                        r.error
-                            .as_deref()
-                            .map(|e| format!(" err={e}"))
-                            .unwrap_or_default()
-                    );
-                    BatchItemResult {
-                        stem,
-                        source: src.display().to_string(),
-                        out_dir: item_out.display().to_string(),
-                        map_name: r.map_name,
-                        source_protocol: r.source_protocol,
-                        render_gate_mode: r.stages.as_ref().map(|s| s.render_gate_mode.clone()),
-                        elapsed_sec: r.elapsed_total_sec,
-                        status: r.status,
-                        error: r.error,
-                    }
-                };
-                let done = completed.fetch_add(1, std::sync::atomic::Ordering::Relaxed) + 1;
-                on_item(&item, done, total);
-                item
-            })
-            .collect()
-    });
-
+                }
+            } else {
+                None
+            }
+        } else {
+            None
+        };
+        let item = if let Some(cached) = item {
+            cached
+        } else {
+            let r = upgrade_single(src, &item_out, ctx, config);
+            eprintln!(
+                "[rust-upgrade] {} | proto={} | map={} | {} ({:.1}s){}",
+                stem,
+                r.source_protocol,
+                r.map_name,
+                r.status,
+                r.elapsed_total_sec,
+                r.error
+                    .as_deref()
+                    .map(|e| format!(" err={e}"))
+                    .unwrap_or_default()
+            );
+            BatchItemResult {
+                stem,
+                source: src.display().to_string(),
+                out_dir: item_out.display().to_string(),
+                map_name: r.map_name,
+                source_protocol: r.source_protocol,
+                render_gate_mode: r.stages.as_ref().map(|s| s.render_gate_mode.clone()),
+                elapsed_sec: r.elapsed_total_sec,
+                status: r.status,
+                error: r.error,
+            }
+        };
+        let done = completed.fetch_add(1, std::sync::atomic::Ordering::Relaxed) + 1;
+        on_item(&item, done, total);
+        item
+    })?;
+    let mut results: Vec<BatchItemResult> = indexed.into_iter().map(|(_, item)| item).collect();
     results.sort_by(|a, b| a.stem.cmp(&b.stem));
 
     let passed = results
@@ -4350,41 +4407,29 @@ pub fn upgrade_paths_in_place<F>(
 where
     F: Fn(&Path, &std::result::Result<InPlaceUpgradeOutcome, String>, usize, usize) + Send + Sync,
 {
-    let mut ordered = paths.to_vec();
-    ordered.sort_by_key(|p| {
-        std::cmp::Reverse(fs::metadata(p).map(|m| m.len()).unwrap_or(0))
-    });
+    let ordered = sort_paths_by_size_desc(paths.to_vec());
     let total = ordered.len();
     let resolved_workers = resolve_worker_count(workers).max(1);
-    let suppress_inner_parallel = resolved_workers > 1 && total * 2 >= resolved_workers;
     let completed = std::sync::atomic::AtomicUsize::new(0);
-    let pool = rayon::ThreadPoolBuilder::new()
-        .num_threads(resolved_workers)
-        .build()?;
-    let results = pool.install(|| {
-        ordered
-            .par_iter()
-            .map(|p| {
-                let _batch_guard = crate::BatchWorkerGuard::enter(suppress_inner_parallel);
-                let outcome = upgrade_clip_in_place(p, ctx).map_err(|e| format!("{e:#}"));
-                let done = completed.fetch_add(1, std::sync::atomic::Ordering::Relaxed) + 1;
-                on_item(p, &outcome, done, total);
-                (p.clone(), outcome)
-            })
-            .collect()
-    });
-    Ok(results)
+    let indexed = run_pooled_batch(&ordered, resolved_workers, |p| {
+        let outcome = upgrade_clip_in_place(p, ctx).map_err(|e| format!("{e:#}"));
+        let done = completed.fetch_add(1, std::sync::atomic::Ordering::Relaxed) + 1;
+        on_item(p, &outcome, done, total);
+        (p.to_path_buf(), outcome)
+    })?;
+    Ok(indexed.into_iter().map(|(_, item)| item).collect())
 }
 
 #[cfg(test)]
 mod pass4_tests {
     use super::*;
-    use crate::upgrader::wire::rewrite_frames_with_capacity;
+    #[cfg(feature = "fixture-tests")]
     use crate::apply_scheduled_entity_writes_combined_with_opts;
-    use crate::boundary::{
-        entity_events, scan_unified_upgrader_data, EntityFieldAuditQuery, ScheduledFieldWrite,
-        ScheduledScalar,
-    };
+    #[cfg(feature = "fixture-tests")]
+    use crate::boundary::{entity_events, scan_unified_upgrader_data, EntityFieldAuditQuery};
+    use crate::boundary::{ScheduledFieldWrite, ScheduledScalar};
+    #[cfg(feature = "fixture-tests")]
+    use crate::upgrader::wire::rewrite_frames_with_capacity;
     use crate::upgrader::wire::read_vpk_directory;
 
     #[test]
@@ -4440,6 +4485,7 @@ mod pass4_tests {
         assert!(!filtered.contains_key("materials/tex.vtex_c"));
     }
 
+    #[cfg(feature = "fixture-tests")]
     #[test]
     fn combined_scheduled_writes_match_two_pass_execution() {
         let base = Path::new(env!("CARGO_MANIFEST_DIR"));
@@ -4612,6 +4658,7 @@ mod pass4_tests {
         );
     }
 
+    #[cfg(feature = "fixture-tests")]
     #[test]
     fn unified_scan_matches_individual_audits() {
         let base = Path::new(env!("CARGO_MANIFEST_DIR"));
@@ -4727,6 +4774,7 @@ mod pass4_tests {
         }
     }
 
+    #[cfg(feature = "fixture-tests")]
     #[test]
     fn folded_usercmd_minima_matches_legacy_fast_scan() {
         let base = Path::new(env!("CARGO_MANIFEST_DIR"));
@@ -4775,6 +4823,7 @@ mod pass4_tests {
         assert_eq!(f_w, l_w);
     }
 
+    #[cfg(feature = "fixture-tests")]
     #[test]
     fn compress_all_uncompressed_roundtrips() {
         let base = Path::new(env!("CARGO_MANIFEST_DIR"));
@@ -4833,6 +4882,7 @@ mod pass4_tests {
         assert_eq!(event_rows(&out_comp).unwrap(), event_rows(&demo).unwrap());
     }
 
+    #[cfg(feature = "fixture-tests")]
     #[test]
     fn strip_animation_frames_preserves_structure_and_events() {
         let base = Path::new(env!("CARGO_MANIFEST_DIR"));
@@ -5639,6 +5689,7 @@ mod pass4_tests {
         assert_eq!(find_u32(480, 102), Some(505));
     }
 
+    #[cfg(feature = "fixture-tests")]
     #[test]
     fn upgrade_test_demo_remaps_checkpoint_hit_bones_and_drops_offscreen_panorama() {
         let base = std::path::Path::new(env!("CARGO_MANIFEST_DIR"));
@@ -5714,6 +5765,7 @@ mod pass4_tests {
         }
     }
 
+    #[cfg(feature = "fixture-tests")]
     #[test]
     fn unified_scan_parallel_decode_matches_sequential() {
         let base = Path::new(env!("CARGO_MANIFEST_DIR"));
@@ -5775,5 +5827,97 @@ mod pass4_tests {
             par_res.has_legacy_userinfo_prefix,
             seq_res.has_legacy_userinfo_prefix
         );
+    }
+
+    #[test]
+    fn batch_concurrency_bounds_large_demos_and_keeps_small_clips_wide() {
+        let large = 400 * 1024 * 1024u64;
+        let small = 1024 * 1024u64;
+
+        assert_eq!(resolve_batch_concurrency(&[], 16), (1, false));
+        assert_eq!(resolve_batch_concurrency(&[large], 16), (1, false));
+        assert_eq!(resolve_batch_concurrency(&[large; 3], 1), (1, false));
+        assert_eq!(resolve_batch_concurrency(&[large; 3], 16), (3, false));
+        assert_eq!(resolve_batch_concurrency(&[large; 10], 16), (4, false));
+        assert_eq!(resolve_batch_concurrency(&[large; 10], 4), (4, true));
+        assert_eq!(resolve_batch_concurrency(&[small; 20], 16), (16, true));
+        assert_eq!(resolve_batch_concurrency(&[small; 3], 16), (3, false));
+    }
+
+    #[test]
+    fn ag2_passthrough_writes_zero_copy_single_hash_and_supports_in_place() {
+        let mut demo = embedded::target_reference_dem().unwrap();
+        let full_pkt = CDemoFullPacket {
+            packet: Some(CDemoPacket {
+                data: Some(Vec::new().into()),
+                ..Default::default()
+            }),
+            ..Default::default()
+        };
+        demo.extend_from_slice(
+            &encode_frame(u64::from(CMD_FULL_PACKET), 0, &full_pkt.encode_to_vec()).unwrap(),
+        );
+        demo.extend_from_slice(&encode_frame(u64::from(crate::frame::CMD_STOP), 0, &[]).unwrap());
+        let sg_off = demo.len() as u32;
+        demo.extend_from_slice(
+            &encode_frame(u64::from(crate::frame::CMD_SPAWN_GROUPS), 0, &[]).unwrap(),
+        );
+        let fi_off = demo.len() as u32;
+        demo.extend_from_slice(
+            &encode_frame(u64::from(crate::frame::CMD_FILE_INFO), 0, &[]).unwrap(),
+        );
+        demo[8..12].copy_from_slice(&fi_off.to_le_bytes());
+        demo[12..16].copy_from_slice(&sg_off.to_le_bytes());
+
+        let expected_sha = sha256_upper(&demo);
+        let tmp = tempfile::tempdir().unwrap();
+        let src_path = tmp.path().join("src_14201.dem");
+        let dst_path = tmp.path().join("nested/dst_14201.dem");
+        fs::write(&src_path, &demo).unwrap();
+
+        let ctx = UpgraderContext::load_embedded().unwrap();
+        let meta =
+            upgrade_demo_to_path_with_progress(&src_path, &dst_path, &ctx, false, true, |_| {})
+                .unwrap();
+        assert_eq!(meta.mode, "ag2_native_passthrough");
+        assert_eq!(meta.source.sha256, expected_sha);
+        assert_eq!(meta.output.as_ref().unwrap().sha256, expected_sha);
+        assert_eq!(fs::read(&dst_path).unwrap(), demo);
+
+        // In-place passthrough must release source mmap before persisting over `src_path`.
+        let meta_in_place =
+            upgrade_demo_to_path_with_progress(&src_path, &src_path, &ctx, false, true, |_| {})
+                .unwrap();
+        assert_eq!(meta_in_place.mode, "ag2_native_passthrough");
+        assert_eq!(meta_in_place.source.sha256, expected_sha);
+        assert_eq!(meta_in_place.output.as_ref().unwrap().sha256, expected_sha);
+        assert_eq!(fs::read(&src_path).unwrap(), demo);
+
+        // Audit-only without hashing leaves no output file and emits empty hashes.
+        let audit_target = tmp.path().join("should_not_exist.dem");
+        let meta_audit =
+            upgrade_demo_to_path_with_progress(&src_path, &audit_target, &ctx, true, false, |_| {})
+                .unwrap();
+        assert!(!audit_target.exists());
+        assert!(meta_audit.source.sha256.is_empty());
+        assert!(meta_audit.output.as_ref().unwrap().sha256.is_empty());
+
+        // Invalid input falls back cleanly to a FAILED receipt without up-front header reads.
+        let bad_path = tmp.path().join("bad.dem");
+        let bad_out = tmp.path().join("bad_out");
+        fs::write(&bad_path, b"not_a_demo").unwrap();
+        let bad_receipt = upgrade_single(
+            &bad_path,
+            &bad_out,
+            &ctx,
+            &UpgradeConfig {
+                audit_only: true,
+                skip_hash: true,
+                timing_mode: "idle-only".to_owned(),
+            },
+        );
+        assert_eq!(bad_receipt.status, "FAILED");
+        assert_eq!(bad_receipt.source.bytes, 10);
+        assert_eq!(bad_receipt.source_protocol, 0);
     }
 }

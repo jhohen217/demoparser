@@ -1669,7 +1669,7 @@ fn scan_unified_upgrader_data_using_builder_inner(
     }
 }
 
-#[cfg(test)]
+#[cfg(all(test, feature = "fixture-tests"))]
 mod unified_scan_tests {
     use super::*;
     use std::path::Path;

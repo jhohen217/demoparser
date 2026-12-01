@@ -4,6 +4,10 @@ version = "0.1.0"
 edition = "2021"
 description = "Cut a single round or a contiguous range of rounds out of a CS2 demo"
 
+[features]
+default = ["fixture-tests"]
+fixture-tests = []
+
 [[bin]]
 name = "demo-writer"
 path = "src/main.rs"

@@ -294,7 +294,7 @@ pub fn borrow_systemic_generated_body_state(
     Ok(writes)
 }
 
-#[cfg(test)]
+#[cfg(all(test, feature = "fixture-tests"))]
 mod tests {
     use super::*;
     fn actual() -> SystemicBodyMapping {

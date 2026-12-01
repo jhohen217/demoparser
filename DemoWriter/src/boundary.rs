@@ -9663,7 +9663,7 @@ pub(crate) use unified_scan::{
     scan_unified_upgrader_data_using_builder, UnifiedCreateSnapshot, UnifiedScanRequest,
     UnifiedScanResult,
 };
-#[cfg(test)]
+#[cfg(all(test, feature = "fixture-tests"))]
 pub(crate) use unified_scan::scan_unified_upgrader_data;
 
 #[cfg(test)]
@@ -9701,6 +9701,7 @@ mod pass7_smallpath_compact_tests {
         }
     }
 
+    #[cfg(feature = "fixture-tests")]
     #[test]
     fn serialized_entities_o1_skip_matches_field_walk_on_test_demo() {
         let base = std::path::Path::new(env!("CARGO_MANIFEST_DIR"));
@@ -9981,6 +9982,7 @@ mod pass7_smallpath_compact_tests {
         assert_eq!(decoded2, expected2);
     }
 
+    #[cfg(feature = "fixture-tests")]
     #[test]
     fn shared_scheduled_editor_matches_owned_editor_byte_for_byte() {
         let base = std::path::Path::new(env!("CARGO_MANIFEST_DIR"));

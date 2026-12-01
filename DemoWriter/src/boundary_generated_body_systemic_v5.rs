@@ -1218,6 +1218,7 @@ mod contract_tests_v5 {
         (contract, survey, coverage, packet_receipt)
     }
 
+    #[cfg(feature = "fixture-tests")]
     fn actual_r22_packet_contract(receipt: &Value) -> SystemicBodyV5Contract {
         let mut contract = valid_contract();
         contract.target_sha256 = receipt["inputs"]["partial_candidate"]["sha256"]
@@ -1336,6 +1337,7 @@ mod contract_tests_v5 {
         .is_ok());
     }
 
+    #[cfg(feature = "fixture-tests")]
     #[test]
     fn actual_r22_retains_death_seam_and_refuses_eof_or_wrong_packet_seams() {
         let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
