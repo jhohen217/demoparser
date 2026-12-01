@@ -564,7 +564,8 @@ pub fn rename_light_probes(flat: &[u8]) -> Result<Vec<u8>> {
         return Ok(flat.to_vec());
     }
 
-    let active: HashMap<&str, &str> = LIGHT_PROBE_RENAMES
+    // New symbol indices depend on iteration order and are written into the demo.
+    let active: BTreeMap<&str, &str> = LIGHT_PROBE_RENAMES
         .iter()
         .filter(|(old, _)| index_of.contains_key(*old))
         .copied()
@@ -1397,6 +1398,34 @@ mod tests {
             let mut pos = 0usize;
             assert_eq!(read_varint(&enc, &mut pos).unwrap(), v);
             assert_eq!(pos, enc.len());
+        }
+    }
+
+    #[test]
+    fn rename_light_probes_assigns_stable_symbol_indices() {
+        let mut b = TestSchemaBuilder::new();
+        let legacy_atlas = b.desc("int32", "m_nLightProbeAtlasX", None);
+        let legacy_size = b.desc("int32", "m_nLightProbeSizeY", None);
+        let namespaced = b.desc("int32", "m_Entity_hLightProbeTexture", None);
+        let unqualified = b.desc("int32", "m_hLightProbeTexture", None);
+        b.ser("CEnvLightProbeVolume", 0, &[legacy_atlas, legacy_size, namespaced, unqualified]);
+        let original = b.build();
+        let original_symbols = FlatSchema::unpack(&original).unwrap().symbols.len();
+
+        for _ in 0..8 {
+            let patched = rename_light_probes(&original).unwrap();
+            let schema = FlatSchema::unpack(&patched).unwrap();
+            assert_eq!(
+                &schema.symbols[original_symbols..],
+                [
+                    "m_Entity_hLightProbeTexture_AmbientCube",
+                    "m_Entity_nLightProbeAtlasX",
+                    "m_Entity_nLightProbeSizeY",
+                ]
+            );
+            assert_eq!(schema.desc_name(legacy_atlas).unwrap(), "m_Entity_nLightProbeAtlasX");
+            assert_eq!(schema.desc_name(legacy_size).unwrap(), "m_Entity_nLightProbeSizeY");
+            assert_eq!(schema.desc_name(namespaced).unwrap(), schema.desc_name(unqualified).unwrap());
         }
     }
 
