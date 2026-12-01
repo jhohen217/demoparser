@@ -1,4 +1,4 @@
-//! Pure-Rust standalone CS2 demo upgrader binary (`cs2-demo-upgrade`).
+//! Pure-Rust MIT standalone CS2 demo upgrader fallback binary (`demo-upgrader-mit`).
 
 use anyhow::{bail, Context, Result};
 use clap::Parser;
@@ -15,9 +15,9 @@ static GLOBAL: mimalloc::MiMalloc = mimalloc::MiMalloc;
 
 #[derive(Parser, Debug)]
 #[command(
-    name = "cs2-demo-upgrade",
+    name = "demo-upgrader-mit",
     about = "Self-contained pure-Rust CS2 demo upgrader (13948..14154 -> 14201, plus 14155+ passthrough)",
-    after_help = "VERIFICATION SUBCOMMAND:\n  cs2-demo-upgrade verify <DEMO> [--roundtrip-limit N]\n      Verify container structure, header/ServerInfo protocol, and bitwriter roundtrip."
+    after_help = "VERIFICATION SUBCOMMAND:\n  demo-upgrader-mit verify <DEMO> [--roundtrip-limit N]\n      Verify container structure, header/ServerInfo protocol, and bitwriter roundtrip."
 )]
 struct Cli {
     /// Input .dem file or directory of .dem files.
@@ -84,7 +84,7 @@ fn parse_verify_args(args: &[String]) -> Result<VerifyAction> {
         i += 1;
     }
     let demo = demo.ok_or_else(|| {
-        anyhow::anyhow!("usage: cs2-demo-upgrade verify <DEMO> [--roundtrip-limit N]")
+        anyhow::anyhow!("usage: demo-upgrader-mit verify <DEMO> [--roundtrip-limit N]")
     })?;
     Ok(VerifyAction::Run {
         demo,
@@ -102,7 +102,7 @@ fn main() -> Result<()> {
         match parse_verify_args(&raw_args[2..])? {
             VerifyAction::Help => {
                 println!(
-                    "Verify CS2 demo structure, protocol, and bitwriter roundtrip.\n\nUsage: cs2-demo-upgrade verify <DEMO> [--roundtrip-limit N]\n\nOptions:\n      --roundtrip-limit <N>  Packet count to roundtrip-check [default: 2000]\n  -h, --help                 Print help"
+                    "Verify CS2 demo structure, protocol, and bitwriter roundtrip.\n\nUsage: demo-upgrader-mit verify <DEMO> [--roundtrip-limit N]\n\nOptions:\n      --roundtrip-limit <N>  Packet count to roundtrip-check [default: 2000]\n  -h, --help                 Print help"
                 );
                 return Ok(());
             }
@@ -167,12 +167,12 @@ mod tests {
     #[test]
     fn parses_upgrade_and_verify_cli_modes() {
         assert!(is_verify_subcommand(&[
-            "cs2-demo-upgrade".into(),
+            "demo-upgrader-mit".into(),
             "verify".into(),
             "clip.dem".into()
         ]));
         assert!(!is_verify_subcommand(&[
-            "cs2-demo-upgrade".into(),
+            "demo-upgrader-mit".into(),
             "verify".into(),
             "--out".into(),
             "out".into()
@@ -194,7 +194,7 @@ mod tests {
             }
         );
         let cli = Cli::try_parse_from([
-            "cs2-demo-upgrade",
+            "demo-upgrader-mit",
             "in.dem",
             "--out",
             "out_dir",

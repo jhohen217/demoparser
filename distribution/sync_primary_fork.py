@@ -1,4 +1,4 @@
-"""Sync or audit the MIT DemoWriter native snapshot inside cs2-demo-upgrade (primary-fork)."""
+"""Sync or audit the MIT DemoWriter native snapshot inside cs2-demo-upgrade (D:\\cs2-demo-upgrade)."""
 from __future__ import annotations
 
 import argparse
@@ -10,7 +10,7 @@ import sys
 import tomllib
 
 REPO = Path(__file__).resolve().parents[1]
-DEFAULT_FORK_DIR = REPO / ".scratch/demo-upgrader/primary-fork"
+DEFAULT_FORK_DIR = REPO.parent / "cs2-demo-upgrade"
 TEXT_EXTENSIONS = {".rs", ".toml", ".json", ".md"}
 EMBEDDED_PROFILES = (
     "target-reference-14201.dem",

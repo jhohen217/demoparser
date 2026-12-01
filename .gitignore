@@ -63,3 +63,14 @@ faceit.ini
 *.rmeta
 *.stdout.raw
 *.stdout.raw.gz
+
+# Historical untracked research/probe outputs (keep tracked profiles/reports intact)
+/DemoWriter/tools/upgrader/current_capture_*/
+/DemoWriter/tools/ag2_reenact_pilot/
+/DemoWriter/tools/resource_typed_followup/
+/DemoWriter/tools/weapon_zoo/
+/DemoWriter/tools/agent_model_control*/
+/DemoWriter/tools/phoenix_model_control/
+/DemoWriter/tools/ag2_replay_director*/
+/DemoWriter/tools/december24_recipe_inputs/
+/DemoWriter/reports/
