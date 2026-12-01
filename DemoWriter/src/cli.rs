@@ -333,7 +333,7 @@ enum Command {
 }
 
 #[derive(Args)]
-struct TrimArgs {
+pub struct TrimArgs {
     demo: PathBuf,
     /// Single round number, as reported by `rounds`.
     #[arg(long, group = "selection")]
@@ -2751,7 +2751,7 @@ fn cmd_trim_many(args: &TrimArgs, list: &str) -> Result<()> {
     Ok(())
 }
 
-fn cmd_trim(args: &TrimArgs) -> Result<()> {
+pub fn run_trim(args: &TrimArgs) -> Result<()> {
     if let Some(list) = &args.round_list {
         return cmd_trim_many(args, list);
     }
@@ -3166,7 +3166,7 @@ pub fn run_from(args: Vec<std::ffi::OsString>) -> Result<()> {
             output,
             *force,
         ),
-        Command::Trim(args) => cmd_trim(args),
+        Command::Trim(args) => run_trim(args),
     }
 }
 

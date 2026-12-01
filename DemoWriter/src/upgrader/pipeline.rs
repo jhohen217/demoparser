@@ -718,10 +718,7 @@ pub struct UpgradeReceipt {
 }
 
 fn save_receipt_atomic(path: &Path, receipt: &UpgradeReceipt) -> Result<()> {
-    let tmp = path.with_extension("tmp");
-    fs::write(&tmp, serde_json::to_vec_pretty(receipt)?)?;
-    fs::rename(&tmp, path)?;
-    Ok(())
+    write_output_atomic(path, &serde_json::to_vec_pretty(receipt)?)
 }
 
 // ============================================================================
@@ -2754,16 +2751,25 @@ impl Deref for SourceBytes {
     }
 }
 
-fn write_bytes_buffered(path: &Path, bytes: &[u8]) -> Result<()> {
-    let mut file = fs::File::create(path).with_context(|| format!("create {}", path.display()))?;
-    let _ = file.set_len(bytes.len() as u64);
-    file.write_all(bytes)
-        .with_context(|| format!("write {}", path.display()))?;
+fn write_output_atomic(path: &Path, bytes: &[u8]) -> Result<()> {
+    let parent = path
+        .parent()
+        .filter(|parent| !parent.as_os_str().is_empty())
+        .unwrap_or_else(|| Path::new("."));
+    let mut pending = tempfile::NamedTempFile::new_in(parent)
+        .with_context(|| format!("create temporary output in {}", parent.display()))?;
+    let _ = pending.as_file().set_len(bytes.len() as u64);
+    pending
+        .write_all(bytes)
+        .with_context(|| format!("write temporary output for {}", path.display()))?;
+    pending
+        .persist(path)
+        .with_context(|| format!("commit {}", path.display()))?;
     Ok(())
 }
 
-#[allow(dead_code)]
-fn upgrade_demo_bytes(src_bytes: &[u8], ctx: &UpgraderContext) -> Result<UpgradedDemoData> {
+/// Convert and verify an input without writing a receipt or computing file hashes.
+pub fn upgrade_demo_bytes(src_bytes: &[u8], ctx: &UpgraderContext) -> Result<UpgradedDemoData> {
     Ok(upgrade_demo_slice(src_bytes, ctx, false)?.1)
 }
 
@@ -3420,44 +3426,16 @@ pub fn upgrade_clip_in_place(path: &Path, ctx: &UpgraderContext) -> Result<InPla
         let src_bytes = SourceBytes::open(path)?;
         upgrade_demo_slice(&src_bytes, ctx, false)?
     };
-    let (sha256, tmp_write_res, tmp_path, bak_path, out_len) = {
-        let out_len = upgraded.output_bytes.len() as u64;
-        let file_name = path
-            .file_name()
-            .and_then(|s| s.to_str())
-            .context("invalid clip filename")?;
-        let parent = path.parent().unwrap_or_else(|| Path::new("."));
-        let tmp_path = parent.join(format!(".{file_name}.upgrade.tmp"));
-        let bak_path = parent.join(format!(".{file_name}.upgrade.bak"));
-        if tmp_path.exists() {
-            let _ = fs::remove_file(&tmp_path);
-        }
-        if bak_path.exists() {
-            let _ = fs::remove_file(&bak_path);
-        }
-        let (write_res, sha) = crate::maybe_join(
-            || write_bytes_buffered(&tmp_path, &upgraded.output_bytes),
-            || sha256_upper(&upgraded.output_bytes),
-        );
-        (sha, write_res, tmp_path, bak_path, out_len)
-    };
-    tmp_write_res
-        .with_context(|| format!("write temporary upgraded clip {}", tmp_path.display()))?;
-    if let Err(err) = fs::rename(path, &bak_path) {
-        let _ = fs::remove_file(&tmp_path);
-        return Err(err).with_context(|| format!("stage backup for {}", path.display()));
-    }
-    if let Err(err) = fs::rename(&tmp_path, path) {
-        let _ = fs::rename(&bak_path, path);
-        let _ = fs::remove_file(&tmp_path);
-        return Err(err).with_context(|| format!("publish upgraded clip {}", path.display()));
-    }
-    let _ = fs::remove_file(&bak_path);
+    let (write_res, sha256) = crate::maybe_join(
+        || write_output_atomic(path, &upgraded.output_bytes),
+        || sha256_upper(&upgraded.output_bytes),
+    );
+    write_res?;
     Ok(InPlaceUpgradeOutcome::Upgraded {
         source_protocol: upgraded.source_protocol,
         target_protocol: TARGET_PROTOCOL,
         map_name: upgraded.map_name,
-        output_bytes: out_len,
+        output_bytes: upgraded.output_bytes.len() as u64,
         sha256,
         elapsed_sec: (t0.elapsed().as_secs_f64() * 100.0).round() / 100.0,
     })
@@ -3517,21 +3495,7 @@ pub fn upgrade_single(
             let write_and_hash = || -> Result<UpgradeReceipt> {
                 fs::create_dir_all(out_dir)?;
                 let cand_path = out_dir.join("candidate.dem");
-                let partial_path = out_dir.join("candidate.dem.partial");
-                let write_atomic = || -> Result<()> {
-                    if partial_path.exists() {
-                        let _ = fs::remove_file(&partial_path);
-                    }
-                    if let Err(err) = write_bytes_buffered(&partial_path, &up.output_bytes) {
-                        let _ = fs::remove_file(&partial_path);
-                        return Err(err);
-                    }
-                    if let Err(err) = fs::rename(&partial_path, &cand_path) {
-                        let _ = fs::remove_file(&partial_path);
-                        return Err(err).with_context(|| format!("commit {}", cand_path.display()));
-                    }
-                    Ok(())
-                };
+                let write_atomic = || write_output_atomic(&cand_path, &up.output_bytes);
                 let (write_res, out_sha) = if config.audit_only {
                     let h = if config.skip_hash {
                         String::new()
@@ -3717,7 +3681,11 @@ where
                 let item = if skip_existing && receipt_file.is_file() {
                     if let Ok(raw) = fs::read(&receipt_file) {
                         if let Ok(val) = serde_json::from_slice::<serde_json::Value>(&raw) {
-                            if val.get("status").and_then(|v| v.as_str()) == Some("OFFLINE_VERIFIED_V1") {
+                            if val.get("status").and_then(|v| v.as_str()) == Some("OFFLINE_VERIFIED_V1")
+                                && (config.audit_only
+                                    || (val["audit_only"].as_bool() == Some(false)
+                                        && item_out.join("candidate.dem").is_file()))
+                            {
                                 Some(BatchItemResult {
                                     stem: stem.clone(),
                                     source: src.display().to_string(),
@@ -3746,9 +3714,6 @@ where
                 let item = if let Some(cached) = item {
                     cached
                 } else {
-                    if item_out.exists() {
-                        let _ = fs::remove_dir_all(&item_out);
-                    }
                     let r = upgrade_single(src, &item_out, ctx, config);
                     eprintln!(
                         "[rust-upgrade] {} | proto={} | map={} | {} ({:.1}s){}",
@@ -3800,9 +3765,9 @@ where
         wall_sec: (t_wall.elapsed().as_secs_f64() * 100.0).round() / 100.0,
         results,
     };
-    fs::write(
-        out_dir.join("batch-summary.json"),
-        serde_json::to_vec_pretty(&summary)?,
+    write_output_atomic(
+        &out_dir.join("batch-summary.json"),
+        &serde_json::to_vec_pretty(&summary)?,
     )?;
     if failed > 0 {
         bail!("batch finished with {failed}/{} failures", summary.total);

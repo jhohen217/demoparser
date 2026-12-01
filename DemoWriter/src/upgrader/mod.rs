@@ -9,8 +9,8 @@ pub mod wire;
 
 pub use pipeline::{
     discover_batch_demos, read_demo_protocol_from_file, resolve_worker_count, upgrade_batch,
-    upgrade_batch_with_progress, upgrade_clip_bytes, upgrade_clip_in_place, upgrade_paths_in_place,
-    upgrade_single, BatchItemResult, BatchSummary, InPlaceUpgradeOutcome, UpgradeConfig,
-    UpgradeReceipt, UpgraderContext, UpgraderPaths, AG2_PROTOCOL_CUTOFF, MIN_PRE_AG2_PROTOCOL,
-    TARGET_PROTOCOL,
+    upgrade_batch_with_progress, upgrade_clip_bytes, upgrade_clip_in_place, upgrade_demo_bytes,
+    upgrade_paths_in_place, upgrade_single, BatchItemResult, BatchSummary, InPlaceUpgradeOutcome,
+    UpgradeConfig, UpgradeReceipt, UpgradedDemoData, UpgraderContext, UpgraderPaths,
+    AG2_PROTOCOL_CUTOFF, MIN_PRE_AG2_PROTOCOL, TARGET_PROTOCOL,
 };

@@ -15,7 +15,7 @@ mod suppress;
 pub mod trim;
 mod write;
 
-pub use cli::{run_from, verify_demo_file};
+pub use cli::{run_from, run_trim, verify_demo_file, TrimArgs};
 pub use trim::{
     inspect_existing_round_clips, inspect_round_trim_metadata, inspect_verified_clip, map_demo,
     round_tick_window, source_demo_stem, trim_rounds_verified, trim_rounds_verified_with_bytes,

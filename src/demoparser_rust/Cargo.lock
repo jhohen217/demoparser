@@ -1367,6 +1367,7 @@ dependencies = [
  "sha2",
  "smallvec",
  "snap",
+ "tempfile",
  "zstd",
 ]
 
