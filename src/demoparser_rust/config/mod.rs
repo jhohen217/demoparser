@@ -64,7 +64,7 @@ pub struct ParserConfig {
     /// Remove a redundant raw .dem only after every requested clip and DuckDB asset row commits;
     /// a .dem.gz or .dem.zst archive sibling is mandatory and is never deleted.
     pub delete_source_after_trim: bool,
-    /// Upgrade pre-AnimGraph2 trimmed DEM clips (< 14155) to protocol 14200 before committing.
+    /// Upgrade pre-AnimGraph2 trimmed DEM clips (< 14155) to protocol 14201 before committing.
     pub upgrade_trimmed_demos: bool,
 }
 
@@ -577,7 +577,7 @@ batch_size = 32
 
 [Upgrader]
 ProfilesDir = D:\demoparser\DemoWriter\tools\upgrader\profiles
-TargetReference = D:\demoparser\DemoWriter\tools\upgrader\profiles\target-reference-14200.dem
+TargetReference = D:\demoparser\DemoWriter\tools\upgrader\profiles\target-reference-14201.dem
 GameDir = D:\CS2\game
 Workers = 8
 "#;
@@ -590,7 +590,7 @@ Workers = 8
         assert_eq!(
             config.upgrader.target_reference.as_deref(),
             Some(Path::new(
-                r"D:\demoparser\DemoWriter\tools\upgrader\profiles\target-reference-14200.dem"
+                r"D:\demoparser\DemoWriter\tools\upgrader\profiles\target-reference-14201.dem"
             ))
         );
         assert_eq!(config.upgrader.game_dir.as_deref(), Some(Path::new(r"D:\CS2\game")));

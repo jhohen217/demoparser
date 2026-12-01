@@ -637,13 +637,6 @@ fn glove_signature(index: u32, key: &GloveCosmeticKey) -> GloveCosmeticSignature
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
-/// Encode a degree angle into an i16 (clamped before cast).
-#[inline]
-fn encode_angle(degrees: f32) -> i16 {
-    let scaled = degrees * ANGLE_SCALE;
-    scaled.round().clamp(i16::MIN as f32, i16::MAX as f32) as i16
-}
-
 /// Write exactly 32 bytes as null-padded UTF-8 (truncated if longer than 31 chars).
 fn write_name32(w: &mut impl Write, name: &str) -> Result<()> {
     let bytes = name.as_bytes();
@@ -2469,55 +2462,54 @@ fn encode_ag2_recipes(
     max_tick: i32,
 ) -> Result<(Vec<u8>, u32)> {
     use parser::second_pass::ag2_recipes::Ag2RecipeSnapshot;
-    let mut latest_before: HashMap<(u32, u32), Ag2RecipeSnapshot> = HashMap::new();
-    let mut in_window = Vec::new();
+    let mut latest_before: HashMap<(u32, u32), &Ag2RecipeSnapshot> = HashMap::new();
+    let mut in_window: Vec<(i32, &Ag2RecipeSnapshot)> = Vec::new();
     for row in snapshots {
         let identity = (row.entity_id, row.entity_serial);
         if row.tick < min_tick {
             if latest_before.get(&identity).is_none_or(|previous|
                 (previous.tick, previous.life_index) < (row.tick, row.life_index)) {
-                latest_before.insert(identity, row.clone());
+                latest_before.insert(identity, row);
             }
         } else if row.tick <= max_tick {
-            in_window.push(row.clone());
+            in_window.push((row.tick, row));
         }
     }
-    let first_rows: HashMap<(u32, u32), (i32, u32)> = in_window.iter().fold(HashMap::new(), |mut out, row| {
+    let first_rows: HashMap<(u32, u32), (i32, u32)> = in_window.iter().fold(HashMap::new(), |mut out, &(tick, row)| {
         out.entry((row.entity_id, row.entity_serial))
             .and_modify(|first| {
-                if row.tick < first.0 || (row.tick == first.0 && row.life_index > first.1) {
-                    *first = (row.tick, row.life_index);
+                if tick < first.0 || (tick == first.0 && row.life_index > first.1) {
+                    *first = (tick, row.life_index);
                 }
             })
-            .or_insert((row.tick, row.life_index));
+            .or_insert((tick, row.life_index));
         out
     });
-    for (identity, mut seed) in latest_before {
+    for (identity, seed) in latest_before {
         let first = first_rows.get(&identity).copied();
         // A later entity-index incarnation supersedes older snapshots, even if the numeric
         // entity serial was reused. Never seed an expired capture life into the new life.
         if first.is_none_or(|(tick, life_index)|
             tick > min_tick && life_index == seed.life_index) {
-            seed.tick = min_tick;
-            in_window.push(seed);
+            in_window.push((min_tick, seed));
         }
     }
-    in_window.sort_by_key(|row| (row.tick, row.entity_id, row.entity_serial, row.life_index));
-    let mut deduped: Vec<Ag2RecipeSnapshot> = Vec::with_capacity(in_window.len());
-    for row in in_window {
-        if deduped.last().is_some_and(|last|
-            (last.tick, last.entity_id, last.entity_serial)
-                == (row.tick, row.entity_id, row.entity_serial)) {
-            *deduped.last_mut().unwrap() = row;
+    in_window.sort_by_key(|&(tick, row)| (tick, row.entity_id, row.entity_serial, row.life_index));
+    let mut deduped: Vec<(i32, &Ag2RecipeSnapshot)> = Vec::with_capacity(in_window.len());
+    for (tick, row) in in_window {
+        if deduped.last().is_some_and(|&(last_tick, last)|
+            (last_tick, last.entity_id, last.entity_serial)
+                == (tick, row.entity_id, row.entity_serial)) {
+            *deduped.last_mut().unwrap() = (tick, row);
         } else {
-            deduped.push(row);
+            deduped.push((tick, row));
         }
     }
     let mut bytes = Vec::new();
     bytes.extend_from_slice(&u32::try_from(deduped.len())?.to_le_bytes());
-    for row in &deduped {
+    for (tick, row) in &deduped {
         anyhow::ensure!(row.topologies.len() <= u16::MAX as usize, "AG2 topology slot count exceeds u16");
-        bytes.extend_from_slice(&row.tick.to_le_bytes());
+        bytes.extend_from_slice(&tick.to_le_bytes());
         bytes.extend_from_slice(&row.entity_id.to_le_bytes());
         bytes.extend_from_slice(&row.entity_serial.to_le_bytes());
         bytes.extend_from_slice(&row.life_index.to_le_bytes());
@@ -2678,6 +2670,43 @@ fn close(left: [f32; 3], right: [f32; 3]) -> bool {
     (0..3).all(|axis| (left[axis] - right[axis]).abs() <= WORLD_ENTITY_ORIGIN_EPSILON)
 }
 
+#[derive(Debug, Clone)]
+pub struct S2rWriteReport {
+    pub size_bytes: i64,
+    pub checksum: String,
+    pub authority_bytes: i64,
+    pub agent_life_count: i32,
+    pub weapon_lifetime_count: i32,
+    pub inventory_delta_count: i32,
+    pub world_weapon_delta_count: i32,
+}
+
+struct HashingWriter<W> {
+    inner: W,
+    hasher: interface::models::tick_asset::Fnv1a64Hasher,
+}
+
+impl<W> HashingWriter<W> {
+    fn new(inner: W) -> Self {
+        Self {
+            inner,
+            hasher: interface::models::tick_asset::Fnv1a64Hasher::new(),
+        }
+    }
+}
+
+impl<W: Write> Write for HashingWriter<W> {
+    fn write(&mut self, buf: &[u8]) -> std::io::Result<usize> {
+        let n = self.inner.write(buf)?;
+        self.hasher.update(&buf[..n]);
+        Ok(n)
+    }
+
+    fn flush(&mut self) -> std::io::Result<()> {
+        self.inner.flush()
+    }
+}
+
 pub fn write_replay_s2r(
     output_path: &Path,
     grouped_records: &HashMap<u64, Vec<TickRecord>>,
@@ -2703,6 +2732,41 @@ pub fn write_replay_s2r(
     model_transforms: &[parser::second_pass::model_transforms::ModelTransformSnapshot],
     anim_context_snapshots: &[parser::first_pass::anim_context::AnimContextSnapshot],
 ) -> Result<()> {
+    write_replay_s2r_with_report(
+        output_path, grouped_records, collection, collection_data, utility_thrown,
+        grenade_trajectories, weapon_fire_events, grenade_stats, weapon_switch_ticks,
+        pad_ticks, audio_events, smoke_voxels, weapon_entities, game_events,
+        skip_buy_time, playback_range, shared_round, infernos, utility, world_entities,
+        ag2_recipes, model_transforms, anim_context_snapshots,
+    )?;
+    Ok(())
+}
+
+pub fn write_replay_s2r_with_report(
+    output_path: &Path,
+    grouped_records: &HashMap<u64, Vec<TickRecord>>,
+    collection: &Collection,
+    collection_data: &KillCollectionData,
+    utility_thrown: &[UtilityThrown],
+    grenade_trajectories: &[GrenadeTrajectory],
+    weapon_fire_events: &[WeaponFireEvent],
+    grenade_stats: &GrenadeStats,
+    weapon_switch_ticks: &[i32],
+    pad_ticks: i32,
+    audio_events: &[AudioEvent],
+    smoke_voxels: &[SmokeVoxelTrack],
+    weapon_entities: &[WeaponEntitySnapshot],
+    game_events: &[GameEvent],
+    skip_buy_time: bool,
+    playback_range: Option<(i32, i32)>,
+    shared_round: bool,
+    infernos: &[parser::second_pass::infernos::InfernoPatchRecord],
+    utility: Option<&parser::second_pass::utility::UtilityData>,
+    world_entities: &[parser::second_pass::world_entities::WorldEntityDelta],
+    ag2_recipes: &[parser::second_pass::ag2_recipes::Ag2RecipeSnapshot],
+    model_transforms: &[parser::second_pass::model_transforms::ModelTransformSnapshot],
+    anim_context_snapshots: &[parser::first_pass::anim_context::AnimContextSnapshot],
+) -> Result<S2rWriteReport> {
     write_replay_s2r_inner(output_path, grouped_records, Some(collection), collection_data,
         utility_thrown, grenade_trajectories, weapon_fire_events, grenade_stats,
         weapon_switch_ticks, pad_ticks, audio_events, smoke_voxels, weapon_entities,
@@ -2746,7 +2810,8 @@ pub fn write_diagnostic_interval_s2r(
     write_replay_s2r_inner(output_path, grouped_records, None, source,
         utility_thrown, grenade_trajectories, weapon_fire_events, &GrenadeStats::default(),
         &[], 0, audio_events, smoke_voxels, weapon_entities, game_events, false,
-        Some(interval), true, infernos, utility, world_entities, ag2_recipes, model_transforms, anim_context_snapshots)
+        Some(interval), true, infernos, utility, world_entities, ag2_recipes, model_transforms, anim_context_snapshots)?;
+    Ok(())
 }
 
 fn write_replay_s2r_inner(
@@ -2773,7 +2838,7 @@ fn write_replay_s2r_inner(
     ag2_recipes: &[parser::second_pass::ag2_recipes::Ag2RecipeSnapshot],
     model_transforms: &[parser::second_pass::model_transforms::ModelTransformSnapshot],
     anim_context_snapshots: &[parser::first_pass::anim_context::AnimContextSnapshot],
-) -> Result<()> {
+) -> Result<S2rWriteReport> {
     // ── Steamid → index mapping (sorted for determinism) ──────────────────────
     let mut sorted_steamids: Vec<u64> = grouped_records.keys().copied().collect();
     sorted_steamids.sort();
@@ -3021,7 +3086,7 @@ fn write_replay_s2r_inner(
     }
 
     let file = File::create(output_path)?;
-    let mut w = BufWriter::with_capacity(1 << 20, file); // 1 MB write buffer
+    let mut w = BufWriter::with_capacity(1 << 20, HashingWriter::new(file)); // 1 MB write + inline FNV-1a hash
 
     // =========================================================================
     // HEADER — 64 bytes
@@ -3370,7 +3435,16 @@ fn write_replay_s2r_inner(
     w.write_all(&extension_block)?;
 
     w.flush()?;
-    Ok(())
+    let hashing = w.into_inner().map_err(|e| e.into_error())?;
+    Ok(S2rWriteReport {
+        size_bytes: hashing.hasher.bytes_hashed() as i64,
+        checksum: hashing.hasher.finish_hex(),
+        authority_bytes: i64::from(extension_length),
+        agent_life_count: i32::try_from(agent_count).unwrap_or(i32::MAX),
+        weapon_lifetime_count: i32::try_from(lifetime_count).unwrap_or(i32::MAX),
+        inventory_delta_count: i32::try_from(inventory_count).unwrap_or(i32::MAX),
+        world_weapon_delta_count: i32::try_from(world_count).unwrap_or(i32::MAX),
+    })
 }
 
 /// Read the format version from an existing S2R file.

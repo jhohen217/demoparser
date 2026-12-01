@@ -24,8 +24,9 @@ pub fn default_trim_concurrency() -> usize {
     (std::thread::available_parallelism()
         .map(|n| n.get())
         .unwrap_or(4)
-        / 2)
-        .clamp(3, 6)
+        * 3
+        / 4)
+        .clamp(4, 12)
 }
 
 /// Cleanup is allowed only for a complete, unselected trim import. A verified DEM clip and its
@@ -343,7 +344,7 @@ pub fn with_verified_trims<T>(
         delete_sources,
         skip_buy_time,
         upgrader_ctx,
-        |_| true,
+        |_, _, _| true,
         process_and_commit,
     )
 }
@@ -354,7 +355,7 @@ pub fn with_verified_trims_with_parse_check<T>(
     delete_sources: bool,
     skip_buy_time: bool,
     upgrader_ctx: Option<&Arc<demo_writer::upgrader::UpgraderContext>>,
-    parse_check_for_plan: impl Fn(&SourceTrimPlan) -> bool + Send + Sync,
+    parse_check_for_round: impl Fn(&SourceTrimPlan, i32, &[TrimTarget]) -> bool + Send + Sync,
     process_and_commit: impl FnOnce(GroupedAssets) -> Result<T>,
 ) -> Result<T> {
     with_trim_operation(
@@ -366,7 +367,7 @@ pub fn with_verified_trims_with_parse_check<T>(
                 plan,
                 skip_buy_time,
                 delete_sources,
-                parse_check_for_plan(plan),
+                &parse_check_for_round,
                 upgrader_ctx.map(Arc::as_ref),
             )
         },
@@ -395,19 +396,18 @@ fn trim_source_plan(
     plan: &SourceTrimPlan,
     skip_buy_time: bool,
     sync_output: bool,
-    parse_check: bool,
+    parse_check_for_round: &(impl Fn(&SourceTrimPlan, i32, &[TrimTarget]) -> bool + Sync),
     upgrader_ctx: Option<&demo_writer::upgrader::UpgraderContext>,
 ) -> Result<Vec<VerifiedRoundTrimOutcome>> {
-    let requests = plan
-        .rounds
-        .keys()
-        .map(|round| {
-            Ok(VerifiedRoundTrimRequest {
-                round: *round,
-                destination: output_for(plan, *round)?,
-            })
-        })
-        .collect::<Result<Vec<_>>>()?;
+    let mut requests = Vec::with_capacity(plan.rounds.len());
+    let mut round_parse_checks = Vec::with_capacity(plan.rounds.len());
+    for (round, targets) in &plan.rounds {
+        requests.push(VerifiedRoundTrimRequest {
+            round: *round,
+            destination: output_for(plan, *round)?,
+        });
+        round_parse_checks.push(parse_check_for_round(plan, *round, targets));
+    }
     let cached = interface::demo_cache::get_cached_demo(&plan.materialized_path.to_string_lossy());
     let rounds =
         interface::demo_cache::get_cached_round_events(&plan.materialized_path.to_string_lossy());
@@ -417,13 +417,14 @@ fn trim_source_plan(
         VerifiedTrimOptions {
             force: true,
             skip_buy_time,
-            parse_check,
+            parse_check: true,
             sync_output,
             ..Default::default()
         },
         cached.as_deref().map(Vec::as_slice),
         rounds.as_deref().map(Vec::as_slice),
         upgrader_ctx,
+        Some(&round_parse_checks),
     )
     .with_context(|| format!("could not trim {}", plan.original_path.display()))
 }
@@ -540,7 +541,13 @@ pub fn execute_trim_plans(
     // workers may have published clips before a peer fails; those remain retryable artifacts,
     // but the catalog and source-cleanup commit barrier is preserved.
     let outcomes_by_plan = preflight_and_trim_all(plans, trim_pool, |plan| {
-        trim_source_plan(plan, true, true, true, upgrader_ctx.map(Arc::as_ref))
+        trim_source_plan(
+            plan,
+            true,
+            true,
+            &|_, _, _| true,
+            upgrader_ctx.map(Arc::as_ref),
+        )
     })?;
     let grouped_assets = merge_trim_outcomes(plans, outcomes_by_plan)?;
 

@@ -985,12 +985,10 @@ where
                             ),
                             config_clone.parser.skip_buy_time,
                             upgrader_ctx_clone.as_ref(),
-                            |plan| {
+                            |_plan, _round, targets| {
                                 !config_clone.parser.process_tick_data
-                                    || !plan.rounds.values().all(|targets| {
-                                        targets.iter().any(|target| {
-                                            config_clone.is_collection_type_enabled(&target.collection_type)
-                                        })
+                                    || !targets.iter().any(|target| {
+                                        config_clone.is_collection_type_enabled(&target.collection_type)
                                     })
                             },
                             |mut trim_assets| {

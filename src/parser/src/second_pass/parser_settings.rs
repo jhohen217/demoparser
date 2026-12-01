@@ -80,9 +80,11 @@ pub struct SecondPassParser<'a> {
     /// Needed-props mode: per class, the last field path any needed prop can live at
     /// (None inside = class has no needed fields). Outer None = not computed yet.
     pub class_bounds: Vec<Option<Option<crate::second_pass::entities::PathBound>>>,
+    /// Per class: whether to decode full entity or needed-props fast path (+ selective observers).
+    pub class_decode_modes: Vec<Option<crate::second_pass::entities::ClassDecodePlan>>,
     /// Prop ids that must be decoded for the requested output; see entities::compute_needed.
     pub needed_ids: crate::second_pass::entities::NeededSet,
-    /// Needed-props mode on (off in debug / list_props mode).
+    /// Needed-props mode on (off in debug / list_props / world_entity_audit mode).
     pub needed_mode: bool,
     /// Per class: how collect_projectiles treats it (cached from the class name).
     pub projectile_class_cache: std::cell::RefCell<Vec<Option<crate::second_pass::collect_data::ProjectileClassKind>>>,
@@ -330,13 +332,6 @@ impl<'a> SecondPassParser<'a> {
                 .iter()
                 .any(|property| property.rsplit('.').next() == Some(SMOKE_VOXEL_PROPERTY)),
         );
-        let has_custom_observers = first_pass_output.capture_animation_recipes
-            || first_pass_output.settings.parse_grenades
-            || first_pass_output.prop_controller.capture_weapon_entities
-            || world_entities.enabled()
-            || world_entity_audit.enabled()
-            || smoke_voxels.enabled();
-
         Ok(SecondPassParser {
             ag2_recipes: crate::second_pass::ag2_recipes::Ag2RecipeCapture::new(first_pass_output.capture_animation_recipes),
             model_transforms: crate::second_pass::model_transforms::ModelTransformCapture::new(first_pass_output.capture_animation_recipes),
@@ -360,8 +355,9 @@ impl<'a> SecondPassParser<'a> {
             df_per_player: AHashMap::default(),
             voice_data: vec![],
             class_bounds: vec![],
+            class_decode_modes: vec![],
             needed_ids: crate::second_pass::entities::compute_needed(&first_pass_output.prop_controller, &first_pass_output.settings),
-            needed_mode: !debug && !first_pass_output.list_props && !has_custom_observers,
+            needed_mode: !debug && !first_pass_output.list_props && !first_pass_output.settings.wanted_player_props.iter().any(|p| p == WORLD_ENTITY_AUDIT_PROPERTY),
             projectile_class_cache: std::cell::RefCell::new(vec![]),
             paths: vec![
                 FieldPath {

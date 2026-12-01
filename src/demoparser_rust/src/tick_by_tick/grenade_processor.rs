@@ -85,179 +85,64 @@ impl Default for GrenadeStats {
     }
 }
 
-/// Process weapon fire events with hit detection and kill correlation
-/// Supports multiple victims per event (e.g., grenade explosions)
-pub fn process_weapon_fire_events(
-    output: &DemoOutput,
+type HurtByTick = AHashMap<i32, Vec<(usize, String, u64, i32)>>;
+type DeathByTick = AHashMap<i32, Vec<u64>>;
+
+fn event_string<'a>(event: &'a parser::second_pass::game_events::GameEvent, name: &str) -> Option<&'a str> {
+    event
+        .fields
+        .iter()
+        .find(|f| f.name == name)
+        .and_then(|f| f.data.as_ref())
+        .and_then(|d| {
+            if let parser::second_pass::variants::Variant::String(s) = d {
+                Some(s.as_str())
+            } else {
+                None
+            }
+        })
+}
+
+fn event_steamid(event: &parser::second_pass::game_events::GameEvent, name: &str) -> u64 {
+    event_string(event, name)
+        .and_then(|s| s.parse::<u64>().ok())
+        .unwrap_or(0)
+}
+
+fn event_damage(event: &parser::second_pass::game_events::GameEvent) -> i32 {
+    event
+        .fields
+        .iter()
+        .find(|f| f.name == "dmg_health")
+        .and_then(|f| f.data.as_ref())
+        .and_then(|d| match d {
+            parser::second_pass::variants::Variant::I32(i) => Some(*i),
+            parser::second_pass::variants::Variant::U32(u) => Some(*u as i32),
+            _ => None,
+        })
+        .unwrap_or(0)
+}
+
+fn correlate_weapon_fires(
     target_steamid: u64,
-    tick_start: u32,
-    tick_end: u32,
-) -> Result<Vec<WeaponFireEvent>> {
+    weapon_fires: &[(i32, String)],
+    tick_start: Option<i32>,
+    tick_end: Option<i32>,
+    player_hurt_by_tick: Option<&HurtByTick>,
+    player_death_by_tick: Option<&DeathByTick>,
+) -> Vec<WeaponFireEvent> {
     let mut weapon_fire_events = Vec::new();
+    let mut used_hurt_events: std::collections::HashSet<(i32, usize)> =
+        std::collections::HashSet::new();
 
-    // Collect player_hurt, player_death, and target weapon_fire events in a single pass
-    let mut player_hurt_by_tick: AHashMap<i32, Vec<(usize, String, u64, i32)>> =
-        AHashMap::default();
-    let mut player_death_by_tick: AHashMap<i32, Vec<u64>> = AHashMap::default();
-    let mut weapon_fires: Vec<(i32, String)> = Vec::new();
-
-    for event in &output.game_events {
-        match event.name.as_str() {
-            "player_hurt" => {
-                let tick = event.tick;
-
-                let attacker_steamid = event
-                    .fields
-                    .iter()
-                    .find(|f| f.name == "attacker_steamid")
-                    .and_then(|f| f.data.as_ref())
-                    .and_then(|d| {
-                        if let parser::second_pass::variants::Variant::String(s) = d {
-                            s.parse::<u64>().ok()
-                        } else {
-                            None
-                        }
-                    })
-                    .unwrap_or(0);
-
-                if attacker_steamid == target_steamid {
-                    let victim_name = event
-                        .fields
-                        .iter()
-                        .find(|f| f.name == "user_name")
-                        .and_then(|f| f.data.as_ref())
-                        .and_then(|d| {
-                            if let parser::second_pass::variants::Variant::String(s) = d {
-                                Some(s.clone())
-                            } else {
-                                None
-                            }
-                        })
-                        .unwrap_or_else(|| "Unknown".to_string());
-
-                    let victim_steamid = event
-                        .fields
-                        .iter()
-                        .find(|f| f.name == "user_steamid")
-                        .and_then(|f| f.data.as_ref())
-                        .and_then(|d| {
-                            if let parser::second_pass::variants::Variant::String(s) = d {
-                                s.parse::<u64>().ok()
-                            } else {
-                                None
-                            }
-                        })
-                        .unwrap_or(0);
-
-                    let damage = event
-                        .fields
-                        .iter()
-                        .find(|f| f.name == "dmg_health")
-                        .and_then(|f| f.data.as_ref())
-                        .and_then(|d| match d {
-                            parser::second_pass::variants::Variant::I32(i) => Some(*i),
-                            parser::second_pass::variants::Variant::U32(u) => Some(*u as i32),
-                            _ => None,
-                        })
-                        .unwrap_or(0);
-
-                    let entries = player_hurt_by_tick.entry(tick).or_insert_with(Vec::new);
-                    let index = entries.len();
-                    entries.push((index, victim_name, victim_steamid, damage));
-                }
+    for (tick_ref, weapon) in weapon_fires {
+        let tick = *tick_ref;
+        if let (Some(start), Some(end)) = (tick_start, tick_end) {
+            if tick < start || tick > end {
+                continue;
             }
-            "player_death" => {
-                let tick = event.tick;
-
-                let attacker_steamid = event
-                    .fields
-                    .iter()
-                    .find(|f| f.name == "attacker_steamid")
-                    .and_then(|f| f.data.as_ref())
-                    .and_then(|d| {
-                        if let parser::second_pass::variants::Variant::String(s) = d {
-                            s.parse::<u64>().ok()
-                        } else {
-                            None
-                        }
-                    })
-                    .unwrap_or(0);
-
-                if attacker_steamid == target_steamid {
-                    let victim_steamid = event
-                        .fields
-                        .iter()
-                        .find(|f| f.name == "user_steamid")
-                        .and_then(|f| f.data.as_ref())
-                        .and_then(|d| {
-                            if let parser::second_pass::variants::Variant::String(s) = d {
-                                s.parse::<u64>().ok()
-                            } else {
-                                None
-                            }
-                        })
-                        .unwrap_or(0);
-
-                    player_death_by_tick
-                        .entry(tick)
-                        .or_insert_with(Vec::new)
-                        .push(victim_steamid);
-                }
-            }
-            "weapon_fire" => {
-                let tick = event.tick;
-                if tick < tick_start as i32 || tick > tick_end as i32 {
-                    continue;
-                }
-
-                let user_steamid = event
-                    .fields
-                    .iter()
-                    .find(|f| f.name == "user_steamid")
-                    .and_then(|f| f.data.as_ref())
-                    .and_then(|d| {
-                        if let parser::second_pass::variants::Variant::String(s) = d {
-                            s.parse::<u64>().ok()
-                        } else {
-                            None
-                        }
-                    })
-                    .unwrap_or(0);
-
-                if user_steamid != target_steamid {
-                    continue;
-                }
-
-                let weapon = event
-                    .fields
-                    .iter()
-                    .find(|f| f.name == "weapon")
-                    .and_then(|f| f.data.as_ref())
-                    .and_then(|d| {
-                        if let parser::second_pass::variants::Variant::String(s) = d {
-                            Some(s.clone())
-                        } else {
-                            None
-                        }
-                    })
-                    .unwrap_or_else(|| "unknown".to_string());
-
-                weapon_fires.push((tick, weapon));
-            }
-            _ => {}
         }
-    }
 
-    // Track used hurt events to prevent double-counting
-    use std::collections::HashSet;
-    let mut used_hurt_events: HashSet<(i32, usize)> = HashSet::new();
-
-    // Process weapon_fire events
-    for (tick, weapon) in weapon_fires {
-
-        // Determine search window based on weapon type
-        // Grenades have delay between throw and explosion (up to ~200 ticks)
-        // Bullets/other weapons have near-instant impact (2-3 ticks)
         let is_grenade = weapon.contains("grenade")
             || weapon.contains("molotov")
             || weapon.contains("incgrenade")
@@ -266,7 +151,6 @@ pub fn process_weapon_fire_events(
             || weapon.contains("smokegrenade");
         let max_offset = if is_grenade { 200 } else { 3 };
 
-        // Collect ALL victims within the tick window
         #[derive(Debug)]
         struct VictimInfo {
             hit_player: String,
@@ -278,55 +162,47 @@ pub fn process_weapon_fire_events(
         }
         let mut victims: Vec<VictimInfo> = Vec::new();
 
-        for offset in 0..max_offset {
-            let check_tick = tick + offset;
+        if let Some(hurt_map) = player_hurt_by_tick {
+            for offset in 0..max_offset {
+                let check_tick = tick + offset;
+                if let Some(hurt_events) = hurt_map.get(&check_tick) {
+                    for &(index, ref victim_name, victim_sid, damage) in hurt_events {
+                        if used_hurt_events.contains(&(check_tick, index)) {
+                            continue;
+                        }
+                        let is_kill = player_death_by_tick
+                            .and_then(|deaths| deaths.get(&check_tick))
+                            .map(|deaths| deaths.contains(&victim_sid))
+                            .unwrap_or(false);
 
-            // Look for hurt events at this tick
-            if let Some(hurt_events) = player_hurt_by_tick.get(&check_tick) {
-                for &(index, ref victim_name, victim_sid, damage) in hurt_events {
-                    // Check if this hurt event has already been used
-                    if used_hurt_events.contains(&(check_tick, index)) {
-                        continue;
+                        victims.push(VictimInfo {
+                            hit_player: victim_name.clone(),
+                            victim_steamid: victim_sid,
+                            damage,
+                            is_kill,
+                            check_tick,
+                            index,
+                        });
                     }
-
-                    // Check if this hurt resulted in a kill
-                    let is_kill = player_death_by_tick
-                        .get(&check_tick)
-                        .map(|deaths| deaths.contains(&victim_sid))
-                        .unwrap_or(false);
-
-                    victims.push(VictimInfo {
-                        hit_player: victim_name.clone(),
-                        victim_steamid: victim_sid,
-                        damage,
-                        is_kill,
-                        check_tick,
-                        index,
-                    });
                 }
             }
         }
 
-        // Create weapon fire event
         if !victims.is_empty() {
-            // Sort victims: kills first, then by damage (highest first)
             victims.sort_by(|a, b| match (b.is_kill, a.is_kill) {
                 (true, false) => std::cmp::Ordering::Greater,
                 (false, true) => std::cmp::Ordering::Less,
                 _ => b.damage.cmp(&a.damage),
             });
 
-            // Mark all hurt events as used
             for victim in &victims {
                 used_hurt_events.insert((victim.check_tick, victim.index));
             }
 
-            // Impact tick is the actual tick where damage occurred
             let impact_tick = Some(victims[0].check_tick);
-
             weapon_fire_events.push(WeaponFireEvent {
                 tick,
-                weapon,
+                weapon: weapon.clone(),
                 attacker_steamid: target_steamid,
                 hit_players: victims.iter().map(|v| v.hit_player.clone()).collect(),
                 victim_steamids: victims.iter().map(|v| v.victim_steamid).collect(),
@@ -335,10 +211,9 @@ pub fn process_weapon_fire_events(
                 impact_tick,
             });
         } else {
-            // No hits - create a MISS entry
             weapon_fire_events.push(WeaponFireEvent {
                 tick,
-                weapon,
+                weapon: weapon.clone(),
                 attacker_steamid: target_steamid,
                 hit_players: Vec::new(),
                 victim_steamids: Vec::new(),
@@ -349,7 +224,220 @@ pub fn process_weapon_fire_events(
         }
     }
 
-    Ok(weapon_fire_events)
+    weapon_fire_events
+}
+
+/// Pre-indexed per-player view of `event_output.game_events` and projectile dataframe rows
+/// so generating S2R files for dozens of collections/rounds avoids repeated full-match scans.
+pub struct EventAuthorityIndex {
+    player_hurt_by_attacker: AHashMap<u64, HurtByTick>,
+    player_death_by_attacker: AHashMap<u64, DeathByTick>,
+    weapon_fires_by_attacker: AHashMap<u64, Vec<(i32, String)>>,
+    projectiles_by_thrower: AHashMap<u64, Vec<(i32, i32, String, f32, f32, f32)>>,
+}
+
+impl EventAuthorityIndex {
+    pub fn from_output(output: &DemoOutput) -> Self {
+        let mut player_hurt_by_attacker: AHashMap<u64, HurtByTick> = AHashMap::default();
+        let mut player_death_by_attacker: AHashMap<u64, DeathByTick> = AHashMap::default();
+        let mut weapon_fires_by_attacker: AHashMap<u64, Vec<(i32, String)>> = AHashMap::default();
+
+        for event in &output.game_events {
+            match event.name.as_str() {
+                "player_hurt" => {
+                    let attacker_steamid = event_steamid(event, "attacker_steamid");
+                    let victim_name = event_string(event, "user_name")
+                        .unwrap_or("Unknown")
+                        .to_string();
+                    let victim_steamid = event_steamid(event, "user_steamid");
+                    let damage = event_damage(event);
+                    let entries = player_hurt_by_attacker
+                        .entry(attacker_steamid)
+                        .or_default()
+                        .entry(event.tick)
+                        .or_default();
+                    let index = entries.len();
+                    entries.push((index, victim_name, victim_steamid, damage));
+                }
+                "player_death" => {
+                    let attacker_steamid = event_steamid(event, "attacker_steamid");
+                    let victim_steamid = event_steamid(event, "user_steamid");
+                    player_death_by_attacker
+                        .entry(attacker_steamid)
+                        .or_default()
+                        .entry(event.tick)
+                        .or_default()
+                        .push(victim_steamid);
+                }
+                "weapon_fire" => {
+                    let user_steamid = event_steamid(event, "user_steamid");
+                    let weapon = event_string(event, "weapon")
+                        .unwrap_or("unknown")
+                        .to_string();
+                    weapon_fires_by_attacker
+                        .entry(user_steamid)
+                        .or_default()
+                        .push((event.tick, weapon));
+                }
+                _ => {}
+            }
+        }
+
+        let mut projectiles_by_thrower: AHashMap<u64, Vec<(i32, i32, String, f32, f32, f32)>> =
+            AHashMap::default();
+        if let Some(data_len) = output.df.get(&TICK_ID).map(PropColumn::len) {
+            for i in 0..data_len {
+                let Some(grenade_type) = get_string_value(&output.df, &GRENADE_TYPE_ID, i) else {
+                    continue;
+                };
+                if !grenade_type.contains("Projectile") {
+                    continue;
+                }
+                let Some(entity_id) = get_i32_value(&output.df, &ENTITY_ID_ID, i) else {
+                    continue;
+                };
+                let Some(tick) = get_i32_value(&output.df, &TICK_ID, i) else {
+                    continue;
+                };
+                let steamid = get_u64_value(&output.df, &STEAMID_ID, i).unwrap_or(0);
+                let x = get_f32_value(&output.df, &GRENADE_X, i).unwrap_or(0.0);
+                let y = get_f32_value(&output.df, &GRENADE_Y, i).unwrap_or(0.0);
+                let z = get_f32_value(&output.df, &GRENADE_Z, i).unwrap_or(0.0);
+                projectiles_by_thrower
+                    .entry(steamid)
+                    .or_default()
+                    .push((tick, entity_id, grenade_type, x, y, z));
+            }
+        }
+
+        Self {
+            player_hurt_by_attacker,
+            player_death_by_attacker,
+            weapon_fires_by_attacker,
+            projectiles_by_thrower,
+        }
+    }
+
+    pub fn weapon_fire_events(
+        &self,
+        target_steamid: u64,
+        tick_start: u32,
+        tick_end: u32,
+    ) -> Vec<WeaponFireEvent> {
+        let Some(fires) = self.weapon_fires_by_attacker.get(&target_steamid) else {
+            return Vec::new();
+        };
+        correlate_weapon_fires(
+            target_steamid,
+            fires,
+            Some(tick_start as i32),
+            Some(tick_end as i32),
+            self.player_hurt_by_attacker.get(&target_steamid),
+            self.player_death_by_attacker.get(&target_steamid),
+        )
+    }
+
+    pub fn utility_thrown(
+        &self,
+        target_steamid: u64,
+        tick_start: u32,
+        tick_end: u32,
+    ) -> Vec<UtilityThrown> {
+        let Some(rows) = self.projectiles_by_thrower.get(&target_steamid) else {
+            return Vec::new();
+        };
+        let mut projectiles_by_entity: AHashMap<i32, Vec<(i32, &str, u64, f32, f32, f32)>> =
+            AHashMap::default();
+        for (tick, entity_id, grenade_type, x, y, z) in rows {
+            if *tick >= tick_start as i32 && *tick <= tick_end as i32 {
+                projectiles_by_entity
+                    .entry(*entity_id)
+                    .or_default()
+                    .push((*tick, grenade_type.as_str(), target_steamid, *x, *y, *z));
+            }
+        }
+
+        let mut utilities = Vec::with_capacity(projectiles_by_entity.len());
+        for (entity_id, trajectory) in projectiles_by_entity {
+            if let (Some(first), Some(last)) = (trajectory.first(), trajectory.last()) {
+                utilities.push(UtilityThrown {
+                    tick_throw: first.0,
+                    tick_land: last.0,
+                    weapon: first.1.to_string(),
+                    entity_id,
+                    util_pos_x: last.3,
+                    util_pos_y: last.4,
+                    util_pos_z: last.5,
+                    thrower_steamid: first.2,
+                });
+            }
+        }
+        utilities.sort_by_key(|u| u.tick_throw);
+        utilities
+    }
+}
+
+/// Process weapon fire events with hit detection and kill correlation
+/// Supports multiple victims per event (e.g., grenade explosions)
+pub fn process_weapon_fire_events(
+    output: &DemoOutput,
+    target_steamid: u64,
+    tick_start: u32,
+    tick_end: u32,
+) -> Result<Vec<WeaponFireEvent>> {
+    // Collect player_hurt, player_death, and target weapon_fire events in a single pass
+    let mut player_hurt_by_tick: HurtByTick = AHashMap::default();
+    let mut player_death_by_tick: DeathByTick = AHashMap::default();
+    let mut weapon_fires: Vec<(i32, String)> = Vec::new();
+
+    for event in &output.game_events {
+        match event.name.as_str() {
+            "player_hurt" => {
+                if event_steamid(event, "attacker_steamid") == target_steamid {
+                    let victim_name = event_string(event, "user_name")
+                        .unwrap_or("Unknown")
+                        .to_string();
+                    let victim_steamid = event_steamid(event, "user_steamid");
+                    let damage = event_damage(event);
+                    let entries = player_hurt_by_tick.entry(event.tick).or_insert_with(Vec::new);
+                    let index = entries.len();
+                    entries.push((index, victim_name, victim_steamid, damage));
+                }
+            }
+            "player_death" => {
+                if event_steamid(event, "attacker_steamid") == target_steamid {
+                    let victim_steamid = event_steamid(event, "user_steamid");
+                    player_death_by_tick
+                        .entry(event.tick)
+                        .or_insert_with(Vec::new)
+                        .push(victim_steamid);
+                }
+            }
+            "weapon_fire" => {
+                let tick = event.tick;
+                if tick < tick_start as i32 || tick > tick_end as i32 {
+                    continue;
+                }
+                if event_steamid(event, "user_steamid") != target_steamid {
+                    continue;
+                }
+                let weapon = event_string(event, "weapon")
+                    .unwrap_or("unknown")
+                    .to_string();
+                weapon_fires.push((tick, weapon));
+            }
+            _ => {}
+        }
+    }
+
+    Ok(correlate_weapon_fires(
+        target_steamid,
+        &weapon_fires,
+        None,
+        None,
+        Some(&player_hurt_by_tick),
+        Some(&player_death_by_tick),
+    ))
 }
 
 /// Process utility grenades thrown by a specific player
@@ -696,5 +784,75 @@ fn prune_resting_positions(trajectory: &mut Vec<GrenadeTrajectoryPoint>) {
     // (last_different_idx + 1 gives us one resting position for reference)
     if last_different_idx + 1 < trajectory.len() {
         trajectory.truncate(last_different_idx + 2);
+    }
+}
+
+#[cfg(test)]
+mod index_tests {
+    use super::*;
+    use parser::first_pass::parser_settings::rm_user_friendly_names;
+    use parser::parse_demo::{Parser, ParsingMode};
+    use parser::second_pass::parser_settings::create_huffman_lookup_table;
+
+    #[test]
+    fn event_authority_index_matches_linear_processors_on_test_demo() {
+        let demo_path = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("../parser/test_demo.dem");
+        let demo = std::fs::read(demo_path).unwrap();
+        let huf = create_huffman_lookup_table();
+        let props = rm_user_friendly_names(&vec![
+            "is_airborne".into(),
+            "velocity".into(),
+            "game_time".into(),
+        ])
+        .unwrap();
+        let settings = parser::first_pass::parser_settings::ParserInputs {
+            wanted_players: vec![],
+            real_name_to_og_name: AHashMap::default(),
+            wanted_player_props: props,
+            wanted_events: vec![
+                "weapon_fire".into(),
+                "player_hurt".into(),
+                "player_death".into(),
+            ],
+            wanted_other_props: vec![],
+            parse_ents: true,
+            wanted_ticks: vec![],
+            parse_projectiles: true,
+            parse_grenades: true,
+            parse_weapons: false,
+            vector_props_as_lists: false,
+            only_header: false,
+            list_props: false,
+            only_convars: false,
+            huffman_lookup_table: &huf,
+            fallback_bytes: None,
+            wanted_prop_states: AHashMap::default(),
+            order_by_steamid: false,
+        };
+        let output = Parser::new(settings.clone(), ParsingMode::ForceSingleThreaded)
+            .parse_demo(&demo)
+            .unwrap();
+        let index = EventAuthorityIndex::from_output(&output);
+
+        for sid in output.df.get(&STEAMID_ID).and_then(|c| match &c.data {
+            Some(VarVec::U64(v)) => Some(v.iter().flatten().copied().collect::<std::collections::BTreeSet<_>>()),
+            _ => None,
+        }).unwrap_or_default() {
+            let expected_fire = process_weapon_fire_events(&output, sid, 0, 50_000).unwrap();
+            let actual_fire = index.weapon_fire_events(sid, 0, 50_000);
+            assert_eq!(actual_fire.len(), expected_fire.len());
+            for (a, e) in actual_fire.iter().zip(&expected_fire) {
+                assert_eq!((a.tick, &a.weapon, a.impact_tick, &a.damages, &a.kill_flags),
+                           (e.tick, &e.weapon, e.impact_tick, &e.damages, &e.kill_flags));
+            }
+            let expected_util = process_utility_thrown(&output, sid, 0, 50_000).unwrap();
+            let actual_util = index.utility_thrown(sid, 0, 50_000);
+            assert_eq!(actual_util.len(), expected_util.len());
+            for (a, e) in actual_util.iter().zip(&expected_util) {
+                assert_eq!((a.tick_throw, a.tick_land, a.entity_id, &a.weapon),
+                           (e.tick_throw, e.tick_land, e.entity_id, &e.weapon));
+            }
+        }
     }
 }

@@ -15,7 +15,6 @@ static CRASH_LOGGER: Mutex<Option<CrashLogger>> = Mutex::new(None);
 /// Crash logger that writes to timestamped log files
 pub struct CrashLogger {
     log_file: Arc<Mutex<std::fs::File>>,
-    log_path: PathBuf,
 }
 
 impl CrashLogger {
@@ -36,7 +35,6 @@ impl CrashLogger {
 
         let logger = CrashLogger {
             log_file: Arc::new(Mutex::new(log_file)),
-            log_path: log_path.clone(),
         };
 
         // Store logger globally

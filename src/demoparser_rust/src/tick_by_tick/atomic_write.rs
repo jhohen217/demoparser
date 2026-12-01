@@ -8,16 +8,20 @@
 
 use anyhow::{anyhow, Context, Result};
 use std::path::{Path, PathBuf};
+use std::sync::atomic::{AtomicU64, Ordering};
+
+static TEMP_SEQ: AtomicU64 = AtomicU64::new(0);
 
 /// Temporary path alongside `final_path`, in the same directory so the rename stays on one
-/// volume (a cross-volume rename is a copy and loses atomicity). The process id keeps
-/// concurrent runs over the same output directory from colliding.
+/// volume (a cross-volume rename is a copy and loses atomicity). The process id and monotonic
+/// counter keep concurrent writes over the same output directory from colliding.
 fn temp_path_for(final_path: &Path) -> PathBuf {
     let file_name = final_path
         .file_name()
         .map(|n| n.to_string_lossy().to_string())
         .unwrap_or_else(|| "output".to_string());
-    let temp_name = format!(".{}.{}.tmp", file_name, std::process::id());
+    let seq = TEMP_SEQ.fetch_add(1, Ordering::Relaxed);
+    let temp_name = format!(".{}.{}.{}.tmp", file_name, std::process::id(), seq);
     match final_path.parent() {
         Some(dir) => dir.join(temp_name),
         None => PathBuf::from(temp_name),
@@ -32,6 +36,14 @@ pub fn write_atomically<F>(final_path: &Path, write: F) -> Result<()>
 where
     F: FnOnce(&Path) -> Result<()>,
 {
+    write_atomically_with_result(final_path, write)
+}
+
+/// Variant of `write_atomically` returning the writer's metadata report on success.
+pub fn write_atomically_with_result<T, F>(final_path: &Path, write: F) -> Result<T>
+where
+    F: FnOnce(&Path) -> Result<T>,
+{
     if let Some(parent) = final_path.parent() {
         std::fs::create_dir_all(parent)
             .with_context(|| format!("Failed to create output directory {}", parent.display()))?;
@@ -41,7 +53,7 @@ where
     // A temp file left by a previous crashed run must not be mistaken for this run's output.
     let _ = std::fs::remove_file(&temp_path);
 
-    let result = write(&temp_path).and_then(|()| {
+    let result = write(&temp_path).and_then(|value| {
         let len = std::fs::metadata(&temp_path)
             .with_context(|| {
                 format!(
@@ -56,13 +68,16 @@ where
                 final_path.display()
             ));
         }
-        Ok(())
+        Ok(value)
     });
 
-    if let Err(e) = result {
-        let _ = std::fs::remove_file(&temp_path);
-        return Err(e);
-    }
+    let value = match result {
+        Ok(value) => value,
+        Err(e) => {
+            let _ = std::fs::remove_file(&temp_path);
+            return Err(e);
+        }
+    };
 
     // std::fs::rename replaces an existing destination on both Windows and Unix.
     std::fs::rename(&temp_path, final_path).map_err(|e| {
@@ -73,7 +88,8 @@ where
             final_path.display(),
             e
         )
-    })
+    })?;
+    Ok(value)
 }
 
 #[cfg(test)]

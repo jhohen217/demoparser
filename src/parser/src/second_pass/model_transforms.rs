@@ -42,6 +42,31 @@ impl ModelTransformCapture {
         }
     }
 
+    pub fn is_enabled(&self) -> bool {
+        !self.disabled
+    }
+
+    pub fn tracks_class(class_name: &str) -> bool {
+        is_player_pawn(class_name)
+    }
+
+    pub fn tracks_field(field: &Field) -> bool {
+        let Some(name) = field_name(field) else {
+            return false;
+        };
+        let Some(short) = model_component_property(name) else {
+            return false;
+        };
+        matches!(
+            short,
+            "m_flRootBoneOffset_x"
+                | "m_flRootBoneOffset_y"
+                | "m_flRootBoneOffset_z"
+                | "m_nRootBoneOffsetResetSerialNumber"
+                | "m_angRotation"
+        )
+    }
+
     pub fn begin(&mut self, entity_id: i32, serial: u32, class_name: &str) {
         if self.disabled {
             return;

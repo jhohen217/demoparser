@@ -183,6 +183,8 @@ pub struct Parser<'a> {
     input: ParserInputs<'a>,
     pub parsing_mode: ParsingMode,
     capture_animation_recipes: bool,
+    #[cfg(test)]
+    disable_needed_mode: bool,
 }
 #[derive(PartialEq)]
 pub enum ParsingMode {
@@ -197,7 +199,14 @@ impl<'a> Parser<'a> {
             input: input,
             parsing_mode: parsing_mode,
             capture_animation_recipes: true,
+            #[cfg(test)]
+            disable_needed_mode: false,
         }
+    }
+    #[cfg(test)]
+    pub fn with_needed_mode(mut self, enabled: bool) -> Self {
+        self.disable_needed_mode = !enabled;
+        self
     }
     /// Event-only consumers can omit the animation lane while retaining entity decoding.
     /// Replay consumers keep the existing lossless capture by default.
@@ -233,6 +242,10 @@ impl<'a> Parser<'a> {
             .par_iter()
             .map(|offset| {
                 let mut parser = SecondPassParser::new(first_pass_output.clone(), *offset, false, None)?;
+                #[cfg(test)]
+                if self.disable_needed_mode {
+                    parser.needed_mode = false;
+                }
                 parser.start(outer_bytes)?;
                 Ok(parser.create_output())
             })
@@ -282,6 +295,10 @@ impl<'a> Parser<'a> {
         let prof = std::env::var("CS2_PROF").is_ok();
         let mut t = std::time::Instant::now();
         let mut parser = SecondPassParser::new(first_pass_output.clone(), 16, true, None)?;
+        #[cfg(test)]
+        if self.disable_needed_mode {
+            parser.needed_mode = false;
+        }
         parser.start(outer_bytes)?;
         if prof {
             eprintln!("[prof] second_pass start(): {:.3}s", t.elapsed().as_secs_f64());
@@ -373,6 +390,10 @@ impl<'a> Parser<'a> {
             .par_iter()
             .map(|offset| {
                 let mut parser = SecondPassParser::new(first_pass_output.clone(), *offset, false, None)?;
+                #[cfg(test)]
+                if self.disable_needed_mode {
+                    parser.needed_mode = false;
+                }
                 parser.start(outer_bytes)?;
                 Ok(parser.create_output())
             })
@@ -885,5 +906,135 @@ mod cut_recording_tests {
         let expected = round_ends(&full).unwrap();
         assert!(expected > 0);
         assert_eq!(round_ends(&cut).unwrap(), expected);
+    }
+}
+
+#[cfg(test)]
+mod needed_observer_parity_tests {
+    use super::*;
+    use crate::first_pass::parser_settings::rm_user_friendly_names;
+    use crate::second_pass::parser_settings::create_huffman_lookup_table;
+
+    fn assert_outputs_equal(a: &DemoOutput, b: &DemoOutput) {
+        assert_eq!(a.ag2_recipes, b.ag2_recipes);
+        assert_eq!(a.model_transforms, b.model_transforms);
+        assert_eq!(a.world_entities, b.world_entities);
+        assert_eq!(a.weapon_entity_snapshots, b.weapon_entity_snapshots);
+        assert_eq!(a.smoke_voxels, b.smoke_voxels);
+        assert_eq!(a.infernos, b.infernos);
+        assert_eq!(a.utility.captured, b.utility.captured);
+        assert_eq!(a.utility.server_tick_offset, b.utility.server_tick_offset);
+        assert_eq!(
+            serde_json::to_string(&a.utility.records).unwrap(),
+            serde_json::to_string(&b.utility.records).unwrap(),
+        );
+        assert_eq!(a.df.len(), b.df.len());
+        for (k, col_a) in &a.df {
+            let col_b = b.df.get(k).expect("column parity");
+            assert_eq!(col_a, col_b, "column {k} differs");
+        }
+    }
+
+    #[test]
+    fn needed_mode_matches_full_decode_with_event_and_player_observers() {
+        let demo = std::fs::read("test_demo.dem").unwrap();
+        let huf = create_huffman_lookup_table();
+
+        let event_props = rm_user_friendly_names(&vec![
+            "is_airborne".to_string(),
+            "velocity".to_string(),
+            "weapon_entity_snapshots".to_string(),
+            "world_entities".to_string(),
+            "game_time".to_string(),
+            "m_VoxelFrameData".to_string(),
+            "m_nVoxelFrameDataSize".to_string(),
+            "m_nVoxelUpdate".to_string(),
+            "m_nSmokeEffectTickBegin".to_string(),
+            "m_vSmokeColor".to_string(),
+            "m_vSmokeDetonationPos".to_string(),
+        ])
+        .unwrap();
+        let event_inputs = ParserInputs {
+            wanted_players: vec![],
+            real_name_to_og_name: AHashMap::default(),
+            wanted_player_props: event_props,
+            wanted_events: vec![
+                "weapon_fire".into(),
+                "player_hurt".into(),
+                "player_death".into(),
+                "smokegrenade_detonate".into(),
+                "inferno_startburn".into(),
+            ],
+            wanted_other_props: vec![],
+            parse_ents: true,
+            wanted_ticks: vec![],
+            parse_projectiles: true,
+            parse_grenades: true,
+            parse_weapons: false,
+            vector_props_as_lists: false,
+            only_header: false,
+            list_props: false,
+            only_convars: false,
+            huffman_lookup_table: &huf,
+            fallback_bytes: None,
+            wanted_prop_states: AHashMap::default(),
+            order_by_steamid: false,
+        };
+        let fast_ev = Parser::new(event_inputs.clone(), ParsingMode::ForceSingleThreaded)
+            .with_needed_mode(true)
+            .parse_demo(&demo)
+            .unwrap();
+        let full_ev = Parser::new(event_inputs, ParsingMode::ForceSingleThreaded)
+            .with_needed_mode(false)
+            .parse_demo(&demo)
+            .unwrap();
+        assert_outputs_equal(&fast_ev, &full_ev);
+
+        let player_props = rm_user_friendly_names(&vec![
+            "tick".to_string(),
+            "steamid".to_string(),
+            "entity_id".to_string(),
+            "weapon_entity_snapshots".to_string(),
+            "weapon_name".to_string(),
+            "X".to_string(),
+            "Y".to_string(),
+            "Z".to_string(),
+            "pitch".to_string(),
+            "yaw".to_string(),
+            "is_alive".to_string(),
+            "CCSPlayerPawn.m_iHealth".to_string(),
+        ])
+        .unwrap();
+        let player_inputs = ParserInputs {
+            wanted_players: vec![],
+            real_name_to_og_name: AHashMap::default(),
+            wanted_player_props: player_props,
+            wanted_events: vec![],
+            wanted_other_props: vec![],
+            parse_ents: true,
+            wanted_ticks: vec![],
+            parse_projectiles: false,
+            parse_grenades: false,
+            parse_weapons: false,
+            vector_props_as_lists: false,
+            only_header: false,
+            list_props: false,
+            only_convars: false,
+            huffman_lookup_table: &huf,
+            fallback_bytes: None,
+            wanted_prop_states: AHashMap::default(),
+            order_by_steamid: false,
+        };
+        let fast_pl = Parser::new(player_inputs.clone(), ParsingMode::Normal)
+            .with_animation_recipes(false)
+            .with_needed_mode(true)
+            .parse_demo(&demo)
+            .unwrap();
+        let full_pl = Parser::new(player_inputs, ParsingMode::Normal)
+            .with_animation_recipes(false)
+            .with_needed_mode(false)
+            .parse_demo(&demo)
+            .unwrap();
+        assert_outputs_equal(&fast_pl, &full_pl);
     }
 }

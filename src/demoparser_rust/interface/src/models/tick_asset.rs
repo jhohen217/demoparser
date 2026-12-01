@@ -101,14 +101,53 @@ pub struct TickAsset {
     pub source_bytes: Option<i64>,
 }
 
+/// Streaming FNV-1a 64-bit hasher.
+#[derive(Debug, Clone)]
+pub struct Fnv1a64Hasher {
+    hash: u64,
+    bytes: u64,
+}
+
+impl Default for Fnv1a64Hasher {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
+impl Fnv1a64Hasher {
+    pub fn new() -> Self {
+        Self {
+            hash: 0xcbf2_9ce4_8422_2325,
+            bytes: 0,
+        }
+    }
+
+    pub fn update(&mut self, bytes: &[u8]) {
+        for &byte in bytes {
+            self.hash ^= byte as u64;
+            self.hash = self.hash.wrapping_mul(0x0000_0100_0000_01b3);
+        }
+        self.bytes += bytes.len() as u64;
+    }
+
+    pub fn finish(&self) -> u64 {
+        self.hash
+    }
+
+    pub fn finish_hex(&self) -> String {
+        format!("{:016x}", self.hash)
+    }
+
+    pub fn bytes_hashed(&self) -> u64 {
+        self.bytes
+    }
+}
+
 /// FNV-1a 64-bit over a byte slice.
 pub fn fnv1a_64(bytes: &[u8]) -> u64 {
-    let mut hash: u64 = 0xcbf2_9ce4_8422_2325;
-    for byte in bytes {
-        hash ^= *byte as u64;
-        hash = hash.wrapping_mul(0x0000_0100_0000_01b3);
-    }
-    hash
+    let mut hasher = Fnv1a64Hasher::new();
+    hasher.update(bytes);
+    hasher.finish()
 }
 
 /// Hash a file on disk, returning its size and checksum.

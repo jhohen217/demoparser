@@ -56,6 +56,29 @@ impl Ag2RecipeCapture {
         Self { disabled: !enabled, ..Self::default() }
     }
 
+    pub fn is_enabled(&self) -> bool {
+        !self.disabled
+    }
+
+    pub fn tracks_class(class_name: &str) -> bool {
+        is_player_pawn(class_name)
+    }
+
+    pub fn tracks_field(field: &Field) -> bool {
+        let Some((name, _)) = field_name(field) else {
+            return false;
+        };
+        let short = name.rsplit('.').next().unwrap_or(name);
+        matches!(
+            short,
+            "m_nSerializePoseRecipeAG2ActiveSlot"
+                | "m_nSerializePoseRecipeVersionAG2"
+                | "m_hGraphDefinitionAG2"
+                | "m_nServerGraphInstanceIteration"
+                | "m_SerializePoseRecipeAG2Dynamic"
+        ) || (short == "m_topology" && name.contains("AnimGraph2SerializedPoseRecipeSlot_t"))
+    }
+
     pub fn begin(&mut self, entity_id: i32, serial: u32, class_name: &str) {
         if self.disabled { return; }
         let Some(id) = u32::try_from(entity_id).ok() else { return };

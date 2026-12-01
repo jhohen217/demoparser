@@ -142,45 +142,54 @@ pub fn compute_needed(pc: &PropController, settings: &ParserInputs) -> NeededSet
             PropType::Team => add(&mut ids, &[sp.player_team_pointer]),
             PropType::Weapon => add(&mut ids, &weapon),
             PropType::Button => add(&mut ids, &[sp.buttons]),
-            PropType::Custom => match p.id {
-                PLAYER_X_ID | PLAYER_Y_ID | PLAYER_Z_ID | VELOCITY_ID | VELOCITY_X_ID | VELOCITY_Y_ID | VELOCITY_Z_ID => add(&mut ids, &cells_player),
-                PITCH_ID | YAW_ID => add(&mut ids, &[sp.eye_angles]),
-                IS_ALIVE_ID => add(&mut ids, &[sp.life_state]),
-                IS_AIRBORNE_ID => add(&mut ids, &[sp.is_airborn]),
-                STAMINA_ID => add(&mut ids, &[sp.stamina]),
-                AGENT_SKIN_ID => add(&mut ids, &[sp.agent_skin_idx]),
-                WEAPON_NAME_ID => add(&mut ids, &weapon),
-                WEAPON_ORIGINGAL_OWNER_ID => {
-                    add(&mut ids, &weapon);
-                    add(&mut ids, &[sp.orig_own_low, sp.orig_own_high, sp.weapon_prev_owner]);
-                }
-                WEAPON_SKIN_NAME | WEAPON_SKIN_ID | WEAPON_PAINT_SEED | WEAPON_FLOAT | WEAPON_STICKERS_ID | WEAPON_KEYCHAIN_ID => {
-                    add(&mut ids, &weapon);
-                    ranges.push(weapon_skin);
-                    ranges.extend(econ_attrs);
-                    ids.extend([WEAPON_PAINT_SEED, WEAPON_FLOAT]);
-                }
-                INVENTORY_ID | INVENTORY_AS_IDS_ID | INVENTORY_AS_IDS_BITMASK => {
-                    // Inventory is empty unless the player is alive (find_is_alive).
-                    add(&mut ids, &weapon);
-                    add(&mut ids, &[sp.life_state]);
-                    ranges.push(my_weapons);
-                    ranges.extend(ammo);
-                }
-                GLOVE_PAINT_ID | GLOVE_SKIN | GLOVE_PAINT_SEED | GLOVE_PAINT_FLOAT => {
-                    ranges.push(glove);
-                    ranges.extend(econ_attrs);
-                    ids.extend([GLOVE_PAINT_SEED, GLOVE_PAINT_FLOAT, GLOVE_SKIN]);
-                }
-                // Not entity fields, or resolved through their own (requested) field id.
-                ENTITY_ID_ID | USERID_ID | USERCMD_INPUT_HISTORY_BASEID | USERCMD_SUBTICK_MOVES_BASEID => {}
-                _ => match p.prop_name.as_str() {
-                    "CCSPlayerPawn.m_bSpottedByMask" | "CCSPlayerController.m_iCompTeammateColor" => {}
-                    // Unknown custom prop: don't guess its dependencies.
-                    _ => everything = true,
-                },
-            },
             _ => {}
+        }
+        match p.id {
+            PLAYER_X_ID | PLAYER_Y_ID | PLAYER_Z_ID | VELOCITY_ID | VELOCITY_X_ID | VELOCITY_Y_ID | VELOCITY_Z_ID => {
+                add(&mut ids, &cells_player);
+            }
+            PITCH_ID | YAW_ID => add(&mut ids, &[sp.eye_angles]),
+            IS_ALIVE_ID => add(&mut ids, &[sp.life_state]),
+            IS_AIRBORNE_ID => add(&mut ids, &[sp.is_airborn]),
+            STAMINA_ID => add(&mut ids, &[sp.stamina]),
+            AGENT_SKIN_ID => add(&mut ids, &[sp.agent_skin_idx]),
+            WEAPON_NAME_ID => add(&mut ids, &weapon),
+            WEAPON_ORIGINGAL_OWNER_ID => {
+                add(&mut ids, &weapon);
+                add(&mut ids, &[sp.orig_own_low, sp.orig_own_high, sp.weapon_prev_owner]);
+            }
+            WEAPON_SKIN_NAME | WEAPON_SKIN_ID | WEAPON_PAINT_SEED | WEAPON_FLOAT | WEAPON_STICKERS_ID
+            | WEAPON_KEYCHAIN_ID | ECON_ATTRIBUTE_LEGACY_DEF_ID => {
+                add(&mut ids, &weapon);
+                ranges.push(weapon_skin);
+                ranges.extend(econ_attrs);
+                ids.extend([WEAPON_PAINT_SEED, WEAPON_FLOAT]);
+            }
+            INVENTORY_ID | INVENTORY_AS_IDS_ID | INVENTORY_AS_IDS_BITMASK => {
+                // Inventory is empty unless the player is alive (find_is_alive).
+                add(&mut ids, &weapon);
+                add(&mut ids, &[sp.life_state]);
+                ranges.push(my_weapons);
+                ranges.extend(ammo);
+            }
+            GLOVE_PAINT_ID | GLOVE_SKIN | GLOVE_PAINT_SEED | GLOVE_PAINT_FLOAT => {
+                ranges.push(glove);
+                ranges.extend(econ_attrs);
+                ids.extend([GLOVE_PAINT_SEED, GLOVE_PAINT_FLOAT, GLOVE_SKIN]);
+            }
+            // Not entity fields, or resolved through their own (requested) field id.
+            ENTITY_ID_ID | USERID_ID | USERCMD_INPUT_HISTORY_BASEID | USERCMD_SUBTICK_MOVES_BASEID => {}
+            _ => {
+                if matches!(p.prop_type, PropType::Custom)
+                    && !matches!(
+                        p.prop_name.as_str(),
+                        "CCSPlayerPawn.m_bSpottedByMask" | "CCSPlayerController.m_iCompTeammateColor"
+                    )
+                {
+                    // Unknown custom prop: don't guess its dependencies.
+                    everything = true;
+                }
+            }
         }
     }
     if pc.wanted_player_props.iter().any(|n| n == "inventory") {
@@ -188,6 +197,10 @@ pub fn compute_needed(pc: &PropController, settings: &ParserInputs) -> NeededSet
         add(&mut ids, &[sp.life_state]);
         ranges.push(my_weapons);
         ranges.extend(ammo);
+    }
+    if pc.capture_weapon_entities {
+        add(&mut ids, &[sp.active_weapon]);
+        ranges.push(my_weapons);
     }
     if settings.parse_projectiles || settings.parse_grenades {
         add(
@@ -272,38 +285,94 @@ impl PathBound {
     }
 }
 
-fn compute_bound(ser: &Serializer, needed: &NeededSet) -> Option<PathBound> {
-    fn walk(f: &Field, path: &mut Vec<i32>, needed: &NeededSet, best: &mut Option<Vec<i32>>) {
+pub const OBS_AG2: u8 = 1 << 0;
+pub const OBS_MODEL_TRANSFORMS: u8 = 1 << 1;
+pub const OBS_WORLD_ENTITIES: u8 = 1 << 2;
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum ClassDecodePlan {
+    Full,
+    Needed { obs_mask: u8 },
+}
+
+#[inline(always)]
+fn observer_wants_field(field: &Field, obs_mask: u8) -> bool {
+    if (obs_mask & OBS_AG2) != 0
+        && crate::second_pass::ag2_recipes::Ag2RecipeCapture::tracks_field(field)
+    {
+        return true;
+    }
+    if (obs_mask & OBS_MODEL_TRANSFORMS) != 0
+        && crate::second_pass::model_transforms::ModelTransformCapture::tracks_field(field)
+    {
+        return true;
+    }
+    if (obs_mask & OBS_WORLD_ENTITIES) != 0
+        && crate::second_pass::world_entities::WorldEntityCapture::tracks_field(field)
+    {
+        return true;
+    }
+    false
+}
+
+fn serializer_contains_prop(ser: &Serializer, target_prop_id: u32) -> bool {
+    ser.fields.iter().any(|f| field_contains_prop(f, target_prop_id))
+}
+
+fn field_contains_prop(f: &Field, target_prop_id: u32) -> bool {
+    match f {
+        Field::Value(v) => v.prop_id == target_prop_id,
+        Field::Array(a) => field_contains_prop(&a.field_enum, target_prop_id),
+        Field::Vector(v) => field_contains_prop(&v.field_enum, target_prop_id),
+        Field::Serializer(sf) => serializer_contains_prop(&sf.serializer, target_prop_id),
+        Field::Pointer(pf) => serializer_contains_prop(&pf.serializer, target_prop_id),
+        Field::None => false,
+    }
+}
+
+fn compute_bound(ser: &Serializer, needed: &NeededSet, obs_mask: u8) -> Option<PathBound> {
+    fn walk(f: &Field, path: &mut Vec<i32>, needed: &NeededSet, obs_mask: u8, best: &mut Option<Vec<i32>>) {
         match f {
             Field::Value(v) => {
-                if prop_is_needed(needed, v.prop_id) && best.as_ref().map_or(true, |b| *path > *b) {
+                if (prop_is_needed(needed, v.prop_id)
+                    || (obs_mask != 0 && observer_wants_field(f, obs_mask)))
+                    && best.as_ref().map_or(true, |b| *path > *b)
+                {
                     *best = Some(path.clone());
                 }
             }
             Field::Array(a) => {
                 path.push(i32::MAX);
-                walk(&a.field_enum, path, needed, best);
+                walk(&a.field_enum, path, needed, obs_mask, best);
                 path.pop();
             }
             Field::Vector(v) => {
                 path.push(i32::MAX);
-                walk(&v.field_enum, path, needed, best);
+                if let Field::Serializer(inner) = v.field_enum.as_ref() {
+                    if inner.serializer.name == "CEconItemAttribute"
+                        && prop_is_needed(needed, ECON_ATTRIBUTE_COUNT_ID)
+                        && best.as_ref().map_or(true, |b| *path > *b)
+                    {
+                        *best = Some(path.clone());
+                    }
+                }
+                walk(&v.field_enum, path, needed, obs_mask, best);
                 path.pop();
             }
-            Field::Serializer(sf) => walk_ser(&sf.serializer, path, needed, best),
-            Field::Pointer(pf) => walk_ser(&pf.serializer, path, needed, best),
+            Field::Serializer(sf) => walk_ser(&sf.serializer, path, needed, obs_mask, best),
+            Field::Pointer(pf) => walk_ser(&pf.serializer, path, needed, obs_mask, best),
             Field::None => {}
         }
     }
-    fn walk_ser(ser: &Serializer, path: &mut Vec<i32>, needed: &NeededSet, best: &mut Option<Vec<i32>>) {
+    fn walk_ser(ser: &Serializer, path: &mut Vec<i32>, needed: &NeededSet, obs_mask: u8, best: &mut Option<Vec<i32>>) {
         for (i, f) in ser.fields.iter().enumerate() {
             path.push(i as i32);
-            walk(f, path, needed, best);
+            walk(f, path, needed, obs_mask, best);
             path.pop();
         }
     }
     let mut best = None;
-    walk_ser(ser, &mut vec![], needed, &mut best);
+    walk_ser(ser, &mut vec![], needed, obs_mask, &mut best);
     let best = best?;
     if best.len() > 7 {
         // Deeper than a field path can be: no bound, decode everything.
@@ -420,12 +489,24 @@ impl<'a> SecondPassParser<'a> {
                 EntityCmd::CreateAndUpdate => {
                     let bits_this_entity = offsets_reader.read_varint()?;
                     self.create_new_entity(&mut bitreader, &entity_id, &mut events_to_emit, is_fullpacket)?;
-                    if self.needed_mode {
-                        // The offset covers the update after the create header.
-                        let end = bitreader.bit_pos() + bits_this_entity as usize;
-                        self.update_entity_needed(&mut bitreader, entity_id, end, &mut events_to_emit, is_fullpacket, true)?;
-                    } else {
-                        self.update_entity(&mut bitreader, entity_id, false, &mut events_to_emit, is_fullpacket)?;
+                    let cls_id = self
+                        .entities
+                        .get(entity_id as usize)
+                        .and_then(|entry| entry.as_ref())
+                        .map(|entity| entity.cls_id as usize);
+                    let plan = match cls_id {
+                        Some(id) => self.class_decode_plan(id),
+                        None => ClassDecodePlan::Full,
+                    };
+                    match plan {
+                        ClassDecodePlan::Needed { obs_mask } => {
+                            // The offset covers the update after the create header.
+                            let end = bitreader.bit_pos() + bits_this_entity as usize;
+                            self.update_entity_needed(&mut bitreader, entity_id, end, &mut events_to_emit, is_fullpacket, true, obs_mask)?;
+                        }
+                        ClassDecodePlan::Full => {
+                            self.update_entity(&mut bitreader, entity_id, false, &mut events_to_emit, is_fullpacket)?;
+                        }
                     }
                     // Do not wait for the periodic collection callback: short-lived
                     // dropped weapons can otherwise be deleted before their create is seen.
@@ -476,11 +557,19 @@ impl<'a> SecondPassParser<'a> {
                         entity.pvs_state = Some(0);
                     }
                     let bits_this_entity = offsets_reader.read_varint()?;
-                    if self.needed_mode {
-                        let end = bitreader.bit_pos() + bits_this_entity as usize;
-                        self.update_entity_needed(&mut bitreader, entity_id, end, &mut events_to_emit, is_fullpacket, false)?;
+                    let plan = if let Some(Some(entity)) = self.entities.get(entity_id as usize) {
+                        self.class_decode_plan(entity.cls_id as usize)
                     } else {
-                        self.update_entity(&mut bitreader, entity_id, false, &mut events_to_emit, is_fullpacket)?;
+                        ClassDecodePlan::Full
+                    };
+                    match plan {
+                        ClassDecodePlan::Needed { obs_mask } => {
+                            let end = bitreader.bit_pos() + bits_this_entity as usize;
+                            self.update_entity_needed(&mut bitreader, entity_id, end, &mut events_to_emit, is_fullpacket, false, obs_mask)?;
+                        }
+                        ClassDecodePlan::Full => {
+                            self.update_entity(&mut bitreader, entity_id, false, &mut events_to_emit, is_fullpacket)?;
+                        }
                     }
                     let active_weapon_after = if self.prop_controller.capture_weapon_entities {
                         self.active_weapon_entity(entity_id)
@@ -557,6 +646,53 @@ impl<'a> SecondPassParser<'a> {
     /// gather_extra_info (bookkeeping from the entity's core props) runs when a needed value was
     /// decoded, plus always on the create update: team entities only register in the
     /// non-baseline call, even when their team number came from the baseline.
+    fn class_decode_plan(&mut self, cls_id: usize) -> ClassDecodePlan {
+        if !self.needed_mode {
+            return ClassDecodePlan::Full;
+        }
+        if self.class_decode_modes.len() <= cls_id {
+            self.class_decode_modes.resize(cls_id + 1, None);
+        }
+        if let Some(cached) = self.class_decode_modes[cls_id] {
+            return cached;
+        }
+        let item_def_prop = self.prop_controller.name_to_id.get("m_iItemDefinitionIndex").copied();
+        let plan = match self.cls_by_id.get(cls_id) {
+            None => ClassDecodePlan::Full,
+            Some(class) => {
+                let requires_full = (self.utility.enabled && crate::second_pass::utility::utility_class(&class.name))
+                    || (self.smoke_voxels.enabled() && class.name.contains("SmokeGrenadeProjectile"))
+                    || (self.infernos.enabled && class.name == "CInferno")
+                    || (self.prop_controller.capture_weapon_entities
+                        && (self.is_weapon_class(&(cls_id as u32))
+                            || item_def_prop.is_some_and(|id| serializer_contains_prop(&class.serializer, id))));
+                if requires_full {
+                    ClassDecodePlan::Full
+                } else {
+                    let mut obs_mask = 0u8;
+                    if self.ag2_recipes.is_enabled()
+                        && crate::second_pass::ag2_recipes::Ag2RecipeCapture::tracks_class(&class.name)
+                    {
+                        obs_mask |= OBS_AG2;
+                    }
+                    if self.model_transforms.is_enabled()
+                        && crate::second_pass::model_transforms::ModelTransformCapture::tracks_class(&class.name)
+                    {
+                        obs_mask |= OBS_MODEL_TRANSFORMS;
+                    }
+                    if self.world_entities.enabled()
+                        && crate::second_pass::world_entities::WorldEntityCapture::tracks_class(&class.name)
+                    {
+                        obs_mask |= OBS_WORLD_ENTITIES;
+                    }
+                    ClassDecodePlan::Needed { obs_mask }
+                }
+            }
+        };
+        self.class_decode_modes[cls_id] = Some(plan);
+        plan
+    }
+
     fn update_entity_needed(
         &mut self,
         bitreader: &mut Bitreader,
@@ -565,6 +701,7 @@ impl<'a> SecondPassParser<'a> {
         events_to_emit: &mut Vec<GameEventInfo>,
         is_fullpacket: bool,
         is_create: bool,
+        obs_mask: u8,
     ) -> Result<(), DemoParserError> {
         let cls_id = match self.entities.get(entity_id as usize) {
             Some(Some(e)) => e.cls_id as usize,
@@ -580,13 +717,13 @@ impl<'a> SecondPassParser<'a> {
         };
         // No needed field: never a controller/team entity (those always have needed fields),
         // so there is no bookkeeping to do either.
-        let Some(bound) = self.class_bound(cls_id)? else {
+        let Some(bound) = self.class_bound(cls_id, obs_mask)? else {
             return jump_to_end(bitreader);
         };
         let (last_relevant, any_path) = self.parse_paths_bounded(bitreader, &bound)?;
         let mut n_decoded = 0;
         if let Some(last_relevant) = last_relevant {
-            n_decoded = self.decode_needed_values(bitreader, entity_id, cls_id, last_relevant, false, events_to_emit, is_fullpacket)?;
+            n_decoded = self.decode_needed_values(bitreader, entity_id, cls_id, last_relevant, false, events_to_emit, is_fullpacket, obs_mask)?;
         }
         jump_to_end(bitreader)?;
         if n_decoded > 0 || (is_create && any_path) {
@@ -598,15 +735,15 @@ impl<'a> SecondPassParser<'a> {
     /// Needed-props version of applying the instance baseline to a freshly created entity:
     /// decode only up to the class's last needed path (the baseline isn't streamed, so nothing
     /// has to be skipped after it). Same semantics as update_entity(is_baseline = true).
-    fn apply_baseline_needed(&mut self, baseline: &[u8], entity_id: i32, cls_id: usize) -> Result<(), DemoParserError> {
-        let Some(bound) = self.class_bound(cls_id)? else {
+    fn apply_baseline_needed(&mut self, baseline: &[u8], entity_id: i32, cls_id: usize, obs_mask: u8) -> Result<(), DemoParserError> {
+        let Some(bound) = self.class_bound(cls_id, obs_mask)? else {
             return Ok(());
         };
         let mut br = Bitreader::new(baseline);
         let (last_relevant, _any_path) = self.parse_paths_bounded(&mut br, &bound)?;
         let mut n_decoded = 0;
         if let Some(last_relevant) = last_relevant {
-            n_decoded = self.decode_needed_values(&mut br, entity_id, cls_id, last_relevant, true, &mut vec![], false)?;
+            n_decoded = self.decode_needed_values(&mut br, entity_id, cls_id, last_relevant, true, &mut vec![], false, obs_mask)?;
         }
         if n_decoded > 0 {
             self.gather_extra_info(&entity_id, true)?;
@@ -615,7 +752,7 @@ impl<'a> SecondPassParser<'a> {
     }
 
     /// Per-class bound for the needed-props mode (computed on first use).
-    fn class_bound(&mut self, cls_id: usize) -> Result<Option<PathBound>, DemoParserError> {
+    fn class_bound(&mut self, cls_id: usize, obs_mask: u8) -> Result<Option<PathBound>, DemoParserError> {
         if self.class_bounds.len() <= cls_id {
             self.class_bounds.resize(cls_id + 1, None);
         }
@@ -623,7 +760,7 @@ impl<'a> SecondPassParser<'a> {
             return Ok(b);
         }
         let b = match self.cls_by_id.get(cls_id) {
-            Some(c) => compute_bound(&c.serializer, &self.needed_ids),
+            Some(c) => compute_bound(&c.serializer, &self.needed_ids, obs_mask),
             None => return Err(DemoParserError::ClassNotFound),
         };
         self.class_bounds[cls_id] = Some(b);
@@ -641,6 +778,7 @@ impl<'a> SecondPassParser<'a> {
         is_baseline: bool,
         events_to_emit: &mut Vec<GameEventInfo>,
         is_fullpacket: bool,
+        obs_mask: u8,
     ) -> Result<usize, DemoParserError> {
         let mut n_decoded = 0;
         let entity = match self.entities.get_mut(entity_id as usize) {
@@ -664,6 +802,9 @@ impl<'a> SecondPassParser<'a> {
             let base_id = match field {
                 Field::Value(v) => Some(v.prop_id),
                 Field::Vector(_) => match field.get_inner(0) {
+                    Ok(Field::Serializer(inner)) if inner.serializer.name == "CEconItemAttribute" => {
+                        Some(ECON_ATTRIBUTE_COUNT_ID)
+                    }
                     Ok(Field::Value(inner)) => Some(inner.prop_id),
                     _ => None,
                 },
@@ -677,22 +818,42 @@ impl<'a> SecondPassParser<'a> {
                 }
                 _ => (false, None),
             };
-            if needed {
+            let obs_needed = obs_mask != 0 && observer_wants_field(field, obs_mask);
+            if needed || obs_needed {
                 let result = bitreader.decode(&decoder, self.qf_mapper)?;
-                if !is_baseline {
-                    SecondPassParser::listen_for_events(
-                        entity,
-                        &result,
-                        field,
-                        field_info,
-                        &self.prop_controller,
-                        &self.prop_controller.special_ids,
-                        is_fullpacket,
-                        events_to_emit,
-                    );
+                if obs_needed {
+                    let serial = entity.serial;
+                    let cls_name = &class.name;
+                    if (obs_mask & OBS_AG2) != 0 {
+                        self.ag2_recipes
+                            .observe(entity_id, serial, cls_name, self.tick, field, path, &result);
+                    }
+                    if (obs_mask & OBS_MODEL_TRANSFORMS) != 0 {
+                        self.model_transforms
+                            .observe(entity_id, serial, cls_name, self.tick, field, path, &result);
+                    }
+                    if (obs_mask & OBS_WORLD_ENTITIES) != 0 {
+                        let is_delta_update = !is_baseline && !is_fullpacket;
+                        self.world_entities
+                            .observe(entity_id, serial, cls_name, self.tick, field, &result, is_delta_update);
+                    }
                 }
-                SecondPassParser::insert_field(entity, result, field_info);
-                n_decoded += 1;
+                if needed {
+                    if !is_baseline {
+                        SecondPassParser::listen_for_events(
+                            entity,
+                            &result,
+                            field,
+                            field_info,
+                            &self.prop_controller,
+                            &self.prop_controller.special_ids,
+                            is_fullpacket,
+                            events_to_emit,
+                        );
+                    }
+                    SecondPassParser::insert_field(entity, result, field_info);
+                    n_decoded += 1;
+                }
                 i += 1;
                 continue;
             }
@@ -1147,14 +1308,17 @@ impl<'a> SecondPassParser<'a> {
         };
         // Insert baselines. The map is taken out of self for the decode (instead of cloning the
         // baseline bytes for every created entity) and put back afterwards.
+        let plan = self.class_decode_plan(cls_id as usize);
         let baselines = std::mem::take(&mut self.baselines);
-        let result = match baselines.get(&cls_id) {
-            Some(baseline_bytes) if self.needed_mode => self.apply_baseline_needed(baseline_bytes, *entity_id, cls_id as usize),
-            Some(baseline_bytes) => {
+        let result = match (baselines.get(&cls_id), plan) {
+            (Some(baseline_bytes), ClassDecodePlan::Needed { obs_mask }) => {
+                self.apply_baseline_needed(baseline_bytes, *entity_id, cls_id as usize, obs_mask)
+            }
+            (Some(baseline_bytes), ClassDecodePlan::Full) => {
                 let mut br = Bitreader::new(baseline_bytes);
                 self.update_entity(&mut br, *entity_id, true, &mut vec![], false)
             }
-            None => Ok(()),
+            (None, _) => Ok(()),
         };
         self.baselines = baselines;
         result
