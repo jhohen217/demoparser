@@ -1721,13 +1721,16 @@ fn rewrite_restore_entity_fields_stage6_with_builder(
                     let mut assigns: Vec<usize> = Vec::with_capacity(edit.scheduled_writes.len());
                     let mut all_assigned = true;
                     for w in &edit.scheduled_writes {
-                        if let Some(k) = chunk_ranges.iter().position(|&(_, _, min_t, max_t)| w.tick >= min_t && w.tick <= max_t) {
-                            assigns.push(k);
-                            chunk_counts[k] += 1;
-                        } else {
-                            all_assigned = false;
-                            break;
+                        let k = chunk_ranges.partition_point(|&(_, _, _, max_t)| max_t < w.tick);
+                        if let Some(&(_, _, min_t, max_t)) = chunk_ranges.get(k) {
+                            if w.tick >= min_t && w.tick <= max_t {
+                                assigns.push(k);
+                                chunk_counts[k] += 1;
+                                continue;
+                            }
                         }
+                        all_assigned = false;
+                        break;
                     }
 
                     if all_assigned {

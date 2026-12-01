@@ -527,6 +527,7 @@ pub fn execute_trim_plans(
     master_file_lock: &Arc<DashMap<PathBuf, Arc<Mutex<()>>>>,
     trim_pool: &rayon::ThreadPool,
     delete_sources: bool,
+    upgrader_ctx: Option<&Arc<demo_writer::upgrader::UpgraderContext>>,
 ) -> Result<()> {
     if delete_sources {
         anyhow::bail!("source cleanup requires the integrated replay-and-catalog import, not trim-only execution");
@@ -539,7 +540,7 @@ pub fn execute_trim_plans(
     // workers may have published clips before a peer fails; those remain retryable artifacts,
     // but the catalog and source-cleanup commit barrier is preserved.
     let outcomes_by_plan = preflight_and_trim_all(plans, trim_pool, |plan| {
-        trim_source_plan(plan, true, true, true, None)
+        trim_source_plan(plan, true, true, true, upgrader_ctx.map(Arc::as_ref))
     })?;
     let grouped_assets = merge_trim_outcomes(plans, outcomes_by_plan)?;
 

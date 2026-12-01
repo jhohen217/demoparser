@@ -1065,7 +1065,7 @@ impl<'a> WriteFilter<'a> {
 
 struct State<'a> {
     non_transmitted: BTreeSet<i32>,
-    entities: BTreeMap<i32, Entity>,
+    entities: ahash::AHashMap<i32, Entity>,
     classes: &'a [Class],
     qf: &'a QfMapper,
     huf: &'a [(u8, u8)],
@@ -1910,7 +1910,10 @@ impl State<'_> {
         let mut previous = -1;
         let mut paths_buf = Vec::new();
         let empty_baseline = BTreeMap::new();
-        for (&id, entity) in &self.entities {
+        let mut entity_ids: Vec<i32> = self.entities.keys().copied().collect();
+        entity_ids.sort_unstable();
+        for id in entity_ids {
+            let entity = &self.entities[&id];
             writer.write_u_bit_var((id - previous - 1) as u32);
             previous = id;
             writer.write_nbits(2, 2);
@@ -2853,7 +2856,7 @@ fn scan_entity_stream_inner(
         classes: &builder.classes,
         qf: &builder.qf,
         huf: &builder.huf,
-        entities: BTreeMap::new(),
+        entities: ahash::AHashMap::new(),
         baselines: BTreeMap::new(),
         baseline_entries: Vec::new(),
         alternate_baselines: BTreeMap::new(),
@@ -4024,7 +4027,7 @@ fn field_schema_type(field: &Field) -> Option<String> {
 /// entity index from producing a stale snapshot.
 fn matching_entity_field_audits<'a>(
     queries: &'a [EntityFieldAuditQuery],
-    entities: &'a BTreeMap<i32, Entity>,
+    entities: &'a ahash::AHashMap<i32, Entity>,
     tick: i32,
     last_entity_message: bool,
 ) -> Vec<(&'a EntityFieldAuditQuery, &'a Entity)> {
@@ -4314,6 +4317,8 @@ pub struct EntityEditor<'a> {
     weapon_timing_switch_seen: bool,
     static_audit_ids: Option<BTreeSet<i32>>,
     pkt_entities_scratch: CsvcMsgPacketEntities,
+    paths_buf: Vec<FieldPath>,
+    scheduled_entity_buf: Vec<ScheduledPacketField>,
     pub stats: EntityEditStats,
 }
 
@@ -4429,7 +4434,7 @@ impl<'a> EntityEditor<'a> {
                 classes: &builder.classes,
                 qf: &builder.qf,
                 huf: &builder.huf,
-                entities: BTreeMap::new(),
+                entities: ahash::AHashMap::new(),
                 baselines: BTreeMap::new(),
                 baseline_entries: Vec::new(),
                 alternate_baselines: BTreeMap::new(),
@@ -4454,6 +4459,8 @@ impl<'a> EntityEditor<'a> {
             weapon_timing_switch_seen: false,
             static_audit_ids,
             pkt_entities_scratch: CsvcMsgPacketEntities::default(),
+            paths_buf: Vec::new(),
+            scheduled_entity_buf: Vec::new(),
             stats: EntityEditStats::default(),
             pose_slots_written: None,
         }
@@ -5484,7 +5491,7 @@ impl<'a> EntityEditor<'a> {
         let has_pvs = msg.has_pvs_vis_bits_deprecated() != 0;
         let mut id = -1;
         let class_bits = (self.state.classes.len() as f32).log2().ceil() as u32;
-        let mut paths_buf = Vec::new();
+        let mut paths_buf = std::mem::take(&mut self.paths_buf);
         for _ in 0..msg.updated_entries() {
             let step = reader.read_u_bit_var()?;
             id += 1 + step as i32;
@@ -5529,6 +5536,7 @@ impl<'a> EntityEditor<'a> {
                 &mut paths_buf,
             )?;
         }
+        self.paths_buf = paths_buf;
         Ok(0)
     }
 
@@ -5656,12 +5664,16 @@ impl<'a> EntityEditor<'a> {
         let updated_entries = msg.updated_entries() as usize;
         let scheduled_count = self.scheduled_by_tick_entity.entity_count(tick);
 
-        let (entries_len, rebuilt, lengths_opt, verify_failed) = {
+        let mut paths_buf_reused = std::mem::take(&mut self.paths_buf);
+        let mut scheduled_entity_buf_reused = std::mem::take(&mut self.scheduled_entity_buf);
+        let mut synthetic_fields = Vec::new();
+        let res = (|| -> Result<(usize, Vec<u8>, Option<Vec<u8>>, bool)> {
             let data = msg.entity_data();
             let mut reader = Bitreader::new(data);
             let mut ser_lengths = SerializedEntityLengths::new(msg);
             let mut id = -1;
-            let mut paths_buf = Vec::new();
+            let paths_buf = &mut paths_buf_reused;
+            let scheduled_for_entity = &mut scheduled_entity_buf_reused;
             let mut entries: Vec<PureScheduledEntry> =
                 Vec::with_capacity(updated_entries + scheduled_count);
 
@@ -5719,7 +5731,7 @@ impl<'a> EntityEditor<'a> {
                             serializer,
                             self.state.qf,
                             self.state.huf,
-                            &mut paths_buf,
+                            paths_buf,
                         )?;
                         self.substituted = true;
                         continue;
@@ -5743,7 +5755,7 @@ impl<'a> EntityEditor<'a> {
                                 serializer,
                                 self.state.qf,
                                 self.state.huf,
-                                &mut paths_buf,
+                                paths_buf,
                             )?;
                             self.substituted = true;
                             continue;
@@ -5751,7 +5763,7 @@ impl<'a> EntityEditor<'a> {
                     }
                 }
 
-                let mut scheduled_for_entity = Vec::new();
+                scheduled_for_entity.clear();
                 for &(_, schedule_index) in self.scheduled_by_tick_entity.indices_for_tick_entity(tick, id) {
                     let scheduled = &self.edit.scheduled_writes[schedule_index];
                     let (allow_create, create_only) =
@@ -5800,7 +5812,7 @@ impl<'a> EntityEditor<'a> {
                         self.state.qf,
                         scheduled,
                         schedule_index,
-                        &mut scheduled_for_entity,
+                        scheduled_for_entity,
                     )?;
                 }
 
@@ -5819,7 +5831,7 @@ impl<'a> EntityEditor<'a> {
                         serializer,
                         self.state.qf,
                         self.state.huf,
-                        &mut paths_buf,
+                        paths_buf,
                     )?;
                     let fields_end = reader.bit_pos();
                     entry.raw_fields_span = Some((fields_start, fields_end));
@@ -5827,11 +5839,11 @@ impl<'a> EntityEditor<'a> {
                     continue;
                 }
 
-                paths_into(&mut reader, self.state.huf, &mut paths_buf)?;
+                paths_into(&mut reader, self.state.huf, paths_buf)?;
                 let mut kept: Vec<(SmallPath, PureFieldBits)> = Vec::with_capacity(
                     paths_buf.len() + scheduled_for_entity.len(),
                 );
-                for fp in &paths_buf {
+                for fp in paths_buf.iter() {
                     let field = find_field(fp, serializer)?;
                     let begin = reader.bit_pos();
                     reader.skip_value(&get_decoder_from_field(field)?, self.state.qf)?;
@@ -5839,8 +5851,7 @@ impl<'a> EntityEditor<'a> {
                     kept.push((SmallPath::from_fp(fp), PureFieldBits::Borrowed(begin, end)));
                 }
 
-                let mut sched_small = scheduled_for_entity;
-                sched_small.sort_by(|a, b| a.1.cmp(&b.1));
+                scheduled_for_entity.sort_by(|a, b| a.1.cmp(&b.1));
                 let check_replace_allowed = |schedule_index: usize, path: &[i32]| -> Result<()> {
                     let allow_create = self
                         .edit
@@ -5869,10 +5880,10 @@ impl<'a> EntityEditor<'a> {
                     Ok(())
                 };
                 if kept.windows(2).all(|w| w[0].0 < w[1].0) {
-                    let mut merged = Vec::with_capacity(kept.len() + sched_small.len());
+                    let mut merged = Vec::with_capacity(kept.len() + scheduled_for_entity.len());
                     let mut prune_targets: Vec<(SmallPath, usize)> = Vec::new();
                     let mut kept_iter = kept.into_iter().peekable();
-                    for (schedule_index, path, bits, vector_len) in sched_small {
+                    for (schedule_index, path, bits, vector_len) in scheduled_for_entity.drain(..) {
                         while let Some(old) = kept_iter.peek() {
                             if old.0 < path {
                                 merged.push(kept_iter.next().unwrap());
@@ -5902,7 +5913,7 @@ impl<'a> EntityEditor<'a> {
                     }
                     kept = merged;
                 } else {
-                    for (schedule_index, path, bits, vector_len) in sched_small {
+                    for (schedule_index, path, bits, vector_len) in scheduled_for_entity.drain(..) {
                         if let Some((_, current_bits)) =
                             kept.iter_mut().find(|(old, _)| *old == path)
                         {
@@ -5957,11 +5968,12 @@ impl<'a> EntityEditor<'a> {
             };
             remaining.sort_unstable();
             let mut synthetic: BTreeMap<i32, PureScheduledEntry> = BTreeMap::new();
-            let mut synthetic_fields = Vec::new();
             for schedule_index in remaining {
                 let scheduled = &self.edit.scheduled_writes[schedule_index];
                 ensure!(
-                    !entries.iter().any(|entry| entry.id == scheduled.entity_id),
+                    entries
+                        .binary_search_by_key(&scheduled.entity_id, |entry| entry.id)
+                        .is_err(),
                     "scheduled write at tick {tick} targets a create/delete entry for entity {}",
                     scheduled.entity_id
                 );
@@ -5980,6 +5992,7 @@ impl<'a> EntityEditor<'a> {
                     "scheduled target entity {} lifetime differs at tick {tick}",
                     scheduled.entity_id
                 );
+                synthetic_fields.clear();
                 Self::scheduled_packet_fields_from(
                     self.state.classes,
                     self.state.qf,
@@ -6015,11 +6028,13 @@ impl<'a> EntityEditor<'a> {
                 self.stats.scheduled_writes += 1;
                 self.substituted = true;
             }
-            entries.extend(synthetic.into_values());
-            entries.sort_by_key(|entry| entry.id);
+            if !synthetic.is_empty() {
+                entries.extend(synthetic.into_values());
+                entries.sort_by_key(|entry| entry.id);
+            }
 
             if !self.substituted {
-                return Ok(0);
+                return Ok((0, Vec::new(), None, false));
             }
 
             let mut writer = BitWriter::with_capacity(data.len() + 256);
@@ -6105,8 +6120,14 @@ impl<'a> EntityEditor<'a> {
                 false
             };
             let lengths_opt = has_serialized_entities.then(|| lengths.finish());
-            (entries.len(), rebuilt, lengths_opt, verify_failed)
-        };
+            Ok((entries.len(), rebuilt, lengths_opt, verify_failed))
+        })();
+        self.paths_buf = paths_buf_reused;
+        self.scheduled_entity_buf = scheduled_entity_buf_reused;
+        let (entries_len, rebuilt, lengths_opt, verify_failed) = res?;
+        if !self.substituted {
+            return Ok(0);
+        }
 
         if verify_failed {
             self.stats.identity_failures += 1;
@@ -7730,7 +7751,7 @@ impl BoundaryBuilder {
         };
         let new_state = || State {
             non_transmitted: BTreeSet::new(),
-            entities: BTreeMap::new(),
+            entities: ahash::AHashMap::new(),
             classes: &self.classes,
             qf: &self.qf,
             huf: &self.huf,
@@ -8005,7 +8026,7 @@ mod tests {
     #[test]
     fn entity_field_audit_includes_unchanged_resident_at_next_packet_tick() {
         let query = audit_query(34, 368, 73, 420);
-        let mut entities = BTreeMap::new();
+        let mut entities = ahash::AHashMap::new();
         entities.insert(368, audit_entity(73, 420));
 
         assert!(matching_entity_field_audits(&[query.clone()], &entities, 34, false).is_empty());
@@ -8018,10 +8039,10 @@ mod tests {
     #[test]
     fn entity_field_audit_rejects_deleted_and_reused_entity_indices() {
         let query = audit_query(34, 368, 73, 420);
-        let entities = BTreeMap::new();
+        let entities = ahash::AHashMap::new();
         assert!(matching_entity_field_audits(&[query.clone()], &entities, 34, true).is_empty());
 
-        let mut entities = BTreeMap::new();
+        let mut entities = ahash::AHashMap::new();
         entities.insert(368, audit_entity(73, 421));
         assert!(matching_entity_field_audits(&[query.clone()], &entities, 34, true).is_empty());
         entities.insert(368, audit_entity(74, 420));
@@ -8031,7 +8052,7 @@ mod tests {
     #[test]
     fn entity_field_audit_reads_values_after_final_packet_updates() {
         let query = audit_query(34, 368, 73, 420);
-        let mut entities = BTreeMap::new();
+        let mut entities = ahash::AHashMap::new();
         let mut current = audit_entity(73, 420);
         current.values.insert(
             SmallPath::from_slice(&[1]),
@@ -8388,7 +8409,7 @@ mod tests {
         let huf = [];
         let mut state = State {
             non_transmitted: BTreeSet::new(),
-            entities: BTreeMap::new(),
+            entities: ahash::AHashMap::new(),
             classes: &classes,
             qf: &qf,
             huf: &huf,
@@ -8572,7 +8593,7 @@ mod tests {
         let huf = [];
         let mut state = State {
             non_transmitted: BTreeSet::new(),
-            entities: BTreeMap::new(),
+            entities: ahash::AHashMap::new(),
             classes: &classes,
             qf: &qf,
             huf: &huf,
@@ -8764,7 +8785,7 @@ mod pass7_smallpath_compact_tests {
             classes: &builder.classes,
             qf: &builder.qf,
             huf: &builder.huf,
-            entities: BTreeMap::new(),
+            entities: ahash::AHashMap::new(),
             baselines: BTreeMap::new(),
             baseline_entries: Vec::new(),
             alternate_baselines: BTreeMap::new(),
@@ -8776,7 +8797,7 @@ mod pass7_smallpath_compact_tests {
             classes: &builder.classes,
             qf: &builder.qf,
             huf: &builder.huf,
-            entities: BTreeMap::new(),
+            entities: ahash::AHashMap::new(),
             baselines: BTreeMap::new(),
             baseline_entries: Vec::new(),
             alternate_baselines: BTreeMap::new(),

@@ -16,7 +16,7 @@ static GLOBAL: mimalloc::MiMalloc = mimalloc::MiMalloc;
 #[derive(Parser, Debug)]
 #[command(
     name = "cs2-demo-upgrade",
-    about = "Self-contained pure-Rust CS2 demo upgrader (13948..14154 -> 14200, plus 14155+ passthrough)",
+    about = "Self-contained pure-Rust CS2 demo upgrader (13948..14154 -> 14201, plus 14155+ passthrough)",
     after_help = "VERIFICATION SUBCOMMAND:\n  cs2-demo-upgrade verify <DEMO> [--roundtrip-limit N]\n      Verify container structure, header/ServerInfo protocol, and bitwriter roundtrip."
 )]
 struct Cli {
@@ -43,7 +43,7 @@ struct Cli {
     /// Directory containing AG2/asset JSON profiles (auto-resolved when omitted).
     #[arg(long)]
     profiles_dir: Option<PathBuf>,
-    /// Genuine protocol 14200 / build 10955 target reference demo (auto-resolved when omitted).
+    /// Genuine protocol 14201 / build 10955 target reference demo (auto-resolved when omitted).
     #[arg(long)]
     target_reference: Option<PathBuf>,
     /// CS2 game root containing csgo/pak01_dir.vpk and csgo/maps/ (auto-resolved when omitted).

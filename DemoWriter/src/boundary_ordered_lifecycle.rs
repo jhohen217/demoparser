@@ -137,7 +137,7 @@ where
         classes: &builder.classes,
         qf: &builder.qf,
         huf: &builder.huf,
-        entities: BTreeMap::new(),
+        entities: ahash::AHashMap::new(),
         baselines: BTreeMap::new(),
         baseline_entries: Vec::new(),
         alternate_baselines: BTreeMap::new(),
@@ -339,7 +339,7 @@ mod tests {
             let classes=[Class{class_id:0,name:"CCSPlayerPawn".into(),serializer:serializer.clone()},
                 Class{class_id:1,name:"unused".into(),serializer}];
             let qf=QfMapper{idx:0,map:Default::default()};let huf=create_huffman_lookup_table().to_vec();
-            let mut state=State{classes:&classes,qf:&qf,huf:&huf,entities:BTreeMap::new(),
+            let mut state=State{classes:&classes,qf:&qf,huf:&huf,entities:ahash::AHashMap::new(),
                 baselines:BTreeMap::new(),baseline_entries:vec![],alternate_baselines:BTreeMap::new(),
                 non_transmitted:BTreeSet::new(),template:None,decoded_class_baselines:ahash::AHashMap::new()};
             let mut cases=vec![(2,914,false),(2,915,true)];

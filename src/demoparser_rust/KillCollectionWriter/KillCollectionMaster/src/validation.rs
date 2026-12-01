@@ -279,10 +279,12 @@ impl CollectionValidator {
             )));
         }
 
-        // Validate killer name
-        if collection.killer_name.contains("[")
-            || collection.killer_name.contains("]")
-            || collection.killer_name.contains(",")
+        // Validate killer name: Steam display names freely contain `[`, `]`, and `,`, so only
+        // reject control characters that cannot safely live in tabular/line-oriented text.
+        if collection
+            .killer_name
+            .chars()
+            .any(|c| matches!(c, '\0' | '\r' | '\n'))
         {
             return Err(ValidationError::CorruptedData(format!(
                 "Killer name contains invalid characters: {}",
@@ -531,7 +533,11 @@ impl CollectionValidator {
     /// Check if a collection is potentially corrupted
     pub fn is_collection_corrupted(&self, collection: &KillCollection) -> bool {
         // Check for obvious corruption patterns
-        if collection.killer_name.contains("[") || collection.killer_name.contains("]") {
+        if collection
+            .killer_name
+            .chars()
+            .any(|c| matches!(c, '\0' | '\r' | '\n'))
+        {
             return true;
         }
 
@@ -673,7 +679,7 @@ mod tests {
     fn test_validate_collection_success() {
         let validator = CollectionValidator::new();
 
-        let mut collection = KillCollection {
+        let collection = KillCollection {
             collection_type: "ACE".to_string(),
             collection_num: 1,
             col_total: 1,
@@ -773,7 +779,7 @@ mod tests {
     fn test_detect_corruption() {
         let validator = CollectionValidator::new();
 
-        let mut collection = KillCollection {
+        let collection = KillCollection {
             collection_type: "ACE".to_string(),
             collection_num: 1,
             col_total: 1,
@@ -783,7 +789,7 @@ mod tests {
             killer_team: "T".to_string(),
             start_kill_tick: 1000,
             end_kill_tick: 2000,
-            killer_name: "TestPlayer[corrupted]".to_string(), // Corrupted name
+            killer_name: "TestPlayer\ncorrupted".to_string(), // Corrupted name
             killer_steamid: "76561198000000000".to_string(),
             demo_name: "test_demo".to_string(),
             demo_path: "".to_string(),
@@ -817,5 +823,62 @@ mod tests {
         };
 
         assert!(validator.is_collection_corrupted(&collection));
+    }
+
+    #[test]
+    fn test_validate_collection_allows_commas_and_brackets_in_killer_name() {
+        let validator = CollectionValidator::new();
+        for name in ["Голова, глаза", "[CLAN] Player, Jr."] {
+            let collection = KillCollection {
+                collection_type: "ACE".to_string(),
+                collection_num: 1,
+                col_total: 1,
+                tick_duration: 1000,
+                map_name: "de_dust2".to_string(),
+                killer_index: 5,
+                killer_team: "T".to_string(),
+                start_kill_tick: 1000,
+                end_kill_tick: 2000,
+                killer_name: name.to_string(),
+                killer_steamid: "76561198000000000".to_string(),
+                demo_name: "test_demo".to_string(),
+                demo_path: "".to_string(),
+                folder: "test".to_string(),
+                killer_radius: 100.0,
+                victims_radius: 200.0,
+                killer_move_distance: 300.0,
+                victim_team: "CT".to_string(),
+                round_start_tick: 500,
+                round_end_tick: 2500,
+                round_freeze_end: 750,
+                round: 5,
+                weapons: vec!["ak47".to_string()],
+                weapons_id: vec!["7".to_string()],
+                kill_ticks: vec![1000],
+                victim_indices: vec![10],
+                kills: Vec::new(),
+                util_thrown: String::new(),
+                parsed: 0,
+                grenade_traj: 0,
+                tag: String::new(),
+                game_version: 0,
+                hits: 0,
+                misses: 0,
+                hit_rate: 0.0,
+                util_thrown_ticks: String::new(),
+                util_land_ticks: String::new(),
+                weapons_damaged: String::new(),
+                weapons_damaged_num_hits: String::new(),
+                weapons_damaged_hits_formatted: String::new(),
+            };
+            assert!(
+                validator.validate_collection(&collection).is_ok(),
+                "expected killer name {name:?} to pass validation"
+            );
+            assert!(
+                !validator.is_collection_corrupted(&collection),
+                "expected killer name {name:?} not to be marked corrupted"
+            );
+        }
     }
 }

@@ -90,18 +90,28 @@ impl BitWriter {
         if bytes.is_empty() {
             return;
         }
+        self.bytes.reserve(bytes.len());
         if self.bit_count == 0 {
             self.bytes.extend_from_slice(bytes);
             return;
         }
         let shift = self.bit_count;
         let keep_shift = 8 - shift;
-        let mut cur = self.current as u8;
-        for &b in bytes {
-            self.bytes.push(cur | (b << shift));
-            cur = b >> keep_shift;
+        let rem_shift = 64 - shift;
+        let mut cur = self.current as u64;
+        let mut chunks = bytes.chunks_exact(8);
+        for chunk in &mut chunks {
+            let word = u64::from_le_bytes(chunk.try_into().unwrap());
+            let combined = cur | (word << shift);
+            self.bytes.extend_from_slice(&combined.to_le_bytes());
+            cur = word >> rem_shift;
         }
-        self.current = cur as u32;
+        let mut cur_u8 = cur as u8;
+        for &b in chunks.remainder() {
+            self.bytes.push(cur_u8 | (b << shift));
+            cur_u8 = b >> keep_shift;
+        }
+        self.current = cur_u8 as u32;
     }
 
     /// Write bits `first..last` (MSB-within-byte-stream LSB-first bit order matching `Bitreader` / `slice_bits`)
@@ -177,6 +187,32 @@ where
     for_each_message_filtered_indexed(data, want, |_, msg_type, payload| f(msg_type, payload))
 }
 
+#[inline]
+pub(crate) fn skip_bits(bitreader: &mut parser::first_pass::read_bits::Bitreader<'_>, bits: usize) {
+    let mut left = bits;
+    while left > 0 {
+        let step = left.min(u32::MAX as usize) as u32;
+        bitreader.skip(step);
+        left -= step as usize;
+    }
+}
+
+#[inline]
+fn skip_bytes(bitreader: &mut parser::first_pass::read_bits::Bitreader<'_>, size: usize) -> anyhow::Result<()> {
+    let remaining = bitreader.bits_remaining().unwrap_or(0);
+    let need_bits = size
+        .checked_mul(8)
+        .ok_or_else(|| anyhow::anyhow!("byte skip length overflows bit count: {size}"))?;
+    anyhow::ensure!(
+        need_bits <= remaining,
+        "truncated packet message: {} bits left, requested {} bytes",
+        remaining,
+        size
+    );
+    skip_bits(bitreader, need_bits);
+    Ok(())
+}
+
 /// Stream a `CDemoPacket.data` blob with original message ordinals, skipping unwanted payloads without allocating.
 pub fn for_each_message_filtered_indexed<W, F>(
     data: &[u8],
@@ -189,7 +225,6 @@ where
 {
     use parser::first_pass::read_bits::Bitreader;
     let mut bitreader = Bitreader::new(data);
-    let mut discard = [0u8; 8192];
     let mut ordinal = 0usize;
     while bitreader.bits_remaining().unwrap_or(0) > 8 {
         let msg_type = bitreader.read_u_bit_var()?;
@@ -198,12 +233,7 @@ where
             let payload = bitreader.read_n_bytes(size)?;
             f(ordinal, msg_type, payload)?;
         } else {
-            let mut left = size;
-            while left > 0 {
-                let chunk = left.min(discard.len());
-                bitreader.read_n_bytes_mut(chunk, &mut discard)?;
-                left -= chunk;
-            }
+            skip_bytes(&mut bitreader, size)?;
         }
         ordinal += 1;
     }
@@ -223,27 +253,19 @@ where
     const SVC_PACKET_ENTITIES: u32 = 55;
     let total_bits = data.len() * 8;
     let mut bitreader = Bitreader::new(data);
-    let mut discard = [0u8; 8192];
-    let mut entity_msgs: Vec<(usize, usize, Vec<u8>)> = Vec::new();
+    let mut entity_msgs: Vec<(usize, usize, usize, usize)> = Vec::new();
     let mut last_end_bit = 0usize;
 
     while bitreader.bits_remaining().unwrap_or(0) > 8 {
         let start_bit = total_bits - bitreader.bits_remaining().unwrap_or(0);
         let msg_type = bitreader.read_u_bit_var()?;
         let size = bitreader.read_varint()? as usize;
+        let payload_start_bit = total_bits - bitreader.bits_remaining().unwrap_or(0);
+        skip_bytes(&mut bitreader, size)?;
+        let end_bit = total_bits - bitreader.bits_remaining().unwrap_or(0);
+        last_end_bit = end_bit;
         if msg_type == SVC_PACKET_ENTITIES {
-            let payload = bitreader.read_n_bytes(size)?;
-            let end_bit = total_bits - bitreader.bits_remaining().unwrap_or(0);
-            last_end_bit = end_bit;
-            entity_msgs.push((start_bit, end_bit, payload));
-        } else {
-            let mut left = size;
-            while left > 0 {
-                let chunk = left.min(discard.len());
-                bitreader.read_n_bytes_mut(chunk, &mut discard)?;
-                left -= chunk;
-            }
-            last_end_bit = total_bits - bitreader.bits_remaining().unwrap_or(0);
+            entity_msgs.push((start_bit, payload_start_bit, size, end_bit));
         }
     }
 
@@ -254,8 +276,15 @@ where
     let count = entity_msgs.len();
     let mut any_changed = false;
     let mut replacements: Vec<Option<Vec<u8>>> = Vec::with_capacity(count);
-    for (idx, (_, _, payload)) in entity_msgs.iter().enumerate() {
-        let rep = on_entity_msg(payload, idx + 1 == count)?;
+    let mut ent_reader = Bitreader::new(data);
+    let mut ent_pos = 0usize;
+    let mut payload_buf = Vec::new();
+    for (idx, &(_, payload_start_bit, size, end_bit)) in entity_msgs.iter().enumerate() {
+        skip_bits(&mut ent_reader, payload_start_bit - ent_pos);
+        payload_buf.resize(size, 0);
+        ent_reader.read_n_bytes_mut(size, &mut payload_buf)?;
+        ent_pos = end_bit;
+        let rep = on_entity_msg(&payload_buf, idx + 1 == count)?;
         if rep.is_some() {
             any_changed = true;
         }
@@ -268,7 +297,7 @@ where
 
     let mut writer = BitWriter::with_capacity(data.len() + 256);
     let mut cursor = 0usize;
-    for ((start_bit, end_bit, _), rep) in entity_msgs.into_iter().zip(replacements) {
+    for ((start_bit, _, _, end_bit), rep) in entity_msgs.into_iter().zip(replacements) {
         if start_bit > cursor {
             writer.write_bit_slice(data, cursor, start_bit);
         }
@@ -310,8 +339,7 @@ where
 
     let total_bits = data.len() * 8;
     let mut bitreader = Bitreader::new(data);
-    let mut discard = [0u8; 8192];
-    let mut entity_msgs: Vec<(usize, usize, Vec<u8>)> = Vec::new();
+    let mut entity_msgs: Vec<(usize, usize, usize, usize)> = Vec::new();
     let mut other_edits: Vec<(usize, usize, u32, Vec<u8>)> = Vec::new();
     let mut net_tick_start: Option<usize> = None;
     let mut first_entity_start: Option<usize> = None;
@@ -328,10 +356,11 @@ where
             if first_entity_start.is_none() {
                 first_entity_start = Some(start_bit);
             }
-            let payload = bitreader.read_n_bytes(size)?;
+            let payload_start_bit = total_bits - bitreader.bits_remaining().unwrap_or(0);
+            skip_bytes(&mut bitreader, size)?;
             let end_bit = total_bits - bitreader.bits_remaining().unwrap_or(0);
             last_end_bit = end_bit;
-            entity_msgs.push((start_bit, end_bit, payload));
+            entity_msgs.push((start_bit, payload_start_bit, size, end_bit));
         } else if want_other(msg_type) {
             let payload = bitreader.read_n_bytes(size)?;
             let end_bit = total_bits - bitreader.bits_remaining().unwrap_or(0);
@@ -340,21 +369,25 @@ where
                 other_edits.push((start_bit, end_bit, msg_type, new_payload));
             }
         } else {
-            let mut left = size;
-            while left > 0 {
-                let chunk = left.min(discard.len());
-                bitreader.read_n_bytes_mut(chunk, &mut discard)?;
-                left -= chunk;
-            }
+            skip_bytes(&mut bitreader, size)?;
             last_end_bit = total_bits - bitreader.bits_remaining().unwrap_or(0);
         }
     }
 
     let ent_count = entity_msgs.len();
     let mut entity_edits: Vec<(usize, usize, u32, Vec<u8>)> = Vec::new();
-    for (idx, (sb, eb, payload)) in entity_msgs.into_iter().enumerate() {
-        if let Some(rep) = on_entity_msg(&payload, idx + 1 == ent_count)? {
-            entity_edits.push((sb, eb, SVC_PACKET_ENTITIES, rep));
+    if ent_count > 0 {
+        let mut ent_reader = Bitreader::new(data);
+        let mut ent_pos = 0usize;
+        let mut payload_buf = Vec::new();
+        for (idx, (sb, payload_start_bit, size, eb)) in entity_msgs.into_iter().enumerate() {
+            skip_bits(&mut ent_reader, payload_start_bit - ent_pos);
+            payload_buf.resize(size, 0);
+            ent_reader.read_n_bytes_mut(size, &mut payload_buf)?;
+            ent_pos = eb;
+            if let Some(rep) = on_entity_msg(&payload_buf, idx + 1 == ent_count)? {
+                entity_edits.push((sb, eb, SVC_PACKET_ENTITIES, rep));
+            }
         }
     }
 

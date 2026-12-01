@@ -53,7 +53,7 @@ pub fn write_packet_inventory_economy_jsonl<W: Write>(demo: &[u8], output: &mut 
     let builder = BoundaryBuilder::new(demo, &idx)?;
     let mut state = State {
         non_transmitted: BTreeSet::new(),
-        entities: BTreeMap::new(),
+        entities: ahash::AHashMap::new(),
         classes: &builder.classes,
         qf: &builder.qf,
         huf: &builder.huf,
@@ -190,7 +190,10 @@ fn snapshot_packet(
 ) -> Result<Value> {
     let mut controllers = Vec::new();
     let mut pawns = Vec::new();
-    for (&entity_id, entity) in &state.entities {
+    let mut sorted_entities: Vec<(i32, &Entity)> =
+        state.entities.iter().map(|(&id, entity)| (id, entity)).collect();
+    sorted_entities.sort_unstable_by_key(|(id, _)| *id);
+    for (entity_id, entity) in sorted_entities {
         let class = builder
             .classes
             .get(entity.class as usize)
@@ -488,7 +491,10 @@ fn matching_controller(state: &State<'_>, builder: &BoundaryBuilder, pawn_id: i3
     let pawn_controller_handle = unique_handle_field(&pawn_fields, "m_hcontroller");
     let pawn_handle = generation_json(pawn_id, pawn.class, PAWN_CLASS, pawn_serial)["full_handle"].as_u64();
     let mut matches = Vec::new();
-    for (&id, entity) in &state.entities {
+    let mut entity_ids: Vec<i32> = state.entities.keys().copied().collect();
+    entity_ids.sort_unstable();
+    for id in entity_ids {
+        let entity = &state.entities[&id];
         let class = &builder.classes[entity.class as usize];
         if class.name != CONTROLLER_CLASS { continue; }
         let fields = selected_fields(entity, class, qf, "controller")?;
@@ -595,9 +601,10 @@ fn update_inventory_history(
     state: &State<'_>, builder: &BoundaryBuilder, frame: &FrameRef,
     prior: &mut BTreeMap<i32, InventorySnapshot>, pending: &mut Vec<Value>,
 ) -> Result<()> {
-    let pawn_ids = state.entities.iter().filter_map(|(id, entity)| {
+    let mut pawn_ids = state.entities.iter().filter_map(|(id, entity)| {
         builder.classes.get(entity.class as usize).filter(|class| class.name == PAWN_CLASS).map(|_| *id)
     }).collect::<Vec<_>>();
+    pawn_ids.sort_unstable();
     let mut next = BTreeMap::new();
     for id in pawn_ids {
         let Some(mut current) = vector_snapshot(state, builder, id)? else { continue; };

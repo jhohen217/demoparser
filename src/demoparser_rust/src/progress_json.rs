@@ -141,7 +141,7 @@ pub fn capabilities() -> String {
             "commands": ["upgrade", "upgrade-catalog"],
             "trim_flag": "--upgrade-trimmed",
             "protocol_cutoff": 14155,
-            "target_protocol": 14200,
+            "target_protocol": demo_writer::upgrader::TARGET_PROTOCOL,
         },
     })
     .to_string()

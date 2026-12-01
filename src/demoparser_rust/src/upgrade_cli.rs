@@ -972,7 +972,7 @@ mod tests {
         let cur_clip = clips.join("m2_r7.dem");
         let miss_clip = clips.join("m3_r1.dem");
         fs::write(&pre_clip, fake_header_demo(14088)).unwrap();
-        fs::write(&cur_clip, fake_header_demo(14200)).unwrap();
+        fs::write(&cur_clip, fake_header_demo(demo_writer::upgrader::TARGET_PROTOCOL)).unwrap();
 
         let db_path = km.join("ACE_July25.duckdb");
         {

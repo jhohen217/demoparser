@@ -639,7 +639,7 @@ impl BoundaryBuilder {
         let mut preserved = self.stateful[..prefix_len].to_vec();
         let mut state = State {
             non_transmitted: BTreeSet::new(),
-            entities: BTreeMap::new(),
+            entities: ahash::AHashMap::new(),
             classes: &self.classes,
             qf: &self.qf,
             huf,
@@ -720,7 +720,7 @@ impl BoundaryBuilder {
         {
             let mut roundtrip = State {
                 non_transmitted: BTreeSet::new(),
-                entities: BTreeMap::new(),
+                entities: ahash::AHashMap::new(),
                 classes: &self.classes,
                 qf: &self.qf,
                 huf,

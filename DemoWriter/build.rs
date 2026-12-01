@@ -52,11 +52,11 @@ fn main() {
     let out_dir_str = env::var("OUT_DIR").unwrap();
     let out_dir = Path::new(&out_dir_str);
 
-    let ref_path = profiles_dir.join("target-reference-14200.dem");
+    let ref_path = profiles_dir.join("target-reference-14201.dem");
     println!("cargo:rerun-if-changed={}", ref_path.display());
-    let ref_raw = fs::read(&ref_path).expect("read target-reference-14200.dem");
+    let ref_raw = fs::read(&ref_path).expect("read target-reference-14201.dem");
     let stripped = strip_reference_demo(&ref_raw);
-    compress_to(out_dir, "target_reference_14200.dem.zst", &stripped);
+    compress_to(out_dir, "target_reference_14201.dem.zst", &stripped);
 
     let json_assets = [
         "task_resource_indices_2000947.json",

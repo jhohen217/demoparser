@@ -6,7 +6,7 @@ use serde::Deserialize;
 use std::collections::BTreeMap;
 
 static TARGET_REF_ZST: &[u8] =
-    include_bytes!(concat!(env!("OUT_DIR"), "/target_reference_14200.dem.zst"));
+    include_bytes!(concat!(env!("OUT_DIR"), "/target_reference_14201.dem.zst"));
 static TASK_RES_ZST: &[u8] = include_bytes!(concat!(
     env!("OUT_DIR"),
     "/task_resource_indices_2000947.json.zst"

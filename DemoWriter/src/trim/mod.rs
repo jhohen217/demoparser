@@ -237,6 +237,7 @@ pub(crate) fn write_verified_prepared(
     )
 }
 
+#[allow(dead_code)]
 pub(crate) fn write_verified_prepared_with_anim(
     demo: &[u8],
     index: &DemoIndex,

@@ -887,10 +887,10 @@ mod tests {
         msg.extend_from_slice(&pb_pack_varint(3, 99));
         let edited = pb_edit_varint(&msg, 1, |old| {
             assert_eq!(old, 42);
-            Ok(14200)
+            Ok(14201)
         })
         .unwrap();
-        assert_eq!(pb_one_varint(&edited, 1).unwrap(), 14200);
+        assert_eq!(pb_one_varint(&edited, 1).unwrap(), 14201);
         assert_eq!(pb_one_bytes(&edited, 2).unwrap(), b"hello");
         assert_eq!(pb_one_varint(&edited, 3).unwrap(), 99);
 

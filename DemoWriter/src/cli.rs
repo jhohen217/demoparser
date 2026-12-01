@@ -400,6 +400,18 @@ struct TrimArgs {
     /// Write one <source>_r<N>.json report per --round-list clip in this directory.
     #[arg(long, requires = "round_list", conflicts_with = "json_report")]
     json_report_directory: Option<PathBuf>,
+    /// Upgrade trimmed clips to the target CS2 protocol.
+    #[arg(long)]
+    upgrade: bool,
+    /// Target protocol reference demo passed to the clip upgrader.
+    #[arg(long, requires = "upgrade")]
+    target_reference: Option<PathBuf>,
+    /// Upgrader profiles directory override.
+    #[arg(long, requires = "upgrade")]
+    profiles_dir: Option<PathBuf>,
+    /// CS2 game root override passed to the clip upgrader.
+    #[arg(long, requires = "upgrade")]
+    game_dir: Option<PathBuf>,
 }
 
 #[derive(Copy, Clone, PartialEq, Eq, ValueEnum)]
@@ -2500,6 +2512,17 @@ fn policies_from_args(args: &TrimArgs) -> Policies {
     }
 }
 
+fn load_trim_upgrader(args: &TrimArgs) -> Result<Option<crate::upgrader::UpgraderContext>> {
+    if !args.upgrade || args.dry_run {
+        return Ok(None);
+    }
+    Ok(Some(crate::upgrader::UpgraderContext::load_with_overrides(
+        args.target_reference.as_deref(),
+        args.profiles_dir.as_deref(),
+        args.game_dir.as_deref(),
+    )?))
+}
+
 #[allow(clippy::too_many_arguments)]
 fn execute_batch_clip(
     boundary: &boundary::BoundaryBuilder,
@@ -2515,6 +2538,7 @@ fn execute_batch_clip(
     dry_run: bool,
     force: bool,
     no_parse_check: bool,
+    upgrader: Option<&crate::upgrader::UpgraderContext>,
     packed_anim: Option<&write::PrePackedAnimFrames>,
 ) -> Result<String> {
     use std::fmt::Write as _;
@@ -2557,7 +2581,7 @@ fn execute_batch_clip(
     }
 
     let started = Instant::now();
-    let outcome = trim::write_verified_prepared_with_anim(
+    let outcome = trim::write_verified_prepared_with_options(
         demo,
         index,
         &prepared,
@@ -2570,6 +2594,7 @@ fn execute_batch_clip(
             sync_output: false,
             ..Default::default()
         },
+        upgrader,
         packed_anim,
     )?;
     let _ = writeln!(
@@ -2679,6 +2704,7 @@ fn cmd_trim_many(args: &TrimArgs, list: &str) -> Result<()> {
     let packed_anim = (!args.dry_run && requested.len() >= 2)
         .then(|| write::PrePackedAnimFrames::build(&demo, &demo_index, policies))
         .flatten();
+    let upgrader = load_trim_upgrader(args)?;
     let source_stem = source_demo_stem(&args.demo)?;
 
     println!("batch             {} distinct round clips", requested.len());
@@ -2706,6 +2732,7 @@ fn cmd_trim_many(args: &TrimArgs, list: &str) -> Result<()> {
                 args.dry_run,
                 args.force,
                 args.no_parse_check,
+                upgrader.as_ref(),
                 packed_anim.as_ref(),
             )
         })
@@ -2884,20 +2911,38 @@ fn cmd_trim(args: &TrimArgs) -> Result<()> {
         );
     }
 
+    let upgrader = load_trim_upgrader(args)?;
     let started = Instant::now();
-    let (bytes, summary) = write::write_prepared_bytes(&demo, &index, &prepared, policies)?;
+    let (mut bytes, mut summary) = write::write_prepared_bytes(&demo, &index, &prepared, policies)?;
     if let Some((st_bytes, st_tick)) = summary.string_tables_info {
         println!(
             "string tables      {} bytes, from the full packet at tick {}",
             st_bytes, st_tick
         );
     }
+    let did_upgrade = if let Some(ctx) = upgrader.as_ref() {
+        let (next_bytes, upgraded) = crate::upgrader::upgrade_clip_bytes(bytes, ctx)?;
+        bytes = next_bytes;
+        if upgraded {
+            summary.output_bytes = bytes.len() as u64;
+        }
+        upgraded
+    } else {
+        false
+    };
     println!(
         "\nwrote             {} in {:.1}s",
         human(summary.output_bytes),
         started.elapsed().as_secs_f64()
     );
-    if summary.output_bytes != estimated {
+    if did_upgrade {
+        println!(
+            "upgraded          protocol {} ({})",
+            crate::upgrader::TARGET_PROTOCOL,
+            human(summary.output_bytes)
+        );
+    }
+    if !did_upgrade && summary.output_bytes != estimated {
         println!(
             "note              estimate was off by {} bytes",
             summary.output_bytes as i64 - estimated as i64
@@ -2912,17 +2957,22 @@ fn cmd_trim(args: &TrimArgs) -> Result<()> {
     let expected_checkpoint_tick = checkpoint_tick - policies.tick_shift(checkpoint_tick);
     let checked = trim::verify::verify_clip_bytes(
         &bytes,
-        Some(expected_checkpoint_tick),
+        (!did_upgrade).then_some(expected_checkpoint_tick),
         !args.no_parse_check,
     )?;
     println!();
     let _ = print_checks(&checked.index);
     println!(
         "  [ok] {:<52} {}",
-        "first DEM_FullPacket in the output is the checkpoint",
-        match checked.first_full_tick {
-            Some(t) => format!("tick {t} (expected {expected_checkpoint_tick})"),
-            None => "no full packet".to_string(),
+        if did_upgrade {
+            "first DEM_FullPacket in the upgraded output"
+        } else {
+            "first DEM_FullPacket in the output is the checkpoint"
+        },
+        match (checked.first_full_tick, did_upgrade) {
+            (Some(t), true) => format!("tick {t}"),
+            (Some(t), false) => format!("tick {t} (expected {expected_checkpoint_tick})"),
+            (None, _) => "no full packet".to_string(),
         }
     );
     if let Some(rounds_visible) = checked.rounds_visible {
@@ -2972,6 +3022,7 @@ fn cmd_trim(args: &TrimArgs) -> Result<()> {
             "playback_frames": summary.playback_frames,
             "playback_time": summary.playback_time,
             "warnings": plan.warnings,
+            "upgraded": did_upgrade,
             "playback_validated": false,
         });
         std::fs::write(report_path, serde_json::to_string_pretty(&report)?)?;
@@ -3131,6 +3182,41 @@ mod trim_cli_tests {
     #[test]
     fn round_list_rejects_non_positive_values() {
         assert!(parse_round_list("1,0,2").is_err());
+    }
+
+    #[test]
+    fn trim_cli_accepts_upgrade_and_requires_upgrade_for_overrides() {
+        let cli = Cli::try_parse_from([
+            "demo-writer",
+            "trim",
+            "in.dem",
+            "--round",
+            "1",
+            "--upgrade",
+            "-o",
+            "out.dem",
+        ])
+        .expect("trim --upgrade should parse");
+        match cli.command {
+            Command::Trim(args) => assert!(args.upgrade),
+            _ => panic!("expected Command::Trim"),
+        }
+
+        let err = Cli::try_parse_from([
+            "demo-writer",
+            "trim",
+            "in.dem",
+            "--round",
+            "1",
+            "--target-reference",
+            "ref.dem",
+            "-o",
+            "out.dem",
+        ]);
+        assert!(
+            err.is_err(),
+            "--target-reference without --upgrade must be rejected"
+        );
     }
 }
 

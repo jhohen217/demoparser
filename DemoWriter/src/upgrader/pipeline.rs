@@ -64,7 +64,7 @@ use std::time::Instant;
 
 pub const MIN_PRE_AG2_PROTOCOL: u32 = 13948;
 pub const AG2_PROTOCOL_CUTOFF: u32 = 14155;
-pub const TARGET_PROTOCOL: u32 = 14200;
+pub const TARGET_PROTOCOL: u32 = 14201;
 const RECEIPT_SCHEMA: &str = "cs2-demo-upgrade-rust.v1.receipt.v1";
 const SUMMARY_SCHEMA: &str = "cs2-demo-upgrade-rust-batch-v1.summary";
 
@@ -432,7 +432,7 @@ fn collect_context_fingerprints(
 impl UpgraderContext {
     pub fn load(target_reference: &Path, profiles_dir: &Path, game_dir: &Path) -> Result<Self> {
         let vpk_path = game_dir.join("csgo/pak01_dir.vpk");
-        let cache_path = upgrader_cache_dir().join("upgrader-context-v3.bin");
+        let cache_path = upgrader_cache_dir().join("upgrader-context-v4.bin");
         let fps = collect_context_fingerprints(target_reference, profiles_dir, &vpk_path);
         if let Some(ref expected_fps) = fps {
             if let Ok(raw) = fs::read(&cache_path) {
@@ -447,7 +447,7 @@ impl UpgraderContext {
         let hdr = read_demo_header(&control)?;
         ensure!(
             hdr.network_protocol == TARGET_PROTOCOL && hdr.build_number == Some(10955),
-            "target reference must be protocol 14200 / build 10955 (got proto={}, build={:?})",
+            "target reference must be protocol 14201 / build 10955 (got proto={}, build={:?})",
             hdr.network_protocol,
             hdr.build_number
         );
@@ -508,7 +508,7 @@ impl UpgraderContext {
         let hdr = read_demo_header(&control)?;
         ensure!(
             hdr.network_protocol == TARGET_PROTOCOL && hdr.build_number == Some(10955),
-            "embedded target reference must be protocol 14200 / build 10955 (got proto={}, build={:?})",
+            "embedded target reference must be protocol 14201 / build 10955 (got proto={}, build={:?})",
             hdr.network_protocol,
             hdr.build_number
         );
@@ -613,9 +613,9 @@ impl UpgraderPaths {
         let target_reference = if let Some(p) = target_override {
             p.to_path_buf()
         } else {
-            let mut candidates = vec![profiles_dir.join("target-reference-14200.dem")];
+            let mut candidates = vec![profiles_dir.join("target-reference-14201.dem")];
             if let Some(dir) = &exe_dir {
-                candidates.push(dir.join("target-reference-14200.dem"));
+                candidates.push(dir.join("target-reference-14201.dem"));
             }
             candidates.push(PathBuf::from(
                 r"D:\demoparser\.scratch\demo-upgrader\knife-clock-evidence-14055-v2\control\source-control.dem",
@@ -623,7 +623,7 @@ impl UpgraderPaths {
             candidates
                 .into_iter()
                 .find(|p| p.is_file())
-                .context("could not locate 14200 target-reference demo (pass --target-reference)")?
+                .context("could not locate 14201 target-reference demo (pass --target-reference)")?
         };
 
         let game_dir = if let Some(p) = game_dir_override {
@@ -1540,12 +1540,12 @@ fn plan_weapon_bodygroups_writes_from_scan(
     if weapon_classes.is_empty() {
         return Ok((Vec::new(), Vec::new()));
     }
-    let wanted_refs: BTreeSet<&str> = weapon_classes.iter().map(String::as_str).collect();
+    let wanted_refs: ahash::AHashSet<&str> = weapon_classes.iter().map(String::as_str).collect();
 
     type Cell = (usize, u32, i32, (i32, u32, u32));
     let mut cells = BTreeMap::<Cell, String>::new();
-    let mut conflicted_ids = HashSet::<(String, i32, u32)>::new();
-    let mut query_groups = HashMap::<(i32, i32), HashSet<(String, i32, u32)>>::new();
+    let mut conflicted_ids = ahash::AHashSet::<(String, i32, u32)>::new();
+    let mut query_groups = ahash::AHashMap::<(i32, i32), ahash::AHashSet<(String, i32, u32)>>::new();
 
     for ev in rec_events {
         if ev.kind != "create" || !wanted_refs.contains(ev.class_name.as_str()) {
@@ -1591,7 +1591,7 @@ fn plan_weapon_bodygroups_writes_from_scan(
     let attach_paths = &schema.attach_paths;
     let _ = WEAPON_FOLLOWER_NAMES;
 
-    let mut values_by_cell = HashMap::<Cell, HashMap<Vec<i32>, String>>::new();
+    let mut values_by_cell = ahash::AHashMap::<Cell, ahash::AHashMap<&[i32], &str>>::new();
     for snap in create_snapshots {
         let r = &snap.field;
         let cell: Cell = (
@@ -1604,21 +1604,21 @@ fn plan_weapon_bodygroups_writes_from_scan(
             values_by_cell
                 .entry(cell)
                 .or_default()
-                .insert(r.field_path.clone(), r.value.clone());
+                .insert(r.field_path.as_slice(), r.value.as_str());
         }
     }
 
     // Build holds lookup from Stage 4 active_holds_fallback
     let holds_by_wpn = build_holds_by_weapon(active_holds);
     let drops_by_wpn = build_drops_by_weapon(active_holds);
-    let mut wpn_class_by_id = HashMap::<(i32, u32), String>::new();
+    let mut wpn_class_by_id = ahash::AHashMap::<(i32, u32), &str>::new();
     for ((_, _, _, actor), cls) in &cells {
-        wpn_class_by_id.insert((actor.0, actor.2), cls.clone());
+        wpn_class_by_id.insert((actor.0, actor.2), cls.as_str());
     }
 
-    let mut actor_by_ent_ser = HashMap::<(i32, u32), (i32, u32, u32)>::new();
-    let mut ordinary_lifecycle_ticks = HashSet::<(i32, i32)>::new();
-    let mut slot_events = HashMap::<i32, Vec<(i32, u32, String)>>::new();
+    let mut actor_by_ent_ser = ahash::AHashMap::<(i32, u32), (i32, u32, u32)>::new();
+    let mut ordinary_lifecycle_ticks = ahash::AHashSet::<(i32, i32)>::new();
+    let mut slot_events = ahash::AHashMap::<i32, Vec<(i32, u32, bool)>>::new();
     for ev in rec_events {
         if ev.kind == "create" {
             actor_by_ent_ser.insert((ev.entity, ev.serial), (ev.entity, ev.class_id, ev.serial));
@@ -1628,16 +1628,16 @@ fn plan_weapon_bodygroups_writes_from_scan(
             slot_events
                 .entry(ev.entity)
                 .or_default()
-                .push((ev.tick, ev.serial, ev.kind.to_string()));
+                .push((ev.tick, ev.serial, ev.kind == "create"));
         }
     }
     for list in slot_events.values_mut() {
-        list.sort_by_key(|r| (r.0, r.2 != "create"));
+        list.sort_by_key(|r| (r.0, !r.2));
     }
 
     let mut create_writes = Vec::new();
-    let mut seen_bg = HashSet::<(i32, (i32, u32, u32))>::new();
-    let mut seen_fl = HashSet::<(i32, (i32, u32, u32))>::new();
+    let mut seen_bg = ahash::AHashSet::<(i32, (i32, u32, u32))>::new();
+    let mut seen_fl = ahash::AHashSet::<(i32, (i32, u32, u32))>::new();
 
     for (&cell, cls) in &cells {
         let (_, _, tick, actor) = cell;
@@ -1684,18 +1684,18 @@ fn plan_weapon_bodygroups_writes_from_scan(
             .get(cls)
             .with_context(|| format!("missing bodygroup vector path for {cls}"))?;
         let existing_set = fmap
-            .get(vp)
-            .is_some_and(|v| v != "<absent/default>");
+            .get(vp.as_slice())
+            .is_some_and(|&v| v != "<absent/default>");
         if existing_set {
             continue;
         }
         let ap = asset_paths
             .get(cls)
             .with_context(|| format!("missing asset field paths for {cls}"))?;
-        let item_def = fmap.get(&ap[0]).and_then(|s| parse_u64_handle_or_default(s));
-        let model_id = fmap.get(&ap[1]).and_then(|s| parse_u64_val(s));
-        let paint_kit = fmap.get(&ap[2]).and_then(|s| parse_i32_val(s));
-        let mesh_mask = fmap.get(&ap[3]).and_then(|s| parse_u64_val(s));
+        let item_def = fmap.get(ap[0].as_slice()).and_then(|s| parse_u64_handle_or_default(s));
+        let model_id = fmap.get(ap[1].as_slice()).and_then(|s| parse_u64_val(s));
+        let paint_kit = fmap.get(ap[2].as_slice()).and_then(|s| parse_i32_val(s));
+        let mesh_mask = fmap.get(ap[3].as_slice()).and_then(|s| parse_u64_val(s));
         let (Some(item_def), Some(model_id), Some(paint_kit), Some(mesh_mask)) =
             (item_def, model_id, paint_kit, mesh_mask)
         else {
@@ -1705,14 +1705,14 @@ fn plan_weapon_bodygroups_writes_from_scan(
             continue;
         }
         let key = (cls.clone(), item_def, model_id, i64::from(paint_kit), mesh_mask);
-        let choices: Vec<i32> = if let Some(cal) = calibration.get(&key) {
-            cal.clone()
+        let choices: &[i32] = if let Some(cal) = calibration.get(&key) {
+            cal.as_slice()
         } else if cls == "CWeaponElite" {
-            vec![0, 0]
+            &[0, 0]
         } else if mesh_mask == 2 {
-            vec![1]
+            &[1]
         } else {
-            vec![0]
+            &[0]
         };
         if seen_bg.insert((tick, actor)) {
             let vp_small = crate::SmallPath::from_slice(vp);
@@ -1746,15 +1746,15 @@ fn plan_weapon_bodygroups_writes_from_scan(
             return None;
         }
         let last = &rows[idx - 1];
-        (last.2 == "create").then_some(last.1)
+        last.2.then_some(last.1)
     };
 
     let mut ordinary_writes = Vec::new();
-    let mut seen_ord_fl = HashSet::<(i32, (i32, u32, u32))>::new();
-    let mut seen_ord_attach = HashSet::<(i32, (i32, u32, u32))>::new();
+    let mut seen_ord_fl = ahash::AHashSet::<(i32, (i32, u32, u32))>::new();
+    let mut seen_ord_attach = ahash::AHashSet::<(i32, (i32, u32, u32))>::new();
     for (&(ent_u32, ser), intervals) in &holds_by_wpn {
         let ent = ent_u32 as i32;
-        let Some(cls) = wpn_class_by_id.get(&(ent, ser)) else { continue };
+        let Some(&cls) = wpn_class_by_id.get(&(ent, ser)) else { continue };
         let (Some(ap), Some(mp)) = (alg_paths.get(cls), mc_paths.get(cls)) else { continue };
         let Some(&actor) = actor_by_ent_ser.get(&(ent, ser)) else { continue };
         let mut edge_ticks = BTreeMap::<i32, bool>::new();
@@ -1810,7 +1810,7 @@ fn plan_weapon_bodygroups_writes_from_scan(
     }
     for (&(ent_u32, ser), drop_intervals) in &drops_by_wpn {
         let ent = ent_u32 as i32;
-        let Some(cls) = wpn_class_by_id.get(&(ent, ser)) else { continue };
+        let Some(&cls) = wpn_class_by_id.get(&(ent, ser)) else { continue };
         let Some(atp) = attach_paths.get(cls) else { continue };
         let Some(&actor) = actor_by_ent_ser.get(&(ent, ser)) else { continue };
         for &[ds, _] in drop_intervals {
@@ -1935,24 +1935,24 @@ fn plan_weapon_gameplay_state_writes(
     drops_by_wpn: &HashMap<(u32, u32), Vec<[i32; 2]>>,
     hold_entries: &[crate::ag2_synth::ActiveHoldEntry],
     weapon_actions: &[WeaponActionEvent],
-    wpn_class_by_id: &HashMap<(i32, u32), String>,
-    actor_by_ent_ser: &HashMap<(i32, u32), (i32, u32, u32)>,
+    wpn_class_by_id: &ahash::AHashMap<(i32, u32), &str>,
+    actor_by_ent_ser: &ahash::AHashMap<(i32, u32), (i32, u32, u32)>,
     anim_state_paths: &HashMap<String, (Vec<i32>, Vec<i32>, Option<Vec<i32>>)>,
     ordinary_ticks: &BTreeSet<i32>,
-    ordinary_lifecycle_ticks: &HashSet<(i32, i32)>,
-    slot_events: &HashMap<i32, Vec<(i32, u32, String)>>,
+    ordinary_lifecycle_ticks: &ahash::AHashSet<(i32, i32)>,
+    slot_events: &ahash::AHashMap<i32, Vec<(i32, u32, bool)>>,
     clock_origin: i32,
     synth_profiles: Option<&SynthProfiles>,
     ordinary_writes: &mut Vec<ScheduledFieldWrite>,
 ) {
-    let mut actions_by_wpn = HashMap::<(u32, u32), Vec<&WeaponActionEvent>>::new();
+    let mut actions_by_wpn = ahash::AHashMap::<(u32, u32), Vec<&WeaponActionEvent>>::new();
     for ev in weapon_actions {
         actions_by_wpn
             .entry((ev.entity, ev.serial))
             .or_default()
             .push(ev);
     }
-    let mut wpn_names = HashMap::<(u32, u32), &str>::new();
+    let mut wpn_names = ahash::AHashMap::<(u32, u32), &str>::new();
     for h in hold_entries {
         if let Some(ref wname) = h.weapon_name {
             wpn_names.insert((h.entity, h.serial), wname.as_str());
@@ -1966,17 +1966,17 @@ fn plan_weapon_gameplay_state_writes(
             return None;
         }
         let last = &rows[idx - 1];
-        (last.2 == "create").then_some(last.1)
+        last.2.then_some(last.1)
     };
 
     let mut all_wpns = BTreeSet::<(u32, u32)>::new();
     all_wpns.extend(holds_by_wpn.keys().copied());
     all_wpns.extend(drops_by_wpn.keys().copied());
 
-    let mut seen_ord_anim = HashSet::<(i32, (i32, u32, u32))>::new();
+    let mut seen_ord_anim = ahash::AHashSet::<(i32, (i32, u32, u32))>::new();
     for (ent_u32, ser) in all_wpns {
         let ent = ent_u32 as i32;
-        let Some(cls) = wpn_class_by_id.get(&(ent, ser)) else { continue };
+        let Some(&cls) = wpn_class_by_id.get(&(ent, ser)) else { continue };
         let Some((st_p, ts_p, dt_opt)) = anim_state_paths.get(cls) else { continue };
         let Some(&actor) = actor_by_ent_ser.get(&(ent, ser)) else { continue };
         let wname_opt = wpn_names.get(&(ent_u32, ser)).copied();
@@ -2203,7 +2203,7 @@ fn plan_weapon_gameplay_state_writes(
         };
 
         let is_tube_shotgun = matches!(
-            cls.as_str(),
+            cls,
             "CWeaponNova" | "CWeaponXM1014" | "CWeaponSawedoff"
         );
         let primary_events: Vec<(i32, PrimaryWpnEvent)> = event_map.into_iter().collect();
@@ -3940,7 +3940,7 @@ mod pass4_tests {
     fn preclosed_anim_tables_match_sequential_skeleton_closure() {
         let base = Path::new(env!("CARGO_MANIFEST_DIR"));
         let pdir = base.join("tools/upgrader/profiles");
-        let tref = pdir.join("target-reference-14200.dem");
+        let tref = pdir.join("target-reference-14201.dem");
         let vpk = Path::new(r"D:\SteamLibrary\steamapps\common\Counter-Strike Global Offensive\game\csgo\pak01_dir.vpk");
         if !tref.is_file() || !vpk.is_file() {
             return;
@@ -3959,7 +3959,7 @@ mod pass4_tests {
     fn upgrader_context_cache_hits_on_second_load() {
         let base = Path::new(env!("CARGO_MANIFEST_DIR"));
         let pdir = base.join("tools/upgrader/profiles");
-        let tref = pdir.join("target-reference-14200.dem");
+        let tref = pdir.join("target-reference-14201.dem");
         let game_dir = Path::new(r"D:\SteamLibrary\steamapps\common\Counter-Strike Global Offensive\game");
         let vpk = game_dir.join("csgo/pak01_dir.vpk");
         if !tref.is_file() || !vpk.is_file() {
@@ -3968,7 +3968,7 @@ mod pass4_tests {
         let fps = collect_context_fingerprints(&tref, &pdir, &vpk);
         assert!(fps.is_some(), "context fingerprints must resolve every profile file");
         let ctx1 = UpgraderContext::load(&tref, &pdir, game_dir).unwrap();
-        let cache_path = upgrader_cache_dir().join("upgrader-context-v3.bin");
+        let cache_path = upgrader_cache_dir().join("upgrader-context-v4.bin");
         assert!(cache_path.is_file(), "expected persistent cache file at {}", cache_path.display());
         let ctx2 = UpgraderContext::load(&tref, &pdir, game_dir).unwrap();
         assert_eq!(ctx1.target_flat, ctx2.target_flat);
@@ -3990,7 +3990,7 @@ mod pass4_tests {
 
         let base = Path::new(env!("CARGO_MANIFEST_DIR"));
         let pdir = base.join("tools/upgrader/profiles");
-        let tref = pdir.join("target-reference-14200.dem");
+        let tref = pdir.join("target-reference-14201.dem");
         let game_dir = Path::new(r"D:\SteamLibrary\steamapps\common\Counter-Strike Global Offensive\game");
         let vpk = game_dir.join("csgo/pak01_dir.vpk");
         if !tref.is_file() || !vpk.is_file() {
