@@ -1,0 +1,1276 @@
+{
+  "schema": "agent-mesh-groups-14200.v1",
+  "total": 80,
+  "entries": [
+    {
+      "path": "agents/models/ctm_diver/ctm_diver_varianta.vmdl",
+      "legacy_path": "characters/models/ctm_diver/ctm_diver_varianta.vmdl",
+      "resource_id": 1190454268213669590,
+      "legacy_resource_id": 6957916979453701559,
+      "has_defuser_group": true,
+      "default_mask": 17,
+      "defuser_mask": 33,
+      "default_choices": [
+        0,
+        0
+      ],
+      "defuser_choices": [
+        0,
+        1
+      ]
+    },
+    {
+      "path": "agents/models/ctm_diver/ctm_diver_variantb.vmdl",
+      "legacy_path": "characters/models/ctm_diver/ctm_diver_variantb.vmdl",
+      "resource_id": 12782869242345617822,
+      "legacy_resource_id": 7023063053424913282,
+      "has_defuser_group": true,
+      "default_mask": 17,
+      "defuser_mask": 33,
+      "default_choices": [
+        0,
+        0
+      ],
+      "defuser_choices": [
+        0,
+        1
+      ]
+    },
+    {
+      "path": "agents/models/ctm_diver/ctm_diver_variantc.vmdl",
+      "legacy_path": "characters/models/ctm_diver/ctm_diver_variantc.vmdl",
+      "resource_id": 9864132131249579493,
+      "legacy_resource_id": 14246266523387197883,
+      "has_defuser_group": true,
+      "default_mask": 17,
+      "defuser_mask": 33,
+      "default_choices": [
+        0,
+        0
+      ],
+      "defuser_choices": [
+        0,
+        1
+      ]
+    },
+    {
+      "path": "agents/models/ctm_fbi/ctm_fbi.vmdl",
+      "legacy_path": "characters/models/ctm_fbi/ctm_fbi.vmdl",
+      "resource_id": 4517672947251956318,
+      "legacy_resource_id": 14346224967095193970,
+      "has_defuser_group": true,
+      "default_mask": 17,
+      "defuser_mask": 33,
+      "default_choices": [
+        0,
+        0
+      ],
+      "defuser_choices": [
+        0,
+        1
+      ]
+    },
+    {
+      "path": "agents/models/ctm_fbi/ctm_fbi_varianta.vmdl",
+      "legacy_path": "characters/models/ctm_fbi/ctm_fbi_varianta.vmdl",
+      "resource_id": 131958853556961433,
+      "legacy_resource_id": 4091939829679322772,
+      "has_defuser_group": true,
+      "default_mask": 17,
+      "defuser_mask": 33,
+      "default_choices": [
+        0,
+        0
+      ],
+      "defuser_choices": [
+        0,
+        1
+      ]
+    },
+    {
+      "path": "agents/models/ctm_fbi/ctm_fbi_variantb.vmdl",
+      "legacy_path": "characters/models/ctm_fbi/ctm_fbi_variantb.vmdl",
+      "resource_id": 9371194797796759017,
+      "legacy_resource_id": 1744368745011665734,
+      "has_defuser_group": true,
+      "default_mask": 5,
+      "defuser_mask": 6,
+      "default_choices": [
+        0,
+        0
+      ],
+      "defuser_choices": [
+        1,
+        0
+      ]
+    },
+    {
+      "path": "agents/models/ctm_fbi/ctm_fbi_variantc.vmdl",
+      "legacy_path": "characters/models/ctm_fbi/ctm_fbi_variantc.vmdl",
+      "resource_id": 15606062980729695381,
+      "legacy_resource_id": 5729486578751477468,
+      "has_defuser_group": true,
+      "default_mask": 17,
+      "defuser_mask": 33,
+      "default_choices": [
+        0,
+        0
+      ],
+      "defuser_choices": [
+        0,
+        1
+      ]
+    },
+    {
+      "path": "agents/models/ctm_fbi/ctm_fbi_variantd.vmdl",
+      "legacy_path": "characters/models/ctm_fbi/ctm_fbi_variantd.vmdl",
+      "resource_id": 17135563953501890990,
+      "legacy_resource_id": 2119076122367290000,
+      "has_defuser_group": true,
+      "default_mask": 17,
+      "defuser_mask": 33,
+      "default_choices": [
+        0,
+        0
+      ],
+      "defuser_choices": [
+        0,
+        1
+      ]
+    },
+    {
+      "path": "agents/models/ctm_fbi/ctm_fbi_variante.vmdl",
+      "legacy_path": "characters/models/ctm_fbi/ctm_fbi_variante.vmdl",
+      "resource_id": 6376611653813301245,
+      "legacy_resource_id": 7868878378899231420,
+      "has_defuser_group": true,
+      "default_mask": 17,
+      "defuser_mask": 33,
+      "default_choices": [
+        0,
+        0
+      ],
+      "defuser_choices": [
+        0,
+        1
+      ]
+    },
+    {
+      "path": "agents/models/ctm_fbi/ctm_fbi_variantf.vmdl",
+      "legacy_path": "characters/models/ctm_fbi/ctm_fbi_variantf.vmdl",
+      "resource_id": 2201458126428094596,
+      "legacy_resource_id": 111917083215320314,
+      "has_defuser_group": true,
+      "default_mask": 17,
+      "defuser_mask": 33,
+      "default_choices": [
+        0,
+        0
+      ],
+      "defuser_choices": [
+        0,
+        1
+      ]
+    },
+    {
+      "path": "agents/models/ctm_fbi/ctm_fbi_variantg.vmdl",
+      "legacy_path": "characters/models/ctm_fbi/ctm_fbi_variantg.vmdl",
+      "resource_id": 1876190643169621800,
+      "legacy_resource_id": 15100302110735077431,
+      "has_defuser_group": true,
+      "default_mask": 17,
+      "defuser_mask": 33,
+      "default_choices": [
+        0,
+        0
+      ],
+      "defuser_choices": [
+        0,
+        1
+      ]
+    },
+    {
+      "path": "agents/models/ctm_fbi/ctm_fbi_varianth.vmdl",
+      "legacy_path": "characters/models/ctm_fbi/ctm_fbi_varianth.vmdl",
+      "resource_id": 1500336289724850763,
+      "legacy_resource_id": 5726840395069084449,
+      "has_defuser_group": true,
+      "default_mask": 17,
+      "defuser_mask": 33,
+      "default_choices": [
+        0,
+        0
+      ],
+      "defuser_choices": [
+        0,
+        1
+      ]
+    },
+    {
+      "path": "agents/models/ctm_gendarmerie/ctm_gendarmerie_varianta.vmdl",
+      "legacy_path": "characters/models/ctm_gendarmerie/ctm_gendarmerie_varianta.vmdl",
+      "resource_id": 4177023974038402144,
+      "legacy_resource_id": 13072352705417107019,
+      "has_defuser_group": true,
+      "default_mask": 17,
+      "defuser_mask": 33,
+      "default_choices": [
+        0,
+        0
+      ],
+      "defuser_choices": [
+        0,
+        1
+      ]
+    },
+    {
+      "path": "agents/models/ctm_gendarmerie/ctm_gendarmerie_variantb.vmdl",
+      "legacy_path": "characters/models/ctm_gendarmerie/ctm_gendarmerie_variantb.vmdl",
+      "resource_id": 16753812663875409831,
+      "legacy_resource_id": 13851352933034703809,
+      "has_defuser_group": true,
+      "default_mask": 17,
+      "defuser_mask": 33,
+      "default_choices": [
+        0,
+        0
+      ],
+      "defuser_choices": [
+        0,
+        1
+      ]
+    },
+    {
+      "path": "agents/models/ctm_gendarmerie/ctm_gendarmerie_variantc.vmdl",
+      "legacy_path": "characters/models/ctm_gendarmerie/ctm_gendarmerie_variantc.vmdl",
+      "resource_id": 5884675359302350796,
+      "legacy_resource_id": 1959796336268271289,
+      "has_defuser_group": true,
+      "default_mask": 17,
+      "defuser_mask": 33,
+      "default_choices": [
+        0,
+        0
+      ],
+      "defuser_choices": [
+        0,
+        1
+      ]
+    },
+    {
+      "path": "agents/models/ctm_gendarmerie/ctm_gendarmerie_variantd.vmdl",
+      "legacy_path": "characters/models/ctm_gendarmerie/ctm_gendarmerie_variantd.vmdl",
+      "resource_id": 11526478884958679185,
+      "legacy_resource_id": 11998096362949629110,
+      "has_defuser_group": true,
+      "default_mask": 17,
+      "defuser_mask": 33,
+      "default_choices": [
+        0,
+        0
+      ],
+      "defuser_choices": [
+        0,
+        1
+      ]
+    },
+    {
+      "path": "agents/models/ctm_gendarmerie/ctm_gendarmerie_variante.vmdl",
+      "legacy_path": "characters/models/ctm_gendarmerie/ctm_gendarmerie_variante.vmdl",
+      "resource_id": 12533416491705178695,
+      "legacy_resource_id": 9198529610412611632,
+      "has_defuser_group": true,
+      "default_mask": 17,
+      "defuser_mask": 33,
+      "default_choices": [
+        0,
+        0
+      ],
+      "defuser_choices": [
+        0,
+        1
+      ]
+    },
+    {
+      "path": "agents/models/ctm_sas/ctm_sas.vmdl",
+      "legacy_path": "characters/models/ctm_sas/ctm_sas.vmdl",
+      "resource_id": 16117112829760262417,
+      "legacy_resource_id": 10254416614829638596,
+      "has_defuser_group": true,
+      "default_mask": 5,
+      "defuser_mask": 6,
+      "default_choices": [
+        0,
+        0
+      ],
+      "defuser_choices": [
+        1,
+        0
+      ]
+    },
+    {
+      "path": "agents/models/ctm_sas/ctm_sas_variantf.vmdl",
+      "legacy_path": "characters/models/ctm_sas/ctm_sas_variantf.vmdl",
+      "resource_id": 7241936778636573488,
+      "legacy_resource_id": 12638510935469189425,
+      "has_defuser_group": true,
+      "default_mask": 5,
+      "defuser_mask": 6,
+      "default_choices": [
+        0,
+        0
+      ],
+      "defuser_choices": [
+        1,
+        0
+      ]
+    },
+    {
+      "path": "agents/models/ctm_sas/ctm_sas_variantg.vmdl",
+      "legacy_path": "characters/models/ctm_sas/ctm_sas_variantg.vmdl",
+      "resource_id": 14753508854250815440,
+      "legacy_resource_id": 14824539931090126986,
+      "has_defuser_group": true,
+      "default_mask": 5,
+      "defuser_mask": 6,
+      "default_choices": [
+        0,
+        0
+      ],
+      "defuser_choices": [
+        1,
+        0
+      ]
+    },
+    {
+      "path": "agents/models/ctm_st6/ctm_st6_variante.vmdl",
+      "legacy_path": "characters/models/ctm_st6/ctm_st6_variante.vmdl",
+      "resource_id": 8117609774355039856,
+      "legacy_resource_id": 14410295589336184993,
+      "has_defuser_group": true,
+      "default_mask": 17,
+      "defuser_mask": 33,
+      "default_choices": [
+        0,
+        0
+      ],
+      "defuser_choices": [
+        0,
+        1
+      ]
+    },
+    {
+      "path": "agents/models/ctm_st6/ctm_st6_variantg.vmdl",
+      "legacy_path": "characters/models/ctm_st6/ctm_st6_variantg.vmdl",
+      "resource_id": 6880129965739237498,
+      "legacy_resource_id": 2559669670759395477,
+      "has_defuser_group": true,
+      "default_mask": 17,
+      "defuser_mask": 33,
+      "default_choices": [
+        0,
+        0
+      ],
+      "defuser_choices": [
+        0,
+        1
+      ]
+    },
+    {
+      "path": "agents/models/ctm_st6/ctm_st6_varianti.vmdl",
+      "legacy_path": "characters/models/ctm_st6/ctm_st6_varianti.vmdl",
+      "resource_id": 16542283219178245820,
+      "legacy_resource_id": 5086635589809082608,
+      "has_defuser_group": true,
+      "default_mask": 17,
+      "defuser_mask": 33,
+      "default_choices": [
+        0,
+        0
+      ],
+      "defuser_choices": [
+        0,
+        1
+      ]
+    },
+    {
+      "path": "agents/models/ctm_st6/ctm_st6_variantj.vmdl",
+      "legacy_path": "characters/models/ctm_st6/ctm_st6_variantj.vmdl",
+      "resource_id": 15354239084090090734,
+      "legacy_resource_id": 4602617356190662825,
+      "has_defuser_group": true,
+      "default_mask": 17,
+      "defuser_mask": 33,
+      "default_choices": [
+        0,
+        0
+      ],
+      "defuser_choices": [
+        0,
+        1
+      ]
+    },
+    {
+      "path": "agents/models/ctm_st6/ctm_st6_variantk.vmdl",
+      "legacy_path": "characters/models/ctm_st6/ctm_st6_variantk.vmdl",
+      "resource_id": 5023978564438652431,
+      "legacy_resource_id": 14560282402348494378,
+      "has_defuser_group": true,
+      "default_mask": 17,
+      "defuser_mask": 33,
+      "default_choices": [
+        0,
+        0
+      ],
+      "defuser_choices": [
+        0,
+        1
+      ]
+    },
+    {
+      "path": "agents/models/ctm_st6/ctm_st6_variantl.vmdl",
+      "legacy_path": "characters/models/ctm_st6/ctm_st6_variantl.vmdl",
+      "resource_id": 12955377939499662118,
+      "legacy_resource_id": 17669367161353428177,
+      "has_defuser_group": true,
+      "default_mask": 17,
+      "defuser_mask": 33,
+      "default_choices": [
+        0,
+        0
+      ],
+      "defuser_choices": [
+        0,
+        1
+      ]
+    },
+    {
+      "path": "agents/models/ctm_st6/ctm_st6_variantm.vmdl",
+      "legacy_path": "characters/models/ctm_st6/ctm_st6_variantm.vmdl",
+      "resource_id": 16586344303373101554,
+      "legacy_resource_id": 7893412899664001532,
+      "has_defuser_group": true,
+      "default_mask": 17,
+      "defuser_mask": 33,
+      "default_choices": [
+        0,
+        0
+      ],
+      "defuser_choices": [
+        0,
+        1
+      ]
+    },
+    {
+      "path": "agents/models/ctm_st6/ctm_st6_variantn.vmdl",
+      "legacy_path": "characters/models/ctm_st6/ctm_st6_variantn.vmdl",
+      "resource_id": 9622213515731563703,
+      "legacy_resource_id": 9840332119631214635,
+      "has_defuser_group": true,
+      "default_mask": 17,
+      "defuser_mask": 33,
+      "default_choices": [
+        0,
+        0
+      ],
+      "defuser_choices": [
+        0,
+        1
+      ]
+    },
+    {
+      "path": "agents/models/ctm_swat/ctm_swat_variante.vmdl",
+      "legacy_path": "characters/models/ctm_swat/ctm_swat_variante.vmdl",
+      "resource_id": 9608533003562146186,
+      "legacy_resource_id": 670869453948795610,
+      "has_defuser_group": true,
+      "default_mask": 5,
+      "defuser_mask": 6,
+      "default_choices": [
+        0,
+        0
+      ],
+      "defuser_choices": [
+        1,
+        0
+      ]
+    },
+    {
+      "path": "agents/models/ctm_swat/ctm_swat_variantf.vmdl",
+      "legacy_path": "characters/models/ctm_swat/ctm_swat_variantf.vmdl",
+      "resource_id": 322458755900320387,
+      "legacy_resource_id": 7221987752499447018,
+      "has_defuser_group": true,
+      "default_mask": 5,
+      "defuser_mask": 6,
+      "default_choices": [
+        0,
+        0
+      ],
+      "defuser_choices": [
+        1,
+        0
+      ]
+    },
+    {
+      "path": "agents/models/ctm_swat/ctm_swat_variantg.vmdl",
+      "legacy_path": "characters/models/ctm_swat/ctm_swat_variantg.vmdl",
+      "resource_id": 4953070120113215445,
+      "legacy_resource_id": 10958999359086850320,
+      "has_defuser_group": true,
+      "default_mask": 5,
+      "defuser_mask": 6,
+      "default_choices": [
+        0,
+        0
+      ],
+      "defuser_choices": [
+        1,
+        0
+      ]
+    },
+    {
+      "path": "agents/models/ctm_swat/ctm_swat_varianth.vmdl",
+      "legacy_path": "characters/models/ctm_swat/ctm_swat_varianth.vmdl",
+      "resource_id": 14350278503212469205,
+      "legacy_resource_id": 14326393862096476278,
+      "has_defuser_group": true,
+      "default_mask": 5,
+      "defuser_mask": 6,
+      "default_choices": [
+        0,
+        0
+      ],
+      "defuser_choices": [
+        1,
+        0
+      ]
+    },
+    {
+      "path": "agents/models/ctm_swat/ctm_swat_varianti.vmdl",
+      "legacy_path": "characters/models/ctm_swat/ctm_swat_varianti.vmdl",
+      "resource_id": 15106075553091308945,
+      "legacy_resource_id": 14293017480807849187,
+      "has_defuser_group": true,
+      "default_mask": 5,
+      "defuser_mask": 6,
+      "default_choices": [
+        0,
+        0
+      ],
+      "defuser_choices": [
+        1,
+        0
+      ]
+    },
+    {
+      "path": "agents/models/ctm_swat/ctm_swat_variantj.vmdl",
+      "legacy_path": "characters/models/ctm_swat/ctm_swat_variantj.vmdl",
+      "resource_id": 3056194931682621840,
+      "legacy_resource_id": 12123135483523006137,
+      "has_defuser_group": true,
+      "default_mask": 5,
+      "defuser_mask": 6,
+      "default_choices": [
+        0,
+        0
+      ],
+      "defuser_choices": [
+        1,
+        0
+      ]
+    },
+    {
+      "path": "agents/models/ctm_swat/ctm_swat_variantk.vmdl",
+      "legacy_path": "characters/models/ctm_swat/ctm_swat_variantk.vmdl",
+      "resource_id": 5919236575141888243,
+      "legacy_resource_id": 148966432960615165,
+      "has_defuser_group": true,
+      "default_mask": 5,
+      "defuser_mask": 6,
+      "default_choices": [
+        0,
+        0
+      ],
+      "defuser_choices": [
+        1,
+        0
+      ]
+    },
+    {
+      "path": "agents/models/tm_balkan/tm_balkan_variantf.vmdl",
+      "legacy_path": "characters/models/tm_balkan/tm_balkan_variantf.vmdl",
+      "resource_id": 4246417740047026488,
+      "legacy_resource_id": 3552476820280740606,
+      "has_defuser_group": false,
+      "default_mask": 1,
+      "defuser_mask": 1,
+      "default_choices": [
+        0
+      ],
+      "defuser_choices": [
+        0
+      ]
+    },
+    {
+      "path": "agents/models/tm_balkan/tm_balkan_variantg.vmdl",
+      "legacy_path": "characters/models/tm_balkan/tm_balkan_variantg.vmdl",
+      "resource_id": 8272695439148336428,
+      "legacy_resource_id": 3439262876467226425,
+      "has_defuser_group": false,
+      "default_mask": 1,
+      "defuser_mask": 1,
+      "default_choices": [
+        0
+      ],
+      "defuser_choices": [
+        0
+      ]
+    },
+    {
+      "path": "agents/models/tm_balkan/tm_balkan_varianth.vmdl",
+      "legacy_path": "characters/models/tm_balkan/tm_balkan_varianth.vmdl",
+      "resource_id": 11174117314181386211,
+      "legacy_resource_id": 13520521166094585163,
+      "has_defuser_group": false,
+      "default_mask": 1,
+      "defuser_mask": 1,
+      "default_choices": [
+        0
+      ],
+      "defuser_choices": [
+        0
+      ]
+    },
+    {
+      "path": "agents/models/tm_balkan/tm_balkan_varianti.vmdl",
+      "legacy_path": "characters/models/tm_balkan/tm_balkan_varianti.vmdl",
+      "resource_id": 13145628072518384965,
+      "legacy_resource_id": 2168423491472568700,
+      "has_defuser_group": false,
+      "default_mask": 1,
+      "defuser_mask": 1,
+      "default_choices": [
+        0
+      ],
+      "defuser_choices": [
+        0
+      ]
+    },
+    {
+      "path": "agents/models/tm_balkan/tm_balkan_variantj.vmdl",
+      "legacy_path": "characters/models/tm_balkan/tm_balkan_variantj.vmdl",
+      "resource_id": 2520574896860248239,
+      "legacy_resource_id": 17482551087063534638,
+      "has_defuser_group": false,
+      "default_mask": 1,
+      "defuser_mask": 1,
+      "default_choices": [
+        0
+      ],
+      "defuser_choices": [
+        0
+      ]
+    },
+    {
+      "path": "agents/models/tm_balkan/tm_balkan_variantk.vmdl",
+      "legacy_path": "characters/models/tm_balkan/tm_balkan_variantk.vmdl",
+      "resource_id": 14289346543513515371,
+      "legacy_resource_id": 5928166620185981325,
+      "has_defuser_group": false,
+      "default_mask": 1,
+      "defuser_mask": 1,
+      "default_choices": [
+        0
+      ],
+      "defuser_choices": [
+        0
+      ]
+    },
+    {
+      "path": "agents/models/tm_balkan/tm_balkan_variantl.vmdl",
+      "legacy_path": "characters/models/tm_balkan/tm_balkan_variantl.vmdl",
+      "resource_id": 16123760255001822969,
+      "legacy_resource_id": 578758441136035758,
+      "has_defuser_group": false,
+      "default_mask": 1,
+      "defuser_mask": 1,
+      "default_choices": [
+        0
+      ],
+      "defuser_choices": [
+        0
+      ]
+    },
+    {
+      "path": "agents/models/tm_jungle_raider/tm_jungle_raider_varianta.vmdl",
+      "legacy_path": "characters/models/tm_jungle_raider/tm_jungle_raider_varianta.vmdl",
+      "resource_id": 3110946301968584487,
+      "legacy_resource_id": 17897344781593732271,
+      "has_defuser_group": false,
+      "default_mask": 1,
+      "defuser_mask": 1,
+      "default_choices": [
+        0
+      ],
+      "defuser_choices": [
+        0
+      ]
+    },
+    {
+      "path": "agents/models/tm_jungle_raider/tm_jungle_raider_variantb.vmdl",
+      "legacy_path": "characters/models/tm_jungle_raider/tm_jungle_raider_variantb.vmdl",
+      "resource_id": 5827275297715277201,
+      "legacy_resource_id": 2402969645405811803,
+      "has_defuser_group": false,
+      "default_mask": 1,
+      "defuser_mask": 1,
+      "default_choices": [
+        0
+      ],
+      "defuser_choices": [
+        0
+      ]
+    },
+    {
+      "path": "agents/models/tm_jungle_raider/tm_jungle_raider_variantb2.vmdl",
+      "legacy_path": "characters/models/tm_jungle_raider/tm_jungle_raider_variantb2.vmdl",
+      "resource_id": 10538757692644158429,
+      "legacy_resource_id": 1716060645778216203,
+      "has_defuser_group": false,
+      "default_mask": 1,
+      "defuser_mask": 1,
+      "default_choices": [
+        0
+      ],
+      "defuser_choices": [
+        0
+      ]
+    },
+    {
+      "path": "agents/models/tm_jungle_raider/tm_jungle_raider_variantc.vmdl",
+      "legacy_path": "characters/models/tm_jungle_raider/tm_jungle_raider_variantc.vmdl",
+      "resource_id": 18124542041261090390,
+      "legacy_resource_id": 7908893281403255868,
+      "has_defuser_group": false,
+      "default_mask": 1,
+      "defuser_mask": 1,
+      "default_choices": [
+        0
+      ],
+      "defuser_choices": [
+        0
+      ]
+    },
+    {
+      "path": "agents/models/tm_jungle_raider/tm_jungle_raider_variantd.vmdl",
+      "legacy_path": "characters/models/tm_jungle_raider/tm_jungle_raider_variantd.vmdl",
+      "resource_id": 17466681405965767944,
+      "legacy_resource_id": 16282193499845972531,
+      "has_defuser_group": false,
+      "default_mask": 1,
+      "defuser_mask": 1,
+      "default_choices": [
+        0
+      ],
+      "defuser_choices": [
+        0
+      ]
+    },
+    {
+      "path": "agents/models/tm_jungle_raider/tm_jungle_raider_variante.vmdl",
+      "legacy_path": "characters/models/tm_jungle_raider/tm_jungle_raider_variante.vmdl",
+      "resource_id": 8633538482231954764,
+      "legacy_resource_id": 13938003030254047194,
+      "has_defuser_group": false,
+      "default_mask": 1,
+      "defuser_mask": 1,
+      "default_choices": [
+        0
+      ],
+      "defuser_choices": [
+        0
+      ]
+    },
+    {
+      "path": "agents/models/tm_jungle_raider/tm_jungle_raider_variantf.vmdl",
+      "legacy_path": "characters/models/tm_jungle_raider/tm_jungle_raider_variantf.vmdl",
+      "resource_id": 5387820207166551393,
+      "legacy_resource_id": 7441963317342373135,
+      "has_defuser_group": false,
+      "default_mask": 1,
+      "defuser_mask": 1,
+      "default_choices": [
+        0
+      ],
+      "defuser_choices": [
+        0
+      ]
+    },
+    {
+      "path": "agents/models/tm_jungle_raider/tm_jungle_raider_variantf2.vmdl",
+      "legacy_path": "characters/models/tm_jungle_raider/tm_jungle_raider_variantf2.vmdl",
+      "resource_id": 6403896788144909848,
+      "legacy_resource_id": 3311584759902876727,
+      "has_defuser_group": false,
+      "default_mask": 1,
+      "defuser_mask": 1,
+      "default_choices": [
+        0
+      ],
+      "defuser_choices": [
+        0
+      ]
+    },
+    {
+      "path": "agents/models/tm_leet/tm_leet_varianta.vmdl",
+      "legacy_path": "characters/models/tm_leet/tm_leet_varianta.vmdl",
+      "resource_id": 15382418987603455634,
+      "legacy_resource_id": 11412699556247343045,
+      "has_defuser_group": false,
+      "default_mask": 1,
+      "defuser_mask": 1,
+      "default_choices": [
+        0
+      ],
+      "defuser_choices": [
+        0
+      ]
+    },
+    {
+      "path": "agents/models/tm_leet/tm_leet_variantb.vmdl",
+      "legacy_path": "characters/models/tm_leet/tm_leet_variantb.vmdl",
+      "resource_id": 5804151271909428377,
+      "legacy_resource_id": 10526425300992366011,
+      "has_defuser_group": false,
+      "default_mask": 1,
+      "defuser_mask": 1,
+      "default_choices": [
+        0
+      ],
+      "defuser_choices": [
+        0
+      ]
+    },
+    {
+      "path": "agents/models/tm_leet/tm_leet_variantc.vmdl",
+      "legacy_path": "characters/models/tm_leet/tm_leet_variantc.vmdl",
+      "resource_id": 5605306084856575393,
+      "legacy_resource_id": 12549567483825890805,
+      "has_defuser_group": false,
+      "default_mask": 1,
+      "defuser_mask": 1,
+      "default_choices": [
+        0
+      ],
+      "defuser_choices": [
+        0
+      ]
+    },
+    {
+      "path": "agents/models/tm_leet/tm_leet_variantd.vmdl",
+      "legacy_path": "characters/models/tm_leet/tm_leet_variantd.vmdl",
+      "resource_id": 11778172625958407801,
+      "legacy_resource_id": 4482629536144215792,
+      "has_defuser_group": false,
+      "default_mask": 1,
+      "defuser_mask": 1,
+      "default_choices": [
+        0
+      ],
+      "defuser_choices": [
+        0
+      ]
+    },
+    {
+      "path": "agents/models/tm_leet/tm_leet_variante.vmdl",
+      "legacy_path": "characters/models/tm_leet/tm_leet_variante.vmdl",
+      "resource_id": 1010225748163419570,
+      "legacy_resource_id": 5427108620044804472,
+      "has_defuser_group": false,
+      "default_mask": 1,
+      "defuser_mask": 1,
+      "default_choices": [
+        0
+      ],
+      "defuser_choices": [
+        0
+      ]
+    },
+    {
+      "path": "agents/models/tm_leet/tm_leet_variantf.vmdl",
+      "legacy_path": "characters/models/tm_leet/tm_leet_variantf.vmdl",
+      "resource_id": 16256812616246238388,
+      "legacy_resource_id": 11771901399856344252,
+      "has_defuser_group": false,
+      "default_mask": 1,
+      "defuser_mask": 1,
+      "default_choices": [
+        0
+      ],
+      "defuser_choices": [
+        0
+      ]
+    },
+    {
+      "path": "agents/models/tm_leet/tm_leet_variantg.vmdl",
+      "legacy_path": "characters/models/tm_leet/tm_leet_variantg.vmdl",
+      "resource_id": 337481871942361886,
+      "legacy_resource_id": 11120152547524589856,
+      "has_defuser_group": false,
+      "default_mask": 1,
+      "defuser_mask": 1,
+      "default_choices": [
+        0
+      ],
+      "defuser_choices": [
+        0
+      ]
+    },
+    {
+      "path": "agents/models/tm_leet/tm_leet_varianth.vmdl",
+      "legacy_path": "characters/models/tm_leet/tm_leet_varianth.vmdl",
+      "resource_id": 9511707204561535575,
+      "legacy_resource_id": 15257139815546033565,
+      "has_defuser_group": false,
+      "default_mask": 1,
+      "defuser_mask": 1,
+      "default_choices": [
+        0
+      ],
+      "defuser_choices": [
+        0
+      ]
+    },
+    {
+      "path": "agents/models/tm_leet/tm_leet_varianti.vmdl",
+      "legacy_path": "characters/models/tm_leet/tm_leet_varianti.vmdl",
+      "resource_id": 5516856362800080580,
+      "legacy_resource_id": 3789314977973626738,
+      "has_defuser_group": false,
+      "default_mask": 1,
+      "defuser_mask": 1,
+      "default_choices": [
+        0
+      ],
+      "defuser_choices": [
+        0
+      ]
+    },
+    {
+      "path": "agents/models/tm_leet/tm_leet_variantj.vmdl",
+      "legacy_path": "characters/models/tm_leet/tm_leet_variantj.vmdl",
+      "resource_id": 17943531955882282213,
+      "legacy_resource_id": 6946523977099063523,
+      "has_defuser_group": false,
+      "default_mask": 1,
+      "defuser_mask": 1,
+      "default_choices": [
+        0
+      ],
+      "defuser_choices": [
+        0
+      ]
+    },
+    {
+      "path": "agents/models/tm_leet/tm_leet_variantk.vmdl",
+      "legacy_path": "characters/models/tm_leet/tm_leet_variantk.vmdl",
+      "resource_id": 6697964783647383781,
+      "legacy_resource_id": 5308140657112330865,
+      "has_defuser_group": false,
+      "default_mask": 1,
+      "defuser_mask": 1,
+      "default_choices": [
+        0
+      ],
+      "defuser_choices": [
+        0
+      ]
+    },
+    {
+      "path": "agents/models/tm_phoenix/tm_phoenix.vmdl",
+      "legacy_path": "characters/models/tm_phoenix/tm_phoenix.vmdl",
+      "resource_id": 14379379687539722497,
+      "legacy_resource_id": 13181005211767972979,
+      "has_defuser_group": false,
+      "default_mask": 1,
+      "defuser_mask": 1,
+      "default_choices": [
+        0
+      ],
+      "defuser_choices": [
+        0
+      ]
+    },
+    {
+      "path": "agents/models/tm_phoenix/tm_phoenix_varianta.vmdl",
+      "legacy_path": "characters/models/tm_phoenix/tm_phoenix_varianta.vmdl",
+      "resource_id": 13952256758490174265,
+      "legacy_resource_id": 17279724451834779938,
+      "has_defuser_group": false,
+      "default_mask": 1,
+      "defuser_mask": 1,
+      "default_choices": [
+        0
+      ],
+      "defuser_choices": [
+        0
+      ]
+    },
+    {
+      "path": "agents/models/tm_phoenix/tm_phoenix_variantb.vmdl",
+      "legacy_path": "characters/models/tm_phoenix/tm_phoenix_variantb.vmdl",
+      "resource_id": 11099199379346836000,
+      "legacy_resource_id": 2378159047042737335,
+      "has_defuser_group": false,
+      "default_mask": 1,
+      "defuser_mask": 1,
+      "default_choices": [
+        0
+      ],
+      "defuser_choices": [
+        0
+      ]
+    },
+    {
+      "path": "agents/models/tm_phoenix/tm_phoenix_variantc.vmdl",
+      "legacy_path": "characters/models/tm_phoenix/tm_phoenix_variantc.vmdl",
+      "resource_id": 4995830595033507823,
+      "legacy_resource_id": 6511067073538119874,
+      "has_defuser_group": false,
+      "default_mask": 1,
+      "defuser_mask": 1,
+      "default_choices": [
+        0
+      ],
+      "defuser_choices": [
+        0
+      ]
+    },
+    {
+      "path": "agents/models/tm_phoenix/tm_phoenix_variantd.vmdl",
+      "legacy_path": "characters/models/tm_phoenix/tm_phoenix_variantd.vmdl",
+      "resource_id": 9488490810201681626,
+      "legacy_resource_id": 3287811791069380286,
+      "has_defuser_group": false,
+      "default_mask": 1,
+      "defuser_mask": 1,
+      "default_choices": [
+        0
+      ],
+      "defuser_choices": [
+        0
+      ]
+    },
+    {
+      "path": "agents/models/tm_phoenix/tm_phoenix_variantf.vmdl",
+      "legacy_path": "characters/models/tm_phoenix/tm_phoenix_variantf.vmdl",
+      "resource_id": 81155850927479341,
+      "legacy_resource_id": 16839321023952656928,
+      "has_defuser_group": false,
+      "default_mask": 1,
+      "defuser_mask": 1,
+      "default_choices": [
+        0
+      ],
+      "defuser_choices": [
+        0
+      ]
+    },
+    {
+      "path": "agents/models/tm_phoenix/tm_phoenix_variantg.vmdl",
+      "legacy_path": "characters/models/tm_phoenix/tm_phoenix_variantg.vmdl",
+      "resource_id": 9741585362745414934,
+      "legacy_resource_id": 5223197719589576609,
+      "has_defuser_group": false,
+      "default_mask": 1,
+      "defuser_mask": 1,
+      "default_choices": [
+        0
+      ],
+      "defuser_choices": [
+        0
+      ]
+    },
+    {
+      "path": "agents/models/tm_phoenix/tm_phoenix_varianth.vmdl",
+      "legacy_path": "characters/models/tm_phoenix/tm_phoenix_varianth.vmdl",
+      "resource_id": 5080119360336984736,
+      "legacy_resource_id": 317398394668942518,
+      "has_defuser_group": false,
+      "default_mask": 1,
+      "defuser_mask": 1,
+      "default_choices": [
+        0
+      ],
+      "defuser_choices": [
+        0
+      ]
+    },
+    {
+      "path": "agents/models/tm_phoenix/tm_phoenix_varianti.vmdl",
+      "legacy_path": "characters/models/tm_phoenix/tm_phoenix_varianti.vmdl",
+      "resource_id": 12756237842556322248,
+      "legacy_resource_id": 2404896119380308216,
+      "has_defuser_group": false,
+      "default_mask": 1,
+      "defuser_mask": 1,
+      "default_choices": [
+        0
+      ],
+      "defuser_choices": [
+        0
+      ]
+    },
+    {
+      "path": "agents/models/tm_professional/tm_professional_varf.vmdl",
+      "legacy_path": "characters/models/tm_professional/tm_professional_varf.vmdl",
+      "resource_id": 3286219311813047353,
+      "legacy_resource_id": 12151858614429773049,
+      "has_defuser_group": false,
+      "default_mask": 1,
+      "defuser_mask": 1,
+      "default_choices": [
+        0
+      ],
+      "defuser_choices": [
+        0
+      ]
+    },
+    {
+      "path": "agents/models/tm_professional/tm_professional_varf1.vmdl",
+      "legacy_path": "characters/models/tm_professional/tm_professional_varf1.vmdl",
+      "resource_id": 10741117089348810699,
+      "legacy_resource_id": 4125980568144884418,
+      "has_defuser_group": false,
+      "default_mask": 1,
+      "defuser_mask": 1,
+      "default_choices": [
+        0
+      ],
+      "defuser_choices": [
+        0
+      ]
+    },
+    {
+      "path": "agents/models/tm_professional/tm_professional_varf2.vmdl",
+      "legacy_path": "characters/models/tm_professional/tm_professional_varf2.vmdl",
+      "resource_id": 16645977131707397072,
+      "legacy_resource_id": 5700689369417836416,
+      "has_defuser_group": false,
+      "default_mask": 1,
+      "defuser_mask": 1,
+      "default_choices": [
+        0
+      ],
+      "defuser_choices": [
+        0
+      ]
+    },
+    {
+      "path": "agents/models/tm_professional/tm_professional_varf3.vmdl",
+      "legacy_path": "characters/models/tm_professional/tm_professional_varf3.vmdl",
+      "resource_id": 1527314544823145569,
+      "legacy_resource_id": 13765947900425103624,
+      "has_defuser_group": false,
+      "default_mask": 1,
+      "defuser_mask": 1,
+      "default_choices": [
+        0
+      ],
+      "defuser_choices": [
+        0
+      ]
+    },
+    {
+      "path": "agents/models/tm_professional/tm_professional_varf4.vmdl",
+      "legacy_path": "characters/models/tm_professional/tm_professional_varf4.vmdl",
+      "resource_id": 3955244042772899103,
+      "legacy_resource_id": 4348219861707994892,
+      "has_defuser_group": false,
+      "default_mask": 1,
+      "defuser_mask": 1,
+      "default_choices": [
+        0
+      ],
+      "defuser_choices": [
+        0
+      ]
+    },
+    {
+      "path": "agents/models/tm_professional/tm_professional_varf5.vmdl",
+      "legacy_path": "characters/models/tm_professional/tm_professional_varf5.vmdl",
+      "resource_id": 14355071618906466666,
+      "legacy_resource_id": 11177525649286703089,
+      "has_defuser_group": false,
+      "default_mask": 1,
+      "defuser_mask": 1,
+      "default_choices": [
+        0
+      ],
+      "defuser_choices": [
+        0
+      ]
+    },
+    {
+      "path": "agents/models/tm_professional/tm_professional_varg.vmdl",
+      "legacy_path": "characters/models/tm_professional/tm_professional_varg.vmdl",
+      "resource_id": 16336458875276651633,
+      "legacy_resource_id": 12449683785288066370,
+      "has_defuser_group": false,
+      "default_mask": 1,
+      "defuser_mask": 1,
+      "default_choices": [
+        0
+      ],
+      "defuser_choices": [
+        0
+      ]
+    },
+    {
+      "path": "agents/models/tm_professional/tm_professional_varh.vmdl",
+      "legacy_path": "characters/models/tm_professional/tm_professional_varh.vmdl",
+      "resource_id": 4605252433084737910,
+      "legacy_resource_id": 14175637474881856644,
+      "has_defuser_group": false,
+      "default_mask": 1,
+      "defuser_mask": 1,
+      "default_choices": [
+        0
+      ],
+      "defuser_choices": [
+        0
+      ]
+    },
+    {
+      "path": "agents/models/tm_professional/tm_professional_vari.vmdl",
+      "legacy_path": "characters/models/tm_professional/tm_professional_vari.vmdl",
+      "resource_id": 8303469438329283972,
+      "legacy_resource_id": 11336722760438783861,
+      "has_defuser_group": false,
+      "default_mask": 1,
+      "defuser_mask": 1,
+      "default_choices": [
+        0
+      ],
+      "defuser_choices": [
+        0
+      ]
+    },
+    {
+      "path": "agents/models/tm_professional/tm_professional_varj.vmdl",
+      "legacy_path": "characters/models/tm_professional/tm_professional_varj.vmdl",
+      "resource_id": 16534311857027732718,
+      "legacy_resource_id": 10360578788861953672,
+      "has_defuser_group": false,
+      "default_mask": 1,
+      "defuser_mask": 1,
+      "default_choices": [
+        0
+      ],
+      "defuser_choices": [
+        0
+      ]
+    }
+  ]
+}

@@ -49,6 +49,7 @@ pub struct Shot {
     pub player_handle: u32,
     pub entity_index: i32,
     pub weapon_id: u32,
+    #[allow(dead_code)]
     pub item_def_index: u32,
     /// Muzzle position and view angles, which together give the line the bullet travelled. Absent
     /// on a shot whose temp entity omitted them.
@@ -56,7 +57,9 @@ pub struct Shot {
     pub angles: Option<[f32; 3]>,
     /// The cone the bullet could have gone in. CS2 picks a direction inside this from the seed, so
     /// a decal is only this shot's if it lies within the cone the shot itself declared.
+    #[allow(dead_code)]
     pub inaccuracy: f32,
+    #[allow(dead_code)]
     pub spread: f32,
     /// The shooter entity's own origin, which is the feet rather than the eye.
     pub ent_origin: Option<[f32; 3]>,
@@ -201,6 +204,7 @@ pub fn apply_pose_write(
 /// no `GE_FireBullets` but still leaves the press in the player's commands, and TrueView will
 /// happily fire the weapon from it. Anything scoped to the discharge list therefore misses those
 /// players entirely — which is exactly how a firing animation survived every fix aimed at shooters.
+#[allow(dead_code)]
 pub fn attack_ticks(demo: &[u8], index: &DemoIndex) -> Result<BTreeMap<i32, BTreeSet<i32>>> {
     use prost::Message;
     let mut out: BTreeMap<i32, BTreeSet<i32>> = BTreeMap::new();
@@ -806,6 +810,7 @@ impl Suppression {
 /// Returning `None` rather than an identical copy matters: the writer splices unedited frames
 /// byte for byte, and a frame that re-encodes to the same bits should still take that path rather
 /// than be rebuilt.
+#[allow(dead_code)]
 pub fn rewrite_frame(
     demo: &[u8],
     frame: &FrameRef,
@@ -1080,9 +1085,11 @@ pub fn orphaned_damage(
 /// cannot be matched to a shot by reading a field, only by geometry.
 #[derive(Debug, Clone)]
 pub struct Decal {
+    #[allow(dead_code)]
     pub frame: usize,
     pub tick: i32,
     pub position: [f32; 3],
+    #[allow(dead_code)]
     pub entity_handle: u32,
 }
 

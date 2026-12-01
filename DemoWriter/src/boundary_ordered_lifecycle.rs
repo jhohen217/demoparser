@@ -97,6 +97,7 @@ pub(crate) fn resolve_single_entry(
     Ok(())
 }
 
+#[allow(dead_code)]
 fn resolve(entries: &mut [OrderedEntry]) -> Result<()> {
     let mut identities = ahash::AHashMap::<i32, (u32, u32)>::new();
     let mut invalid = ahash::AHashSet::new();

@@ -28,7 +28,11 @@ smallvec = "1.15"
 [target.'cfg(windows)'.dependencies]
 mimalloc = { version = "0.1.52", default-features = false }
 
+[build-dependencies]
+zstd = "0.13"
+
 [profile.release]
-debug = true
+debug = false
+strip = true
 lto = "fat"
 codegen-units = 1

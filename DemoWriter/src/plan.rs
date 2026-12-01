@@ -124,7 +124,7 @@ impl Policies {
 impl Default for Policies {
     fn default() -> Self {
         Policies {
-            animation: AnimationPolicy::Keep,
+            animation: AnimationPolicy::Drop,
             bootstrap: BootstrapPolicy::Full,
             metadata: MetadataPolicy::Absolute,
             spawn_groups: SpawnGroupsPolicy::Preserve,
@@ -256,16 +256,21 @@ pub fn plan_trim(
         .unwrap_or(end_tick);
 
     // Bootstrap.
+    let mut animation_bytes_dropped = 0u64;
     let mut selected = Vec::new();
     let mut bootstrap_bytes = 0u64;
     for frame in &index.frames[..first_gameplay] {
         let keep = match policies.bootstrap {
-            BootstrapPolicy::Full => true,
+            BootstrapPolicy::Full => {
+                !(is_animation(frame.cmd) && policies.animation == AnimationPolicy::Drop)
+            }
             BootstrapPolicy::Required => is_required_init(frame.cmd),
         };
         if keep {
             selected.push(frame.index);
             bootstrap_bytes += frame.total_len();
+        } else if is_animation(frame.cmd) {
+            animation_bytes_dropped += frame.total_len();
         }
     }
     let bootstrap_count = selected.len();
@@ -292,6 +297,7 @@ pub fn plan_trim(
                     continue;
                 }
                 if is_animation(frame.cmd) && policies.animation == AnimationPolicy::Drop {
+                    animation_bytes_dropped += frame.total_len();
                     continue;
                 }
                 if frame.cmd == CMD_PACKET {
@@ -308,7 +314,6 @@ pub fn plan_trim(
     let mut body_bytes = 0u64;
     let mut animation_frames_kept = 0usize;
     let mut animation_bytes_kept = 0u64;
-    let mut animation_bytes_dropped = 0u64;
     for frame in &index.frames[checkpoint_frame..=body_last_frame] {
         if is_trailer_cmd(frame.cmd) {
             // The source's own stop/trailer never gets copied at its original position.
@@ -393,4 +398,69 @@ pub fn plan_trim(
         checkpoint_padding_bytes,
         warnings,
     })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn synthetic_frame(index: usize, cmd: u32, tick: i32, payload_len: u32) -> FrameRef {
+        let base = (index as u64) * 100;
+        FrameRef {
+            index,
+            frame_offset: base,
+            payload_offset: base + 4,
+            end_offset: base + 4 + u64::from(payload_len),
+            cmd,
+            compressed: false,
+            tick_raw: tick as u32,
+            payload_len,
+        }
+    }
+
+    #[test]
+    fn animation_drop_removes_anim_in_bootstrap_startup_and_body_while_preserving_recovery() {
+        let frames = vec![
+            synthetic_frame(0, CMD_FILE_HEADER, -1, 10),
+            synthetic_frame(1, CMD_RECOVERY, -1, 12),
+            synthetic_frame(2, CMD_ANIMATION_HEADER, -1, 20),
+            synthetic_frame(3, CMD_ANIMATION_DATA, -1, 30),
+            synthetic_frame(4, CMD_PACKET, 0, 14),
+            synthetic_frame(5, CMD_ANIMATION_DATA, 0, 40),
+            synthetic_frame(6, CMD_FULL_PACKET, 1, 16),
+            synthetic_frame(7, CMD_ANIMATION_HEADER, 2, 22),
+            synthetic_frame(8, CMD_ANIMATION_DATA, 2, 32),
+            synthetic_frame(9, CMD_PACKET, 2, 18),
+            synthetic_frame(10, CMD_STOP, 2, 0),
+        ];
+        let index = DemoIndex {
+            file_len: 1100,
+            header_file_info_offset: 0,
+            header_spawn_groups_offset: 0,
+            frames,
+            full_packets: vec![6],
+            animation_frames: vec![2, 3, 5, 7, 8],
+            first_gameplay: Some(4),
+            last_packet: Some(9),
+            stop: Some(10),
+            stop_count: 1,
+            spawn_groups_trailer: None,
+            file_info: None,
+        };
+
+        let policies = Policies {
+            animation: AnimationPolicy::Drop,
+            bootstrap: BootstrapPolicy::Full,
+            ..Policies::default()
+        };
+        let plan = plan_trim(&index, 1, 2, policies).unwrap();
+
+        assert_eq!(plan.selected, vec![0, 1, 4, 6, 9]);
+        assert_eq!(plan.bootstrap_count, 2);
+        assert_eq!(plan.startup_count, 1);
+        assert_eq!(plan.animation_frames_kept, 0);
+        assert_eq!(plan.animation_bytes_kept, 0);
+        // Dropped frames: indices 2 (24B), 3 (34B), 5 (44B), 7 (26B), 8 (36B) = 164B.
+        assert_eq!(plan.animation_bytes_dropped, 24 + 34 + 44 + 26 + 36);
+    }
 }

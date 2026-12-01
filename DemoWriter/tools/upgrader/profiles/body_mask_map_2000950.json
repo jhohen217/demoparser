@@ -1,0 +1,21 @@
+{
+  "schema": "body-mask-map.v1",
+  "skeleton": "A3193FB3BC4AD00A",
+  "source_context": 2,
+  "target_context": 65539,
+  "resource_map": "task_resource_indices_2000947.json",
+  "mapping": {
+    "0": 0,
+    "1": 1,
+    "2": 2,
+    "3": 3,
+    "4": 4,
+    "5": 5,
+    "6": 6,
+    "7": 7,
+    "8": 8,
+    "9": 9,
+    "10": 10,
+    "11": 11
+  }
+}

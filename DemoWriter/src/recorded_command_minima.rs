@@ -22,6 +22,13 @@ pub(crate) struct FastCommandMinimaWitness {
 }
 
 #[derive(Clone, Debug)]
+pub(crate) struct FoldedUserCmdScan {
+    pub(crate) generation_count: usize,
+    pub(crate) decode_failures: u64,
+    pub(crate) qualified_witnesses: Vec<FastCommandMinimaWitness>,
+}
+
+#[derive(Clone, Debug)]
 pub(crate) struct FastStage5SourceScan {
     pub(crate) generation_count: usize,
     pub(crate) decode_failures: u64,
@@ -31,7 +38,165 @@ pub(crate) struct FastStage5SourceScan {
     pub(crate) src_pawn_rows: Vec<OrderedEntry>,
 }
 
-fn next_command_fast(
+/// Shared incremental tracker for non-checkpoint entity handles and `CsvcMsgUserCommands`
+/// witness discovery, usable by both standalone `inspect_recorded_command_minima_fast`
+/// and the unified Stage 2-6 receiver scan.
+pub(crate) struct UserCmdMinimaTracker {
+    active: AHashMap<u32, (u32, u32)>,
+    identities: AHashMap<i32, (u32, u32)>,
+    invalid: AHashSet<i32>,
+    baselines: AHashMap<i32, CsgoUserCmdPb>,
+    checkpoint_basis: AHashMap<i32, bool>,
+    generation_witness: AHashMap<u32, Option<FastCommandMinimaWitness>>,
+    decode_failures: u64,
+}
+
+impl UserCmdMinimaTracker {
+    pub(crate) fn new() -> Self {
+        Self {
+            active: AHashMap::new(),
+            identities: AHashMap::new(),
+            invalid: AHashSet::new(),
+            baselines: AHashMap::new(),
+            checkpoint_basis: AHashMap::new(),
+            generation_witness: AHashMap::new(),
+            decode_failures: 0,
+        }
+    }
+
+    pub(crate) fn apply_raw_lifecycle(
+        &mut self,
+        entity: i32,
+        command: u32,
+        class_id: Option<u32>,
+        serial: Option<u32>,
+        checkpoint: bool,
+    ) -> Result<()> {
+        if checkpoint {
+            return Ok(());
+        }
+        if command == 2 {
+            let cid = class_id.context("create class absent")?;
+            let ser = serial.context("create serial absent")?;
+            ensure!(ser < (1 << 17), "actual17bit create serial");
+            self.identities.insert(entity, (cid, ser));
+            self.invalid.remove(&entity);
+            let handle = (ser << 14) | (entity as u32);
+            self.active.insert(entity as u32, (handle, cid));
+            return Ok(());
+        }
+        let mut identity_conflict = false;
+        if !self.invalid.contains(&entity) {
+            if let (Some(&expected), Some(c), Some(s)) = (self.identities.get(&entity), class_id, serial) {
+                if expected != (c, s) {
+                    identity_conflict = true;
+                    self.invalid.insert(entity);
+                    self.identities.remove(&entity);
+                }
+            }
+        }
+        if identity_conflict {
+            self.active.remove(&(entity as u32));
+        } else if command == 3 && !self.invalid.contains(&entity) {
+            if let Some((_cid, ser)) = self.identities.remove(&entity) {
+                let expected_handle = (ser << 14) | (entity as u32);
+                if self.active.get(&(entity as u32)).map(|(h, _)| *h) == Some(expected_handle) {
+                    self.active.remove(&(entity as u32));
+                }
+            }
+        }
+        Ok(())
+    }
+
+    /// Decode one `CsvcMsgUserCommands` payload and return newly qualified `(entity, class_id, serial, packet)`
+    /// witnesses observed on this message.
+    pub(crate) fn ingest_user_commands(
+        &mut self,
+        payload: &[u8],
+        frame_tick: i32,
+        is_checkpoint: bool,
+        fail_on_decode_error: bool,
+    ) -> Result<Vec<(i32, u32, u32, i32)>> {
+        let msg = CsvcMsgUserCommands::decode(payload)?;
+        let mut new_witnesses = Vec::new();
+        for wrapper in &msg.commands {
+            let slot = wrapper.player_slot();
+            if slot < 0 {
+                continue;
+            }
+            let full = wrapper.data.as_ref().filter(|x| !x.is_empty()).map(|x| x.as_ref());
+            let delta = wrapper.delta_data.as_ref().filter(|x| !x.is_empty()).map(|x| x.as_ref());
+            if full.is_none() && delta.is_none() {
+                continue;
+            }
+            let Some((command, checkpoint_dependent)) = next_command_fast(
+                &mut self.baselines,
+                &mut self.checkpoint_basis,
+                is_checkpoint,
+                slot,
+                full,
+                delta,
+            ) else {
+                self.decode_failures += 1;
+                if fail_on_decode_error {
+                    bail!("no qualified command minima witnesses");
+                }
+                continue;
+            };
+            let Some(base) = command.base.as_ref() else {
+                continue;
+            };
+            let handle = base.pawn_entity_handle();
+            let entity = handle & 0x3fff;
+            if entity == 0 || handle == 0x00ff_ffff || handle >> 14 >= (1 << 17) {
+                continue;
+            }
+            if is_checkpoint {
+                continue;
+            }
+            let joined = self
+                .active
+                .get(&entity)
+                .filter(|(h, _)| *h == handle)
+                .map(|(_, class)| *class);
+            let qualified = joined.is_some() && !checkpoint_dependent;
+            if !self.generation_witness.contains_key(&handle) {
+                ensure!(
+                    self.generation_witness.len() < 32768,
+                    "bounded command generation count"
+                );
+            }
+            let slot_opt = self.generation_witness.entry(handle).or_insert(None);
+            if qualified && slot_opt.is_none() {
+                let class_id = joined.unwrap();
+                let serial = handle >> 14;
+                *slot_opt = Some(FastCommandMinimaWitness {
+                    packet: frame_tick,
+                    entity: entity as i32,
+                    class_id,
+                    serial,
+                    full_wire14: handle,
+                    positive_semantics_qualified: true,
+                    checkpoint_baseline_dependent: false,
+                });
+                new_witnesses.push((entity as i32, class_id, serial, frame_tick));
+            }
+        }
+        Ok(new_witnesses)
+    }
+
+    pub(crate) fn finish(self) -> FoldedUserCmdScan {
+        let generation_count = self.generation_witness.len();
+        let qualified_witnesses = self.generation_witness.into_values().flatten().collect();
+        FoldedUserCmdScan {
+            generation_count,
+            decode_failures: self.decode_failures,
+            qualified_witnesses,
+        }
+    }
+}
+
+pub(crate) fn next_command_fast(
     baselines: &mut AHashMap<i32, CsgoUserCmdPb>,
     checkpoint_basis: &mut AHashMap<i32, bool>,
     checkpoint: bool,
@@ -48,31 +213,6 @@ fn next_command_fast(
     baselines.insert(slot, command.clone());
     checkpoint_basis.insert(slot, dependent);
     Some((command, dependent))
-}
-
-fn apply_ordered_lifecycle_entry(e: &OrderedEntry, active: &mut AHashMap<u32, (u32, u32)>) {
-    if e.checkpoint {
-        return;
-    }
-    let entity = e.entity as u32;
-    if e.identity_conflict {
-        active.remove(&entity);
-        return;
-    }
-    let joined = e.chronological_full_wire14;
-    match e.raw_command {
-        2 => {
-            if let (Some(handle), Some(class)) = (joined, e.chronological_class_id) {
-                active.insert(entity, (handle, class));
-            }
-        }
-        3 => {
-            if joined.is_some() && active.get(&entity).map(|(h, _)| *h) == joined {
-                active.remove(&entity);
-            }
-        }
-        _ => {}
-    }
 }
 
 /// Fast mathematical pre-check for Stage 5: every qualified ordinary witness `p` requires
@@ -160,10 +300,7 @@ pub(crate) fn inspect_recorded_command_minima_fast(
         bail!("no qualified command minima witnesses");
     }
     let idx = DemoIndex::build(demo)?;
-    let mut active = AHashMap::<u32, (u32, u32)>::new();
-    let mut baselines = AHashMap::<i32, CsgoUserCmdPb>::new();
-    let mut checkpoint_basis = AHashMap::<i32, bool>::new();
-    let mut generation_witness = AHashMap::<u32, Option<FastCommandMinimaWitness>>::new();
+    let mut tracker = UserCmdMinimaTracker::new();
     let mut src_net_ticks = AHashMap::<i32, i32>::new();
     let mut seen_frame_positions = AHashSet::<(u32, i32)>::new();
     let mut src_ambiguous_positions = AHashSet::<(u32, i32)>::new();
@@ -178,7 +315,6 @@ pub(crate) fn inspect_recorded_command_minima_fast(
     let mut needed_clock_ticks = AHashSet::<i32>::new();
     let mut pending_clock_ticks = Vec::<i32>::new();
     let mut last_packet_tick: Option<i32> = None;
-    let mut decode_failures = 0u64;
 
     let check_clock_at = |t: i32, nt: i32, expected: &AHashMap<i32, i32>| -> Result<()> {
         if expected.get(&t).copied() != Some(nt) {
@@ -192,7 +328,13 @@ pub(crate) fn inspect_recorded_command_minima_fast(
         &idx,
         |_frame_ordinal, frame, _message_ordinal, message, new_entries| {
             for e in new_entries {
-                apply_ordered_lifecycle_entry(e, &mut active);
+                tracker.apply_raw_lifecycle(
+                    e.entity,
+                    e.raw_command,
+                    e.class_id,
+                    e.serial,
+                    e.checkpoint,
+                )?;
             }
             if frame.cmd == CMD_PACKET {
                 let ft = frame.tick();
@@ -234,85 +376,29 @@ pub(crate) fn inspect_recorded_command_minima_fast(
             if message.msg_type != 76 {
                 return Ok(());
             }
-            let msg = CsvcMsgUserCommands::decode(message.payload.as_slice())?;
             let is_checkpoint = frame.cmd == CMD_FULL_PACKET;
-            for wrapper in &msg.commands {
-                let slot = wrapper.player_slot();
-                if slot < 0 {
-                    continue;
-                }
-                let full = wrapper.data.as_ref().filter(|x| !x.is_empty()).map(|x| x.as_ref());
-                let delta = wrapper.delta_data.as_ref().filter(|x| !x.is_empty()).map(|x| x.as_ref());
-                if full.is_none() && delta.is_none() {
-                    continue;
-                }
-                let Some((command, checkpoint_dependent)) = next_command_fast(
-                    &mut baselines,
-                    &mut checkpoint_basis,
-                    is_checkpoint,
-                    slot,
-                    full,
-                    delta,
-                ) else {
-                    decode_failures += 1;
-                    if expected_actors.is_some() {
-                        bail!("no qualified command minima witnesses");
-                    }
-                    continue;
-                };
-                let Some(base) = command.base.as_ref() else {
-                    continue;
-                };
-                let handle = base.pawn_entity_handle();
-                let entity = handle & 0x3fff;
-                if entity == 0 || handle == 0x00ff_ffff || handle >> 14 >= (1 << 17) {
-                    continue;
-                }
-                if is_checkpoint {
-                    continue;
-                }
-                let joined = active
-                    .get(&entity)
-                    .filter(|(h, _)| *h == handle)
-                    .map(|(_, class)| *class);
-                let qualified = joined.is_some() && !checkpoint_dependent;
-                let had_gen = generation_witness.contains_key(&handle);
-                if !had_gen {
-                    ensure!(
-                        generation_witness.len() < 32768,
-                        "bounded command generation count"
-                    );
-                }
-                let slot_opt = generation_witness.entry(handle).or_insert(None);
-                if qualified && slot_opt.is_none() {
-                    let class_id = joined.unwrap();
-                    let serial = handle >> 14;
-                    let packet = frame.tick();
-                    *slot_opt = Some(FastCommandMinimaWitness {
-                        packet,
-                        entity: entity as i32,
-                        class_id,
-                        serial,
-                        full_wire14: handle,
-                        positive_semantics_qualified: true,
-                        checkpoint_baseline_dependent: false,
-                    });
-                    if let Some(expected) = rec_net_ticks {
-                        let track = expected_actors
-                            .is_none_or(|actors| actors.contains(&(entity as i32, class_id, serial)));
-                        if track {
-                            for ct in [packet, packet + 1] {
-                                let Some(&exp_nt) = expected.get(&ct) else {
-                                    bail!("original and converted packet clocks differ at publication");
-                                };
-                                if needed_clock_ticks.insert(ct) {
-                                    if let Some(&nt) = src_net_ticks.get(&ct) {
-                                        if nt != exp_nt {
-                                            bail!("original and converted packet clocks differ at publication");
-                                        }
-                                    } else {
-                                        pending_clock_ticks.push(ct);
+            let new_witnesses = tracker.ingest_user_commands(
+                message.payload.as_slice(),
+                frame.tick(),
+                is_checkpoint,
+                expected_actors.is_some(),
+            )?;
+            if let Some(expected) = rec_net_ticks {
+                for (entity, class_id, serial, packet) in new_witnesses {
+                    let track = expected_actors
+                        .is_none_or(|actors| actors.contains(&(entity, class_id, serial)));
+                    if track {
+                        for ct in [packet, packet + 1] {
+                            let Some(&exp_nt) = expected.get(&ct) else {
+                                bail!("original and converted packet clocks differ at publication");
+                            };
+                            if needed_clock_ticks.insert(ct) {
+                                if let Some(&nt) = src_net_ticks.get(&ct) {
+                                    if nt != exp_nt {
+                                        bail!("original and converted packet clocks differ at publication");
                                     }
+                                } else {
+                                    pending_clock_ticks.push(ct);
                                 }
                             }
                         }
@@ -323,13 +409,12 @@ pub(crate) fn inspect_recorded_command_minima_fast(
         },
     )?;
 
-    let generation_count = generation_witness.len();
-    let qualified_witnesses = generation_witness.into_values().flatten().collect();
+    let folded = tracker.finish();
     let src_pawn_rows = filter_ordered_entries_for_class(entries, "CCSPlayerPawn");
     Ok(FastStage5SourceScan {
-        generation_count,
-        decode_failures,
-        qualified_witnesses,
+        generation_count: folded.generation_count,
+        decode_failures: folded.decode_failures,
+        qualified_witnesses: folded.qualified_witnesses,
         src_net_ticks,
         src_ambiguous_positions,
         src_pawn_rows,

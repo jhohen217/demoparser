@@ -123,6 +123,7 @@ pub fn read_varint(buf: &[u8], pos: &mut usize) -> Result<u32> {
     }
 }
 
+#[allow(dead_code)]
 pub fn write_varint(out: &mut Vec<u8>, mut value: u32) {
     loop {
         let mut byte = (value & 0x7f) as u8;

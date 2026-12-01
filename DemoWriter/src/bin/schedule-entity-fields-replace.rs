@@ -60,7 +60,7 @@ fn main() -> Result<()> {
             entity_id: row.entity_index,
             class_id: row.class_id,
             serial: row.serial,
-            field_path: row.field_path,
+            field_path: row.field_path.into(),
             value: match row.value {
                 Scalar::U32(value) => demo_writer::ScheduledScalar::U32(value),
                 Scalar::U64(value) => demo_writer::ScheduledScalar::U64(value),

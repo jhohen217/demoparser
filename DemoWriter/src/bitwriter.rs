@@ -287,6 +287,147 @@ where
     Ok(Some(writer.finish()))
 }
 
+/// Single-pass bit-level packet stream splicer supporting:
+/// - replacing `SVC_PACKET_ENTITIES (55)` messages (`on_entity_msg(payload, is_last)`),
+/// - rewriting selected non-entity messages matched by `want_other(msg_type)` (`on_other_msg(msg_type, payload)`), and
+/// - splicing `inject_before_net_tick` messages directly before the first `NET_TICK (4)` message.
+/// Returns `Ok(None)` when no edits or insertions are needed.
+pub fn splice_packet_messages<FE, FW, FM>(
+    data: &[u8],
+    inject_before_net_tick: &[(u32, Vec<u8>)],
+    mut on_entity_msg: FE,
+    mut want_other: FW,
+    mut on_other_msg: FM,
+) -> anyhow::Result<Option<Vec<u8>>>
+where
+    FE: FnMut(&[u8], bool) -> anyhow::Result<Option<Vec<u8>>>,
+    FW: FnMut(u32) -> bool,
+    FM: FnMut(u32, &[u8]) -> anyhow::Result<Option<Vec<u8>>>,
+{
+    use parser::first_pass::read_bits::Bitreader;
+    const NET_TICK: u32 = 4;
+    const SVC_PACKET_ENTITIES: u32 = 55;
+
+    let total_bits = data.len() * 8;
+    let mut bitreader = Bitreader::new(data);
+    let mut discard = [0u8; 8192];
+    let mut entity_msgs: Vec<(usize, usize, Vec<u8>)> = Vec::new();
+    let mut other_edits: Vec<(usize, usize, u32, Vec<u8>)> = Vec::new();
+    let mut net_tick_start: Option<usize> = None;
+    let mut first_entity_start: Option<usize> = None;
+    let mut last_end_bit = 0usize;
+
+    while bitreader.bits_remaining().unwrap_or(0) > 8 {
+        let start_bit = total_bits - bitreader.bits_remaining().unwrap_or(0);
+        let msg_type = bitreader.read_u_bit_var()?;
+        let size = bitreader.read_varint()? as usize;
+        if msg_type == NET_TICK && net_tick_start.is_none() {
+            net_tick_start = Some(start_bit);
+        }
+        if msg_type == SVC_PACKET_ENTITIES {
+            if first_entity_start.is_none() {
+                first_entity_start = Some(start_bit);
+            }
+            let payload = bitreader.read_n_bytes(size)?;
+            let end_bit = total_bits - bitreader.bits_remaining().unwrap_or(0);
+            last_end_bit = end_bit;
+            entity_msgs.push((start_bit, end_bit, payload));
+        } else if want_other(msg_type) {
+            let payload = bitreader.read_n_bytes(size)?;
+            let end_bit = total_bits - bitreader.bits_remaining().unwrap_or(0);
+            last_end_bit = end_bit;
+            if let Some(new_payload) = on_other_msg(msg_type, &payload)? {
+                other_edits.push((start_bit, end_bit, msg_type, new_payload));
+            }
+        } else {
+            let mut left = size;
+            while left > 0 {
+                let chunk = left.min(discard.len());
+                bitreader.read_n_bytes_mut(chunk, &mut discard)?;
+                left -= chunk;
+            }
+            last_end_bit = total_bits - bitreader.bits_remaining().unwrap_or(0);
+        }
+    }
+
+    let ent_count = entity_msgs.len();
+    let mut entity_edits: Vec<(usize, usize, u32, Vec<u8>)> = Vec::new();
+    for (idx, (sb, eb, payload)) in entity_msgs.into_iter().enumerate() {
+        if let Some(rep) = on_entity_msg(&payload, idx + 1 == ent_count)? {
+            entity_edits.push((sb, eb, SVC_PACKET_ENTITIES, rep));
+        }
+    }
+
+    if entity_edits.is_empty() && other_edits.is_empty() && inject_before_net_tick.is_empty() {
+        return Ok(None);
+    }
+
+    let mut edits = entity_edits;
+    edits.extend(other_edits);
+    edits.sort_unstable_by_key(|(sb, _, _, _)| *sb);
+
+    let insert_at = if inject_before_net_tick.is_empty() {
+        None
+    } else {
+        Some(
+            net_tick_start
+                .or(first_entity_start)
+                .unwrap_or(last_end_bit),
+        )
+    };
+
+    let extra_bytes: usize = inject_before_net_tick
+        .iter()
+        .map(|(_, p)| 6 + p.len())
+        .sum();
+    let mut writer = BitWriter::with_capacity(data.len() + extra_bytes + 256);
+    let mut cursor = 0usize;
+    let mut injected = false;
+
+    for (sb, eb, msg_type, new_payload) in edits {
+        if let Some(ins) = insert_at {
+            if !injected && ins <= sb {
+                if ins > cursor {
+                    writer.write_bit_slice(data, cursor, ins);
+                    cursor = ins;
+                }
+                for (mt, pl) in inject_before_net_tick {
+                    writer.write_u_bit_var(*mt);
+                    writer.write_varint(pl.len() as u32);
+                    writer.write_bytes(pl);
+                }
+                injected = true;
+            }
+        }
+        if sb > cursor {
+            writer.write_bit_slice(data, cursor, sb);
+        }
+        writer.write_u_bit_var(msg_type);
+        writer.write_varint(new_payload.len() as u32);
+        writer.write_bytes(&new_payload);
+        cursor = eb;
+    }
+
+    if let Some(ins) = insert_at {
+        if !injected {
+            if ins > cursor {
+                writer.write_bit_slice(data, cursor, ins);
+                cursor = ins;
+            }
+            for (mt, pl) in inject_before_net_tick {
+                writer.write_u_bit_var(*mt);
+                writer.write_varint(pl.len() as u32);
+                writer.write_bytes(pl);
+            }
+        }
+    }
+
+    if last_end_bit > cursor {
+        writer.write_bit_slice(data, cursor, last_end_bit);
+    }
+    Ok(Some(writer.finish()))
+}
+
 /// Rebuild a `CDemoPacket.data` blob from messages. Returns the bytes and how many bits
 /// of the last one are meaningful — the source pads the tail with leftover encoder bits
 /// rather than zeros, and the reader ignores them, so only these bits can be compared.

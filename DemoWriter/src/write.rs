@@ -4,7 +4,9 @@
 use crate::boundary::PreparedBoundary;
 use crate::frame::*;
 use crate::index::DemoIndex;
-use crate::plan::{MetadataPolicy, Policies, SpawnGroupsPolicy, TrimPlan};
+use crate::plan::{
+    AnimationPolicy, BootstrapPolicy, MetadataPolicy, Policies, SpawnGroupsPolicy, TrimPlan,
+};
 use anyhow::{bail, Context, Result};
 use csgoproto::{CDemoFileHeader, CDemoFileInfo, CDemoFullPacket};
 use prost::Message;
@@ -12,6 +14,7 @@ use std::fs::{self, File};
 use std::io::{BufWriter, Cursor, Seek, SeekFrom, Write};
 use std::path::{Path, PathBuf};
 
+#[allow(dead_code)]
 pub struct WriteOutcome {
     pub output_bytes: u64,
     pub file_info_offset: u32,
@@ -507,11 +510,129 @@ fn fast_prepared_capacity(prepared: &PreparedBoundary) -> usize {
     }
 }
 
+pub(crate) struct PrePackedAnimFrames {
+    bytes: Vec<u8>,
+    entries: Vec<(usize, i32, usize)>,
+    ticks_monotonic: bool,
+}
+
+impl PrePackedAnimFrames {
+    pub(crate) fn build(demo: &[u8], index: &DemoIndex, policies: Policies) -> Option<Self> {
+        if !policies.rebase_ticks
+            || !policies.align_startup
+            || policies.animation == AnimationPolicy::Drop
+        {
+            return None;
+        }
+        let first_gameplay = index.first_gameplay?;
+        let first_full_packet = index
+            .full_packets
+            .first()
+            .copied()
+            .unwrap_or(first_gameplay);
+        let mut prefix = std::collections::HashSet::new();
+        for frame in &index.frames[..first_gameplay] {
+            let keep = match policies.bootstrap {
+                BootstrapPolicy::Full => true,
+                BootstrapPolicy::Required => matches!(
+                    frame.cmd,
+                    CMD_FILE_HEADER
+                        | CMD_SEND_TABLES
+                        | CMD_CLASS_INFO
+                        | CMD_STRING_TABLES
+                        | CMD_SPAWN_GROUPS
+                        | CMD_CUSTOM_DATA
+                        | CMD_CUSTOM_DATA_CALLBACKS
+                ),
+            };
+            if keep {
+                prefix.insert(frame.index);
+            }
+        }
+        if policies.include_startup {
+            for frame in &index.frames[first_gameplay..first_full_packet] {
+                if !is_trailer_cmd(frame.cmd) {
+                    prefix.insert(frame.index);
+                }
+            }
+        }
+
+        let total_bytes: usize = index
+            .animation_frames
+            .iter()
+            .filter(|idx| !prefix.contains(idx))
+            .map(|&idx| 16usize + index.frames[idx].payload_len as usize)
+            .sum();
+        let mut bytes = Vec::with_capacity(total_bytes);
+        let mut entries = Vec::with_capacity(index.animation_frames.len());
+        let mut prev_tick = 0i32;
+        let mut ticks_monotonic = true;
+        for &frame_idx in &index.animation_frames {
+            if prefix.contains(&frame_idx) {
+                continue;
+            }
+            let frame = &index.frames[frame_idx];
+            let tick = frame.tick();
+            if tick < 0 || tick < prev_tick {
+                ticks_monotonic = false;
+                break;
+            }
+            prev_tick = tick;
+            let head = frame_header_buf(frame.cmd, frame.compressed, 0, frame.payload_len);
+            bytes.extend_from_slice(head.as_slice());
+            bytes.extend_from_slice(frame.payload(demo));
+            entries.push((frame_idx, tick, bytes.len()));
+        }
+        if !ticks_monotonic {
+            return None;
+        }
+        Some(Self {
+            bytes,
+            entries,
+            ticks_monotonic,
+        })
+    }
+
+    pub(crate) fn prefix_slice(
+        &self,
+        body_last_frame: usize,
+        start_tick: i32,
+        expected: &[usize],
+    ) -> Option<&[u8]> {
+        if !self.ticks_monotonic {
+            return None;
+        }
+        if expected.is_empty() {
+            return Some(&[]);
+        }
+        let count = self
+            .entries
+            .partition_point(|&(idx, tick, _)| idx <= body_last_frame && tick < start_tick);
+        if count != expected.len()
+            || self.entries[0].0 != expected[0]
+            || self.entries[count - 1].0 != *expected.last()?
+        {
+            return None;
+        }
+        Some(&self.bytes[..self.entries[count - 1].2])
+    }
+}
+
 pub(crate) fn write_prepared_bytes(
     demo: &[u8],
     index: &DemoIndex,
     prepared: &PreparedBoundary,
     policies: Policies,
+) -> Result<(Vec<u8>, WriteSummary)> {
+    write_prepared_bytes_with_anim(demo, index, prepared, policies, None)
+}
+
+pub(crate) fn write_prepared_bytes_with_anim(
+    demo: &[u8],
+    index: &DemoIndex,
+    prepared: &PreparedBoundary,
+    policies: Policies,
+    packed_anim: Option<&PrePackedAnimFrames>,
 ) -> Result<(Vec<u8>, WriteSummary)> {
     match prepared {
         PreparedBoundary::PassThrough { plan } => {
@@ -669,16 +790,23 @@ pub(crate) fn write_prepared_bytes(
                 out.extend_from_slice(string_tables_bytes);
             }
 
-            for &anim_idx in pre_start_anim_frames {
-                let frame = &index.frames[anim_idx];
-                let head = frame_header_buf(
-                    frame.cmd,
-                    frame.compressed,
-                    aligned_startup_tick,
-                    frame.payload_len,
-                );
-                out.extend_from_slice(head.as_slice());
-                out.extend_from_slice(frame.payload(demo));
+            if let Some(slice) = packed_anim
+                .filter(|_| aligned_startup_tick == 0)
+                .and_then(|packed| packed.prefix_slice(plan.body_last_frame, start, pre_start_anim_frames))
+            {
+                out.extend_from_slice(slice);
+            } else {
+                for &anim_idx in pre_start_anim_frames {
+                    let frame = &index.frames[anim_idx];
+                    let head = frame_header_buf(
+                        frame.cmd,
+                        frame.compressed,
+                        aligned_startup_tick,
+                        frame.payload_len,
+                    );
+                    out.extend_from_slice(head.as_slice());
+                    out.extend_from_slice(frame.payload(demo));
+                }
             }
 
             let head = frame_header_buf(
@@ -751,6 +879,7 @@ pub(crate) fn write_prepared_bytes(
     }
 }
 
+#[allow(dead_code)]
 struct WriteSummaryLegacy {
     output_bytes: u64,
     file_info_offset: u32,
@@ -914,6 +1043,7 @@ fn write_trimmed_into<W: Write + Seek>(
     })
 }
 
+#[allow(dead_code)]
 pub fn write_trimmed(
     demo: &[u8],
     index: &DemoIndex,

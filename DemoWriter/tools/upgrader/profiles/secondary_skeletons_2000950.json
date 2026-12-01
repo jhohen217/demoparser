@@ -1,0 +1,867 @@
+{
+  "schema": "r22-installed-secondary-skeleton-rows.v1",
+  "legacy_table_demo": {
+    "path": "D:\\demoparser\\.scratch\\demo-upgrader\\r22-continuous-body-timing-2000948-v1\\pilot.dem",
+    "bytes": 19622027,
+    "sha256": "E37324B8F5786F2D52FA31926D93C562FEB20535B9CDB480EBE5FE6734A3A915"
+  },
+  "installed_vpk": {
+    "path": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_dir.vpk",
+    "bytes": 8183001,
+    "sha256": "7DB4D2F43E24CDA87887A8ACCE37D967464C92421E15D297AA1B8C749222432C"
+  },
+  "extractor": {
+    "path": "D:\\demoparser\\DemoWriter\\.scratch\\upgrader-target\\current-vrf238\\bin\\CLI\\debug\\Source2Viewer-CLI.exe",
+    "bytes": 284160,
+    "sha256": "623897A0C2D7A53C370CF83C8AAD57FB541B98D481F2CDA6F597D12192124DB6"
+  },
+  "rows": [
+    {
+      "key": "animation/skeletons/weapons/knife_butterfly.vnmskel",
+      "matches_legacy": true,
+      "userdata_hex": "0100000007000000776561706f6e00776561706f6e5f6f66667365740065636f6e0066726f6e7400626c6164650072656172006c6f636b0000000000",
+      "resource": {
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_543.vpk",
+        "offset": 71497520,
+        "archive_bytes": 1688,
+        "preload_bytes": 0,
+        "crc32": "F629AC6E",
+        "sha256": "F20D92ADC025B592BF95DAE16021506EE329CD8A9D4A945A19622BFB3532632A"
+      }
+    },
+    {
+      "key": "animation/skeletons/weapons/glock18.vnmskel",
+      "matches_legacy": true,
+      "userdata_hex": "0100000007000000776561706f6e00776561706f6e5f6f66667365740065636f6e006d6167617a696e65006d757a7a6c6500736c69646500747269676765720000000000",
+      "resource": {
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_543.vpk",
+        "offset": 71486384,
+        "archive_bytes": 1680,
+        "preload_bytes": 0,
+        "crc32": "AC238105",
+        "sha256": "38DD10FA394B0433B5E13B50CA42B2FD3E264B605588E5555689C716E338DB70"
+      }
+    },
+    {
+      "key": "animation/skeletons/weapons/ak47.vnmskel",
+      "matches_legacy": true,
+      "userdata_hex": "0100000008000000776561706f6e00776561706f6e5f6f666673657400626f6c7400636c697000636c697072656c656173650065636f6e006d757a7a6c6500747269676765720000000000",
+      "resource": {
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_543.vpk",
+        "offset": 71462544,
+        "archive_bytes": 1707,
+        "preload_bytes": 0,
+        "crc32": "CBCA6AEB",
+        "sha256": "F8BB0B97633769DE795C28D4650D567EA5210B4230E040311D86C0D69A78E301"
+      }
+    },
+    {
+      "key": "animation/skeletons/weapons/knife_cord.vnmskel",
+      "matches_legacy": true,
+      "userdata_hex": "0100000003000000776561706f6e00776561706f6e5f6f66667365740065636f6e0000000000",
+      "resource": {
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_543.vpk",
+        "offset": 71500720,
+        "archive_bytes": 1491,
+        "preload_bytes": 0,
+        "crc32": "751479B5",
+        "sha256": "141006A52CB92C87840C5500EADFEF23E6367825FCA70DBCC82969D0C5BC3E3B"
+      }
+    },
+    {
+      "key": "animation/skeletons/weapons/hkp2000.vnmskel",
+      "matches_legacy": true,
+      "userdata_hex": "0100000008000000776561706f6e00776561706f6e5f6f666673657400636c69700065636f6e0068616d6d6572006d757a7a6c6500736c69646500747269676765720000000000",
+      "resource": {
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_543.vpk",
+        "offset": 71491248,
+        "archive_bytes": 1706,
+        "preload_bytes": 0,
+        "crc32": "EE48CBFB",
+        "sha256": "B6B5417B7E9482D4BD4B1BBB27A1CD5436974739F8E726A1403B438DD25E7CD2"
+      }
+    },
+    {
+      "key": "animation/skeletons/weapons/m4a1_silencer.vnmskel",
+      "matches_legacy": true,
+      "userdata_hex": "0100000009000000776561706f6e00776561706f6e5f6f666673657400626f6c7400636c69700065636f6e006d757a7a6c65006d757a7a6c65320073696c656e63657200747269676765720000000000",
+      "resource": {
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_543.vpk",
+        "offset": 71531136,
+        "archive_bytes": 1754,
+        "preload_bytes": 0,
+        "crc32": "12527B96",
+        "sha256": "68E3B0F695B934C89A788C24A2F009162A2986AC6E9AC5A5722983D1CBEA4538"
+      }
+    },
+    {
+      "key": "animation/skeletons/weapons/knife_css.vnmskel",
+      "matches_legacy": true,
+      "userdata_hex": "0100000003000000776561706f6e00776561706f6e5f6f66667365740065636f6e0000000000",
+      "resource": {
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_543.vpk",
+        "offset": 71502224,
+        "archive_bytes": 1477,
+        "preload_bytes": 0,
+        "crc32": "D66FAD2E",
+        "sha256": "D66AB5BF9D238B7E8FE3C8A28E78768AC669E7B858DD2700C675132B504B4273"
+      }
+    },
+    {
+      "key": "animation/skeletons/weapons/usp_silencer.vnmskel",
+      "matches_legacy": true,
+      "userdata_hex": "010000000a000000776561706f6e00776561706f6e5f6f666673657400636c69700065636f6e0068616d6d6572006d757a7a6c65006d757a7a6c65320073696c656e63657200736c69646500747269676765720000000000",
+      "resource": {
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_543.vpk",
+        "offset": 71568912,
+        "archive_bytes": 1805,
+        "preload_bytes": 0,
+        "crc32": "38BB21A9",
+        "sha256": "ACE7185FBBC043D991BE44B3A45E01966E2AAFD4252C2BF81F0E93A470BC2A6E"
+      }
+    },
+    {
+      "key": "animation/skeletons/weapons/knife_stiletto.vnmskel",
+      "matches_legacy": true,
+      "userdata_hex": "0100000004000000776561706f6e00776561706f6e5f6f666673657400626c6164650065636f6e0000000000",
+      "resource": {
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_543.vpk",
+        "offset": 71522128,
+        "archive_bytes": 1540,
+        "preload_bytes": 0,
+        "crc32": "A7950052",
+        "sha256": "B0217E99C50B51B5280AE2549BB2F620683838484FEEE35A3B7872E686219031"
+      }
+    },
+    {
+      "key": "animation/skeletons/weapons/knife_m9.vnmskel",
+      "matches_legacy": true,
+      "userdata_hex": "0100000003000000776561706f6e00776561706f6e5f6f66667365740065636f6e0000000000",
+      "resource": {
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_543.vpk",
+        "offset": 71514304,
+        "archive_bytes": 1487,
+        "preload_bytes": 0,
+        "crc32": "204C4385",
+        "sha256": "E4FD54F67AA598B2D2607A056A3553756D39A1F26352248FD9D09B1E5C02B888"
+      }
+    },
+    {
+      "key": "animation/skeletons/weapons/knife_default_ct.vnmskel",
+      "matches_legacy": true,
+      "userdata_hex": "0100000003000000776561706f6e00776561706f6e5f6f66667365740065636f6e0000000000",
+      "resource": {
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_543.vpk",
+        "offset": 71503712,
+        "archive_bytes": 1484,
+        "preload_bytes": 0,
+        "crc32": "FDAE39D2",
+        "sha256": "D52E414B1C4D1F858F557905F3FE7C07764CA8036AE973EAD1DA9A83A2D280BE"
+      }
+    },
+    {
+      "key": "animation/skeletons/weapons/knife_default_t.vnmskel",
+      "matches_legacy": true,
+      "userdata_hex": "0100000003000000776561706f6e00776561706f6e5f6f66667365740065636f6e0000000000",
+      "resource": {
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_543.vpk",
+        "offset": 71505200,
+        "archive_bytes": 1494,
+        "preload_bytes": 0,
+        "crc32": "ED53CDBD",
+        "sha256": "DE76DE943C36F5AC2560F76FA89D78DC1C2F1B3711F0260F78B987291C7428BC"
+      }
+    },
+    {
+      "key": "animation/skeletons/weapons/awp.vnmskel",
+      "matches_legacy": true,
+      "userdata_hex": "0100000008000000776561706f6e00776561706f6e5f6f666673657400636c69700065636f6e006d757a7a6c65007261696c00626f6c745f616374696f6e00747269676765720000000000",
+      "resource": {
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_543.vpk",
+        "offset": 71465920,
+        "archive_bytes": 1743,
+        "preload_bytes": 0,
+        "crc32": "8B1BA5AF",
+        "sha256": "F15DCD10F47EA066902B45FC891E690C2772518BF24A21236D383BDE54515A92"
+      }
+    },
+    {
+      "key": "animation/skeletons/weapons/knife_gut.vnmskel",
+      "matches_legacy": true,
+      "userdata_hex": "0100000003000000776561706f6e00776561706f6e5f6f66667365740065636f6e0000000000",
+      "resource": {
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_543.vpk",
+        "offset": 71509808,
+        "archive_bytes": 1485,
+        "preload_bytes": 0,
+        "crc32": "A2B6F7F8",
+        "sha256": "525CE902FA31D694952E880985E96714482D062907A277E3B2BBEBBA50B6C6A7"
+      }
+    },
+    {
+      "key": "animation/skeletons/weapons/sg556.vnmskel",
+      "matches_legacy": true,
+      "userdata_hex": "0100000007000000776561706f6e00776561706f6e5f6f6666736574006368616d62657200636c69700065636f6e006d757a7a6c6500747269676765720000000000",
+      "resource": {
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_543.vpk",
+        "offset": 71558896,
+        "archive_bytes": 1667,
+        "preload_bytes": 0,
+        "crc32": "1E5A9511",
+        "sha256": "A1628AE3C78F5EFD7ECE715B58FCB942D32923342D4C2946B363CF39E39F56E0"
+      }
+    },
+    {
+      "key": "animation/skeletons/weapons/knife_falchion.vnmskel",
+      "matches_legacy": true,
+      "userdata_hex": "0100000004000000776561706f6e00776561706f6e5f6f666673657400626c6164650065636f6e0000000000",
+      "resource": {
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_543.vpk",
+        "offset": 71506704,
+        "archive_bytes": 1537,
+        "preload_bytes": 0,
+        "crc32": "FC899AED",
+        "sha256": "C398F933D72EAEDEEDE234374197C4D8B5A907F7DC123A5A4D7E396081202F77"
+      }
+    },
+    {
+      "key": "animation/skeletons/weapons/knife_bayonet.vnmskel",
+      "matches_legacy": true,
+      "userdata_hex": "0100000003000000776561706f6e00776561706f6e5f6f66667365740065636f6e0000000000",
+      "resource": {
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_543.vpk",
+        "offset": 71494544,
+        "archive_bytes": 1467,
+        "preload_bytes": 0,
+        "crc32": "705EBD66",
+        "sha256": "591CF17C9DCF6FE23649BF565F824BBBFF84A6557154B0F444C988C2C5EE4654"
+      }
+    },
+    {
+      "key": "animation/skeletons/weapons/c4.vnmskel",
+      "matches_legacy": true,
+      "userdata_hex": "0100000005000000776561706f6e00776561706f6e5f6f6666736574006465746f6e61746f725f7377697463680065636f6e007377697463685f636f7665720000000000",
+      "resource": {
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_543.vpk",
+        "offset": 71469328,
+        "archive_bytes": 1561,
+        "preload_bytes": 0,
+        "crc32": "DEF455ED",
+        "sha256": "46155E31C6AF81914691AB755A44DFD2C99F4662E5D04892464EDA5F4C971C6D"
+      }
+    },
+    {
+      "key": "animation/skeletons/weapons/smokegrenade.vnmskel",
+      "matches_legacy": true,
+      "userdata_hex": "0100000006000000776561706f6e00776561706f6e5f6f66667365740065636f6e0068616e646c650070696e0072696e670000000000",
+      "resource": {
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_543.vpk",
+        "offset": 71560576,
+        "archive_bytes": 1578,
+        "preload_bytes": 0,
+        "crc32": "DC91C1E5",
+        "sha256": "01082A48052F53333C787AFAED1D73EAD34E717175BEC4C3F05FFFA7046E848C"
+      }
+    },
+    {
+      "key": "animation/skeletons/weapons/molotov.vnmskel",
+      "matches_legacy": true,
+      "userdata_hex": "010000000a000000776561706f6e00776561706f6e5f68616e645f72006d6f6c6f746f7600776561706f6e5f68616e645f725f6f7269670065636f6e00776561706f6e5f68616e645f6c006c696768746572006c6967687465725f666c616d65006c6967687465725f68696e6765006c6967687465725f6c657665720000000000",
+      "resource": {
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_543.vpk",
+        "offset": 71538608,
+        "archive_bytes": 1638,
+        "preload_bytes": 0,
+        "crc32": "670CD16B",
+        "sha256": "2D13079285DE8A0B3EEDB311B4A3DDAC1FE50FD3A9D42A9EDD0761FB63B87CA0"
+      }
+    },
+    {
+      "key": "animation/skeletons/weapons/mac10.vnmskel",
+      "matches_legacy": true,
+      "userdata_hex": "0100000016000000776561706f6e00776561706f6e5f6f666673657400626f6c7400636c69700065636f6e006d757a7a6c6500737472617031007374726170325f6864007374726170335f6864007374726170345f6864007374726170355f6864007374726170365f6864007374726170375f6864007374726170385f6864007374726170315f686400737472617032007374726170330073747261703400737472617035007374726170360073747261703700747269676765720000000000",
+      "resource": {
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_543.vpk",
+        "offset": 71534560,
+        "archive_bytes": 2363,
+        "preload_bytes": 0,
+        "crc32": "F89EC31C",
+        "sha256": "3F8EAFD96698EF92F7D504784D5AA3670263C8791F3EA50C16D0455979895FCB"
+      }
+    },
+    {
+      "key": "animation/skeletons/weapons/hegrenade.vnmskel",
+      "matches_legacy": true,
+      "userdata_hex": "0100000006000000776561706f6e00776561706f6e5f6f66667365740065636f6e0068616e646c650070696e0072696e670000000000",
+      "resource": {
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_543.vpk",
+        "offset": 71489680,
+        "archive_bytes": 1560,
+        "preload_bytes": 0,
+        "crc32": "44EE4AA4",
+        "sha256": "227CBD6254EC3510E66B8FC0D68BEC53669E805550B1695EB74F28086F045514"
+      }
+    },
+    {
+      "key": "animation/skeletons/weapons/flashbang.vnmskel",
+      "matches_legacy": true,
+      "userdata_hex": "0100000006000000776561706f6e00776561706f6e5f6f66667365740065636f6e0068616e646c650070696e0072696e670000000000",
+      "resource": {
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_543.vpk",
+        "offset": 71481232,
+        "archive_bytes": 1568,
+        "preload_bytes": 0,
+        "crc32": "E324D572",
+        "sha256": "A77922B4D5095E1F365E0F127B382D618C7D0349A34E9051DFF109B048553A90"
+      }
+    },
+    {
+      "key": "animation/skeletons/weapons/p250.vnmskel",
+      "matches_legacy": true,
+      "userdata_hex": "0100000008000000776561706f6e00776561706f6e5f6f66667365740065636f6e0068616d6d6572006d6167617a696e65006d757a7a6c6500736c69646500747269676765720000000000",
+      "resource": {
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_543.vpk",
+        "offset": 71549952,
+        "archive_bytes": 1664,
+        "preload_bytes": 0,
+        "crc32": "51E64929",
+        "sha256": "6587E036BE710429A2087A3FCF93860101440FBB1211F89EC4BE9E5ECC69028D"
+      }
+    },
+    {
+      "key": "animation/skeletons/weapons/nova.vnmskel",
+      "matches_legacy": true,
+      "userdata_hex": "0100000009000000776561706f6e00776561706f6e5f6f66667365740065636f6e00666c617368006c6f61646572006d757a7a6c650070756d70007368656c6c00747269676765720000000000",
+      "resource": {
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_543.vpk",
+        "offset": 71548192,
+        "archive_bytes": 1759,
+        "preload_bytes": 0,
+        "crc32": "5D04683C",
+        "sha256": "4C0726B8A02C93D2A94CD32E6189051238E045FC5F78CED47BBD4522CC465ABA"
+      }
+    },
+    {
+      "key": "animation/skeletons/weapons/m4a4.vnmskel",
+      "matches_legacy": true,
+      "userdata_hex": "0100000007000000776561706f6e00776561706f6e5f6f666673657400626f6c7400636c69700065636f6e006d757a7a6c6500747269676765720000000000",
+      "resource": {
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_543.vpk",
+        "offset": 71532896,
+        "archive_bytes": 1658,
+        "preload_bytes": 0,
+        "crc32": "151B57CF",
+        "sha256": "DB3206C730D5CA7DCC13CE1CABA4715B162479400D0D3818D8A838B280F896AC"
+      }
+    },
+    {
+      "key": "animation/skeletons/weapons/famas.vnmskel",
+      "matches_legacy": true,
+      "userdata_hex": "0100000007000000776561706f6e00776561706f6e5f6f666673657400626f6c740065636f6e006d6167617a696e65006d757a7a6c6500747269676765720000000000",
+      "resource": {
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_543.vpk",
+        "offset": 71477920,
+        "archive_bytes": 1664,
+        "preload_bytes": 0,
+        "crc32": "F10C6DE8",
+        "sha256": "81A4DB0F3096BEB9A503CE269D63B89498168152DAE4C33B637C6B48A5D2A1E4"
+      }
+    },
+    {
+      "key": "animation/skeletons/weapons/incendiary.vnmskel",
+      "matches_legacy": true,
+      "userdata_hex": "0100000006000000776561706f6e00776561706f6e5f6f66667365740065636f6e0068616e646c650070696e0072696e670000000000",
+      "resource": {
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_543.vpk",
+        "offset": 71492960,
+        "archive_bytes": 1575,
+        "preload_bytes": 0,
+        "crc32": "0F482835",
+        "sha256": "81AC6C3CC848CE9BD01BD7BF3E68375CD93670ED392FCBF69C0EDB389328A9B8"
+      }
+    },
+    {
+      "key": "animation/skeletons/weapons/mp9.vnmskel",
+      "matches_legacy": true,
+      "userdata_hex": "0100000007000000776561706f6e00776561706f6e5f6f66667365740063686172676568616e646c6500636c69700065636f6e006d757a7a6c6500747269676765720000000000",
+      "resource": {
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_543.vpk",
+        "offset": 71543552,
+        "archive_bytes": 1660,
+        "preload_bytes": 0,
+        "crc32": "336FB838",
+        "sha256": "A439F293341598524E492CC10211DF73BA61F5492EDD7461EC089838EFB5EAB8"
+      }
+    },
+    {
+      "key": "animation/skeletons/weapons/ssg08.vnmskel",
+      "matches_legacy": true,
+      "userdata_hex": "0100000008000000776561706f6e00776561706f6e5f6f666673657400636c69700065636f6e006d757a7a6c6500736c69646500626f6c7400747269676765720000000000",
+      "resource": {
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_543.vpk",
+        "offset": 71562160,
+        "archive_bytes": 1695,
+        "preload_bytes": 0,
+        "crc32": "7F65C72D",
+        "sha256": "82878BBD6963A84543C2E59BF60FA8C918D1A7DE47D5C04998AEBDA6D87B1BF9"
+      }
+    },
+    {
+      "key": "animation/skeletons/weapons/mp7.vnmskel",
+      "matches_legacy": true,
+      "userdata_hex": "0100000007000000776561706f6e00776561706f6e5f6f666673657400626f6c7400636c69700065636f6e006d757a7a6c6500747269676765720000000000",
+      "resource": {
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_543.vpk",
+        "offset": 71541920,
+        "archive_bytes": 1619,
+        "preload_bytes": 0,
+        "crc32": "96B7BC18",
+        "sha256": "70D9193CFA028700D7A452FDCB0D6F32EE17F81FA1C0CF6A2C8BC840B3AE4E79"
+      }
+    },
+    {
+      "key": "animation/skeletons/weapons/tec9.vnmskel",
+      "matches_legacy": true,
+      "userdata_hex": "0100000007000000776561706f6e00776561706f6e5f6f666673657400636c69700065636f6e006d757a7a6c6500736c69646500747269676765720000000000",
+      "resource": {
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_543.vpk",
+        "offset": 71565440,
+        "archive_bytes": 1649,
+        "preload_bytes": 0,
+        "crc32": "FD32C562",
+        "sha256": "95096D04387AE60BB32313D83DD14392C09DA32F88A5ABB8CCFA3DD38B768146"
+      }
+    },
+    {
+      "key": "animation/skeletons/weapons/taser.vnmskel",
+      "matches_legacy": true,
+      "userdata_hex": "0100000005000000776561706f6e00776561706f6e5f6f66667365740065636f6e0074617365725f6368617267656d6574657200747269676765720000000000",
+      "resource": {
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_543.vpk",
+        "offset": 71563856,
+        "archive_bytes": 1573,
+        "preload_bytes": 0,
+        "crc32": "A4169787",
+        "sha256": "A3E2A3C3D10190CFC58A2341880DF18D591F69D92519F4B2384F1B3F6861263D"
+      }
+    },
+    {
+      "key": "animation/skeletons/weapons/fiveseven.vnmskel",
+      "matches_legacy": true,
+      "userdata_hex": "0100000007000000776561706f6e00776561706f6e5f6f66667365740065636f6e006d6167617a696e65006d757a7a6c6500736c69646500747269676765720000000000",
+      "resource": {
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_543.vpk",
+        "offset": 71479584,
+        "archive_bytes": 1646,
+        "preload_bytes": 0,
+        "crc32": "5E8A936C",
+        "sha256": "D57CFF42B5A7E67016955400C3D9A76BE20C47E2A2C991AD81A1E01142368D13"
+      }
+    },
+    {
+      "key": "animation/skeletons/weapons/decoy.vnmskel",
+      "matches_legacy": true,
+      "userdata_hex": "0100000006000000776561706f6e00776561706f6e5f6f66667365740065636f6e0068616e646c650070696e0072696e670000000000",
+      "resource": {
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_543.vpk",
+        "offset": 71474352,
+        "archive_bytes": 1549,
+        "preload_bytes": 0,
+        "crc32": "BEAC2002",
+        "sha256": "7B956181EBA67EB175793E973C39C5FEF622FE3104CA0C4627BC2817A3FAEBAE"
+      }
+    },
+    {
+      "key": "animation/skeletons/weapons/galil.vnmskel",
+      "matches_legacy": true,
+      "userdata_hex": "0100000008000000776561706f6e00776561706f6e5f6f666673657400626f6c740065636f6e006d6167617a696e65006d757a7a6c6500706c61746500747269676765720000000000",
+      "resource": {
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_543.vpk",
+        "offset": 71484672,
+        "archive_bytes": 1708,
+        "preload_bytes": 0,
+        "crc32": "2F16BA14",
+        "sha256": "4EE21E5ACF31EA9FE1D6DC4DF5F50EAED5085E5505C13BD16F6569D021987BA2"
+      }
+    },
+    {
+      "key": "animation/skeletons/weapons/aug.vnmskel",
+      "matches_legacy": true,
+      "userdata_hex": "0100000007000000776561706f6e00776561706f6e5f6f666673657400626f6c7400636c69700065636f6e006d757a7a6c6500747269676765720000000000",
+      "resource": {
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_543.vpk",
+        "offset": 71464256,
+        "archive_bytes": 1656,
+        "preload_bytes": 0,
+        "crc32": "23EA64F9",
+        "sha256": "A5C0A95D1DCDD5F7BBC686665574F13BA26B0F7B5299AD352F80DA42385A220C"
+      }
+    },
+    {
+      "key": "animation/skeletons/weapons/bizon.vnmskel",
+      "matches_legacy": true,
+      "userdata_hex": "0100000007000000776561706f6e00776561706f6e5f6f666673657400626f6c7400636c69700065636f6e006d757a7a6c6500747269676765720000000000",
+      "resource": {
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_543.vpk",
+        "offset": 71467664,
+        "archive_bytes": 1660,
+        "preload_bytes": 0,
+        "crc32": "02E20229",
+        "sha256": "A82E9550E1C804BA3F7FAEAC423A63C518A4CF21F2268DD85818EA5CDE2299F7"
+      }
+    },
+    {
+      "key": "animation/skeletons/weapons/cz75a.vnmskel",
+      "matches_legacy": true,
+      "userdata_hex": "0100000009000000776561706f6e00776561706f6e5f6f66667365740065636f6e0068616d6d6572006d6167617a696e65006d6167617a696e6532006d757a7a6c6500736c69646500747269676765720000000000",
+      "resource": {
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_543.vpk",
+        "offset": 71470896,
+        "archive_bytes": 1747,
+        "preload_bytes": 0,
+        "crc32": "194BE7A4",
+        "sha256": "5F2EA6469F031AF40CE6474BF0EC845D306687D8F5384D96C340B2E6B83DF22C"
+      }
+    },
+    {
+      "key": "animation/skeletons/weapons/deagle.vnmskel",
+      "matches_legacy": true,
+      "userdata_hex": "0100000008000000776561706f6e00776561706f6e5f6f666673657400636c69700065636f6e0068616d6d6572006d757a7a6c6500736c69646500747269676765720000000000",
+      "resource": {
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_543.vpk",
+        "offset": 71472656,
+        "archive_bytes": 1690,
+        "preload_bytes": 0,
+        "crc32": "C21DC5DC",
+        "sha256": "7DA957E87C0D43AD263485B8F51E1D5C26AED294F374457E07E677490AAE4C12"
+      }
+    },
+    {
+      "key": "animation/skeletons/weapons/elite.vnmskel",
+      "matches_legacy": true,
+      "userdata_hex": "0100000012000000776561706f6e0065686f6c7374657200776561706f6e5f68616e645f6c00776561706f6e5f6c0065636f6e5f6c0068616d6d65725f6c006d6167617a696e655f6c006d757a7a6c655f6c00736c6964655f6c00747269676765725f6c00776561706f6e5f68616e645f7200776561706f6e5f720065636f6e0068616d6d65725f72006d6167617a696e655f72006d757a7a6c655f7200736c6964655f7200747269676765725f720000000000",
+      "resource": {
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_543.vpk",
+        "offset": 71475904,
+        "archive_bytes": 2015,
+        "preload_bytes": 0,
+        "crc32": "01A46C4E",
+        "sha256": "BD3CB3349A735A68F4EF6FFB8476BE3D17C1860E2DFA43900F08E90C2413776A"
+      }
+    },
+    {
+      "key": "animation/skeletons/weapons/g3sg1.vnmskel",
+      "matches_legacy": true,
+      "userdata_hex": "010000000a000000776561706f6e00776561706f6e5f6f666673657400626f6c74006368617267696e675f68616e646c6500636c69700065636f6e006d757a7a6c65007472696767657200626f6c745f6e6f5f726f746174696f6e00626f6c745f6c65676163790000000000",
+      "resource": {
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_543.vpk",
+        "offset": 71482800,
+        "archive_bytes": 1868,
+        "preload_bytes": 0,
+        "crc32": "DB2A703A",
+        "sha256": "583C284E3FB8B45F286F3BF8A6585943334BC3FACC24B46BC8CDA4D601E62E92"
+      }
+    },
+    {
+      "key": "animation/skeletons/weapons/healthshot.vnmskel",
+      "matches_legacy": true,
+      "userdata_hex": "0100000008000000776561706f6e00776561706f6e5f6f666673657400627574746f6e006361700065636f6e006e6565646c655f656e636c6f737572650077696e67310077696e67320000000000",
+      "resource": {
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_543.vpk",
+        "offset": 71488064,
+        "archive_bytes": 1607,
+        "preload_bytes": 0,
+        "crc32": "C05B2BD1",
+        "sha256": "C313FB1D965CE72957563D0A78FE44F4974A9F9F8E825C3BF52BC858F08D3CC5"
+      }
+    },
+    {
+      "key": "animation/skeletons/weapons/knife_bowie.vnmskel",
+      "matches_legacy": true,
+      "userdata_hex": "0100000003000000776561706f6e00776561706f6e5f6f66667365740065636f6e0000000000",
+      "resource": {
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_543.vpk",
+        "offset": 71496016,
+        "archive_bytes": 1492,
+        "preload_bytes": 0,
+        "crc32": "62BAB1C8",
+        "sha256": "64C653928968E62F442EA2E5825BB2C760CE4A6437405974D0C852ADF220259B"
+      }
+    },
+    {
+      "key": "animation/skeletons/weapons/knife_canis.vnmskel",
+      "matches_legacy": true,
+      "userdata_hex": "0100000003000000776561706f6e00776561706f6e5f6f66667365740065636f6e0000000000",
+      "resource": {
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_543.vpk",
+        "offset": 71499216,
+        "archive_bytes": 1489,
+        "preload_bytes": 0,
+        "crc32": "4FF271DC",
+        "sha256": "8C5AEABA62EF21EC259A0BB3E02D1B2C239BC1051CF2CBC746FEA0B1AD7D4679"
+      }
+    },
+    {
+      "key": "animation/skeletons/weapons/knife_flip.vnmskel",
+      "matches_legacy": true,
+      "userdata_hex": "0100000004000000776561706f6e00776561706f6e5f6f666673657400626c6164650065636f6e0000000000",
+      "resource": {
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_543.vpk",
+        "offset": 71508256,
+        "archive_bytes": 1546,
+        "preload_bytes": 0,
+        "crc32": "0AD64D97",
+        "sha256": "8BBC83D9A495E281E9963676182664C1559E4FB034EF1D728EE600EBF153834D"
+      }
+    },
+    {
+      "key": "animation/skeletons/weapons/knife_karambit.vnmskel",
+      "matches_legacy": true,
+      "userdata_hex": "0100000003000000776561706f6e00776561706f6e5f6f66667365740065636f6e0000000000",
+      "resource": {
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_543.vpk",
+        "offset": 71511296,
+        "archive_bytes": 1493,
+        "preload_bytes": 0,
+        "crc32": "3C487AB1",
+        "sha256": "8C5618E9C6B52A44084330A83BED63D69EC812CAABD9A44708654686AF1B8FA6"
+      }
+    },
+    {
+      "key": "animation/skeletons/weapons/knife_kukri.vnmskel",
+      "matches_legacy": true,
+      "userdata_hex": "0100000003000000776561706f6e00776561706f6e5f6f66667365740065636f6e0000000000",
+      "resource": {
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_543.vpk",
+        "offset": 71512800,
+        "archive_bytes": 1493,
+        "preload_bytes": 0,
+        "crc32": "D2862E21",
+        "sha256": "A7FFBF53B230477BEAC06B53289844728C92292CDE240A9310F0E428CACA52E6"
+      }
+    },
+    {
+      "key": "animation/skeletons/weapons/knife_navaja.vnmskel",
+      "matches_legacy": true,
+      "userdata_hex": "0100000004000000776561706f6e00776561706f6e5f6f666673657400626c6164650065636f6e0000000000",
+      "resource": {
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_543.vpk",
+        "offset": 71515792,
+        "archive_bytes": 1534,
+        "preload_bytes": 0,
+        "crc32": "F9D205F4",
+        "sha256": "F7C2B711F971695DBB110BD29B910325174DBEA8FFD42C7923E98DCBD15F9E49"
+      }
+    },
+    {
+      "key": "animation/skeletons/weapons/knife_outdoor.vnmskel",
+      "matches_legacy": true,
+      "userdata_hex": "0100000004000000776561706f6e00776561706f6e5f6f666673657400626c6164650065636f6e0000000000",
+      "resource": {
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_543.vpk",
+        "offset": 71517328,
+        "archive_bytes": 1543,
+        "preload_bytes": 0,
+        "crc32": "399B9387",
+        "sha256": "C077D75849A99839C29AFB0DD984A5ECCB8AB3308762619A05A2D0EA14247165"
+      }
+    },
+    {
+      "key": "animation/skeletons/weapons/knife_push.vnmskel",
+      "matches_legacy": true,
+      "userdata_hex": "0100000007000000776561706f6e00776561706f6e5f68616e645f6c00776561706f6e5f6c0065636f6e5f6c00776561706f6e5f68616e645f7200776561706f6e5f720065636f6e0000000000",
+      "resource": {
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_543.vpk",
+        "offset": 71518880,
+        "archive_bytes": 1755,
+        "preload_bytes": 0,
+        "crc32": "33D9CD96",
+        "sha256": "00FF50FC6B3366090C74FCFE9920AC25C18F7A1C547CC7464DEF32292A337A51"
+      }
+    },
+    {
+      "key": "animation/skeletons/weapons/knife_skeleton.vnmskel",
+      "matches_legacy": true,
+      "userdata_hex": "0100000003000000776561706f6e00776561706f6e5f6f66667365740065636f6e0000000000",
+      "resource": {
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_543.vpk",
+        "offset": 71520640,
+        "archive_bytes": 1484,
+        "preload_bytes": 0,
+        "crc32": "DFDE1DF0",
+        "sha256": "177693B4CB1C5C6807AD3AE5CBA9D1BB2577CE9BCB9447B9F75A7057C696F024"
+      }
+    },
+    {
+      "key": "animation/skeletons/weapons/knife_tactical.vnmskel",
+      "matches_legacy": true,
+      "userdata_hex": "0100000003000000776561706f6e00776561706f6e5f6f66667365740065636f6e0000000000",
+      "resource": {
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_543.vpk",
+        "offset": 71523680,
+        "archive_bytes": 1493,
+        "preload_bytes": 0,
+        "crc32": "C7120E9A",
+        "sha256": "121796B8812F5CEA5B094D4B9A6DD01B80F34071C3CBAAAA3275E97DA0ABE523"
+      }
+    },
+    {
+      "key": "animation/skeletons/weapons/knife_talon.vnmskel",
+      "matches_legacy": true,
+      "userdata_hex": "0100000003000000776561706f6e00776561706f6e5f6f66667365740065636f6e0000000000",
+      "resource": {
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_543.vpk",
+        "offset": 71525184,
+        "archive_bytes": 1491,
+        "preload_bytes": 0,
+        "crc32": "B191DFAB",
+        "sha256": "F747D7DEF1AB8C6F3C5EF021ABEB7FADE41DF6F4B63BCE39E2EA8133D1DE62F8"
+      }
+    },
+    {
+      "key": "animation/skeletons/weapons/knife_ursus.vnmskel",
+      "matches_legacy": true,
+      "userdata_hex": "0100000003000000776561706f6e00776561706f6e5f6f66667365740065636f6e0000000000",
+      "resource": {
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_543.vpk",
+        "offset": 71526688,
+        "archive_bytes": 1464,
+        "preload_bytes": 0,
+        "crc32": "F9ABBF7C",
+        "sha256": "28FD3F8E0B147BD37E4A269A685E0542F3DC313411D42A009AAC2512B469B1FD"
+      }
+    },
+    {
+      "key": "animation/skeletons/weapons/m249.vnmskel",
+      "matches_legacy": true,
+      "userdata_hex": "0100000027000000776561706f6e00776561706f6e5f6f666673657400616d6d6f626f780062756c6c657431360062756c6c65745f73636166666f6c6431360062756c6c657431350062756c6c65745f73636166666f6c6431350062756c6c657431340062756c6c65745f73636166666f6c6431340062756c6c657431330062756c6c65745f73636166666f6c6431330062756c6c657431320062756c6c65745f73636166666f6c6431320062756c6c657431310062756c6c65745f73636166666f6c6431310062756c6c657431300062756c6c65745f73636166666f6c6431300062756c6c657430390062756c6c65745f73636166666f6c6430390062756c6c657430380062756c6c65745f73636166666f6c6430380062756c6c657430370062756c6c65745f73636166666f6c6430370062756c6c657430360062756c6c65745f73636166666f6c6430360062756c6c657430350062756c6c65745f73636166666f6c6430350062756c6c657430340062756c6c65745f73636166666f6c6430340062756c6c657430330062756c6c65745f73636166666f6c6430330062756c6c657430320062756c6c65745f73636166666f6c6430320062756c6c657430310063686172676568616e646c650065636f6e006d757a7a6c6500746f7068696e676500747269676765720000000000",
+      "resource": {
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_543.vpk",
+        "offset": 71528160,
+        "archive_bytes": 2976,
+        "preload_bytes": 0,
+        "crc32": "EE32CBEA",
+        "sha256": "BE31816F7894F0E1301E823809DA10E92C8A6E9AF8417DD3911ADD5CAB91D9F7"
+      }
+    },
+    {
+      "key": "animation/skeletons/weapons/mag7.vnmskel",
+      "matches_legacy": true,
+      "userdata_hex": "0100000007000000776561706f6e00776561706f6e5f6f66667365740065636f6e006d6167617a696e65006d757a7a6c650070756d7000747269676765720000000000",
+      "resource": {
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_543.vpk",
+        "offset": 71536928,
+        "archive_bytes": 1667,
+        "preload_bytes": 0,
+        "crc32": "8D0BBD4E",
+        "sha256": "A97504355CA25B685E2E0126DDC1A8DA2AED6C75504D61A79A58BECCC4677E1F"
+      }
+    },
+    {
+      "key": "animation/skeletons/weapons/mp5sd.vnmskel",
+      "matches_legacy": true,
+      "userdata_hex": "0100000007000000776561706f6e00776561706f6e5f6f666673657400626f6c740065636f6e006d6167006d757a7a6c6500747269676765720000000000",
+      "resource": {
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_543.vpk",
+        "offset": 71540256,
+        "archive_bytes": 1659,
+        "preload_bytes": 0,
+        "crc32": "08384E31",
+        "sha256": "2E30EE98FEDEEE917F705C61F501143016511EE4F20ACCAF37948408E5E8686D"
+      }
+    },
+    {
+      "key": "animation/skeletons/weapons/negev.vnmskel",
+      "matches_legacy": true,
+      "userdata_hex": "0100000029000000776561706f6e00776561706f6e5f6f666673657400616d6d6f626f780062756c6c657431370062756c6c65745f73636166666f6c6431370062756c6c657431360062756c6c65745f73636166666f6c6431360062756c6c657431350062756c6c65745f73636166666f6c6431350062756c6c657431340062756c6c65745f73636166666f6c6431340062756c6c657431330062756c6c65745f73636166666f6c6431330062756c6c657431320062756c6c65745f73636166666f6c6431320062756c6c657431310062756c6c65745f73636166666f6c6431310062756c6c657431300062756c6c65745f73636166666f6c6431300062756c6c657430390062756c6c65745f73636166666f6c6430390062756c6c657430380062756c6c65745f73636166666f6c6430380062756c6c657430370062756c6c65745f73636166666f6c6430370062756c6c657430360062756c6c65745f73636166666f6c6430360062756c6c657430350062756c6c65745f73636166666f6c6430350062756c6c657430340062756c6c65745f73636166666f6c6430340062756c6c657430330062756c6c65745f73636166666f6c6430330062756c6c657430320062756c6c65745f73636166666f6c6430320062756c6c657430310063686172676568616e646c650065636f6e006d757a7a6c6500746f7068696e676500747269676765720000000000",
+      "resource": {
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_543.vpk",
+        "offset": 71545216,
+        "archive_bytes": 2976,
+        "preload_bytes": 0,
+        "crc32": "8994C890",
+        "sha256": "6E8D8C707317040A2868558D6AE444FF4BA3A0DCAE8D650012C5B2C7A3322105"
+      }
+    },
+    {
+      "key": "animation/skeletons/weapons/p90.vnmskel",
+      "matches_legacy": true,
+      "userdata_hex": "0100000008000000776561706f6e00776561706f6e5f6f66667365740063686172676568616e646c6500636c69700065636f6e006d757a7a6c650072656c6561736500747269676765720000000000",
+      "resource": {
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_543.vpk",
+        "offset": 71551616,
+        "archive_bytes": 1710,
+        "preload_bytes": 0,
+        "crc32": "915D6325",
+        "sha256": "204A1CAA2C8C6EEB87BB534C8ABB4703617039334E488461A1470443C54A7215"
+      }
+    },
+    {
+      "key": "animation/skeletons/weapons/revolver.vnmskel",
+      "matches_legacy": true,
+      "userdata_hex": "0100000014000000776561706f6e00776561706f6e5f6f6666736574006372616e650063796c62756c6c6574310063796c62756c6c6574320063796c62756c6c6574330063796c62756c6c6574340063796c62756c6c6574350063796c62756c6c6574360063796c62756c6c6574370063796c62756c6c6574380063796c696e64657200656a6563746f720065636f6e0068616d6d6572006c6f616465725f68616e646c65006c6f616465725f686f6c646572006d757a7a6c650072656c6561736500747269676765720000000000",
+      "resource": {
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_543.vpk",
+        "offset": 71553328,
+        "archive_bytes": 2194,
+        "preload_bytes": 0,
+        "crc32": "07B98782",
+        "sha256": "6A7398FB9D215004E814FB43145259AE75E4EA06FB40043B5CC7165A7A671713"
+      }
+    },
+    {
+      "key": "animation/skeletons/weapons/sawedoff.vnmskel",
+      "matches_legacy": true,
+      "userdata_hex": "0100000007000000776561706f6e00776561706f6e5f6f66667365740065636f6e006d757a7a6c650070756d70007368656c6c00747269676765720000000000",
+      "resource": {
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_543.vpk",
+        "offset": 71555536,
+        "archive_bytes": 1668,
+        "preload_bytes": 0,
+        "crc32": "4F4101E0",
+        "sha256": "289151C5C7B2CD2C19D65B757AED8E48AE166757215FD100D6BAEDAA838C24E2"
+      }
+    },
+    {
+      "key": "animation/skeletons/weapons/scar20.vnmskel",
+      "matches_legacy": true,
+      "userdata_hex": "0100000007000000776561706f6e00776561706f6e5f6f666673657400626f6c7400636c69700065636f6e006d757a7a6c6500747269676765720000000000",
+      "resource": {
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_543.vpk",
+        "offset": 71557216,
+        "archive_bytes": 1665,
+        "preload_bytes": 0,
+        "crc32": "B0CD954A",
+        "sha256": "AEABC6350ACA7A1E4A8E7E12F035453F76DABADF279C7C5B7792485179540B8C"
+      }
+    },
+    {
+      "key": "animation/skeletons/weapons/ump45.vnmskel",
+      "matches_legacy": true,
+      "userdata_hex": "010000000a000000776561706f6e00776561706f6e5f6f666673657400626f6c7400636c69700065636f6e00666c617368006d757a7a6c650072656c65617365007368656c6c656a65637400747269676765720000000000",
+      "resource": {
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_543.vpk",
+        "offset": 71567104,
+        "archive_bytes": 1806,
+        "preload_bytes": 0,
+        "crc32": "084E4F4E",
+        "sha256": "0D28D8460EC4BA5D8DDD5451DB53CB732D9B3F36C2FDEDB362F0B1AF240BE4D2"
+      }
+    },
+    {
+      "key": "animation/skeletons/weapons/xm1014.vnmskel",
+      "matches_legacy": true,
+      "userdata_hex": "0100000009000000776561706f6e00776561706f6e5f6f66667365740065636f6e006c6f61646572006d757a7a6c65007368656c6c31007368656c6c32007368656c6c33007368656c6c340000000000",
+      "resource": {
+        "archive": "D:\\SteamLibrary\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\pak01_543.vpk",
+        "offset": 71570720,
+        "archive_bytes": 1730,
+        "preload_bytes": 0,
+        "crc32": "6806A90F",
+        "sha256": "F45C5C10D86EA9BEEFDDE2F90EA1B95B24D275245B244E3A546A0335626DC3F9"
+      }
+    }
+  ],
+  "total": 65,
+  "identical": 65
+}

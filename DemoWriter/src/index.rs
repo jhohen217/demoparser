@@ -19,6 +19,7 @@ pub struct DemoIndex {
     /// are the tick-final block (17 MB of animation in one of the four fixtures).
     pub last_packet: Option<usize>,
     pub stop: Option<usize>,
+    pub stop_count: usize,
     pub spawn_groups_trailer: Option<usize>,
     pub file_info: Option<usize>,
 }
@@ -52,11 +53,14 @@ impl DemoIndex {
 
         let mut full_packets = Vec::new();
         let mut animation_frames = Vec::new();
+        let mut stop_count = 0usize;
         for f in &frames {
             if f.cmd == CMD_FULL_PACKET {
                 full_packets.push(f.index);
             } else if is_animation(f.cmd) {
                 animation_frames.push(f.index);
+            } else if f.cmd == CMD_STOP {
+                stop_count += 1;
             }
         }
 
@@ -92,6 +96,7 @@ impl DemoIndex {
             first_gameplay,
             last_packet,
             stop,
+            stop_count,
             spawn_groups_trailer,
             file_info,
         })
@@ -177,13 +182,18 @@ impl DemoIndex {
 
         let fi_ok = self.file_info.map(|i| self.frames[i].frame_offset)
             == Some(self.header_file_info_offset as u64);
+        let fi_name = if fi_ok {
+            self.file_info.map(|i| self.frames[i].name())
+        } else {
+            frame_at(self.header_file_info_offset)
+        };
         checks.push(Check::new(
             "header bytes 8..12 point at DEM_FileInfo",
             fi_ok,
             format!(
                 "offset {} -> {}",
                 self.header_file_info_offset,
-                frame_at(self.header_file_info_offset).unwrap_or("nothing")
+                fi_name.unwrap_or("nothing")
             ),
         ));
 
@@ -191,17 +201,22 @@ impl DemoIndex {
             .spawn_groups_trailer
             .map(|i| self.frames[i].frame_offset)
             == Some(self.header_spawn_groups_offset as u64);
+        let sg_name = if sg_ok {
+            self.spawn_groups_trailer.map(|i| self.frames[i].name())
+        } else {
+            frame_at(self.header_spawn_groups_offset)
+        };
         checks.push(Check::new(
             "header bytes 12..16 point at post-stop DEM_SpawnGroups",
             sg_ok,
             format!(
                 "offset {} -> {}",
                 self.header_spawn_groups_offset,
-                frame_at(self.header_spawn_groups_offset).unwrap_or("nothing")
+                sg_name.unwrap_or("nothing")
             ),
         ));
 
-        let stop_count = self.frames.iter().filter(|f| f.cmd == CMD_STOP).count();
+        let stop_count = self.stop_count;
         checks.push(Check::new(
             "exactly one DEM_Stop",
             stop_count == 1,

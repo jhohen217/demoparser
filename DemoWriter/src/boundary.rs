@@ -15,10 +15,11 @@ use parser::second_pass::{
     decoder::Decoder,
     decoder::QfMapper,
     other_netmessages::Class,
-    parser_settings::create_huffman_lookup_table,
     path_ops::{do_op, generate_fp, FieldPath},
     variants::Variant,
 };
+#[cfg(test)]
+use parser::second_pass::parser_settings::create_huffman_lookup_table;
 use prost::Message;
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -66,7 +67,9 @@ pub use generated_body_systemic_v5::{
 mod pose_baseline;
 #[path = "boundary_trim.rs"]
 mod trim_builder;
-pub(crate) use trim_builder::{TableFormat, Tables};
+pub(crate) use trim_builder::Tables;
+#[cfg(test)]
+pub(crate) use trim_builder::TableFormat;
 pub use trim_builder::{BoundaryBuilder, PreparedBoundary};
 
 #[derive(Clone, PartialEq, Eq)]
@@ -611,6 +614,13 @@ impl AsRef<[i32]> for SmallPath {
     }
 }
 
+impl serde::Serialize for SmallPath {
+    #[inline]
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> std::result::Result<S::Ok, S::Error> {
+        self.as_slice().serialize(serializer)
+    }
+}
+
 impl std::ops::Index<usize> for SmallPath {
     type Output = i32;
 
@@ -702,6 +712,16 @@ impl CompactVal {
     }
 
     #[inline]
+    pub(crate) fn as_u64(&self) -> Option<u64> {
+        match *self {
+            Self::U64(v) => Some(v),
+            Self::U32(v) => Some(u64::from(v)),
+            Self::I32(v) => u64::try_from(v).ok(),
+            _ => None,
+        }
+    }
+
+    #[inline]
     pub(crate) fn as_i32(&self) -> Option<i32> {
         match *self {
             Self::I32(v) => Some(v),
@@ -740,7 +760,19 @@ pub(crate) enum Ag2FieldKind {
     Other,
     PlayerPawn,
     ItemDefIndex,
+    SubclassId,
     InReload,
+    PinPulled,
+    ThrowStrength,
+    StartedArming,
+    SilencerOn,
+    TimeSilencerSwitchComplete,
+    FireAttackType,
+    WeaponState,
+    OwnerEntity,
+    Clip1,
+    InStealthReload,
+    MagazineRemoved,
 }
 
 impl Ag2FieldKind {
@@ -749,7 +781,19 @@ impl Ag2FieldKind {
         match bare {
             "m_hPlayerPawn" => Self::PlayerPawn,
             "m_iItemDefinitionIndex" => Self::ItemDefIndex,
+            "m_nSubclassID" => Self::SubclassId,
             "m_bInReload" => Self::InReload,
+            "m_bPinPulled" => Self::PinPulled,
+            "m_flThrowStrength" => Self::ThrowStrength,
+            "m_bStartedArming" => Self::StartedArming,
+            "m_bSilencerOn" => Self::SilencerOn,
+            "m_flTimeSilencerSwitchComplete" => Self::TimeSilencerSwitchComplete,
+            "m_ePlayerFireEventAttackType" => Self::FireAttackType,
+            "m_iState" => Self::WeaponState,
+            "m_hOwnerEntity" => Self::OwnerEntity,
+            "m_iClip1" => Self::Clip1,
+            "m_bIsInStealthReload" => Self::InStealthReload,
+            "m_bMagazineRemoved" => Self::MagazineRemoved,
             _ => Self::Other,
         }
     }
@@ -767,6 +811,103 @@ pub(crate) struct CompactFieldWrite {
     pub(crate) kind: Ag2FieldKind,
     pub(crate) value: CompactVal,
     pub(crate) path: SmallPath,
+}
+
+/// Precomputed AG2 field classification lookup for one serializer class to avoid per-field
+/// string splitting and hash lookups during the unified scan.
+pub(crate) struct ClassAg2FieldLookup {
+    depth1: Vec<Option<Option<Ag2FieldKind>>>,
+    static_paths: ahash::AHashMap<SmallPath, Option<Ag2FieldKind>>,
+}
+
+impl ClassAg2FieldLookup {
+    pub(crate) fn from_serializer(
+        serializer: &Serializer,
+        wanted: &ahash::AHashSet<&str>,
+    ) -> Self {
+        fn populate_nested(
+            fields: &[Field],
+            prefix: &mut Vec<i32>,
+            wanted: &ahash::AHashSet<&str>,
+            out: &mut ahash::AHashMap<SmallPath, Option<Ag2FieldKind>>,
+        ) {
+            if prefix.len() >= 7 {
+                return;
+            }
+            for (i, field) in fields.iter().enumerate() {
+                prefix.push(i as i32);
+                match field {
+                    Field::Value(v) => {
+                        let name = v.full_name.as_str();
+                        let bare = name.rsplit('.').next().unwrap_or(name);
+                        let kind = wanted.contains(bare).then(|| Ag2FieldKind::from_bare(bare));
+                        out.insert(SmallPath::from_slice(prefix), kind);
+                    }
+                    Field::Serializer(inner) => {
+                        populate_nested(&inner.serializer.fields, prefix, wanted, out);
+                    }
+                    Field::Pointer(inner) => {
+                        populate_nested(&inner.serializer.fields, prefix, wanted, out);
+                    }
+                    Field::Array(_) | Field::Vector(_) | Field::None => {}
+                }
+                prefix.pop();
+            }
+        }
+
+        let mut depth1 = Vec::with_capacity(serializer.fields.len());
+        let mut static_paths = ahash::AHashMap::new();
+        let mut prefix = Vec::with_capacity(7);
+        for (i, field) in serializer.fields.iter().enumerate() {
+            match field {
+                Field::Value(v) => {
+                    let name = v.full_name.as_str();
+                    let bare = name.rsplit('.').next().unwrap_or(name);
+                    let kind = wanted.contains(bare).then(|| Ag2FieldKind::from_bare(bare));
+                    depth1.push(Some(kind));
+                }
+                Field::Serializer(inner) => {
+                    depth1.push(None);
+                    prefix.push(i as i32);
+                    populate_nested(&inner.serializer.fields, &mut prefix, wanted, &mut static_paths);
+                    prefix.pop();
+                }
+                Field::Pointer(inner) => {
+                    depth1.push(None);
+                    prefix.push(i as i32);
+                    populate_nested(&inner.serializer.fields, &mut prefix, wanted, &mut static_paths);
+                    prefix.pop();
+                }
+                Field::Array(_) | Field::Vector(_) | Field::None => {
+                    depth1.push(None);
+                }
+            }
+        }
+        Self {
+            depth1,
+            static_paths,
+        }
+    }
+
+    #[inline]
+    pub(crate) fn classify(
+        &self,
+        fp: &FieldPath,
+        field: &Field,
+        wanted: &ahash::AHashSet<&str>,
+    ) -> Option<Ag2FieldKind> {
+        let slice = &fp.path[..=fp.last];
+        if slice.len() == 1 {
+            if let Some(Some(cached)) = self.depth1.get(slice[0] as usize) {
+                return *cached;
+            }
+        } else if let Some(&cached) = self.static_paths.get(&SmallPath::from_fp(fp)) {
+            return cached;
+        }
+        let name_ref = field_name_ref(field);
+        let bare = name_ref.rsplit('.').next().unwrap_or(name_ref);
+        wanted.contains(bare).then(|| Ag2FieldKind::from_bare(bare))
+    }
 }
 
 #[derive(Clone)]
@@ -814,6 +955,7 @@ const AIM_NEUTRAL: u32 = 32768;
 const AIM_OBSERVED_MIN: u32 = 676;
 const AIM_OBSERVED_MAX: u32 = 58020;
 
+#[allow(dead_code)]
 const SPIN_YAW_SLACK: f32 = 4.0;
 
 const OVERLAY_SHOT_SLACK: i32 = 2;
@@ -827,6 +969,7 @@ const OVERLAY_HOLD_AFTER: i32 = 24;
 const OVERLAY_HELD_TIME: u32 = u16::MAX as u32;
 
 /// The sixteen bit time field at `time_at`, if the payload is long enough to hold it.
+#[allow(dead_code)]
 fn read_time(payload: &[u8], time_at: u32) -> Option<u32> {
     if time_at as usize + 16 > payload.len() * 8 {
         return None;
@@ -886,6 +1029,7 @@ pub(crate) enum WriteFilter<'a> {
     All,
     OnlyNames(&'a [&'a str]),
     OnlyResourceHandles,
+    #[allow(dead_code)]
     NamesOrResourceHandles(&'a ahash::AHashSet<&'a str>),
 }
 
@@ -967,9 +1111,59 @@ fn skip_entity_fields(
     paths_into(reader, huf, paths_buf)?;
     for fp in paths_buf.iter() {
         let field = find_field(fp, serializer)?;
-        let _ = reader.decode(&get_decoder_from_field(field)?, qf)?;
+        reader.skip_value(&get_decoder_from_field(field)?, qf)?;
     }
     Ok(())
+}
+
+struct SerializedEntityLengths<'a> {
+    bytes: &'a [u8],
+    ptr: usize,
+    active: bool,
+}
+
+impl<'a> SerializedEntityLengths<'a> {
+    #[inline]
+    fn new(msg: &'a CsvcMsgPacketEntities) -> Self {
+        let bytes = msg.serialized_entities();
+        Self {
+            bytes,
+            ptr: 0,
+            active: !bytes.is_empty(),
+        }
+    }
+
+    #[inline]
+    fn next_bit_len(&mut self, has_fields: bool) -> Option<u32> {
+        if !self.active || !has_fields {
+            return None;
+        }
+        match parser::first_pass::read_bits::read_varint(self.bytes, &mut self.ptr) {
+            Ok(bits) => Some(bits),
+            Err(_) => {
+                self.active = false;
+                None
+            }
+        }
+    }
+}
+
+#[inline]
+fn skip_entity_fields_or_len(
+    reader: &mut Bitreader,
+    bit_len: Option<u32>,
+    serializer: &Serializer,
+    qf: &QfMapper,
+    huf: &[(u8, u8)],
+    paths_buf: &mut Vec<FieldPath>,
+) -> Result<()> {
+    if let Some(n) = bit_len {
+        if reader.bits_remaining().unwrap_or(0) >= n as usize {
+            reader.skip(n);
+            return Ok(());
+        }
+    }
+    skip_entity_fields(reader, serializer, qf, huf, paths_buf)
 }
 pub(crate) enum ValueTracking<'a> {
     None,
@@ -984,6 +1178,7 @@ impl State<'_> {
     /// Deliberately a second path rather than a flag on `apply`: the trim writer's accumulation
     /// must stay exactly as it is, and a census that silently changed it would be the worst kind
     /// of diagnostic.
+    #[allow(dead_code)]
     fn observe(
         &mut self,
         msg: &CsvcMsgPacketEntities,
@@ -1128,6 +1323,8 @@ impl State<'_> {
             write_filter,
             out,
             None,
+            None,
+            None,
             events,
             checkpoint,
             audit,
@@ -1147,7 +1344,18 @@ impl State<'_> {
         to_tick: i32,
         write_filter: WriteFilter<'_>,
         out: &mut Vec<FieldWrite>,
-        mut compact_ag2: Option<(&ahash::AHashSet<&str>, &[bool], &mut Vec<CompactFieldWrite>)>,
+        mut compact_ag2: Option<(
+            &ahash::AHashSet<&str>,
+            &[bool],
+            Option<&[Option<ClassAg2FieldLookup>]>,
+            &mut Vec<CompactFieldWrite>,
+        )>,
+        resource_handle_class_mask: Option<&[bool]>,
+        mut extra_watch: Option<(
+            Option<u32>,
+            Option<&mut ahash::AHashSet<i32>>,
+            Option<(u32, &[i32], u32, &mut Vec<(i32, i32, u32, u32, bool)>)>,
+        )>,
         events: &mut Vec<EntityEvent>,
         checkpoint: bool,
         mut audit: Option<&mut ag2_audit::Audit>,
@@ -1157,6 +1365,8 @@ impl State<'_> {
         let watching = tick >= from_tick && tick <= to_tick;
         let data = msg.entity_data();
         let mut reader = Bitreader::new(data);
+        let mut ser_lengths = SerializedEntityLengths::new(msg);
+        let has_pvs = msg.has_pvs_vis_bits_deprecated() != 0;
         let mut id = -1;
         let class_bits = (self.classes.len() as f32).log2().ceil() as u32;
         let mut paths_buf = Vec::new();
@@ -1175,6 +1385,11 @@ impl State<'_> {
                     audit.deleted(id, command_ordinal);
                 }
                 if let Some(entity) = self.entities.get(&id) {
+                    if let Some((Some(dcid), Some(ref mut dticks), _)) = extra_watch {
+                        if entity.class == dcid {
+                            dticks.insert(tick);
+                        }
+                    }
                     events.push(EntityEvent {
                         tick,
                         entity: id,
@@ -1193,7 +1408,7 @@ impl State<'_> {
                 }
                 continue;
             }
-            if command == 2 {
+            let entity_bit_len = if command == 2 {
                 let class = reader.read_nbits(class_bits)?;
                 let serial = reader.read_nbits(17)?;
                 let mut entity = Entity {
@@ -1202,6 +1417,11 @@ impl State<'_> {
                     unknown: reader.read_varint()?,
                     values: BTreeMap::new(),
                 };
+                if let Some((Some(dcid), Some(ref mut dticks), _)) = extra_watch {
+                    if class == dcid {
+                        dticks.insert(tick);
+                    }
+                }
                 events.push(EntityEvent {
                     tick,
                     entity: id,
@@ -1239,17 +1459,28 @@ impl State<'_> {
                     )?;
                 }
                 self.entities.insert(id, entity);
-            } else if msg.has_pvs_vis_bits_deprecated() != 0 {
+                ser_lengths.next_bit_len(true)
+            } else if has_pvs {
                 let pvs = reader.read_nbits(2)?;
                 ensure!(
                     pvs == 0 || pvs == 2,
                     "entity {id} has dormant PVS bits {pvs}"
                 );
-            }
+                ser_lengths.next_bit_len((pvs & 1) == 0)
+            } else {
+                ser_lengths.next_bit_len(true)
+            };
             let entity = self
                 .entities
                 .get_mut(&id)
                 .with_context(|| format!("tick {tick} entity {id}: update before entity create"))?;
+            if command == 0 {
+                if let Some((Some(dcid), Some(ref mut dticks), _)) = extra_watch {
+                    if entity.class == dcid {
+                        dticks.insert(tick);
+                    }
+                }
+            }
             let serializer = &self.classes[entity.class as usize].serializer;
             let store_values = match tracking {
                 ValueTracking::None => false,
@@ -1258,18 +1489,37 @@ impl State<'_> {
                     command == 2 && mask.get(entity.class as usize).copied().unwrap_or(false)
                 }
             };
+            let class_idx = entity.class as usize;
             let check_ag2 = compact_ag2
                 .as_ref()
-                .is_some_and(|(_, mask, _)| mask.get(entity.class as usize).copied().unwrap_or(false));
+                .is_some_and(|(_, mask, _, _)| mask.get(class_idx).copied().unwrap_or(false));
+            let check_vec_cap = extra_watch
+                .as_ref()
+                .and_then(|(_, _, v)| v.as_ref())
+                .is_some_and(|(cid, _, _, _)| entity.class == *cid);
+            let check_writes = match write_filter {
+                WriteFilter::None => false,
+                WriteFilter::OnlyResourceHandles => resource_handle_class_mask
+                    .is_none_or(|mask| mask.get(class_idx).copied().unwrap_or(false)),
+                _ => true,
+            };
             // A negative index means every entity, which is how a class is found when its index
             // is not known in advance.
             if watching && (id == entity_id || entity_id < 0) {
-                if matches!(write_filter, WriteFilter::None)
+                if !check_writes
                     && !check_ag2
                     && !store_values
+                    && !check_vec_cap
                     && audit.is_none()
                 {
-                    skip_entity_fields(&mut reader, serializer, self.qf, self.huf, &mut paths_buf)?;
+                    skip_entity_fields_or_len(
+                        &mut reader,
+                        entity_bit_len,
+                        serializer,
+                        self.qf,
+                        self.huf,
+                        &mut paths_buf,
+                    )?;
                     continue;
                 }
                 // Decode the paths and values in step, recording each, then merge when audited so
@@ -1277,30 +1527,50 @@ impl State<'_> {
                 paths_into(&mut reader, self.huf, &mut paths_buf)?;
                 for (field_ordinal, fp) in paths_buf.iter().enumerate() {
                     let field = find_field(fp, serializer)?;
-                    let want_emit = write_filter.matches(field);
+                    let want_emit = check_writes && write_filter.matches(field);
                     let ag2_kind = if check_ag2 {
-                        compact_ag2.as_ref().and_then(|(set, _, _)| {
-                            let name_ref = field_name_ref(field);
-                            let bare = name_ref.rsplit('.').next().unwrap_or(name_ref);
-                            set.contains(bare).then(|| Ag2FieldKind::from_bare(bare))
+                        compact_ag2.as_ref().and_then(|(set, _, lookups_opt, _)| {
+                            if let Some(lookup) =
+                                lookups_opt.and_then(|ls| ls.get(class_idx)).and_then(|o| o.as_ref())
+                            {
+                                lookup.classify(fp, field, set)
+                            } else {
+                                let name_ref = field_name_ref(field);
+                                let bare = name_ref.rsplit('.').next().unwrap_or(name_ref);
+                                set.contains(bare).then(|| Ag2FieldKind::from_bare(bare))
+                            }
                         })
                     } else {
                         None
                     };
-                    let need_bits = want_emit || store_values;
-                    let begin = if need_bits {
-                        data.len() * 8 - reader.bits_remaining().context("missing bit offset")?
-                    } else {
-                        0
-                    };
-                    let value = reader.decode(&get_decoder_from_field(field)?, self.qf)?;
-                    let end = if need_bits {
-                        data.len() * 8 - reader.bits_remaining().context("missing bit offset")?
-                    } else {
-                        0
-                    };
-                    if !want_emit && ag2_kind.is_none() && !store_values && audit.is_none() {
+                    let want_vec_cap = check_vec_cap
+                        && matches!(field, Field::Vector(_))
+                        && extra_watch
+                            .as_ref()
+                            .and_then(|(_, _, v)| v.as_ref())
+                            .is_some_and(|(_, path, _, _)| &fp.path[..=fp.last] == *path);
+                    if !want_emit && ag2_kind.is_none() && !store_values && !want_vec_cap && audit.is_none() {
+                        reader.skip_value(&get_decoder_from_field(field)?, self.qf)?;
                         continue;
+                    }
+                    let need_bits = want_emit || store_values;
+                    let begin = if need_bits { reader.bit_pos() } else { 0 };
+                    let value = reader.decode(&get_decoder_from_field(field)?, self.qf)?;
+                    let end = if need_bits { reader.bit_pos() } else { 0 };
+                    if want_vec_cap {
+                        if let Variant::U32(len) = value {
+                            if let Some((_, _, Some((_, _, cap, ref mut vec_out)))) = extra_watch {
+                                if len > cap {
+                                    vec_out.push((
+                                        tick,
+                                        id,
+                                        entity.class,
+                                        entity.serial,
+                                        command == 2,
+                                    ));
+                                }
+                            }
+                        }
                     }
                     if let Some(audit) = audit.as_deref_mut() {
                         audit.field(
@@ -1316,7 +1586,7 @@ impl State<'_> {
                         )?;
                     }
                     if let Some(kind) = ag2_kind {
-                        if let Some((_, _, ag2_out)) = compact_ag2.as_mut() {
+                        if let Some((_, _, _, ag2_out)) = compact_ag2.as_mut() {
                             ag2_out.push(CompactFieldWrite {
                                 tick,
                                 entity: id,
@@ -1387,7 +1657,14 @@ impl State<'_> {
             } else if store_values {
                 update(&mut reader, data, entity, serializer, self.qf, self.huf)?;
             } else {
-                skip_entity_fields(&mut reader, serializer, self.qf, self.huf, &mut paths_buf)?;
+                skip_entity_fields_or_len(
+                    &mut reader,
+                    entity_bit_len,
+                    serializer,
+                    self.qf,
+                    self.huf,
+                    &mut paths_buf,
+                )?;
             }
         }
         Ok(())
@@ -2000,6 +2277,17 @@ pub fn replace_baseline_model_id(
 ) -> Result<Vec<u8>> {
     let idx = index::DemoIndex::build(demo)?;
     let builder = BoundaryBuilder::new(demo, &idx)?;
+    replace_baseline_model_id_with_builder(&builder, baseline, class_id, path, old, new)
+}
+
+pub(crate) fn replace_baseline_model_id_with_builder(
+    builder: &BoundaryBuilder,
+    baseline: &[u8],
+    class_id: usize,
+    path: &[i32],
+    old: u64,
+    new: u64,
+) -> Result<Vec<u8>> {
     let serializer = &builder
         .classes
         .get(class_id)
@@ -2096,6 +2384,56 @@ pub fn replace_baseline_model_id(
     Ok(output)
 }
 
+pub(crate) fn remap_baseline_models_with_builder(
+    builder: &BoundaryBuilder,
+    baseline: &[u8],
+    class_id: usize,
+    old_to_new: &ahash::AHashMap<u64, u64>,
+) -> Result<Option<Vec<u8>>> {
+    if baseline.is_empty() || old_to_new.is_empty() {
+        return Ok(None);
+    }
+    let Some(class) = builder.classes.get(class_id) else {
+        return Ok(None);
+    };
+    let serializer = &class.serializer;
+    let mut reader = Bitreader::new(baseline);
+    let field_paths = paths(&mut reader, &builder.huf)?;
+    let mut values = Vec::with_capacity(field_paths.len());
+    let mut changed = false;
+    for fp in &field_paths {
+        let field = find_field(fp, serializer)?;
+        let begin = baseline.len() * 8 - reader.bits_remaining().context("baseline value start")?;
+        let value = reader.decode(&get_decoder_from_field(field)?, &builder.qf)?;
+        let end = baseline.len() * 8 - reader.bits_remaining().context("baseline value end")?;
+        let mut bits = slice_bits(baseline, begin, end);
+        if field_name(field).rsplit('.').next() == Some("m_hModel") {
+            if let Variant::U64(old_id) = value {
+                if let Some(&new_id) = old_to_new.get(&old_id) {
+                    if new_id != old_id {
+                        bits = encode_varint_u64(new_id);
+                        changed = true;
+                    }
+                }
+            }
+        }
+        values.push(bits);
+    }
+    if !changed {
+        return Ok(None);
+    }
+    let mut writer = BitWriter::new();
+    let path_keys = field_paths
+        .iter()
+        .map(|fp| fp.path[..=fp.last].to_vec())
+        .collect::<Vec<_>>();
+    encode_paths(&mut writer, path_keys.iter(), &builder.huf)?;
+    for bits in &values {
+        append_bits(&mut writer, bits);
+    }
+    Ok(Some(writer.finish()))
+}
+
 /// Inspect the exact encoded fields in one class's instance baseline.
 pub fn inspect_restore_baseline(demo: &[u8], baseline: &[u8], class_id: usize) -> Result<String> {
     let idx = index::DemoIndex::build(demo)?;
@@ -2181,6 +2519,7 @@ pub struct EntityEvent {
 /// `m_angEyeAngles` arrives as a rendered vector rather than a number, so the pitch and yaw are
 /// read back out of the text. Only the entity asked about is collected; its own history is the
 /// richest source of encodings for it.
+#[allow(dead_code)]
 pub fn eye_angle_encodings(
     demo: &[u8],
     idx: &index::DemoIndex,
@@ -2233,6 +2572,7 @@ pub fn field_writes(
 
 /// Packet writes plus the actual class/alternate-baseline body rotation at
 /// each create. Kept separate so `fields` still means packet writes only.
+#[allow(dead_code)]
 pub fn field_writes_with_body_yaw_creates(
     demo: &[u8],
     idx: &index::DemoIndex,
@@ -2411,6 +2751,7 @@ pub fn entity_events(demo: &[u8], idx: &index::DemoIndex) -> Result<Vec<EntityEv
     Ok(scan_entity_stream(demo, idx, -1, i32::MAX, i32::MIN, None)?.1)
 }
 
+#[allow(dead_code)]
 pub fn entity_events_and_ordinary_lifecycle(
     demo: &[u8],
     idx: &index::DemoIndex,
@@ -2432,6 +2773,7 @@ pub fn entity_events_and_ordinary_lifecycle(
     Ok((events, ordinary_lifecycle))
 }
 
+#[allow(dead_code)]
 pub(crate) fn entity_events_ordinary_and_server_info(
     demo: &[u8],
     idx: &index::DemoIndex,
@@ -2975,6 +3317,7 @@ pub const HIT_REACTION_FIELDS: [&str; 9] = [
 /// element zero: it is a per-tick counter, and a gap in it is evidently not something the client
 /// will accept. So element zero is exempted by [`KEEPS_FIRST_ELEMENT`] and only the parameters
 /// are withheld — the sequence keeps advancing while the values hold for one tick.
+#[allow(dead_code)]
 pub const SHOT_TICK_POSE_FIELDS: [&str; 3] = [
     "m_SerializePoseRecipeAG2Dynamic",
     "m_nSerializePoseRecipeAG2ActiveSlot",
@@ -3131,6 +3474,10 @@ pub struct EntityEdit {
     /// animation playing on from where it restarted, so the restart is merely moved. The clip is
     /// therefore pinned to its end for as long as the player is firing.
     pub overlay_clip: BTreeMap<i32, BTreeSet<u32>>,
+    /// Entity class IDs whose creates/updates/deletes should be stripped from `svc_PacketEntities`.
+    pub drop_class_ids: ahash::AHashSet<u32>,
+    /// Ticks on which `drop_class_ids` entities appear in `svc_PacketEntities`.
+    pub drop_class_ticks: ahash::AHashSet<i32>,
     /// Skip per-packet `verify_rebuilt` Huffman readback when the caller runs end-to-end verification.
     pub skip_verify_rebuilt: bool,
 }
@@ -3170,6 +3517,8 @@ impl EntityEdit {
             swap_clips,
             append_clip,
             overlay_clip,
+            drop_class_ids: _,
+            drop_class_ticks: _,
             skip_verify_rebuilt: _,
         } = self;
         targets.is_empty()
@@ -3233,6 +3582,8 @@ impl EntityEdit {
             swap_clips,
             append_clip,
             overlay_clip,
+            drop_class_ids,
+            drop_class_ticks,
             skip_verify_rebuilt: _,
         } = self;
         targets.is_empty()
@@ -3244,6 +3595,8 @@ impl EntityEdit {
             && weapon_timing_seed.is_none()
             && hud_weapon_state_seed.is_none()
             && scheduled_writes.is_empty()
+            && drop_class_ids.is_empty()
+            && drop_class_ticks.is_empty()
             && pulse_targets.is_empty()
             && pulse_ticks.is_empty()
             && freeze_overlay.is_empty()
@@ -3650,6 +4003,7 @@ pub struct AuditedEntityField {
     pub serial: u32,
     pub field_path: Vec<i32>,
     pub field_name: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
     pub schema_type: Option<String>,
     pub value: String,
 }
@@ -3901,8 +4255,8 @@ pub struct EntityEditor<'a> {
     model_handles: BTreeMap<(i32, Vec<i32>), u64>,
     /// Slot-stream mode: the slot table as last written for the seeded pawn.
     pose_slots_written: Option<Vec<Vec<u8>>>,
-    scheduled_applied: BTreeSet<usize>,
-    scheduled_by_tick_entity: BTreeMap<i32, BTreeMap<i32, Vec<usize>>>,
+    scheduled_applied: Vec<bool>,
+    scheduled_by_tick_entity: ScheduledWriteIndex,
     clips: BTreeMap<i32, ClipCredit>,
     /// The pose recipe as it stands for each entity whose overlay is being frozen.
     poses: BTreeMap<i32, crate::poserecipe::PoseTracker>,
@@ -3960,7 +4314,6 @@ pub struct EntityEditor<'a> {
     weapon_timing_switch_seen: bool,
     static_audit_ids: Option<BTreeSet<i32>>,
     pkt_entities_scratch: CsvcMsgPacketEntities,
-    scheduled_field_cache: ahash::AHashMap<(u32, SmallPath), (&'a Field, Option<Decoder>, Option<Decoder>)>,
     pub stats: EntityEditStats,
 }
 
@@ -3971,12 +4324,70 @@ enum PoseWrite {
     Active { slot: u32 },
 }
 
-fn index_scheduled_writes(writes: &[ScheduledFieldWrite]) -> BTreeMap<i32, BTreeMap<i32, Vec<usize>>> {
-    let mut index: BTreeMap<i32, BTreeMap<i32, Vec<usize>>> = BTreeMap::new();
-    for (position, write) in writes.iter().enumerate() {
-        index.entry(write.tick).or_default().entry(write.entity_id).or_default().push(position);
+struct ScheduledWriteIndex {
+    entries: Vec<(i32, usize)>,
+    by_tick: ahash::AHashMap<i32, (usize, usize, usize)>,
+}
+
+impl ScheduledWriteIndex {
+    fn build(writes: &[ScheduledFieldWrite]) -> Self {
+        let mut sorted: Vec<(i32, i32, usize)> = writes
+            .iter()
+            .enumerate()
+            .map(|(idx, w)| (w.tick, w.entity_id, idx))
+            .collect();
+        sorted.sort_unstable();
+        let mut entries = Vec::with_capacity(sorted.len());
+        let mut by_tick: ahash::AHashMap<i32, (usize, usize, usize)> = ahash::AHashMap::new();
+        let mut i = 0usize;
+        while i < sorted.len() {
+            let tick = sorted[i].0;
+            let start = entries.len();
+            let mut distinct = 0usize;
+            let mut last_ent: Option<i32> = None;
+            while i < sorted.len() && sorted[i].0 == tick {
+                let (_, ent, pos) = sorted[i];
+                if last_ent != Some(ent) {
+                    distinct += 1;
+                    last_ent = Some(ent);
+                }
+                entries.push((ent, pos));
+                i += 1;
+            }
+            let end = entries.len();
+            by_tick.insert(tick, (start, end, distinct));
+        }
+        Self { entries, by_tick }
     }
-    index
+
+    #[inline]
+    fn contains_tick(&self, tick: i32) -> bool {
+        self.by_tick.contains_key(&tick)
+    }
+
+    #[inline]
+    fn entity_count(&self, tick: i32) -> usize {
+        self.by_tick.get(&tick).map_or(0, |&(_, _, c)| c)
+    }
+
+    #[inline]
+    fn entries_for_tick(&self, tick: i32) -> &[(i32, usize)] {
+        match self.by_tick.get(&tick) {
+            Some(&(start, end, _)) => &self.entries[start..end],
+            None => &[],
+        }
+    }
+
+    #[inline]
+    fn indices_for_tick_entity(&self, tick: i32, entity_id: i32) -> &[(i32, usize)] {
+        let slice = self.entries_for_tick(tick);
+        let start = slice.partition_point(|&(ent, _)| ent < entity_id);
+        let mut end = start;
+        while end < slice.len() && slice[end].0 == entity_id {
+            end += 1;
+        }
+        &slice[start..end]
+    }
 }
 
 #[cfg(test)]
@@ -3990,12 +4401,13 @@ mod scheduled_index_tests {
             field_path: SmallPath::from_slice(&[9, 33, offset]), value: ScheduledScalar::U32(offset as u32),
         };
         let writes = vec![make(20, 177, 0), make(10, 302, 1), make(20, 302, 2), make(20, 177, 3)];
-        let index = index_scheduled_writes(&writes);
-        assert_eq!(index[&20][&177], vec![0, 3]);
-        assert_eq!(index[&20][&302], vec![2]);
-        assert_eq!(index[&10][&302], vec![1]);
-        assert!(!index.contains_key(&30));
-        let mut positions = index[&20].values().flatten().copied().collect::<Vec<_>>();
+        let index = ScheduledWriteIndex::build(&writes);
+        let pos_for = |t, e| index.indices_for_tick_entity(t, e).iter().map(|&(_, p)| p).collect::<Vec<_>>();
+        assert_eq!(pos_for(20, 177), vec![0, 3]);
+        assert_eq!(pos_for(20, 302), vec![2]);
+        assert_eq!(pos_for(10, 302), vec![1]);
+        assert!(!index.contains_tick(30));
+        let mut positions = index.entries_for_tick(20).iter().map(|&(_, p)| p).collect::<Vec<_>>();
         positions.sort_unstable();
         assert_eq!(positions, vec![0, 2, 3]);
     }
@@ -4003,7 +4415,8 @@ mod scheduled_index_tests {
 
 impl<'a> EntityEditor<'a> {
     pub fn new(builder: &'a BoundaryBuilder, edit: EntityEdit) -> Self {
-        let scheduled_by_tick_entity = index_scheduled_writes(&edit.scheduled_writes);
+        let scheduled_applied = vec![false; edit.scheduled_writes.len()];
+        let scheduled_by_tick_entity = ScheduledWriteIndex::build(&edit.scheduled_writes);
         let static_audit_ids = (edit.is_read_only_audit() && !edit.audit_entity_fields.is_empty())
             .then(|| {
                 edit.audit_entity_fields
@@ -4026,7 +4439,7 @@ impl<'a> EntityEditor<'a> {
             },
             edit,
             model_handles: BTreeMap::new(),
-            scheduled_applied: BTreeSet::new(),
+            scheduled_applied,
             scheduled_by_tick_entity,
             clips: BTreeMap::new(),
             poses: BTreeMap::new(),
@@ -4041,7 +4454,6 @@ impl<'a> EntityEditor<'a> {
             weapon_timing_switch_seen: false,
             static_audit_ids,
             pkt_entities_scratch: CsvcMsgPacketEntities::default(),
-            scheduled_field_cache: ahash::AHashMap::new(),
             stats: EntityEditStats::default(),
             pose_slots_written: None,
         }
@@ -4069,8 +4481,27 @@ impl<'a> EntityEditor<'a> {
         }
     }
 
+    #[allow(dead_code)]
     pub(crate) fn has_scheduled_writes_at_tick(&self, tick: i32) -> bool {
-        self.scheduled_by_tick_entity.contains_key(&tick)
+        self.scheduled_by_tick_entity.contains_tick(tick)
+    }
+
+    pub(crate) fn has_work_at_tick(&self, tick: i32) -> bool {
+        self.scheduled_by_tick_entity.contains_tick(tick)
+            || (!self.edit.drop_class_ids.is_empty() && self.edit.drop_class_ticks.contains(&tick))
+    }
+
+    pub(crate) fn max_work_tick(&self) -> Option<i32> {
+        let sched = self.max_scheduled_tick();
+        let drops = if self.edit.drop_class_ids.is_empty() {
+            None
+        } else {
+            self.edit.drop_class_ticks.iter().copied().max()
+        };
+        match (sched, drops) {
+            (Some(a), Some(b)) => Some(a.max(b)),
+            (a, b) => a.or(b),
+        }
     }
 
     pub(crate) fn apply_lifecycle_event(&mut self, ev: &EntityEvent) {
@@ -4098,12 +4529,14 @@ impl<'a> EntityEditor<'a> {
     }
 
     /// Counts the magazine could not be rewritten to, because that value had never been seen.
+    #[allow(dead_code)]
     pub fn clip_misses(&self) -> usize {
         self.clips.values().map(|clip| clip.misses).sum()
     }
 
     /// Feed one entity message. Returns a replacement payload when this packet lost a field, or
     /// `None` when it is unchanged and the original bytes should be kept.
+    #[allow(dead_code)]
     pub fn packet_entities(&mut self, message: &NetMessage, tick: i32) -> Result<Option<Vec<u8>>> {
         self.packet_entities_with_packet_end(message, tick, true)
     }
@@ -4158,6 +4591,7 @@ impl<'a> EntityEditor<'a> {
 
     /// A checkpoint inside the edited range restores absolute state, so the caller is told when
     /// one is crossed rather than left to assume the edit held for the whole range.
+    #[allow(dead_code)]
     pub fn targets(&self) -> usize {
         self.edit.targets.len()
     }
@@ -4168,9 +4602,8 @@ impl<'a> EntityEditor<'a> {
         }
     }
 
-    fn resolve_scheduled_field_from<'b>(
+    fn resolve_scheduled_field_from(
         classes: &'a [Class],
-        cache: &'b mut ahash::AHashMap<(u32, SmallPath), (&'a Field, Option<Decoder>, Option<Decoder>)>,
         class_id: u32,
         field_path: &[i32],
     ) -> Result<(&'a Field, Option<Decoder>, Option<Decoder>)> {
@@ -4182,10 +4615,6 @@ impl<'a> EntityEditor<'a> {
             field_path.iter().all(|index| *index >= 0),
             "scheduled field path contains a negative index"
         );
-        let key = (class_id, SmallPath::from_slice(field_path));
-        if let Some(&cached) = cache.get(&key) {
-            return Ok(cached);
-        }
         let class = classes
             .get(class_id as usize)
             .context("scheduled write class id is outside the schema")?;
@@ -4207,9 +4636,7 @@ impl<'a> EntityEditor<'a> {
             ),
             _ => (None, None),
         };
-        let entry = (field, val_dec, vec_dec);
-        cache.insert(key, entry);
-        Ok(entry)
+        Ok((field, val_dec, vec_dec))
     }
 
     fn encode_scheduled_field_bits_resolved(
@@ -4314,35 +4741,28 @@ impl<'a> EntityEditor<'a> {
     }
 
     fn scheduled_field_bits(&mut self, write: &ScheduledFieldWrite) -> Result<Bits> {
-        Self::scheduled_field_bits_from(
-            self.state.classes,
-            self.state.qf,
-            &mut self.scheduled_field_cache,
-            write,
-        )
+        Self::scheduled_field_bits_from(self.state.classes, self.state.qf, write)
     }
 
     fn scheduled_field_bits_from(
         classes: &'a [Class],
         qf: &QfMapper,
-        cache: &mut ahash::AHashMap<(u32, SmallPath), (&'a Field, Option<Decoder>, Option<Decoder>)>,
         write: &ScheduledFieldWrite,
     ) -> Result<Bits> {
         let (field, val_dec, _) =
-            Self::resolve_scheduled_field_from(classes, cache, write.class_id, &write.field_path)?;
+            Self::resolve_scheduled_field_from(classes, write.class_id, &write.field_path)?;
         Self::encode_scheduled_field_bits_resolved(field, val_dec, qf, &write.value)
     }
 
     fn scheduled_packet_fields_from(
         classes: &'a [Class],
         qf: &QfMapper,
-        cache: &mut ahash::AHashMap<(u32, SmallPath), (&'a Field, Option<Decoder>, Option<Decoder>)>,
         write: &ScheduledFieldWrite,
         index: usize,
         fields: &mut Vec<ScheduledPacketField>,
     ) -> Result<()> {
         let (field, val_dec, vec_dec) =
-            Self::resolve_scheduled_field_from(classes, cache, write.class_id, &write.field_path)?;
+            Self::resolve_scheduled_field_from(classes, write.class_id, &write.field_path)?;
         let ScheduledScalar::ByteVector(bytes) = &write.value else {
             let bits = Self::encode_scheduled_field_bits_resolved(
                 field,
@@ -5060,6 +5480,8 @@ impl<'a> EntityEditor<'a> {
     ) -> Result<usize> {
         let data = msg.entity_data();
         let mut reader = Bitreader::new(data);
+        let mut ser_lengths = SerializedEntityLengths::new(msg);
+        let has_pvs = msg.has_pvs_vis_bits_deprecated() != 0;
         let mut id = -1;
         let class_bits = (self.state.classes.len() as f32).log2().ceil() as u32;
         let mut paths_buf = Vec::new();
@@ -5074,7 +5496,7 @@ impl<'a> EntityEditor<'a> {
                 }
                 continue;
             }
-            if command == 2 {
+            let entity_bit_len = if command == 2 {
                 let class = reader.read_nbits(class_bits)?;
                 let serial = reader.read_nbits(17)?;
                 let unknown = reader.read_varint()?;
@@ -5085,17 +5507,22 @@ impl<'a> EntityEditor<'a> {
                     values: BTreeMap::new(),
                 };
                 self.state.entities.insert(id, entity);
-            } else if msg.has_pvs_vis_bits_deprecated() != 0 {
-                let _pvs = reader.read_nbits(2)?;
-            }
+                ser_lengths.next_bit_len(true)
+            } else if has_pvs {
+                let pvs = reader.read_nbits(2)?;
+                ser_lengths.next_bit_len((pvs & 1) == 0)
+            } else {
+                ser_lengths.next_bit_len(true)
+            };
             let entity = self
                 .state
                 .entities
                 .get(&id)
                 .with_context(|| format!("tick {tick} entity {id}: update before entity create"))?;
             let serializer = &self.state.classes[entity.class as usize].serializer;
-            skip_entity_fields(
+            skip_entity_fields_or_len(
                 &mut reader,
+                entity_bit_len,
                 serializer,
                 self.state.qf,
                 self.state.huf,
@@ -5113,6 +5540,8 @@ impl<'a> EntityEditor<'a> {
     ) -> Result<usize> {
         let data = msg.entity_data();
         let mut reader = Bitreader::new(data);
+        let mut ser_lengths = SerializedEntityLengths::new(msg);
+        let has_pvs = msg.has_pvs_vis_bits_deprecated() != 0;
         let mut id = -1;
         let class_bits = (self.state.classes.len() as f32).log2().ceil() as u32;
         let mut paths_buf = Vec::new();
@@ -5131,7 +5560,7 @@ impl<'a> EntityEditor<'a> {
                 .static_audit_ids
                 .as_ref()
                 .is_none_or(|ids| ids.contains(&id));
-            if command == 2 {
+            let entity_bit_len = if command == 2 {
                 let class = reader.read_nbits(class_bits)?;
                 let serial = reader.read_nbits(17)?;
                 let unknown = reader.read_varint()?;
@@ -5155,9 +5584,13 @@ impl<'a> EntityEditor<'a> {
                     }
                 }
                 self.state.entities.insert(id, entity);
-            } else if msg.has_pvs_vis_bits_deprecated() != 0 {
-                let _pvs = reader.read_nbits(2)?;
-            }
+                ser_lengths.next_bit_len(true)
+            } else if has_pvs {
+                let pvs = reader.read_nbits(2)?;
+                ser_lengths.next_bit_len((pvs & 1) == 0)
+            } else {
+                ser_lengths.next_bit_len(true)
+            };
             let entity = self
                 .state
                 .entities
@@ -5175,8 +5608,9 @@ impl<'a> EntityEditor<'a> {
                     &mut paths_buf,
                 )?;
             } else {
-                skip_entity_fields(
+                skip_entity_fields_or_len(
                     &mut reader,
+                    entity_bit_len,
                     serializer,
                     self.state.qf,
                     self.state.huf,
@@ -5220,21 +5654,12 @@ impl<'a> EntityEditor<'a> {
         let non_transmitted_none = msg.non_transmitted_entities.is_none();
         let has_serialized_entities = msg.serialized_entities.is_some();
         let updated_entries = msg.updated_entries() as usize;
-        let scheduled_count = self.scheduled_by_tick_entity.get(&tick).map_or(0, BTreeMap::len);
-
-        let mut remaining_indices = self
-            .scheduled_by_tick_entity
-            .get(&tick)
-            .into_iter()
-            .flat_map(|entities| entities.values())
-            .flatten()
-            .copied()
-            .collect::<Vec<_>>();
-        remaining_indices.sort_unstable();
+        let scheduled_count = self.scheduled_by_tick_entity.entity_count(tick);
 
         let (entries_len, rebuilt, lengths_opt, verify_failed) = {
             let data = msg.entity_data();
             let mut reader = Bitreader::new(data);
+            let mut ser_lengths = SerializedEntityLengths::new(msg);
             let mut id = -1;
             let mut paths_buf = Vec::new();
             let mut entries: Vec<PureScheduledEntry> =
@@ -5254,14 +5679,24 @@ impl<'a> EntityEditor<'a> {
                     raw_fields_span: None,
                 };
                 if command & 1 != 0 {
-                    entries.push(entry);
+                    let drop_entry = !self.edit.drop_class_ids.is_empty()
+                        && self
+                            .state
+                            .entities
+                            .get(&id)
+                            .is_some_and(|e| self.edit.drop_class_ids.contains(&e.class));
+                    if drop_entry {
+                        self.substituted = true;
+                    } else {
+                        entries.push(entry);
+                    }
                     self.state.entities.remove(&id);
                     if command == 3 {
                         self.state.alternate_baselines.remove(&id);
                     }
                     continue;
                 }
-                if command == 2 {
+                let entity_bit_len = if command == 2 {
                     let class = reader.read_nbits(class_bits)?;
                     let serial = reader.read_nbits(17)?;
                     let unknown = reader.read_varint()?;
@@ -5273,19 +5708,51 @@ impl<'a> EntityEditor<'a> {
                         values: BTreeMap::new(),
                     };
                     self.state.entities.insert(id, entity);
+                    let bit_len = ser_lengths.next_bit_len(true);
+                    if !self.edit.drop_class_ids.is_empty()
+                        && self.edit.drop_class_ids.contains(&class)
+                    {
+                        let serializer = &self.state.classes[class as usize].serializer;
+                        skip_entity_fields_or_len(
+                            &mut reader,
+                            bit_len,
+                            serializer,
+                            self.state.qf,
+                            self.state.huf,
+                            &mut paths_buf,
+                        )?;
+                        self.substituted = true;
+                        continue;
+                    }
+                    bit_len
                 } else if has_pvs {
                     let pvs = reader.read_nbits(2)?;
                     entry.pvs = Some(pvs);
+                    ser_lengths.next_bit_len((pvs & 1) == 0)
+                } else {
+                    ser_lengths.next_bit_len(true)
+                };
+
+                if command == 0 && !self.edit.drop_class_ids.is_empty() {
+                    if let Some(entity) = self.state.entities.get(&id) {
+                        if self.edit.drop_class_ids.contains(&entity.class) {
+                            let serializer = &self.state.classes[entity.class as usize].serializer;
+                            skip_entity_fields_or_len(
+                                &mut reader,
+                                entity_bit_len,
+                                serializer,
+                                self.state.qf,
+                                self.state.huf,
+                                &mut paths_buf,
+                            )?;
+                            self.substituted = true;
+                            continue;
+                        }
+                    }
                 }
 
                 let mut scheduled_for_entity = Vec::new();
-                let indices = self
-                    .scheduled_by_tick_entity
-                    .get(&tick)
-                    .and_then(|entities| entities.get(&id))
-                    .map(Vec::as_slice)
-                    .unwrap_or(&[]);
-                for &schedule_index in indices {
+                for &(_, schedule_index) in self.scheduled_by_tick_entity.indices_for_tick_entity(tick, id) {
                     let scheduled = &self.edit.scheduled_writes[schedule_index];
                     let (allow_create, create_only) =
                         if let Some(&is_c) = self.edit.scheduled_write_is_create.get(schedule_index)
@@ -5302,7 +5769,7 @@ impl<'a> EntityEditor<'a> {
                         || scheduled.entity_id != id
                         || !scheduled_write_targets_entry(allow_create, create_only, command)
                         || (!last_entity_message && !create_copy)
-                        || (!create_copy && self.scheduled_applied.contains(&schedule_index))
+                        || (!create_copy && self.scheduled_applied[schedule_index])
                     {
                         continue;
                     }
@@ -5331,7 +5798,6 @@ impl<'a> EntityEditor<'a> {
                     Self::scheduled_packet_fields_from(
                         self.state.classes,
                         self.state.qf,
-                        &mut self.scheduled_field_cache,
                         scheduled,
                         schedule_index,
                         &mut scheduled_for_entity,
@@ -5346,17 +5812,16 @@ impl<'a> EntityEditor<'a> {
                 let serializer = &self.state.classes[entity.class as usize].serializer;
 
                 if scheduled_for_entity.is_empty() {
-                    let fields_start =
-                        data.len() * 8 - reader.bits_remaining().context("missing bit offset")?;
-                    skip_entity_fields(
+                    let fields_start = reader.bit_pos();
+                    skip_entity_fields_or_len(
                         &mut reader,
+                        entity_bit_len,
                         serializer,
                         self.state.qf,
                         self.state.huf,
                         &mut paths_buf,
                     )?;
-                    let fields_end =
-                        data.len() * 8 - reader.bits_remaining().context("missing bit offset")?;
+                    let fields_end = reader.bit_pos();
                     entry.raw_fields_span = Some((fields_start, fields_end));
                     entries.push(entry);
                     continue;
@@ -5368,11 +5833,9 @@ impl<'a> EntityEditor<'a> {
                 );
                 for fp in &paths_buf {
                     let field = find_field(fp, serializer)?;
-                    let begin =
-                        data.len() * 8 - reader.bits_remaining().context("missing bit offset")?;
-                    let _ = reader.decode(&get_decoder_from_field(field)?, self.state.qf)?;
-                    let end =
-                        data.len() * 8 - reader.bits_remaining().context("missing bit offset")?;
+                    let begin = reader.bit_pos();
+                    reader.skip_value(&get_decoder_from_field(field)?, self.state.qf)?;
+                    let end = reader.bit_pos();
                     kept.push((SmallPath::from_fp(fp), PureFieldBits::Borrowed(begin, end)));
                 }
 
@@ -5427,7 +5890,8 @@ impl<'a> EntityEditor<'a> {
                         if let Some(length) = vector_len {
                             prune_targets.push((path, length));
                         }
-                        if self.scheduled_applied.insert(schedule_index) {
+                        if !self.scheduled_applied[schedule_index] {
+                            self.scheduled_applied[schedule_index] = true;
                             self.stats.scheduled_writes += 1;
                         }
                         self.substituted = true;
@@ -5454,7 +5918,8 @@ impl<'a> EntityEditor<'a> {
                         if let Some(length) = vector_len {
                             prune_small_vector_delta(&mut kept, path.as_slice(), length);
                         }
-                        if self.scheduled_applied.insert(schedule_index) {
+                        if !self.scheduled_applied[schedule_index] {
+                            self.scheduled_applied[schedule_index] = true;
                             self.stats.scheduled_writes += 1;
                         }
                         self.substituted = true;
@@ -5466,26 +5931,31 @@ impl<'a> EntityEditor<'a> {
             }
 
             let trailing_span = if non_transmitted_none {
-                let end_pos =
-                    data.len() * 8 - reader.bits_remaining().context("missing bit offset")?;
+                let end_pos = reader.bit_pos();
                 (end_pos < data.len() * 8).then_some((end_pos, data.len() * 8))
             } else {
                 None
             };
 
-            let remaining: Vec<usize> = remaining_indices
-                .into_iter()
-                .filter(|index| !self.scheduled_applied.contains(index))
-                .filter(|&index| {
-                    last_entity_message
-                        && !self
+            let mut remaining: Vec<usize> = if last_entity_message {
+                self.scheduled_by_tick_entity
+                    .entries_for_tick(tick)
+                    .iter()
+                    .map(|&(_, index)| index)
+                    .filter(|&index| !self.scheduled_applied[index])
+                    .filter(|&index| {
+                        !self
                             .edit
                             .scheduled_write_is_create
                             .get(index)
                             .copied()
                             .unwrap_or(self.edit.create_only_scheduled_writes)
-                })
-                .collect();
+                    })
+                    .collect()
+            } else {
+                Vec::new()
+            };
+            remaining.sort_unstable();
             let mut synthetic: BTreeMap<i32, PureScheduledEntry> = BTreeMap::new();
             let mut synthetic_fields = Vec::new();
             for schedule_index in remaining {
@@ -5513,7 +5983,6 @@ impl<'a> EntityEditor<'a> {
                 Self::scheduled_packet_fields_from(
                     self.state.classes,
                     self.state.qf,
-                    &mut self.scheduled_field_cache,
                     scheduled,
                     schedule_index,
                     &mut synthetic_fields,
@@ -5542,7 +6011,7 @@ impl<'a> EntityEditor<'a> {
                         prune_small_vector_delta(&mut entry.fields, spath.as_slice(), length);
                     }
                 }
-                self.scheduled_applied.insert(schedule_index);
+                self.scheduled_applied[schedule_index] = true;
                 self.stats.scheduled_writes += 1;
                 self.substituted = true;
             }
@@ -5661,7 +6130,7 @@ impl<'a> EntityEditor<'a> {
         }
         let pure_scheduled = self.is_pure_scheduled_writes();
         if pure_scheduled {
-            if !self.scheduled_by_tick_entity.contains_key(&tick) {
+            if !self.has_work_at_tick(tick) {
                 return self.rewrite_pure_scheduled_unscheduled_tick(msg, tick);
             }
             return self.rewrite_pure_scheduled_tick(msg, tick, last_entity_message);
@@ -5673,7 +6142,7 @@ impl<'a> EntityEditor<'a> {
         let class_bits = (self.state.classes.len() as f32).log2().ceil() as u32;
         let mut dropped = 0usize;
         let mut entries: Vec<RewrittenEntity> =
-            Vec::with_capacity(msg.updated_entries() as usize + self.scheduled_by_tick_entity.get(&tick).map_or(0, BTreeMap::len));
+            Vec::with_capacity(msg.updated_entries() as usize + self.scheduled_by_tick_entity.entity_count(tick));
 
         for _ in 0..msg.updated_entries() {
             let step = reader.read_u_bit_var()?;
@@ -5730,9 +6199,7 @@ impl<'a> EntityEditor<'a> {
             }
 
             let mut scheduled_for_entity = Vec::new();
-            let indices = self.scheduled_by_tick_entity.get(&tick)
-                .and_then(|entities| entities.get(&id)).map(Vec::as_slice).unwrap_or(&[]);
-            for &schedule_index in indices {
+            for &(_, schedule_index) in self.scheduled_by_tick_entity.indices_for_tick_entity(tick, id) {
                 let scheduled = &self.edit.scheduled_writes[schedule_index];
                 let create_only = self.edit.create_only_scheduled_writes;
                 let create_copy =
@@ -5746,7 +6213,7 @@ impl<'a> EntityEditor<'a> {
                         && !create_copy)
                     // Create writes are repeated in every checkpoint/ordinary copy. Delta
                     // writes retain their historical once-per-schedule-row behavior.
-                    || (!create_copy && self.scheduled_applied.contains(&schedule_index))
+                    || (!create_copy && self.scheduled_applied[schedule_index])
                 {
                     continue;
                 }
@@ -5775,7 +6242,6 @@ impl<'a> EntityEditor<'a> {
                 Self::scheduled_packet_fields_from(
                     self.state.classes,
                     self.state.qf,
-                    &mut self.scheduled_field_cache,
                     scheduled,
                     schedule_index,
                     &mut scheduled_for_entity,
@@ -6457,7 +6923,6 @@ impl<'a> EntityEditor<'a> {
                                 let bits = Self::scheduled_field_bits_from(
                                     self.state.classes,
                                     self.state.qf,
-                                    &mut self.scheduled_field_cache,
                                     &write,
                                 )?;
                                 writes.push((write.field_path.to_vec(), bits));
@@ -6711,7 +7176,8 @@ impl<'a> EntityEditor<'a> {
                     prune_vector_delta(&mut kept, &path, length);
                 }
                 scheduled_state_updates.push((path, bits, vector_len));
-                if self.scheduled_applied.insert(schedule_index) {
+                if !self.scheduled_applied[schedule_index] {
+                    self.scheduled_applied[schedule_index] = true;
                     self.stats.scheduled_writes += 1;
                 }
                 self.substituted = true;
@@ -6736,9 +7202,17 @@ impl<'a> EntityEditor<'a> {
 
         // A scheduled delta can name an entity that had no entry in this packet. Keep the
         // entity command stream sorted and let the same encoder rebuild all index gaps below.
-        let mut remaining_indices = self.scheduled_by_tick_entity.get(&tick).into_iter()
-            .flat_map(|entities| entities.values()).flatten().copied()
-            .filter(|index| !self.scheduled_applied.contains(index)).collect::<Vec<_>>();
+        let mut remaining_indices: Vec<usize> =
+            if last_entity_message && !self.edit.create_only_scheduled_writes {
+                self.scheduled_by_tick_entity
+                    .entries_for_tick(tick)
+                    .iter()
+                    .map(|&(_, index)| index)
+                    .filter(|&index| !self.scheduled_applied[index])
+                    .collect()
+            } else {
+                Vec::new()
+            };
         // Preserve the caller's order, including interleaved entity schedules.
         remaining_indices.sort_unstable();
         let remaining = remaining_indices.into_iter()
@@ -6772,7 +7246,6 @@ impl<'a> EntityEditor<'a> {
             Self::scheduled_packet_fields_from(
                 self.state.classes,
                 self.state.qf,
-                &mut self.scheduled_field_cache,
                 &scheduled,
                 schedule_index,
                 &mut synthetic_fields,
@@ -6802,7 +7275,7 @@ impl<'a> EntityEditor<'a> {
                 }
                 values.insert(path, bits);
             }
-            self.scheduled_applied.insert(schedule_index);
+            self.scheduled_applied[schedule_index] = true;
             self.stats.scheduled_writes += 1;
             self.substituted = true;
         }
@@ -8225,7 +8698,7 @@ pub(crate) use unified_scan::{
     UnifiedScanResult,
 };
 #[cfg(test)]
-pub(crate) use unified_scan::{scan_unified_upgrader_data, scan_unified_upgrader_data_with_builder};
+pub(crate) use unified_scan::scan_unified_upgrader_data;
 
 #[cfg(test)]
 mod pass7_smallpath_compact_tests {
@@ -8260,5 +8733,226 @@ mod pass7_smallpath_compact_tests {
             let s = format!("{v:?}");
             assert_eq!(CompactVal::from_debug_str(&s), expected);
         }
+    }
+
+    #[test]
+    fn serialized_entities_o1_skip_matches_field_walk_on_test_demo() {
+        let base = std::path::Path::new(env!("CARGO_MANIFEST_DIR"));
+        let demo_path = [
+            base.join("../src/demoparser_rust/src/parser/test_demo.dem"),
+            base.join("../src/parser/test_demo.dem"),
+        ]
+        .into_iter()
+        .find(|p| p.is_file())
+        .expect("test_demo.dem present in workspace");
+        let demo = std::fs::read(&demo_path).unwrap();
+        let idx = index::DemoIndex::build(&demo).unwrap();
+        let builder = BoundaryBuilder::new_schema_only(&demo).unwrap();
+
+        let wanted_set: ahash::AHashSet<&str> =
+            ["m_hPlayerPawn", "m_iItemDefinitionIndex", "m_iState", "m_bInReload"]
+                .into_iter()
+                .collect();
+        let class_mask: Vec<bool> = vec![true; builder.classes.len()];
+        let lookups: Vec<Option<ClassAg2FieldLookup>> = builder
+            .classes
+            .iter()
+            .map(|c| Some(ClassAg2FieldLookup::from_serializer(&c.serializer, &wanted_set)))
+            .collect();
+
+        let mut st_ser = State {
+            classes: &builder.classes,
+            qf: &builder.qf,
+            huf: &builder.huf,
+            entities: BTreeMap::new(),
+            baselines: BTreeMap::new(),
+            baseline_entries: Vec::new(),
+            alternate_baselines: BTreeMap::new(),
+            non_transmitted: BTreeSet::new(),
+            template: None,
+            decoded_class_baselines: ahash::AHashMap::new(),
+        };
+        let mut st_walk = State {
+            classes: &builder.classes,
+            qf: &builder.qf,
+            huf: &builder.huf,
+            entities: BTreeMap::new(),
+            baselines: BTreeMap::new(),
+            baseline_entries: Vec::new(),
+            alternate_baselines: BTreeMap::new(),
+            non_transmitted: BTreeSet::new(),
+            template: None,
+            decoded_class_baselines: ahash::AHashMap::new(),
+        };
+
+        let events_list = entity_events(&demo, &idx).unwrap();
+        let first_pawn = events_list
+            .iter()
+            .find(|e| e.class_name == "CCSPlayerPawn" && e.kind == "create")
+            .unwrap();
+        let hp_path = builder.classes[first_pawn.class_id as usize]
+            .serializer
+            .fields
+            .iter()
+            .position(|f| field_name_ref(f).ends_with("m_iHealth"))
+            .map(|i| SmallPath::from_slice(&[i as i32]))
+            .unwrap();
+        let sched = vec![ScheduledFieldWrite {
+            tick: first_pawn.tick + 10,
+            entity_id: first_pawn.entity,
+            class_id: first_pawn.class_id,
+            serial: first_pawn.serial,
+            field_path: hp_path,
+            value: ScheduledScalar::I32(88),
+        }];
+        let mut ed_ser = EntityEditor::new(
+            &builder,
+            EntityEdit {
+                scheduled_writes: sched.clone(),
+                scheduled_write_is_create: vec![false],
+                replace_scheduled_delta_writes: true,
+                skip_verify_rebuilt: true,
+                ..Default::default()
+            },
+        );
+        let mut ed_walk = EntityEditor::new(
+            &builder,
+            EntityEdit {
+                scheduled_writes: sched,
+                scheduled_write_is_create: vec![false],
+                replace_scheduled_delta_writes: true,
+                skip_verify_rebuilt: true,
+                ..Default::default()
+            },
+        );
+
+        let mut tables = Tables::default();
+        let mut decoder = snap::raw::Decoder::new();
+        let mut dec_buf = Vec::new();
+        let mut checked_entity_msgs = 0usize;
+        let decompress_into =
+            |frame: &FrameRef, decoder: &mut snap::raw::Decoder, dec_buf: &mut Vec<u8>| -> Vec<u8> {
+                let raw = frame.payload(&demo);
+                if frame.compressed {
+                    let len = snap::raw::decompress_len(raw).unwrap();
+                    if dec_buf.len() < len {
+                        dec_buf.resize(len, 0);
+                    }
+                    let n = decoder.decompress(raw, dec_buf).unwrap();
+                    dec_buf[..n].to_vec()
+                } else {
+                    raw.to_vec()
+                }
+            };
+
+        for frame in idx.frames.iter().take(400) {
+            match frame.cmd {
+                CMD_STRING_TABLES => {
+                    let raw = decompress_into(frame, &mut decoder, &mut dec_buf);
+                    tables.overlay(CDemoStringTables::decode(raw.as_slice()).unwrap());
+                    st_ser.tables(&tables.snapshot);
+                    st_walk.tables(&tables.snapshot);
+                    ed_ser.state.tables(&tables.snapshot);
+                    ed_walk.state.tables(&tables.snapshot);
+                }
+                CMD_FULL_PACKET | CMD_SIGNON_PACKET | CMD_PACKET => {
+                    let raw = decompress_into(frame, &mut decoder, &mut dec_buf);
+                    let pkt_bytes = if frame.cmd == CMD_FULL_PACKET {
+                        let full = CDemoFullPacket::decode(raw.as_slice()).unwrap();
+                        if let Some(st) = full.string_table {
+                            tables.overlay(st);
+                            st_ser.tables(&tables.snapshot);
+                            st_walk.tables(&tables.snapshot);
+                            ed_ser.state.tables(&tables.snapshot);
+                            ed_walk.state.tables(&tables.snapshot);
+                        }
+                        full.packet.map(|p| p.data().to_vec()).unwrap_or_default()
+                    } else {
+                        CDemoPacket::decode(raw.as_slice()).unwrap().data().to_vec()
+                    };
+                    let msgs = read_messages(&pkt_bytes).unwrap();
+                    let last_idx = msgs.iter().rposition(|m| m.msg_type == 55);
+                    for (mi, m) in msgs.iter().enumerate() {
+                        if matches!(m.msg_type, 44 | 45 | 51) {
+                            tables.message(m).unwrap();
+                            st_ser.tables(&tables.snapshot);
+                            st_walk.tables(&tables.snapshot);
+                            ed_ser.state.tables(&tables.snapshot);
+                            ed_walk.state.tables(&tables.snapshot);
+                        } else if m.msg_type == 55 {
+                            let msg_ser = CsvcMsgPacketEntities::decode(m.payload.as_slice()).unwrap();
+                            let mut msg_walk = msg_ser.clone();
+                            msg_walk.serialized_entities = None;
+
+                            let mut rw_ser = Vec::new();
+                            let mut rw_walk = Vec::new();
+                            let mut ag2_ser = Vec::new();
+                            let mut ag2_walk = Vec::new();
+                            let mut ev_ser = Vec::new();
+                            let mut ev_walk = Vec::new();
+                            let cp = frame.cmd == CMD_FULL_PACKET;
+                            st_ser
+                                .observe_inner_filtered_with_ag2(
+                                    &msg_ser,
+                                    frame.tick(),
+                                    frame.index,
+                                    frame.cmd,
+                                    -1,
+                                    i32::MIN,
+                                    i32::MAX,
+                                    WriteFilter::None,
+                                    &mut rw_ser,
+                                    Some((&wanted_set, &class_mask, Some(&lookups), &mut ag2_ser)),
+                                    None,
+                                    None,
+                                    &mut ev_ser,
+                                    cp,
+                                    None,
+                                    None,
+                                    ValueTracking::None,
+                                )
+                                .unwrap();
+                            st_walk
+                                .observe_inner_filtered_with_ag2(
+                                    &msg_walk,
+                                    frame.tick(),
+                                    frame.index,
+                                    frame.cmd,
+                                    -1,
+                                    i32::MIN,
+                                    i32::MAX,
+                                    WriteFilter::None,
+                                    &mut rw_walk,
+                                    Some((&wanted_set, &class_mask, None, &mut ag2_walk)),
+                                    None,
+                                    None,
+                                    &mut ev_walk,
+                                    cp,
+                                    None,
+                                    None,
+                                    ValueTracking::None,
+                                )
+                                .unwrap();
+                            assert_eq!(ev_ser.len(), ev_walk.len());
+                            assert_eq!(ag2_ser.len(), ag2_walk.len());
+                            for (a, b) in ag2_ser.iter().zip(ag2_walk.iter()) {
+                                assert_eq!((a.tick, a.entity, a.kind, a.path), (b.tick, b.entity, b.kind, b.path));
+                            }
+
+                            let is_last = Some(mi) == last_idx;
+                            let mut e_ser = msg_ser.clone();
+                            let mut e_walk = msg_walk;
+                            ed_ser.rewrite(&mut e_ser, frame.tick(), is_last).unwrap();
+                            ed_walk.rewrite(&mut e_walk, frame.tick(), is_last).unwrap();
+                            assert_eq!(e_ser.entity_data(), e_walk.entity_data());
+                            assert_eq!(e_ser.updated_entries(), e_walk.updated_entries());
+                            checked_entity_msgs += 1;
+                        }
+                    }
+                }
+                _ => {}
+            }
+        }
+        assert!(checked_entity_msgs > 50);
     }
 }
