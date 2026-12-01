@@ -3,7 +3,6 @@
 use crate::bitwriter::{BitWriter as NetBitWriter, NetMessage};
 use anyhow::{bail, ensure, Context, Result};
 use serde::{Deserialize, Serialize};
-use sha2::{Digest, Sha256};
 use std::collections::{BTreeMap, HashSet};
 use std::fs::File;
 use std::io::{Read, Seek, SeekFrom};
@@ -13,10 +12,14 @@ pub const MAGIC: &[u8; 8] = b"PBDEMS2\0";
 pub const COMPRESSED_BIT: u32 = 64;
 
 pub fn sha256_upper(data: &[u8]) -> String {
-    Sha256::digest(data)
-        .iter()
-        .map(|b| format!("{b:02X}"))
-        .collect()
+    const HEX: &[u8; 16] = b"0123456789ABCDEF";
+    let digest = ring::digest::digest(&ring::digest::SHA256, data);
+    let mut out = String::with_capacity(64);
+    for &b in digest.as_ref() {
+        out.push(HEX[(b >> 4) as usize] as char);
+        out.push(HEX[(b & 0x0F) as usize] as char);
+    }
+    out
 }
 
 pub fn read_varint(buf: &[u8], pos: &mut usize) -> Result<u64> {
@@ -863,6 +866,18 @@ pub fn read_inline_vpk_payload(vpk_path: &Path, data_start: usize, entry: &VpkEn
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn sha256_upper_matches_standard_vectors() {
+        assert_eq!(
+            sha256_upper(b""),
+            "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+        );
+        assert_eq!(
+            sha256_upper(b"abc"),
+            "BA7816BF8F01CFEA414140DE5DAE2223B00361A396177A9CB410FF61F20015AD"
+        );
+    }
 
     #[test]
     fn source2_resource_id_matches_known_murmur64b() {

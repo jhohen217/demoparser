@@ -35,6 +35,19 @@ impl BitWriter {
         }
     }
 
+    pub fn from_buf(mut bytes: Vec<u8>) -> Self {
+        bytes.clear();
+        BitWriter {
+            bytes,
+            bit_count: 0,
+            current: 0,
+        }
+    }
+
+    pub fn reserve(&mut self, additional: usize) {
+        self.bytes.reserve(additional);
+    }
+
     pub fn write_nbits(&mut self, value: u32, n: u32) {
         if n == 0 {
             return;
@@ -240,6 +253,26 @@ where
     Ok(())
 }
 
+#[inline]
+fn read_payload_slice<'a>(
+    data: &'a [u8],
+    payload_start_bit: usize,
+    size: usize,
+    scratch: &'a mut Vec<u8>,
+) -> anyhow::Result<&'a [u8]> {
+    if (payload_start_bit & 7) == 0 {
+        let start_byte = payload_start_bit >> 3;
+        return Ok(&data[start_byte..start_byte + size]);
+    }
+    let start_byte = payload_start_bit >> 3;
+    let bit_off = (payload_start_bit & 7) as u32;
+    let mut r = parser::first_pass::read_bits::Bitreader::new(&data[start_byte..]);
+    r.skip(bit_off);
+    scratch.resize(size, 0);
+    r.read_n_bytes_mut(size, scratch)?;
+    Ok(&scratch[..size])
+}
+
 /// Splice replacements for `SVC_PACKET_ENTITIES` (`msg_type == 55`) directly inside a bit-packed
 /// `CDemoPacket.data` stream, copying all other messages untouched without allocating payloads.
 pub fn splice_packet_entities<F>(
@@ -249,11 +282,42 @@ pub fn splice_packet_entities<F>(
 where
     F: FnMut(&[u8], bool) -> anyhow::Result<Option<Vec<u8>>>,
 {
+    let mut payload_buf = Vec::new();
+    let mut pe_out_buf = Vec::new();
+    let mut out_buf = Vec::new();
+    let changed = splice_packet_entities_into(
+        data,
+        &mut payload_buf,
+        &mut pe_out_buf,
+        &mut out_buf,
+        |slice, is_last, pe_buf| match on_entity_msg(slice, is_last)? {
+            Some(rep) => {
+                *pe_buf = rep;
+                Ok(true)
+            }
+            None => Ok(false),
+        },
+    )?;
+    Ok(changed.then_some(out_buf))
+}
+
+/// Zero-allocation variant of `splice_packet_entities` reusing caller scratch buffers across packets.
+pub fn splice_packet_entities_into<F>(
+    data: &[u8],
+    payload_buf: &mut Vec<u8>,
+    pe_out_buf: &mut Vec<u8>,
+    out_buf: &mut Vec<u8>,
+    mut on_entity_msg: F,
+) -> anyhow::Result<bool>
+where
+    F: FnMut(&[u8], bool, &mut Vec<u8>) -> anyhow::Result<bool>,
+{
     use parser::first_pass::read_bits::Bitreader;
     const SVC_PACKET_ENTITIES: u32 = 55;
     let total_bits = data.len() * 8;
     let mut bitreader = Bitreader::new(data);
-    let mut entity_msgs: Vec<(usize, usize, usize, usize)> = Vec::new();
+    let mut entity_msgs: smallvec::SmallVec<[(usize, usize, usize, usize); 2]> =
+        smallvec::SmallVec::new();
     let mut last_end_bit = 0usize;
 
     while bitreader.bits_remaining().unwrap_or(0) > 8 {
@@ -270,32 +334,51 @@ where
     }
 
     if entity_msgs.is_empty() {
-        return Ok(None);
+        return Ok(false);
+    }
+
+    if entity_msgs.len() == 1 {
+        let (start_bit, payload_start_bit, size, end_bit) = entity_msgs[0];
+        let slice = read_payload_slice(data, payload_start_bit, size, payload_buf)?;
+        if !on_entity_msg(slice, true, pe_out_buf)? {
+            return Ok(false);
+        }
+        let mut writer = BitWriter::from_buf(std::mem::take(out_buf));
+        let cap = data.len().saturating_sub(size) + pe_out_buf.len() + 32;
+        writer.bytes.reserve(cap);
+        if start_bit > 0 {
+            writer.write_bit_slice(data, 0, start_bit);
+        }
+        writer.write_u_bit_var(SVC_PACKET_ENTITIES);
+        writer.write_varint(pe_out_buf.len() as u32);
+        writer.write_bytes(pe_out_buf);
+        if last_end_bit > end_bit {
+            writer.write_bit_slice(data, end_bit, last_end_bit);
+        }
+        *out_buf = writer.finish();
+        return Ok(true);
     }
 
     let count = entity_msgs.len();
     let mut any_changed = false;
-    let mut replacements: Vec<Option<Vec<u8>>> = Vec::with_capacity(count);
-    let mut ent_reader = Bitreader::new(data);
-    let mut ent_pos = 0usize;
-    let mut payload_buf = Vec::new();
-    for (idx, &(_, payload_start_bit, size, end_bit)) in entity_msgs.iter().enumerate() {
-        skip_bits(&mut ent_reader, payload_start_bit - ent_pos);
-        payload_buf.resize(size, 0);
-        ent_reader.read_n_bytes_mut(size, &mut payload_buf)?;
-        ent_pos = end_bit;
-        let rep = on_entity_msg(&payload_buf, idx + 1 == count)?;
-        if rep.is_some() {
+    let mut replacements: smallvec::SmallVec<[Option<Vec<u8>>; 2]> =
+        smallvec::SmallVec::with_capacity(count);
+    for (idx, &(_, payload_start_bit, size, _)) in entity_msgs.iter().enumerate() {
+        let slice = read_payload_slice(data, payload_start_bit, size, payload_buf)?;
+        if on_entity_msg(slice, idx + 1 == count, pe_out_buf)? {
             any_changed = true;
+            replacements.push(Some(pe_out_buf.clone()));
+        } else {
+            replacements.push(None);
         }
-        replacements.push(rep);
     }
 
     if !any_changed {
-        return Ok(None);
+        return Ok(false);
     }
 
-    let mut writer = BitWriter::with_capacity(data.len() + 256);
+    let mut writer = BitWriter::from_buf(std::mem::take(out_buf));
+    writer.bytes.reserve(data.len() + 256);
     let mut cursor = 0usize;
     for ((start_bit, _, _, end_bit), rep) in entity_msgs.into_iter().zip(replacements) {
         if start_bit > cursor {
@@ -313,7 +396,8 @@ where
     if last_end_bit > cursor {
         writer.write_bit_slice(data, cursor, last_end_bit);
     }
-    Ok(Some(writer.finish()))
+    *out_buf = writer.finish();
+    Ok(true)
 }
 
 /// Single-pass bit-level packet stream splicer supporting:
@@ -377,15 +461,10 @@ where
     let ent_count = entity_msgs.len();
     let mut entity_edits: Vec<(usize, usize, u32, Vec<u8>)> = Vec::new();
     if ent_count > 0 {
-        let mut ent_reader = Bitreader::new(data);
-        let mut ent_pos = 0usize;
         let mut payload_buf = Vec::new();
         for (idx, (sb, payload_start_bit, size, eb)) in entity_msgs.into_iter().enumerate() {
-            skip_bits(&mut ent_reader, payload_start_bit - ent_pos);
-            payload_buf.resize(size, 0);
-            ent_reader.read_n_bytes_mut(size, &mut payload_buf)?;
-            ent_pos = eb;
-            if let Some(rep) = on_entity_msg(&payload_buf, idx + 1 == ent_count)? {
+            let slice = read_payload_slice(data, payload_start_bit, size, &mut payload_buf)?;
+            if let Some(rep) = on_entity_msg(slice, idx + 1 == ent_count)? {
                 entity_edits.push((sb, eb, SVC_PACKET_ENTITIES, rep));
             }
         }
@@ -746,5 +825,167 @@ mod tests {
             assert_eq!(a.msg_type, b.msg_type);
             assert_eq!(a.payload, b.payload);
         }
+    }
+
+    #[test]
+    fn splice_packet_entities_handles_aligned_and_unaligned_payloads() {
+        // Choose preceding message bit lengths so the first SVC_PACKET_ENTITIES (55) payload
+        // starts unaligned and the second starts byte-aligned.
+        let mut w = BitWriter::new();
+        // msg 1: u_bit_var(4)=6 bits, varint(1)=8 bits, payload=8 bits => total 22 bits.
+        w.write_u_bit_var(4);
+        w.write_varint(1);
+        w.write_bytes(&[0x11]);
+        // msg 2: SVC_PACKET_ENTITIES(55): u_bit_var(55)=10 bits, varint(5)=8 bits => payload starts at bit 40 (aligned)
+        w.write_u_bit_var(55);
+        w.write_varint(5);
+        w.write_bytes(&[0xA1, 0xA2, 0xA3, 0xA4, 0xA5]);
+        // msg 3: u_bit_var(1)=6 bits, varint(1)=8 bits, payload=8 bits => 22 bits => total 102 bits (6 mod 8)
+        w.write_u_bit_var(1);
+        w.write_varint(1);
+        w.write_bytes(&[0x22]);
+        // msg 4: SVC_PACKET_ENTITIES(55): u_bit_var(55)=10 bits, varint(4)=8 bits => payload starts at bit 120 (aligned)
+        // Insert a 12-bit u_bit_var(200)=14 bits message first to shift payload start off byte boundary.
+        w.write_u_bit_var(200);
+        w.write_varint(1);
+        w.write_bytes(&[0x33]); // +30 bits => total 132 bits (4 mod 8)
+        w.write_u_bit_var(55);
+        w.write_varint(6);
+        // 132 + 10 + 8 = 150 bits (6 mod 8 -> unaligned!)
+        w.write_bytes(&[0xB1, 0xB2, 0xB3, 0xB4, 0xB5, 0xB6]);
+        let encoded = w.finish();
+
+        let mut seen = Vec::new();
+        let spliced = splice_packet_entities(&encoded, |payload, is_last| {
+            seen.push((payload.to_vec(), is_last));
+            if is_last {
+                Ok(Some(vec![0xDE, 0xAD, 0xBE]))
+            } else {
+                Ok(None)
+            }
+        })
+        .unwrap()
+        .unwrap();
+
+        assert_eq!(seen.len(), 2);
+        assert_eq!(seen[0], (vec![0xA1, 0xA2, 0xA3, 0xA4, 0xA5], false));
+        assert_eq!(seen[1], (vec![0xB1, 0xB2, 0xB3, 0xB4, 0xB5, 0xB6], true));
+
+        let decoded = read_messages(&spliced).unwrap();
+        assert_eq!(decoded.len(), 5);
+        assert_eq!(decoded[1].payload, vec![0xA1, 0xA2, 0xA3, 0xA4, 0xA5]);
+        assert_eq!(decoded[4].payload, vec![0xDE, 0xAD, 0xBE]);
+    }
+
+    #[test]
+    fn splice_packet_entities_into_reuses_buffers_and_matches_allocating_splicer() {
+        // Packet 1: single byte-aligned SVC_PACKET_ENTITIES
+        let pkt_aligned = write_messages(&[
+            NetMessage {
+                msg_type: 55,
+                payload: vec![0x10, 0x20, 0x30, 0x40],
+            },
+        ]);
+        // Packet 2: single unaligned SVC_PACKET_ENTITIES
+        let mut w = BitWriter::new();
+        w.write_u_bit_var(4);
+        w.write_varint(1);
+        w.write_bytes(&[0x77]);
+        w.write_u_bit_var(55);
+        w.write_varint(4);
+        w.write_bytes(&[0xAA, 0xBB, 0xCC, 0xDD]);
+        let pkt_unaligned = w.finish();
+        // Packet 3: multi SVC_PACKET_ENTITIES + trailing msg
+        let pkt_multi = write_messages(&[
+            NetMessage { msg_type: 4, payload: vec![1, 2] },
+            NetMessage { msg_type: 55, payload: vec![0x11; 9] },
+            NetMessage { msg_type: 207, payload: vec![9, 8] },
+            NetMessage { msg_type: 55, payload: vec![0x22; 12] },
+            NetMessage { msg_type: 9, payload: vec![0x33] },
+        ]);
+
+        let mut payload_buf = Vec::new();
+        let mut pe_out_buf = Vec::new();
+        let mut out_buf = Vec::new();
+
+        // 1) Unchanged packet leaves out_buf false
+        let ch = splice_packet_entities_into(
+            &pkt_aligned,
+            &mut payload_buf,
+            &mut pe_out_buf,
+            &mut out_buf,
+            |_, _, _| Ok(false),
+        )
+        .unwrap();
+        assert!(!ch);
+
+        // 2) Aligned edit
+        let ch = splice_packet_entities_into(
+            &pkt_aligned,
+            &mut payload_buf,
+            &mut pe_out_buf,
+            &mut out_buf,
+            |p, is_last, pe| {
+                assert!(is_last);
+                assert_eq!(p, &[0x10, 0x20, 0x30, 0x40]);
+                pe.clear();
+                pe.extend_from_slice(&[0x99, 0x88]);
+                Ok(true)
+            },
+        )
+        .unwrap();
+        assert!(ch);
+        let exp = splice_packet_entities(&pkt_aligned, |_, _| Ok(Some(vec![0x99, 0x88])))
+            .unwrap()
+            .unwrap();
+        assert_eq!(out_buf, exp);
+
+        // 3) Unaligned edit reusing exact same scratch buffers
+        let ch = splice_packet_entities_into(
+            &pkt_unaligned,
+            &mut payload_buf,
+            &mut pe_out_buf,
+            &mut out_buf,
+            |p, is_last, pe| {
+                assert!(is_last);
+                assert_eq!(p, &[0xAA, 0xBB, 0xCC, 0xDD]);
+                pe.clear();
+                pe.extend_from_slice(&[0xFE, 0xED, 0xFA, 0xCE, 0x01]);
+                Ok(true)
+            },
+        )
+        .unwrap();
+        assert!(ch);
+        let exp = splice_packet_entities(&pkt_unaligned, |_, _| {
+            Ok(Some(vec![0xFE, 0xED, 0xFA, 0xCE, 0x01]))
+        })
+        .unwrap()
+        .unwrap();
+        assert_eq!(out_buf, exp);
+
+        // 4) Multi-message edit (edit only second) reusing exact same scratch buffers
+        let ch = splice_packet_entities_into(
+            &pkt_multi,
+            &mut payload_buf,
+            &mut pe_out_buf,
+            &mut out_buf,
+            |_, is_last, pe| {
+                if is_last {
+                    pe.clear();
+                    pe.extend_from_slice(&[0xDE, 0xAD]);
+                    Ok(true)
+                } else {
+                    Ok(false)
+                }
+            },
+        )
+        .unwrap();
+        assert!(ch);
+        let exp = splice_packet_entities(&pkt_multi, |_, is_last| {
+            Ok(is_last.then(|| vec![0xDE, 0xAD]))
+        })
+        .unwrap()
+        .unwrap();
+        assert_eq!(out_buf, exp);
     }
 }

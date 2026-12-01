@@ -140,7 +140,20 @@ fn encode_raw_u32(value: u32) -> Bits {
 }
 
 /// A varint, the way an unsigned field is read.
+#[inline]
 fn encode_varint(mut value: u32) -> Bits {
+    if value < 128 {
+        return Bits {
+            bytes: smallvec::smallvec![value as u8],
+            len: 8,
+        };
+    }
+    if value < 16384 {
+        return Bits {
+            bytes: smallvec::smallvec![((value & 0x7f) as u8) | 0x80, (value >> 7) as u8],
+            len: 16,
+        };
+    }
     let mut bytes = smallvec::SmallVec::new();
     loop {
         let mut byte = (value & 0x7f) as u8;
@@ -1124,13 +1137,17 @@ struct SerializedEntityLengths<'a> {
 
 impl<'a> SerializedEntityLengths<'a> {
     #[inline]
-    fn new(msg: &'a CsvcMsgPacketEntities) -> Self {
-        let bytes = msg.serialized_entities();
+    fn from_bytes(bytes: &'a [u8]) -> Self {
         Self {
             bytes,
             ptr: 0,
             active: !bytes.is_empty(),
         }
+    }
+
+    #[inline]
+    fn new(msg: &'a CsvcMsgPacketEntities) -> Self {
+        Self::from_bytes(msg.serialized_entities())
     }
 
     #[inline]
@@ -2022,9 +2039,15 @@ fn shared_encode_table() -> &'static [Option<(u32, u8)>; 40] {
         table
     })
 }
-fn symbol(writer: &mut BitWriter, symbol: u8, huf: &[(u8, u8)]) -> Result<()> {
-    if std::ptr::eq(huf, crate::rounds::shared_huffman_table().as_slice()) {
-        if let Some(Some((bits, len))) = shared_encode_table().get(symbol as usize) {
+#[inline(always)]
+fn emit_symbol_cached(
+    writer: &mut BitWriter,
+    sym: u8,
+    fast_table: Option<&'static [Option<(u32, u8)>; 40]>,
+    huf: &[(u8, u8)],
+) -> Result<()> {
+    if let Some(table) = fast_table {
+        if let Some(Some((bits, len))) = table.get(sym as usize) {
             writer.write_nbits(*bits, *len as u32);
             return Ok(());
         }
@@ -2033,7 +2056,7 @@ fn symbol(writer: &mut BitWriter, symbol: u8, huf: &[(u8, u8)]) -> Result<()> {
     let (bits, (_, len)) = huf
         .iter()
         .enumerate()
-        .find(|(_, (s, _))| *s == symbol)
+        .find(|(_, (s, _))| *s == sym)
         .context("missing huffman symbol")?;
     writer.write_nbits(bits as u32, *len as u32);
     Ok(())
@@ -2057,39 +2080,47 @@ fn encode_paths<'a, P: AsRef<[i32]> + 'a>(
     paths: impl Iterator<Item = &'a P>,
     huf: &[(u8, u8)],
 ) -> Result<()> {
-    let mut current = vec![-1];
+    let fast_table = std::ptr::eq(huf, crate::rounds::shared_huffman_table().as_slice())
+        .then(shared_encode_table);
+    let mut current = [-1i32; 7];
+    let mut cur_len = 1usize;
     for target in paths {
         let target = target.as_ref();
-        if target.len() < current.len() {
-            let pop = current.len() - target.len();
-            symbol(writer, 35, huf)?;
+        ensure!(
+            target.len() <= 7,
+            "field path depth {} exceeds 7",
+            target.len()
+        );
+        if target.len() < cur_len {
+            let pop = cur_len - target.len();
+            emit_symbol_cached(writer, 35, fast_table, huf)?;
             fp_uint(writer, pop as u32);
-            current.truncate(target.len());
-            for (old, new) in current.iter_mut().zip(target) {
+            cur_len = target.len();
+            for (old, new) in current[..cur_len].iter_mut().zip(target) {
                 writer.write_nbits(u32::from(*old != *new), 1);
                 if *old != *new {
                     signed(writer, *new - *old);
                 }
                 *old = *new;
             }
-        } else if target.len() == current.len() {
-            let last = current.len() - 1;
+        } else if target.len() == cur_len {
+            let last = cur_len - 1;
             if current[..last] == target[..last] && target[last] > current[last] {
                 let d = target[last] - current[last];
                 match d {
-                    1 => symbol(writer, 0, huf)?,
-                    2 => symbol(writer, 1, huf)?,
-                    3 => symbol(writer, 2, huf)?,
-                    4 => symbol(writer, 3, huf)?,
+                    1 => emit_symbol_cached(writer, 0, fast_table, huf)?,
+                    2 => emit_symbol_cached(writer, 1, fast_table, huf)?,
+                    3 => emit_symbol_cached(writer, 2, fast_table, huf)?,
+                    4 => emit_symbol_cached(writer, 3, fast_table, huf)?,
                     _ => {
-                        symbol(writer, 4, huf)?;
+                        emit_symbol_cached(writer, 4, fast_table, huf)?;
                         fp_uint(writer, (d - 5) as u32);
                     }
                 }
                 current[last] = target[last];
             } else {
-                symbol(writer, 36, huf)?;
-                for (old, new) in current.iter_mut().zip(target) {
+                emit_symbol_cached(writer, 36, fast_table, huf)?;
+                for (old, new) in current[..cur_len].iter_mut().zip(target) {
                     writer.write_nbits(u32::from(*old != *new), 1);
                     if *old != *new {
                         signed(writer, *new - *old);
@@ -2098,23 +2129,23 @@ fn encode_paths<'a, P: AsRef<[i32]> + 'a>(
                 }
             }
         } else {
-            symbol(writer, 26, huf)?;
-            for (old, new) in current.iter_mut().zip(target) {
+            emit_symbol_cached(writer, 26, fast_table, huf)?;
+            for (old, new) in current[..cur_len].iter_mut().zip(target) {
                 writer.write_nbits(u32::from(*old != *new), 1);
                 if *old != *new {
                     signed(writer, *new - *old - 1);
                 }
                 *old = *new;
             }
-            writer.write_u_bit_var((target.len() - current.len()) as u32);
-            for &item in &target[current.len()..] {
+            writer.write_u_bit_var((target.len() - cur_len) as u32);
+            for &item in &target[cur_len..] {
                 fp_uint(writer, item as u32);
             }
-            current.clear();
-            current.extend_from_slice(target);
+            cur_len = target.len();
+            current[..cur_len].copy_from_slice(target);
         }
     }
-    symbol(writer, 39, huf)
+    emit_symbol_cached(writer, 39, fast_table, huf)
 }
 
 fn encode_varint_u64(mut value: u64) -> Bits {
@@ -3987,7 +4018,7 @@ pub struct ScheduledFieldWrite {
     pub value: ScheduledScalar,
 }
 
-type ScheduledPacketField = (usize, SmallPath, Bits, Option<usize>);
+type ScheduledPacketField = (u32, u32, SmallPath, Bits, Option<usize>);
 
 #[derive(Clone, Debug, serde::Deserialize, serde::Serialize)]
 pub struct EntityFieldAuditQuery {
@@ -4251,6 +4282,289 @@ pub struct EntityEditStats {
 /// value is copied verbatim as bits, and only the field-path list is rebuilt around the gap.
 ///
 /// Entity state is cumulative, so frames must be handed over in order from the start of the demo.
+enum ScheduledWritesStore<'a> {
+    Owned,
+    Shared(&'a [ScheduledFieldWrite], &'a [bool]),
+}
+
+fn check_scheduled_replace_allowed(
+    all_writes: &[ScheduledFieldWrite],
+    all_is_create: &[bool],
+    allow_create_default: bool,
+    replace_delta_default: bool,
+    write_idx: u32,
+    command: u32,
+    id: i32,
+    tick: i32,
+    path: &[i32],
+) -> Result<()> {
+    let idx = write_idx as usize;
+    let allow_create = all_is_create
+        .get(idx)
+        .copied()
+        .unwrap_or(allow_create_default);
+    let replace_delta = all_is_create
+        .get(idx)
+        .map(|&is_c| !is_c)
+        .unwrap_or(replace_delta_default);
+    let borrowed_body_delta = command == 0
+        && matches!(&all_writes[idx].value, ScheduledScalar::BorrowedBody(_));
+    ensure!(
+        (command == 2 && allow_create)
+            || (command == 0 && replace_delta)
+            || borrowed_body_delta,
+        "scheduled field {:?} already appears in entity {id} update at tick {tick}",
+        path
+    );
+    Ok(())
+}
+
+fn prune_small_vector_delta_from(
+    fields: &mut Vec<(SmallPath, PureFieldBits)>,
+    start: usize,
+    vector: &[i32],
+    len: usize,
+) {
+    let mut write_ptr = start;
+    for read_ptr in start..fields.len() {
+        if vector_child_in_bounds(fields[read_ptr].0.as_slice(), vector, len) {
+            if write_ptr != read_ptr {
+                fields.swap(write_ptr, read_ptr);
+            }
+            write_ptr += 1;
+        }
+    }
+    fields.truncate(write_ptr);
+}
+
+enum PureFieldBits {
+    Borrowed(usize, usize),
+    Owned(Bits),
+}
+
+struct PureScheduledEntry {
+    id: i32,
+    step: u32,
+    command: u32,
+    create: Option<(u32, u32, u32)>,
+    pvs: Option<u32>,
+    fields_range: (usize, usize),
+    raw_fields_span: Option<(usize, usize)>,
+}
+
+struct PacketEntitiesView<'a> {
+    updated_entries: i32,
+    has_pvs_vis_bits_deprecated: u32,
+    entity_data: &'a [u8],
+    serialized_entities: Option<&'a [u8]>,
+    non_transmitted_none: bool,
+}
+
+impl<'a> PacketEntitiesView<'a> {
+    fn from_prost(msg: &'a CsvcMsgPacketEntities) -> Self {
+        Self {
+            updated_entries: msg.updated_entries(),
+            has_pvs_vis_bits_deprecated: msg.has_pvs_vis_bits_deprecated(),
+            entity_data: msg.entity_data(),
+            serialized_entities: msg.serialized_entities.as_deref(),
+            non_transmitted_none: msg.non_transmitted_entities.is_none(),
+        }
+    }
+}
+
+struct RawPacketEntitiesWire<'a> {
+    view: PacketEntitiesView<'a>,
+    updated_entries_span: Option<(usize, usize)>,
+    entity_data_span: Option<(usize, usize)>,
+    serialized_entities_span: Option<(usize, usize)>,
+}
+
+fn parse_packet_entities_wire(payload: &[u8]) -> Option<RawPacketEntitiesWire<'_>> {
+    use crate::upgrader::wire::read_varint;
+
+    let mut pos = 0usize;
+    let mut updated_entries: Option<i32> = None;
+    let mut updated_entries_span: Option<(usize, usize)> = None;
+    let mut has_pvs: Option<u32> = None;
+    let mut entity_data: Option<&[u8]> = None;
+    let mut entity_data_span: Option<(usize, usize)> = None;
+    let mut serialized_entities: Option<&[u8]> = None;
+    let mut serialized_entities_span: Option<(usize, usize)> = None;
+    let mut non_transmitted_none = true;
+
+    while pos < payload.len() {
+        let field_start = pos;
+        let key = read_varint(payload, &mut pos).ok()?;
+        let field = (key >> 3) as u32;
+        if field == 0 {
+            return None;
+        }
+        let wire_type = (key & 7) as u8;
+        match wire_type {
+            0 => {
+                let v = read_varint(payload, &mut pos).ok()?;
+                match field {
+                    2 => {
+                        if updated_entries.is_some() {
+                            return None;
+                        }
+                        updated_entries = Some(i32::try_from(v).ok()?);
+                        updated_entries_span = Some((field_start, pos));
+                    }
+                    16 => {
+                        if has_pvs.is_some() {
+                            return None;
+                        }
+                        has_pvs = Some(u32::try_from(v).ok()?);
+                    }
+                    _ => {}
+                }
+            }
+            1 => {
+                pos = pos.checked_add(8)?;
+                if pos > payload.len() {
+                    return None;
+                }
+            }
+            2 => {
+                let len_offset = pos;
+                let sz = usize::try_from(read_varint(payload, &mut pos).ok()?).ok()?;
+                let end = pos.checked_add(sz)?;
+                if end > payload.len() {
+                    return None;
+                }
+                match field {
+                    7 => {
+                        if entity_data.is_some() {
+                            return None;
+                        }
+                        entity_data = Some(&payload[pos..end]);
+                        entity_data_span = Some((len_offset, end));
+                    }
+                    13 => {
+                        if serialized_entities.is_some() {
+                            return None;
+                        }
+                        serialized_entities = Some(&payload[pos..end]);
+                        serialized_entities_span = Some((len_offset, end));
+                    }
+                    19 => {
+                        non_transmitted_none = false;
+                    }
+                    _ => {}
+                }
+                pos = end;
+            }
+            5 => {
+                pos = pos.checked_add(4)?;
+                if pos > payload.len() {
+                    return None;
+                }
+            }
+            _ => return None,
+        }
+    }
+
+    Some(RawPacketEntitiesWire {
+        view: PacketEntitiesView {
+            updated_entries: updated_entries.unwrap_or(0),
+            has_pvs_vis_bits_deprecated: has_pvs.unwrap_or(0),
+            entity_data: entity_data.unwrap_or(&[]),
+            serialized_entities,
+            non_transmitted_none,
+        },
+        updated_entries_span,
+        entity_data_span,
+        serialized_entities_span,
+    })
+}
+
+fn splice_packet_entities_wire_into(
+    payload: &[u8],
+    wire: &RawPacketEntitiesWire<'_>,
+    new_updated_entries: i32,
+    new_entity_data: &[u8],
+    new_serialized_entities: Option<&[u8]>,
+    out: &mut Vec<u8>,
+) -> Option<()> {
+    #[derive(Clone, Copy)]
+    enum PatchKind {
+        UpdatedEntries,
+        EntityData,
+        SerializedEntities,
+    }
+    let ue_span = wire.updated_entries_span?;
+    let ed_span = wire.entity_data_span?;
+    let mut patches = [(0usize, 0usize, PatchKind::UpdatedEntries); 3];
+    let mut patch_len = 2usize;
+    patches[0] = (ue_span.0, ue_span.1, PatchKind::UpdatedEntries);
+    patches[1] = (ed_span.0, ed_span.1, PatchKind::EntityData);
+    if new_serialized_entities.is_some() {
+        let se_span = wire.serialized_entities_span?;
+        patches[2] = (se_span.0, se_span.1, PatchKind::SerializedEntities);
+        patch_len = 3;
+    }
+    patches[..patch_len].sort_unstable_by_key(|p| p.0);
+
+    let old_ed = ed_span.1 - ed_span.0;
+    let old_se = if new_serialized_entities.is_some() {
+        wire.serialized_entities_span.map_or(0, |(a, b)| b - a)
+    } else {
+        0
+    };
+    let se_len = new_serialized_entities.map_or(0, |s| s.len() + 10);
+    let cap = payload
+        .len()
+        .saturating_sub(old_ed + old_se)
+        + new_entity_data.len()
+        + se_len
+        + 24;
+    out.clear();
+    out.reserve(cap);
+    let mut cursor = 0usize;
+    for &(start, end, kind) in &patches[..patch_len] {
+        out.extend_from_slice(&payload[cursor..start]);
+        match kind {
+            PatchKind::UpdatedEntries => {
+                out.push((2u8 << 3) | 0);
+                prost::encoding::encode_varint(u64::try_from(new_updated_entries).ok()?, out);
+            }
+            PatchKind::EntityData => {
+                prost::encoding::encode_varint(new_entity_data.len() as u64, out);
+                out.extend_from_slice(new_entity_data);
+            }
+            PatchKind::SerializedEntities => {
+                let ser = new_serialized_entities?;
+                prost::encoding::encode_varint(ser.len() as u64, out);
+                out.extend_from_slice(ser);
+            }
+        }
+        cursor = end;
+    }
+    out.extend_from_slice(&payload[cursor..]);
+    Some(())
+}
+
+#[cfg(test)]
+fn splice_packet_entities_wire(
+    payload: &[u8],
+    wire: &RawPacketEntitiesWire<'_>,
+    new_updated_entries: i32,
+    new_entity_data: &[u8],
+    new_serialized_entities: Option<&[u8]>,
+) -> Option<Vec<u8>> {
+    let mut out = Vec::new();
+    splice_packet_entities_wire_into(
+        payload,
+        wire,
+        new_updated_entries,
+        new_entity_data,
+        new_serialized_entities,
+        &mut out,
+    )?;
+    Some(out)
+}
+
 pub struct EntityEditor<'a> {
     state: State<'a>,
     edit: EntityEdit,
@@ -4319,6 +4633,14 @@ pub struct EntityEditor<'a> {
     pkt_entities_scratch: CsvcMsgPacketEntities,
     paths_buf: Vec<FieldPath>,
     scheduled_entity_buf: Vec<ScheduledPacketField>,
+    scheduled_store: ScheduledWritesStore<'a>,
+    pure_entries_buf: Vec<PureScheduledEntry>,
+    pure_fields_arena: Vec<(SmallPath, PureFieldBits)>,
+    pure_kept_buf: Vec<(SmallPath, PureFieldBits)>,
+    pure_prune_buf: Vec<(SmallPath, usize)>,
+    pure_synth_fields_buf: Vec<ScheduledPacketField>,
+    rebuilt_buf: Vec<u8>,
+    lengths_buf: Vec<u8>,
     pub stats: EntityEditStats,
 }
 
@@ -4330,23 +4652,34 @@ enum PoseWrite {
 }
 
 struct ScheduledWriteIndex {
-    entries: Vec<(i32, usize)>,
+    entries: Vec<(i32, u32)>,
     by_tick: ahash::AHashMap<i32, (usize, usize, usize)>,
+    max_tick: Option<i32>,
 }
 
 impl ScheduledWriteIndex {
     fn build(writes: &[ScheduledFieldWrite]) -> Self {
-        let mut sorted: Vec<(i32, i32, usize)> = writes
+        assert!(
+            writes.len() <= u32::MAX as usize,
+            "scheduled writes count exceeds u32::MAX"
+        );
+        let mut sorted: Vec<(i32, i32, u32)> = writes
             .iter()
             .enumerate()
-            .map(|(idx, w)| (w.tick, w.entity_id, idx))
+            .map(|(idx, w)| (w.tick, w.entity_id, idx as u32))
             .collect();
         sorted.sort_unstable();
+        Self::from_presorted_keys(&sorted)
+    }
+
+    fn from_presorted_keys(sorted: &[(i32, i32, u32)]) -> Self {
         let mut entries = Vec::with_capacity(sorted.len());
         let mut by_tick: ahash::AHashMap<i32, (usize, usize, usize)> = ahash::AHashMap::new();
         let mut i = 0usize;
+        let mut max_tick: Option<i32> = None;
         while i < sorted.len() {
             let tick = sorted[i].0;
+            max_tick = Some(max_tick.map_or(tick, |m| m.max(tick)));
             let start = entries.len();
             let mut distinct = 0usize;
             let mut last_ent: Option<i32> = None;
@@ -4362,7 +4695,11 @@ impl ScheduledWriteIndex {
             let end = entries.len();
             by_tick.insert(tick, (start, end, distinct));
         }
-        Self { entries, by_tick }
+        Self {
+            entries,
+            by_tick,
+            max_tick,
+        }
     }
 
     #[inline]
@@ -4376,22 +4713,38 @@ impl ScheduledWriteIndex {
     }
 
     #[inline]
-    fn entries_for_tick(&self, tick: i32) -> &[(i32, usize)] {
+    fn entries_for_tick_with_offset(&self, tick: i32) -> (usize, &[(i32, u32)]) {
         match self.by_tick.get(&tick) {
-            Some(&(start, end, _)) => &self.entries[start..end],
-            None => &[],
+            Some(&(start, end, _)) => (start, &self.entries[start..end]),
+            None => (0, &[]),
         }
     }
 
+    #[cfg(test)]
     #[inline]
-    fn indices_for_tick_entity(&self, tick: i32, entity_id: i32) -> &[(i32, usize)] {
-        let slice = self.entries_for_tick(tick);
+    fn entries_for_tick(&self, tick: i32) -> &[(i32, u32)] {
+        self.entries_for_tick_with_offset(tick).1
+    }
+
+    #[inline]
+    fn indices_for_tick_entity_with_offset(
+        &self,
+        tick: i32,
+        entity_id: i32,
+    ) -> (usize, &[(i32, u32)]) {
+        let (tick_start, slice) = self.entries_for_tick_with_offset(tick);
         let start = slice.partition_point(|&(ent, _)| ent < entity_id);
         let mut end = start;
         while end < slice.len() && slice[end].0 == entity_id {
             end += 1;
         }
-        &slice[start..end]
+        (tick_start + start, &slice[start..end])
+    }
+
+    #[cfg(test)]
+    #[inline]
+    fn indices_for_tick_entity(&self, tick: i32, entity_id: i32) -> &[(i32, u32)] {
+        self.indices_for_tick_entity_with_offset(tick, entity_id).1
     }
 }
 
@@ -4407,21 +4760,50 @@ mod scheduled_index_tests {
         };
         let writes = vec![make(20, 177, 0), make(10, 302, 1), make(20, 302, 2), make(20, 177, 3)];
         let index = ScheduledWriteIndex::build(&writes);
-        let pos_for = |t, e| index.indices_for_tick_entity(t, e).iter().map(|&(_, p)| p).collect::<Vec<_>>();
+        let pos_for = |t, e| index.indices_for_tick_entity(t, e).iter().map(|&(_, p)| p as usize).collect::<Vec<_>>();
         assert_eq!(pos_for(20, 177), vec![0, 3]);
         assert_eq!(pos_for(20, 302), vec![2]);
         assert_eq!(pos_for(10, 302), vec![1]);
         assert!(!index.contains_tick(30));
-        let mut positions = index.entries_for_tick(20).iter().map(|&(_, p)| p).collect::<Vec<_>>();
+        let mut positions = index.entries_for_tick(20).iter().map(|&(_, p)| p as usize).collect::<Vec<_>>();
         positions.sort_unstable();
         assert_eq!(positions, vec![0, 2, 3]);
+
+        // Verify from_presorted_keys matches build identically on filtered/chunked presorted keys
+        let mut keys = vec![(20, 177, 0u32), (10, 302, 1u32), (20, 302, 2u32), (20, 177, 3u32)];
+        keys.sort_unstable();
+        let presorted = ScheduledWriteIndex::from_presorted_keys(&keys);
+        assert_eq!(presorted.entries, index.entries);
+        assert_eq!(presorted.max_tick, index.max_tick);
+        assert_eq!(presorted.entries_for_tick(20), index.entries_for_tick(20));
+        assert_eq!(presorted.entries_for_tick(10), index.entries_for_tick(10));
     }
 }
 
 impl<'a> EntityEditor<'a> {
-    pub fn new(builder: &'a BoundaryBuilder, edit: EntityEdit) -> Self {
-        let scheduled_applied = vec![false; edit.scheduled_writes.len()];
-        let scheduled_by_tick_entity = ScheduledWriteIndex::build(&edit.scheduled_writes);
+    #[inline]
+    fn scheduled_writes(&self) -> &[ScheduledFieldWrite] {
+        match self.scheduled_store {
+            ScheduledWritesStore::Owned => &self.edit.scheduled_writes,
+            ScheduledWritesStore::Shared(writes, _) => writes,
+        }
+    }
+
+    #[inline]
+    fn scheduled_write_is_create(&self) -> &[bool] {
+        match self.scheduled_store {
+            ScheduledWritesStore::Owned => &self.edit.scheduled_write_is_create,
+            ScheduledWritesStore::Shared(_, is_create) => is_create,
+        }
+    }
+
+    fn with_store(
+        builder: &'a BoundaryBuilder,
+        edit: EntityEdit,
+        scheduled_by_tick_entity: ScheduledWriteIndex,
+        scheduled_store: ScheduledWritesStore<'a>,
+    ) -> Self {
+        let scheduled_applied = vec![false; scheduled_by_tick_entity.entries.len()];
         let static_audit_ids = (edit.is_read_only_audit() && !edit.audit_entity_fields.is_empty())
             .then(|| {
                 edit.audit_entity_fields
@@ -4461,9 +4843,43 @@ impl<'a> EntityEditor<'a> {
             pkt_entities_scratch: CsvcMsgPacketEntities::default(),
             paths_buf: Vec::new(),
             scheduled_entity_buf: Vec::new(),
+            scheduled_store,
+            pure_entries_buf: Vec::new(),
+            pure_fields_arena: Vec::new(),
+            pure_kept_buf: Vec::new(),
+            pure_prune_buf: Vec::new(),
+            pure_synth_fields_buf: Vec::new(),
+            rebuilt_buf: Vec::new(),
+            lengths_buf: Vec::new(),
             stats: EntityEditStats::default(),
             pose_slots_written: None,
         }
+    }
+
+    pub fn new(builder: &'a BoundaryBuilder, edit: EntityEdit) -> Self {
+        let scheduled_by_tick_entity = ScheduledWriteIndex::build(&edit.scheduled_writes);
+        Self::with_store(
+            builder,
+            edit,
+            scheduled_by_tick_entity,
+            ScheduledWritesStore::Owned,
+        )
+    }
+
+    pub(crate) fn new_shared_scheduled(
+        builder: &'a BoundaryBuilder,
+        edit: EntityEdit,
+        writes: &'a [ScheduledFieldWrite],
+        is_create: &'a [bool],
+        presorted_keys: &[(i32, i32, u32)],
+    ) -> Self {
+        let scheduled_by_tick_entity = ScheduledWriteIndex::from_presorted_keys(presorted_keys);
+        Self::with_store(
+            builder,
+            edit,
+            scheduled_by_tick_entity,
+            ScheduledWritesStore::Shared(writes, is_create),
+        )
     }
 
     pub(crate) fn is_pure_scheduled_writes(&self) -> bool {
@@ -4528,7 +4944,7 @@ impl<'a> EntityEditor<'a> {
     }
 
     pub(crate) fn max_scheduled_tick(&self) -> Option<i32> {
-        self.edit.scheduled_writes.iter().map(|w| w.tick).max()
+        self.scheduled_by_tick_entity.max_tick
     }
 
     pub(crate) fn max_audit_tick(&self) -> Option<i32> {
@@ -4565,20 +4981,92 @@ impl<'a> EntityEditor<'a> {
         tick: i32,
         last_entity_message: bool,
     ) -> Result<Option<Vec<u8>>> {
+        let mut out = Vec::new();
+        let changed = self.packet_entities_slice_with_packet_end_into(
+            payload,
+            tick,
+            last_entity_message,
+            &mut out,
+        )?;
+        Ok(changed.then_some(out))
+    }
+
+    pub fn packet_entities_slice_with_packet_end_into(
+        &mut self,
+        payload: &[u8],
+        tick: i32,
+        last_entity_message: bool,
+        out: &mut Vec<u8>,
+    ) -> Result<bool> {
+        if self.is_pure_scheduled_writes() {
+            if let Some(wire) = parse_packet_entities_wire(payload) {
+                let has_work = self.has_work_at_tick(tick);
+                let can_splice =
+                    wire.updated_entries_span.is_some() && wire.entity_data_span.is_some();
+                if !has_work {
+                    self.substituted = false;
+                    self.rewrite_pure_scheduled_unscheduled_tick_view(&wire.view, tick)?;
+                    return Ok(false);
+                } else if can_splice {
+                    self.substituted = false;
+                    let Some((entries_len, has_lengths, verify_failed)) =
+                        self.rewrite_pure_scheduled_tick_view(&wire.view, tick, last_entity_message)?
+                    else {
+                        return Ok(false);
+                    };
+                    if verify_failed {
+                        self.stats.identity_failures += 1;
+                    }
+                    self.stats.packets_rewritten += 1;
+                    let lengths_slice = has_lengths.then_some(self.lengths_buf.as_slice());
+                    if splice_packet_entities_wire_into(
+                        payload,
+                        &wire,
+                        entries_len as i32,
+                        &self.rebuilt_buf,
+                        lengths_slice,
+                        out,
+                    )
+                    .is_some()
+                    {
+                        return Ok(true);
+                    }
+                    let mut msg = std::mem::take(&mut self.pkt_entities_scratch);
+                    msg.clear();
+                    let rebuilt = self.rebuilt_buf.clone();
+                    let lengths_opt = has_lengths.then(|| self.lengths_buf.clone());
+                    let encode_res = (|| -> Result<bool> {
+                        msg.merge(payload)?;
+                        msg.entity_data = Some(rebuilt.into());
+                        msg.updated_entries = Some(entries_len as i32);
+                        if let Some(lengths) = lengths_opt {
+                            msg.serialized_entities = Some(lengths.into());
+                        }
+                        out.clear();
+                        out.reserve(msg.encoded_len());
+                        msg.encode(out)?;
+                        Ok(true)
+                    })();
+                    self.pkt_entities_scratch = msg;
+                    return encode_res;
+                }
+            }
+        }
         let mut msg = std::mem::take(&mut self.pkt_entities_scratch);
         msg.clear();
-        let res = (|| -> Result<Option<Vec<u8>>> {
+        let res = (|| -> Result<bool> {
             msg.merge(payload)?;
             self.substituted = false;
             let dropped = self.rewrite(&mut msg, tick, last_entity_message)?;
             if dropped == 0 && !self.substituted {
-                return Ok(None);
+                return Ok(false);
             }
             self.stats.fields_dropped += dropped;
             self.stats.packets_rewritten += 1;
-            let mut buffer = Vec::with_capacity(msg.encoded_len());
-            msg.encode(&mut buffer)?;
-            Ok(Some(buffer))
+            out.clear();
+            out.reserve(msg.encoded_len());
+            msg.encode(out)?;
+            Ok(true)
         })();
         self.pkt_entities_scratch = msg;
         res
@@ -4765,11 +5253,12 @@ impl<'a> EntityEditor<'a> {
         classes: &'a [Class],
         qf: &QfMapper,
         write: &ScheduledFieldWrite,
-        index: usize,
+        applied_idx: u32,
+        write_idx: u32,
         fields: &mut Vec<ScheduledPacketField>,
     ) -> Result<()> {
         let (field, val_dec, vec_dec) =
-            Self::resolve_scheduled_field_from(classes, write.class_id, &write.field_path)?;
+            Self::resolve_scheduled_field_from(classes, write.class_id, write.field_path.as_slice())?;
         let ScheduledScalar::ByteVector(bytes) = &write.value else {
             let bits = Self::encode_scheduled_field_bits_resolved(
                 field,
@@ -4786,7 +5275,8 @@ impl<'a> EntityEditor<'a> {
                 None
             };
             fields.push((
-                index,
+                applied_idx,
+                write_idx,
                 write.field_path,
                 bits,
                 vector_len,
@@ -4808,7 +5298,8 @@ impl<'a> EntityEditor<'a> {
             )
         }).context("scheduled byte vector requires an unsigned byte element decoder")?;
         fields.push((
-            index,
+            applied_idx,
+            write_idx,
             write.field_path,
             encode_varint(bytes.len() as u32),
             Some(bytes.len()),
@@ -4820,7 +5311,7 @@ impl<'a> EntityEditor<'a> {
                 Decoder::FixedUnsignedDecoder(8) => Bits { bytes: smallvec::smallvec![byte], len: 8 },
                 _ => encode_varint(u32::from(byte)),
             };
-            fields.push((index, path, bits, None));
+            fields.push((applied_idx, write_idx, path, bits, None));
         }
         Ok(())
     }
@@ -5480,19 +5971,19 @@ impl<'a> EntityEditor<'a> {
         Ok(())
     }
 
-    fn rewrite_pure_scheduled_unscheduled_tick(
+    fn rewrite_pure_scheduled_unscheduled_tick_view(
         &mut self,
-        msg: &CsvcMsgPacketEntities,
+        view: &PacketEntitiesView<'_>,
         tick: i32,
     ) -> Result<usize> {
-        let data = msg.entity_data();
+        let data = view.entity_data;
         let mut reader = Bitreader::new(data);
-        let mut ser_lengths = SerializedEntityLengths::new(msg);
-        let has_pvs = msg.has_pvs_vis_bits_deprecated() != 0;
+        let mut ser_lengths = SerializedEntityLengths::from_bytes(view.serialized_entities.unwrap_or(&[]));
+        let has_pvs = view.has_pvs_vis_bits_deprecated != 0;
         let mut id = -1;
         let class_bits = (self.state.classes.len() as f32).log2().ceil() as u32;
         let mut paths_buf = std::mem::take(&mut self.paths_buf);
-        for _ in 0..msg.updated_entries() {
+        for _ in 0..view.updated_entries {
             let step = reader.read_u_bit_var()?;
             id += 1 + step as i32;
             let command = reader.read_nbits(2)?;
@@ -5538,6 +6029,15 @@ impl<'a> EntityEditor<'a> {
         }
         self.paths_buf = paths_buf;
         Ok(0)
+    }
+
+    fn rewrite_pure_scheduled_unscheduled_tick(
+        &mut self,
+        msg: &CsvcMsgPacketEntities,
+        tick: i32,
+    ) -> Result<usize> {
+        let view = PacketEntitiesView::from_prost(msg);
+        self.rewrite_pure_scheduled_unscheduled_tick_view(&view, tick)
     }
 
     fn rewrite_read_only_audit(
@@ -5630,52 +6130,41 @@ impl<'a> EntityEditor<'a> {
         Ok(0)
     }
 
-    fn rewrite_pure_scheduled_tick(
+    fn rewrite_pure_scheduled_tick_view(
         &mut self,
-        msg: &mut CsvcMsgPacketEntities,
+        view: &PacketEntitiesView<'_>,
         tick: i32,
         last_entity_message: bool,
-    ) -> Result<usize> {
-        enum PureFieldBits {
-            Borrowed(usize, usize),
-            Owned(Bits),
-        }
-        struct PureScheduledEntry {
-            id: i32,
-            step: u32,
-            command: u32,
-            create: Option<(u32, u32, u32)>,
-            pvs: Option<u32>,
-            fields: Vec<(SmallPath, PureFieldBits)>,
-            raw_fields_span: Option<(usize, usize)>,
-        }
-        fn prune_small_vector_delta(
-            fields: &mut Vec<(SmallPath, PureFieldBits)>,
-            vector: &[i32],
-            len: usize,
-        ) {
-            fields.retain(|(child, _)| vector_child_in_bounds(child.as_slice(), vector, len));
-        }
-
+    ) -> Result<Option<(usize, bool, bool)>> {
         let class_bits = (self.state.classes.len() as f32).log2().ceil() as u32;
-        let has_pvs = msg.has_pvs_vis_bits_deprecated() != 0;
-        let non_transmitted_none = msg.non_transmitted_entities.is_none();
-        let has_serialized_entities = msg.serialized_entities.is_some();
-        let updated_entries = msg.updated_entries() as usize;
+        let has_pvs = view.has_pvs_vis_bits_deprecated != 0;
+        let non_transmitted_none = view.non_transmitted_none;
+        let has_serialized_entities = view.serialized_entities.is_some();
+        let updated_entries = view.updated_entries as usize;
         let scheduled_count = self.scheduled_by_tick_entity.entity_count(tick);
 
         let mut paths_buf_reused = std::mem::take(&mut self.paths_buf);
         let mut scheduled_entity_buf_reused = std::mem::take(&mut self.scheduled_entity_buf);
-        let mut synthetic_fields = Vec::new();
-        let res = (|| -> Result<(usize, Vec<u8>, Option<Vec<u8>>, bool)> {
-            let data = msg.entity_data();
+        let mut entries = std::mem::take(&mut self.pure_entries_buf);
+        let mut fields_arena = std::mem::take(&mut self.pure_fields_arena);
+        let mut kept_buf = std::mem::take(&mut self.pure_kept_buf);
+        let mut prune_buf = std::mem::take(&mut self.pure_prune_buf);
+        let mut synthetic_fields = std::mem::take(&mut self.pure_synth_fields_buf);
+        let mut rebuilt_buf = std::mem::take(&mut self.rebuilt_buf);
+        let mut lengths_buf = std::mem::take(&mut self.lengths_buf);
+
+        entries.clear();
+        fields_arena.clear();
+        entries.reserve(updated_entries + scheduled_count);
+
+        let res = (|| -> Result<Option<(usize, bool, bool)>> {
+            let data = view.entity_data;
             let mut reader = Bitreader::new(data);
-            let mut ser_lengths = SerializedEntityLengths::new(msg);
+            let mut ser_lengths = SerializedEntityLengths::from_bytes(view.serialized_entities.unwrap_or(&[]));
             let mut id = -1;
+            let mut sched_cur = 0usize;
             let paths_buf = &mut paths_buf_reused;
             let scheduled_for_entity = &mut scheduled_entity_buf_reused;
-            let mut entries: Vec<PureScheduledEntry> =
-                Vec::with_capacity(updated_entries + scheduled_count);
 
             for _ in 0..updated_entries {
                 let step = reader.read_u_bit_var()?;
@@ -5687,7 +6176,7 @@ impl<'a> EntityEditor<'a> {
                     command,
                     create: None,
                     pvs: None,
-                    fields: Vec::new(),
+                    fields_range: (0, 0),
                     raw_fields_span: None,
                 };
                 if command & 1 != 0 {
@@ -5763,65 +6252,77 @@ impl<'a> EntityEditor<'a> {
                     }
                 }
 
+                let (tick_base, tick_sched) =
+                    self.scheduled_by_tick_entity.entries_for_tick_with_offset(tick);
+                while sched_cur < tick_sched.len() && tick_sched[sched_cur].0 < id {
+                    sched_cur += 1;
+                }
+                let sched_start = sched_cur;
+                while sched_cur < tick_sched.len() && tick_sched[sched_cur].0 == id {
+                    sched_cur += 1;
+                }
                 scheduled_for_entity.clear();
-                for &(_, schedule_index) in self.scheduled_by_tick_entity.indices_for_tick_entity(tick, id) {
-                    let scheduled = &self.edit.scheduled_writes[schedule_index];
-                    let (allow_create, create_only) =
-                        if let Some(&is_c) = self.edit.scheduled_write_is_create.get(schedule_index)
+                let current_meta = self.state.entities.get(&id).map(|e| (e.class, e.serial));
+                if sched_start < sched_cur {
+                    let all_writes = self.scheduled_writes();
+                    let all_is_create = self.scheduled_write_is_create();
+                    for rel in sched_start..sched_cur {
+                        let write_idx = tick_sched[rel].1;
+                        let applied_idx = (tick_base + rel) as u32;
+                        let scheduled = &all_writes[write_idx as usize];
+                        let (allow_create, create_only) =
+                            if let Some(&is_c) = all_is_create.get(write_idx as usize) {
+                                (is_c, is_c)
+                            } else {
+                                (
+                                    self.edit.allow_scheduled_create_writes,
+                                    self.edit.create_only_scheduled_writes,
+                                )
+                            };
+                        let create_copy = (allow_create || create_only) && command == 2;
+                        if scheduled.tick != tick
+                            || scheduled.entity_id != id
+                            || !scheduled_write_targets_entry(allow_create, create_only, command)
+                            || (!last_entity_message && !create_copy)
+                            || (!create_copy && self.scheduled_applied[applied_idx as usize])
                         {
-                            (is_c, is_c)
-                        } else {
-                            (
-                                self.edit.allow_scheduled_create_writes,
-                                self.edit.create_only_scheduled_writes,
+                            continue;
+                        }
+                        ensure!(
+                            command == 0 || create_copy,
+                            "scheduled write at tick {tick} for entity {id} requires an existing delta entry; create writes require explicit opt-in"
+                        );
+                        let (cur_class, cur_serial) = current_meta.with_context(|| {
+                            format!("scheduled target entity {id} is not alive at tick {tick}")
+                        })?;
+                        if create_copy
+                            && !scheduled_create_copy_matches(
+                                scheduled,
+                                tick,
+                                id,
+                                cur_class,
+                                cur_serial,
                             )
-                        };
-                    let create_copy = (allow_create || create_only) && command == 2;
-                    if scheduled.tick != tick
-                        || scheduled.entity_id != id
-                        || !scheduled_write_targets_entry(allow_create, create_only, command)
-                        || (!last_entity_message && !create_copy)
-                        || (!create_copy && self.scheduled_applied[schedule_index])
-                    {
-                        continue;
-                    }
-                    ensure!(
-                        command == 0 || create_copy,
-                        "scheduled write at tick {tick} for entity {id} requires an existing delta entry; create writes require explicit opt-in"
-                    );
-                    let current = self.state.entities.get(&id).with_context(|| {
-                        format!("scheduled target entity {id} is not alive at tick {tick}")
-                    })?;
-                    if create_copy
-                        && !scheduled_create_copy_matches(
+                        {
+                            continue;
+                        }
+                        ensure!(
+                            cur_class == scheduled.class_id && cur_serial == scheduled.serial,
+                            "scheduled target entity {id} lifetime differs at tick {tick}"
+                        );
+                        Self::scheduled_packet_fields_from(
+                            self.state.classes,
+                            self.state.qf,
                             scheduled,
-                            tick,
-                            id,
-                            current.class,
-                            current.serial,
-                        )
-                    {
-                        continue;
+                            applied_idx,
+                            write_idx,
+                            scheduled_for_entity,
+                        )?;
                     }
-                    ensure!(
-                        current.class == scheduled.class_id && current.serial == scheduled.serial,
-                        "scheduled target entity {id} lifetime differs at tick {tick}"
-                    );
-                    Self::scheduled_packet_fields_from(
-                        self.state.classes,
-                        self.state.qf,
-                        scheduled,
-                        schedule_index,
-                        scheduled_for_entity,
-                    )?;
                 }
 
-                let entity = self
-                    .state
-                    .entities
-                    .get(&id)
-                    .context("update before entity create")?;
-                let serializer = &self.state.classes[entity.class as usize].serializer;
+                let (cur_class, _) = current_meta.context("update before entity create")?;
+                let serializer = &self.state.classes[cur_class as usize].serializer;
 
                 if scheduled_for_entity.is_empty() {
                     let fields_start = reader.bit_pos();
@@ -5840,104 +6341,114 @@ impl<'a> EntityEditor<'a> {
                 }
 
                 paths_into(&mut reader, self.state.huf, paths_buf)?;
-                let mut kept: Vec<(SmallPath, PureFieldBits)> = Vec::with_capacity(
-                    paths_buf.len() + scheduled_for_entity.len(),
-                );
+                kept_buf.clear();
+                kept_buf.reserve(paths_buf.len() + scheduled_for_entity.len());
                 for fp in paths_buf.iter() {
                     let field = find_field(fp, serializer)?;
                     let begin = reader.bit_pos();
                     reader.skip_value(&get_decoder_from_field(field)?, self.state.qf)?;
                     let end = reader.bit_pos();
-                    kept.push((SmallPath::from_fp(fp), PureFieldBits::Borrowed(begin, end)));
+                    kept_buf.push((SmallPath::from_fp(fp), PureFieldBits::Borrowed(begin, end)));
                 }
 
-                scheduled_for_entity.sort_by(|a, b| a.1.cmp(&b.1));
-                let check_replace_allowed = |schedule_index: usize, path: &[i32]| -> Result<()> {
-                    let allow_create = self
-                        .edit
-                        .scheduled_write_is_create
-                        .get(schedule_index)
-                        .copied()
-                        .unwrap_or(self.edit.allow_scheduled_create_writes);
-                    let replace_delta = self
-                        .edit
-                        .scheduled_write_is_create
-                        .get(schedule_index)
-                        .map(|&is_c| !is_c)
-                        .unwrap_or(self.edit.replace_scheduled_delta_writes);
-                    let borrowed_body_delta = command == 0
-                        && matches!(
-                            &self.edit.scheduled_writes[schedule_index].value,
-                            ScheduledScalar::BorrowedBody(_)
-                        );
-                    ensure!(
-                        (command == 2 && allow_create)
-                            || (command == 0 && replace_delta)
-                            || borrowed_body_delta,
-                        "scheduled field {:?} already appears in entity {id} update at tick {tick}",
-                        path
-                    );
-                    Ok(())
-                };
-                if kept.windows(2).all(|w| w[0].0 < w[1].0) {
-                    let mut merged = Vec::with_capacity(kept.len() + scheduled_for_entity.len());
-                    let mut prune_targets: Vec<(SmallPath, usize)> = Vec::new();
-                    let mut kept_iter = kept.into_iter().peekable();
-                    for (schedule_index, path, bits, vector_len) in scheduled_for_entity.drain(..) {
+                scheduled_for_entity.sort_by(|a, b| a.2.cmp(&b.2));
+                let fstart = fields_arena.len();
+                if kept_buf.windows(2).all(|w| w[0].0 < w[1].0) {
+                    fields_arena.reserve(kept_buf.len() + scheduled_for_entity.len());
+                    prune_buf.clear();
+                    let mut kept_iter = kept_buf.drain(..).peekable();
+                    for (applied_idx, write_idx, path, bits, vector_len) in
+                        scheduled_for_entity.drain(..)
+                    {
                         while let Some(old) = kept_iter.peek() {
                             if old.0 < path {
-                                merged.push(kept_iter.next().unwrap());
+                                fields_arena.push(kept_iter.next().unwrap());
                             } else {
                                 break;
                             }
                         }
                         if kept_iter.peek().is_some_and(|old| old.0 == path) {
                             let (old_path, _) = kept_iter.next().unwrap();
-                            check_replace_allowed(schedule_index, old_path.as_slice())?;
-                            merged.push((old_path, PureFieldBits::Owned(bits)));
+                            check_scheduled_replace_allowed(
+                                self.scheduled_writes(),
+                                self.scheduled_write_is_create(),
+                                self.edit.allow_scheduled_create_writes,
+                                self.edit.replace_scheduled_delta_writes,
+                                write_idx,
+                                command,
+                                id,
+                                tick,
+                                old_path.as_slice(),
+                            )?;
+                            fields_arena.push((old_path, PureFieldBits::Owned(bits)));
                         } else {
-                            merged.push((path, PureFieldBits::Owned(bits)));
+                            fields_arena.push((path, PureFieldBits::Owned(bits)));
                         }
                         if let Some(length) = vector_len {
-                            prune_targets.push((path, length));
+                            prune_buf.push((path, length));
                         }
-                        if !self.scheduled_applied[schedule_index] {
-                            self.scheduled_applied[schedule_index] = true;
+                        if !self.scheduled_applied[applied_idx as usize] {
+                            self.scheduled_applied[applied_idx as usize] = true;
                             self.stats.scheduled_writes += 1;
                         }
                         self.substituted = true;
                     }
-                    merged.extend(kept_iter);
-                    for (path, length) in prune_targets {
-                        prune_small_vector_delta(&mut merged, path.as_slice(), length);
+                    fields_arena.extend(kept_iter);
+                    if !prune_buf.is_empty() {
+                        for (path, length) in prune_buf.drain(..) {
+                            prune_small_vector_delta_from(
+                                &mut fields_arena,
+                                fstart,
+                                path.as_slice(),
+                                length,
+                            );
+                        }
                     }
-                    kept = merged;
+                    entry.fields_range = (fstart, fields_arena.len());
                 } else {
-                    for (schedule_index, path, bits, vector_len) in scheduled_for_entity.drain(..) {
+                    for (applied_idx, write_idx, path, bits, vector_len) in
+                        scheduled_for_entity.drain(..)
+                    {
                         if let Some((_, current_bits)) =
-                            kept.iter_mut().find(|(old, _)| *old == path)
+                            kept_buf.iter_mut().find(|(old, _)| *old == path)
                         {
-                            check_replace_allowed(schedule_index, path.as_slice())?;
+                            check_scheduled_replace_allowed(
+                                self.scheduled_writes(),
+                                self.scheduled_write_is_create(),
+                                self.edit.allow_scheduled_create_writes,
+                                self.edit.replace_scheduled_delta_writes,
+                                write_idx,
+                                command,
+                                id,
+                                tick,
+                                path.as_slice(),
+                            )?;
                             *current_bits = PureFieldBits::Owned(bits);
                         } else {
-                            let at = kept
+                            let at = kept_buf
                                 .iter()
                                 .position(|(old, _)| *old > path)
-                                .unwrap_or(kept.len());
-                            kept.insert(at, (path, PureFieldBits::Owned(bits)));
+                                .unwrap_or(kept_buf.len());
+                            kept_buf.insert(at, (path, PureFieldBits::Owned(bits)));
                         }
                         if let Some(length) = vector_len {
-                            prune_small_vector_delta(&mut kept, path.as_slice(), length);
+                            prune_small_vector_delta_from(
+                                &mut kept_buf,
+                                0,
+                                path.as_slice(),
+                                length,
+                            );
                         }
-                        if !self.scheduled_applied[schedule_index] {
-                            self.scheduled_applied[schedule_index] = true;
+                        if !self.scheduled_applied[applied_idx as usize] {
+                            self.scheduled_applied[applied_idx as usize] = true;
                             self.stats.scheduled_writes += 1;
                         }
                         self.substituted = true;
                     }
+                    fields_arena.extend(kept_buf.drain(..));
+                    entry.fields_range = (fstart, fields_arena.len());
                 }
 
-                entry.fields = kept;
                 entries.push(entry);
             }
 
@@ -5948,101 +6459,122 @@ impl<'a> EntityEditor<'a> {
                 None
             };
 
-            let mut remaining: Vec<usize> = if last_entity_message {
-                self.scheduled_by_tick_entity
-                    .entries_for_tick(tick)
-                    .iter()
-                    .map(|&(_, index)| index)
-                    .filter(|&index| !self.scheduled_applied[index])
-                    .filter(|&index| {
-                        !self
-                            .edit
-                            .scheduled_write_is_create
-                            .get(index)
-                            .copied()
-                            .unwrap_or(self.edit.create_only_scheduled_writes)
-                    })
-                    .collect()
-            } else {
-                Vec::new()
-            };
-            remaining.sort_unstable();
-            let mut synthetic: BTreeMap<i32, PureScheduledEntry> = BTreeMap::new();
-            for schedule_index in remaining {
-                let scheduled = &self.edit.scheduled_writes[schedule_index];
-                ensure!(
-                    entries
-                        .binary_search_by_key(&scheduled.entity_id, |entry| entry.id)
-                        .is_err(),
-                    "scheduled write at tick {tick} targets a create/delete entry for entity {}",
-                    scheduled.entity_id
-                );
-                let current = self
-                    .state
-                    .entities
-                    .get(&scheduled.entity_id)
-                    .with_context(|| {
-                        format!(
-                            "scheduled target entity {} is not alive at tick {tick}",
-                            scheduled.entity_id
-                        )
-                    })?;
-                ensure!(
-                    current.class == scheduled.class_id && current.serial == scheduled.serial,
-                    "scheduled target entity {} lifetime differs at tick {tick}",
-                    scheduled.entity_id
-                );
-                synthetic_fields.clear();
-                Self::scheduled_packet_fields_from(
-                    self.state.classes,
-                    self.state.qf,
-                    scheduled,
-                    schedule_index,
-                    &mut synthetic_fields,
-                )?;
-                let entry = synthetic
-                    .entry(scheduled.entity_id)
-                    .or_insert_with(|| PureScheduledEntry {
-                        id: scheduled.entity_id,
-                        step: 0,
-                        command: 0,
-                        create: None,
-                        pvs: has_pvs.then_some(0),
-                        fields: Vec::new(),
-                        raw_fields_span: None,
-                    });
-                let packed = matches!(&scheduled.value, ScheduledScalar::ByteVector(_));
-                for (_, spath, bits, vector_len) in synthetic_fields.drain(..) {
-                    match entry.fields.binary_search_by(|(old, _)| old.cmp(&spath)) {
-                        Ok(_) => anyhow::bail!(
-                            "duplicate scheduled field {spath:?} for entity {} at tick {tick}",
-                            scheduled.entity_id
-                        ),
-                        Err(at) => entry.fields.insert(at, (spath, PureFieldBits::Owned(bits))),
+            if last_entity_message {
+                let orig_len = entries.len();
+                let (tick_base, tick_sched) =
+                    self.scheduled_by_tick_entity.entries_for_tick_with_offset(tick);
+                let mut i = 0usize;
+                while i < tick_sched.len() {
+                    let ent_id = tick_sched[i].0;
+                    let group_start = i;
+                    while i < tick_sched.len() && tick_sched[i].0 == ent_id {
+                        i += 1;
                     }
-                    if let Some(length) = vector_len.filter(|_| packed) {
-                        prune_small_vector_delta(&mut entry.fields, spath.as_slice(), length);
+                    kept_buf.clear();
+                    let mut any_for_ent = false;
+                    let mut current_meta: Option<(u32, u32)> = None;
+                    for rel in group_start..i {
+                        let write_idx = tick_sched[rel].1;
+                        let applied_idx = (tick_base + rel) as u32;
+                        if self.scheduled_applied[applied_idx as usize] {
+                            continue;
+                        }
+                        let is_create_only = self
+                            .scheduled_write_is_create()
+                            .get(write_idx as usize)
+                            .copied()
+                            .unwrap_or(self.edit.create_only_scheduled_writes);
+                        if is_create_only {
+                            continue;
+                        }
+                        let scheduled = &self.scheduled_writes()[write_idx as usize];
+                        if current_meta.is_none() {
+                            ensure!(
+                                entries[..orig_len]
+                                    .binary_search_by_key(&scheduled.entity_id, |entry| entry.id)
+                                    .is_err(),
+                                "scheduled write at tick {tick} targets a create/delete entry for entity {}",
+                                scheduled.entity_id
+                            );
+                            let current = self
+                                .state
+                                .entities
+                                .get(&scheduled.entity_id)
+                                .with_context(|| {
+                                    format!(
+                                        "scheduled target entity {} is not alive at tick {tick}",
+                                        scheduled.entity_id
+                                    )
+                                })?;
+                            current_meta = Some((current.class, current.serial));
+                        }
+                        let (cur_class, cur_serial) = current_meta.unwrap();
+                        ensure!(
+                            cur_class == scheduled.class_id && cur_serial == scheduled.serial,
+                            "scheduled target entity {} lifetime differs at tick {tick}",
+                            scheduled.entity_id
+                        );
+                        any_for_ent = true;
+                        synthetic_fields.clear();
+                        Self::scheduled_packet_fields_from(
+                            self.state.classes,
+                            self.state.qf,
+                            scheduled,
+                            applied_idx,
+                            write_idx,
+                            &mut synthetic_fields,
+                        )?;
+                        let packed = matches!(&scheduled.value, ScheduledScalar::ByteVector(_));
+                        let ent_for_err = scheduled.entity_id;
+                        for (_, _, spath, bits, vector_len) in synthetic_fields.drain(..) {
+                            match kept_buf.binary_search_by(|(old, _)| old.cmp(&spath)) {
+                                Ok(_) => anyhow::bail!(
+                                    "duplicate scheduled field {spath:?} for entity {ent_for_err} at tick {tick}"
+                                ),
+                                Err(at) => kept_buf.insert(at, (spath, PureFieldBits::Owned(bits))),
+                            }
+                            if let Some(length) = vector_len.filter(|_| packed) {
+                                prune_small_vector_delta_from(
+                                    &mut kept_buf,
+                                    0,
+                                    spath.as_slice(),
+                                    length,
+                                );
+                            }
+                        }
+                        self.scheduled_applied[applied_idx as usize] = true;
+                        self.stats.scheduled_writes += 1;
+                        self.substituted = true;
+                    }
+                    if any_for_ent {
+                        let fstart = fields_arena.len();
+                        fields_arena.extend(kept_buf.drain(..));
+                        entries.push(PureScheduledEntry {
+                            id: ent_id,
+                            step: 0,
+                            command: 0,
+                            create: None,
+                            pvs: has_pvs.then_some(0),
+                            fields_range: (fstart, fields_arena.len()),
+                            raw_fields_span: None,
+                        });
                     }
                 }
-                self.scheduled_applied[schedule_index] = true;
-                self.stats.scheduled_writes += 1;
-                self.substituted = true;
-            }
-            if !synthetic.is_empty() {
-                entries.extend(synthetic.into_values());
-                entries.sort_by_key(|entry| entry.id);
+                if entries.len() > orig_len {
+                    entries.sort_by_key(|entry| entry.id);
+                }
             }
 
             if !self.substituted {
-                return Ok((0, Vec::new(), None, false));
+                return Ok(None);
             }
 
-            let mut writer = BitWriter::with_capacity(data.len() + 256);
-            let mut lengths = if has_serialized_entities {
-                BitWriter::with_capacity(entries.len() * 2 + 8)
-            } else {
-                BitWriter::new()
-            };
+            let mut writer = BitWriter::from_buf(std::mem::take(&mut rebuilt_buf));
+            writer.reserve(data.len() + 256);
+            let mut lengths = BitWriter::from_buf(std::mem::take(&mut lengths_buf));
+            if has_serialized_entities {
+                lengths.reserve(entries.len() * 2 + 8);
+            }
             let mut previous = -1;
             for entry in &mut entries {
                 let step = u32::try_from(entry.id - previous - 1)
@@ -6070,12 +6602,13 @@ impl<'a> EntityEditor<'a> {
                 if let Some((rs, re)) = entry.raw_fields_span {
                     writer.write_bit_slice(data, rs, re);
                 } else {
+                    let entry_fields = &fields_arena[entry.fields_range.0..entry.fields_range.1];
                     encode_paths(
                         &mut writer,
-                        entry.fields.iter().map(|(key, _)| key),
+                        entry_fields.iter().map(|(key, _)| key),
                         self.state.huf,
                     )?;
-                    for (_, fb) in &entry.fields {
+                    for (_, fb) in entry_fields {
                         match fb {
                             PureFieldBits::Borrowed(s, e) => writer.write_bit_slice(data, *s, *e),
                             PureFieldBits::Owned(bits) => append_bits(&mut writer, bits),
@@ -6090,7 +6623,8 @@ impl<'a> EntityEditor<'a> {
             if let Some((ts, te)) = trailing_span {
                 writer.write_bit_slice(data, ts, te);
             }
-            let rebuilt = writer.finish();
+            rebuilt_buf = writer.finish();
+            lengths_buf = lengths.finish();
             let verify_failed = if !self.edit.skip_verify_rebuilt {
                 self.stats.identity_checks += 1;
                 let check_entries: Vec<RewrittenEntity> = entries
@@ -6101,8 +6635,7 @@ impl<'a> EntityEditor<'a> {
                         command: e.command,
                         create: e.create,
                         pvs: e.pvs,
-                        fields: e
-                            .fields
+                        fields: fields_arena[e.fields_range.0..e.fields_range.1]
                             .iter()
                             .map(|(p, fb)| {
                                 let bits = match fb {
@@ -6115,27 +6648,43 @@ impl<'a> EntityEditor<'a> {
                         raw_fields: e.raw_fields_span.map(|(s, end)| slice_bits(data, s, end)),
                     })
                     .collect();
-                !verify_rebuilt(&rebuilt, &check_entries, class_bits, self.state.huf)?
+                !verify_rebuilt(&rebuilt_buf, &check_entries, class_bits, self.state.huf)?
             } else {
                 false
             };
-            let lengths_opt = has_serialized_entities.then(|| lengths.finish());
-            Ok((entries.len(), rebuilt, lengths_opt, verify_failed))
+            Ok(Some((entries.len(), has_serialized_entities, verify_failed)))
         })();
         self.paths_buf = paths_buf_reused;
         self.scheduled_entity_buf = scheduled_entity_buf_reused;
-        let (entries_len, rebuilt, lengths_opt, verify_failed) = res?;
-        if !self.substituted {
-            return Ok(0);
-        }
+        self.pure_entries_buf = entries;
+        self.pure_fields_arena = fields_arena;
+        self.pure_kept_buf = kept_buf;
+        self.pure_prune_buf = prune_buf;
+        self.pure_synth_fields_buf = synthetic_fields;
+        self.rebuilt_buf = rebuilt_buf;
+        self.lengths_buf = lengths_buf;
+        res
+    }
 
+    fn rewrite_pure_scheduled_tick(
+        &mut self,
+        msg: &mut CsvcMsgPacketEntities,
+        tick: i32,
+        last_entity_message: bool,
+    ) -> Result<usize> {
+        let view = PacketEntitiesView::from_prost(msg);
+        let Some((entries_len, has_lengths, verify_failed)) =
+            self.rewrite_pure_scheduled_tick_view(&view, tick, last_entity_message)?
+        else {
+            return Ok(0);
+        };
         if verify_failed {
             self.stats.identity_failures += 1;
         }
-        msg.entity_data = Some(rebuilt.into());
+        msg.entity_data = Some(self.rebuilt_buf.clone().into());
         msg.updated_entries = Some(entries_len as i32);
-        if let Some(lengths) = lengths_opt {
-            msg.serialized_entities = Some(lengths.into());
+        if has_lengths {
+            msg.serialized_entities = Some(self.lengths_buf.clone().into());
         }
         Ok(0)
     }
@@ -6220,8 +6769,12 @@ impl<'a> EntityEditor<'a> {
             }
 
             let mut scheduled_for_entity = Vec::new();
-            for &(_, schedule_index) in self.scheduled_by_tick_entity.indices_for_tick_entity(tick, id) {
-                let scheduled = &self.edit.scheduled_writes[schedule_index];
+            let (ent_base, ent_entries) = self
+                .scheduled_by_tick_entity
+                .indices_for_tick_entity_with_offset(tick, id);
+            for (rel, &(_, write_idx)) in ent_entries.iter().enumerate() {
+                let applied_idx = (ent_base + rel) as u32;
+                let scheduled = &self.scheduled_writes()[write_idx as usize];
                 let create_only = self.edit.create_only_scheduled_writes;
                 let create_copy =
                     (self.edit.allow_scheduled_create_writes || create_only) && command == 2;
@@ -6234,7 +6787,7 @@ impl<'a> EntityEditor<'a> {
                         && !create_copy)
                     // Create writes are repeated in every checkpoint/ordinary copy. Delta
                     // writes retain their historical once-per-schedule-row behavior.
-                    || (!create_copy && self.scheduled_applied[schedule_index])
+                    || (!create_copy && self.scheduled_applied[applied_idx as usize])
                 {
                     continue;
                 }
@@ -6264,7 +6817,8 @@ impl<'a> EntityEditor<'a> {
                     self.state.classes,
                     self.state.qf,
                     scheduled,
-                    schedule_index,
+                    applied_idx,
+                    write_idx,
                     &mut scheduled_for_entity,
                 )?;
             }
@@ -7167,15 +7721,15 @@ impl<'a> EntityEditor<'a> {
             }
 
             let mut scheduled_state_updates = Vec::new();
-            scheduled_for_entity.sort_by(|a, b| a.1.cmp(&b.1));
-            for (schedule_index, path, bits, vector_len) in scheduled_for_entity {
+            scheduled_for_entity.sort_by(|a, b| a.2.cmp(&b.2));
+            for (applied_idx, write_idx, path, bits, vector_len) in scheduled_for_entity {
                 if let Some((_, current_bits)) = kept.iter_mut().find(|(old, _)| *old == path.as_slice()) {
                     // Replacements require explicit create/delta opt-in or privately
                     // descriptor-qualified generated body Bits. The target class/serial
                     // was checked above before this lookup.
                     let borrowed_body_delta = command == 0
                         && matches!(
-                            &self.edit.scheduled_writes[schedule_index].value,
+                            &self.scheduled_writes()[write_idx as usize].value,
                             ScheduledScalar::BorrowedBody(_)
                         );
                     ensure!(
@@ -7197,8 +7751,8 @@ impl<'a> EntityEditor<'a> {
                     prune_vector_delta(&mut kept, &path, length);
                 }
                 scheduled_state_updates.push((path, bits, vector_len));
-                if !self.scheduled_applied[schedule_index] {
-                    self.scheduled_applied[schedule_index] = true;
+                if !self.scheduled_applied[applied_idx as usize] {
+                    self.scheduled_applied[applied_idx as usize] = true;
                     self.stats.scheduled_writes += 1;
                 }
                 self.substituted = true;
@@ -7223,24 +7777,29 @@ impl<'a> EntityEditor<'a> {
 
         // A scheduled delta can name an entity that had no entry in this packet. Keep the
         // entity command stream sorted and let the same encoder rebuild all index gaps below.
-        let mut remaining_indices: Vec<usize> =
+        let (tick_base, tick_entries) = self
+            .scheduled_by_tick_entity
+            .entries_for_tick_with_offset(tick);
+        let mut remaining_indices: Vec<(usize, u32)> =
             if last_entity_message && !self.edit.create_only_scheduled_writes {
-                self.scheduled_by_tick_entity
-                    .entries_for_tick(tick)
+                tick_entries
                     .iter()
-                    .map(|&(_, index)| index)
-                    .filter(|&index| !self.scheduled_applied[index])
+                    .enumerate()
+                    .map(|(rel, &(_, write_idx))| (tick_base + rel, write_idx))
+                    .filter(|&(applied_idx, _)| !self.scheduled_applied[applied_idx])
                     .collect()
             } else {
                 Vec::new()
             };
         // Preserve the caller's order, including interleaved entity schedules.
-        remaining_indices.sort_unstable();
-        let remaining = remaining_indices.into_iter()
-            .map(|index| (index, self.edit.scheduled_writes[index].clone())).collect::<Vec<_>>();
+        remaining_indices.sort_unstable_by_key(|&(_, write_idx)| write_idx);
+        let remaining = remaining_indices
+            .into_iter()
+            .map(|(applied_idx, write_idx)| (applied_idx, write_idx, self.scheduled_writes()[write_idx as usize].clone()))
+            .collect::<Vec<_>>();
         let mut synthetic: BTreeMap<i32, RewrittenEntity> = BTreeMap::new();
         let mut synthetic_fields = Vec::new();
-        for (schedule_index, scheduled) in remaining
+        for (applied_idx, write_idx, scheduled) in remaining
             .into_iter()
             .filter(|_| last_entity_message && !self.edit.create_only_scheduled_writes)
         {
@@ -7268,7 +7827,8 @@ impl<'a> EntityEditor<'a> {
                 self.state.classes,
                 self.state.qf,
                 &scheduled,
-                schedule_index,
+                applied_idx as u32,
+                write_idx,
                 &mut synthetic_fields,
             )?;
             let entry = synthetic
@@ -7284,7 +7844,7 @@ impl<'a> EntityEditor<'a> {
                 });
             let values = &mut self.state.entities.get_mut(&scheduled.entity_id).unwrap().values;
             let packed = matches!(&scheduled.value, ScheduledScalar::ByteVector(_));
-            for (_, path, bits, vector_len) in synthetic_fields.drain(..) {
+            for (_, _, path, bits, vector_len) in synthetic_fields.drain(..) {
                 let path_vec = path.to_vec();
                 match entry.fields.binary_search_by(|(old, _)| old.cmp(&path_vec)) {
                     Ok(_) => anyhow::bail!("duplicate scheduled field {path:?} for entity {} at tick {tick}", scheduled.entity_id),
@@ -7296,7 +7856,7 @@ impl<'a> EntityEditor<'a> {
                 }
                 values.insert(path, bits);
             }
-            self.scheduled_applied[schedule_index] = true;
+            self.scheduled_applied[applied_idx] = true;
             self.stats.scheduled_writes += 1;
             self.substituted = true;
         }
@@ -8975,5 +9535,189 @@ mod pass7_smallpath_compact_tests {
             }
         }
         assert!(checked_entity_msgs > 50);
+    }
+
+    #[test]
+    fn packet_entities_wire_parser_and_splicer_match_prost_roundtrip() {
+        let mut msg = CsvcMsgPacketEntities {
+            max_entries: Some(2048),
+            updated_entries: Some(12),
+            legacy_is_delta: Some(true),
+            server_tick: Some(54321),
+            entity_data: Some(vec![1u8, 2, 3, 4, 5].into()),
+            serialized_entities: Some(vec![8u8, 16, 24].into()),
+            has_pvs_vis_bits_deprecated: Some(1),
+            non_transmitted_entities: Some(
+                csgoproto::csvc_msg_packet_entities::NonTransmittedEntitiesT {
+                    header_count: Some(2),
+                    data: Some(vec![0xAA, 0xBB].into()),
+                },
+            ),
+            ..Default::default()
+        };
+        // Append fields out of canonical tag order at end too (alternate_baseline)
+        msg.alternate_baselines.push(
+            csgoproto::csvc_msg_packet_entities::AlternateBaselineT {
+                entity_index: Some(7),
+                baseline_index: Some(3),
+            },
+        );
+        let encoded = msg.encode_to_vec();
+
+        let wire = parse_packet_entities_wire(&encoded).unwrap();
+        assert_eq!(wire.view.updated_entries, 12);
+        assert_eq!(wire.view.has_pvs_vis_bits_deprecated, 1);
+        assert_eq!(wire.view.entity_data, &[1u8, 2, 3, 4, 5]);
+        assert_eq!(wire.view.serialized_entities, Some(&[8u8, 16, 24][..]));
+        assert!(!wire.view.non_transmitted_none);
+
+        let new_ed = vec![9u8; 300];
+        let new_se = vec![10u8, 20, 30, 40];
+        let spliced = splice_packet_entities_wire(&encoded, &wire, 199, &new_ed, Some(&new_se)).unwrap();
+        let decoded = CsvcMsgPacketEntities::decode(spliced.as_slice()).unwrap();
+
+        let mut expected = msg.clone();
+        expected.updated_entries = Some(199);
+        expected.entity_data = Some(new_ed.into());
+        expected.serialized_entities = Some(new_se.into());
+        assert_eq!(decoded, expected);
+
+        // Also test serialized_entities == None case
+        let mut msg2 = msg;
+        msg2.serialized_entities = None;
+        let encoded2 = msg2.encode_to_vec();
+        let wire2 = parse_packet_entities_wire(&encoded2).unwrap();
+        assert!(wire2.view.serialized_entities.is_none());
+        let spliced2 = splice_packet_entities_wire(&encoded2, &wire2, 3, b"xyz", None).unwrap();
+        let decoded2 = CsvcMsgPacketEntities::decode(spliced2.as_slice()).unwrap();
+        let mut expected2 = msg2;
+        expected2.updated_entries = Some(3);
+        expected2.entity_data = Some(b"xyz".to_vec().into());
+        assert_eq!(decoded2, expected2);
+    }
+
+    #[test]
+    fn shared_scheduled_editor_matches_owned_editor_byte_for_byte() {
+        let base = std::path::Path::new(env!("CARGO_MANIFEST_DIR"));
+        let demo_path = [
+            base.join("../src/demoparser_rust/src/parser/test_demo.dem"),
+            base.join("../src/parser/test_demo.dem"),
+        ]
+        .into_iter()
+        .find(|p| p.is_file())
+        .expect("test_demo.dem present in workspace");
+        let demo = std::fs::read(&demo_path).unwrap();
+        let idx = index::DemoIndex::build(&demo).unwrap();
+        let builder = BoundaryBuilder::new_schema_only(&demo).unwrap();
+        let events_list = entity_events(&demo, &idx).unwrap();
+        let first_pawn = events_list
+            .iter()
+            .find(|e| e.class_name == "CCSPlayerPawn" && e.kind == "create")
+            .unwrap();
+        let hp_path = builder.classes[first_pawn.class_id as usize]
+            .serializer
+            .fields
+            .iter()
+            .position(|f| field_name_ref(f).ends_with("m_iHealth"))
+            .map(|i| SmallPath::from_slice(&[i as i32]))
+            .unwrap();
+
+        let sched: Vec<ScheduledFieldWrite> = (1..=12)
+            .map(|dt| ScheduledFieldWrite {
+                tick: first_pawn.tick + dt,
+                entity_id: first_pawn.entity,
+                class_id: first_pawn.class_id,
+                serial: first_pawn.serial,
+                field_path: hp_path,
+                value: ScheduledScalar::I32(80 + dt),
+            })
+            .collect();
+        let is_create = vec![false; sched.len()];
+        let mut keys: Vec<(i32, i32, u32)> = sched
+            .iter()
+            .enumerate()
+            .map(|(i, w)| (w.tick, w.entity_id, i as u32))
+            .collect();
+        keys.sort_unstable();
+
+        let flags = EntityEdit {
+            allow_scheduled_create_writes: false,
+            replace_scheduled_delta_writes: true,
+            create_only_scheduled_writes: false,
+            skip_verify_rebuilt: true,
+            ..Default::default()
+        };
+        let mut ed_owned = EntityEditor::new(
+            &builder,
+            EntityEdit {
+                scheduled_writes: sched.clone(),
+                scheduled_write_is_create: is_create.clone(),
+                ..flags.clone()
+            },
+        );
+        let mut ed_shared =
+            EntityEditor::new_shared_scheduled(&builder, flags, &sched, &is_create, &keys);
+
+        let mut decoder = snap::raw::Decoder::new();
+        let mut dec_buf = Vec::new();
+        let mut reusable_out = Vec::new();
+        let mut rewritten_count = 0usize;
+
+        for frame in idx.frames.iter().take(400) {
+            if frame.tick() > first_pawn.tick + 15 {
+                break;
+            }
+            if !matches!(frame.cmd, CMD_FULL_PACKET | CMD_SIGNON_PACKET | CMD_PACKET) {
+                continue;
+            }
+            let raw = frame.payload(&demo);
+            let dec = if frame.compressed {
+                let len = snap::raw::decompress_len(raw).unwrap();
+                if dec_buf.len() < len {
+                    dec_buf.resize(len, 0);
+                }
+                let n = decoder.decompress(raw, &mut dec_buf).unwrap();
+                &dec_buf[..n]
+            } else {
+                raw
+            };
+            let pkt_bytes = if frame.cmd == CMD_FULL_PACKET {
+                ed_owned.note_checkpoint(frame.tick());
+                ed_shared.note_checkpoint(frame.tick());
+                CDemoFullPacket::decode(dec)
+                    .unwrap()
+                    .packet
+                    .map(|p| p.data().to_vec())
+                    .unwrap_or_default()
+            } else {
+                CDemoPacket::decode(dec).unwrap().data().to_vec()
+            };
+            let msgs = read_messages(&pkt_bytes).unwrap();
+            let last_idx = msgs.iter().rposition(|m| m.msg_type == 55);
+            for (mi, m) in msgs.iter().enumerate() {
+                if m.msg_type == 55 {
+                    let is_last = Some(mi) == last_idx;
+                    let a = ed_owned
+                        .packet_entities_slice_with_packet_end(&m.payload, frame.tick(), is_last)
+                        .unwrap();
+                    let changed = ed_shared
+                        .packet_entities_slice_with_packet_end_into(
+                            &m.payload,
+                            frame.tick(),
+                            is_last,
+                            &mut reusable_out,
+                        )
+                        .unwrap();
+                    assert_eq!(a.is_some(), changed);
+                    if let Some(exp) = a {
+                        assert_eq!(reusable_out, exp);
+                        rewritten_count += 1;
+                    }
+                }
+            }
+        }
+        assert_eq!(ed_owned.stats.scheduled_writes, sched.len());
+        assert_eq!(ed_shared.stats.scheduled_writes, sched.len());
+        assert!(rewritten_count > 0);
     }
 }

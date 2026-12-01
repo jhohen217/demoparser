@@ -56,7 +56,7 @@ use serde::{Deserialize, Serialize};
 use std::borrow::Cow;
 use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 use std::fs;
-use std::io::{BufWriter, Write};
+use std::io::Write;
 use std::ops::Deref;
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, OnceLock};
@@ -2276,6 +2276,52 @@ fn plan_weapon_gameplay_state_writes(
 // Stage 7: In-process structural & packet-roundtrip verification
 // ============================================================================
 
+fn find_unique_pb_bytes_slice<'a>(data: &'a [u8], target_field: u32) -> Option<&'a [u8]> {
+    let mut pos = 0usize;
+    let mut found: Option<&'a [u8]> = None;
+    while pos < data.len() {
+        let key = crate::upgrader::wire::read_varint(data, &mut pos).ok()?;
+        let field = (key >> 3) as u32;
+        if field == 0 {
+            return None;
+        }
+        let wire_type = (key & 7) as u8;
+        match wire_type {
+            0 => {
+                crate::upgrader::wire::read_varint(data, &mut pos).ok()?;
+            }
+            1 => {
+                pos = pos.checked_add(8)?;
+                if pos > data.len() {
+                    return None;
+                }
+            }
+            2 => {
+                let len = usize::try_from(crate::upgrader::wire::read_varint(data, &mut pos).ok()?).ok()?;
+                let end = pos.checked_add(len)?;
+                if end > data.len() {
+                    return None;
+                }
+                if field == target_field {
+                    if found.is_some() {
+                        return None;
+                    }
+                    found = Some(&data[pos..end]);
+                }
+                pos = end;
+            }
+            5 => {
+                pos = pos.checked_add(4)?;
+                if pos > data.len() {
+                    return None;
+                }
+            }
+            _ => return None,
+        }
+    }
+    found
+}
+
 fn verify_candidate_inproc(
     candidate: &[u8],
     orig_events: &[(i32, Vec<u8>)],
@@ -2286,60 +2332,90 @@ fn verify_candidate_inproc(
         ensure!(check.passed, "structural check failed [{}]: {}", check.name, check.detail);
     }
 
-    let check_frame = |frame: &crate::frame::FrameRef| -> Result<(usize, usize, Vec<(i32, Vec<u8>)>)> {
-        if frame.cmd != CMD_SIGNON_PACKET
-            && frame.cmd != CMD_PACKET
-            && frame.cmd != CMD_FULL_PACKET
-        {
-            return Ok((0, 0, Vec::new()));
-        }
-        let raw = frame.payload(candidate);
-        let decoded = if frame.compressed {
-            match snap::raw::Decoder::new().decompress_vec(raw) {
-                Ok(b) => b,
-                Err(_) => return Ok((0, 0, Vec::new())),
-            }
-        } else {
-            raw.to_vec()
-        };
+    let check_chunk = |frames: &[crate::frame::FrameRef]| -> Result<(usize, usize, Vec<(i32, Vec<u8>)>)> {
+        let mut decoder = snap::raw::Decoder::new();
+        let mut dec_buf = Vec::new();
+        let mut owned_data: prost::bytes::Bytes;
+        let mut checked = 0usize;
+        let mut identical = 0usize;
         let mut evs = Vec::new();
-        let data = if frame.cmd == CMD_FULL_PACKET {
-            let full = CDemoFullPacket::decode(&decoded[..])?;
-            let packet = full.packet.context("full packet missing nested packet")?;
-            packet.data.context("full packet missing packet data")?
-        } else {
-            let Ok(packet) = CDemoPacket::decode(&decoded[..]) else {
-                return Ok((0, 0, evs));
+
+        for frame in frames {
+            if frame.cmd != CMD_SIGNON_PACKET
+                && frame.cmd != CMD_PACKET
+                && frame.cmd != CMD_FULL_PACKET
+            {
+                continue;
+            }
+            let raw = frame.payload(candidate);
+            let decoded: &[u8] = if frame.compressed {
+                let Ok(need) = snap::raw::decompress_len(raw) else {
+                    continue;
+                };
+                if dec_buf.len() < need {
+                    dec_buf.resize(need, 0);
+                }
+                let Ok(n) = decoder.decompress(raw, &mut dec_buf) else {
+                    continue;
+                };
+                &dec_buf[..n]
+            } else {
+                raw
             };
-            let Some(data) = packet.data else {
-                return Ok((0, 0, evs));
+            let data: &[u8] = if frame.cmd == CMD_FULL_PACKET {
+                if let Some(pkt_bytes) = find_unique_pb_bytes_slice(decoded, 2)
+                    .and_then(|pkt| find_unique_pb_bytes_slice(pkt, 3))
+                {
+                    pkt_bytes
+                } else {
+                    let full = CDemoFullPacket::decode(decoded)?;
+                    let packet = full.packet.context("full packet missing nested packet")?;
+                    owned_data = packet.data.context("full packet missing packet data")?;
+                    &owned_data
+                }
+            } else if let Some(pkt_data) = find_unique_pb_bytes_slice(decoded, 3) {
+                pkt_data
+            } else {
+                let Ok(packet) = CDemoPacket::decode(decoded) else {
+                    continue;
+                };
+                let Some(d) = packet.data else {
+                    continue;
+                };
+                owned_data = d;
+                &owned_data
             };
-            data
-        };
-        let msgs = bitwriter::read_messages(&data)?;
-        if frame.cmd == CMD_SIGNON_PACKET || frame.cmd == CMD_PACKET {
-            let tick = frame.tick();
-            for m in &msgs {
-                if m.msg_type == 207 {
-                    evs.push((tick, m.payload.clone()));
+
+            let msgs = bitwriter::read_messages(data)?;
+            if frame.cmd == CMD_SIGNON_PACKET || frame.cmd == CMD_PACKET {
+                let tick = frame.tick();
+                for m in &msgs {
+                    if m.msg_type == 207 {
+                        evs.push((tick, m.payload.clone()));
+                    }
                 }
             }
+            let (rebuilt, bits) = bitwriter::write_messages_with_bits(&msgs);
+            checked += 1;
+            identical += usize::from(bitwriter::streams_match(data, &rebuilt, bits));
         }
-        let (rebuilt, bits) = bitwriter::write_messages_with_bits(&msgs);
-        let ok = usize::from(bitwriter::streams_match(&data, &rebuilt, bits));
-        Ok((1, ok, evs))
+
+        Ok((checked, identical, evs))
     };
 
-    let per_frame: Vec<(usize, usize, Vec<(i32, Vec<u8>)>)> = if crate::in_batch_worker() {
-        idx.frames.iter().map(check_frame).collect::<Result<_>>()?
+    let per_chunk: Vec<(usize, usize, Vec<(i32, Vec<u8>)>)> = if crate::in_batch_worker() {
+        vec![check_chunk(&idx.frames)?]
     } else {
-        idx.frames.par_iter().map(check_frame).collect::<Result<_>>()?
+        idx.frames
+            .par_chunks(256)
+            .map(check_chunk)
+            .collect::<Result<_>>()?
     };
 
     let mut checked = 0usize;
     let mut identical = 0usize;
     let mut new_events = Vec::with_capacity(orig_events.len());
-    for (c, i, evs) in per_frame {
+    for (c, i, evs) in per_chunk {
         checked += c;
         identical += i;
         new_events.extend(evs);
@@ -2679,11 +2755,9 @@ impl Deref for SourceBytes {
 }
 
 fn write_bytes_buffered(path: &Path, bytes: &[u8]) -> Result<()> {
-    let file = fs::File::create(path).with_context(|| format!("create {}", path.display()))?;
-    let mut writer = BufWriter::with_capacity(1 << 20, file);
-    writer
-        .write_all(bytes)
-        .and_then(|()| writer.flush())
+    let mut file = fs::File::create(path).with_context(|| format!("create {}", path.display()))?;
+    let _ = file.set_len(bytes.len() as u64);
+    file.write_all(bytes)
         .with_context(|| format!("write {}", path.display()))?;
     Ok(())
 }

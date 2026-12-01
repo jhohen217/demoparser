@@ -1215,12 +1215,33 @@ fn find_unique_packet_bytes_field(
     Ok(found)
 }
 
+#[derive(Default)]
+struct Stage6Scratch {
+    payload_buf: Vec<u8>,
+    pe_out_buf: Vec<u8>,
+    pkt_stream_buf: Vec<u8>,
+    frame_out_buf: Vec<u8>,
+}
+
+fn splice_packet_bytes_field_into(
+    message: &[u8],
+    length_offset: usize,
+    end: usize,
+    data: &[u8],
+    out: &mut Vec<u8>,
+) {
+    let cap = length_offset + data.len() + message.len().saturating_sub(end) + 10;
+    out.clear();
+    out.reserve(cap);
+    out.extend_from_slice(&message[..length_offset]);
+    prost::encoding::encode_varint(data.len() as u64, out);
+    out.extend_from_slice(data);
+    out.extend_from_slice(&message[end..]);
+}
+
 fn splice_packet_bytes_field(message: &[u8], length_offset: usize, end: usize, data: &[u8]) -> Vec<u8> {
-    let mut output = Vec::with_capacity(length_offset + data.len() + message.len() - end + 10);
-    output.extend_from_slice(&message[..length_offset]);
-    prost::encoding::encode_varint(data.len() as u64, &mut output);
-    output.extend_from_slice(data);
-    output.extend_from_slice(&message[end..]);
+    let mut output = Vec::new();
+    splice_packet_bytes_field_into(message, length_offset, end, data, &mut output);
     output
 }
 
@@ -1490,10 +1511,188 @@ fn walk_read_only_entity_audit(
     Ok(editor.stats)
 }
 
-fn emit_rewritten_frame(
+fn replay_restore_entity_frame_pure_fast(
+    demo: &[u8],
+    frame: &frame::FrameRef,
+    editor: &mut boundary::EntityEditor<'_>,
+    decoder: &mut snap::raw::Decoder,
+    dec_buf: &mut Vec<u8>,
+    hooks: &Stage6FrameHooks<'_>,
+    scratch: &mut Stage6Scratch,
+) -> anyhow::Result<Option<bool>> {
+    if !matches!(frame.cmd, frame::CMD_PACKET | frame::CMD_SIGNON_PACKET) {
+        return Ok(None);
+    }
+    let tick = frame.tick();
+    let is_ord = frame.cmd == frame::CMD_PACKET;
+    let needs_pkt_hook = is_ord
+        && (hooks.fire_bullets_patch_ticks.contains(&tick)
+            || hooks.extra_net_messages_by_tick.contains_key(&tick));
+    if needs_pkt_hook || hooks.frame_needs_patch(frame) {
+        return Ok(None);
+    }
+    let raw = decompress_frame_payload(demo, frame, decoder, dec_buf)?;
+    let Some((length_offset, range)) = find_unique_packet_bytes_field(raw, 3)? else {
+        return Ok(None);
+    };
+    let changed = bitwriter::splice_packet_entities_into(
+        &raw[range.clone()],
+        &mut scratch.payload_buf,
+        &mut scratch.pe_out_buf,
+        &mut scratch.pkt_stream_buf,
+        |payload, is_last, pe_out| {
+            editor.packet_entities_slice_with_packet_end_into(payload, tick, is_last, pe_out)
+        },
+    )?;
+    if !changed {
+        return Ok(Some(false));
+    }
+    splice_packet_bytes_field_into(
+        raw,
+        length_offset,
+        range.end,
+        &scratch.pkt_stream_buf,
+        &mut scratch.frame_out_buf,
+    );
+    Ok(Some(true))
+}
+
+#[allow(clippy::too_many_arguments)]
+fn process_pure_scheduled_frame_into(
+    out: &mut Vec<u8>,
+    demo: &[u8],
+    frame: &frame::FrameRef,
+    editor: &mut boundary::EntityEditor<'_>,
+    events: &[boundary::EntityEvent],
+    ev_cur: &mut usize,
+    decoder: &mut snap::raw::Decoder,
+    dec_buf: &mut Vec<u8>,
+    encoder: &mut snap::raw::Encoder,
+    snap_buf: &mut Vec<u8>,
+    hooks: &Stage6FrameHooks<'_>,
+    scratch: &mut Stage6Scratch,
+    stop_after: Option<i32>,
+    compress_rewritten: bool,
+    compress_all_uncompressed: bool,
+) -> anyhow::Result<()> {
+    let needs_hook_patch = hooks.frame_needs_patch(frame);
+    let needs_pkt_hook = frame.cmd == frame::CMD_PACKET
+        && (hooks.fire_bullets_patch_ticks.contains(&frame.tick())
+            || hooks
+                .extra_net_messages_by_tick
+                .contains_key(&frame.tick()));
+    let needs_work = editor.has_work_at_tick(frame.tick()) || needs_hook_patch || needs_pkt_hook;
+
+    if stop_after.is_none_or(|max_t| frame.tick() > max_t)
+        && !needs_hook_patch
+        && !needs_pkt_hook
+        && matches!(
+            frame.cmd,
+            frame::CMD_PACKET
+                | frame::CMD_FULL_PACKET
+                | frame::CMD_STRING_TABLES
+                | frame::CMD_SPAWN_GROUPS
+        )
+    {
+        if frame.cmd == frame::CMD_FULL_PACKET {
+            editor.note_checkpoint(frame.tick());
+        }
+        emit_rewritten_frame_slice(
+            out,
+            frame,
+            None,
+            compress_rewritten,
+            compress_all_uncompressed,
+            demo,
+            encoder,
+            snap_buf,
+        );
+        return Ok(());
+    }
+    if matches!(
+        frame.cmd,
+        frame::CMD_STRING_TABLES
+            | frame::CMD_SPAWN_GROUPS
+            | frame::CMD_PACKET
+            | frame::CMD_FULL_PACKET
+            | frame::CMD_SIGNON_PACKET
+    ) && !needs_work
+    {
+        if frame.cmd == frame::CMD_FULL_PACKET {
+            editor.note_checkpoint(frame.tick());
+        }
+        emit_rewritten_frame_slice(
+            out,
+            frame,
+            None,
+            compress_rewritten,
+            compress_all_uncompressed,
+            demo,
+            encoder,
+            snap_buf,
+        );
+        return Ok(());
+    }
+    while *ev_cur < events.len() && events[*ev_cur].frame_ordinal < frame.index {
+        editor.apply_lifecycle_event(&events[*ev_cur]);
+        *ev_cur += 1;
+    }
+    let fast_res = replay_restore_entity_frame_pure_fast(
+        demo, frame, editor, decoder, dec_buf, hooks, scratch,
+    )?;
+    while *ev_cur < events.len() && events[*ev_cur].frame_ordinal <= frame.index {
+        *ev_cur += 1;
+    }
+    match fast_res {
+        Some(true) => emit_rewritten_frame_slice(
+            out,
+            frame,
+            Some(&scratch.frame_out_buf),
+            compress_rewritten,
+            compress_all_uncompressed,
+            demo,
+            encoder,
+            snap_buf,
+        ),
+        Some(false) => emit_rewritten_frame_slice(
+            out,
+            frame,
+            None,
+            compress_rewritten,
+            compress_all_uncompressed,
+            demo,
+            encoder,
+            snap_buf,
+        ),
+        None => {
+            let replacement = replay_restore_entity_frame_with_hooks(
+                demo,
+                frame,
+                editor,
+                None,
+                decoder,
+                dec_buf,
+                hooks,
+            )?;
+            emit_rewritten_frame_slice(
+                out,
+                frame,
+                replacement.as_deref(),
+                compress_rewritten,
+                compress_all_uncompressed,
+                demo,
+                encoder,
+                snap_buf,
+            );
+        }
+    }
+    Ok(())
+}
+
+fn emit_rewritten_frame_slice(
     out: &mut Vec<u8>,
     frame: &frame::FrameRef,
-    replacement: Option<Vec<u8>>,
+    replacement: Option<&[u8]>,
     compress_rewritten: bool,
     compress_all_uncompressed: bool,
     demo: &[u8],
@@ -1509,14 +1708,14 @@ fn emit_rewritten_frame(
             if n < src.len() {
                 let hdr = frame::frame_header_buf(frame.cmd, true, frame.tick_raw, n as u32);
                 out.extend_from_slice(hdr.as_slice());
-                out.extend(&snap_buf[..n]);
+                out.extend_from_slice(&snap_buf[..n]);
                 return true;
             }
         }
         false
     };
     if let Some(payload) = replacement {
-        if compress_rewritten && payload.len() >= 128 && try_write_compressed(out, &payload) {
+        if compress_rewritten && payload.len() >= 128 && try_write_compressed(out, payload) {
             return;
         }
         let hdr = frame::frame_header_buf(
@@ -1526,7 +1725,7 @@ fn emit_rewritten_frame(
             payload.len() as u32,
         );
         out.extend_from_slice(hdr.as_slice());
-        out.extend(payload);
+        out.extend_from_slice(payload);
     } else {
         if compress_all_uncompressed
             && !frame.compressed
@@ -1537,8 +1736,30 @@ fn emit_rewritten_frame(
                 return;
             }
         }
-        out.extend(frame.bytes(demo));
+        out.extend_from_slice(frame.bytes(demo));
     }
+}
+
+fn emit_rewritten_frame(
+    out: &mut Vec<u8>,
+    frame: &frame::FrameRef,
+    replacement: Option<Vec<u8>>,
+    compress_rewritten: bool,
+    compress_all_uncompressed: bool,
+    demo: &[u8],
+    encoder: &mut snap::raw::Encoder,
+    snap_buf: &mut Vec<u8>,
+) {
+    emit_rewritten_frame_slice(
+        out,
+        frame,
+        replacement.as_deref(),
+        compress_rewritten,
+        compress_all_uncompressed,
+        demo,
+        encoder,
+        snap_buf,
+    );
 }
 
 fn clone_pure_scheduled_edit_flags(edit: &boundary::EntityEdit) -> boundary::EntityEdit {
@@ -1630,12 +1851,14 @@ fn rewrite_restore_entity_fields_stage6_with_builder(
 
     let old_hdr8 = u32::from_le_bytes(demo[8..12].try_into()?);
     let old_hdr12 = u32::from_le_bytes(demo[12..16].try_into()?);
+    let mut edit = edit;
 
     if edit.is_pure_scheduled_writes()
         && !network_tables
         && allow_parallel
         && !in_batch_worker()
         && idx.frames.len() >= 1200
+        && edit.scheduled_writes.len() <= u32::MAX as usize
     {
         if let Some(events) = precomputed_events {
             let n = idx.frames.len();
@@ -1688,11 +1911,44 @@ fn rewrite_restore_entity_fields_stage6_with_builder(
                 (idx.frames.len() / 450).clamp(2, max_chunks)
             };
             if safe_splits.len() >= target_chunks {
+                let orig_writes = std::mem::take(&mut edit.scheduled_writes);
+                let orig_is_create = std::mem::take(&mut edit.scheduled_write_is_create);
+                let mut keys: Vec<(i32, i32, u32)> = orig_writes
+                    .par_iter()
+                    .enumerate()
+                    .map(|(i, w)| (w.tick, w.entity_id, i as u32))
+                    .collect();
+                keys.par_sort_unstable();
+
+                let mut prefix_bytes = Vec::with_capacity(n + 1);
+                let mut acc_b = 0u64;
+                prefix_bytes.push(0u64);
+                for f in &idx.frames {
+                    let byte_w = if compress_all_uncompressed
+                        && !f.compressed
+                        && matches!(f.cmd, frame::CMD_PACKET | frame::CMD_FULL_PACKET)
+                    {
+                        (f.bytes(demo).len() as u64) * 3
+                    } else {
+                        f.bytes(demo).len() as u64
+                    };
+                    acc_b += byte_w + 16;
+                    prefix_bytes.push(acc_b);
+                }
+                let work_at_split = |sp: usize| -> u64 {
+                    let sched_before =
+                        keys.partition_point(|&(wt, _, _)| wt < idx.frames[sp].tick()) as u64;
+                    prefix_bytes[sp] + sched_before * 96
+                };
+                let total_w = (acc_b + (keys.len() as u64) * 96).max(1);
                 let mut bounds = Vec::with_capacity(target_chunks + 1);
                 bounds.push(0usize);
                 for c in 1..target_chunks {
-                    let s_idx = (c * safe_splits.len()) / target_chunks;
-                    let candidate = safe_splits[s_idx];
+                    let target_w = (total_w.saturating_mul(c as u64)) / (target_chunks as u64);
+                    let pos = safe_splits
+                        .partition_point(|&sp| work_at_split(sp) < target_w)
+                        .min(safe_splits.len() - 1);
+                    let candidate = safe_splits[pos];
                     if candidate > *bounds.last().unwrap() {
                         bounds.push(candidate);
                     }
@@ -1707,7 +1963,12 @@ fn rewrite_restore_entity_fields_stage6_with_builder(
                             let mut min_t = i32::MAX;
                             let mut max_t = i32::MIN;
                             for f in &idx.frames[s..e] {
-                                if matches!(f.cmd, frame::CMD_PACKET | frame::CMD_FULL_PACKET | frame::CMD_SIGNON_PACKET) {
+                                if matches!(
+                                    f.cmd,
+                                    frame::CMD_PACKET
+                                        | frame::CMD_FULL_PACKET
+                                        | frame::CMD_SIGNON_PACKET
+                                ) {
                                     let t = f.tick();
                                     min_t = min_t.min(t);
                                     max_t = max_t.max(t);
@@ -1717,43 +1978,39 @@ fn rewrite_restore_entity_fields_stage6_with_builder(
                         })
                         .collect();
 
-                    let mut chunk_counts = vec![0usize; num_chunks];
-                    let mut assigns: Vec<usize> = Vec::with_capacity(edit.scheduled_writes.len());
                     let mut all_assigned = true;
-                    for w in &edit.scheduled_writes {
-                        let k = chunk_ranges.partition_point(|&(_, _, _, max_t)| max_t < w.tick);
-                        if let Some(&(_, _, min_t, max_t)) = chunk_ranges.get(k) {
-                            if w.tick >= min_t && w.tick <= max_t {
-                                assigns.push(k);
-                                chunk_counts[k] += 1;
-                                continue;
-                            }
+                    let mut key_ranges: Vec<(usize, usize)> = vec![(0, 0); num_chunks];
+                    let mut prev_max_t = i32::MIN;
+                    let mut seen_any_tick = false;
+                    let mut key_cursor = 0usize;
+                    let mut assigned_total = 0usize;
+                    for (k, &(_, _, min_t, max_t)) in chunk_ranges.iter().enumerate() {
+                        if min_t > max_t {
+                            continue;
                         }
+                        if seen_any_tick && prev_max_t >= min_t {
+                            all_assigned = false;
+                            break;
+                        }
+                        let lo = keys[key_cursor..].partition_point(|&(t, _, _)| t < min_t)
+                            + key_cursor;
+                        if lo != key_cursor {
+                            all_assigned = false;
+                            break;
+                        }
+                        let hi = keys[lo..].partition_point(|&(t, _, _)| t <= max_t) + lo;
+                        key_ranges[k] = (lo, hi);
+                        assigned_total += hi - lo;
+                        key_cursor = hi;
+                        prev_max_t = max_t;
+                        seen_any_tick = true;
+                    }
+                    if assigned_total != keys.len() {
                         all_assigned = false;
-                        break;
                     }
 
                     if all_assigned {
                         let base_flags = clone_pure_scheduled_edit_flags(&edit);
-                        let orig_writes = edit.scheduled_writes;
-                        let orig_is_create = edit.scheduled_write_is_create;
-                        let mut chunk_writes: Vec<Vec<ScheduledFieldWrite>> = chunk_counts
-                            .iter()
-                            .map(|&cap| Vec::with_capacity(cap))
-                            .collect();
-                        let mut chunk_is_create: Vec<Vec<bool>> = chunk_counts
-                            .iter()
-                            .map(|&cap| Vec::with_capacity(cap))
-                            .collect();
-                        for (pos, (w, k)) in orig_writes.into_iter().zip(assigns).enumerate() {
-                            chunk_writes[k].push(w);
-                            chunk_is_create[k].push(
-                                orig_is_create
-                                    .get(pos)
-                                    .copied()
-                                    .unwrap_or(base_flags.create_only_scheduled_writes),
-                            );
-                        }
 
                         let mut live = ahash::AHashMap::<i32, (u32, u32)>::new();
                         let mut ev_idx = 0usize;
@@ -1775,25 +2032,29 @@ fn rewrite_restore_entity_fields_stage6_with_builder(
 
                         let work_items: Vec<_> = chunk_ranges
                             .into_iter()
-                            .zip(chunk_writes)
-                            .zip(chunk_is_create)
+                            .zip(key_ranges)
                             .zip(seeds)
                             .zip(chunk_ev_starts)
-                            .map(|((((r, cw), cic), seed), ev_start)| (r, cw, cic, seed, ev_start))
+                            .map(|(((r, kr), seed), ev_start)| (r, kr, seed, ev_start))
                             .collect();
 
                         let hooks_max_t = hooks.max_tick();
+                        let orig_writes_ref = &orig_writes;
+                        let orig_is_create_ref = &orig_is_create;
+                        let keys_ref = &keys;
                         let per_chunk: anyhow::Result<
                             Vec<(Vec<u8>, Option<usize>, Option<usize>, boundary::EntityEditStats)>,
                         > = work_items
                             .into_par_iter()
-                            .map(|((s, e, _, _), cw, cic, seed, mut ev_cur)| {
-                                let chunk_edit = boundary::EntityEdit {
-                                    scheduled_writes: cw,
-                                    scheduled_write_is_create: cic,
-                                    ..clone_pure_scheduled_edit_flags(&base_flags)
-                                };
-                                let mut editor = boundary::EntityEditor::new(builder, chunk_edit);
+                            .map(|((s, e, _, _), (klo, khi), seed, mut ev_cur)| {
+                                let chunk_edit = clone_pure_scheduled_edit_flags(&base_flags);
+                                let mut editor = boundary::EntityEditor::new_shared_scheduled(
+                                    builder,
+                                    chunk_edit,
+                                    orig_writes_ref,
+                                    orig_is_create_ref,
+                                    &keys_ref[klo..khi],
+                                );
                                 editor.seed_entities(&seed);
                                 let stop_after = match (editor.max_work_tick(), hooks_max_t) {
                                     (Some(a), Some(b)) => Some(a.max(b)),
@@ -1813,6 +2074,7 @@ fn rewrite_restore_entity_fields_stage6_with_builder(
                                 let mut snap_buf = Vec::new();
                                 let mut decoder = snap::raw::Decoder::new();
                                 let mut dec_buf = Vec::new();
+                                let mut scratch = Stage6Scratch::default();
                                 for frame in &idx.frames[s..e] {
                                     let off = frame.frame_offset as u32;
                                     if old_hdr8 != 0 && off == old_hdr8 {
@@ -1821,92 +2083,23 @@ fn rewrite_restore_entity_fields_stage6_with_builder(
                                     if old_hdr12 != 0 && off == old_hdr12 {
                                         rel_hdr12 = Some(chunk_out.len());
                                     }
-                                    let needs_hook_patch = hooks.frame_needs_patch(frame);
-                                    let needs_pkt_hook = frame.cmd == frame::CMD_PACKET
-                                        && (hooks.fire_bullets_patch_ticks.contains(&frame.tick())
-                                            || hooks
-                                                .extra_net_messages_by_tick
-                                                .contains_key(&frame.tick()));
-                                    let needs_work = editor.has_work_at_tick(frame.tick())
-                                        || needs_hook_patch
-                                        || needs_pkt_hook;
-
-                                    if stop_after.is_none_or(|max_t| frame.tick() > max_t)
-                                        && !needs_hook_patch
-                                        && !needs_pkt_hook
-                                        && matches!(
-                                            frame.cmd,
-                                            frame::CMD_PACKET
-                                                | frame::CMD_FULL_PACKET
-                                                | frame::CMD_STRING_TABLES
-                                                | frame::CMD_SPAWN_GROUPS
-                                        )
-                                    {
-                                        if frame.cmd == frame::CMD_FULL_PACKET {
-                                            editor.note_checkpoint(frame.tick());
-                                        }
-                                        emit_rewritten_frame(
-                                            &mut chunk_out,
-                                            frame,
-                                            None,
-                                            compress_rewritten,
-                                            compress_all_uncompressed,
-                                            demo,
-                                            &mut encoder,
-                                            &mut snap_buf,
-                                        );
-                                        continue;
-                                    }
-                                    if matches!(
-                                        frame.cmd,
-                                        frame::CMD_STRING_TABLES
-                                            | frame::CMD_SPAWN_GROUPS
-                                            | frame::CMD_PACKET
-                                            | frame::CMD_FULL_PACKET
-                                            | frame::CMD_SIGNON_PACKET
-                                    ) && !needs_work
-                                    {
-                                        if frame.cmd == frame::CMD_FULL_PACKET {
-                                            editor.note_checkpoint(frame.tick());
-                                        }
-                                        emit_rewritten_frame(
-                                            &mut chunk_out,
-                                            frame,
-                                            None,
-                                            compress_rewritten,
-                                            compress_all_uncompressed,
-                                            demo,
-                                            &mut encoder,
-                                            &mut snap_buf,
-                                        );
-                                        continue;
-                                    }
-                                    while ev_cur < events.len() && events[ev_cur].frame_ordinal < frame.index {
-                                        editor.apply_lifecycle_event(&events[ev_cur]);
-                                        ev_cur += 1;
-                                    }
-                                    let replacement = replay_restore_entity_frame_with_hooks(
+                                    process_pure_scheduled_frame_into(
+                                        &mut chunk_out,
                                         demo,
                                         frame,
                                         &mut editor,
-                                        None,
+                                        events,
+                                        &mut ev_cur,
                                         &mut decoder,
                                         &mut dec_buf,
-                                        hooks,
-                                    )?;
-                                    while ev_cur < events.len() && events[ev_cur].frame_ordinal <= frame.index {
-                                        ev_cur += 1;
-                                    }
-                                    emit_rewritten_frame(
-                                        &mut chunk_out,
-                                        frame,
-                                        replacement,
-                                        compress_rewritten,
-                                        compress_all_uncompressed,
-                                        demo,
                                         &mut encoder,
                                         &mut snap_buf,
-                                    );
+                                        hooks,
+                                        &mut scratch,
+                                        stop_after,
+                                        compress_rewritten,
+                                        compress_all_uncompressed,
+                                    )?;
                                 }
                                 Ok((chunk_out, rel_hdr8, rel_hdr12, editor.stats))
                             })
@@ -1942,19 +2135,42 @@ fn rewrite_restore_entity_fields_stage6_with_builder(
                             "rewritten demo exceeds short-header offset range"
                         );
                         let mut out = if !in_batch_worker() && total_len >= 1_000_000 {
-                            let mut buf = vec![0u8; total_len];
-                            buf[..16].copy_from_slice(&demo[..16]);
-                            let mut tail = &mut buf[16..];
-                            let mut jobs = Vec::with_capacity(chunk_results.len());
-                            for (c_bytes, ..) in chunk_results {
-                                let len = c_bytes.len();
-                                let (dst, rest) = tail.split_at_mut(len);
-                                tail = rest;
-                                jobs.push((dst, c_bytes));
+                            let mut buf: Vec<u8> = Vec::with_capacity(total_len);
+                            {
+                                let spare = &mut buf.spare_capacity_mut()[..total_len];
+                                // SAFETY: `spare.len() == total_len >= 16`, `demo.len() >= 16`.
+                                unsafe {
+                                    std::ptr::copy_nonoverlapping(
+                                        demo.as_ptr(),
+                                        spare.as_mut_ptr().cast::<u8>(),
+                                        16,
+                                    );
+                                }
+                                let mut tail = &mut spare[16..];
+                                let mut jobs = Vec::with_capacity(chunk_results.len());
+                                for (c_bytes, ..) in chunk_results {
+                                    let len = c_bytes.len();
+                                    let (dst, rest) = tail.split_at_mut(len);
+                                    tail = rest;
+                                    jobs.push((dst, c_bytes));
+                                }
+                                debug_assert!(tail.is_empty());
+                                jobs.into_par_iter().for_each(|(dst, src)| {
+                                    debug_assert_eq!(dst.len(), src.len());
+                                    // SAFETY: `dst` and `src` have equal length and disjoint memory.
+                                    unsafe {
+                                        std::ptr::copy_nonoverlapping(
+                                            src.as_ptr(),
+                                            dst.as_mut_ptr().cast::<u8>(),
+                                            src.len(),
+                                        );
+                                    }
+                                });
                             }
-                            jobs.into_par_iter().for_each(|(dst, src)| {
-                                dst.copy_from_slice(&src);
-                            });
+                            // SAFETY: header `[0..16]` and every chunk slice summing to `total_len - 16` have been written.
+                            unsafe {
+                                buf.set_len(total_len);
+                            }
                             buf
                         } else {
                             let mut buf = Vec::with_capacity(total_len);
@@ -1975,6 +2191,8 @@ fn rewrite_restore_entity_fields_stage6_with_builder(
                         return Ok((out, agg_stats));
                     }
                 }
+                edit.scheduled_writes = orig_writes;
+                edit.scheduled_write_is_create = orig_is_create;
             }
         }
     }
@@ -2008,6 +2226,7 @@ fn rewrite_restore_entity_fields_stage6_with_builder(
     let mut snap_buf = Vec::new();
     let mut decoder = snap::raw::Decoder::new();
     let mut dec_buf = Vec::new();
+    let mut scratch = Stage6Scratch::default();
     for frame in &idx.frames {
         let off = frame.frame_offset as u32;
         if old_hdr8 != 0 && off == old_hdr8 {
@@ -2016,14 +2235,32 @@ fn rewrite_restore_entity_fields_stage6_with_builder(
         if old_hdr12 != 0 && off == old_hdr12 {
             hdr12_pos = Some(out.len());
         }
+        if let Some(events) = skip_events {
+            process_pure_scheduled_frame_into(
+                &mut out,
+                demo,
+                frame,
+                &mut editor,
+                events,
+                &mut ev_cur,
+                &mut decoder,
+                &mut dec_buf,
+                &mut encoder,
+                &mut snap_buf,
+                hooks,
+                &mut scratch,
+                stop_after,
+                compress_rewritten,
+                compress_all_uncompressed,
+            )?;
+            continue;
+        }
         let needs_hook_patch = hooks.frame_needs_patch(frame);
         let needs_pkt_hook = frame.cmd == frame::CMD_PACKET
             && (hooks.fire_bullets_patch_ticks.contains(&frame.tick())
                 || hooks
                     .extra_net_messages_by_tick
                     .contains_key(&frame.tick()));
-        let needs_work =
-            editor.has_work_at_tick(frame.tick()) || needs_hook_patch || needs_pkt_hook;
 
         if stop_after.is_none_or(|max_t| frame.tick() > max_t)
             && !needs_hook_patch
@@ -2043,59 +2280,6 @@ fn rewrite_restore_entity_fields_stage6_with_builder(
                 &mut out,
                 frame,
                 None,
-                compress_rewritten,
-                compress_all_uncompressed,
-                demo,
-                &mut encoder,
-                &mut snap_buf,
-            );
-            continue;
-        }
-        if let Some(events) = skip_events {
-            if matches!(
-                frame.cmd,
-                frame::CMD_STRING_TABLES
-                    | frame::CMD_SPAWN_GROUPS
-                    | frame::CMD_PACKET
-                    | frame::CMD_FULL_PACKET
-                    | frame::CMD_SIGNON_PACKET
-            ) && !needs_work
-            {
-                if frame.cmd == frame::CMD_FULL_PACKET {
-                    editor.note_checkpoint(frame.tick());
-                }
-                emit_rewritten_frame(
-                    &mut out,
-                    frame,
-                    None,
-                    compress_rewritten,
-                    compress_all_uncompressed,
-                    demo,
-                    &mut encoder,
-                    &mut snap_buf,
-                );
-                continue;
-            }
-            while ev_cur < events.len() && events[ev_cur].frame_ordinal < frame.index {
-                editor.apply_lifecycle_event(&events[ev_cur]);
-                ev_cur += 1;
-            }
-            let replacement = replay_restore_entity_frame_with_hooks(
-                demo,
-                frame,
-                &mut editor,
-                None,
-                &mut decoder,
-                &mut dec_buf,
-                hooks,
-            )?;
-            while ev_cur < events.len() && events[ev_cur].frame_ordinal <= frame.index {
-                ev_cur += 1;
-            }
-            emit_rewritten_frame(
-                &mut out,
-                frame,
-                replacement,
                 compress_rewritten,
                 compress_all_uncompressed,
                 demo,

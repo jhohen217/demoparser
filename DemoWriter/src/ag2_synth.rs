@@ -5526,19 +5526,19 @@ fn plan_ag2_body_writes_impl(
     )?;
     let ppaths = &dctx.pawn_paths;
 
-    let mut all_ag2_paths: Vec<Vec<i32>> = vec![
-        ppaths.ang_rotation.clone(),
-        ppaths.anim_algorithm.clone(),
-        ppaths.secondary_skeletons.clone(),
-        ppaths.secondary_skeleton_slot_ids.clone(),
-        ppaths.graph_def_ag2.clone(),
-        ppaths.primary_graph_id.clone(),
-        ppaths.recipe_slots.clone(),
-        ppaths.recipe_dynamic.clone(),
-        ppaths.recipe_active_slot.clone(),
-        ppaths.recipe_version.clone(),
-        ppaths.server_graph_iter.clone(),
-        ppaths.server_ctx_iter.clone(),
+    let mut all_ag2_paths: Vec<SmallPath> = vec![
+        SmallPath::from_slice(&ppaths.ang_rotation),
+        SmallPath::from_slice(&ppaths.anim_algorithm),
+        SmallPath::from_slice(&ppaths.secondary_skeletons),
+        SmallPath::from_slice(&ppaths.secondary_skeleton_slot_ids),
+        SmallPath::from_slice(&ppaths.graph_def_ag2),
+        SmallPath::from_slice(&ppaths.primary_graph_id),
+        SmallPath::from_slice(&ppaths.recipe_slots),
+        SmallPath::from_slice(&ppaths.recipe_dynamic),
+        SmallPath::from_slice(&ppaths.recipe_active_slot),
+        SmallPath::from_slice(&ppaths.recipe_version),
+        SmallPath::from_slice(&ppaths.server_graph_iter),
+        SmallPath::from_slice(&ppaths.server_ctx_iter),
     ];
     for opt in [
         &ppaths.default_controller,
@@ -5556,9 +5556,42 @@ fn plan_ag2_body_writes_impl(
         &ppaths.ragdoll_damage_bone,
     ] {
         if let Some(p) = opt {
-            all_ag2_paths.push(p.clone());
+            all_ag2_paths.push(SmallPath::from_slice(p));
         }
     }
+    let mut ag2_root_mask = [false; 256];
+    for p in &all_ag2_paths {
+        if let Some(&first) = p.as_slice().first() {
+            if let Ok(idx) = usize::try_from(first) {
+                if idx < ag2_root_mask.len() {
+                    ag2_root_mask[idx] = true;
+                }
+            }
+        }
+    }
+    let is_ag2_prefix_path = |path: &[i32]| -> bool {
+        let Some(&first) = path.first() else {
+            return false;
+        };
+        if let Ok(idx) = usize::try_from(first) {
+            if idx < ag2_root_mask.len() && !ag2_root_mask[idx] {
+                return false;
+            }
+        }
+        all_ag2_paths.iter().any(|p| path.starts_with(p.as_slice()))
+    };
+    let is_ag2_exact_path = |path: &[i32]| -> bool {
+        let Some(&first) = path.first() else {
+            return false;
+        };
+        if let Ok(idx) = usize::try_from(first) {
+            if idx < ag2_root_mask.len() && !ag2_root_mask[idx] {
+                return false;
+            }
+        }
+        all_ag2_paths.iter().any(|p| p.as_slice() == path)
+    };
+    let ordinary_ticks_sorted: Vec<i32> = dctx.ordinary_packet_ticks.iter().copied().collect();
 
     let max_tick = dctx
         .ordinary_packet_ticks
@@ -6252,6 +6285,8 @@ fn plan_ag2_body_writes_impl(
             st.snap.is_looking_at_weapon || st.snap.is_holding_look_at_weapon;
         let mut prev_alive = st.snap.life_state == 0 && st.snap.health > 0;
         let mut last_ctx_iter = st.slot_cache.context_iteration;
+        let mut cp_cur = dctx.checkpoint_ticks.partition_point(|&c| c < start_t);
+        let mut ord_cur = ordinary_ticks_sorted.partition_point(|&t| t < start_t);
 
         for tick in start_t..=end_t {
             existing.clear();
@@ -6290,7 +6325,7 @@ fn plan_ag2_body_writes_impl(
                 }
                 st.snap.apply_field(path, &w.value, ppaths);
 
-                if all_ag2_paths.iter().any(|p| path.starts_with(p)) {
+                if is_ag2_prefix_path(path) {
                     if path.starts_with(&sp_recipe_dynamic) {
                         existing.insert(sp_recipe_dynamic);
                     } else if path.starts_with(&sp_recipe_slots) && path.len() >= 3 {
@@ -6338,7 +6373,7 @@ fn plan_ag2_body_writes_impl(
                                 create_ag_enabled = Some(b);
                             }
                         }
-                        if *val != CompactVal::Absent && all_ag2_paths.iter().any(|p| p.as_slice() == path.as_slice()) {
+                        if *val != CompactVal::Absent && is_ag2_exact_path(path.as_slice()) {
                             existing.insert(SmallPath::from_slice(path));
                         }
                     }
@@ -6373,9 +6408,16 @@ fn plan_ag2_body_writes_impl(
                 ev_cur += 1;
             }
 
-            let epoch = dctx.checkpoint_ticks.partition_point(|&c| c <= tick);
-            let is_ordinary_packet = dctx.ordinary_packet_ticks.contains(&tick);
-            let is_checkpoint_tick = dctx.checkpoint_ticks.binary_search(&tick).is_ok();
+            while cp_cur < dctx.checkpoint_ticks.len() && dctx.checkpoint_ticks[cp_cur] <= tick {
+                cp_cur += 1;
+            }
+            let epoch = cp_cur;
+            while ord_cur < ordinary_ticks_sorted.len() && ordinary_ticks_sorted[ord_cur] < tick {
+                ord_cur += 1;
+            }
+            let is_ordinary_packet =
+                ord_cur < ordinary_ticks_sorted.len() && ordinary_ticks_sorted[ord_cur] == tick;
+            let is_checkpoint_tick = cp_cur > 0 && dctx.checkpoint_ticks[cp_cur - 1] == tick;
             let clock = clock_for(tick);
 
             let cur_pos = st.snap.world_pos();
