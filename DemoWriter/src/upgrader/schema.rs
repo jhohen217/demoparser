@@ -625,7 +625,11 @@ pub fn rename_light_probes(flat: &[u8]) -> Result<Vec<u8>> {
 
 pub fn validate_light_probes(demo: &[u8]) -> Result<()> {
     let flat = extract_sendtable(demo)?;
-    let schema = FlatSchema::unpack(&flat)?;
+    validate_light_probes_flat(&flat)
+}
+
+pub fn validate_light_probes_flat(flat: &[u8]) -> Result<()> {
+    let schema = FlatSchema::unpack(flat)?;
     for vol in ["CEnvLightProbeVolume", "CEnvCombinedLightProbeVolume"] {
         let &id = schema
             .named

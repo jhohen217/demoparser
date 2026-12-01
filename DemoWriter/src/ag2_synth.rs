@@ -2619,12 +2619,12 @@ struct DemoContext {
     ordinary_packet_ticks: BTreeSet<i32>,
     checkpoint_ticks: Vec<i32>,
     checkpoint_before_ordinary_ticks: HashSet<i32>,
-    net_ticks: HashMap<i32, u32>,
+    net_ticks_sorted: Vec<(i32, u32)>,
     clock_origin: u32,
     ordinary_lifecycle_ticks: HashSet<(i32, i32)>,
     pawn_lifetimes: Vec<PawnLifetime>,
     weapon_lifetimes: HashMap<(i32, u32), WeaponLifetime>,
-    weapon_paths: HashMap<String, WeaponSchemaPaths>,
+    weapon_paths: AHashMap<String, WeaponSchemaPaths>,
     create_snapshots: AHashMap<(i32, i32, u32), Vec<(Vec<i32>, CompactVal)>>,
     all_writes: Vec<CompactFieldWrite>,
     events_by_tick: AHashMap<i32, Vec<PawnActionEvent>>,
@@ -2989,7 +2989,7 @@ fn extract_demo_context_with_scan(
     let mut weapon_lifetimes: HashMap<(i32, u32), WeaponLifetime> = HashMap::new();
     let mut active_pawn_on_slot: HashMap<i32, u32> = HashMap::new();
     let mut active_weapon_on_slot: HashMap<i32, u32> = HashMap::new();
-    let mut weapon_class_cache: HashMap<String, WeaponSchemaPaths> = HashMap::new();
+    let mut weapon_class_cache: AHashMap<String, WeaponSchemaPaths> = AHashMap::new();
     let mut create_query_map: AHashMap<(i32, i32, u32, u32), ahash::AHashSet<Vec<i32>>> =
         AHashMap::new();
 
@@ -3382,13 +3382,15 @@ fn extract_demo_context_with_scan(
 
     let mut pawn_lifetimes: Vec<PawnLifetime> = pawn_map.into_values().collect();
     pawn_lifetimes.sort_by_key(|p| (p.birth_tick, p.entity, p.serial));
+    let mut net_ticks_sorted: Vec<(i32, u32)> = net_ticks.iter().map(|(&t, &v)| (t, v)).collect();
+    net_ticks_sorted.sort_unstable_by_key(|&(t, _)| t);
 
     Ok(DemoContext {
         pawn_paths: pawn_paths.clone(),
         ordinary_packet_ticks,
         checkpoint_ticks,
         checkpoint_before_ordinary_ticks,
-        net_ticks,
+        net_ticks_sorted,
         clock_origin,
         ordinary_lifecycle_ticks,
         pawn_lifetimes,
@@ -5526,72 +5528,17 @@ fn plan_ag2_body_writes_impl(
     )?;
     let ppaths = &dctx.pawn_paths;
 
-    let mut all_ag2_paths: Vec<SmallPath> = vec![
-        SmallPath::from_slice(&ppaths.ang_rotation),
-        SmallPath::from_slice(&ppaths.anim_algorithm),
-        SmallPath::from_slice(&ppaths.secondary_skeletons),
-        SmallPath::from_slice(&ppaths.secondary_skeleton_slot_ids),
-        SmallPath::from_slice(&ppaths.graph_def_ag2),
-        SmallPath::from_slice(&ppaths.primary_graph_id),
-        SmallPath::from_slice(&ppaths.recipe_slots),
-        SmallPath::from_slice(&ppaths.recipe_dynamic),
-        SmallPath::from_slice(&ppaths.recipe_active_slot),
-        SmallPath::from_slice(&ppaths.recipe_version),
-        SmallPath::from_slice(&ppaths.server_graph_iter),
-        SmallPath::from_slice(&ppaths.server_ctx_iter),
-    ];
-    for opt in [
-        &ppaths.default_controller,
-        &ppaths.ragdoll_client_side,
-        &ppaths.vel_x,
-        &ppaths.vel_y,
-        &ppaths.vel_z,
-        &ppaths.mesh_group_mask,
-        &ppaths.body_group_choices,
-        &ppaths.duck_view_offset,
-        &ppaths.duck_root_offset,
-        &ppaths.bomb_plant_view_offset,
-        &ppaths.anim_graph_update_enabled,
-        &ppaths.force_bone,
-        &ppaths.ragdoll_damage_bone,
-    ] {
-        if let Some(p) = opt {
-            all_ag2_paths.push(SmallPath::from_slice(p));
-        }
-    }
-    let mut ag2_root_mask = [false; 256];
-    for p in &all_ag2_paths {
-        if let Some(&first) = p.as_slice().first() {
-            if let Ok(idx) = usize::try_from(first) {
-                if idx < ag2_root_mask.len() {
-                    ag2_root_mask[idx] = true;
-                }
-            }
-        }
-    }
-    let is_ag2_prefix_path = |path: &[i32]| -> bool {
-        let Some(&first) = path.first() else {
-            return false;
-        };
-        if let Ok(idx) = usize::try_from(first) {
-            if idx < ag2_root_mask.len() && !ag2_root_mask[idx] {
-                return false;
-            }
-        }
-        all_ag2_paths.iter().any(|p| path.starts_with(p.as_slice()))
-    };
-    let is_ag2_exact_path = |path: &[i32]| -> bool {
-        let Some(&first) = path.first() else {
-            return false;
-        };
-        if let Ok(idx) = usize::try_from(first) {
-            if idx < ag2_root_mask.len() && !ag2_root_mask[idx] {
-                return false;
-            }
-        }
-        all_ag2_paths.iter().any(|p| p.as_slice() == path)
-    };
     let ordinary_ticks_sorted: Vec<i32> = dctx.ordinary_packet_ticks.iter().copied().collect();
+    let mut checkpoint_before_ordinary_sorted: Vec<i32> =
+        dctx.checkpoint_before_ordinary_ticks.iter().copied().collect();
+    checkpoint_before_ordinary_sorted.sort_unstable();
+    let mut lifecycle_by_ent: AHashMap<i32, Vec<i32>> = AHashMap::new();
+    for &(eid, t) in &dctx.ordinary_lifecycle_ticks {
+        lifecycle_by_ent.entry(eid).or_default().push(t);
+    }
+    for ticks in lifecycle_by_ent.values_mut() {
+        ticks.sort_unstable();
+    }
 
     let max_tick = dctx
         .ordinary_packet_ticks
@@ -5674,7 +5621,7 @@ fn plan_ag2_body_writes_impl(
     let mut weapon_throw_strength: AHashMap<i32, Vec<(i32, f32)>> = AHashMap::new();
     let mut weapon_attack_type: AHashMap<i32, Vec<(i32, i32)>> = AHashMap::new();
     let mut active_drop_start: AHashMap<(i32, u32), i32> = AHashMap::new();
-    let mut finished_drops: HashMap<(u32, u32), (&'static str, Vec<[i32; 2]>)> = HashMap::new();
+    let mut finished_drops: AHashMap<(u32, u32), (&'static str, Vec<[i32; 2]>)> = AHashMap::new();
     let mut touched_wpn_ents: Vec<i32> = Vec::new();
     let record_tl = |timeline: &mut AHashMap<i32, Vec<(i64, Option<&'static str>)>>,
                      ent: i32,
@@ -6097,14 +6044,6 @@ fn plan_ag2_body_writes_impl(
         }
     }
 
-    let clock_for = |t: i32| -> u32 {
-        dctx.net_ticks
-            .get(&t)
-            .copied()
-            .unwrap_or_else(|| dctx.clock_origin.saturating_add(t.max(1) as u32))
-            .max(1)
-    };
-
     let sp_ang_rotation = SmallPath::from_slice(&ppaths.ang_rotation);
     let sp_anim_algorithm = SmallPath::from_slice(&ppaths.anim_algorithm);
     let sp_secondary_skeletons = SmallPath::from_slice(&ppaths.secondary_skeletons);
@@ -6149,6 +6088,115 @@ fn plan_ag2_body_writes_impl(
         }
     } else {
         None
+    };
+
+    const BIT_RECIPE_DYNAMIC: u32 = 1 << 0;
+    const BIT_RECIPE_SLOTS: u32 = 1 << 1;
+    const BIT_SECONDARY_SKELETONS: u32 = 1 << 2;
+    const BIT_SECONDARY_SKELETON_SLOT_IDS: u32 = 1 << 3;
+    const BIT_BODY_GROUP_CHOICES: u32 = 1 << 4;
+    const BIT_ANIM_ALGORITHM: u32 = 1 << 5;
+    const BIT_GRAPH_DEF_AG2: u32 = 1 << 6;
+    const BIT_PRIMARY_GRAPH_ID: u32 = 1 << 7;
+    const BIT_RECIPE_VERSION: u32 = 1 << 8;
+    const BIT_SERVER_GRAPH_ITER: u32 = 1 << 9;
+    const BIT_RECIPE_ACTIVE_SLOT: u32 = 1 << 10;
+    const BIT_SERVER_CTX_ITER: u32 = 1 << 11;
+    const BIT_VEL_0: u32 = 1 << 12;
+    const BIT_DEFAULT_CONTROLLER: u32 = 1 << 15;
+    const BIT_RAGDOLL_CLIENT_SIDE: u32 = 1 << 16;
+    const BIT_DUCK_VIEW: u32 = 1 << 17;
+    const BIT_DUCK_ROOT: u32 = 1 << 18;
+    const BIT_BOMB_PLANT_VIEW: u32 = 1 << 19;
+    const BIT_AG_ENABLED: u32 = 1 << 20;
+    const BIT_MESH_GROUP_MASK: u32 = 1 << 21;
+
+    let mut exact_ag2_bits: Vec<(SmallPath, u32)> = Vec::with_capacity(22);
+    exact_ag2_bits.push((sp_recipe_dynamic, BIT_RECIPE_DYNAMIC));
+    exact_ag2_bits.push((sp_recipe_slots, BIT_RECIPE_SLOTS));
+    exact_ag2_bits.push((sp_secondary_skeletons, BIT_SECONDARY_SKELETONS));
+    exact_ag2_bits.push((
+        sp_secondary_skeleton_slot_ids,
+        BIT_SECONDARY_SKELETON_SLOT_IDS,
+    ));
+    exact_ag2_bits.push((sp_anim_algorithm, BIT_ANIM_ALGORITHM));
+    exact_ag2_bits.push((sp_graph_def_ag2, BIT_GRAPH_DEF_AG2));
+    exact_ag2_bits.push((sp_primary_graph_id, BIT_PRIMARY_GRAPH_ID));
+    exact_ag2_bits.push((sp_recipe_version, BIT_RECIPE_VERSION));
+    exact_ag2_bits.push((sp_server_graph_iter, BIT_SERVER_GRAPH_ITER));
+    exact_ag2_bits.push((sp_recipe_active_slot, BIT_RECIPE_ACTIVE_SLOT));
+    exact_ag2_bits.push((sp_server_ctx_iter, BIT_SERVER_CTX_ITER));
+    if let Some(p) = sp_body_group_choices {
+        exact_ag2_bits.push((p, BIT_BODY_GROUP_CHOICES));
+    }
+    if let Some(axes) = sp_vel_axes {
+        for (i, p) in axes.into_iter().enumerate() {
+            exact_ag2_bits.push((p, BIT_VEL_0 << i));
+        }
+    }
+    if let Some(p) = sp_default_controller {
+        exact_ag2_bits.push((p, BIT_DEFAULT_CONTROLLER));
+    }
+    if let Some(p) = sp_ragdoll_client_side {
+        exact_ag2_bits.push((p, BIT_RAGDOLL_CLIENT_SIDE));
+    }
+    if let Some(p) = sp_duck_view {
+        exact_ag2_bits.push((p, BIT_DUCK_VIEW));
+    }
+    if let Some(p) = sp_duck_root {
+        exact_ag2_bits.push((p, BIT_DUCK_ROOT));
+    }
+    if let Some(p) = sp_bomb_plant_view {
+        exact_ag2_bits.push((p, BIT_BOMB_PLANT_VIEW));
+    }
+    if let Some(p) = sp_ag_enabled {
+        exact_ag2_bits.push((p, BIT_AG_ENABLED));
+    }
+    if let Some(p) = sp_mesh_group_mask {
+        exact_ag2_bits.push((p, BIT_MESH_GROUP_MASK));
+    }
+    let mut prefix_root_mask = [false; 256];
+    for p in [
+        Some(&sp_recipe_dynamic),
+        Some(&sp_recipe_slots),
+        Some(&sp_secondary_skeletons),
+        Some(&sp_secondary_skeleton_slot_ids),
+        sp_body_group_choices.as_ref(),
+    ]
+    .into_iter()
+    .flatten()
+    {
+        if let Some(&first) = p.as_slice().first() {
+            if let Ok(idx) = usize::try_from(first) {
+                if idx < prefix_root_mask.len() {
+                    prefix_root_mask[idx] = true;
+                }
+            }
+        }
+    }
+    let mut exact_root_mask = [false; 256];
+    let mut exact_ag2_map: AHashMap<SmallPath, u32> = AHashMap::with_capacity(exact_ag2_bits.len() * 2);
+    for (sp, bit) in exact_ag2_bits {
+        if let Some(&first) = sp.as_slice().first() {
+            if let Ok(idx) = usize::try_from(first) {
+                if idx < exact_root_mask.len() {
+                    exact_root_mask[idx] = true;
+                }
+            }
+        }
+        exact_ag2_map.insert(sp, bit);
+    }
+    let exact_ag2_bit = |path: &[i32]| -> Option<u32> {
+        let &first = path.first()?;
+        if let Ok(idx) = usize::try_from(first) {
+            if idx < exact_root_mask.len() && !exact_root_mask[idx] {
+                return None;
+            }
+        }
+        if path.len() > 7 {
+            return None;
+        }
+        exact_ag2_map.get(&SmallPath::from_slice(path)).copied()
     };
 
     struct PawnSynthOutput {
@@ -6236,10 +6284,9 @@ fn plan_ag2_body_writes_impl(
             });
         }
 
-        let mut creates_by_tick: AHashMap<i32, bool> = AHashMap::with_capacity(lt.creates.len());
-        for c in &lt.creates {
-            creates_by_tick.insert(c.tick, c.checkpoint);
-        }
+        let mut creates_sorted: Vec<(i32, bool)> =
+            lt.creates.iter().map(|c| (c.tick, c.checkpoint)).collect();
+        creates_sorted.sort_by_key(|&(t, _)| t);
 
         let mut snap = PawnSnapshot::default();
         if let Some(fields) = dctx.create_snapshots.get(&(lt.birth_tick, ent, ser)) {
@@ -6266,7 +6313,7 @@ fn plan_ag2_body_writes_impl(
         let ent_events = events_by_pawn.get(&ent).map(Vec::as_slice).unwrap_or(&[]);
         let mut ev_cur = ent_events.partition_point(|&(t, _)| t < start_t);
 
-        let mut existing: ahash::AHashSet<SmallPath> = ahash::AHashSet::new();
+        let mut existing_mask: u32;
         let mut existing_slot_tops: Vec<i32> = Vec::new();
         let mut written_slots: smallvec::SmallVec<[i32; 8]> = smallvec::SmallVec::new();
         let mut recipe_tasks_buf: Vec<RecipeTask> = Vec::with_capacity(24);
@@ -6274,10 +6321,11 @@ fn plan_ag2_body_writes_impl(
         let mut pay_buf: Vec<u8> = Vec::with_capacity(RECIPE_PAYLOAD_BYTES);
 
         let mut create_writes: Vec<ScheduledFieldWrite> = Vec::new();
-        let mut ordinary_writes: Vec<ScheduledFieldWrite> = Vec::new();
+        let mut ordinary_writes: Vec<ScheduledFieldWrite> =
+            Vec::with_capacity(((end_t - start_t).max(0) as usize).min(4096));
         let mut hold_active: Option<(u32, u32, i32, i32)> = None;
         let mut hold_intervals: Vec<((u32, u32), [i32; 2])> = Vec::new();
-        let mut hold_names: HashMap<(u32, u32), &'static str> = HashMap::new();
+        let mut hold_names: AHashMap<(u32, u32), &'static str> = AHashMap::new();
         let mut weapon_actions: Vec<WeaponActionEvent> = Vec::new();
         let mut weapon_effects: Vec<WeaponEffectEvent> = Vec::new();
         let mut prev_held_info: Option<(u32, u32, &'static str, i32)> = None;
@@ -6287,9 +6335,14 @@ fn plan_ag2_body_writes_impl(
         let mut last_ctx_iter = st.slot_cache.context_iteration;
         let mut cp_cur = dctx.checkpoint_ticks.partition_point(|&c| c < start_t);
         let mut ord_cur = ordinary_ticks_sorted.partition_point(|&t| t < start_t);
+        let mut c_cur = creates_sorted.partition_point(|&(t, _)| t < start_t);
+        let mut nt_cur = dctx.net_ticks_sorted.partition_point(|&(t, _)| t < start_t);
+        let ent_lc_ticks = lifecycle_by_ent.get(&ent).map(Vec::as_slice).unwrap_or(&[]);
+        let mut lc_cur = ent_lc_ticks.partition_point(|&t| t < start_t);
+        let mut cbo_cur = checkpoint_before_ordinary_sorted.partition_point(|&t| t < start_t);
 
         for tick in start_t..=end_t {
-            existing.clear();
+            existing_mask = 0;
             existing_slot_tops.clear();
             let mut existing_rot: Option<f32> = None;
             let mut tick_force_bone: Option<i32> = None;
@@ -6325,27 +6378,45 @@ fn plan_ag2_body_writes_impl(
                 }
                 st.snap.apply_field(path, &w.value, ppaths);
 
-                if is_ag2_prefix_path(path) {
+                let has_prefix = path.first().is_some_and(|&f| {
+                    usize::try_from(f)
+                        .is_ok_and(|idx| idx >= prefix_root_mask.len() || prefix_root_mask[idx])
+                });
+                let mut matched_prefix = false;
+                if has_prefix {
+                    matched_prefix = true;
                     if path.starts_with(&sp_recipe_dynamic) {
-                        existing.insert(sp_recipe_dynamic);
+                        existing_mask |= BIT_RECIPE_DYNAMIC;
                     } else if path.starts_with(&sp_recipe_slots) && path.len() >= 3 {
-                        existing.insert(sp_recipe_slots);
+                        existing_mask |= BIT_RECIPE_SLOTS;
                         if path.len() >= 4 && path[3] == ppaths.recipe_slot_topology_child {
                             existing_slot_tops.push(path[2]);
                         }
                     } else if path.starts_with(&sp_secondary_skeletons) {
-                        existing.insert(sp_secondary_skeletons);
+                        existing_mask |= BIT_SECONDARY_SKELETONS;
                     } else if path.starts_with(&sp_secondary_skeleton_slot_ids) {
-                        existing.insert(sp_secondary_skeleton_slot_ids);
+                        existing_mask |= BIT_SECONDARY_SKELETON_SLOT_IDS;
                     } else if sp_body_group_choices.is_some_and(|p| path.starts_with(&p)) {
-                        existing.insert(sp_body_group_choices.unwrap());
+                        existing_mask |= BIT_BODY_GROUP_CHOICES;
                     } else {
-                        existing.insert(w.path);
+                        matched_prefix = false;
+                    }
+                }
+                if !matched_prefix {
+                    if let Some(bit) = exact_ag2_bit(path) {
+                        existing_mask |= bit;
                     }
                 }
             }
 
-            let create_kind = creates_by_tick.get(&tick).copied();
+            let mut create_kind: Option<bool> = None;
+            while c_cur < creates_sorted.len() && creates_sorted[c_cur].0 < tick {
+                c_cur += 1;
+            }
+            while c_cur < creates_sorted.len() && creates_sorted[c_cur].0 == tick {
+                create_kind = Some(creates_sorted[c_cur].1);
+                c_cur += 1;
+            }
             let mut create_force_bone: Option<i32> = None;
             let mut create_ragdoll_bone: Option<i32> = None;
             let mut create_ag_enabled: Option<bool> = None;
@@ -6373,8 +6444,10 @@ fn plan_ag2_body_writes_impl(
                                 create_ag_enabled = Some(b);
                             }
                         }
-                        if *val != CompactVal::Absent && is_ag2_exact_path(path.as_slice()) {
-                            existing.insert(SmallPath::from_slice(path));
+                        if *val != CompactVal::Absent {
+                            if let Some(bit) = exact_ag2_bit(path.as_slice()) {
+                                existing_mask |= bit;
+                            }
                         }
                     }
                 }
@@ -6418,7 +6491,17 @@ fn plan_ag2_body_writes_impl(
             let is_ordinary_packet =
                 ord_cur < ordinary_ticks_sorted.len() && ordinary_ticks_sorted[ord_cur] == tick;
             let is_checkpoint_tick = cp_cur > 0 && dctx.checkpoint_ticks[cp_cur - 1] == tick;
-            let clock = clock_for(tick);
+            while nt_cur < dctx.net_ticks_sorted.len() && dctx.net_ticks_sorted[nt_cur].0 < tick {
+                nt_cur += 1;
+            }
+            let clock = if nt_cur < dctx.net_ticks_sorted.len()
+                && dctx.net_ticks_sorted[nt_cur].0 == tick
+            {
+                dctx.net_ticks_sorted[nt_cur].1
+            } else {
+                dctx.clock_origin.saturating_add(tick.max(1) as u32)
+            }
+            .max(1);
 
             let cur_pos = st.snap.world_pos();
             let had_prev_pos = st.prev_pos.is_some();
@@ -6816,7 +6899,17 @@ fn plan_ag2_body_writes_impl(
             }
 
             let has_create_at_tick = create_kind.is_some();
-            let is_lifecycle = dctx.ordinary_lifecycle_ticks.contains(&(ent, tick));
+            while lc_cur < ent_lc_ticks.len() && ent_lc_ticks[lc_cur] < tick {
+                lc_cur += 1;
+            }
+            let is_lifecycle = lc_cur < ent_lc_ticks.len() && ent_lc_ticks[lc_cur] == tick;
+            while cbo_cur < checkpoint_before_ordinary_sorted.len()
+                && checkpoint_before_ordinary_sorted[cbo_cur] < tick
+            {
+                cbo_cur += 1;
+            }
+            let is_cbo_tick = cbo_cur < checkpoint_before_ordinary_sorted.len()
+                && checkpoint_before_ordinary_sorted[cbo_cur] == tick;
 
             let (slot, top_written, pool_grown) = if epoch != st.last_epoch || has_create_at_tick {
                 st.last_epoch = epoch;
@@ -6915,7 +7008,7 @@ fn plan_ag2_body_writes_impl(
 
                 if let Some(vel_paths) = sp_vel_axes {
                     for (axis_i, sp_axis) in vel_paths.iter().enumerate() {
-                        if !has_real_vel_writes || !existing.contains(sp_axis) {
+                        if !has_real_vel_writes || (existing_mask & (BIT_VEL_0 << axis_i)) == 0 {
                             add_create(
                                 *sp_axis,
                                 ScheduledScalar::QuantizedF32 {
@@ -6928,37 +7021,37 @@ fn plan_ag2_body_writes_impl(
                     st.emitted_vel = Some(st.smooth_vel);
                 }
                 if let Some(sp_dc) = sp_default_controller {
-                    if !existing.contains(&sp_dc) {
+                    if (existing_mask & BIT_DEFAULT_CONTROLLER) == 0 {
                         add_create(sp_dc, ScheduledScalar::U32(st.snap.controller_handle));
                     }
                     st.emitted_default_ctrl = Some(st.snap.controller_handle);
                 }
                 if let Some(sp_rc) = sp_ragdoll_client_side {
-                    if !existing.contains(&sp_rc) {
+                    if (existing_mask & BIT_RAGDOLL_CLIENT_SIDE) == 0 {
                         add_create(sp_rc, ScheduledScalar::Bool(st.snap.client_side_ragdoll));
                     }
                     st.emitted_ragdoll_cs = Some(st.snap.client_side_ragdoll);
                 }
                 if let Some(sp_dv) = sp_duck_view {
-                    if !existing.contains(&sp_dv) {
+                    if (existing_mask & BIT_DUCK_VIEW) == 0 {
                         add_create(sp_dv, ScheduledScalar::F32(st.duck_view_offset));
                     }
                     st.emitted_duck_view = Some(st.duck_view_offset);
                 }
                 if let Some(sp_dr) = sp_duck_root {
-                    if !existing.contains(&sp_dr) {
+                    if (existing_mask & BIT_DUCK_ROOT) == 0 {
                         add_create(sp_dr, ScheduledScalar::F32(st.duck_root_offset));
                     }
                     st.emitted_duck_root = Some(st.duck_root_offset);
                 }
                 if let Some(sp_bp) = sp_bomb_plant_view {
-                    if !existing.contains(&sp_bp) {
+                    if (existing_mask & BIT_BOMB_PLANT_VIEW) == 0 {
                         add_create(sp_bp, ScheduledScalar::F32(st.bomb_plant_view_offset));
                     }
                     st.emitted_bomb_plant_view = Some(st.bomb_plant_view_offset);
                 }
                 if let Some(sp_ag) = sp_ag_enabled {
-                    if !existing.contains(&sp_ag)
+                    if (existing_mask & BIT_AG_ENABLED) == 0
                         || create_ag_enabled.is_some_and(|b| b != alive_now)
                     {
                         add_create(sp_ag, ScheduledScalar::Bool(alive_now));
@@ -7000,9 +7093,9 @@ fn plan_ag2_body_writes_impl(
 
             if is_ordinary_packet
                 && !is_lifecycle
-                && !(has_create_at_tick && dctx.checkpoint_before_ordinary_ticks.contains(&tick))
+                && !(has_create_at_tick && is_cbo_tick)
             {
-                let has_existing = |p: &SmallPath| existing.contains(p);
+                let has_existing = |bit: u32| (existing_mask & bit) != 0;
                 let reset_epoch_delta = is_checkpoint_tick;
 
                 let mut push_ord = |field_path: SmallPath, value: ScheduledScalar| {
@@ -7032,39 +7125,39 @@ fn plan_ag2_body_writes_impl(
                     st.emitted_yaw = Some(body_yaw);
                 }
 
-                if has_existing(&sp_anim_algorithm) || reset_epoch_delta {
+                if has_existing(BIT_ANIM_ALGORITHM) || reset_epoch_delta {
                     push_ord(
                         sp_anim_algorithm,
                         ScheduledScalar::U32(ANIMATION_ALGORITHM_AG2),
                     );
                 }
-                if has_existing(&sp_graph_def_ag2) || reset_epoch_delta {
+                if has_existing(BIT_GRAPH_DEF_AG2) || reset_epoch_delta {
                     push_ord(
                         sp_graph_def_ag2,
                         ScheduledScalar::U64(profiles.graph_resource_id),
                     );
                 }
-                if has_existing(&sp_primary_graph_id) || reset_epoch_delta {
+                if has_existing(BIT_PRIMARY_GRAPH_ID) || reset_epoch_delta {
                     push_ord(
                         sp_primary_graph_id,
                         ScheduledScalar::U64(profiles.graph_resource_id),
                     );
                 }
-                if has_existing(&sp_recipe_version) || reset_epoch_delta {
+                if has_existing(BIT_RECIPE_VERSION) || reset_epoch_delta {
                     push_ord(
                         sp_recipe_version,
                         ScheduledScalar::I32(RECIPE_VERSION_65539),
                     );
                 }
-                if has_existing(&sp_server_graph_iter) || reset_epoch_delta {
+                if has_existing(BIT_SERVER_GRAPH_ITER) || reset_epoch_delta {
                     push_ord(sp_server_graph_iter, ScheduledScalar::I32(1));
                 }
 
                 let wpn_key_val = if has_weapon { wpn_handle } else { INVALID_EHANDLE };
                 let skel_changed = st.emitted_weapon_handle != Some(wpn_key_val);
                 if skel_changed
-                    || has_existing(&sp_secondary_skeletons)
-                    || has_existing(&sp_secondary_skeleton_slot_ids)
+                    || has_existing(BIT_SECONDARY_SKELETONS)
+                    || has_existing(BIT_SECONDARY_SKELETON_SLOT_IDS)
                     || reset_epoch_delta
                 {
                     if has_weapon {
@@ -7085,7 +7178,7 @@ fn plan_ag2_body_writes_impl(
                 }
 
                 written_slots.clear();
-                if pool_grown || has_existing(&sp_recipe_slots) || reset_epoch_delta {
+                if pool_grown || has_existing(BIT_RECIPE_SLOTS) || reset_epoch_delta {
                     push_ord(
                         sp_recipe_slots,
                         ScheduledScalar::U32(st.slot_cache.slots.len() as u32),
@@ -7114,21 +7207,21 @@ fn plan_ag2_body_writes_impl(
                 }
 
                 if st.emitted_slot != Some(slot as u32)
-                    || has_existing(&sp_recipe_active_slot)
+                    || has_existing(BIT_RECIPE_ACTIVE_SLOT)
                     || reset_epoch_delta
                 {
                     push_ord(sp_recipe_active_slot, ScheduledScalar::U32(slot as u32));
                     st.emitted_slot = Some(slot as u32);
                 }
                 if st.emitted_ctx_iter != Some(ctx_iter)
-                    || has_existing(&sp_server_ctx_iter)
+                    || has_existing(BIT_SERVER_CTX_ITER)
                     || reset_epoch_delta
                 {
                     push_ord(sp_server_ctx_iter, ScheduledScalar::I32(ctx_iter));
                     st.emitted_ctx_iter = Some(ctx_iter);
                 }
 
-                if has_existing(&sp_recipe_dynamic)
+                if has_existing(BIT_RECIPE_DYNAMIC)
                     || reset_epoch_delta
                     || st.emitted_dynamic.len() != pay_buf.len()
                 {
@@ -7157,7 +7250,7 @@ fn plan_ag2_body_writes_impl(
                         let changed = st
                             .emitted_vel
                             .is_none_or(|prev| (v - prev[axis_i]).abs() > 1.0);
-                        if (!has_real_vel_writes || !existing.contains(sp_axis))
+                        if (!has_real_vel_writes || (existing_mask & (BIT_VEL_0 << axis_i)) == 0)
                             && (reset_epoch_delta || changed)
                         {
                             push_ord(
@@ -7177,14 +7270,14 @@ fn plan_ag2_body_writes_impl(
                 }
                 if let Some(sp_dc) = sp_default_controller {
                     let changed = st.emitted_default_ctrl != Some(st.snap.controller_handle);
-                    if !existing.contains(&sp_dc) && (reset_epoch_delta || changed) {
+                    if !has_existing(BIT_DEFAULT_CONTROLLER) && (reset_epoch_delta || changed) {
                         push_ord(sp_dc, ScheduledScalar::U32(st.snap.controller_handle));
                     }
                     st.emitted_default_ctrl = Some(st.snap.controller_handle);
                 }
                 if let Some(sp_rc) = sp_ragdoll_client_side {
                     let changed = st.emitted_ragdoll_cs != Some(st.snap.client_side_ragdoll);
-                    if !existing.contains(&sp_rc) && (reset_epoch_delta || changed) {
+                    if !has_existing(BIT_RAGDOLL_CLIENT_SIDE) && (reset_epoch_delta || changed) {
                         push_ord(sp_rc, ScheduledScalar::Bool(st.snap.client_side_ragdoll));
                     }
                     st.emitted_ragdoll_cs = Some(st.snap.client_side_ragdoll);
@@ -7193,7 +7286,7 @@ fn plan_ag2_body_writes_impl(
                     let changed = st
                         .emitted_duck_view
                         .is_none_or(|p| (st.duck_view_offset - p).abs() > 1e-4);
-                    if !existing.contains(&sp_dv) && (reset_epoch_delta || changed) {
+                    if !has_existing(BIT_DUCK_VIEW) && (reset_epoch_delta || changed) {
                         push_ord(sp_dv, ScheduledScalar::F32(st.duck_view_offset));
                         st.emitted_duck_view = Some(st.duck_view_offset);
                     }
@@ -7202,7 +7295,7 @@ fn plan_ag2_body_writes_impl(
                     let changed = st
                         .emitted_duck_root
                         .is_none_or(|p| (st.duck_root_offset - p).abs() > 1e-4);
-                    if !existing.contains(&sp_dr) && (reset_epoch_delta || changed) {
+                    if !has_existing(BIT_DUCK_ROOT) && (reset_epoch_delta || changed) {
                         push_ord(sp_dr, ScheduledScalar::F32(st.duck_root_offset));
                         st.emitted_duck_root = Some(st.duck_root_offset);
                     }
@@ -7211,14 +7304,14 @@ fn plan_ag2_body_writes_impl(
                     let changed = st
                         .emitted_bomb_plant_view
                         .is_none_or(|p| (st.bomb_plant_view_offset - p).abs() > 1e-4);
-                    if !existing.contains(&sp_bp) && (reset_epoch_delta || changed) {
+                    if !has_existing(BIT_BOMB_PLANT_VIEW) && (reset_epoch_delta || changed) {
                         push_ord(sp_bp, ScheduledScalar::F32(st.bomb_plant_view_offset));
                         st.emitted_bomb_plant_view = Some(st.bomb_plant_view_offset);
                     }
                 }
                 if let Some(sp_ag) = sp_ag_enabled {
                     let changed = st.emitted_anim_graph_enabled != Some(alive_now);
-                    if (!existing.contains(&sp_ag) && (reset_epoch_delta || changed))
+                    if (!has_existing(BIT_AG_ENABLED) && (reset_epoch_delta || changed))
                         || tick_ag_enabled.is_some_and(|b| b != alive_now)
                     {
                         push_ord(sp_ag, ScheduledScalar::Bool(alive_now));
@@ -7243,7 +7336,7 @@ fn plan_ag2_body_writes_impl(
                 {
                     if let Some(sp_mg) = sp_mesh_group_mask {
                         let changed = st.emitted_mesh_mask != Some(mask);
-                        if (!existing.contains(&sp_mg) && (reset_epoch_delta || changed))
+                        if (!has_existing(BIT_MESH_GROUP_MASK) && (reset_epoch_delta || changed))
                             || tick_mesh_mask.is_some_and(|m| m != mask)
                         {
                             push_ord(sp_mg, ScheduledScalar::U64(mask));
@@ -7252,7 +7345,7 @@ fn plan_ag2_body_writes_impl(
                     }
                     if let Some(sp_bg) = sp_body_group_choices {
                         let changed = st.emitted_body_choices.as_slice() != choices;
-                        if !existing.contains(&sp_bg) && (reset_epoch_delta || changed) {
+                        if !has_existing(BIT_BODY_GROUP_CHOICES) && (reset_epoch_delta || changed) {
                             push_ord(sp_bg, ScheduledScalar::U32(choices.len() as u32));
                             for (i, &val) in choices.iter().enumerate() {
                                 let mut ep = sp_bg;
@@ -7309,7 +7402,7 @@ fn plan_ag2_body_writes_impl(
     let mut holds = HoldsTracker::new();
     let mut weapon_actions: Vec<WeaponActionEvent> = Vec::new();
     let mut weapon_effects: Vec<WeaponEffectEvent> = Vec::new();
-    let mut weapon_hold_names: HashMap<(u32, u32), &'static str> = HashMap::new();
+    let mut weapon_hold_names: AHashMap<(u32, u32), &'static str> = AHashMap::new();
     let mut pawn_stats: BTreeMap<(i32, u32), (i32, i32, usize, i32)> = BTreeMap::new();
     let mut total_evictions = 0usize;
 

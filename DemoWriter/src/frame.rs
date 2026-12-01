@@ -227,16 +227,32 @@ pub fn scan(demo: &[u8]) -> Result<(Vec<FrameRef>, usize)> {
         }
         bail!("bad magic: expected PBDEMS2\\0");
     }
+    scan_frames_slice(demo, HEADER_LEN)
+}
 
+/// Scan every outer frame in a contiguous chunk starting at offset 0 and require exact EOF alignment.
+pub fn scan_chunk(chunk: &[u8]) -> Result<Vec<FrameRef>> {
+    let (frames, end) = scan_frames_slice(chunk, 0)?;
+    if end != chunk.len() {
+        bail!(
+            "chunk frame scan stopped at {} of {} bytes; chunk is not frame-aligned",
+            end,
+            chunk.len()
+        );
+    }
+    Ok(frames)
+}
+
+fn scan_frames_slice(buf: &[u8], start_pos: usize) -> Result<(Vec<FrameRef>, usize)> {
     let mut frames = Vec::new();
-    let mut pos = HEADER_LEN;
+    let mut pos = start_pos;
     let mut index = 0usize;
 
-    while pos + 3 <= demo.len() {
+    while pos + 3 <= buf.len() {
         let frame_offset = pos;
-        let raw_cmd = read_varint(demo, &mut pos)?;
-        let tick_raw = read_varint(demo, &mut pos)?;
-        let payload_len = read_varint(demo, &mut pos)?;
+        let raw_cmd = read_varint(buf, &mut pos)?;
+        let tick_raw = read_varint(buf, &mut pos)?;
+        let payload_len = read_varint(buf, &mut pos)?;
 
         let compressed = raw_cmd & COMPRESSED_BIT == COMPRESSED_BIT;
         let cmd = raw_cmd & !COMPRESSED_BIT;
@@ -251,7 +267,7 @@ pub fn scan(demo: &[u8]) -> Result<(Vec<FrameRef>, usize)> {
         let payload_offset = pos;
         let end_offset = payload_offset
             .checked_add(payload_len as usize)
-            .filter(|end| *end <= demo.len())
+            .filter(|end| *end <= buf.len())
             .ok_or_else(|| {
                 anyhow::anyhow!(
                     "frame {} at offset {} claims {} payload bytes, past end of file",

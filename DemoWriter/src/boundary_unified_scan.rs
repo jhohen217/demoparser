@@ -242,8 +242,8 @@ impl From<anyhow::Error> for SegmentScanErr {
 }
 
 enum MsgPayload<'a> {
-    PacketEntities(&'a CsvcMsgPacketEntities),
-    Raw(Vec<u8>),
+    PacketEntities(PacketEntitiesView<'a>),
+    Raw(&'a [u8]),
 }
 
 struct ScanCtx<'r> {
@@ -300,6 +300,8 @@ struct ScanState<'b> {
     has_legacy_userinfo_prefix: bool,
     mutated_instancebaseline_in_segment: bool,
     anim_timing_oversized_writes: Vec<(i32, i32, u32, u32, bool)>,
+    field_cache: FieldDecoderCache<'b>,
+    paths_buf: Vec<FieldPath>,
 }
 
 fn table_snapshot_userinfo_has_legacy(tbl_state: &Tables) -> bool {
@@ -405,6 +407,38 @@ fn begin_ordinary_packet_frame(frame: &FrameRef, tick: i32, st: &mut ScanState<'
     }
 }
 
+fn extract_full_packet_parts(raw: &[u8]) -> Option<(Option<&[u8]>, Option<&[u8]>)> {
+    let mut string_table = None;
+    let mut packet = None;
+    let mut ambiguous_or_bad = false;
+    let res = crate::upgrader::wire::for_each_pb_field(raw, |f| {
+        match (f.number, f.value) {
+            (1, crate::upgrader::wire::PbValue::Bytes(b)) => {
+                if string_table.is_some() {
+                    ambiguous_or_bad = true;
+                } else {
+                    string_table = Some(b);
+                }
+            }
+            (2, crate::upgrader::wire::PbValue::Bytes(b)) => {
+                if packet.is_some() {
+                    ambiguous_or_bad = true;
+                } else {
+                    packet = Some(b);
+                }
+            }
+            (1 | 2, _) => ambiguous_or_bad = true,
+            _ => {}
+        }
+        Ok(())
+    });
+    if res.is_err() || ambiguous_or_bad {
+        None
+    } else {
+        Some((string_table, packet))
+    }
+}
+
 fn apply_scan_message(
     frame_ordinal: usize,
     frame: &FrameRef,
@@ -422,13 +456,16 @@ fn apply_scan_message(
             let MsgPayload::Raw(msg_payload) = payload else {
                 unreachable!();
             };
-            if let Ok(t) = CnetMsgTick::decode(msg_payload.as_slice()) {
-                if let Some(val) = t.tick {
-                    if is_checkpoint {
-                        st.net_ticks.entry(tick).or_insert((val, false));
-                    } else {
-                        st.net_ticks.insert(tick, (val, true));
-                    }
+            let tick_val = match crate::upgrader::wire::pb_opt_varint(msg_payload, 1) {
+                Ok(Some(v)) => u32::try_from(v).ok(),
+                Ok(None) => None,
+                Err(_) => CnetMsgTick::decode(msg_payload).ok().and_then(|t| t.tick),
+            };
+            if let Some(val) = tick_val {
+                if is_checkpoint {
+                    st.net_ticks.entry(tick).or_insert((val, false));
+                } else {
+                    st.net_ticks.insert(tick, (val, true));
                 }
             }
         }
@@ -511,7 +548,7 @@ fn apply_scan_message(
             }
             let message = NetMessage {
                 msg_type,
-                payload: msg_payload,
+                payload: msg_payload.to_vec(),
             };
             let affects_baseline = st.table_state.message(&message)?;
             if msg_type == 45 && affects_baseline {
@@ -546,18 +583,23 @@ fn apply_scan_message(
             };
             if st.defer_usercmds {
                 if ctx.req.collect_usercmd_minima {
-                    st.deferred_usercmds
-                        .push((frame_ordinal, message_ordinal, tick, is_checkpoint, msg_payload));
+                    st.deferred_usercmds.push((
+                        frame_ordinal,
+                        message_ordinal,
+                        tick,
+                        is_checkpoint,
+                        msg_payload.to_vec(),
+                    ));
                 }
             } else if let Some(ref mut tracker) = st.usercmd_tracker {
-                tracker.ingest_user_commands(&msg_payload, tick, is_checkpoint, false)?;
+                tracker.ingest_user_commands(msg_payload, tick, is_checkpoint, false)?;
             }
         }
         145 => {
             let MsgPayload::Raw(msg_payload) = payload else {
                 unreachable!();
             };
-            if let Some(pidx) = crate::upgrader::wire::pb_opt_varint(&msg_payload, 2)
+            if let Some(pidx) = crate::upgrader::wire::pb_opt_varint(msg_payload, 2)
                 .ok()
                 .flatten()
             {
@@ -568,7 +610,7 @@ fn apply_scan_message(
             let MsgPayload::Raw(msg_payload) = payload else {
                 unreachable!();
             };
-            record_event_dictionary(&msg_payload, &mut st.dictionary)?;
+            record_event_dictionary(msg_payload, &mut st.dictionary)?;
         }
         GE_SOURCE1_LEGACY_GAME_EVENT if !is_checkpoint => {
             let MsgPayload::Raw(msg_payload) = payload else {
@@ -576,14 +618,14 @@ fn apply_scan_message(
             };
             if let Some(ev) = decode_wanted_game_event(
                 tick,
-                &msg_payload,
+                msg_payload,
                 &st.dictionary,
                 ctx.req.wanted_game_events,
             ) {
                 st.game_events_out.push(ev);
             }
             if ctx.req.capture_raw_game_events {
-                st.raw_game_events.push((tick, msg_payload));
+                st.raw_game_events.push((tick, msg_payload.to_vec()));
             }
         }
         GE_FIRE_BULLETS if !is_checkpoint => {
@@ -591,19 +633,19 @@ fn apply_scan_message(
                 unreachable!();
             };
             if ctx.req.patch_fire_bullets_sound_type
-                && crate::upgrader::wire::pb_opt_varint(&msg_payload, 10)
+                && crate::upgrader::wire::pb_opt_varint(msg_payload, 10)
                     .ok()
                     .flatten()
                     == Some(10)
             {
                 st.fire_bullets_patch_ticks.insert(tick);
             }
-            if let Some(shot) = decode_shot_message(frame.index, tick, &msg_payload) {
+            if let Some(shot) = decode_shot_message(frame.index, tick, msg_payload) {
                 st.shots_out.push(shot);
             }
         }
         55 => {
-            let MsgPayload::PacketEntities(pkt_ent) = payload else {
+            let MsgPayload::PacketEntities(view) = payload else {
                 unreachable!();
             };
             st.observed_buf.clear();
@@ -626,8 +668,15 @@ fn apply_scan_message(
             } else {
                 None
             };
-            st.state.observe_inner_filtered_with_ag2(
-                pkt_ent,
+            let st_state = &mut st.state;
+            let resource_writes = &mut st.resource_writes;
+            let ag2_field_writes = &mut st.ag2_field_writes;
+            let events = &mut st.events;
+            let observed_buf = &mut st.observed_buf;
+            let paths_buf = &mut st.paths_buf;
+            let field_cache = &mut st.field_cache;
+            st_state.observe_inner_filtered_with_ag2_view(
+                &view,
                 tick,
                 frame_ordinal,
                 frame.cmd,
@@ -635,20 +684,22 @@ fn apply_scan_message(
                 i32::MIN,
                 i32::MAX,
                 ctx.write_filter,
-                &mut st.resource_writes,
+                resource_writes,
                 Some((
                     &ctx.ag2_wanted_set,
                     &ctx.ag2_class_mask,
                     Some(&ctx.ag2_lookups),
-                    &mut st.ag2_field_writes,
+                    ag2_field_writes,
                 )),
                 resource_mask_opt,
                 extra_watch,
-                &mut st.events,
+                events,
                 is_checkpoint,
                 None,
-                Some(&mut st.observed_buf),
+                Some(observed_buf),
                 ValueTracking::CreateForClasses(&ctx.wanted_create_class_mask),
+                paths_buf,
+                Some(field_cache),
             )?;
             for row in st.observed_buf.drain(..) {
                 if !is_checkpoint {
@@ -823,7 +874,121 @@ fn new_scan_state<'b>(
         has_legacy_userinfo_prefix,
         mutated_instancebaseline_in_segment: false,
         anim_timing_oversized_writes: Vec::new(),
+        field_cache: AHashMap::new(),
+        paths_buf: Vec::new(),
     }
+}
+
+#[allow(clippy::too_many_arguments)]
+fn scan_packet_messages(
+    pkt_data: &[u8],
+    frame_ordinal: usize,
+    local_idx: usize,
+    frame: &FrameRef,
+    tick: i32,
+    is_checkpoint: bool,
+    is_ordinary_pkt: bool,
+    segment_mode: bool,
+    ctx: &ScanCtx<'_>,
+    st: &mut ScanState<'_>,
+    msg_scratch: &mut Vec<u8>,
+    pkt_ent_scratch: &mut CsvcMsgPacketEntities,
+) -> std::result::Result<(), SegmentScanErr> {
+    st.frame_creates.clear();
+    st.seen_frame_creates.clear();
+    let want: fn(u32) -> bool = if is_checkpoint {
+        want_full_packet_msg
+    } else {
+        want_packet_msg
+    };
+    let mut res_err: Option<SegmentScanErr> = None;
+    let iter_res = bitwriter::for_each_message_filtered_slice_indexed_with_scratch(
+        pkt_data,
+        msg_scratch,
+        want,
+        |message_ordinal, msg_type, msg_payload| {
+            if segment_mode
+                && (msg_type == 51
+                    || msg_type == 44
+                    || (!is_checkpoint && msg_type == GE_SOURCE1_LEGACY_GAME_EVENT_LIST))
+            {
+                res_err = Some(SegmentScanErr::Fallback);
+                anyhow::bail!("segment fallback");
+            }
+            let apply_res = if msg_type == 55 {
+                if let Some(wire) = parse_packet_entities_wire(msg_payload) {
+                    if is_checkpoint && segment_mode && local_idx == 0 && wire.view.legacy_is_delta {
+                        res_err = Some(SegmentScanErr::Fallback);
+                        anyhow::bail!("segment fallback");
+                    }
+                    apply_scan_message(
+                        frame_ordinal,
+                        frame,
+                        tick,
+                        message_ordinal,
+                        msg_type,
+                        MsgPayload::PacketEntities(wire.view),
+                        is_checkpoint,
+                        is_ordinary_pkt,
+                        ctx,
+                        st,
+                    )
+                } else {
+                    pkt_ent_scratch.clear();
+                    pkt_ent_scratch.merge(msg_payload)?;
+                    if is_checkpoint
+                        && segment_mode
+                        && local_idx == 0
+                        && pkt_ent_scratch.legacy_is_delta()
+                    {
+                        res_err = Some(SegmentScanErr::Fallback);
+                        anyhow::bail!("segment fallback");
+                    }
+                    apply_scan_message(
+                        frame_ordinal,
+                        frame,
+                        tick,
+                        message_ordinal,
+                        msg_type,
+                        MsgPayload::PacketEntities(PacketEntitiesView::from_prost(pkt_ent_scratch)),
+                        is_checkpoint,
+                        is_ordinary_pkt,
+                        ctx,
+                        st,
+                    )
+                }
+            } else {
+                apply_scan_message(
+                    frame_ordinal,
+                    frame,
+                    tick,
+                    message_ordinal,
+                    msg_type,
+                    MsgPayload::Raw(msg_payload),
+                    is_checkpoint,
+                    is_ordinary_pkt,
+                    ctx,
+                    st,
+                )
+            };
+            if let Err(err) = apply_res {
+                let msg_txt = format!("{err:#}");
+                if segment_mode && msg_txt.contains("update before entity create") {
+                    res_err = Some(SegmentScanErr::Fallback);
+                } else {
+                    res_err = Some(SegmentScanErr::Fatal(err));
+                }
+                anyhow::bail!("segment error");
+            }
+            Ok(())
+        },
+    );
+    if let Some(seg_err) = res_err {
+        return Err(seg_err);
+    }
+    iter_res?;
+    flush_frame_creates(frame, tick, ctx, st)?;
+    Ok(())
 }
 
 fn scan_frame_range(
@@ -838,6 +1003,7 @@ fn scan_frame_range(
     pkt_ent_scratch: &mut CsvcMsgPacketEntities,
     segment_mode: bool,
 ) -> std::result::Result<(), SegmentScanErr> {
+    let mut msg_scratch = Vec::new();
     for (local_idx, frame) in frames.iter().enumerate() {
         let frame_ordinal = base_ordinal + local_idx;
         let tick = frame.tick();
@@ -852,64 +1018,65 @@ fn scan_frame_range(
             }
             CMD_FULL_PACKET => {
                 let raw = decompress_frame_into(demo, frame, decoder, dec_buf)?;
-                let full = CDemoFullPacket::decode(raw).map_err(anyhow::Error::from)?;
-                begin_full_packet_frame(frame, tick, full.string_table, ctx, st);
-                let Some(packet) = full.packet else {
-                    if segment_mode && local_idx == 0 {
-                        return Err(SegmentScanErr::Fallback);
-                    }
-                    continue;
-                };
-                st.frame_creates.clear();
-                st.seen_frame_creates.clear();
-                let mut res_err: Option<SegmentScanErr> = None;
-                let iter_res = bitwriter::for_each_message_filtered_indexed(
-                    packet.data(),
-                    want_full_packet_msg,
-                    |message_ordinal, msg_type, msg_payload| {
-                        if segment_mode && (msg_type == 51 || msg_type == 44) {
-                            res_err = Some(SegmentScanErr::Fallback);
-                            anyhow::bail!("segment fallback");
+                if let Some((st_bytes_opt, pkt_bytes_opt)) = extract_full_packet_parts(raw) {
+                    let st_opt = st_bytes_opt
+                        .map(CDemoStringTables::decode)
+                        .transpose()
+                        .map_err(anyhow::Error::from)?;
+                    begin_full_packet_frame(frame, tick, st_opt, ctx, st);
+                    let Some(pkt_bytes) = pkt_bytes_opt else {
+                        if segment_mode && local_idx == 0 {
+                            return Err(SegmentScanErr::Fallback);
                         }
-                        let payload = if msg_type == 55 {
-                            pkt_ent_scratch.clear();
-                            pkt_ent_scratch.merge(msg_payload.as_slice())?;
-                            if segment_mode && local_idx == 0 && pkt_ent_scratch.legacy_is_delta() {
-                                res_err = Some(SegmentScanErr::Fallback);
-                                anyhow::bail!("segment fallback");
-                            }
-                            MsgPayload::PacketEntities(pkt_ent_scratch)
-                        } else {
-                            MsgPayload::Raw(msg_payload)
-                        };
-                        if let Err(err) = apply_scan_message(
-                            frame_ordinal,
-                            frame,
-                            tick,
-                            message_ordinal,
-                            msg_type,
-                            payload,
-                            true,
-                            false,
-                            ctx,
-                            st,
-                        ) {
-                            let msg_txt = format!("{err:#}");
-                            if segment_mode && msg_txt.contains("update before entity create") {
-                                res_err = Some(SegmentScanErr::Fallback);
-                            } else {
-                                res_err = Some(SegmentScanErr::Fatal(err));
-                            }
-                            anyhow::bail!("segment error");
+                        continue;
+                    };
+                    let pkt_data = if let Some((_, span)) =
+                        crate::upgrader::wire::find_unique_pb_bytes_span(pkt_bytes, 3)
+                    {
+                        &pkt_bytes[span]
+                    } else {
+                        demo_pkt_scratch.clear();
+                        demo_pkt_scratch.merge(pkt_bytes).map_err(anyhow::Error::from)?;
+                        demo_pkt_scratch.data()
+                    };
+                    scan_packet_messages(
+                        pkt_data,
+                        frame_ordinal,
+                        local_idx,
+                        frame,
+                        tick,
+                        true,
+                        false,
+                        segment_mode,
+                        ctx,
+                        st,
+                        &mut msg_scratch,
+                        pkt_ent_scratch,
+                    )?;
+                } else {
+                    let full = CDemoFullPacket::decode(raw).map_err(anyhow::Error::from)?;
+                    begin_full_packet_frame(frame, tick, full.string_table, ctx, st);
+                    let Some(packet) = full.packet else {
+                        if segment_mode && local_idx == 0 {
+                            return Err(SegmentScanErr::Fallback);
                         }
-                        Ok(())
-                    },
-                );
-                if let Some(seg_err) = res_err {
-                    return Err(seg_err);
+                        continue;
+                    };
+                    scan_packet_messages(
+                        packet.data(),
+                        frame_ordinal,
+                        local_idx,
+                        frame,
+                        tick,
+                        true,
+                        false,
+                        segment_mode,
+                        ctx,
+                        st,
+                        &mut msg_scratch,
+                        pkt_ent_scratch,
+                    )?;
                 }
-                iter_res?;
-                flush_frame_creates(frame, tick, ctx, st)?;
             }
             CMD_SIGNON_PACKET | CMD_PACKET => {
                 let is_ordinary_pkt = frame.cmd == CMD_PACKET;
@@ -917,58 +1084,29 @@ fn scan_frame_range(
                     begin_ordinary_packet_frame(frame, tick, st);
                 }
                 let raw = decompress_frame_into(demo, frame, decoder, dec_buf)?;
-                demo_pkt_scratch.clear();
-                demo_pkt_scratch.merge(raw).map_err(anyhow::Error::from)?;
-                st.frame_creates.clear();
-                st.seen_frame_creates.clear();
-                let mut res_err: Option<SegmentScanErr> = None;
-                let iter_res = bitwriter::for_each_message_filtered_indexed(
-                    demo_pkt_scratch.data(),
-                    want_packet_msg,
-                    |message_ordinal, msg_type, msg_payload| {
-                        if segment_mode
-                            && (msg_type == 51
-                                || msg_type == GE_SOURCE1_LEGACY_GAME_EVENT_LIST
-                                || msg_type == 44)
-                        {
-                            res_err = Some(SegmentScanErr::Fallback);
-                            anyhow::bail!("segment fallback");
-                        }
-                        let payload = if msg_type == 55 {
-                            pkt_ent_scratch.clear();
-                            pkt_ent_scratch.merge(msg_payload.as_slice())?;
-                            MsgPayload::PacketEntities(pkt_ent_scratch)
-                        } else {
-                            MsgPayload::Raw(msg_payload)
-                        };
-                        if let Err(err) = apply_scan_message(
-                            frame_ordinal,
-                            frame,
-                            tick,
-                            message_ordinal,
-                            msg_type,
-                            payload,
-                            false,
-                            is_ordinary_pkt,
-                            ctx,
-                            st,
-                        ) {
-                            let msg_txt = format!("{err:#}");
-                            if segment_mode && msg_txt.contains("update before entity create") {
-                                res_err = Some(SegmentScanErr::Fallback);
-                            } else {
-                                res_err = Some(SegmentScanErr::Fatal(err));
-                            }
-                            anyhow::bail!("segment error");
-                        }
-                        Ok(())
-                    },
-                );
-                if let Some(seg_err) = res_err {
-                    return Err(seg_err);
-                }
-                iter_res?;
-                flush_frame_creates(frame, tick, ctx, st)?;
+                let pkt_data = if let Some((_, span)) =
+                    crate::upgrader::wire::find_unique_pb_bytes_span(raw, 3)
+                {
+                    &raw[span]
+                } else {
+                    demo_pkt_scratch.clear();
+                    demo_pkt_scratch.merge(raw).map_err(anyhow::Error::from)?;
+                    demo_pkt_scratch.data()
+                };
+                scan_packet_messages(
+                    pkt_data,
+                    frame_ordinal,
+                    local_idx,
+                    frame,
+                    tick,
+                    false,
+                    is_ordinary_pkt,
+                    segment_mode,
+                    ctx,
+                    st,
+                    &mut msg_scratch,
+                    pkt_ent_scratch,
+                )?;
             }
             _ => {}
         }
@@ -1303,23 +1441,39 @@ fn scan_unified_upgrader_data_using_builder_inner(
                     let mut running_tables = prefix_st.table_state.clone();
                     let mut seg_init_tables = Vec::with_capacity(cp_indices.len());
                     let mut cp_has_ib = Vec::with_capacity(cp_indices.len());
-                    for &cp_frame_idx in &cp_indices {
+                    let cp_decoded: Vec<(Option<CDemoStringTables>, bool)> = cp_indices
+                        .par_iter()
+                        .map_init(
+                            || (snap::raw::Decoder::new(), Vec::new()),
+                            |(cp_dec, cp_buf), &cp_frame_idx| -> Result<(Option<CDemoStringTables>, bool)> {
+                                let raw = decompress_frame_into(
+                                    demo,
+                                    &idx.frames[cp_frame_idx],
+                                    cp_dec,
+                                    cp_buf,
+                                )?;
+                                let st_opt = match crate::upgrader::wire::pb_opt_bytes(raw, 1) {
+                                    Ok(Some(st_bytes)) => Some(CDemoStringTables::decode(st_bytes)?),
+                                    Ok(None) => None,
+                                    Err(_) => CDemoFullPacket::decode(raw)?.string_table,
+                                };
+                                let has_ib = st_opt.as_ref().is_some_and(|tbls| {
+                                    tbls.tables
+                                        .iter()
+                                        .any(|t| {
+                                            t.table_name() == "instancebaseline"
+                                                && !t.items.is_empty()
+                                        })
+                                });
+                                Ok((st_opt, has_ib))
+                            },
+                        )
+                        .collect::<Result<Vec<_>>>()?;
+                    for (st_opt, has_ib) in cp_decoded {
                         seg_init_tables.push(running_tables.clone());
-                        let raw = decompress_frame_into(
-                            demo,
-                            &idx.frames[cp_frame_idx],
-                            &mut decoder,
-                            &mut dec_buf,
-                        )?;
-                        let full = CDemoFullPacket::decode(raw)?;
-                        let has_ib = full.string_table.as_ref().is_some_and(|tbls| {
-                            tbls.tables
-                                .iter()
-                                .any(|t| t.table_name() == "instancebaseline" && !t.items.is_empty())
-                        });
                         cp_has_ib.push(has_ib);
-                        if let Some(st) = full.string_table {
-                            running_tables.overlay(st);
+                        if let Some(tbls) = st_opt {
+                            running_tables.overlay(tbls);
                         }
                     }
 
@@ -1397,6 +1551,26 @@ fn scan_unified_upgrader_data_using_builder_inner(
 
                     if !need_fallback {
                         let mut merged = prefix_st;
+                        let (mut ev_cap, mut ol_cap, mut sr_cap, mut rw_cap, mut afw_cap, mut cs_cap, mut fp_cap, mut rge_cap) =
+                            (0usize, 0usize, 0usize, 0usize, 0usize, 0usize, 0usize, 0usize);
+                        for seg in &segments {
+                            ev_cap += seg.events.len();
+                            ol_cap += seg.ordinary_lifecycle_ticks.len();
+                            sr_cap += seg.slim_rows.len();
+                            rw_cap += seg.resource_writes.len();
+                            afw_cap += seg.ag2_field_writes.len();
+                            cs_cap += seg.create_snapshots.len();
+                            fp_cap += seg.frame_positions.len();
+                            rge_cap += seg.raw_game_events.len();
+                        }
+                        merged.events.reserve(ev_cap);
+                        merged.ordinary_lifecycle_ticks.reserve(ol_cap);
+                        merged.slim_rows.reserve(sr_cap);
+                        merged.resource_writes.reserve(rw_cap);
+                        merged.ag2_field_writes.reserve(afw_cap);
+                        merged.create_snapshots.reserve(cs_cap);
+                        merged.frame_positions.reserve(fp_cap);
+                        merged.raw_game_events.reserve(rge_cap);
                         for seg in segments {
                             merged.total_ordered += seg.total_ordered;
                             ensure!(merged.total_ordered < 262144, "bounded lifecycle event count");

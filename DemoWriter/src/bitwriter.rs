@@ -236,21 +236,79 @@ where
     W: FnMut(u32) -> bool,
     F: FnMut(usize, u32, Vec<u8>) -> anyhow::Result<()>,
 {
+    let mut scratch = Vec::new();
+    for_each_message_filtered_slice_indexed_with_scratch(
+        data,
+        &mut scratch,
+        &mut want,
+        |ordinal, msg_type, payload| f(ordinal, msg_type, payload.to_vec()),
+    )
+}
+
+/// Zero-allocation message stream iterator reusing caller `scratch` when payloads cross byte boundaries.
+pub fn for_each_message_filtered_slice_indexed_with_scratch<W, F>(
+    data: &[u8],
+    scratch: &mut Vec<u8>,
+    mut want: W,
+    mut f: F,
+) -> anyhow::Result<()>
+where
+    W: FnMut(u32) -> bool,
+    F: FnMut(usize, u32, &[u8]) -> anyhow::Result<()>,
+{
     use parser::first_pass::read_bits::Bitreader;
+    let total_bits = data.len() * 8;
     let mut bitreader = Bitreader::new(data);
     let mut ordinal = 0usize;
     while bitreader.bits_remaining().unwrap_or(0) > 8 {
         let msg_type = bitreader.read_u_bit_var()?;
         let size = bitreader.read_varint()? as usize;
+        let payload_start_bit = total_bits - bitreader.bits_remaining().unwrap_or(0);
+        skip_bytes(&mut bitreader, size)?;
         if want(msg_type) {
-            let payload = bitreader.read_n_bytes(size)?;
+            let payload = read_payload_slice(data, payload_start_bit, size, scratch)?;
             f(ordinal, msg_type, payload)?;
-        } else {
-            skip_bytes(&mut bitreader, size)?;
         }
         ordinal += 1;
     }
     Ok(())
+}
+
+/// Stream a `CDemoPacket.data` blob reusing `payload_buf` and `rebuilt_buf` to collect selected messages
+/// and verify bit-identical message-stream roundtrip with zero per-message heap allocations.
+pub fn verify_message_stream_roundtrip_into<F>(
+    data: &[u8],
+    want_msg: u32,
+    payload_buf: &mut Vec<u8>,
+    rebuilt_buf: &mut Vec<u8>,
+    mut on_wanted: F,
+) -> anyhow::Result<bool>
+where
+    F: FnMut(&[u8]),
+{
+    use parser::first_pass::read_bits::Bitreader;
+    let total_bits = data.len() * 8;
+    let mut bitreader = Bitreader::new(data);
+    let mut writer = BitWriter::from_buf(std::mem::take(rebuilt_buf));
+    writer.bytes.reserve(data.len().saturating_sub(writer.bytes.len()));
+    while bitreader.bits_remaining().unwrap_or(0) > 8 {
+        let msg_type = bitreader.read_u_bit_var()?;
+        let size = bitreader.read_varint()? as usize;
+        let payload_start_bit = total_bits - bitreader.bits_remaining().unwrap_or(0);
+        skip_bytes(&mut bitreader, size)?;
+        let payload = read_payload_slice(data, payload_start_bit, size, payload_buf)?;
+        if msg_type == want_msg {
+            on_wanted(payload);
+        }
+        writer.write_u_bit_var(msg_type);
+        writer.write_varint(size as u32);
+        writer.write_bytes(payload);
+    }
+    let bits = writer.bits_written();
+    let finished = writer.finish();
+    let matched = streams_match(data, &finished, bits);
+    *rebuilt_buf = finished;
+    Ok(matched)
 }
 
 #[inline]
@@ -987,5 +1045,57 @@ mod tests {
         .unwrap()
         .unwrap();
         assert_eq!(out_buf, exp);
+    }
+
+    #[test]
+    fn filtered_slice_and_roundtrip_into_match_aligned_and_unaligned() {
+        let mut w = BitWriter::new();
+        // msg 0: type 4 (6 bits) + size 1 (8 bits) + payload 1 byte = 22 bits (unaligned next)
+        w.write_u_bit_var(4);
+        w.write_varint(1);
+        w.write_bytes(&[0x11]);
+        // msg 1: type 207 (starts unaligned at bit 22)
+        w.write_u_bit_var(207);
+        w.write_varint(3);
+        w.write_bytes(&[0xAA, 0xBB, 0xCC]);
+        w.write_u_bit_var(55);
+        w.write_varint(2);
+        w.write_bytes(&[0xDD, 0xEE]);
+        let stream = w.finish();
+
+        let mut expected = Vec::new();
+        for_each_message_filtered_indexed(
+            &stream,
+            |t| t == 207 || t == 55,
+            |ord, ty, p| {
+                expected.push((ord, ty, p));
+                Ok(())
+            },
+        )
+        .unwrap();
+
+        let mut scratch = Vec::new();
+        let mut got = Vec::new();
+        for_each_message_filtered_slice_indexed_with_scratch(
+            &stream,
+            &mut scratch,
+            |t| t == 207 || t == 55,
+            |ord, ty, p| {
+                got.push((ord, ty, p.to_vec()));
+                Ok(())
+            },
+        )
+        .unwrap();
+        assert_eq!(got, expected);
+
+        let mut p_buf = Vec::new();
+        let mut r_buf = Vec::new();
+        let mut evs = Vec::new();
+        let ok = verify_message_stream_roundtrip_into(&stream, 207, &mut p_buf, &mut r_buf, |p| {
+            evs.push(p.to_vec());
+        })
+        .unwrap();
+        assert!(ok);
+        assert_eq!(evs, vec![vec![0xAA, 0xBB, 0xCC]]);
     }
 }

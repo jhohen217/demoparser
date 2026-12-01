@@ -623,6 +623,31 @@ pub fn verify_demo_file(path: &Path, roundtrip_limit: usize) -> Result<()> {
     let hdr_proto = crate::upgrader::wire::read_demo_protocol_from_bytes(&demo).ok();
     let srv_proto = serverinfo::find(&demo, &index)?.and_then(|s| s.info.protocol);
     println!("protocol: header {hdr_proto:?}, ServerInfo {srv_proto:?}");
+    match (hdr_proto, srv_proto) {
+        (Some(h), Some(s)) if i64::from(h) != i64::from(s) => {
+            bail!("protocol mismatch: header reports {h}, ServerInfo reports {s}");
+        }
+        (None, _) | (_, None) => {
+            eprintln!(
+                "warning: incomplete protocol metadata (header={hdr_proto:?}, ServerInfo={srv_proto:?})"
+            );
+        }
+        _ => {}
+    }
+    if let Some(stop_idx) = index.stop {
+        let unexpected_post_stop: Vec<&'static str> = index.frames[stop_idx + 1..]
+            .iter()
+            .filter(|f| !crate::frame::is_trailer_cmd(f.cmd))
+            .map(|f| f.name())
+            .collect();
+        if !unexpected_post_stop.is_empty() {
+            eprintln!(
+                "warning: {} unexpected non-trailer frame(s) after DEM_Stop: {:?}",
+                unexpected_post_stop.len(),
+                unexpected_post_stop
+            );
+        }
+    }
     Ok(())
 }
 

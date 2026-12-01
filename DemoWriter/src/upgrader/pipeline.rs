@@ -35,18 +35,19 @@ use crate::upgrader::schema::{
     extract_sendtable, graft_ag2_body_dynamic, graft_movement_fields, graft_pawn_compat_fields,
     graft_weapon_state, graft_weapon_timing, rename_legacy_schema_symbols, rename_light_probes,
     resolve_class_field_paths_from_builder, resolve_classes_field_paths_batch_from_builder,
-    validate_light_probes, ExtendedWeaponClassPaths, RENDER_GATE_FIELD, WEAPON_FOLLOWER_NAMES,
-    WEAPON_TIMING_FIELD,
+    validate_light_probes, validate_light_probes_flat, ExtendedWeaponClassPaths, RENDER_GATE_FIELD,
+    WEAPON_FOLLOWER_NAMES, WEAPON_TIMING_FIELD,
 };
 use crate::upgrader::wire::{
-    copy_bits_range, demo_frames, derive_clock_origin, encode_frame, encode_varint, event_rows,
-    pb_edit_bytes, pb_edit_varint, pb_one_bytes, pb_one_varint, pb_opt_bytes, pb_opt_varint,
-    read_demo_header, read_net_messages_with_spans, read_vpk_directory_filtered, rewrite_frames,
-    rewrite_frames_with_capacity, sha256_upper, source2_resource_id, write_net_message, VpkEntry,
+    copy_bits_range, demo_frames, derive_clock_origin, encode_frame, encode_frame_with,
+    encode_varint, event_rows, pb_edit_bytes, pb_edit_varint, pb_one_bytes, pb_one_varint,
+    pb_opt_bytes, pb_opt_varint, read_demo_header, read_net_messages_with_spans, read_varint,
+    read_vpk_directory_filtered, rewrite_frames, rewrite_parsed_frames_with_capacity, sha256_upper,
+    source2_resource_id, write_net_message, VpkEntry,
 };
 use crate::{
-    apply_scheduled_entity_writes_stage6_with_builder, ScheduledFieldWrite, ScheduledScalar,
-    ScheduledWriteOptions, Stage6FrameHooks,
+    apply_scheduled_entity_writes_stage6_chunked_with_builder, ScheduledFieldWrite,
+    ScheduledScalar, ScheduledWriteOptions, Stage6ChunkedOutput, Stage6FrameHooks,
 };
 use anyhow::{bail, ensure, Context, Result};
 use csgoproto::{CDemoFullPacket, CDemoPacket};
@@ -56,7 +57,7 @@ use serde::{Deserialize, Serialize};
 use std::borrow::Cow;
 use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 use std::fs;
-use std::io::Write;
+use std::io::{BufWriter, Write};
 use std::ops::Deref;
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, OnceLock};
@@ -2319,6 +2320,71 @@ fn find_unique_pb_bytes_slice<'a>(data: &'a [u8], target_field: u32) -> Option<&
     found
 }
 
+fn verify_packet_frame_stream(
+    cmd: u32,
+    tick: i32,
+    compressed: bool,
+    raw: &[u8],
+    decoder: &mut snap::raw::Decoder,
+    dec_buf: &mut Vec<u8>,
+    payload_buf: &mut Vec<u8>,
+    rebuilt_buf: &mut Vec<u8>,
+    evs: &mut Vec<(i32, Vec<u8>)>,
+) -> Result<Option<bool>> {
+    let owned_data: prost::bytes::Bytes;
+    let decoded: &[u8] = if compressed {
+        let Ok(need) = snap::raw::decompress_len(raw) else {
+            return Ok(None);
+        };
+        if dec_buf.len() < need {
+            dec_buf.resize(need, 0);
+        }
+        let Ok(n) = decoder.decompress(raw, dec_buf) else {
+            return Ok(None);
+        };
+        &dec_buf[..n]
+    } else {
+        raw
+    };
+    let data: &[u8] = if cmd == CMD_FULL_PACKET {
+        if let Some(pkt_bytes) = find_unique_pb_bytes_slice(decoded, 2)
+            .and_then(|pkt| find_unique_pb_bytes_slice(pkt, 3))
+        {
+            pkt_bytes
+        } else {
+            let full = CDemoFullPacket::decode(decoded)?;
+            let packet = full.packet.context("full packet missing nested packet")?;
+            owned_data = packet.data.context("full packet missing packet data")?;
+            &owned_data
+        }
+    } else if let Some(pkt_data) = find_unique_pb_bytes_slice(decoded, 3) {
+        pkt_data
+    } else {
+        let Ok(packet) = CDemoPacket::decode(decoded) else {
+            return Ok(None);
+        };
+        let Some(d) = packet.data else {
+            return Ok(None);
+        };
+        owned_data = d;
+        &owned_data
+    };
+
+    let want_msg = if cmd == CMD_SIGNON_PACKET || cmd == CMD_PACKET {
+        207
+    } else {
+        u32::MAX
+    };
+    let ok = bitwriter::verify_message_stream_roundtrip_into(
+        data,
+        want_msg,
+        payload_buf,
+        rebuilt_buf,
+        |msg_payload| evs.push((tick, msg_payload.to_vec())),
+    )?;
+    Ok(Some(ok))
+}
+
 fn verify_candidate_inproc(
     candidate: &[u8],
     orig_events: &[(i32, Vec<u8>)],
@@ -2332,7 +2398,8 @@ fn verify_candidate_inproc(
     let check_chunk = |frames: &[crate::frame::FrameRef]| -> Result<(usize, usize, Vec<(i32, Vec<u8>)>)> {
         let mut decoder = snap::raw::Decoder::new();
         let mut dec_buf = Vec::new();
-        let mut owned_data: prost::bytes::Bytes;
+        let mut payload_buf = Vec::new();
+        let mut rebuilt_buf = Vec::new();
         let mut checked = 0usize;
         let mut identical = 0usize;
         let mut evs = Vec::new();
@@ -2344,57 +2411,20 @@ fn verify_candidate_inproc(
             {
                 continue;
             }
-            let raw = frame.payload(candidate);
-            let decoded: &[u8] = if frame.compressed {
-                let Ok(need) = snap::raw::decompress_len(raw) else {
-                    continue;
-                };
-                if dec_buf.len() < need {
-                    dec_buf.resize(need, 0);
-                }
-                let Ok(n) = decoder.decompress(raw, &mut dec_buf) else {
-                    continue;
-                };
-                &dec_buf[..n]
-            } else {
-                raw
-            };
-            let data: &[u8] = if frame.cmd == CMD_FULL_PACKET {
-                if let Some(pkt_bytes) = find_unique_pb_bytes_slice(decoded, 2)
-                    .and_then(|pkt| find_unique_pb_bytes_slice(pkt, 3))
-                {
-                    pkt_bytes
-                } else {
-                    let full = CDemoFullPacket::decode(decoded)?;
-                    let packet = full.packet.context("full packet missing nested packet")?;
-                    owned_data = packet.data.context("full packet missing packet data")?;
-                    &owned_data
-                }
-            } else if let Some(pkt_data) = find_unique_pb_bytes_slice(decoded, 3) {
-                pkt_data
-            } else {
-                let Ok(packet) = CDemoPacket::decode(decoded) else {
-                    continue;
-                };
-                let Some(d) = packet.data else {
-                    continue;
-                };
-                owned_data = d;
-                &owned_data
-            };
-
-            let msgs = bitwriter::read_messages(data)?;
-            if frame.cmd == CMD_SIGNON_PACKET || frame.cmd == CMD_PACKET {
-                let tick = frame.tick();
-                for m in &msgs {
-                    if m.msg_type == 207 {
-                        evs.push((tick, m.payload.clone()));
-                    }
-                }
+            if let Some(matched) = verify_packet_frame_stream(
+                frame.cmd,
+                frame.tick(),
+                frame.compressed,
+                frame.payload(candidate),
+                &mut decoder,
+                &mut dec_buf,
+                &mut payload_buf,
+                &mut rebuilt_buf,
+                &mut evs,
+            )? {
+                checked += 1;
+                identical += usize::from(matched);
             }
-            let (rebuilt, bits) = bitwriter::write_messages_with_bits(&msgs);
-            checked += 1;
-            identical += usize::from(bitwriter::streams_match(data, &rebuilt, bits));
         }
 
         Ok((checked, identical, evs))
@@ -2427,9 +2457,245 @@ fn verify_candidate_inproc(
     Ok((idx.frames.len(), checked))
 }
 
+fn verify_candidate_chunks_inproc(
+    out: &Stage6ChunkedOutput,
+    orig_events: &[(i32, Vec<u8>)],
+) -> Result<(usize, usize)> {
+    ensure!(out.total_len >= crate::frame::HEADER_LEN && &out.header[..8] == crate::frame::MAGIC, "invalid demo header");
+    let hdr_file_info_offset = u32::from_le_bytes(out.header[8..12].try_into().unwrap());
+    let hdr_spawn_groups_offset = u32::from_le_bytes(out.header[12..16].try_into().unwrap());
+
+    struct ChunkVerifySummary {
+        frame_count: usize,
+        stop_count: usize,
+        first_stop_rel: Option<usize>,
+        has_full_packet: bool,
+        file_info_first: Option<(usize, u64)>,
+        spawn_groups: Vec<(usize, u64)>,
+        last_cmd: Option<u32>,
+        sendtables_flat: Option<Vec<u8>>,
+        checked: usize,
+        identical: usize,
+        evs: Vec<(i32, Vec<u8>)>,
+    }
+
+    let mut chunk_bases = Vec::with_capacity(out.chunks.len());
+    let mut off = 16u64;
+    for c in &out.chunks {
+        chunk_bases.push(off);
+        off += c.len() as u64;
+    }
+
+    let verify_one_chunk = |(chunk_idx, chunk): (usize, &Vec<u8>)| -> Result<ChunkVerifySummary> {
+        let base_off = chunk_bases[chunk_idx];
+        let frames = crate::frame::scan_chunk(chunk)?;
+        let mut decoder = snap::raw::Decoder::new();
+        let mut dec_buf = Vec::new();
+        let mut payload_buf = Vec::new();
+        let mut rebuilt_buf = Vec::new();
+
+        let mut stop_count = 0usize;
+        let mut first_stop_rel = None;
+        let mut has_full_packet = false;
+        let mut file_info_first = None;
+        let mut spawn_groups = Vec::new();
+        let mut sendtables_flat = None;
+        let mut checked = 0usize;
+        let mut identical = 0usize;
+        let mut evs = Vec::new();
+
+        for f in &frames {
+            if f.cmd == crate::frame::CMD_STOP {
+                if first_stop_rel.is_none() {
+                    first_stop_rel = Some(f.index);
+                }
+                stop_count += 1;
+            } else if f.cmd == crate::frame::CMD_FILE_INFO && file_info_first.is_none() {
+                file_info_first = Some((f.index, base_off + f.frame_offset));
+            } else if f.cmd == crate::frame::CMD_SPAWN_GROUPS {
+                spawn_groups.push((f.index, base_off + f.frame_offset));
+            } else if f.cmd == crate::frame::CMD_SEND_TABLES && sendtables_flat.is_none() {
+                let raw = f.payload(chunk);
+                let dec: &[u8] = if f.compressed {
+                    let need = snap::raw::decompress_len(raw)?;
+                    if dec_buf.len() < need {
+                        dec_buf.resize(need, 0);
+                    }
+                    let n = decoder.decompress(raw, &mut dec_buf)?;
+                    &dec_buf[..n]
+                } else {
+                    raw
+                };
+                let packed = pb_one_bytes(dec, 1)?;
+                let mut pos = 0usize;
+                let n = read_varint(packed, &mut pos)? as usize;
+                let flat = &packed[pos..];
+                ensure!(flat.len() == n, "invalid flattened serializer length");
+                sendtables_flat = Some(flat.to_vec());
+            }
+
+            if f.cmd == CMD_FULL_PACKET {
+                has_full_packet = true;
+            }
+            if f.cmd == CMD_SIGNON_PACKET || f.cmd == CMD_PACKET || f.cmd == CMD_FULL_PACKET {
+                if let Some(matched) = verify_packet_frame_stream(
+                    f.cmd,
+                    f.tick(),
+                    f.compressed,
+                    f.payload(chunk),
+                    &mut decoder,
+                    &mut dec_buf,
+                    &mut payload_buf,
+                    &mut rebuilt_buf,
+                    &mut evs,
+                )? {
+                    checked += 1;
+                    identical += usize::from(matched);
+                }
+            }
+        }
+
+        Ok(ChunkVerifySummary {
+            frame_count: frames.len(),
+            stop_count,
+            first_stop_rel,
+            has_full_packet,
+            file_info_first,
+            spawn_groups,
+            last_cmd: frames.last().map(|f| f.cmd),
+            sendtables_flat,
+            checked,
+            identical,
+            evs,
+        })
+    };
+
+    let summaries: Vec<ChunkVerifySummary> = if crate::in_batch_worker() || out.chunks.len() <= 1 {
+        out.chunks
+            .iter()
+            .enumerate()
+            .map(verify_one_chunk)
+            .collect::<Result<Vec<_>>>()?
+    } else {
+        out.chunks
+            .par_iter()
+            .enumerate()
+            .map(verify_one_chunk)
+            .collect::<Result<Vec<_>>>()?
+    };
+
+    let mut total_frames = 0usize;
+    let mut stop_count = 0usize;
+    let mut stop_global: Option<usize> = None;
+    let mut file_info: Option<(usize, u64)> = None;
+    let mut spawn_groups_after_stop: Option<(usize, u64)> = None;
+    let mut last_cmd: Option<u32> = None;
+    let mut has_full_packet = false;
+    let mut sendtables_flat: Option<Vec<u8>> = None;
+    let mut checked = 0usize;
+    let mut identical = 0usize;
+    let mut new_events = Vec::with_capacity(orig_events.len());
+
+    for s in summaries {
+        if let Some(rel) = s.first_stop_rel {
+            if stop_global.is_none() {
+                stop_global = Some(total_frames + rel);
+            }
+        }
+        stop_count += s.stop_count;
+        has_full_packet |= s.has_full_packet;
+        if let Some((rel, off)) = s.file_info_first {
+            if file_info.is_none() {
+                file_info = Some((total_frames + rel, off));
+            }
+        }
+        if spawn_groups_after_stop.is_none() {
+            if let Some(stop_idx) = stop_global {
+                for &(rel, off) in &s.spawn_groups {
+                    if total_frames + rel >= stop_idx {
+                        spawn_groups_after_stop = Some((total_frames + rel, off));
+                        break;
+                    }
+                }
+            }
+        }
+        if let Some(lc) = s.last_cmd {
+            last_cmd = Some(lc);
+        }
+        if sendtables_flat.is_none() {
+            sendtables_flat = s.sendtables_flat;
+        }
+        checked += s.checked;
+        identical += s.identical;
+        new_events.extend(s.evs);
+        total_frames += s.frame_count;
+    }
+
+    ensure!(
+        file_info.map(|(_, o)| o) == Some(u64::from(hdr_file_info_offset)),
+        "structural check failed [header bytes 8..12 point at DEM_FileInfo]"
+    );
+    ensure!(
+        spawn_groups_after_stop.map(|(_, o)| o) == Some(u64::from(hdr_spawn_groups_offset)),
+        "structural check failed [header bytes 12..16 point at post-stop DEM_SpawnGroups]"
+    );
+    ensure!(
+        stop_count == 1,
+        "structural check failed [exactly one DEM_Stop]: found {stop_count}"
+    );
+    ensure!(
+        last_cmd == Some(crate::frame::CMD_FILE_INFO),
+        "structural check failed [DEM_FileInfo is the last frame]"
+    );
+    let stop_before_trailer = match (stop_global, spawn_groups_after_stop, file_info) {
+        (Some(s), Some((sg, _)), Some((fi, _))) => s < sg && sg < fi,
+        (Some(s), None, Some((fi, _))) => s < fi,
+        _ => false,
+    };
+    ensure!(
+        stop_before_trailer,
+        "structural check failed [order is DEM_Stop -> DEM_SpawnGroups -> DEM_FileInfo]"
+    );
+    ensure!(
+        has_full_packet,
+        "structural check failed [at least one DEM_FullPacket checkpoint]"
+    );
+    ensure!(
+        identical == checked && checked > 0,
+        "packet roundtrip mismatch: {identical}/{checked} identical"
+    );
+    ensure!(new_events == *orig_events, "candidate altered source game events");
+    let flat = sendtables_flat.context("missing DEM_SendTables")?;
+    validate_light_probes_flat(&flat)?;
+    Ok((total_frames, checked))
+}
+
 // ============================================================================
 // Public Single-Demo & Batch Upgrade Entry Points
 // ============================================================================
+
+#[derive(Clone, Debug)]
+pub struct UpgradeProgress {
+    pub stage: &'static str,
+    pub step: usize,
+    pub total_steps: usize,
+    pub elapsed_sec: f64,
+}
+
+#[derive(Clone, Debug)]
+pub struct UpgradedDemoMeta {
+    pub source: FilePin,
+    pub source_protocol: u32,
+    pub source_build: Option<u32>,
+    pub map_name: String,
+    pub preserved_events: usize,
+    pub mode: String,
+    pub stages: Option<StageTimings>,
+    pub verification_frames: usize,
+    pub verification_packets_checked: usize,
+    pub output: Option<FilePin>,
+    pub output_bytes_len: u64,
+}
 
 pub struct UpgradedDemoData {
     pub source_protocol: u32,
@@ -2486,7 +2752,6 @@ fn apply_stage1_transforms(
     } else {
         demo.len() + 4096
     };
-    drop(frames);
 
     let mut framed_flat = encode_varint(flat.len() as u64);
     framed_flat.extend_from_slice(flat);
@@ -2543,40 +2808,64 @@ fn apply_stage1_transforms(
         Ok(w.finish())
     };
 
-    let out = rewrite_frames_with_capacity(demo, out_capacity, |frame| {
+    let mut snap_dec = snap::raw::Decoder::new();
+    let mut dec_buf = Vec::new();
+    let mut work_buf = Vec::new();
+    let mut snap_enc = snap::raw::Encoder::new();
+    let mut snap_enc_buf = Vec::new();
+
+    let out = rewrite_parsed_frames_with_capacity(demo, &frames, out_capacity, |frame| {
         let kind = frame.kind();
         match kind {
             CMD_ANIMATION_DATA | CMD_ANIMATION_HEADER if strip_animation => {
                 Ok(Some(Vec::new()))
             }
             1 => {
-                let dec = frame.decoded_payload()?;
-                let updated = pb_edit_varint(&dec, 2, |_| Ok(u64::from(target_proto)))?;
+                let dec = frame.decoded_payload_into(&mut snap_dec, &mut dec_buf)?;
+                let updated = pb_edit_varint(dec, 2, |_| Ok(u64::from(target_proto)))?;
                 seen_header += 1;
-                Ok(Some(encode_frame(frame.cmd_raw, frame.tick_raw, &updated)?))
+                Ok(Some(encode_frame_with(
+                    frame.cmd_raw,
+                    frame.tick_raw,
+                    &updated,
+                    &mut snap_enc,
+                    &mut snap_enc_buf,
+                )?))
             }
             4 => {
-                let dec = frame.decoded_payload()?;
-                let updated = pb_edit_bytes(&dec, 1, |_| Ok(framed_flat.clone()))?;
+                let dec = frame.decoded_payload_into(&mut snap_dec, &mut dec_buf)?;
+                let updated = pb_edit_bytes(dec, 1, |_| Ok(framed_flat.clone()))?;
                 seen_sendtable += 1;
-                Ok(Some(encode_frame(frame.cmd_raw, frame.tick_raw, &updated)?))
+                Ok(Some(encode_frame_with(
+                    frame.cmd_raw,
+                    frame.tick_raw,
+                    &updated,
+                    &mut snap_enc,
+                    &mut snap_enc_buf,
+                )?))
             }
             6 => {
                 if frame.ordinal != init_ordinal {
                     return Ok(None);
                 }
                 saw_init = true;
-                let dec = frame.decoded_payload()?;
-                let cur_st = patch_string_tables_append_anim(&dec, control_anim)?;
-                if cur_st == dec {
+                let dec = frame.decoded_payload_into(&mut snap_dec, &mut dec_buf)?;
+                let cur_st = patch_string_tables_append_anim(dec, control_anim)?;
+                if cur_st.as_slice() == dec {
                     Ok(None)
                 } else {
-                    Ok(Some(encode_frame(frame.cmd_raw, frame.tick_raw, &cur_st)?))
+                    Ok(Some(encode_frame_with(
+                        frame.cmd_raw,
+                        frame.tick_raw,
+                        &cur_st,
+                        &mut snap_enc,
+                        &mut snap_enc_buf,
+                    )?))
                 }
             }
             8 => {
-                let dec = frame.decoded_payload()?;
-                let Some(stream) = pb_opt_bytes(&dec, 3)? else {
+                let dec = frame.decoded_payload_into(&mut snap_dec, &mut dec_buf)?;
+                let Some(stream) = pb_opt_bytes(dec, 3)? else {
                     return Ok(None);
                 };
                 let parsed = read_net_messages_with_spans(stream)?;
@@ -2643,40 +2932,61 @@ fn apply_stage1_transforms(
                     copy_bits_range(&mut w, stream, cursor, total_bits);
                 }
                 let new_stream = w.finish();
-                let updated = pb_edit_bytes(&dec, 3, |_| Ok(new_stream.clone()))?;
-                Ok(Some(encode_frame(frame.cmd_raw, frame.tick_raw, &updated)?))
+                let updated = pb_edit_bytes(dec, 3, |_| Ok(new_stream.clone()))?;
+                Ok(Some(encode_frame_with(
+                    frame.cmd_raw,
+                    frame.tick_raw,
+                    &updated,
+                    &mut snap_enc,
+                    &mut snap_enc_buf,
+                )?))
             }
             13 => {
-                let dec = frame.decoded_payload()?;
-                let mut cur_dec = dec.clone();
-                if control_anim.preclosed_additions > 0 && pb_opt_bytes(&cur_dec, 1)?.is_some() {
-                    cur_dec = pb_edit_bytes(&cur_dec, 1, |st| {
+                let dec = frame.decoded_payload_into(&mut snap_dec, &mut dec_buf)?;
+                let mut modified = false;
+                work_buf.clear();
+                if control_anim.preclosed_additions > 0 && pb_opt_bytes(dec, 1)?.is_some() {
+                    let edited = pb_edit_bytes(dec, 1, |st| {
                         patch_string_tables_append_anim(st, control_anim)
                     })?;
+                    if edited.as_slice() != dec {
+                        work_buf = edited;
+                        modified = true;
+                    }
                 }
-                if let Some(pkt) = pb_opt_bytes(&cur_dec, 2)? {
+                let si_src: &[u8] = if modified { &work_buf } else { dec };
+                if let Some(pkt) = pb_opt_bytes(si_src, 2)? {
                     if let Some(stream) = pb_opt_bytes(pkt, 3)? {
                         if read_net_messages_with_spans(stream)?
                             .iter()
                             .any(|m| m.msg_type == 40)
                         {
-                            cur_dec = pb_edit_bytes(&cur_dec, 2, |p| {
-                                pb_edit_bytes(p, 3, |s| {
-                                    edit_server_info_in_stream(s, &mut seen_protos)
-                                })
+                            let edited = pb_edit_bytes(si_src, 2, |p| {
+                                pb_edit_bytes(p, 3, |s| edit_server_info_in_stream(s, &mut seen_protos))
                             })?;
+                            if edited.as_slice() != si_src {
+                                work_buf = edited;
+                                modified = true;
+                            }
                         }
                     }
                 }
-                if cur_dec == dec {
+                if !modified {
                     Ok(None)
                 } else {
-                    Ok(Some(encode_frame(frame.cmd_raw, frame.tick_raw, &cur_dec)?))
+                    Ok(Some(encode_frame_with(
+                        frame.cmd_raw,
+                        frame.tick_raw,
+                        &work_buf,
+                        &mut snap_enc,
+                        &mut snap_enc_buf,
+                    )?))
                 }
             }
             _ => Ok(None),
         }
     })?;
+    drop(frames);
 
     let out = if seen_protos.is_empty() {
         rewrite_frames(&out, |frame| {
@@ -2768,9 +3078,251 @@ fn write_output_atomic(path: &Path, bytes: &[u8]) -> Result<()> {
     Ok(())
 }
 
+fn sha256_upper_chunks(header: &[u8; 16], chunks: &[Vec<u8>]) -> String {
+    const HEX: &[u8; 16] = b"0123456789ABCDEF";
+    let mut hasher = ring::digest::Context::new(&ring::digest::SHA256);
+    hasher.update(header);
+    for chunk in chunks {
+        hasher.update(chunk);
+    }
+    let digest = hasher.finish();
+    let mut out = String::with_capacity(64);
+    for &b in digest.as_ref() {
+        out.push(HEX[(b >> 4) as usize] as char);
+        out.push(HEX[(b & 0x0F) as usize] as char);
+    }
+    out
+}
+
+fn write_chunks_temp_and_verify(
+    path: &Path,
+    out: &Stage6ChunkedOutput,
+    orig_events: &[(i32, Vec<u8>)],
+    compute_sha: bool,
+) -> Result<(String, usize, usize)> {
+    const HEX: &[u8; 16] = b"0123456789ABCDEF";
+    let parent = path
+        .parent()
+        .filter(|parent| !parent.as_os_str().is_empty())
+        .unwrap_or_else(|| Path::new("."));
+    fs::create_dir_all(parent)?;
+    let pending = tempfile::NamedTempFile::new_in(parent)
+        .with_context(|| format!("create temporary output in {}", parent.display()))?;
+    let _ = pending.as_file().set_len(out.total_len as u64);
+
+    let (write_res, verify_res) = crate::maybe_join(
+        || -> Result<String> {
+            let mut writer = BufWriter::with_capacity(4 * 1024 * 1024, pending.as_file());
+            let mut hasher = compute_sha.then(|| ring::digest::Context::new(&ring::digest::SHA256));
+            writer
+                .write_all(&out.header)
+                .with_context(|| format!("write temporary header for {}", path.display()))?;
+            if let Some(ref mut h) = hasher {
+                h.update(&out.header);
+            }
+            for chunk in &out.chunks {
+                writer
+                    .write_all(chunk)
+                    .with_context(|| format!("write temporary output for {}", path.display()))?;
+                if let Some(ref mut h) = hasher {
+                    h.update(chunk);
+                }
+            }
+            writer
+                .flush()
+                .with_context(|| format!("flush temporary output for {}", path.display()))?;
+            drop(writer);
+            if let Some(h) = hasher {
+                let digest = h.finish();
+                let mut hex = String::with_capacity(64);
+                for &b in digest.as_ref() {
+                    hex.push(HEX[(b >> 4) as usize] as char);
+                    hex.push(HEX[(b & 0x0F) as usize] as char);
+                }
+                Ok(hex)
+            } else {
+                Ok(String::new())
+            }
+        },
+        || verify_candidate_chunks_inproc(out, orig_events),
+    );
+    let out_sha = write_res?;
+    let (frames_n, pkts_n) = verify_res?;
+    pending
+        .persist(path)
+        .with_context(|| format!("commit {}", path.display()))?;
+    Ok((out_sha, frames_n, pkts_n))
+}
+
+struct UpgradedDemoChunked {
+    source_protocol: u32,
+    source_build: Option<u32>,
+    map_name: String,
+    preserved_events: usize,
+    orig_events: Vec<(i32, Vec<u8>)>,
+    mode: String,
+    stages: StageTimings,
+    output: Stage6ChunkedOutput,
+}
+
 /// Convert and verify an input without writing a receipt or computing file hashes.
 pub fn upgrade_demo_bytes(src_bytes: &[u8], ctx: &UpgraderContext) -> Result<UpgradedDemoData> {
-    Ok(upgrade_demo_slice(src_bytes, ctx, false)?.1)
+    upgrade_demo_bytes_with_progress(src_bytes, ctx, |_| {})
+}
+
+/// Convert and verify an input in memory while emitting stage progress updates.
+pub fn upgrade_demo_bytes_with_progress<F>(
+    src_bytes: &[u8],
+    ctx: &UpgraderContext,
+    on_progress: F,
+) -> Result<UpgradedDemoData>
+where
+    F: Fn(&UpgradeProgress) + Sync,
+{
+    Ok(upgrade_demo_slice_with_progress(src_bytes, ctx, false, &on_progress)?.1)
+}
+
+/// Upgrade a demo file on disk directly via streamed chunk writes overlapped with verification,
+/// dropping the source mapping before committing the temporary file.
+pub fn upgrade_demo_to_path_with_progress<F>(
+    source_path: &Path,
+    out_path: &Path,
+    ctx: &UpgraderContext,
+    audit_only: bool,
+    compute_hashes: bool,
+    on_progress: F,
+) -> Result<UpgradedDemoMeta>
+where
+    F: Fn(&UpgradeProgress) + Sync,
+{
+    let t_start = Instant::now();
+    let emit_progress = |stage: &'static str, step: usize| {
+        on_progress(&UpgradeProgress {
+            stage,
+            step,
+            total_steps: 6,
+            elapsed_sec: t_start.elapsed().as_secs_f64(),
+        });
+    };
+
+    let src_bytes = SourceBytes::open(source_path)?;
+    let src_len = src_bytes.len();
+    let hdr = read_demo_header(&src_bytes)?;
+    ensure!(
+        hdr.network_protocol >= MIN_PRE_AG2_PROTOCOL,
+        "unsupported source protocol {}",
+        hdr.network_protocol
+    );
+
+    if hdr.network_protocol >= AG2_PROTOCOL_CUTOFF {
+        let (src_sha, orig_events) = if compute_hashes {
+            crate::maybe_join(|| sha256_upper(&src_bytes), || event_rows(&src_bytes))
+        } else {
+            (String::new(), event_rows(&src_bytes))
+        };
+        let orig_events = orig_events?;
+        let preserved_events = orig_events.len();
+        let (frames_n, pkts_n) = verify_candidate_inproc(&src_bytes, &orig_events)?;
+        emit_progress("stage7_verify_and_write", 6);
+        let out_sha = if audit_only {
+            src_sha.clone()
+        } else {
+            let owned = src_bytes.to_vec();
+            drop(src_bytes);
+            if compute_hashes {
+                let (w_res, sha) = crate::maybe_join(
+                    || -> Result<()> {
+                        if let Some(parent) = out_path.parent().filter(|p| !p.as_os_str().is_empty()) {
+                            fs::create_dir_all(parent)?;
+                        }
+                        write_output_atomic(out_path, &owned)
+                    },
+                    || sha256_upper(&owned),
+                );
+                w_res?;
+                sha
+            } else {
+                if let Some(parent) = out_path.parent().filter(|p| !p.as_os_str().is_empty()) {
+                    fs::create_dir_all(parent)?;
+                }
+                write_output_atomic(out_path, &owned)?;
+                String::new()
+            }
+        };
+        return Ok(UpgradedDemoMeta {
+            source: FilePin {
+                path: source_path.display().to_string(),
+                bytes: src_len,
+                sha256: src_sha,
+            },
+            source_protocol: hdr.network_protocol,
+            source_build: hdr.build_number,
+            map_name: hdr.map_name,
+            preserved_events,
+            mode: "ag2_native_passthrough".to_owned(),
+            stages: None,
+            verification_frames: frames_n,
+            verification_packets_checked: pkts_n,
+            output: Some(FilePin {
+                path: out_path.display().to_string(),
+                bytes: src_len,
+                sha256: out_sha,
+            }),
+            output_bytes_len: src_len as u64,
+        });
+    }
+
+    let (src_sha, mut chunked) =
+        upgrade_demo_chunked_core(&src_bytes, &hdr, ctx, compute_hashes, t_start, &on_progress)?;
+    drop(src_bytes);
+
+    let out_len = chunked.output.total_len;
+    let t_ver = Instant::now();
+    let (out_sha, frames_n, pkts_n) = if audit_only {
+        if compute_hashes {
+            let (sha, ver_res) = crate::maybe_join(
+                || sha256_upper_chunks(&chunked.output.header, &chunked.output.chunks),
+                || verify_candidate_chunks_inproc(&chunked.output, &chunked.orig_events),
+            );
+            let (frames_n, pkts_n) = ver_res?;
+            (sha, frames_n, pkts_n)
+        } else {
+            let (frames_n, pkts_n) =
+                verify_candidate_chunks_inproc(&chunked.output, &chunked.orig_events)?;
+            (String::new(), frames_n, pkts_n)
+        }
+    } else {
+        write_chunks_temp_and_verify(
+            out_path,
+            &chunked.output,
+            &chunked.orig_events,
+            compute_hashes,
+        )?
+    };
+    chunked.stages.verify_sec = (t_ver.elapsed().as_secs_f64() * 100.0).round() / 100.0;
+    emit_progress("stage7_verify_and_write", 6);
+
+    Ok(UpgradedDemoMeta {
+        source: FilePin {
+            path: source_path.display().to_string(),
+            bytes: src_len,
+            sha256: src_sha,
+        },
+        source_protocol: chunked.source_protocol,
+        source_build: chunked.source_build,
+        map_name: chunked.map_name,
+        preserved_events: chunked.preserved_events,
+        mode: chunked.mode,
+        stages: Some(chunked.stages),
+        verification_frames: frames_n,
+        verification_packets_checked: pkts_n,
+        output: Some(FilePin {
+            path: out_path.display().to_string(),
+            bytes: out_len,
+            sha256: out_sha,
+        }),
+        output_bytes_len: out_len as u64,
+    })
 }
 
 fn upgrade_demo_bytes_owning(
@@ -2808,14 +3360,19 @@ fn upgrade_demo_bytes_owning(
             },
         ));
     }
-    upgrade_demo_slice(&src_bytes, ctx, compute_src_sha)
+    upgrade_demo_slice_with_progress(&src_bytes, ctx, compute_src_sha, &|_| {})
 }
 
-fn upgrade_demo_slice(
+fn upgrade_demo_slice_with_progress<F>(
     src_bytes: &[u8],
     ctx: &UpgraderContext,
     compute_src_sha: bool,
-) -> Result<(String, UpgradedDemoData)> {
+    on_progress: &F,
+) -> Result<(String, UpgradedDemoData)>
+where
+    F: Fn(&UpgradeProgress) + Sync,
+{
+    let t_start = Instant::now();
     let hdr = read_demo_header(src_bytes)?;
     ensure!(
         hdr.network_protocol >= MIN_PRE_AG2_PROTOCOL,
@@ -2831,6 +3388,12 @@ fn upgrade_demo_slice(
         let orig_events = orig_events?;
         let preserved_events = orig_events.len();
         let (frames_n, pkts_n) = verify_candidate_inproc(src_bytes, &orig_events)?;
+        on_progress(&UpgradeProgress {
+            stage: "stage7_verify_and_write",
+            step: 6,
+            total_steps: 6,
+            elapsed_sec: t_start.elapsed().as_secs_f64(),
+        });
         return Ok((
             src_sha,
             UpgradedDemoData {
@@ -2846,6 +3409,54 @@ fn upgrade_demo_slice(
             },
         ));
     }
+
+    let (src_sha, mut chunked) =
+        upgrade_demo_chunked_core(src_bytes, &hdr, ctx, compute_src_sha, t_start, on_progress)?;
+    let t_ver = Instant::now();
+    let (frames_n, pkts_n) = verify_candidate_chunks_inproc(&chunked.output, &chunked.orig_events)?;
+    let output_bytes = chunked.output.into_bytes();
+    chunked.stages.verify_sec = (t_ver.elapsed().as_secs_f64() * 100.0).round() / 100.0;
+    on_progress(&UpgradeProgress {
+        stage: "stage7_verify_and_write",
+        step: 6,
+        total_steps: 6,
+        elapsed_sec: t_start.elapsed().as_secs_f64(),
+    });
+    Ok((
+        src_sha,
+        UpgradedDemoData {
+            source_protocol: chunked.source_protocol,
+            source_build: chunked.source_build,
+            map_name: chunked.map_name,
+            preserved_events: chunked.preserved_events,
+            mode: chunked.mode,
+            stages: Some(chunked.stages),
+            verification_frames: frames_n,
+            verification_packets_checked: pkts_n,
+            output_bytes,
+        },
+    ))
+}
+
+fn upgrade_demo_chunked_core<F>(
+    src_bytes: &[u8],
+    hdr: &crate::upgrader::wire::DemoHeaderInfo,
+    ctx: &UpgraderContext,
+    compute_src_sha: bool,
+    t_start: Instant,
+    on_progress: &F,
+) -> Result<(String, UpgradedDemoChunked)>
+where
+    F: Fn(&UpgradeProgress) + Sync,
+{
+    let emit_progress = |stage: &'static str, step: usize| {
+        on_progress(&UpgradeProgress {
+            stage,
+            step,
+            total_steps: 6,
+            elapsed_sec: t_start.elapsed().as_secs_f64(),
+        });
+    };
 
     struct Stages1To5Output {
         orig_events: Vec<(i32, Vec<u8>)>,
@@ -2942,6 +3553,7 @@ fn upgrade_demo_slice(
         )?;
         drop(working);
         let base_sec = (t1.elapsed().as_secs_f64() * 100.0).round() / 100.0;
+        emit_progress("stage1_base", 1);
 
         // Single index + overlapped schema-only BoundaryBuilder / manifest / AG2 cache + unified receiver scan.
         let t2 = Instant::now();
@@ -3014,6 +3626,7 @@ fn upgrade_demo_slice(
             None => std::mem::take(&mut scan.raw_game_events),
         };
         let scan_elapsed = t2.elapsed();
+        emit_progress("stage2_unified_scan", 2);
 
         // Stage 3: Agent models + Phase2 weapons + Nuke windows planning (manifest rewrites deferred into Stage 6)
         let t3 = Instant::now();
@@ -3088,6 +3701,7 @@ fn upgrade_demo_slice(
             hdr.network_protocol,
         )?;
         let body_and_aim_sec = (t4.elapsed().as_secs_f64() * 100.0).round() / 100.0;
+        emit_progress("stage3_4_body_and_aim", 3);
 
         let primary_manifest_sha = registered
             .values()
@@ -3149,6 +3763,7 @@ fn upgrade_demo_slice(
             },
         )?;
         let render_gate_sec = (t5.elapsed().as_secs_f64() * 100.0).round() / 100.0;
+        emit_progress("stage5_render_gate", 4);
 
         Ok(Stages1To5Output {
             orig_events,
@@ -3201,7 +3816,7 @@ fn upgrade_demo_slice(
         assets_sec,
         body_and_aim_sec,
         render_gate_sec,
-        mut cur,
+        cur,
         cur_idx,
         cur_builder,
         stage1_weapon_classes,
@@ -3306,7 +3921,7 @@ fn upgrade_demo_slice(
 
     let expected_c = all_creates.len();
     let expected_o = all_ordinaries.len();
-    let (next, applied_c, applied_o) = {
+    let (chunked_out, applied_c, applied_o) = {
         let baseline_remap_fn = |cid: u32, baseline: &[u8]| {
             crate::boundary::remap_baseline_models_with_builder(
                 &cur_builder,
@@ -3348,7 +3963,7 @@ fn upgrade_demo_slice(
             hooks.frame_patcher = Some(&frame_patcher_fn);
         }
 
-        apply_scheduled_entity_writes_stage6_with_builder(
+        apply_scheduled_entity_writes_stage6_chunked_with_builder(
             &cur,
             &cur_idx,
             &cur_builder,
@@ -3366,24 +3981,22 @@ fn upgrade_demo_slice(
     };
     drop(cur_builder);
     drop(cur_idx);
+    drop(cur);
     ensure!(applied_c == expected_c, "unified create write count mismatch");
     ensure!(applied_o == expected_o, "unified ordinary write count mismatch");
-    cur = next;
     let weapon_bodygroups_sec = (t6.elapsed().as_secs_f64() * 100.0).round() / 100.0;
-
-    let t_ver = Instant::now();
-    let (frames_n, pkts_n) = verify_candidate_inproc(&cur, &orig_events)?;
-    let verify_sec = (t_ver.elapsed().as_secs_f64() * 100.0).round() / 100.0;
+    emit_progress("stage6_write_and_apply", 5);
 
     Ok((
         src_sha,
-        UpgradedDemoData {
+        UpgradedDemoChunked {
             source_protocol: hdr.network_protocol,
             source_build: hdr.build_number,
-            map_name: hdr.map_name,
+            map_name: hdr.map_name.clone(),
             preserved_events,
+            orig_events,
             mode: "rust_self_contained_v1".to_owned(),
-            stages: Some(StageTimings {
+            stages: StageTimings {
                 base_sec,
                 weapon_timing_sec,
                 weapon_timing_mode: "weapon_idle_safety_v1".to_owned(),
@@ -3395,11 +4008,9 @@ fn upgrade_demo_slice(
                 render_gate_mode: rg_mode,
                 render_gate_error: rg_err,
                 weapon_bodygroups_sec,
-                verify_sec,
-            }),
-            verification_frames: frames_n,
-            verification_packets_checked: pkts_n,
-            output_bytes: cur,
+                verify_sec: 0.0,
+            },
+            output: chunked_out,
         },
     ))
 }
@@ -3422,21 +4033,14 @@ pub fn upgrade_clip_in_place(path: &Path, ctx: &UpgraderContext) -> Result<InPla
             .len();
         return Ok(InPlaceUpgradeOutcome::AlreadyCurrent { protocol, bytes });
     }
-    let (_, upgraded) = {
-        let src_bytes = SourceBytes::open(path)?;
-        upgrade_demo_slice(&src_bytes, ctx, false)?
-    };
-    let (write_res, sha256) = crate::maybe_join(
-        || write_output_atomic(path, &upgraded.output_bytes),
-        || sha256_upper(&upgraded.output_bytes),
-    );
-    write_res?;
+    let meta = upgrade_demo_to_path_with_progress(path, path, ctx, false, true, |_| {})?;
+    let output_sha = meta.output.map(|o| o.sha256).unwrap_or_default();
     Ok(InPlaceUpgradeOutcome::Upgraded {
-        source_protocol: upgraded.source_protocol,
+        source_protocol: meta.source_protocol,
         target_protocol: TARGET_PROTOCOL,
-        map_name: upgraded.map_name,
-        output_bytes: upgraded.output_bytes.len() as u64,
-        sha256,
+        map_name: meta.map_name,
+        output_bytes: meta.output_bytes_len,
+        sha256: output_sha,
         elapsed_sec: (t0.elapsed().as_secs_f64() * 100.0).round() / 100.0,
     })
 }
@@ -3448,8 +4052,8 @@ pub fn upgrade_single(
     config: &UpgradeConfig,
 ) -> UpgradeReceipt {
     let t_total = Instant::now();
-    let src_bytes = match SourceBytes::open(source_path) {
-        Ok(b) => b,
+    let src_meta = match fs::metadata(source_path) {
+        Ok(m) => m,
         Err(e) => {
             return UpgradeReceipt {
                 schema: RECEIPT_SCHEMA,
@@ -3474,85 +4078,47 @@ pub fn upgrade_single(
             };
         }
     };
-
-    let hdr_info = read_demo_header(&src_bytes).ok();
+    let src_len = src_meta.len() as usize;
+    let hdr_info = fs::File::open(source_path)
+        .ok()
+        .and_then(|mut f| {
+            use std::io::Read;
+            let mut prefix = vec![0u8; src_len.min(1024 * 1024)];
+            let n = f.read(&mut prefix).ok()?;
+            prefix.truncate(n);
+            read_demo_header(&prefix).ok()
+        });
     let hdr_proto = hdr_info.as_ref().map_or(0, |h| h.network_protocol);
     let hdr_build = hdr_info.as_ref().and_then(|h| h.build_number);
     let hdr_map = hdr_info.as_ref().map_or_else(String::new, |h| h.map_name.clone());
-    let src_len = src_bytes.len();
     let receipt_path = out_dir.join("upgrade-receipt.json");
+    let cand_path = out_dir.join("candidate.dem");
 
-    let res = upgrade_demo_slice(&src_bytes, ctx, !config.skip_hash);
-    drop(src_bytes);
-
-    let receipt = match res {
-        Ok((src_sha, up)) => {
-            let src_pin = FilePin {
-                path: source_path.display().to_string(),
-                bytes: src_len,
-                sha256: src_sha,
-            };
-            let write_and_hash = || -> Result<UpgradeReceipt> {
-                fs::create_dir_all(out_dir)?;
-                let cand_path = out_dir.join("candidate.dem");
-                let write_atomic = || write_output_atomic(&cand_path, &up.output_bytes);
-                let (write_res, out_sha) = if config.audit_only {
-                    let h = if config.skip_hash {
-                        String::new()
-                    } else {
-                        sha256_upper(&up.output_bytes)
-                    };
-                    (Ok(()), h)
-                } else if config.skip_hash {
-                    (write_atomic(), String::new())
-                } else {
-                    crate::maybe_join(write_atomic, || sha256_upper(&up.output_bytes))
-                };
-                write_res?;
-                let out_pin = FilePin {
-                    path: cand_path.display().to_string(),
-                    bytes: up.output_bytes.len(),
-                    sha256: out_sha,
-                };
-                Ok(UpgradeReceipt {
-                    schema: RECEIPT_SCHEMA,
-                    source: src_pin.clone(),
-                    source_protocol: up.source_protocol,
-                    source_build: up.source_build,
-                    map_name: up.map_name,
-                    preserved_events: up.preserved_events,
-                    mode: up.mode,
-                    stages: up.stages,
-                    verification_frames: Some(up.verification_frames),
-                    verification_packets_checked: Some(up.verification_packets_checked),
-                    output: Some(out_pin),
-                    audit_only: config.audit_only,
-                    elapsed_total_sec: (t_total.elapsed().as_secs_f64() * 100.0).round() / 100.0,
-                    status: "OFFLINE_VERIFIED_V1".to_owned(),
-                    error: None,
-                })
-            };
-            match write_and_hash() {
-                Ok(r) => r,
-                Err(e) => UpgradeReceipt {
-                    schema: RECEIPT_SCHEMA,
-                    source: src_pin,
-                    source_protocol: hdr_proto,
-                    source_build: hdr_build,
-                    map_name: hdr_map,
-                    preserved_events: 0,
-                    mode: "rust_self_contained_v1".to_owned(),
-                    stages: None,
-                    verification_frames: None,
-                    verification_packets_checked: None,
-                    output: None,
-                    audit_only: config.audit_only,
-                    elapsed_total_sec: (t_total.elapsed().as_secs_f64() * 100.0).round() / 100.0,
-                    status: "FAILED".to_owned(),
-                    error: Some(format!("{e:#}")),
-                },
-            }
-        }
+    let receipt = match upgrade_demo_to_path_with_progress(
+        source_path,
+        &cand_path,
+        ctx,
+        config.audit_only,
+        !config.skip_hash,
+        |_| {},
+    ) {
+        Ok(meta) => UpgradeReceipt {
+            schema: RECEIPT_SCHEMA,
+            source: meta.source,
+            source_protocol: meta.source_protocol,
+            source_build: meta.source_build,
+            map_name: meta.map_name,
+            preserved_events: meta.preserved_events,
+            mode: meta.mode,
+            stages: meta.stages,
+            verification_frames: Some(meta.verification_frames),
+            verification_packets_checked: Some(meta.verification_packets_checked),
+            output: meta.output,
+            audit_only: config.audit_only,
+            elapsed_total_sec: (t_total.elapsed().as_secs_f64() * 100.0).round() / 100.0,
+            status: "OFFLINE_VERIFIED_V1".to_owned(),
+            error: None,
+        },
         Err(e) => UpgradeReceipt {
             schema: RECEIPT_SCHEMA,
             source: FilePin {
@@ -3813,6 +4379,7 @@ where
 #[cfg(test)]
 mod pass4_tests {
     use super::*;
+    use crate::upgrader::wire::rewrite_frames_with_capacity;
     use crate::apply_scheduled_entity_writes_combined_with_opts;
     use crate::boundary::{
         entity_events, scan_unified_upgrader_data, EntityFieldAuditQuery, ScheduledFieldWrite,

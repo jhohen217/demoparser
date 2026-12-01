@@ -542,8 +542,70 @@ pub fn apply_scheduled_entity_writes_combined_with_builder(
 
 /// Fused Stage 6 single-pass rewriter combining scheduled entity writes, entity class drops,
 /// `GE_FireBullets` patches, pre-`NET_TICK` message injection, and manifest/baseline/userinfo frame patches.
+pub struct Stage6ChunkedOutput {
+    pub header: [u8; 16],
+    pub chunks: Vec<Vec<u8>>,
+    pub total_len: usize,
+}
+
+impl Stage6ChunkedOutput {
+    pub fn into_bytes(self) -> Vec<u8> {
+        let Self {
+            header,
+            chunks,
+            total_len,
+        } = self;
+        if !in_batch_worker() && total_len >= 1_000_000 && chunks.len() > 1 {
+            use rayon::prelude::*;
+            let mut buf: Vec<u8> = Vec::with_capacity(total_len);
+            {
+                let spare = &mut buf.spare_capacity_mut()[..total_len];
+                // SAFETY: `spare.len() == total_len >= 16` and `header.len() == 16`.
+                unsafe {
+                    std::ptr::copy_nonoverlapping(
+                        header.as_ptr(),
+                        spare.as_mut_ptr().cast::<u8>(),
+                        16,
+                    );
+                }
+                let mut tail = &mut spare[16..];
+                let mut jobs = Vec::with_capacity(chunks.len());
+                for c_bytes in chunks {
+                    let len = c_bytes.len();
+                    let (dst, rest) = tail.split_at_mut(len);
+                    tail = rest;
+                    jobs.push((dst, c_bytes));
+                }
+                debug_assert!(tail.is_empty());
+                jobs.into_par_iter().for_each(|(dst, src)| {
+                    debug_assert_eq!(dst.len(), src.len());
+                    // SAFETY: `dst` and `src` have equal length and disjoint memory.
+                    unsafe {
+                        std::ptr::copy_nonoverlapping(
+                            src.as_ptr(),
+                            dst.as_mut_ptr().cast::<u8>(),
+                            src.len(),
+                        );
+                    }
+                });
+            }
+            // SAFETY: header `[0..16]` and every chunk slice summing to `total_len - 16` have been written.
+            unsafe {
+                buf.set_len(total_len);
+            }
+            return buf;
+        }
+        let mut buf = Vec::with_capacity(total_len);
+        buf.extend_from_slice(&header);
+        for c_bytes in chunks {
+            buf.extend_from_slice(&c_bytes);
+        }
+        buf
+    }
+}
+
 #[allow(clippy::too_many_arguments)]
-pub fn apply_scheduled_entity_writes_stage6_with_builder(
+pub fn apply_scheduled_entity_writes_stage6_chunked_with_builder(
     demo: &[u8],
     idx: &index::DemoIndex,
     builder: &boundary::BoundaryBuilder,
@@ -552,18 +614,25 @@ pub fn apply_scheduled_entity_writes_stage6_with_builder(
     opts: ScheduledWriteOptions,
     precomputed_events: Option<&[boundary::EntityEvent]>,
     hooks: &Stage6FrameHooks<'_>,
-) -> anyhow::Result<(Vec<u8>, usize, usize)> {
+) -> anyhow::Result<(Stage6ChunkedOutput, usize, usize)> {
     use anyhow::ensure;
     let create_count = create_writes.len();
     let ordinary_count = ordinary_writes.len();
-    if create_count == 0 && ordinary_count == 0 && !hooks.has_any_work() && !opts.compress_all_uncompressed {
-        return Ok((demo.to_vec(), 0, 0));
-    }
-    if create_count > 0 {
-        validate_scheduled_writes_group(&create_writes)?;
-    }
-    if ordinary_count > 0 {
-        validate_scheduled_writes_group(&ordinary_writes)?;
+    if create_count == 0
+        && ordinary_count == 0
+        && !hooks.has_any_work()
+        && !opts.compress_all_uncompressed
+    {
+        ensure!(demo.len() >= 16, "demo shorter than 16-byte header");
+        return Ok((
+            Stage6ChunkedOutput {
+                header: demo[..16].try_into().unwrap(),
+                chunks: vec![demo[16..].to_vec()],
+                total_len: demo.len(),
+            },
+            0,
+            0,
+        ));
     }
 
     let mut writes = Vec::with_capacity(create_count + ordinary_count);
@@ -572,6 +641,8 @@ pub fn apply_scheduled_entity_writes_stage6_with_builder(
     is_create.resize(create_count, true);
     writes.extend(ordinary_writes);
     is_create.resize(create_count + ordinary_count, false);
+
+    let keys = validate_and_sort_combined_keys(&writes, &is_create)?;
 
     let expected = writes.len();
     let edit = boundary::EntityEdit {
@@ -588,7 +659,7 @@ pub fn apply_scheduled_entity_writes_stage6_with_builder(
         ..Default::default()
     };
     let parallel_ev = precomputed_events;
-    let (out, stats) = rewrite_restore_entity_fields_stage6_with_builder(
+    let (out, stats) = rewrite_restore_entity_fields_stage6_chunked_core(
         demo,
         idx,
         builder,
@@ -599,6 +670,7 @@ pub fn apply_scheduled_entity_writes_stage6_with_builder(
         opts.parallel_single_clip,
         parallel_ev,
         hooks,
+        Some(keys),
     )?;
     ensure!(
         stats.scheduled_writes == expected,
@@ -611,6 +683,161 @@ pub fn apply_scheduled_entity_writes_stage6_with_builder(
         stats.identity_failures
     );
     Ok((out, create_count, ordinary_count))
+}
+
+#[allow(clippy::too_many_arguments)]
+pub fn apply_scheduled_entity_writes_stage6_with_builder(
+    demo: &[u8],
+    idx: &index::DemoIndex,
+    builder: &boundary::BoundaryBuilder,
+    create_writes: Vec<ScheduledFieldWrite>,
+    ordinary_writes: Vec<ScheduledFieldWrite>,
+    opts: ScheduledWriteOptions,
+    precomputed_events: Option<&[boundary::EntityEvent]>,
+    hooks: &Stage6FrameHooks<'_>,
+) -> anyhow::Result<(Vec<u8>, usize, usize)> {
+    let (chunked, create_count, ordinary_count) =
+        apply_scheduled_entity_writes_stage6_chunked_with_builder(
+            demo,
+            idx,
+            builder,
+            create_writes,
+            ordinary_writes,
+            opts,
+            precomputed_events,
+            hooks,
+        )?;
+    Ok((chunked.into_bytes(), create_count, ordinary_count))
+}
+
+fn validate_and_sort_combined_keys(
+    writes: &[ScheduledFieldWrite],
+    is_create: &[bool],
+) -> anyhow::Result<Vec<(i32, i32, u32)>> {
+    use anyhow::ensure;
+    use rayon::prelude::*;
+
+    ensure!(
+        writes.len() <= u32::MAX as usize,
+        "scheduled writes count exceeds u32::MAX"
+    );
+    if writes.is_empty() {
+        return Ok(Vec::new());
+    }
+    let check_bounds = |write: &ScheduledFieldWrite| -> anyhow::Result<()> {
+        ensure!(
+            (0..32768).contains(&write.entity_id),
+            "scheduled entity index is invalid"
+        );
+        ensure!(write.serial < (1 << 17), "scheduled serial exceeds 17 bits");
+        ensure!(
+            !write.field_path.is_empty() && write.field_path.len() <= 7,
+            "scheduled field path is empty"
+        );
+        Ok(())
+    };
+    let use_par = writes.len() >= 256 && !in_batch_worker();
+    let mut keys: Vec<(i32, i32, u32)> = if use_par {
+        writes.par_iter().try_for_each(check_bounds)?;
+        let mut k: Vec<(i32, i32, u32)> = writes
+            .par_iter()
+            .enumerate()
+            .map(|(i, w)| (w.tick, w.entity_id, i as u32))
+            .collect();
+        k.par_sort_unstable();
+        k
+    } else {
+        for w in writes {
+            check_bounds(w)?;
+        }
+        let mut k: Vec<(i32, i32, u32)> = writes
+            .iter()
+            .enumerate()
+            .map(|(i, w)| (w.tick, w.entity_id, i as u32))
+            .collect();
+        k.sort_unstable();
+        k
+    };
+
+    let mut group_starts = Vec::with_capacity(keys.len() / 8 + 2);
+    group_starts.push(0usize);
+    let mut prev = (keys[0].0, keys[0].1);
+    for (idx, &(t, e, _)) in keys.iter().enumerate().skip(1) {
+        if (t, e) != prev {
+            group_starts.push(idx);
+            prev = (t, e);
+        }
+    }
+    group_starts.push(keys.len());
+
+    let validate_sub = |items: &mut [(boundary::SmallPath, bool)],
+                        tick: i32,
+                        entity_id: i32|
+     -> anyhow::Result<()> {
+        if items.len() <= 1 {
+            return Ok(());
+        }
+        items.sort_unstable_by(|a, b| a.0.cmp(&b.0));
+        for k in 0..items.len() - 1 {
+            ensure!(
+                items[k].0 != items[k + 1].0,
+                "duplicate scheduled field write at tick {} entity {} path {:?}",
+                tick,
+                entity_id,
+                items[k].0.as_slice()
+            );
+            if items[k].1 && items[k + 1].0.as_slice().starts_with(items[k].0.as_slice()) {
+                anyhow::bail!(
+                    "scheduled byte vector overlaps another write at tick {} entity {} path {:?}",
+                    tick,
+                    entity_id,
+                    items[k].0.as_slice()
+                );
+            }
+        }
+        Ok(())
+    };
+
+    let validate_group = |start: usize, end: usize| -> anyhow::Result<()> {
+        if end - start <= 1 {
+            return Ok(());
+        }
+        let tick = keys[start].0;
+        let entity_id = keys[start].1;
+        let mut creates: smallvec::SmallVec<[(boundary::SmallPath, bool); 8]> =
+            smallvec::SmallVec::new();
+        let mut ordinaries: smallvec::SmallVec<[(boundary::SmallPath, bool); 16]> =
+            smallvec::SmallVec::new();
+        for &(_, _, orig_idx) in &keys[start..end] {
+            let idx = orig_idx as usize;
+            let w = &writes[idx];
+            let entry = (
+                w.field_path,
+                matches!(&w.value, ScheduledScalar::ByteVector(_)),
+            );
+            if is_create[idx] {
+                creates.push(entry);
+            } else {
+                ordinaries.push(entry);
+            }
+        }
+        validate_sub(&mut creates, tick, entity_id)?;
+        validate_sub(&mut ordinaries, tick, entity_id)?;
+        Ok(())
+    };
+
+    if use_par && group_starts.len() >= 128 {
+        group_starts
+            .par_windows(2)
+            .try_for_each(|w| validate_group(w[0], w[1]))?;
+    } else {
+        for w in group_starts.windows(2) {
+            validate_group(w[0], w[1])?;
+        }
+    }
+
+    let _ = &mut keys;
+    Ok(keys)
 }
 
 fn validate_scheduled_writes_group(writes: &[ScheduledFieldWrite]) -> anyhow::Result<()> {
@@ -1846,6 +2073,36 @@ fn rewrite_restore_entity_fields_stage6_with_builder(
     precomputed_events: Option<&[boundary::EntityEvent]>,
     hooks: &Stage6FrameHooks<'_>,
 ) -> anyhow::Result<(Vec<u8>, boundary::EntityEditStats)> {
+    let (chunked, stats) = rewrite_restore_entity_fields_stage6_chunked_core(
+        demo,
+        idx,
+        builder,
+        edit,
+        network_tables,
+        compress_rewritten,
+        compress_all_uncompressed,
+        allow_parallel,
+        precomputed_events,
+        hooks,
+        None,
+    )?;
+    Ok((chunked.into_bytes(), stats))
+}
+
+#[allow(clippy::too_many_arguments)]
+fn rewrite_restore_entity_fields_stage6_chunked_core(
+    demo: &[u8],
+    idx: &index::DemoIndex,
+    builder: &boundary::BoundaryBuilder,
+    edit: boundary::EntityEdit,
+    network_tables: bool,
+    compress_rewritten: bool,
+    compress_all_uncompressed: bool,
+    allow_parallel: bool,
+    precomputed_events: Option<&[boundary::EntityEvent]>,
+    hooks: &Stage6FrameHooks<'_>,
+    presorted_keys: Option<Vec<(i32, i32, u32)>>,
+) -> anyhow::Result<(Stage6ChunkedOutput, boundary::EntityEditStats)> {
     use anyhow::{bail, ensure};
     use rayon::prelude::*;
 
@@ -1913,12 +2170,18 @@ fn rewrite_restore_entity_fields_stage6_with_builder(
             if safe_splits.len() >= target_chunks {
                 let orig_writes = std::mem::take(&mut edit.scheduled_writes);
                 let orig_is_create = std::mem::take(&mut edit.scheduled_write_is_create);
-                let mut keys: Vec<(i32, i32, u32)> = orig_writes
-                    .par_iter()
-                    .enumerate()
-                    .map(|(i, w)| (w.tick, w.entity_id, i as u32))
-                    .collect();
-                keys.par_sort_unstable();
+                let keys: Vec<(i32, i32, u32)> = match presorted_keys {
+                    Some(k) if k.len() == orig_writes.len() => k,
+                    _ => {
+                        let mut k: Vec<(i32, i32, u32)> = orig_writes
+                            .par_iter()
+                            .enumerate()
+                            .map(|(i, w)| (w.tick, w.entity_id, i as u32))
+                            .collect();
+                        k.par_sort_unstable();
+                        k
+                    }
+                };
 
                 let mut prefix_bytes = Vec::with_capacity(n + 1);
                 let mut acc_b = 0u64;
@@ -2134,61 +2397,27 @@ fn rewrite_restore_entity_fields_stage6_with_builder(
                             total_len <= u32::MAX as usize,
                             "rewritten demo exceeds short-header offset range"
                         );
-                        let mut out = if !in_batch_worker() && total_len >= 1_000_000 {
-                            let mut buf: Vec<u8> = Vec::with_capacity(total_len);
-                            {
-                                let spare = &mut buf.spare_capacity_mut()[..total_len];
-                                // SAFETY: `spare.len() == total_len >= 16`, `demo.len() >= 16`.
-                                unsafe {
-                                    std::ptr::copy_nonoverlapping(
-                                        demo.as_ptr(),
-                                        spare.as_mut_ptr().cast::<u8>(),
-                                        16,
-                                    );
-                                }
-                                let mut tail = &mut spare[16..];
-                                let mut jobs = Vec::with_capacity(chunk_results.len());
-                                for (c_bytes, ..) in chunk_results {
-                                    let len = c_bytes.len();
-                                    let (dst, rest) = tail.split_at_mut(len);
-                                    tail = rest;
-                                    jobs.push((dst, c_bytes));
-                                }
-                                debug_assert!(tail.is_empty());
-                                jobs.into_par_iter().for_each(|(dst, src)| {
-                                    debug_assert_eq!(dst.len(), src.len());
-                                    // SAFETY: `dst` and `src` have equal length and disjoint memory.
-                                    unsafe {
-                                        std::ptr::copy_nonoverlapping(
-                                            src.as_ptr(),
-                                            dst.as_mut_ptr().cast::<u8>(),
-                                            src.len(),
-                                        );
-                                    }
-                                });
-                            }
-                            // SAFETY: header `[0..16]` and every chunk slice summing to `total_len - 16` have been written.
-                            unsafe {
-                                buf.set_len(total_len);
-                            }
-                            buf
-                        } else {
-                            let mut buf = Vec::with_capacity(total_len);
-                            buf.extend_from_slice(&demo[..16]);
-                            for (c_bytes, ..) in chunk_results {
-                                buf.extend_from_slice(&c_bytes);
-                            }
-                            buf
-                        };
+                        let mut header: [u8; 16] = demo[..16].try_into()?;
                         if old_hdr8 != 0 {
                             let new8 = hdr8_pos.context("header target was not a frame")?;
-                            out[8..12].copy_from_slice(&(new8 as u32).to_le_bytes());
+                            header[8..12].copy_from_slice(&(new8 as u32).to_le_bytes());
                         }
                         if old_hdr12 != 0 {
                             let new12 = hdr12_pos.context("header target was not a frame")?;
-                            out[12..16].copy_from_slice(&(new12 as u32).to_le_bytes());
+                            header[12..16].copy_from_slice(&(new12 as u32).to_le_bytes());
                         }
-                        return Ok((out, agg_stats));
+                        let chunks: Vec<Vec<u8>> = chunk_results
+                            .into_iter()
+                            .map(|(c_bytes, ..)| c_bytes)
+                            .collect();
+                        return Ok((
+                            Stage6ChunkedOutput {
+                                header,
+                                chunks,
+                                total_len,
+                            },
+                            agg_stats,
+                        ));
                     }
                 }
                 edit.scheduled_writes = orig_writes;
@@ -2326,7 +2555,17 @@ fn rewrite_restore_entity_fields_stage6_with_builder(
         let new12 = hdr12_pos.context("header target was not a frame")?;
         out[12..16].copy_from_slice(&(new12 as u32).to_le_bytes());
     }
-    Ok((out, editor.stats))
+    let total_len = out.len();
+    let header: [u8; 16] = out[..16].try_into()?;
+    let body = out.split_off(16);
+    Ok((
+        Stage6ChunkedOutput {
+            header,
+            chunks: vec![body],
+            total_len,
+        },
+        editor.stats,
+    ))
 }
 
 /// Insert entities that are live in the sequential stream but missing from a DEM_FullPacket

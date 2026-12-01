@@ -62,8 +62,11 @@ pub struct PbField<'a> {
     pub raw: &'a [u8],
 }
 
-pub fn pb_fields<'a>(data: &'a [u8]) -> Result<Vec<PbField<'a>>> {
-    let mut out = Vec::new();
+#[inline]
+pub fn for_each_pb_field<'a, F>(data: &'a [u8], mut f: F) -> Result<()>
+where
+    F: FnMut(PbField<'a>) -> Result<()>,
+{
     let mut pos = 0usize;
     while pos < data.len() {
         let start = pos;
@@ -94,13 +97,22 @@ pub fn pb_fields<'a>(data: &'a [u8]) -> Result<Vec<PbField<'a>>> {
             }
             _ => bail!("unsupported protobuf wire type {wire_type}"),
         };
-        out.push(PbField {
+        f(PbField {
             number,
             wire_type,
             value,
             raw: &data[start..pos],
-        });
+        })?;
     }
+    Ok(())
+}
+
+pub fn pb_fields<'a>(data: &'a [u8]) -> Result<Vec<PbField<'a>>> {
+    let mut out = Vec::new();
+    for_each_pb_field(data, |field| {
+        out.push(field);
+        Ok(())
+    })?;
     Ok(out)
 }
 
@@ -119,7 +131,7 @@ pub fn pb_pack_varint(number: u32, val: u64) -> Vec<u8> {
 
 pub fn pb_one_bytes<'a>(data: &'a [u8], number: u32) -> Result<&'a [u8]> {
     let mut found = None;
-    for f in pb_fields(data)? {
+    for_each_pb_field(data, |f| {
         if f.number == number {
             ensure!(found.is_none(), "expected single field {number}");
             match f.value {
@@ -127,13 +139,14 @@ pub fn pb_one_bytes<'a>(data: &'a [u8], number: u32) -> Result<&'a [u8]> {
                 _ => bail!("field {number} is not wire type 2"),
             }
         }
-    }
+        Ok(())
+    })?;
     found.with_context(|| format!("missing required field {number}"))
 }
 
 pub fn pb_opt_bytes<'a>(data: &'a [u8], number: u32) -> Result<Option<&'a [u8]>> {
     let mut found = None;
-    for f in pb_fields(data)? {
+    for_each_pb_field(data, |f| {
         if f.number == number {
             ensure!(found.is_none(), "ambiguous field {number}");
             match f.value {
@@ -141,13 +154,45 @@ pub fn pb_opt_bytes<'a>(data: &'a [u8], number: u32) -> Result<Option<&'a [u8]>>
                 _ => bail!("field {number} is not wire type 2"),
             }
         }
-    }
+        Ok(())
+    })?;
     Ok(found)
+}
+
+pub(crate) fn find_unique_pb_bytes_span(
+    data: &[u8],
+    number: u32,
+) -> Option<(usize, std::ops::Range<usize>)> {
+    let mut found: Option<(usize, std::ops::Range<usize>)> = None;
+    let base = data.as_ptr() as usize;
+    let mut ambiguous_or_bad = false;
+    let res = for_each_pb_field(data, |f| {
+        if f.number == number {
+            if found.is_some() {
+                ambiguous_or_bad = true;
+                return Ok(());
+            }
+            match f.value {
+                PbValue::Bytes(b) => {
+                    let field_start = (f.raw.as_ptr() as usize) - base;
+                    let data_start = (b.as_ptr() as usize) - base;
+                    found = Some((field_start, data_start..data_start + b.len()));
+                }
+                _ => ambiguous_or_bad = true,
+            }
+        }
+        Ok(())
+    });
+    if res.is_err() || ambiguous_or_bad {
+        None
+    } else {
+        found
+    }
 }
 
 pub fn pb_one_varint(data: &[u8], number: u32) -> Result<u64> {
     let mut found = None;
-    for f in pb_fields(data)? {
+    for_each_pb_field(data, |f| {
         if f.number == number {
             ensure!(found.is_none(), "expected single varint field {number}");
             match f.value {
@@ -155,13 +200,14 @@ pub fn pb_one_varint(data: &[u8], number: u32) -> Result<u64> {
                 _ => bail!("field {number} is not wire type 0"),
             }
         }
-    }
+        Ok(())
+    })?;
     found.with_context(|| format!("missing required varint field {number}"))
 }
 
 pub fn pb_opt_varint(data: &[u8], number: u32) -> Result<Option<u64>> {
     let mut found = None;
-    for f in pb_fields(data)? {
+    for_each_pb_field(data, |f| {
         if f.number == number {
             ensure!(found.is_none(), "ambiguous varint field {number}");
             match f.value {
@@ -169,7 +215,8 @@ pub fn pb_opt_varint(data: &[u8], number: u32) -> Result<Option<u64>> {
                 _ => bail!("field {number} is not wire type 0"),
             }
         }
-    }
+        Ok(())
+    })?;
     Ok(found)
 }
 
@@ -179,7 +226,7 @@ where
 {
     let mut out = Vec::with_capacity(data.len() + 16);
     let mut count = 0usize;
-    for field in pb_fields(data)? {
+    for_each_pb_field(data, |field| {
         if field.number == number {
             count += 1;
             let old = match field.value {
@@ -189,11 +236,12 @@ where
             let new = f(old)?;
             if new != old {
                 out.extend_from_slice(&pb_pack_varint(number, new));
-                continue;
+                return Ok(());
             }
         }
         out.extend_from_slice(field.raw);
-    }
+        Ok(())
+    })?;
     ensure!(count == 1, "expected exactly one field {number}, found {count}");
     Ok(out)
 }
@@ -204,7 +252,7 @@ where
 {
     let mut out = Vec::with_capacity(data.len() + 64);
     let mut count = 0usize;
-    for field in pb_fields(data)? {
+    for_each_pb_field(data, |field| {
         if field.number == number {
             count += 1;
             let old = match field.value {
@@ -214,11 +262,12 @@ where
             let new = f(old)?;
             if new.as_slice() != old {
                 out.extend_from_slice(&pb_pack_bytes(number, &new));
-                continue;
+                return Ok(());
             }
         }
         out.extend_from_slice(field.raw);
-    }
+        Ok(())
+    })?;
     ensure!(count == 1, "expected exactly one field {number}, found {count}");
     Ok(out)
 }
@@ -256,6 +305,28 @@ impl<'a> RawFrame<'a> {
             Ok(self.payload.to_vec())
         }
     }
+
+    #[must_use]
+    #[inline]
+    pub fn decoded_payload_into<'b>(
+        &'a self,
+        decoder: &mut snap::raw::Decoder,
+        buf: &'b mut Vec<u8>,
+    ) -> Result<&'b [u8]>
+    where
+        'a: 'b,
+    {
+        if !self.compressed() {
+            return Ok(self.payload);
+        }
+        let need = snap::raw::decompress_len(self.payload)?;
+        if buf.len() < need {
+            buf.resize(need, 0);
+        }
+        let n = decoder.decompress(self.payload, buf)?;
+        buf.truncate(n);
+        Ok(&buf[..n])
+    }
 }
 
 pub fn demo_frames<'a>(demo: &'a [u8]) -> Result<Vec<RawFrame<'a>>> {
@@ -285,16 +356,39 @@ pub fn demo_frames<'a>(demo: &'a [u8]) -> Result<Vec<RawFrame<'a>>> {
 }
 
 pub fn encode_frame(cmd_raw: u64, tick_raw: u64, decoded_payload: &[u8]) -> Result<Vec<u8>> {
-    let encoded_storage;
+    let mut enc = snap::raw::Encoder::new();
+    let mut buf = Vec::new();
+    encode_frame_with(cmd_raw, tick_raw, decoded_payload, &mut enc, &mut buf)
+}
+
+pub fn encode_frame_with(
+    cmd_raw: u64,
+    tick_raw: u64,
+    decoded_payload: &[u8],
+    encoder: &mut snap::raw::Encoder,
+    snap_buf: &mut Vec<u8>,
+) -> Result<Vec<u8>> {
     let payload = if (cmd_raw as u32) & COMPRESSED_BIT != 0 {
-        encoded_storage = snap::raw::Encoder::new().compress_vec(decoded_payload)?;
-        encoded_storage.as_slice()
+        let max_len = snap::raw::max_compress_len(decoded_payload.len());
+        if snap_buf.len() < max_len {
+            snap_buf.resize(max_len, 0);
+        }
+        let n = encoder.compress(decoded_payload, snap_buf)?;
+        &snap_buf[..n]
     } else {
         decoded_payload
     };
-    let mut out = encode_varint(cmd_raw);
-    out.extend_from_slice(&encode_varint(tick_raw));
-    out.extend_from_slice(&encode_varint(payload.len() as u64));
+    let mut out = Vec::with_capacity(payload.len() + 24);
+    let push_varint = |buf: &mut Vec<u8>, mut n: u64| {
+        while n > 0x7F {
+            buf.push(((n & 0x7F) as u8) | 0x80);
+            n >>= 7;
+        }
+        buf.push(n as u8);
+    };
+    push_varint(&mut out, cmd_raw);
+    push_varint(&mut out, tick_raw);
+    push_varint(&mut out, payload.len() as u64);
     out.extend_from_slice(payload);
     Ok(out)
 }
@@ -311,27 +405,48 @@ where
 /// Same as [`rewrite_frames`], but pre-sizes the output buffer to `capacity` bytes. Use when the
 /// transform drops large frame classes so the output is much smaller than the input.
 /// Returning `Some(Vec::new())` from the transform drops the frame entirely.
-pub fn rewrite_frames_with_capacity<F>(demo: &[u8], capacity: usize, mut f: F) -> Result<Vec<u8>>
+pub fn rewrite_frames_with_capacity<F>(demo: &[u8], capacity: usize, f: F) -> Result<Vec<u8>>
 where
     F: FnMut(&RawFrame<'_>) -> Result<Option<Vec<u8>>>,
 {
     let frames = demo_frames(demo)?;
+    rewrite_parsed_frames_with_capacity(demo, &frames, capacity, f)
+}
+
+/// Rewrite already-parsed demo frames with O(1) header offset relocation (avoids re-scanning frames or allocating a BTreeMap).
+pub fn rewrite_parsed_frames_with_capacity<F>(
+    demo: &[u8],
+    frames: &[RawFrame<'_>],
+    capacity: usize,
+    mut f: F,
+) -> Result<Vec<u8>>
+where
+    F: FnMut(&RawFrame<'_>) -> Result<Option<Vec<u8>>>,
+{
+    ensure!(demo.len() >= 16 && &demo[..8] == MAGIC, "not a PBDEMS2 demo");
+    let old8 = u32::from_le_bytes(demo[8..12].try_into().unwrap()) as usize;
+    let old12 = u32::from_le_bytes(demo[12..16].try_into().unwrap()) as usize;
+    let mut new8: Option<usize> = None;
+    let mut new12: Option<usize> = None;
+
     let mut out = Vec::with_capacity(capacity.max(16));
     out.extend_from_slice(&demo[..16]);
-    let mut offsets = BTreeMap::<usize, usize>::new();
-    for frame in &frames {
-        offsets.insert(frame.offset, out.len());
+    for frame in frames {
+        if old8 != 0 && frame.offset == old8 {
+            new8 = Some(out.len());
+        }
+        if old12 != 0 && frame.offset == old12 {
+            new12 = Some(out.len());
+        }
         if let Some(replacement) = f(frame)? {
             out.extend_from_slice(&replacement);
         } else {
             out.extend_from_slice(frame.raw);
         }
     }
-    for at in [8usize, 12usize] {
-        let old = u32::from_le_bytes(demo[at..at + 4].try_into().unwrap()) as usize;
+    for (at, old, found) in [(8usize, old8, new8), (12usize, old12, new12)] {
         if old != 0 {
-            let new_off = *offsets
-                .get(&old)
+            let new_off = found
                 .with_context(|| format!("header pointer at {at} ({old}) did not match a frame offset"))?;
             let new_u32 = u32::try_from(new_off).context("relocated footer offset exceeds u32")?;
             out[at..at + 4].copy_from_slice(&new_u32.to_le_bytes());
@@ -478,7 +593,7 @@ pub struct DemoHeaderInfo {
     pub tag15_origin: Option<i32>,
 }
 
-pub fn read_demo_protocol_from_bytes(demo: &[u8]) -> Result<u32> {
+fn first_file_header_payload(demo: &[u8]) -> Result<std::borrow::Cow<'_, [u8]>> {
     ensure!(demo.len() >= 16 && &demo[..8] == MAGIC, "not a PBDEMS2 demo");
     let mut pos = 16usize;
     while pos < demo.len() {
@@ -491,23 +606,26 @@ pub fn read_demo_protocol_from_bytes(demo: &[u8]) -> Result<u32> {
         if kind == 1 {
             ensure!(sz <= 1024 * 1024, "oversized DEM_FileHeader ({sz} bytes)");
             let raw = &demo[pos..end];
-            let decompressed;
-            let payload = if cmd_raw & COMPRESSED_BIT != 0 {
-                decompressed = snap::raw::Decoder::new().decompress_vec(raw)?;
-                &decompressed[..]
-            } else {
-                raw
-            };
-            for f in pb_fields(payload)? {
-                if let (2, PbValue::Varint(v)) = (f.number, f.value) {
-                    return Ok(v as u32);
-                }
+            if cmd_raw & COMPRESSED_BIT != 0 {
+                return Ok(std::borrow::Cow::Owned(
+                    snap::raw::Decoder::new().decompress_vec(raw)?,
+                ));
             }
-            bail!("DEM_FileHeader missing network_protocol");
+            return Ok(std::borrow::Cow::Borrowed(raw));
         }
         pos = end;
     }
     bail!("missing DEM_FileHeader");
+}
+
+pub fn read_demo_protocol_from_bytes(demo: &[u8]) -> Result<u32> {
+    let payload = first_file_header_payload(demo)?;
+    for f in pb_fields(&payload)? {
+        if let (2, PbValue::Varint(v)) = (f.number, f.value) {
+            return Ok(v as u32);
+        }
+    }
+    bail!("DEM_FileHeader missing network_protocol");
 }
 
 pub fn read_demo_protocol_from_file(path: &Path) -> Result<u32> {
@@ -558,12 +676,7 @@ pub fn read_demo_protocol_from_file(path: &Path) -> Result<u32> {
 }
 
 pub fn read_demo_header(demo: &[u8]) -> Result<DemoHeaderInfo> {
-    let frames = demo_frames(demo)?;
-    let hdr_frame = frames
-        .into_iter()
-        .find(|f| f.kind() == 1)
-        .context("missing DEM_FileHeader")?;
-    let payload = hdr_frame.decoded_payload()?;
+    let payload = first_file_header_payload(demo)?;
     let fields = pb_fields(&payload)?;
     let mut proto = None;
     let mut build = None;
@@ -628,37 +741,50 @@ pub fn derive_clock_origin(demo: &[u8]) -> Result<i32> {
 pub fn event_rows(demo: &[u8]) -> Result<Vec<(i32, Vec<u8>)>> {
     use rayon::prelude::*;
     let frames = demo_frames(demo)?;
-    let extract = |f: &RawFrame<'_>| -> Result<Vec<(i32, Vec<u8>)>> {
-        let kind = f.kind();
-        if kind != 7 && kind != 8 {
-            return Ok(Vec::new());
-        }
-        let dec = f.decoded_payload()?;
-        let tick = f.tick_i32();
+    let extract_chunk = |chunk: &[RawFrame<'_>]| -> Result<Vec<(i32, Vec<u8>)>> {
+        let mut decoder = snap::raw::Decoder::new();
+        let mut dec_buf = Vec::new();
+        let mut msg_scratch = Vec::new();
         let mut out = Vec::new();
-        for field in pb_fields(&dec)? {
-            if field.number != 3 {
+        for f in chunk {
+            let kind = f.kind();
+            if kind != 7 && kind != 8 {
                 continue;
             }
-            if let PbValue::Bytes(stream) = field.value {
-                crate::bitwriter::for_each_message_filtered(
-                    stream,
-                    |msg_type| msg_type == 207,
-                    |_msg_type, payload| {
-                        out.push((tick, payload));
-                        Ok(())
-                    },
-                )?;
-            }
+            let dec = f.decoded_payload_into(&mut decoder, &mut dec_buf)?;
+            let tick = f.tick_i32();
+            for_each_pb_field(dec, |field| {
+                if field.number == 3 {
+                    if let PbValue::Bytes(stream) = field.value {
+                        crate::bitwriter::for_each_message_filtered_slice_indexed_with_scratch(
+                            stream,
+                            &mut msg_scratch,
+                            |msg_type| msg_type == 207,
+                            |_, _msg_type, payload| {
+                                out.push((tick, payload.to_vec()));
+                                Ok(())
+                            },
+                        )?;
+                    }
+                }
+                Ok(())
+            })?;
         }
         Ok(out)
     };
-    let per_frame: Vec<Vec<(i32, Vec<u8>)>> = if crate::in_batch_worker() {
-        frames.iter().map(extract).collect::<Result<_>>()?
-    } else {
-        frames.par_iter().map(extract).collect::<Result<_>>()?
-    };
-    Ok(per_frame.into_iter().flatten().collect())
+    if crate::in_batch_worker() || frames.len() < 512 {
+        return extract_chunk(&frames);
+    }
+    let per_chunk: Vec<Vec<(i32, Vec<u8>)>> = frames
+        .par_chunks(256)
+        .map(extract_chunk)
+        .collect::<Result<_>>()?;
+    let total: usize = per_chunk.iter().map(Vec::len).sum();
+    let mut flat = Vec::with_capacity(total);
+    for mut chunk_evs in per_chunk {
+        flat.append(&mut chunk_evs);
+    }
+    Ok(flat)
 }
 
 /// Convert `CSVCMsg_ServerInfo` (`msg_type=40`, field 1) protocol across `7`, `8`, `13`.
