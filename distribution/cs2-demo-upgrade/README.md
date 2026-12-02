@@ -1,10 +1,10 @@
 # CS2 Demo Upgrade
 
-The primary standalone upgrader is `VersionUpgrade.exe` 1.2.1 from the [demoparser fork](https://github.com/jhohen217/cs2-demo-upgrade) (renamed from `cs2-demo-upgrade.exe` to avoid confusion with upstream ChetdeJong builds). The Windows executable was built from [`f5fb7b2`](https://github.com/jhohen217/cs2-demo-upgrade/commit/f5fb7b25e4239e862565608473cb210db2e4ceab) with `cargo build --release --locked -p cs2-demo-upgrade`.
+The primary standalone upgrader is `VersionUpgrade.exe` 1.2.2 from the [demoparser fork](https://github.com/jhohen217/cs2-demo-upgrade) (renamed from `cs2-demo-upgrade.exe` to avoid confusion with upstream ChetdeJong builds, and merging upstream [ChetdeJong/cs2-demo-upgrade `v1.0.1`](https://github.com/ChetdeJong/cs2-demo-upgrade/commit/2b56b5e96d1e4637fa153a75422cf1eb75d3bfbd)). The Windows executable was built from [`06e3d74`](https://github.com/jhohen217/cs2-demo-upgrade/commit/06e3d7486f67b61702e37473f71151ce6aad98f3) with `cargo build --release --locked -p cs2-demo-upgrade`.
 
 | Binary | Size in bytes | SHA-256 |
 | --- | ---: | --- |
-| `VersionUpgrade.exe` | 8,868,864 | `972F9610ABB24D858CB1323F0FE22360B3179BFB1A614289623B3199BE62DF48` |
+| `VersionUpgrade.exe` | 8,869,376 | `BB139F3A5154EAF9F85F7648F1F86B969A0B9B8D8C1B0B3B06047CEB0AA1384E` |
 | `demo-writer.exe` | 10,537,984 | `B7988CAF782615A4B481DB723C7EB036271BD22D773EC553AC73F99260058192` |
 
 Use the default route to convert a pre-AG2 legacy demo to protocol 14201. Demos recorded at protocol 14155 or later pass through with their original bytes and protocol.
