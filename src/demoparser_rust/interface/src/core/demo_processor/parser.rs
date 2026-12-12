@@ -156,6 +156,8 @@ impl DemoProcessor {
                 "round_freeze_end".to_string(),
                 "round_end".to_string(),
                 "round_officially_ended".to_string(),
+                "round_announce_match_start".to_string(),
+                "begin_new_match".to_string(),
             ],
             parse_ents: true,
             wanted_ticks: vec![],
@@ -197,26 +199,43 @@ impl DemoProcessor {
             .ok_or_else(|| io::Error::new(io::ErrorKind::Other, "Demo header missing map_name"))?
             .clone();
 
-        // Get the total ticks from the last round_end event
-        let mut last_tick = None;
+        // Require at least one round_end event (unless diagnostic mode), and track the
+        // true final observed tick so final-round post-win exit kills and replay windows
+        // are not prematurely clipped at the last round_end tick.
+        let mut last_round_end_tick = None;
+        let mut max_observed_tick: Option<i32> = None;
         for event in &output.game_events {
-            if event.name == "round_end" {
-                for field in &event.fields {
-                    if field.name == "tick" {
-                        if let Some(parser::second_pass::variants::Variant::I32(tick)) = &field.data
-                        {
-                            if last_tick.is_none() || *tick > last_tick.unwrap() {
-                                last_tick = Some(*tick);
-                            }
-                        }
+            let mut ev_tick = Some(event.tick);
+            for field in &event.fields {
+                if field.name == "tick" {
+                    if let Some(parser::second_pass::variants::Variant::I32(tick)) = &field.data {
+                        ev_tick = Some(*tick);
                     }
+                }
+            }
+            if let Some(tick) = ev_tick {
+                max_observed_tick = Some(max_observed_tick.map_or(tick, |cur| cur.max(tick)));
+                if event.name == "round_end" {
+                    last_round_end_tick =
+                        Some(last_round_end_tick.map_or(tick, |cur: i32| cur.max(tick)));
+                }
+            }
+        }
+        if let Some(tick_col) = output
+            .df
+            .get(&parser::first_pass::prop_controller::TICK_ID)
+        {
+            if let Some(parser::second_pass::variants::VarVec::I32(ticks)) = &tick_col.data {
+                if let Some(df_max) = ticks.iter().flatten().copied().max() {
+                    max_observed_tick =
+                        Some(max_observed_tick.map_or(df_max, |cur| cur.max(df_max)));
                 }
             }
         }
 
-        let no_round_end = last_tick.is_none();
-        let last_tick = match last_tick {
-            Some(tick) => tick,
+        let no_round_end = last_round_end_tick.is_none();
+        let last_tick = match last_round_end_tick {
+            Some(tick) => max_observed_tick.map_or(tick, |obs| obs.max(tick)),
             None if allow_no_round_end => 0, // Diagnostic exporter replaces this with the verified final packet tick.
             None => return Err(io::Error::new(io::ErrorKind::Other, "No round_end events found in demo")),
         };

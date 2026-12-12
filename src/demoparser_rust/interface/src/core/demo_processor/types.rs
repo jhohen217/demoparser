@@ -46,6 +46,10 @@ pub struct PlayerInfo {
     pub team: String,
 }
 
+/// Default post-round tail ticks when a round has no following `round_start`
+/// (matches `demo_writer::DEFAULT_TAIL_TICKS`).
+pub const DEFAULT_POST_ROUND_TAIL_TICKS: i32 = 447;
+
 /// Round info struct
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct RoundInfo {
@@ -62,4 +66,27 @@ pub struct RoundInfo {
     pub winner: String,
     /// Round win reason
     pub win_reason: String,
+}
+
+impl RoundInfo {
+    /// Inclusive end tick of this round's playable + post-round gameplay window.
+    ///
+    /// Preserves post-win gameplay up to, but excluding, the next round's start tick
+    /// (`next_start_tick - 1`), or extends by `DEFAULT_POST_ROUND_TAIL_TICKS` on the
+    /// final round of the match. Matches `collection_processor::round_replay_window`
+    /// and `demo_writer::round_tick_window`.
+    pub fn post_round_end_tick(&self, next_round_start: Option<i32>) -> i32 {
+        let next_start = match (
+            self.next_start_tick.filter(|&tick| tick > self.end_tick),
+            next_round_start.filter(|&tick| tick > self.end_tick),
+        ) {
+            (Some(a), Some(b)) => Some(a.min(b)),
+            (Some(a), None) => Some(a),
+            (None, Some(b)) => Some(b),
+            (None, None) => None,
+        };
+        next_start
+            .map(|tick| tick.saturating_sub(1).max(self.end_tick))
+            .unwrap_or_else(|| self.end_tick.saturating_add(DEFAULT_POST_ROUND_TAIL_TICKS))
+    }
 }

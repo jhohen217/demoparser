@@ -28,7 +28,12 @@ pub fn cache_round_events(path: String, events: &[parser::second_pass::game_even
                 .filter(|event| {
                     matches!(
                         event.name.as_str(),
-                        "round_start" | "round_freeze_end" | "round_end" | "round_officially_ended"
+                        "round_start"
+                            | "round_freeze_end"
+                            | "round_end"
+                            | "round_officially_ended"
+                            | "round_announce_match_start"
+                            | "begin_new_match"
                     )
                 })
                 .cloned()

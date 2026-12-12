@@ -167,6 +167,96 @@ mod tests {
         assert_eq!((rows[2].collection_type.as_str(), rows[2].collection_num), ("DOUBLE", 3));
         assert_eq!(rows[2].kill_ticks, vec![110, 150]);
     }
+
+    #[test]
+    fn triple_kill_sequence_rejects_duplicate_victims() {
+        let mut first = kill();
+        first.tick = 100;
+        first.victim_name = "Cxzi".into();
+        first.victim_steamid = "10".into();
+
+        let mut second = kill();
+        second.tick = 120;
+        second.victim_name = "Cxzi".into();
+        second.victim_steamid = "10".into();
+
+        let mut third = kill();
+        third.tick = 140;
+        third.victim_name = "reck".into();
+        third.victim_steamid = "11".into();
+
+        let rounds = vec![RoundInfo {
+            next_start_tick: None,
+            round: 1,
+            start_tick: 0,
+            end_tick: 200,
+            freeze_end: 10,
+            winner: "T".into(),
+            win_reason: String::new(),
+        }];
+        let mut processor = TickProcessor::new(
+            demo_info(),
+            vec![],
+            rounds,
+            vec![
+                GameEvent::Kill(first),
+                GameEvent::Kill(second),
+                GameEvent::Kill(third),
+            ],
+        );
+        processor.process_events();
+        let kill_refs: Vec<&Kill> = processor.get_processed_kills().iter().collect();
+        assert!(!processor.is_triple_kill_sequence(&kill_refs));
+        processor.create_collections();
+        assert!(processor.get_collections().is_empty());
+    }
+
+    #[test]
+    fn create_collections_drops_kills_outside_matched_round_replay_window() {
+        let mut in_window = kill();
+        in_window.round = 1;
+        in_window.tick = 3286;
+        in_window.victim_name = "Cxzi".into();
+        in_window.victim_steamid = "10".into();
+
+        let mut out_of_window_1 = kill();
+        out_of_window_1.round = 1;
+        out_of_window_1.tick = 55253;
+        out_of_window_1.victim_name = "victim_a".into();
+        out_of_window_1.victim_steamid = "11".into();
+
+        let mut out_of_window_2 = kill();
+        out_of_window_2.round = 1;
+        out_of_window_2.tick = 55281;
+        out_of_window_2.victim_name = "victim_b".into();
+        out_of_window_2.victim_steamid = "12".into();
+
+        let rounds = vec![RoundInfo {
+            next_start_tick: Some(4101),
+            round: 1,
+            start_tick: 71,
+            end_tick: 3435,
+            freeze_end: 711,
+            winner: "T".into(),
+            win_reason: String::new(),
+        }];
+        let mut processor = TickProcessor::new(
+            demo_info(),
+            vec![],
+            rounds,
+            vec![
+                GameEvent::Kill(in_window),
+                GameEvent::Kill(out_of_window_1),
+                GameEvent::Kill(out_of_window_2),
+            ],
+        );
+        processor.process_events();
+        processor.create_collections();
+        let cols = processor.get_collections();
+        assert_eq!(cols.len(), 1);
+        assert_eq!(cols[0].collection_type, "SINGLE");
+        assert_eq!(cols[0].kill_ticks, vec![3286]);
+    }
 }
 
 impl TickProcessor {
@@ -226,11 +316,22 @@ impl TickProcessor {
 
     /// Create collections
     pub fn create_collections(&mut self) {
-        // Group kills by killer and round
-        let mut killer_round_kills: std::collections::HashMap<(String, i32), Vec<&Kill>> =
+        // Group kills by killer and matched round index (ensuring every kill falls inside
+        // its RoundInfo's `[start_tick, replay_end_tick]` window).
+        let mut killer_round_kills: std::collections::HashMap<(String, usize), Vec<&Kill>> =
             std::collections::HashMap::new();
         let mut new_collections = Vec::new();
         let mut _team_kills_skipped = 0;
+
+        let round_windows: Vec<(i32, i32)> = self
+            .rounds
+            .iter()
+            .enumerate()
+            .map(|(idx, round)| {
+                let next_round_start = self.rounds.get(idx + 1).map(|next| next.start_tick);
+                (round.start_tick, round.post_round_end_tick(next_round_start))
+            })
+            .collect();
 
         // Set killer_index and victim_index based on player_info
         let mut processed_kills = self.processed_kills.clone();
@@ -309,11 +410,16 @@ impl TickProcessor {
                 }
             };
 
-            let key = (killer_steamid.clone(), kill.round);
-            killer_round_kills
-                .entry(key.clone())
-                .or_insert_with(Vec::new)
-                .push(kill);
+            let Some(round_idx) = self.rounds.iter().enumerate().find_map(|(idx, round)| {
+                let (window_start, window_end) = round_windows[idx];
+                (round.round == kill.round && kill.tick >= window_start && kill.tick <= window_end)
+                    .then_some(idx)
+            }) else {
+                continue;
+            };
+
+            let key = (killer_steamid, round_idx);
+            killer_round_kills.entry(key).or_default().push(kill);
         }
 
         // Create collections for each killer and round
@@ -323,16 +429,16 @@ impl TickProcessor {
         // This matches Python's pandas groupby(["correct_round", "attacker_steamid"]) behavior
 
         // Sort the keys by round first, then by killer_steamid if rounds are equal
-        let mut sorted_keys: Vec<(String, i32)> = killer_round_kills.keys().cloned().collect();
+        let mut sorted_keys: Vec<(String, usize)> = killer_round_kills.keys().cloned().collect();
         sorted_keys.sort_by(|a, b| {
-            // First sort by round
-            let round_cmp = a.1.cmp(&b.1);
+            let round_cmp = self.rounds[a.1].round.cmp(&self.rounds[b.1].round);
             if round_cmp != std::cmp::Ordering::Equal {
                 return round_cmp;
             }
-
-            // Then sort by killer_steamid (or killer_name as fallback) if rounds are equal
-            // This matches Python's pandas groupby behavior
+            let idx_cmp = a.1.cmp(&b.1);
+            if idx_cmp != std::cmp::Ordering::Equal {
+                return idx_cmp;
+            }
             a.0.cmp(&b.0)
         });
 
@@ -346,20 +452,13 @@ impl TickProcessor {
         // Process kills in sorted order
         for key in sorted_keys {
             let kills = killer_round_kills.get(&key).unwrap().clone();
-            let (_killer_steamid, round) = key;
+            let (_killer_steamid, round_idx) = key;
             // Skip if there are no kills
             if kills.is_empty() {
                 continue;
             }
 
-            // Get the round info - skip collection if round data is missing
-            let round_info = match self.rounds.iter().find(|r| r.round == round).cloned() {
-                Some(info) => info,
-                None => {
-                    // Skip this collection since we don't have valid round data
-                    continue;
-                }
-            };
+            let round_info = self.rounds[round_idx].clone();
 
             // Sort kills by tick
             let mut sorted_kills = kills.clone();
@@ -540,6 +639,14 @@ impl TickProcessor {
             return false;
         }
 
+        // All kills must have distinct victims
+        let mut victim_names = std::collections::HashSet::new();
+        for kill in kills {
+            if !victim_names.insert(&kill.victim_name) {
+                return false;
+            }
+        }
+
         // Count occurrences of each tick
         let mut tick_counts: std::collections::HashMap<i32, i32> = std::collections::HashMap::new();
         for kill in kills {
@@ -610,6 +717,14 @@ impl TickProcessor {
         let round = kills[0].round;
         if kills.iter().any(|k| k.round != round) {
             return false;
+        }
+
+        // Check if all victims are different
+        let mut victim_names = std::collections::HashSet::new();
+        for kill in kills {
+            if !victim_names.insert(&kill.victim_name) {
+                return false;
+            }
         }
 
         // If we've passed all checks, this is a valid triple kill

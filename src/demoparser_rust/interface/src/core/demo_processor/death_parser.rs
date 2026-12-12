@@ -123,6 +123,33 @@ pub fn parse_death_events(
     parse_death_events_with_timeline(game_events, rounds, player_info, None, None)
 }
 
+/// Find the round whose full playable + post-round window `[start_tick, post_round_end]`
+/// contains `tick`. Returns `None` for orphan kills (warmup, knife round, aborted rounds,
+/// or inter-round gaps) so they are dropped rather than misattributed to round 1.
+fn find_round_for_tick<'a>(
+    rounds: &'a [RoundInfo],
+    officially_ended_ticks: &[i32],
+    tick: i32,
+) -> Option<&'a RoundInfo> {
+    for (idx, round) in rounds.iter().enumerate() {
+        let next_round_start = rounds.get(idx + 1).map(|next| next.start_tick);
+        let mut post_round_end = round.post_round_end_tick(next_round_start);
+        if round.next_start_tick.is_none() && next_round_start.is_none() {
+            if let Some(officially_ended) = officially_ended_ticks
+                .iter()
+                .copied()
+                .find(|&t| t >= round.end_tick)
+            {
+                post_round_end = post_round_end.min(officially_ended);
+            }
+        }
+        if tick >= round.start_tick && tick <= post_round_end {
+            return Some(round);
+        }
+    }
+    None
+}
+
 fn parse_death_events_with_timeline(
     game_events: &[ParserGameEvent],
     rounds: &[RoundInfo],
@@ -130,10 +157,28 @@ fn parse_death_events_with_timeline(
     team_timeline: Option<&TeamTimeline>,
     dataframe: Option<&AHashMap<u32, PropColumn>>,
 ) -> Result<Vec<Kill>, String> {
+    let mut officially_ended_ticks: Vec<i32> = game_events
+        .iter()
+        .filter(|event| event.name == "round_officially_ended")
+        .map(|event| {
+            event
+                .fields
+                .iter()
+                .find(|field| field.name == "tick")
+                .and_then(|field| match field.data {
+                    Some(Variant::I32(t)) => Some(t),
+                    _ => None,
+                })
+                .unwrap_or(event.tick)
+        })
+        .collect();
+    officially_ended_ticks.sort_unstable();
+
     let mut death_events = Vec::new();
     let mut _total_player_death_events = 0;
     let mut _skipped_warmup = 0;
     let mut _skipped_missing_fields = 0;
+    let mut _skipped_unmatched_round = 0;
     let _skipped_missing_team_data = 0;
     let _invalid_team_numbers = 0;
     let mut _successfully_parsed = 0;
@@ -411,35 +456,20 @@ fn parse_death_events_with_timeline(
                 .or_else(|| user_team_num.map(team_name))
                 .unwrap_or_else(|| lookup_player_team(&user_steamid, &user_name, player_info));
 
-            // Find the round for this kill
-            let mut round_num = None;
-            let mut round_start_tick = None;
-            let mut round_end_tick = None;
-            let mut round_freeze_end = None;
-
-            for round in rounds {
-                if round.start_tick <= tick && round.end_tick >= tick {
-                    round_num = Some(round.round);
-                    round_start_tick = Some(round.start_tick);
-                    round_end_tick = Some(round.end_tick);
-                    round_freeze_end = Some(round.freeze_end);
-                    break;
-                }
-            }
-
-            // If no rounds are available or kill doesn't belong to a round, use defaults
-            let (round_num, round_start_tick, round_end_tick, round_freeze_end) =
-                if let Some(rn) = round_num {
-                    (
-                        rn,
-                        round_start_tick.unwrap(),
-                        round_end_tick.unwrap(),
-                        round_freeze_end.unwrap(),
-                    )
-                } else {
-                    // Use default values when no round info is available
-                    (1, tick, tick + 1000, tick + 450)
-                };
+            // Match the kill against a live round's full playable + post-round window.
+            // Unmatched kills (e.g., knife round, aborted/restarted rounds, pauses) are
+            // skipped instead of falling back to round 1.
+            let Some(matched_round) = find_round_for_tick(rounds, &officially_ended_ticks, tick)
+            else {
+                _skipped_unmatched_round += 1;
+                continue;
+            };
+            let (round_num, round_start_tick, round_end_tick, round_freeze_end) = (
+                matched_round.round,
+                matched_round.start_tick,
+                matched_round.end_tick,
+                matched_round.freeze_end,
+            );
 
             // Calculate distance to enemy
             let distance_to_enemy = crate::utils::calculations::calculate_distance(
@@ -622,9 +652,28 @@ mod tests {
         }
     }
 
+    fn test_round(
+        round: i32,
+        start_tick: i32,
+        freeze_end: i32,
+        end_tick: i32,
+        next_start_tick: Option<i32>,
+    ) -> RoundInfo {
+        RoundInfo {
+            next_start_tick,
+            round,
+            start_tick,
+            end_tick,
+            freeze_end,
+            winner: "T".into(),
+            win_reason: "ct_killed".into(),
+        }
+    }
+
     fn parse_one(extra: Vec<(&str, Variant)>) -> Kill {
         let events = vec![death_event(extra)];
-        let mut kills = parse_death_events(&events, &[], &[]).unwrap();
+        let rounds = vec![test_round(1, 4000, 4500, 6000, None)];
+        let mut kills = parse_death_events(&events, &rounds, &[]).unwrap();
         assert_eq!(kills.len(), 1);
         kills.remove(0)
     }
@@ -782,9 +831,13 @@ mod tests {
             },
         ];
         let timeline = TeamTimeline::from_samples(&[], &changes);
+        let rounds = vec![
+            test_round(1, 50, 60, 140, Some(150)),
+            test_round(2, 150, 160, 250, None),
+        ];
         let kills = parse_death_events_with_timeline(
             &[early, late],
-            &[],
+            &rounds,
             &terminal_roster,
             Some(&timeline),
             None,
@@ -799,5 +852,60 @@ mod tests {
             (kills[1].killer_team.as_str(), kills[1].victim_team.as_str()),
             ("CT", "T")
         );
+    }
+
+    #[test]
+    fn attributes_post_round_exit_kill_to_owning_round() {
+        let mut exit_kill = death_event(vec![("weapon", Variant::String("ak47".into()))]);
+        exit_kill.tick = 58525;
+        for field in &mut exit_kill.fields {
+            if field.name == "tick" {
+                field.data = Some(Variant::I32(58525));
+            }
+        }
+        let rounds = vec![
+            test_round(1, 88, 1368, 7968, Some(8288)),
+            test_round(7, 47927, 49207, 58377, Some(58697)),
+            test_round(8, 58697, 76457, 84785, None),
+        ];
+        let kills = parse_death_events(&[exit_kill], &rounds, &[]).unwrap();
+        assert_eq!(kills.len(), 1);
+        assert_eq!(kills[0].round, 7);
+        assert_eq!(kills[0].round_start_tick, 47927);
+        assert_eq!(kills[0].round_end_tick, 58377);
+        assert_eq!(kills[0].round_freeze_end, 49207);
+    }
+
+    #[test]
+    fn drops_orphan_kills_outside_any_round_instead_of_falling_back_to_round_one() {
+        let make_kill = |tick: i32, weapon: &str| {
+            let mut ev = death_event(vec![("weapon", Variant::String(weapon.into()))]);
+            ev.tick = tick;
+            for field in &mut ev.fields {
+                if field.name == "tick" {
+                    field.data = Some(Variant::I32(tick));
+                }
+            }
+            ev
+        };
+
+        // Knife-round kill before live round 1, aborted-round kill between round 1's
+        // next_start_tick (9566) and live round 2's start_tick (12000), and a live kill.
+        let events = vec![
+            make_kill(3286, "knife_butterfly"),
+            make_kill(7880, "glock"),
+            make_kill(10500, "m4a1"),
+        ];
+        let rounds = vec![
+            test_round(1, 4101, 5381, 9246, Some(9566)),
+            test_round(2, 12000, 13280, 18000, None),
+        ];
+        let kills = parse_death_events(&events, &rounds, &[]).unwrap();
+        assert_eq!(kills.len(), 1);
+        assert_eq!(kills[0].tick, 7880);
+        assert_eq!(kills[0].round, 1);
+
+        // With no rounds at all, kills are dropped rather than fabricated as round 1.
+        assert!(parse_death_events(&events, &[], &[]).unwrap().is_empty());
     }
 }
