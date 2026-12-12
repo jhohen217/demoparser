@@ -2083,6 +2083,7 @@ struct PawnSchemaPaths {
     ragdoll_damage_bone: Option<Vec<i32>>,
     is_defusing: Option<Vec<i32>>,
     is_looking_at_weapon: Option<Vec<i32>>,
+    inspect_buttons: Option<Vec<i32>>,
     is_holding_look_at_weapon: Option<Vec<i32>>,
     flash_duration: Option<Vec<i32>>,
     ladder_normal: Option<Vec<i32>>,
@@ -2289,6 +2290,10 @@ impl FlattenedSchema {
                 "CCSPlayerPawn",
                 &["CCSPlayer_WeaponServices", "m_bIsLookingAtWeapon"],
             ),
+            inspect_buttons: self.resolve_path(
+                "CCSPlayerPawn",
+                &["CCSPlayer_MovementServices", "m_nButtonDownMaskPrev"],
+            ),
             is_holding_look_at_weapon: self.resolve_path(
                 "CCSPlayerPawn",
                 &["CCSPlayer_WeaponServices", "m_bIsHoldingLookAtWeapon"],
@@ -2362,6 +2367,7 @@ struct PawnSnapshot {
     anim_graph_update_enabled: Option<bool>,
     is_defusing: bool,
     is_looking_at_weapon: bool,
+    inspect_pressed: bool,
     is_holding_look_at_weapon: bool,
     flash_duration: f32,
     ladder_normal: [f32; 3],
@@ -2392,12 +2398,61 @@ impl Default for PawnSnapshot {
             anim_graph_update_enabled: None,
             is_defusing: false,
             is_looking_at_weapon: false,
+            inspect_pressed: false,
             is_holding_look_at_weapon: false,
             flash_duration: 0.0,
             ladder_normal: [0.0; 3],
             pos_written: false,
         }
     }
+}
+
+// The 15 tick deploy guard matches the pre-14089 converter. Queue an
+// early press only for the current hold, never across a switch or death.
+struct InspectInput {
+    down: bool,
+    pending: Option<(u32, u32, i32)>,
+}
+
+impl InspectInput {
+    fn new(down: bool) -> Self {
+        Self { down, pending: None }
+    }
+
+    fn update(&mut self, tick: i32, down: bool, hold: Option<(u32, u32, i32, i32)>,
+              ordinary: bool, blocked: bool) -> bool {
+        let pressed = down && !self.down;
+        self.down = down;
+        let key = hold.map(|(entity, serial, start, _)| (entity, serial, start));
+        if blocked || key != self.pending {
+            self.pending = None;
+        }
+        if pressed && !blocked && ordinary {
+            self.pending = key;
+        }
+        if ordinary && self.pending.is_some_and(|(_, _, start)| tick >= start.saturating_add(15)) {
+            self.pending = None;
+            return true;
+        }
+        false
+    }
+}
+
+#[test]
+fn inspect_requires_a_fresh_press_in_the_same_hold() {
+    let mut input = InspectInput::new(false);
+    let hold = Some((906, 297, 67912, 67938));
+    assert!(!input.update(67913, true, hold, true, false));
+    assert!(input.update(67927, false, hold, true, false));
+    assert!(input.update(67938, true, hold, true, false));
+    assert!(!input.update(67939, true, hold, true, false));
+    assert!(!input.update(67940, false, hold, true, false));
+    assert!(!input.update(67941, true, hold, true, true));
+    assert!(!input.update(67942, true, hold, true, false));
+    let next = Some((906, 298, 67943, 67944));
+    assert!(!input.update(67943, false, next, true, false));
+    assert!(!input.update(67944, true, next, true, false));
+    assert!(!input.update(67959, false, hold, true, false));
 }
 
 impl PawnSnapshot {
@@ -2518,6 +2573,10 @@ impl PawnSnapshot {
         } else if schema.is_looking_at_weapon.as_deref() == Some(path) {
             if let Some(b) = value.as_bool() {
                 self.is_looking_at_weapon = b;
+            }
+        } else if schema.inspect_buttons.as_deref() == Some(path) {
+            if let Some(mask) = value.as_u64() {
+                self.inspect_pressed = mask & (1_u64 << 35) != 0;
             }
         } else if schema.is_holding_look_at_weapon.as_deref() == Some(path) {
             if let Some(b) = value.as_bool() {
@@ -2738,6 +2797,7 @@ pub(crate) const AG2_WANTED_FIELD_NAMES: &[&str] = &[
     "m_bIsDefusing",
     "m_bIsLookingAtWeapon",
     "m_bIsHoldingLookAtWeapon",
+    "m_nButtonDownMaskPrev",
     "m_flFlashDuration",
     "m_vecLadderNormal",
     "m_iState",
@@ -2812,6 +2872,7 @@ pub(crate) fn collect_ag2_create_audit_paths_with_cache(
         &pawn_paths.is_defusing,
         &pawn_paths.is_looking_at_weapon,
         &pawn_paths.is_holding_look_at_weapon,
+        &pawn_paths.inspect_buttons,
         &pawn_paths.flash_duration,
         &pawn_paths.ladder_normal,
     ] {
@@ -3084,6 +3145,7 @@ fn extract_demo_context_with_scan(
                         &pawn_paths.is_defusing,
                         &pawn_paths.is_looking_at_weapon,
                         &pawn_paths.is_holding_look_at_weapon,
+                        &pawn_paths.inspect_buttons,
                         &pawn_paths.flash_duration,
                         &pawn_paths.ladder_normal,
                     ] {
@@ -6329,6 +6391,7 @@ fn plan_ag2_body_writes_impl(
         let mut weapon_actions: Vec<WeaponActionEvent> = Vec::new();
         let mut weapon_effects: Vec<WeaponEffectEvent> = Vec::new();
         let mut prev_held_info: Option<(u32, u32, &'static str, i32)> = None;
+        let mut inspect_input = InspectInput::new(st.snap.inspect_pressed);
         let mut prev_inspect =
             st.snap.is_looking_at_weapon || st.snap.is_holding_look_at_weapon;
         let mut prev_alive = st.snap.life_state == 0 && st.snap.health > 0;
@@ -6695,7 +6758,13 @@ fn plan_ag2_body_writes_impl(
                 && (st.snap.is_looking_at_weapon || st.snap.is_holding_look_at_weapon);
             let same_held_as_prev =
                 held_weapon.is_some() && held_weapon == prev_held_info.map(|(e, s, _, _)| (e, s));
-            let inspect_start = !prev_inspect && inspect_now;
+            // Some GOTV recordings carry only button edges. Releasing the button
+            // is not an outro: a short press can play the entire animation.
+            let button_start = inspect_input.update(
+                tick, st.snap.inspect_pressed, hold_active, is_ordinary_packet,
+                inspect_now || prev_inspect || fire_pulse || reload_pulse,
+            );
+            let inspect_start = (!prev_inspect && inspect_now) || button_start;
             let inspect_end = prev_inspect && !inspect_now && same_held_as_prev;
             prev_inspect = inspect_now;
 

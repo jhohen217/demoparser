@@ -5,7 +5,7 @@ use config::AppConfig;
 use demo_writer::upgrader::{
     discover_batch_demos, read_demo_protocol_from_file, resolve_worker_count, upgrade_batch_with_progress,
     upgrade_paths_in_place, upgrade_single, InPlaceUpgradeOutcome, UpgradeConfig, UpgraderContext,
-    AG2_PROTOCOL_CUTOFF, MIN_PRE_AG2_PROTOCOL,
+    AG2_PROTOCOL_CUTOFF, LAST_LEGACY_PROTOCOL, MIN_PRE_AG2_PROTOCOL,
 };
 use serde::Serialize;
 use std::collections::{BTreeMap, HashMap, HashSet};
@@ -31,7 +31,7 @@ struct UpgradeArgs {
 
 fn print_upgrade_usage() {
     println!(
-        "Upgrade CS2 demos from legacy protocols ({MIN_PRE_AG2_PROTOCOL}..{}) to current playback schema.\n\n\
+        "Upgrade CS2 demos from legacy protocols ({MIN_PRE_AG2_PROTOCOL}..{}) to 14155 with the sibling VersionUpgrade binary.\n\n\
 Usage: Demoparser upgrade <input> (--out <dir> | --in-place) [OPTIONS]\n\n\
 Options:\n\
   --out <dir>              Write upgraded demo(s) and receipts to directory\n\
@@ -41,11 +41,8 @@ Options:\n\
   --audit-only             Write receipts without keeping candidate.dem\n\
   --no-hash                Skip SHA-256 hashing of source/output files\n\
   --ndjson                 Emit machine-readable NDJSON progress lines\n\
-  --profiles-dir <dir>     Override profile directory (embedded by default)\n\
-  --target-reference <dem> Override target reference demo (embedded by default)\n\
-  --game-dir <dir>         Optional CS2 game directory for external fallback\n\
   -h, --help               Print help",
-        AG2_PROTOCOL_CUTOFF - 1
+        LAST_LEGACY_PROTOCOL
     );
 }
 
@@ -58,9 +55,6 @@ Options:\n\
   --workers <N>            Worker threads for parallel upgrades\n\
   --dry-run                Scan and report pending upgrades without writing files\n\
   --ndjson                 Emit machine-readable NDJSON progress lines\n\
-  --profiles-dir <dir>     Override profile directory (embedded by default)\n\
-  --target-reference <dem> Override target reference demo (embedded by default)\n\
-  --game-dir <dir>         Optional CS2 game directory for external fallback\n\
   -h, --help               Print help"
     );
 }
@@ -606,7 +600,7 @@ fn build_catalog_upgrade_plan(
         }
         match read_demo_protocol_from_file(&clip_path) {
             Ok(proto) if proto >= AG2_PROTOCOL_CUTOFF => stats.already_current += 1,
-            Ok(proto) if proto < MIN_PRE_AG2_PROTOCOL => {
+            Ok(proto) if !(MIN_PRE_AG2_PROTOCOL..=LAST_LEGACY_PROTOCOL).contains(&proto) => {
                 stats.unsupported_protocol += 1;
                 eprintln!(
                     "Warning: skipping {} with unsupported protocol {}",

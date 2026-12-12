@@ -15,7 +15,7 @@ use memmap2::Mmap;
 use rayon::prelude::*;
 use std::collections::{BTreeSet, HashSet};
 use std::fs::File;
-use std::io::Read;
+use std::io::{BufRead, BufReader, Read};
 use std::ops::Deref;
 use std::path::{Path, PathBuf};
 
@@ -45,6 +45,21 @@ impl Deref for DemoData {
     }
 }
 
+/// Read in large contiguous chunks even when several archives share a disk. The
+/// first frame size is only an allocation hint, never a bound on stream length.
+pub fn read_zstd_demo(file: File) -> std::io::Result<Vec<u8>> {
+    let mut reader = BufReader::with_capacity(4 * 1024 * 1024, file);
+    let mut bytes = Vec::new();
+    if let Ok(Some(size)) = zstd::zstd_safe::get_frame_content_size(reader.fill_buf()?) {
+        // Bound speculative allocation for untrusted headers. Leave room for
+        // read_to_end's EOF probe without growing a full demo-sized buffer.
+        let hint = size.min(512 * 1024 * 1024) as usize;
+        let _ = bytes.try_reserve_exact(hint + 1);
+    }
+    zstd::stream::Decoder::with_buffer(reader)?.read_to_end(&mut bytes)?;
+    Ok(bytes)
+}
+
 pub fn map_demo(path: &Path) -> Result<DemoData> {
     let lower = path.to_string_lossy().to_ascii_lowercase();
     if lower.ends_with(".dem.gz") || lower.ends_with(".gz") {
@@ -60,11 +75,7 @@ pub fn map_demo(path: &Path) -> Result<DemoData> {
     if lower.ends_with(".dem.zst") || lower.ends_with(".zst") {
         let file =
             File::open(path).with_context(|| format!("could not open {}", path.display()))?;
-        let mut decoder = zstd::stream::Decoder::new(file)
-            .with_context(|| format!("could not open zstd stream {}", path.display()))?;
-        let mut bytes = Vec::new();
-        decoder
-            .read_to_end(&mut bytes)
+        let bytes = read_zstd_demo(file)
             .with_context(|| format!("could not decompress {}", path.display()))?;
         return Ok(DemoData::Decompressed(bytes));
     }
@@ -296,7 +307,7 @@ pub(crate) fn write_verified_prepared_with_options(
     let checked = verify::verify_and_publish_bytes(
         &bytes,
         (!did_upgrade).then_some(expected_checkpoint_tick),
-        options.parse_check && !did_upgrade,
+        options.parse_check,
         destination,
         options.force,
         options.sync_output,
@@ -310,8 +321,8 @@ pub(crate) fn write_verified_prepared_with_options(
         checkpoint_tick,
         logical_start_tick: plan.requested_start_tick,
         logical_end_tick: plan.requested_end_tick,
-        file_info_offset: summary.file_info_offset,
-        spawn_groups_offset: summary.spawn_groups_offset,
+        file_info_offset: checked.index.header_file_info_offset,
+        spawn_groups_offset: checked.index.header_spawn_groups_offset,
         playback_ticks: summary.playback_ticks,
         playback_frames: summary.playback_frames,
         playback_time: summary.playback_time,
@@ -448,6 +459,9 @@ pub fn trim_rounds_verified_with_source_data_and_upgrader(
         .then(|| write::PrePackedAnimFrames::build(demo, &index, policies))
         .flatten();
 
+    let parallel = rayon::current_thread_index().is_some();
+    let files = if parallel { requests.len().min(rayon::current_num_threads()) } else { 1 };
+    let upgrader = upgrader.map(|ctx| ctx.for_concurrent_files(files));
     let write_request =
         |(req_idx, (request, &(start_tick, end_tick))): (
             usize,
@@ -466,14 +480,14 @@ pub fn trim_rounds_verified_with_source_data_and_upgrader(
                 request.round,
                 &request.destination,
                 round_options,
-                upgrader,
+                upgrader.as_ref(),
                 packed_anim.as_ref(),
             )
         };
     // Integrated imports already run inside a bounded trim pool. Let its idle workers help
     // with a source containing many rounds; nested Rayon work reuses that same pool. The
     // standalone API keeps serial clip publication rather than creating an unbounded pool.
-    if rayon::current_thread_index().is_some() {
+    if parallel {
         requests
             .par_iter()
             .zip(windows.par_iter())
@@ -695,6 +709,19 @@ impl<'a> ParserWindowBuilder<'a> {
 #[cfg(test)]
 mod metadata_repair_tests {
     use super::*;
+
+    #[test]
+    fn zstd_size_hint_does_not_truncate_concatenated_frames_or_hide_errors() {
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("match.dem.zst");
+        let mut frames = zstd::bulk::compress(b"first", 1).unwrap();
+        frames.extend(zstd::stream::encode_all(&b"second"[..], 1).unwrap());
+        std::fs::write(&path, &frames).unwrap();
+        assert_eq!(&*map_demo(&path).unwrap(), b"firstsecond");
+        frames.pop();
+        std::fs::write(&path, &frames).unwrap();
+        assert!(map_demo(&path).is_err());
+    }
 
     #[test]
     fn empty_metadata_request_does_not_open_the_source() {

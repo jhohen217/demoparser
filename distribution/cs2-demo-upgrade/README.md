@@ -1,23 +1,25 @@
-# CS2 Demo Upgrade
+# VersionUpgrade 2.0 for Demoparser
 
-The primary standalone upgrader is `VersionUpgrade.exe` 1.2.2 from the [demoparser fork](https://github.com/jhohen217/cs2-demo-upgrade) (renamed from `cs2-demo-upgrade.exe` to avoid confusion with upstream ChetdeJong builds, and merging upstream [ChetdeJong/cs2-demo-upgrade `v1.0.1`](https://github.com/ChetdeJong/cs2-demo-upgrade/commit/2b56b5e96d1e4637fa153a75422cf1eb75d3bfbd)). The Windows executable was built from [`06e3d74`](https://github.com/jhohen217/cs2-demo-upgrade/commit/06e3d7486f67b61702e37473f71151ce6aad98f3) with `cargo build --release --locked -p cs2-demo-upgrade`.
+Build [VersionUpgrade](https://github.com/jhohen217/cs2-demo-upgrade) from the pinned fork revision [c75126c1](https://github.com/jhohen217/cs2-demo-upgrade/tree/c75126c14f5263a05457d0debe5d882a64b7d817) with cargo build --release --locked -p cs2-demo-upgrade. Copy the executable here before running build_release.bat or build_fast.bat. Either script stages it next to Demoparser.exe. For direct Cargo builds place it next to the program that performs conversion or set S2DVR_VERSION_UPGRADE to an absolute executable path. Ordinary trimming and parsing are self-contained.
 
-| Binary | Size in bytes | SHA-256 |
+The MIT tools use a binary pipe to call the GPL converter. Include the corresponding source when distributing VersionUpgrade. Binaries remain outside Git. Local Windows build fingerprints are provided for comparison. Compiler and build settings may change the hashes.
+
+| Executable | Bytes | SHA-256 |
 | --- | ---: | --- |
-| `VersionUpgrade.exe` | 8,869,376 | `BB139F3A5154EAF9F85F7648F1F86B969A0B9B8D8C1B0B3B06047CEB0AA1384E` |
-| `demo-writer.exe` | 10,537,984 | `B7988CAF782615A4B481DB723C7EB036271BD22D773EC553AC73F99260058192` |
+| VersionUpgrade.exe | 7,897,088 | 4548F264E1CE56DB025549D5F3E9ED959CC6639F0220D71AD2702350FDDA8946 |
+| demo-writer.exe | 8,037,888 | 1987F12F730C9BB361F37B6C6BDD246F87E25F01E31D4CE2E0F6E75ABB6E97C8 |
 
-Use the default route to convert a pre-AG2 legacy demo to protocol 14201. Demos recorded at protocol 14155 or later pass through with their original bytes and protocol.
+Inputs 13948–14141 convert to 14155. Inputs 14155 and newer retain their original protocol. Unsupported versions fail before replacement. Remove old target, profile and game directory overrides. For earlier 14201 conversions, repair-inspects is a separate recovery tool. Preserve normal conversions before generating Workshop playback copies.
 
-```powershell
-.\VersionUpgrade.exe match.dem -o upgraded.dem
-.\VersionUpgrade.exe match.dem --target 14155 -o upgraded-14155.dem
-.\VersionUpgrade.exe trim match.dem --round 1 --upgrade -o round1.dem
-.\VersionUpgrade.exe verify round1.dem --roundtrip-limit 2000
-```
+~~~powershell
+.\VersionUpgrade.exe match.dem -o converted.dem --verify
+.\VersionUpgrade.exe trim match.dem --round 12 -o clip.dem
+.\VersionUpgrade.exe trim match.dem --round-list 12,13,14 --output-directory clips --upgrade
+.\VersionUpgrade.exe verify clip.dem --roundtrip-limit 2000
+.\VersionUpgrade.exe repair-inspects earlier-14201.dem -o repaired.dem
+.\VersionUpgrade.exe map-version repaired.dem --source match.dem -o playback.dem
+.\VersionUpgrade.exe verify playback.dem --map-compat
+.\Demoparser.exe upgrade clip.dem --out checked
+~~~
 
-`--target 14155` selects ChetdeJong's streaming engine for the matching historical runtime. The fork accepts directories, multiple inputs, `-v` per-stage timings (`14201:` and `14155`), and NDJSON progress with `--json`. Asset override flags (`--profiles-dir`, `--target-reference`, `--game-dir`) work both in default `14201` conversion mode and with `--out <dir>` (`candidate.dem` and receipts, also supporting `-v`, `-j`, `--audit-only`, and `--no-hash`).
-
-`demo-writer.exe` remains available for specialist DemoWriter inspection commands. Demoparser's catalog and trim commands use the in-process DemoWriter library.
-
-See the fork's [benchmark results](https://github.com/jhohen217/cs2-demo-upgrade#performance) for the same-target timings and output comparisons.
+Catalog and trim round numbers exclude non-live rounds after match restarts. Check older ordinal selections with trim --dry-run. Batch --skip-existing requires matching input and candidate hashes. Hashless receipts are regenerated. Only request --in-place when replacing the supplied recording is intended.

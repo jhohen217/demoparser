@@ -64,7 +64,7 @@ pub struct ParserConfig {
     /// Remove a redundant raw .dem only after every requested clip and DuckDB asset row commits;
     /// a .dem.gz or .dem.zst archive sibling is mandatory and is never deleted.
     pub delete_source_after_trim: bool,
-    /// Upgrade pre-AnimGraph2 trimmed DEM clips (< 14155) to protocol 14201 before committing.
+    /// Convert supported legacy clips to 14155 via VersionUpgrade before committing.
     pub upgrade_trimmed_demos: bool,
 }
 

@@ -42,6 +42,12 @@ REM Copy the executables and necessary files to release directory
 echo.
 echo Copying release files...
 copy /Y "target\release\Demoparser.exe" "%RELEASE_DIR%\"
+set "UPGRADER=%~dp0..\..\distribution\cs2-demo-upgrade\VersionUpgrade.exe"
+if exist "%UPGRADER%" (
+    copy /Y "%UPGRADER%" "%RELEASE_DIR%\" || exit /b 1
+) else (
+    echo Legacy conversion requires VersionUpgrade 2.x beside Demoparser or S2DVR_VERSION_UPGRADE.
+)
 copy /Y "target\release\CollectionBrowser.exe" "%RELEASE_DIR%\"
 copy /Y "config.ini" "%RELEASE_DIR%\"
 

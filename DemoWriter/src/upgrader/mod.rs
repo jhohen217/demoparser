@@ -1,9 +1,10 @@
-//! Self-contained, pure-Rust CS2 demo upgrader (protocols 13948..14154 -> 14201, plus 14155+ passthrough).
+//! Trimming adapters, replay verification and optional legacy inspection recovery.
 
 pub mod assets;
 pub mod effects;
 pub(crate) mod embedded;
 pub mod pipeline;
+pub mod repair;
 pub mod schema;
 pub mod wire;
 
@@ -13,5 +14,5 @@ pub use pipeline::{
     upgrade_demo_bytes_with_progress, upgrade_demo_to_path_with_progress, upgrade_paths_in_place,
     upgrade_single, BatchItemResult, BatchSummary, InPlaceUpgradeOutcome, StageTimings,
     UpgradeConfig, UpgradeProgress, UpgradeReceipt, UpgradedDemoData, UpgradedDemoMeta,
-    UpgraderContext, UpgraderPaths, AG2_PROTOCOL_CUTOFF, MIN_PRE_AG2_PROTOCOL, TARGET_PROTOCOL,
+    UpgraderContext, ClipConverter, LAST_LEGACY_PROTOCOL, AG2_PROTOCOL_CUTOFF, MIN_PRE_AG2_PROTOCOL, TARGET_PROTOCOL,
 };

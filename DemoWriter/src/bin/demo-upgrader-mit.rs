@@ -1,4 +1,4 @@
-//! Pure-Rust MIT standalone CS2 demo upgrader fallback binary (`demo-upgrader-mit`).
+//! MIT receipt and verification front end for VersionUpgrade (`demo-upgrader-mit`).
 
 use anyhow::{bail, Context, Result};
 use clap::Parser;
@@ -16,7 +16,7 @@ static GLOBAL: mimalloc::MiMalloc = mimalloc::MiMalloc;
 #[derive(Parser, Debug)]
 #[command(
     name = "demo-upgrader-mit",
-    about = "Self-contained pure-Rust CS2 demo upgrader (13948..14154 -> 14201, plus 14155+ passthrough)",
+    about = "CS2 demo upgrader using sibling VersionUpgrade (13948..14141 -> 14155, plus 14155+ passthrough)",
     after_help = "VERIFICATION SUBCOMMAND:\n  demo-upgrader-mit verify <DEMO> [--roundtrip-limit N]\n      Verify container structure, header/ServerInfo protocol, and bitwriter roundtrip."
 )]
 struct Cli {
@@ -40,10 +40,10 @@ struct Cli {
     /// Timing mode label (currently idle-only in pure Rust binary).
     #[arg(long, default_value = "idle-only")]
     timing_mode: String,
-    /// Directory containing AG2/asset JSON profiles (auto-resolved when omitted).
+    /// Retired profile override, rejected when supplied.
     #[arg(long)]
     profiles_dir: Option<PathBuf>,
-    /// Genuine protocol 14201 / build 10955 target reference demo (auto-resolved when omitted).
+    /// Retired target override, rejected when supplied.
     #[arg(long)]
     target_reference: Option<PathBuf>,
     /// CS2 game root containing csgo/pak01_dir.vpk and csgo/maps/ (auto-resolved when omitted).

@@ -2630,7 +2630,8 @@ fn execute_batch_clip(
     );
     let _ = writeln!(
         log,
-        "verified          structure, checkpoint, parser, fnv1a {}",
+        "verified          structure, checkpoint, {}, fnv1a {}",
+        if no_parse_check { "parser skipped" } else { "parser" },
         outcome.checksum
     );
     let _ = writeln!(log, "output            {}", destination.display());
@@ -2666,6 +2667,7 @@ fn execute_batch_clip(
             "playback_frames": outcome.playback_frames,
             "playback_time": outcome.playback_time,
             "warnings": plan.warnings,
+            "parser_checked": !no_parse_check,
             "playback_validated": false,
         });
         std::fs::write(report_path, serde_json::to_string_pretty(&report)?)?;
@@ -2674,7 +2676,22 @@ fn execute_batch_clip(
     Ok(log)
 }
 
-fn cmd_trim_many(args: &TrimArgs, list: &str) -> Result<()> {
+fn resolve_trim_source(demo: &[u8]) -> Result<(Vec<rounds::Round>, DemoIndex, boundary::BoundaryBuilder)> {
+    let (all_res, index_and_schema_res) = rayon::join(
+        || rounds::parse_rounds(demo),
+        || -> Result<(DemoIndex, boundary::BoundaryBuilder)> {
+            Ok((
+                DemoIndex::build(demo)?,
+                boundary::BoundaryBuilder::new_schema_only(demo)?,
+            ))
+        },
+    );
+    let all = all_res?;
+    let (demo_index, schema) = index_and_schema_res?;
+    Ok((all, demo_index, schema))
+}
+
+fn cmd_trim_many(args: &TrimArgs, list: &str, upgrader: Option<crate::upgrader::UpgraderContext>) -> Result<()> {
     let requested = parse_round_list(list)?;
     let output_directory = args
         .output_directory
@@ -2696,17 +2713,9 @@ fn cmd_trim_many(args: &TrimArgs, list: &str) -> Result<()> {
         "resolving {} requested rounds (one full parse of the source demo)...",
         requested.len()
     );
-    let (all_res, index_and_schema_res) = rayon::join(
-        || rounds::parse_rounds(&demo),
-        || -> Result<(DemoIndex, boundary::BoundaryBuilder)> {
-            Ok((
-                DemoIndex::build(&demo)?,
-                boundary::BoundaryBuilder::new_schema_only(&demo)?,
-            ))
-        },
-    );
-    let all = all_res?;
-    let (demo_index, schema) = index_and_schema_res?;
+    let (all, demo_index, schema) = resolve_trim_source(&demo)?;
+    let files = requested.len().min(rayon::current_num_threads());
+    let upgrader = upgrader.map(|ctx| ctx.for_concurrent_files(files));
     eprintln!(
         "  {} rounds in {:.1}s",
         all.len(),
@@ -2729,7 +2738,6 @@ fn cmd_trim_many(args: &TrimArgs, list: &str) -> Result<()> {
     let packed_anim = (!args.dry_run && requested.len() >= 2)
         .then(|| write::PrePackedAnimFrames::build(&demo, &demo_index, policies))
         .flatten();
-    let upgrader = load_trim_upgrader(args)?;
     let source_stem = source_demo_stem(&args.demo)?;
 
     println!("batch             {} distinct round clips", requested.len());
@@ -2777,8 +2785,20 @@ fn cmd_trim_many(args: &TrimArgs, list: &str) -> Result<()> {
 }
 
 pub fn run_trim(args: &TrimArgs) -> Result<()> {
+    run_trim_with_context(args, load_trim_upgrader(args)?)
+}
+
+pub fn run_trim_with_converter(args: &TrimArgs, convert: crate::upgrader::ClipConverter) -> Result<()> {
+    let context = load_trim_upgrader(args)?
+        .map(|_| crate::upgrader::UpgraderContext::with_converter(convert, 0));
+    run_trim_with_context(args, context)
+}
+
+/// Embed a converter without making the trimming library depend on a particular codec.
+fn run_trim_with_context(args: &TrimArgs, upgrader: Option<crate::upgrader::UpgraderContext>) -> Result<()> {
+    anyhow::ensure!(upgrader.is_some() == (args.upgrade && !args.dry_run), "trim upgrade configuration mismatch");
     if let Some(list) = &args.round_list {
-        return cmd_trim_many(args, list);
+        return cmd_trim_many(args, list, upgrader);
     }
     let policies = policies_from_args(args);
 
@@ -2799,11 +2819,10 @@ pub fn run_trim(args: &TrimArgs) -> Result<()> {
     }
 
     let demo = map_demo(&args.demo)?;
-    let index = DemoIndex::build(&demo)?;
-
-    let (start_tick, end_tick, label) = if let Some(text) = &args.ticks {
+    let (index, schema, start_tick, end_tick, label) = if let Some(text) = &args.ticks {
         let (start, end) = parse_range(text)?;
-        (start, end, format!("ticks {start}-{end}"))
+        (DemoIndex::build(&demo)?, boundary::BoundaryBuilder::new_schema_only(&demo)?,
+            start, end, format!("ticks {start}-{end}"))
     } else {
         let (first, last) = match (args.round, &args.rounds) {
             (Some(n), None) => (n, n),
@@ -2812,7 +2831,7 @@ pub fn run_trim(args: &TrimArgs) -> Result<()> {
         };
         let started = Instant::now();
         eprintln!("resolving rounds (full parse of the source demo)...");
-        let all = rounds::parse_rounds(&demo)?;
+        let (all, index, schema) = resolve_trim_source(&demo)?;
         eprintln!(
             "  {} rounds in {:.1}s",
             all.len(),
@@ -2836,6 +2855,8 @@ pub fn run_trim(args: &TrimArgs) -> Result<()> {
             !args.include_buy_time,
         )?;
         (
+            index,
+            schema,
             if args.include_buy_time {
                 first_round.start_tick
             } else {
@@ -2853,7 +2874,7 @@ pub fn run_trim(args: &TrimArgs) -> Result<()> {
     let source_bytes = index.file_len;
     let source_frames = index.frames.len();
     let needed = needed_checkpoints_for_windows(&index, &[(start_tick, end_tick)]);
-    let boundary = boundary::BoundaryBuilder::new_for_checkpoints(&demo, &index, Some(&needed))?;
+    let boundary = boundary::BoundaryBuilder::new_for_checkpoints_with_schema(schema, &demo, &index, Some(&needed))?;
     let prepared = boundary.prepare_direct(&demo, &index, start_tick, end_tick, policies)?;
     let plan = prepared.plan();
     let estimated = write::estimate_prepared_size(&demo, &index, &prepared, policies)?;
@@ -2936,7 +2957,6 @@ pub fn run_trim(args: &TrimArgs) -> Result<()> {
         );
     }
 
-    let upgrader = load_trim_upgrader(args)?;
     let started = Instant::now();
     let (mut bytes, mut summary) = write::write_prepared_bytes(&demo, &index, &prepared, policies)?;
     if let Some((st_bytes, st_tick)) = summary.string_tables_info {
@@ -3011,7 +3031,8 @@ pub fn run_trim(args: &TrimArgs) -> Result<()> {
         human(summary.output_bytes),
         summary.output_bytes as f64 / source_bytes as f64 * 100.0
     );
-    println!("status            structurally valid, parser-valid; CS2 playback NOT tested");
+    println!("status            structurally valid, {}, CS2 playback NOT tested",
+        if args.no_parse_check { "parser skipped" } else { "parser-valid" });
 
     if let Some(report_path) = &args.json_report {
         let report = serde_json::json!({
@@ -3041,13 +3062,14 @@ pub fn run_trim(args: &TrimArgs) -> Result<()> {
             "policy_bootstrap": policies.bootstrap.to_string(),
             "policy_metadata": policies.metadata.to_string(),
             "policy_spawn_groups": policies.spawn_groups.to_string(),
-            "file_info_offset": summary.file_info_offset,
-            "spawn_groups_offset": summary.spawn_groups_offset,
+            "file_info_offset": checked.index.header_file_info_offset,
+            "spawn_groups_offset": checked.index.header_spawn_groups_offset,
             "playback_ticks": summary.playback_ticks,
             "playback_frames": summary.playback_frames,
             "playback_time": summary.playback_time,
             "warnings": plan.warnings,
             "upgraded": did_upgrade,
+            "parser_checked": checked.rounds_visible.is_some(),
             "playback_validated": false,
         });
         std::fs::write(report_path, serde_json::to_string_pretty(&report)?)?;
