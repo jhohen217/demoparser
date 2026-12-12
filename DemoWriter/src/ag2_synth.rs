@@ -2819,113 +2819,6 @@ pub(crate) const AG2_WANTED_FIELD_NAMES: &[&str] = &[
     "m_nServerSerializationContextIteration",
 ];
 
-pub(crate) struct Ag2SchemaCache {
-    class_names: HashMap<u32, String>,
-    schema: FlattenedSchema,
-    pawn_paths: PawnSchemaPaths,
-}
-
-pub(crate) fn collect_ag2_create_audit_paths_with_cache(
-    demo: &[u8],
-    index: &DemoIndex,
-) -> Result<(AHashMap<String, Vec<Vec<i32>>>, Ag2SchemaCache)> {
-    let class_names = decode_class_info(demo, index)?;
-    let schema = FlattenedSchema::from_demo(demo, index, &class_names)?;
-    let pawn_paths = schema.pawn_paths()?;
-    let mut out = AHashMap::new();
-    let mut pawn_vec = vec![
-        pawn_paths.eye_angles.clone(),
-        pawn_paths.ang_rotation.clone(),
-        pawn_paths.cell_x.clone(),
-        pawn_paths.cell_y.clone(),
-        pawn_paths.cell_z.clone(),
-        pawn_paths.vec_x.clone(),
-        pawn_paths.vec_y.clone(),
-        pawn_paths.vec_z.clone(),
-        pawn_paths.health.clone(),
-        pawn_paths.life_state.clone(),
-        pawn_paths.flags.clone(),
-        pawn_paths.ground_entity.clone(),
-        pawn_paths.move_type.clone(),
-        pawn_paths.active_weapon.clone(),
-        pawn_paths.duck_amount.clone(),
-        pawn_paths.desires_duck.clone(),
-        pawn_paths.maxspeed.clone(),
-        pawn_paths.controller.clone(),
-    ];
-    for opt in [
-        &pawn_paths.default_controller,
-        &pawn_paths.client_side_ragdoll,
-        &pawn_paths.ragdoll_client_side,
-        &pawn_paths.vel_x,
-        &pawn_paths.vel_y,
-        &pawn_paths.vel_z,
-        &pawn_paths.model_handle,
-        &pawn_paths.mesh_group_mask,
-        &pawn_paths.has_defuser,
-        &pawn_paths.duck_view_offset,
-        &pawn_paths.duck_root_offset,
-        &pawn_paths.bomb_plant_view_offset,
-        &pawn_paths.anim_graph_update_enabled,
-        &pawn_paths.force_bone,
-        &pawn_paths.ragdoll_damage_bone,
-        &pawn_paths.is_defusing,
-        &pawn_paths.is_looking_at_weapon,
-        &pawn_paths.is_holding_look_at_weapon,
-        &pawn_paths.inspect_buttons,
-        &pawn_paths.flash_duration,
-        &pawn_paths.ladder_normal,
-    ] {
-        if let Some(p) = opt {
-            pawn_vec.push(p.clone());
-        }
-    }
-    out.insert("CCSPlayerPawn".to_owned(), pawn_vec);
-    for cls in class_names.values() {
-        if is_weapon_class_name(cls) {
-            let wp = schema.weapon_paths_for(cls);
-            let mut paths = Vec::with_capacity(14);
-            for opt in [
-                &wp.item_def_index,
-                &wp.subclass_id,
-                &wp.in_reload,
-                &wp.pin_pulled,
-                &wp.throw_strength,
-                &wp.started_arming,
-                &wp.silencer_on,
-                &wp.time_silencer_switch_complete,
-                &wp.fire_attack_type,
-                &wp.weapon_state,
-                &wp.owner_entity,
-                &wp.clip1,
-                &wp.in_stealth_reload,
-                &wp.magazine_removed,
-            ] {
-                if let Some(p) = opt {
-                    paths.push(p.clone());
-                }
-            }
-            if !paths.is_empty() {
-                out.insert(cls.clone(), paths);
-            }
-        }
-    }
-    Ok((
-        out,
-        Ag2SchemaCache {
-            class_names,
-            schema,
-            pawn_paths,
-        },
-    ))
-}
-
-#[allow(dead_code)]
-pub(crate) fn collect_ag2_create_audit_paths(demo: &[u8]) -> Result<AHashMap<String, Vec<Vec<i32>>>> {
-    let index = DemoIndex::build(demo)?;
-    Ok(collect_ag2_create_audit_paths_with_cache(demo, &index)?.0)
-}
-
 fn decode_game_event_pawn_handle(h: i64) -> Option<i32> {
     let u = h as u32;
     let idx = u & 0x3FFF;
@@ -2936,52 +2829,15 @@ fn decode_game_event_pawn_handle(h: i64) -> Option<i32> {
     }
 }
 
-#[allow(dead_code)]
 fn extract_demo_context(
     demo: &[u8],
     precomputed_events: Option<&[EntityEvent]>,
     precomputed_ordinary_lifecycle: Option<&HashSet<(i32, i32)>>,
 ) -> Result<DemoContext> {
-    extract_demo_context_with_scan(
-        demo,
-        precomputed_events,
-        precomputed_ordinary_lifecycle,
-        None,
-        None,
-        None,
-    )
-}
-
-fn extract_demo_context_with_scan(
-    demo: &[u8],
-    precomputed_events: Option<&[EntityEvent]>,
-    precomputed_ordinary_lifecycle: Option<&HashSet<(i32, i32)>>,
-    mut precomputed_scan: Option<&mut crate::boundary::UnifiedScanResult>,
-    precomputed_index: Option<&DemoIndex>,
-    precomputed_schema: Option<&Ag2SchemaCache>,
-) -> Result<DemoContext> {
-    let owned_index;
-    let index = match precomputed_index {
-        Some(idx) => idx,
-        None => {
-            owned_index = DemoIndex::build(demo)?;
-            &owned_index
-        }
-    };
-    let owned_schema;
-    let owned_pawn_paths;
-    let (schema, pawn_paths): (&FlattenedSchema, &PawnSchemaPaths) = match precomputed_schema {
-        Some(cache) => {
-            let _ = &cache.class_names;
-            (&cache.schema, &cache.pawn_paths)
-        }
-        None => {
-            let class_names = decode_class_info(demo, index)?;
-            owned_schema = FlattenedSchema::from_demo(demo, index, &class_names)?;
-            owned_pawn_paths = owned_schema.pawn_paths()?;
-            (&owned_schema, &owned_pawn_paths)
-        }
-    };
+    let index = &DemoIndex::build(demo)?;
+    let class_names = decode_class_info(demo, index)?;
+    let schema = &FlattenedSchema::from_demo(demo, index, &class_names)?;
+    let pawn_paths = &schema.pawn_paths()?;
 
     // Collect lifecycle chronology and ordinary lifecycle tick blocks.
     let mut ordinary_lifecycle_ticks = match precomputed_ordinary_lifecycle {
@@ -3236,29 +3092,7 @@ fn extract_demo_context_with_scan(
     let mut create_snapshots: AHashMap<(i32, i32, u32), Vec<(Vec<i32>, CompactVal)>> =
         AHashMap::new();
     let (ordinary_packet_ticks, checkpoint_ticks, checkpoint_before_ordinary_ticks, net_ticks, game_events, fire_bullets, all_writes) =
-        if let Some(scan) = precomputed_scan.as_deref_mut() {
-            for snap in &scan.create_snapshots {
-                let r = &snap.field;
-                if create_query_map
-                    .get(&(r.tick, r.entity_id, r.class_id, r.serial))
-                    .is_some_and(|paths| paths.contains(&r.field_path))
-                {
-                    create_snapshots
-                        .entry((r.tick, r.entity_id, r.serial))
-                        .or_default()
-                        .push((r.field_path.clone(), snap.compact.clone()));
-                }
-            }
-            (
-                scan.packet_scan.ordinary_packet_ticks.clone(),
-                scan.packet_scan.checkpoint_ticks.clone(),
-                scan.packet_scan.checkpoint_before_ordinary_ticks.clone(),
-                scan.packet_scan.net_ticks.clone(),
-                std::mem::take(&mut scan.packet_scan.game_events),
-                std::mem::take(&mut scan.packet_scan.shots),
-                std::mem::take(&mut scan.ag2_field_writes),
-            )
-        } else {
+        {
             let queries: Vec<EntityFieldAuditQuery> = create_query_map
                 .into_iter()
                 .map(
@@ -5511,36 +5345,6 @@ pub fn synthesize_ag2_body_with_profiles(
     synthesize_ag2_body_with_profiles_and_events(demo, profiles, None, None)
 }
 
-pub(crate) fn plan_ag2_body_writes_from_scan(
-    demo: &[u8],
-    profiles: &SynthProfiles,
-    scan: &mut crate::boundary::UnifiedScanResult,
-    precomputed_index: &DemoIndex,
-    precomputed_schema: &Ag2SchemaCache,
-    source_protocol: u32,
-) -> Result<(
-    Vec<ScheduledFieldWrite>,
-    Vec<ScheduledFieldWrite>,
-    ActiveHoldsOutput,
-    SynthReport,
-)> {
-    let evs = std::mem::take(&mut scan.events);
-    let ord = std::mem::take(&mut scan.ordinary_lifecycle_ticks);
-    let res = plan_ag2_body_writes_impl(
-        demo,
-        profiles,
-        Some(&evs),
-        Some(&ord),
-        Some(scan),
-        Some(precomputed_index),
-        Some(precomputed_schema),
-        source_protocol,
-    );
-    scan.events = evs;
-    scan.ordinary_lifecycle_ticks = ord;
-    res
-}
-
 pub fn plan_ag2_body_writes(
     demo: &[u8],
     profiles: &SynthProfiles,
@@ -5552,42 +5356,8 @@ pub fn plan_ag2_body_writes(
     ActiveHoldsOutput,
     SynthReport,
 )> {
-    let proto = crate::upgrader::wire::read_demo_protocol_from_bytes(demo).unwrap_or(u32::MAX);
-    plan_ag2_body_writes_impl(
-        demo,
-        profiles,
-        precomputed_events,
-        precomputed_ordinary_lifecycle,
-        None,
-        None,
-        None,
-        proto,
-    )
-}
-
-fn plan_ag2_body_writes_impl(
-    demo: &[u8],
-    profiles: &SynthProfiles,
-    precomputed_events: Option<&[EntityEvent]>,
-    precomputed_ordinary_lifecycle: Option<&HashSet<(i32, i32)>>,
-    precomputed_scan: Option<&mut crate::boundary::UnifiedScanResult>,
-    precomputed_index: Option<&DemoIndex>,
-    precomputed_schema: Option<&Ag2SchemaCache>,
-    source_protocol: u32,
-) -> Result<(
-    Vec<ScheduledFieldWrite>,
-    Vec<ScheduledFieldWrite>,
-    ActiveHoldsOutput,
-    SynthReport,
-)> {
-    let dctx = extract_demo_context_with_scan(
-        demo,
-        precomputed_events,
-        precomputed_ordinary_lifecycle,
-        precomputed_scan,
-        precomputed_index,
-        precomputed_schema,
-    )?;
+    let source_protocol = crate::upgrader::wire::read_demo_protocol_from_bytes(demo).unwrap_or(u32::MAX);
+    let dctx = extract_demo_context(demo, precomputed_events, precomputed_ordinary_lifecycle)?;
     let ppaths = &dctx.pawn_paths;
 
     let ordinary_ticks_sorted: Vec<i32> = dctx.ordinary_packet_ticks.iter().copied().collect();

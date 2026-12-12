@@ -27,8 +27,6 @@ pub struct WriteOutcome {
 
 pub(crate) struct WriteSummary {
     pub output_bytes: u64,
-    pub file_info_offset: u32,
-    pub spawn_groups_offset: u32,
     pub playback_ticks: i32,
     pub playback_frames: i32,
     pub playback_time: f32,
@@ -275,7 +273,7 @@ fn write_trailers_vec(
     info: &CDemoFileInfo,
     tick: u32,
     policies: Policies,
-) -> Result<(u32, u32)> {
+) -> Result<()> {
     let head = frame_header_buf(CMD_STOP, false, tick, 0);
     out.extend_from_slice(head.as_slice());
 
@@ -325,7 +323,7 @@ fn write_trailers_vec(
     let fi_pointer = file_info_offset as u32;
     out[8..12].copy_from_slice(&fi_pointer.to_le_bytes());
     out[12..16].copy_from_slice(&sg_pointer.to_le_bytes());
-    Ok((fi_pointer, sg_pointer))
+    Ok(())
 }
 
 fn maybe_rewrite_file_header(
@@ -681,15 +679,12 @@ pub(crate) fn write_prepared_bytes_with_anim(
                 push_rewritten_frame(&mut out, demo, frame, new_tick, rewritten_header.as_deref());
             }
 
-            let (file_info_offset, spawn_groups_offset) =
-                write_trailers_vec(&mut out, demo, index, &info, trailer_tick, policies)?;
+            write_trailers_vec(&mut out, demo, index, &info, trailer_tick, policies)?;
             let output_bytes = out.len() as u64;
             Ok((
                 out,
                 WriteSummary {
                     output_bytes,
-                    file_info_offset,
-                    spawn_groups_offset,
                     playback_ticks,
                     playback_frames,
                     playback_time,
@@ -860,15 +855,12 @@ pub(crate) fn write_prepared_bytes_with_anim(
                 push_rewritten_frame(&mut out, demo, frame, new_tick, None);
             }
 
-            let (file_info_offset, spawn_groups_offset) =
-                write_trailers_vec(&mut out, demo, index, &info, trailer_tick, policies)?;
+            write_trailers_vec(&mut out, demo, index, &info, trailer_tick, policies)?;
             let output_bytes = out.len() as u64;
             Ok((
                 out,
                 WriteSummary {
                     output_bytes,
-                    file_info_offset,
-                    spawn_groups_offset,
                     playback_ticks,
                     playback_frames: playback_frames_i32,
                     playback_time,

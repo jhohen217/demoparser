@@ -165,50 +165,8 @@ fn save_receipt_atomic(path: &Path, receipt: &UpgradeReceipt) -> Result<()> {
 	write_output_atomic(path, &serde_json::to_vec_pretty(receipt)?)
 }
 
-fn find_unique_pb_bytes_slice<'a>(data: &'a [u8], target_field: u32) -> Option<&'a [u8]> {
-	let mut pos = 0usize;
-	let mut found: Option<&'a [u8]> = None;
-	while pos < data.len() {
-		let key = crate::upgrader::wire::read_varint(data, &mut pos).ok()?;
-		let field = (key >> 3) as u32;
-		if field == 0 {
-			return None;
-		}
-		let wire_type = (key & 7) as u8;
-		match wire_type {
-			0 => {
-				crate::upgrader::wire::read_varint(data, &mut pos).ok()?;
-			}
-			1 => {
-				pos = pos.checked_add(8)?;
-				if pos > data.len() {
-					return None;
-				}
-			}
-			2 => {
-				let len = usize::try_from(crate::upgrader::wire::read_varint(data, &mut pos).ok()?).ok()?;
-				let end = pos.checked_add(len)?;
-				if end > data.len() {
-					return None;
-				}
-				if field == target_field {
-					if found.is_some() {
-						return None;
-					}
-					found = Some(&data[pos..end]);
-				}
-				pos = end;
-			}
-			5 => {
-				pos = pos.checked_add(4)?;
-				if pos > data.len() {
-					return None;
-				}
-			}
-			_ => return None,
-		}
-	}
-	found
+fn find_unique_pb_bytes_slice(data: &[u8], field: u32) -> Option<&[u8]> {
+	super::wire::pb_one_bytes(data, field).ok()
 }
 
 fn verify_packet_frame_stream(

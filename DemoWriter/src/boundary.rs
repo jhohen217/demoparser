@@ -834,6 +834,7 @@ pub(crate) struct ClassAg2FieldLookup {
 }
 
 impl ClassAg2FieldLookup {
+    #[cfg(all(test, feature = "fixture-tests"))]
     pub(crate) fn from_serializer(
         serializer: &Serializer,
         wanted: &ahash::AHashSet<&str>,
@@ -1038,7 +1039,6 @@ fn encode_binary_block(blob: &[u8]) -> Bits {
 
 #[derive(Clone, Copy)]
 pub(crate) enum WriteFilter<'a> {
-    None,
     All,
     OnlyNames(&'a [&'a str]),
     OnlyResourceHandles,
@@ -1067,7 +1067,6 @@ impl<'a> WriteFilter<'a> {
             name_ref.rsplit('.').next().unwrap_or(name_ref)
         };
         match self {
-            Self::None => false,
             Self::All => true,
             Self::OnlyNames(wanted) => wanted.contains(&bare()),
             Self::OnlyResourceHandles => is_resource(),
@@ -1311,13 +1310,6 @@ fn skip_entity_fields_or_len_dec_cached(
     }
     skip_entity_fields_dec_cached(reader, class_id, serializer, qf, huf, paths_buf, cache)
 }
-pub(crate) enum ValueTracking<'a> {
-    None,
-    All,
-    /// Only populate baselines and store `entity.values` on `command == 2` creates for classes where `mask[class_id]` is true.
-    CreateForClasses(&'a [bool]),
-}
-
 impl<'a> State<'a> {
     /// Apply one entity packet, reporting what it wrote to one entity inside a tick range.
     ///
@@ -1453,11 +1445,6 @@ impl<'a> State<'a> {
         ordered: Option<&mut Vec<ordered_lifecycle::RawEntry>>,
         need_values: bool,
     ) -> Result<()> {
-        let tracking = if need_values {
-            ValueTracking::All
-        } else {
-            ValueTracking::None
-        };
         self.observe_inner_filtered_with_ag2(
             msg,
             tick,
@@ -1475,7 +1462,7 @@ impl<'a> State<'a> {
             checkpoint,
             audit,
             ordered,
-            tracking,
+            need_values,
         )
     }
 
@@ -1506,7 +1493,7 @@ impl<'a> State<'a> {
         checkpoint: bool,
         audit: Option<&mut ag2_audit::Audit>,
         ordered: Option<&mut Vec<ordered_lifecycle::RawEntry>>,
-        tracking: ValueTracking<'_>,
+        store_values: bool,
     ) -> Result<()> {
         let view = PacketEntitiesView::from_prost(msg);
         let mut paths_buf = Vec::new();
@@ -1527,7 +1514,7 @@ impl<'a> State<'a> {
             checkpoint,
             audit,
             ordered,
-            tracking,
+            store_values,
             &mut paths_buf,
             None,
         )
@@ -1560,7 +1547,7 @@ impl<'a> State<'a> {
         checkpoint: bool,
         mut audit: Option<&mut ag2_audit::Audit>,
         mut ordered: Option<&mut Vec<ordered_lifecycle::RawEntry>>,
-        tracking: ValueTracking<'_>,
+        store_values: bool,
         paths_buf: &mut Vec<FieldPath>,
         mut field_cache: Option<&mut FieldDecoderCache<'a>>,
     ) -> Result<()> {
@@ -1641,14 +1628,7 @@ impl<'a> State<'a> {
                         class_id: Some(class), serial: Some(serial),
                     });
                 }
-                let track_create_values = match tracking {
-                    ValueTracking::None => false,
-                    ValueTracking::All => true,
-                    ValueTracking::CreateForClasses(mask) => {
-                        mask.get(class as usize).copied().unwrap_or(false)
-                    }
-                };
-                if track_create_values {
+                if store_values {
                     self.populate_entity_baseline(id, class, &mut entity)?;
                 }
                 if let Some(audit) = audit.as_deref_mut() {
@@ -1685,13 +1665,6 @@ impl<'a> State<'a> {
                 }
             }
             let serializer = &self.classes[entity_class as usize].serializer;
-            let store_values = match tracking {
-                ValueTracking::None => false,
-                ValueTracking::All => true,
-                ValueTracking::CreateForClasses(mask) => {
-                    command == 2 && mask.get(entity_class as usize).copied().unwrap_or(false)
-                }
-            };
             let class_idx = entity_class as usize;
             let check_ag2 = compact_ag2
                 .as_ref()
@@ -1701,7 +1674,6 @@ impl<'a> State<'a> {
                 .and_then(|(_, _, v)| v.as_ref())
                 .is_some_and(|(cid, _, _, _)| entity_class == *cid);
             let check_writes = match write_filter {
-                WriteFilter::None => false,
                 WriteFilter::OnlyResourceHandles => resource_handle_class_mask
                     .is_none_or(|mask| mask.get(class_idx).copied().unwrap_or(false)),
                 _ => true,
@@ -2611,56 +2583,6 @@ pub(crate) fn replace_baseline_model_id_with_builder(
         "unexpected rewritten baseline remainder"
     );
     Ok(output)
-}
-
-pub(crate) fn remap_baseline_models_with_builder(
-    builder: &BoundaryBuilder,
-    baseline: &[u8],
-    class_id: usize,
-    old_to_new: &ahash::AHashMap<u64, u64>,
-) -> Result<Option<Vec<u8>>> {
-    if baseline.is_empty() || old_to_new.is_empty() {
-        return Ok(None);
-    }
-    let Some(class) = builder.classes.get(class_id) else {
-        return Ok(None);
-    };
-    let serializer = &class.serializer;
-    let mut reader = Bitreader::new(baseline);
-    let field_paths = paths(&mut reader, &builder.huf)?;
-    let mut values = Vec::with_capacity(field_paths.len());
-    let mut changed = false;
-    for fp in &field_paths {
-        let field = find_field(fp, serializer)?;
-        let begin = baseline.len() * 8 - reader.bits_remaining().context("baseline value start")?;
-        let value = reader.decode(&get_decoder_from_field(field)?, &builder.qf)?;
-        let end = baseline.len() * 8 - reader.bits_remaining().context("baseline value end")?;
-        let mut bits = slice_bits(baseline, begin, end);
-        if field_name(field).rsplit('.').next() == Some("m_hModel") {
-            if let Variant::U64(old_id) = value {
-                if let Some(&new_id) = old_to_new.get(&old_id) {
-                    if new_id != old_id {
-                        bits = encode_varint_u64(new_id);
-                        changed = true;
-                    }
-                }
-            }
-        }
-        values.push(bits);
-    }
-    if !changed {
-        return Ok(None);
-    }
-    let mut writer = BitWriter::new();
-    let path_keys = field_paths
-        .iter()
-        .map(|fp| fp.path[..=fp.last].to_vec())
-        .collect::<Vec<_>>();
-    encode_paths(&mut writer, path_keys.iter(), &builder.huf)?;
-    for bits in &values {
-        append_bits(&mut writer, bits);
-    }
-    Ok(Some(writer.finish()))
 }
 
 /// Inspect the exact encoded fields in one class's instance baseline.
@@ -4549,7 +4471,6 @@ struct PureScheduledEntry {
 
 pub(crate) struct PacketEntitiesView<'a> {
     pub(crate) updated_entries: i32,
-    pub(crate) legacy_is_delta: bool,
     pub(crate) has_pvs_vis_bits_deprecated: u32,
     pub(crate) entity_data: &'a [u8],
     pub(crate) serialized_entities: Option<&'a [u8]>,
@@ -4560,7 +4481,6 @@ impl<'a> PacketEntitiesView<'a> {
     pub(crate) fn from_prost(msg: &'a CsvcMsgPacketEntities) -> Self {
         Self {
             updated_entries: msg.updated_entries(),
-            legacy_is_delta: msg.legacy_is_delta(),
             has_pvs_vis_bits_deprecated: msg.has_pvs_vis_bits_deprecated(),
             entity_data: msg.entity_data(),
             serialized_entities: msg.serialized_entities.as_deref(),
@@ -4672,7 +4592,6 @@ pub(crate) fn parse_packet_entities_wire(payload: &[u8]) -> Option<RawPacketEnti
     Some(RawPacketEntitiesWire {
         view: PacketEntitiesView {
             updated_entries: updated_entries.unwrap_or(0),
-            legacy_is_delta: legacy_is_delta.unwrap_or(false),
             has_pvs_vis_bits_deprecated: has_pvs.unwrap_or(0),
             entity_data: entity_data.unwrap_or(&[]),
             serialized_entities,
@@ -9652,19 +9571,7 @@ mod tests {
 #[path = "boundary_ordered_lifecycle.rs"]
 mod ordered_lifecycle;
 pub use ordered_lifecycle::{ordered_entity_creates_for_classes, ordered_entity_lifecycle, ordered_entity_lifecycle_class};
-pub(crate) use ordered_lifecycle::{
-    filter_ordered_entries_for_class, ordered_entity_lifecycle_data,
-    scan_ordered_entity_lifecycle, scan_ordered_entity_lifecycle_and_packets, OrderedEntry,
-};
-
-#[path = "boundary_unified_scan.rs"]
-mod unified_scan;
-pub(crate) use unified_scan::{
-    scan_unified_upgrader_data_using_builder, UnifiedCreateSnapshot, UnifiedScanRequest,
-    UnifiedScanResult,
-};
-#[cfg(all(test, feature = "fixture-tests"))]
-pub(crate) use unified_scan::scan_unified_upgrader_data;
+pub(crate) use ordered_lifecycle::ordered_entity_lifecycle_data;
 
 #[cfg(test)]
 mod pass7_smallpath_compact_tests {
@@ -9876,7 +9783,7 @@ mod pass7_smallpath_compact_tests {
                                     cp,
                                     None,
                                     None,
-                                    ValueTracking::None,
+                                    false,
                                 )
                                 .unwrap();
                             st_walk
@@ -9897,7 +9804,7 @@ mod pass7_smallpath_compact_tests {
                                     cp,
                                     None,
                                     None,
-                                    ValueTracking::None,
+                                    false,
                                 )
                                 .unwrap();
                             assert_eq!(ev_ser.len(), ev_walk.len());

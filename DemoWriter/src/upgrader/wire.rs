@@ -159,37 +159,6 @@ pub fn pb_opt_bytes<'a>(data: &'a [u8], number: u32) -> Result<Option<&'a [u8]>>
     Ok(found)
 }
 
-pub(crate) fn find_unique_pb_bytes_span(
-    data: &[u8],
-    number: u32,
-) -> Option<(usize, std::ops::Range<usize>)> {
-    let mut found: Option<(usize, std::ops::Range<usize>)> = None;
-    let base = data.as_ptr() as usize;
-    let mut ambiguous_or_bad = false;
-    let res = for_each_pb_field(data, |f| {
-        if f.number == number {
-            if found.is_some() {
-                ambiguous_or_bad = true;
-                return Ok(());
-            }
-            match f.value {
-                PbValue::Bytes(b) => {
-                    let field_start = (f.raw.as_ptr() as usize) - base;
-                    let data_start = (b.as_ptr() as usize) - base;
-                    found = Some((field_start, data_start..data_start + b.len()));
-                }
-                _ => ambiguous_or_bad = true,
-            }
-        }
-        Ok(())
-    });
-    if res.is_err() || ambiguous_or_bad {
-        None
-    } else {
-        found
-    }
-}
-
 pub fn pb_one_varint(data: &[u8], number: u32) -> Result<u64> {
     let mut found = None;
     for_each_pb_field(data, |f| {

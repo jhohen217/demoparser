@@ -230,19 +230,6 @@ pub fn scan(demo: &[u8]) -> Result<(Vec<FrameRef>, usize)> {
     scan_frames_slice(demo, HEADER_LEN)
 }
 
-/// Scan every outer frame in a contiguous chunk starting at offset 0 and require exact EOF alignment.
-pub fn scan_chunk(chunk: &[u8]) -> Result<Vec<FrameRef>> {
-    let (frames, end) = scan_frames_slice(chunk, 0)?;
-    if end != chunk.len() {
-        bail!(
-            "chunk frame scan stopped at {} of {} bytes; chunk is not frame-aligned",
-            end,
-            chunk.len()
-        );
-    }
-    Ok(frames)
-}
-
 fn scan_frames_slice(buf: &[u8], start_pos: usize) -> Result<(Vec<FrameRef>, usize)> {
     let mut frames = Vec::new();
     let mut pos = start_pos;

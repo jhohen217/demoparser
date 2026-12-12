@@ -1,13 +1,13 @@
 # VersionUpgrade 2.0 for Demoparser
 
-Build [VersionUpgrade](https://github.com/jhohen217/cs2-demo-upgrade) from the pinned fork revision [c75126c1](https://github.com/jhohen217/cs2-demo-upgrade/tree/c75126c14f5263a05457d0debe5d882a64b7d817) with cargo build --release --locked -p cs2-demo-upgrade. Copy the executable here before running build_release.bat or build_fast.bat. Either script stages it next to Demoparser.exe. For direct Cargo builds place it next to the program that performs conversion or set S2DVR_VERSION_UPGRADE to an absolute executable path. Ordinary trimming and parsing are self-contained.
+Build [VersionUpgrade](https://github.com/jhohen217/cs2-demo-upgrade) from the pinned fork revision [cdc141aa](https://github.com/jhohen217/cs2-demo-upgrade/tree/cdc141aa410ee792f34ba345661595352f643b71) with cargo build --release --locked -p cs2-demo-upgrade. Copy the executable here before running build_release.bat or build_fast.bat. Either script stages it next to Demoparser.exe. For direct Cargo builds place it next to the program that performs conversion or set S2DVR_VERSION_UPGRADE to an absolute executable path. Ordinary trimming and parsing are self-contained.
 
 The MIT tools use a binary pipe to call the GPL converter. Include the corresponding source when distributing VersionUpgrade. Binaries remain outside Git. Local Windows build fingerprints are provided for comparison. Compiler and build settings may change the hashes.
 
 | Executable | Bytes | SHA-256 |
 | --- | ---: | --- |
-| VersionUpgrade.exe | 7,897,088 | 4548F264E1CE56DB025549D5F3E9ED959CC6639F0220D71AD2702350FDDA8946 |
-| demo-writer.exe | 8,037,888 | 1987F12F730C9BB361F37B6C6BDD246F87E25F01E31D4CE2E0F6E75ABB6E97C8 |
+| VersionUpgrade.exe | 7,883,776 | C6EAD3B2C6CD2A24E5A85721684F6C146D064E8FB92C884313200EBFCF85A304 |
+| demo-writer.exe | 8,036,352 | 8E72D13BE80E0490A2491E06CE0B12797C434A1B5BB2694512D2A4D59F8FA8EC |
 
 Inputs 13948–14141 convert to 14155. Inputs 14155 and newer retain their original protocol. Unsupported versions fail before replacement. Remove old target, profile and game directory overrides. For earlier 14201 conversions, repair-inspects is a separate recovery tool. Preserve normal conversions before generating Workshop playback copies.
 

@@ -850,30 +850,6 @@ impl<'a> Stage6FramePatcherConfig<'a> {
             || self.scrub_userinfo
     }
 
-    pub(crate) fn has_string_or_manifest_work(&self) -> bool {
-        !self.batches.is_empty()
-            || !self.extra_append_paths.is_empty()
-            || !self.missing_baseline_cids.is_empty()
-            || self.baseline_remapper.is_some()
-            || self.scrub_userinfo
-    }
-
-    pub(crate) fn packet_patch_frames(&self) -> ahash::AHashSet<usize> {
-        let mut set = ahash::AHashSet::with_capacity(
-            self.server_info_packet_frames.len()
-                + self.manifest_packet_frames.len()
-                + self.userinfo_packet_frames.len(),
-        );
-        set.extend(self.server_info_packet_frames.iter().copied());
-        if !self.batches.is_empty() || !self.extra_append_paths.is_empty() {
-            set.extend(self.manifest_packet_frames.iter().copied());
-        }
-        if self.scrub_userinfo {
-            set.extend(self.userinfo_packet_frames.iter().copied());
-        }
-        set
-    }
-
     fn edit_manifest_blob(&self, blob: &[u8]) -> Result<Vec<u8>> {
         if blob.is_empty() || (self.batches.is_empty() && self.extra_append_paths.is_empty()) {
             return Ok(blob.to_vec());
@@ -2586,62 +2562,6 @@ pub fn plan_agent_model_repairs(
     )
 }
 
-pub(crate) fn plan_agent_model_repairs_from_scan(
-    registered: &BTreeMap<String, ManifestRecord>,
-    vpk_entries: &BTreeMap<String, VpkEntry>,
-    raw_events: &[crate::boundary::EntityEvent],
-    resource_writes: &[crate::boundary::FieldWrite],
-    create_snapshots: &[crate::boundary::UnifiedCreateSnapshot],
-) -> Result<(
-    BTreeMap<String, BTreeMap<String, String>>,
-    Vec<ScheduledFieldWrite>,
-    Vec<ScheduledFieldWrite>,
-    AgentRepairStats,
-)> {
-    let mapping = compute_agent_manifest_mapping(registered, vpk_entries);
-    if mapping.is_empty() {
-        return Ok((
-            BTreeMap::new(),
-            Vec::new(),
-            Vec::new(),
-            AgentRepairStats::default(),
-        ));
-    }
-    plan_model_repairs_from_inputs(
-        registered,
-        mapping,
-        raw_events,
-        resource_writes.iter().filter_map(|w| {
-            let st = w.schema_type.as_deref()?;
-            is_resource_type(st).then_some((
-                w.tick,
-                w.entity,
-                w.class_id,
-                w.serial,
-                w.path.as_slice(),
-                w.name.as_str(),
-                st,
-                w.value.as_str(),
-            ))
-        }),
-        create_snapshots.iter().filter_map(|s| {
-            let r = &s.field;
-            let st = r.schema_type.as_deref()?;
-            is_resource_type(st).then_some((
-                r.tick,
-                r.entity_id,
-                r.class_id,
-                r.serial,
-                r.field_path.as_slice(),
-                r.field_name.as_str(),
-                st,
-                r.value.as_str(),
-            ))
-        }),
-        true,
-    )
-}
-
 pub(crate) fn compute_agent_manifest_mapping(
     registered: &BTreeMap<String, ManifestRecord>,
     vpk_entries: &BTreeMap<String, VpkEntry>,
@@ -2660,7 +2580,8 @@ pub(crate) fn compute_agent_manifest_mapping(
     mapping
 }
 
-pub(crate) fn compute_phase2_weapon_manifest_mapping(
+#[cfg(test)]
+fn compute_phase2_weapon_manifest_mapping(
     registered: &BTreeMap<String, ManifestRecord>,
     vpk_entries: &BTreeMap<String, VpkEntry>,
 ) -> BTreeMap<String, BTreeMap<String, String>> {
@@ -2677,77 +2598,6 @@ pub(crate) fn compute_phase2_weapon_manifest_mapping(
         }
     }
     by_sha
-}
-
-pub(crate) fn plan_phase2_weapon_repairs_from_scan(
-    registered: &BTreeMap<String, ManifestRecord>,
-    vpk_entries: &BTreeMap<String, VpkEntry>,
-    raw_events: &[crate::boundary::EntityEvent],
-    resource_writes: &[crate::boundary::FieldWrite],
-    create_snapshots: &[crate::boundary::UnifiedCreateSnapshot],
-) -> Result<(
-    BTreeMap<String, BTreeMap<String, String>>,
-    Vec<ScheduledFieldWrite>,
-    Vec<ScheduledFieldWrite>,
-    ahash::AHashMap<u64, u64>,
-)> {
-    let by_sha = compute_phase2_weapon_manifest_mapping(registered, vpk_entries);
-    if by_sha.is_empty() {
-        return Ok((
-            BTreeMap::new(),
-            Vec::new(),
-            Vec::new(),
-            ahash::AHashMap::new(),
-        ));
-    }
-    let mut flat_mapping = BTreeMap::new();
-    let mut old_to_new_ids = ahash::AHashMap::new();
-    for map in by_sha.values() {
-        for (old_p, new_p) in map {
-            old_to_new_ids.insert(source2_resource_id(old_p), source2_resource_id(new_p));
-            flat_mapping.insert(old_p.clone(), new_p.clone());
-        }
-    }
-    let (mut edits_by_sha, creates, deltas, _) = plan_model_repairs_from_inputs(
-        registered,
-        flat_mapping,
-        raw_events,
-        resource_writes.iter().filter_map(|w| {
-            let st = w.schema_type.as_deref()?;
-            is_resource_type(st).then_some((
-                w.tick,
-                w.entity,
-                w.class_id,
-                w.serial,
-                w.path.as_slice(),
-                w.name.as_str(),
-                st,
-                w.value.as_str(),
-            ))
-        }),
-        create_snapshots.iter().filter_map(|s| {
-            let r = &s.field;
-            let st = r.schema_type.as_deref()?;
-            is_resource_type(st).then_some((
-                r.tick,
-                r.entity_id,
-                r.class_id,
-                r.serial,
-                r.field_path.as_slice(),
-                r.field_name.as_str(),
-                st,
-                r.value.as_str(),
-            ))
-        }),
-        false,
-    )?;
-    for (sha, rep) in by_sha {
-        let entry = edits_by_sha.entry(sha).or_default();
-        for (k, v) in rep {
-            entry.entry(k).or_insert(v);
-        }
-    }
-    Ok((edits_by_sha, creates, deltas, old_to_new_ids))
 }
 
 fn plan_model_repairs_from_inputs<'a, W, S>(
@@ -3201,32 +3051,6 @@ pub fn plan_nuke_window_repairs(
     };
 
     plan_nuke_window_repairs_from_snapshots(&reg, &ids_to_old, profile, events, &snapshots)
-}
-
-pub(crate) fn plan_nuke_window_repairs_from_scan(
-    registered: &BTreeMap<String, ManifestRecord>,
-    profile: &NukeWindowsProfile,
-    events: &[crate::boundary::EntityEvent],
-    create_snapshots: &[crate::boundary::UnifiedCreateSnapshot],
-) -> Result<(Option<(String, BTreeMap<String, String>)>, Vec<ScheduledFieldWrite>)> {
-    let ids_to_old = nuke_ids_to_old(registered, profile);
-    if ids_to_old.is_empty() {
-        return Ok((None, Vec::new()));
-    }
-    let sig_set: ahash::AHashSet<&str> = NUKE_SIG_FIELDS.iter().copied().collect();
-    let snapshots: Vec<crate::boundary::AuditedEntityField> = create_snapshots
-        .iter()
-        .filter_map(|s| {
-            let bare = s
-                .field
-                .field_name
-                .rsplit('.')
-                .next()
-                .unwrap_or(s.field.field_name.as_str());
-            (bare == "m_hModel" || sig_set.contains(bare)).then(|| s.field.clone())
-        })
-        .collect();
-    plan_nuke_window_repairs_from_snapshots(registered, &ids_to_old, profile, events, &snapshots)
 }
 
 fn plan_nuke_window_repairs_from_snapshots(
